@@ -83,7 +83,7 @@ def construir(cart):
                 errores.append(f"{t['id']}: no existe el juego {m}")
         dba = [f"DBA {d['id']}: {d['texto']}" for d in pensum["dba"] if d["id"] in un.get("dba", [])]
         nombre = t["nombre"]
-        territorio = datos["TERRITORIO"]
+        territorio = t.get("territorio", datos["TERRITORIO"])
         palabras = [palabra((p[0], img(p[1]), *p[2:])) for p in t["palabras"]]
         ebc = t.get("ebc") or ([pensum["ebc"]] if pensum.get("ebc") else ["Transición no tiene Estándares Básicos de Competencias: se guía por los DBA de transición y las Bases curriculares de la educación inicial (MEN, 2017)."])
         refs = {"area": pensum["materia"], "grado": pensum["gradoNombre"], "dba": dba, "ebc": ebc, "desempenos": un.get("desempenos", []), "fuente": pensum.get("fuente", "")}
@@ -114,8 +114,9 @@ def construir(cart):
             {"tipo": "lista", "items": [f"**Viene de:** {t['viene']}", f"**Prepara para:** {t['prepara']}"]},
             {"tipo": "titulo", "texto": "Referentes del MEN", "nivel": 2},
             {"tipo": "lista", "items": dba + [f"Desempeño: {d}" for d in un.get("desempenos", [])]},
-            {"tipo": "titulo", "texto": "Juegos de la app (en clase o en casa, opcional)", "nivel": 2},
-            {"tipo": "tabla", "columnas": ["Juego", "Qué hace el niño"], "filas": [[juegos[m]["titulo"], t["misiones"][m]] for m in t["misiones"] if m in juegos]},
+            *([{"tipo": "titulo", "texto": "Juegos de la app (en clase o en casa, opcional)", "nivel": 2},
+               {"tipo": "tabla", "columnas": ["Juego", "Qué hace el niño"], "filas": [[juegos[m]["titulo"], t["misiones"][m]] for m in t["misiones"] if m in juegos]}] if t["misiones"] else []),
+            *([{"tipo": "titulo", "texto": "Juegos de aula (sin pantalla)", "nivel": 2}, {"tipo": "lista", "items": t["juegosAula"]}] if t.get("juegosAula") else []),
             {"tipo": "parrafo", "texto": f"**Material concreto:** {un.get('analogo') or t.get('analogo', '')}"},
         ]
         mats.append(doc(cart, t, "guia", "guia", f"Guía del tema · {nombre}", "Guía del tema · para el docente", {"proyectar": "no", "imprimir": "carta", "copias": 1}, guia))

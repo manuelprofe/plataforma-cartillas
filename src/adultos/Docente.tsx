@@ -14,6 +14,7 @@ import { Calcomania } from '../Calcomania';
 import { Icono } from './Icono';
 import { Tarjetas, ListaEstrellas } from './Imprimibles';
 import { AvanceGrupo } from './tablero/AvanceGrupo';
+import { InformePeriodo } from './tablero/Informe';
 import { HoyEnMiMes } from './calendario/MiMes';
 import { FraseDelDia } from './goma/Goma';
 import { cargarIndice, cargarTema } from '../materiales/datos';
@@ -289,6 +290,8 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
         <Tarjetas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} solo={resto[2]} sinRed={sinRed} />
       ) : sub === 'avance' ? (
         <AvanceGrupo grupo={grupo} ninos={ninos.datos} />
+      ) : sub === 'informe' ? (
+        <InformePeriodo grupo={grupo} ninos={ninos.datos} />
       ) : sub === 'lista' ? (
         <ListaEstrellas grupo={grupo} ninos={ninos.datos} />
       ) : (
@@ -315,6 +318,9 @@ function Grupo({ grupo, ninos, paquete, sinRed, recargar }: { grupo: GrupoDoc; n
           </Boton>
           <Boton icono="uso" ruta={rutaGrupo(grupo.id, '/avance')}>
             Ver avance
+          </Boton>
+          <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/informe')}>
+            Informe de periodo
           </Boton>
           <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/tarjetas')}>
             Imprimir tarjetas

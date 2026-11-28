@@ -49,4 +49,4 @@ y repetida dentro de él cuenta en este periodo.
 - La hoja de un niño no tiene apodos de otros niños.
 - A 390 px la vista previa se lee y se puede imprimir desde el celular.
 
-**Estado:** borrador, 28 nov 2026.
+**Estado:** aprobada, 28 nov 2026.

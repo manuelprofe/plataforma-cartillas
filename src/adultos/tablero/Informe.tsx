@@ -1,0 +1,289 @@
+// Informe de periodo (/docente/grupos/:g/informe), ficha docs/fichas/informe-periodo.md. Dos
+// partes para imprimir: el informe del grupo (sin nombres, para la comisión de evaluación) y una
+// hoja por niño (media carta, solo lo suyo, para la familia). Sin migración: lee lo que ya existe.
+import { useEffect, useMemo, useState } from 'react';
+import { Boton, Encabezado, Panel, Vacio } from '../base';
+import { Cargado, useCarga, useTitulo } from '../comun';
+import { leer } from '../cuenta';
+import { cargarSala, type CartillaJuegos } from '../../sala/Sala';
+import { Calcomania, CALCOMANIAS } from '../../Calcomania';
+import { cartillaDeGrupo, hoyCo, identidadColegio, type GrupoDoc, type IdentidadColegio, type Nino } from '../docente';
+import { cargarPlan, type PlanTema } from '../planGrupo';
+import { cargarPensum, type Pensum } from '../../pensum/datos';
+import { cargarIndice, type Indice } from '../../materiales/datos';
+import { temaDe } from '../calendario/datos';
+import { useMisPlanes } from '../../armador/armar';
+import { tituloPlan } from '../entregas';
+import { Barras, Cifra, Cifras, type Dato } from './graficos';
+import { porciento } from './vivo';
+import '../calendario/calendario.css';
+import './informe.css';
+
+interface Progreso { estudiante_id: string; mision_id: string; mejor_errores: number; autoeval: number | null; actualizado: string }
+interface Estrella { estudiante_id: string; motivo: string; cantidad: number }
+interface Dia { estudiante_id: string; fecha: string }
+interface Lectura { progreso: Progreso[]; estrellas: Estrella[]; dias: Dia[]; sala: CartillaJuegos | null; plan: PlanTema[]; pensum: Pensum | null; indice: Indice | null; identidad: IdentidadColegio | null }
+
+type Periodo = { desde: string; hasta: string };
+const LLAVE_PERIODOS = 'cuaderno.periodos';
+const LLAVE_OBS = 'cuaderno.observaciones';
+/** Calendario A habitual en Colombia; el docente corrige las fechas y quedan guardadas. */
+function periodosPorDefecto(a: number): Record<string, Periodo> {
+  return {
+    '1': { desde: `${a}-02-01`, hasta: `${a}-04-15` },
+    '2': { desde: `${a}-04-16`, hasta: `${a}-06-20` },
+    '3': { desde: `${a}-07-06`, hasta: `${a}-09-15` },
+    '4': { desde: `${a}-09-16`, hasta: `${a}-11-30` },
+  };
+}
+const leerJson = <T,>(llave: string, otro: T): T => {
+  try {
+    return { ...otro, ...JSON.parse(localStorage.getItem(llave) ?? '{}') };
+  } catch {
+    return otro;
+  }
+};
+const guardarJson = (llave: string, v: unknown) => {
+  try {
+    localStorage.setItem(llave, JSON.stringify(v));
+  } catch {
+    /* sin almacenamiento: vale para esta visita */
+  }
+};
+const fechaCorta = (iso: string) => new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const COSTO = 3;
+
+async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<Lectura> {
+  const cartilla = cartillaDeGrupo(grupo);
+  const c = encodeURIComponent(cartilla);
+  const ids = ninos.map((n) => n.id).join(',');
+  const rango = (campo: string) => `${campo}=gte.${p.desde}&${campo}=lte.${p.hasta}`;
+  const [progreso, estrellas, dias, sala, plan, pensum, indice, identidad] = await Promise.all([
+    ids ? leer<Progreso>('progreso_misiones', `select=estudiante_id,mision_id,mejor_errores,autoeval,actualizado&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rango('actualizado')}`) : [],
+    ids ? leer<Estrella>('estrellas', `select=estudiante_id,motivo,cantidad&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rango('creado')}`) : [],
+    ids ? leer<Dia>('dias_practica', `select=estudiante_id,fecha&estudiante_id=in.(${ids})&${rango('fecha')}`) : [],
+    cargarSala().then((cs) => cs.find((x) => x.id === cartilla) ?? null).catch(() => null),
+    cargarPlan(grupo.id, cartilla).catch(() => [] as PlanTema[]),
+    cargarPensum(cartilla).catch(() => null),
+    cargarIndice().catch(() => null),
+    identidadColegio(grupo.colegio_id).catch(() => null),
+  ]);
+  return { progreso, estrellas, dias, sala, plan, pensum, indice, identidad };
+}
+
+export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; ninos: Nino[]; docente?: string }) {
+  useTitulo(`Informe de ${grupo.nombre}`);
+  const hoy = hoyCo();
+  const ano = Number(hoy.slice(0, 4));
+  const [periodos, setPeriodos] = useState<Record<string, Periodo>>(() => leerJson(LLAVE_PERIODOS, periodosPorDefecto(ano)));
+  const [numero, setNumero] = useState(() => Object.entries(periodos).find(([, p]) => p.desde <= hoy && hoy <= p.hasta)?.[0] ?? '4');
+  const p = periodos[numero];
+  const [modo, setModo] = useState<'grupo' | 'ninos'>('grupo');
+  const conCuenta = ninos.filter((n) => n.autorizacion);
+  const carga = useCarga(() => leerInforme(grupo, conCuenta, p), `informe-${grupo.id}-${p.desde}-${p.hasta}`);
+  const cambiar = (campo: keyof Periodo, v: string) => {
+    if (!v) return;
+    const nuevos = { ...periodos, [numero]: { ...p, [campo]: v } };
+    setPeriodos(nuevos);
+    guardarJson(LLAVE_PERIODOS, nuevos);
+  };
+  const imprimir = (m: 'grupo' | 'ninos') => {
+    setModo(m);
+    window.setTimeout(() => window.print(), 50);
+  };
+  const volver = { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
+  return (
+    <div className={`informe informe--${modo}`}>
+      <div className="no-imprimir informe__controles">
+        <Encabezado titulo="Informe de periodo" meta={`Grupo ${grupo.nombre} · para la comisión de evaluación y la reunión de padres`} volver={volver} />
+        <Panel titulo="Periodo">
+          <div className="informe__periodo">
+            <div className="informe__numeros" role="group" aria-label="Periodo">
+              {['1', '2', '3', '4'].map((n) => (
+                <button key={n} type="button" className="mes-chip" aria-pressed={numero === n} onClick={() => setNumero(n)}>
+                  Periodo {n}
+                </button>
+              ))}
+            </div>
+            <div className="campo">
+              <label htmlFor="inf-desde">Desde</label>
+              <input id="inf-desde" type="date" value={p.desde} onChange={(e) => cambiar('desde', e.target.value)} />
+            </div>
+            <div className="campo">
+              <label htmlFor="inf-hasta">Hasta</label>
+              <input id="inf-hasta" type="date" value={p.hasta} min={p.desde} onChange={(e) => cambiar('hasta', e.target.value)} />
+            </div>
+          </div>
+          <div className="acciones">
+            <Boton variante="primario" icono="imprimir" onClick={() => imprimir('grupo')}>Imprimir el grupo</Boton>
+            <Boton icono="imprimir" disabled={!conCuenta.length} onClick={() => imprimir('ninos')}>Imprimir hojas de los niños</Boton>
+          </div>
+          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir. Las observaciones se guardan solo en este aparato.</p>
+        </Panel>
+      </div>
+      <Cargado carga={carga}>
+        {(l) =>
+          !conCuenta.length ? (
+            <Panel>
+              <Vacio titulo="Ningún niño tiene la autorización marcada" texto="El informe cuenta lo que los niños juegan con su tarjeta. Marque las autorizaciones en el grupo." />
+            </Panel>
+          ) : (
+            <Contenido l={l} grupo={grupo} ninos={conCuenta} numero={numero} p={p} docente={docente} />
+          )
+        }
+      </Cargado>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Cálculos
+
+interface TemaJuegos { nombre: string; juegos: { id: string; titulo: string }[] }
+
+function temasDeSala(sala: CartillaJuegos | null): TemaJuegos[] {
+  const m = new Map<string, TemaJuegos>();
+  for (const j of sala?.juegos ?? []) {
+    if (j.repaso) continue;
+    const t = j.tema || j.titulo;
+    if (!m.has(t)) m.set(t, { nombre: t, juegos: [] });
+    m.get(t)!.juegos.push({ id: j.id, titulo: j.titulo });
+  }
+  return [...m.values()];
+}
+
+function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo: GrupoDoc; ninos: Nino[]; numero: string; p: Periodo; docente?: string }) {
+  const llaveObs = `${grupo.id}|${p.desde}`;
+  const [obs, setObs] = useState<Record<string, string>>(() => leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {})[llaveObs] ?? {});
+  useEffect(() => {
+    const todas = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {});
+    guardarJson(LLAVE_OBS, { ...todas, [llaveObs]: obs });
+  }, [obs, llaveObs]);
+  const escribir = (k: string, v: string) => setObs((o) => ({ ...o, [k]: v }));
+
+  const temas = useMemo(() => temasDeSala(l.sala), [l.sala]);
+  const N = ninos.length;
+  const activos = new Set(l.dias.map((d) => d.estudiante_id));
+  const plantilla = useMemo(() => ({ g: grupo, cartilla: cartillaDeGrupo(grupo), color: '', plan: l.plan, pensum: l.pensum }), [grupo, l]);
+  const dados = l.plan
+    .filter((f) => [f.clase1, f.clase2].some((d) => d && d >= p.desde && d <= p.hasta))
+    .map((f) => ({ ...temaDe(plantilla, l.indice, f.tema_id), estado: f.estado }));
+  const misPlanes = useMisPlanes().filter((x) => x.fecha && x.fecha >= p.desde && x.fecha <= p.hasta && x.cartilla === cartillaDeGrupo(grupo));
+
+  const porTema: Dato[] = temas.flatMap((t) => {
+    const ids = t.juegos.map((j) => j.id);
+    let fluido = 0;
+    let costo = 0;
+    for (const n of ninos) {
+      const hechas = l.progreso.filter((x) => x.estudiante_id === n.id && ids.includes(x.mision_id));
+      if (!hechas.length) continue;
+      if (Math.min(...hechas.map((x) => x.mejor_errores)) <= 1) fluido++;
+      else costo++;
+    }
+    return fluido + costo ? [{ etiqueta: t.nombre, nombre: t.nombre, valor: fluido, resto: costo, texto: `${fluido + costo} de ${N}` }] : [];
+  });
+  const motivos = Object.keys(CALCOMANIAS) as (keyof typeof CALCOMANIAS)[];
+  const conductas: Dato[] = motivos.map((m) => ({ etiqueta: CALCOMANIAS[m].nombre, nombre: CALCOMANIAS[m].nombre, valor: l.estrellas.filter((e) => e.motivo === m).reduce((a, e) => a + e.cantidad, 0) }));
+  const caritas = ([3, 2, 1] as const).map((v) => l.progreso.filter((x) => x.autoeval === v).length);
+  const refuerzo = ninos.filter((n) => !activos.has(n.id) || l.progreso.filter((x) => x.estudiante_id === n.id && x.mejor_errores >= COSTO).length >= 2).length;
+  const materia = [l.pensum?.materia, l.pensum?.gradoNombre].filter(Boolean).join(' · ');
+  const membrete = (titulo: string) => (
+    <div className="informe__membrete" style={{ ['--c1' as string]: l.identidad?.color_1 ?? '#1f3866', ['--c2' as string]: l.identidad?.color_2 ?? '#c94a6d' }}>
+      {l.identidad?.escudo ? <img src={l.identidad.escudo} alt="" /> : <span className="informe__escudo-hueco" aria-hidden="true" />}
+      <div>
+        <p className="informe__colegio">{l.identidad?.nombre ?? 'Institución educativa'}</p>
+        <p className="informe__titulo">{titulo}</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <section className="informe-grupo hoja-informe" aria-label="Informe del grupo">
+        {membrete(`Informe del periodo ${numero}`)}
+        <p className="informe__datos">
+          <span><b>Grupo:</b> {grupo.nombre}</span>
+          {materia && <span><b>Área:</b> {materia}</span>}
+          {docente && <span><b>Docente:</b> {docente}</span>}
+          <span><b>Periodo:</b> {numero} ({fechaCorta(p.desde)} a {fechaCorta(p.hasta)})</span>
+        </p>
+        <Cifras>
+          <Cifra valor={String(activos.size)} de={`de ${N}`} etiqueta="Practicaron en el periodo" nota={porciento(activos.size, N)} />
+          <Cifra valor={activos.size ? (l.dias.length / activos.size).toLocaleString('es-CO', { maximumFractionDigits: 1 }) : '0'} etiqueta="Días de práctica por niño activo" />
+          <Cifra valor={String(l.progreso.length)} etiqueta="Misiones completadas" />
+          <Cifra valor={String(refuerzo)} etiqueta="Necesitan refuerzo" nota="Sin nombres en este informe" />
+        </Cifras>
+        <div className="informe__dos">
+          <div>
+            <h3>Temas dados en clase</h3>
+            {dados.length + misPlanes.length ? (
+              <ul className="informe__lista">
+                {dados.map((t, i) => <li key={i}>{t.nombre}{t.estado === 'hecho' ? ' ✓' : ''}</li>)}
+                {misPlanes.map((x) => <li key={x.id}>{tituloPlan(x)}</li>)}
+              </ul>
+            ) : (
+              <p className="meta">Sin temas con fecha en este periodo (se ponen en Mi mes).</p>
+            )}
+          </div>
+          <div>
+            <h3>Cómo se sintieron</h3>
+            <p className="informe__caritas">😄 {caritas[0]} · 🙂 {caritas[1]} · 🤔 {caritas[2]}</p>
+            <h3>Conductas reconocidas</h3>
+            <Barras datos={conductas} />
+          </div>
+        </div>
+        <h3>Avance por tema</h3>
+        {porTema.length ? <Barras datos={porTema} maximo={N} leyenda={['Con 0 o 1 error', 'Les costó más']} /> : <p className="meta">Sin misiones completadas en este periodo.</p>}
+        <div className="campo informe__obs">
+          <label htmlFor="obs-grupo">Observación del docente</label>
+          <textarea id="obs-grupo" rows={3} value={obs.grupo ?? ''} onChange={(e) => escribir('grupo', e.target.value)} />
+          <p className="informe__obs-impresa">{obs.grupo}</p>
+        </div>
+        <p className="informe__pie">Datos de El Cuaderno de Goma: cuenta lo que los niños juegan con su tarjeta. Complementa la evaluación institucional; no es una nota.</p>
+      </section>
+
+      <section className="hojas-ninos" aria-label="Hojas de los niños">
+        <h2 className="no-imprimir">Hojas para las familias</h2>
+        {ninos.map((n) => {
+          const prog = l.progreso.filter((x) => x.estudiante_id === n.id);
+          const dias = l.dias.filter((d) => d.estudiante_id === n.id).length;
+          const suyas = motivos.map((m) => ({ m, c: l.estrellas.filter((e) => e.estudiante_id === n.id && e.motivo === m).reduce((a, e) => a + e.cantidad, 0) })).filter((x) => x.c > 0);
+          const bien: string[] = [];
+          const practicar: string[] = [];
+          for (const t of temas) {
+            const hechas = prog.filter((x) => t.juegos.some((j) => j.id === x.mision_id));
+            if (!hechas.length) continue;
+            const peor = hechas.find((x) => x.mejor_errores >= COSTO);
+            if (Math.min(...hechas.map((x) => x.mejor_errores)) <= 1 && !peor) bien.push(t.nombre);
+            if (peor) practicar.push(`${t.nombre} (juego "${t.juegos.find((j) => j.id === peor.mision_id)?.titulo}")`);
+          }
+          return (
+            <article key={n.id} className="hoja-nino">
+              {membrete(`Periodo ${numero} · ${grupo.nombre}`)}
+              <h3 className="hoja-nino__nombre">{n.apodo}</h3>
+              <p>
+                Practicó <b>{dias}</b> {dias === 1 ? 'día' : 'días'} y completó <b>{prog.length}</b> {prog.length === 1 ? 'misión' : 'misiones'} entre el {fechaCorta(p.desde)} y el {fechaCorta(p.hasta)}.
+              </p>
+              {suyas.length > 0 && (
+                <div className="hoja-nino__calcos">
+                  {suyas.map(({ m, c }) => (
+                    <span key={m} title={CALCOMANIAS[m].nombre}>
+                      <Calcomania tipo={m} alto={28} className="hoja-nino__calco" /> {CALCOMANIAS[m].nombre} × {c}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <p><b>Avanza bien en:</b> {bien.length ? bien.join(', ') : 'sigue explorando los temas del periodo'}.</p>
+              <p><b>Para seguir practicando en casa:</b> {practicar.length ? practicar.join(', ') : dias ? 'repetir sus juegos favoritos para afianzar' : 'entrar con su tarjeta y jugar una misión al día'}.</p>
+              <div className="campo informe__obs">
+                <label htmlFor={`obs-${n.id}`}>Observación para {n.apodo}</label>
+                <textarea id={`obs-${n.id}`} rows={2} value={obs[n.id] ?? ''} onChange={(e) => escribir(n.id, e.target.value)} />
+                <p className="informe__obs-impresa">{obs[n.id]}</p>
+              </div>
+              <p className="hoja-nino__firma">Firma del acudiente: ______________________________</p>
+            </article>
+          );
+        })}
+      </section>
+    </>
+  );
+}

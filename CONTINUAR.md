@@ -137,3 +137,10 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
 ## Goma acompaña (27 nov)
 - `public/goma/guia.json`: frases y tips del día (`frases`), temas y árbol de preguntas (`nodos`: pregunta, respuesta, siguientes 1-3, palabras, pantallas, ir). Se amplía sin programar; scripts/pruebas/goma.mjs revisa que no haya ramas rotas.
 - `src/adultos/goma/Goma.tsx`: `FraseDelDia` (Inicio del docente) y `GomaGuia` (botón flotante "Pregúntale a Goma" en todo el panel del docente; buscador sin tildes con raíz simple; sugerencias según la ruta). Sin IA (Manuel: IA solo si hay ingresos).
+
+## Informe de periodo (28 nov, publicado)
+
+- /docente/grupos/:g/informe (`src/adultos/tablero/Informe.tsx`, ficha `docs/fichas/informe-periodo.md`). Botones en el grupo y en Avance.
+- Dos impresiones: el grupo (sin nombres, 1 hoja carta) y una hoja por niño para la familia (2 por hoja).
+- Fechas de los periodos y observaciones quedan en el aparato (localStorage). Sin migración.
+- Prueba: `scripts/pruebas/informe.mjs`.

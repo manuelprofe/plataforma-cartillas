@@ -47,6 +47,7 @@ export function AvanceGrupo({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[] }
         <Encabezado titulo={`Avance de ${grupo.nombre}`} meta={`En los juegos de la cartilla · se actualiza solo · ${hora}`} volver={volver} />
         <div className="no-imprimir">
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
+          <Boton icono="imprimir" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}/informe`}>Informe de periodo</Boton>
         </div>
       </div>
       <Cargado carga={carga}>

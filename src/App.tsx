@@ -20,8 +20,7 @@ import { Quien } from './entrada/Quien';
 import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
 import { Clave } from './entrada/Clave';
 import { Unir } from './entrada/Unir';
-import { Puerta } from './entrada/Puerta';
-import { Disco, Icono, type Paquete } from './entrada/comun';
+import { Disco, type Paquete } from './entrada/comun';
 import { rutaCartilla } from './cartillas';
 import { fijarCartillasEnUso, fijarMomentoSeguro } from './sinConexion';
 
@@ -40,6 +39,8 @@ const Plataformas = lazy(() => import('./juegos/plataformas/Plataformas').then((
 const Camino = lazy(() => import('./mundos/Camino').then((m) => ({ default: m.Camino })));
 const Biblioteca = lazy(() => import('./mundos/Biblioteca').then((m) => ({ default: m.Biblioteca })));
 const Cuento = lazy(() => import('./juegos/cuento/Cuento').then((m) => ({ default: m.Cuento })));
+const BotonesMapa = lazy(() => import('./entrada/BotonesMapa').then((m) => ({ default: m.BotonesMapa })));
+const Puerta = lazy(() => import('./entrada/Puerta').then((m) => ({ default: m.Puerta })));
 
 export const JUEGOS: Record<Mision['plantilla'], ComponentType<PropsJuego>> = {
   'escucha-toca': EscuchaToca,
@@ -428,7 +429,8 @@ export function App() {
       )}
 
       {pantalla.tipo === 'materias' && materias.length > 1 && (
-        <Puerta
+        <Suspense fallback={null}>
+          <Puerta
           key={activo}
           paquete={paquete}
           materias={materias}
@@ -440,7 +442,8 @@ export function App() {
             if (cartillaDe(activo) !== cartillaId) setAMateria(true);
             else irA(destinoDe(activo), 'reemplazar');
           }}
-        />
+          />
+        </Suspense>
       )}
 
       {pantalla.tipo === 'familia' && (
@@ -479,23 +482,16 @@ export function App() {
           <Disco paquete={paquete} avatar={activo === INVITADO ? progreso.heroe : (perfilDe(activo)?.avatar ?? progreso.heroe)} />
         </button>
       )}
-      {pantalla.tipo === 'mapa' && heroe && materias.length > 1 && (
-        <button type="button" className="boton-mapa boton-mapa--materias" aria-label="Cambiar de materia" onClick={() => (sonar('toque'), callar(), irA({ tipo: 'materias' }))}>
-          <span>
-            <Icono nombre="materias" tam={30} />
-            {tareaEnOtra && <i className="boton-mapa__punto" />}
-          </span>
-        </button>
-      )}
-      {pantalla.tipo === 'mapa' && heroe && tareaAqui !== undefined && (
-        <button type="button" className="boton-mapa boton-mapa--tarea" style={materias.length > 1 ? undefined : { top: 'max(8px, env(safe-area-inset-top))' }} aria-label="Tarea" onClick={() => (sonar('toque'), callar(), irA({ tipo: 'mision', indice: tareaAqui }))}>
-          <span>
-            <img src={BASE + territorio.misiones[tareaAqui].icono} alt="" width="40" height="40" draggable={false} />
-            <i className="boton-mapa__mochila">
-              <Icono nombre="mochila" tam={18} />
-            </i>
-          </span>
-        </button>
+      {pantalla.tipo === 'mapa' && heroe && (materias.length > 1 || tareaAqui !== undefined) && (
+        <Suspense fallback={null}>
+          <BotonesMapa
+            materias={materias.length > 1}
+            tareaEnOtra={tareaEnOtra}
+            tareaIcono={tareaAqui !== undefined ? BASE + territorio.misiones[tareaAqui].icono : undefined}
+            alMaterias={() => (sonar('toque'), callar(), irA({ tipo: 'materias' }))}
+            alTarea={() => tareaAqui !== undefined && (sonar('toque'), callar(), irA({ tipo: 'mision', indice: tareaAqui }))}
+          />
+        </Suspense>
       )}
       {pantalla.tipo === 'mapa' && heroe && cartilla.vista && (
         <Suspense fallback={null}>

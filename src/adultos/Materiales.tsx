@@ -200,7 +200,7 @@ export function TemaMateriales({ tema }: { tema: string }) {
             ) : (
               <Vacio texto={`Los materiales de ${e.nombre.toLowerCase()} llegan con la próxima versión de la cartilla.`} />
             )}
-            <Panel filas>{RANURAS.map((r) => fila(e, r, indice))}</Panel>
+            <Panel filas>{RANURAS.filter((r) => !e.ranuras || e.ranuras.includes(r.ranura)).map((r) => fila(e, r, indice))}</Panel>
           </>
         );
       }}

@@ -186,7 +186,7 @@ function Temas() {
   );
 }
 
-const ICONO_TIPO: Record<string, NombreIcono> = { laminas: 'materiales', cancion: 'sonido', prueba: 'lista', ficha: 'documento', decir: 'grupos' };
+const ICONO_TIPO: Record<string, NombreIcono> = { laminas: 'materiales', cancion: 'sonido', prueba: 'lista', ficha: 'documento', decir: 'grupos', caritas: 'estrella' };
 
 function MenuTema({ tema }: { tema: string }) {
   const { indice, error } = useIndice();
@@ -218,6 +218,7 @@ function tarjetas(e: EntradaTema, _indice: Indice) {
   const lista = e.materiales.filter((m) => m.proyectar !== 'no');
   const juegos = e.juegos ?? [];
   const tiene = (tipo: string) => lista.some((m) => m.tipo === tipo);
+  const aplica = (ranura: string) => !e.ranuras || e.ranuras.includes(ranura);
   const hueco = (clave: string, titulo: string, sub: string) => (
     <div key={clave} className="tarjeta-t tarjeta-t--hueco">
       <span className="tarjeta-t__titulo">{titulo}</span>
@@ -235,11 +236,20 @@ function tarjetas(e: EntradaTema, _indice: Indice) {
           <span className="tarjeta-t__sub">{m.tipo === 'laminas' ? `${e.palabras} palabras` : m.tipo === 'cancion' ? 'Con la letra' : m.proyectar === 'todo' ? 'Pantalla por pantalla' : 'La instrucción'}</span>
         </Enlace>
       ))}
-      {!tiene('laminas') && hueco('laminas', 'Láminas', `Aquí irán las láminas de ${e.nombre.toLowerCase()}`)}
-      {juegos.map((j) => hueco(j, j, 'Aquí irá el juego'))}
-      {!tiene('cancion') && hueco('cancion', 'Canción del tema', `Aquí irá la canción de ${e.nombre.toLowerCase()}`)}
-      {!tiene('prueba') && hueco('prueba', 'El reto', 'Aquí irá la prueba')}
-      {hueco('caritas', 'Caritas', 'Aquí irá la hoja de caritas')}
+      {e.misiones?.map((j) => (
+        <a key={j.id} href={`/jugar/${encodeURIComponent(_indice.cartilla)}/${encodeURIComponent(j.id)}`} className="tarjeta-t">
+          <span className="tarjeta-t__icono">
+            <Icono nombre="juegos" />
+          </span>
+          <span className="tarjeta-t__titulo">{j.titulo}</span>
+          <span className="tarjeta-t__sub">Juego para todo el grupo</span>
+        </a>
+      ))}
+      {aplica('laminas') && !tiene('laminas') && hueco('laminas', 'Láminas', `Aquí irán las láminas de ${e.nombre.toLowerCase()}`)}
+      {!e.misiones && juegos.map((j) => hueco(j, j, 'Aquí irá el juego'))}
+      {aplica('cancion') && !tiene('cancion') && hueco('cancion', 'Canción del tema', `Aquí irá la canción de ${e.nombre.toLowerCase()}`)}
+      {aplica('prueba') && !tiene('prueba') && hueco('prueba', 'El reto', 'Aquí irá la prueba')}
+      {aplica('caritas') && !tiene('caritas') && hueco('caritas', 'Caritas', 'Aquí irá la hoja de caritas')}
     </>
   );
 }

@@ -1,0 +1,68 @@
+/* Botones redondos del mapa, debajo del de cambiar de jugador: materias y tarea. */
+.boton-mapa {
+  position: absolute;
+  right: 8px;
+  z-index: 11;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+
+.boton-mapa > span {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tinta);
+  border: 3px solid var(--oro);
+  box-shadow: var(--sombra);
+}
+
+.boton-mapa--materias {
+  top: max(8px, env(safe-area-inset-top));
+}
+
+.boton-mapa--tarea {
+  top: calc(max(8px, env(safe-area-inset-top)) + 76px);
+}
+
+.boton-mapa--materias.boton-mapa--sin-materias {
+  display: none;
+}
+
+.boton-mapa--tarea > span {
+  background: var(--oro);
+  position: relative;
+}
+
+.boton-mapa--tarea img {
+  width: 40px;
+  height: 40px;
+}
+
+.boton-mapa__mochila {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--oro-hondo);
+}
+
+.boton-mapa__punto {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e2574c;
+  border: 2px solid #fff;
+}

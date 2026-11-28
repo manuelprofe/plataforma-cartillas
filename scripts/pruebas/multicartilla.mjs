@@ -61,6 +61,7 @@ async function simular(contexto) {
       return responder(!nino ? 'no-existe' : nino.pin === cuerpo.p_pin ? 'ok' : 'errado');
     }
     if (u.pathname === '/rest/v1/rpc/registrar_mision') { registros.push(cuerpo); return responder(15); }
+    if (u.pathname === '/rest/v1/rpc/mis_tareas') return responder([]);
     if (u.pathname === '/rest/v1/progreso_misiones' || u.pathname === '/rest/v1/estrellas') return responder([]);
     otras.push(`${q.method()} ${u.pathname}`);
     return responder({ message: 'sin simular' }, 404);

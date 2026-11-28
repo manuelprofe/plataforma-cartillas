@@ -1,0 +1,81 @@
+/* Puerta de materias (se carga solo al abrirla). */
+.elegir-materia {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.materia {
+  position: relative;
+  min-height: 128px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 18px 10px 10px;
+  border-radius: 28px;
+  background: #fff;
+  border: 2px solid #dccfb6;
+  box-shadow: 0 6px 0 #e9dcc2;
+  text-align: left;
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.15s;
+}
+
+.materia:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #e9dcc2;
+}
+
+.materia__guia {
+  width: 112px;
+  height: 105px;
+  object-fit: contain;
+  flex: none;
+}
+
+.materia__nombre {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.materia--actual {
+  border-color: var(--oro);
+}
+
+.materia__tarea {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  min-width: 52px;
+  height: 52px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 26px;
+  background: var(--oro);
+  color: var(--tinta);
+  box-shadow: 0 3px 0 var(--oro-hondo);
+  font-size: 1.25rem;
+}
+
+.elegir-materia--eligiendo .materia:not(.materia--elegida) {
+  opacity: 0.35;
+}
+
+.materia--elegida {
+  border-color: var(--oro);
+  background: rgb(255 207 58 / 0.18);
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 6px rgb(255 207 58 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .materia,
+  .materia--elegida {
+    transition: none;
+    transform: none;
+  }
+}

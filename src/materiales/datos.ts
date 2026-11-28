@@ -139,7 +139,7 @@ export interface Impresion {
 
 export interface Material {
   id: string;
-  tipo: 'guia' | 'planeador' | 'laminas' | 'ficha' | 'decir' | 'prueba' | 'casa' | 'cancion';
+  tipo: 'guia' | 'planeador' | 'laminas' | 'ficha' | 'decir' | 'prueba' | 'caritas' | 'casa' | 'cancion';
   tema: string;
   titulo: string;
   subtitulo: string;
@@ -180,6 +180,10 @@ export interface EntradaTema {
   archivo?: string;
   palabras?: number;
   juegos?: string[];
+  /** Ranuras que aplican a este tema (ids de RANURAS); sin la lista, todas. */
+  ranuras?: string[];
+  /** Juegos de la cartilla del tema, para abrirlos al proyectar (/jugar/<cartilla>/<id>). */
+  misiones?: { id: string; titulo: string }[];
   /** `archivo`: el material vive en su propio archivo (las canciones, también las de un tema pendiente). */
   materiales: { id: string; tipo: string; titulo: string; subtitulo: string; estado: 'listo'; proyectar: string; archivo?: string }[];
 }
@@ -263,6 +267,7 @@ export const TIPO_NOMBRE: Record<Material['tipo'], string> = {
   ficha: 'Ficha de trabajo',
   decir: 'Decir en parejas',
   prueba: 'Prueba del tema',
+  caritas: 'Hoja de caritas',
   casa: 'Nota para la casa',
   cancion: 'Canción',
 };

@@ -5,8 +5,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { decir, sonar } from '../audio';
 import { cargarMaterias, rutaCartilla, type MateriaIndice } from '../cartillas';
-import { Globo, Icono, type Paquete } from './comun';
+import { Globo, type Paquete } from './comun';
 import './entrada.css';
+import './puerta.css';
+import { IconoExtra } from './IconoExtra';
 
 const MS_ELEGIR = 420;
 
@@ -59,7 +61,7 @@ export function Puerta({ paquete, materias, actual, tareas, voz, onElegir }: Pro
                 <span className="materia__nombre">{nombre}</span>
                 {n > 0 && (
                   <span className="materia__tarea" aria-label="Tarea">
-                    <Icono nombre="mochila" tam={26} />
+                    <IconoExtra nombre="mochila" tam={26} />
                     {n > 1 && <b>{n}</b>}
                   </span>
                 )}

@@ -7,6 +7,7 @@ let temporizador = 0;
 
 export function detener() {
   window.clearTimeout(temporizador);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (actual) {
     actual.onended = null;
     actual.pause();
@@ -18,6 +19,8 @@ export function detener() {
 export function sonar(ruta: string | undefined, { veces = 1, despacio = false }: { veces?: number; despacio?: boolean } = {}) {
   detener();
   if (!ruta) return;
+  // Cartillas sin audio grabado (matemáticas, español): "tts:es-CO:arriba" lo dice la voz del aparato.
+  if (ruta.startsWith('tts:')) return hablar(ruta, veces, despacio);
   const audio = new Audio(base() + ruta);
   audio.playbackRate = despacio ? 0.7 : 1;
   actual = audio;
@@ -31,6 +34,25 @@ export function sonar(ruta: string | undefined, { veces = 1, despacio = false }:
   audio.onended = () => {
     faltan -= 1;
     if (faltan > 0) temporizador = window.setTimeout(una, 600);
+  };
+  una();
+}
+
+/** Dice con la voz del aparato un texto escrito como "tts:<idioma>:<texto>". Sin voz, no suena. */
+function hablar(ruta: string, veces: number, despacio: boolean) {
+  if (!('speechSynthesis' in window)) return;
+  const [, idioma, ...resto] = ruta.split(':');
+  const texto = resto.join(':');
+  let faltan = veces;
+  const una = () => {
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = idioma || 'es-CO';
+    u.rate = despacio ? 0.7 : 0.9;
+    u.onend = () => {
+      faltan -= 1;
+      if (faltan > 0) temporizador = window.setTimeout(una, 600);
+    };
+    window.speechSynthesis.speak(u);
   };
   una();
 }

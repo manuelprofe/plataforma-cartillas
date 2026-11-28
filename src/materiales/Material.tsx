@@ -392,7 +392,7 @@ function BloqueUno({ b, ctx }: { b: Bloque; ctx: Ctx }) {
           <span className="mat-rayas" />
         </div>
       ) : (
-        <Hueco titulo="Aquí irán sus notas de la clase" texto="Mientras tanto, escríbalas en la hoja impresa: trae renglones al final." />
+        <p className="meta mat-nota-pantalla">{b.etiqueta}: la hoja impresa trae renglones al final para escribirlas.</p>
       );
     case 'hueco':
       if (ctx.modo === 'impresion') return b.imprime ? <div className="mat-hueco-imp">{b.titulo}</div> : null;

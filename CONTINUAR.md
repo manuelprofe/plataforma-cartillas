@@ -68,6 +68,12 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
   (`EntregarPlan` en `src/armador/Armador.tsx`) y pestaña Planeaciones del coordinador (`src/adultos/Entregas.tsx`);
   prueba `scripts/pruebas/entregas.mjs`. Planear muestra todo el pensum
   (ficha del tema en `/docente/planear/tema/<cartilla>/<unidad>`). Prueba: `scripts/pruebas/sala.mjs`.
+- **Materiales del docente por tema (28 nov):** `herramientas/materiales_unidad.py <cartilla>` vuelve
+  `docs/pedagogia/materiales/<cartilla>.py` (solo datos) en `public/cartillas/<cartilla>/materiales/`:
+  guía, clase 1 y 2, láminas, 2 fichas, decir, reto, caritas y nota para la casa por tema. Sin audio
+  grabado: suenan con la voz del aparato (`tts:es-CO:` en `src/materiales/sonido.ts`). Hechos:
+  matemáticas y español de transición, periodo 1. Orden de Manuel: transición → 1.° → … → 5.°,
+  cuidando que cada grado prepare el siguiente (cada tema dice "viene de" y "prepara para").
 - **Tareas y puerta de materias (28 nov, migración 016, ficha `docs/fichas/tareas-y-materias.md`):**
   docente en `src/adultos/tareas.ts` y `Tareas.tsx` (panel del grupo) más "Dejar de tarea" en la
   Sala; niño en `src/entrada/Puerta.tsx` (pantalla `/materias`), `materiasDe`/`tareasDe`/`traerTareas`

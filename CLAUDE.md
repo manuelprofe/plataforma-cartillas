@@ -64,6 +64,8 @@ Marco teórico vigente (el de la tesis): Bruner, Ausubel, Vygotsky, Ryan y Deci,
 
 ## Cómo se trabaja aquí
 
+- Las reglas fijas están en `docs/reglamento.md`. Toda función nueva empieza con una ficha en
+  `docs/fichas/` que Manuel aprueba antes de programar.
 - El idioma del proyecto es español: interfaz, comentarios y mensajes de commit.
   El contenido de inglés va en inglés.
 - El equipo de agentes está en `.claude/agents/`. El flujo normal es

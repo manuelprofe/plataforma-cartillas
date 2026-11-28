@@ -39,6 +39,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migraciones/014-mis-creaciones.sql
 \i supabase/migraciones/015-entregas-planeacion.sql
 \i supabase/migraciones/015-entregas-planeacion.sql
+\i supabase/migraciones/016-tareas-y-materias.sql
+\i supabase/migraciones/016-tareas-y-materias.sql
 
 -- Datos: dos colegios; en el uno, dos docentes y un coordinador; en el dos, un docente y un
 -- coordinador; el dueño; tres aparatos anónimos; dos adultos que llegan por invitación.
@@ -450,5 +452,42 @@ select entregar_planeacion('p1', 'Colores · 55 min', '{"nombreTema":"Colores"}'
 select pg_temp.verificar((select estado = 'por-revisar' and comentario is null from entregas_planeacion where planeacion_id = 'p1'), 'volver a entregar la deja por revisar');
 select retirar_entrega('p1');
 select pg_temp.verificar((select count(*) from entregas_planeacion) = 0, 'el docente retira su entrega');
+reset role;
+-- ------------------------------------------- 016: tareas del grupo y puerta de materias
+update cartillas set grado = '3' where id = 'ingles-3';
+insert into cartillas (id, titulo, materia, grado, publicada) values ('matematicas-3', 'Cuadrito 3', 'Matemáticas', '3', true), ('espanol-3', 'Renglón 3', 'Español', '3', false) on conflict (id) do update set publicada = excluded.publicada, grado = excluded.grado;
+insert into cartilla_versiones (cartilla_id, version) values ('matematicas-3', '2027.1'), ('espanol-3', '2027.1') on conflict do nothing;
+insert into colegio_cartillas values ('10000000-0000-0000-0000-000000000001', 'matematicas-3', '2027.1'), ('10000000-0000-0000-0000-000000000001', 'espanol-3', '2027.1') on conflict do nothing;
+insert into auth.users (id) values ('00000000-0000-0000-0000-0000000000b9') on conflict do nothing;
+insert into t select 'codigo1_hoy', codigo from grupos where id = pg_temp.v('grupo1')::uuid;
+set role authenticated;
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+insert into t select 'tarea1', asignar_tarea(pg_temp.v('grupo1')::uuid, 'ingles-3', 'bosque-school', hoy_co() + 3)::text;
+select pg_temp.verificar(asignar_tarea(pg_temp.v('grupo1')::uuid, 'ingles-3', 'bosque-school', null)::text = pg_temp.v('tarea1'), 'la misma tarea abierta no se repite');
+select pg_temp.verificar((select hasta is null from tareas_grupo where id = pg_temp.v('tarea1')::uuid), 'repetirla cambia la fecha de entrega');
+insert into t select 'tarea2', asignar_tarea(pg_temp.v('grupo1')::uuid, 'ingles-3', 'bosque-colors-3')::text;
+select pg_temp.debe_fallar(format('select asignar_tarea(%L, %L, %L)', pg_temp.v('grupo1'), 'ingles-3', 'inventada'), 'no se asignan misiones inventadas');
+select pg_temp.debe_fallar(format('select asignar_tarea(%L, %L, %L, hoy_co() - 1)', pg_temp.v('grupo1'), 'ingles-3', 'bosque-school-2'), 'no se entrega en una fecha pasada');
+select pg_temp.debe_fallar(format($$insert into tareas_grupo (grupo_id, cartilla_id, mision_id) values (%L, 'ingles-3', 'bosque-school')$$, pg_temp.v('grupo1')), 'la tabla no se escribe directo');
+select pg_temp.verificar((select count(*) from tareas_grupo) = 2, 'el docente ve las tareas de su grupo');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a5');
+select pg_temp.verificar((select count(*) from tareas_grupo) = 0, 'otro docente no ve tareas ajenas');
+select pg_temp.debe_fallar(format('select asignar_tarea(%L, %L, %L)', pg_temp.v('grupo1'), 'ingles-3', 'bosque-school'), 'otro docente no asigna en un grupo ajeno');
+select pg_temp.debe_fallar(format('select quitar_tarea(%L)', pg_temp.v('tarea2')), 'otro docente no quita tareas ajenas');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a3');
+select pg_temp.verificar((select count(*) from tareas_grupo) = 2, 'el coordinador ve las tareas de su colegio');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a4');
+select pg_temp.verificar((select count(*) from tareas_grupo) = 0, 'el coordinador de otro colegio no las ve');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b9');
+select pg_temp.verificar((select count(*) from tareas_grupo) = 0, 'un aparato no lee la tabla de tareas');
+select pg_temp.verificar((select materias = array['ingles-3', 'matematicas-3'] from lista_grupo(pg_temp.v('codigo1_hoy')) limit 1), 'las materias: la del grupo primero y solo las publicadas del mismo grado');
+select pg_temp.debe_fallar(format('select * from mis_tareas(%L)', pg_temp.v('luis')), 'un aparato donde Luis no entró no ve sus tareas');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b8');
+select pg_temp.verificar((select count(*) from mis_tareas(pg_temp.v('luis')::uuid)) = 2, 'Luis ve las 2 tareas de su grupo');
+select pg_temp.verificar((select hecha from mis_tareas(pg_temp.v('luis')::uuid) where mision = 'bosque-school'), 'la que ya jugó hoy sale hecha');
+select pg_temp.verificar((select not hecha from mis_tareas(pg_temp.v('luis')::uuid) where mision = 'bosque-colors-3'), 'la que no ha jugado sale pendiente');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select quitar_tarea(pg_temp.v('tarea2')::uuid);
+select pg_temp.verificar((select count(*) from tareas_grupo) = 1, 'el docente quita una tarea');
 reset role;
 \echo TODAS LAS PRUEBAS PASARON

@@ -401,6 +401,7 @@
   },
 
   "ayudas": {
+    "entrada-materia": "¿Qué quieres aprender hoy?",
     "memoria-pista1": "Escucha bien: cada dibujo tiene su nombre.",
     "atrapa-inicio": "Atrapa el dibujo que te digo.",
     "contar-otra-vez": "Casi. Contemos otra vez, despacito.",

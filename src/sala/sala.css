@@ -56,3 +56,4 @@
 .palabra-chip[aria-pressed='true']:active, .palabra-chip:active { transform: scale(0.97); }
 .palabra-chip:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .sala-juego, .sala-chip, .palabra-chip { transition: none; } .sala-listo { animation: none; } }
+.sala-tarea__pregunta { align-self: center; }

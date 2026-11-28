@@ -207,3 +207,26 @@ li:first-child > .estrella-fila { border-top: 0; }
   .lista-hoja thead { display: table-header-group; }
 }
 .atajos--cuatro > :nth-child(5):last-child { grid-column: 1 / -1; }
+
+/* ---------- Tareas para casa (migración 016) ---------- */
+.tarea { border-top: 1px solid var(--a-linea); }
+.tarea:first-child { border-top: 0; }
+.tarea__fila {
+  display: flex; align-items: center; gap: var(--e-3); width: 100%; min-height: 64px;
+  padding: var(--e-3) var(--e-4); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--m-rapido) var(--m-curva);
+}
+.tarea__fila:hover, .tarea__fila[aria-expanded='true'] { background: var(--a-hundido); }
+.tarea__fila:focus-visible { outline-offset: -3px; }
+.tarea__dibujo { flex: 0 0 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--a-hundido); }
+.tarea__dibujo img { width: 32px; height: 32px; object-fit: contain; }
+.tarea__fila .fila__texto { flex: 1 1 auto; }
+.tarea__cuenta { margin-left: auto; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; flex: 0 0 auto; }
+.tarea__cuenta .meta { font-weight: 400; }
+.tarea__cuenta--todos { color: var(--a-goma); }
+.tarea__detalle { padding: 0 var(--e-4) var(--e-4) calc(var(--e-4) + 40px + var(--e-3)); display: flex; flex-direction: column; gap: var(--e-2); align-items: flex-start; }
+.tarea__detalle p { margin: 0; }
+.dejar-tarea { display: flex; flex-direction: column; gap: var(--e-3); border-top: 1px solid var(--a-linea); }
+.dejar-tarea h3 { margin: 0; }
+@media (max-width: 480px) { .tarea__detalle { padding-left: var(--e-4); } }
+@media (prefers-reduced-motion: reduce) { .tarea__fila { transition: none; } }

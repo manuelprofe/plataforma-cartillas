@@ -25,7 +25,7 @@ for (const c of catalogo) {
       });
     }),
   );
-  cartillas.push({ id: c.id, materia: c.materia, grado: c.grado, gradoNombre: c.gradoNombre, guia: c.guia, titulo: datos.titulo ?? c.titulo, juegos });
+  cartillas.push({ id: c.id, materia: c.materia, grado: c.grado, gradoNombre: c.gradoNombre, guia: c.guia, titulo: datos.titulo ?? c.titulo, ...(datos.imagenes?.portada ? { portada: datos.imagenes.portada } : {}), juegos });
 }
 writeFileSync(`${RAIZ}/juegos.json`, JSON.stringify({ cartillas }) + '\n');
 console.log(`juegos.json: ${cartillas.length} cartillas, ${cartillas.reduce((n, c) => n + c.juegos.length, 0)} juegos`);

@@ -583,3 +583,154 @@
     padding-top: 32px;
   }
 }
+
+/* ------------------------------------------------ Puerta de materias */
+.elegir-materia {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.materia {
+  position: relative;
+  min-height: 128px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 18px 10px 10px;
+  border-radius: 28px;
+  background: #fff;
+  border: 2px solid #dccfb6;
+  box-shadow: 0 6px 0 #e9dcc2;
+  text-align: left;
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.15s;
+}
+
+.materia:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #e9dcc2;
+}
+
+.materia__guia {
+  width: 112px;
+  height: 105px;
+  object-fit: contain;
+  flex: none;
+}
+
+.materia__nombre {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.materia--actual {
+  border-color: var(--oro);
+}
+
+.materia__tarea {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  min-width: 52px;
+  height: 52px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 26px;
+  background: var(--oro);
+  color: var(--tinta);
+  box-shadow: 0 3px 0 var(--oro-hondo);
+  font-size: 1.25rem;
+}
+
+.elegir-materia--eligiendo .materia:not(.materia--elegida) {
+  opacity: 0.35;
+}
+
+.materia--elegida {
+  border-color: var(--oro);
+  background: rgb(255 207 58 / 0.18);
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 6px rgb(255 207 58 / 0.25);
+}
+
+/* Botones redondos del mapa, debajo del de cambiar de jugador: materias y tarea. */
+.boton-mapa {
+  position: absolute;
+  right: 8px;
+  z-index: 11;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+
+.boton-mapa > span {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tinta);
+  border: 3px solid var(--oro);
+  box-shadow: var(--sombra);
+}
+
+.boton-mapa--materias {
+  top: max(8px, env(safe-area-inset-top));
+}
+
+.boton-mapa--tarea {
+  top: calc(max(8px, env(safe-area-inset-top)) + 76px);
+}
+
+.boton-mapa--materias.boton-mapa--sin-materias {
+  display: none;
+}
+
+.boton-mapa--tarea > span {
+  background: var(--oro);
+  position: relative;
+}
+
+.boton-mapa--tarea img {
+  width: 40px;
+  height: 40px;
+}
+
+.boton-mapa__mochila {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--oro-hondo);
+}
+
+.boton-mapa__punto {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e2574c;
+  border: 2px solid #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .materia,
+  .materia--elegida {
+    transition: none;
+    transform: none;
+  }
+}

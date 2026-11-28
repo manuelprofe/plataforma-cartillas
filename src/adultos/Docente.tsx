@@ -15,6 +15,7 @@ import { Icono } from './Icono';
 import { Tarjetas, ListaEstrellas } from './Imprimibles';
 import { AvanceGrupo } from './tablero/AvanceGrupo';
 import { InformePeriodo } from './tablero/Informe';
+import { TareasGrupo } from './Tareas';
 import { HoyEnMiMes } from './calendario/MiMes';
 import { FraseDelDia } from './goma/Goma';
 import { cargarIndice, cargarTema } from '../materiales/datos';
@@ -330,6 +331,8 @@ function Grupo({ grupo, ninos, paquete, sinRed, recargar }: { grupo: GrupoDoc; n
           </Boton>
         </div>
       </Panel>
+
+      <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
 
       <Panel titulo="Niños" filas>
         {ninos.length === 0 ? (

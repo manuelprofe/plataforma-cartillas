@@ -14,13 +14,14 @@ import { Cinematica } from './Cinematica';
 import { Familia } from './Familia';
 import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
-import { cartillaDe, invitadoUsado, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, usePerfiles, type Cara } from './perfiles';
+import { cartillaDe, elegirMateria, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
 import { navegar, useRuta, volver } from './navegacion';
 import { Quien } from './entrada/Quien';
 import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
 import { Clave } from './entrada/Clave';
 import { Unir } from './entrada/Unir';
-import { Disco, type Paquete } from './entrada/comun';
+import { Puerta } from './entrada/Puerta';
+import { Disco, Icono, type Paquete } from './entrada/comun';
 import { rutaCartilla } from './cartillas';
 import { fijarCartillasEnUso, fijarMomentoSeguro } from './sinConexion';
 
@@ -59,6 +60,7 @@ type Pantalla =
   | { tipo: 'caras' }
   | { tipo: 'clave' }
   | { tipo: 'unir' }
+  | { tipo: 'materias' }
   | { tipo: 'elegir' }
   | { tipo: 'cine' }
   | { tipo: 'mapa' }
@@ -75,6 +77,7 @@ const RUTAS: Record<Exclude<Pantalla['tipo'], 'mision'>, string> = {
   caras: '/tarjeta/quien',
   clave: '/clave',
   unir: '/unir',
+  materias: '/materias',
   elegir: '/elegir',
   cine: '/historia',
   mapa: '/mapa',
@@ -117,6 +120,8 @@ export function App() {
   const [elegido, setElegido] = useState<(Cara & { codigo: string }) | null>(null);
   // Mientras Lumi cuenta las estrellas del invitado ya sumado, /unir sigue en pantalla.
   const [uniendo, setUniendo] = useState(false);
+  // Eligió otra materia en la puerta: al llegar esa cartilla, sigue a su mapa.
+  const [aMateria, setAMateria] = useState(false);
   const esperas = useRef<number[]>([]);
 
   const territorio = cartilla?.territorios[0];
@@ -156,13 +161,16 @@ export function App() {
       return;
     }
     // Pasos de la entrada que se abren sin lo que necesitan (recarga): a la portada.
-    const sinDatos = (pantalla.tipo === 'caras' && !grupo) || (pantalla.tipo === 'clave' && !elegido) || (pantalla.tipo === 'unir' && !uniendo && (activo === INVITADO || !preguntarSiEsSuyo(activo)));
+    const sinDatos = (pantalla.tipo === 'materias' && materiasDe(activo).length < 2) || (pantalla.tipo === 'caras' && !grupo) || (pantalla.tipo === 'clave' && !elegido) || (pantalla.tipo === 'unir' && !uniendo && (activo === INVITADO || !preguntarSiEsSuyo(activo)));
     if (!pantallaDe(ruta, territorio) || sinDatos || (sinHeroe && ['mapa', 'mision', 'cine'].includes(pantalla.tipo))) navegar(RUTAS.inicio, true);
   }, [ruta, cartilla, territorio, sinHeroe, pantalla.tipo, grupo, elegido, activo, uniendo]);
 
   // Lo jugado por los niños con tarjeta sube cuando hay red, fuera de las misiones.
   useEffect(() => {
-    if (pantalla.tipo === 'mapa' || pantalla.tipo === 'inicio') void sincronizar();
+    if (pantalla.tipo === 'mapa' || pantalla.tipo === 'inicio') {
+      void sincronizar();
+      void traerTareas();
+    }
   }, [pantalla.tipo]);
   useEffect(() => {
     const alVolverLaRed = () => void sincronizar();
@@ -219,6 +227,13 @@ export function App() {
   // El service worker guarda para jugar sin red solo las cartillas de los niños de este aparato.
   const enUso = [cartillaId, ...perfiles.map((p) => cartillaDe(p.id))].join();
   useEffect(() => fijarCartillasEnUso(enUso.split(',')), [enUso]);
+
+  // Llegó la materia que eligió en la puerta: a su mapa (o a elegir personaje).
+  useEffect(() => {
+    if (!aMateria || !cartilla || cartillaDe(activo) !== cartillaId) return;
+    setAMateria(false);
+    irA(destinoDe(activo), 'reemplazar', true);
+  });
 
   // Llegó la cartilla del niño que estaba entrando: termina su entrada.
   useEffect(() => {
@@ -318,8 +333,14 @@ export function App() {
   function seguirEntrada(nino: Cara) {
     if (!cartilla) return;
     if (!progresoDe(nino.id).heroe && cartilla.heroes.some((h) => h.id === nino.avatar)) elegirHeroe(nino.avatar);
-    irA(preguntarSiEsSuyo(nino.id) ? { tipo: 'unir' } : destinoDe(nino.id), pantalla.tipo === 'inicio' ? 'sumar' : 'reemplazar', true);
+    irA(preguntarSiEsSuyo(nino.id) ? { tipo: 'unir' } : alEntrar(nino.id), pantalla.tipo === 'inicio' ? 'sumar' : 'reemplazar', true);
   }
+  /** Con varias materias en su grupo, el niño pasa primero por la puerta. */
+  const alEntrar = (perfil: string): Pantalla => (materiasDe(perfil).length > 1 ? { tipo: 'materias' } : destinoDe(perfil));
+  const materias = activo === INVITADO ? [] : materiasDe(activo);
+  const pendientes = activo === INVITADO ? [] : tareasDe(activo);
+  const tareaAqui = pendientes.map((t) => (t.cartilla === cartillaId ? territorio.misiones.findIndex((m) => m.id === t.mision) : -1)).find((i) => i >= 0);
+  const tareaEnOtra = pendientes.some((t) => t.cartilla !== cartillaId && materias.includes(t.cartilla));
 
   return (
     <>
@@ -397,11 +418,27 @@ export function App() {
           }}
           onNo={() => {
             noEsMio(activo);
-            irA(destinoDe(activo), 'reemplazar');
+            irA(alEntrar(activo), 'reemplazar');
           }}
           onListo={() => {
-            irA(destinoDe(activo), 'reemplazar');
+            irA(alEntrar(activo), 'reemplazar');
             window.setTimeout(() => setUniendo(false), MS_CORTINA * 2);
+          }}
+        />
+      )}
+
+      {pantalla.tipo === 'materias' && materias.length > 1 && (
+        <Puerta
+          key={activo}
+          paquete={paquete}
+          materias={materias}
+          actual={cartillaId}
+          tareas={Object.fromEntries(materias.map((c) => [c, pendientes.filter((t) => t.cartilla === c).length]))}
+          voz={cartilla.idiomaHistoria}
+          onElegir={(c) => {
+            elegirMateria(activo, c);
+            if (cartillaDe(activo) !== cartillaId) setAMateria(true);
+            else irA(destinoDe(activo), 'reemplazar');
           }}
         />
       )}
@@ -442,6 +479,24 @@ export function App() {
           <Disco paquete={paquete} avatar={activo === INVITADO ? progreso.heroe : (perfilDe(activo)?.avatar ?? progreso.heroe)} />
         </button>
       )}
+      {pantalla.tipo === 'mapa' && heroe && materias.length > 1 && (
+        <button type="button" className="boton-mapa boton-mapa--materias" aria-label="Cambiar de materia" onClick={() => (sonar('toque'), callar(), irA({ tipo: 'materias' }))}>
+          <span>
+            <Icono nombre="materias" tam={30} />
+            {tareaEnOtra && <i className="boton-mapa__punto" />}
+          </span>
+        </button>
+      )}
+      {pantalla.tipo === 'mapa' && heroe && tareaAqui !== undefined && (
+        <button type="button" className="boton-mapa boton-mapa--tarea" style={materias.length > 1 ? undefined : { top: 'max(8px, env(safe-area-inset-top))' }} aria-label="Tarea" onClick={() => (sonar('toque'), callar(), irA({ tipo: 'mision', indice: tareaAqui }))}>
+          <span>
+            <img src={BASE + territorio.misiones[tareaAqui].icono} alt="" width="40" height="40" draggable={false} />
+            <i className="boton-mapa__mochila">
+              <Icono nombre="mochila" tam={18} />
+            </i>
+          </span>
+        </button>
+      )}
       {pantalla.tipo === 'mapa' && heroe && cartilla.vista && (
         <Suspense fallback={null}>
           {(() => {
@@ -478,7 +533,10 @@ export function App() {
             modo={modo}
             vozHistoria={cartilla.idiomaHistoria}
             imagenHeroe={heroe?.imagen}
-            onTerminar={() => irA({ tipo: 'mapa' }, 'volver')}
+            onTerminar={() => {
+              if (activo !== INVITADO) marcarTarea(activo, cartillaId, mision.id);
+              irA({ tipo: 'mapa' }, 'volver');
+            }}
             onSalir={() => irA({ tipo: 'mapa' }, 'volver')}
           />
         </Suspense>

@@ -48,4 +48,4 @@ habilitadas para el colegio con el grado del grupo.
 vuelve y entra a la otra, sin perder calcomanías ni avance; sin conexión sigue entrando a las
 materias que ya abrió.
 
-**Estado:** borrador, 28 nov 2026.
+**Estado:** aprobada por Manuel y programada el 28 nov 2026. Falta aplicar la migración 016 (paso 22 de `supabase/PASOS-MANUEL.md`).

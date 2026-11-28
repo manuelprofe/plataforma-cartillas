@@ -5188,6 +5188,10 @@
   "cuento-otra-vez": {
    "es": "Casi. Si quieres, toca el libro para ver el cuento otra vez.",
    "en": "Casi. Si quieres, toca el libro para ver el cuento otra vez."
+  },
+  "entrada-materia": {
+   "es": "¿Qué quieres aprender hoy?",
+   "en": "¿Qué quieres aprender hoy?"
   }
  },
  "imagenes": {

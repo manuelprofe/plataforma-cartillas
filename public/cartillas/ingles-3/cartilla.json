@@ -4557,6 +4557,10 @@
   "entrada-sin-red": {
    "es": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!",
    "en": "To use your card you need internet once. Meanwhile, let's play!"
+  },
+  "entrada-materia": {
+   "es": "¿Qué quieres aprender hoy?",
+   "en": "What do you want to learn today?"
   }
  },
  "imagenes": {

@@ -13,3 +13,41 @@ export const esIdCartilla = (id: unknown): id is string => typeof id === 'string
 export function rutaCartilla(id: string = CARTILLA_PREDETERMINADA): string {
   return `${import.meta.env.BASE_URL}cartillas/${esIdCartilla(id) ? id : CARTILLA_PREDETERMINADA}/`;
 }
+
+/** Lo que la puerta de materias del niño necesita de cada cartilla (sale de juegos.json). */
+export interface MateriaIndice {
+  id: string;
+  materia: string;
+  guia: string;
+  portada?: string;
+  juegos: { id: string; titulo: string; icono: string }[];
+}
+
+const LLAVE_INDICE = 'pc_indice_materias_v1';
+let indice: Promise<MateriaIndice[]> | null = null;
+
+/** Índice liviano de las cartillas. Queda guardado en el aparato para abrir la puerta sin red. */
+export function cargarMaterias(): Promise<MateriaIndice[]> {
+  indice ??= fetch(`${import.meta.env.BASE_URL}cartillas/juegos.json`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then((d: { cartillas: MateriaIndice[] }) => {
+      const lista = d.cartillas.map(({ id, materia, guia, portada, juegos }) => ({ id, materia, guia, portada, juegos: juegos.map(({ id, titulo, icono }) => ({ id, titulo, icono })) }));
+      try {
+        localStorage.setItem(LLAVE_INDICE, JSON.stringify(lista));
+      } catch {
+        // Sin almacenamiento: con red se vuelve a pedir.
+      }
+      return lista;
+    })
+    .catch((e) => {
+      indice = null;
+      try {
+        const guardado = JSON.parse(localStorage.getItem(LLAVE_INDICE) ?? 'null') as MateriaIndice[] | null;
+        if (Array.isArray(guardado)) return guardado;
+      } catch {
+        // Nada guardado.
+      }
+      throw e;
+    });
+  return indice;
+}

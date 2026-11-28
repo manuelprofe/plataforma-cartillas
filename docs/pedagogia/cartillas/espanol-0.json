@@ -232,6 +232,7 @@
   },
 
   "ayudas": {
+    "entrada-materia": "¿Qué quieres aprender hoy?",
     "memoria-pista1": "Escucha bien: cada dibujo tiene su sonido.",
     "atrapa-inicio": "Atrapa el dibujo que te digo.",
     "cuento-preguntas": "Ahora cuéntame qué recuerdas del cuento.",

@@ -68,6 +68,11 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
   (`EntregarPlan` en `src/armador/Armador.tsx`) y pestaña Planeaciones del coordinador (`src/adultos/Entregas.tsx`);
   prueba `scripts/pruebas/entregas.mjs`. Planear muestra todo el pensum
   (ficha del tema en `/docente/planear/tema/<cartilla>/<unidad>`). Prueba: `scripts/pruebas/sala.mjs`.
+- **Tareas y puerta de materias (28 nov, migración 016, ficha `docs/fichas/tareas-y-materias.md`):**
+  docente en `src/adultos/tareas.ts` y `Tareas.tsx` (panel del grupo) más "Dejar de tarea" en la
+  Sala; niño en `src/entrada/Puerta.tsx` (pantalla `/materias`), `materiasDe`/`tareasDe`/`traerTareas`
+  en `src/perfiles.ts` y botones del mapa en `src/App.tsx`. Sin la 016 todo se calla. Pruebas:
+  `puerta-tareas.mjs` y `tareas-docente.mjs`.
 - **Base de datos:** `supabase/migraciones/` (002 esqueleto, 003 ajustes),
   `supabase/funciones/invitar/`. `registrar_mision` está en 002 (línea ~854).
 - **Pensum (25 nov):** mallas fuente en `docs/pedagogia/pensum/*.md` (copia en la carpeta del proyecto,
@@ -102,6 +107,8 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
   `docs/pedagogia/` (materiales, canciones, catálogo de interfaces).
 
 ## Pendientes conocidos
+
+- Migración 016 escrita y probada en local, **sin aplicar** (paso 22 de `supabase/PASOS-MANUEL.md`).
 
 - Identidad nueva **Cuaderno Vivo** (Goma, Cuadrito, Renglón, Postal, Garabato) reemplaza a
   English Adventure Quest: la lleva otro hilo. No agregar contenido con Lumi, Pixie, Cosmo, Nova

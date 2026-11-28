@@ -91,4 +91,12 @@ Proyecto: https://supabase.com/dashboard → proyecto `jpwwmzfhbdnzsvwuciqa`. Ha
     Debe terminar mostrando `entregas = 0`. Con ella el docente toca "Entregar" en su planeación y el
     coordinador de su colegio la revisa en la pestaña Planeaciones (revisada o con ajustes y un comentario).
 
+## Migración 016 (tareas del grupo y puerta de materias)
+
+22. **SQL Editor** → New query → pegar todo `supabase/migraciones/016-tareas-y-materias.sql` → Run.
+    Debe terminar mostrando `tareas = 0`. Con ella el docente deja un juego de tarea a su grupo
+    (panel "Tareas para casa" del grupo, o "Dejar de tarea" en la Sala de juegos) y ve quién ya lo
+    jugó; el niño lo ve con una mochila al entrar. Si el colegio tiene varias cartillas del mismo
+    grado publicadas, el niño elige la materia al entrar. Sin ella todo sigue igual.
+
 Al terminar, avisar en el chat qué pasos quedaron hechos y si alguno dio error (copiar el mensaje).

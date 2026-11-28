@@ -32,6 +32,17 @@ export interface Cara {
   grupo: string;
   /** Cartilla del grupo (migración 004). Sin ella, la predeterminada. */
   cartilla?: string;
+  /** Cartillas del grupo para la puerta de materias, la del grupo primero (migración 016). */
+  materias?: string[];
+}
+
+/** Una tarea que el docente dejó al grupo (`mis_tareas`, migración 016). */
+export interface TareaNino {
+  id: string;
+  cartilla: string;
+  mision: string;
+  hasta: string | null;
+  hecha: boolean;
 }
 
 export interface PerfilNino extends Cara {
@@ -43,6 +54,10 @@ export interface PerfilNino extends Cara {
   esperaHasta?: number;
   /** Cuántas misiones tenía el invitado cuando este niño dijo "No, no lo recorrí yo". */
   noEsMio?: number;
+  /** Materia que eligió en la puerta (una de `materias`). */
+  materia?: string;
+  /** Tareas de su grupo, guardadas para verlas sin red. */
+  tareas?: TareaNino[];
 }
 
 export type Entrada = 'ok' | 'errado' | 'descanso' | 'ayuda' | 'no-existe' | 'sin-red';
@@ -95,12 +110,48 @@ export const perfilDe = (id: string) => perfiles.find((p) => p.id === id);
 
 /** La cartilla que juega un perfil: la de su grupo; el invitado juega la predeterminada. */
 export function cartillaDe(id: string): string {
-  const c = perfilDe(id)?.cartilla;
+  const p = perfilDe(id);
+  if (p?.materia && esIdCartilla(p.materia) && p.materias?.includes(p.materia)) return p.materia;
+  const c = p?.cartilla;
   return esIdCartilla(c) ? c : id === INVITADO ? CARTILLA_PRUEBA ?? CARTILLA_PREDETERMINADA : CARTILLA_PREDETERMINADA;
 }
 
 function actualizar(id: string, cambio: Partial<PerfilNino>) {
   guardar(perfiles.map((p) => (p.id === id ? { ...p, ...cambio } : p)));
+}
+
+/** Materias entre las que elige este niño en la puerta. Con una sola, no hay puerta. */
+export const materiasDe = (id: string): string[] => (perfilDe(id)?.materias ?? []).filter(esIdCartilla);
+
+export function elegirMateria(id: string, cartilla: string) {
+  if (materiasDe(id).includes(cartilla)) actualizar(id, { materia: cartilla });
+}
+
+/** Tareas pendientes de un niño (las hechas se esconden). */
+export const tareasDe = (id: string): TareaNino[] => (perfilDe(id)?.tareas ?? []).filter((t) => !t.hecha);
+
+/** El niño terminó una misión: si era tarea, queda hecha en el aparato (la base lo confirma al subir). */
+export function marcarTarea(id: string, cartilla: string, mision: string) {
+  const t = perfilDe(id)?.tareas;
+  if (t?.some((x) => !x.hecha && x.cartilla === cartilla && x.mision === mision))
+    actualizar(id, { tareas: t.map((x) => (x.cartilla === cartilla && x.mision === mision ? { ...x, hecha: true } : x)) });
+}
+
+/** Trae las tareas del grupo de los niños del aparato. Sin red o sin la migración 016, deja lo que había. */
+let tareasLeidas = 0;
+export async function traerTareas(forzar = false): Promise<void> {
+  if (!hayNube || !navigator.onLine || !perfiles.length) return;
+  // Se preguntan como mucho cada tres minutos (al volver al mapa), salvo al entrar.
+  if (!forzar && Date.now() - tareasLeidas < 3 * 60_000) return;
+  tareasLeidas = Date.now();
+  const nube = await import('./nube');
+  for (const p of perfiles) {
+    const tareas = await nube.misTareas(p.id).catch(() => null);
+    if (!tareas) continue;
+    // Lo que el niño ya hizo sin red sigue hecho aunque la base todavía no lo sepa.
+    const hechas = new Set((p.tareas ?? []).filter((t) => t.hecha).map((t) => t.id));
+    actualizar(p.id, { tareas: tareas.map((t) => ({ ...t, hecha: t.hecha || hechas.has(t.id) })) });
+  }
 }
 
 /** Misiones que tiene el invitado. */
@@ -171,9 +222,10 @@ export async function entrarConPin(nino: Cara & { codigo: string }, pin: string)
       if (r === 'ok') {
         const sal = salNueva();
         const huella = { sal, valor: await huellaDe(sal, nino.id, pin) };
-        const datos: PerfilNino = { ...guardado, id: nino.id, apodo: nino.apodo, avatar: nino.avatar, grupo: nino.grupo, cartilla: nino.cartilla ?? guardado?.cartilla, codigo: nino.codigo, huella, fallos: 0, esperaHasta: undefined };
+        const datos: PerfilNino = { ...guardado, id: nino.id, apodo: nino.apodo, avatar: nino.avatar, grupo: nino.grupo, cartilla: nino.cartilla ?? guardado?.cartilla, materias: nino.materias ?? guardado?.materias, codigo: nino.codigo, huella, fallos: 0, esperaHasta: undefined };
         guardar(guardado ? perfiles.map((p) => (p.id === nino.id ? datos : p)) : [...perfiles, datos]);
         void nube.traer(nino.id).catch(() => undefined);
+        void traerTareas(true);
       }
       return r;
     }
@@ -221,6 +273,7 @@ export function sincronizar(): Promise<void> {
   if (!hayNube || !navigator.onLine || location.pathname.startsWith('/mision/') || !leerCola().length) return Promise.resolve();
   subiendo = import('./nube')
     .then((n) => n.subir())
+    .then(() => traerTareas(true))
     .catch(() => undefined)
     .finally(() => {
       subiendo = null;

@@ -10,6 +10,8 @@ import { navegar } from '../navegacion';
 import { MATERIAS } from '../pensum/datos';
 import { alCambiarJuegosPropios, borrarJuegoPropio, leerJuegosPropios, ponerJuegosPropios, type JuegoPropio } from './propios';
 import { esMia, quitarCreacion, type FuenteCreaciones } from '../adultos/nubeCreaciones';
+import { cargarGrupos, type GrupoDoc } from '../adultos/docente';
+import { textoAccion } from '../adultos/comun';
 import './sala.css';
 import '../armador/armador.css';
 
@@ -17,7 +19,7 @@ export const RUTA_SALA = '/docente/juegos';
 export const RUTA_ARMAR_JUEGO = '/docente/juegos/armar';
 
 export interface JuegoIndice { id: string; titulo: string; plantilla: string; icono: string; tema?: string; lugar: string; periodo: number; repaso?: boolean }
-export interface CartillaJuegos { id: string; materia: string; grado: number; gradoNombre: string; guia: string; titulo: string; juegos: JuegoIndice[] }
+export interface CartillaJuegos { id: string; materia: string; grado: number; gradoNombre: string; guia: string; titulo: string; portada?: string; juegos: JuegoIndice[] }
 
 /** Cómo se llama cada plantilla para el docente y qué hace el niño. */
 export const TIPOS: Record<string, { nombre: string; hace: string }> = {
@@ -143,8 +145,9 @@ export function Sala() {
                     </h2>
                     <ul className="sala-rejilla">
                       {juegos.map((j) => (
-                        <li key={j.id}>
+                        <li key={j.id} className="sala-mio">
                           <TarjetaJuego cartilla={c.id} id={j.id} titulo={j.titulo} icono={j.icono} tipo={j.plantilla} detalle={j.tema ?? j.lugar} repaso={j.repaso} />
+                          <DejarDeTarea cartilla={c} juego={j.id} />
                         </li>
                       ))}
                     </ul>
@@ -230,6 +233,50 @@ function JuegoListo({ propios }: { propios: JuegoPropio[] }) {
       <Boton variante="primario" icono="proyectar" ruta={rutaJugar(j.cartilla, j.id)}>
         Jugar ahora
       </Boton>
+    </div>
+  );
+}
+
+/** Grado de un grupo como número de cartilla (Preescolar = 0). */
+const gradoNumero = (g: GrupoDoc) => (g.grado === 'Preescolar' ? 0 : parseInt(g.grado, 10));
+
+/**
+ * "Dejar de tarea": lleva al grupo con el juego ya elegido. Con un solo grupo del grado va
+ * directo; con varios, pregunta cuál.
+ */
+function DejarDeTarea({ cartilla, juego }: { cartilla: CartillaJuegos; juego: string }) {
+  const [grupos, setGrupos] = useState<GrupoDoc[] | null>(null);
+  const [error, setError] = useState('');
+  const ir = (g: GrupoDoc) => navegar(`/docente/grupos/${encodeURIComponent(g.id)}?tarea=${encodeURIComponent(`${cartilla.id}/${juego}`)}`);
+  const abrir = () => {
+    setError('');
+    cargarGrupos().then(
+      (todos) => {
+        const delGrado = todos.filter((g) => gradoNumero(g) === cartilla.grado);
+        if (delGrado.length === 1) return ir(delGrado[0]);
+        if (!delGrado.length) return setError(todos.length ? `Ninguno de sus grupos es de ${cartilla.gradoNombre}.` : 'Primero cree un grupo en Mis grupos.');
+        setGrupos(delGrado);
+      },
+      (e) => setError(textoAccion(e)),
+    );
+  };
+  return (
+    <div className="sala-mio__acciones">
+      {grupos ? (
+        <>
+          <span className="meta sala-tarea__pregunta">¿Para qué grupo?</span>
+          {grupos.map((g) => (
+            <Boton key={g.id} variante="secundario" onClick={() => ir(g)}>
+              {g.nombre}
+            </Boton>
+          ))}
+        </>
+      ) : (
+        <Boton variante="texto" icono="lista" onClick={abrir}>
+          Dejar de tarea
+        </Boton>
+      )}
+      {error && <p className="meta" role="status">{error}</p>}
     </div>
   );
 }

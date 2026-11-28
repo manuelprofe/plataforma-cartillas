@@ -4,7 +4,7 @@
 // llave): con ella `entrar_estudiante` une a cada niño con este aparato (varios por aparato).
 import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from './supabase';
 import { anotarIntento, cartillaActual, leerCola, mezclarNube, quitarDeCola, type AvanceNube } from './progreso';
-import type { Busqueda, Cara, Entrada } from './perfiles';
+import type { Busqueda, Cara, Entrada, TareaNino } from './perfiles';
 
 const LLAVE = 'pc_aparato_v1';
 /** Envíos que fallan por algo que no es la red: tras estos intentos salen de la cola (el avance sigue en el aparato). */
@@ -126,6 +126,12 @@ export async function traer(estudiante: string): Promise<void> {
     leer<AvanceNube['estrellas'][number]>('estrellas', `select=id,motivo,cantidad,mision_id,creado,otorgada_por&${filtro}`),
   ]);
   mezclarNube(estudiante, { misiones, estrellas });
+}
+
+/** Tareas vigentes del grupo de un niño de este aparato (`mis_tareas`, migración 016). */
+export async function misTareas(estudiante: string): Promise<TareaNino[]> {
+  const filas = await rpc<{ id: string; cartilla: string; mision: string; hasta: string | null; hecha: boolean }[]>('mis_tareas', { p_estudiante: estudiante });
+  return (Array.isArray(filas) ? filas : []).map((f) => ({ id: f.id, cartilla: f.cartilla, mision: f.mision, hasta: f.hasta, hecha: Boolean(f.hecha) }));
 }
 
 /** "Quitar de este celular": suelta al niño de la sesión del aparato. Sin red no hay nada que soltar; otro error se lanza. */

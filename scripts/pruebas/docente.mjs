@@ -288,7 +288,7 @@ try {
     comprobar(sara.autorizacion === hoyCo, `marcar la autorización guarda la fecha de hoy (${sara.autorizacion})`);
     await p.click('button[aria-label="Opciones de Sara"]');
     await p.waitForSelector('input[type=date]');
-    await p.fill('input[type=date]', '2026-11-03');
+    await p.fill('input[type=date]:not(#tarea-hasta)', '2026-11-03');
     await p.waitForFunction(() => document.body.innerText.includes('Autorización: 3 nov 2026'));
     comprobar(sara.autorizacion === '2026-11-03', 'la fecha de la autorización se puede cambiar');
     await foto(p, '10-opciones-390');

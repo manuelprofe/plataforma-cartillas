@@ -4703,6 +4703,10 @@
   "plataformas-placas": {
    "es": "¡Muy bien! Se abrió el camino.",
    "en": "¡Muy bien! Se abrió el camino."
+  },
+  "entrada-materia": {
+   "es": "¿Qué quieres aprender hoy?",
+   "en": "¿Qué quieres aprender hoy?"
   }
  },
  "imagenes": {

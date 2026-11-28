@@ -108,7 +108,7 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
 
 ## Pendientes conocidos
 
-- Migración 016 escrita y probada en local, **sin aplicar** (paso 22 de `supabase/PASOS-MANUEL.md`).
+- Migración 016 aplicada por Manuel el 28 nov, 3:30 p. m.
 
 - Identidad nueva **Cuaderno Vivo** (Goma, Cuadrito, Renglón, Postal, Garabato) reemplaza a
   English Adventure Quest: la lleva otro hilo. No agregar contenido con Lumi, Pixie, Cosmo, Nova

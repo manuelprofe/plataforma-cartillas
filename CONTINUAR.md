@@ -71,9 +71,20 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
 - **Materiales del docente por tema (28 nov):** `herramientas/materiales_unidad.py <cartilla>` vuelve
   `docs/pedagogia/materiales/<cartilla>.py` (solo datos) en `public/cartillas/<cartilla>/materiales/`:
   guía, clase 1 y 2, láminas, 2 fichas, decir, reto, caritas y nota para la casa por tema. Sin audio
-  grabado: suenan con la voz del aparato (`tts:es-CO:` en `src/materiales/sonido.ts`). Hechos:
-  matemáticas y español de transición, periodo 1. Orden de Manuel: transición → 1.° → … → 5.°,
-  cuidando que cada grado prepare el siguiente (cada tema dice "viene de" y "prepara para").
+  grabado: suenan con la voz del aparato (`tts:es-CO:`; inglés pone `VOZ_PALABRAS = "en-US"`).
+  **29 nov: las 18 cartillas (transición a 5.°, mate, español e inglés) tienen materiales de los 4
+  periodos**: un tema por unidad (inglés 2 por unidad), cada uno con "viene de" y "prepara para" el
+  grado vecino; las pruebas del periodo 1 sirven de diagnóstico del grado anterior. Los escribieron
+  agentes Sonnet a partir de `docs/pedagogia/materiales/REGLAS-AGENTES.md`: borrador para
+  revisión de docentes. Archivos `-b.py` / `-p234.py` traen la segunda mitad y el principal los une.
+  Inglés 3 usa `MEZCLAR = True`: conserva escuela, colores y numeros (hechos a mano) y la canción de
+  cuerpo. Iconos: `herramientas/iconos_faltantes.py <cartilla>` baja los Twemoji que falten.
+  La ficha de cada unidad del pensum (Planear → Temas del año) abre sus materiales aunque sean de
+  otra cartilla. Prueba: `scripts/pruebas/materiales-grados.mjs [cartilla…]`.
+  Pendiente de contenido: inglés 3 escuela/colores/numeros aún sin hoja de caritas y la ficha 1 de
+  colores sin contornos ("Aquí irá"); revisar con docentes los textos inventados (cuentos, nombres de
+  lugar por periodo, leyendas) y las claves que los agentes marcaron dudosas (mate 4: geometría y
+  datos). Después: mapas por periodo (Canva) y juegos de los periodos 2 a 4 (ficha aprobada).
 - **Tareas y puerta de materias (28 nov, migración 016, ficha `docs/fichas/tareas-y-materias.md`):**
   docente en `src/adultos/tareas.ts` y `Tareas.tsx` (panel del grupo) más "Dejar de tarea" en la
   Sala; niño en `src/entrada/Puerta.tsx` (pantalla `/materias`), `materiasDe`/`tareasDe`/`traerTareas`

@@ -4,8 +4,9 @@
 import { Boton, Encabezado, Fila, Hueco, Panel, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
-import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, RANURAS, type EntradaTema, type Indice, type Material } from '../materiales/datos';
+import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, elegirCartillaMateriales, indiceDe, RANURAS, type EntradaTema, type Indice, type Material } from '../materiales/datos';
 import { useDuracion } from '../materiales/duracion';
+import { navegar } from '../navegacion';
 import { armarConTema, MisPlaneaciones, RUTA_ARMAR } from '../armador/Armador';
 import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido } from '../pensum/datos';
 import { ElegirPensum } from '../pensum/ElegirPensum';
@@ -94,7 +95,7 @@ const resumen = (temas: string[]) => {
 
 /** Ficha de un tema del pensum: qué se ve, DBA y desempeños, y el atajo para armar su clase. */
 export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: string }) {
-  const carga = useCarga(() => cargarPensum(cartilla), `pensum-${cartilla}`);
+  const carga = useCarga(() => Promise.all([cargarPensum(cartilla), indiceDe(cartilla)]).then(([p, i]) => Object.assign(p, { indice: i })), `pensum-mat-${cartilla}`);
   const u = carga.datos?.unidades.find((x) => x.id === unidad);
   useTitulo(u ? u.titulo : 'Tema');
   return (
@@ -103,6 +104,7 @@ export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: str
         const un = p.unidades.find((x) => x.id === unidad);
         if (!un) return <NoHay volver="/docente/planear" etiqueta="Planear" />;
         const dba = (id: string) => p.dba.find((d) => d.id === id)?.texto;
+        const temas = (p.indice?.temas ?? []).filter((t) => t.unidad === un.id && t.estado === 'listo');
         return (
           <div className="pensum">
             <Encabezado titulo={un.titulo} meta={`${nombreCartilla(p)} · Periodo ${un.periodo['4']}`} volver={{ ruta: '/docente/planear', etiqueta: 'Planear' }} />
@@ -114,6 +116,22 @@ export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: str
                 Juegos de {p.materia.toLowerCase()} {p.gradoNombre}
               </Boton>
             </div>
+            {temas.length > 0 && (
+              <Panel titulo="Materiales de clase" filas>
+                {temas.map((t) => (
+                  <Fila
+                    key={t.id}
+                    icono="planear"
+                    titulo={t.nombre}
+                    detalle={`${t.titulo} · ${t.materiales.length} materiales: guía, 2 clases, láminas, fichas, reto y nota para la casa`}
+                    alTocar={() => {
+                      elegirCartillaMateriales(p.cartilla);
+                      navegar(rutaPlan(t.id));
+                    }}
+                  />
+                ))}
+              </Panel>
+            )}
             <article className="pensum__doc">
               <UnidadVista u={un} dba={dba} />
             </article>

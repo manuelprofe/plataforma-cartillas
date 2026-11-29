@@ -42,13 +42,19 @@ MARCAS = ["Sol", "Luna", "Árbol", "Estrella", "Nube", "Flor"]
 
 
 def tts(texto):
-    return f"tts:{VOZ}:{texto}"
+    return f"tts:{VOZ}:{texto.replace('**', '')}"
+
+
+VOZ_PALABRAS = VOZ  # inglés: la cartilla pone VOZ_PALABRAS = "en-US" y las palabras suenan en inglés
 
 
 def palabra(p):
-    """(palabra, imagen[, alt]) → bloque de palabra que suena con la voz del aparato."""
-    b = {"tipo": "palabra", "palabra": p[0], "es": "", "suena": "", "audio": tts(p[0]), "imagen": p[1]}
-    if len(p) > 2:
+    """(palabra, imagen[, alt[, en español[, cómo suena]]]) → bloque de palabra que suena con la voz del aparato.
+
+    Las consignas siguen en español (es-CO); solo la palabra usa VOZ_PALABRAS."""
+    b = {"tipo": "palabra", "palabra": p[0], "es": p[3] if len(p) > 3 else "", "suena": p[4] if len(p) > 4 else "",
+         "audio": f"tts:{VOZ_PALABRAS}:{p[0]}", "imagen": p[1]}
+    if len(p) > 2 and p[2]:
         b["alt"] = p[2]
     return b
 
@@ -63,6 +69,8 @@ def doc(cart, tema, ranura, tipo, titulo, subtitulo, formatos, bloques, **extra)
 def construir(cart):
     paq = RAIZ / "public/cartillas" / cart
     datos = runpy.run_path(str(RAIZ / f"docs/pedagogia/materiales/{cart}.py"))
+    global VOZ_PALABRAS
+    VOZ_PALABRAS = datos.get("VOZ_PALABRAS", VOZ)
     pensum = json.loads((paq / "pensum.json").read_text())
     juegos = {j["id"]: j for c in json.loads((RAIZ / "public/cartillas/juegos.json").read_text())["cartillas"] if c["id"] == cart for j in c["juegos"]}
     errores = []
@@ -128,7 +136,7 @@ def construir(cart):
             bl = [{"tipo": "consigna", "iconos": [img(i) for i in f["iconos"]], "texto": f["consigna"], "audio": tts(f["consigna"])}]
             for g in f["imagenes"]:
                 bl.append({"tipo": "imagenes", **({"titulo": g["titulo"]} if g.get("titulo") else {}), "columnas": g["columnas"],
-                           "items": [{"imagen": img(i[0]), "palabra": i[1]} for i in g["items"]], "etiquetas": g.get("etiquetas", False), **({"recortable": True} if g.get("recortable") else {})})
+                           "items": [{"imagen": img(i[0]), "palabra": i[1]} for i in g["items"]], "etiquetas": g.get("etiquetas", not cart.endswith("-0")), **({"recortable": True} if g.get("recortable") else {})})
             bl += [{"tipo": "guion", "texto": f["guion"]}, {"tipo": "clave", "texto": f["clave"]}]
             mats.append(doc(cart, t, f"ficha-{n}", "ficha", f"Ficha {n}: {f['titulo']}", "Ficha de trabajo · en parejas", {"proyectar": "solo-consignas", "imprimir": "media-carta", "copias": 2}, bl,
                             impresiones=[{"nombre": "Hoja de la pareja (dos por hoja)", "oculta": ["guion", "clave", "docente"], "copias": 2}, {"nombre": "Con guion y clave del docente", "copias": 1, "formato": "carta"}]))
@@ -168,13 +176,13 @@ def construir(cart):
         mats.append(doc(cart, t, "casa", "casa", f"Nota para la casa · {nombre}", f"Para las familias de {pensum['gradoNombre'].lower()}", {"proyectar": "no", "imprimir": "media-carta", "copias": 2}, [
             {"tipo": "titulo", "texto": f"Para las familias. Esta semana en {pensum['materia'].lower()}.", "nivel": 2},
             {"tipo": "parrafo", "texto": c["vimos"]},
-            *[palabra((w[0], img(w[1]))) for w in c["palabras"]],
+            *[palabra((w[0], img(w[1]), None, *w[2:])) for w in c["palabras"]],
             {"tipo": "parrafo", "texto": f"**Invitación opcional:** {c['invitacion']} Si tienen celular, el niño puede jugar El Cuaderno de Goma, **si quieren**; no cuenta para la nota."},
         ]))
         temas_doc.append((t["id"], {"id": t["id"], "nombre": nombre, "titulo": t["titulo"], "territorio": territorio,
                                     "palabras": [{"en": p["palabra"], "es": "", "suena": "", "imagen": p["imagen"], "audio": p["audio"], "grupo": "A"} for p in palabras],
                                     "juegos": [juegos[m]["titulo"] for m in t["misiones"] if m in juegos], "materiales": mats}))
-        entradas.append({"id": t["id"], "nombre": nombre, "titulo": t["titulo"], "territorio": territorio, "estado": "listo", "archivo": f"materiales/{t['id']}.json",
+        entradas.append({"id": t["id"], "unidad": t["unidad"], "nombre": nombre, "titulo": t["titulo"], "territorio": territorio, "estado": "listo", "archivo": f"materiales/{t['id']}.json",
                          "palabras": len(palabras), "juegos": [juegos[m]["titulo"] for m in t["misiones"] if m in juegos],
                          "misiones": [{"id": m, "titulo": juegos[m]["titulo"]} for m in t["misiones"] if m in juegos], "ranuras": RANURAS,
                          "materiales": [{"id": m["id"], "tipo": m["tipo"], "titulo": m["titulo"], "subtitulo": m["subtitulo"], "estado": "listo", "proyectar": m["formatos"]["proyectar"]} for m in mats]})
@@ -187,6 +195,24 @@ def construir(cart):
     salida = paq / "materiales"
     salida.mkdir(exist_ok=True)
     indice = {"cartilla": cart, "guia": datos["IMAGEN_GUIA"], "tipos": TIPOS, "temas": entradas}
+    if datos.get("MEZCLAR") and (salida / "indice.json").exists():
+        # Cartilla con temas hechos a mano (inglés 3): se conservan; un tema generado con el mismo id
+        # reemplaza al pendiente y se queda con sus materiales propios (la canción).
+        previo = json.loads((salida / "indice.json").read_text())
+        nuevos = {e["id"]: e for e in entradas}
+        temas = []
+        for e in previo["temas"]:
+            n = nuevos.pop(e["id"], None)
+            if n is None:
+                temas.append(e)
+                continue
+            propios = [m for m in e.get("materiales", []) if m.get("archivo")]
+            n["materiales"] += propios
+            if any(m["tipo"] == "cancion" for m in propios):
+                n["ranuras"] = n["ranuras"][:4] + ["cancion"] + n["ranuras"][4:]
+            temas.append(n)
+        temas += nuevos.values()
+        indice = {**previo, "tipos": {**TIPOS, **previo["tipos"]}, "temas": temas}
     (salida / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, separators=(",", ":")))
     for tid, d in temas_doc:
         (salida / f"{tid}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))

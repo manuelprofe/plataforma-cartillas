@@ -22,7 +22,7 @@ const TEMAS = { escuela: 'escuela', colores: 'colores', numeros: 'numeros' };
 const docs = Object.fromEntries(Object.keys(TEMAS).map((t) => [t, json(`materiales/${t}.json`)]));
 const todosLosBloques = (d) => d.materiales.flatMap((m) => m.bloques);
 
-comprobar(indice.temas.length === 6 && ['cuerpo', 'familia', 'hora'].every((t) => indice.temas.find((x) => x.id === t)?.estado === 'pendiente' || t === 'cuerpo'), 'el índice trae los 6 temas; cuerpo, familia y hora sin documento');
+comprobar(indice.temas.length === 12 && ['cuerpo', 'familia', 'hora'].every((t) => indice.temas.find((x) => x.id === t)?.estado === 'listo'), 'el índice trae los 12 temas del año; cuerpo, familia y hora ya con sus materiales');
 for (const [t, d] of Object.entries(docs)) {
   const tipos = d.materiales.map((m) => m.id.replace(`${t}-`, ''));
   comprobar(['guia', 'planeador-1', 'planeador-2', 'laminas', 'ficha-1', 'ficha-2', 'decir', 'prueba', 'casa'].every((x) => tipos.includes(x)), `${t}: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa`);
@@ -38,7 +38,7 @@ for (const [t, d] of Object.entries(docs)) {
 }
 const idCanciones = ['colores', 'numeros', 'cuerpo'].map((t) => json(`materiales/${t}-cancion.json`));
 comprobar(idCanciones.every((c) => c.bloques[0].lineas.length > 10 && existsSync(PAQ + c.bloques[0].audio)), 'las 3 canciones (colores, números, cuerpo) tienen letra y audio');
-comprobar(indice.temas.find((t) => t.id === 'cuerpo').estado === 'pendiente' && indice.temas.find((t) => t.id === 'cuerpo').materiales.some((m) => m.tipo === 'cancion'), 'cuerpo sigue pendiente pero muestra su canción');
+comprobar(indice.temas.find((t) => t.id === 'cuerpo').estado === 'listo' && indice.temas.find((t) => t.id === 'cuerpo').materiales.some((m) => m.tipo === 'cancion'), 'cuerpo trae sus materiales y conserva su canción');
 const swFuente = readFileSync('dist/sw.js', 'utf8');
 comprobar(!/materiales\/|canciones\//.test(swFuente.split('"cartillas"')[0]) && !/assets\/(Material|Proyectar|Adultos)-/.test(swFuente.split('"cartillas"')[0]), 'el service worker del niño no instala materiales, canciones ni el código de la plantilla');
 comprobar(!/materiales|canciones/.test(readFileSync(PAQ + 'cartilla.json', 'utf8')), 'cartilla.json (lo que baja el niño) no nombra materiales ni canciones');
@@ -84,7 +84,7 @@ try {
     await p.goto(url('/docente/planear'));
     await p.waitForSelector('text=Temas con láminas de la cartilla');
     const filas = await p.locator('.panel', { hasText: 'Temas con láminas de la cartilla' }).locator('.fila').count();
-    comprobar(filas === 6, `Planear lista los 6 temas (${filas})`);
+    comprobar(filas === 12, `Planear lista los 12 temas (${filas})`);
     comprobar((await p.locator('.pestanas [aria-current="page"]').innerText()) === 'Planear', 'en Planear y Materiales la pestaña activa es Planear');
     await foto(p, 'planear-390');
 
@@ -117,11 +117,11 @@ try {
     await p.goto(url('/docente/temas/cuerpo'));
     await p.waitForSelector('.fila');
     const cuerpo = await p.$$eval('.panel .fila', (f) => f.map((x) => x.innerText));
-    comprobar(cuerpo.filter((t) => t.includes('Aquí irá')).length === 10 && cuerpo.some((t) => t.includes('Canción')), 'cuerpo: 10 "Aquí irá" y su canción lista');
+    comprobar(cuerpo.filter((t) => t.includes('Aquí irá')).length === 0 && cuerpo.some((t) => t.includes('Canción')), 'cuerpo: sin "Aquí irá" y con su canción');
     await foto(p, 'cuerpo-materiales-390');
     await p.goto(url('/docente/temas/cuerpo/cuerpo-guia'));
-    await p.waitForSelector('[data-hueco]');
-    comprobar((await p.locator('[data-hueco]').innerText()).includes('Aquí irá la guía del tema') && (await p.getByRole('button', { name: 'Imprimir' }).isDisabled()), 'material pendiente: hueco "Aquí irá…" con Imprimir deshabilitado');
+    await p.waitForSelector('.mat-pantalla h1');
+    comprobar((await p.locator('[data-hueco]').count()) === 0 && !(await p.getByRole('button', { name: 'Imprimir' }).isDisabled()), 'guía de cuerpo: con contenido e Imprimir activo');
 
     // Ficha en pantalla
     for (const [id, nombre] of [['colores-ficha-2', 'ficha-colores-2'], ['numeros-ficha-2', 'ficha-numeros-2'], ['escuela-ficha-1', 'ficha-escuela-1'], ['colores-prueba', 'prueba-colores'], ['numeros-laminas', 'laminas-numeros'], ['colores-guia', 'guia-colores'], ['colores-decir', 'decir-colores'], ['colores-casa', 'casa-colores']]) {
@@ -268,7 +268,7 @@ try {
     });
     await p.goto(url('/proyectar'));
     await p.waitForSelector('.tarjeta-t');
-    comprobar((await p.locator('.tarjeta-t').count()) === 6, `${nombre}: /proyectar sin sesión lista los 6 temas`);
+    comprobar((await p.locator('.tarjeta-t').count()) === 12, `${nombre}: /proyectar sin sesión lista los 12 temas`);
     await foto(p, `${nombre}-temas`);
     await p.goto(url('/proyectar/colores'));
     await p.waitForSelector('.tarjeta-t');

@@ -173,6 +173,8 @@ export interface TipoCatalogo {
 
 export interface EntradaTema {
   id: string;
+  /** Unidad del pensum de la que sale el tema (materiales generados). */
+  unidad?: string;
   nombre: string;
   titulo: string;
   territorio: string;
@@ -232,6 +234,14 @@ export function cargarIndice(): Promise<Indice> {
     cacheIndice.set(clave, p);
   }
   return p;
+}
+
+/** Índice de materiales de otra cartilla (sin cambiar la que se está viendo); null si no trae. */
+export function indiceDe(cartilla: string): Promise<Indice | null> {
+  if (cartilla === actual) return cargarIndice().catch(() => null);
+  return fetch(`${rutaCartilla(cartilla)}materiales/indice.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<Indice>) : null))
+    .catch(() => null);
 }
 
 export function cargarTema(entrada: EntradaTema): Promise<TemaDoc> {

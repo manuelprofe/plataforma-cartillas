@@ -208,3 +208,11 @@ Vimos los útiles del salón: jugamos a escuchar, señalar y decir en inglés. N
 | Libro (`1f4d8`) | book | buk |
 
 **Invitación opcional:** cuando alisten la mochila por la noche, pídanle que saque cada cosa y la nombre en inglés. O peguen la lámina en la nevera. Si tienen celular, el niño puede jugar la cartilla El Cuaderno de Goma, **si quieren**; no cuenta para la nota. Si no se acuerda de una palabra, no se corrige: se vuelve a oír juntos. Lo importante es que lo intente.
+
+## 8. Hoja de caritas
+
+Una pregunta por fila con su dibujo; el niño pinta una de tres caritas. Se lee en voz alta.
+
+- ¿Reconozco los objetos de la escuela en inglés? (`1f392`)
+- ¿Señalé lo que oí? (`1f442`)
+- ¿Ayudé a mi compañero? (`1f91d`)

@@ -81,8 +81,10 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
   cuerpo. Iconos: `herramientas/iconos_faltantes.py <cartilla>` baja los Twemoji que falten.
   La ficha de cada unidad del pensum (Planear → Temas del año) abre sus materiales aunque sean de
   otra cartilla. Prueba: `scripts/pruebas/materiales-grados.mjs [cartilla…]`.
-  Pendiente de contenido: inglés 3 escuela/colores/numeros aún sin hoja de caritas y la ficha 1 de
-  colores sin contornos ("Aquí irá"); revisar con docentes los textos inventados (cuentos, nombres de
+  Inglés 3 escuela/colores/numeros (29 nov): caritas en la sección "## 8. Hoja de caritas" de su .md,
+  contornos para colorear en `iconos/contorno-*.svg` y sus juegos en Proyectar (`misiones` sale de la
+  columna Misión); correr `materiales_a_json.py` y luego `materiales_unidad.py ingles-3`.
+  Pendiente de contenido: revisar con docentes los textos inventados (cuentos, nombres de
   lugar por periodo, leyendas) y las claves que los agentes marcaron dudosas (mate 4: geometría y
   datos). Después: mapas por periodo (Canva) y juegos de los periodos 2 a 4 (ficha aprobada).
 - **Tareas y puerta de materias (28 nov, migración 016, ficha `docs/fichas/tareas-y-materias.md`):**

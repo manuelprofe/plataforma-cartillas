@@ -112,7 +112,7 @@ try {
     await p.goto(url('/docente/temas/colores'));
     await p.waitForSelector('.fila');
     const lista = await p.$$eval('.panel .fila', (f) => f.map((x) => x.innerText.replace(/\n/g, ' | ')));
-    comprobar(lista.length === 11 && lista.filter((t) => t.includes('Aquí irá')).length === 1, `colores: 11 filas, solo la hoja de caritas es "Aquí irá" (${lista.length})`);
+    comprobar(lista.length === 11 && lista.every((t) => !t.includes('Aquí irá')), `colores: 11 filas, ninguna "Aquí irá" (${lista.length})`);
     await foto(p, 'colores-materiales-390');
     await p.goto(url('/docente/temas/cuerpo'));
     await p.waitForSelector('.fila');
@@ -132,7 +132,8 @@ try {
     }
     await p.goto(url('/docente/temas/colores/colores-ficha-1'));
     await p.waitForSelector('.mat-pantalla h1');
-    comprobar((await p.locator('.mat-pantalla [data-hueco]').count()) === 1, 'ficha 1 de colores: hueco "Aquí irán los dibujos" (contornos pendientes)');
+    comprobar((await p.locator('.mat-pantalla [data-hueco]').count()) === 0 && (await p.locator('.mat-pantalla img[src*="contorno-"]').count()) === 5, 'ficha 1 de colores: los 5 contornos para colorear, sin hueco');
+    await foto(p, 'ficha-colores-1-390');
     comprobar((await menorToque(p, '.mat-acciones .boton, .mat-oir')) >= 48, 'botones de la ficha de 48 px o más');
 
     // ---- Impresión
@@ -273,7 +274,7 @@ try {
     await p.goto(url('/proyectar/colores'));
     await p.waitForSelector('.tarjeta-t');
     const textos = await p.$$eval('.tarjeta-t', (t) => t.map((x) => x.innerText.replace(/\n/g, ' ')));
-    comprobar(textos.some((t) => t.startsWith('Láminas')) && textos.some((t) => /Canción/.test(t) && !/Aquí irá/.test(t)) && textos.filter((t) => /Aquí irá/.test(t)).length >= 3, `${nombre}: menú del tema con láminas, canción y huecos "Aquí irá"`);
+    comprobar(textos.some((t) => t.startsWith('Láminas')) && textos.some((t) => /Canción/.test(t) && !/Aquí irá/.test(t)) && textos.some((t) => /caritas/i.test(t)) && !textos.some((t) => /Aquí irá/.test(t)), `${nombre}: menú del tema con láminas, canción, caritas y juegos, sin "Aquí irá"`);
     await foto(p, `${nombre}-menu`);
 
     await p.goto(url('/proyectar/colores/colores-laminas'));

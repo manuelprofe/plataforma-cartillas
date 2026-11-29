@@ -20,6 +20,7 @@ MD = RAIZ / "docs/pedagogia/materiales"
 CATALOGO = RAIZ / "docs/pedagogia/catalogo-interfaces.md"
 CANCIONES_MD = RAIZ / "docs/pedagogia/canciones-bosque.md"
 PAQ = RAIZ / "public/cartillas/ingles-3"
+ORDEN_RANURAS = ["guia", "planeador-1", "planeador-2", "laminas", "cancion", "ficha-1", "ficha-2", "decir", "prueba", "caritas", "casa"]
 SALIDA = PAQ / "materiales"
 
 TEMAS = [("escuela", "escuela.md"), ("colores", "colores.md"), ("numeros", "numeros.md")]
@@ -331,6 +332,20 @@ def construir_tema(tema, archivo, con_cancion=False):
     material("prueba", "prueba", "El reto de Postal", f"Prueba del tema · {nombre}", prueba_bloques(cuerpo6, contexto),
              impresiones=[{"nombre": "Hoja del niño (sin nota ni puntaje)", "incluye": ["item-prueba"], "oculta": ["objetivo"], "copias": 1}, {"nombre": "Clave del docente", "copias": 1}], aviso=aviso_color)
 
+    # ---- Hoja de caritas (sección "## 8. Hoja de caritas": "- ¿Pregunta? (`icono`)")
+    if 8 in secs:
+        preguntas = re.findall(r"^- (.+?) \(`([0-9a-z_-]+)`\)\s*$", secs[8][1], re.M)
+        if not preguntas:
+            falla(f"{tema}: la hoja de caritas no tiene preguntas")
+        caras = [("iconos/1f600.svg", "Muy bien"), ("iconos/1f610.svg", "Más o menos"), ("iconos/1f641.svg", "Todavía me cuesta")]
+        frase = "Pinta la carita que muestra cómo te fue"
+        car = [{"tipo": "consigna", "iconos": [c[0] for c in caras], "texto": frase, "audio": f"tts:es-CO:{frase}"}]
+        for q, ic in preguntas:
+            car.append({"tipo": "imagenes", "titulo": q, "columnas": 4, "items": [{"imagen": f"iconos/{ic}.svg", "palabra": q}] + [{"imagen": c[0], "palabra": c[1]} for c in caras], "etiquetas": False})
+        car.append({"tipo": "guion", "texto": "Lea cada pregunta en voz alta y muestre el dibujo. Cada niño pinta una carita. No hay respuesta buena ni mala; nadie ve la hoja de otro. Da la calcomanía de pensar en lo que aprendí (autoevaluarse)."})
+        material("caritas", "caritas", f"Hoja de caritas · {titulo_en}", "Autoevaluación · cada niño la suya", car,
+                 formatos={"proyectar": "solo-consignas", "imprimir": "media-carta", "copias": 2}, impresiones=[{"nombre": "Hoja del niño (dos por hoja)", "oculta": ["guion", "docente"], "copias": 2}])
+
     # ---- Nota para la casa
     def tabla_casa(cab_, filas):
         if cab_[0] == "Imagen" and cab_[1] == "Palabra":
@@ -360,7 +375,7 @@ def construir_tema(tema, archivo, con_cancion=False):
                 b["enlaces"] = enl
 
     return {"id": tema, "nombre": nombre, "titulo": titulo_en, "territorio": territorio, "palabras": [{k: v for k, v in p.items() if k != "numeral"} for p in palabras.values()],
-            "juegos": juegos_de(secs[1][1]), "materiales": mats}
+            "juegos": juegos_de(secs[1][1]), "misiones": misiones_de(secs[1][1]), "materiales": mats}
 
 
 def titulos_canciones():
@@ -389,6 +404,21 @@ def construir_cancion(tema, nombre, titulos):
         "impresiones": [{"nombre": "Letra completa"}],
         "bloques": [{"tipo": "cancion", "audio": letra["audio"], "ingles": letra["ingles"], "lineas": letra["lineas"]}],
     }
+
+
+def misiones_de(sec1):
+    """Juegos del niño del tema (columna Misión de la tabla), con su id de public/cartillas/juegos.json."""
+    cat = json.loads((RAIZ / "public/cartillas/juegos.json").read_text(encoding="utf-8"))
+    por_titulo = {j["titulo"]: j["id"] for c in cat["cartillas"] if c["id"] == "ingles-3" for j in c["juegos"]}
+    lineas = [l for l in sec1.split("\n") if l.strip().startswith("|")]
+    for i, l in enumerate(lineas):
+        if celdas(l)[0] == "Misión":
+            _c, filas = leer_tabla(lineas[i:])
+            faltan = [f[0] for f in filas if f[0] not in por_titulo]
+            if faltan:
+                falla(f"misiones sin juego en juegos.json: {', '.join(faltan)}")
+            return [{"id": por_titulo[f[0]], "titulo": f[0]} for f in filas]
+    return []
 
 
 def juegos_de(sec1):
@@ -502,7 +532,13 @@ def ficha_bloques(cuerpo, ctx):
     else:
         nombres = re.search(r":\s*([^:]+)\.$", img.split("Imágenes:")[-1].strip())
         trae = [x.strip() for x in (nombres.group(1) if nombres else img).split(",")]
-        out.append({"tipo": "hueco", "titulo": "Aquí irán los dibujos de la ficha", "trae": [f"Contorno grande sin pintar: {x}" for x in trae], "imprime": True})
+        contornos = [f"iconos/contorno-{x.lower()}.svg" for x in trae]
+        if all((PAQ / c).is_file() for c in contornos):
+            # Contornos para colorear (iconos/contorno-<nombre>.svg): se imprimen grandes, sin pintar.
+            out.append({"tipo": "imagenes", "titulo": "Para colorear", "columnas": 3 if len(trae) > 4 else len(trae),
+                        "items": [{"imagen": c, "palabra": x} for c, x in zip(contornos, trae)], "etiquetas": True})
+        else:
+            out.append({"tipo": "hueco", "titulo": "Aquí irán los dibujos de la ficha", "trae": [f"Contorno grande sin pintar: {x}" for x in trae], "imprime": True})
     if "Guion del docente" in et:
         out.append({"tipo": "guion", "texto": limpio(et["Guion del docente"])})
     if "Clave" in et or any(e and e.startswith("Clave") for e, _ in etiquetados(cuerpo)):
@@ -622,12 +658,15 @@ def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
     indice_temas = []
     for tema, doc in temas_doc.items():
+        misiones = doc.pop("misiones")
         contenido = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
         doc["version"] = hashlib.sha256(contenido.encode()).hexdigest()[:10]
         (SALIDA / f"{tema}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         indice_temas.append({
             "id": tema, "nombre": doc["nombre"], "titulo": doc["titulo"], "territorio": doc["territorio"], "estado": "listo", "archivo": f"materiales/{tema}.json",
-            "palabras": len(doc["palabras"]), "juegos": doc["juegos"],
+            "palabras": len(doc["palabras"]), "juegos": doc["juegos"], "misiones": misiones,
+            # Solo las ranuras que el tema trae: lo que no aplica (la canción de escuela) no se muestra como hueco.
+            "ranuras": [r for r in ORDEN_RANURAS if r in {m["id"][len(tema) + 1:] for m in doc["materiales"]} or (r == "cancion" and canciones[tema])],
             "materiales": [{"id": m["id"], "tipo": m["tipo"], "titulo": m["titulo"], "subtitulo": m["subtitulo"], "estado": "listo", "proyectar": m["formatos"]["proyectar"]} for m in doc["materiales"]] + ([entrada_cancion(canciones[tema])] if canciones[tema] else []),
         })
     # Los seis temas del territorio, en orden; los que no tienen documento van como pendientes.

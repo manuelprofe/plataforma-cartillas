@@ -32,22 +32,22 @@ def P(x, y):
 # Caminos dibujados, calcados sobre la imagen. El azul es el principal; cada lugar tiene el suyo.
 # Todos se tocan: el verde baja del parque a la torre y el morado sube de la torre al azul.
 CAMINOS = {
-    'azul-arriba': [(110, 300), (250, 312), (330, 338), (420, 330), (500, 305), (570, 330), (610, 368), (680, 330)],
-    'rojo': [(680, 330), (800, 300), (900, 265), (932, 215)],
-    'azul-bajada': [(390, 345), (450, 412), (410, 460), (385, 520), (430, 560), (520, 585), (590, 640), (570, 715), (490, 760), (420, 800), (330, 835), (230, 880), (155, 912)],
-    'morado': [(490, 760), (560, 792), (640, 795), (700, 778)],
-    'morado-puerta': [(700, 778), (760, 815), (820, 860), (860, 912)],
-    'amarillo': [(500, 305), (565, 275), (610, 235), (615, 195)],
-    'rosado': [(250, 312), (215, 262), (205, 225)],
-    'naranja': [(330, 835), (320, 790), (300, 720)],
-    'verde': [(680, 330), (760, 400), (800, 470), (795, 560), (830, 620), (815, 690), (760, 725), (715, 745)],
-    'pozo': [(450, 412), (500, 445)],
+    'azul-arriba': [(110, 300), (230, 292), (340, 290), (450, 288), (560, 270)],
+    'azul-bajada': [(560, 270), (600, 330), (640, 420), (630, 470), (620, 520), (560, 600), (480, 660), (440, 740), (450, 830), (440, 925)],
+    'rosado': [(340, 290), (335, 268), (330, 250)],
+    'rojo': [(600, 330), (520, 345), (430, 348)],
+    'amarillo': [(560, 600), (470, 572), (380, 550), (300, 542)],
+    'naranja': [(560, 270), (620, 262), (690, 265), (760, 292)],
+    'verde': [(640, 420), (700, 470), (750, 520), (775, 560)],
+    'morado': [(480, 660), (420, 690), (365, 705)],
+    'morado-puerta': [(560, 600), (660, 615), (760, 640), (850, 680), (900, 705)],
+    'pozo': [(630, 470), (560, 472)],
 }
 # Atajos: se ven a lápiz y se abren (se colorean y se pueden caminar) al terminar una misión.
 ATAJOS = {
-    'celeste': {'abre': 'bosque-family-3', 'puntos': [(225, 660), (170, 600), (160, 520), (130, 430), (110, 300)]},
-    'cafe': {'abre': 'bosque-body-3', 'puntos': [(870, 500), (930, 545), (950, 600), (930, 700), (900, 800), (875, 880)]},
-    'rojo-arriba': {'abre': 'bosque-colors-3', 'puntos': [(580, 205), (660, 180), (740, 200)]},
+    'celeste': {'abre': 'bosque-family-3', 'puntos': [(760, 292), (835, 360), (850, 450), (805, 540)]},
+    'cafe': {'abre': 'bosque-body-3', 'puntos': [(365, 705), (305, 795), (350, 872)]},
+    'rojo-arriba': {'abre': 'bosque-colors-3', 'puntos': [(110, 300), (85, 390), (120, 545), (300, 542)]},
 }
 # Nombre que se le dice al niño y color de crayola de cada camino.
 COLORES = {
@@ -62,68 +62,56 @@ COLORES = {
 COLOR_LUGAR = {'school': 'rosado', 'colors': 'amarillo', 'numbers': 'rojo', 'body': 'verde', 'family': 'naranja',
                'time': 'morado', 'pozo': 'pozo', 'puente': 'morado-puerta'}
 # Explanada de cada lugar: centro calcado y radio en el mundo.
+# Fondo pintado (29 nov 2026): la escuela, la cancha, la huerta y las casas ya vienen dibujadas.
 LUGARES = {
-    'escuela': ((205, 230), 190), 'colores': ((505, 205), 200), 'numeros': ((810, 215), 190),
-    'cuerpo': ((805, 470), 210), 'familia': ((290, 700), 210), 'hora': ((700, 745), 170),
-    'pozo': ((500, 455), 150), 'buzon': ((175, 900), 170), 'esquina': ((875, 905), 170),
+    'escuela': ((335, 262), 150), 'colores': ((320, 548), 160), 'numeros': ((420, 345), 160),
+    'cuerpo': ((785, 575), 170), 'familia': ((690, 262), 160), 'hora': ((365, 712), 140),
+    'pozo': ((548, 478), 120), 'buzon': ((380, 880), 150), 'esquina': ((890, 705), 140),
 }
 
 MISIONES = {  # id -> punto calcado
-    'bosque-school': (160, 250), 'bosque-school-2': (250, 255), 'bosque-school-3': (205, 285),
-    'bosque-colors': (440, 225), 'bosque-colors-2': (530, 232), 'bosque-colors-3': (585, 215),
-    'bosque-numbers': (740, 225), 'bosque-numbers-2': (830, 240), 'bosque-numbers-3': (890, 225),
-    'bosque-body': (725, 470), 'bosque-body-2': (800, 515), 'bosque-body-3': (875, 470),
-    'bosque-family': (200, 720), 'bosque-family-2': (290, 735), 'bosque-family-3': (380, 720),
-    'bosque-time': (660, 770), 'bosque-time-2': (745, 770),
-    'bosque-pozo': (500, 470),
+    'bosque-school': (270, 272), 'bosque-school-2': (335, 258), 'bosque-school-3': (400, 270),
+    'bosque-colors': (230, 545), 'bosque-colors-2': (320, 555), 'bosque-colors-3': (405, 565),
+    'bosque-numbers': (340, 345), 'bosque-numbers-2': (430, 352), 'bosque-numbers-3': (510, 345),
+    'bosque-body': (720, 585), 'bosque-body-2': (790, 610), 'bosque-body-3': (850, 580),
+    'bosque-family': (615, 255), 'bosque-family-2': (690, 258), 'bosque-family-3': (765, 290),
+    'bosque-time': (330, 725), 'bosque-time-2': (405, 718),
+    'bosque-pozo': (548, 490),
 }
 HABITANTES = {  # id -> (punto, punto del encargo o None)
-    'goma': ((235, 870), None), 'postal': ((560, 470), None),
-    'caro': ((120, 318), (300, 330)), 'tito': ((430, 290), (560, 318)), 'abu': ((925, 260), (830, 300)),
-    'pua': ((900, 520), (790, 420)), 'nuez': ((160, 690), (322, 800)), 'rayo': ((790, 800), None),
+    'goma': ((400, 905), None), 'postal': ((600, 455), None),
+    'caro': ((140, 310), (330, 292)), 'tito': ((470, 300), (575, 330)), 'abu': ((790, 305), (700, 270)),
+    'pua': ((840, 600), (680, 455)), 'nuez': ((250, 560), (370, 700)), 'rayo': ((470, 770), None),
 }
 # Piezas con volumen encima del suelo: (imagen en pagina/, ancho en el mundo, punto de apoyo, choque).
 # El punto es la base de la pieza: el guía pasa por delante si está más abajo y por detrás si está arriba.
+# Con el fondo pintado solo van las piezas que el dibujo no trae (parque, torre, pozo, buzón, puente).
 OBJETOS = [
-    ('escuela', 280, (205, 200), 90), ('jardin', 280, (505, 190), 90), ('piedras', 270, (810, 195), 80),
-    ('parque', 300, (805, 445), 80), ('casas', 330, (290, 672), 100), ('torre', 150, (700, 735), 50),
-    ('pozo', 150, (500, 448), 45), ('buzon', 90, (140, 885), 20), ('estanque', 160, (85, 610), 60),
-    ('banca', 110, (560, 905), 30), ('puente', 180, (950, 560), 0),
-    ('arbol-1', 150, (55, 130), 22), ('arbol-2', 110, (955, 95), 18), ('arbol-3', 150, (380, 120), 22),
-    ('arbol-1', 150, (670, 110), 22), ('arbol-2', 110, (60, 450), 18), ('arbol-3', 150, (955, 385), 22),
-    ('arbol-1', 150, (250, 470), 22), ('arbol-2', 110, (660, 520), 18), 
-    ('arbol-2', 110, (60, 760), 18), ('arbol-1', 150, (460, 945), 22), ('arbol-2', 110, (960, 820), 18),
-    ('arbol-3', 150, (250, 590), 22), ('arbol-2', 110, (690, 600), 18),
-    ('arbusto', 110, (120, 210), 0), ('arbusto', 110, (590, 160), 0), ('arbusto', 110, (390, 690), 0),
-    ('arbusto', 110, (900, 485), 0), ('tulipanes', 80, (330, 200), 0), ('tulipanes', 80, (720, 190), 0),
-    ('tulipanes', 80, (620, 745), 0), ('tulipanes', 80, (240, 905), 0),
+    ('parque', 280, (790, 548), 80), ('torre', 150, (360, 690), 50), ('pozo', 150, (545, 465), 45),
+    ('buzon', 90, (345, 870), 20), ('puente', 200, (935, 712), 0), ('banca', 110, (520, 905), 30),
 ]
-PUERTA = (880, 895)
-INICIO = (205, 905)
+PUERTA = (905, 705)
+INICIO = (445, 920)
 # Edificio de cada lugar: se colorea con la primera misión de ese lugar.
-EDIFICIO = {'escuela': 'bosque-school', 'jardin': 'bosque-colors', 'piedras': 'bosque-numbers', 'parque': 'bosque-body',
-            'casas': 'bosque-family', 'torre': 'bosque-time', 'pozo': 'bosque-pozo', 'puente': 'bosque-body-3'}
+EDIFICIO = {'parque': 'bosque-body', 'torre': 'bosque-time', 'pozo': 'bosque-pozo', 'puente': 'bosque-body-3'}
 # Cosas que aparecen dibujadas al terminar una misión (sin choque, para no cerrar caminos).
 APARECEN = [
-    ('bosque-school-2', 'tulipanes', 80, (265, 205)), ('bosque-school-3', 'arbusto', 100, (140, 270)),
-    ('bosque-colors-2', 'tulipanes', 80, (450, 190)), ('bosque-colors-3', 'arbusto', 100, (560, 255)),
-    ('bosque-numbers-2', 'tulipanes', 80, (870, 190)), ('bosque-numbers-3', 'arbol-2', 110, (770, 160)),
-    ('bosque-body-2', 'banca', 100, (740, 520)), ('bosque-body-3', 'tulipanes', 80, (860, 430)),
-    ('bosque-family-2', 'tulipanes', 80, (220, 760)), ('bosque-family-3', 'banca', 100, (350, 760)),
-    ('bosque-time-2', 'tulipanes', 80, (760, 720)), ('bosque-pozo', 'tulipanes', 80, (545, 430)),
+    ('bosque-school-2', 'tulipanes', 80, (455, 262)), ('bosque-colors-2', 'tulipanes', 80, (450, 535)),
+    ('bosque-numbers-2', 'tulipanes', 80, (560, 385)), ('bosque-body-2', 'banca', 100, (700, 625)),
+    ('bosque-family-2', 'tulipanes', 80, (740, 330)), ('bosque-family-3', 'banca', 100, (640, 300)),
+    ('bosque-time-2', 'tulipanes', 80, (420, 760)), ('bosque-pozo', 'tulipanes', 80, (500, 445)),
 ]
+FONDO_PINTADO = True  # el fondo ya trae árboles: no se siembran bosquecitos
 PASO_MANCHA = 300    # separación (y radio) de las manchas de color que cubren la página
 
 # Letreros: en cada cruce, hacia dónde queda cada lugar y el color del camino que hay que buscar.
 # 'puente' es la puerta a la página siguiente. El juego dibuja el ícono y una flecha de ese color.
 LETREROS = [
-    {'en': (265, 845), 'lleva': ['bosque-family', 'bosque-time', 'bosque-school']},
-    {'en': (480, 825), 'lleva': ['bosque-time', 'puente', 'bosque-pozo']},
-    {'en': (440, 395), 'lleva': ['bosque-school', 'bosque-colors', 'bosque-numbers']},
-    {'en': (250, 345), 'lleva': ['bosque-school']},
-    {'en': (530, 345), 'lleva': ['bosque-colors', 'bosque-numbers', 'bosque-body']},
-    {'en': (690, 365), 'lleva': ['bosque-numbers', 'bosque-body']},
-    {'en': (805, 750), 'lleva': ['bosque-body', 'puente']},
+    {'en': (470, 850), 'lleva': ['bosque-time', 'bosque-colors', 'puente']},
+    {'en': (530, 640), 'lleva': ['bosque-colors', 'puente', 'bosque-time']},
+    {'en': (665, 430), 'lleva': ['bosque-pozo', 'bosque-body', 'bosque-numbers']},
+    {'en': (625, 300), 'lleva': ['bosque-numbers', 'bosque-school', 'bosque-family']},
+    {'en': (370, 315), 'lleva': ['bosque-school']},
 ]
 
 
@@ -281,7 +269,7 @@ def main():
     azar = random.Random(5)
     ocupados = [(o['x'], o['y']) for o in objetos]
     atajos_mundo = lineas_mundo([a['puntos'] for a in ATAJOS.values()])
-    for j in range(40, 1000, 62):
+    for j in range(40, 1000, 62) if not FONDO_PINTADO else ():
         for i in range(30, 1000, 55):
             x, y = P(i + azar.uniform(-18, 18), j + azar.uniform(-18, 18))
             if azar.random() > 0.62 or not (60 < x < MUNDO_ANCHO - 60 and 140 < y < MUNDO_ALTO - 30):
@@ -307,7 +295,7 @@ def main():
     for i, c in enumerate(criaturas):
         c.pop('aparece', None)
         if i < 2:
-            c['x'], c['y'] = P(*[(300, 940), (420, 880)][i])
+            c['x'], c['y'] = P(*[(500, 950), (560, 880)][i])
             continue
         mision = orden[i - 2]
         mx, my = puntos_mision[mision]

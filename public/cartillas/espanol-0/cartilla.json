@@ -11,8 +11,8 @@
    "guia": "renglon",
    "puerta": {
     "destino": "la página 2",
-    "x": 2018,
-    "y": 2566,
+    "x": 2075,
+    "y": 2021,
     "personaje": "renglon",
     "escenaCerrada": "puente-cerrado",
     "escenaAbierta": "puente-abierto"
@@ -31,8 +31,8 @@
        "en": "hola"
       }
      ],
-     "x": 367,
-     "y": 717,
+     "x": 619,
+     "y": 780,
      "antes": [
       {
        "quien": "renglon",
@@ -187,8 +187,8 @@
        "en": "gracias"
       }
      ],
-     "x": 573,
-     "y": 731,
+     "x": 768,
+     "y": 740,
      "antes": [
       {
        "quien": "renglon",
@@ -242,8 +242,8 @@
        "en": "gracias"
       }
      ],
-     "x": 470,
-     "y": 817,
+     "x": 917,
+     "y": 774,
      "antes": [
       {
        "quien": "renglon",
@@ -330,8 +330,8 @@
        "en": "quiquiriquí"
       }
      ],
-     "x": 1009,
-     "y": 645,
+     "x": 527,
+     "y": 1563,
      "antes": [
       {
        "quien": "renglon",
@@ -372,8 +372,8 @@
        "en": "miau"
       }
      ],
-     "x": 1215,
-     "y": 665,
+     "x": 734,
+     "y": 1591,
      "antes": [
       {
        "quien": "renglon",
@@ -548,8 +548,8 @@
        "en": "quiquiriquí"
       }
      ],
-     "x": 1341,
-     "y": 616,
+     "x": 929,
+     "y": 1620,
      "antes": [
       {
        "quien": "renglon",
@@ -631,8 +631,8 @@
        "en": "pi pi"
       }
      ],
-     "x": 1697,
-     "y": 645,
+     "x": 780,
+     "y": 989,
      "antes": [
       {
        "quien": "renglon",
@@ -692,8 +692,8 @@
        "en": "pum pum"
       }
      ],
-     "x": 1903,
-     "y": 688,
+     "x": 986,
+     "y": 1009,
      "antes": [
       {
        "quien": "renglon",
@@ -738,8 +738,8 @@
        "en": "din don"
       }
      ],
-     "x": 2041,
-     "y": 645,
+     "x": 1169,
+     "y": 989,
      "antes": [
       {
        "quien": "renglon",
@@ -886,8 +886,8 @@
        "en": "aserrín, aserrán"
       }
      ],
-     "x": 1662,
-     "y": 1347,
+     "x": 1651,
+     "y": 1677,
      "antes": [
       {
        "quien": "renglon",
@@ -941,8 +941,8 @@
        "en": "aserrín, aserrán"
       }
      ],
-     "x": 1834,
-     "y": 1477,
+     "x": 1811,
+     "y": 1749,
      "antes": [
       {
        "quien": "renglon",
@@ -969,8 +969,8 @@
        "en": "los pollitos"
       }
      ],
-     "x": 2006,
-     "y": 1347,
+     "x": 1949,
+     "y": 1663,
      "antes": [
       {
        "quien": "renglon",
@@ -1121,8 +1121,8 @@
        "en": "Rayo"
       }
      ],
-     "x": 459,
-     "y": 2064,
+     "x": 1410,
+     "y": 731,
      "antes": [
       {
        "quien": "renglon",
@@ -1169,8 +1169,8 @@
        "en": "Caro"
       }
      ],
-     "x": 665,
-     "y": 2107,
+     "x": 1582,
+     "y": 740,
      "antes": [
       {
        "quien": "renglon",
@@ -1210,8 +1210,8 @@
        "en": "Púa"
       }
      ],
-     "x": 871,
-     "y": 2064,
+     "x": 1754,
+     "y": 831,
      "antes": [
       {
        "quien": "renglon",
@@ -1375,8 +1375,8 @@
        "en": "fiu fiu"
       }
      ],
-     "x": 1513,
-     "y": 2208,
+     "x": 757,
+     "y": 2079,
      "antes": [
       {
        "quien": "renglon",
@@ -1447,8 +1447,8 @@
        "en": "fiu fiu"
       }
      ],
-     "x": 1708,
-     "y": 2208,
+     "x": 929,
+     "y": 2059,
      "antes": [
       {
        "quien": "renglon",
@@ -1500,8 +1500,8 @@
        "en": "bzz"
       }
      ],
-     "x": 1708,
-     "y": 2208,
+     "x": 929,
+     "y": 2059,
      "antes": [
       {
        "quien": "renglon",
@@ -1646,8 +1646,8 @@
       }
      ],
      "opcional": true,
-     "x": 1146,
-     "y": 1347
+     "x": 1257,
+     "y": 1405
     }
    ],
    "personajes": {
@@ -1698,29 +1698,29 @@
    "mundo": {
     "ancho": 2293,
     "inicio": {
-     "x": 470,
-     "y": 2595
+     "x": 1020,
+     "y": 2638
     },
     "habitantes": [
      {
       "id": "goma",
       "personaje": "goma",
-      "x": 539,
-      "y": 2494,
+      "x": 917,
+      "y": 2595,
       "escena": "goma"
      },
      {
       "id": "renglon",
       "personaje": "renglon",
-      "x": 1284,
-      "y": 1347,
+      "x": 1376,
+      "y": 1304,
       "escena": "renglon"
      },
      {
       "id": "caro",
       "personaje": "caro",
-      "x": 275,
-      "y": 912,
+      "x": 321,
+      "y": 889,
       "escena": "caro-listo",
       "zona": "renglon-saludos",
       "encargo": {
@@ -1755,8 +1755,8 @@
          "en": "gracias"
         }
        ],
-       "x": 688,
-       "y": 946,
+       "x": 757,
+       "y": 837,
        "escenaPide": "caro-pide",
        "escenaOtra": "caro-otra",
        "escenaGracias": "caro-gracias",
@@ -1766,8 +1766,8 @@
      {
       "id": "tito",
       "personaje": "tito",
-      "x": 986,
-      "y": 831,
+      "x": 1078,
+      "y": 860,
       "escena": "tito-listo",
       "zona": "renglon-animales",
       "encargo": {
@@ -1815,8 +1815,8 @@
          "en": "muu"
         }
        ],
-       "x": 1284,
-       "y": 912,
+       "x": 1318,
+       "y": 946,
        "escenaPide": "tito-pide",
        "escenaOtra": "tito-otra",
        "escenaGracias": "tito-gracias",
@@ -1826,8 +1826,8 @@
      {
       "id": "abu",
       "personaje": "abu",
-      "x": 2121,
-      "y": 745,
+      "x": 1811,
+      "y": 874,
       "escena": "abu-listo",
       "zona": "renglon-cosas",
       "encargo": {
@@ -1873,8 +1873,8 @@
          "en": "pum pum"
         }
        ],
-       "x": 1903,
-       "y": 860,
+       "x": 1605,
+       "y": 774,
        "escenaPide": "abu-pide",
        "escenaOtra": "abu-otra",
        "escenaGracias": "abu-gracias",
@@ -1884,8 +1884,8 @@
      {
       "id": "pua",
       "personaje": "pua",
-      "x": 2064,
-      "y": 1491,
+      "x": 1926,
+      "y": 1720,
       "escena": "pua-listo",
       "zona": "renglon-rondas",
       "encargo": {
@@ -1915,8 +1915,8 @@
          "en": "el patio de mi casa"
         }
        ],
-       "x": 1811,
-       "y": 1204,
+       "x": 1559,
+       "y": 1304,
        "escenaPide": "pua-pide",
        "escenaOtra": "pua-otra",
        "escenaGracias": "pua-gracias",
@@ -1926,8 +1926,8 @@
      {
       "id": "nuez",
       "personaje": "nuez",
-      "x": 367,
-      "y": 1978,
+      "x": 573,
+      "y": 1606,
       "escena": "nuez-listo",
       "zona": "renglon-nombres",
       "encargo": {
@@ -1957,8 +1957,8 @@
          "en": "Caro"
         }
        ],
-       "x": 738,
-       "y": 2294,
+       "x": 848,
+       "y": 2007,
        "escenaPide": "nuez-pide",
        "escenaOtra": "nuez-otra",
        "escenaGracias": "nuez-gracias",
@@ -1968,8 +1968,8 @@
      {
       "id": "rayo",
       "personaje": "rayo",
-      "x": 1811,
-      "y": 2294,
+      "x": 1078,
+      "y": 2208,
       "escena": "rayo"
      }
     ],
@@ -1990,8 +1990,8 @@
      {
       "imagen": "mundo/animal-1.webp",
       "ancho": 46,
-      "x": 688,
-      "y": 2695,
+      "x": 1146,
+      "y": 2724,
       "radio": 90,
       "movimiento": "revolotea",
       "rapidez": 0.8,
@@ -2005,7 +2005,7 @@
      {
       "imagen": "mundo/animal-2.webp",
       "ancho": 46,
-      "x": 963,
+      "x": 1284,
       "y": 2523,
       "radio": 90,
       "movimiento": "revolotea",
@@ -2020,8 +2020,8 @@
      {
       "imagen": "mundo/animal-1.webp",
       "ancho": 46,
-      "x": 307,
-      "y": 627,
+      "x": 559,
+      "y": 690,
       "radio": 90,
       "movimiento": "revolotea",
       "rapidez": 1.0,
@@ -2036,8 +2036,8 @@
      {
       "imagen": "mundo/animal-2.webp",
       "ancho": 46,
-      "x": 633,
-      "y": 641,
+      "x": 828,
+      "y": 650,
       "radio": 90,
       "movimiento": "revolotea",
       "rapidez": 1.1,
@@ -2052,8 +2052,8 @@
      {
       "imagen": "mundo/animal-1.webp",
       "ancho": 46,
-      "x": 410,
-      "y": 727,
+      "x": 857,
+      "y": 684,
       "radio": 90,
       "movimiento": "revolotea",
       "rapidez": 1.2000000000000002,
@@ -2068,8 +2068,8 @@
      {
       "imagen": "mundo/animal-3.webp",
       "ancho": 44,
-      "x": 1069,
-      "y": 555,
+      "x": 587,
+      "y": 1473,
       "radio": 70,
       "movimiento": "zumba",
       "rapidez": 1.4,
@@ -2084,8 +2084,8 @@
      {
       "imagen": "mundo/animal-3.webp",
       "ancho": 44,
-      "x": 1155,
-      "y": 575,
+      "x": 674,
+      "y": 1501,
       "radio": 70,
       "movimiento": "zumba",
       "rapidez": 1.5,
@@ -2100,8 +2100,8 @@
      {
       "imagen": "mundo/animal-3.webp",
       "ancho": 44,
-      "x": 1401,
-      "y": 526,
+      "x": 989,
+      "y": 1530,
       "radio": 70,
       "movimiento": "zumba",
       "rapidez": 1.5999999999999999,
@@ -2116,8 +2116,8 @@
      {
       "imagen": "mundo/animal-5.webp",
       "ancho": 50,
-      "x": 1637,
-      "y": 555,
+      "x": 720,
+      "y": 899,
       "radio": 0,
       "movimiento": "salta",
       "rapidez": 1,
@@ -2132,8 +2132,8 @@
      {
       "imagen": "mundo/animal-5.webp",
       "ancho": 50,
-      "x": 1963,
-      "y": 598,
+      "x": 1046,
+      "y": 919,
       "radio": 0,
       "movimiento": "salta",
       "rapidez": 1,
@@ -2148,8 +2148,8 @@
      {
       "imagen": "mundo/animal-5.webp",
       "ancho": 50,
-      "x": 1981,
-      "y": 555,
+      "x": 1109,
+      "y": 899,
       "radio": 0,
       "movimiento": "salta",
       "rapidez": 1,
@@ -2164,8 +2164,8 @@
      {
       "imagen": "mundo/animal-6.webp",
       "ancho": 58,
-      "x": 1722,
-      "y": 1257,
+      "x": 1711,
+      "y": 1587,
       "radio": 260,
       "movimiento": "planea",
       "rapidez": 0.3,
@@ -2180,8 +2180,8 @@
      {
       "imagen": "mundo/animal-6.webp",
       "ancho": 58,
-      "x": 1774,
-      "y": 1387,
+      "x": 1751,
+      "y": 1659,
       "radio": 260,
       "movimiento": "planea",
       "rapidez": 0.26,
@@ -2196,8 +2196,8 @@
      {
       "imagen": "mundo/animal-4.webp",
       "ancho": 84,
-      "x": 2066,
-      "y": 1257,
+      "x": 2009,
+      "y": 1573,
       "radio": 240,
       "movimiento": "planea",
       "rapidez": 0.2,
@@ -2212,8 +2212,8 @@
      {
       "imagen": "mundo/animal-4.webp",
       "ancho": 84,
-      "x": 399,
-      "y": 1974,
+      "x": 1350,
+      "y": 641,
       "radio": 220,
       "movimiento": "planea",
       "rapidez": 0.18,
@@ -2228,8 +2228,8 @@
      {
       "imagen": "mundo/animal-3.webp",
       "ancho": 44,
-      "x": 725,
-      "y": 2017,
+      "x": 1642,
+      "y": 650,
       "radio": 70,
       "movimiento": "zumba",
       "rapidez": 1.5,
@@ -2244,8 +2244,8 @@
      {
       "imagen": "mundo/animal-3.webp",
       "ancho": 44,
-      "x": 811,
-      "y": 1974,
+      "x": 1694,
+      "y": 741,
       "radio": 70,
       "movimiento": "zumba",
       "rapidez": 1.5999999999999999,
@@ -2260,8 +2260,8 @@
      {
       "imagen": "mundo/animal-5.webp",
       "ancho": 50,
-      "x": 1573,
-      "y": 2118,
+      "x": 817,
+      "y": 1989,
       "radio": 0,
       "movimiento": "salta",
       "rapidez": 1,
@@ -2276,8 +2276,8 @@
      {
       "imagen": "mundo/animal-1.webp",
       "ancho": 46,
-      "x": 1648,
-      "y": 2118,
+      "x": 869,
+      "y": 1969,
       "radio": 90,
       "movimiento": "revolotea",
       "rapidez": 0.8,
@@ -2292,8 +2292,8 @@
      {
       "imagen": "mundo/animal-2.webp",
       "ancho": 46,
-      "x": 1206,
-      "y": 1257,
+      "x": 1317,
+      "y": 1315,
       "radio": 90,
       "movimiento": "revolotea",
       "rapidez": 0.9,
@@ -2308,722 +2308,114 @@
     ],
     "objetos": [
      {
-      "imagen": "pagina/escuela.webp",
-      "ancho": 280,
-      "x": 470,
-      "y": 573,
-      "choque": 90,
-      "zona": "renglon-saludos"
-     },
-     {
-      "imagen": "pagina/jardin.webp",
-      "ancho": 280,
-      "x": 1158,
-      "y": 545,
-      "choque": 90,
-      "zona": "renglon-animales"
-     },
-     {
-      "imagen": "pagina/piedras.webp",
-      "ancho": 270,
-      "x": 1857,
-      "y": 559,
-      "choque": 80,
-      "zona": "renglon-cosas"
-     },
-     {
       "imagen": "pagina/parque.webp",
-      "ancho": 300,
-      "x": 1846,
-      "y": 1276,
+      "ancho": 280,
+      "x": 1811,
+      "y": 1571,
       "choque": 80,
       "zona": "renglon-rondas"
      },
      {
-      "imagen": "pagina/casas.webp",
-      "ancho": 330,
-      "x": 665,
-      "y": 1927,
-      "choque": 100,
-      "zona": "renglon-nombres"
-     },
-     {
       "imagen": "pagina/torre.webp",
       "ancho": 150,
-      "x": 1605,
-      "y": 2107,
+      "x": 825,
+      "y": 1978,
       "choque": 50,
       "zona": "renglon-naturaleza"
      },
      {
       "imagen": "pagina/pozo.webp",
       "ancho": 150,
-      "x": 1146,
-      "y": 1284,
+      "x": 1250,
+      "y": 1333,
       "choque": 45,
       "zona": "renglon-pozo"
      },
      {
       "imagen": "pagina/buzon.webp",
       "ancho": 90,
-      "x": 321,
-      "y": 2537,
+      "x": 791,
+      "y": 2494,
       "choque": 20,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/estanque.webp",
-      "ancho": 160,
-      "x": 195,
-      "y": 1749,
-      "choque": 60,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/banca.webp",
-      "ancho": 110,
-      "x": 1284,
-      "y": 2595,
-      "choque": 30,
       "zona": "renglon-naturaleza"
      },
      {
       "imagen": "pagina/puente.webp",
-      "ancho": 180,
-      "x": 2178,
-      "y": 1606,
+      "ancho": 200,
+      "x": 2144,
+      "y": 2041,
       "choque": 0,
       "zona": "renglon-rondas-3"
      },
      {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 150,
-      "x": 126,
-      "y": 373,
-      "choque": 22,
-      "zona": "renglon-saludos"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
+      "imagen": "pagina/banca.webp",
       "ancho": 110,
-      "x": 2190,
-      "y": 272,
-      "choque": 18,
-      "zona": "renglon-cosas-3"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 150,
-      "x": 871,
-      "y": 344,
-      "choque": 22,
-      "zona": "renglon-animales"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 150,
-      "x": 1536,
-      "y": 315,
-      "choque": 22,
-      "zona": "renglon-animales-3"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 110,
-      "x": 138,
-      "y": 1290,
-      "choque": 18,
-      "zona": "renglon-saludos-3"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 150,
-      "x": 2190,
-      "y": 1104,
-      "choque": 22,
-      "zona": "renglon-rondas-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 150,
-      "x": 573,
-      "y": 1347,
-      "choque": 22,
-      "zona": "renglon-saludos-3"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 110,
-      "x": 1513,
-      "y": 1491,
-      "choque": 18,
-      "zona": "renglon-rondas"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 110,
-      "x": 138,
-      "y": 2179,
-      "choque": 18,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 150,
-      "x": 1055,
-      "y": 2709,
-      "choque": 22,
-      "zona": "renglon-nombres-3"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 110,
-      "x": 2201,
-      "y": 2351,
-      "choque": 18,
-      "zona": "renglon-naturaleza-3"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 150,
-      "x": 573,
-      "y": 1692,
-      "choque": 22,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 110,
-      "x": 1582,
-      "y": 1720,
-      "choque": 18,
-      "zona": "renglon-rondas-2"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 110,
-      "x": 275,
-      "y": 602,
-      "choque": 0,
-      "zona": "renglon-saludos"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 110,
-      "x": 1353,
-      "y": 459,
-      "choque": 0,
-      "zona": "renglon-animales-3"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 110,
-      "x": 894,
-      "y": 1978,
-      "choque": 0,
-      "zona": "renglon-nombres-3"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 110,
-      "x": 2064,
-      "y": 1390,
-      "choque": 0,
-      "zona": "renglon-rondas-3"
-     },
-     {
-      "imagen": "pagina/tulipanes.webp",
-      "ancho": 80,
-      "x": 757,
-      "y": 573,
-      "choque": 0,
-      "zona": "renglon-saludos-2"
-     },
-     {
-      "imagen": "pagina/tulipanes.webp",
-      "ancho": 80,
-      "x": 1651,
-      "y": 545,
-      "choque": 0,
-      "zona": "renglon-cosas"
-     },
-     {
-      "imagen": "pagina/tulipanes.webp",
-      "ancho": 80,
-      "x": 1422,
-      "y": 2136,
-      "choque": 0,
-      "zona": "renglon-naturaleza"
-     },
-     {
-      "imagen": "pagina/tulipanes.webp",
-      "ancho": 80,
-      "x": 550,
+      "x": 1192,
       "y": 2595,
-      "choque": 0,
-      "zona": "renglon-nombres-2"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 149,
-      "x": 459,
-      "y": 156,
-      "choque": 0,
-      "zona": "renglon-saludos"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 114,
-      "x": 1047,
-      "y": 163,
-      "choque": 0,
-      "zona": "renglon-animales"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 129,
-      "x": 1430,
-      "y": 163,
-      "choque": 0,
-      "zona": "renglon-animales-3"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 125,
-      "x": 1945,
-      "y": 148,
-      "choque": 0,
-      "zona": "renglon-cosas-3"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 149,
-      "x": 679,
-      "y": 289,
-      "choque": 0,
-      "zona": "renglon-saludos-2"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 141,
-      "x": 1188,
-      "y": 274,
-      "choque": 0,
-      "zona": "renglon-animales-3"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 82,
-      "x": 1348,
-      "y": 273,
-      "choque": 0,
-      "zona": "renglon-animales-3"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 82,
-      "x": 1705,
-      "y": 284,
-      "choque": 0,
-      "zona": "renglon-cosas"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 94,
-      "x": 1834,
-      "y": 327,
-      "choque": 0,
-      "zona": "renglon-cosas"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 129,
-      "x": 2059,
-      "y": 279,
-      "choque": 0,
-      "zona": "renglon-cosas-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 151,
-      "x": 214,
-      "y": 468,
-      "choque": 0,
-      "zona": "renglon-saludos"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 143,
-      "x": 703,
-      "y": 470,
-      "choque": 0,
-      "zona": "renglon-saludos-2"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 152,
-      "x": 2088,
-      "y": 473,
-      "choque": 0,
-      "zona": "renglon-cosas-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 138,
-      "x": 1550,
-      "y": 682,
-      "choque": 0,
-      "zona": "renglon-cosas"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 136,
-      "x": 935,
-      "y": 800,
-      "choque": 0,
-      "zona": "renglon-animales"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 131,
-      "x": 2199,
-      "y": 805,
-      "choque": 0,
-      "zona": "renglon-cosas-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 128,
-      "x": 84,
-      "y": 1036,
-      "choque": 0,
-      "zona": "renglon-saludos"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 124,
-      "x": 2230,
-      "y": 966,
-      "choque": 0,
-      "zona": "renglon-cosas-3"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 95,
-      "x": 78,
-      "y": 1172,
-      "choque": 0,
-      "zona": "renglon-saludos-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 130,
-      "x": 439,
-      "y": 1194,
-      "choque": 0,
-      "zona": "renglon-saludos-3"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 104,
-      "x": 797,
-      "y": 1195,
-      "choque": 0,
-      "zona": "renglon-pozo"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 137,
-      "x": 1443,
-      "y": 1189,
-      "choque": 0,
-      "zona": "renglon-rondas"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 150,
-      "x": 787,
-      "y": 1327,
-      "choque": 0,
-      "zona": "renglon-pozo"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 143,
-      "x": 1562,
-      "y": 1336,
-      "choque": 0,
-      "zona": "renglon-rondas"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 114,
-      "x": 571,
-      "y": 1565,
-      "choque": 0,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 106,
-      "x": 1329,
-      "y": 1582,
-      "choque": 0,
-      "zona": "renglon-pozo"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 137,
-      "x": 64,
-      "y": 1700,
-      "choque": 0,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 144,
-      "x": 1724,
-      "y": 1744,
-      "choque": 0,
-      "zona": "renglon-rondas-2"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 101,
-      "x": 976,
-      "y": 1853,
-      "choque": 0,
-      "zona": "renglon-nombres-3"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 133,
-      "x": 1544,
-      "y": 1900,
-      "choque": 0,
-      "zona": "renglon-naturaleza"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 103,
-      "x": 1685,
-      "y": 1869,
-      "choque": 0,
-      "zona": "renglon-naturaleza-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 149,
-      "x": 345,
-      "y": 2096,
-      "choque": 0,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 114,
-      "x": 950,
-      "y": 2091,
-      "choque": 0,
-      "zona": "renglon-nombres-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 130,
-      "x": 480,
-      "y": 2290,
-      "choque": 0,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 104,
-      "x": 1179,
-      "y": 2407,
-      "choque": 0,
-      "zona": "renglon-naturaleza"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 131,
-      "x": 91,
-      "y": 2561,
-      "choque": 0,
-      "zona": "renglon-nombres"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 124,
-      "x": 690,
-      "y": 2648,
-      "choque": 0,
-      "zona": "renglon-nombres-2"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 149,
-      "x": 977,
-      "y": 2554,
-      "choque": 0,
-      "zona": "renglon-nombres-3"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 101,
-      "x": 1454,
-      "y": 2554,
-      "choque": 0,
-      "zona": "renglon-naturaleza"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 91,
-      "x": 1719,
-      "y": 2555,
-      "choque": 0,
-      "zona": "renglon-naturaleza-3"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 153,
-      "x": 605,
-      "y": 2750,
-      "choque": 0,
-      "zona": "renglon-nombres-2"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 111,
-      "x": 860,
-      "y": 2826,
-      "choque": 0,
-      "zona": "renglon-nombres-2"
-     },
-     {
-      "imagen": "pagina/arbol-3.webp",
-      "ancho": 123,
-      "x": 1237,
-      "y": 2821,
-      "choque": 0,
-      "zona": "renglon-naturaleza"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 138,
-      "x": 1342,
-      "y": 2768,
-      "choque": 0,
-      "zona": "renglon-naturaleza"
-     },
-     {
-      "imagen": "pagina/arbol-1.webp",
-      "ancho": 124,
-      "x": 1552,
-      "y": 2731,
-      "choque": 0,
-      "zona": "renglon-naturaleza"
-     },
-     {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 100,
-      "x": 1707,
-      "y": 2802,
-      "choque": 0,
+      "choque": 30,
       "zona": "renglon-naturaleza-3"
      },
      {
       "imagen": "pagina/tulipanes.webp",
       "ancho": 80,
-      "x": 608,
-      "y": 588,
+      "x": 1043,
+      "y": 751,
       "choque": 0,
       "aparece": "renglon-saludos-2"
-     },
-     {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 100,
-      "x": 321,
-      "y": 774,
-      "choque": 0,
-      "aparece": "renglon-saludos-3"
      },
      {
       "imagen": "pagina/tulipanes.webp",
       "ancho": 80,
       "x": 1032,
-      "y": 545,
+      "y": 1534,
       "choque": 0,
       "aparece": "renglon-animales-2"
      },
      {
-      "imagen": "pagina/arbusto.webp",
-      "ancho": 100,
-      "x": 1284,
-      "y": 731,
-      "choque": 0,
-      "aparece": "renglon-animales-3"
-     },
-     {
       "imagen": "pagina/tulipanes.webp",
       "ancho": 80,
-      "x": 1995,
-      "y": 545,
+      "x": 1284,
+      "y": 1104,
       "choque": 0,
       "aparece": "renglon-cosas-2"
      },
      {
-      "imagen": "pagina/arbol-2.webp",
-      "ancho": 110,
-      "x": 1766,
-      "y": 459,
-      "choque": 0,
-      "aparece": "renglon-cosas-3"
-     },
-     {
       "imagen": "pagina/banca.webp",
       "ancho": 100,
-      "x": 1697,
-      "y": 1491,
+      "x": 1605,
+      "y": 1792,
       "choque": 0,
       "aparece": "renglon-rondas-2"
      },
      {
       "imagen": "pagina/tulipanes.webp",
       "ancho": 80,
-      "x": 1972,
-      "y": 1233,
-      "choque": 0,
-      "aparece": "renglon-rondas-3"
-     },
-     {
-      "imagen": "pagina/tulipanes.webp",
-      "ancho": 80,
-      "x": 504,
-      "y": 2179,
+      "x": 1697,
+      "y": 946,
       "choque": 0,
       "aparece": "renglon-nombres-2"
      },
      {
       "imagen": "pagina/banca.webp",
       "ancho": 100,
-      "x": 803,
-      "y": 2179,
+      "x": 1468,
+      "y": 860,
       "choque": 0,
       "aparece": "renglon-nombres-3"
      },
      {
       "imagen": "pagina/tulipanes.webp",
       "ancho": 80,
-      "x": 1743,
-      "y": 2064,
+      "x": 963,
+      "y": 2179,
       "choque": 0,
       "aparece": "renglon-naturaleza-3"
      },
      {
       "imagen": "pagina/tulipanes.webp",
       "ancho": 80,
-      "x": 1250,
-      "y": 1233,
+      "x": 1146,
+      "y": 1276,
       "choque": 0,
       "aparece": "renglon-pozo"
      }
@@ -3034,110 +2426,110 @@
     "frente": [],
     "huellas": [
      {
-      "x": 533,
-      "y": 823,
+      "x": 774,
+      "y": 800,
       "icono": "iconos/cuento-1.svg",
       "mision": "renglon-saludos"
      },
      {
-      "x": 482,
-      "y": 698,
+      "x": 762,
+      "y": 743,
       "icono": "iconos/cuento-1.svg",
       "mision": "renglon-saludos"
      },
      {
-      "x": 482,
-      "y": 698,
+      "x": 762,
+      "y": 743,
       "icono": "iconos/cuento-1.svg",
       "mision": "renglon-saludos"
      },
      {
-      "x": 1221,
-      "y": 831,
+      "x": 1181,
+      "y": 1680,
       "icono": "iconos/1f415.svg",
       "mision": "renglon-animales"
      },
      {
-      "x": 1347,
-      "y": 731,
+      "x": 975,
+      "y": 1608,
       "icono": "iconos/1f415.svg",
       "mision": "renglon-animales"
      },
      {
-      "x": 1404,
-      "y": 616,
+      "x": 780,
+      "y": 1565,
       "icono": "iconos/1f415.svg",
       "mision": "renglon-animales"
      },
      {
-      "x": 1697,
-      "y": 903,
+      "x": 1284,
+      "y": 968,
       "icono": "iconos/1f514.svg",
       "mision": "renglon-cosas"
      },
      {
-      "x": 1949,
-      "y": 810,
+      "x": 1089,
+      "y": 993,
       "icono": "iconos/1f514.svg",
       "mision": "renglon-cosas"
      },
      {
-      "x": 2100,
-      "y": 688,
+      "x": 1089,
+      "y": 993,
       "icono": "iconos/1f514.svg",
       "mision": "renglon-cosas"
-     },
-     {
-      "x": 1651,
-      "y": 1046,
-      "icono": "iconos/1f425.svg",
-      "mision": "renglon-rondas"
-     },
-     {
-      "x": 1789,
-      "y": 1247,
-      "icono": "iconos/1f425.svg",
-      "mision": "renglon-rondas"
-     },
-     {
-      "x": 1829,
-      "y": 1477,
-      "icono": "iconos/1f425.svg",
-      "mision": "renglon-rondas"
-     },
-     {
-      "x": 745,
-      "y": 2329,
-      "icono": "personajes/vecino-1.webp",
-      "mision": "renglon-nombres"
-     },
-     {
-      "x": 711,
-      "y": 2165,
-      "icono": "personajes/vecino-1.webp",
-      "mision": "renglon-nombres"
-     },
-     {
-      "x": 711,
-      "y": 2165,
-      "icono": "personajes/vecino-1.webp",
-      "mision": "renglon-nombres"
-     },
-     {
-      "x": 1204,
-      "y": 2225,
-      "icono": "iconos/1f438.svg",
-      "mision": "renglon-naturaleza"
-     },
-     {
-      "x": 1376,
-      "y": 2275,
-      "icono": "iconos/1f438.svg",
-      "mision": "renglon-naturaleza"
      },
      {
       "x": 1536,
-      "y": 2255,
+      "y": 1276,
+      "icono": "iconos/1f425.svg",
+      "mision": "renglon-rondas"
+     },
+     {
+      "x": 1662,
+      "y": 1419,
+      "icono": "iconos/1f425.svg",
+      "mision": "renglon-rondas"
+     },
+     {
+      "x": 1748,
+      "y": 1548,
+      "icono": "iconos/1f425.svg",
+      "mision": "renglon-rondas"
+     },
+     {
+      "x": 1353,
+      "y": 763,
+      "icono": "personajes/vecino-1.webp",
+      "mision": "renglon-nombres"
+     },
+     {
+      "x": 1502,
+      "y": 755,
+      "icono": "personajes/vecino-1.webp",
+      "mision": "renglon-nombres"
+     },
+     {
+      "x": 1662,
+      "y": 798,
+      "icono": "personajes/vecino-1.webp",
+      "mision": "renglon-nombres"
+     },
+     {
+      "x": 1032,
+      "y": 1935,
+      "icono": "iconos/1f438.svg",
+      "mision": "renglon-naturaleza"
+     },
+     {
+      "x": 900,
+      "y": 2000,
+      "icono": "iconos/1f438.svg",
+      "mision": "renglon-naturaleza"
+     },
+     {
+      "x": 900,
+      "y": 2000,
       "icono": "iconos/1f438.svg",
       "mision": "renglon-naturaleza"
      }
@@ -3166,125 +2558,125 @@
       "115",
       "115",
       "115",
-      "56,3,56",
-      "53,9,53",
-      "52,12,27,4,20",
-      "51,14,9,3,11,9,18",
-      "23,1,26,16,6,8,7,12,16",
-      "19,9,21,18,2,14,3,14,15",
-      "18,11,20,52,14",
-      "17,13,18,53,14",
-      "16,15,17,54,4,2,7",
-      "15,17,16,54,2,5,6",
-      "15,17,16,54,2,6,5",
-      "14,19,15,26,5,23,1,7,5",
-      "14,19,15,26,8,20,1,7,5",
-      "14,19,15,26,10,26,5",
-      "14,19,16,24,11,25,6",
-      "14,19,16,24,11,25,6",
-      "14,19,17,23,12,23,7",
-      "15,17,19,21,13,23,7",
-      "15,17,20,19,15,21,8",
-      "16,15,23,16,17,20,8",
-      "17,13,28,11,20,17,9",
-      "10,20,26,13,19,18,9",
-      "9,22,22,15,17,19,11",
-      "9,23,19,15,16,20,13",
-      "9,26,13,17,13,21,16",
-      "9,28,5,25,9,21,18",
-      "9,59,6,21,20",
-      "10,59,4,19,23",
-      "10,7,5,48,1,18,26",
-      "10,7,12,26,4,27,29",
-      "10,7,14,21,10,23,30",
-      "10,7,17,16,13,23,29",
-      "10,7,19,14,14,23,28",
-      "10,7,26,8,14,12,1,9,28",
-      "10,7,26,9,14,9,4,9,27",
-      "10,8,26,9,14,7,6,9,26",
-      "11,7,27,8,15,4,9,9,25",
-      "11,7,27,9,28,9,24",
-      "11,7,28,9,28,13,19",
-      "11,7,29,14,22,15,17",
-      "11,7,29,15,22,15,16",
-      "11,7,28,17,21,16,15",
-      "11,7,28,18,20,17,14",
-      "12,7,26,19,19,19,13",
-      "12,7,25,21,18,19,13",
-      "12,7,25,21,17,20,13",
-      "12,8,23,22,17,21,12",
-      "13,7,23,22,17,21,12",
-      "13,7,23,21,18,21,12",
-      "13,7,22,8,1,13,18,21,12",
-      "13,8,21,8,1,12,19,21,12",
-      "14,7,21,7,3,11,19,22,11",
-      "14,7,20,8,4,8,22,22,10",
-      "14,7,20,8,7,3,24,23,9",
-      "14,8,19,7,36,23,8",
-      "15,7,19,8,36,23,7",
-      "15,7,19,9,36,23,6",
-      "15,7,19,10,36,10,3,10,5",
-      "15,7,20,10,36,7,6,9,5",
-      "15,7,21,12,33,7,7,8,5",
-      "15,7,22,14,30,7,8,8,4",
-      "15,7,23,16,27,7,9,7,4",
-      "16,7,23,16,26,8,8,7,4",
-      "16,7,24,16,25,8,8,8,3",
-      "16,7,25,16,25,7,9,7,3",
-      "16,7,28,14,24,8,8,7,3",
-      "16,7,31,12,24,7,8,7,3",
-      "16,8,33,10,23,8,7,7,3",
-      "16,9,33,10,23,7,7,7,3",
-      "17,9,33,10,22,8,6,7,3",
-      "18,8,34,10,21,8,6,7,3",
-      "18,9,3,7,24,10,20,7,7,7,3",
-      "19,20,23,9,20,7,6,8,3",
-      "20,20,23,8,20,7,6,7,4",
-      "21,20,23,7,20,7,6,7,4",
-      "21,21,21,8,20,7,6,7,4",
-      "22,21,20,7,20,8,6,7,4",
-      "23,20,20,7,20,7,7,7,4",
-      "23,20,20,7,20,7,7,7,4",
-      "23,21,19,7,8,4,6,9,6,7,5",
-      "23,21,18,8,6,9,2,10,6,7,5",
-      "23,21,18,7,6,22,6,7,5",
-      "23,21,17,8,5,22,7,7,5",
-      "23,21,15,10,4,22,7,8,5",
-      "23,20,15,11,3,21,9,7,6",
-      "24,19,13,12,4,20,10,7,6",
-      "24,18,13,12,5,19,11,7,6",
-      "25,17,12,12,6,18,12,7,6",
-      "26,15,11,12,8,17,12,8,6",
-      "27,13,11,12,9,17,12,7,7",
-      "28,11,10,15,8,16,13,7,7",
-      "31,9,8,40,13,7,7",
-      "33,7,7,40,13,8,7",
-      "33,7,5,42,13,7,8",
-      "33,7,3,13,1,32,11,7,8",
-      "33,7,1,13,5,31,10,7,8",
-      "34,19,8,30,8,8,8",
-      "34,18,10,15,4,11,7,7,9",
-      "34,16,32,11,6,7,9",
-      "33,15,36,10,5,7,9",
-      "31,15,39,10,3,8,9",
-      "29,15,42,10,2,7,10",
-      "16,8,3,15,45,10,1,7,10",
-      "15,25,48,17,10",
-      "14,24,51,17,9",
-      "13,23,54,17,8",
-      "12,23,56,17,7",
-      "12,21,59,16,7",
-      "12,19,61,16,7",
-      "12,17,63,17,6",
-      "12,17,63,17,6",
-      "12,16,64,17,6",
-      "12,16,64,17,6",
-      "12,16,64,16,7",
-      "13,14,66,15,7",
-      "14,13,66,14,8",
-      "15,11,68,13,8",
-      "16,8,71,10,10",
-      "97,7,11",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "36,5,34,8,32",
+      "34,9,31,10,31",
+      "33,11,29,12,30",
+      "32,13,27,14,29",
+      "32,13,23,18,29",
+      "31,15,16,25,28",
+      "31,15,12,29,28",
+      "31,15,7,34,28",
+      "24,64,27",
+      "12,78,25",
+      "10,81,24",
+      "9,61,2,20,23",
+      "9,61,3,19,23",
+      "9,49,5,8,3,19,22",
+      "9,45,9,8,4,8,2,9,21",
+      "8,17,16,14,6,11,6,2,6,9,20",
+      "8,7,26,31,15,9,19",
+      "8,7,25,33,14,10,18",
+      "8,7,25,33,15,10,17",
+      "8,7,25,33,16,10,16",
+      "7,8,25,34,16,9,16",
+      "7,7,26,26,1,7,17,8,16",
+      "7,7,27,21,5,7,18,7,16",
+      "7,7,27,14,12,8,17,8,15",
+      "6,8,28,12,14,7,18,7,15",
+      "6,7,30,10,15,7,18,7,15",
+      "6,7,31,8,16,8,17,7,15",
+      "6,8,55,7,17,7,15",
+      "7,7,55,8,16,7,15",
+      "7,7,55,9,15,7,15",
+      "7,7,56,9,14,7,15",
+      "7,7,56,9,15,7,14",
+      "7,7,55,11,14,7,14",
+      "8,7,45,6,3,12,13,7,14",
+      "8,7,43,24,12,7,14",
+      "8,7,43,25,10,8,14",
+      "8,7,42,27,9,7,15",
+      "8,7,42,28,7,8,15",
+      "8,8,41,19,1,9,6,8,15",
+      "9,7,41,18,2,9,6,7,16",
+      "9,7,41,18,3,9,4,8,16",
+      "9,7,17,7,18,17,4,9,3,7,17",
+      "9,7,15,11,16,9,1,7,5,9,1,8,17",
+      "9,7,14,13,17,6,2,7,6,8,1,8,17",
+      "10,7,4,23,23,8,6,16,18",
+      "10,35,21,8,8,15,18",
+      "10,38,18,8,9,13,19",
+      "10,41,14,8,10,14,18",
+      "10,44,11,8,9,16,17",
+      "11,46,7,8,10,16,17",
+      "11,49,3,9,10,16,17",
+      "13,8,8,33,1,8,11,16,17",
+      "30,40,12,16,17",
+      "30,13,4,23,12,16,17",
+      "31,11,8,25,7,16,17",
+      "33,8,12,26,3,16,17",
+      "36,2,18,26,1,14,18",
+      "57,40,18",
+      "56,40,19",
+      "55,40,20",
+      "54,11,4,24,22",
+      "53,10,12,19,21",
+      "52,10,16,18,19",
+      "50,11,20,16,18",
+      "49,11,24,15,1,5,10",
+      "39,5,3,12,28,19,9",
+      "38,20,30,19,8",
+      "37,21,32,18,7",
+      "36,21,35,17,6",
+      "35,22,37,15,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,20,40,14,6",
+      "35,20,41,12,7",
+      "36,18,43,10,8",
+      "35,19,44,8,9",
+      "34,12,1,7,45,6,10",
+      "34,11,2,7,61",
+      "33,8,6,7,61",
+      "33,8,6,7,61",
+      "32,8,7,7,61",
+      "32,8,8,7,60",
+      "31,8,9,7,60",
+      "31,8,9,7,60",
+      "32,8,8,7,60",
+      "32,8,8,7,60",
+      "33,7,8,7,60",
+      "33,8,7,7,60",
+      "34,13,1,7,60",
+      "34,21,60",
+      "35,20,60",
+      "35,20,60",
+      "36,19,60",
+      "36,19,60",
+      "36,19,60",
+      "36,18,61",
+      "36,18,61",
+      "36,18,61",
+      "37,17,61",
+      "37,17,61",
+      "38,16,61",
+      "40,14,61",
+      "42,3,2,7,61",
+      "48,5,62",
+      "48,4,63",
+      "115",
+      "115",
       "115",
       "115",
       "115",
@@ -3295,146 +2687,110 @@
     },
     "letreros": [
      {
-      "x": 608,
-      "y": 2423,
-      "lleva": [
-       {
-        "mision": "renglon-nombres",
-        "color": "#f5a050",
-        "nombre": "naranja",
-        "giro": -85
-       },
-       {
-        "mision": "renglon-naturaleza",
-        "color": "#a078cd",
-        "nombre": "morado",
-        "giro": -30
-       },
-       {
-        "mision": "renglon-saludos",
-        "color": "#f08ca0",
-        "nombre": "rosado",
-        "giro": -30
-       }
-      ]
-     },
-     {
-      "x": 1101,
-      "y": 2365,
+      "x": 1078,
+      "y": 2437,
       "lleva": [
        {
         "mision": "renglon-naturaleza",
         "color": "#a078cd",
         "nombre": "morado",
-        "giro": -23
-       },
-       {
-        "mision": "puente",
-        "color": "#a078cd",
-        "nombre": "morado",
-        "giro": -23
-       },
-       {
-        "mision": "renglon-pozo",
-        "color": "#5696de",
-        "nombre": "azul",
-        "giro": -60
-       }
-      ]
-     },
-     {
-      "x": 1009,
-      "y": 1132,
-      "lleva": [
-       {
-        "mision": "renglon-saludos",
-        "color": "#f08ca0",
-        "nombre": "rosado",
-        "giro": -137
+        "giro": -117
        },
        {
         "mision": "renglon-animales",
         "color": "#f6c744",
         "nombre": "amarillo",
-        "giro": -76
+        "giro": -117
        },
        {
-        "mision": "renglon-cosas",
-        "color": "#e25c54",
-        "nombre": "rojo",
-        "giro": -67
-       }
-      ]
-     },
-     {
-      "x": 573,
-      "y": 989,
-      "lleva": [
-       {
-        "mision": "renglon-saludos",
-        "color": "#f08ca0",
-        "nombre": "rosado",
-        "giro": -135
+        "mision": "puente",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -117
        }
       ]
      },
      {
       "x": 1215,
-      "y": 989,
+      "y": 1835,
       "lleva": [
        {
         "mision": "renglon-animales",
         "color": "#f6c744",
         "nombre": "amarillo",
-        "giro": -113
-       },
-       {
-        "mision": "renglon-cosas",
-        "color": "#e25c54",
-        "nombre": "rojo",
-        "giro": -5
-       },
-       {
-        "mision": "renglon-rondas",
-        "color": "#6ebe78",
-        "nombre": "verde",
-        "giro": -5
-       }
-      ]
-     },
-     {
-      "x": 1582,
-      "y": 1046,
-      "lleva": [
-       {
-        "mision": "renglon-cosas",
-        "color": "#e25c54",
-        "nombre": "rojo",
-        "giro": -53
-       },
-       {
-        "mision": "renglon-rondas",
-        "color": "#6ebe78",
-        "nombre": "verde",
-        "giro": 76
-       }
-      ]
-     },
-     {
-      "x": 1846,
-      "y": 2150,
-      "lleva": [
-       {
-        "mision": "renglon-rondas",
-        "color": "#6ebe78",
-        "nombre": "verde",
-        "giro": -85
+        "giro": -133
        },
        {
         "mision": "puente",
         "color": "#a078cd",
         "nombre": "morado",
-        "giro": 95
+        "giro": -30
+       },
+       {
+        "mision": "renglon-naturaleza",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": 162
+       }
+      ]
+     },
+     {
+      "x": 1525,
+      "y": 1233,
+      "lleva": [
+       {
+        "mision": "renglon-pozo",
+        "color": "#5696de",
+        "nombre": "azul",
+        "giro": 150
+       },
+       {
+        "mision": "renglon-rondas",
+        "color": "#6ebe78",
+        "nombre": "verde",
+        "giro": 67
+       },
+       {
+        "mision": "renglon-cosas",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -133
+       }
+      ]
+     },
+     {
+      "x": 1433,
+      "y": 860,
+      "lleva": [
+       {
+        "mision": "renglon-cosas",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -150
+       },
+       {
+        "mision": "renglon-saludos",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -150
+       },
+       {
+        "mision": "renglon-nombres",
+        "color": "#f5a050",
+        "nombre": "naranja",
+        "giro": -90
+       }
+      ]
+     },
+     {
+      "x": 848,
+      "y": 903,
+      "lleva": [
+       {
+        "mision": "renglon-saludos",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -153
        }
       ]
      }
@@ -3445,13 +2801,13 @@
       "zona": "renglon-nombres-3",
       "bloqueos": [
        {
-        "x": 440,
-        "y": 1789,
+        "x": 1862,
+        "y": 972,
         "r": 85
        },
        {
-        "x": 275,
-        "y": 1046,
+        "x": 1909,
+        "y": 1389,
         "r": 85
        }
       ]
@@ -3460,13 +2816,13 @@
       "zona": "renglon-rondas-3",
       "bloqueos": [
        {
-        "x": 2102,
-        "y": 1534,
+        "x": 709,
+        "y": 2261,
         "r": 85
        },
        {
-        "x": 2059,
-        "y": 2315,
+        "x": 716,
+        "y": 2316,
         "r": 85
        }
       ]
@@ -3475,13 +2831,13 @@
       "zona": "renglon-animales-3",
       "bloqueos": [
        {
-        "x": 1574,
-        "y": 535,
+        "x": 213,
+        "y": 1039,
         "r": 85
        },
        {
-        "x": 1574,
-        "y": 535,
+        "x": 461,
+        "y": 1559,
         "r": 85
        }
       ]
@@ -3493,693 +2849,693 @@
       "y": 0,
       "r": 300,
       "zona": "renglon-saludos",
-      "retraso": 0.58
+      "retraso": 0.71
      },
      {
       "x": 300,
       "y": 0,
       "r": 300,
       "zona": "renglon-saludos",
-      "retraso": 0.51
+      "retraso": 0.6
      },
      {
       "x": 600,
       "y": 0,
       "r": 300,
       "zona": "renglon-saludos-2",
-      "retraso": 0.52
+      "retraso": 0.54
      },
      {
       "x": 900,
       "y": 0,
       "r": 300,
-      "zona": "renglon-animales",
-      "retraso": 0.47
+      "zona": "renglon-saludos-2",
+      "retraso": 0.54
      },
      {
       "x": 1200,
       "y": 0,
       "r": 300,
-      "zona": "renglon-animales-3",
-      "retraso": 0.45
+      "zona": "renglon-nombres",
+      "retraso": 0.54
      },
      {
       "x": 1500,
       "y": 0,
       "r": 300,
-      "zona": "renglon-animales-3",
-      "retraso": 0.45
-     },
-     {
-      "x": 1800,
-      "y": 0,
-      "r": 300,
-      "zona": "renglon-cosas",
-      "retraso": 0.47
-     },
-     {
-      "x": 2100,
-      "y": 0,
-      "r": 300,
-      "zona": "renglon-cosas-3",
-      "retraso": 0.46
-     },
-     {
-      "x": 2400,
-      "y": 0,
-      "r": 300,
-      "zona": "renglon-cosas-3",
+      "zona": "renglon-nombres",
       "retraso": 0.53
      },
      {
+      "x": 1800,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres-2",
+      "retraso": 0.55
+     },
+     {
+      "x": 2100,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.64
+     },
+     {
+      "x": 2400,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.75
+     },
+     {
       "x": 0,
       "y": 300,
       "r": 300,
       "zona": "renglon-saludos",
-      "retraso": 0.4
+      "retraso": 0.56
      },
      {
       "x": 300,
       "y": 300,
       "r": 300,
       "zona": "renglon-saludos",
-      "retraso": 0.3
+      "retraso": 0.41
      },
      {
       "x": 600,
       "y": 300,
       "r": 300,
       "zona": "renglon-saludos-2",
+      "retraso": 0.34
+     },
+     {
+      "x": 900,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-saludos-2",
+      "retraso": 0.33
+     },
+     {
+      "x": 1200,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-nombres",
+      "retraso": 0.34
+     },
+     {
+      "x": 1500,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-nombres",
       "retraso": 0.31
      },
      {
-      "x": 900,
-      "y": 300,
-      "r": 300,
-      "zona": "renglon-animales",
-      "retraso": 0.26
-     },
-     {
-      "x": 1200,
-      "y": 300,
-      "r": 300,
-      "zona": "renglon-animales-3",
-      "retraso": 0.25
-     },
-     {
-      "x": 1500,
-      "y": 300,
-      "r": 300,
-      "zona": "renglon-animales-3",
-      "retraso": 0.4
-     },
-     {
       "x": 1800,
       "y": 300,
       "r": 300,
-      "zona": "renglon-cosas",
-      "retraso": 0.26
+      "zona": "renglon-nombres-2",
+      "retraso": 0.35
      },
      {
       "x": 2100,
       "y": 300,
       "r": 300,
-      "zona": "renglon-cosas-3",
-      "retraso": 0.25
+      "zona": "renglon-nombres-3",
+      "retraso": 0.45
      },
      {
       "x": 2400,
       "y": 300,
       "r": 300,
-      "zona": "renglon-cosas-3",
-      "retraso": 0.36
+      "zona": "renglon-nombres-3",
+      "retraso": 0.6
      },
      {
       "x": 0,
       "y": 600,
       "r": 300,
       "zona": "renglon-saludos",
-      "retraso": 0.28
+      "retraso": 0.46
      },
      {
       "x": 300,
       "y": 600,
       "r": 300,
       "zona": "renglon-saludos",
-      "retraso": 0.1
+      "retraso": 0.26
      },
      {
       "x": 600,
       "y": 600,
       "r": 300,
-      "zona": "renglon-saludos-2",
-      "retraso": 0.1
+      "zona": "renglon-saludos",
+      "retraso": 0.13
      },
      {
       "x": 900,
       "y": 600,
       "r": 300,
-      "zona": "renglon-animales",
-      "retraso": 0.08
+      "zona": "renglon-saludos-3",
+      "retraso": 0.12
      },
      {
       "x": 1200,
       "y": 600,
       "r": 300,
-      "zona": "renglon-animales-3",
-      "retraso": 0.4
+      "zona": "renglon-nombres",
+      "retraso": 0.18
      },
      {
       "x": 1500,
       "y": 600,
       "r": 300,
-      "zona": "renglon-animales-3",
-      "retraso": 0.4
+      "zona": "renglon-nombres",
+      "retraso": 0.11
      },
      {
       "x": 1800,
       "y": 600,
       "r": 300,
-      "zona": "renglon-animales-3",
-      "retraso": 0.4
+      "zona": "renglon-nombres-3",
+      "retraso": 0.17
      },
      {
       "x": 2100,
       "y": 600,
       "r": 300,
-      "zona": "renglon-cosas-3",
-      "retraso": 0.05
+      "zona": "renglon-nombres-3",
+      "retraso": 0.3
      },
      {
       "x": 2400,
       "y": 600,
       "r": 300,
-      "zona": "renglon-cosas-3",
-      "retraso": 0.26
+      "zona": "renglon-nombres-3",
+      "retraso": 0.49
      },
      {
       "x": 0,
       "y": 900,
       "r": 300,
       "zona": "renglon-saludos",
-      "retraso": 0.29
+      "retraso": 0.45
      },
      {
       "x": 300,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.09
+     },
+     {
+      "x": 900,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-saludos-3",
+      "retraso": 0.09
+     },
+     {
+      "x": 1200,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-cosas-3",
+      "retraso": 0.07
+     },
+     {
+      "x": 1500,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-nombres-2",
+      "retraso": 0.13
+     },
+     {
+      "x": 1800,
       "y": 900,
       "r": 300,
       "zona": "renglon-nombres-3",
       "retraso": 0.4
      },
      {
-      "x": 600,
+      "x": 2100,
       "y": 900,
       "r": 300,
-      "zona": "renglon-saludos-3",
-      "retraso": 0.11
+      "zona": "renglon-nombres-3",
+      "retraso": 0.25
      },
      {
-      "x": 900,
+      "x": 2400,
       "y": 900,
       "r": 300,
-      "zona": "renglon-animales",
+      "zona": "renglon-nombres-3",
+      "retraso": 0.46
+     },
+     {
+      "x": 0,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 300,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-cosas",
       "retraso": 0.2
      },
      {
-      "x": 1200,
-      "y": 900,
+      "x": 900,
+      "y": 1200,
       "r": 300,
-      "zona": "renglon-animales-2",
-      "retraso": 0.17
+      "zona": "renglon-cosas-2",
+      "retraso": 0.15
+     },
+     {
+      "x": 1200,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-pozo",
+      "retraso": 0.15
      },
      {
       "x": 1500,
-      "y": 900,
+      "y": 1200,
       "r": 300,
-      "zona": "renglon-cosas",
+      "zona": "renglon-pozo",
       "retraso": 0.23
      },
      {
       "x": 1800,
-      "y": 900,
-      "r": 300,
-      "zona": "renglon-cosas-2",
-      "retraso": 0.17
-     },
-     {
-      "x": 2100,
-      "y": 900,
-      "r": 300,
-      "zona": "renglon-cosas-3",
-      "retraso": 0.19
-     },
-     {
-      "x": 2400,
-      "y": 900,
-      "r": 300,
-      "zona": "renglon-cosas-3",
-      "retraso": 0.31
-     },
-     {
-      "x": 0,
-      "y": 1200,
-      "r": 300,
-      "zona": "renglon-saludos-3",
-      "retraso": 0.43
-     },
-     {
-      "x": 300,
       "y": 1200,
       "r": 300,
       "zona": "renglon-nombres-3",
       "retraso": 0.4
      },
      {
-      "x": 600,
-      "y": 1200,
-      "r": 300,
-      "zona": "renglon-saludos-3",
-      "retraso": 0.29
-     },
-     {
-      "x": 900,
-      "y": 1200,
-      "r": 300,
-      "zona": "renglon-pozo",
-      "retraso": 0.2
-     },
-     {
-      "x": 1200,
-      "y": 1200,
-      "r": 300,
-      "zona": "renglon-pozo",
-      "retraso": 0.11
-     },
-     {
-      "x": 1500,
-      "y": 1200,
-      "r": 300,
-      "zona": "renglon-rondas",
-      "retraso": 0.16
-     },
-     {
-      "x": 1800,
-      "y": 1200,
-      "r": 300,
-      "zona": "renglon-rondas",
-      "retraso": 0.14
-     },
-     {
       "x": 2100,
       "y": 1200,
-      "r": 300,
-      "zona": "renglon-rondas-3",
-      "retraso": 0.12
-     },
-     {
-      "x": 2400,
-      "y": 1200,
-      "r": 300,
-      "zona": "renglon-rondas-3",
-      "retraso": 0.3
-     },
-     {
-      "x": 0,
-      "y": 1500,
-      "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.52
-     },
-     {
-      "x": 300,
-      "y": 1500,
       "r": 300,
       "zona": "renglon-nombres-3",
       "retraso": 0.4
      },
      {
-      "x": 600,
-      "y": 1500,
-      "r": 300,
-      "zona": "renglon-pozo",
-      "retraso": 0.41
-     },
-     {
-      "x": 900,
-      "y": 1500,
-      "r": 300,
-      "zona": "renglon-pozo",
-      "retraso": 0.21
-     },
-     {
-      "x": 1200,
-      "y": 1500,
-      "r": 300,
-      "zona": "renglon-pozo",
-      "retraso": 0.12
-     },
-     {
-      "x": 1500,
-      "y": 1500,
-      "r": 300,
-      "zona": "renglon-rondas",
-      "retraso": 0.16
-     },
-     {
-      "x": 1800,
-      "y": 1500,
-      "r": 300,
-      "zona": "renglon-rondas-3",
-      "retraso": 0.4
-     },
-     {
-      "x": 2100,
-      "y": 1500,
-      "r": 300,
-      "zona": "renglon-rondas-3",
-      "retraso": 0.4
-     },
-     {
       "x": 2400,
-      "y": 1500,
+      "y": 1200,
       "r": 300,
       "zona": "renglon-rondas-3",
-      "retraso": 0.3
+      "retraso": 0.46
      },
      {
       "x": 0,
-      "y": 1800,
+      "y": 1500,
       "r": 300,
-      "zona": "renglon-nombres",
+      "zona": "renglon-animales",
       "retraso": 0.38
      },
      {
       "x": 300,
-      "y": 1800,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-pozo",
+      "retraso": 0.08
+     },
+     {
+      "x": 1500,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-rondas",
+      "retraso": 0.17
+     },
+     {
+      "x": 1800,
+      "y": 1500,
       "r": 300,
       "zona": "renglon-nombres-3",
       "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-animales",
+      "retraso": 0.41
+     },
+     {
+      "x": 300,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-animales",
+      "retraso": 0.23
      },
      {
       "x": 600,
       "y": 1800,
       "r": 300,
-      "zona": "renglon-nombres-3",
-      "retraso": 0.4
+      "zona": "renglon-animales",
+      "retraso": 0.18
      },
      {
       "x": 900,
       "y": 1800,
       "r": 300,
-      "zona": "renglon-nombres-3",
-      "retraso": 0.19
+      "zona": "renglon-animales-3",
+      "retraso": 0.13
      },
      {
       "x": 1200,
       "y": 1800,
       "r": 300,
-      "zona": "renglon-nombres-3",
-      "retraso": 0.3
+      "zona": "renglon-animales-3",
+      "retraso": 0.23
      },
      {
       "x": 1500,
       "y": 1800,
       "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.29
+      "zona": "renglon-rondas",
+      "retraso": 0.14
      },
      {
       "x": 1800,
       "y": 1800,
       "r": 300,
       "zona": "renglon-rondas-2",
-      "retraso": 0.23
+      "retraso": 0.04
      },
      {
       "x": 2100,
       "y": 1800,
       "r": 300,
       "zona": "renglon-rondas-3",
-      "retraso": 0.4
+      "retraso": 0.15
      },
      {
       "x": 2400,
       "y": 1800,
       "r": 300,
       "zona": "renglon-rondas-3",
-      "retraso": 0.43
+      "retraso": 0.34
      },
      {
       "x": 0,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.33
+      "zona": "renglon-animales",
+      "retraso": 0.54
      },
      {
       "x": 300,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.12
+      "zona": "renglon-naturaleza",
+      "retraso": 0.33
      },
      {
       "x": 600,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-nombres-3",
+      "zona": "renglon-rondas-3",
       "retraso": 0.4
      },
      {
       "x": 900,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-nombres-3",
-      "retraso": 0.03
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
      },
      {
       "x": 1200,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-nombres-3",
-      "retraso": 0.24
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.2
      },
      {
       "x": 1500,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.08
+      "zona": "renglon-rondas",
+      "retraso": 0.32
      },
      {
       "x": 1800,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-naturaleza-3",
-      "retraso": 0.1
+      "zona": "renglon-rondas-2",
+      "retraso": 0.25
      },
      {
       "x": 2100,
       "y": 2100,
       "r": 300,
-      "zona": "renglon-rondas-3",
-      "retraso": 0.4
+      "zona": "renglon-rondas-2",
+      "retraso": 0.32
      },
      {
       "x": 2400,
       "y": 2100,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.45
+     },
+     {
+      "x": 0,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.59
+     },
+     {
+      "x": 300,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.31
+     },
+     {
+      "x": 1500,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.48
+     },
+     {
+      "x": 1800,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.47
+     },
+     {
+      "x": 2100,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.51
+     },
+     {
+      "x": 2400,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.62
+     },
+     {
+      "x": 0,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.7
+     },
+     {
+      "x": 300,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.55
+     },
+     {
+      "x": 600,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.46
+     },
+     {
+      "x": 900,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2700,
       "r": 300,
       "zona": "renglon-naturaleza-3",
       "retraso": 0.5
      },
      {
-      "x": 0,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.41
-     },
-     {
-      "x": 300,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.27
-     },
-     {
-      "x": 600,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-nombres-2",
-      "retraso": 0.21
-     },
-     {
-      "x": 900,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-nombres-3",
-      "retraso": 0.24
-     },
-     {
-      "x": 1200,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.26
-     },
-     {
       "x": 1500,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.14
-     },
-     {
-      "x": 1800,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-naturaleza-3",
-      "retraso": 0.15
-     },
-     {
-      "x": 2100,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-rondas-3",
-      "retraso": 0.4
-     },
-     {
-      "x": 2400,
-      "y": 2400,
-      "r": 300,
-      "zona": "renglon-naturaleza-3",
-      "retraso": 0.51
-     },
-     {
-      "x": 0,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.56
-     },
-     {
-      "x": 300,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.47
-     },
-     {
-      "x": 600,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-nombres-2",
-      "retraso": 0.43
-     },
-     {
-      "x": 900,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-nombres-3",
-      "retraso": 0.45
-     },
-     {
-      "x": 1200,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.42
-     },
-     {
-      "x": 1500,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.35
-     },
-     {
-      "x": 1800,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-naturaleza-3",
-      "retraso": 0.36
-     },
-     {
-      "x": 2100,
-      "y": 2700,
-      "r": 300,
-      "zona": "renglon-rondas-3",
-      "retraso": 0.4
-     },
-     {
-      "x": 2400,
       "y": 2700,
       "r": 300,
       "zona": "renglon-naturaleza-3",
       "retraso": 0.61
      },
      {
-      "x": 0,
-      "y": 3000,
+      "x": 1800,
+      "y": 2700,
       "r": 300,
-      "zona": "renglon-nombres",
-      "retraso": 0.74
-     },
-     {
-      "x": 300,
-      "y": 3000,
-      "r": 300,
-      "zona": "renglon-nombres",
+      "zona": "renglon-rondas-2",
       "retraso": 0.68
      },
      {
+      "x": 2100,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.71
+     },
+     {
+      "x": 2400,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.8
+     },
+     {
+      "x": 0,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.85
+     },
+     {
+      "x": 300,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.73
+     },
+     {
       "x": 600,
       "y": 3000,
       "r": 300,
-      "zona": "renglon-nombres-2",
-      "retraso": 0.64
+      "zona": "renglon-naturaleza",
+      "retraso": 0.67
      },
      {
       "x": 900,
       "y": 3000,
       "r": 300,
-      "zona": "renglon-nombres-2",
-      "retraso": 0.66
+      "zona": "renglon-naturaleza",
+      "retraso": 0.67
      },
      {
       "x": 1200,
       "y": 3000,
       "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.61
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.7
      },
      {
       "x": 1500,
       "y": 3000,
       "r": 300,
-      "zona": "renglon-naturaleza",
-      "retraso": 0.57
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.79
      },
      {
       "x": 1800,
       "y": 3000,
       "r": 300,
-      "zona": "renglon-naturaleza-3",
-      "retraso": 0.57
+      "zona": "renglon-rondas-2",
+      "retraso": 0.89
      },
      {
       "x": 2100,
       "y": 3000,
       "r": 300,
-      "zona": "renglon-naturaleza-3",
-      "retraso": 0.63
+      "zona": "renglon-rondas-2",
+      "retraso": 0.92
      },
      {
       "x": 2400,
       "y": 3000,
       "r": 300,
-      "zona": "renglon-naturaleza-3",
-      "retraso": 0.75
+      "zona": "renglon-rondas-2",
+      "retraso": 0.99
      }
     ],
     "tramos": [
@@ -4192,54 +3548,20 @@
         860
        ],
        [
-        573,
-        895
+        527,
+        837
        ],
        [
-        757,
-        969
+        780,
+        831
        ],
        [
-        963,
-        946
+        1032,
+        826
        ],
        [
-        1146,
-        874
-       ],
-       [
-        1307,
-        946
-       ],
-       [
-        1399,
-        1055
-       ],
-       [
-        1559,
-        946
-       ]
-      ]
-     },
-     {
-      "nombre": "rojo",
-      "color": "#e25c54",
-      "puntos": [
-       [
-        1559,
-        946
-       ],
-       [
-        1834,
-        860
-       ],
-       [
-        2064,
-        760
-       ],
-       [
-        2137,
-        616
+        1284,
+        774
        ]
       ]
      },
@@ -4248,122 +3570,44 @@
       "color": "#5696de",
       "puntos": [
        [
-        894,
-        989
-       ],
-       [
-        1032,
-        1181
-       ],
-       [
-        940,
-        1319
-       ],
-       [
-        883,
-        1491
-       ],
-       [
-        986,
-        1606
-       ],
-       [
-        1192,
-        1677
-       ],
-       [
-        1353,
-        1835
-       ],
-       [
-        1307,
-        2050
-       ],
-       [
-        1124,
-        2179
-       ],
-       [
-        963,
-        2294
-       ],
-       [
-        757,
-        2394
-       ],
-       [
-        527,
-        2523
-       ],
-       [
-        355,
-        2615
-       ]
-      ]
-     },
-     {
-      "nombre": "morado",
-      "color": "#a078cd",
-      "puntos": [
-       [
-        1124,
-        2179
-       ],
-       [
         1284,
-        2271
+        774
+       ],
+       [
+        1376,
+        946
        ],
        [
         1468,
-        2279
+        1204
        ],
        [
-        1605,
-        2231
-       ]
-      ]
-     },
-     {
-      "nombre": "morado",
-      "color": "#a078cd",
-      "puntos": [
-       [
-        1605,
-        2231
+        1445,
+        1347
        ],
        [
-        1743,
-        2337
+        1422,
+        1491
        ],
        [
-        1880,
-        2466
+        1284,
+        1720
        ],
        [
-        1972,
-        2615
-       ]
-      ]
-     },
-     {
-      "nombre": "amarillo",
-      "color": "#f6c744",
-      "puntos": [
-       [
-        1146,
-        874
+        1101,
+        1892
        ],
        [
-        1296,
-        788
+        1009,
+        2122
        ],
        [
-        1399,
-        674
+        1032,
+        2380
        ],
        [
-        1410,
-        559
+        1009,
+        2652
        ]
       ]
      },
@@ -4372,16 +3616,56 @@
       "color": "#f08ca0",
       "puntos": [
        [
-        573,
-        895
+        780,
+        831
        ],
        [
-        493,
-        751
+        768,
+        768
        ],
        [
-        470,
-        645
+        757,
+        717
+       ]
+      ]
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        1376,
+        946
+       ],
+       [
+        1192,
+        989
+       ],
+       [
+        986,
+        998
+       ]
+      ]
+     },
+     {
+      "nombre": "amarillo",
+      "color": "#f6c744",
+      "puntos": [
+       [
+        1284,
+        1720
+       ],
+       [
+        1078,
+        1640
+       ],
+       [
+        871,
+        1577
+       ],
+       [
+        688,
+        1554
        ]
       ]
      },
@@ -4390,16 +3674,20 @@
       "color": "#f5a050",
       "puntos": [
        [
-        757,
-        2394
+        1284,
+        774
        ],
        [
-        734,
-        2265
+        1422,
+        751
        ],
        [
-        688,
-        2064
+        1582,
+        760
+       ],
+       [
+        1743,
+        837
        ]
       ]
      },
@@ -4408,36 +3696,64 @@
       "color": "#6ebe78",
       "puntos": [
        [
-        1559,
-        946
+        1468,
+        1204
        ],
        [
-        1743,
-        1147
-       ],
-       [
-        1834,
+        1605,
         1347
        ],
        [
-        1823,
+        1720,
+        1491
+       ],
+       [
+        1777,
         1606
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1101,
+        1892
        ],
        [
-        1903,
-        1778
-       ],
-       [
-        1869,
+        963,
         1978
        ],
        [
-        1743,
-        2079
+        837,
+        2021
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1284,
+        1720
        ],
        [
-        1639,
-        2136
+        1513,
+        1763
+       ],
+       [
+        1743,
+        1835
+       ],
+       [
+        1949,
+        1950
+       ],
+       [
+        2064,
+        2021
        ]
       ]
      },
@@ -4446,12 +3762,12 @@
       "color": "#5696de",
       "puntos": [
        [
-        1032,
-        1181
+        1445,
+        1347
        ],
        [
-        1146,
-        1276
+        1284,
+        1353
        ]
       ]
      },
@@ -4460,24 +3776,20 @@
       "color": "#78cdeb",
       "puntos": [
        [
-        516,
-        1892
+        1743,
+        837
        ],
        [
-        390,
-        1720
+        1915,
+        1032
        ],
        [
-        367,
-        1491
+        1949,
+        1290
        ],
        [
-        298,
-        1233
-       ],
-       [
-        252,
-        860
+        1846,
+        1548
        ]
       ],
       "zona": "renglon-nombres-3"
@@ -4487,28 +3799,16 @@
       "color": "#b07a4c",
       "puntos": [
        [
-        1995,
-        1434
+        837,
+        2021
        ],
        [
-        2132,
-        1563
+        699,
+        2279
        ],
        [
-        2178,
-        1720
-       ],
-       [
-        2132,
-        2007
-       ],
-       [
-        2064,
-        2294
-       ],
-       [
-        2006,
-        2523
+        803,
+        2500
        ]
       ],
       "zona": "renglon-rondas-3"
@@ -4518,16 +3818,20 @@
       "color": "#e25c54",
       "puntos": [
        [
-        1330,
-        588
+        252,
+        860
        ],
        [
-        1513,
-        516
+        195,
+        1118
        ],
        [
-        1697,
-        573
+        275,
+        1563
+       ],
+       [
+        688,
+        1554
        ]
       ],
       "zona": "renglon-animales-3"
@@ -5181,6 +4485,10 @@
    "es": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!",
    "en": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!"
   },
+  "entrada-materia": {
+   "es": "¿Qué quieres aprender hoy?",
+   "en": "¿Qué quieres aprender hoy?"
+  },
   "cuento-preguntas": {
    "es": "Ahora cuéntame qué recuerdas del cuento.",
    "en": "Ahora cuéntame qué recuerdas del cuento."
@@ -5188,10 +4496,6 @@
   "cuento-otra-vez": {
    "es": "Casi. Si quieres, toca el libro para ver el cuento otra vez.",
    "en": "Casi. Si quieres, toca el libro para ver el cuento otra vez."
-  },
-  "entrada-materia": {
-   "es": "¿Qué quieres aprender hoy?",
-   "en": "¿Qué quieres aprender hoy?"
   }
  },
  "imagenes": {

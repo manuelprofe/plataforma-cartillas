@@ -47,13 +47,18 @@ function atender(base) {
     }
     if (p === '/rest/v1/estudiantes') {
       if (m === 'GET') {
-        if (u.searchParams.get('select') === 'grupo_id') return { json: base.ninos.map((n) => ({ grupo_id: n.grupo_id })) };
-        return { json: base.ninos.map(({ id, apodo, avatar, autorizacion }) => ({ id, apodo, avatar, autorizacion })) };
+        if (u.searchParams.get('select')?.startsWith('grupo_id')) return { json: base.ninos.map((n) => ({ grupo_id: n.grupo_id, archivado_en: n.archivado_en ?? null })) };
+        return { json: base.ninos.map(({ id, apodo, avatar, autorizacion, archivado_en = null }) => ({ id, apodo, avatar, autorizacion, archivado_en })) };
       }
       const n = base.ninos.find((x) => x.id === eq('id'));
       if (!n) return { json: [] };
       if (m === 'PATCH') { Object.assign(n, cuerpo); return { json: [n] }; }
       if (m === 'DELETE') { base.ninos = base.ninos.filter((x) => x !== n); base.estrellas = base.estrellas.filter((e) => e.estudiante_id !== n.id); return { json: [n] }; }
+    }
+    if (p === '/rest/v1/rpc/archivar_estudiante') {
+      const n = base.ninos.find((x) => x.id === cuerpo.p_estudiante);
+      if (n) n.archivado_en = cuerpo.p_archivar ? '2026-11-30T12:00:00Z' : null;
+      return { status: 204 };
     }
     if (p === '/rest/v1/rpc/crear_estudiante') {
       if (!/^[0-9]{3}$/.test(cuerpo.p_pin)) return { status: 400, json: { message: 'El PIN son tres imágenes' } };
@@ -313,16 +318,20 @@ try {
     await p.goBack();
     await p.waitForSelector('.nino');
 
-    // Retirar con confirmación.
+    // Archivar con confirmación: nada se borra y se puede devolver al grupo.
     await p.click('button[aria-label="Opciones de Marcos"]');
-    await p.click('.nino:has-text("Marcos") button:has-text("Retirar del grupo")');
-    await p.waitForSelector('text=¿Retirar a Marcos?');
+    await p.click('.nino:has-text("Marcos") button:text-is("Archivar")');
+    await p.waitForSelector('text=¿Archivar a Marcos?');
     await p.click('.nino:has-text("Marcos") button:text-is("No")');
-    comprobar(base.ninos.some((n) => n.apodo === 'Marcos'), 'responder No no retira');
-    await p.click('.nino:has-text("Marcos") button:has-text("Retirar del grupo")');
-    await p.click('.nino:has-text("Marcos") button:has-text("Sí, retirar")');
-    await p.waitForFunction(() => !document.body.innerText.includes('Marcos'));
-    comprobar(!base.ninos.some((n) => n.apodo === 'Marcos'), 'retirar borra al niño tras confirmar');
+    comprobar(!base.ninos.find((n) => n.apodo === 'Marcos').archivado_en, 'responder No no archiva');
+    await p.click('.nino:has-text("Marcos") button:text-is("Archivar")');
+    await p.click('.nino:has-text("Marcos") button:has-text("Sí, archivar")');
+    await p.waitForSelector('.panel:has-text("Niños archivados") :text("Marcos")');
+    comprobar(base.ninos.some((n) => n.apodo === 'Marcos' && n.archivado_en) && !(await p.locator('.nino:has-text("Marcos") button[aria-label="Opciones de Marcos"]').count()), 'archivar lo saca del grupo sin borrarlo');
+    await foto(p, '12-archivado-390');
+    await p.click('.panel:has-text("Niños archivados") button:has-text("Devolver al grupo")');
+    await p.waitForSelector('button[aria-label="Opciones de Marcos"]');
+    comprobar(!base.ninos.find((n) => n.apodo === 'Marcos').archivado_en, 'devolver al grupo lo trae de vuelta');
 
     // Sin red: lo que cambia datos se apaga con "Necesita internet".
     await c.setOffline(true);

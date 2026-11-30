@@ -201,3 +201,13 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
 - Íconos de la app y del enlace con Goma (`public/iconos-app/`, `public/marca/compartir.jpg`, og:image).
 - Pendiente (Manuel eligió "desactivar" el 30 nov): ficha para desactivar colegio, archivar grupos y niños en
   vez de borrarlos (los datos alimentan los tableros), "Descargar en Excel" y foto mensual del avance.
+
+## Nada se borra (30 nov, migración 019 escrita; Manuel la corre después)
+- `supabase/migraciones/019-nada-se-borra.sql` (prueba local: `supabase/prueba_019.sql`, 22 comprobaciones). Colegios con
+  `activo` (solo el dueño, `cambiar_colegio_activo`), `grupos.archivado_en` y `estudiantes.archivado_en`
+  (`archivar_grupo`, `archivar_estudiante`); ya no se borran colegios, grupos ni niños.
+- App: el docente archiva niños (en vez de "Retirar") y grupos, y los saca del archivo; el dueño desactiva y
+  reactiva colegios en su ficha; el coordinador elige si incluir grupos archivados; "Descargar en Excel" en los
+  tres tableros (`src/adultos/tablero/excel.ts`, .xlsx sin librería). Todo lee con respaldo si la 019 aún no está.
+- Pendiente de la ficha: foto mensual del avance (otra migración) y ver el avance de un grupo archivado sin sacarlo.
+- Ojo: `scripts/pruebas/calendario.mjs` falla también sin estos cambios (depende de la fecha); revisar.

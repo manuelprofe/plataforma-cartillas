@@ -23,6 +23,8 @@ export interface Nino {
   avatar: string;
   /** Fecha (AAAA-MM-DD) en que se recibió la autorización; null si falta. */
   autorizacion: string | null;
+  /** Desde cuándo está archivado (migración 019); los archivados no salen en el grupo. */
+  archivado_en?: string | null;
 }
 
 export interface Heroe {
@@ -143,16 +145,44 @@ async function leerGrupos(): Promise<GrupoDoc[]> {
   const ids = codigos.map((c) => c.grupo_id).join(',');
   const [grupos, filas] = await Promise.all([
     leer<Omit<GrupoDoc, 'codigo' | 'ninos'>>('grupos', `select=id,nombre,grado,colegio_id,cartilla_id&id=in.(${ids})&order=nombre.asc`),
-    leer<{ grupo_id: string }>('estudiantes', `select=grupo_id&grupo_id=in.(${ids})`),
+    leerSinArchivo<{ grupo_id: string; archivado_en?: string | null }>('estudiantes', `select=grupo_id,archivado_en&grupo_id=in.(${ids})`, `select=grupo_id&grupo_id=in.(${ids})`),
   ]);
-  return grupos.map((g) => ({ ...g, codigo: codigos.find((c) => c.grupo_id === g.id)?.codigo ?? '', ninos: filas.filter((f) => f.grupo_id === g.id).length }));
+  return grupos.map((g) => ({ ...g, codigo: codigos.find((c) => c.grupo_id === g.id)?.codigo ?? '', ninos: filas.filter((f) => f.grupo_id === g.id && !f.archivado_en).length }));
+}
+
+/**
+ * Lee con la columna archivado_en (migración 019). Si la base todavía no la tiene, lee sin ella:
+ * así nada se rompe entre que se publica la app y se corre la migración.
+ */
+async function leerSinArchivo<T>(tabla: string, consulta: string, sinColumna: string): Promise<T[]> {
+  try {
+    return await leer<T>(tabla, consulta);
+  } catch (e) {
+    if (e instanceof ErrorCuenta && (e.falla === 'red' || e.falla === 'credenciales')) throw e;
+    return leer<T>(tabla, sinColumna);
+  }
+}
+
+/** Grupos del docente que están en el archivo (sin código: ya no dejan entrar). */
+export async function gruposArchivados(): Promise<{ id: string; nombre: string; grado: string; archivado_en: string }[]> {
+  try {
+    return await leer('grupos', 'select=id,nombre,grado,archivado_en&archivado_en=not.is.null&order=nombre.asc');
+  } catch {
+    return [];
+  }
+}
+
+/** Archiva un grupo (o lo saca del archivo): nada se borra y su avance sigue en los tableros. */
+export async function archivarGrupo(id: string, archivar = true) {
+  await rpc('archivar_grupo', { p_grupo: id, p_archivar: archivar });
 }
 
 const alfabetico = (a: Nino, b: Nino) => a.apodo.localeCompare(b.apodo, 'es', { sensitivity: 'base' });
 
 export async function cargarNinos(grupo: string): Promise<Nino[]> {
   try {
-    const filas = await leer<Nino>('estudiantes', `select=id,apodo,avatar,autorizacion&grupo_id=eq.${encodeURIComponent(grupo)}`);
+    const g = encodeURIComponent(grupo);
+    const filas = await leerSinArchivo<Nino>('estudiantes', `select=id,apodo,avatar,autorizacion,archivado_en&grupo_id=eq.${g}`, `select=id,apodo,avatar,autorizacion&grupo_id=eq.${g}`);
     const ninos = filas.sort(alfabetico);
     guardarLectura((l) => ((l.ninos ??= {})[grupo] = ninos));
     return ninos;
@@ -267,8 +297,8 @@ export async function cambiarPin(id: string): Promise<void> {
   pines.set(id, pin);
 }
 
-/** Retira al niño: la base borra su progreso, sus estrellas y su PIN con él. */
-export async function retirar(id: string) {
-  await escribir('estudiantes', 'DELETE', `id=eq.${encodeURIComponent(id)}&select=id`);
-  pines.delete(id);
+/** Archiva al niño (o lo devuelve al grupo): sale del grupo y su avance queda para los informes. */
+export async function archivarNino(id: string, archivar = true) {
+  await rpc('archivar_estudiante', { p_estudiante: id, p_archivar: archivar });
+  if (archivar) pines.delete(id);
 }

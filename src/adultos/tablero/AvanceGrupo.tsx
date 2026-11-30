@@ -1,6 +1,7 @@
 // Tablero del docente (/docente/grupos/:g/avance): cómo va su grupo en los juegos. Lo ve solo el
 // docente del grupo (la base lo decide con puedo_ver_estudiante). Sin rankings: la tabla va en
 // orden alfabético y "A quién apoyar" invita a acompañar, no a señalar.
+import { descargarTablero } from './excel';
 import { Boton, Encabezado, Panel, Vacio } from '../base';
 import { Cargado, useCarga, useTitulo } from '../comun';
 import { leer } from '../cuenta';
@@ -46,6 +47,7 @@ export function AvanceGrupo({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[] }
       <div className="cabeza-pagina">
         <Encabezado titulo={`Avance de ${grupo.nombre}`} meta={`En los juegos de la cartilla · se actualiza solo · ${hora}`} volver={volver} />
         <div className="no-imprimir">
+          <Boton icono="descargar" onClick={() => descargarTablero(`Avance ${grupo.nombre}`)}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
           <Boton icono="imprimir" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}/informe`}>Informe de periodo</Boton>
         </div>

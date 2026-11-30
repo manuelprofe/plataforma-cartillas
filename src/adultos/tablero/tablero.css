@@ -60,3 +60,7 @@
   .tablero__par { grid-template-columns: 1fr 1fr; }
   .tablero__seccion { font-size: 13px; margin: 0; }
 }
+
+/* Interruptor "incluir archivados" (019). */
+.t-interruptor { display: inline-flex; align-items: center; gap: var(--e-2, 8px); min-height: 48px; margin-bottom: var(--e-3, 12px); cursor: pointer; }
+.t-interruptor input { width: 22px; height: 22px; }

@@ -1,5 +1,5 @@
 // Docente (esqueleto §2, tanda 4): Inicio, Mis grupos, un Grupo (código, niños, autorización, PIN,
-// personaje, retirar) y Dar estrellas. Lo imprimible vive en Imprimibles.tsx.
+// personaje, archivar) y Dar estrellas. Lo imprimible vive en Imprimibles.tsx.
 // Inicio y Mis grupos nunca muestran apodos; solo el grupo y las estrellas los muestran, y ambos
 // van detrás de la cortina si se proyectó hace poco desde este aparato.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -7,7 +7,7 @@ import './docente.css';
 import { navegar } from '../navegacion';
 import { Boton, Encabezado, Enlace, Fila, Hueco, Panel, Farol, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
-import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, nombreColegio, ponerAutorizacion, ponerPersonaje, reconocidosHoy, retirar, type GrupoDoc, type Nino, type Paquete } from './docente';
+import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, nombreColegio, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
 import { darEstrellas, deshacer, olvidarRechazo, useCola, type Motivo } from './estrellas';
 import { Calcomania } from '../Calcomania';
@@ -214,10 +214,47 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
             <Panel titulo="Crear un grupo">
               <FormGrupo sinRed={sinRed} />
             </Panel>
+            <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
           </>
         )}
       </Cargado>
     </>
+  );
+}
+
+/** Grupos archivados: ya no dejan entrar, pero su avance sigue en los tableros y se pueden traer de vuelta. */
+function Archivados({ sinRed, alCambiar }: { sinRed: boolean; alCambiar: () => void }) {
+  const archivados = useCarga(gruposArchivados, 'grupos-archivados');
+  const [error, setError] = useState<string>();
+  const lista = (archivados.datos ?? []).filter((g) => g.archivado_en);
+  if (!lista.length) return null;
+  return (
+    <Panel titulo="Grupos archivados" filas>
+      <ul className="lista">
+        {lista.map((g) => (
+          <li key={g.id} className="item archivado">
+            <span>
+              <strong>{g.nombre}</strong>
+              <span className="meta"> · {g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · archivado el {fechaCorta(g.archivado_en.slice(0, 10))}</span>
+            </span>
+            <Boton
+              disabled={sinRed}
+              onClick={() =>
+                void archivarGrupo(g.id, false).then(
+                  () => (archivados.recargar(), alCambiar()),
+                  (e) => setError(textoAccion(e)),
+                )
+              }
+            >
+              Sacar del archivo
+            </Boton>
+          </li>
+        ))}
+      </ul>
+      <p className="mensaje mensaje--error panel__relleno" role="alert">
+        {error}
+      </p>
+    </Panel>
   );
 }
 
@@ -260,7 +297,10 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
   const id = decodeURIComponent(resto[0]);
   const sub = resto[1] ?? '';
   const grupos = useCarga(cargarGrupos, 'grupos');
-  const ninos = useCarga(() => cargarNinos(id), `ninos-${id}`);
+  const todos = useCarga(() => cargarNinos(id), `ninos-${id}`);
+  // Los archivados no cuentan en el grupo: solo se ven abajo, para devolverlos.
+  const ninos = { ...todos, datos: todos.datos?.filter((n) => !n.archivado_en) };
+  const archivadosNinos = todos.datos?.filter((n) => n.archivado_en) ?? [];
   const grupo = grupos.datos?.find((g) => g.id === id);
   // Los personajes son los de la cartilla del grupo: se piden cuando se sabe cuál es.
   const cartilla = grupo ? cartillaDeGrupo(grupo) : '';
@@ -280,7 +320,7 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
     return (
       <>
         <Encabezado titulo="Grupo" volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }} />
-        <Cargado carga={(!grupo ? grupos : !paquete.datos ? paquete : ninos) as typeof grupos}>{() => null}</Cargado>
+        <Cargado carga={(!grupo ? grupos : !paquete.datos ? paquete : todos) as typeof grupos}>{() => null}</Cargado>
       </>
     );
   return (
@@ -296,13 +336,14 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
       ) : sub === 'lista' ? (
         <ListaEstrellas grupo={grupo} ninos={ninos.datos} />
       ) : (
-        <Grupo grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} sinRed={sinRed} recargar={() => (ninos.recargar(), grupos.recargar())} />
+        <Grupo grupo={grupo} ninos={ninos.datos} archivados={archivadosNinos} paquete={paquete.datos} sinRed={sinRed} recargar={() => (todos.recargar(), grupos.recargar())} />
       )}
     </ConCortina>
   );
 }
 
-function Grupo({ grupo, ninos, paquete, sinRed, recargar }: { grupo: GrupoDoc; ninos: Nino[]; paquete: Paquete; sinRed: boolean; recargar: () => void }) {
+function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo: GrupoDoc; ninos: Nino[]; archivados: Nino[]; paquete: Paquete; sinRed: boolean; recargar: () => void }) {
+  const [errorArchivo, setErrorArchivo] = useState<string>();
   const campo = useRef<HTMLTextAreaElement>(null);
   const sinAutorizar = ninos.filter((n) => !n.autorizacion).length;
   return (
@@ -361,6 +402,38 @@ function Grupo({ grupo, ninos, paquete, sinRed, recargar }: { grupo: GrupoDoc; n
 
       <Panel titulo="Agregar niños">
         <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
+      </Panel>
+
+      {archivados.length > 0 && (
+        <Panel titulo="Niños archivados" filas>
+          <ul className="lista">
+            {archivados.map((n) => (
+              <li key={n.id} className="item archivado">
+                <span className="nino__fila">
+                  <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                  <span className="nino__apodo">{n.apodo}</span>
+                </span>
+                <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
+                  Devolver al grupo
+                </Boton>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
+
+      <Panel titulo="Archivar el grupo">
+        <p className="meta">Al terminar el año o si el grupo ya no se usa. El código deja de servir y el grupo sale de su lista, pero nada se borra: su avance sigue en los informes y tableros, y lo puede sacar del archivo cuando quiera.</p>
+        <Confirmar
+          etiqueta="Archivar el grupo"
+          pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
+          si="Sí, archivar"
+          disabled={sinRed}
+          alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
+        />
+        <p className="mensaje mensaje--error" role="alert">
+          {errorArchivo}
+        </p>
       </Panel>
     </>
   );
@@ -427,7 +500,7 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
             <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado. Se ve solo en la tarjeta impresa.', imprimir: true })}>
               Cambiar PIN
             </Boton>
-            <Confirmar etiqueta="Retirar del grupo" pregunta={`¿Retirar a ${n.apodo}? Se borran su progreso y sus calcomanías.`} si="Sí, retirar" disabled={bloqueado} alConfirmar={() => void hacer(() => retirar(n.id))} />
+            <Confirmar etiqueta="Archivar" pregunta={`¿Archivar a ${n.apodo}? Sale del grupo y ya no entra con su tarjeta; su avance y sus calcomanías quedan guardados.`} si="Sí, archivar" disabled={bloqueado} alConfirmar={() => void hacer(() => archivarNino(n.id))} />
           </div>
           {sinRed && <p className="meta">{SIN_INTERNET} para cambiar algo de un niño.</p>}
           {aviso && (

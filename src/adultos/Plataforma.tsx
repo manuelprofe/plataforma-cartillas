@@ -7,7 +7,7 @@ import { useState, type FormEvent } from 'react';
 import { navegar } from '../navegacion';
 import { Boton, Encabezado, Fila, Panel, Vacio } from './base';
 import { Campo, Cargado, Confirmar, FormInvitar, ListaInvitaciones, ListaPersonas, textoAccion, useCarga, useTitulo } from './comun';
-import { crearColegio, habilitarCartilla, listarCartillas, listarColegios, listarHabilitadas, listarInvitaciones, listarPersonas, listarVersiones, nombreCartilla, publicarCartilla, ultimaVersion, type CartillaCat, type Colegio, type Habilitada, type Invitacion, type Persona, type Version } from './datos';
+import { cambiarColegioActivo, crearColegio, habilitarCartilla, listarCartillas, listarColegios, listarHabilitadas, listarInvitaciones, listarPersonas, listarVersiones, nombreCartilla, publicarCartilla, ultimaVersion, type CartillaCat, type Colegio, type Habilitada, type Invitacion, type Persona, type Version } from './datos';
 
 /** Páginas del dueño que tienen datos. Devuelve null si la sección no es de este archivo. */
 export function PaginaDueno({ seccion, id, sinRed }: { seccion: string; id?: string; sinRed: boolean }) {
@@ -49,7 +49,7 @@ function Colegios() {
             <Panel filas>
               {colegios.map((c) => {
                 const n = habilitadas.filter((x) => x.colegio_id === c.id).length;
-                return <Fila key={c.id} ruta={`/plataforma/colegios/${c.id}`} icono="colegio" titulo={c.nombre} detalle={detalleColegio(c) || undefined} fin={<span className="meta">{n === 0 ? 'Sin cartilla' : n === 1 ? '1 cartilla' : `${n} cartillas`}</span>} />;
+                return <Fila key={c.id} ruta={`/plataforma/colegios/${c.id}`} icono="colegio" titulo={c.nombre} detalle={detalleColegio(c) || undefined} fin={<span className="meta">{c.activo === false ? 'Desactivado' : n === 0 ? 'Sin cartilla' : n === 1 ? '1 cartilla' : `${n} cartillas`}</span>} />;
               })}
             </Panel>
           )
@@ -137,6 +137,20 @@ function FichaColegio({ c, cartillas, habilitadas, versiones, personas, invitaci
   // Las publicadas, más las ocultas que este colegio ya usa.
   const visibles = cartillas.filter((k) => k.publicada || habilitadas.some((h) => h.cartilla_id === k.id));
 
+  const [errorEstado, setErrorEstado] = useState<string>();
+  const cambiarEstado = async (activo: boolean) => {
+    setOcupado(true);
+    setErrorEstado(undefined);
+    try {
+      await cambiarColegioActivo(c.id, activo);
+      recargar();
+    } catch (falla) {
+      setErrorEstado(textoAccion(falla));
+    } finally {
+      setOcupado(false);
+    }
+  };
+
   const habilitar = async (v: Version) => {
     setOcupado(true);
     setError(undefined);
@@ -206,6 +220,23 @@ function FichaColegio({ c, cartillas, habilitadas, versiones, personas, invitaci
         ) : (
           <ListaInvitaciones items={invitaciones} sinRed={sinRed} alCambiar={recargar} />
         )}
+      </Panel>
+
+      <Panel titulo="Estado del colegio">
+        {c.activo === false ? (
+          <>
+            <p className="meta">Desactivado: sus profes, su coordinador y sus niños no entran. Sus datos siguen guardados y cuentan en el tablero.</p>
+            <Confirmar principal etiqueta="Reactivar colegio" pregunta={`¿Reactivar ${c.nombre}? Todos vuelven a entrar como antes.`} si="Sí, reactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(true)} />
+          </>
+        ) : (
+          <>
+            <p className="meta">Si el colegio deja la plataforma, desactívelo. Nadie de ese colegio podrá entrar, pero nada se borra: su avance sigue en el tablero y se puede reactivar cuando quiera.</p>
+            <Confirmar etiqueta="Desactivar colegio" pregunta={`¿Desactivar ${c.nombre}? Sus profes, coordinador y niños dejarán de entrar.`} si="Sí, desactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(false)} />
+          </>
+        )}
+        <p className="mensaje mensaje--error" role="alert">
+          {errorEstado}
+        </p>
       </Panel>
     </>
   );

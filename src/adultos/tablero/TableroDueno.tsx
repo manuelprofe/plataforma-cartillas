@@ -1,5 +1,6 @@
 // Tablero del dueño (/plataforma/tablero): cómo va cada colegio. Lee las mismas cifras sumadas por
 // grupo que ve el coordinador (`cifras_grupos` con el colegio), más docentes y cartillas.
+import { descargarTablero } from './excel';
 import { Boton, Encabezado, Enlace, Panel, Vacio } from '../base';
 import { Cargado, useCarga, useTitulo } from '../comun';
 import { cifrasGrupos, listarColegios, listarHabilitadas, listarPersonas, type Cifra, type Colegio } from '../datos';
@@ -13,7 +14,8 @@ async function leerTablero(): Promise<Fila[]> {
   const [colegios, personas, habilitadas] = await Promise.all([listarColegios(), listarPersonas(), listarHabilitadas()]);
   const cifras = await Promise.all(colegios.map((c) => cifrasGrupos(c.id).catch(() => [] as Cifra[])));
   return colegios.map((c, i) => ({
-    c,
+    // Un colegio desactivado sigue contando (sus datos quedan), marcado como tal.
+    c: c.activo === false ? { ...c, nombre: `${c.nombre} (desactivado)` } : c,
     grupos: cifras[i],
     docentes: personas.filter((p) => p.colegio_id === c.id && p.rol === 'docente' && p.activo !== false).length,
     cartillas: habilitadas.filter((h) => h.colegio_id === c.id).length,
@@ -32,6 +34,7 @@ export function TableroDueno() {
       <div className="cabeza-pagina">
         <Encabezado titulo="Tablero de colegios" meta={`Se actualiza solo · ${hora}`} />
         <div className="no-imprimir">
+          <Boton icono="descargar" onClick={() => descargarTablero('Tablero de colegios')}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
         </div>
       </div>
@@ -50,7 +53,7 @@ export function TableroDueno() {
           const activos: Dato[] = filas
             .filter((f) => f.t.conCuenta)
             .map((f) => ({ etiqueta: f.c.nombre, nombre: f.c.nombre, valor: Math.round((f.t.semana / f.t.conCuenta) * 100), texto: porciento(f.t.semana, f.t.conCuenta) }));
-          const alertas = filas.flatMap((f) => {
+          const alertas = filas.filter((f) => f.c.activo !== false).flatMap((f) => {
             const a: { titulo: string; detalle?: string }[] = [];
             if (!f.cartillas) a.push({ titulo: `${f.c.nombre}: sin cartilla habilitada` });
             if (!f.docentes) a.push({ titulo: `${f.c.nombre}: sin docentes`, detalle: 'Invite al coordinador o a los docentes desde la ficha del colegio.' });

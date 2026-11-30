@@ -230,3 +230,6 @@ li:first-child > .estrella-fila { border-top: 0; }
 .dejar-tarea h3 { margin: 0; }
 @media (max-width: 480px) { .tarea__detalle { padding-left: var(--e-4); } }
 @media (prefers-reduced-motion: reduce) { .tarea__fila { transition: none; } }
+
+/* Grupos y niños archivados (019): nada se borra; se pueden traer de vuelta. */
+.item.archivado { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; color: var(--a-texto-suave, inherit); }

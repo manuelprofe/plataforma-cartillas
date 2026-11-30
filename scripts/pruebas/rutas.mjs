@@ -46,7 +46,7 @@ try {
   {
     const c = await contexto(navegador);
     // Un grupo "3B" sin niños para la cortina (se registra después, así que responde primero).
-    await c.route(/\/rest\/v1\/(rpc\/mis_codigos|grupos)/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(r.request().url().includes('mis_codigos') ? [{ grupo_id: 'g3b', codigo: 'K7M2P' }] : [{ id: 'g3b', nombre: '3B', grado: '3°', colegio_id: null }]) }));
+    await c.route(/\/rest\/v1\/(rpc\/mis_codigos|grupos)/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(r.request().url().includes('archivado_en') ? [] : r.request().url().includes('mis_codigos') ? [{ grupo_id: 'g3b', codigo: 'K7M2P' }] : [{ id: 'g3b', nombre: '3B', grado: '3°', colegio_id: null }]) }));
     const p = await c.newPage();
     const e = errores(p);
     await p.goto(url('/')); await listo(p);

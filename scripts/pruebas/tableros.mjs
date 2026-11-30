@@ -2,6 +2,7 @@
 // docentes y avance por grado) y dueño (colegios), a 390 y a 1280 con Supabase simulado.
 // También revisa el menú del docente: Biblioteca a la vista y, en computador, sin "Más".
 // Uso: `npm run build`, luego `node scripts/pruebas/tableros.mjs`.
+import { execFileSync } from 'node:child_process';
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
 
 const fallos = [];
@@ -35,6 +36,7 @@ function datos(u) {
   const p = u.pathname;
   const sel = u.searchParams.get('select') ?? '';
   if (p === '/rest/v1/rpc/mis_codigos') return { json: [{ grupo_id: 'g1', codigo: 'ABC123' }] };
+  if (p === '/rest/v1/grupos' && u.searchParams.get('archivado_en')) return { json: [] };
   if (p === '/rest/v1/grupos') return { json: [{ id: 'g1', nombre: '3B', grado: '3°', colegio_id: 'c1', cartilla_id: 'ingles-3' }] };
   if (p === '/rest/v1/estudiantes') return { json: sel.includes('apodo') ? NINOS : NINOS.map(() => ({ grupo_id: 'g1' })) };
   if (p === '/rest/v1/progreso_misiones') return { json: PROGRESO };
@@ -100,6 +102,12 @@ try {
     const ejec = await k.p.locator('.panel', { hasText: 'Ejecución del plan' }).innerText();
     comprobar(ejec.includes('Ana Docente') && ejec.includes('1 + 1') && ejec.includes('Luis Docente'), `${ancho}: ejecución del plan por docente`);
     comprobar((await k.p.locator('.panel', { hasText: 'Participación por grado' }).innerText()).includes('Grado 3°'), `${ancho}: participación por grado`);
+    // Descargar en Excel: un .xlsx de verdad, con las cifras de la pantalla.
+    const [descarga] = await Promise.all([k.p.waitForEvent('download'), k.p.click('button:has-text("Descargar en Excel")')]);
+    const ruta = `${CAPTURAS}/uso-y-avance-${ancho}.xlsx`;
+    await descarga.saveAs(ruta);
+    const zip = execFileSync('python3', ['-c', 'import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);w=z.read("xl/workbook.xml").decode();h=z.read("xl/worksheets/hoja1.xml").decode();print(w.count("<sheet "), "Resumen" in w, "de 38" in h, z.testzip())', ruta]).toString().trim().split(' ');
+    comprobar(descarga.suggestedFilename().endsWith('.xlsx') && Number(zip[0]) >= 3 && zip[1] === 'True' && zip[2] === 'True' && zip[3] === 'None', `${ancho}: Excel con ${zip[0]} hojas y el resumen`);
     comprobar(!(await k.p.locator('main').innerText()).includes('Beto'), `${ancho}: el coordinador no ve niños`);
     comprobar(!(await desborda(k.p)), `${ancho}: coordinador sin desborde`);
     await k.p.screenshot({ path: `${CAPTURAS}/tablero-colegio-${ancho}.png`, fullPage: true });

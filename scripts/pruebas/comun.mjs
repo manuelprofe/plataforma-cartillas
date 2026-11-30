@@ -143,7 +143,9 @@ export async function simularSupabase(contexto, extra = () => null) {
     const q = ruta.request();
     const url = new URL(q.url());
     pedidos.push({ metodo: q.method(), ruta: url.pathname + url.search, cuerpo: q.postData(), auth: q.headers().authorization });
-    const propio = await extra(url, q);
+    // Grupos archivados (migración 019): ninguno en estas pruebas.
+    const archivo = url.pathname === '/rest/v1/grupos' && url.searchParams.get('archivado_en') ? { json: [] } : null;
+    const propio = archivo ?? (await extra(url, q));
     const r = propio ?? (() => {
       const rol = /falso-(\w+)/.exec(q.headers().authorization ?? '')?.[1];
       if (url.pathname === '/rest/v1/rpc/mi_perfil' && rol) return { json: { rol, nombre: `Prueba ${rol}`, colegio_id: null, activo: true } };

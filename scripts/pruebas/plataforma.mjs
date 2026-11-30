@@ -30,6 +30,12 @@ function crearBase() {
     const cuerpo = q.postData() ? JSON.parse(q.postData()) : null;
     const filtro = u.searchParams.get('id')?.replace('eq.', '');
     b.llamadas.push({ m, t, q: u.search, cuerpo, quien });
+    if (t === 'rpc/cambiar_colegio_activo') {
+      if (quien !== 'dueno') return { status: 400, json: { message: 'Solo la administración de la plataforma activa o desactiva colegios' } };
+      const c = b.colegios.find((x) => x.id === cuerpo.p_colegio);
+      c.activo = cuerpo.p_activo;
+      return { status: 204 };
+    }
     if (t === 'colegios') {
       if (m === 'POST') { if (quien !== 'dueno') return { status: 403, json: { message: 'RLS' } }; const f = { id: id('col'), ...cuerpo }; b.colegios.push(f); return { status: 201, json: [f] }; }
       return { json: b.colegios };
@@ -179,6 +185,16 @@ try {
     const m = await medir(p);
     comprobar(!m.desborde && m.toque >= 48, `colegio sin desborde a 390, toque mínimo ${Math.round(m.toque)}`);
     await p.screenshot({ path: `${CAPTURAS}/plataforma-colegio-390.png`, fullPage: true });
+    // Desactivar el colegio (019): con confirmación, nada se borra y se puede reactivar.
+    await p.click('button:has-text("Desactivar colegio")');
+    await p.click('button:has-text("Sí, desactivar")');
+    await p.waitForSelector('button:has-text("Reactivar colegio")');
+    comprobar(base.colegios.find((c) => c.id === 'col-1').activo === false, 'desactivar el colegio lo deja inactivo sin borrarlo');
+    await p.locator('.panel:has-text("Estado del colegio")').screenshot({ path: `${CAPTURAS}/plataforma-colegio-desactivado-390.png` });
+    await p.click('button:has-text("Reactivar colegio")');
+    await p.click('button:has-text("Sí, reactivar")');
+    await p.waitForSelector('button:has-text("Desactivar colegio")');
+    comprobar(base.colegios.find((c) => c.id === 'col-1').activo === true, 'reactivar lo deja como estaba');
     // Lista de colegios y cuentas.
     await p.goto(url('/plataforma'));
     await p.waitForSelector('a.fila:has-text("I.E. Jorge Barco Mora")');

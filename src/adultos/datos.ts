@@ -10,6 +10,8 @@ export interface Colegio {
   nombre: string;
   municipio: string | null;
   convenio: string | null;
+  /** Falso si el administrador lo desactivó (migración 019): nadie entra, sus datos quedan. */
+  activo?: boolean;
 }
 export interface Persona {
   id: string;
@@ -85,7 +87,10 @@ export function estadoInvitacion(i: Invitacion, ahora = Date.now()): EstadoInvit
 
 // ---------------------------------------------------------------- Lecturas
 
-export const listarColegios = () => leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio&order=nombre.asc');
+export const listarColegios = () =>
+  leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio,activo&order=nombre.asc').catch(() => leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio&order=nombre.asc'));
+/** Desactiva o reactiva un colegio (solo el dueño). Nada se borra. */
+export const cambiarColegioActivo = (colegio: string, activo: boolean) => rpc('cambiar_colegio_activo', { p_colegio: colegio, p_activo: activo });
 export const listarHabilitadas = () => leer<Habilitada>('colegio_cartillas', 'select=colegio_id,cartilla_id,version');
 export const listarCartillas = () => leer<CartillaCat>('cartillas', 'select=id,titulo,materia,grado,publicada&order=materia.asc,grado.asc');
 /** "Inglés 3° · El Cuaderno de Goma". */

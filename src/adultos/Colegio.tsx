@@ -1,7 +1,9 @@
 // Coordinador (/colegio): docentes, invitaciones, grupos y cifras por grupo (esqueleto §3.1).
 // Nunca muestra niños: solo las cifras sumadas de `cifras_grupos`. El código de un grupo no se
 // ve aquí: el coordinador solo lo renueva.
+import { descargarTablero } from './tablero/excel';
 import { useState, type FormEvent } from 'react';
+import { leer } from './cuenta';
 import { Boton, Encabezado, Panel, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, FormInvitar, ListaInvitaciones, ListaPersonas, textoAccion, useCarga, useTitulo } from './comun';
 import { asignables, asignarDocente, cambiarCartillaGrupo, cifrasGrupos, crearGrupo, listarCartillas, listarGrupos, listarHabilitadas, listarInvitaciones, listarPersonas, nombreCartilla, renovarCodigo, type CartillaCat, type Cifra, type Grupo, type Habilitada, type Invitacion, type Persona } from './datos';
@@ -28,7 +30,9 @@ const juntar = (cs: Cuenta[]): Cuenta => cs.reduce((a, c) => ({ activos: a.activ
  */
 export function UsoYAvance() {
   useTitulo('Uso y avance');
-  const carga = useCarga(() => Promise.all([cifrasGrupos(), entregasColegio().catch(() => null)]), 'cifras');
+  // Los grupos archivados (019) siguen en las cifras; por defecto se ve solo lo activo.
+  const carga = useCarga(() => Promise.all([cifrasGrupos(), entregasColegio().catch(() => null), leer<{ id: string }>('grupos', 'select=id&archivado_en=not.is.null').catch(() => [])]), 'cifras');
+  const [conArchivo, setConArchivo] = useState(false);
   const hora = useEnVivo(carga.recargar, Boolean(carga.datos));
   const hoy = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
   return (
@@ -36,11 +40,19 @@ export function UsoYAvance() {
       <div className="cabeza-pagina">
         <Encabezado titulo="Uso y avance" meta={`${hoy} · se actualiza solo · ${hora}`} />
         <div className="no-imprimir">
+          <Boton icono="descargar" onClick={() => descargarTablero('Uso y avance')}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
         </div>
       </div>
       <Cargado carga={carga}>
-        {([grupos, entregas]) => {
+        {([todos, entregas, archivados]) => {
+          const fuera = new Set(archivados.map((g) => g.id));
+          const grupos = conArchivo ? todos : todos.filter((g) => !fuera.has(g.grupo_id));
+          const interruptor = fuera.size > 0 && (
+            <label className="no-imprimir t-interruptor">
+              <input type="checkbox" checked={conArchivo} onChange={(e) => setConArchivo(e.target.checked)} /> Incluir {fuera.size === 1 ? 'el grupo archivado' : `los ${fuera.size} grupos archivados`}
+            </label>
+          );
           if (grupos.length === 0)
             return (
               <Panel>
@@ -52,6 +64,7 @@ export function UsoYAvance() {
           const grados = [...new Set(grupos.map((g) => g.grado))].sort((a, b) => ordenGrado(a) - ordenGrado(b) || a.localeCompare(b));
           return (
             <>
+              {interruptor}
               <ResumenColegio grupos={grupos} entregas={entregas} orden={(a, b) => ordenGrado(a) - ordenGrado(b) || a.localeCompare(b)} />
               <h2 className="tablero__seccion">Por grado y grupo</h2>
               {grados.map((grado) => {

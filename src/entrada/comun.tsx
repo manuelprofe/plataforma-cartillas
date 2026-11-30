@@ -44,6 +44,12 @@ const TRAZOS: Record<string, ReactNode> = {
       <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
     </>
   ),
+  profe: (
+    <>
+      <rect x="3" y="3" width="18" height="12" rx="2" />
+      <path d="M7 8h6M7 11h4M8 21l2-6M16 21l-2-6" />
+    </>
+  ),
   si: <path d="M20 6 9 17l-5-5" />,
   no: <path d="M18 6 6 18M6 6l12 12" />,
 };

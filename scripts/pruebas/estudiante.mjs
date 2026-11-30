@@ -71,7 +71,7 @@ async function nuevo(navegador, progreso) {
 }
 
 /** Menor lado de los botones visibles del niño (sin la puerta del adulto ni lo que escribe el adulto). */
-const menorBoton = (p) => p.evaluate(() => Math.min(99, ...[...document.querySelectorAll('.nino button, .cambiar-jugador')].filter((b) => b.offsetParent && !b.closest('.nino--tarjeta') && !b.classList.contains('pie-familia')).map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })));
+const menorBoton = (p) => p.evaluate(() => Math.min(99, ...[...document.querySelectorAll('.nino button, .cambiar-jugador')].filter((b) => b.offsetParent && !b.closest('.nino--tarjeta') && !b.classList.contains('pie-familia') && !b.classList.contains('pie-adulto')).map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })));
 const texto = (p) => p.evaluate(() => document.body.innerText);
 const tocarPin = async (p, cifras) => { for (const c of cifras) { await p.click(`.tecla-pin[aria-label="${PIN[Number(c)]}"]`); await p.waitForTimeout(60); } };
 const local = (p, llave) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), llave);

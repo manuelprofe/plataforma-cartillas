@@ -71,7 +71,10 @@ function Adultos() {
   if (modo === 'adultos') {
     switch (resto[0]) {
       case undefined:
-        return <Entrada cuenta={cuenta} />;
+        return <Entrada cuenta={cuenta} puerta="colegio" />;
+      // Puerta propia del dueño de la plataforma: no se anuncia en la portada.
+      case 'administrador':
+        return <Entrada cuenta={cuenta} puerta="administrador" />;
       case 'recuperar':
         return <Recuperar />;
       case 'clave-nueva':
@@ -84,7 +87,7 @@ function Adultos() {
   }
   // Docente, colegio y plataforma piden cuenta; cada rol vive solo en su sección.
   if (cuenta.tipo === 'cargando') return <Cargando />;
-  if (cuenta.tipo !== 'dentro') return <AlInicio ruta="/adultos" />;
+  if (cuenta.tipo !== 'dentro') return <AlInicio ruta={modo === 'plataforma' ? ENTRADA_DUENO : '/adultos'} />;
   const propio = INICIO[cuenta.perfil.rol];
   if (`/${modo}` !== propio) return <AlInicio ruta={propio} />;
   const sinRed = cuenta.sinRed || !enLinea;
@@ -105,12 +108,15 @@ function Cargando() {
   return <main className="cargando" aria-busy="true" aria-label="Cargando" />;
 }
 
+/** Entrada del dueño de la plataforma, aparte de la de docentes y directivos. */
+const ENTRADA_DUENO = '/adultos/administrador';
+
 async function cerrarSesion() {
   // Con estrellas pendientes intenta subirlas antes de cerrar; si no puede, la entrada lo avisa.
   await prepararSalida().catch(() => undefined);
   olvidarLecturas();
   void salir();
-  navegar('/adultos', true);
+  navegar(location.pathname.startsWith('/plataforma') ? ENTRADA_DUENO : '/adultos', true);
 }
 
 /** Banda de "sin conexión" arriba del contenido (esqueleto §2.6). */
@@ -181,14 +187,26 @@ function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string
   }
 }
 
-function Entrada({ cuenta }: { cuenta: Estado }) {
+/**
+ * Entrar con correo y contraseña. Cada puerta recibe solo sus cuentas: la del colegio (docentes y
+ * directivos) y la del administrador (el dueño). Una cuenta que llega por la otra puerta sale sin
+ * entrar y se le dice que esta no es su entrada.
+ */
+function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'administrador' }) {
   const [ver, setVer] = useState(false);
   const [correo, setCorreo] = useState('');
   const [clave, setClave] = useState('');
   const [errores, setErrores] = useState<{ correo?: string; clave?: string; general?: string }>({});
   const [enviando, setEnviando] = useState(false);
   const avisoSalida = useAvisoSalida();
+  const ajena = cuenta.tipo === 'dentro' && (cuenta.perfil.rol === 'dueno') !== (puerta === 'administrador');
+  useEffect(() => {
+    if (!ajena) return;
+    void salir();
+    setErrores({ general: puerta === 'administrador' ? 'Esta entrada es solo para la administración de la plataforma.' : 'Esta cuenta no entra por aquí.' });
+  }, [ajena, puerta]);
 
+  if (ajena) return <Cargando />;
   if (cuenta.tipo === 'dentro') return <AlInicio ruta={INICIO[cuenta.perfil.rol]} />;
   if (cuenta.tipo === 'cargando') return <Cargando />;
   if (cuenta.tipo === 'sin-red') return <SinRedPerfil />;
@@ -214,7 +232,7 @@ function Entrada({ cuenta }: { cuenta: Estado }) {
   };
 
   return (
-    <CajaEntrada titulo="Entrar" texto="Para docentes y directivos del colegio." alEnviar={alEnviar}>
+    <CajaEntrada titulo={puerta === 'administrador' ? 'Administración' : 'Entrar'} texto={puerta === 'administrador' ? 'Entrada del administrador de la plataforma.' : 'Para docentes y directivos del colegio.'} alEnviar={alEnviar}>
       {avisoSalida && (
         <p className="nota" role="status">
           {avisoSalida}

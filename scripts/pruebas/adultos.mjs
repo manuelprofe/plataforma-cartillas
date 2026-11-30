@@ -78,18 +78,34 @@ try {
     await p.goto(url('/docente/grupos'));
     await p.waitForSelector('h1:has-text("Entrar")');
     comprobar(ruta(p) === '/adultos', 'sin sesión, /docente/grupos lleva a /adultos');
-    for (const [rol, inicio, titulo] of [['coordinador', '/colegio', 'Uso y avance'], ['dueno', '/plataforma', 'Colegios']]) {
-      await p.fill('#correo', `${rol}@prueba.co`);
-      await p.fill('#clave', 'bien');
-      await p.click('button:has-text("Entrar")');
+    // Cada puerta recibe solo a los suyos: el dueño no entra por /adultos ni el coordinador por la de administración.
+    const intentar = async (correo) => { await p.fill('#correo', correo); await p.fill('#clave', 'bien'); await p.click('button:has-text("Entrar")'); };
+    await intentar('dueno@prueba.co');
+    await p.waitForSelector('text=Esta cuenta no entra por aquí');
+    comprobar(ruta(p) === '/adultos' && !(await p.evaluate((k) => localStorage.getItem(k), LLAVE_ADULTO)), 'el dueño no entra por la puerta de colegios');
+    await p.goto(url('/adultos/administrador'));
+    await p.waitForSelector('h1:has-text("Administración")');
+    await intentar('coordinador@prueba.co');
+    await p.waitForSelector('text=solo para la administración');
+    comprobar(ruta(p) === '/adultos/administrador' && !(await p.evaluate((k) => localStorage.getItem(k), LLAVE_ADULTO)), 'el coordinador no entra por la puerta de administración');
+    await p.goto(url('/plataforma'));
+    await p.waitForSelector('h1:has-text("Administración")');
+    comprobar(ruta(p) === '/adultos/administrador', 'sin sesión, /plataforma lleva a la puerta de administración');
+    await p.goto(url('/adultos'));
+    await p.waitForSelector('h1:has-text("Entrar")');
+    for (const [rol, inicio, titulo, puerta] of [['coordinador', '/colegio', 'Uso y avance', '/adultos'], ['dueno', '/plataforma', 'Colegios', '/adultos/administrador']]) {
+      if (ruta(p) !== puerta) await p.goto(url(puerta));
+      await p.waitForSelector('#correo');
+      await intentar(`${rol}@prueba.co`);
       await p.waitForSelector(`h1:has-text("${titulo}")`);
-      comprobar(ruta(p) === inicio, `${rol} entra y cae en ${ruta(p)}`);
+      comprobar(ruta(p) === inicio, `${rol} entra por ${puerta} y cae en ${ruta(p)}`);
       await p.goto(url('/docente'));
       await p.waitForSelector(`h1:has-text("${titulo}")`);
       comprobar(ruta(p) === inicio, `${rol} que abre /docente vuelve a ${inicio}`);
       await p.screenshot({ path: `${CAPTURAS}/adultos-${rol}-390.png` });
       await p.click('header button:has-text("Salir")');
-      await p.waitForSelector('h1:has-text("Entrar")');
+      await p.waitForSelector('#correo');
+      comprobar(ruta(p) === puerta, `${rol} sale y vuelve a ${puerta}`);
     }
     comprobar(!errores.length, `sin errores de consola ${errores.join(' | ')}`);
     await c.close();

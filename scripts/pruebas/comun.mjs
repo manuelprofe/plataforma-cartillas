@@ -7,7 +7,29 @@ import { mkdirSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const raizGlobal = execSync('npm root -g').toString().trim();
-export const { chromium } = require(`${raizGlobal}/playwright`);
+const { chromium: original } = require(`${raizGlobal}/playwright`);
+
+/** Llave con la que la portada recuerda si en este aparato juega un estudiante (src/entrada/Quien.tsx). */
+export const LLAVE_SOY = 'pc_soy_v1';
+
+/**
+ * Chromium de Playwright que, por defecto, abre cada contexto como el aparato de un estudiante (la
+ * portada "¿Quién eres?" ya respondida). `newContext({ portada: true })` la deja sin responder.
+ */
+export const chromium = {
+  ...original,
+  launch: async (...args) => {
+    const navegador = await original.launch(...args);
+    const crear = navegador.newContext.bind(navegador);
+    navegador.newContext = async ({ portada = false, ...opciones } = {}) => {
+      const contexto = await crear(opciones);
+      if (!portada) await contexto.addInitScript((k) => { try { if (!localStorage.getItem(k)) localStorage.setItem(k, 'estudiante'); } catch {} }, LLAVE_SOY);
+      return contexto;
+    };
+    navegador.newPage = async (opciones) => (await navegador.newContext(opciones)).newPage();
+    return navegador;
+  },
+};
 
 export const CAPTURAS = process.env.CAPTURAS ?? '/tmp/capturas-cartillas';
 mkdirSync(CAPTURAS, { recursive: true });

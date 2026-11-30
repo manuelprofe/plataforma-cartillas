@@ -183,3 +183,13 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
 - Inglés (mapa de siempre): cada periodo es una página. `herramientas/paginas/<mapa>.py` trae la geometría calcada (caminos, lugares, misiones de molde `valle-<lugar>`, vecinos, letreros); `construir_pagina.cargar()` la usa y `pintar_pagina_sobre.py fondo color lapiz herramientas/paginas/valle.py` pinta los caminos. El `.p2.json` de inglés lleva `"pagina": "valle"`, zonas con las claves de los lugares, `bienvenida`, `paso` (lo que dice la puerta de la página anterior al abrirse) y escenas de vecinos (sus ids pasan a `caro-p2`…). Motor: `App.tsx` (página que se ve, `paginasAbiertas`/`antesDePagina` en `src/periodos.ts`), `Mundo.tsx` (`onPasarPagina`, escena `bienvenida`) y `src/PestanasPagina.tsx`. Prueba: `paginas.mjs`.
 - Listo también: inglés de transición página 2 (19 juegos). Migración 018 escrita (Manuel la aplica).
 - Sigue: periodo 3 de transición (mapa 3, el bosque: calcar `herramientas/paginas/bosque.py`; matemáticas y español con `.p3.json` y `fondos/periodo-3.webp`), luego el periodo 4 (páramo), luego 1.° a 5.°.
+
+## Portada y puertas (30 nov)
+- Aparato nuevo (sin `pc_soy_v1` ni progreso) abre la portada `src/entrada/Quien.tsx` + `portada.css`:
+  mapas de `public/portada/mapa-1..4.webp` desfilando al fondo, Goma y dos puertas (Soy estudiante /
+  Soy profe o coordinador). Elegir estudiante queda en `pc_soy_v1`. Sin animación con movimiento reducido.
+- Adultos: `/adultos` es la puerta de colegios (docente, coordinador); el dueño entra solo por
+  `/adultos/administrador` (y cada puerta rechaza la cuenta del otro lado). Sin sesión, `/plataforma` lleva ahí.
+- Pruebas: `comun.mjs` abre cada contexto como aparato de estudiante salvo `newContext({ portada: true })`;
+  `scripts/pruebas/portada.mjs`.
+- Skill UI UX Pro Max instalada en `.claude/skills/ui-ux-pro-max/` (para paneles de adultos y portada).

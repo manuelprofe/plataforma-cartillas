@@ -112,4 +112,11 @@ Proyecto: https://supabase.com/dashboard → proyecto `jpwwmzfhbdnzsvwuciqa`. Ha
     Debe terminar mostrando `misiones_ingles_p2 = 19`. Con ella la nube guarda el avance de la página 2
     (el valle) de inglés de transición. Sin ella el niño igual juega y su avance queda en el aparato.
 
+## Migración 019 (nada se borra)
+
+25. **SQL Editor** → New query → pegar todo `supabase/migraciones/019-nada-se-borra.sql` → Run.
+    Debe terminar mostrando `colegios_activos` igual a `colegios` (todos siguen activos). Con ella el
+    administrador desactiva colegios en vez de borrarlos, y grupos y niños se archivan: sus datos
+    quedan para los tableros. Desde la plataforma ya no se borran colegios, grupos ni niños.
+
 Al terminar, avisar en el chat qué pasos quedaron hechos y si alguno dio error (copiar el mensaje).

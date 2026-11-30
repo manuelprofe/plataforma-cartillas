@@ -174,3 +174,10 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
 ## Mapas pintados (29 nov)
 - Página 1 con fondo pintado (lápiz de color + acuarela, Canva media MAHcVXETzQk): `herramientas/pintar_pagina_sobre.py fondo.png color.webp lapiz.webp` pinta los caminos (marcador, punteado blanco, puntos en las puntas) y saca las dos versiones al 87,5 %. `construir_pagina.py` tiene los caminos, lugares, misiones y piezas recalcados sobre ese dibujo (`FONDO_PINTADO = True`: no siembra árboles). Después: `cartilla_desde_molde.py` para matematicas-0, espanol-0 e ingles-0.
 - Mapas 2 a 4 aprobados por Manuel (valle MAHcVSd_IsY, bosque MAHcVWpg_L0, páramo MAHcVuw7uqQ, ya sin caminos). Para bajarlos en grande: create-design con la imagen + export PNG. Falta calcar sus caminos y lugares cuando se hagan los juegos de los periodos 2 a 4.
+
+## Periodos 2 a 4 en los mundos propios (30 nov)
+- Contenido: `docs/pedagogia/cartillas/<id>.p<N>.json` (territorio, bienvenida, zonas, palabras, iconos). `cartilla_desde_molde.py` lo vuelve un territorio más (solo camino y biblioteca; el mapa de inglés aún no). Ids de zona `cuadrito-p2-*` / `renglon-p2-*`.
+- Motor: `src/periodos.ts` une los territorios en uno (cada misión con `periodo`); un periodo abre cuando el anterior está completo sin contar opcionales; el guía celebra una vez (`vistas: periodo-N`). Letrero del periodo con su paisaje (`fondos/periodo-N.webp`, recorte del mapa pintado) en `Camino.tsx` y `Biblioteca.tsx`.
+- Listo: transición matemáticas (9 juegos) y español (15), periodo 2 (valle del río). Migración 017 escrita (Manuel la aplica). Garza propia: `herramientas/twemoji/garza.svg` (pieza `"e": "garza"`).
+- Pruebas: `periodos.mjs`, `abrir-periodo.mjs <id> <N>`, `plataformas.mjs <id> --todas --periodo N`, `cuento.mjs <id> --todas --periodo N`.
+- Sigue: periodo 2 de inglés de transición (mapa 2 pintado: calcar caminos y lugares), luego periodos 3 y 4, luego 1.° a 5.°.

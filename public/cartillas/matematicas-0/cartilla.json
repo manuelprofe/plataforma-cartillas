@@ -3773,6 +3773,1640 @@
      ]
     }
    }
+  },
+  {
+   "id": "periodo-2",
+   "nombre": "Cuadrito · Página 2",
+   "guia": "cuadrito",
+   "personajes": {
+    "cuadrito": {
+     "nombre": "Cuadrito",
+     "imagen": "personajes/cuadrito-saludar.webp",
+     "ancho": 96
+    },
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    }
+   },
+   "bienvenida": "¡Pasaste a la página dos! Este es el valle del río. Hay garzas blancas, mangos y puentes de madera. Vamos a contar y a cuidar el agua.",
+   "misiones": [
+    {
+     "id": "cuadrito-p2-valle",
+     "titulo": "Mangos del valle",
+     "plantilla": "plataformas",
+     "icono": "iconos/1f96d.svg",
+     "palabras": [
+      {
+       "es": "siete",
+       "icono": "iconos/0037_20e3.svg",
+       "frase": "Siete mangos.",
+       "aceptar": [
+        "7"
+       ],
+       "en": "siete"
+      },
+      {
+       "es": "ocho",
+       "icono": "iconos/0038_20e3.svg",
+       "frase": "Ocho mangos.",
+       "aceptar": [
+        "8"
+       ],
+       "en": "ocho"
+      },
+      {
+       "es": "nueve",
+       "icono": "iconos/0039_20e3.svg",
+       "frase": "Nueve mangos.",
+       "aceptar": [
+        "9"
+       ],
+       "en": "nueve"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      },
+      {
+       "es": "mango",
+       "icono": "iconos/1f96d.svg",
+       "frase": "El mango está maduro.",
+       "en": "mango"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Estamos en el valle del río. Cuenta los mangos con cuidado. Cada puerta te pregunta.",
+       "en": "Estamos en el valle del río. Cuenta los mangos con cuidado. Cada puerta te pregunta."
+      }
+     ],
+     "familia": {
+      "tema": "contar hasta 10 uno a uno",
+      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez. Al final pregunte: ¿cuántas hay en total? El último número que dice su hijo es la respuesta."
+     },
+     "plataformas": [
+      {
+       "dice": "Recoge siete mangos. Cuéntalos uno por uno. Después sigue.",
+       "mapa": [
+        "......................",
+        "......o.o.....o.o.....",
+        "P.o.o.=.=...o.=.=..B.M",
+        "######################"
+       ],
+       "fruta": "iconos/1f96d.svg"
+      },
+      {
+       "dice": "Empuja la caja al agua. Más adelante hay dos puertas.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P.C........G.....G...M",
+        "######~~##############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántas vacas hay en el potrero?",
+         "ver": {
+          "imagen": "iconos/1f404.svg",
+          "cantidad": 7
+         },
+         "opciones": [
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "9"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Siete vacas!"
+        },
+        {
+         "dice": "¿Cuántas garzas hay en el río?",
+         "ver": {
+          "imagen": "iconos/garza.svg",
+          "cantidad": 9
+         },
+         "opciones": [
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "9"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Nueve garzas!"
+        }
+       ]
+      },
+      {
+       "dice": "Mueve la palanca para armar el puente. Luego usa la caja.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P.L.......C........G...M",
+        "#####XXX######~~########"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos mangos hay en la rama?",
+         "ver": {
+          "imagen": "iconos/1f96d.svg",
+          "cantidad": 10
+         },
+         "opciones": [
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "7"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Diez mangos!"
+        }
+       ]
+      },
+      {
+       "dice": "Pisa uno, dos y tres. Se abre el muro. Luego la puerta y la caja para subir.",
+       "mapa": [
+        "........................",
+        "......................M.",
+        "..........N........#####",
+        "P.........N..G..C..#####",
+        "###3#1#2################"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos plátanos hay?",
+         "ver": {
+          "imagen": "iconos/1f34c.svg",
+          "cantidad": 8
+         },
+         "opciones": [
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Ocho plátanos!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-valle-2",
+     "titulo": "Las garzas del río",
+     "plantilla": "contar-toca",
+     "icono": "iconos/garza.svg",
+     "palabras": [
+      {
+       "es": "cuatro",
+       "icono": "iconos/0034_20e3.svg",
+       "frase": "Cuatro mangos.",
+       "aceptar": [
+        "4"
+       ],
+       "en": "cuatro"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "seis",
+       "icono": "iconos/0036_20e3.svg",
+       "frase": "Seis mangos.",
+       "aceptar": [
+        "6"
+       ],
+       "en": "seis"
+      },
+      {
+       "es": "garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca vuela sobre el río.",
+       "en": "garza"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Toca justo los que te pido. Ni uno más.",
+       "en": "Toca justo los que te pido. Ni uno más."
+      }
+     ],
+     "familia": {
+      "tema": "contar hasta 10 uno a uno",
+      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez. Al final pregunte: ¿cuántas hay en total? El último número que dice su hijo es la respuesta."
+     },
+     "requiere": "cuadrito-p2-valle",
+     "contar": {
+      "numeros": [
+       "uno",
+       "dos",
+       "tres",
+       "cuatro",
+       "cinco",
+       "seis",
+       "siete",
+       "ocho",
+       "nueve",
+       "diez"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 4,
+        "total": 7,
+        "dice": "Toca cuatro garzas"
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 5,
+        "total": 8,
+        "dice": "Toca cinco botellas"
+       },
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 6,
+        "total": 9,
+        "dice": "Toca seis mangos"
+       },
+       {
+        "objeto": "iconos/1f41f.svg",
+        "cantidad": 7,
+        "total": 10,
+        "dice": "Toca siete peces"
+       },
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 8,
+        "total": 11,
+        "dice": "Toca ocho garzas"
+       },
+       {
+        "objeto": "iconos/1f404.svg",
+        "cantidad": 6,
+        "total": 10,
+        "dice": "Toca seis vacas"
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 9,
+        "total": 12,
+        "dice": "Toca nueve botellas"
+       },
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez mangos"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cuadrito-p2-numeros",
+     "titulo": "Placas del puente",
+     "plantilla": "plataformas",
+     "icono": "iconos/0039_20e3.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "nueve",
+       "icono": "iconos/0039_20e3.svg",
+       "frase": "Nueve mangos.",
+       "aceptar": [
+        "9"
+       ],
+       "en": "nueve"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "El puente de madera tiene números. Pisa en orden.",
+       "en": "El puente de madera tiene números. Pisa en orden."
+      }
+     ],
+     "familia": {
+      "tema": "los números del 1 al 10 y el grupo de diez",
+      "idea": "Cuenten los diez dedos de las manos. Pida: muéstrame cinco, ahora siete. Pregunte cuántos años tiene y que lo muestre con los dedos: así el número vive en su cuerpo."
+     },
+     "plataformas": [
+      {
+       "dice": "Las placas están revueltas. Písalas en orden, del uno al cinco.",
+       "mapa": [
+        "........................",
+        ".............N..........",
+        "P............N...G....M.",
+        "##3#1#5#2#4#############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántas botellas hay?",
+         "ver": {
+          "imagen": "iconos/botella.svg",
+          "cantidad": 6
+         },
+         "opciones": [
+          {
+           "texto": "5"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Seis botellas!"
+        }
+       ]
+      },
+      {
+       "dice": "Ahora son siete placas. Písalas en orden.",
+       "mapa": [
+        "........................",
+        ".................N......",
+        "P................N..G..M",
+        "##4#1#6#3#7#2#5#########"
+       ],
+       "retos": [
+        {
+         "dice": "Uno, dos, tres, cuatro, cinco, seis, siete... ¿qué número sigue?",
+         "opciones": [
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Ocho!"
+        }
+       ]
+      },
+      {
+       "dice": "Nueve placas. Empieza por el uno y sigue hasta el nueve.",
+       "mapa": [
+        "........................",
+        "....................N...",
+        "P...................N..M",
+        "#6#2#9#4#1#8#3#7#5######"
+       ]
+      },
+      {
+       "dice": "Usa todo lo que aprendiste: palanca, placas, caja y puerta.",
+       "mapa": [
+        "........................",
+        ".............N..........",
+        "PL...........N.C.....G.M",
+        "###XXX#2#3#1######~~####"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos mangos hay?",
+         "ver": {
+          "imagen": "iconos/1f96d.svg",
+          "cantidad": 10
+         },
+         "opciones": [
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "10"
+          }
+         ],
+         "correcta": 3,
+         "bien": "¡Diez mangos!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-numeros-2",
+     "titulo": "Del uno al diez",
+     "plantilla": "ordenar",
+     "icono": "iconos/1f51f.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Pon los números en fila, de menos a más.",
+       "en": "Pon los números en fila, de menos a más."
+      }
+     ],
+     "familia": {
+      "tema": "los números del 1 al 10 y el grupo de diez",
+      "idea": "Cuenten los diez dedos de las manos. Pida: muéstrame cinco, ahora siete. Pregunte cuántos años tiene y que lo muestre con los dedos: así el número vive en su cuerpo."
+     },
+     "requiere": "cuadrito-p2-numeros",
+     "ordenar": [
+      {
+       "pide": "Ordena del uno al cinco.",
+       "tarjetas": [
+        {
+         "dice": "uno",
+         "texto": "1"
+        },
+        {
+         "dice": "dos",
+         "texto": "2"
+        },
+        {
+         "dice": "tres",
+         "texto": "3"
+        },
+        {
+         "dice": "cuatro",
+         "texto": "4"
+        },
+        {
+         "dice": "cinco",
+         "texto": "5"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena del seis al diez.",
+       "tarjetas": [
+        {
+         "dice": "seis",
+         "texto": "6"
+        },
+        {
+         "dice": "siete",
+         "texto": "7"
+        },
+        {
+         "dice": "ocho",
+         "texto": "8"
+        },
+        {
+         "dice": "nueve",
+         "texto": "9"
+        },
+        {
+         "dice": "diez",
+         "texto": "10"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena de menos a más. Cuenta los puntos.",
+       "tarjetas": [
+        {
+         "dice": "tres",
+         "icono": "iconos/tres.svg"
+        },
+        {
+         "dice": "cinco",
+         "icono": "iconos/puntos5.svg"
+        },
+        {
+         "dice": "seis",
+         "icono": "iconos/puntos6.svg"
+        },
+        {
+         "dice": "ocho",
+         "icono": "iconos/puntos8.svg"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena del uno al siete.",
+       "tarjetas": [
+        {
+         "dice": "uno",
+         "texto": "1"
+        },
+        {
+         "dice": "dos",
+         "texto": "2"
+        },
+        {
+         "dice": "tres",
+         "texto": "3"
+        },
+        {
+         "dice": "cuatro",
+         "texto": "4"
+        },
+        {
+         "dice": "cinco",
+         "texto": "5"
+        },
+        {
+         "dice": "seis",
+         "texto": "6"
+        },
+        {
+         "dice": "siete",
+         "texto": "7"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena. Mira el número y los puntos.",
+       "tarjetas": [
+        {
+         "dice": "cuatro",
+         "texto": "4",
+         "icono": "iconos/puntos4.svg"
+        },
+        {
+         "dice": "siete",
+         "texto": "7",
+         "icono": "iconos/puntos7.svg"
+        },
+        {
+         "dice": "nueve",
+         "texto": "9",
+         "icono": "iconos/puntos9.svg"
+        },
+        {
+         "dice": "diez",
+         "texto": "10",
+         "icono": "iconos/puntos10.svg"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena del uno al diez. ¡Tú puedes!",
+       "tarjetas": [
+        {
+         "dice": "uno",
+         "texto": "1"
+        },
+        {
+         "dice": "dos",
+         "texto": "2"
+        },
+        {
+         "dice": "tres",
+         "texto": "3"
+        },
+        {
+         "dice": "cuatro",
+         "texto": "4"
+        },
+        {
+         "dice": "cinco",
+         "texto": "5"
+        },
+        {
+         "dice": "seis",
+         "texto": "6"
+        },
+        {
+         "dice": "siete",
+         "texto": "7"
+        },
+        {
+         "dice": "ocho",
+         "texto": "8"
+        },
+        {
+         "dice": "nueve",
+         "texto": "9"
+        },
+        {
+         "dice": "diez",
+         "texto": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cuadrito-p2-numeros-3",
+     "titulo": "Un grupo de diez",
+     "plantilla": "contar-toca",
+     "icono": "iconos/puntos10.svg",
+     "palabras": [
+      {
+       "es": "ocho",
+       "icono": "iconos/0038_20e3.svg",
+       "frase": "Ocho mangos.",
+       "aceptar": [
+        "8"
+       ],
+       "en": "ocho"
+      },
+      {
+       "es": "nueve",
+       "icono": "iconos/0039_20e3.svg",
+       "frase": "Nueve mangos.",
+       "aceptar": [
+        "9"
+       ],
+       "en": "nueve"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Diez es un grupo grande. Vamos a juntar diez.",
+       "en": "Diez es un grupo grande. Vamos a juntar diez."
+      }
+     ],
+     "familia": {
+      "tema": "los números del 1 al 10 y el grupo de diez",
+      "idea": "Cuenten los diez dedos de las manos. Pida: muéstrame cinco, ahora siete. Pregunte cuántos años tiene y que lo muestre con los dedos: así el número vive en su cuerpo."
+     },
+     "requiere": "cuadrito-p2-numeros-2",
+     "contar": {
+      "numeros": [
+       "uno",
+       "dos",
+       "tres",
+       "cuatro",
+       "cinco",
+       "seis",
+       "siete",
+       "ocho",
+       "nueve",
+       "diez"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/1f56f.svg",
+        "cantidad": 5,
+        "total": 9,
+        "dice": "Toca cinco velitas. Son los años que tienes"
+       },
+       {
+        "objeto": "iconos/1f446.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez dedos. Son dos manos de cinco"
+       },
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 8,
+        "total": 11,
+        "dice": "Toca ocho garzas"
+       },
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez mangos. ¡Un grupo de diez!"
+       },
+       {
+        "objeto": "iconos/1f41f.svg",
+        "cantidad": 9,
+        "total": 12,
+        "dice": "Toca nueve peces"
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez botellas. ¡Otro grupo de diez!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cuadrito-p2-formas",
+     "titulo": "Formas del valle",
+     "plantilla": "plataformas",
+     "icono": "iconos/circulo.svg",
+     "palabras": [
+      {
+       "es": "círculo",
+       "icono": "iconos/circulo.svg",
+       "aceptar": [
+        "circulo"
+       ],
+       "en": "círculo"
+      },
+      {
+       "es": "cuadrado",
+       "icono": "iconos/cuadrado.svg",
+       "en": "cuadrado"
+      },
+      {
+       "es": "triángulo",
+       "icono": "iconos/triangulo.svg",
+       "aceptar": [
+        "triangulo"
+       ],
+       "en": "triángulo"
+      },
+      {
+       "es": "rectángulo",
+       "icono": "iconos/rectangulo.svg",
+       "aceptar": [
+        "rectangulo"
+       ],
+       "en": "rectángulo"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "En el valle hay formas por todas partes. Cada puerta te pide una.",
+       "en": "En el valle hay formas por todas partes. Cada puerta te pide una."
+      }
+     ],
+     "familia": {
+      "tema": "formas: círculo, cuadrado, triángulo y rectángulo; rueda y caja",
+      "idea": "Salgan a buscar formas: la ventana, la puerta, la rueda de la bici. Después pregunte: ¿qué rueda y qué se queda quieto? Prueben con una pelota y una caja."
+     },
+     "plataformas": [
+      {
+       "dice": "Cada puerta te pide una forma. Escucha bien.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P....G....G....G.....M",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca la forma redonda.",
+         "opciones": [
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/circulo.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡El círculo es redondo!"
+        },
+        {
+         "dice": "Toca la forma que tiene tres puntas.",
+         "opciones": [
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          }
+         ],
+         "correcta": 3,
+         "bien": "¡El triángulo!"
+        },
+        {
+         "dice": "Toca lo que tiene forma de círculo.",
+         "opciones": [
+          {
+           "imagen": "iconos/1fa9f.svg"
+          },
+          {
+           "imagen": "iconos/1f6aa.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f355.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La rueda es un círculo!"
+        }
+       ]
+      },
+      {
+       "dice": "Enciende el puente. Después, dos puertas.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P.L.......G....G.....M",
+        "####XXX###############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Qué forma tiene la puerta de madera?",
+         "opciones": [
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Un rectángulo!"
+        },
+        {
+         "dice": "¿Qué forma tiene la ventana?",
+         "opciones": [
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Un cuadrado!"
+        }
+       ]
+      },
+      {
+       "dice": "Vamos a armar figuras con piezas. Luego sube con la caja.",
+       "mapa": [
+        "......................",
+        "....................M.",
+        "................######",
+        "P...G..G..C.....######",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Para armar la casita necesito un cuadrado y un triángulo. Toca las piezas.",
+         "opciones": [
+          {
+           "imagen": "iconos/piezas-circulos.svg"
+          },
+          {
+           "imagen": "iconos/piezas-triangulos.svg"
+          },
+          {
+           "imagen": "iconos/piezas-cuadrado-triangulo.svg"
+          },
+          {
+           "imagen": "iconos/piezas-rectangulos.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Cuadrado y triángulo! Sale una casita."
+        },
+        {
+         "dice": "¿Cuántos cuadrados hay?",
+         "ver": {
+          "imagen": "iconos/cuadrado.svg",
+          "cantidad": 6
+         },
+         "opciones": [
+          {
+           "texto": "5"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Seis cuadrados!"
+        }
+       ]
+      },
+      {
+       "dice": "Empuja la caja al agua. Dos puertas más.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P..C.........G....G....M",
+        "########~~##############"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que tiene cuatro lados iguales.",
+         "opciones": [
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/circulo.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡El cuadrado!"
+        },
+        {
+         "dice": "Toca el rectángulo.",
+         "opciones": [
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡El rectángulo!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-formas-2",
+     "titulo": "Rueda y caja",
+     "plantilla": "plataformas",
+     "icono": "iconos/1f6de.svg",
+     "palabras": [
+      {
+       "es": "rueda",
+       "icono": "iconos/1f6de.svg",
+       "frase": "La rueda rueda.",
+       "en": "rueda"
+      },
+      {
+       "es": "caja",
+       "icono": "iconos/1f4e6.svg",
+       "frase": "La caja no rueda.",
+       "en": "caja"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Unas cosas ruedan y otras no. Las puertas lo saben.",
+       "en": "Unas cosas ruedan y otras no. Las puertas lo saben."
+      }
+     ],
+     "familia": {
+      "tema": "formas: círculo, cuadrado, triángulo y rectángulo; rueda y caja",
+      "idea": "Salgan a buscar formas: la ventana, la puerta, la rueda de la bici. Después pregunte: ¿qué rueda y qué se queda quieto? Prueben con una pelota y una caja."
+     },
+     "requiere": "cuadrito-p2-formas",
+     "plataformas": [
+      {
+       "dice": "¿Qué rueda y qué se queda quieto? Escucha.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P.....G......G.......M",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que rueda.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f9f1.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡La rueda rueda!"
+        },
+        {
+         "dice": "Toca lo que no rueda.",
+         "opciones": [
+          {
+           "imagen": "iconos/26bd.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f3b2.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La caja no rueda!"
+        }
+       ]
+      },
+      {
+       "dice": "Palanca, caja y dos puertas.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P.L........G..C.....G..M",
+        "#####XXX#######~~#######"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que rueda como una pelota.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f9f1.svg"
+          },
+          {
+           "imagen": "iconos/26bd.svg"
+          },
+          {
+           "imagen": "iconos/1f3b2.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La pelota rueda!"
+        },
+        {
+         "dice": "¿Qué lleva un carro para rodar?",
+         "opciones": [
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f9f1.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Las ruedas!"
+        }
+       ]
+      },
+      {
+       "dice": "Sube con la caja. La caja no rueda, pero ayuda.",
+       "mapa": [
+        "......................",
+        "....................M.",
+        "...............#######",
+        "P...G....C.....#######",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca la cosa que se apila bien.",
+         "opciones": [
+          {
+           "imagen": "iconos/26bd.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f4e6.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La caja se apila!"
+        }
+       ]
+      },
+      {
+       "dice": "Pisa uno, dos, tres y cuatro. Después, dos puertas.",
+       "mapa": [
+        "........................",
+        "...........N............",
+        "P..........N..G....G...M",
+        "##2#4#1#3###############"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que rueda.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f9f1.svg"
+          },
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f3b2.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          }
+         ],
+         "correcta": 3,
+         "bien": "¡La rueda!"
+        },
+        {
+         "dice": "¿Cuántas ruedas hay?",
+         "ver": {
+          "imagen": "iconos/1f6de.svg",
+          "cantidad": 8
+         },
+         "opciones": [
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "9"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Ocho ruedas!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-cuidado",
+     "titulo": "Cuidamos el río",
+     "plantilla": "plataformas",
+     "icono": "iconos/botella.svg",
+     "palabras": [
+      {
+       "es": "botella",
+       "icono": "iconos/botella.svg",
+       "frase": "La botella vacía va a la caneca.",
+       "en": "botella"
+      },
+      {
+       "es": "caneca",
+       "icono": "iconos/267b.svg",
+       "frase": "La caneca de reciclaje.",
+       "aceptar": [
+        "caneca de reciclaje"
+       ],
+       "en": "caneca"
+      },
+      {
+       "es": "río",
+       "icono": "iconos/1f30a.svg",
+       "frase": "El río es de todos.",
+       "aceptar": [
+        "rio"
+       ],
+       "en": "río"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "El río es de todos. Recoge las botellas y llévalas a reciclar.",
+       "en": "El río es de todos. Recoge las botellas y llévalas a reciclar."
+      }
+     ],
+     "familia": {
+      "tema": "cuidar el río: reciclar, no botar basura y sembrar",
+      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje. Siembren una semilla en una matera y rieguen con cuidado: el agua es de todos."
+     },
+     "plataformas": [
+      {
+       "dice": "Hay botellas en la orilla. Recógelas y cuéntalas para reciclar.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P..o.o..o.o..o....B..M",
+        "######################"
+       ],
+       "fruta": "iconos/botella.svg"
+      },
+      {
+       "dice": "Más botellas, y el agua. Usa la caja. Cuenta ocho.",
+       "mapa": [
+        "........................",
+        "................o..o....",
+        "P..o.o.C........=.o.o.BM",
+        "############~~##########"
+       ],
+       "fruta": "iconos/botella.svg"
+      },
+      {
+       "dice": "El río es de todos. Contesta con cuidado.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P....G.....G.....G.....M",
+        "########################"
+       ],
+       "retos": [
+        {
+         "dice": "Una botella vacía. ¿Dónde la ponemos?",
+         "opciones": [
+          {
+           "imagen": "iconos/1f30a.svg"
+          },
+          {
+           "imagen": "iconos/267b.svg"
+          },
+          {
+           "imagen": "iconos/1f333.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡En la caneca de reciclaje!"
+        },
+        {
+         "dice": "Cuidemos el agua. ¿Cuántas gotas hay?",
+         "ver": {
+          "imagen": "iconos/1f4a7.svg",
+          "cantidad": 6
+         },
+         "opciones": [
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "5"
+          },
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Seis gotas!"
+        },
+        {
+         "dice": "¿Cuántas botellas vamos a reciclar?",
+         "ver": {
+          "imagen": "iconos/botella.svg",
+          "cantidad": 10
+         },
+         "opciones": [
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "7"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Diez botellas!"
+        }
+       ]
+      },
+      {
+       "dice": "Vamos a sembrar. Pisa uno, dos y tres. Después, el puente y la caja.",
+       "mapa": [
+        "........................",
+        "..............N.........",
+        "PL............N.C.....GM",
+        "###XXX##3#1#2######~~###"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos árboles sembramos?",
+         "ver": {
+          "imagen": "iconos/1f333.svg",
+          "cantidad": 9
+         },
+         "opciones": [
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "7"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Nueve árboles!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-cuidado-2",
+     "titulo": "Sembramos árboles",
+     "plantilla": "contar-toca",
+     "icono": "iconos/1f333.svg",
+     "palabras": [
+      {
+       "es": "árbol",
+       "icono": "iconos/1f333.svg",
+       "frase": "Sembramos un árbol.",
+       "aceptar": [
+        "arbol"
+       ],
+       "en": "árbol"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Los árboles cuidan el río. Toca los que te pido.",
+       "en": "Los árboles cuidan el río. Toca los que te pido."
+      }
+     ],
+     "familia": {
+      "tema": "cuidar el río: reciclar, no botar basura y sembrar",
+      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje. Siembren una semilla en una matera y rieguen con cuidado: el agua es de todos."
+     },
+     "requiere": "cuadrito-p2-cuidado",
+     "contar": {
+      "numeros": [
+       "uno",
+       "dos",
+       "tres",
+       "cuatro",
+       "cinco",
+       "seis",
+       "siete",
+       "ocho",
+       "nueve",
+       "diez"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/1f333.svg",
+        "cantidad": 5,
+        "total": 9,
+        "dice": "Toca cinco árboles. Vamos a sembrar"
+       },
+       {
+        "objeto": "iconos/1f331.svg",
+        "cantidad": 6,
+        "total": 10,
+        "dice": "Toca seis plantitas"
+       },
+       {
+        "objeto": "iconos/1f4a7.svg",
+        "cantidad": 7,
+        "total": 11,
+        "dice": "Toca siete gotas. Cuidemos el agua"
+       },
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 8,
+        "total": 12,
+        "dice": "Toca ocho garzas. Les gusta el río limpio"
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 9,
+        "total": 12,
+        "dice": "Toca nueve botellas para reciclar"
+       },
+       {
+        "objeto": "iconos/1f333.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez árboles. ¡Un bosque!"
+       }
+      ]
+     }
+    }
+   ],
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "escenas": {},
+   "fondo": "fondos/periodo-2.webp"
   }
  ],
  "idiomaHistoria": "es-US",
@@ -4113,10 +5747,10 @@
  "vista": {
   "tipo": "camino",
   "etapas": [
-   "El jardín",
-   "El pueblo",
-   "La montaña",
-   "El castillo"
+   "El barrio",
+   "El valle del río",
+   "El bosque",
+   "El páramo"
   ]
  }
 }

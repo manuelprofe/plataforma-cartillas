@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { Cartilla, Mision, Palabra, PropsJuego, Territorio } from './tipos';
 import { Mundo, olvidarMundo } from './Mundo';
+import { unirPeriodos } from './periodos';
 import { EscuchaToca } from './juegos/EscuchaToca';
 import { EscuchaAtrapa } from './juegos/EscuchaAtrapa';
 import { DiBrilla } from './juegos/DiBrilla';
@@ -125,7 +126,7 @@ export function App() {
   const [aMateria, setAMateria] = useState(false);
   const esperas = useRef<number[]>([]);
 
-  const territorio = cartilla?.territorios[0];
+  const territorio = useMemo(() => (cartilla ? unirPeriodos(cartilla) : undefined), [cartilla]);
   // Una dirección desconocida (o una misión que ya no existe) se trata como la portada.
   const pantalla: Pantalla = pantallaDe(ruta, territorio) ?? { tipo: 'inicio' };
   const misionDelContenido = pantalla.tipo === 'mision' ? territorio?.misiones[pantalla.indice] : undefined;
@@ -500,6 +501,7 @@ export function App() {
             return (
               <Vista
                 territorio={territorio}
+                periodos={cartilla.territorios}
                 heroe={heroe}
                 etapas={cartilla.vista.etapas}
                 estelas={cartilla.estelas}

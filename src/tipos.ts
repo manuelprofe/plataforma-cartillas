@@ -65,6 +65,8 @@ export interface Mision {
   familia?: { tema: string; idea: string };
   /** No hace falta para abrir la puerta del territorio (repasos). Las demás son sus faroles. */
   opcional?: boolean;
+  /** Periodo académico al que pertenece (1 a 4). Lo pone el motor al unir los territorios de un mundo propio. */
+  periodo?: number;
   /** Misión que hay que completar antes para que esta despierte. */
   requiere?: string;
   /** Escena que se cuenta si el niño toca la misión mientras duerme (por defecto 'dormida'). */
@@ -305,6 +307,10 @@ export interface Territorio {
   guia: string;
   personajes: Record<string, Personaje>;
   idiomaPorAvance: ModoIdioma[];
+  /** Lo que dice el guía cuando este periodo se abre (periodos 2 a 4 de los mundos propios). */
+  bienvenida?: string;
+  /** Paisaje pintado del periodo (fondos/periodo-N.webp), para su letrero en el camino o la biblioteca. */
+  fondo?: string;
   /** Mundo visto desde arriba. Todas las posiciones van en píxeles del mapa. */
   mundo: {
     mapa: string;

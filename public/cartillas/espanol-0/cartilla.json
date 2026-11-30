@@ -4282,6 +4282,1811 @@
      ]
     }
    }
+  },
+  {
+   "id": "periodo-2",
+   "nombre": "Renglón · Estante 2",
+   "guia": "renglon",
+   "personajes": {
+    "renglon": {
+     "nombre": "Renglón",
+     "imagen": "personajes/renglon-saludar.webp",
+     "ancho": 96
+    },
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    }
+   },
+   "bienvenida": "¡Llegamos al valle del río! Aquí cantan las garzas, crece el maíz y el agua corre clarita. Vamos a jugar con las rimas, las palmas y los primeros sonidos.",
+   "misiones": [
+    {
+     "id": "renglon-p2-rimas",
+     "titulo": "La garza y la rana",
+     "plantilla": "cuento",
+     "icono": "iconos/garza-1.svg",
+     "palabras": [
+      {
+       "es": "la garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca camina por el río.",
+       "en": "la garza"
+      },
+      {
+       "es": "la rana",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana salta cerca del agua.",
+       "en": "la rana"
+      },
+      {
+       "es": "la caneca",
+       "icono": "iconos/1f5d1.svg",
+       "frase": "La basura va en la caneca.",
+       "en": "la caneca"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Este cuento pasa en el río. Escucha cómo suenan las palabras al final.",
+       "en": "Este cuento pasa en el río. Escucha cómo suenan las palabras al final."
+      }
+     ],
+     "familia": {
+      "tema": "palabras que riman",
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato». Si no la encuentra, díganla juntos y celébrenlo."
+     },
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/garza-1.svg",
+        "texto": "La garza blanca va por el río, caminando despacio, sin frío."
+       },
+       {
+        "imagen": "iconos/garza-2.svg",
+        "texto": "La rana salta a la rama, y la garza la llama."
+       },
+       {
+        "imagen": "iconos/garza-3.svg",
+        "texto": "En el agua flota un vaso de plástico. ¡Pobre río, pobre rana!"
+       },
+       {
+        "imagen": "iconos/garza-4.svg",
+        "texto": "La garza lo saca con el pico y lo lleva a la caneca."
+       },
+       {
+        "imagen": "iconos/garza-5.svg",
+        "texto": "El agua queda clarita. La rana canta: ¡gracias, garza blanca!"
+       },
+       {
+        "imagen": "iconos/garza-6.svg",
+        "texto": "Tú también cuidas el río: la basura va en la caneca. ¡Gracias, amigo!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué suena igual al final que río?",
+        "opciones": [
+         {
+          "imagen": "iconos/2744.svg",
+          "texto": "frío"
+         },
+         {
+          "imagen": "iconos/1f34c.svg",
+          "texto": "plátano"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Río y frío suenan igual al final! Riman."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué rima con rana?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "mango"
+         },
+         {
+          "imagen": "iconos/garza.svg",
+          "texto": "garza"
+         },
+         {
+          "imagen": "iconos/1f34e.svg",
+          "texto": "manzana"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡Rana y manzana riman!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/garza-1.svg",
+         "iconos/garza-3.svg",
+         "iconos/garza-4.svg",
+         "iconos/garza-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Dónde puso la garza el vaso?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f5d1.svg",
+          "texto": "en la caneca"
+         },
+         {
+          "imagen": "iconos/1f30a.svg",
+          "texto": "en el río"
+         },
+         {
+          "imagen": "iconos/1f333.svg",
+          "texto": "en un árbol"
+         },
+         {
+          "imagen": "iconos/1f3e0.svg",
+          "texto": "en una casa"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡En la caneca! Así el río queda limpio."
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-rimas-2",
+     "titulo": "Suenan igual",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/rima-gato-pato.svg",
+     "palabras": [
+      {
+       "es": "gato, pato",
+       "icono": "iconos/rima-gato-pato.svg",
+       "frase": "Gato y pato suenan igual al final: riman.",
+       "en": "gato, pato"
+      },
+      {
+       "es": "rana, campana",
+       "icono": "iconos/rima-rana-campana.svg",
+       "frase": "Rana y campana suenan igual al final: riman.",
+       "en": "rana, campana"
+      },
+      {
+       "es": "sol, caracol",
+       "icono": "iconos/rima-sol-caracol.svg",
+       "frase": "Sol y caracol suenan igual al final: riman.",
+       "en": "sol, caracol"
+      },
+      {
+       "es": "foca, boca",
+       "icono": "iconos/rima-foca-boca.svg",
+       "frase": "Foca y boca suenan igual al final: riman.",
+       "en": "foca, boca"
+      },
+      {
+       "es": "ratón, camión",
+       "icono": "iconos/rima-raton-camion.svg",
+       "frase": "Ratón y camión suenan igual al final: riman.",
+       "en": "ratón, camión"
+      },
+      {
+       "es": "flor, color",
+       "icono": "iconos/rima-flor-color.svg",
+       "frase": "Flor y color suenan igual al final: riman.",
+       "en": "flor, color"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha las dos palabras que riman y toca el dibujo que las tiene a las dos.",
+       "en": "Escucha las dos palabras que riman y toca el dibujo que las tiene a las dos."
+      }
+     ],
+     "familia": {
+      "tema": "palabras que riman",
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato». Si no la encuentra, díganla juntos y celébrenlo."
+     },
+     "requiere": "renglon-p2-rimas"
+    },
+    {
+     "id": "renglon-p2-rimas-3",
+     "titulo": "Parejas que riman",
+     "plantilla": "memoria",
+     "icono": "iconos/rima-ave-llave.svg",
+     "palabras": [
+      {
+       "es": "ave, llave",
+       "icono": "iconos/rima-ave-llave.svg",
+       "frase": "Ave y llave suenan igual al final: riman.",
+       "en": "ave, llave"
+      },
+      {
+       "es": "casa, taza",
+       "icono": "iconos/rima-casa-taza.svg",
+       "frase": "Casa y taza suenan igual al final: riman.",
+       "en": "casa, taza"
+      },
+      {
+       "es": "sapo, mapa",
+       "icono": "iconos/rima-sapo-mapa.svg",
+       "frase": "Sapo y mapa suenan igual al final: riman.",
+       "en": "sapo, mapa"
+      },
+      {
+       "es": "ojo, rojo",
+       "icono": "iconos/rima-ojo-rojo.svg",
+       "frase": "Ojo y rojo suenan igual al final: riman.",
+       "en": "ojo, rojo"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Gira dos cartas: busca el dibujo y las dos palabras que riman.",
+       "en": "Gira dos cartas: busca el dibujo y las dos palabras que riman."
+      }
+     ],
+     "familia": {
+      "tema": "palabras que riman",
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato». Si no la encuentra, díganla juntos y celébrenlo."
+     },
+     "requiere": "renglon-p2-rimas-2",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "renglon-p2-adivinanzas",
+     "titulo": "Debajo de un puente",
+     "plantilla": "cuento",
+     "icono": "iconos/retahila-1.svg",
+     "palabras": [
+      {
+       "es": "la vaca",
+       "icono": "iconos/1f404.svg",
+       "frase": "La vaca toma agua clarita.",
+       "en": "la vaca"
+      },
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "el árbol",
+       "icono": "iconos/1f331.svg",
+       "frase": "Sembramos un árbol para dar sombra.",
+       "en": "el árbol"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Esta es una retahíla: se repite y suena sabroso. Escucha y repite con tu voz.",
+       "en": "Esta es una retahíla: se repite y suena sabroso. Escucha y repite con tu voz."
+      }
+     ],
+     "familia": {
+      "tema": "retahílas y adivinanzas",
+      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo. Luego inventen una sobre algo del patio, de la huerta o del río."
+     },
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/retahila-1.svg",
+        "texto": "Debajo de un puente, ente, ente, corre el río muy valiente."
+       },
+       {
+        "imagen": "iconos/retahila-2.svg",
+        "texto": "Nada un pez, pez, pez, y salta otra vez."
+       },
+       {
+        "imagen": "iconos/retahila-3.svg",
+        "texto": "Llega la vaca, vaca, vaca, y toma agua clarita y fresca."
+       },
+       {
+        "imagen": "iconos/retahila-4.svg",
+        "texto": "Viene el niño, niño, niño, y siembra un árbol con cariño."
+       },
+       {
+        "imagen": "iconos/retahila-5.svg",
+        "texto": "Crece el maíz, maíz, maíz, y todos en el valle felices."
+       },
+       {
+        "imagen": "iconos/retahila-6.svg",
+        "texto": "Debajo de un puente, ente, ente, ¡cuidemos el agua, que es de toda la gente!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué rima con niño?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/2764.svg",
+          "texto": "cariño"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Niño y cariño riman!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué sembró el niño?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f331.svg",
+          "texto": "un árbol"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "una pelota"
+         },
+         {
+          "imagen": "iconos/1f697.svg",
+          "texto": "un carro"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Sembró un árbol, con cariño!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/retahila-2.svg",
+         "iconos/retahila-4.svg",
+         "iconos/retahila-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién tomó agua clarita?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         },
+         {
+          "imagen": "iconos/1f986.svg",
+          "texto": "el pato"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "la vaca"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "la rana"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡La vaca! Y el río estaba limpio."
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-adivinanzas-2",
+     "titulo": "Adivina, adivinador",
+     "plantilla": "cuento",
+     "icono": "iconos/adivina-2.svg",
+     "palabras": [
+      {
+       "es": "la garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca camina por el río.",
+       "en": "la garza"
+      },
+      {
+       "es": "el mango",
+       "icono": "iconos/1f96d.svg",
+       "frase": "El mango cuelga del árbol.",
+       "en": "el mango"
+      },
+      {
+       "es": "la caneca",
+       "icono": "iconos/1f5d1.svg",
+       "frase": "La basura va en la caneca.",
+       "en": "la caneca"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Hoy hay adivinanzas. Escucha las pistas y piensa quién es.",
+       "en": "Hoy hay adivinanzas. Escucha las pistas y piensa quién es."
+      }
+     ],
+     "familia": {
+      "tema": "retahílas y adivinanzas",
+      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo. Luego inventen una sobre algo del patio, de la huerta o del río."
+     },
+     "requiere": "renglon-p2-adivinanzas",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/adivina-1.svg",
+        "texto": "Lucía va con su abuelo al río. Él dice: ¡adivina, adivinador!"
+       },
+       {
+        "imagen": "iconos/adivina-2.svg",
+        "texto": "Blanca como una nube, patas largas y pico fino, pesco en el río. ¿Quién soy?"
+       },
+       {
+        "imagen": "iconos/adivina-3.svg",
+        "texto": "¡Es la garza! Lucía la saluda sin hacer ruido, para no asustarla."
+       },
+       {
+        "imagen": "iconos/adivina-4.svg",
+        "texto": "Cuelgo del árbol, soy dulce y tengo un hueso grande. ¿Qué soy?"
+       },
+       {
+        "imagen": "iconos/adivina-5.svg",
+        "texto": "¡Es el mango! Lucía se lo come y guarda la semilla para sembrarla."
+       },
+       {
+        "imagen": "iconos/adivina-6.svg",
+        "texto": "Al irse, Lucía ve un vaso en la orilla y lo echa a la caneca."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién es blanca, con patas largas y pico fino?",
+        "opciones": [
+         {
+          "imagen": "iconos/garza.svg",
+          "texto": "la garza"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "la vaca"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "la rana"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡La garza! Qué bien adivinaste."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién cuelga del árbol, es dulce y tiene un hueso grande?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "el pez"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "la pelota"
+         },
+         {
+          "imagen": "iconos/1f697.svg",
+          "texto": "el carro"
+         },
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "el mango"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡El mango! Dulce y jugoso."
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/adivina-1.svg",
+         "iconos/adivina-3.svg",
+         "iconos/adivina-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Con quién fue Lucía al río?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f474.svg",
+          "texto": "con su abuelo"
+         },
+         {
+          "imagen": "iconos/1f415.svg",
+          "texto": "con un perro"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "con un gato"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Con su abuelo!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-palmas",
+     "titulo": "Palmas con las palabras",
+     "plantilla": "silabas",
+     "icono": "iconos/palmas-2.svg",
+     "palabras": [
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "la rana",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana salta cerca del agua.",
+       "en": "la rana"
+      },
+      {
+       "es": "el mango",
+       "icono": "iconos/1f96d.svg",
+       "frase": "El mango cuelga del árbol.",
+       "en": "el mango"
+      },
+      {
+       "es": "la garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca camina por el río.",
+       "en": "la garza"
+      },
+      {
+       "es": "el plátano",
+       "icono": "iconos/1f34c.svg",
+       "frase": "El plátano crece en la mata.",
+       "en": "el plátano"
+      },
+      {
+       "es": "el caracol",
+       "icono": "iconos/1f40c.svg",
+       "frase": "El caracol sale después de la lluvia.",
+       "en": "el caracol"
+      },
+      {
+       "es": "la tortuga",
+       "icono": "iconos/1f422.svg",
+       "frase": "La tortuga camina despacio.",
+       "en": "la tortuga"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una. Algunas sílabas sobran: no pasa nada.",
+       "en": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una. Algunas sílabas sobran: no pasa nada."
+      }
+     ],
+     "familia": {
+      "tema": "palmas y sílabas",
+      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas, Pe-dro son dos. Cada nombre de la casa tiene su cantidad de palmas."
+     },
+     "silabas": [
+      {
+       "icono": "iconos/1f41f.svg",
+       "dice": "pez",
+       "partes": [
+        "pez"
+       ],
+       "sobran": [
+        "sol",
+        "mar"
+       ]
+      },
+      {
+       "icono": "iconos/1f438.svg",
+       "dice": "rana",
+       "partes": [
+        "ra",
+        "na"
+       ],
+       "sobran": [
+        "pa",
+        "to"
+       ]
+      },
+      {
+       "icono": "iconos/1f96d.svg",
+       "dice": "mango",
+       "partes": [
+        "man",
+        "go"
+       ],
+       "sobran": [
+        "ma",
+        "ti"
+       ]
+      },
+      {
+       "icono": "iconos/garza.svg",
+       "dice": "garza",
+       "partes": [
+        "gar",
+        "za"
+       ],
+       "sobran": [
+        "pa",
+        "ron"
+       ]
+      },
+      {
+       "icono": "iconos/1f34c.svg",
+       "dice": "plátano",
+       "partes": [
+        "plá",
+        "ta",
+        "no"
+       ],
+       "sobran": [
+        "mi",
+        "lo"
+       ]
+      },
+      {
+       "icono": "iconos/1f40c.svg",
+       "dice": "caracol",
+       "partes": [
+        "ca",
+        "ra",
+        "col"
+       ],
+       "sobran": [
+        "pe",
+        "bo"
+       ]
+      },
+      {
+       "icono": "iconos/1f430.svg",
+       "dice": "conejo",
+       "partes": [
+        "co",
+        "ne",
+        "jo"
+       ],
+       "sobran": [
+        "ro",
+        "li"
+       ]
+      },
+      {
+       "icono": "iconos/1f98b.svg",
+       "dice": "mariposa",
+       "partes": [
+        "ma",
+        "ri",
+        "po",
+        "sa"
+       ],
+       "sobran": [
+        "to",
+        "ne",
+        "lu"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "renglon-p2-palmas-2",
+     "titulo": "Palmas en el puente",
+     "plantilla": "cuento",
+     "icono": "iconos/puente-1.svg",
+     "palabras": [
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "la rana",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana salta cerca del agua.",
+       "en": "la rana"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Mateo cruza un puente de madera aplaudiendo palabras. Aplaude con él.",
+       "en": "Mateo cruza un puente de madera aplaudiendo palabras. Aplaude con él."
+      }
+     ],
+     "familia": {
+      "tema": "palmas y sílabas",
+      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas, Pe-dro son dos. Cada nombre de la casa tiene su cantidad de palmas."
+     },
+     "requiere": "renglon-p2-palmas",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/puente-1.svg",
+        "texto": "Mateo cruza el puente de madera. ¡Tac, tac, tac!, suenan sus pasos."
+       },
+       {
+        "imagen": "iconos/puente-2.svg",
+        "texto": "Ve un pez y dice: pez. ¡Una palma!"
+       },
+       {
+        "imagen": "iconos/puente-3.svg",
+        "texto": "Ve una rana y dice: ra-na. ¡Dos palmas!"
+       },
+       {
+        "imagen": "iconos/puente-4.svg",
+        "texto": "Ve una mariposa: ma-ri-po-sa. ¡Cuatro palmas!"
+       },
+       {
+        "imagen": "iconos/puente-5.svg",
+        "texto": "Ve un plátano: plá-ta-no. ¡Tres palmas!"
+       },
+       {
+        "imagen": "iconos/puente-6.svg",
+        "texto": "Mateo recoge un papel del puente y lo echa a la caneca. ¡Puente limpio!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuántas palmas tiene rana?",
+        "opciones": [
+         {
+          "imagen": "iconos/palmas-1.svg",
+          "texto": "una"
+         },
+         {
+          "imagen": "iconos/palmas-2.svg",
+          "texto": "dos"
+         },
+         {
+          "imagen": "iconos/palmas-3.svg",
+          "texto": "tres"
+         },
+         {
+          "imagen": "iconos/palmas-4.svg",
+          "texto": "cuatro"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Ra-na: dos palmas!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuántas palmas tiene mariposa?",
+        "opciones": [
+         {
+          "imagen": "iconos/palmas-1.svg",
+          "texto": "una"
+         },
+         {
+          "imagen": "iconos/palmas-2.svg",
+          "texto": "dos"
+         },
+         {
+          "imagen": "iconos/palmas-3.svg",
+          "texto": "tres"
+         },
+         {
+          "imagen": "iconos/palmas-4.svg",
+          "texto": "cuatro"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Ma-ri-po-sa: cuatro palmas!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/puente-1.svg",
+         "iconos/puente-3.svg",
+         "iconos/puente-4.svg",
+         "iconos/puente-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál tiene una sola palma?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "rana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         },
+         {
+          "imagen": "iconos/1f34c.svg",
+          "texto": "plátano"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Pez: una sola palma!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-largas",
+     "titulo": "Palabras largas",
+     "plantilla": "silabas",
+     "icono": "iconos/1f418.svg",
+     "palabras": [
+      {
+       "es": "la tortuga",
+       "icono": "iconos/1f422.svg",
+       "frase": "La tortuga camina despacio.",
+       "en": "la tortuga"
+      },
+      {
+       "es": "el plátano",
+       "icono": "iconos/1f34c.svg",
+       "frase": "El plátano crece en la mata.",
+       "en": "el plátano"
+      },
+      {
+       "es": "el caracol",
+       "icono": "iconos/1f40c.svg",
+       "frase": "El caracol sale después de la lluvia.",
+       "en": "el caracol"
+      },
+      {
+       "es": "la iguana",
+       "icono": "iconos/1f98e.svg",
+       "frase": "La iguana toma el sol.",
+       "en": "la iguana"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      },
+      {
+       "es": "el elefante",
+       "icono": "iconos/1f418.svg",
+       "frase": "El elefante es grande y tiene cuatro palmas.",
+       "en": "el elefante"
+      },
+      {
+       "es": "el murciélago",
+       "icono": "iconos/1f987.svg",
+       "frase": "El murciélago sale de noche.",
+       "en": "el murciélago"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Estas palabras son más largas. Toca sus partes en orden y ve cuántas palmas necesitas. Si sobran sílabas, déjalas quietas.",
+       "en": "Estas palabras son más largas. Toca sus partes en orden y ve cuántas palmas necesitas. Si sobran sílabas, déjalas quietas."
+      }
+     ],
+     "familia": {
+      "tema": "palabras largas y cortas",
+      "idea": "En la cocina o en el mercado, busquen una palabra corta (sal, pan) y una larga (ma-ra-cu-yá, ca-la-ba-za) y aplaudan las dos para comparar cuál tiene más palmas."
+     },
+     "silabas": [
+      {
+       "icono": "iconos/1f422.svg",
+       "dice": "tortuga",
+       "partes": [
+        "tor",
+        "tu",
+        "ga"
+       ],
+       "sobran": [
+        "pa",
+        "ro",
+        "mi"
+       ]
+      },
+      {
+       "icono": "iconos/1f34c.svg",
+       "dice": "plátano",
+       "partes": [
+        "plá",
+        "ta",
+        "no"
+       ],
+       "sobran": [
+        "ca",
+        "li",
+        "so"
+       ]
+      },
+      {
+       "icono": "iconos/1f40c.svg",
+       "dice": "caracol",
+       "partes": [
+        "ca",
+        "ra",
+        "col"
+       ],
+       "sobran": [
+        "pe",
+        "to",
+        "mu"
+       ]
+      },
+      {
+       "icono": "iconos/1f98e.svg",
+       "dice": "iguana",
+       "partes": [
+        "i",
+        "gua",
+        "na"
+       ],
+       "sobran": [
+        "lo",
+        "ti",
+        "ba"
+       ]
+      },
+      {
+       "icono": "iconos/1f98b.svg",
+       "dice": "mariposa",
+       "partes": [
+        "ma",
+        "ri",
+        "po",
+        "sa"
+       ],
+       "sobran": [
+        "to",
+        "ne",
+        "lu"
+       ]
+      },
+      {
+       "icono": "iconos/1f418.svg",
+       "dice": "elefante",
+       "partes": [
+        "e",
+        "le",
+        "fan",
+        "te"
+       ],
+       "sobran": [
+        "pa",
+        "ro",
+        "gi"
+       ]
+      },
+      {
+       "icono": "iconos/1f987.svg",
+       "dice": "murciélago",
+       "partes": [
+        "mur",
+        "cié",
+        "la",
+        "go"
+       ],
+       "sobran": [
+        "ta",
+        "ni",
+        "pu"
+       ]
+      },
+      {
+       "icono": "iconos/1f434.svg",
+       "dice": "caballo",
+       "partes": [
+        "ca",
+        "ba",
+        "llo"
+       ],
+       "sobran": [
+        "pe",
+        "to",
+        "mi"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "renglon-p2-largas-2",
+     "titulo": "La fila del río",
+     "plantilla": "cuento",
+     "icono": "iconos/fila-4.svg",
+     "palabras": [
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "la iguana",
+       "icono": "iconos/1f98e.svg",
+       "frase": "La iguana toma el sol.",
+       "en": "la iguana"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Los animales del río hacen una fila. Mira quién tiene el nombre más largo.",
+       "en": "Los animales del río hacen una fila. Mira quién tiene el nombre más largo."
+      }
+     ],
+     "familia": {
+      "tema": "palabras largas y cortas",
+      "idea": "En la cocina o en el mercado, busquen una palabra corta (sal, pan) y una larga (ma-ra-cu-yá, ca-la-ba-za) y aplaudan las dos para comparar cuál tiene más palmas."
+     },
+     "requiere": "renglon-p2-largas",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/fila-1.svg",
+        "texto": "Los animales del río hacen una fila para la fiesta del agua."
+       },
+       {
+        "imagen": "iconos/fila-2.svg",
+        "texto": "Llegan el pez y la rana. Pez es cortita; ra-na es un poquito más larga."
+       },
+       {
+        "imagen": "iconos/fila-3.svg",
+        "texto": "Llega la iguana: i-gua-na, tres palmas. ¡Más larga todavía!"
+       },
+       {
+        "imagen": "iconos/fila-4.svg",
+        "texto": "Llega la mariposa: ma-ri-po-sa, ¡cuatro palmas! Es la palabra más larga de la fila."
+       },
+       {
+        "imagen": "iconos/fila-5.svg",
+        "texto": "Antes de la fiesta, todos recogen papeles y hojas secas de la orilla."
+       },
+       {
+        "imagen": "iconos/fila-6.svg",
+        "texto": "El río queda limpio y los animales bailan. ¡Qué fiesta tan bonita!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál palabra es más larga?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "rana"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Mariposa, con cuatro palmas!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál palabra es más cortita?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         },
+         {
+          "imagen": "iconos/1f422.svg",
+          "texto": "tortuga"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Pez, con una sola palma!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/fila-1.svg",
+         "iconos/fila-4.svg",
+         "iconos/fila-5.svg",
+         "iconos/fila-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué hicieron los animales para dejar limpio el río?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f4a4.svg",
+          "texto": "dormir"
+         },
+         {
+          "imagen": "iconos/1f9f9.svg",
+          "texto": "recoger la basura"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "jugar a la pelota"
+         },
+         {
+          "imagen": "iconos/1f3b6.svg",
+          "texto": "cantar"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Recogieron la basura de la orilla!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-inicial",
+     "titulo": "¿Con qué empieza?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f41d.svg",
+     "palabras": [
+      {
+       "es": "abeja",
+       "icono": "iconos/1f41d.svg",
+       "frase": "Abeja empieza con a.",
+       "en": "abeja"
+      },
+      {
+       "es": "escalera",
+       "icono": "iconos/1fa9c.svg",
+       "frase": "Escalera empieza con e.",
+       "en": "escalera"
+      },
+      {
+       "es": "iguana",
+       "icono": "iconos/1f98e.svg",
+       "frase": "Iguana empieza con i.",
+       "en": "iguana"
+      },
+      {
+       "es": "ojo",
+       "icono": "iconos/1f441.svg",
+       "frase": "Ojo empieza con o.",
+       "en": "ojo"
+      },
+      {
+       "es": "uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "Uva empieza con u.",
+       "en": "uva"
+      },
+      {
+       "es": "avión",
+       "icono": "iconos/2708.svg",
+       "frase": "Avión empieza con a.",
+       "en": "avión"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha la palabra y fíjate con qué sonido empieza. Toca el dibujo.",
+       "en": "Escucha la palabra y fíjate con qué sonido empieza. Toca el dibujo."
+      }
+     ],
+     "familia": {
+      "tema": "¿con qué sonido empieza?",
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua). No digan la letra: digan el sonido, con la boca bien abierta."
+     }
+    },
+    {
+     "id": "renglon-p2-inicial-2",
+     "titulo": "Dilo con la vocal",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f577.svg",
+     "palabras": [
+      {
+       "es": "a de araña",
+       "icono": "iconos/1f577.svg",
+       "frase": "La a suena al principio de araña.",
+       "aceptar": [
+        "a",
+        "araña",
+        "a de la araña"
+       ],
+       "en": "a de araña"
+      },
+      {
+       "es": "e de elefante",
+       "icono": "iconos/1f418.svg",
+       "frase": "La e suena al principio de elefante.",
+       "aceptar": [
+        "e",
+        "elefante",
+        "e de el elefante"
+       ],
+       "en": "e de elefante"
+      },
+      {
+       "es": "i de iglesia",
+       "icono": "iconos/26ea.svg",
+       "frase": "La i suena al principio de iglesia.",
+       "aceptar": [
+        "i",
+        "iglesia",
+        "i de la iglesia"
+       ],
+       "en": "i de iglesia"
+      },
+      {
+       "es": "o de oso",
+       "icono": "iconos/1f43b.svg",
+       "frase": "La o suena al principio de oso.",
+       "aceptar": [
+        "o",
+        "oso",
+        "o de el oso"
+       ],
+       "en": "o de oso"
+      },
+      {
+       "es": "u de uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "La u suena al principio de uva.",
+       "aceptar": [
+        "u",
+        "uva",
+        "u de la uva"
+       ],
+       "en": "u de uva"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta. ¡Cada intento cuenta!",
+       "en": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta. ¡Cada intento cuenta!"
+      }
+     ],
+     "familia": {
+      "tema": "¿con qué sonido empieza?",
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua). No digan la letra: digan el sonido, con la boca bien abierta."
+     },
+     "requiere": "renglon-p2-inicial"
+    },
+    {
+     "id": "renglon-p2-inicial-3",
+     "titulo": "Oso y la abeja",
+     "plantilla": "cuento",
+     "icono": "iconos/osito-1.svg",
+     "palabras": [
+      {
+       "es": "el oso",
+       "icono": "iconos/1f43b.svg",
+       "frase": "Oso empieza con o.",
+       "en": "el oso"
+      },
+      {
+       "es": "la abeja",
+       "icono": "iconos/1f41d.svg",
+       "frase": "Abeja empieza con a.",
+       "en": "la abeja"
+      },
+      {
+       "es": "la uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "Uva empieza con u.",
+       "en": "la uva"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Oso baja al río y encuentra amigos. Escucha con qué sonido empieza cada uno.",
+       "en": "Oso baja al río y encuentra amigos. Escucha con qué sonido empieza cada uno."
+      }
+     ],
+     "familia": {
+      "tema": "¿con qué sonido empieza?",
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua). No digan la letra: digan el sonido, con la boca bien abierta."
+     },
+     "requiere": "renglon-p2-inicial-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/osito-1.svg",
+        "texto": "Un oso baja al río con mucha sed. Oso empieza con o."
+       },
+       {
+        "imagen": "iconos/osito-2.svg",
+        "texto": "Una abeja zumba cerca de las flores. Abeja empieza con a."
+       },
+       {
+        "imagen": "iconos/osito-3.svg",
+        "texto": "Una iguana toma el sol sobre una piedra. Iguana empieza con i."
+       },
+       {
+        "imagen": "iconos/osito-4.svg",
+        "texto": "Oso se come una uva y deja la orilla limpia. Uva empieza con u."
+       },
+       {
+        "imagen": "iconos/osito-5.svg",
+        "texto": "Oso se sienta a mirar el valle. ¡Qué bonito es cuidarlo!"
+       },
+       {
+        "imagen": "iconos/osito-6.svg",
+        "texto": "Sale una estrella. Oso bosteza y se duerme. Estrella empieza con e."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza igual que oso?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         },
+         {
+          "imagen": "iconos/1f441.svg",
+          "texto": "ojo"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "pelota"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Oso y ojo empiezan con o!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con a, como abeja?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f43b.svg",
+          "texto": "oso"
+         },
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         },
+         {
+          "imagen": "iconos/1f319.svg",
+          "texto": "luna"
+         },
+         {
+          "imagen": "iconos/1f577.svg",
+          "texto": "araña"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Abeja y araña empiezan con a!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/osito-1.svg",
+         "iconos/osito-3.svg",
+         "iconos/osito-4.svg",
+         "iconos/osito-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con u, como uva?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f984.svg",
+          "texto": "unicornio"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "gato"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Uva y unicornio empiezan con u!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-vocales",
+     "titulo": "Parejas de vocales",
+     "plantilla": "memoria",
+     "icono": "iconos/1f418.svg",
+     "palabras": [
+      {
+       "es": "a de araña",
+       "icono": "iconos/1f577.svg",
+       "frase": "La a suena al principio de araña.",
+       "aceptar": [
+        "a",
+        "araña",
+        "a de la araña"
+       ],
+       "en": "a de araña"
+      },
+      {
+       "es": "e de elefante",
+       "icono": "iconos/1f418.svg",
+       "frase": "La e suena al principio de elefante.",
+       "aceptar": [
+        "e",
+        "elefante",
+        "e de el elefante"
+       ],
+       "en": "e de elefante"
+      },
+      {
+       "es": "i de iglesia",
+       "icono": "iconos/26ea.svg",
+       "frase": "La i suena al principio de iglesia.",
+       "aceptar": [
+        "i",
+        "iglesia",
+        "i de la iglesia"
+       ],
+       "en": "i de iglesia"
+      },
+      {
+       "es": "o de oso",
+       "icono": "iconos/1f43b.svg",
+       "frase": "La o suena al principio de oso.",
+       "aceptar": [
+        "o",
+        "oso",
+        "o de el oso"
+       ],
+       "en": "o de oso"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Gira dos cartas: busca el dibujo y la vocal con que empieza.",
+       "en": "Gira dos cartas: busca el dibujo y la vocal con que empieza."
+      }
+     ],
+     "familia": {
+      "tema": "las vocales como sonidos",
+      "idea": "Digan juntos a, e, i, o, u con la boca bien abierta y busquen en casa algo que empiece con cada una: aguacate, escoba, iguana, olla, uvas."
+     },
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "renglon-p2-vocales-2",
+     "titulo": "Empiezan igual",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/ini-mango-mariposa.svg",
+     "palabras": [
+      {
+       "es": "mango, mariposa",
+       "icono": "iconos/ini-mango-mariposa.svg",
+       "frase": "Mango y mariposa empiezan con el mismo sonido.",
+       "en": "mango, mariposa"
+      },
+      {
+       "es": "pato, pelota",
+       "icono": "iconos/ini-pato-pelota.svg",
+       "frase": "Pato y pelota empiezan con el mismo sonido.",
+       "en": "pato, pelota"
+      },
+      {
+       "es": "sol, sapo",
+       "icono": "iconos/ini-sol-sapo.svg",
+       "frase": "Sol y sapo empiezan con el mismo sonido.",
+       "en": "sol, sapo"
+      },
+      {
+       "es": "gato, gallo",
+       "icono": "iconos/ini-gato-gallo.svg",
+       "frase": "Gato y gallo empiezan con el mismo sonido.",
+       "en": "gato, gallo"
+      },
+      {
+       "es": "casa, caracol",
+       "icono": "iconos/ini-casa-caracol.svg",
+       "frase": "Casa y caracol empiezan con el mismo sonido.",
+       "en": "casa, caracol"
+      },
+      {
+       "es": "luna, lápiz",
+       "icono": "iconos/ini-luna-lapiz.svg",
+       "frase": "Luna y lápiz empiezan con el mismo sonido.",
+       "en": "luna, lápiz"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha las dos palabras. Toca el dibujo de las dos que empiezan con el mismo sonido.",
+       "en": "Escucha las dos palabras. Toca el dibujo de las dos que empiezan con el mismo sonido."
+      }
+     ],
+     "familia": {
+      "tema": "las vocales como sonidos",
+      "idea": "Digan juntos a, e, i, o, u con la boca bien abierta y busquen en casa algo que empiece con cada una: aguacate, escoba, iguana, olla, uvas."
+     },
+     "requiere": "renglon-p2-vocales"
+    },
+    {
+     "id": "renglon-p2-vocales-3",
+     "titulo": "Sembramos en el valle",
+     "plantilla": "cuento",
+     "icono": "iconos/vocales-1.svg",
+     "palabras": [
+      {
+       "es": "el aguacate",
+       "icono": "iconos/1f951.svg",
+       "frase": "Aguacate empieza con a.",
+       "en": "el aguacate"
+      },
+      {
+       "es": "la uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "Uva empieza con u.",
+       "en": "la uva"
+      },
+      {
+       "es": "el árbol",
+       "icono": "iconos/1f331.svg",
+       "frase": "Sembramos un árbol para dar sombra.",
+       "en": "el árbol"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Cinco amigos van a sembrar al valle. Escucha cómo empieza el nombre de cada uno.",
+       "en": "Cinco amigos van a sembrar al valle. Escucha cómo empieza el nombre de cada uno."
+      }
+     ],
+     "familia": {
+      "tema": "las vocales como sonidos",
+      "idea": "Digan juntos a, e, i, o, u con la boca bien abierta y busquen en casa algo que empiece con cada una: aguacate, escoba, iguana, olla, uvas."
+     },
+     "requiere": "renglon-p2-vocales-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/vocales-1.svg",
+        "texto": "Ana, Eva, Inés, Olga y Uriel van al valle a sembrar. ¡Cada uno trae una sorpresa!"
+       },
+       {
+        "imagen": "iconos/vocales-2.svg",
+        "texto": "Ana siembra un aguacate. Ana y aguacate empiezan con a."
+       },
+       {
+        "imagen": "iconos/vocales-3.svg",
+        "texto": "Eva sube por una escalera a recoger hojas. Eva y escalera empiezan con e."
+       },
+       {
+        "imagen": "iconos/vocales-4.svg",
+        "texto": "Inés ve una iguana en el árbol y no la molesta. Inés e iguana empiezan con i."
+       },
+       {
+        "imagen": "iconos/vocales-5.svg",
+        "texto": "Olga mira una ola chiquita del río. Olga y ola empiezan con o."
+       },
+       {
+        "imagen": "iconos/vocales-6.svg",
+        "texto": "Uriel trae uvas para el almuerzo. Uriel y uvas empiezan con u."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza igual que Ana?",
+        "opciones": [
+         {
+          "imagen": "iconos/2708.svg",
+          "texto": "avión"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "gato"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Ana y avión empiezan con a!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con e, como Eva?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "mango"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "pelota"
+         },
+         {
+          "imagen": "iconos/1fa9c.svg",
+          "texto": "escalera"
+         },
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡Eva y escalera empiezan con e!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/vocales-2.svg",
+         "iconos/vocales-4.svg",
+         "iconos/vocales-5.svg",
+         "iconos/vocales-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con o, como Olga?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uvas"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f951.svg",
+          "texto": "aguacate"
+         },
+         {
+          "imagen": "iconos/1f30a.svg",
+          "texto": "ola"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Olga y ola empiezan con o!"
+       }
+      ]
+     }
+    }
+   ],
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "escenas": {},
+   "fondo": "fondos/periodo-2.webp"
   }
  ],
  "idiomaHistoria": "es-US",

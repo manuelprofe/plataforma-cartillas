@@ -1,12 +1,14 @@
 // Lo que comparten los mundos propios de cada materia (camino de Cuadrito, biblioteca de
 // Renglón): en qué estado está cada misión, cómo se agrupan por tema y cómo se entra a una
 // (el guía dice su frase de "antes" y luego se abre el juego).
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Escena, Heroe, Mision, Territorio } from '../tipos';
 import type { Progreso } from '../progreso';
 import { Dialogo } from '../Dialogo';
 import { Vestidor } from '../Vestidor';
 import { callar, decir, sonar } from '../audio';
+import { periodoAbierto, periodoPorCelebrar } from '../periodos';
+import { marcarVista } from '../progreso';
 
 export type EstadoMision = 'hecha' | 'libre' | 'dormida';
 
@@ -16,8 +18,11 @@ export type EstadoMision = 'hecha' | 'libre' | 'dormida';
  */
 export function estados(misiones: Mision[], progreso: Progreso, enOrden: boolean): EstadoMision[] {
   const hecha = (id: string) => Boolean(progreso.misiones[id]);
+  const abierto = periodoAbierto(misiones, progreso);
   return misiones.map((m, i) => {
     if (hecha(m.id)) return 'hecha';
+    // Un periodo se abre cuando el anterior está completo (las Mission Stars no abren periodos).
+    if ((m.periodo ?? 1) > abierto) return 'dormida';
     if (enOrden) return i === 0 || hecha(misiones[i - 1].id) ? 'libre' : 'dormida';
     if (m.requiere && !hecha(m.requiere)) return 'dormida';
     if (m.requiereAlguna && !m.requiereAlguna.some(hecha)) return 'dormida';
@@ -119,4 +124,23 @@ export function useVestidor({ heroe, base, progreso, vestidor, alTocarCerrada }:
     />
   );
   return { boton, panel, abierto };
+}
+
+/**
+ * Al abrirse un periodo nuevo, el guía lo celebra una vez con la bienvenida de ese periodo.
+ * Devuelve true si celebró, para que el saludo de siempre no hable encima.
+ */
+export function useCelebrarPeriodo(misiones: Mision[], progreso: Progreso, periodos: Territorio[], decirGuia: (t: string) => void): boolean {
+  const p = periodoPorCelebrar(misiones, progreso);
+  useEffect(() => {
+    if (p === null) return;
+    const t = window.setTimeout(() => {
+      sonar('fiesta');
+      decirGuia(periodos[p - 1]?.bienvenida ?? '¡Se abrió un camino nuevo!');
+      marcarVista(`periodo-${p}`);
+    }, 700);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return p !== null;
 }

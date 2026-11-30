@@ -99,4 +99,11 @@ Proyecto: https://supabase.com/dashboard → proyecto `jpwwmzfhbdnzsvwuciqa`. Ha
     jugó; el niño lo ve con una mochila al entrar. Si el colegio tiene varias cartillas del mismo
     grado publicadas, el niño elige la materia al entrar. Sin ella todo sigue igual.
 
+## Migración 017 (juegos del periodo 2 de transición)
+
+23. **SQL Editor** → New query → pegar todo `supabase/migraciones/017-misiones-periodo-2-transicion.sql` → Run.
+    Debe terminar mostrando `misiones_periodo_2 = 24`. Con ella la nube guarda el avance de los juegos
+    del valle del río (periodo 2) de matemáticas y español de transición. Sin ella el niño igual
+    juega y su avance queda en el aparato.
+
 Al terminar, avisar en el chat qué pasos quedaron hechos y si alguno dio error (copiar el mensaje).

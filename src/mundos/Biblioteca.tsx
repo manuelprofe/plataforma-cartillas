@@ -4,7 +4,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Accesorio, Estela, Heroe, Territorio } from '../tipos';
 import { useProgreso } from '../progreso';
-import { estados, porTema, useEntrada, useVestidor } from './comun';
+import { estados, porTema, useCelebrarPeriodo, useEntrada, useVestidor } from './comun';
 import { sonar } from '../audio';
 import './biblioteca.css';
 
@@ -13,6 +13,8 @@ const TAPAS = ['#f08a5d', '#6cc3d5', '#b08bd8', '#f6c445', '#7fc97f', '#ef7aa1',
 
 interface Props {
   territorio: Territorio;
+  /** Un territorio por periodo: de ahí salen la bienvenida y el paisaje de cada uno. */
+  periodos: Territorio[];
   heroe: Heroe;
   etapas: string[];
   estelas: Estela[];
@@ -22,16 +24,30 @@ interface Props {
   onEntrar: (indice: number) => void;
 }
 
-export function Biblioteca({ territorio, heroe, etapas, estelas, accesorios, base, voz, onEntrar }: Props) {
+export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, accesorios, base, voz, onEntrar }: Props) {
   const progreso = useProgreso();
   const misiones = territorio.misiones;
   const estado = estados(misiones, progreso, false);
   const siguiente = estado.findIndex((e) => e === 'libre');
   const grupos = porTema(misiones);
+  const periodo = (i: number) => misiones[i]?.periodo ?? 1;
+  const numeros = [...new Set(misiones.map((m) => m.periodo ?? 1))];
+  const ultimo = numeros[numeros.length - 1] ?? 1;
   const sala = useRef<HTMLDivElement>(null);
-  const { abrir, decirGuia, dialogo, hablando } = useEntrada({ territorio, base, voz, onEntrar });
+  const { abrir, decirGuia, dialogo, hablando } = useEntrada({
+    territorio,
+    base,
+    voz,
+    onEntrar,
+  });
   const estela = estelas.find((e) => e.id === progreso.estela && progreso.estrellas >= e.estrellas) ?? estelas[0];
-  const vestir = useVestidor({ heroe, base, progreso, vestidor: { accesorios, estelas, estela: estela?.id ?? '' }, alTocarCerrada: () => {} });
+  const vestir = useVestidor({
+    heroe,
+    base,
+    progreso,
+    vestidor: { accesorios, estelas, estela: estela?.id ?? '' },
+    alTocarCerrada: () => {},
+  });
   const guia = territorio.personajes[territorio.guia];
 
   // Al volver, el estante del libro que sigue queda a la vista.
@@ -39,6 +55,9 @@ export function Biblioteca({ territorio, heroe, etapas, estelas, accesorios, bas
     const libro = sala.current?.querySelector('.libro--ahora');
     libro?.scrollIntoView({ block: 'center' });
   }, []);
+
+  // Al terminar un periodo, el guía celebra que se abrió el siguiente.
+  useCelebrarPeriodo(misiones, progreso, periodos, decirGuia);
 
   useEffect(() => {
     if (!Object.keys(progreso.misiones).length) {
@@ -51,7 +70,11 @@ export function Biblioteca({ territorio, heroe, etapas, estelas, accesorios, bas
   const tocar = (i: number) => {
     if (estado[i] === 'dormida') {
       sonar('intenta');
-      decirGuia('Este libro todavía duerme. Primero lee el que está antes en el estante.');
+      decirGuia(
+        periodo(i) > 1 && misiones.every((_, k) => periodo(k) !== periodo(i) || estado[k] === 'dormida')
+          ? 'Estos libros se abren cuando termines los del estante de arriba.'
+          : 'Este libro todavía duerme. Primero lee el que está antes en el estante.',
+      );
       return;
     }
     abrir(i);
@@ -67,42 +90,65 @@ export function Biblioteca({ territorio, heroe, etapas, estelas, accesorios, bas
         </div>
       </header>
 
-      <div className="biblioteca__mueble">
-        {grupos.map((g, k) => (
-          <section key={k} className="estante" aria-label={g.tema === 'repaso' ? 'Repaso' : g.tema}>
-            <h2 className="estante__tema">{g.tema === 'repaso' ? 'Repaso' : g.tema}</h2>
-            <div className="estante__libros">
-              {g.indices.map((i) => {
-                const m = misiones[i];
-                const cuento = m.plantilla === 'cuento';
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    className={`nodo libro libro--${estado[i]}${cuento ? ' libro--cuento' : ''}${i === siguiente ? ' libro--ahora' : ''}`}
-                    style={{ ['--tapa' as string]: TAPAS[k % TAPAS.length] }}
-                    onClick={() => tocar(i)}
-                    aria-label={m.titulo}
-                  >
-                    <span className="libro__tapa">
-                      <img src={base + m.icono} alt="" draggable={false} />
-                    </span>
-                    <span className="libro__titulo">{m.titulo}</span>
-                    {estado[i] === 'hecha' && <span className="libro__cinta" aria-hidden="true" />}
-                    {estado[i] === 'dormida' && <span className="libro__candado" aria-hidden="true">🔒</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-      </div>
+      {numeros.map((p) => (
+        <section key={p} className="biblioteca__periodo" aria-label={`Periodo ${p}`}>
+          {p > 1 && (
+            <header className="biblioteca__paisaje">
+              {periodos[p - 1]?.fondo && <img src={base + periodos[p - 1].fondo} alt="" loading="lazy" draggable={false} />}
+              <div>
+                <strong>{periodos[p - 1]?.nombre}</strong>
+                <span>
+                  Periodo {p} · {etapas[p - 1]}
+                </span>
+              </div>
+            </header>
+          )}
+          <div className="biblioteca__mueble">
+            {grupos.map((g, k) =>
+              periodo(g.indices[0]) !== p ? null : (
+                <section key={k} className="estante" aria-label={g.tema === 'repaso' ? 'Repaso' : g.tema}>
+                  <h2 className="estante__tema">{g.tema === 'repaso' ? 'Repaso' : g.tema}</h2>
+                  <div className="estante__libros">
+                    {g.indices.map((i) => {
+                      const m = misiones[i];
+                      const cuento = m.plantilla === 'cuento';
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          className={`nodo libro libro--${estado[i]}${cuento ? ' libro--cuento' : ''}${i === siguiente ? ' libro--ahora' : ''}`}
+                          style={{
+                            ['--tapa' as string]: TAPAS[k % TAPAS.length],
+                          }}
+                          onClick={() => tocar(i)}
+                          aria-label={m.titulo}
+                        >
+                          <span className="libro__tapa">
+                            <img src={base + m.icono} alt="" draggable={false} />
+                          </span>
+                          <span className="libro__titulo">{m.titulo}</span>
+                          {estado[i] === 'hecha' && <span className="libro__cinta" aria-hidden="true" />}
+                          {estado[i] === 'dormida' && (
+                            <span className="libro__candado" aria-hidden="true">
+                              🔒
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              ),
+            )}
+          </div>
+        </section>
+      ))}
 
       <div className="biblioteca__pronto">
-        {etapas.slice(1).map((nombre, k) => (
+        {etapas.slice(ultimo).map((nombre, k) => (
           <div key={nombre} className="estante-cerrado">
             <span aria-hidden="true">🔒</span>
-            <strong>Periodo {k + 2}</strong>
+            <strong>Periodo {k + ultimo + 1}</strong>
             {nombre}
             <small>Pronto</small>
           </div>

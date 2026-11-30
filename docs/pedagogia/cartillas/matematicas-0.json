@@ -8,7 +8,7 @@
   "idiomaVoz": "es-CO",
   "guia": { "id": "cuadrito", "nombre": "Cuadrito", "imagen": "personajes/cuadrito-saludar.webp", "fiesta": "personajes/cuadrito-celebrar.webp" },
   "territorio": "Cuadrito · Página 1",
-  "vista": { "tipo": "camino", "etapas": ["El jardín", "El pueblo", "La montaña", "El castillo"] },
+  "vista": { "tipo": "camino", "etapas": ["El barrio", "El valle del río", "El bosque", "El páramo"] },
 
   "iconos": {
     "arriba": [{ "e": "1f333", "x": 7, "y": 9, "t": 22 }, { "e": "1f426", "x": 12, "y": 0, "t": 11 }],

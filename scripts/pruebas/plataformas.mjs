@@ -10,7 +10,10 @@ const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
 const ID = process.argv[2] ?? 'matematicas-0';
 const cartilla = JSON.parse(readFileSync(`public/cartillas/${ID}/cartilla.json`, 'utf8'));
-const todas = cartilla.territorios[0].misiones.filter((m) => m.plantilla === 'plataformas');
+// Con --periodo N solo las de ese periodo (un territorio por periodo).
+const nPeriodo = process.argv.includes('--periodo') ? Number(process.argv[process.argv.indexOf('--periodo') + 1]) : 0;
+const todasLasMisiones = cartilla.territorios.flatMap((t) => t.misiones);
+const todas = cartilla.territorios.filter((_, k) => !nPeriodo || k + 1 === nPeriodo).flatMap((t) => t.misiones).filter((m) => m.plantilla === 'plataformas');
 // Con --todas se juegan todas las misiones de plataformas; si no, solo la primera.
 const lista = process.argv.includes('--todas') ? todas : todas.slice(0, 1);
 const TECLA = { '←': 'ArrowLeft', '→': 'ArrowRight', '⤴': 'ArrowUp', '⇅': 'ArrowUp' };
@@ -21,7 +24,7 @@ try {
  for (const mision of lista) {
   console.log(`\n== ${mision.titulo}`);
   const c = await navegador.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
-  await c.addInitScript(([k, v]) => { if (!sessionStorage.sembrado) { localStorage.setItem(k, v); sessionStorage.sembrado = '1'; } }, [CLAVE, JSON.stringify({ ...BASE_JUGADO, heroe: cartilla.heroes[0].id, misiones: Object.fromEntries(cartilla.territorios[0].misiones.filter((m) => m.id !== mision.id).map((m) => [m.id, { veces: 1, mejorErrores: 0 }])) })]);
+  await c.addInitScript(([k, v]) => { if (!sessionStorage.sembrado) { localStorage.setItem(k, v); sessionStorage.sembrado = '1'; } }, [CLAVE, JSON.stringify({ ...BASE_JUGADO, heroe: cartilla.heroes[0].id, misiones: Object.fromEntries(todasLasMisiones.filter((m) => m.id !== mision.id).map((m) => [m.id, { veces: 1, mejorErrores: 0 }])) })]);
   await c.addInitScript(() => { window.__dicho = []; speechSynthesis.speak = (f) => { window.__dicho.push(f.text); setTimeout(() => f.onend?.(), 30); }; });
   const p = await c.newPage();
   const errores = [];

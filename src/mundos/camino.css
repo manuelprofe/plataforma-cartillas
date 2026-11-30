@@ -275,3 +275,46 @@
     transition: none;
   }
 }
+
+/* Letrero de la entrada a cada periodo (2 a 4): el paisaje pintado de ese mapa, enmarcado. */
+.camino__puerta {
+  position: absolute;
+  bottom: calc(var(--suelo) + 6px);
+  width: 136px;
+  margin-left: -68px;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 6px 6px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--ca-tinta);
+  border-radius: 12px 12px 4px 4px;
+  box-shadow: 6px -6px 0 #d9cdb3;
+}
+
+.camino__puerta img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--ca-tinta);
+  margin-bottom: 4px;
+}
+
+.camino__puerta strong {
+  font-size: 0.86rem;
+}
+
+.camino__puerta--cerrada img {
+  filter: grayscale(0.7) brightness(1.05);
+}
+
+.camino__puerta i {
+  position: absolute;
+  top: 46px;
+  font-style: normal;
+  font-size: 1.8rem;
+}

@@ -9,7 +9,10 @@ const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
 const ID = process.argv[2] ?? 'espanol-0';
 const cartilla = JSON.parse(readFileSync(`public/cartillas/${ID}/cartilla.json`, 'utf8'));
-const todos = cartilla.territorios[0].misiones.filter((m) => m.plantilla === 'cuento');
+// Con --periodo N solo los de ese periodo (un territorio por periodo).
+const nPeriodo = process.argv.includes('--periodo') ? Number(process.argv[process.argv.indexOf('--periodo') + 1]) : 0;
+const todasLasMisiones = cartilla.territorios.flatMap((t) => t.misiones);
+const todos = cartilla.territorios.filter((_, k) => !nPeriodo || k + 1 === nPeriodo).flatMap((t) => t.misiones).filter((m) => m.plantilla === 'cuento');
 // Con --todas se juegan todos los cuentos; si no, solo el primero.
 const lista = process.argv.includes('--todas') ? todos : todos.slice(0, 1);
 
@@ -20,7 +23,7 @@ try {
   const { paginas, preguntas } = mision.cuento;
   console.log(`\n== ${mision.titulo}`);
   const c = await navegador.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
-  await c.addInitScript(([k, v]) => { if (!sessionStorage.sembrado) { localStorage.setItem(k, v); sessionStorage.sembrado = '1'; } }, [CLAVE, JSON.stringify({ ...BASE_JUGADO, heroe: cartilla.heroes[0].id, misiones: Object.fromEntries(cartilla.territorios[0].misiones.filter((m) => m.id !== mision.id).map((m) => [m.id, { veces: 1, mejorErrores: 0 }])) })]);
+  await c.addInitScript(([k, v]) => { if (!sessionStorage.sembrado) { localStorage.setItem(k, v); sessionStorage.sembrado = '1'; } }, [CLAVE, JSON.stringify({ ...BASE_JUGADO, heroe: cartilla.heroes[0].id, misiones: Object.fromEntries(todasLasMisiones.filter((m) => m.id !== mision.id).map((m) => [m.id, { veces: 1, mejorErrores: 0 }])) })]);
   await c.addInitScript(() => { window.__dicho = []; speechSynthesis.speak = (f) => { window.__dicho.push(f.text); setTimeout(() => f.onend?.(), 30); }; });
   const p = await c.newPage();
   const errores = [];

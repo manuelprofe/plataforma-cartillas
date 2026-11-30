@@ -1,0 +1,3068 @@
+{
+ "territorio": "Renglón · Estante 2",
+ "bienvenida": "¡Llegamos al valle del río! Aquí cantan las garzas, crece el maíz y el agua corre clarita. Vamos a jugar con las rimas, las palmas y los primeros sonidos.",
+ "zonas": {
+  "rimas": {
+   "id": "renglon-p2-rimas",
+   "familia": {
+    "tema": "palabras que riman",
+    "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato». Si no la encuentra, díganla juntos y celébrenlo."
+   },
+   "misiones": [
+    {
+     "titulo": "La garza y la rana",
+     "plantilla": "cuento",
+     "icono": "iconos/garza-1.svg",
+     "palabras": [
+      "p2-garza",
+      "p2-rana",
+      "p2-caneca"
+     ],
+     "antes": "Este cuento pasa en el río. Escucha cómo suenan las palabras al final.",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/garza-1.svg",
+        "texto": "La garza blanca va por el río, caminando despacio, sin frío."
+       },
+       {
+        "imagen": "iconos/garza-2.svg",
+        "texto": "La rana salta a la rama, y la garza la llama."
+       },
+       {
+        "imagen": "iconos/garza-3.svg",
+        "texto": "En el agua flota un vaso de plástico. ¡Pobre río, pobre rana!"
+       },
+       {
+        "imagen": "iconos/garza-4.svg",
+        "texto": "La garza lo saca con el pico y lo lleva a la caneca."
+       },
+       {
+        "imagen": "iconos/garza-5.svg",
+        "texto": "El agua queda clarita. La rana canta: ¡gracias, garza blanca!"
+       },
+       {
+        "imagen": "iconos/garza-6.svg",
+        "texto": "Tú también cuidas el río: la basura va en la caneca. ¡Gracias, amigo!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué suena igual al final que río?",
+        "opciones": [
+         {
+          "imagen": "iconos/2744.svg",
+          "texto": "frío"
+         },
+         {
+          "imagen": "iconos/1f34c.svg",
+          "texto": "plátano"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Río y frío suenan igual al final! Riman."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué rima con rana?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "mango"
+         },
+         {
+          "imagen": "iconos/garza.svg",
+          "texto": "garza"
+         },
+         {
+          "imagen": "iconos/1f34e.svg",
+          "texto": "manzana"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡Rana y manzana riman!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/garza-1.svg",
+         "iconos/garza-3.svg",
+         "iconos/garza-4.svg",
+         "iconos/garza-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Dónde puso la garza el vaso?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f5d1.svg",
+          "texto": "en la caneca"
+         },
+         {
+          "imagen": "iconos/1f30a.svg",
+          "texto": "en el río"
+         },
+         {
+          "imagen": "iconos/1f333.svg",
+          "texto": "en un árbol"
+         },
+         {
+          "imagen": "iconos/1f3e0.svg",
+          "texto": "en una casa"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡En la caneca! Así el río queda limpio."
+       }
+      ]
+     }
+    },
+    {
+     "titulo": "Suenan igual",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/rima-gato-pato.svg",
+     "palabras": [
+      "rima-gato-pato",
+      "rima-rana-campana",
+      "rima-sol-caracol",
+      "rima-foca-boca",
+      "rima-raton-camion",
+      "rima-flor-color"
+     ],
+     "antes": "Escucha las dos palabras que riman y toca el dibujo que las tiene a las dos."
+    },
+    {
+     "titulo": "Parejas que riman",
+     "plantilla": "memoria",
+     "icono": "iconos/rima-ave-llave.svg",
+     "palabras": [
+      "rima-ave-llave",
+      "rima-casa-taza",
+      "rima-sapo-mapa",
+      "rima-ojo-rojo"
+     ],
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": "Gira dos cartas: busca el dibujo y las dos palabras que riman."
+    }
+   ]
+  },
+  "adivinanzas": {
+   "id": "renglon-p2-adivinanzas",
+   "familia": {
+    "tema": "retahílas y adivinanzas",
+    "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo. Luego inventen una sobre algo del patio, de la huerta o del río."
+   },
+   "misiones": [
+    {
+     "titulo": "Debajo de un puente",
+     "plantilla": "cuento",
+     "icono": "iconos/retahila-1.svg",
+     "palabras": [
+      "p2-vaca",
+      "p2-pez",
+      "p2-arbol"
+     ],
+     "antes": "Esta es una retahíla: se repite y suena sabroso. Escucha y repite con tu voz.",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/retahila-1.svg",
+        "texto": "Debajo de un puente, ente, ente, corre el río muy valiente."
+       },
+       {
+        "imagen": "iconos/retahila-2.svg",
+        "texto": "Nada un pez, pez, pez, y salta otra vez."
+       },
+       {
+        "imagen": "iconos/retahila-3.svg",
+        "texto": "Llega la vaca, vaca, vaca, y toma agua clarita y fresca."
+       },
+       {
+        "imagen": "iconos/retahila-4.svg",
+        "texto": "Viene el niño, niño, niño, y siembra un árbol con cariño."
+       },
+       {
+        "imagen": "iconos/retahila-5.svg",
+        "texto": "Crece el maíz, maíz, maíz, y todos en el valle felices."
+       },
+       {
+        "imagen": "iconos/retahila-6.svg",
+        "texto": "Debajo de un puente, ente, ente, ¡cuidemos el agua, que es de toda la gente!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué rima con niño?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/2764.svg",
+          "texto": "cariño"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Niño y cariño riman!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué sembró el niño?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f331.svg",
+          "texto": "un árbol"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "una pelota"
+         },
+         {
+          "imagen": "iconos/1f697.svg",
+          "texto": "un carro"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Sembró un árbol, con cariño!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/retahila-2.svg",
+         "iconos/retahila-4.svg",
+         "iconos/retahila-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién tomó agua clarita?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         },
+         {
+          "imagen": "iconos/1f986.svg",
+          "texto": "el pato"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "la vaca"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "la rana"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡La vaca! Y el río estaba limpio."
+       }
+      ]
+     }
+    },
+    {
+     "titulo": "Adivina, adivinador",
+     "plantilla": "cuento",
+     "icono": "iconos/adivina-2.svg",
+     "palabras": [
+      "p2-garza",
+      "p2-mango",
+      "p2-caneca"
+     ],
+     "antes": "Hoy hay adivinanzas. Escucha las pistas y piensa quién es.",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/adivina-1.svg",
+        "texto": "Lucía va con su abuelo al río. Él dice: ¡adivina, adivinador!"
+       },
+       {
+        "imagen": "iconos/adivina-2.svg",
+        "texto": "Blanca como una nube, patas largas y pico fino, pesco en el río. ¿Quién soy?"
+       },
+       {
+        "imagen": "iconos/adivina-3.svg",
+        "texto": "¡Es la garza! Lucía la saluda sin hacer ruido, para no asustarla."
+       },
+       {
+        "imagen": "iconos/adivina-4.svg",
+        "texto": "Cuelgo del árbol, soy dulce y tengo un hueso grande. ¿Qué soy?"
+       },
+       {
+        "imagen": "iconos/adivina-5.svg",
+        "texto": "¡Es el mango! Lucía se lo come y guarda la semilla para sembrarla."
+       },
+       {
+        "imagen": "iconos/adivina-6.svg",
+        "texto": "Al irse, Lucía ve un vaso en la orilla y lo echa a la caneca."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién es blanca, con patas largas y pico fino?",
+        "opciones": [
+         {
+          "imagen": "iconos/garza.svg",
+          "texto": "la garza"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "la vaca"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "la rana"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡La garza! Qué bien adivinaste."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién cuelga del árbol, es dulce y tiene un hueso grande?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "el pez"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "la pelota"
+         },
+         {
+          "imagen": "iconos/1f697.svg",
+          "texto": "el carro"
+         },
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "el mango"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡El mango! Dulce y jugoso."
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/adivina-1.svg",
+         "iconos/adivina-3.svg",
+         "iconos/adivina-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Con quién fue Lucía al río?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f474.svg",
+          "texto": "con su abuelo"
+         },
+         {
+          "imagen": "iconos/1f415.svg",
+          "texto": "con un perro"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "con un gato"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Con su abuelo!"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "palmas": {
+   "id": "renglon-p2-palmas",
+   "familia": {
+    "tema": "palmas y sílabas",
+    "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas, Pe-dro son dos. Cada nombre de la casa tiene su cantidad de palmas."
+   },
+   "misiones": [
+    {
+     "titulo": "Palmas con las palabras",
+     "plantilla": "silabas",
+     "icono": "iconos/palmas-2.svg",
+     "palabras": [
+      "p2-pez",
+      "p2-rana",
+      "p2-mango",
+      "p2-garza",
+      "p2-platano",
+      "p2-caracol",
+      "p2-tortuga",
+      "p2-mariposa"
+     ],
+     "silabas": [
+      {
+       "icono": "iconos/1f41f.svg",
+       "dice": "pez",
+       "partes": [
+        "pez"
+       ],
+       "sobran": [
+        "sol",
+        "mar"
+       ]
+      },
+      {
+       "icono": "iconos/1f438.svg",
+       "dice": "rana",
+       "partes": [
+        "ra",
+        "na"
+       ],
+       "sobran": [
+        "pa",
+        "to"
+       ]
+      },
+      {
+       "icono": "iconos/1f96d.svg",
+       "dice": "mango",
+       "partes": [
+        "man",
+        "go"
+       ],
+       "sobran": [
+        "ma",
+        "ti"
+       ]
+      },
+      {
+       "icono": "iconos/garza.svg",
+       "dice": "garza",
+       "partes": [
+        "gar",
+        "za"
+       ],
+       "sobran": [
+        "pa",
+        "ron"
+       ]
+      },
+      {
+       "icono": "iconos/1f34c.svg",
+       "dice": "plátano",
+       "partes": [
+        "plá",
+        "ta",
+        "no"
+       ],
+       "sobran": [
+        "mi",
+        "lo"
+       ]
+      },
+      {
+       "icono": "iconos/1f40c.svg",
+       "dice": "caracol",
+       "partes": [
+        "ca",
+        "ra",
+        "col"
+       ],
+       "sobran": [
+        "pe",
+        "bo"
+       ]
+      },
+      {
+       "icono": "iconos/1f430.svg",
+       "dice": "conejo",
+       "partes": [
+        "co",
+        "ne",
+        "jo"
+       ],
+       "sobran": [
+        "ro",
+        "li"
+       ]
+      },
+      {
+       "icono": "iconos/1f98b.svg",
+       "dice": "mariposa",
+       "partes": [
+        "ma",
+        "ri",
+        "po",
+        "sa"
+       ],
+       "sobran": [
+        "to",
+        "ne",
+        "lu"
+       ]
+      }
+     ],
+     "antes": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una. Algunas sílabas sobran: no pasa nada."
+    },
+    {
+     "titulo": "Palmas en el puente",
+     "plantilla": "cuento",
+     "icono": "iconos/puente-1.svg",
+     "palabras": [
+      "p2-pez",
+      "p2-rana",
+      "p2-mariposa"
+     ],
+     "antes": "Mateo cruza un puente de madera aplaudiendo palabras. Aplaude con él.",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/puente-1.svg",
+        "texto": "Mateo cruza el puente de madera. ¡Tac, tac, tac!, suenan sus pasos."
+       },
+       {
+        "imagen": "iconos/puente-2.svg",
+        "texto": "Ve un pez y dice: pez. ¡Una palma!"
+       },
+       {
+        "imagen": "iconos/puente-3.svg",
+        "texto": "Ve una rana y dice: ra-na. ¡Dos palmas!"
+       },
+       {
+        "imagen": "iconos/puente-4.svg",
+        "texto": "Ve una mariposa: ma-ri-po-sa. ¡Cuatro palmas!"
+       },
+       {
+        "imagen": "iconos/puente-5.svg",
+        "texto": "Ve un plátano: plá-ta-no. ¡Tres palmas!"
+       },
+       {
+        "imagen": "iconos/puente-6.svg",
+        "texto": "Mateo recoge un papel del puente y lo echa a la caneca. ¡Puente limpio!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuántas palmas tiene rana?",
+        "opciones": [
+         {
+          "imagen": "iconos/palmas-1.svg",
+          "texto": "una"
+         },
+         {
+          "imagen": "iconos/palmas-2.svg",
+          "texto": "dos"
+         },
+         {
+          "imagen": "iconos/palmas-3.svg",
+          "texto": "tres"
+         },
+         {
+          "imagen": "iconos/palmas-4.svg",
+          "texto": "cuatro"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Ra-na: dos palmas!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuántas palmas tiene mariposa?",
+        "opciones": [
+         {
+          "imagen": "iconos/palmas-1.svg",
+          "texto": "una"
+         },
+         {
+          "imagen": "iconos/palmas-2.svg",
+          "texto": "dos"
+         },
+         {
+          "imagen": "iconos/palmas-3.svg",
+          "texto": "tres"
+         },
+         {
+          "imagen": "iconos/palmas-4.svg",
+          "texto": "cuatro"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Ma-ri-po-sa: cuatro palmas!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/puente-1.svg",
+         "iconos/puente-3.svg",
+         "iconos/puente-4.svg",
+         "iconos/puente-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál tiene una sola palma?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "rana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         },
+         {
+          "imagen": "iconos/1f34c.svg",
+          "texto": "plátano"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Pez: una sola palma!"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "largas": {
+   "id": "renglon-p2-largas",
+   "familia": {
+    "tema": "palabras largas y cortas",
+    "idea": "En la cocina o en el mercado, busquen una palabra corta (sal, pan) y una larga (ma-ra-cu-yá, ca-la-ba-za) y aplaudan las dos para comparar cuál tiene más palmas."
+   },
+   "misiones": [
+    {
+     "titulo": "Palabras largas",
+     "plantilla": "silabas",
+     "icono": "iconos/1f418.svg",
+     "palabras": [
+      "p2-tortuga",
+      "p2-platano",
+      "p2-caracol",
+      "p2-iguana",
+      "p2-mariposa",
+      "p2-elefante",
+      "p2-murcielago"
+     ],
+     "silabas": [
+      {
+       "icono": "iconos/1f422.svg",
+       "dice": "tortuga",
+       "partes": [
+        "tor",
+        "tu",
+        "ga"
+       ],
+       "sobran": [
+        "pa",
+        "ro",
+        "mi"
+       ]
+      },
+      {
+       "icono": "iconos/1f34c.svg",
+       "dice": "plátano",
+       "partes": [
+        "plá",
+        "ta",
+        "no"
+       ],
+       "sobran": [
+        "ca",
+        "li",
+        "so"
+       ]
+      },
+      {
+       "icono": "iconos/1f40c.svg",
+       "dice": "caracol",
+       "partes": [
+        "ca",
+        "ra",
+        "col"
+       ],
+       "sobran": [
+        "pe",
+        "to",
+        "mu"
+       ]
+      },
+      {
+       "icono": "iconos/1f98e.svg",
+       "dice": "iguana",
+       "partes": [
+        "i",
+        "gua",
+        "na"
+       ],
+       "sobran": [
+        "lo",
+        "ti",
+        "ba"
+       ]
+      },
+      {
+       "icono": "iconos/1f98b.svg",
+       "dice": "mariposa",
+       "partes": [
+        "ma",
+        "ri",
+        "po",
+        "sa"
+       ],
+       "sobran": [
+        "to",
+        "ne",
+        "lu"
+       ]
+      },
+      {
+       "icono": "iconos/1f418.svg",
+       "dice": "elefante",
+       "partes": [
+        "e",
+        "le",
+        "fan",
+        "te"
+       ],
+       "sobran": [
+        "pa",
+        "ro",
+        "gi"
+       ]
+      },
+      {
+       "icono": "iconos/1f987.svg",
+       "dice": "murciélago",
+       "partes": [
+        "mur",
+        "cié",
+        "la",
+        "go"
+       ],
+       "sobran": [
+        "ta",
+        "ni",
+        "pu"
+       ]
+      },
+      {
+       "icono": "iconos/1f434.svg",
+       "dice": "caballo",
+       "partes": [
+        "ca",
+        "ba",
+        "llo"
+       ],
+       "sobran": [
+        "pe",
+        "to",
+        "mi"
+       ]
+      }
+     ],
+     "antes": "Estas palabras son más largas. Toca sus partes en orden y ve cuántas palmas necesitas. Si sobran sílabas, déjalas quietas."
+    },
+    {
+     "titulo": "La fila del río",
+     "plantilla": "cuento",
+     "icono": "iconos/fila-4.svg",
+     "palabras": [
+      "p2-pez",
+      "p2-iguana",
+      "p2-mariposa"
+     ],
+     "antes": "Los animales del río hacen una fila. Mira quién tiene el nombre más largo.",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/fila-1.svg",
+        "texto": "Los animales del río hacen una fila para la fiesta del agua."
+       },
+       {
+        "imagen": "iconos/fila-2.svg",
+        "texto": "Llegan el pez y la rana. Pez es cortita; ra-na es un poquito más larga."
+       },
+       {
+        "imagen": "iconos/fila-3.svg",
+        "texto": "Llega la iguana: i-gua-na, tres palmas. ¡Más larga todavía!"
+       },
+       {
+        "imagen": "iconos/fila-4.svg",
+        "texto": "Llega la mariposa: ma-ri-po-sa, ¡cuatro palmas! Es la palabra más larga de la fila."
+       },
+       {
+        "imagen": "iconos/fila-5.svg",
+        "texto": "Antes de la fiesta, todos recogen papeles y hojas secas de la orilla."
+       },
+       {
+        "imagen": "iconos/fila-6.svg",
+        "texto": "El río queda limpio y los animales bailan. ¡Qué fiesta tan bonita!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál palabra es más larga?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "rana"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Mariposa, con cuatro palmas!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál palabra es más cortita?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         },
+         {
+          "imagen": "iconos/1f422.svg",
+          "texto": "tortuga"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Pez, con una sola palma!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/fila-1.svg",
+         "iconos/fila-4.svg",
+         "iconos/fila-5.svg",
+         "iconos/fila-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué hicieron los animales para dejar limpio el río?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f4a4.svg",
+          "texto": "dormir"
+         },
+         {
+          "imagen": "iconos/1f9f9.svg",
+          "texto": "recoger la basura"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "jugar a la pelota"
+         },
+         {
+          "imagen": "iconos/1f3b6.svg",
+          "texto": "cantar"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Recogieron la basura de la orilla!"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "inicial": {
+   "id": "renglon-p2-inicial",
+   "familia": {
+    "tema": "¿con qué sonido empieza?",
+    "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua). No digan la letra: digan el sonido, con la boca bien abierta."
+   },
+   "misiones": [
+    {
+     "titulo": "¿Con qué empieza?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f41d.svg",
+     "palabras": [
+      "i-abeja",
+      "i-escalera",
+      "i-iguana",
+      "i-ojo",
+      "i-uva",
+      "i-avion"
+     ],
+     "antes": "Escucha la palabra y fíjate con qué sonido empieza. Toca el dibujo."
+    },
+    {
+     "titulo": "Dilo con la vocal",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f577.svg",
+     "palabras": [
+      "v-a",
+      "v-e",
+      "v-i",
+      "v-o",
+      "v-u"
+     ],
+     "antes": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta. ¡Cada intento cuenta!"
+    },
+    {
+     "titulo": "Oso y la abeja",
+     "plantilla": "cuento",
+     "icono": "iconos/osito-1.svg",
+     "palabras": [
+      "p2-oso",
+      "p2-abeja",
+      "p2-uva"
+     ],
+     "antes": "Oso baja al río y encuentra amigos. Escucha con qué sonido empieza cada uno.",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/osito-1.svg",
+        "texto": "Un oso baja al río con mucha sed. Oso empieza con o."
+       },
+       {
+        "imagen": "iconos/osito-2.svg",
+        "texto": "Una abeja zumba cerca de las flores. Abeja empieza con a."
+       },
+       {
+        "imagen": "iconos/osito-3.svg",
+        "texto": "Una iguana toma el sol sobre una piedra. Iguana empieza con i."
+       },
+       {
+        "imagen": "iconos/osito-4.svg",
+        "texto": "Oso se come una uva y deja la orilla limpia. Uva empieza con u."
+       },
+       {
+        "imagen": "iconos/osito-5.svg",
+        "texto": "Oso se sienta a mirar el valle. ¡Qué bonito es cuidarlo!"
+       },
+       {
+        "imagen": "iconos/osito-6.svg",
+        "texto": "Sale una estrella. Oso bosteza y se duerme. Estrella empieza con e."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza igual que oso?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         },
+         {
+          "imagen": "iconos/1f441.svg",
+          "texto": "ojo"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "pelota"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Oso y ojo empiezan con o!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con a, como abeja?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f43b.svg",
+          "texto": "oso"
+         },
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         },
+         {
+          "imagen": "iconos/1f319.svg",
+          "texto": "luna"
+         },
+         {
+          "imagen": "iconos/1f577.svg",
+          "texto": "araña"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Abeja y araña empiezan con a!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/osito-1.svg",
+         "iconos/osito-3.svg",
+         "iconos/osito-4.svg",
+         "iconos/osito-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con u, como uva?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f984.svg",
+          "texto": "unicornio"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "gato"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Uva y unicornio empiezan con u!"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "vocales": {
+   "id": "renglon-p2-vocales",
+   "familia": {
+    "tema": "las vocales como sonidos",
+    "idea": "Digan juntos a, e, i, o, u con la boca bien abierta y busquen en casa algo que empiece con cada una: aguacate, escoba, iguana, olla, uvas."
+   },
+   "misiones": [
+    {
+     "titulo": "Parejas de vocales",
+     "plantilla": "memoria",
+     "icono": "iconos/1f418.svg",
+     "palabras": [
+      "v-a",
+      "v-e",
+      "v-i",
+      "v-o"
+     ],
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": "Gira dos cartas: busca el dibujo y la vocal con que empieza."
+    },
+    {
+     "titulo": "Empiezan igual",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/ini-mango-mariposa.svg",
+     "palabras": [
+      "ini-mango-mariposa",
+      "ini-pato-pelota",
+      "ini-sol-sapo",
+      "ini-gato-gallo",
+      "ini-casa-caracol",
+      "ini-luna-lapiz"
+     ],
+     "antes": "Escucha las dos palabras. Toca el dibujo de las dos que empiezan con el mismo sonido."
+    },
+    {
+     "titulo": "Sembramos en el valle",
+     "plantilla": "cuento",
+     "icono": "iconos/vocales-1.svg",
+     "palabras": [
+      "p2-aguacate",
+      "p2-uva",
+      "p2-arbol"
+     ],
+     "antes": "Cinco amigos van a sembrar al valle. Escucha cómo empieza el nombre de cada uno.",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/vocales-1.svg",
+        "texto": "Ana, Eva, Inés, Olga y Uriel van al valle a sembrar. ¡Cada uno trae una sorpresa!"
+       },
+       {
+        "imagen": "iconos/vocales-2.svg",
+        "texto": "Ana siembra un aguacate. Ana y aguacate empiezan con a."
+       },
+       {
+        "imagen": "iconos/vocales-3.svg",
+        "texto": "Eva sube por una escalera a recoger hojas. Eva y escalera empiezan con e."
+       },
+       {
+        "imagen": "iconos/vocales-4.svg",
+        "texto": "Inés ve una iguana en el árbol y no la molesta. Inés e iguana empiezan con i."
+       },
+       {
+        "imagen": "iconos/vocales-5.svg",
+        "texto": "Olga mira una ola chiquita del río. Olga y ola empiezan con o."
+       },
+       {
+        "imagen": "iconos/vocales-6.svg",
+        "texto": "Uriel trae uvas para el almuerzo. Uriel y uvas empiezan con u."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza igual que Ana?",
+        "opciones": [
+         {
+          "imagen": "iconos/2708.svg",
+          "texto": "avión"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "gato"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Ana y avión empiezan con a!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con e, como Eva?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "mango"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "pelota"
+         },
+         {
+          "imagen": "iconos/1fa9c.svg",
+          "texto": "escalera"
+         },
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡Eva y escalera empiezan con e!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/vocales-2.svg",
+         "iconos/vocales-4.svg",
+         "iconos/vocales-5.svg",
+         "iconos/vocales-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con o, como Olga?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uvas"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f951.svg",
+          "texto": "aguacate"
+         },
+         {
+          "imagen": "iconos/1f30a.svg",
+          "texto": "ola"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Olga y ola empiezan con o!"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "palabras": {
+  "p2-garza": {
+   "es": "la garza",
+   "icono": "iconos/garza.svg",
+   "frase": "La garza blanca camina por el río."
+  },
+  "p2-rana": {
+   "es": "la rana",
+   "icono": "iconos/1f438.svg",
+   "frase": "La rana salta cerca del agua."
+  },
+  "p2-mango": {
+   "es": "el mango",
+   "icono": "iconos/1f96d.svg",
+   "frase": "El mango cuelga del árbol."
+  },
+  "p2-platano": {
+   "es": "el plátano",
+   "icono": "iconos/1f34c.svg",
+   "frase": "El plátano crece en la mata."
+  },
+  "p2-vaca": {
+   "es": "la vaca",
+   "icono": "iconos/1f404.svg",
+   "frase": "La vaca toma agua clarita."
+  },
+  "p2-caneca": {
+   "es": "la caneca",
+   "icono": "iconos/1f5d1.svg",
+   "frase": "La basura va en la caneca."
+  },
+  "p2-mariposa": {
+   "es": "la mariposa",
+   "icono": "iconos/1f98b.svg",
+   "frase": "La mariposa vuela entre las flores."
+  },
+  "p2-iguana": {
+   "es": "la iguana",
+   "icono": "iconos/1f98e.svg",
+   "frase": "La iguana toma el sol."
+  },
+  "p2-tortuga": {
+   "es": "la tortuga",
+   "icono": "iconos/1f422.svg",
+   "frase": "La tortuga camina despacio."
+  },
+  "p2-pez": {
+   "es": "el pez",
+   "icono": "iconos/1f41f.svg",
+   "frase": "El pez nada en el río."
+  },
+  "p2-sol": {
+   "es": "el sol",
+   "icono": "iconos/2600.svg",
+   "frase": "El sol brilla sobre el valle."
+  },
+  "p2-caracol": {
+   "es": "el caracol",
+   "icono": "iconos/1f40c.svg",
+   "frase": "El caracol sale después de la lluvia."
+  },
+  "p2-murcielago": {
+   "es": "el murciélago",
+   "icono": "iconos/1f987.svg",
+   "frase": "El murciélago sale de noche."
+  },
+  "p2-elefante": {
+   "es": "el elefante",
+   "icono": "iconos/1f418.svg",
+   "frase": "El elefante es grande y tiene cuatro palmas."
+  },
+  "p2-arbol": {
+   "es": "el árbol",
+   "icono": "iconos/1f331.svg",
+   "frase": "Sembramos un árbol para dar sombra."
+  },
+  "p2-maiz": {
+   "es": "el maíz",
+   "icono": "iconos/1f33d.svg",
+   "frase": "El maíz crece en el valle."
+  },
+  "p2-oso": {
+   "es": "el oso",
+   "icono": "iconos/1f43b.svg",
+   "frase": "Oso empieza con o."
+  },
+  "p2-abeja": {
+   "es": "la abeja",
+   "icono": "iconos/1f41d.svg",
+   "frase": "Abeja empieza con a."
+  },
+  "p2-uva": {
+   "es": "la uva",
+   "icono": "iconos/1f347.svg",
+   "frase": "Uva empieza con u."
+  },
+  "p2-aguacate": {
+   "es": "el aguacate",
+   "icono": "iconos/1f951.svg",
+   "frase": "Aguacate empieza con a."
+  },
+  "rima-gato-pato": {
+   "es": "gato, pato",
+   "icono": "iconos/rima-gato-pato.svg",
+   "frase": "Gato y pato suenan igual al final: riman."
+  },
+  "rima-rana-campana": {
+   "es": "rana, campana",
+   "icono": "iconos/rima-rana-campana.svg",
+   "frase": "Rana y campana suenan igual al final: riman."
+  },
+  "rima-sol-caracol": {
+   "es": "sol, caracol",
+   "icono": "iconos/rima-sol-caracol.svg",
+   "frase": "Sol y caracol suenan igual al final: riman."
+  },
+  "rima-foca-boca": {
+   "es": "foca, boca",
+   "icono": "iconos/rima-foca-boca.svg",
+   "frase": "Foca y boca suenan igual al final: riman."
+  },
+  "rima-raton-camion": {
+   "es": "ratón, camión",
+   "icono": "iconos/rima-raton-camion.svg",
+   "frase": "Ratón y camión suenan igual al final: riman."
+  },
+  "rima-flor-color": {
+   "es": "flor, color",
+   "icono": "iconos/rima-flor-color.svg",
+   "frase": "Flor y color suenan igual al final: riman."
+  },
+  "rima-ave-llave": {
+   "es": "ave, llave",
+   "icono": "iconos/rima-ave-llave.svg",
+   "frase": "Ave y llave suenan igual al final: riman."
+  },
+  "rima-casa-taza": {
+   "es": "casa, taza",
+   "icono": "iconos/rima-casa-taza.svg",
+   "frase": "Casa y taza suenan igual al final: riman."
+  },
+  "rima-sapo-mapa": {
+   "es": "sapo, mapa",
+   "icono": "iconos/rima-sapo-mapa.svg",
+   "frase": "Sapo y mapa suenan igual al final: riman."
+  },
+  "rima-ojo-rojo": {
+   "es": "ojo, rojo",
+   "icono": "iconos/rima-ojo-rojo.svg",
+   "frase": "Ojo y rojo suenan igual al final: riman."
+  },
+  "i-abeja": {
+   "es": "abeja",
+   "icono": "iconos/1f41d.svg",
+   "frase": "Abeja empieza con a."
+  },
+  "i-escalera": {
+   "es": "escalera",
+   "icono": "iconos/1fa9c.svg",
+   "frase": "Escalera empieza con e."
+  },
+  "i-iguana": {
+   "es": "iguana",
+   "icono": "iconos/1f98e.svg",
+   "frase": "Iguana empieza con i."
+  },
+  "i-ojo": {
+   "es": "ojo",
+   "icono": "iconos/1f441.svg",
+   "frase": "Ojo empieza con o."
+  },
+  "i-uva": {
+   "es": "uva",
+   "icono": "iconos/1f347.svg",
+   "frase": "Uva empieza con u."
+  },
+  "i-avion": {
+   "es": "avión",
+   "icono": "iconos/2708.svg",
+   "frase": "Avión empieza con a."
+  },
+  "v-a": {
+   "es": "a de araña",
+   "icono": "iconos/1f577.svg",
+   "frase": "La a suena al principio de araña.",
+   "aceptar": [
+    "a",
+    "araña",
+    "a de la araña"
+   ]
+  },
+  "v-e": {
+   "es": "e de elefante",
+   "icono": "iconos/1f418.svg",
+   "frase": "La e suena al principio de elefante.",
+   "aceptar": [
+    "e",
+    "elefante",
+    "e de el elefante"
+   ]
+  },
+  "v-i": {
+   "es": "i de iglesia",
+   "icono": "iconos/26ea.svg",
+   "frase": "La i suena al principio de iglesia.",
+   "aceptar": [
+    "i",
+    "iglesia",
+    "i de la iglesia"
+   ]
+  },
+  "v-o": {
+   "es": "o de oso",
+   "icono": "iconos/1f43b.svg",
+   "frase": "La o suena al principio de oso.",
+   "aceptar": [
+    "o",
+    "oso",
+    "o de el oso"
+   ]
+  },
+  "v-u": {
+   "es": "u de uva",
+   "icono": "iconos/1f347.svg",
+   "frase": "La u suena al principio de uva.",
+   "aceptar": [
+    "u",
+    "uva",
+    "u de la uva"
+   ]
+  },
+  "ini-mango-mariposa": {
+   "es": "mango, mariposa",
+   "icono": "iconos/ini-mango-mariposa.svg",
+   "frase": "Mango y mariposa empiezan con el mismo sonido."
+  },
+  "ini-pato-pelota": {
+   "es": "pato, pelota",
+   "icono": "iconos/ini-pato-pelota.svg",
+   "frase": "Pato y pelota empiezan con el mismo sonido."
+  },
+  "ini-sol-sapo": {
+   "es": "sol, sapo",
+   "icono": "iconos/ini-sol-sapo.svg",
+   "frase": "Sol y sapo empiezan con el mismo sonido."
+  },
+  "ini-gato-gallo": {
+   "es": "gato, gallo",
+   "icono": "iconos/ini-gato-gallo.svg",
+   "frase": "Gato y gallo empiezan con el mismo sonido."
+  },
+  "ini-casa-caracol": {
+   "es": "casa, caracol",
+   "icono": "iconos/ini-casa-caracol.svg",
+   "frase": "Casa y caracol empiezan con el mismo sonido."
+  },
+  "ini-luna-lapiz": {
+   "es": "luna, lápiz",
+   "icono": "iconos/ini-luna-lapiz.svg",
+   "frase": "Luna y lápiz empiezan con el mismo sonido."
+  }
+ },
+ "iconos": {
+  "palmas-1": [
+   {
+    "e": "1f44f",
+    "x": 11,
+    "y": 11,
+    "t": 14
+   }
+  ],
+  "palmas-2": [
+   {
+    "e": "1f44f",
+    "x": 2,
+    "y": 11,
+    "t": 15
+   },
+   {
+    "e": "1f44f",
+    "x": 19,
+    "y": 11,
+    "t": 15
+   }
+  ],
+  "palmas-3": [
+   {
+    "e": "1f44f",
+    "x": 10,
+    "y": 2,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 2,
+    "y": 18,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 19,
+    "y": 18,
+    "t": 14
+   }
+  ],
+  "palmas-4": [
+   {
+    "e": "1f44f",
+    "x": 3,
+    "y": 3,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 19,
+    "y": 3,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 3,
+    "y": 19,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 19,
+    "y": 19,
+    "t": 14
+   }
+  ],
+  "garza-1": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "garza",
+    "x": 4,
+    "y": 8,
+    "t": 18
+   },
+   {
+    "e": "1f30a",
+    "x": 21,
+    "y": 20,
+    "t": 12
+   },
+   {
+    "e": "2600",
+    "x": 26,
+    "y": 1,
+    "t": 8
+   }
+  ],
+  "garza-2": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f438",
+    "x": 3,
+    "y": 13,
+    "t": 13
+   },
+   {
+    "e": "1f343",
+    "x": 16,
+    "y": 7,
+    "t": 10
+   },
+   {
+    "e": "garza",
+    "x": 20,
+    "y": 10,
+    "t": 15
+   }
+  ],
+  "garza-3": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f964",
+    "x": 12,
+    "y": 14,
+    "t": 12
+   },
+   {
+    "e": "1f438",
+    "x": 24,
+    "y": 17,
+    "t": 9
+   },
+   {
+    "e": "1f622",
+    "x": 24,
+    "y": 3,
+    "t": 8
+   }
+  ],
+  "garza-4": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "garza",
+    "x": 2,
+    "y": 9,
+    "t": 17
+   },
+   {
+    "e": "1f964",
+    "x": 19,
+    "y": 8,
+    "t": 9
+   },
+   {
+    "e": "1f5d1",
+    "x": 22,
+    "y": 16,
+    "t": 12
+   }
+  ],
+  "garza-5": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f438",
+    "x": 3,
+    "y": 15,
+    "t": 13
+   },
+   {
+    "e": "1f3b6",
+    "x": 17,
+    "y": 4,
+    "t": 9
+   },
+   {
+    "e": "garza",
+    "x": 20,
+    "y": 13,
+    "t": 14
+   }
+  ],
+  "garza-6": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f9d2",
+    "x": 3,
+    "y": 13,
+    "t": 14
+   },
+   {
+    "e": "1f5d1",
+    "x": 19,
+    "y": 13,
+    "t": 14
+   },
+   {
+    "e": "2764",
+    "x": 26,
+    "y": 3,
+    "t": 7
+   }
+  ],
+  "rima-gato-pato": [
+   {
+    "e": "1f408",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f986",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-rana-campana": [
+   {
+    "e": "1f438",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f514",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-sol-caracol": [
+   {
+    "e": "2600",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f40c",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-foca-boca": [
+   {
+    "e": "1f9ad",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f444",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-raton-camion": [
+   {
+    "e": "1f42d",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f69a",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-flor-color": [
+   {
+    "e": "1f33a",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f3a8",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-ave-llave": [
+   {
+    "e": "1f426",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f511",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-casa-taza": [
+   {
+    "e": "1f3e0",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "2615",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-sapo-mapa": [
+   {
+    "e": "1f438",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f5fa",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "rima-ojo-rojo": [
+   {
+    "e": "1f441",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f534",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "retahila-1": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "rect": [
+     0,
+     16,
+     36,
+     4
+    ],
+    "fill": "#b98a55"
+   },
+   {
+    "rect": [
+     4,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "rect": [
+     29,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "e": "1f30a",
+    "x": 11,
+    "y": 24,
+    "t": 12
+   },
+   {
+    "e": "2600",
+    "x": 26,
+    "y": 1,
+    "t": 8
+   }
+  ],
+  "retahila-2": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f41f",
+    "x": 9,
+    "y": 13,
+    "t": 17
+   },
+   {
+    "e": "1f4a7",
+    "x": 26,
+    "y": 8,
+    "t": 7
+   }
+  ],
+  "retahila-3": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f404",
+    "x": 2,
+    "y": 11,
+    "t": 18
+   },
+   {
+    "e": "1f30a",
+    "x": 21,
+    "y": 21,
+    "t": 12
+   }
+  ],
+  "retahila-4": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f9d2",
+    "x": 3,
+    "y": 13,
+    "t": 14
+   },
+   {
+    "e": "1f331",
+    "x": 20,
+    "y": 16,
+    "t": 13
+   }
+  ],
+  "retahila-5": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f33d",
+    "x": 3,
+    "y": 8,
+    "t": 15
+   },
+   {
+    "e": "1f33d",
+    "x": 19,
+    "y": 10,
+    "t": 15
+   },
+   {
+    "e": "2600",
+    "x": 26,
+    "y": 1,
+    "t": 8
+   }
+  ],
+  "retahila-6": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "rect": [
+     0,
+     16,
+     36,
+     4
+    ],
+    "fill": "#b98a55"
+   },
+   {
+    "rect": [
+     4,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "rect": [
+     29,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "e": "garza",
+    "x": 20,
+    "y": 4,
+    "t": 13
+   },
+   {
+    "e": "1f333",
+    "x": 1,
+    "y": 2,
+    "t": 14
+   },
+   {
+    "e": "2764",
+    "x": 15,
+    "y": 1,
+    "t": 7
+   }
+  ],
+  "adivina-1": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f474",
+    "x": 2,
+    "y": 11,
+    "t": 16
+   },
+   {
+    "e": "1f467",
+    "x": 19,
+    "y": 13,
+    "t": 13
+   },
+   {
+    "e": "1f30a",
+    "x": 26,
+    "y": 1,
+    "t": 8
+   }
+  ],
+  "adivina-2": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "2753",
+    "x": 11,
+    "y": 3,
+    "t": 16
+   },
+   {
+    "e": "1f30a",
+    "x": 2,
+    "y": 22,
+    "t": 9
+   },
+   {
+    "e": "1f30a",
+    "x": 24,
+    "y": 22,
+    "t": 9
+   }
+  ],
+  "adivina-3": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "garza",
+    "x": 8,
+    "y": 6,
+    "t": 20
+   },
+   {
+    "e": "1f467",
+    "x": 25,
+    "y": 17,
+    "t": 9
+   }
+  ],
+  "adivina-4": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "2753",
+    "x": 4,
+    "y": 3,
+    "t": 14
+   },
+   {
+    "e": "1f333",
+    "x": 19,
+    "y": 9,
+    "t": 16
+   }
+  ],
+  "adivina-5": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f96d",
+    "x": 4,
+    "y": 11,
+    "t": 15
+   },
+   {
+    "e": "1f331",
+    "x": 21,
+    "y": 15,
+    "t": 12
+   }
+  ],
+  "adivina-6": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f467",
+    "x": 3,
+    "y": 13,
+    "t": 15
+   },
+   {
+    "e": "1f5d1",
+    "x": 19,
+    "y": 13,
+    "t": 14
+   },
+   {
+    "e": "1f964",
+    "x": 12,
+    "y": 3,
+    "t": 8
+   }
+  ],
+  "puente-1": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "rect": [
+     0,
+     16,
+     36,
+     4
+    ],
+    "fill": "#b98a55"
+   },
+   {
+    "rect": [
+     4,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "rect": [
+     29,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "e": "1f466",
+    "x": 12,
+    "y": 1,
+    "t": 15
+   },
+   {
+    "e": "2600",
+    "x": 27,
+    "y": 1,
+    "t": 7
+   }
+  ],
+  "puente-2": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f41f",
+    "x": 3,
+    "y": 11,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 20,
+    "y": 11,
+    "t": 13
+   }
+  ],
+  "puente-3": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f438",
+    "x": 1,
+    "y": 11,
+    "t": 13
+   },
+   {
+    "e": "1f44f",
+    "x": 16,
+    "y": 4,
+    "t": 9
+   },
+   {
+    "e": "1f44f",
+    "x": 26,
+    "y": 4,
+    "t": 9
+   }
+  ],
+  "puente-4": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f98b",
+    "x": 1,
+    "y": 10,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 17,
+    "y": 3,
+    "t": 8
+   },
+   {
+    "e": "1f44f",
+    "x": 26,
+    "y": 3,
+    "t": 8
+   },
+   {
+    "e": "1f44f",
+    "x": 17,
+    "y": 13,
+    "t": 8
+   },
+   {
+    "e": "1f44f",
+    "x": 26,
+    "y": 13,
+    "t": 8
+   }
+  ],
+  "puente-5": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f34c",
+    "x": 1,
+    "y": 10,
+    "t": 14
+   },
+   {
+    "e": "1f44f",
+    "x": 17,
+    "y": 3,
+    "t": 8
+   },
+   {
+    "e": "1f44f",
+    "x": 26,
+    "y": 3,
+    "t": 8
+   },
+   {
+    "e": "1f44f",
+    "x": 21,
+    "y": 13,
+    "t": 8
+   }
+  ],
+  "puente-6": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "rect": [
+     0,
+     16,
+     36,
+     4
+    ],
+    "fill": "#b98a55"
+   },
+   {
+    "rect": [
+     4,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "rect": [
+     29,
+     20,
+     3,
+     8
+    ],
+    "fill": "#8a6238"
+   },
+   {
+    "e": "1f466",
+    "x": 3,
+    "y": 1,
+    "t": 13
+   },
+   {
+    "e": "1f5d1",
+    "x": 20,
+    "y": 1,
+    "t": 14
+   }
+  ],
+  "fila-1": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f41f",
+    "x": 1,
+    "y": 14,
+    "t": 10
+   },
+   {
+    "e": "1f422",
+    "x": 13,
+    "y": 14,
+    "t": 10
+   },
+   {
+    "e": "1f98b",
+    "x": 24,
+    "y": 9,
+    "t": 10
+   },
+   {
+    "e": "1f389",
+    "x": 14,
+    "y": 1,
+    "t": 9
+   }
+  ],
+  "fila-2": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f41f",
+    "x": 3,
+    "y": 11,
+    "t": 14
+   },
+   {
+    "e": "1f438",
+    "x": 19,
+    "y": 11,
+    "t": 14
+   }
+  ],
+  "fila-3": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f98e",
+    "x": 9,
+    "y": 9,
+    "t": 19
+   },
+   {
+    "e": "2600",
+    "x": 26,
+    "y": 1,
+    "t": 8
+   }
+  ],
+  "fila-4": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f98b",
+    "x": 8,
+    "y": 5,
+    "t": 20
+   },
+   {
+    "e": "1f338",
+    "x": 1,
+    "y": 22,
+    "t": 8
+   },
+   {
+    "e": "1f33c",
+    "x": 26,
+    "y": 22,
+    "t": 8
+   }
+  ],
+  "fila-5": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f9f9",
+    "x": 2,
+    "y": 11,
+    "t": 15
+   },
+   {
+    "e": "1f343",
+    "x": 19,
+    "y": 13,
+    "t": 12
+   },
+   {
+    "e": "1f5d1",
+    "x": 22,
+    "y": 2,
+    "t": 9
+   }
+  ],
+  "fila-6": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f41f",
+    "x": 1,
+    "y": 15,
+    "t": 10
+   },
+   {
+    "e": "1f438",
+    "x": 13,
+    "y": 14,
+    "t": 10
+   },
+   {
+    "e": "1f98e",
+    "x": 24,
+    "y": 15,
+    "t": 10
+   },
+   {
+    "e": "1f389",
+    "x": 13,
+    "y": 2,
+    "t": 9
+   }
+  ],
+  "osito-1": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f43b",
+    "x": 4,
+    "y": 8,
+    "t": 17
+   },
+   {
+    "e": "1f30a",
+    "x": 21,
+    "y": 20,
+    "t": 12
+   }
+  ],
+  "osito-2": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f41d",
+    "x": 10,
+    "y": 7,
+    "t": 17
+   },
+   {
+    "e": "1f33c",
+    "x": 2,
+    "y": 20,
+    "t": 9
+   },
+   {
+    "e": "1f33c",
+    "x": 26,
+    "y": 20,
+    "t": 9
+   }
+  ],
+  "osito-3": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f98e",
+    "x": 8,
+    "y": 9,
+    "t": 20
+   },
+   {
+    "e": "2600",
+    "x": 26,
+    "y": 1,
+    "t": 8
+   }
+  ],
+  "osito-4": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f347",
+    "x": 4,
+    "y": 10,
+    "t": 15
+   },
+   {
+    "e": "1f43b",
+    "x": 20,
+    "y": 11,
+    "t": 14
+   }
+  ],
+  "osito-5": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f43b",
+    "x": 3,
+    "y": 12,
+    "t": 14
+   },
+   {
+    "e": "1f333",
+    "x": 20,
+    "y": 7,
+    "t": 14
+   },
+   {
+    "e": "1f98b",
+    "x": 2,
+    "y": 2,
+    "t": 8
+   }
+  ],
+  "osito-6": [
+   {
+    "rect": [
+     0,
+     0,
+     36,
+     36
+    ],
+    "fill": "#2f3a66"
+   },
+   {
+    "e": "2b50",
+    "x": 24,
+    "y": 2,
+    "t": 9
+   },
+   {
+    "e": "1f43b",
+    "x": 7,
+    "y": 12,
+    "t": 16
+   },
+   {
+    "e": "1f4a4",
+    "x": 23,
+    "y": 16,
+    "t": 8
+   }
+  ],
+  "ini-mango-mariposa": [
+   {
+    "e": "1f96d",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f98b",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "ini-pato-pelota": [
+   {
+    "e": "1f986",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "26bd",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "ini-sol-sapo": [
+   {
+    "e": "2600",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f438",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "ini-gato-gallo": [
+   {
+    "e": "1f408",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f413",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "ini-casa-caracol": [
+   {
+    "e": "1f3e0",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "1f40c",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "ini-luna-lapiz": [
+   {
+    "e": "1f319",
+    "x": 0,
+    "y": 9,
+    "t": 18
+   },
+   {
+    "e": "270f",
+    "x": 18,
+    "y": 9,
+    "t": 18
+   }
+  ],
+  "vocales-1": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f9d2",
+    "x": 0,
+    "y": 14,
+    "t": 9
+   },
+   {
+    "e": "1f467",
+    "x": 7,
+    "y": 14,
+    "t": 9
+   },
+   {
+    "e": "1f466",
+    "x": 14,
+    "y": 14,
+    "t": 9
+   },
+   {
+    "e": "1f9d2",
+    "x": 21,
+    "y": 14,
+    "t": 9
+   },
+   {
+    "e": "1f331",
+    "x": 13,
+    "y": 2,
+    "t": 10
+   }
+  ],
+  "vocales-2": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f951",
+    "x": 4,
+    "y": 8,
+    "t": 17
+   },
+   {
+    "e": "1f9d2",
+    "x": 21,
+    "y": 14,
+    "t": 12
+   }
+  ],
+  "vocales-3": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1fa9c",
+    "x": 3,
+    "y": 5,
+    "t": 20
+   },
+   {
+    "e": "1f9d2",
+    "x": 21,
+    "y": 12,
+    "t": 12
+   }
+  ],
+  "vocales-4": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f98e",
+    "x": 8,
+    "y": 12,
+    "t": 18
+   },
+   {
+    "e": "1f333",
+    "x": 24,
+    "y": 6,
+    "t": 11
+   }
+  ],
+  "vocales-5": [
+   {
+    "rect": [
+     0,
+     23,
+     36,
+     13
+    ],
+    "fill": "#bfe3f5"
+   },
+   {
+    "e": "1f30a",
+    "x": 8,
+    "y": 12,
+    "t": 20
+   },
+   {
+    "e": "1f9d2",
+    "x": 1,
+    "y": 16,
+    "t": 10
+   }
+  ],
+  "vocales-6": [
+   {
+    "rect": [
+     0,
+     27,
+     36,
+     9
+    ],
+    "fill": "#cfe8b4"
+   },
+   {
+    "e": "1f347",
+    "x": 4,
+    "y": 10,
+    "t": 16
+   },
+   {
+    "e": "1f9d2",
+    "x": 21,
+    "y": 12,
+    "t": 12
+   }
+  ],
+  "garza": [
+   {
+    "e": "garza",
+    "x": 0,
+    "y": 0,
+    "t": 36
+   }
+  ]
+ }
+}

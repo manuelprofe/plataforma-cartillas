@@ -229,6 +229,51 @@ def main() -> int:
     for h in t['mundo'].get('huellas', []):
         if h.get('mision') in icono_de:
             h['icono'] = icono_de[h['mision']]
+    # Periodos 2 a 4 (ficha docs/fichas/periodos-2-a-4.md): cada <id>.p<N>.json junto al contenido
+    # trae sus zonas, palabras e iconos y se vuelve un territorio más. Solo para mundos propios
+    # (camino, biblioteca): ahí las misiones no tienen lugar en el mapa del molde.
+    fuente = Path(sys.argv[1])
+    for archivo in sorted(fuente.parent.glob(f'{cid}.p[2-4].json')):
+        if 'vista' not in contenido:
+            raise SystemExit(f'{archivo.name}: los periodos 2 a 4 del mapa de siempre aún no se arman aquí')
+        p = json.loads(archivo.read_text(encoding='utf-8'))
+        periodo = int(archivo.stem.rsplit('.p', 1)[1])
+        palabras.update(p.get('palabras', {}))
+        contenido.setdefault('iconos', {}).update(p.get('iconos', {}))
+        ids_vistos = {m['id'] for tt in cartilla['territorios'] for m in tt['misiones']}
+        lista = []
+        for z in p['zonas'].values():
+            previa = None
+            for i, m in enumerate(z['misiones']):
+                nuevo = z['id'] if i == 0 else f'{z["id"]}-{i + 1}'
+                if nuevo in ids_vistos:
+                    raise SystemExit(f'{archivo.name}: id repetido {nuevo}')
+                ids_vistos.add(nuevo)
+                mision = {
+                    'id': nuevo, 'titulo': m['titulo'], 'plantilla': m['plantilla'], 'icono': m['icono'],
+                    'palabras': [palabra(x) for x in m['palabras']], 'x': 0, 'y': 0,
+                    'antes': [linea(guia['id'], *m['antes']) if isinstance(m['antes'], list) else linea(guia['id'], m['antes'])],
+                    'familia': z['familia'],
+                }
+                if previa:
+                    mision['requiere'] = previa
+                previa = nuevo
+                if m['plantilla'] == 'escucha-atrapa':
+                    mision['atrapa'] = next(x['atrapa'] for x in molde['territorios'][0]['misiones'] if 'atrapa' in x)
+                for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'plataformas', 'cuento', 'numeros', 'opcional'):
+                    if extra in m:
+                        mision[extra] = m[extra]
+                lista.append(mision)
+        cartilla['territorios'].append({
+            'id': f'periodo-{periodo}', 'nombre': p['territorio'], 'guia': guia['id'],
+            'personajes': {guia['id']: t['personajes'][guia['id']], 'goma': t['personajes'].get('goma')},
+            'bienvenida': p['bienvenida'], 'misiones': lista, 'idiomaPorAvance': ['es'], 'escenas': {},
+            # Paisaje pintado del mapa de ese periodo, si la cartilla lo tiene (fondos/periodo-N.webp).
+            **({'fondo': f'fondos/periodo-{periodo}.webp'} if (destino / 'fondos' / f'periodo-{periodo}.webp').exists() else {}),
+        })
+        if not cartilla['territorios'][-1]['personajes']['goma']:
+            cartilla['territorios'][-1]['personajes'].pop('goma')
+
     for clave, texto in contenido.get('ayudas', {}).items():
         cartilla['ayudas'][clave] = {'es': texto, 'en': texto}
     t.pop('cinematicas', None)
@@ -252,6 +297,8 @@ def main() -> int:
         if origen.exists():
             (destino / ruta).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(origen, destino / ruta)
+        elif (destino / ruta).exists() and ruta.startswith('fondos/periodo-'):
+            continue
         elif re.fullmatch(r'iconos/[0-9a-f_]+\.svg', ruta):
             (destino / ruta).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">{emoji(Path(ruta).stem.replace("_", "-"))}</svg>\n', encoding='utf-8')
         else:

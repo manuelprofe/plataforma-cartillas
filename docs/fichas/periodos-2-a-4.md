@@ -47,4 +47,4 @@ familia (ve el avance).
 - Las pruebas de siempre pasan y la portada del niño sigue por debajo de 160 KB.
 - Ningún "Pronto" ni "Aquí irá" en transición.
 
-**Estado:** aprobada por Manuel el 28 nov 2026, con sus ajustes: un mapa propio por periodo, hecho en Canva, ninguno parecido al anterior, y dificultad creciente en todos los juegos.
+**Estado:** periodo 2 de transición (matemáticas y español) hecho el 30 nov. Aprobada por Manuel el 28 nov 2026, con sus ajustes: un mapa propio por periodo, hecho en Canva, ninguno parecido al anterior, y dificultad creciente en todos los juegos.

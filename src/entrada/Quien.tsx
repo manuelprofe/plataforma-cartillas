@@ -5,13 +5,15 @@
 // La primera vez en un aparato sin niños ni avance se pregunta antes quién entra: el estudiante
 // sigue a esta portada y el profe o coordinador va a la entrada de los adultos (/adultos). La
 // respuesta queda en el aparato; el pie deja volver a esa pregunta.
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BotonSostenido } from '../BotonSostenido';
 import { sonar } from '../audio';
 import type { PerfilNino } from '../perfiles';
 import { Accion, Disco, Globo, Icono, type Paquete } from './comun';
 import './entrada.css';
-import './portada.css';
+
+// La portada se ve una sola vez por aparato: se carga aparte para no pesar en cada visita.
+const Portada = lazy(() => import('./Portada').then((m) => ({ default: m.Portada })));
 
 const MS_PUERTA_FAMILIA = 3000;
 const MS_ELEGIR = 320;
@@ -95,31 +97,9 @@ export function Quien({ paquete, perfiles, heroeInvitado, onPerfil, onInvitado, 
       setPreguntar(false);
     };
     return (
-      <main className="portada">
-        {/* Al fondo pasan despacio los mapas de los cuatro periodos: barrio, valle, bosque y páramo. */}
-        <div className="portada__fondo" aria-hidden="true">
-          <div className="portada__cinta">
-            {[1, 2, 3, 4, 1, 2, 3, 4].map((n, i) => (
-              <img key={i} src={`/portada/mapa-${n}.webp`} alt="" width="540" height="675" decoding="async" draggable={false} onLoad={(e) => e.currentTarget.classList.add('es-lista')} />
-            ))}
-          </div>
-          <div className="portada__velo" />
-        </div>
-
-        <div className="portada__contenido">
-          <img className="portada__goma" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
-          <h1 className="portada__titulo">{paquete.titulo}</h1>
-          <p className="portada__lema">Cartillas vivas de matemáticas, español e inglés, de transición a quinto.</p>
-          <div className="portada__puertas">
-            <Accion icono="jugar" tipo="jugar" className="soy-estudiante" onClick={elegirEstudiante}>
-              Soy estudiante
-            </Accion>
-            <Accion icono="profe" tipo="tarjeta" className="soy-adulto" onClick={irAAdultos}>
-              Soy profe o coordinador
-            </Accion>
-          </div>
-        </div>
-      </main>
+      <Suspense fallback={<main className="nino" aria-busy="true" />}>
+        <Portada paquete={paquete} onEstudiante={elegirEstudiante} onAdulto={irAAdultos} />
+      </Suspense>
     );
   }
 

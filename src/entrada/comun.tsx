@@ -63,7 +63,7 @@ export function Icono({ nombre, tam = 28 }: { nombre: keyof typeof TRAZOS; tam?:
 }
 
 /** Lumi y su globo. Tocar el globo repite la frase en voz alta. */
-export function Globo({ paquete, clave, texto, imagen, grande = false }: { paquete: Paquete; clave?: string; texto?: string; imagen?: string; grande?: boolean }) {
+export function Globo({ paquete, clave, texto, imagen, grande = false, alTocar }: { paquete: Paquete; clave?: string; texto?: string; imagen?: string; grande?: boolean; alTocar?: () => void }) {
   const dice = texto ?? (clave ? paquete.frase(clave) : '');
   return (
     <div className={`lumi-dice${grande ? ' lumi-dice--grande' : ''}`}>
@@ -74,7 +74,8 @@ export function Globo({ paquete, clave, texto, imagen, grande = false }: { paque
         aria-live="polite"
         onClick={() => {
           activarAudio();
-          if (clave) paquete.hablar(clave);
+          if (alTocar) alTocar();
+          else if (clave) paquete.hablar(clave);
         }}
       >
         <Icono nombre="voz" tam={24} />

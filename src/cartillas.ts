@@ -19,11 +19,14 @@ export interface MateriaIndice {
   id: string;
   materia: string;
   guia: string;
+  grado: number;
+  gradoNombre: string;
   portada?: string;
-  juegos: { id: string; titulo: string; icono: string }[];
+  /** Con su periodo, para que el niño sin tarjeta elija periodo (los opcionales no cuentan para pasar). */
+  juegos: { id: string; titulo: string; icono: string; periodo: number; opcional?: boolean }[];
 }
 
-const LLAVE_INDICE = 'pc_indice_materias_v1';
+const LLAVE_INDICE = 'pc_indice_materias_v2';
 let indice: Promise<MateriaIndice[]> | null = null;
 
 /** Índice liviano de las cartillas. Queda guardado en el aparato para abrir la puerta sin red. */
@@ -31,7 +34,7 @@ export function cargarMaterias(): Promise<MateriaIndice[]> {
   indice ??= fetch(`${import.meta.env.BASE_URL}cartillas/juegos.json`)
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
     .then((d: { cartillas: MateriaIndice[] }) => {
-      const lista = d.cartillas.map(({ id, materia, guia, portada, juegos }) => ({ id, materia, guia, portada, juegos: juegos.map(({ id, titulo, icono }) => ({ id, titulo, icono })) }));
+      const lista = d.cartillas.map(({ id, materia, guia, grado, gradoNombre, portada, juegos }) => ({ id, materia, guia, grado, gradoNombre, portada, juegos: juegos.map(({ id, titulo, icono, periodo, opcional }) => ({ id, titulo, icono, periodo, opcional })) }));
       try {
         localStorage.setItem(LLAVE_INDICE, JSON.stringify(lista));
       } catch {

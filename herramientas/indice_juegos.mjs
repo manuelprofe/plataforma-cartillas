@@ -22,6 +22,7 @@ for (const c of catalogo) {
         lugar: t.nombre,
         periodo: it + 1,
         ...(m.palabrasDe ? { repaso: true } : {}),
+        ...(m.opcional ? { opcional: true } : {}),
       });
     }),
   );

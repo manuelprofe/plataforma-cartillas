@@ -22,9 +22,11 @@ interface Props {
   base: string;
   voz: string;
   onEntrar: (indice: number) => void;
+  /** Periodo que el niño eligió al entrar: la vista arranca ahí (si no es el de la parada actual). */
+  periodoVisto?: number;
 }
 
-export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, accesorios, base, voz, onEntrar }: Props) {
+export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, accesorios, base, voz, onEntrar, periodoVisto }: Props) {
   const progreso = useProgreso();
   const misiones = territorio.misiones;
   const estado = estados(misiones, progreso, false);
@@ -52,8 +54,10 @@ export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, acces
 
   // Al volver, el estante del libro que sigue queda a la vista.
   useLayoutEffect(() => {
-    const libro = sala.current?.querySelector('.libro--ahora');
+    const pedido = periodoVisto && siguiente >= 0 && periodo(siguiente) !== periodoVisto ? misiones.findIndex((m) => (m.periodo ?? 1) === periodoVisto) : -1;
+    const libro = pedido >= 0 ? sala.current?.querySelectorAll('.libro')[pedido] : sala.current?.querySelector('.libro--ahora');
     libro?.scrollIntoView({ block: 'center' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Al terminar un periodo, el guía celebra que se abrió el siguiente.

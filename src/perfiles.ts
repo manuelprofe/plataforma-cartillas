@@ -21,6 +21,31 @@ const CARTILLA_PRUEBA = (() => {
   }
 })();
 
+/** Hay vista previa de una cartilla en esta pestaña: el invitado entra directo, sin elegir grado y materia. */
+export const hayVistaPrevia = CARTILLA_PRUEBA !== null;
+
+// Cartilla que eligió el niño sin tarjeta (grado y materia), recordada en el aparato.
+const LLAVE_ELEGIDA = 'pc_invitado_cartilla_v1';
+let elegidaInvitado: string | null = (() => {
+  try {
+    const v = localStorage.getItem(LLAVE_ELEGIDA);
+    return esIdCartilla(v) ? v : null;
+  } catch {
+    return null;
+  }
+})();
+
+/** El niño sin tarjeta eligió grado y materia: esa cartilla es la que juega desde ahora. */
+export function elegirCartillaInvitado(id: string) {
+  if (!esIdCartilla(id)) return;
+  elegidaInvitado = id;
+  try {
+    localStorage.setItem(LLAVE_ELEGIDA, id);
+  } catch {
+    // Sin almacenamiento: dura lo que dure la pestaña.
+  }
+}
+
 /** Hay dirección y clave pública de Supabase en esta copia (sin ellas, solo se juega sin tarjeta). */
 export const hayNube = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_CLAVE_PUBLICA);
 
@@ -108,12 +133,12 @@ export function usePerfiles(): PerfilNino[] {
 
 export const perfilDe = (id: string) => perfiles.find((p) => p.id === id);
 
-/** La cartilla que juega un perfil: la de su grupo; el invitado juega la predeterminada. */
+/** La cartilla que juega un perfil: la de su grupo; el invitado, la que eligió (o la predeterminada). */
 export function cartillaDe(id: string): string {
   const p = perfilDe(id);
   if (p?.materia && esIdCartilla(p.materia) && p.materias?.includes(p.materia)) return p.materia;
   const c = p?.cartilla;
-  return esIdCartilla(c) ? c : id === INVITADO ? CARTILLA_PRUEBA ?? CARTILLA_PREDETERMINADA : CARTILLA_PREDETERMINADA;
+  return esIdCartilla(c) ? c : id === INVITADO ? (CARTILLA_PRUEBA ?? elegidaInvitado ?? CARTILLA_PREDETERMINADA) : CARTILLA_PREDETERMINADA;
 }
 
 function actualizar(id: string, cambio: Partial<PerfilNino>) {

@@ -14,7 +14,8 @@ export const LLAVE_SOY = 'pc_soy_v1';
 
 /**
  * Chromium de Playwright que, por defecto, abre cada contexto como el aparato de un estudiante (la
- * portada "¿Quién eres?" ya respondida). `newContext({ portada: true })` la deja sin responder.
+ * portada "¿Quién eres?" ya respondida y "Jugar" directo a la cartilla). `newContext({ portada: true })` es un
+ * aparato nuevo de verdad: portada sin responder y elegir grado, materia y periodo.
  */
 export const chromium = {
   ...original,
@@ -23,7 +24,8 @@ export const chromium = {
     const crear = navegador.newContext.bind(navegador);
     navegador.newContext = async ({ portada = false, ...opciones } = {}) => {
       const contexto = await crear(opciones);
-      if (!portada) await contexto.addInitScript((k) => { try { if (!localStorage.getItem(k)) localStorage.setItem(k, 'estudiante'); } catch {} }, LLAVE_SOY);
+      // Además, "Jugar" entra directo a la cartilla de siempre (como la vista previa), sin elegir grado, materia y periodo.
+      if (!portada) await contexto.addInitScript((k) => { try { if (!localStorage.getItem(k)) localStorage.setItem(k, 'estudiante'); if (!sessionStorage.getItem('pc_cartilla_prueba')) sessionStorage.setItem('pc_cartilla_prueba', 'ingles-3'); } catch {} }, LLAVE_SOY);
       return contexto;
     };
     navegador.newPage = async (opciones) => (await navegador.newContext(opciones)).newPage();

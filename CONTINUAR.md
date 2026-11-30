@@ -193,3 +193,11 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
 - Pruebas: `comun.mjs` abre cada contexto como aparato de estudiante salvo `newContext({ portada: true })`;
   `scripts/pruebas/portada.mjs`.
 - Skill UI UX Pro Max instalada en `.claude/skills/ui-ux-pro-max/` (para paneles de adultos y portada).
+- Sin tarjeta, "Jugar" pasa por `/escoger` (`src/entrada/Escoger.tsx`): grado → materia → periodo. Grados y
+  materias sin juegos con candado; periodos en orden (`periodoAbierto` sobre `juegos.json`, que ahora trae
+  `periodo` y `opcional`). La cartilla elegida queda en `pc_invitado_cartilla_v1`; el periodo abre su página
+  (inglés) o lleva la vista allí (`periodoVisto` en Camino y Biblioteca). Con `?cartilla=` se salta.
+  Prueba: `scripts/pruebas/escoger.mjs`. La portada (`Portada.tsx`) se carga aparte.
+- Íconos de la app y del enlace con Goma (`public/iconos-app/`, `public/marca/compartir.jpg`, og:image).
+- Pendiente (Manuel eligió "desactivar" el 30 nov): ficha para desactivar colegio, archivar grupos y niños en
+  vez de borrarlos (los datos alimentan los tableros), "Descargar en Excel" y foto mensual del avance.

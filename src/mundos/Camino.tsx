@@ -28,9 +28,11 @@ interface Props {
   base: string;
   voz: string;
   onEntrar: (indice: number) => void;
+  /** Periodo que el niño eligió al entrar: la vista arranca ahí (si no es el de la parada actual). */
+  periodoVisto?: number;
 }
 
-export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorios, base, voz, onEntrar }: Props) {
+export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorios, base, voz, onEntrar, periodoVisto }: Props) {
   const progreso = useProgreso();
   const misiones = territorio.misiones;
   const estado = estados(misiones, progreso, true);
@@ -68,7 +70,8 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
   // Al llegar, la cámara deja ver al héroe en su parada.
   useLayoutEffect(() => {
     const el = lienzo.current;
-    if (el) el.scrollLeft = Math.max(0, x(siguiente) - el.clientWidth * 0.4);
+    const pedido = periodoVisto && periodo(siguiente) !== periodoVisto ? misiones.findIndex((m) => (m.periodo ?? 1) === periodoVisto) : -1;
+    if (el) el.scrollLeft = Math.max(0, x(pedido >= 0 ? pedido : siguiente) - el.clientWidth * 0.4);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

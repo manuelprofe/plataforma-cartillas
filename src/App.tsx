@@ -16,7 +16,7 @@ import { Cinematica } from './Cinematica';
 import { Familia } from './Familia';
 import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
-import { cartillaDe, elegirMateria, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
+import { cartillaDe, elegirCartillaInvitado, elegirMateria, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
 import { navegar, useRuta, volver } from './navegacion';
 import { Quien } from './entrada/Quien';
 import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
@@ -42,6 +42,7 @@ const Camino = lazy(() => import('./mundos/Camino').then((m) => ({ default: m.Ca
 const Biblioteca = lazy(() => import('./mundos/Biblioteca').then((m) => ({ default: m.Biblioteca })));
 const Cuento = lazy(() => import('./juegos/cuento/Cuento').then((m) => ({ default: m.Cuento })));
 const BotonesMapa = lazy(() => import('./entrada/BotonesMapa').then((m) => ({ default: m.BotonesMapa })));
+const Escoger = lazy(() => import('./entrada/Escoger').then((m) => ({ default: m.Escoger })));
 const Puerta = lazy(() => import('./entrada/Puerta').then((m) => ({ default: m.Puerta })));
 
 export const JUEGOS: Record<Mision['plantilla'], ComponentType<PropsJuego>> = {
@@ -64,6 +65,7 @@ type Pantalla =
   | { tipo: 'clave' }
   | { tipo: 'unir' }
   | { tipo: 'materias' }
+  | { tipo: 'escoger' }
   | { tipo: 'elegir' }
   | { tipo: 'cine' }
   | { tipo: 'mapa' }
@@ -81,6 +83,7 @@ const RUTAS: Record<Exclude<Pantalla['tipo'], 'mision'>, string> = {
   clave: '/clave',
   unir: '/unir',
   materias: '/materias',
+  escoger: '/escoger',
   elegir: '/elegir',
   cine: '/historia',
   mapa: '/mapa',
@@ -130,6 +133,8 @@ export function App() {
   const territorio = useMemo(() => (cartilla ? unirPeriodos(cartilla) : undefined), [cartilla]);
   // Página del mapa de inglés que se ve (una por periodo); sin elegir, la última que se abrió.
   const [paginaElegida, setPaginaElegida] = useState<{ cartilla: string; k: number } | null>(null);
+  // Periodo que eligió el niño sin tarjeta: el camino o la biblioteca arrancan ahí.
+  const [periodoVisto, setPeriodoVisto] = useState<{ cartilla: string; p: number } | null>(null);
   // Una dirección desconocida (o una misión que ya no existe) se trata como la portada.
   const pantalla: Pantalla = pantallaDe(ruta, territorio) ?? { tipo: 'inicio' };
   const misionDelContenido = pantalla.tipo === 'mision' ? territorio?.misiones[pantalla.indice] : undefined;
@@ -331,9 +336,20 @@ export function App() {
       setPaginaElegida(null);
     }
   };
+  /** Sin tarjeta: primero grado, materia y periodo (salvo en la vista previa de una cartilla). */
   const jugarInvitado = () => {
     cambiarA(INVITADO);
-    irA(destinoDe(INVITADO));
+    irA(hayVistaPrevia ? destinoDe(INVITADO) : { tipo: 'escoger' });
+  };
+  const escogido = (id: string, p: number) => {
+    elegirCartillaInvitado(id);
+    // En el mapa de inglés cada periodo es una página: se abren hasta la elegida.
+    for (let k = 2; k <= p; k++) marcarVista(`pagina-${k}`);
+    setPaginaElegida({ cartilla: id, k: p - 1 });
+    setPeriodoVisto({ cartilla: id, p });
+    olvidarMundo();
+    if (id !== cartillaId) setAMateria(true);
+    else irA(destinoDe(INVITADO), 'reemplazar');
   };
   /** Un niño con tarjeta entra: su personaje es el que le puso el docente (esqueleto.md §9, pregunta 1). */
   const entrarComo = (nino: Cara) => {
@@ -457,6 +473,12 @@ export function App() {
         </Suspense>
       )}
 
+      {pantalla.tipo === 'escoger' && (
+        <Suspense fallback={null}>
+          <Escoger paquete={paquete} voz={cartilla.idiomaHistoria} progreso={progresoDe(INVITADO)} actual={invitadoUsado() ? cartillaId : undefined} onListo={escogido} />
+        </Suspense>
+      )}
+
       {pantalla.tipo === 'familia' && (
         <Familia
           cartilla={cartilla}
@@ -518,7 +540,8 @@ export function App() {
                 accesorios={cartilla.accesorios ?? []}
                 base={BASE}
                 voz={cartilla.idiomaVoz}
-                onEntrar={(indice) => irA({ tipo: 'mision', indice })}
+                onEntrar={(indice) => (setPeriodoVisto(null), irA({ tipo: 'mision', indice }))}
+                periodoVisto={periodoVisto?.cartilla === cartillaId ? periodoVisto.p : undefined}
               />
             );
           })()}

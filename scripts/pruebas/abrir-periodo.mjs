@@ -16,7 +16,7 @@ const navegador = await chromium.launch();
 try {
   for (const mision of lista) {
     const c = await navegador.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
-    const progreso = { ...BASE_JUGADO, heroe: cartilla.heroes[0].id, vistas: [...BASE_JUGADO.vistas, `periodo-${PERIODO}`], misiones: Object.fromEntries(todas.filter((m) => m.id !== mision.id).map((m) => [m.id, { veces: 1, mejorErrores: 0 }])) };
+    const progreso = { ...BASE_JUGADO, heroe: cartilla.heroes[0].id, vistas: [...BASE_JUGADO.vistas, `periodo-${PERIODO}`, `pagina-${PERIODO}`, `bienvenida-pagina-${PERIODO}`], misiones: Object.fromEntries(todas.filter((m) => m.id !== mision.id).map((m) => [m.id, { veces: 1, mejorErrores: 0 }])) };
     await c.addInitScript(([k, v]) => { if (!sessionStorage.sembrado) { localStorage.setItem(k, v); sessionStorage.sembrado = '1'; } }, [CLAVE, JSON.stringify(progreso)]);
     await c.addInitScript(() => { speechSynthesis.speak = (f) => setTimeout(() => f.onend?.(), 30); });
     const p = await c.newPage();
@@ -26,7 +26,7 @@ try {
     p.on('response', (r) => r.status() >= 400 && errores.push(`${r.status()} ${r.url()}`));
     await p.goto(`${URL_APP}?cartilla=${ID}`);
     await p.click('.jugar-invitado');
-    await p.waitForSelector('.camino, .biblioteca', { timeout: 15000 });
+    await p.waitForSelector('.camino, .biblioteca, .mundo', { timeout: 15000 });
     await p.waitForTimeout(900);
     await cerrarCharla(p);
     await entrarAMision(p, mision.titulo);

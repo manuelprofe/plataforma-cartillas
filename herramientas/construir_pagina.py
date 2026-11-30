@@ -10,11 +10,14 @@ piso y los letreros de cada cruce.
 Uso: python3 -I herramientas/construir_pagina.py public/cartillas/ingles-3/cartilla.json
 Si cambia la imagen del mapa hay que volver a calcar CAMINOS y LUGARES.
 """
+import importlib.util
 import json
 import math
 import random
+import runpy
 import sys
 from collections import deque
+from pathlib import Path
 
 ruta = sys.argv[1] if len(sys.argv) > 1 else ''
 ANCHO_IMG, ALTO_IMG = 1638, 2048      # tamaño de fondos/pagina-1.webp
@@ -102,6 +105,13 @@ APARECEN = [
     ('bosque-time-2', 'tulipanes', 80, (420, 760)), ('bosque-pozo', 'tulipanes', 80, (500, 445)),
 ]
 FONDO_PINTADO = True  # el fondo ya trae árboles: no se siembran bosquecitos
+MAPA, MAPA_LAPIZ = 'fondos/pagina-1.webp', 'fondos/pagina-1-lapiz.webp'
+PREFIJO = 'bosque-'   # los ids de misión son PREFIJO + lugar (+ -2, -3)
+# Primera misión de cada lugar: sus pistas van en el piso de su ramal (RECORTE: puntos del ramal que se usan).
+PISTAS = ('bosque-school', 'bosque-colors', 'bosque-numbers', 'bosque-body', 'bosque-family', 'bosque-time')
+RECORTE = {'verde': 4}
+# Dónde aparecen los dos primeros animales (los demás llegan con cada misión).
+ANIMALES_INICIO = [(500, 950), (560, 880)]
 PASO_MANCHA = 300    # separación (y radio) de las manchas de color que cubren la página
 
 # Letreros: en cada cruce, hacia dónde queda cada lugar y el color del camino que hay que buscar.
@@ -218,18 +228,18 @@ def ruta_en_rejilla(matriz, desde, hasta):
 
 
 def lugar_de(id_cosa):
-    return 'puente' if id_cosa == 'puente' else id_cosa.removeprefix('bosque-').split('-')[0]
+    return 'puente' if id_cosa == 'puente' else id_cosa.removeprefix(PREFIJO).split('-')[0]
 
 
 def pistas(t):
     """Tres pistas en el piso del ramal de cada lugar, con el ícono de su primera misión."""
     iconos = {m['id']: m['icono'] for m in t['misiones']}
     salida = []
-    for mision in ('bosque-school', 'bosque-colors', 'bosque-numbers', 'bosque-body', 'bosque-family', 'bosque-time'):
+    for mision in PISTAS:
         camino = COLOR_LUGAR[lugar_de(mision)]
         linea = CAMINOS[camino]
-        if camino == 'verde':
-            linea = linea[:4]
+        if camino in RECORTE:
+            linea = linea[:RECORTE[camino]]
         for f in (0.3, 0.55, 0.8):
             k = min(int(f * (len(linea) - 1)), len(linea) - 2)
             a, b = linea[k], linea[k + 1]
@@ -242,9 +252,25 @@ def hex_de(rgb):
     return '#%02x%02x%02x' % rgb
 
 
+def cargar(config):
+    """Este armador con las constantes de otra página (herramientas/paginas/<nombre>.py)."""
+    spec = importlib.util.spec_from_file_location(f'pagina_{Path(config).stem}', __file__)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.__dict__.update({k: v for k, v in runpy.run_path(str(config)).items() if k.isupper()})
+    mod.MUNDO_ANCHO, mod.MUNDO_ALTO = round(mod.ANCHO_IMG * mod.ESCALA), round(mod.ALTO_IMG * mod.ESCALA)
+    return mod
+
+
 def main():
     d = json.load(open(ruta, encoding='utf-8'))
-    t = d['territorios'][0]
+    armar(d['territorios'][0])
+    json.dump(d, open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    open(ruta, 'a').write('\n')
+
+
+def armar(t):
+    """Pone la geometría de esta página en el territorio t (sus misiones llevan los ids de MISIONES)."""
     mundo = t['mundo']
     for m in t['misiones']:
         m['x'], m['y'] = P(*MISIONES[m['id']])
@@ -295,7 +321,7 @@ def main():
     for i, c in enumerate(criaturas):
         c.pop('aparece', None)
         if i < 2:
-            c['x'], c['y'] = P(*[(500, 950), (560, 880)][i])
+            c['x'], c['y'] = P(*ANIMALES_INICIO[i])
             continue
         mision = orden[i - 2]
         mx, my = puntos_mision[mision]
@@ -340,8 +366,8 @@ def main():
         letreros.append({'x': x, 'y': y, 'lleva': lleva})
 
     mundo.update({
-        'mapa': 'fondos/pagina-1.webp',
-        'mapaLapiz': 'fondos/pagina-1-lapiz.webp',
+        'mapa': MAPA,
+        'mapaLapiz': MAPA_LAPIZ,
         'ancho': MUNDO_ANCHO, 'alto': MUNDO_ALTO,
         'inicio': dict(zip('xy', P(*INICIO))),
         'arboles': [], 'tiposArbol': [], 'frente': [], 'agua': [], 'luciernagas': [],
@@ -358,8 +384,6 @@ def main():
         'letreros': letreros,
     })
     mundo.pop('ambiente', None)
-    json.dump(d, open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    open(ruta, 'a').write('\n')
     print(f'Mundo {MUNDO_ANCHO} x {MUNDO_ALTO}, {len(t["misiones"])} misiones, {len(letreros)} letreros, {len(manchas)} manchas')
     for l in letreros:
         print(' letrero', l['x'], l['y'], [(e['mision'], e['nombre'], e['giro']) for e in l['lleva']])

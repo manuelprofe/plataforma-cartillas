@@ -1,0 +1,1014 @@
+{
+ "_nota": "Contenido del territorio 2 (periodo 2: Comparto mis emociones, eje Convivencia y paz) de El cuaderno de Postal · Transición. Mapa del valle del río (inspirado en Norte de Santander). Oral y visual; con cuidado de la naturaleza. Dificultad mayor que el periodo 1: 5 a 6 palabras por juego y repaso.",
+ "territorio": "Postal · Página 2",
+ "pagina": "valle",
+ "paso": [
+  [
+   "postal",
+   "¡Lo lograste! ¡Vamos al valle!",
+   "You did it! Let's go to the valley!"
+  ],
+  [
+   "goma",
+   "¡La página está llena! Postal voltea la hoja y aparece la página 2.",
+   "The page is full! Postal turns the page and page 2 appears."
+  ]
+ ],
+ "bienvenida": [
+  [
+   "goma",
+   "¡Mira, Postal! Un valle con un río y dos puentes de madera. Aquí viven las garzas.",
+   "Look, Postal! A valley with a river and two wooden bridges. The herons live here."
+  ],
+  [
+   "postal",
+   "Wow! Let's help our neighbors and take care of the river.",
+   "¡Guau! Ayudemos a los vecinos y cuidemos el río."
+  ],
+  [
+   "goma",
+   "Recuerda: la basura va en la caneca del kiosco, nunca al agua.",
+   "Remember: trash goes in the bin at the kiosk, never in the water."
+  ]
+ ],
+ "zonas": {
+  "valle-kiosco": {
+   "id": "postal-p2-emociones",
+   "familia": {
+    "tema": "las emociones: happy, sad, tired...",
+    "idea": "Al llegar a casa pregunte «How are you?» y su hijo responde con la cara y una palabra: «I am happy». Acepte cualquier emoción, todas valen."
+   },
+   "misiones": [
+    {
+     "titulo": "How do I feel?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f600.svg",
+     "palabras": [
+      "happy",
+      "excited",
+      "surprised",
+      "sad",
+      "scared",
+      "tired"
+     ],
+     "antes": [
+      "Escucha cómo se siente y toca la carita.",
+      "Listen and tap the face."
+     ]
+    },
+    {
+     "titulo": "Feeling pairs",
+     "plantilla": "memoria",
+     "icono": "iconos/1f622.svg",
+     "palabras": [
+      "happy",
+      "sad",
+      "scared",
+      "tired"
+     ],
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": [
+      "Gira dos cartas: busca la carita y su palabra.",
+      "Flip two cards: find the face and its word."
+     ]
+    },
+    {
+     "titulo": "I am...",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f929.svg",
+     "palabras": [
+      "happy",
+      "excited",
+      "surprised",
+      "sad",
+      "scared",
+      "tired"
+     ],
+     "antes": [
+      "Mira la carita y dilo: I am happy. ¡Cada intento cuenta!",
+      "Look at the face and say it: I am happy. Every try counts!"
+     ]
+    }
+   ]
+  },
+  "valle-mango": {
+   "id": "postal-p2-colores",
+   "familia": {
+    "tema": "los colores green, orange y purple",
+    "idea": "Busquen en el patio cosas verdes, naranjas y moradas. Usted pregunta «What color is it?» y su hijo responde «It's green»."
+   },
+   "misiones": [
+    {
+     "titulo": "More colors",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f7e2.svg",
+     "palabras": [
+      "red",
+      "yellow",
+      "blue",
+      "green",
+      "orange",
+      "purple"
+     ],
+     "antes": [
+      "Escucha el color del mango y tócalo.",
+      "Listen to the color and tap it."
+     ]
+    },
+    {
+     "titulo": "Catch the colors",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/1f7e0.svg",
+     "palabras": [
+      "red",
+      "yellow",
+      "blue",
+      "green",
+      "orange",
+      "purple"
+     ],
+     "antes": [
+      "Los colores caen del árbol. Atrapa el que escuchas.",
+      "The colors fall from the tree. Catch the one you hear."
+     ]
+    },
+    {
+     "titulo": "It's...",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f7e3.svg",
+     "palabras": [
+      "red",
+      "yellow",
+      "blue",
+      "green",
+      "orange",
+      "purple"
+     ],
+     "antes": [
+      "Mira el color y dilo: It's green. ¡Cada intento cuenta!",
+      "Look at the color and say it: It's green. Every try counts!"
+     ]
+    }
+   ]
+  },
+  "valle-vaca": {
+   "id": "postal-p2-numeros",
+   "familia": {
+    "tema": "contar hasta five",
+    "idea": "Cuenten en inglés los pasos al potrero, las hojas o los dedos: one, two, three, four, five."
+   },
+   "misiones": [
+    {
+     "titulo": "Count to five",
+     "plantilla": "contar-toca",
+     "icono": "iconos/five.svg",
+     "palabras": [
+      "three",
+      "four",
+      "five"
+     ],
+     "contar": {
+      "numeros": [
+       "one",
+       "two",
+       "three",
+       "four",
+       "five",
+       "six",
+       "seven",
+       "eight",
+       "nine",
+       "ten"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 4,
+        "total": 6,
+        "dice": "Touch four mangoes"
+       },
+       {
+        "objeto": "iconos/1f42e.svg",
+        "cantidad": 3,
+        "total": 5,
+        "dice": "Touch three cows"
+       },
+       {
+        "objeto": "iconos/1f33d.svg",
+        "cantidad": 5,
+        "total": 7,
+        "dice": "Touch five corn"
+       },
+       {
+        "objeto": "iconos/2b50.svg",
+        "cantidad": 4,
+        "total": 6,
+        "dice": "Touch four stars"
+       }
+      ]
+     },
+     "antes": [
+      "Escucha cuántos te pido y tócalos. Postal cuenta contigo.",
+      "Listen and tap how many. Postal counts with you."
+     ]
+    },
+    {
+     "titulo": "How many?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/four.svg",
+     "palabras": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five"
+     ],
+     "antes": [
+      "Escucha el número y toca las estrellas.",
+      "Listen to the number and tap the stars."
+     ]
+    },
+    {
+     "titulo": "Say the number",
+     "plantilla": "di-brilla",
+     "icono": "iconos/two.svg",
+     "palabras": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five"
+     ],
+     "antes": [
+      "Cuenta las estrellas y dilo en inglés. ¡Cada intento cuenta!",
+      "Count the stars and say it. Every try counts!"
+     ]
+    }
+   ]
+  },
+  "valle-maizal": {
+   "id": "postal-p2-ordenes",
+   "familia": {
+    "tema": "up, down y las órdenes del salón",
+    "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen. Luego su hijo da las órdenes."
+   },
+   "misiones": [
+    {
+     "titulo": "Up and down",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/2b06.svg",
+     "palabras": [
+      "up",
+      "down",
+      "standup",
+      "sitdown",
+      "look",
+      "listen"
+     ],
+     "antes": [
+      "Escucha la orden y toca el dibujo.",
+      "Listen to the order and tap the picture."
+     ]
+    },
+    {
+     "titulo": "Catch the orders",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/2b07.svg",
+     "palabras": [
+      "up",
+      "down",
+      "standup",
+      "sitdown",
+      "look",
+      "listen"
+     ],
+     "antes": [
+      "Atrapa la orden que escuchas.",
+      "Catch the order you hear."
+     ]
+    },
+    {
+     "titulo": "Say the order",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f9cd.svg",
+     "palabras": [
+      "up",
+      "down",
+      "standup",
+      "sitdown",
+      "look",
+      "listen"
+     ],
+     "antes": [
+      "Mira y dilo en inglés. ¡Cada intento cuenta!",
+      "Look and say it. Every try counts!"
+     ]
+    }
+   ]
+  },
+  "valle-platanal": {
+   "id": "postal-p2-materiales",
+   "familia": {
+    "tema": "materiales: playdough, clay, paint, paper",
+    "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough». Recojan y guarden los materiales juntos."
+   },
+   "misiones": [
+    {
+     "titulo": "My materials",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/playdough.svg",
+     "palabras": [
+      "playdough",
+      "clay",
+      "paint",
+      "paper",
+      "scissors",
+      "crayon"
+     ],
+     "antes": [
+      "Escucha y toca el material.",
+      "Listen and tap the material."
+     ]
+    },
+    {
+     "titulo": "Material pairs",
+     "plantilla": "memoria",
+     "icono": "iconos/1f3a8.svg",
+     "palabras": [
+      "playdough",
+      "clay",
+      "paint",
+      "paper"
+     ],
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": [
+      "Gira dos cartas: busca el material y su nombre.",
+      "Flip two cards: find the material and its name."
+     ]
+    },
+    {
+     "titulo": "Say the materials",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f58d.svg",
+     "palabras": [
+      "playdough",
+      "clay",
+      "paint",
+      "paper",
+      "scissors",
+      "crayon"
+     ],
+     "antes": [
+      "Mira el material y dilo en inglés. ¡Cada intento cuenta!",
+      "Look at the material and say it. Every try counts!"
+     ]
+    }
+   ]
+  },
+  "valle-orilla": {
+   "id": "postal-p2-rio",
+   "familia": {
+    "tema": "el río y sus garzas",
+    "idea": "Hablen del río y las garzas: no botamos basura, reciclamos, sembramos un árbol. Repasen en inglés: heron, river, tree, flower."
+   },
+   "misiones": [
+    {
+     "titulo": "The river",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/garza.svg",
+     "palabras": [
+      "heron",
+      "river",
+      "tree",
+      "flower",
+      "recycle"
+     ],
+     "antes": [
+      "Escucha y toca lo que hay junto al río.",
+      "Listen and tap what is by the river."
+     ]
+    },
+    {
+     "titulo": "Catch and review",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/1f30a.svg",
+     "palabras": [
+      "heron",
+      "green",
+      "happy",
+      "four",
+      "red",
+      "river"
+     ],
+     "antes": [
+      "Atrapa lo que escuchas: palabras nuevas y de antes.",
+      "Catch what you hear: new words and old ones."
+     ]
+    },
+    {
+     "titulo": "Say the river",
+     "plantilla": "di-brilla",
+     "icono": "iconos/267b.svg",
+     "palabras": [
+      "heron",
+      "river",
+      "tree",
+      "flower",
+      "recycle"
+     ],
+     "antes": [
+      "Mira y dilo en inglés. ¡Cada intento cuenta!",
+      "Look and say it. Every try counts!"
+     ]
+    }
+   ]
+  }
+ },
+ "pozo": {
+  "id": "postal-p2-pozo",
+  "titulo": "River well",
+  "antes": "Este es el pozo del río. Gira dos cartas y busca las que van juntas."
+ },
+ "encargos": {
+  "caro": {
+   "pide": "tired",
+   "opciones": [
+    "happy",
+    "tired",
+    "sad"
+   ]
+  },
+  "tito": {
+   "pide": "green",
+   "opciones": [
+    "purple",
+    "green",
+    "red"
+   ]
+  },
+  "abu": {
+   "pide": "five",
+   "opciones": [
+    "four",
+    "five",
+    "three"
+   ]
+  },
+  "pua": {
+   "pide": "clay",
+   "opciones": [
+    "paint",
+    "clay",
+    "paper"
+   ]
+  },
+  "nuez": {
+   "pide": "recycle",
+   "opciones": [
+    "river",
+    "recycle",
+    "tree"
+   ]
+  }
+ },
+ "escenas": {
+  "elegir": [
+   [
+    "goma",
+    "¿A dónde vamos primero en el valle? Tú decides.",
+    "Where do we go first in the valley? You decide.",
+    [
+     [
+      "Al kiosco: las emociones",
+      "@valle-kiosco",
+      "iconos/1f600.svg",
+      "To the kiosk: feelings"
+     ],
+     [
+      "Al palo de mango: los colores",
+      "@valle-mango",
+      "iconos/1f7e2.svg",
+      "To the mango tree: colors"
+     ],
+     [
+      "A la orilla del río: las garzas",
+      "@valle-orilla",
+      "iconos/garza.svg",
+      "To the river bank: the herons"
+     ]
+    ]
+   ]
+  ],
+  "caro-pide": [
+   [
+    "caro",
+    "Hooola... Soy Caro. Fui despacito hasta el río y vi a una garza muy... muy... ¡cansada!",
+    "Hellooo... I'm Caro. I went slowly to the river and saw a very... very... tired heron!"
+   ],
+   [
+    "caro",
+    "Yo también estoy así y no me sale la palabra. Escucha cuál es y tráemela, ¿sí?",
+    "I feel the same and I can't find the word. Listen and bring it to me, okay?"
+   ]
+  ],
+  "caro-otra": [
+   [
+    "caro",
+    "Mmm... esa no es. ¡No pasa nada! Escucha otra vez cómo se siente la garza.",
+    "Hmm... that's not it. That's okay! Listen again to how the heron feels."
+   ]
+  ],
+  "caro-gracias": [
+   [
+    "caro",
+    "¡Tired! Sí, tired. Ahora la dejo descansar en paz.",
+    "Tired! Yes, tired. Now I'll let her rest in peace."
+   ],
+   [
+    "caro",
+    "Quedó en tu álbum. Y esta vez nadie bota basura en su río.",
+    "It's in your album. And this time nobody throws trash in her river."
+   ]
+  ],
+  "caro-listo": [
+   [
+    "caro",
+    "Tired, tired... las garzas descansan y yo también.",
+    "Tired, tired... herons rest and so do I."
+   ]
+  ],
+  "tito-pide": [
+   [
+    "tito",
+    "¡Hey, soy Tito! Estoy sembrando matas junto al maizal y quiero pintar el letrero.",
+    "Hey, I'm Tito! I'm planting trees by the cornfield and I want to paint the sign."
+   ],
+   [
+    "tito",
+    "Quiero el color de las hojas, pero se me escapó la palabra. ¿Me la traes?",
+    "I want the color of the leaves, but the word escaped. Can you bring it?"
+   ]
+  ],
+  "tito-otra": [
+   [
+    "tito",
+    "Ese es un color bonito, pero no el de las hojas. ¡Intenta otra vez!",
+    "That's a nice color, but not the leaves'. Try again!"
+   ]
+  ],
+  "tito-gracias": [
+   [
+    "tito",
+    "¡Green! ¡Verde como las matas! Voy a sembrar otra.",
+    "Green! Green like the plants! I'll plant another one."
+   ],
+   [
+    "tito",
+    "Va a tu álbum. ¡Gracias, amigo!",
+    "It goes in your album. Thanks, friend!"
+   ]
+  ],
+  "tito-listo": [
+   [
+    "tito",
+    "Green, green... ¡sembrar es cuidar el río!",
+    "Green, green... planting is taking care of the river!"
+   ]
+  ],
+  "abu-pide": [
+   [
+    "abu",
+    "Buenas, mijo. Soy Abu. Cada tarde cuento las garzas que llegan al río, pero hoy se me perdió un número.",
+    "Hello, dear. I'm Abu. Every afternoon I count the herons that come to the river, but today I lost a number."
+   ],
+   [
+    "abu",
+    "Fueron las manos completas. Escucha y tráeme el número, que no quiero contar mal.",
+    "It was one full hand. Listen and bring me the number so I don't count wrong."
+   ]
+  ],
+  "abu-otra": [
+   [
+    "abu",
+    "Casi, mijo. Cuenta con los deditos: ¡uno, dos, tres...! Prueba otra vez.",
+    "Almost, dear. Count on your fingers: one, two, three...! Try again."
+   ]
+  ],
+  "abu-gracias": [
+   [
+    "abu",
+    "¡Five! Cinco garzas. One, two, three, four, five... ¡qué río tan lindo!",
+    "Five! Five herons. One, two, three, four, five... what a lovely river!"
+   ],
+   [
+    "abu",
+    "Guárdalo en tu álbum. Si cuidamos el agua, ellas vuelven.",
+    "Keep it in your album. If we take care of the water, they come back."
+   ]
+  ],
+  "abu-listo": [
+   [
+    "abu",
+    "Five, five... mañana las cuento otra vez.",
+    "Five, five... tomorrow I'll count them again."
+   ]
+  ],
+  "pua-pide": [
+   [
+    "pua",
+    "¡Pua, pua, pua! Soy Pua, la artista del platanal. Hoy hago figuras con lo que otros botan.",
+    "Pua, pua, pua! I'm Pua, the artist of the plantain grove. Today I make figures with what others throw away."
+   ],
+   [
+    "pua",
+    "Pero la palabra de mi material se me quedó pegada en el pelo. ¿Me ayudas a encontrarla?",
+    "But the word for my material got stuck in my hair. Can you help me find it?"
+   ]
+  ],
+  "pua-otra": [
+   [
+    "pua",
+    "Ese material también sirve, ¡pero busco otro! Escucha de nuevo.",
+    "That material works too, but I'm looking for another one! Listen again."
+   ]
+  ],
+  "pua-gracias": [
+   [
+    "pua",
+    "¡Clay! Con la arcilla hago una garza. ¡Gracias, artista!",
+    "Clay! With clay I make a heron. Thanks, artist!"
+   ],
+   [
+    "pua",
+    "Va a tu álbum. Y el papel viejo lo reciclo, no lo boto.",
+    "It goes in your album. And old paper I recycle, I don't throw it away."
+   ]
+  ],
+  "pua-listo": [
+   [
+    "pua",
+    "Clay, clay... ¿una garza o una vaca?",
+    "Clay, clay... a heron or a cow?"
+   ]
+  ],
+  "nuez-pide": [
+   [
+    "nuez",
+    "¡Pan calientito! Soy Nuez, la panadera. Hoy hago pan morado con harina de mora...",
+    "Warm bread! I'm Nuez, the baker. Today I'm making purple bread with blackberries..."
+   ],
+   [
+    "nuez",
+    "...pero mi caneca de reciclaje se quedó sin su palabra. ¿Me la traes?",
+    "...but my recycling bin lost its word. Can you bring it?"
+   ]
+  ],
+  "nuez-otra": [
+   [
+    "nuez",
+    "Esa palabra es del río, ¡también es bonita! Pero busco la de la caneca.",
+    "That word is from the river, it's nice too! But I'm looking for the bin's word."
+   ]
+  ],
+  "nuez-gracias": [
+   [
+    "nuez",
+    "¡Recycle! Las bolsas van a la caneca, no al río.",
+    "Recycle! Bags go in the bin, not in the river."
+   ],
+   [
+    "nuez",
+    "Queda en tu álbum. ¡Gracias, amigo!",
+    "It's in your album. Thank you, friend!"
+   ]
+  ],
+  "nuez-listo": [
+   [
+    "nuez",
+    "Recycle, recycle... ¿un pancito morado?",
+    "Recycle, recycle... a little purple bun?"
+   ]
+  ],
+  "puente-cerrado": [
+   [
+    "goma",
+    "El puente de madera aún está cerrado. Primero ayudemos a los vecinos del valle y cuidemos el río.",
+    "The wooden bridge is still closed. First let's help the valley neighbors and take care of the river."
+   ],
+   [
+    "postal",
+    "The bridge will open soon!",
+    "¡Pronto se abrirá el puente!"
+   ]
+  ],
+  "puente-abierto": [
+   [
+    "goma",
+    "¡El puente se abrió! Pero la página 3 todavía no está lista: pronto.",
+    "The bridge is open! But page 3 isn't ready yet: soon."
+   ],
+   [
+    "postal",
+    "See you soon! Page 3 is coming.",
+    "¡Hasta pronto! Ya viene la página 3."
+   ]
+  ]
+ },
+ "palabras": {
+  "happy": {
+   "en": "happy",
+   "es": "feliz",
+   "icono": "iconos/1f600.svg",
+   "pronuncia": "já-pi"
+  },
+  "excited": {
+   "en": "excited",
+   "es": "emocionado",
+   "icono": "iconos/1f929.svg",
+   "pronuncia": "ek-sái-ted"
+  },
+  "surprised": {
+   "en": "surprised",
+   "es": "sorprendido",
+   "icono": "iconos/1f62e.svg",
+   "pronuncia": "sur-práisd"
+  },
+  "sad": {
+   "en": "sad",
+   "es": "triste",
+   "icono": "iconos/1f622.svg",
+   "pronuncia": "sad"
+  },
+  "scared": {
+   "en": "scared",
+   "es": "asustado",
+   "icono": "iconos/1f628.svg",
+   "pronuncia": "skerd"
+  },
+  "tired": {
+   "en": "tired",
+   "es": "cansado",
+   "icono": "iconos/1f971.svg",
+   "pronuncia": "taird"
+  },
+  "green": {
+   "en": "green",
+   "es": "verde",
+   "icono": "iconos/1f7e2.svg",
+   "pronuncia": "grin",
+   "aceptar": [
+    "grin"
+   ]
+  },
+  "orange": {
+   "en": "orange",
+   "es": "naranja",
+   "icono": "iconos/1f7e0.svg",
+   "pronuncia": "ó-rinch"
+  },
+  "purple": {
+   "en": "purple",
+   "es": "morado",
+   "icono": "iconos/1f7e3.svg",
+   "pronuncia": "pér-pol"
+  },
+  "four": {
+   "en": "four",
+   "es": "cuatro",
+   "icono": "iconos/four.svg",
+   "pronuncia": "for",
+   "aceptar": [
+    "4",
+    "for",
+    "fore"
+   ]
+  },
+  "five": {
+   "en": "five",
+   "es": "cinco",
+   "icono": "iconos/five.svg",
+   "pronuncia": "faiv",
+   "aceptar": [
+    "5"
+   ]
+  },
+  "up": {
+   "en": "up",
+   "es": "arriba",
+   "icono": "iconos/2b06.svg",
+   "pronuncia": "ap",
+   "aceptar": [
+    "op"
+   ]
+  },
+  "down": {
+   "en": "down",
+   "es": "abajo",
+   "icono": "iconos/2b07.svg",
+   "pronuncia": "daun"
+  },
+  "standup": {
+   "en": "stand up",
+   "es": "ponte de pie",
+   "icono": "iconos/1f9cd.svg",
+   "pronuncia": "stand ap",
+   "aceptar": [
+    "standup"
+   ]
+  },
+  "sitdown": {
+   "en": "sit down",
+   "es": "siéntate",
+   "icono": "iconos/1fa91.svg",
+   "pronuncia": "sit daun",
+   "aceptar": [
+    "sitdown"
+   ]
+  },
+  "look": {
+   "en": "look",
+   "es": "mira",
+   "icono": "iconos/1f440.svg",
+   "pronuncia": "luk"
+  },
+  "listen": {
+   "en": "listen",
+   "es": "escucha",
+   "icono": "iconos/1f442.svg",
+   "pronuncia": "lí-sen"
+  },
+  "playdough": {
+   "en": "playdough",
+   "es": "plastilina",
+   "icono": "iconos/playdough.svg",
+   "pronuncia": "plei-dou",
+   "aceptar": [
+    "play dough",
+    "play-doh"
+   ]
+  },
+  "clay": {
+   "en": "clay",
+   "es": "arcilla",
+   "icono": "iconos/1f9f1.svg",
+   "pronuncia": "clei"
+  },
+  "paint": {
+   "en": "paint",
+   "es": "pintura",
+   "icono": "iconos/1f3a8.svg",
+   "pronuncia": "peint"
+  },
+  "paper": {
+   "en": "paper",
+   "es": "papel",
+   "icono": "iconos/1f4c4.svg",
+   "pronuncia": "péi-per"
+  },
+  "scissors": {
+   "en": "scissors",
+   "es": "tijeras",
+   "icono": "iconos/2702.svg",
+   "pronuncia": "sí-sers"
+  },
+  "crayon": {
+   "en": "crayon",
+   "es": "crayola",
+   "icono": "iconos/1f58d.svg",
+   "pronuncia": "crei-on",
+   "aceptar": [
+    "crayons"
+   ]
+  },
+  "heron": {
+   "en": "heron",
+   "es": "garza",
+   "icono": "iconos/garza.svg",
+   "pronuncia": "jé-ron"
+  },
+  "river": {
+   "en": "river",
+   "es": "río",
+   "icono": "iconos/1f30a.svg",
+   "pronuncia": "rí-ver"
+  },
+  "tree": {
+   "en": "tree",
+   "es": "árbol",
+   "icono": "iconos/1f333.svg",
+   "pronuncia": "tri"
+  },
+  "flower": {
+   "en": "flower",
+   "es": "flor",
+   "icono": "iconos/1f33b.svg",
+   "pronuncia": "fláu-er"
+  },
+  "recycle": {
+   "en": "recycle",
+   "es": "reciclar",
+   "icono": "iconos/267b.svg",
+   "pronuncia": "ri-sái-kol"
+  }
+ },
+ "iconos": {
+  "four": [
+   {
+    "e": "2b50",
+    "x": 3,
+    "y": 3,
+    "t": 14
+   },
+   {
+    "e": "2b50",
+    "x": 19,
+    "y": 3,
+    "t": 14
+   },
+   {
+    "e": "2b50",
+    "x": 3,
+    "y": 19,
+    "t": 14
+   },
+   {
+    "e": "2b50",
+    "x": 19,
+    "y": 19,
+    "t": 14
+   }
+  ],
+  "five": [
+   {
+    "e": "2b50",
+    "x": 2,
+    "y": 2,
+    "t": 12
+   },
+   {
+    "e": "2b50",
+    "x": 22,
+    "y": 2,
+    "t": 12
+   },
+   {
+    "e": "2b50",
+    "x": 12,
+    "y": 12,
+    "t": 12
+   },
+   {
+    "e": "2b50",
+    "x": 2,
+    "y": 22,
+    "t": 12
+   },
+   {
+    "e": "2b50",
+    "x": 22,
+    "y": 22,
+    "t": 12
+   }
+  ],
+  "playdough": [
+   {
+    "circulo": [
+     13,
+     22,
+     10
+    ],
+    "fill": "#e25c54"
+   },
+   {
+    "circulo": [
+     24,
+     22,
+     10
+    ],
+    "fill": "#5696de"
+   },
+   {
+    "circulo": [
+     18,
+     12,
+     10
+    ],
+    "fill": "#f5b83d"
+   }
+  ],
+  "garza": [
+   {
+    "e": "garza",
+    "x": 0,
+    "y": 0,
+    "t": 36
+   }
+  ]
+ }
+}

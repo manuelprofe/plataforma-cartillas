@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { Cartilla, Mision, Palabra, PropsJuego, Territorio } from './tipos';
 import { Mundo, olvidarMundo } from './Mundo';
-import { unirPeriodos } from './periodos';
+import { antesDePagina, paginasAbiertas, unirPeriodos } from './periodos';
+import { PestanasPagina } from './PestanasPagina';
 import { EscuchaToca } from './juegos/EscuchaToca';
 import { EscuchaAtrapa } from './juegos/EscuchaAtrapa';
 import { DiBrilla } from './juegos/DiBrilla';
@@ -14,7 +15,7 @@ import { ElegirHeroe } from './ElegirHeroe';
 import { Cinematica } from './Cinematica';
 import { Familia } from './Familia';
 import { callar, configurarVoz, decir, sonar } from './audio';
-import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
+import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
 import { cartillaDe, elegirMateria, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
 import { navegar, useRuta, volver } from './navegacion';
 import { Quien } from './entrada/Quien';
@@ -127,6 +128,8 @@ export function App() {
   const esperas = useRef<number[]>([]);
 
   const territorio = useMemo(() => (cartilla ? unirPeriodos(cartilla) : undefined), [cartilla]);
+  // Página del mapa de inglés que se ve (una por periodo); sin elegir, la última que se abrió.
+  const [paginaElegida, setPaginaElegida] = useState<{ cartilla: string; k: number } | null>(null);
   // Una dirección desconocida (o una misión que ya no existe) se trata como la portada.
   const pantalla: Pantalla = pantallaDe(ruta, territorio) ?? { tipo: 'inicio' };
   const misionDelContenido = pantalla.tipo === 'mision' ? territorio?.misiones[pantalla.indice] : undefined;
@@ -304,6 +307,12 @@ export function App() {
   if (!cartilla || !territorio || !paquete) return <div className="inicio" aria-busy="true" />;
 
   const heroe = cartilla.heroes.find((h) => h.id === progreso.heroe);
+  const abiertas = paginasAbiertas(cartilla, progreso);
+  const pagina = paginaElegida?.cartilla === cartillaId ? Math.min(paginaElegida.k, abiertas - 1) : abiertas - 1;
+  const irAPagina = (k: number) => {
+    olvidarMundo();
+    setPaginaElegida({ cartilla: cartillaId, k });
+  };
   const hechas = territorio.misiones.filter((m) => progreso.misiones[m.id]).length;
   const modo = territorio.idiomaPorAvance[Math.min(hechas, territorio.idiomaPorAvance.length - 1)];
   // La cinemática de inicio se ve sola la primera vez que se va al mapa.
@@ -319,6 +328,7 @@ export function App() {
     if (perfil !== activo) {
       usarPerfil(perfil);
       olvidarMundo();
+      setPaginaElegida(null);
     }
   };
   const jugarInvitado = () => {
@@ -515,7 +525,30 @@ export function App() {
         </Suspense>
       )}
       {pantalla.tipo === 'mapa' && heroe && !cartilla.vista && (
-        <Mundo territorio={territorio} heroe={heroe} estelas={cartilla.estelas} accesorios={cartilla.accesorios ?? []} cinematicas={cartilla.cinematicas ?? {}} ayudas={cartilla.ayudas ?? {}} base={BASE} vozIngles={cartilla.idiomaVoz} vozEspanol={cartilla.idiomaHistoria} onEntrar={(indice) => irA({ tipo: 'mision', indice })} />
+        <>
+          <Mundo
+            key={pagina}
+            territorio={cartilla.territorios[pagina]}
+            heroe={heroe}
+            estelas={cartilla.estelas}
+            accesorios={cartilla.accesorios ?? []}
+            cinematicas={cartilla.cinematicas ?? {}}
+            ayudas={cartilla.ayudas ?? {}}
+            base={BASE}
+            vozIngles={cartilla.idiomaVoz}
+            vozEspanol={cartilla.idiomaHistoria}
+            onEntrar={(indice) => irA({ tipo: 'mision', indice: antesDePagina(cartilla, pagina) + indice })}
+            onPasarPagina={
+              pagina + 1 < cartilla.territorios.length
+                ? () => {
+                    marcarVista(`pagina-${pagina + 2}`);
+                    irAPagina(pagina + 1);
+                  }
+                : undefined
+            }
+          />
+          {abiertas > 1 && <PestanasPagina total={abiertas} actual={pagina} onElegir={(k) => (sonar('toque'), callar(), irAPagina(k))} />}
+        </>
       )}
 
       {mision && Juego && (

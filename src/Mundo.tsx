@@ -205,6 +205,8 @@ interface Props {
   vozIngles: string;
   vozEspanol: string;
   onEntrar: (indiceMision: number) => void;
+  /** Hay otra página después de esta: al cruzar la puerta abierta se pasa a ella. */
+  onPasarPagina?: () => void;
 }
 
 interface Cosa {
@@ -221,7 +223,7 @@ interface Charla {
   alCerrar?: () => void;
 }
 
-export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayudas, base, vozIngles, vozEspanol, onEntrar }: Props) {
+export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayudas, base, vozIngles, vozEspanol, onEntrar, onPasarPagina }: Props) {
   const progreso = useProgreso();
   const { misiones, puerta, mundo, personajes, escenas } = territorio;
 
@@ -528,7 +530,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
     } else {
       if (puertaAbierta) sonar('fiesta');
       const escena = escenas[puertaAbierta ? puerta.escenaAbierta : puerta.escenaCerrada];
-      setCharla({ lineas: escena.lineas, luego: escena.luego });
+      setCharla({ lineas: escena.lineas, luego: escena.luego, alCerrar: puertaAbierta ? onPasarPagina : undefined });
     }
   };
   const abrirRef = useRef(abrir);
@@ -539,6 +541,12 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
     if (!progreso.vistas.includes('intro')) {
       marcarVista('intro');
       setCharla({ lineas: escenas.intro.lineas, luego: escenas.intro.luego });
+      return;
+    }
+    // Página nueva (periodos 2 a 4): la primera vez, Goma y el guía la presentan.
+    if (escenas.bienvenida && !progreso.vistas.includes(`bienvenida-${territorio.id}`)) {
+      marcarVista(`bienvenida-${territorio.id}`);
+      setCharla({ lineas: escenas.bienvenida.lineas });
       return;
     }
     if (luz <= luzAnterior) return;

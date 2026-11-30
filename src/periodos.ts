@@ -5,10 +5,13 @@
 import type { Cartilla, Mision, Territorio } from './tipos';
 import type { Progreso } from './progreso';
 
-/** El territorio del periodo 1 con las misiones de todos los periodos, cada una con su número. */
+/**
+ * El territorio del periodo 1 con las misiones de todos los periodos, cada una con su número. En
+ * el mapa de inglés cada periodo es una página aparte, pero las rutas y las tareas usan esta lista.
+ */
 export function unirPeriodos(cartilla: Cartilla): Territorio | undefined {
   const [primero, ...resto] = cartilla.territorios;
-  if (!primero || !cartilla.vista || !resto.length) return primero;
+  if (!primero || !resto.length) return primero;
   return {
     ...primero,
     misiones: cartilla.territorios.flatMap((t, k) => t.misiones.map((m) => ({ ...m, periodo: k + 1 }))),
@@ -37,4 +40,16 @@ export function periodoPorCelebrar(misiones: Mision[], progreso: Progreso): numb
   const p = periodoAbierto(misiones, progreso);
   if (p < 2 || progreso.vistas.includes(`periodo-${p}`)) return null;
   return misiones.some((m) => m.periodo === p && progreso.misiones[m.id]) ? null : p;
+}
+
+/** Páginas del mapa que el niño ya abrió: la 1 y cada una a la que pasó cruzando la puerta. */
+export function paginasAbiertas(cartilla: Cartilla, progreso: Progreso): number {
+  let n = 1;
+  while (n < cartilla.territorios.length && progreso.vistas.includes(`pagina-${n + 1}`)) n++;
+  return n;
+}
+
+/** Cuántas misiones hay antes de la página k (desde 0): para pasar de índice de página a índice global. */
+export function antesDePagina(cartilla: Cartilla, k: number): number {
+  return cartilla.territorios.slice(0, k).reduce((n, t) => n + t.misiones.length, 0);
 }

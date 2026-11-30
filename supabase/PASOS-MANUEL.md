@@ -106,4 +106,10 @@ Proyecto: https://supabase.com/dashboard → proyecto `jpwwmzfhbdnzsvwuciqa`. Ha
     del valle del río (periodo 2) de matemáticas y español de transición. Sin ella el niño igual
     juega y su avance queda en el aparato.
 
+## Migración 018 (página 2 de inglés de transición)
+
+24. **SQL Editor** → New query → pegar todo `supabase/migraciones/018-misiones-ingles-0-periodo-2.sql` → Run.
+    Debe terminar mostrando `misiones_ingles_p2 = 19`. Con ella la nube guarda el avance de la página 2
+    (el valle) de inglés de transición. Sin ella el niño igual juega y su avance queda en el aparato.
+
 Al terminar, avisar en el chat qué pasos quedaron hechos y si alguno dio error (copiar el mensaje).

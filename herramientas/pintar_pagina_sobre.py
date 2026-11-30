@@ -5,7 +5,7 @@ Mismo trazado que pintar_pagina.py (CAMINOS y ATAJOS de construir_pagina.py), as
 coincide con lo que se camina. Saca dos versiones, como siempre: a color (fondo pintado, caminos y
 atajos en crayola) y a lápiz (el mismo fondo en gris claro, como boceto, y los atajos trazados).
 
-Uso: python3 -I herramientas/pintar_pagina_sobre.py fondo.png color.webp lapiz.webp
+Uso: python3 -I herramientas/pintar_pagina_sobre.py fondo.png color.webp lapiz.webp [herramientas/paginas/valle.py]
 """
 import random
 import sys
@@ -90,6 +90,11 @@ def pintar(base, version):
 
 def main():
     fondo, salida_color, salida_lapiz = sys.argv[1:4]
+    # Otra página: sus caminos salen de herramientas/paginas/<nombre>.py (4.º argumento).
+    if len(sys.argv) > 4:
+        from construir_pagina import cargar
+        pagina = cargar(sys.argv[4])
+        globals().update(CAMINOS=pagina.CAMINOS, ATAJOS=pagina.ATAJOS, COLORES=pagina.COLORES)
     im = encajar(fondo)
     # El juego estira la imagen al tamaño del mundo: al 87,5 % el fondo pintado pesa lo mismo que el
     # papel de antes (unos 450 KB las dos versiones) y en el celular no se nota la diferencia.

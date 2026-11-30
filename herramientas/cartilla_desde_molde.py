@@ -99,6 +99,76 @@ def medios(nodo, salida: set[str]):
             medios(v, salida)
 
 
+def pagina_nueva(t1: dict, p: dict, periodo: int, palabra, linea, guia: dict, molde: dict) -> dict:
+    """Página del periodo sobre su mapa (herramientas/paginas/<p['pagina']>.py), con la página 1 como base.
+
+    Las zonas del contenido se llaman como los lugares de esa página (valle-kiosco…): sus misiones
+    toman los ids de molde para armar la geometría y luego los del contenido. Los vecinos son los
+    mismos personajes con otro encargo (id con -p<N>, para que su ayuda se cuente aparte).
+    """
+    sys.path.insert(0, str(RAIZ / 'herramientas'))
+    from construir_pagina import cargar
+    geometria = cargar(RAIZ / 'herramientas' / 'paginas' / f"{p['pagina']}.py")
+    t = copy.deepcopy(t1)
+    nombres: dict[str, str] = {}
+    nuevas = []
+    atrapa = next(x['atrapa'] for x in molde['territorios'][0]['misiones'] if 'atrapa' in x)
+    for lugar, z in p['zonas'].items():
+        for i, m in enumerate(z['misiones']):
+            molde_id = lugar if i == 0 else f'{lugar}-{i + 1}'
+            if molde_id not in geometria.MISIONES:
+                raise SystemExit(f'{lugar}: la página {p["pagina"]} no tiene lugar para la misión {i + 1}')
+            nombres[molde_id] = z['id'] if i == 0 else f'{z["id"]}-{i + 1}'
+            mision = {
+                'id': molde_id, 'titulo': m['titulo'], 'plantilla': m['plantilla'], 'icono': m['icono'],
+                'palabras': [palabra(x) for x in m['palabras']], 'x': 0, 'y': 0,
+                'antes': [linea(guia['id'], *m['antes']) if isinstance(m['antes'], list) else linea(guia['id'], m['antes'])],
+                'familia': z['familia'],
+            }
+            if i:
+                mision['requiere'] = lugar if i == 1 else f'{lugar}-{i}'
+            if m['plantilla'] == 'escucha-atrapa':
+                mision['atrapa'] = atrapa
+            for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'numeros', 'opcional'):
+                if extra in m:
+                    mision[extra] = m[extra]
+            nuevas.append(mision)
+    pozo = copy.deepcopy(next(m for m in t1['misiones'] if m['plantilla'] == 'memoria' and m.get('palabrasDe')))
+    pozo_molde = f'{geometria.PREFIJO}pozo'
+    nombres[pozo_molde] = p['pozo']['id']
+    primeras = [m['id'] for m in nuevas if 'requiere' not in m]
+    pozo.update({'id': pozo_molde, 'titulo': p['pozo']['titulo'], 'antes': [linea('goma', p['pozo']['antes'])],
+                 'palabrasDe': primeras, 'requiereAlguna': primeras})
+    nuevas.append(pozo)
+    t['misiones'] = nuevas
+    t['id'] = f'pagina-{periodo}'
+    t['nombre'] = p['territorio']
+    t['puerta'] = {**t1['puerta'], 'destino': f'la página {periodo + 1}'}
+    # Escenas: las de la página 1 y encima las del periodo (vecinos, elegir, puente, bienvenida).
+    escenas = copy.deepcopy(t1['escenas'])
+    for clave, valor in p['escenas'].items():
+        escenas[clave] = {'lineas': [linea(*l) for l in valor]}
+    escenas['bienvenida'] = {'lineas': [linea(*l) for l in p['bienvenida']]}
+    t['escenas'] = escenas
+    for h in t['mundo']['habitantes']:
+        e = p['encargos'].get(h['id'])
+        if e and 'encargo' in h:
+            h['encargo']['pide'] = palabra(e['pide'])
+            h['encargo']['opciones'] = [palabra(o) for o in e['opciones']]
+    geometria.armar(t)
+    for h in t['mundo']['habitantes']:
+        if 'encargo' in h:
+            h['id'] = f"{h['id']}-p{periodo}"
+    # Ids de molde (también el destino de "elegir", @valle-kiosco) a los del contenido.
+    t = renombrar(t, nombres)
+    for h in t['mundo'].get('huellas', []):
+        h['icono'] = next(m['icono'] for m in t['misiones'] if m['id'] == h['mision'])
+    # Al llenar la página anterior, su puerta lleva a esta.
+    if 'paso' in p:
+        t1['escenas'][t1['puerta']['escenaAbierta']] = {'lineas': [linea(*l) for l in p['paso']]}
+    return t
+
+
 def main() -> int:
     contenido = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
     cid = contenido['id']
@@ -234,12 +304,14 @@ def main() -> int:
     # (camino, biblioteca): ahí las misiones no tienen lugar en el mapa del molde.
     fuente = Path(sys.argv[1])
     for archivo in sorted(fuente.parent.glob(f'{cid}.p[2-4].json')):
-        if 'vista' not in contenido:
-            raise SystemExit(f'{archivo.name}: los periodos 2 a 4 del mapa de siempre aún no se arman aquí')
         p = json.loads(archivo.read_text(encoding='utf-8'))
         periodo = int(archivo.stem.rsplit('.p', 1)[1])
         palabras.update(p.get('palabras', {}))
         contenido.setdefault('iconos', {}).update(p.get('iconos', {}))
+        if 'vista' not in contenido:
+            # Mapa de siempre (inglés): el periodo es una página nueva del cuaderno.
+            cartilla['territorios'].append(pagina_nueva(t, p, periodo, palabra, linea, guia, molde))
+            continue
         ids_vistos = {m['id'] for tt in cartilla['territorios'] for m in tt['misiones']}
         lista = []
         for z in p['zonas'].values():
@@ -297,7 +369,7 @@ def main() -> int:
         if origen.exists():
             (destino / ruta).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(origen, destino / ruta)
-        elif (destino / ruta).exists() and ruta.startswith('fondos/periodo-'):
+        elif (destino / ruta).exists() and ruta.startswith(('fondos/periodo-', 'fondos/pagina-')):
             continue
         elif re.fullmatch(r'iconos/[0-9a-f_]+\.svg', ruta):
             (destino / ruta).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">{emoji(Path(ruta).stem.replace("_", "-"))}</svg>\n', encoding='utf-8')

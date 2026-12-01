@@ -2,6 +2,26 @@
 
 # título del bloque -> (propósito, pasos, listo cuando)
 FIJOS = {
+    'Nada se borra: migración 019, archivar, desactivar y Excel en los tableros': (
+        'Que ningún dato de avance se pierda al quitar algo.',
+        ['Migración 019 probada en local; Manuel la aplica.',
+         'Docente archiva niños y grupos; dueño desactiva colegios; Excel en los 3 tableros.'],
+        'Hecho el 30 nov y el 1 dic: 019 aplicada y app publicada.'),
+    'Ordenar la casa: pendientes, memoria del proyecto y orden de diciembre': (
+        'Saber qué quedó a medias, qué falta y qué sigue.',
+        ['Lista de pendientes para Manuel y decisión de orden.',
+         'Memoria del proyecto más corta y al día.'],
+        'Manuel aprueba el orden y la memoria queda limpia.'),
+    'Rehacer el calendario de diciembre con el orden nuevo': (
+        'Que el plan diario cuadre con lo que de verdad sigue.',
+        ['herramientas/calendario.py con el cierre de la plataforma (2–4 dic) y el periodo 1 de 1.° a 5.° (7–30 dic).',
+         'Regenerar docs/plan/dias/ y el .ics.'],
+        'Los archivos de cada día muestran el orden nuevo.'),
+    'Pruebas rotas: calendario.mjs y supabase/prueba_local.sql al día': (
+        'Que una prueba en rojo signifique un error de verdad.',
+        ['calendario.mjs: fijar la fecha de la prueba para que no dependa del día en que corre.',
+         'prueba_local.sql: pasar de estrellas a calcomanías y sumar las migraciones hasta la 019.'],
+        'Las dos pruebas pasan hoy y pasarían cualquier otro día.'),
     'Multicartilla: catálogo por materia y grado, grupo con su cartilla, registrar_mision idempotente (migración 004)': (
         'Que la base de datos sepa qué cartillas existen y cuál usa cada grupo.',
         ['Escribir supabase/migraciones/004: tabla cartillas (id, materia, grado, título, publicada).',
@@ -195,10 +215,10 @@ REVISION = ('Cerrar la semana con todo probado y publicado.',
             'Lo de la semana está publicado y CONTINUAR.md al día.')
 
 CIERRE = ('Cerrar diciembre.',
-          ['Probar en celular las cartillas de 4.° y 5.°.',
-           'Publicar con permiso y actualizar CONTINUAR.md.',
-           'Plan de enero: territorios 2 a 4 de cada cartilla.'],
-          'Las 18 cartillas están en versión 1 y publicadas.')
+          ['Probar en celular el periodo 1 de 1.° a 5.°.',
+           'Publicar y actualizar CONTINUAR.md.',
+           'Plan de enero: periodos 3 y 4 de transición y periodos 2 a 4 de 1.° a 5.°.'],
+          'Las 18 cartillas tienen su periodo 1 jugable y publicado.')
 
 
 def detalle(tema):
@@ -224,6 +244,31 @@ def detalle(tema):
                  'Hacer las láminas, las fichas (carta y media carta) y la prueba del tema.',
                  'Pasarlo a JSON y revisarlo en Planear y en la impresión.'],
                 'Los materiales del periodo 1 se ven en Planear y se imprimen bien.')
+    if tema.startswith('Ficha y juego de'):
+        return ('Un juego más exigente para 3.° a 5.°, como pidió Manuel (26 nov).',
+                ['Ficha corta en docs/fichas/ para que Manuel la apruebe antes de programar.',
+                 'Programar la plantilla nueva; el contenido sale del JSON de la cartilla (regla 1).',
+                 'Probar en gama baja y a 390 px.'],
+                'La plantilla nueva se juega con contenido de 3.° y tiene su prueba.')
+    if 'misiones del periodo 1' in tema:
+        return (f'Dejar jugable el periodo 1 de {nombre}.',
+                [f'Tomar de la malla de {nombre} los temas del periodo 1 y de los materiales del docente lo que se ve en clase.',
+                 'Escribir las misiones en docs/pedagogia/cartillas/<id>.json, con el juego de la materia y dificultad del grado.',
+                 'Que retome lo del grado anterior (correlación entre grados).' + sin_lectura,
+                 'Agentes Sonnet para el contenido; Opus revisa e integra.'],
+                'Las misiones del periodo 1 se juegan de principio a fin.')
+    if 'mapa del periodo 1' in tema:
+        return (f'Publicar el periodo 1 de {nombre}.',
+                ['Mapa propio en Canva, distinto a los de los otros grados, con relieves de Norte de Santander.',
+                 'Migración de misiones para Manuel; prueba scripts/pruebas/cartilla-nueva.mjs a 390 px.',
+                 'Publicar en la rama y mostrarle a Manuel.'],
+                f'{nombre} aparece en "Soy estudiante" con su periodo 1 jugable.')
+    if tema.startswith('Audio de'):
+        grados = tema.split(' de ', 1)[1].split(' (')[0]
+        return (f'Poner voces de ElevenLabs a los juegos de {grados}.',
+                ['Revisar el saldo de créditos antes de generar.',
+                 'Goma = Betty, narrador = Matius, Garabatos = Fruna; voz del aparato para lo demás.'],
+                f'Los juegos de {grados} hablan con las voces de los personajes.')
     if tema.startswith('Audio e imágenes'):
         grados = tema.split(' de ', 1)[1].split(' (')[0]
         return (f'Poner voz e imágenes definitivas a las cartillas de {grados}.',

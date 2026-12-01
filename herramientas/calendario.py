@@ -35,37 +35,37 @@ PLATAFORMA = {
     date(2026, 11, 30): ['Tanda 6: avance y prueba del tema',
                          'Pantalla de canciones con letra sincronizada (estudiante)',
                          'Registro del piloto (docente)'],
-    date(2026, 12, 1): ['Materiales de inglés 3: cuerpo', 'Materiales de inglés 3: familia', 'Materiales de inglés 3: hora'],
-    date(2026, 12, 2): ['Rehacer las manos de números (Canva)',
-                        'Deudas: regla 1, tecla Espacio, solo:"docente", correos en español, carrera de docente.mjs',
+    date(2026, 12, 1): ['Nada se borra: migración 019, archivar, desactivar y Excel en los tableros',
+                        'Ordenar la casa: pendientes, memoria del proyecto y orden de diciembre',
+                        'Rehacer el calendario de diciembre con el orden nuevo'],
+    date(2026, 12, 2): ['Deudas: regla 1, tecla Espacio, solo:"docente", correos en español, carrera de docente.mjs',
+                        'Pruebas rotas: calendario.mjs y supabase/prueba_local.sql al día',
                         'Formato de cartilla documentado y generador de paquetes (nueva_cartilla.py)'],
     date(2026, 12, 3): ['Revisor: revisión de todo lo nuevo', 'Correcciones del revisor',
                         'Auditor: peso, sin conexión, accesibilidad, seguridad por filas y datos de menores'],
     date(2026, 12, 4): ['Correcciones de la auditoría',
                         'Unir la rama con main (con permiso), publicar y probar en Android real',
                         'Cierre de la plataforma: revisión semanal, CONTINUAR.md y guía docente al día'],
-    date(2026, 12, 7): ['Mallas de inglés transición a 5.° (currículo sugerido y DBA del MEN)',
-                        'Mallas de español transición a 5.° (DBA de Lenguaje)',
-                        'Mallas de matemáticas transición a 5.° (DBA de Matemáticas)'],
-    date(2026, 12, 9): ['Universos y guías de español y matemáticas (mundos, personajes)',
-                        'Generar los 17 paquetes de cartilla y plan de audio (Kokoro borradores, ElevenLabs guías)',
-                        None],
 }
 REVISION = 'Revisión semanal: probar en celular a 390 px, actualizar CONTINUAR.md y publicar (con permiso)'
 
-# ---------------------------------------------------------------- Fase 2: cartillas (10 – 30 dic)
-GRADOS = ['transición', '1.°', '2.°', '3.°', '4.°', '5.°']
-MATERIAS = ['inglés', 'español', 'matemáticas']
+# ---------------------------------------------------------------- Fase 2: juegos del periodo 1 (7 – 30 dic)
+# Orden de Manuel (1 dic): 1.° a 5.°, grado por grado; dentro del grado, matemáticas, español e inglés.
+# Los materiales del docente de los 4 periodos ya existen (29 nov); falta lo jugable del periodo 1.
+GRADOS = ['1.°', '2.°', '3.°', '4.°', '5.°']
+MATERIAS = ['matemáticas', 'español', 'inglés']
 cartillas = []
-for i, g in enumerate(GRADOS):
+for g in GRADOS:
+    if g == '3.°':  # el juego de transición a 2.° no alcanza para 3.° a 5.°: uno más exigente por materia
+        cartillas += ['Ficha y juego de matemáticas para 3.° a 5.° (plataformas más exigentes)',
+                      'Ficha y juego de español para 3.° a 5.° (Detective Renglón)']
     for m in MATERIAS:
         if (m, g) == ('inglés', '3.°'):
             continue  # ya existe
-        cartillas += [f'{m.capitalize()} {g}: contenido del territorio 1 (misiones, banco de ítems, Mission Stars)',
-                      f'{m.capitalize()} {g}: materiales del docente del periodo 1 (guía, planeador, láminas, fichas, prueba)']
-    if i % 2 == 1:
-        par = f'{GRADOS[i - 1]} y {g}'
-        cartillas.append(f'Audio e imágenes de {par} (las tres materias)')
+        cartillas += [f'{m.capitalize()} {g}: misiones del periodo 1 (juegos y banco de ítems)',
+                      f'{m.capitalize()} {g}: mapa del periodo 1, prueba a 390 px y publicar']
+    if g in ('2.°', '3.°', '5.°'):
+        cartillas.append(f'Audio de {"1.° y 2.°" if g == "2.°" else "4.° y 5.°" if g == "5.°" else "3.°"} (voces de Goma y los guías)')
 
 
 def dias(desde, hasta):
@@ -89,7 +89,7 @@ def plan():
             if fijo:
                 temas.append(fijo)
             elif d == todos[-1] and k == 2:
-                temas.append('Cierre de diciembre: prueba en celular de 4.° y 5.°, publicar, CONTINUAR.md y plan de enero')
+                temas.append('Cierre de diciembre: prueba en celular de 1.° a 5.°, publicar, CONTINUAR.md y plan de enero')
             elif k == 2 and d.weekday() == 4:
                 temas.append(REVISION)
             else:
@@ -142,11 +142,10 @@ def main():
           '08:00–10:00, 10:30–12:30 y 14:00–16:00. Son libres los fines de semana, el 8 de diciembre, el 24 y el 25.',
           'Cada bloque es un tema; el aviso llega 10 minutos antes del cambio. Generado con',
           '`herramientas/calendario.py`; el archivo para Google Calendar es `calendario-diciembre.ics`.',
-          'Ya está cargado en el calendario principal de Manuel: 75 eventos con el prefijo «Cartillas ·», en',
-          'azul la plataforma, en verde las cartillas y en amarillo las revisiones de los viernes (aviso emergente 10 min antes).', '',
+          'Rehecho el 1 dic con el orden nuevo. El calendario de Google de Manuel aún tiene la versión anterior.', '',
           '- **Plataforma:** del 23 de noviembre al 4 de diciembre.',
-          '- **Cartillas:** del 7 al 30 de diciembre; cada una queda en su versión 1 (malla completa, territorio 1',
-          '  jugable, materiales del periodo 1).', '',
+          '- **Juegos del periodo 1 de 1.° a 5.°:** del 7 al 30 de diciembre, grado por grado (orden de Manuel, 1 dic).',
+          '  Los materiales del docente de los 4 periodos ya están (29 nov); transición tiene los periodos 1 y 2 jugables.', '',
           '| Día | 08:00–10:00 | 10:30–12:30 | 14:00–16:00 |', '| --- | --- | --- | --- |']
     for d, t in filas:
         horas = '' if d not in HORARIO_ESPECIAL else ' (tarde: ' + ', '.join(f'{a}–{b}' for a, b in bloques(d)) + ')'
@@ -154,8 +153,8 @@ def main():
     md += ['', 'El detalle de cada día (propósito, pasos y criterio de terminado) está en `docs/plan/dias/`,',
            'un archivo por día. Al terminar un día su archivo se borra.', '']
     md += ['## Riesgos', '',
-           '- **Alcance:** 17 cartillas completas no caben en un mes. Por eso en diciembre se hace la versión 1 de',
-           '  cada una y los territorios 2 a 4 quedan para enero y febrero.',
+           '- **Alcance:** en diciembre va solo el periodo 1 de 1.° a 5.°; los periodos 3 y 4 de transición y los',
+           '  periodos 2 a 4 de los demás grados quedan para enero y febrero.',
            '- **Créditos de ElevenLabs:** 40.000 al mes no alcanzan para la voz de 17 cartillas. Los borradores se',
            '  hacen con Kokoro, que es local y gratis, y ElevenLabs se reserva para los guías y las frases clave.',
            '  Otra opción es subir de plan solo en diciembre.',

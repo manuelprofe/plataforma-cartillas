@@ -6,10 +6,12 @@ terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
 ## Meta
 
-Diciembre de 2026: plataforma terminada (hasta el 4 dic) y las cartillas de inglés, español y
-matemáticas de transición a 5.° en versión 1 (del 7 al 30 dic). Versión 1 = malla completa,
-territorio 1 jugable y materiales del periodo 1. Inglés 3 ya existe. Lunes a viernes, 6 h al día.
-Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar, eventos «Cartillas ·»).
+Diciembre de 2026 (orden de Manuel, 1 dic): del 2 al 4 dic cerrar la plataforma (deudas, pruebas
+rotas, revisión, auditoría, Android real; unir con main solo con su permiso). Del 7 al 30 dic, los
+juegos del periodo 1 de 1.° a 5.°, grado por grado (matemáticas, español, inglés). Ya están: los
+materiales del docente de las 18 cartillas en sus 4 periodos (borradores), transición con los
+periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4 de transición y 2 a
+4 de los demás grados. Lunes a viernes, 6 h al día. Plan: `docs/plan/calendario-diciembre.md`.
 
 ## Datos de trabajo
 
@@ -17,10 +19,9 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
 - Sitio https://cuadernodegoma.pages.dev (Cloudflare Pages, proyecto `cuadernodegoma`, cuenta
   elcuadernodegoma@gmail.com), desde el 25 nov 2026. **Cada push a la rama se publica solo**
   (rama de producción `ccr-c31d414e-rt7zgq`, `npm run build:cloudflare`, salida `dist`). Hacer push
-  solo con trabajo probado. Netlify (englishlandmanuelprofe.netlify.app) quedó con la versión del
-  24 nov: se pausó al agotar los créditos gratis.
+  solo con trabajo probado. Netlify quedó congelado el 24 nov (sin créditos).
 - Supabase `https://jpwwmzfhbdnzsvwuciqa.supabase.co`. Clave pública en `.env.example` y
-  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones 002 a 005 (la 005 el 24 nov). Manuel
+  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones hasta la 019 (1 dic 2026). Manuel
   aplica las nuevas siguiendo `supabase/PASOS-MANUEL.md`. Prueba local: `supabase/prueba_local.sql`
   (correr una copia sin las líneas `create role`).
 - ElevenLabs: secreto del entorno (`ELEVENLABS_API_KEY=proxy-injected`); 40.000 créditos al mes.
@@ -127,10 +128,11 @@ Plan completo: `docs/plan/calendario-diciembre.md` (también en Google Calendar,
 
 ## Pendientes conocidos
 
-- Migración 016 aplicada por Manuel el 28 nov, 3:30 p. m.
-
-- Identidad nueva **Cuaderno Vivo** (Goma, Cuadrito, Renglón, Postal, Garabato) reemplaza a
-  English Adventure Quest: la lleva otro hilo. No agregar contenido con Lumi, Pixie, Cosmo, Nova
+- Lista de pendientes revisada con Manuel el 1 dic: Mesa de montaje desde el celular (en su PC),
+  foto mensual del avance, ver un grupo archivado, revisión docente de los materiales, voces de
+  ElevenLabs en los juegos nuevos, tema por grupo y tendencia de 8 semanas para el coordinador.
+- Identidad **El Cuaderno de Goma** (Goma, Cuadrito, Renglón, Postal, Garabato) reemplaza a
+  English Adventure Quest. No agregar contenido con Lumi, Pixie, Cosmo, Nova
   ni la metáfora de la luz.
 - Una cartilla nueva (matemáticas, español) necesita: sus misiones en la tabla `misiones`
   (`herramientas/misiones_sql.py`) para que `registrar_mision` las acepte, y palabras en el
@@ -199,10 +201,8 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
   (inglés) o lleva la vista allí (`periodoVisto` en Camino y Biblioteca). Con `?cartilla=` se salta.
   Prueba: `scripts/pruebas/escoger.mjs`. La portada (`Portada.tsx`) se carga aparte.
 - Íconos de la app y del enlace con Goma (`public/iconos-app/`, `public/marca/compartir.jpg`, og:image).
-- Pendiente (Manuel eligió "desactivar" el 30 nov): ficha para desactivar colegio, archivar grupos y niños en
-  vez de borrarlos (los datos alimentan los tableros), "Descargar en Excel" y foto mensual del avance.
 
-## Nada se borra (30 nov, migración 019 escrita; Manuel la corre después)
+## Nada se borra (30 nov; migración 019 aplicada por Manuel el 1 dic)
 - `supabase/migraciones/019-nada-se-borra.sql` (prueba local: `supabase/prueba_019.sql`, 22 comprobaciones). Colegios con
   `activo` (solo el dueño, `cambiar_colegio_activo`), `grupos.archivado_en` y `estudiantes.archivado_en`
   (`archivar_grupo`, `archivar_estudiante`); ya no se borran colegios, grupos ni niños.

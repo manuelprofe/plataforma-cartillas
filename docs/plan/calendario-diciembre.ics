@@ -361,18 +361,19 @@ UID:cartillas-20261201-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261201T130000Z
 DTEND:20261201T150000Z
-SUMMARY:Materiales de inglés 3: cuerpo
-DESCRIPTION:Propósito: Completar los materiales del tema Body parts.\n\nPa
- sos:\n- El pedagogo escribe docs/pedagogia/materiales/cuerpo.md: guía\, p
- laneador de 2 clases de 55 min\, láminas\, fichas y prueba.\n- Pasarlo a 
- JSON con materiales_a_json.py y hacer las imágenes WebP.\n- Revisar la im
- presión en carta y en media carta.\n\nListo cuando: El tema aparece en Pl
- anear con todo y se imprime bien.\n\nPara empezar\, dígale a Claude: «Re
- toma el bloque: Materiales de inglés 3: cuerpo»
+SUMMARY:Nada se borra: migración 019\, archivar\, desactivar y Excel en lo
+ s tableros
+DESCRIPTION:Propósito: Que ningún dato de avance se pierda al quitar algo
+ .\n\nPasos:\n- Migración 019 probada en local\; Manuel la aplica.\n- Doce
+ nte archiva niños y grupos\; dueño desactiva colegios\; Excel en los 3 t
+ ableros.\n\nListo cuando: Hecho el 30 nov y el 1 dic: 019 aplicada y app p
+ ublicada.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Nada se 
+ borra: migración 019\, archivar\, desactivar y Excel en los tableros»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Materiales de inglés 3: cuerpo
+DESCRIPTION:Cambio de tema: Nada se borra: migración 019\, archivar\, desa
+ ctivar y Excel en los tableros
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -380,17 +381,19 @@ UID:cartillas-20261201-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261201T153000Z
 DTEND:20261201T173000Z
-SUMMARY:Materiales de inglés 3: familia
-DESCRIPTION:Propósito: Completar los materiales del tema Family.\n\nPasos:
- \n- Igual que cuerpo: guía\, planeador\, láminas\, fichas y prueba en do
- cs/pedagogia/materiales/familia.md.\n- JSON e imágenes\; revisar la impre
- sión.\n\nListo cuando: El tema aparece en Planear con todo y se imprime b
- ien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Materiales de
-  inglés 3: familia»
+SUMMARY:Ordenar la casa: pendientes\, memoria del proyecto y orden de dicie
+ mbre
+DESCRIPTION:Propósito: Saber qué quedó a medias\, qué falta y qué sigu
+ e.\n\nPasos:\n- Lista de pendientes para Manuel y decisión de orden.\n- M
+ emoria del proyecto más corta y al día.\n\nListo cuando: Manuel aprueba 
+ el orden y la memoria queda limpia.\n\nPara empezar\, dígale a Claude: «
+ Retoma el bloque: Ordenar la casa: pendientes\, memoria del proyecto y ord
+ en de diciembre»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Materiales de inglés 3: familia
+DESCRIPTION:Cambio de tema: Ordenar la casa: pendientes\, memoria del proye
+ cto y orden de diciembre
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -398,17 +401,18 @@ UID:cartillas-20261201-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261201T190000Z
 DTEND:20261201T210000Z
-SUMMARY:Materiales de inglés 3: hora
-DESCRIPTION:Propósito: Completar los materiales del tema Time.\n\nPasos:\n
- - Igual que cuerpo: guía\, planeador\, láminas\, fichas y prueba en docs
- /pedagogia/materiales/hora.md.\n- JSON e imágenes (reloj)\; revisar la im
- presión.\n\nListo cuando: Los 6 temas del Bosque tienen materiales comple
- tos.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Materiales de
-  inglés 3: hora»
+SUMMARY:Rehacer el calendario de diciembre con el orden nuevo
+DESCRIPTION:Propósito: Que el plan diario cuadre con lo que de verdad sigu
+ e.\n\nPasos:\n- herramientas/calendario.py con el cierre de la plataforma 
+ (2–4 dic) y el periodo 1 de 1.° a 5.° (7–30 dic).\n- Regenerar docs/
+ plan/dias/ y el .ics.\n\nListo cuando: Los archivos de cada día muestran 
+ el orden nuevo.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Re
+ hacer el calendario de diciembre con el orden nuevo»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Materiales de inglés 3: hora
+DESCRIPTION:Cambio de tema: Rehacer el calendario de diciembre con el orden
+  nuevo
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -416,24 +420,6 @@ UID:cartillas-20261202-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261202T130000Z
 DTEND:20261202T150000Z
-SUMMARY:Rehacer las manos de números (Canva)
-DESCRIPTION:Propósito: Cambiar las manos provisionales de los números 1 a
-  10.\n\nPasos:\n- Diseñar en Canva 10 manos contando\, con el estilo de l
- a cartilla.\n- Exportar en WebP al tamaño en que se muestran y reemplazar
-  en materiales/numeros/.\n\nListo cuando: Las láminas de números se ven 
- bien en pantalla y en la impresión.\n\nPara empezar\, dígale a Claude: 
- «Retoma el bloque: Rehacer las manos de números (Canva)»
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Rehacer las manos de números (Canva)
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:cartillas-20261202-1@plataforma-cartillas
-DTSTAMP:20261121T120000Z
-DTSTART:20261202T153000Z
-DTEND:20261202T173000Z
 SUMMARY:Deudas: regla 1\, tecla Espacio\, solo:"docente"\, correos en espa
  ñol\, carrera de docente.mjs
 DESCRIPTION:Propósito: Saldar las deudas técnicas pendientes.\n\nPasos:\n
@@ -450,6 +436,26 @@ ACTION:DISPLAY
 TRIGGER:-PT10M
 DESCRIPTION:Cambio de tema: Deudas: regla 1\, tecla Espacio\, solo:"docente
  "\, correos en español\, carrera de docente.mjs
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cartillas-20261202-1@plataforma-cartillas
+DTSTAMP:20261121T120000Z
+DTSTART:20261202T153000Z
+DTEND:20261202T173000Z
+SUMMARY:Pruebas rotas: calendario.mjs y supabase/prueba_local.sql al día
+DESCRIPTION:Propósito: Que una prueba en rojo signifique un error de verda
+ d.\n\nPasos:\n- calendario.mjs: fijar la fecha de la prueba para que no de
+ penda del día en que corre.\n- prueba_local.sql: pasar de estrellas a cal
+ comanías y sumar las migraciones hasta la 019.\n\nListo cuando: Las dos p
+ ruebas pasan hoy y pasarían cualquier otro día.\n\nPara empezar\, dígal
+ e a Claude: «Retoma el bloque: Pruebas rotas: calendario.mjs y supabase/p
+ rueba_local.sql al día»
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT10M
+DESCRIPTION:Cambio de tema: Pruebas rotas: calendario.mjs y supabase/prueba
+ _local.sql al día
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -589,21 +595,23 @@ UID:cartillas-20261207-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261207T130000Z
 DTEND:20261207T150000Z
-SUMMARY:Mallas de inglés transición a 5.° (currículo sugerido y DBA del
-  MEN)
-DESCRIPTION:Propósito: Definir qué se enseña en inglés en cada grado.\n
- \nPasos:\n- Por grado: 4 periodos\, que son los 4 territorios\; temas\, vo
- cabulario\, funciones comunicativas y evidencias.\n- Basado en el currícu
- lo sugerido de inglés y los DBA del MEN. Inglés 3 ya existe: alinear los
-  demás grados con él.\n- Escribir en docs/pedagogia/mallas/ingles.md.\n\
- nListo cuando: La malla de inglés de 6 grados queda escrita y Manuel la r
- evisa.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Mallas de i
- nglés transición a 5.° (currículo sugerido y DBA del MEN)»
+SUMMARY:Matemáticas 1.°: misiones del periodo 1 (juegos y banco de ítems
+ )
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Matemáticas 1.°.\n\
+ nPasos:\n- Tomar de la malla de Matemáticas 1.° los temas del periodo 1 
+ y de los materiales del docente lo que se ve en clase.\n- Escribir las mis
+ iones en docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y
+  dificultad del grado.\n- Que retome lo del grado anterior (correlación e
+ ntre grados). Todo debe poder usarse sin saber leer (regla 2).\n- Agentes 
+ Sonnet para el contenido\; Opus revisa e integra.\n\nListo cuando: Las mis
+ iones del periodo 1 se juegan de principio a fin.\n\nPara empezar\, dígal
+ e a Claude: «Retoma el bloque: Matemáticas 1.°: misiones del periodo 1 
+ (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Mallas de inglés transición a 5.° (currícul
- o sugerido y DBA del MEN)
+DESCRIPTION:Cambio de tema: Matemáticas 1.°: misiones del periodo 1 (jueg
+ os y banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -611,19 +619,20 @@ UID:cartillas-20261207-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261207T153000Z
 DTEND:20261207T173000Z
-SUMMARY:Mallas de español transición a 5.° (DBA de Lenguaje)
-DESCRIPTION:Propósito: Definir qué se enseña en español en cada grado.\
- n\nPasos:\n- Por grado y periodo: oralidad\, lectura\, escritura y literat
- ura según los DBA de Lenguaje.\n- En transición y 1.°: conciencia fonol
- ógica\, sílabas y lectura inicial.\n- Escribir en docs/pedagogia/mallas/
- espanol.md.\n\nListo cuando: La malla de español de 6 grados queda escrit
- a y Manuel la revisa.\n\nPara empezar\, dígale a Claude: «Retoma el bloq
- ue: Mallas de español transición a 5.° (DBA de Lenguaje)»
+SUMMARY:Matemáticas 1.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Matemáticas 1.°.\n\nPaso
+ s:\n- Mapa propio en Canva\, distinto a los de los otros grados\, con reli
+ eves de Norte de Santander.\n- Migración de misiones para Manuel\; prueba
+  scripts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mos
+ trarle a Manuel.\n\nListo cuando: Matemáticas 1.° aparece en "Soy estudi
+ ante" con su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Reto
+ ma el bloque: Matemáticas 1.°: mapa del periodo 1\, prueba a 390 px y pu
+ blicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Mallas de español transición a 5.° (DBA de L
- enguaje)
+DESCRIPTION:Cambio de tema: Matemáticas 1.°: mapa del periodo 1\, prueba 
+ a 390 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -631,19 +640,22 @@ UID:cartillas-20261207-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261207T190000Z
 DTEND:20261207T210000Z
-SUMMARY:Mallas de matemáticas transición a 5.° (DBA de Matemáticas)
-DESCRIPTION:Propósito: Definir qué se enseña en matemáticas en cada gra
- do.\n\nPasos:\n- Por grado y periodo: numérico\, espacial\, métrico\, al
- eatorio y variacional\, según los DBA.\n- Asignar a cada tema la plantill
- a de juego que le sirve.\n- Escribir en docs/pedagogia/mallas/matematicas.
- md.\n\nListo cuando: La malla de matemáticas de 6 grados queda escrita y 
- Manuel la revisa.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: 
- Mallas de matemáticas transición a 5.° (DBA de Matemáticas)»
+SUMMARY:Español 1.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Español 1.°.\n\nPas
+ os:\n- Tomar de la malla de Español 1.° los temas del periodo 1 y de los
+  materiales del docente lo que se ve en clase.\n- Escribir las misiones en
+  docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificul
+ tad del grado.\n- Que retome lo del grado anterior (correlación entre gra
+ dos). Todo debe poder usarse sin saber leer (regla 2).\n- Agentes Sonnet p
+ ara el contenido\; Opus revisa e integra.\n\nListo cuando: Las misiones de
+ l periodo 1 se juegan de principio a fin.\n\nPara empezar\, dígale a Clau
+ de: «Retoma el bloque: Español 1.°: misiones del periodo 1 (juegos y ba
+ nco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Mallas de matemáticas transición a 5.° (DBA 
- de Matemáticas)
+DESCRIPTION:Cambio de tema: Español 1.°: misiones del periodo 1 (juegos y
+  banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -651,19 +663,19 @@ UID:cartillas-20261209-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261209T130000Z
 DTEND:20261209T150000Z
-SUMMARY:Universos y guías de español y matemáticas (mundos\, personajes)
-DESCRIPTION:Propósito: Darle a español y a matemáticas un mundo propio\,
-  como Englishland.\n\nPasos:\n- Para cada materia: nombre del mundo\, 4 te
- rritorios y un guía por territorio.\n- Lumi y Pixie pueden acompañar a l
- as tres materias.\n- Bocetos de personajes (Canva o ElevenLabs) y escritur
- a en docs/pedagogia/universos.md.\n\nListo cuando: Manuel aprueba los dos 
- universos.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Univers
- os y guías de español y matemáticas (mundos\, personajes)»
+SUMMARY:Español 1.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Español 1.°.\n\nPasos:\n
+ - Mapa propio en Canva\, distinto a los de los otros grados\, con relieves
+  de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scr
+ ipts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrar
+ le a Manuel.\n\nListo cuando: Español 1.° aparece en "Soy estudiante" co
+ n su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bl
+ oque: Español 1.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Universos y guías de español y matemáticas (
- mundos\, personajes)
+DESCRIPTION:Cambio de tema: Español 1.°: mapa del periodo 1\, prueba a 39
+ 0 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -671,21 +683,22 @@ UID:cartillas-20261209-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261209T153000Z
 DTEND:20261209T173000Z
-SUMMARY:Generar los 17 paquetes de cartilla y plan de audio (Kokoro borrado
- res\, ElevenLabs guías)
-DESCRIPTION:Propósito: Dejar listas las 17 carpetas para llenarlas.\n\nPas
- os:\n- Correr nueva_cartilla.py para las 17 cartillas\, con la malla de ca
- da una.\n- Plan de créditos: Kokoro para borradores y ElevenLabs solo par
- a guías y frases clave\; revisar el saldo.\n\nListo cuando: Las 17 cartil
- las abren vacías en la plataforma y el plan de audio cabe en los crédito
- s.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Generar los 17 
- paquetes de cartilla y plan de audio (Kokoro borradores\, ElevenLabs guía
- s)»
+SUMMARY:Inglés 1.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Inglés 1.°.\n\nPaso
+ s:\n- Tomar de la malla de Inglés 1.° los temas del periodo 1 y de los m
+ ateriales del docente lo que se ve en clase.\n- Escribir las misiones en d
+ ocs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificulta
+ d del grado.\n- Que retome lo del grado anterior (correlación entre grado
+ s). Todo debe poder usarse sin saber leer (regla 2).\n- Agentes Sonnet par
+ a el contenido\; Opus revisa e integra.\n\nListo cuando: Las misiones del 
+ periodo 1 se juegan de principio a fin.\n\nPara empezar\, dígale a Claude
+ : «Retoma el bloque: Inglés 1.°: misiones del periodo 1 (juegos y banco
+  de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Generar los 17 paquetes de cartilla y plan de a
- udio (Kokoro borradores\, ElevenLabs guías)
+DESCRIPTION:Cambio de tema: Inglés 1.°: misiones del periodo 1 (juegos y 
+ banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -693,23 +706,19 @@ UID:cartillas-20261209-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261209T190000Z
 DTEND:20261209T210000Z
-SUMMARY:Inglés transición: contenido del territorio 1 (misiones\, banco d
- e ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Inglés trans
- ición.\n\nPasos:\n- Tomar de la malla de Inglés transición los temas de
- l periodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su 
- plantilla de juego.\n- Llenar el banco de ítems (palabras\, números\, im
- ágenes)\, los textos del guía y las Mission Stars. Todo debe poder usars
- e sin saber leer (regla 2).\n- Probar el recorrido en el celular\, con aud
- io provisional.\n\nListo cuando: El territorio 1 se juega de principio a f
- in a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Ingl
- és transición: contenido del territorio 1 (misiones\, banco de ítems\, 
- Mission Stars)»
+SUMMARY:Inglés 1.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Inglés 1.°.\n\nPasos:\n-
+  Mapa propio en Canva\, distinto a los de los otros grados\, con relieves 
+ de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scri
+ pts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrarl
+ e a Manuel.\n\nListo cuando: Inglés 1.° aparece en "Soy estudiante" con 
+ su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bloq
+ ue: Inglés 1.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés transición: contenido del territorio 1
-  (misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Inglés 1.°: mapa del periodo 1\, prueba a 390
+  px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -717,21 +726,22 @@ UID:cartillas-20261210-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261210T130000Z
 DTEND:20261210T150000Z
-SUMMARY:Inglés transición: materiales del docente del periodo 1 (guía\, 
- planeador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Inglés transición pueda dar el 
- periodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55
-  minutos por tema.\n- Hacer las láminas\, las fichas (carta y media carta
- ) y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la i
- mpresión.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear
-  y se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloqu
- e: Inglés transición: materiales del docente del periodo 1 (guía\, plan
- eador\, láminas\, fichas\, prueba)»
+SUMMARY:Matemáticas 2.°: misiones del periodo 1 (juegos y banco de ítems
+ )
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Matemáticas 2.°.\n\
+ nPasos:\n- Tomar de la malla de Matemáticas 2.° los temas del periodo 1 
+ y de los materiales del docente lo que se ve en clase.\n- Escribir las mis
+ iones en docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y
+  dificultad del grado.\n- Que retome lo del grado anterior (correlación e
+ ntre grados).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.
+ \n\nListo cuando: Las misiones del periodo 1 se juegan de principio a fin.
+ \n\nPara empezar\, dígale a Claude: «Retoma el bloque: Matemáticas 2.°
+ : misiones del periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés transición: materiales del docente del
-  periodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Matemáticas 2.°: misiones del periodo 1 (jueg
+ os y banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -739,23 +749,20 @@ UID:cartillas-20261210-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261210T153000Z
 DTEND:20261210T173000Z
-SUMMARY:Español transición: contenido del territorio 1 (misiones\, banco 
- de ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Español tran
- sición.\n\nPasos:\n- Tomar de la malla de Español transición los temas 
- del periodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con s
- u plantilla de juego.\n- Llenar el banco de ítems (palabras\, números\, 
- imágenes)\, los textos del guía y las Mission Stars. Todo debe poder usa
- rse sin saber leer (regla 2).\n- Probar el recorrido en el celular\, con a
- udio provisional.\n\nListo cuando: El territorio 1 se juega de principio a
-  fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Esp
- añol transición: contenido del territorio 1 (misiones\, banco de ítems\
- , Mission Stars)»
+SUMMARY:Matemáticas 2.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Matemáticas 2.°.\n\nPaso
+ s:\n- Mapa propio en Canva\, distinto a los de los otros grados\, con reli
+ eves de Norte de Santander.\n- Migración de misiones para Manuel\; prueba
+  scripts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mos
+ trarle a Manuel.\n\nListo cuando: Matemáticas 2.° aparece en "Soy estudi
+ ante" con su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Reto
+ ma el bloque: Matemáticas 2.°: mapa del periodo 1\, prueba a 390 px y pu
+ blicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español transición: contenido del territorio 
- 1 (misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Matemáticas 2.°: mapa del periodo 1\, prueba 
+ a 390 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -763,21 +770,21 @@ UID:cartillas-20261210-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261210T190000Z
 DTEND:20261210T210000Z
-SUMMARY:Español transición: materiales del docente del periodo 1 (guía\,
-  planeador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Español transición pueda dar el
-  periodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 5
- 5 minutos por tema.\n- Hacer las láminas\, las fichas (carta y media cart
- a) y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la 
- impresión.\n\nListo cuando: Los materiales del periodo 1 se ven en Planea
- r y se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloq
- ue: Español transición: materiales del docente del periodo 1 (guía\, pl
- aneador\, láminas\, fichas\, prueba)»
+SUMMARY:Español 2.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Español 2.°.\n\nPas
+ os:\n- Tomar de la malla de Español 2.° los temas del periodo 1 y de los
+  materiales del docente lo que se ve en clase.\n- Escribir las misiones en
+  docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificul
+ tad del grado.\n- Que retome lo del grado anterior (correlación entre gra
+ dos).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.\n\nList
+ o cuando: Las misiones del periodo 1 se juegan de principio a fin.\n\nPara
+  empezar\, dígale a Claude: «Retoma el bloque: Español 2.°: misiones d
+ el periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español transición: materiales del docente de
- l periodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Español 2.°: misiones del periodo 1 (juegos y
+  banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -785,23 +792,19 @@ UID:cartillas-20261211-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261211T130000Z
 DTEND:20261211T150000Z
-SUMMARY:Matemáticas transición: contenido del territorio 1 (misiones\, ba
- nco de ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Matemáticas 
- transición.\n\nPasos:\n- Tomar de la malla de Matemáticas transición lo
- s temas del periodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada u
- na con su plantilla de juego.\n- Llenar el banco de ítems (palabras\, nú
- meros\, imágenes)\, los textos del guía y las Mission Stars. Todo debe p
- oder usarse sin saber leer (regla 2).\n- Probar el recorrido en el celular
- \, con audio provisional.\n\nListo cuando: El territorio 1 se juega de pri
- ncipio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el blo
- que: Matemáticas transición: contenido del territorio 1 (misiones\, banc
- o de ítems\, Mission Stars)»
+SUMMARY:Español 2.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Español 2.°.\n\nPasos:\n
+ - Mapa propio en Canva\, distinto a los de los otros grados\, con relieves
+  de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scr
+ ipts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrar
+ le a Manuel.\n\nListo cuando: Español 2.° aparece en "Soy estudiante" co
+ n su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bl
+ oque: Español 2.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas transición: contenido del territo
- rio 1 (misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Español 2.°: mapa del periodo 1\, prueba a 39
+ 0 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -809,21 +812,21 @@ UID:cartillas-20261211-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261211T153000Z
 DTEND:20261211T173000Z
-SUMMARY:Matemáticas transición: materiales del docente del periodo 1 (gu
- ía\, planeador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Matemáticas transición pueda da
- r el periodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases 
- de 55 minutos por tema.\n- Hacer las láminas\, las fichas (carta y media 
- carta) y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en
-  la impresión.\n\nListo cuando: Los materiales del periodo 1 se ven en Pl
- anear y se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el 
- bloque: Matemáticas transición: materiales del docente del periodo 1 (gu
- ía\, planeador\, láminas\, fichas\, prueba)»
+SUMMARY:Inglés 2.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Inglés 2.°.\n\nPaso
+ s:\n- Tomar de la malla de Inglés 2.° los temas del periodo 1 y de los m
+ ateriales del docente lo que se ve en clase.\n- Escribir las misiones en d
+ ocs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificulta
+ d del grado.\n- Que retome lo del grado anterior (correlación entre grado
+ s).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.\n\nListo 
+ cuando: Las misiones del periodo 1 se juegan de principio a fin.\n\nPara e
+ mpezar\, dígale a Claude: «Retoma el bloque: Inglés 2.°: misiones del 
+ periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas transición: materiales del docent
- e del periodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Inglés 2.°: misiones del periodo 1 (juegos y 
+ banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -851,22 +854,19 @@ UID:cartillas-20261214-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261214T130000Z
 DTEND:20261214T150000Z
-SUMMARY:Inglés 1.°: contenido del territorio 1 (misiones\, banco de ítem
- s\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Inglés 1.°.
- \n\nPasos:\n- Tomar de la malla de Inglés 1.° los temas del periodo 1.\n
- - Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de j
- uego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, los
-  textos del guía y las Mission Stars. Todo debe poder usarse sin saber le
- er (regla 2).\n- Probar el recorrido en el celular\, con audio provisional
- .\n\nListo cuando: El territorio 1 se juega de principio a fin a 390 px.\n
- \nPara empezar\, dígale a Claude: «Retoma el bloque: Inglés 1.°: conte
- nido del territorio 1 (misiones\, banco de ítems\, Mission Stars)»
+SUMMARY:Inglés 2.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Inglés 2.°.\n\nPasos:\n-
+  Mapa propio en Canva\, distinto a los de los otros grados\, con relieves 
+ de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scri
+ pts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrarl
+ e a Manuel.\n\nListo cuando: Inglés 2.° aparece en "Soy estudiante" con 
+ su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bloq
+ ue: Inglés 2.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 1.°: contenido del territorio 1 (misio
- nes\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Inglés 2.°: mapa del periodo 1\, prueba a 390
+  px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -874,21 +874,18 @@ UID:cartillas-20261214-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261214T153000Z
 DTEND:20261214T173000Z
-SUMMARY:Inglés 1.°: materiales del docente del periodo 1 (guía\, planead
- or\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Inglés 1.° pueda dar el periodo
-  1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minuto
- s por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la 
- prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Ing
- lés 1.°: materiales del docente del periodo 1 (guía\, planeador\, lámi
- nas\, fichas\, prueba)»
+SUMMARY:Audio de 1.° y 2.° (voces de Goma y los guías)
+DESCRIPTION:Propósito: Poner voces de ElevenLabs a los juegos de 1.° y 2.
+ °.\n\nPasos:\n- Revisar el saldo de créditos antes de generar.\n- Goma =
+  Betty\, narrador = Matius\, Garabatos = Fruna\; voz del aparato para lo d
+ emás.\n\nListo cuando: Los juegos de 1.° y 2.° hablan con las voces de 
+ los personajes.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Au
+ dio de 1.° y 2.° (voces de Goma y los guías)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 1.°: materiales del docente del period
- o 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Audio de 1.° y 2.° (voces de Goma y los guía
+ s)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -896,22 +893,21 @@ UID:cartillas-20261214-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261214T190000Z
 DTEND:20261214T210000Z
-SUMMARY:Español 1.°: contenido del territorio 1 (misiones\, banco de íte
- ms\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Español 1.°
- .\n\nPasos:\n- Tomar de la malla de Español 1.° los temas del periodo 1.
- \n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de
-  juego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, l
- os textos del guía y las Mission Stars. Todo debe poder usarse sin saber 
- leer (regla 2).\n- Probar el recorrido en el celular\, con audio provision
- al.\n\nListo cuando: El territorio 1 se juega de principio a fin a 390 px.
- \n\nPara empezar\, dígale a Claude: «Retoma el bloque: Español 1.°: co
- ntenido del territorio 1 (misiones\, banco de ítems\, Mission Stars)»
+SUMMARY:Ficha y juego de matemáticas para 3.° a 5.° (plataformas más ex
+ igentes)
+DESCRIPTION:Propósito: Un juego más exigente para 3.° a 5.°\, como pidi
+ ó Manuel (26 nov).\n\nPasos:\n- Ficha corta en docs/fichas/ para que Manu
+ el la apruebe antes de programar.\n- Programar la plantilla nueva\; el con
+ tenido sale del JSON de la cartilla (regla 1).\n- Probar en gama baja y a 
+ 390 px.\n\nListo cuando: La plantilla nueva se juega con contenido de 3.°
+  y tiene su prueba.\n\nPara empezar\, dígale a Claude: «Retoma el bloque
+ : Ficha y juego de matemáticas para 3.° a 5.° (plataformas más exigent
+ es)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 1.°: contenido del territorio 1 (misi
- ones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Ficha y juego de matemáticas para 3.° a 5.° 
+ (plataformas más exigentes)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -919,21 +915,19 @@ UID:cartillas-20261215-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261215T130000Z
 DTEND:20261215T150000Z
-SUMMARY:Español 1.°: materiales del docente del periodo 1 (guía\, planea
- dor\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Español 1.° pueda dar el period
- o 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minut
- os por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la
-  prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Esp
- añol 1.°: materiales del docente del periodo 1 (guía\, planeador\, lám
- inas\, fichas\, prueba)»
+SUMMARY:Ficha y juego de español para 3.° a 5.° (Detective Renglón)
+DESCRIPTION:Propósito: Un juego más exigente para 3.° a 5.°\, como pidi
+ ó Manuel (26 nov).\n\nPasos:\n- Ficha corta en docs/fichas/ para que Manu
+ el la apruebe antes de programar.\n- Programar la plantilla nueva\; el con
+ tenido sale del JSON de la cartilla (regla 1).\n- Probar en gama baja y a 
+ 390 px.\n\nListo cuando: La plantilla nueva se juega con contenido de 3.°
+  y tiene su prueba.\n\nPara empezar\, dígale a Claude: «Retoma el bloque
+ : Ficha y juego de español para 3.° a 5.° (Detective Renglón)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 1.°: materiales del docente del perio
- do 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Ficha y juego de español para 3.° a 5.° (Det
+ ective Renglón)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -941,23 +935,22 @@ UID:cartillas-20261215-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261215T153000Z
 DTEND:20261215T173000Z
-SUMMARY:Matemáticas 1.°: contenido del territorio 1 (misiones\, banco de 
- ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Matemáticas 
- 1.°.\n\nPasos:\n- Tomar de la malla de Matemáticas 1.° los temas del pe
- riodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plan
- tilla de juego.\n- Llenar el banco de ítems (palabras\, números\, imáge
- nes)\, los textos del guía y las Mission Stars. Todo debe poder usarse si
- n saber leer (regla 2).\n- Probar el recorrido en el celular\, con audio p
- rovisional.\n\nListo cuando: El territorio 1 se juega de principio a fin a
-  390 px.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Matemáti
- cas 1.°: contenido del territorio 1 (misiones\, banco de ítems\, Mission
-  Stars)»
+SUMMARY:Matemáticas 3.°: misiones del periodo 1 (juegos y banco de ítems
+ )
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Matemáticas 3.°.\n\
+ nPasos:\n- Tomar de la malla de Matemáticas 3.° los temas del periodo 1 
+ y de los materiales del docente lo que se ve en clase.\n- Escribir las mis
+ iones en docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y
+  dificultad del grado.\n- Que retome lo del grado anterior (correlación e
+ ntre grados).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.
+ \n\nListo cuando: Las misiones del periodo 1 se juegan de principio a fin.
+ \n\nPara empezar\, dígale a Claude: «Retoma el bloque: Matemáticas 3.°
+ : misiones del periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 1.°: contenido del territorio 1 (
- misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Matemáticas 3.°: misiones del periodo 1 (jueg
+ os y banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -965,21 +958,20 @@ UID:cartillas-20261215-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261215T190000Z
 DTEND:20261215T210000Z
-SUMMARY:Matemáticas 1.°: materiales del docente del periodo 1 (guía\, pl
- aneador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Matemáticas 1.° pueda dar el pe
- riodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 m
- inutos por tema.\n- Hacer las láminas\, las fichas (carta y media carta) 
- y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la imp
- resión.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y
-  se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque:
-  Matemáticas 1.°: materiales del docente del periodo 1 (guía\, planeado
- r\, láminas\, fichas\, prueba)»
+SUMMARY:Matemáticas 3.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Matemáticas 3.°.\n\nPaso
+ s:\n- Mapa propio en Canva\, distinto a los de los otros grados\, con reli
+ eves de Norte de Santander.\n- Migración de misiones para Manuel\; prueba
+  scripts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mos
+ trarle a Manuel.\n\nListo cuando: Matemáticas 3.° aparece en "Soy estudi
+ ante" con su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Reto
+ ma el bloque: Matemáticas 3.°: mapa del periodo 1\, prueba a 390 px y pu
+ blicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 1.°: materiales del docente del p
- eriodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Matemáticas 3.°: mapa del periodo 1\, prueba 
+ a 390 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -987,20 +979,21 @@ UID:cartillas-20261216-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261216T130000Z
 DTEND:20261216T150000Z
-SUMMARY:Audio e imágenes de transición y 1.° (las tres materias)
-DESCRIPTION:Propósito: Poner voz e imágenes definitivas a las cartillas d
- e transición y 1.°.\n\nPasos:\n- Generar las voces: ElevenLabs para guí
- as y frases clave\, Kokoro para lo demás. Llevar la cuenta de créditos.\
- n- Hacer las imágenes en WebP al tamaño en que se muestran.\n- Revisar q
- ue cada cartilla pese menos de 2 MB en la primera carga.\n\nListo cuando: 
- Las cartillas de transición y 1.° tienen audio e imágenes y respetan el
-  peso.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Audio e im
- ágenes de transición y 1.° (las tres materias)»
+SUMMARY:Español 3.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Español 3.°.\n\nPas
+ os:\n- Tomar de la malla de Español 3.° los temas del periodo 1 y de los
+  materiales del docente lo que se ve en clase.\n- Escribir las misiones en
+  docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificul
+ tad del grado.\n- Que retome lo del grado anterior (correlación entre gra
+ dos).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.\n\nList
+ o cuando: Las misiones del periodo 1 se juegan de principio a fin.\n\nPara
+  empezar\, dígale a Claude: «Retoma el bloque: Español 3.°: misiones d
+ el periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Audio e imágenes de transición y 1.° (las tr
- es materias)
+DESCRIPTION:Cambio de tema: Español 3.°: misiones del periodo 1 (juegos y
+  banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1008,22 +1001,19 @@ UID:cartillas-20261216-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261216T153000Z
 DTEND:20261216T173000Z
-SUMMARY:Inglés 2.°: contenido del territorio 1 (misiones\, banco de ítem
- s\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Inglés 2.°.
- \n\nPasos:\n- Tomar de la malla de Inglés 2.° los temas del periodo 1.\n
- - Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de j
- uego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, los
-  textos del guía y las Mission Stars.\n- Probar el recorrido en el celula
- r\, con audio provisional.\n\nListo cuando: El territorio 1 se juega de pr
- incipio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el bl
- oque: Inglés 2.°: contenido del territorio 1 (misiones\, banco de ítems
- \, Mission Stars)»
+SUMMARY:Español 3.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Español 3.°.\n\nPasos:\n
+ - Mapa propio en Canva\, distinto a los de los otros grados\, con relieves
+  de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scr
+ ipts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrar
+ le a Manuel.\n\nListo cuando: Español 3.° aparece en "Soy estudiante" co
+ n su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bl
+ oque: Español 3.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 2.°: contenido del territorio 1 (misio
- nes\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Español 3.°: mapa del periodo 1\, prueba a 39
+ 0 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1031,21 +1021,17 @@ UID:cartillas-20261216-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261216T190000Z
 DTEND:20261216T210000Z
-SUMMARY:Inglés 2.°: materiales del docente del periodo 1 (guía\, planead
- or\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Inglés 2.° pueda dar el periodo
-  1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minuto
- s por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la 
- prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Ing
- lés 2.°: materiales del docente del periodo 1 (guía\, planeador\, lámi
- nas\, fichas\, prueba)»
+SUMMARY:Audio de 3.° (voces de Goma y los guías)
+DESCRIPTION:Propósito: Poner voces de ElevenLabs a los juegos de 3.°.\n\n
+ Pasos:\n- Revisar el saldo de créditos antes de generar.\n- Goma = Betty\
+ , narrador = Matius\, Garabatos = Fruna\; voz del aparato para lo demás.\
+ n\nListo cuando: Los juegos de 3.° hablan con las voces de los personajes
+ .\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Audio de 3.° (v
+ oces de Goma y los guías)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 2.°: materiales del docente del period
- o 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Audio de 3.° (voces de Goma y los guías)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1053,22 +1039,22 @@ UID:cartillas-20261217-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261217T130000Z
 DTEND:20261217T150000Z
-SUMMARY:Español 2.°: contenido del territorio 1 (misiones\, banco de íte
- ms\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Español 2.°
- .\n\nPasos:\n- Tomar de la malla de Español 2.° los temas del periodo 1.
- \n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de
-  juego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, l
- os textos del guía y las Mission Stars.\n- Probar el recorrido en el celu
- lar\, con audio provisional.\n\nListo cuando: El territorio 1 se juega de 
- principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el 
- bloque: Español 2.°: contenido del territorio 1 (misiones\, banco de ít
- ems\, Mission Stars)»
+SUMMARY:Matemáticas 4.°: misiones del periodo 1 (juegos y banco de ítems
+ )
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Matemáticas 4.°.\n\
+ nPasos:\n- Tomar de la malla de Matemáticas 4.° los temas del periodo 1 
+ y de los materiales del docente lo que se ve en clase.\n- Escribir las mis
+ iones en docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y
+  dificultad del grado.\n- Que retome lo del grado anterior (correlación e
+ ntre grados).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.
+ \n\nListo cuando: Las misiones del periodo 1 se juegan de principio a fin.
+ \n\nPara empezar\, dígale a Claude: «Retoma el bloque: Matemáticas 4.°
+ : misiones del periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 2.°: contenido del territorio 1 (misi
- ones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Matemáticas 4.°: misiones del periodo 1 (jueg
+ os y banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1076,21 +1062,20 @@ UID:cartillas-20261217-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261217T153000Z
 DTEND:20261217T173000Z
-SUMMARY:Español 2.°: materiales del docente del periodo 1 (guía\, planea
- dor\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Español 2.° pueda dar el period
- o 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minut
- os por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la
-  prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Esp
- añol 2.°: materiales del docente del periodo 1 (guía\, planeador\, lám
- inas\, fichas\, prueba)»
+SUMMARY:Matemáticas 4.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Matemáticas 4.°.\n\nPaso
+ s:\n- Mapa propio en Canva\, distinto a los de los otros grados\, con reli
+ eves de Norte de Santander.\n- Migración de misiones para Manuel\; prueba
+  scripts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mos
+ trarle a Manuel.\n\nListo cuando: Matemáticas 4.° aparece en "Soy estudi
+ ante" con su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Reto
+ ma el bloque: Matemáticas 4.°: mapa del periodo 1\, prueba a 390 px y pu
+ blicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 2.°: materiales del docente del perio
- do 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Matemáticas 4.°: mapa del periodo 1\, prueba 
+ a 390 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1098,22 +1083,21 @@ UID:cartillas-20261217-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261217T190000Z
 DTEND:20261217T210000Z
-SUMMARY:Matemáticas 2.°: contenido del territorio 1 (misiones\, banco de 
- ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Matemáticas 
- 2.°.\n\nPasos:\n- Tomar de la malla de Matemáticas 2.° los temas del pe
- riodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plan
- tilla de juego.\n- Llenar el banco de ítems (palabras\, números\, imáge
- nes)\, los textos del guía y las Mission Stars.\n- Probar el recorrido en
-  el celular\, con audio provisional.\n\nListo cuando: El territorio 1 se j
- uega de principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Re
- toma el bloque: Matemáticas 2.°: contenido del territorio 1 (misiones\, 
- banco de ítems\, Mission Stars)»
+SUMMARY:Español 4.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Español 4.°.\n\nPas
+ os:\n- Tomar de la malla de Español 4.° los temas del periodo 1 y de los
+  materiales del docente lo que se ve en clase.\n- Escribir las misiones en
+  docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificul
+ tad del grado.\n- Que retome lo del grado anterior (correlación entre gra
+ dos).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.\n\nList
+ o cuando: Las misiones del periodo 1 se juegan de principio a fin.\n\nPara
+  empezar\, dígale a Claude: «Retoma el bloque: Español 4.°: misiones d
+ el periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 2.°: contenido del territorio 1 (
- misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Español 4.°: misiones del periodo 1 (juegos y
+  banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1121,21 +1105,19 @@ UID:cartillas-20261218-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261218T130000Z
 DTEND:20261218T150000Z
-SUMMARY:Matemáticas 2.°: materiales del docente del periodo 1 (guía\, pl
- aneador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Matemáticas 2.° pueda dar el pe
- riodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 m
- inutos por tema.\n- Hacer las láminas\, las fichas (carta y media carta) 
- y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la imp
- resión.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y
-  se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque:
-  Matemáticas 2.°: materiales del docente del periodo 1 (guía\, planeado
- r\, láminas\, fichas\, prueba)»
+SUMMARY:Español 4.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Español 4.°.\n\nPasos:\n
+ - Mapa propio en Canva\, distinto a los de los otros grados\, con relieves
+  de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scr
+ ipts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrar
+ le a Manuel.\n\nListo cuando: Español 4.° aparece en "Soy estudiante" co
+ n su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bl
+ oque: Español 4.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 2.°: materiales del docente del p
- eriodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Español 4.°: mapa del periodo 1\, prueba a 39
+ 0 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1143,22 +1125,21 @@ UID:cartillas-20261218-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261218T153000Z
 DTEND:20261218T173000Z
-SUMMARY:Español 3.°: contenido del territorio 1 (misiones\, banco de íte
- ms\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Español 3.°
- .\n\nPasos:\n- Tomar de la malla de Español 3.° los temas del periodo 1.
- \n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de
-  juego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, l
- os textos del guía y las Mission Stars.\n- Probar el recorrido en el celu
- lar\, con audio provisional.\n\nListo cuando: El territorio 1 se juega de 
- principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el 
- bloque: Español 3.°: contenido del territorio 1 (misiones\, banco de ít
- ems\, Mission Stars)»
+SUMMARY:Inglés 4.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Inglés 4.°.\n\nPaso
+ s:\n- Tomar de la malla de Inglés 4.° los temas del periodo 1 y de los m
+ ateriales del docente lo que se ve en clase.\n- Escribir las misiones en d
+ ocs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificulta
+ d del grado.\n- Que retome lo del grado anterior (correlación entre grado
+ s).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.\n\nListo 
+ cuando: Las misiones del periodo 1 se juegan de principio a fin.\n\nPara e
+ mpezar\, dígale a Claude: «Retoma el bloque: Inglés 4.°: misiones del 
+ periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 3.°: contenido del territorio 1 (misi
- ones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Inglés 4.°: misiones del periodo 1 (juegos y 
+ banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1186,21 +1167,19 @@ UID:cartillas-20261221-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261221T130000Z
 DTEND:20261221T150000Z
-SUMMARY:Español 3.°: materiales del docente del periodo 1 (guía\, planea
- dor\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Español 3.° pueda dar el period
- o 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minut
- os por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la
-  prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Esp
- añol 3.°: materiales del docente del periodo 1 (guía\, planeador\, lám
- inas\, fichas\, prueba)»
+SUMMARY:Inglés 4.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Inglés 4.°.\n\nPasos:\n-
+  Mapa propio en Canva\, distinto a los de los otros grados\, con relieves 
+ de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scri
+ pts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrarl
+ e a Manuel.\n\nListo cuando: Inglés 4.° aparece en "Soy estudiante" con 
+ su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bloq
+ ue: Inglés 4.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 3.°: materiales del docente del perio
- do 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Inglés 4.°: mapa del periodo 1\, prueba a 390
+  px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1208,22 +1187,22 @@ UID:cartillas-20261221-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261221T153000Z
 DTEND:20261221T173000Z
-SUMMARY:Matemáticas 3.°: contenido del territorio 1 (misiones\, banco de 
- ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Matemáticas 
- 3.°.\n\nPasos:\n- Tomar de la malla de Matemáticas 3.° los temas del pe
- riodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plan
- tilla de juego.\n- Llenar el banco de ítems (palabras\, números\, imáge
- nes)\, los textos del guía y las Mission Stars.\n- Probar el recorrido en
-  el celular\, con audio provisional.\n\nListo cuando: El territorio 1 se j
- uega de principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Re
- toma el bloque: Matemáticas 3.°: contenido del territorio 1 (misiones\, 
- banco de ítems\, Mission Stars)»
+SUMMARY:Matemáticas 5.°: misiones del periodo 1 (juegos y banco de ítems
+ )
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Matemáticas 5.°.\n\
+ nPasos:\n- Tomar de la malla de Matemáticas 5.° los temas del periodo 1 
+ y de los materiales del docente lo que se ve en clase.\n- Escribir las mis
+ iones en docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y
+  dificultad del grado.\n- Que retome lo del grado anterior (correlación e
+ ntre grados).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.
+ \n\nListo cuando: Las misiones del periodo 1 se juegan de principio a fin.
+ \n\nPara empezar\, dígale a Claude: «Retoma el bloque: Matemáticas 5.°
+ : misiones del periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 3.°: contenido del territorio 1 (
- misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Matemáticas 5.°: misiones del periodo 1 (jueg
+ os y banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1231,21 +1210,20 @@ UID:cartillas-20261221-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261221T190000Z
 DTEND:20261221T210000Z
-SUMMARY:Matemáticas 3.°: materiales del docente del periodo 1 (guía\, pl
- aneador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Matemáticas 3.° pueda dar el pe
- riodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 m
- inutos por tema.\n- Hacer las láminas\, las fichas (carta y media carta) 
- y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la imp
- resión.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y
-  se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque:
-  Matemáticas 3.°: materiales del docente del periodo 1 (guía\, planeado
- r\, láminas\, fichas\, prueba)»
+SUMMARY:Matemáticas 5.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Matemáticas 5.°.\n\nPaso
+ s:\n- Mapa propio en Canva\, distinto a los de los otros grados\, con reli
+ eves de Norte de Santander.\n- Migración de misiones para Manuel\; prueba
+  scripts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mos
+ trarle a Manuel.\n\nListo cuando: Matemáticas 5.° aparece en "Soy estudi
+ ante" con su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Reto
+ ma el bloque: Matemáticas 5.°: mapa del periodo 1\, prueba a 390 px y pu
+ blicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 3.°: materiales del docente del p
- eriodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Matemáticas 5.°: mapa del periodo 1\, prueba 
+ a 390 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1253,20 +1231,21 @@ UID:cartillas-20261222-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261222T130000Z
 DTEND:20261222T150000Z
-SUMMARY:Audio e imágenes de 2.° y 3.° (las tres materias)
-DESCRIPTION:Propósito: Poner voz e imágenes definitivas a las cartillas d
- e 2.° y 3.°.\n\nPasos:\n- Generar las voces: ElevenLabs para guías y fr
- ases clave\, Kokoro para lo demás. Llevar la cuenta de créditos.\n- Hace
- r las imágenes en WebP al tamaño en que se muestran.\n- Revisar que cada
-  cartilla pese menos de 2 MB en la primera carga.\n\nListo cuando: Las car
- tillas de 2.° y 3.° tienen audio e imágenes y respetan el peso.\n\nPara
-  empezar\, dígale a Claude: «Retoma el bloque: Audio e imágenes de 2.°
-  y 3.° (las tres materias)»
+SUMMARY:Español 5.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Español 5.°.\n\nPas
+ os:\n- Tomar de la malla de Español 5.° los temas del periodo 1 y de los
+  materiales del docente lo que se ve en clase.\n- Escribir las misiones en
+  docs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificul
+ tad del grado.\n- Que retome lo del grado anterior (correlación entre gra
+ dos).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.\n\nList
+ o cuando: Las misiones del periodo 1 se juegan de principio a fin.\n\nPara
+  empezar\, dígale a Claude: «Retoma el bloque: Español 5.°: misiones d
+ el periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Audio e imágenes de 2.° y 3.° (las tres mate
- rias)
+DESCRIPTION:Cambio de tema: Español 5.°: misiones del periodo 1 (juegos y
+  banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1274,22 +1253,19 @@ UID:cartillas-20261222-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261222T153000Z
 DTEND:20261222T173000Z
-SUMMARY:Inglés 4.°: contenido del territorio 1 (misiones\, banco de ítem
- s\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Inglés 4.°.
- \n\nPasos:\n- Tomar de la malla de Inglés 4.° los temas del periodo 1.\n
- - Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de j
- uego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, los
-  textos del guía y las Mission Stars.\n- Probar el recorrido en el celula
- r\, con audio provisional.\n\nListo cuando: El territorio 1 se juega de pr
- incipio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el bl
- oque: Inglés 4.°: contenido del territorio 1 (misiones\, banco de ítems
- \, Mission Stars)»
+SUMMARY:Español 5.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Español 5.°.\n\nPasos:\n
+ - Mapa propio en Canva\, distinto a los de los otros grados\, con relieves
+  de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scr
+ ipts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrar
+ le a Manuel.\n\nListo cuando: Español 5.° aparece en "Soy estudiante" co
+ n su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bl
+ oque: Español 5.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 4.°: contenido del territorio 1 (misio
- nes\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Español 5.°: mapa del periodo 1\, prueba a 39
+ 0 px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1297,21 +1273,21 @@ UID:cartillas-20261222-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261222T190000Z
 DTEND:20261222T210000Z
-SUMMARY:Inglés 4.°: materiales del docente del periodo 1 (guía\, planead
- or\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Inglés 4.° pueda dar el periodo
-  1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minuto
- s por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la 
- prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Ing
- lés 4.°: materiales del docente del periodo 1 (guía\, planeador\, lámi
- nas\, fichas\, prueba)»
+SUMMARY:Inglés 5.°: misiones del periodo 1 (juegos y banco de ítems)
+DESCRIPTION:Propósito: Dejar jugable el periodo 1 de Inglés 5.°.\n\nPaso
+ s:\n- Tomar de la malla de Inglés 5.° los temas del periodo 1 y de los m
+ ateriales del docente lo que se ve en clase.\n- Escribir las misiones en d
+ ocs/pedagogia/cartillas/<id>.json\, con el juego de la materia y dificulta
+ d del grado.\n- Que retome lo del grado anterior (correlación entre grado
+ s).\n- Agentes Sonnet para el contenido\; Opus revisa e integra.\n\nListo 
+ cuando: Las misiones del periodo 1 se juegan de principio a fin.\n\nPara e
+ mpezar\, dígale a Claude: «Retoma el bloque: Inglés 5.°: misiones del 
+ periodo 1 (juegos y banco de ítems)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 4.°: materiales del docente del period
- o 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Inglés 5.°: misiones del periodo 1 (juegos y 
+ banco de ítems)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1319,22 +1295,19 @@ UID:cartillas-20261223-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261223T130000Z
 DTEND:20261223T150000Z
-SUMMARY:Español 4.°: contenido del territorio 1 (misiones\, banco de íte
- ms\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Español 4.°
- .\n\nPasos:\n- Tomar de la malla de Español 4.° los temas del periodo 1.
- \n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de
-  juego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, l
- os textos del guía y las Mission Stars.\n- Probar el recorrido en el celu
- lar\, con audio provisional.\n\nListo cuando: El territorio 1 se juega de 
- principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el 
- bloque: Español 4.°: contenido del territorio 1 (misiones\, banco de ít
- ems\, Mission Stars)»
+SUMMARY:Inglés 5.°: mapa del periodo 1\, prueba a 390 px y publicar
+DESCRIPTION:Propósito: Publicar el periodo 1 de Inglés 5.°.\n\nPasos:\n-
+  Mapa propio en Canva\, distinto a los de los otros grados\, con relieves 
+ de Norte de Santander.\n- Migración de misiones para Manuel\; prueba scri
+ pts/pruebas/cartilla-nueva.mjs a 390 px.\n- Publicar en la rama y mostrarl
+ e a Manuel.\n\nListo cuando: Inglés 5.° aparece en "Soy estudiante" con 
+ su periodo 1 jugable.\n\nPara empezar\, dígale a Claude: «Retoma el bloq
+ ue: Inglés 5.°: mapa del periodo 1\, prueba a 390 px y publicar»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 4.°: contenido del territorio 1 (misi
- ones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Inglés 5.°: mapa del periodo 1\, prueba a 390
+  px y publicar
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1342,21 +1315,18 @@ UID:cartillas-20261223-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261223T153000Z
 DTEND:20261223T173000Z
-SUMMARY:Español 4.°: materiales del docente del periodo 1 (guía\, planea
- dor\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Español 4.° pueda dar el period
- o 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minut
- os por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la
-  prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Esp
- añol 4.°: materiales del docente del periodo 1 (guía\, planeador\, lám
- inas\, fichas\, prueba)»
+SUMMARY:Audio de 4.° y 5.° (voces de Goma y los guías)
+DESCRIPTION:Propósito: Poner voces de ElevenLabs a los juegos de 4.° y 5.
+ °.\n\nPasos:\n- Revisar el saldo de créditos antes de generar.\n- Goma =
+  Betty\, narrador = Matius\, Garabatos = Fruna\; voz del aparato para lo d
+ emás.\n\nListo cuando: Los juegos de 4.° y 5.° hablan con las voces de 
+ los personajes.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Au
+ dio de 4.° y 5.° (voces de Goma y los guías)»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 4.°: materiales del docente del perio
- do 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Audio de 4.° y 5.° (voces de Goma y los guía
+ s)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1364,22 +1334,15 @@ UID:cartillas-20261223-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261223T190000Z
 DTEND:20261223T210000Z
-SUMMARY:Matemáticas 4.°: contenido del territorio 1 (misiones\, banco de 
- ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Matemáticas 
- 4.°.\n\nPasos:\n- Tomar de la malla de Matemáticas 4.° los temas del pe
- riodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plan
- tilla de juego.\n- Llenar el banco de ítems (palabras\, números\, imáge
- nes)\, los textos del guía y las Mission Stars.\n- Probar el recorrido en
-  el celular\, con audio provisional.\n\nListo cuando: El territorio 1 se j
- uega de principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Re
- toma el bloque: Matemáticas 4.°: contenido del territorio 1 (misiones\, 
- banco de ítems\, Mission Stars)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 4.°: contenido del territorio 1 (
- misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1387,21 +1350,15 @@ UID:cartillas-20261228-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261228T130000Z
 DTEND:20261228T150000Z
-SUMMARY:Matemáticas 4.°: materiales del docente del periodo 1 (guía\, pl
- aneador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Matemáticas 4.° pueda dar el pe
- riodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 m
- inutos por tema.\n- Hacer las láminas\, las fichas (carta y media carta) 
- y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la imp
- resión.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y
-  se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque:
-  Matemáticas 4.°: materiales del docente del periodo 1 (guía\, planeado
- r\, láminas\, fichas\, prueba)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 4.°: materiales del docente del p
- eriodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1409,22 +1366,15 @@ UID:cartillas-20261228-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261228T153000Z
 DTEND:20261228T173000Z
-SUMMARY:Inglés 5.°: contenido del territorio 1 (misiones\, banco de ítem
- s\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Inglés 5.°.
- \n\nPasos:\n- Tomar de la malla de Inglés 5.° los temas del periodo 1.\n
- - Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de j
- uego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, los
-  textos del guía y las Mission Stars.\n- Probar el recorrido en el celula
- r\, con audio provisional.\n\nListo cuando: El territorio 1 se juega de pr
- incipio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el bl
- oque: Inglés 5.°: contenido del territorio 1 (misiones\, banco de ítems
- \, Mission Stars)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 5.°: contenido del territorio 1 (misio
- nes\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1432,21 +1382,15 @@ UID:cartillas-20261228-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261228T190000Z
 DTEND:20261228T210000Z
-SUMMARY:Inglés 5.°: materiales del docente del periodo 1 (guía\, planead
- or\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Inglés 5.° pueda dar el periodo
-  1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minuto
- s por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la 
- prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Ing
- lés 5.°: materiales del docente del periodo 1 (guía\, planeador\, lámi
- nas\, fichas\, prueba)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Inglés 5.°: materiales del docente del period
- o 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1454,22 +1398,15 @@ UID:cartillas-20261229-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261229T130000Z
 DTEND:20261229T150000Z
-SUMMARY:Español 5.°: contenido del territorio 1 (misiones\, banco de íte
- ms\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Español 5.°
- .\n\nPasos:\n- Tomar de la malla de Español 5.° los temas del periodo 1.
- \n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plantilla de
-  juego.\n- Llenar el banco de ítems (palabras\, números\, imágenes)\, l
- os textos del guía y las Mission Stars.\n- Probar el recorrido en el celu
- lar\, con audio provisional.\n\nListo cuando: El territorio 1 se juega de 
- principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Retoma el 
- bloque: Español 5.°: contenido del territorio 1 (misiones\, banco de ít
- ems\, Mission Stars)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 5.°: contenido del territorio 1 (misi
- ones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1477,21 +1414,15 @@ UID:cartillas-20261229-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261229T153000Z
 DTEND:20261229T173000Z
-SUMMARY:Español 5.°: materiales del docente del periodo 1 (guía\, planea
- dor\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Español 5.° pueda dar el period
- o 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 minut
- os por tema.\n- Hacer las láminas\, las fichas (carta y media carta) y la
-  prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la impresi
- ón.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y se 
- imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Esp
- añol 5.°: materiales del docente del periodo 1 (guía\, planeador\, lám
- inas\, fichas\, prueba)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Español 5.°: materiales del docente del perio
- do 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1499,22 +1430,15 @@ UID:cartillas-20261229-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261229T190000Z
 DTEND:20261229T210000Z
-SUMMARY:Matemáticas 5.°: contenido del territorio 1 (misiones\, banco de 
- ítems\, Mission Stars)
-DESCRIPTION:Propósito: Dejar jugable el primer territorio de Matemáticas 
- 5.°.\n\nPasos:\n- Tomar de la malla de Matemáticas 5.° los temas del pe
- riodo 1.\n- Definir 5 o 6 misiones de 3 a 5 minutos\, cada una con su plan
- tilla de juego.\n- Llenar el banco de ítems (palabras\, números\, imáge
- nes)\, los textos del guía y las Mission Stars.\n- Probar el recorrido en
-  el celular\, con audio provisional.\n\nListo cuando: El territorio 1 se j
- uega de principio a fin a 390 px.\n\nPara empezar\, dígale a Claude: «Re
- toma el bloque: Matemáticas 5.°: contenido del territorio 1 (misiones\, 
- banco de ítems\, Mission Stars)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 5.°: contenido del territorio 1 (
- misiones\, banco de ítems\, Mission Stars)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1522,21 +1446,15 @@ UID:cartillas-20261230-0@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261230T130000Z
 DTEND:20261230T150000Z
-SUMMARY:Matemáticas 5.°: materiales del docente del periodo 1 (guía\, pl
- aneador\, láminas\, fichas\, prueba)
-DESCRIPTION:Propósito: Que el docente de Matemáticas 5.° pueda dar el pe
- riodo 1.\n\nPasos:\n- Escribir la guía y el planeador de 2 clases de 55 m
- inutos por tema.\n- Hacer las láminas\, las fichas (carta y media carta) 
- y la prueba del tema.\n- Pasarlo a JSON y revisarlo en Planear y en la imp
- resión.\n\nListo cuando: Los materiales del periodo 1 se ven en Planear y
-  se imprimen bien.\n\nPara empezar\, dígale a Claude: «Retoma el bloque:
-  Matemáticas 5.°: materiales del docente del periodo 1 (guía\, planeado
- r\, láminas\, fichas\, prueba)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Matemáticas 5.°: materiales del docente del p
- eriodo 1 (guía\, planeador\, láminas\, fichas\, prueba)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1544,20 +1462,15 @@ UID:cartillas-20261230-1@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261230T153000Z
 DTEND:20261230T173000Z
-SUMMARY:Audio e imágenes de 4.° y 5.° (las tres materias)
-DESCRIPTION:Propósito: Poner voz e imágenes definitivas a las cartillas d
- e 4.° y 5.°.\n\nPasos:\n- Generar las voces: ElevenLabs para guías y fr
- ases clave\, Kokoro para lo demás. Llevar la cuenta de créditos.\n- Hace
- r las imágenes en WebP al tamaño en que se muestran.\n- Revisar que cada
-  cartilla pese menos de 2 MB en la primera carga.\n\nListo cuando: Las car
- tillas de 4.° y 5.° tienen audio e imágenes y respetan el peso.\n\nPara
-  empezar\, dígale a Claude: «Retoma el bloque: Audio e imágenes de 4.°
-  y 5.° (las tres materias)»
+SUMMARY:Colchón: terminar lo atrasado
+DESCRIPTION:Propósito: Recuperar lo atrasado de la semana.\n\nPasos:\n- Te
+ rminar el bloque que haya quedado pendiente.\n\nListo cuando: No queda nad
+ a atrasado.\n\nPara empezar\, dígale a Claude: «Retoma el bloque: Colch
+ ón: terminar lo atrasado»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Audio e imágenes de 4.° y 5.° (las tres mate
- rias)
+DESCRIPTION:Cambio de tema: Colchón: terminar lo atrasado
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -1565,19 +1478,20 @@ UID:cartillas-20261230-2@plataforma-cartillas
 DTSTAMP:20261121T120000Z
 DTSTART:20261230T190000Z
 DTEND:20261230T210000Z
-SUMMARY:Cierre de diciembre: prueba en celular de 4.° y 5.°\, publicar\, 
+SUMMARY:Cierre de diciembre: prueba en celular de 1.° a 5.°\, publicar\, 
  CONTINUAR.md y plan de enero
-DESCRIPTION:Propósito: Cerrar diciembre.\n\nPasos:\n- Probar en celular la
- s cartillas de 4.° y 5.°.\n- Publicar con permiso y actualizar CONTINUAR
- .md.\n- Plan de enero: territorios 2 a 4 de cada cartilla.\n\nListo cuando
- : Las 18 cartillas están en versión 1 y publicadas.\n\nPara empezar\, d
- ígale a Claude: «Retoma el bloque: Cierre de diciembre: prueba en celula
- r de 4.° y 5.°\, publicar\, CONTINUAR.md y plan de enero»
+DESCRIPTION:Propósito: Cerrar diciembre.\n\nPasos:\n- Probar en celular el
+  periodo 1 de 1.° a 5.°.\n- Publicar y actualizar CONTINUAR.md.\n- Plan 
+ de enero: periodos 3 y 4 de transición y periodos 2 a 4 de 1.° a 5.°.\n
+ \nListo cuando: Las 18 cartillas tienen su periodo 1 jugable y publicado.\
+ n\nPara empezar\, dígale a Claude: «Retoma el bloque: Cierre de diciembr
+ e: prueba en celular de 1.° a 5.°\, publicar\, CONTINUAR.md y plan de en
+ ero»
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT10M
-DESCRIPTION:Cambio de tema: Cierre de diciembre: prueba en celular de 4.° 
- y 5.°\, publicar\, CONTINUAR.md y plan de enero
+DESCRIPTION:Cambio de tema: Cierre de diciembre: prueba en celular de 1.° 
+ a 5.°\, publicar\, CONTINUAR.md y plan de enero
 END:VALARM
 END:VEVENT
 END:VCALENDAR

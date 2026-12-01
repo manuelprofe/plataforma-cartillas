@@ -4,7 +4,7 @@ Seis horas diarias, de lunes a viernes, en tres bloques de 2 horas (hora de Colo
 08:00–10:00, 10:30–12:30 y 14:00–16:00. Son libres los fines de semana, el 8 de diciembre, el 24 y el 25.
 Cada bloque es un tema; el aviso llega 10 minutos antes del cambio. Generado con
 `herramientas/calendario.py`; el archivo para Google Calendar es `calendario-diciembre.ics`.
-Rehecho el 1 dic con el orden nuevo. El calendario de Google de Manuel aún tiene la versión anterior.
+Rehecho el 1 dic con el orden nuevo y ya actualizado en el Google Calendar de Manuel (eventos «Cartillas ·», aviso 10 min antes).
 
 - **Plataforma:** del 23 de noviembre al 4 de diciembre.
 - **Juegos del periodo 1 de 1.° a 5.°:** del 7 al 30 de diciembre, grado por grado (orden de Manuel, 1 dic).

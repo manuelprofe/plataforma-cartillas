@@ -21,7 +21,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   (rama de producción `ccr-c31d414e-rt7zgq`, `npm run build:cloudflare`, salida `dist`). Hacer push
   solo con trabajo probado. Netlify quedó congelado el 24 nov (sin créditos).
 - Supabase `https://jpwwmzfhbdnzsvwuciqa.supabase.co`. Clave pública en `.env.example` y
-  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones hasta la 019 (1 dic 2026). Manuel
+  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones hasta la 020 (2 dic 2026). Manuel
   aplica las nuevas siguiendo `supabase/PASOS-MANUEL.md`. Prueba local: `supabase/prueba_local.sql`
   (correr una copia sin las líneas `create role`).
 - ElevenLabs: secreto del entorno (`ELEVENLABS_API_KEY=proxy-injected`); 40.000 créditos al mes.
@@ -141,8 +141,8 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 
 ## Revisión y auditoría (2–3 dic)
 - Hallazgos y su estado: `docs/revision/2026-12-03-hallazgos.md`; auditoría: `docs/revision/2026-12-03-auditoria.md`
-  (repetible con `node scripts/pruebas/auditoria.mjs`). Migración 020 escrita y probada (Manuel la aplica).
-- Falta: Android real, unir con main (con permiso), contraste y teclado en adultos, hallazgo 5b del informe.
+  (repetible con `node scripts/pruebas/auditoria.mjs`). Migración 020 aplicada por Manuel el 2 dic.
+- Rama unida con main el 2 dic. Falta: Android real, contraste y teclado en adultos, hallazgo 5b del informe.
 
 ## Pendientes conocidos
 

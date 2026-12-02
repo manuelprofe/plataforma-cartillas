@@ -139,6 +139,11 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   el borrador (copia transición de la materia) y `validar_cartilla.py <id>` revisa el paquete.
   `cartilla_desde_molde.py` ya no hereda las canciones del molde.
 
+## Revisión y auditoría (2–3 dic)
+- Hallazgos y su estado: `docs/revision/2026-12-03-hallazgos.md`; auditoría: `docs/revision/2026-12-03-auditoria.md`
+  (repetible con `node scripts/pruebas/auditoria.mjs`). Migración 020 escrita y probada (Manuel la aplica).
+- Falta: Android real, unir con main (con permiso), contraste y teclado en adultos, hallazgo 5b del informe.
+
 ## Pendientes conocidos
 
 - Lista de pendientes revisada con Manuel el 1 dic: Mesa de montaje desde el celular (en su PC),

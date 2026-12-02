@@ -59,7 +59,14 @@ def palabra(p):
     return b
 
 
+# Bloques que son solo del docente: nunca se proyectan ni van en la hoja del niño.
+SOLO_DOCENTE = {"guion", "clave", "casillas", "momento"}
+
+
 def doc(cart, tema, ranura, tipo, titulo, subtitulo, formatos, bloques, **extra):
+    for b in bloques:
+        if b.get("tipo") in SOLO_DOCENTE:
+            b["solo"] = "docente"
     d = {"id": f"{tema['id']}-{ranura}", "tipo": tipo, "cartilla": cart, "tema": tema["id"], "version": 1, "titulo": titulo, "subtitulo": subtitulo,
          "origen": "paquete", "privacidad": "publico", "formatos": formatos, "bloques": bloques}
     d.update(extra)

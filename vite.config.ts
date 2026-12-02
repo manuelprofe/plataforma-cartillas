@@ -7,10 +7,10 @@ import { TRAMOS } from './src/modos.ts';
 import { CARTILLA_PREDETERMINADA } from './src/cartillas.ts';
 
 /**
- * Medios que se guardan para jugar sin conexión cuando cartilla.json los nombra. Los videos no:
+ * Medios (y letras de canciones) que se guardan para jugar sin conexión cuando cartilla.json los nombra. Los videos no:
  * pesan mucho, se piden a la red solo cuando se van a ver y sin red hay una escena de respaldo.
  */
-const MEDIOS = /\.(webp|avif|png|jpe?g|svg|gif|mp3|ogg|m4a|wav|vtt)$/i;
+const MEDIOS = /\.(webp|avif|png|jpe?g|svg|gif|mp3|ogg|m4a|wav|vtt)$|\.letra\.json$/i;
 
 /** Lista todos los archivos bajo una carpeta, con rutas relativas a `raiz` y separador "/". */
 function archivos(carpeta: string, raiz: string): string[] {

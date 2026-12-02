@@ -5,6 +5,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { CARTILLA_PREDETERMINADA, esIdCartilla, rutaCartilla } from '../cartillas';
+import ranurasJson from './ranuras.json';
 
 // ---------------------------------------------------------------- Cartilla que se está viendo
 
@@ -198,20 +199,8 @@ export interface Indice {
   temas: EntradaTema[];
 }
 
-/** Lo que cada tema trae, en orden fijo (catálogo §3.2). `tipo` apunta a `Indice.tipos`. */
-export const RANURAS = [
-  { ranura: 'guia', aqui: 'la guía del tema', tipo: 'guia', nombre: 'Guía del tema' },
-  { ranura: 'planeador-1', aqui: 'el planeador de la clase 1', tipo: 'planeador', nombre: 'Planeador de la clase 1' },
-  { ranura: 'planeador-2', aqui: 'el planeador de la clase 2', tipo: 'planeador', nombre: 'Planeador de la clase 2' },
-  { ranura: 'laminas', aqui: 'las láminas', tipo: 'laminas', nombre: 'Láminas' },
-  { ranura: 'cancion', aqui: 'la canción del tema', tipo: 'cancion', nombre: 'Canción del tema' },
-  { ranura: 'ficha-1', aqui: 'la ficha de trabajo 1', tipo: 'fichas', nombre: 'Ficha de trabajo 1' },
-  { ranura: 'ficha-2', aqui: 'la ficha de trabajo 2', tipo: 'fichas', nombre: 'Ficha de trabajo 2' },
-  { ranura: 'decir', aqui: 'la actividad de decir en parejas', tipo: 'decir', nombre: 'Decir en parejas' },
-  { ranura: 'prueba', aqui: 'la prueba del tema', tipo: 'prueba', nombre: 'Prueba del tema' },
-  { ranura: 'caritas', aqui: 'la hoja de caritas', tipo: 'caritas', nombre: 'Hoja de caritas' },
-  { ranura: 'casa', aqui: 'la nota para la casa', tipo: 'casa', nombre: 'Nota para la casa' },
-] as const;
+/** Lo que cada tema trae, en orden fijo (catálogo §3.2). `tipo` apunta a `Indice.tipos`. Los textos viven en ranuras.json (regla 1). */
+export const RANURAS: readonly { ranura: string; aqui: string; tipo: string; nombre: string }[] = ranurasJson;
 
 // Las cachés van por cartilla: cambiar de cartilla no mezcla temas.
 const cacheTemas = new Map<string, Promise<TemaDoc>>();

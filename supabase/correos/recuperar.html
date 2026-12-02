@@ -1,0 +1,10 @@
+<!-- Supabase → Authentication → Email Templates → "Reset password". Asunto: Cambiar su contraseña de El Cuaderno de Goma -->
+<div style="font-family: Arial, sans-serif; color: #1f2a44; max-width: 520px; line-height: 1.5">
+  <h2 style="color: #1f3866">Cambiar su contraseña</h2>
+  <p>Alguien pidió cambiar la contraseña de la cuenta {{ .Email }} en El Cuaderno de Goma.</p>
+  <p>Si fue usted, toque el botón y escriba la nueva:</p>
+  <p>
+    <a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #1f3866; color: #ffffff; padding: 12px 20px; border-radius: 8px; text-decoration: none">Cambiar la contraseña</a>
+  </p>
+  <p style="font-size: 14px; color: #55607a">El enlace sirve una sola vez y vence pronto. Si no lo pidió, ignore este correo: su contraseña sigue igual.</p>
+</div>

@@ -208,6 +208,10 @@ def main() -> int:
         'idiomaVoz': contenido['idiomaVoz'], 'voz': {},
     })
     cartilla['imagenes'] = {'portada': guia['imagen'], 'fiesta': guia['fiesta']}
+    # Las canciones son contenido de cada cartilla: las del molde no se heredan.
+    cartilla.pop('canciones', None)
+    if contenido.get('canciones'):
+        cartilla['canciones'] = contenido['canciones']
     # Mundo propio de la materia (camino de Cuadrito, biblioteca de Renglón); sin él, el mapa del molde.
     if 'vista' in contenido:
         cartilla['vista'] = contenido['vista']

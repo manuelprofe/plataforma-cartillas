@@ -4,7 +4,7 @@
 // Uso: `npm run build`, luego `node scripts/pruebas/planeacion-colegio.mjs`.
 import { writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase, paginasPdf, textoPdf, aPdf, PYTHON } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -86,12 +86,11 @@ try {
       const ruta = `${CAPTURAS}/planeador.docx`;
       await descarga.saveAs(ruta);
       comprobar(descarga.suggestedFilename().endsWith('.docx'), `se descarga ${descarga.suggestedFilename()}`);
-      const info = execSync(`python3 -c "import docx,sys; d=docx.Document(sys.argv[1]); t=d.tables; print(len(t)); print(len(d.inline_shapes)); print(' '.join(c.text for c in t[0].rows[0].cells))" "${ruta}"`).toString().split('\n');
+      const info = execSync(`${PYTHON} -c "import docx,sys; d=docx.Document(sys.argv[1]); t=d.tables; print(len(t)); print(len(d.inline_shapes)); print(' '.join(c.text for c in t[0].rows[0].cells))" "${ruta}"`).toString().split('\n');
       comprobar(Number(info[0]) === 5 && Number(info[1]) === 1 && info[2].includes(COLEGIO.nombre), `el Word abre: 5 tablas, el escudo y el nombre del colegio (${info.slice(0, 3).join(' | ')})`);
-      execSync(`cd "${CAPTURAS}" && soffice --headless --convert-to pdf planeador.docx >/dev/null 2>&1`);
-      const paginas = Number(/Pages:\s+(\d+)/.exec(execSync(`pdfinfo "${CAPTURAS}/planeador.pdf"`).toString())[1]);
+      const paginas = paginasPdf(aPdf(CAPTURAS, 'planeador.docx'));
       comprobar(paginas <= 2, `el Word del planeador ocupa ${paginas} hoja(s) carta`);
-      execSync(`pdftoppm -png -r 60 -f 1 -l 1 "${CAPTURAS}/planeador.pdf" "${CAPTURAS}/planeador-word"`);
+      try { execSync(`pdftoppm -png -r 60 -f 1 -l 1 "${CAPTURAS}/planeador.pdf" "${CAPTURAS}/planeador-word"`); } catch { /* sin pdftoppm no hay imagen, la prueba sigue */ }
 
       // Duraciones fijas: 45, 55 y 90 min; los minutos se reparten y siempre suman el total.
       const sumaMin = () => p.locator('.plan-clase').first().evaluate((t) => [...t.querySelectorAll('td.plan-min')].reduce((a, td) => a + parseInt(td.textContent), 0));
@@ -104,7 +103,7 @@ try {
         if (d === 90) {
           const [dl] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Descargar en Word' }).first().click()]);
           await dl.saveAs(`${CAPTURAS}/planeador-90.docx`);
-          const t = execSync(`python3 -c "import docx,sys; d=docx.Document(sys.argv[1]); print(' '.join(c.text for r in d.tables[1].rows for c in r.cells))" "${CAPTURAS}/planeador-90.docx"`).toString();
+          const t = execSync(`${PYTHON} -c "import docx,sys; d=docx.Document(sys.argv[1]); print(' '.join(c.text for r in d.tables[1].rows for c in r.cells))" "${CAPTURAS}/planeador-90.docx"`).toString();
           comprobar(t.includes('90 min'), 'duración 90: el Word también dice 90 min');
         }
       }
@@ -119,8 +118,8 @@ try {
           await p.emulateMedia({ media: 'print' });
           await p.pdf({ path: `${CAPTURAS}/${id}-${d}.pdf`, format: 'Letter', preferCSSPageSize: true });
           await p.emulateMedia({ media: 'screen' });
-          const pg = Number(/Pages:\s+(\d+)/.exec(execSync(`pdfinfo "${CAPTURAS}/${id}-${d}.pdf"`).toString())[1]);
-          const txt = execSync(`pdftotext -layout "${CAPTURAS}/${id}-${d}.pdf" -`).toString();
+          const pg = paginasPdf(`${CAPTURAS}/${id}-${d}.pdf`);
+          const txt = textoPdf(`${CAPTURAS}/${id}-${d}.pdf`);
           comprobar(pg <= (d === 90 ? 2 : 1) && txt.includes(`${d} min`), `${id} a ${d} min: impreso en ${pg} hoja(s) y dice ${d} min`);
         }
       }

@@ -415,6 +415,18 @@ export interface Cartilla {
    * Renglón (español). Sin esto, el mapa visto desde arriba (inglés). Etapas: un nombre por periodo.
    */
   vista?: { tipo: 'camino' | 'biblioteca'; etapas: string[] };
+  /** Canciones para escuchar con la letra (pantalla /canciones del niño). */
+  canciones?: CancionCartilla[];
+}
+
+/** Una canción del paquete: el audio y su letra con tiempos (canciones/<id>.letra.json). */
+export interface CancionCartilla {
+  id: string;
+  titulo: string;
+  /** Dibujo de la tarjeta (ruta dentro de la cartilla). */
+  icono: string;
+  audio: string;
+  letra: string;
 }
 
 export interface Frase {

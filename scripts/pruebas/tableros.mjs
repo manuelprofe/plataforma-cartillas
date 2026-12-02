@@ -3,7 +3,7 @@
 // También revisa el menú del docente: Biblioteca a la vista y, en computador, sin "Más".
 // Uso: `npm run build`, luego `node scripts/pruebas/tableros.mjs`.
 import { execFileSync } from 'node:child_process';
-import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase, PYTHON } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -106,7 +106,7 @@ try {
     const [descarga] = await Promise.all([k.p.waitForEvent('download'), k.p.click('button:has-text("Descargar en Excel")')]);
     const ruta = `${CAPTURAS}/uso-y-avance-${ancho}.xlsx`;
     await descarga.saveAs(ruta);
-    const zip = execFileSync('python3', ['-c', 'import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);w=z.read("xl/workbook.xml").decode();h=z.read("xl/worksheets/hoja1.xml").decode();print(w.count("<sheet "), "Resumen" in w, "de 38" in h, z.testzip())', ruta]).toString().trim().split(' ');
+    const zip = execFileSync(PYTHON, ['-c', 'import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);w=z.read("xl/workbook.xml").decode();h=z.read("xl/worksheets/hoja1.xml").decode();print(w.count("<sheet "), "Resumen" in w, "de 38" in h, z.testzip())', ruta]).toString().trim().split(' ');
     comprobar(descarga.suggestedFilename().endsWith('.xlsx') && Number(zip[0]) >= 3 && zip[1] === 'True' && zip[2] === 'True' && zip[3] === 'None', `${ancho}: Excel con ${zip[0]} hojas y el resumen`);
     comprobar(!(await k.p.locator('main').innerText()).includes('Beto'), `${ancho}: el coordinador no ve niños`);
     comprobar(!(await desborda(k.p)), `${ancho}: coordinador sin desborde`);

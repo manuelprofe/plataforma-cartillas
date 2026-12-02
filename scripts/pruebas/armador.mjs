@@ -2,12 +2,12 @@
 // sale la planeación en el formato único (pantalla, impresión y Word) y queda en Mis planeaciones.
 // Uso: `npm run build`, luego `node scripts/pruebas/armador.mjs`.
 import { execSync } from 'node:child_process';
-import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase, paginasPdf, aPdf } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
 const url = (r) => new URL(r, URL_APP).href;
-const paginas = (ruta) => Number(/Pages:\s+(\d+)/.exec(execSync(`pdfinfo "${ruta}"`).toString())[1]);
+const paginas = paginasPdf;
 
 const servidor = await servir();
 const nav = await chromium.launch();
@@ -68,7 +68,7 @@ try {
     if (ancho === 1280) {
       const [dl] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Descargar en Word' }).first().click()]);
       await dl.saveAs(`${CAPTURAS}/armada.docx`);
-      execSync(`cd "${CAPTURAS}" && soffice --headless --convert-to pdf armada.docx >/dev/null 2>&1`);
+      aPdf(CAPTURAS, 'armada.docx');
       comprobar(paginas(`${CAPTURAS}/armada.pdf`) <= 2, `Word de 90 min con 3 actividades: ${paginas(`${CAPTURAS}/armada.pdf`)} hoja(s)`);
       await p.getByRole('button', { name: 'Imprimir' }).click();
       await p.emulateMedia({ media: 'print' });

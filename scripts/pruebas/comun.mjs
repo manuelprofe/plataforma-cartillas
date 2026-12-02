@@ -2,8 +2,10 @@
 // en el proyecto). Uso: `npm run build`, luego `node scripts/pruebas/<prueba>.mjs`.
 // Cada prueba levanta `vite preview`, abre la app a 390 px y guarda capturas en CAPTURAS.
 import { createRequire } from 'node:module';
-import { spawn, execSync } from 'node:child_process';
+import { spawn, execSync, execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const raizGlobal = execSync('npm root -g').toString().trim();
@@ -33,7 +35,7 @@ export const chromium = {
   },
 };
 
-export const CAPTURAS = process.env.CAPTURAS ?? '/tmp/capturas-cartillas';
+export const CAPTURAS = process.env.CAPTURAS ?? join(tmpdir(), 'capturas-cartillas');
 mkdirSync(CAPTURAS, { recursive: true });
 const PUERTO = 4319;
 export const URL_APP = `http://localhost:${PUERTO}/`;
@@ -41,7 +43,7 @@ export const CLAVE = 'pc_progreso_v4';
 export const CLAVE_V3 = 'pc_progreso_v3';
 
 export async function servir() {
-  const proceso = spawn('node_modules/.bin/vite', ['preview', '--port', String(PUERTO), '--strictPort'], { stdio: 'ignore' });
+  const proceso = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PUERTO), '--strictPort'], { stdio: 'ignore' });
   for (let i = 0; i < 50; i++) {
     try {
       if ((await fetch(URL_APP)).ok) return proceso;
@@ -176,3 +178,35 @@ export async function adultoPorRuta(contexto) {
   }, [LLAVE_ADULTO]);
   await simularSupabase(contexto);
 }
+
+// ---------------------------------------------------------------- PDF y Word (Linux y Windows)
+// Con poppler (pdfinfo) se cuenta con él; si no, con pdftotext, que separa las páginas con \f
+// (Git para Windows lo trae). LibreOffice se busca en el PATH o en su carpeta de Windows.
+
+/** Texto de un PDF (pdftotext -layout). */
+export const textoPdf = (ruta) => execFileSync('pdftotext', ['-layout', ruta, '-']).toString();
+
+/** Páginas de un PDF. */
+export function paginasPdf(ruta) {
+  try {
+    return Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [ruta]).toString())[1]);
+  } catch {
+    return textoPdf(ruta).split('\f').length - 1;
+  }
+}
+
+const SOFFICE = [process.env.SOFFICE, 'soffice', 'C:/Program Files/LibreOffice/program/soffice.exe'].filter(Boolean);
+
+/** Convierte un .docx (u otro documento) a PDF con LibreOffice en su misma carpeta. */
+export function aPdf(carpeta, archivo) {
+  for (const s of SOFFICE) {
+    try {
+      execFileSync(s, ['--headless', '--convert-to', 'pdf', archivo], { cwd: carpeta, stdio: 'ignore' });
+      return join(carpeta, archivo.replace(/\.\w+$/, '.pdf'));
+    } catch {}
+  }
+  throw new Error('No se encontró LibreOffice (soffice)');
+}
+
+/** Python del sistema (python3 en Linux, python en Windows). */
+export const PYTHON = process.platform === 'win32' ? 'python' : 'python3';

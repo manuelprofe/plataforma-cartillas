@@ -4,7 +4,7 @@
 // Las capturas y los PDF quedan en CAPTURAS (por omisión /tmp/capturas-cartillas).
 import { readFileSync, existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase, paginasPdf, textoPdf } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -66,8 +66,6 @@ async function docente(ancho, alto) {
 }
 const sinDesborde = (p) => p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 const menorToque = (p, sel) => p.evaluate((s) => Math.min(...[...document.querySelectorAll(s)].filter((b) => b.offsetParent).map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })), sel);
-const paginasPdf = (ruta) => Number(/Pages:\s+(\d+)/.exec(execSync(`pdfinfo "${ruta}"`).toString())[1]);
-const textoPdf = (ruta) => execSync(`pdftotext -layout "${ruta}" -`).toString();
 
 try {
   // ---- Docente a 390 px

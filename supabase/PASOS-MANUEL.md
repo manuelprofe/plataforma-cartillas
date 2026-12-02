@@ -26,7 +26,9 @@ Proyecto: https://supabase.com/dashboard → proyecto `jpwwmzfhbdnzsvwuciqa`. Ha
    `supabase/funciones/invitar/index.ts`, dejar "Verify JWT" activado → Deploy.
 8. **Authentication → URL Configuration**: Site URL `https://cuadernodegoma.pages.dev`;
    en Redirect URLs agregar `https://cuadernodegoma.pages.dev/adultos/**`.
-9. **Authentication → Email Templates**: pasar al español "Invite user" y "Reset password".
+9. **Authentication → Email Templates**: pasar al español "Invite user" y "Reset password". Los textos
+   listos para pegar (con el asunto en la primera línea) están en `supabase/correos/`: `invitar.html`,
+   `recuperar.html` y `confirmar.html` ("Confirm signup").
 10. **Authentication → SMTP Settings**: configurar un correo propio (el de Supabase envía muy pocos
     por hora). Puede esperar hasta antes del piloto.
 11. Solo si Netlify construye el sitio: en Netlify, variables `VITE_SUPABASE_URL` y

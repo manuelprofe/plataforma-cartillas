@@ -6,12 +6,15 @@ import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simula
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
 const url = (r) => new URL(r, URL_APP).href;
-const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
+// El reloj del navegador queda fijo el jueves 26 nov 2026 (la primera semana de diciembre empieza el lunes 30, así que hoy no puede caer ahí) a las 10 a. m. de Colombia: la prueba no depende del día en que corre.
+const AHORA = new Date('2026-11-26T10:00:00-05:00');
+const hoy = '2026-11-26';
 const PLAN = { id: 'pa1', creada: '2026-11-26T15:00:00.000Z', cartilla: 'ingles-3', tema: 'colores', nombreTema: 'Colores', duracion: 55, actividades: ['bingo'] };
 const PLAN_HOY = { ...PLAN, id: 'pa2', nombreTema: 'Números', fecha: hoy };
 
 async function abrir(navegador, ancho) {
   const c = await navegador.newContext({ viewport: { width: ancho, height: 900 }, reducedMotion: 'reduce', serviceWorkers: 'block', locale: 'es-CO' });
+  await c.clock.setFixedTime(AHORA);
   await c.addInitScript(([k, v, planes]) => {
     if (sessionStorage.sembrado) return;
     localStorage.setItem(k, v);
@@ -57,7 +60,7 @@ try {
     comprobar((await p.locator('.mes__semana').count()) === 5, `${ancho}: 5 semanas en diciembre de 2026`);
     if (ancho >= 1024) {
       comprobar(await p.locator('.mes__festivo:has-text("Inmaculada")').isVisible(), `${ancho}: festivo del 8 de diciembre`);
-      comprobar((await p.locator('.mes-item').count()) === 2, `${ancho}: las dos clases del plan en el mes`);
+      comprobar((await p.locator('.mes-item').count()) === 2, `${ancho}: las dos clases del plan en el mes (${await p.locator('.mes-item').count()}: ${(await p.locator('.mes-item').allInnerTexts()).join(' · ')})`);
       comprobar(await p.locator('nav.pestanas a:visible', { hasText: 'Mi mes' }).count() === 1, `${ancho}: Mi mes en el menú lateral`);
     } else {
       comprobar((await p.locator('.mes__puntos:visible').count()) === 2, `${ancho}: puntos en los días con clase`);

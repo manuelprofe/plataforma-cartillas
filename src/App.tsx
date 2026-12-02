@@ -41,6 +41,7 @@ const Plataformas = lazy(() => import('./juegos/plataformas/Plataformas').then((
 const Camino = lazy(() => import('./mundos/Camino').then((m) => ({ default: m.Camino })));
 const Biblioteca = lazy(() => import('./mundos/Biblioteca').then((m) => ({ default: m.Biblioteca })));
 const Cuento = lazy(() => import('./juegos/cuento/Cuento').then((m) => ({ default: m.Cuento })));
+const Canciones = lazy(() => import('./canciones/Canciones').then((m) => ({ default: m.Canciones })));
 const BotonesMapa = lazy(() => import('./entrada/BotonesMapa').then((m) => ({ default: m.BotonesMapa })));
 const Escoger = lazy(() => import('./entrada/Escoger').then((m) => ({ default: m.Escoger })));
 const Puerta = lazy(() => import('./entrada/Puerta').then((m) => ({ default: m.Puerta })));
@@ -70,6 +71,7 @@ type Pantalla =
   | { tipo: 'cine' }
   | { tipo: 'mapa' }
   | { tipo: 'familia' }
+  | { tipo: 'canciones' }
   | { tipo: 'mision'; indice: number };
 
 /** Cómo se cambia de pantalla: sumar al historial, reemplazar la actual o volver a la madre. */
@@ -88,6 +90,7 @@ const RUTAS: Record<Exclude<Pantalla['tipo'], 'mision'>, string> = {
   cine: '/historia',
   mapa: '/mapa',
   familia: '/familia',
+  canciones: '/canciones',
 };
 
 function pantallaDe(ruta: string, territorio: Territorio | undefined): Pantalla | null {
@@ -368,6 +371,7 @@ export function App() {
   const materias = activo === INVITADO ? [] : materiasDe(activo);
   const pendientes = activo === INVITADO ? [] : tareasDe(activo);
   const tareaAqui = pendientes.map((t) => (t.cartilla === cartillaId ? territorio.misiones.findIndex((m) => m.id === t.mision) : -1)).find((i) => i >= 0);
+  const hayCanciones = (cartilla.canciones?.length ?? 0) > 0;
   const tareaEnOtra = pendientes.some((t) => t.cartilla !== cartillaId && materias.includes(t.cartilla));
 
   return (
@@ -515,15 +519,22 @@ export function App() {
           <Disco paquete={paquete} avatar={activo === INVITADO ? progreso.heroe : (perfilDe(activo)?.avatar ?? progreso.heroe)} />
         </button>
       )}
-      {pantalla.tipo === 'mapa' && heroe && (materias.length > 1 || tareaAqui !== undefined) && (
+      {pantalla.tipo === 'mapa' && heroe && (materias.length > 1 || tareaAqui !== undefined || hayCanciones) && (
         <Suspense fallback={null}>
           <BotonesMapa
             materias={materias.length > 1}
             tareaEnOtra={tareaEnOtra}
             tareaIcono={tareaAqui !== undefined ? BASE + territorio.misiones[tareaAqui].icono : undefined}
+            canciones={hayCanciones}
             alMaterias={() => (sonar('toque'), callar(), irA({ tipo: 'materias' }))}
             alTarea={() => tareaAqui !== undefined && (sonar('toque'), callar(), irA({ tipo: 'mision', indice: tareaAqui }))}
+            alCanciones={() => (sonar('toque'), callar(), irA({ tipo: 'canciones' }))}
           />
+        </Suspense>
+      )}
+      {pantalla.tipo === 'canciones' && hayCanciones && (
+        <Suspense fallback={null}>
+          <Canciones canciones={cartilla.canciones ?? []} base={BASE} onVolver={() => irA({ tipo: 'mapa' }, 'volver')} />
         </Suspense>
       )}
       {pantalla.tipo === 'mapa' && heroe && cartilla.vista && (

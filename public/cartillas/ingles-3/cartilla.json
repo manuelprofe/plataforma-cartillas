@@ -4135,5 +4135,28 @@
    "white": "voz/en-1b5bb103dd30.mp3",
    "yellow": "voz/en-14d2d3853aa9.mp3"
   }
- }
+ },
+ "canciones": [
+  {
+   "id": "colores",
+   "titulo": "¡Red, blue, a cantar!",
+   "icono": "iconos/1f58d.svg",
+   "audio": "canciones/colores.mp3",
+   "letra": "canciones/colores.letra.json"
+  },
+  {
+   "id": "numeros",
+   "titulo": "One, two, ¡tres dedos!",
+   "icono": "iconos/0033_20e3.svg",
+   "audio": "canciones/numeros.mp3",
+   "letra": "canciones/numeros.letra.json"
+  },
+  {
+   "id": "cuerpo",
+   "titulo": "¡A mover el cuerpo!",
+   "icono": "iconos/1f44b.svg",
+   "audio": "canciones/cuerpo.mp3",
+   "letra": "canciones/cuerpo.letra.json"
+  }
+ ]
 }

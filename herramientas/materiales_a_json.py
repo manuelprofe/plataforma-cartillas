@@ -659,6 +659,11 @@ def main():
     indice_temas = []
     for tema, doc in temas_doc.items():
         misiones = doc.pop("misiones")
+        # Guion, clave, casillas y momentos son solo del docente: nunca se proyectan ni van en la hoja del niño.
+        for m in doc["materiales"]:
+            for b in m["bloques"]:
+                if b.get("tipo") in {"guion", "clave", "casillas", "momento"}:
+                    b["solo"] = "docente"
         contenido = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
         doc["version"] = hashlib.sha256(contenido.encode()).hexdigest()[:10]
         (SALIDA / f"{tema}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

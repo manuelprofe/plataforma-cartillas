@@ -13,7 +13,11 @@ import { base, cargarIndice, cargarMaterial, type EntradaTema, type Indice, type
 import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
 import { detener, sonar } from '../materiales/sonido';
+import TEXTOS from './textos.json';
 import './proyectar.css';
+
+/** Texto fijo del telón (textos.json) con sus huecos `{nombre}` llenos. */
+const tx = (clave: keyof typeof TEXTOS, datos: Record<string, string | number> = {}) => TEXTOS[clave].replace(/\{(\w+)\}/g, (_, k: string) => String(datos[k] ?? ''));
 
 export function montar(raiz: HTMLElement) {
   createRoot(raiz).render(
@@ -76,7 +80,17 @@ function Telon({ titulo, sub, atras, ayuda, alTecla, children }: TelonProps) {
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return setConfirmar((c) => !c);
-      if (!abierto.current) tecla.current?.(e);
+      if (abierto.current) return;
+      if (e.key === ' ') {
+        // Espacio es del telón (otra vez, cantar o pausar). Si el foco está en un botón, el navegador
+        // también lo "tocaría" al soltar la tecla y la acción se haría dos veces: se suelta el foco
+        // antes. Dejar la tecla pulsada no repite la acción.
+        e.preventDefault();
+        if (e.repeat) return;
+        const foco = document.activeElement;
+        if (foco instanceof HTMLButtonElement || foco instanceof HTMLAnchorElement) foco.blur();
+      }
+      tecla.current?.(e);
     };
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
@@ -166,7 +180,7 @@ function Temas() {
               const contenido = (
                 <>
                   <span className="tarjeta-t__titulo">{t.nombre}</span>
-                  <span className="tarjeta-t__sub">{t.estado === 'listo' ? t.titulo : abre ? 'Por ahora, la canción' : 'Aquí irá'}</span>
+                  <span className="tarjeta-t__sub">{t.estado === 'listo' ? t.titulo : abre ? tx('porAhoraCancion') : tx('aquiIra')}</span>
                 </>
               );
               return abre ? (
@@ -205,7 +219,7 @@ function MenuTema({ tema }: { tema: string }) {
         <main className="telon__cuerpo telon__menu">
           <aside className="telon__guia">
             <img src={`${base()}${indice.guia ?? 'personajes/goma-senalar.webp'}`} width="280" height="320" alt="" />
-            <p>Hoy aprendemos {e.nombre.toLowerCase()}</p>
+            <p>{tx('hoyAprendemos', { tema: e.nombre.toLowerCase() })}</p>
           </aside>
           <div className="tarjetas">{tarjetas(e, indice)}</div>
         </main>
@@ -232,8 +246,8 @@ function tarjetas(e: EntradaTema, _indice: Indice) {
           <span className="tarjeta-t__icono">
             <Icono nombre={ICONO_TIPO[m.tipo] ?? 'documento'} />
           </span>
-          <span className="tarjeta-t__titulo">{m.tipo === 'laminas' ? 'Láminas' : m.titulo.replace(/ ·.*$/, '')}</span>
-          <span className="tarjeta-t__sub">{m.tipo === 'laminas' ? `${e.palabras} palabras` : m.tipo === 'cancion' ? 'Con la letra' : m.proyectar === 'todo' ? 'Pantalla por pantalla' : 'La instrucción'}</span>
+          <span className="tarjeta-t__titulo">{m.tipo === 'laminas' ? tx('laminas') : m.titulo.replace(/ ·.*$/, '')}</span>
+          <span className="tarjeta-t__sub">{m.tipo === 'laminas' ? tx('palabras', { n: e.palabras ?? 0 }) : m.tipo === 'cancion' ? tx('conLetra') : m.proyectar === 'todo' ? tx('pantallaPorPantalla') : tx('laInstruccion')}</span>
         </Enlace>
       ))}
       {e.misiones?.map((j) => (
@@ -242,14 +256,14 @@ function tarjetas(e: EntradaTema, _indice: Indice) {
             <Icono nombre="juegos" />
           </span>
           <span className="tarjeta-t__titulo">{j.titulo}</span>
-          <span className="tarjeta-t__sub">Juego para todo el grupo</span>
+          <span className="tarjeta-t__sub">{tx('juegoGrupo')}</span>
         </a>
       ))}
-      {aplica('laminas') && !tiene('laminas') && hueco('laminas', 'Láminas', `Aquí irán las láminas de ${e.nombre.toLowerCase()}`)}
-      {!e.misiones && juegos.map((j) => hueco(j, j, 'Aquí irá el juego'))}
-      {aplica('cancion') && !tiene('cancion') && hueco('cancion', 'Canción del tema', `Aquí irá la canción de ${e.nombre.toLowerCase()}`)}
-      {aplica('prueba') && !tiene('prueba') && hueco('prueba', 'El reto', 'Aquí irá la prueba')}
-      {aplica('caritas') && !tiene('caritas') && hueco('caritas', 'Caritas', 'Aquí irá la hoja de caritas')}
+      {aplica('laminas') && !tiene('laminas') && hueco('laminas', tx('laminas'), tx('huecoLaminas', { tema: e.nombre.toLowerCase() }))}
+      {!e.misiones && juegos.map((j) => hueco(j, j, tx('huecoJuego')))}
+      {aplica('cancion') && !tiene('cancion') && hueco('cancion', tx('cancionTema'), tx('huecoCancion', { tema: e.nombre.toLowerCase() }))}
+      {aplica('prueba') && !tiene('prueba') && hueco('prueba', tx('elReto'), tx('huecoReto'))}
+      {aplica('caritas') && !tiene('caritas') && hueco('caritas', tx('caritas'), tx('huecoCaritas'))}
     </>
   );
 }
@@ -297,7 +311,7 @@ function Pieza({ tema, id }: { tema: string; id: string }) {
       </Telon>
     );
   const sub = `${estado.nombre ?? ''}`;
-  const titulo = material.tipo === 'laminas' ? 'Láminas' : material.titulo;
+  const titulo = material.tipo === 'laminas' ? tx('laminas') : material.titulo;
   const cancion = material.bloques.find((b) => b.tipo === 'cancion');
   return cancion && cancion.tipo === 'cancion' ? (
     <CantoTelon titulo={titulo} sub={sub} menu={menu} audio={cancion.audio} ingles={cancion.ingles} lineas={cancion.lineas} />
@@ -354,10 +368,8 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
 
   const pasar = (delta: number) => setI((x) => Math.max(0, Math.min(n - 1, x + delta)));
   const alTecla = (e: KeyboardEvent) => {
-    if (e.key === ' ') {
-      e.preventDefault();
-      oir(false);
-    } else if (e.key === 'd' || e.key === 'D') oir(true);
+    if (e.key === ' ') oir(false);
+    else if (e.key === 'd' || e.key === 'D') oir(true);
     else if (e.key === 'ArrowRight' || e.key === 'PageDown') pasar(1);
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') pasar(-1);
   };
@@ -378,7 +390,7 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
             <Visual p={d.p} tam={400} />
             <span className="deck__texto">
               <span className="deck__palabra">{d.p.palabra}</span>
-              <span className="deck__suena">Suena: {d.p.suena}</span>
+              <span className="deck__suena">{tx('suena', { suena: d.p.suena })}</span>
             </span>
           </button>
         )}
@@ -399,7 +411,7 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
           <div className="deck__item">
             <p className="deck__escucha">
               <Icono nombre="sonido" />
-              Escucha y señala
+              {tx('escuchaSenala')}
             </p>
             <ol className="deck__opciones">
               {d.opciones.map((o, k) => {
@@ -446,10 +458,8 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
 function CantoTelon({ titulo, sub, menu, audio, ingles, lineas }: { titulo: string; sub: string; menu: string; audio: string; ingles: string[]; lineas: { t: number; seccion: string; texto: string }[] }) {
   const c = useCancion(audio, lineas);
   const alTecla = (e: KeyboardEvent) => {
-    if (e.key === ' ') {
-      e.preventDefault();
-      c.alternar();
-    } else if (e.key === 'd' || e.key === 'D') c.alternarDespacio();
+    if (e.key === ' ') c.alternar();
+    else if (e.key === 'd' || e.key === 'D') c.alternarDespacio();
     else if (e.key === 'ArrowRight') c.ir(c.activo + 1);
     else if (e.key === 'ArrowLeft') c.ir(c.activo - 1);
   };

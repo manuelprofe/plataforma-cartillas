@@ -33,14 +33,34 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migraciones/004-multicartilla.sql
 \i supabase/migraciones/005-cartilla-del-grupo.sql
 \i supabase/migraciones/005-cartilla-del-grupo.sql
+\i supabase/migraciones/006-nombre-cuaderno-de-goma.sql
+\i supabase/migraciones/006-nombre-cuaderno-de-goma.sql
+\i supabase/migraciones/007-calcomanias.sql
+\i supabase/migraciones/007-calcomanias.sql
 \i supabase/migraciones/008-identidad-colegio.sql
 \i supabase/migraciones/008-identidad-colegio.sql
+\i supabase/migraciones/009-catalogo-cartillas.sql
+\i supabase/migraciones/009-catalogo-cartillas.sql
+\i supabase/migraciones/010-misiones-matematicas-0.sql
+\i supabase/migraciones/010-misiones-matematicas-0.sql
+\i supabase/migraciones/011-misiones-espanol-0.sql
+\i supabase/migraciones/011-misiones-espanol-0.sql
+\i supabase/migraciones/012-misiones-ingles-0.sql
+\i supabase/migraciones/012-misiones-ingles-0.sql
+\i supabase/migraciones/013-misiones-espanol-0-cuentos.sql
+\i supabase/migraciones/013-misiones-espanol-0-cuentos.sql
 \i supabase/migraciones/014-mis-creaciones.sql
 \i supabase/migraciones/014-mis-creaciones.sql
 \i supabase/migraciones/015-entregas-planeacion.sql
 \i supabase/migraciones/015-entregas-planeacion.sql
 \i supabase/migraciones/016-tareas-y-materias.sql
 \i supabase/migraciones/016-tareas-y-materias.sql
+\i supabase/migraciones/017-misiones-periodo-2-transicion.sql
+\i supabase/migraciones/017-misiones-periodo-2-transicion.sql
+\i supabase/migraciones/018-misiones-ingles-0-periodo-2.sql
+\i supabase/migraciones/018-misiones-ingles-0-periodo-2.sql
+\i supabase/migraciones/019-nada-se-borra.sql
+\i supabase/migraciones/019-nada-se-borra.sql
 
 -- Datos: dos colegios; en el uno, dos docentes y un coordinador; en el dos, un docente y un
 -- coordinador; el dueño; tres aparatos anónimos; dos adultos que llegan por invitación.
@@ -143,10 +163,10 @@ select pg_temp.debe_fallar(format($$insert into encuestas_acceso (grupo_id, mome
 
 -- ------------------------------------------- Estrellas del docente
 insert into t values ('acc1', gen_random_uuid()::text), ('acc2', gen_random_uuid()::text);
-select pg_temp.verificar(dar_estrellas(array[pg_temp.v('ana')::uuid], 'ingles-3', 'participar', pg_temp.v('acc1')::uuid) = 10, 'docente da 10 por participar');
-select pg_temp.verificar(dar_estrellas(array[pg_temp.v('ana')::uuid], 'ingles-3', 'participar', pg_temp.v('acc1')::uuid) = 0, 'reintentar la misma acción no da doble estrella');
-select pg_temp.verificar(dar_estrellas(array[pg_temp.v('ana'), pg_temp.v('luis'), pg_temp.v('n3')]::uuid[], 'ingles-3', 'colaborar', pg_temp.v('acc2')::uuid) = 45, 'colaborar a 3 a la vez');
-select pg_temp.verificar(dar_estrellas(array[pg_temp.v('luis')::uuid], 'ingles-3', 'pronunciar', gen_random_uuid(), 'bosque-colors-3') = 10, 'pronunciar de respaldo');
+select pg_temp.verificar(dar_estrellas(array[pg_temp.v('ana')::uuid], 'ingles-3', 'participar', pg_temp.v('acc1')::uuid) = 1, 'docente da una calcomanía por participar');
+select pg_temp.verificar(dar_estrellas(array[pg_temp.v('ana')::uuid], 'ingles-3', 'participar', pg_temp.v('acc1')::uuid) = 0, 'reintentar la misma acción no da doble calcomanía');
+select pg_temp.verificar(dar_estrellas(array[pg_temp.v('ana'), pg_temp.v('luis'), pg_temp.v('n3')]::uuid[], 'ingles-3', 'colaborar', pg_temp.v('acc2')::uuid) = 3, 'colaborar a 3 a la vez: una calcomanía a cada uno');
+select pg_temp.verificar(dar_estrellas(array[pg_temp.v('luis')::uuid], 'ingles-3', 'pronunciar', gen_random_uuid(), 'bosque-colors-3') = 1, 'pronunciar de respaldo');
 select pg_temp.verificar(dar_estrellas(array[pg_temp.v('luis')::uuid], 'ingles-3', 'pronunciar', gen_random_uuid(), 'bosque-colors-3') = 0, 'pronunciar de respaldo una vez por misión');
 select pg_temp.debe_fallar(format('select dar_estrellas(array[%L]::uuid[], %L, %L, gen_random_uuid(), %L)', pg_temp.v('luis'), 'ingles-3', 'pronunciar', 'inventada'), 'pronunciar solo por misiones que existen');
 select pg_temp.debe_fallar(format('select dar_estrellas(array[%L]::uuid[], %L, %L, gen_random_uuid())', pg_temp.v('ana'), 'ingles-3', 'completar'), 'docente no da estrellas de misión');
@@ -175,21 +195,21 @@ select pg_temp.debe_fallar(format('select registrar_mision(%L, %L, %L, 2, 3)', p
 select pg_temp.verificar(entrar_estudiante(pg_temp.v('codigo1'), pg_temp.v('ana')::uuid, '123') = 'ok', 'Ana entra');
 select pg_temp.verificar(entrar_estudiante(pg_temp.v('codigo1'), pg_temp.v('luis')::uuid, '456') = 'ok', 'Luis entra en el mismo aparato');
 select pg_temp.verificar((select count(*) from estudiantes) = 2, 'el aparato ve a sus dos niños');
-select pg_temp.verificar(registrar_mision(pg_temp.v('ana')::uuid, 'ingles-3', 'bosque-school', 4, 3) = 25, 'primera vez: 15 + 10 por autoevaluarse');
-select pg_temp.verificar(registrar_mision(pg_temp.v('ana')::uuid, 'ingles-3', 'bosque-school', 4, 2) = 0, 'repetir sin mejorar no da estrellas');
-select pg_temp.verificar(registrar_mision(pg_temp.v('ana')::uuid, 'ingles-3', 'bosque-school', 2, 2) = 15, 'mejorar da 15');
+select pg_temp.verificar(registrar_mision(pg_temp.v('ana')::uuid, 'ingles-3', 'bosque-school', 4, 3) = 2, 'primera vez: completar y autoevaluarse (2 calcomanías)');
+select pg_temp.verificar(registrar_mision(pg_temp.v('ana')::uuid, 'ingles-3', 'bosque-school', 4, 2) = 0, 'repetir sin mejorar no da calcomanías');
+select pg_temp.verificar(registrar_mision(pg_temp.v('ana')::uuid, 'ingles-3', 'bosque-school', 2, 2) = 1, 'mejorar da una calcomanía');
 select pg_temp.verificar(registrar_mision(pg_temp.v('ana')::uuid, 'ingles-3', 'bosque-school', 1, 2) = 0, 'mejorar solo una vez por misión');
-select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school', 0) = 15, 'Luis registra su misión aparte');
-select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school-2', 1, null, 'envio-luis-0001') = 15, 'envío con identificador: 15');
-select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school-2', 1, null, 'envio-luis-0001') = 15, 'el reintento responde lo mismo');
+select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school', 0) = 1, 'Luis registra su misión aparte');
+select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school-2', 1, null, 'envio-luis-0001') = 1, 'envío con identificador: una calcomanía');
+select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school-2', 1, null, 'envio-luis-0001') = 1, 'el reintento responde lo mismo');
 select pg_temp.verificar((select veces from progreso_misiones where estudiante_id = pg_temp.v('luis')::uuid and mision_id = 'bosque-school-2') = 1, 'el reintento no cuenta otra vez');
 select pg_temp.verificar((select count(*) from estrellas where estudiante_id = pg_temp.v('luis')::uuid and mision_id = 'bosque-school-2') = 1, 'el reintento no suma estrellas');
-select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school-2', 1, 2, 'envio-luis-0002') = 10, 'un envío nuevo de la misma misión sí cuenta');
+select pg_temp.verificar(registrar_mision(pg_temp.v('luis')::uuid, 'ingles-3', 'bosque-school-2', 1, 2, 'envio-luis-0002') = 1, 'un envío nuevo de la misma misión sí cuenta');
 select pg_temp.debe_fallar(format('select registrar_mision(%L, %L, %L, 0, null, %L)', pg_temp.v('ana'), 'ingles-3', 'bosque-school-2', 'envio-luis-0001'), 'un envío de Luis no vale para Ana');
 select pg_temp.debe_fallar('select * from envios_mision', 'el aparato no lee los envíos');
 select pg_temp.debe_fallar(format('select registrar_mision(%L, %L, %L, 0, 1)', pg_temp.v('luis'), 'ingles-3', 'inventada-1'), 'no se registran misiones inventadas');
 select pg_temp.debe_fallar(format('select registrar_mision(%L, %L, %L, 0, 1)', pg_temp.v('luis'), 'otra-cartilla', 'bosque-school'), 'no se registran misiones de otra cartilla');
-select pg_temp.verificar((select estrellas from total_estrellas where estudiante_id = pg_temp.v('ana')::uuid) = 65, 'total de Ana: 10 + 15 + 25 + 15 = 65');
+select pg_temp.verificar((select estrellas from total_estrellas where estudiante_id = pg_temp.v('ana')::uuid) = 5, 'total de Ana: 1 + 1 + 2 + 1 = 5 calcomanías');
 select pg_temp.verificar((select count(*) from dias_practica) = 2, 'un día de práctica por niño, sin hora');
 select pg_temp.verificar((select pg_typeof(actualizado)::text from progreso_misiones limit 1) = 'date', 'el progreso guarda fecha, no hora');
 select pg_temp.verificar((select count(*) from resultados_prueba) = 0, 'el niño no ve su resultado de prueba');
@@ -261,8 +281,8 @@ select pg_temp.verificar((select count(*) from colegios) = 1, 'coordinador solo 
 select pg_temp.verificar((select count(*) from estudiantes) = 0, 'coordinador no lee filas de estudiantes');
 select pg_temp.verificar((select count(*) from progreso_misiones) + (select count(*) from estrellas) + (select count(*) from dias_practica) = 0, 'coordinador no lee progreso, estrellas ni días por niño');
 select pg_temp.verificar((select count(*) from resultados_prueba) + (select count(*) from pruebas_grupo) + (select count(*) from cotejo) = 0, 'coordinador no ve pruebas ni cotejo');
-with x as (delete from estudiantes returning 1) select pg_temp.verificar((select count(*) from x) = 0, 'coordinador no borra niños');
-with x as (delete from grupos returning 1) select pg_temp.verificar((select count(*) from x) = 0, 'coordinador no borra grupos (borraría niños)');
+select pg_temp.debe_fallar('delete from estudiantes', 'coordinador no borra niños (019: nada se borra)');
+select pg_temp.debe_fallar('delete from grupos', 'coordinador no borra grupos (019: nada se borra)');
 select pg_temp.debe_fallar(format('select cambiar_pin(%L, %L)', pg_temp.v('ana'), '222'), 'coordinador no cambia PIN');
 select pg_temp.verificar(mi_perfil()->>'rol' = 'coordinador' and (select count(*) from perfiles) > 1, 'mi_perfil da el propio aunque se vean varios perfiles');
 select pg_temp.debe_fallar('select codigo from grupos', 'coordinador no lee grupos.codigo');
@@ -288,7 +308,7 @@ select pg_temp.verificar((select not con_cifras and ninos is null from cifras_gr
 select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
 update estudiantes set autorizacion = hoy_co() where autorizacion is null;
 select pg_temp.soy('00000000-0000-0000-0000-0000000000a3');
-select pg_temp.verificar((select con_cifras and ninos = 5 and autorizaciones = 5 and practicaron_semana = 2 and (estrellas->>'colaborar')::int = 45 from cifras_grupos()), 'cifras sumadas con 5 autorizados');
+select pg_temp.verificar((select con_cifras and ninos = 5 and autorizaciones = 5 and practicaron_semana = 2 and (estrellas->>'colaborar')::int = 3 from cifras_grupos()), 'cifras sumadas con 5 autorizados');
 select pg_temp.verificar((select (plan->'ingles-3/colores'->>'estado') = 'en-curso' and (incidencias->>'sin-sonido')::int = 1 from cifras_grupos()), 'plan e incidencias del grupo');
 select pg_temp.verificar((select count(*) from incidencias) = 1 and (select count(*) from planes_tema) = 1, 'coordinador lee incidencias y planes');
 -- Crea un grupo para Docente Tres y renueva su código.
@@ -359,9 +379,10 @@ select pg_temp.verificar((select count(*) from colegio_cartillas) = 0, 'el coleg
 select pg_temp.debe_fallar($$insert into cartillas (id, titulo) values ('x', 'X')$$, 'solo el dueño publica cartillas');
 select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
 select pg_temp.verificar((select count(*) from colegio_cartillas) = 1 and (select convenio from colegios) = 'Convenio 2027', 'el docente ve la versión y el convenio de su colegio');
--- El docente retira a un niño: se borra todo lo suyo.
-delete from estudiantes where id = pg_temp.v('ana')::uuid;
-select pg_temp.verificar((select count(*) from estudiantes) = 4, 'el docente retira a un niño');
+-- El docente archiva a un niño (019): ya no se borra; lo suyo se conserva.
+select pg_temp.debe_fallar(format('delete from estudiantes where id = %L', pg_temp.v('ana')), 'el docente tampoco borra niños');
+select archivar_estudiante(pg_temp.v('ana')::uuid);
+select pg_temp.verificar((select archivado_en is not null from estudiantes where id = pg_temp.v('ana')::uuid), 'el docente archiva a un niño');
 
 -- Cartilla no habilitada: un niño del colegio dos no registra misiones.
 select pg_temp.soy('00000000-0000-0000-0000-0000000000a2');
@@ -385,7 +406,7 @@ set role authenticated;
 
 -- ------------------------------------------- Sin sesión (anon)
 reset role;
-select pg_temp.verificar((select count(*) from estrellas where estudiante_id = pg_temp.v('ana')::uuid) + (select count(*) from resultados_prueba) = 0, 'retirar borra estrellas y prueba del niño');
+select pg_temp.verificar((select count(*) from estrellas where estudiante_id = pg_temp.v('ana')::uuid) > 0, 'archivar conserva las calcomanías del niño');
 set role anon;
 select pg_temp.debe_fallar('select * from grupos', 'visitante sin sesión no lee tablas');
 select pg_temp.debe_fallar('select * from cartillas', 'visitante sin sesión no lee cartillas');

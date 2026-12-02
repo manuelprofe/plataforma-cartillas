@@ -15,7 +15,8 @@ export function resaltar(texto: string, ingles: string[]): ReactNode {
   return texto.split(rx).map((trozo, i) => (i % 2 ? <b key={i} className="en">{trozo}</b> : <Fragment key={i}>{trozo}</Fragment>));
 }
 
-export function useCancion(audio: string, lineas: LineaLetra[]) {
+/** `raiz`: carpeta del paquete (con barra final); por omisión, la cartilla que ve el docente. */
+export function useCancion(audio: string, lineas: LineaLetra[], raiz?: string) {
   const el = useRef<HTMLAudioElement | null>(null);
   const [sonando, setSonando] = useState(false);
   const [activo, setActivo] = useState(-1);
@@ -36,7 +37,7 @@ export function useCancion(audio: string, lineas: LineaLetra[]) {
   };
 
   useEffect(() => {
-    const a = new Audio(base() + audio);
+    const a = new Audio((raiz ?? base()) + audio);
     a.preload = 'metadata';
     el.current = a;
     const alPlay = () => setSonando(true);
@@ -58,7 +59,7 @@ export function useCancion(audio: string, lineas: LineaLetra[]) {
       el.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [audio]);
+  }, [audio, raiz]);
 
   // Mientras suena se mira el reloj en cada cuadro: timeupdate solo avisa unas cuatro veces por segundo.
   useEffect(() => {

@@ -15,7 +15,7 @@ import { Icono } from './Icono';
 import { Tarjetas, ListaEstrellas } from './Imprimibles';
 import { AvanceGrupo } from './tablero/AvanceGrupo';
 import { InformePeriodo } from './tablero/Informe';
-import { TareasGrupo } from './Tareas';
+import { TareasGrupo } from './PanelTareas';
 import { HoyEnMiMes } from './calendario/MiMes';
 import { FraseDelDia } from './goma/Goma';
 import { cargarIndice, cargarTema } from '../materiales/datos';

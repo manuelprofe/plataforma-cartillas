@@ -27,6 +27,12 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - ElevenLabs: secreto del entorno (`ELEVENLABS_API_KEY=proxy-injected`); 40.000 créditos al mes.
   Usar Kokoro para borradores y ElevenLabs solo para guías y frases clave.
 - Agentes en `.claude/agents/` (Sonnet/Haiku); Opus orquesta. Si no tienen cupo, Opus lo hace.
+- En el PC de Manuel (Windows): repo en `Documentos/plataforma-cartillas`; Playwright global
+  (`npm i -g playwright`), LibreOffice en su carpeta y `pdftotext` de Git sirven a las pruebas de
+  PDF y Word (`paginasPdf`, `textoPdf`, `aPdf`, `PYTHON` en `scripts/pruebas/comun.mjs`). Base de
+  datos sin instalar Postgres: `npm i --no-save embedded-postgres pg` y
+  `node herramientas/prueba_bd.mjs supabase/prueba_local.sql` (186 comprobaciones, 1 dic) o
+  `supabase/prueba_019.sql`. Ollama local (gemma3:4b, qwen2.5:7b) para borradores de texto.
 - Pruebas: copiar `.env.example` a `.env` (sin él fallan las de adultos), `npm run build`, luego
   `node scripts/pruebas/<nombre>.mjs` (estudiante, docente, biblioteca, materiales, rutas, adultos,
   multicartilla, docente-cartillas, plan-grupo…). `gama-baja.mjs` mide las plantillas en un celular
@@ -51,7 +57,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   `operacion-silabas-leer.mjs`. DiBrilla sirve en español: con la voz `es-*` usa `palabra.es`, y
   con `leer: true` la palabra se ve escrita desde el principio para leerla en voz alta), `src/progreso.ts`, `src/nube.ts`,
   `src/entrada/` (tarjeta, código, QR, clave de dibujos), `src/sinConexion.ts`.
-- **Adultos:** `src/adultos/Adultos.tsx` (rutas por rol), `Docente.tsx`, `Materiales.tsx`
+- **Adultos:** `src/adultos/Adultos.tsx` (rutas por rol), `PanelDocente.tsx`, `Materiales.tsx`
   (Planear), `Biblioteca.tsx`, `Colegio.tsx` (coordinador; Uso y avance es un tablero por grado
   con cifras de `cifras_grupos`, imprimible en una hoja), `Plataforma.tsx` (dueño),
   componentes base en `base.tsx` y `comun.tsx`.
@@ -66,7 +72,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   `PRUEBA` de `progreso.ts`, que no guarda ni sube nada. Juegos propios: plantillas de palabras
   (`src/sala/propios.ts`). Planeaciones y juegos suben a la cuenta del docente con
   `src/adultos/nubeCreaciones.ts` (tabla `creaciones_docente`, migración 014). Entregas al coordinador (migración 015): `src/adultos/entregas.ts`, botón en la planeación
-  (`EntregarPlan` en `src/armador/Armador.tsx`) y pestaña Planeaciones del coordinador (`src/adultos/Entregas.tsx`);
+  (`EntregarPlan` en `src/armador/Armador.tsx`) y pestaña Planeaciones del coordinador (`src/adultos/PanelEntregas.tsx`);
   prueba `scripts/pruebas/entregas.mjs`. Planear muestra todo el pensum
   (ficha del tema en `/docente/planear/tema/<cartilla>/<unidad>`). Prueba: `scripts/pruebas/sala.mjs`.
 - **Materiales del docente por tema (28 nov):** `herramientas/materiales_unidad.py <cartilla>` vuelve
@@ -89,7 +95,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   lugar por periodo, leyendas) y las claves que los agentes marcaron dudosas (mate 4: geometría y
   datos). Después: mapas por periodo (Canva) y juegos de los periodos 2 a 4 (ficha aprobada).
 - **Tareas y puerta de materias (28 nov, migración 016, ficha `docs/fichas/tareas-y-materias.md`):**
-  docente en `src/adultos/tareas.ts` y `Tareas.tsx` (panel del grupo) más "Dejar de tarea" en la
+  docente en `src/adultos/tareas.ts` y `PanelTareas.tsx` (panel del grupo) más "Dejar de tarea" en la
   Sala; niño en `src/entrada/Puerta.tsx` (pantalla `/materias`), `materiasDe`/`tareasDe`/`traerTareas`
   en `src/perfiles.ts` y botones del mapa en `src/App.tsx`. Sin la 016 todo se calla. Pruebas:
   `puerta-tareas.mjs` y `tareas-docente.mjs`.
@@ -125,6 +131,13 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   `materiales_a_json.py`, `importar/`).
 - **Documentos de diseño y pedagogía:** `docs/diseno/esqueleto.md` (tandas 5 y 6 en §8),
   `docs/pedagogia/` (materiales, canciones, catálogo de interfaces).
+
+## Canciones del niño y cartillas nuevas (2 dic)
+- `/canciones` (ficha `docs/fichas/canciones-nino.md`): botón con nota musical en el mapa si
+  `cartilla.canciones` existe (inglés 3 trae 3). `src/canciones/Canciones.tsx`; prueba `canciones.mjs`.
+- Formato de cartilla: `docs/diseno/formato-cartilla.md`. `herramientas/nueva_cartilla.py <id>` crea
+  el borrador (copia transición de la materia) y `validar_cartilla.py <id>` revisa el paquete.
+  `cartilla_desde_molde.py` ya no hereda las canciones del molde.
 
 ## Pendientes conocidos
 
@@ -210,4 +223,3 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
   reactiva colegios en su ficha; el coordinador elige si incluir grupos archivados; "Descargar en Excel" en los
   tres tableros (`src/adultos/tablero/excel.ts`, .xlsx sin librería). Todo lee con respaldo si la 019 aún no está.
 - Pendiente de la ficha: foto mensual del avance (otra migración) y ver el avance de un grupo archivado sin sacarlo.
-- Ojo: `scripts/pruebas/calendario.mjs` falla también sin estos cambios (depende de la fecha); revisar.

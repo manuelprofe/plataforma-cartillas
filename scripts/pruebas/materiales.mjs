@@ -17,7 +17,7 @@ const foto = (p, n) => p.screenshot({ path: `${CAPTURAS}/mat-${n}.png` });
 
 const cartilla = json('cartilla.json');
 const indice = json('materiales/indice.json');
-const md = (t) => readFileSync(`docs/pedagogia/materiales/${t}.md`, 'utf8');
+const md = (t) => readFileSync(`docs/pedagogia/materiales/${t}.md`, 'utf8').replace(/\r\n/g, '\n');
 const TEMAS = { escuela: 'escuela', colores: 'colores', numeros: 'numeros' };
 const docs = Object.fromEntries(Object.keys(TEMAS).map((t) => [t, json(`materiales/${t}.json`)]));
 const todosLosBloques = (d) => d.materiales.flatMap((m) => m.bloques);
@@ -41,7 +41,7 @@ comprobar(idCanciones.every((c) => c.bloques[0].lineas.length > 10 && existsSync
 comprobar(indice.temas.find((t) => t.id === 'cuerpo').estado === 'listo' && indice.temas.find((t) => t.id === 'cuerpo').materiales.some((m) => m.tipo === 'cancion'), 'cuerpo trae sus materiales y conserva su canción');
 const swFuente = readFileSync('dist/sw.js', 'utf8');
 comprobar(!/materiales\/|canciones\//.test(swFuente.split('"cartillas"')[0]) && !/assets\/(Material|Proyectar|Adultos)-/.test(swFuente.split('"cartillas"')[0]), 'el service worker del niño no instala materiales, canciones ni el código de la plantilla');
-comprobar(!/materiales|canciones/.test(readFileSync(PAQ + 'cartilla.json', 'utf8')), 'cartilla.json (lo que baja el niño) no nombra materiales ni canciones');
+comprobar(!/materiales/.test(readFileSync(PAQ + 'cartilla.json', 'utf8')), 'cartilla.json (lo que baja el niño) no nombra materiales; sí sus canciones (ficha canciones-nino.md)');
 
 // ---------------------------------------------------------------- 2. Navegador
 

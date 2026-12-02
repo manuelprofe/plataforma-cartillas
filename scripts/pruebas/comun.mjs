@@ -184,7 +184,7 @@ export async function adultoPorRuta(contexto) {
 // (Git para Windows lo trae). LibreOffice se busca en el PATH o en su carpeta de Windows.
 
 /** Texto de un PDF (pdftotext -layout). */
-export const textoPdf = (ruta) => execFileSync('pdftotext', ['-layout', ruta, '-']).toString();
+export const textoPdf = (ruta) => execFileSync('pdftotext', ['-enc', 'UTF-8', '-layout', ruta, '-']).toString();
 
 /** Páginas de un PDF. */
 export function paginasPdf(ruta) {

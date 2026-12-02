@@ -587,11 +587,13 @@ function unirProgreso(cuenta: Progreso, otro: Progreso): Progreso {
  * encendido en cualquiera de los dos lados queda encendido; álbum y repaso se unen) y el
  * invitado queda vacío. Sus misiones entran en la cola para que la cuenta las cuente también.
  */
-export function sumarInvitadoA(perfil: string) {
+export function sumarInvitadoA(perfil: string, misionesDeLaCartilla?: Set<string>) {
   if (perfil === INVITADO) return;
   const invitado = progresoDe(INVITADO);
   escribir(perfil, unirProgreso(progresoDe(perfil), invitado));
-  for (const [mision, r] of Object.entries(invitado.misiones)) encolar({ mision, errores: r.mejorErrores, ...(r.autoeval ? { autoeval: r.autoeval } : {}) }, perfil);
+  // Solo suben las misiones de la cartilla cargada (la del niño): las de otra materia que jugó el
+  // invitado la base las rechazaría y se perderían en la cola. En el aparato quedan igual.
+  for (const [mision, r] of Object.entries(invitado.misiones)) if (!misionesDeLaCartilla || misionesDeLaCartilla.has(mision)) encolar({ mision, errores: r.mejorErrores, ...(r.autoeval ? { autoeval: r.autoeval } : {}) }, perfil);
   // Con respaldo de 7 días: la familia puede deshacerlo (se ve en "Sin tarjeta").
   respaldar(INVITADO, invitado);
   escribir(INVITADO, VACIO);

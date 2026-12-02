@@ -23,7 +23,7 @@ cuántas veces escuchó.
 `titulo`, `icono`, `audio` y `letra` (el `canciones/<tema>.letra.json` que ya usan los materiales).
 Inglés 3 trae tres: colores, números y el cuerpo. Una cartilla sin canciones no muestra el botón.
 
-**Sin conexión:** el audio y la letra se nombran en `cartilla.json`, así que el trabajador sin
+**Sin conexión (aprobado por Manuel el 1 dic):** el audio y la letra se nombran en `cartilla.json`, así que el trabajador sin
 conexión los guarda con la cartilla (en inglés 3, unos 1,8 MB más, que se bajan en segundo plano
 después de la primera carga; la primera carga sigue igual).
 

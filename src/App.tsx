@@ -16,7 +16,7 @@ import { Cinematica } from './Cinematica';
 import { Familia } from './Familia';
 import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
-import { cartillaDe, elegirCartillaInvitado, elegirMateria, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
+import { cartillaDe, elegirCartillaInvitado, elegirMateria, volverAMateriaDelGrupo, traerAvanceDe, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
 import { navegar, useRuta, volver } from './navegacion';
 import { Quien } from './entrada/Quien';
 import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
@@ -230,15 +230,25 @@ export function App() {
         reconocerVoz(c.territorios.flatMap((t) => t.misiones.filter((m) => m.plantilla === 'di-brilla').map((m) => m.id)));
         configurarVoz(BASE, c.voz);
         setCargada({ id: cartillaId, datos: c });
+        traerAvanceDe(activo, c.id);
       })
-      .catch(() => vigente && setFallo(true));
+      .catch(() => {
+        if (!vigente) return;
+        // Eligió en la puerta una materia que este aparato no guardó y no hay red: vuelve a la de su grupo.
+        if (activo !== INVITADO && volverAMateriaDelGrupo(activo)) {
+          setAMateria(true);
+          return;
+        }
+        setFallo(true);
+      });
     return () => {
       vigente = false;
     };
   }, [cartillaId, BASE]);
 
   // El service worker guarda para jugar sin red solo las cartillas de los niños de este aparato.
-  const enUso = [cartillaId, ...perfiles.map((p) => cartillaDe(p.id))].join();
+  // Con varias materias en el grupo se guardan todas: en la puerta puede elegir cualquiera sin red.
+  const enUso = [cartillaId, ...perfiles.flatMap((p) => [cartillaDe(p.id), ...materiasDe(p.id)])].join();
   useEffect(() => fijarCartillasEnUso(enUso.split(',')), [enUso]);
 
   // Llegó la materia que eligió en la puerta: a su mapa (o a elegir personaje).
@@ -446,7 +456,7 @@ export function App() {
           misiones={territorio.misiones.filter((m) => progresoDe(INVITADO).misiones[m.id])}
           onSi={() => {
             setUniendo(true);
-            sumarInvitado(activo);
+            sumarInvitado(activo, new Set(territorio.misiones.map((m) => m.id)));
           }}
           onNo={() => {
             noEsMio(activo);

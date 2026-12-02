@@ -116,9 +116,8 @@ export async function subir(): Promise<void> {
   for (const id of tocados) await traer(id).catch(() => undefined);
 }
 
-/** Trae lo que la cuenta tiene en Supabase y lo suma al progreso del aparato. */
-export async function traer(estudiante: string): Promise<void> {
-  const cartilla = cartillaActual();
+/** Trae lo que la cuenta tiene en Supabase de una cartilla (por omisión, la cargada) y lo suma al progreso del aparato. */
+export async function traer(estudiante: string, cartilla = cartillaActual()): Promise<void> {
   if (!cartilla) return;
   const filtro = `estudiante_id=eq.${encodeURIComponent(estudiante)}&cartilla_id=eq.${encodeURIComponent(cartilla)}`;
   const [misiones, estrellas] = await Promise.all([

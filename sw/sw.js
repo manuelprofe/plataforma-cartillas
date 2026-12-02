@@ -297,12 +297,36 @@ async function buscar(nombreCache, clave) {
 }
 
 /**
+ * Un <audio> pide los bytes por partes (Range). Safari no reproduce un medio del trabajador si
+ * recibe el archivo entero con 200: se responde 206 con el trozo pedido (como rangeRequests de Workbox).
+ */
+async function trozo(respuesta, rango) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(rango.trim());
+  if (!m || (m[1] === '' && m[2] === '')) return respuesta;
+  const datos = await respuesta.blob();
+  const total = datos.size;
+  const desde = m[1] === '' ? Math.max(0, total - Number(m[2])) : Number(m[1]);
+  const hasta = m[1] !== '' && m[2] !== '' ? Math.min(Number(m[2]), total - 1) : total - 1;
+  if (desde >= total || desde > hasta) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${total}` } });
+  }
+  const parte = datos.slice(desde, hasta + 1);
+  const cabeceras = new Headers(respuesta.headers);
+  cabeceras.set('Content-Range', `bytes ${desde}-${hasta}/${total}`);
+  cabeceras.set('Content-Length', String(parte.size));
+  return new Response(parte, { status: 206, statusText: 'Partial Content', headers: cabeceras });
+}
+
+/**
  * Caché primero; si no está, red. Lo que llega de la red se guarda (si es válido) sin
  * hacer esperar la respuesta, y un fallo al guardar (cuota llena) no la rompe.
  */
 async function cachePrimero(evento, nombreCache, clave) {
   const guardada = await buscar(nombreCache, clave);
-  if (guardada) return guardada;
+  if (guardada) {
+    const rango = evento.request.headers.get('range');
+    return rango ? trozo(guardada, rango) : guardada;
+  }
   const respuesta = await fetch(evento.request);
   const copia = respuesta.clone();
   evento.waitUntil(

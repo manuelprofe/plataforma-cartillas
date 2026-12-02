@@ -61,6 +61,8 @@ grant usage on schema public to anon, authenticated;
 \i supabase/migraciones/018-misiones-ingles-0-periodo-2.sql
 \i supabase/migraciones/019-nada-se-borra.sql
 \i supabase/migraciones/019-nada-se-borra.sql
+\i supabase/migraciones/020-cortar-aparatos.sql
+\i supabase/migraciones/020-cortar-aparatos.sql
 
 -- Datos: dos colegios; en el uno, dos docentes y un coordinador; en el dos, un docente y un
 -- coordinador; el dueño; tres aparatos anónimos; dos adultos que llegan por invitación.
@@ -510,5 +512,28 @@ select pg_temp.verificar((select not hecha from mis_tareas(pg_temp.v('luis')::uu
 select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
 select quitar_tarea(pg_temp.v('tarea2')::uuid);
 select pg_temp.verificar((select count(*) from tareas_grupo) = 1, 'el docente quita una tarea');
+
+-- ------------------------------------------- 020: colegio desactivado y grupo archivado cortan a los aparatos ya unidos
+reset role;
+update colegios set activo = false where id = '10000000-0000-0000-0000-000000000001';
+set role authenticated;
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b8');
+select pg_temp.debe_fallar(format('select * from mis_tareas(%L)', pg_temp.v('luis')), 'colegio desactivado: el aparato ya unido no ve tareas');
+select pg_temp.debe_fallar(format('select registrar_mision(%L, %L, %L, 0)', pg_temp.v('luis'), 'ingles-3', 'bosque-school'), 'colegio desactivado: el aparato ya unido no sube misiones');
+select pg_temp.verificar((select count(*) from progreso_misiones) = 0, 'colegio desactivado: el aparato no lee el avance');
+reset role;
+update colegios set activo = true where id = '10000000-0000-0000-0000-000000000001';
+set role authenticated;
+select pg_temp.verificar((select count(*) from mis_tareas(pg_temp.v('luis')::uuid)) >= 1, 'reactivado: el aparato vuelve a ver sus tareas');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select archivar_grupo(pg_temp.v('grupo1')::uuid);
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b8');
+select pg_temp.debe_fallar(format('select registrar_mision(%L, %L, %L, 0)', pg_temp.v('luis'), 'ingles-3', 'bosque-school'), 'grupo archivado: el aparato ya no sube misiones');
+reset role;
+select pg_temp.verificar((select count(*) from sesiones_estudiante s join estudiantes e on e.id = s.estudiante_id where e.grupo_id = pg_temp.v('grupo1')::uuid) = 0, 'archivar el grupo suelta los aparatos de sus niños');
+select pg_temp.verificar((select count(*) from progreso_misiones where estudiante_id = pg_temp.v('luis')::uuid) > 0, 'archivar el grupo conserva el avance');
+set role authenticated;
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select archivar_grupo(pg_temp.v('grupo1')::uuid, false);
 reset role;
 \echo TODAS LAS PRUEBAS PASARON

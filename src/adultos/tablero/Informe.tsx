@@ -26,6 +26,7 @@ interface Lectura { progreso: Progreso[]; estrellas: Estrella[]; dias: Dia[]; sa
 
 type Periodo = { desde: string; hasta: string };
 const LLAVE_PERIODOS = 'cuaderno.periodos';
+/** Se borra al cerrar sesión (src/adultos/docente.ts). */
 const LLAVE_OBS = 'cuaderno.observaciones';
 /** Calendario A habitual en Colombia; el docente corrige las fechas y quedan guardadas. */
 function periodosPorDefecto(a: number): Record<string, Periodo> {
@@ -58,9 +59,11 @@ async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<
   const c = encodeURIComponent(cartilla);
   const ids = ninos.map((n) => n.id).join(',');
   const rango = (campo: string) => `${campo}=gte.${p.desde}&${campo}=lte.${p.hasta}`;
+  // estrellas.creado lleva hora: "hasta el 15" debe incluir todo el 15 (hora de Colombia).
+  const rangoHora = (campo: string) => `${campo}=gte.${p.desde}T00:00:00-05:00&${campo}=lt.${encodeURIComponent(new Date(Date.parse(`${p.hasta}T00:00:00-05:00`) + 864e5).toISOString())}`;
   const [progreso, estrellas, dias, sala, plan, pensum, indice, identidad] = await Promise.all([
     ids ? leer<Progreso>('progreso_misiones', `select=estudiante_id,mision_id,mejor_errores,autoeval,actualizado&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rango('actualizado')}`) : [],
-    ids ? leer<Estrella>('estrellas', `select=estudiante_id,motivo,cantidad&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rango('creado')}`) : [],
+    ids ? leer<Estrella>('estrellas', `select=estudiante_id,motivo,cantidad&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rangoHora('creado')}`) : [],
     ids ? leer<Dia>('dias_practica', `select=estudiante_id,fecha&estudiante_id=in.(${ids})&${rango('fecha')}`) : [],
     cargarSala().then((cs) => cs.find((x) => x.id === cartilla) ?? null).catch(() => null),
     cargarPlan(grupo.id, cartilla).catch(() => [] as PlanTema[]),
@@ -118,7 +121,7 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
             <Boton variante="primario" icono="imprimir" onClick={() => imprimir('grupo')}>Imprimir el grupo</Boton>
             <Boton icono="imprimir" disabled={!conCuenta.length} onClick={() => imprimir('ninos')}>Imprimir hojas de los niños</Boton>
           </div>
-          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir. Las observaciones se guardan solo en este aparato.</p>
+          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir. Las observaciones se guardan solo en este aparato y se borran al cerrar sesión.</p>
         </Panel>
       </div>
       <Cargado carga={carga}>

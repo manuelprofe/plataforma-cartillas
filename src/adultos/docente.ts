@@ -120,6 +120,12 @@ export function olvidarLecturas() {
 alCerrarSesion(() => {
   olvidarLecturas();
   pines.clear();
+  // Observaciones del informe de periodo (texto sobre niños): no quedan en un computador compartido.
+  try {
+    localStorage.removeItem('cuaderno.observaciones');
+  } catch {
+    // Nada que borrar.
+  }
 });
 
 /** Si la lectura falló por falta de red y hay una copia, la devuelve; si no, vuelve a lanzar el error. */

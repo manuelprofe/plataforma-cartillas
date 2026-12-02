@@ -128,5 +128,9 @@ export async function sincronizarCreaciones<T extends Creacion>(f: FuenteCreacio
       resultado.push(conDueno(l));
     }
   }
-  f.poner([...enNube.values(), ...resultado]);
+  // Lo que el docente creó mientras se subía (no estaba en la foto inicial) no se pierde: se queda
+  // y sube en la próxima sincronización.
+  const vistos = new Set(locales.map((l) => l.id));
+  const nuevas = f.leer().filter((l) => !vistos.has(l.id) && !enNube.has(l.id));
+  f.poner([...enNube.values(), ...resultado, ...nuevas]);
 }

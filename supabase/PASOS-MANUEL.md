@@ -122,3 +122,9 @@ Proyecto: https://supabase.com/dashboard → proyecto `jpwwmzfhbdnzsvwuciqa`. Ha
     quedan para los tableros. Desde la plataforma ya no se borran colegios, grupos ni niños.
 
 Al terminar, avisar en el chat qué pasos quedaron hechos y si alguno dio error (copiar el mensaje).
+
+## Migración 020 (cortar los celulares de un colegio desactivado o un grupo archivado)
+
+26. **SQL Editor** → New query → pegar todo `supabase/migraciones/020-cortar-aparatos.sql` → Run.
+    Probada en local (`supabase/prueba_local.sql`, 193 comprobaciones). Con ella, desactivar un colegio
+    o archivar un grupo también corta a los celulares de niños que ya habían entrado; el avance queda.

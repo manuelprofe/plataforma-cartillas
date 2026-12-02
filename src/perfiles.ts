@@ -152,6 +152,17 @@ export function elegirMateria(id: string, cartilla: string) {
   if (materiasDe(id).includes(cartilla)) actualizar(id, { materia: cartilla });
 }
 
+/**
+ * La materia elegida no abrió (sin red y sin guardar): vuelve a la del grupo. Devuelve si cambió algo,
+ * para que la app no se quede en "no se pudo abrir" con una materia que nunca va a abrir sin internet.
+ */
+export function volverAMateriaDelGrupo(id: string): boolean {
+  const p = perfilDe(id);
+  if (!p?.materia || p.materia === p.cartilla) return false;
+  actualizar(id, { materia: undefined });
+  return true;
+}
+
 /** Tareas pendientes de un niño (las hechas se esconden). */
 export const tareasDe = (id: string): TareaNino[] => (perfilDe(id)?.tareas ?? []).filter((t) => !t.hecha);
 
@@ -249,7 +260,8 @@ export async function entrarConPin(nino: Cara & { codigo: string }, pin: string)
         const huella = { sal, valor: await huellaDe(sal, nino.id, pin) };
         const datos: PerfilNino = { ...guardado, id: nino.id, apodo: nino.apodo, avatar: nino.avatar, grupo: nino.grupo, cartilla: nino.cartilla ?? guardado?.cartilla, materias: nino.materias ?? guardado?.materias, codigo: nino.codigo, huella, fallos: 0, esperaHasta: undefined };
         guardar(guardado ? perfiles.map((p) => (p.id === nino.id ? datos : p)) : [...perfiles, datos]);
-        void nube.traer(nino.id).catch(() => undefined);
+        // La cartilla del niño, no la que estaba cargada en el aparato (puede ser otra materia).
+        void nube.traer(nino.id, cartillaDe(nino.id)).catch(() => undefined);
         void traerTareas(true);
       }
       return r;
@@ -281,8 +293,8 @@ export function noEsMio(id: string) {
   actualizar(id, { noEsMio: misionesInvitado() });
 }
 
-export function sumarInvitado(id: string) {
-  sumarInvitadoA(id);
+export function sumarInvitado(id: string, misionesDeLaCartilla?: Set<string>) {
+  sumarInvitadoA(id, misionesDeLaCartilla);
   guardar(perfiles.map((p) => ({ ...p, noEsMio: undefined })));
   sincronizar();
 }
@@ -327,4 +339,12 @@ export async function quitarPerfil(id: string, descartar = false): Promise<'ok' 
   guardar(perfiles.filter((p) => p.id !== id));
   olvidarProgreso(id);
   return 'ok';
+}
+
+/** Al abrir otra materia de un niño con cuenta, trae su avance de esa cartilla (sin red no pasa nada). */
+const traidas = new Set<string>();
+export function traerAvanceDe(id: string, cartilla: string) {
+  if (id === INVITADO || !perfilDe(id) || traidas.has(`${id}/${cartilla}`)) return;
+  traidas.add(`${id}/${cartilla}`);
+  void import('./nube').then((nube) => nube.traer(id, cartilla)).catch(() => traidas.delete(`${id}/${cartilla}`));
 }

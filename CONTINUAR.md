@@ -150,16 +150,16 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - IA local: llamar a Ollama solo con `fabrica-videos/fabrica/ia_local.py --tarea "…"`; queda en la
   bitácora que Manuel ve en la Mesa de montaje (`/ia`).
 
-## Actualización visual (5 dic, en curso)
+## Actualización visual (5 dic; sesión cerrada a las 12:50)
 
 - Regla de Manuel: antes de que se acabe el contexto, los créditos o la sesión, y al cerrar un hilo,
   dejar esta sección al día (qué se hizo, qué falta, dónde está) para no releer la conversación.
 - Look aprobado (5 dic): personajes 3D "estilo película" de Antigravity como guía, construidos en
   Blender para que caminen. Referencias: `fabrica-videos/visuales-ia/personajes/propuesta-3d-*.png`.
-- Caminado listo y aprobado por Manuel (Cuadrito con lentes, cejas en relieve, boca cálida) para Cuadrito, Goma y Postal: `fabrica-videos/visuales-ia/caminar/`
+- Caminado listo y aprobado por Manuel (Cuadrito con lentes, Goma con rosita roja y boca abierta, cejas en relieve, boca cálida, manos con dedos) para Cuadrito, Goma y Postal: `fabrica-videos/visuales-ia/caminar/`
   (`personaje_camina.py`, se usa con `bash armar.sh <cuadrito|goma|postal>`; sale `r-<n>/` sin
   sombra, `s-<n>/` con sombra, `<n>-camina.gif`, 8 cuadros, vistas `se` y `so`).
-- Falta: Renglón (gusano, necesita otro esqueleto), vistas de espalda (`ne`, `no`) para los mapas,
+- Siguiente paso: Renglón (gusano, necesita otro esqueleto), vistas de espalda (`ne`, `no`) para los mapas,
   mapas y misiones con el look nuevo, paisajes río, bosque y páramo. Tablero de juegos de pensar:
   conceptos en `visuales-ia/juegos-de-pensar/` (Manuel prefiere los colores del A).
 - Nada de esto está en la plataforma todavía: subirlo solo con permiso de Manuel.

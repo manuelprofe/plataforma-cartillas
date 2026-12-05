@@ -20,7 +20,7 @@ import '../calendario/calendario.css';
 import './informe.css';
 
 interface Progreso { estudiante_id: string; mision_id: string; mejor_errores: number; autoeval: number | null; actualizado: string }
-interface Estrella { estudiante_id: string; motivo: string; cantidad: number }
+interface Estrella { estudiante_id: string; motivo: string; cantidad: number; mision_id?: string | null }
 interface Dia { estudiante_id: string; fecha: string }
 interface Lectura { progreso: Progreso[]; estrellas: Estrella[]; dias: Dia[]; sala: CartillaJuegos | null; plan: PlanTema[]; pensum: Pensum | null; indice: Indice | null; identidad: IdentidadColegio | null }
 
@@ -62,8 +62,10 @@ async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<
   // estrellas.creado lleva hora: "hasta el 15" debe incluir todo el 15 (hora de Colombia).
   const rangoHora = (campo: string) => `${campo}=gte.${p.desde}T00:00:00-05:00&${campo}=lt.${encodeURIComponent(new Date(Date.parse(`${p.hasta}T00:00:00-05:00`) + 864e5).toISOString())}`;
   const [progreso, estrellas, dias, sala, plan, pensum, indice, identidad] = await Promise.all([
-    ids ? leer<Progreso>('progreso_misiones', `select=estudiante_id,mision_id,mejor_errores,autoeval,actualizado&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rango('actualizado')}`) : [],
-    ids ? leer<Estrella>('estrellas', `select=estudiante_id,motivo,cantidad&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rangoHora('creado')}`) : [],
+    // Sin filtro de fecha: `actualizado` salta a la última repetición (hallazgo 5b). El periodo de
+    // cada misión lo dice su estrella de "completar", que se da una sola vez, la primera.
+    ids ? leer<Progreso>('progreso_misiones', `select=estudiante_id,mision_id,mejor_errores,autoeval,actualizado&cartilla_id=eq.${c}&estudiante_id=in.(${ids})`) : [],
+    ids ? leer<Estrella>('estrellas', `select=estudiante_id,motivo,cantidad,mision_id&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rangoHora('creado')}`) : [],
     ids ? leer<Dia>('dias_practica', `select=estudiante_id,fecha&estudiante_id=in.(${ids})&${rango('fecha')}`) : [],
     cargarSala().then((cs) => cs.find((x) => x.id === cartilla) ?? null).catch(() => null),
     cargarPlan(grupo.id, cartilla).catch(() => [] as PlanTema[]),
@@ -71,7 +73,9 @@ async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<
     cargarIndice().catch(() => null),
     identidadColegio(grupo.colegio_id).catch(() => null),
   ]);
-  return { progreso, estrellas, dias, sala, plan, pensum, indice, identidad };
+  const primeraVez = new Set(estrellas.filter((e) => e.motivo === 'completar' && e.mision_id).map((e) => `${e.estudiante_id}|${e.mision_id}`));
+  const delPeriodo = progreso.filter((x) => primeraVez.has(`${x.estudiante_id}|${x.mision_id}`));
+  return { progreso: delPeriodo, estrellas, dias, sala, plan, pensum, indice, identidad };
 }
 
 export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; ninos: Nino[]; docente?: string }) {

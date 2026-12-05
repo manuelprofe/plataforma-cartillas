@@ -142,7 +142,13 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 ## Revisión y auditoría (2–3 dic)
 - Hallazgos y su estado: `docs/revision/2026-12-03-hallazgos.md`; auditoría: `docs/revision/2026-12-03-auditoria.md`
   (repetible con `node scripts/pruebas/auditoria.mjs`). Migración 020 aplicada por Manuel el 2 dic.
-- Rama unida con main el 2 dic. Falta: Android real, contraste y teclado en adultos, hallazgo 5b del informe.
+- Rama unida con main el 2 dic. 5 dic: contraste y teclado de adultos medidos y cerrados
+  (`scripts/pruebas/accesibilidad-adultos.mjs`; rosa de Goma `--a-goma` ahora #b23c5e) y hallazgo 5b
+  corregido (el informe toma el periodo de la estrella de "completar"). Falta: Android real (Manuel).
+- Guía docente: `herramientas/guia-docentes/guia.html` (3 hojas, con lo nuevo de diciembre);
+  `node herramientas/guia-docentes/pdf.mjs` escribe `public/guias/guia-docentes.pdf`.
+- IA local: llamar a Ollama solo con `fabrica-videos/fabrica/ia_local.py --tarea "…"`; queda en la
+  bitácora que Manuel ve en la Mesa de montaje (`/ia`).
 
 ## Pendientes conocidos
 

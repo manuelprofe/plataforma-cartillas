@@ -22,8 +22,8 @@ de `scripts/pruebas/` (pasan dos veces seguidas). La base se probó con
 | Claves privadas en el repositorio o el paquete | Ninguna (solo la clave pública de Supabase) | Sí |
 | Seguridad por filas | 193 comprobaciones en local: un docente no ve grupos ajenos, nadie ve otro colegio, el aparato solo ve a sus niños; con la 020, colegio desactivado y grupo archivado cortan también a los aparatos ya unidos | Sí, cuando Manuel aplique la 020 |
 | Datos de menores (Ley 1581) | Del niño solo: apodo, personaje, grupo, huella del PIN (no el PIN), progreso, calcomanías y días de práctica (fecha sin hora). Sin correo ni grabaciones de voz. Las observaciones del docente en el informe quedan solo en su aparato y ahora se borran al cerrar sesión | Sí |
-| Contraste de texto (4,5:1) | No medido en esta auditoría | No medido |
-| Teclado y foco en adultos | No medido en esta auditoría (Proyectar sí funciona con teclado) | No medido |
+| Contraste de texto (4,5:1) en adultos | 5 dic, `accesibilidad-adultos.mjs` (16 pantallas a 390 y 1280 px): solo fallaba el rosa de Goma (#c94a6d, 4,48:1); pasó a #b23c5e (5,2:1 o más) | Sí |
+| Teclado y foco en adultos | 5 dic, misma prueba: todo lo que se toca se alcanza con Tab y el foco se ve en cada parada (16 pantallas) | Sí |
 | Android real: micrófono, modo avión e instalación | Necesita un celular de verdad | Pendiente (Manuel) |
 
 ## Correcciones obligatorias antes de abrir a más colegios
@@ -32,5 +32,5 @@ de `scripts/pruebas/` (pasan dos veces seguidas). La base se probó con
 2. Probar en un Android real: instalar, jugar, modo avión, canciones y micrófono (DiBrilla).
 3. Pegar los correos en español de `supabase/correos/` (paso 9).
 
-Pendientes no obligatorios: contraste y teclado en los paneles de adultos; el informe de periodo con
-misiones repetidas (hallazgo 5b); los menores de la revisión.
+Pendientes no obligatorios: los menores de la revisión. (Contraste, teclado y el hallazgo 5b quedaron
+cerrados el 5 dic.)

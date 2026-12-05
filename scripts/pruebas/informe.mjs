@@ -18,7 +18,11 @@ const PROGRESO = [
   { estudiante_id: 'e1', mision_id: 'bosque-colors', mejor_errores: 3, autoeval: 2, actualizado: `${antes(3)}T10:00:00Z` },
   { estudiante_id: 'e2', mision_id: 'bosque-school', mejor_errores: 0, autoeval: 2, actualizado: `${antes(4)}T10:00:00Z` },
 ];
-const ESTRELLAS = [{ estudiante_id: 'e0', motivo: 'participar', cantidad: 2 }, { estudiante_id: 'e0', motivo: 'completar', cantidad: 1 }, { estudiante_id: 'e2', motivo: 'colaborar', cantidad: 1 }];
+// Misión hecha en un periodo anterior y repetida ahora (hallazgo 5b): su `actualizado` cae en este
+// periodo, pero su estrella de completar no; no debe contarse.
+PROGRESO.push({ estudiante_id: 'e2', mision_id: 'bosque-colors', mejor_errores: 0, autoeval: 3, actualizado: `${antes(1)}T10:00:00Z` });
+const ESTRELLAS = [{ estudiante_id: 'e0', motivo: 'participar', cantidad: 2 }, { estudiante_id: 'e2', motivo: 'colaborar', cantidad: 1 },
+  ...PROGRESO.slice(0, 5).map((x) => ({ estudiante_id: x.estudiante_id, motivo: 'completar', cantidad: 1, mision_id: x.mision_id }))];
 const DIAS = [{ estudiante_id: 'e0', fecha: hoy }, { estudiante_id: 'e0', fecha: antes(1) }, { estudiante_id: 'e1', fecha: antes(10) }, { estudiante_id: 'e2', fecha: antes(2) }, { estudiante_id: 'e2', fecha: antes(20) }];
 const consultas = [];
 
@@ -54,7 +58,7 @@ try {
     comprobar(cifras[0].startsWith('3') && cifras[0].includes('de 5'), `${ancho}: practicaron 3 de 5 con autorización (${cifras[0].replace(/\n/g, ' ')})`);
     comprobar(cifras.some((t) => t.startsWith('5') && t.includes('Misiones')), `${ancho}: 5 misiones completadas`);
     comprobar(cifras.some((t) => t.startsWith('3') && t.includes('refuerzo')), `${ancho}: 3 necesitan refuerzo (Beto, Dani, Eli)`);
-    comprobar(consultas.some((q) => q.includes('actualizado=gte.') && q.includes('actualizado=lte.')), `${ancho}: lee solo el rango del periodo`);
+    comprobar(consultas.length > 0 && !consultas.some((q) => q.includes('actualizado=')), `${ancho}: el periodo de cada misión sale de su primera vez, no de la última repetición`);
     const grupo = await p.locator('.informe-grupo').innerText();
     comprobar(!NINOS.some((n) => new RegExp(`\\b${n.apodo}\\b`).test(grupo)), `${ancho}: el informe del grupo no nombra niños`);
     const hojas = await p.locator('.hoja-nino').count();

@@ -20,8 +20,9 @@ Resumen: 1 grave, 8 medias, 11 menores. Van ordenados de más grave a menos grav
   5a (el último día del periodo entra al informe), 6 (las observaciones se borran al cerrar sesión),
   7 (lo creado durante la subida no se pierde), 8 (respuestas 206 para el audio sin conexión),
   10 (Planeador y Word fuera del precaché del niño) y el toque de las líneas de canciones (72 px).
-- **Pendientes:** 5b (misiones repetidas cambian de periodo en el informe: necesita la fecha de la
-  primera vez) y los demás menores.
+- **5 dic:** 5b corregido sin migración: el periodo de cada misión sale de su estrella de "completar"
+  (se da una sola vez, la primera), no de `actualizado`. Prueba en `informe.mjs`.
+- **Pendientes:** los demás menores.
 
 ---
 

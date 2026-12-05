@@ -166,6 +166,8 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   estelas desbloqueables y "bum" al rebotar; versión 2 espera aprobación y permiso para la voz en
   ElevenLabs); los personajes quedan como guías. Ficha y muestra: `docs/fichas/pelota-del-nino.md` (esperan
   su aprobación). Render: `fabrica-videos/visuales-ia/pelota/` (`pelota.py`, luego `python sombra.py`).
+- Al cerrar (5 dic, 2 p. m.) esperan respuesta de Manuel: aprobar la pelota v2 y el permiso para 3 frases
+  de prueba con voz de niño en ElevenLabs (~150 créditos); las 4 preguntas de `docs/fichas/juegos-de-pensar.md`.
 - Nada de esto está en la plataforma todavía: subirlo solo con permiso de Manuel.
 
 ## Pendientes conocidos

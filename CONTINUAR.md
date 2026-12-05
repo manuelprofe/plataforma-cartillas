@@ -162,6 +162,9 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - Siguiente paso: Renglón (gusano, necesita otro esqueleto), vistas de espalda (`ne`, `no`) para los mapas,
   mapas y misiones con el look nuevo, paisajes río, bosque y páramo. Tablero de juegos de pensar:
   conceptos en `visuales-ia/juegos-de-pensar/` (Manuel prefiere los colores del A).
+- Decisión de Manuel (5 dic, tarde): el niño mueve **una pelota que rebota** (personaliza deporte y
+  color); los personajes quedan como guías. Ficha y muestra: `docs/fichas/pelota-del-nino.md` (esperan
+  su aprobación). Render: `fabrica-videos/visuales-ia/pelota/` (`pelota.py`, luego `python sombra.py`).
 - Nada de esto está en la plataforma todavía: subirlo solo con permiso de Manuel.
 
 ## Pendientes conocidos

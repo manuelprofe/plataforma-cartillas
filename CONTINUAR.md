@@ -156,7 +156,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   dejar esta sección al día (qué se hizo, qué falta, dónde está) para no releer la conversación.
 - Look aprobado (5 dic): personajes 3D "estilo película" de Antigravity como guía, construidos en
   Blender para que caminen. Referencias: `fabrica-videos/visuales-ia/personajes/propuesta-3d-*.png`.
-- Caminado listo para Cuadrito, Goma y Postal: `fabrica-videos/visuales-ia/caminar/`
+- Caminado listo y aprobado por Manuel (Cuadrito con lentes, cejas en relieve, boca cálida) para Cuadrito, Goma y Postal: `fabrica-videos/visuales-ia/caminar/`
   (`personaje_camina.py`, se usa con `bash armar.sh <cuadrito|goma|postal>`; sale `r-<n>/` sin
   sombra, `s-<n>/` con sombra, `<n>-camina.gif`, 8 cuadros, vistas `se` y `so`).
 - Falta: Renglón (gusano, necesita otro esqueleto), vistas de espalda (`ne`, `no`) para los mapas,

@@ -6,3 +6,13 @@
 # El manifiesto con su tipo propio, para que el celular ofrezca instalar la app.
 /manifest.webmanifest
   Content-Type: application/manifest+json
+
+# Seguridad para todas las páginas (6 dic 2026). Sin rastreadores ni cookies de terceros.
+# Micrófono y cámara solo para este sitio (voz del niño y, más adelante, foto del cuaderno).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(self), camera=(self), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin

@@ -173,6 +173,9 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   nuevo, guías en 3D y Renglón; jue 10 y vie 11 plataformas de transición a 2.° con la pelota; 14 al 18
   juegos de pensar 3.° a 5.°; 21 al 30 juegos del periodo 1 por grado, con estelas de premio. Juegos de
   rebote: saltar a la respuesta, recta numérica, contar rebotes, sílabas. Manuel no ha confirmado la hoja. Juegos de pensar: complementan las plataformas (6 dic); faltan nombre y fecha.
+- 6 dic: ideas del panel del profe y de familias (inspiración ClassDojo) y plan por fases en
+  `docs/plan/hoja-de-ruta-ideas.md` (espera que Manuel elija el orden frente al calendario de juegos).
+  Encabezados de seguridad agregados en `public/_headers`.
 - Nada de esto está en la plataforma todavía: subirlo solo con permiso de Manuel.
 
 ## Pendientes conocidos

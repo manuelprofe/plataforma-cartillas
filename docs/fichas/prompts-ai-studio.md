@@ -1,5 +1,7 @@
 # Prompts para bocetos de juegos en Google AI Studio
 
+Cada prompt ya trae al principio un párrafo con el contexto del proyecto, para que Google haga el juego más cercano a lo que queremos.
+
 Cómo se usa: abra AI Studio (aistudio.google.com, en la parte de crear aplicaciones), copie un prompt completo,
 péguelo y juegue el boceto en el celular. Si algo no le gusta, pídale el cambio ahí mismo con sus palabras. Cuando
 quede bien, mándeme el enlace para compartir o el código descargado, y Antigravity lo pasa a la plataforma con Goma,
@@ -14,6 +16,8 @@ matemáticas para 3.° a 5.° y al final el Detective Renglón de español para 
 ## 1. Saltar a la respuesta (transición a 2.°, matemáticas)
 
 ```
+Contexto: este juego es un boceto para El Cuaderno de Goma, una plataforma escolar colombiana de cartillas digitales de preescolar a quinto que une clases, guías, juegos y el seguimiento del avance de cada niño, pensada para colegios públicos de Norte de Santander. Los niños juegan en celulares Android de gama baja, muchas veces sin internet, así que el juego debe ser liviano, funcionar sin conexión, cargar rápido y no depender de librerías pesadas ni de imágenes externas (dibuja con SVG o CSS). El mundo es un cuaderno escolar que cobra vida, con guías amables: Goma (un borrador), Cuadrito (un cuadro de papel cuadriculado), Renglón (un gusanito hecho de un renglón) y Postal; el niño avanza con su propia pelota con cara, que rebota. Los paisajes son de Colombia: valle, río, bosque y páramo de Santurbán, con objetos de aquí como sacos de café, panela, arepas, canastas de frutas y balsas de guadua. Nunca hay castigos, vidas, cronómetros que presionen, publicidad ni compras; el error se trata con calma y una pista. Todo lo que se dice en voz alta se ve en pantalla, y todo texto va en español de Colombia con frases que se unen con conectores, sin frases cortas sueltas. Escribe el código simple y ordenado, con el contenido (preguntas, palabras, números) separado en una lista al principio, porque después se pasará a la plataforma real con los dibujos definitivos hechos en Blender.
+
 Crea un juego web para celular en vertical (390 px de ancho), solo con toques, en español de Colombia, para niños de 5 a 7 años que todavía no leen bien.
 
 El niño mueve una pelota con cara (ojos grandes, mejillas, boca sonriente) que rebota: al tocar el piso se aplasta un poco, al subir se estira y siempre tiene una sombra debajo. Cada rebote suena "bum", un golpe grave y corto hecho con Web Audio, sin archivos de sonido.
@@ -26,6 +30,8 @@ Estilo: colores cálidos, paisaje de valle colombiano con montañas verdes y cie
 ## 2. Recta numérica (1.° y 2.°, matemáticas)
 
 ```
+Contexto: este juego es un boceto para El Cuaderno de Goma, una plataforma escolar colombiana de cartillas digitales de preescolar a quinto que une clases, guías, juegos y el seguimiento del avance de cada niño, pensada para colegios públicos de Norte de Santander. Los niños juegan en celulares Android de gama baja, muchas veces sin internet, así que el juego debe ser liviano, funcionar sin conexión, cargar rápido y no depender de librerías pesadas ni de imágenes externas (dibuja con SVG o CSS). El mundo es un cuaderno escolar que cobra vida, con guías amables: Goma (un borrador), Cuadrito (un cuadro de papel cuadriculado), Renglón (un gusanito hecho de un renglón) y Postal; el niño avanza con su propia pelota con cara, que rebota. Los paisajes son de Colombia: valle, río, bosque y páramo de Santurbán, con objetos de aquí como sacos de café, panela, arepas, canastas de frutas y balsas de guadua. Nunca hay castigos, vidas, cronómetros que presionen, publicidad ni compras; el error se trata con calma y una pista. Todo lo que se dice en voz alta se ve en pantalla, y todo texto va en español de Colombia con frases que se unen con conectores, sin frases cortas sueltas. Escribe el código simple y ordenado, con el contenido (preguntas, palabras, números) separado en una lista al principio, porque después se pasará a la plataforma real con los dibujos definitivos hechos en Blender.
+
 Crea un juego web para celular en vertical (390 px de ancho), solo con toques, en español de Colombia, para niños de 6 a 8 años.
 
 Hay una recta numérica dibujada como un camino de piedras del 0 al 20, en un paisaje de río colombiano. Una pelota con cara (ojos grandes, mejillas, sonrisa) está parada en una piedra y rebota con aplastado, estirado y sombra; cada rebote suena "bum" con Web Audio.
@@ -38,6 +44,8 @@ Estilo: colores cálidos, números grandes sobre las piedras, botones de al meno
 ## 3. Contar rebotes (transición y 1.°, matemáticas)
 
 ```
+Contexto: este juego es un boceto para El Cuaderno de Goma, una plataforma escolar colombiana de cartillas digitales de preescolar a quinto que une clases, guías, juegos y el seguimiento del avance de cada niño, pensada para colegios públicos de Norte de Santander. Los niños juegan en celulares Android de gama baja, muchas veces sin internet, así que el juego debe ser liviano, funcionar sin conexión, cargar rápido y no depender de librerías pesadas ni de imágenes externas (dibuja con SVG o CSS). El mundo es un cuaderno escolar que cobra vida, con guías amables: Goma (un borrador), Cuadrito (un cuadro de papel cuadriculado), Renglón (un gusanito hecho de un renglón) y Postal; el niño avanza con su propia pelota con cara, que rebota. Los paisajes son de Colombia: valle, río, bosque y páramo de Santurbán, con objetos de aquí como sacos de café, panela, arepas, canastas de frutas y balsas de guadua. Nunca hay castigos, vidas, cronómetros que presionen, publicidad ni compras; el error se trata con calma y una pista. Todo lo que se dice en voz alta se ve en pantalla, y todo texto va en español de Colombia con frases que se unen con conectores, sin frases cortas sueltas. Escribe el código simple y ordenado, con el contenido (preguntas, palabras, números) separado en una lista al principio, porque después se pasará a la plataforma real con los dibujos definitivos hechos en Blender.
+
 Crea un juego web para celular en vertical (390 px de ancho), solo con toques, en español de Colombia, para niños de 5 y 6 años.
 
 Una pelota con cara (ojos grandes, mejillas, sonrisa) rebota en el centro de la pantalla con aplastado, estirado y sombra; cada rebote suena "bum" con Web Audio y se ve un destello en el piso.
@@ -50,6 +58,8 @@ Estilo: cálido, de cuaderno escolar con renglones suaves en el fondo, botones d
 ## 4. Sílabas que rebotan (transición a 2.°, español)
 
 ```
+Contexto: este juego es un boceto para El Cuaderno de Goma, una plataforma escolar colombiana de cartillas digitales de preescolar a quinto que une clases, guías, juegos y el seguimiento del avance de cada niño, pensada para colegios públicos de Norte de Santander. Los niños juegan en celulares Android de gama baja, muchas veces sin internet, así que el juego debe ser liviano, funcionar sin conexión, cargar rápido y no depender de librerías pesadas ni de imágenes externas (dibuja con SVG o CSS). El mundo es un cuaderno escolar que cobra vida, con guías amables: Goma (un borrador), Cuadrito (un cuadro de papel cuadriculado), Renglón (un gusanito hecho de un renglón) y Postal; el niño avanza con su propia pelota con cara, que rebota. Los paisajes son de Colombia: valle, río, bosque y páramo de Santurbán, con objetos de aquí como sacos de café, panela, arepas, canastas de frutas y balsas de guadua. Nunca hay castigos, vidas, cronómetros que presionen, publicidad ni compras; el error se trata con calma y una pista. Todo lo que se dice en voz alta se ve en pantalla, y todo texto va en español de Colombia con frases que se unen con conectores, sin frases cortas sueltas. Escribe el código simple y ordenado, con el contenido (preguntas, palabras, números) separado en una lista al principio, porque después se pasará a la plataforma real con los dibujos definitivos hechos en Blender.
+
 Crea un juego web para celular en vertical (390 px de ancho), solo con toques, en español de Colombia, para niños de 5 a 7 años que están aprendiendo a leer.
 
 Una pelota con cara (ojos grandes, mejillas, sonrisa) rebota con aplastado, estirado y sombra; cada rebote suena "bum" con Web Audio.
@@ -62,6 +72,8 @@ Estilo: cálido, de cuaderno escolar, letras grandes en minúscula de imprenta, 
 ## 5. Juegos de pensar: la balsa de carga exacta (3.°, matemáticas)
 
 ```
+Contexto: este juego es un boceto para El Cuaderno de Goma, una plataforma escolar colombiana de cartillas digitales de preescolar a quinto que une clases, guías, juegos y el seguimiento del avance de cada niño, pensada para colegios públicos de Norte de Santander. Los niños juegan en celulares Android de gama baja, muchas veces sin internet, así que el juego debe ser liviano, funcionar sin conexión, cargar rápido y no depender de librerías pesadas ni de imágenes externas (dibuja con SVG o CSS). El mundo es un cuaderno escolar que cobra vida, con guías amables: Goma (un borrador), Cuadrito (un cuadro de papel cuadriculado), Renglón (un gusanito hecho de un renglón) y Postal; el niño avanza con su propia pelota con cara, que rebota. Los paisajes son de Colombia: valle, río, bosque y páramo de Santurbán, con objetos de aquí como sacos de café, panela, arepas, canastas de frutas y balsas de guadua. Nunca hay castigos, vidas, cronómetros que presionen, publicidad ni compras; el error se trata con calma y una pista. Todo lo que se dice en voz alta se ve en pantalla, y todo texto va en español de Colombia con frases que se unen con conectores, sin frases cortas sueltas. Escribe el código simple y ordenado, con el contenido (preguntas, palabras, números) separado en una lista al principio, porque después se pasará a la plataforma real con los dibujos definitivos hechos en Blender.
+
 Crea un juego web de rompecabezas para celular en vertical (390 px de ancho), en español de Colombia, para niños de 8 y 9 años.
 
 Vista isométrica desde arriba de un tablero de casillas en un valle colombiano al atardecer, con estilo de bloques tipo voxel, luz cálida, niebla suave y faroles; nada oscuro ni de miedo. Un personaje cuadrado y simpático (un cuadrito de papel cuadriculado con ojos) se mueve una casilla por toque con flechas grandes en pantalla.
@@ -74,6 +86,8 @@ Botones de al menos 56 px, textos cortos y grandes. Pantalla final de premio.
 ## 6. Detective Renglón (3.° a 5.°, español)
 
 ```
+Contexto: este juego es un boceto para El Cuaderno de Goma, una plataforma escolar colombiana de cartillas digitales de preescolar a quinto que une clases, guías, juegos y el seguimiento del avance de cada niño, pensada para colegios públicos de Norte de Santander. Los niños juegan en celulares Android de gama baja, muchas veces sin internet, así que el juego debe ser liviano, funcionar sin conexión, cargar rápido y no depender de librerías pesadas ni de imágenes externas (dibuja con SVG o CSS). El mundo es un cuaderno escolar que cobra vida, con guías amables: Goma (un borrador), Cuadrito (un cuadro de papel cuadriculado), Renglón (un gusanito hecho de un renglón) y Postal; el niño avanza con su propia pelota con cara, que rebota. Los paisajes son de Colombia: valle, río, bosque y páramo de Santurbán, con objetos de aquí como sacos de café, panela, arepas, canastas de frutas y balsas de guadua. Nunca hay castigos, vidas, cronómetros que presionen, publicidad ni compras; el error se trata con calma y una pista. Todo lo que se dice en voz alta se ve en pantalla, y todo texto va en español de Colombia con frases que se unen con conectores, sin frases cortas sueltas. Escribe el código simple y ordenado, con el contenido (preguntas, palabras, números) separado en una lista al principio, porque después se pasará a la plataforma real con los dibujos definitivos hechos en Blender.
+
 Crea un juego web para celular en vertical (390 px de ancho), solo con toques, en español de Colombia, para niños de 8 a 11 años.
 
 El protagonista es un detective: un gusanito simpático hecho de un renglón de cuaderno, con lupa y sombrero de detective, en un pueblo colombiano cálido y colorido.

@@ -42,17 +42,17 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Vamos a saltar por el cuaderno. Recoge frutas y abre las puertas contando.",
-       "en": "Vamos a saltar por el cuaderno. Recoge frutas y abre las puertas contando."
+       "es": "Vamos a saltar por el cuaderno mientras recoges frutas y abres las puertas contando.",
+       "en": "Vamos a saltar por el cuaderno mientras recoges frutas y abres las puertas contando."
       }
      ],
      "familia": {
       "tema": "arriba, abajo, encima y debajo",
-      "idea": "En casa, esconda un juguete y dele pistas: está encima de la cama, debajo de la mesa. Que lo busque y diga dónde estaba."
+      "idea": "En casa, esconda un juguete y dele pistas diciendo que está encima de la cama o debajo de la mesa, para que lo busque y diga dónde estaba."
      },
      "plataformas": [
       {
-       "dice": "Toca las flechas para caminar. Toca el botón amarillo para saltar. Llega a la bandera.",
+       "dice": "Toca las flechas para caminar y el botón amarillo para saltar, de modo que llegues a la bandera.",
        "mapa": [
         "..............",
         "..............",
@@ -62,7 +62,7 @@
        ]
       },
       {
-       "dice": "Recoge las tres manzanas. La cesta se abre cuando las tengas todas.",
+       "dice": "Recoge las tres manzanas, porque la cesta se abre cuando las tengas todas.",
        "fruta": "iconos/manzana.svg",
        "mapa": [
         "................",
@@ -72,7 +72,7 @@
        ]
       },
       {
-       "dice": "Esta puerta tiene una pregunta. Camina hasta ella.",
+       "dice": "Esta puerta tiene una pregunta, así que camina hasta ella.",
        "mapa": [
         "...............",
         "...............",
@@ -123,7 +123,7 @@
        ]
       },
       {
-       "dice": "La pared es muy alta. ¿Qué te puede ayudar a subir?",
+       "dice": "La pared es muy alta, ¿qué te puede ayudar a subir?",
        "mapa": [
         ".............M",
         "..........####",
@@ -132,7 +132,7 @@
        ]
       },
       {
-       "dice": "Hay agua. Empuja la caja al agua y úsala de puente.",
+       "dice": "Como hay agua, empuja la caja al agua y úsala de puente.",
        "mapa": [
         "................",
         "................",
@@ -222,13 +222,13 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Cada puerta te pregunta dónde están las cosas. ¡Mira bien!",
-       "en": "Cada puerta te pregunta dónde están las cosas. ¡Mira bien!"
+       "es": "Cada puerta te pregunta dónde están las cosas, ¡así que mira bien!",
+       "en": "Cada puerta te pregunta dónde están las cosas, ¡así que mira bien!"
       }
      ],
      "familia": {
       "tema": "dentro, fuera, delante, detrás, cerca y lejos",
-      "idea": "Jueguen a las estatuas: usted dice «dentro del cuarto», «detrás de la puerta», «cerca de mí», y su hijo se ubica. Luego cambian de turno."
+      "idea": "Jueguen a las estatuas: usted dice «dentro del cuarto», «detrás de la puerta», «cerca de mí», y su hijo se ubica; luego cambian de turno."
      },
      "plataformas": [
       {
@@ -256,7 +256,7 @@
        ]
       },
       {
-       "dice": "El puente está apagado. Párate en la palanca y toca el botón.",
+       "dice": "El puente está apagado, de modo que párate en la palanca y toca el botón.",
        "mapa": [
         "................",
         "................",
@@ -280,7 +280,7 @@
        ]
       },
       {
-       "dice": "La pared es alta. Primero abre la puerta; después usa la caja.",
+       "dice": "La pared es alta, por eso primero abre la puerta y después usa la caja.",
        "mapa": [
         "..............M.",
         "...........#####",
@@ -304,7 +304,7 @@
        ]
       },
       {
-       "dice": "Pisa los números en orden: uno, dos y tres. Así se abre el muro.",
+       "dice": "Pisa los números en orden: uno, dos y tres, para que así se abra el muro.",
        "mapa": [
         "................",
         "........N.......",
@@ -408,7 +408,7 @@
        ]
       },
       {
-       "dice": "Hay agua. ¿Qué puedes usar de puente?",
+       "dice": "Hay agua, ¿qué puedes usar de puente?",
        "mapa": [
         "................",
         "................",
@@ -585,7 +585,7 @@
        ]
       },
       {
-       "dice": "La puerta está arriba. ¿Cómo subes?",
+       "dice": "La puerta está arriba, ¿cómo subes?",
        "mapa": [
         "...............",
         "...........G..M",
@@ -619,7 +619,7 @@
        ]
       },
       {
-       "dice": "Dos paredes y dos cajas. ¡Piensa cuál usar en cada una!",
+       "dice": "Tienes dos paredes y dos cajas, ¡así que piensa cuál usar en cada una!",
        "mapa": [
         "......................",
         ".......#.........##...",
@@ -776,8 +776,8 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Estas puertas te preguntan cuántos hay. Cuenta despacito.",
-       "en": "Estas puertas te preguntan cuántos hay. Cuenta despacito."
+       "es": "Estas puertas te preguntan cuántos hay, por eso cuenta despacito.",
+       "en": "Estas puertas te preguntan cuántos hay, por eso cuenta despacito."
       }
      ],
      "familia": {
@@ -901,7 +901,7 @@
        ]
       },
       {
-       "dice": "Las placas están revueltas. Písalas en orden: uno, dos, tres, cuatro, cinco.",
+       "dice": "Las placas están revueltas, de modo que písalas en orden: uno, dos, tres, cuatro, cinco.",
        "mapa": [
         "...................",
         "..........N........",
@@ -982,13 +982,13 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Cada puerta tiene una forma escondida. Toca la que te digo.",
-       "en": "Cada puerta tiene una forma escondida. Toca la que te digo."
+       "es": "Cada puerta tiene una forma escondida, así que toca la que te digo.",
+       "en": "Cada puerta tiene una forma escondida, así que toca la que te digo."
       }
      ],
      "familia": {
       "tema": "las formas: círculo, cuadrado, triángulo y rectángulo",
-      "idea": "Salgan a buscar formas en la casa o en la calle: la tapa es un círculo, la ventana un cuadrado. Gana quien encuentre más."
+      "idea": "Salgan a buscar formas en la casa o en la calle: la tapa es un círculo, la ventana un cuadrado y gana quien encuentre más."
      },
      "plataformas": [
       {
@@ -3339,13 +3339,13 @@
       },
       {
        "quien": "goma",
-       "es": "Esta es la primera página de Cuadrito. Aquí jugamos con los números, las formas y los lugares.",
-       "en": "Esta es la primera página de Cuadrito. Aquí jugamos con los números, las formas y los lugares."
+       "es": "Esta es la primera página de Cuadrito, donde jugamos con los números, las formas y los lugares.",
+       "en": "Esta es la primera página de Cuadrito, donde jugamos con los números, las formas y los lugares."
       },
       {
        "quien": "cuadrito",
-       "es": "¡Hola! Soy Cuadrito. Me encanta contar, mirar y comparar.",
-       "en": "¡Hola! Soy Cuadrito. Me encanta contar, mirar y comparar."
+       "es": "¡Hola! Soy Cuadrito y me encanta contar, mirar y comparar.",
+       "en": "¡Hola! Soy Cuadrito y me encanta contar, mirar y comparar."
       },
       {
        "quien": "goma",
@@ -3493,13 +3493,13 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Hooola... Soy Caro. Voy despacito, despacito... y se me perdió un dibujo de mi cuaderno.",
-       "en": "Hooola... Soy Caro. Voy despacito, despacito... y se me perdió un dibujo de mi cuaderno."
+       "es": "Hooola... Soy Caro, voy despacito, despacito... y se me perdió un dibujo de mi cuaderno.",
+       "en": "Hooola... Soy Caro, voy despacito, despacito... y se me perdió un dibujo de mi cuaderno."
       },
       {
        "quien": "caro",
-       "es": "Era el pájaro que está arriba del árbol. Está más adelante, en este camino. ¿Me lo traes?",
-       "en": "Era el pájaro que está arriba del árbol. Está más adelante, en este camino. ¿Me lo traes?"
+       "es": "Era el pájaro que está arriba del árbol y se encuentra más adelante en este camino, ¿me lo traes?",
+       "en": "Era el pájaro que está arriba del árbol y se encuentra más adelante en este camino, ¿me lo traes?"
       }
      ]
     },
@@ -3507,8 +3507,8 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Mmm... ese no es. ¡No pasa nada! Yo también me equivoco. Mira dónde está el pájaro.",
-       "en": "Mmm... ese no es. ¡No pasa nada! Yo también me equivoco. Mira dónde está el pájaro."
+       "es": "Mmm... ese no es, ¡pero no pasa nada! Yo también me equivoco, así que mira dónde está el pájaro.",
+       "en": "Mmm... ese no es, ¡pero no pasa nada! Yo también me equivoco, así que mira dónde está el pájaro."
       }
      ]
     },
@@ -3516,13 +3516,13 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "¡Ese es! El pájaro está arriba. ¡Gracias!",
-       "en": "¡Ese es! El pájaro está arriba. ¡Gracias!"
+       "es": "¡Ese es, pues el pájaro está arriba! ¡Gracias!",
+       "en": "¡Ese es, pues el pájaro está arriba! ¡Gracias!"
       },
       {
        "quien": "caro",
-       "es": "Lo guardé en tu álbum. ¡Gracias por tomarte tu tiempo conmigo!",
-       "en": "Lo guardé en tu álbum. ¡Gracias por tomarte tu tiempo conmigo!"
+       "es": "Lo guardé en tu álbum, ¡así que gracias por tomarte tu tiempo conmigo!",
+       "en": "Lo guardé en tu álbum, ¡así que gracias por tomarte tu tiempo conmigo!"
       }
      ]
     },
@@ -3530,8 +3530,8 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Arriba, abajo... arriba, abajo. ¿Lo dices conmigo?",
-       "en": "Arriba, abajo... arriba, abajo. ¿Lo dices conmigo?"
+       "es": "Arriba, abajo... arriba, abajo, ¿lo dices conmigo?",
+       "en": "Arriba, abajo... arriba, abajo, ¿lo dices conmigo?"
       }
      ]
     },
@@ -3539,13 +3539,13 @@
      "lineas": [
       {
        "quien": "tito",
-       "es": "¡Hola, hola! Soy Tito. Estaba jugando a la pelota y ya no sé dónde la dejé.",
-       "en": "¡Hola, hola! Soy Tito. Estaba jugando a la pelota y ya no sé dónde la dejé."
+       "es": "¡Hola, hola! Soy Tito y estaba jugando a la pelota, pero ya no sé dónde la dejé.",
+       "en": "¡Hola, hola! Soy Tito y estaba jugando a la pelota, pero ya no sé dónde la dejé."
       },
       {
        "quien": "tito",
-       "es": "Creo que la guardé dentro de la caja. Búscala por este camino, ¿sí?",
-       "en": "Creo que la guardé dentro de la caja. Búscala por este camino, ¿sí?"
+       "es": "Creo que la guardé dentro de la caja, de modo que búscala por este camino, ¿sí?",
+       "en": "Creo que la guardé dentro de la caja, de modo que búscala por este camino, ¿sí?"
       }
      ]
     },
@@ -3553,8 +3553,8 @@
      "lineas": [
       {
        "quien": "tito",
-       "es": "¡Uy, esa no! Ahí la pelota no está dentro. Mira otra vez, sin afán.",
-       "en": "¡Uy, esa no! Ahí la pelota no está dentro. Mira otra vez, sin afán."
+       "es": "¡Uy, esa no, pues ahí la pelota no está dentro! Mira otra vez, sin afán.",
+       "en": "¡Uy, esa no, pues ahí la pelota no está dentro! Mira otra vez, sin afán."
       }
      ]
     },
@@ -3562,8 +3562,8 @@
      "lineas": [
       {
        "quien": "tito",
-       "es": "¡Ahí estaba! Dentro de la caja. ¡Gracias, amigo!",
-       "en": "¡Ahí estaba! Dentro de la caja. ¡Gracias, amigo!"
+       "es": "¡Ahí estaba, dentro de la caja! ¡Gracias, amigo!",
+       "en": "¡Ahí estaba, dentro de la caja! ¡Gracias, amigo!"
       },
       {
        "quien": "tito",
@@ -3585,13 +3585,13 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Buenas, amigo. Soy Abu. Llevo cien años ordenando mis piedras por colores...",
-       "en": "Buenas, amigo. Soy Abu. Llevo cien años ordenando mis piedras por colores..."
+       "es": "Buenas, amigo; soy Abu y llevo cien años ordenando mis piedras por colores...",
+       "en": "Buenas, amigo; soy Abu y llevo cien años ordenando mis piedras por colores..."
       },
       {
        "quien": "abu",
-       "es": "...y hoy se me perdió el color rojo. Está más adelante. Búscalo con calma.",
-       "en": "...y hoy se me perdió el color rojo. Está más adelante. Búscalo con calma."
+       "es": "...y hoy se me perdió el color rojo, el cual está más adelante, así que búscalo con calma.",
+       "en": "...y hoy se me perdió el color rojo, el cual está más adelante, así que búscalo con calma."
       }
      ]
     },
@@ -3599,8 +3599,8 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Mmm, ese es otro color. Los sabios también se equivocan. Busca el rojo, con calma.",
-       "en": "Mmm, ese es otro color. Los sabios también se equivocan. Busca el rojo, con calma."
+       "es": "Mmm, ese es otro color, pero los sabios también se equivocan, de modo que busca el rojo con calma.",
+       "en": "Mmm, ese es otro color, pero los sabios también se equivocan, de modo que busca el rojo con calma."
       }
      ]
     },
@@ -3613,8 +3613,8 @@
       },
       {
        "quien": "abu",
-       "es": "Guárdalo en tu álbum. Un color nunca sobra.",
-       "en": "Guárdalo en tu álbum. Un color nunca sobra."
+       "es": "Guárdalo en tu álbum, porque un color nunca sobra.",
+       "en": "Guárdalo en tu álbum, porque un color nunca sobra."
       }
      ]
     },
@@ -3631,13 +3631,13 @@
      "lineas": [
       {
        "quien": "pua",
-       "es": "¡Hola! Soy Púa. Tenía dos manzanas, una grande y una pequeña...",
-       "en": "¡Hola! Soy Púa. Tenía dos manzanas, una grande y una pequeña..."
+       "es": "¡Hola! Soy Púa y tenía dos manzanas, una grande y una pequeña...",
+       "en": "¡Hola! Soy Púa y tenía dos manzanas, una grande y una pequeña..."
       },
       {
        "quien": "pua",
-       "es": "...y se me rodó la grande por este camino. ¿Me la traes?",
-       "en": "...y se me rodó la grande por este camino. ¿Me la traes?"
+       "es": "...y se me rodó la grande por este camino, ¿me la traes?",
+       "en": "...y se me rodó la grande por este camino, ¿me la traes?"
       }
      ]
     },
@@ -3645,8 +3645,8 @@
      "lineas": [
       {
        "quien": "pua",
-       "es": "Esa no es la grande. ¡Tranquilo! Mira bien cuál es más grande.",
-       "en": "Esa no es la grande. ¡Tranquilo! Mira bien cuál es más grande."
+       "es": "Esa no es la grande, ¡pero tranquilo! Mira bien cuál es más grande.",
+       "en": "Esa no es la grande, ¡pero tranquilo! Mira bien cuál es más grande."
       }
      ]
     },
@@ -3659,8 +3659,8 @@
       },
       {
        "quien": "pua",
-       "es": "La guardé en tu álbum. ¡Gracias!",
-       "en": "La guardé en tu álbum. ¡Gracias!"
+       "es": "La guardé en tu álbum, ¡así que gracias!",
+       "en": "La guardé en tu álbum, ¡así que gracias!"
       }
      ]
     },
@@ -3677,13 +3677,13 @@
      "lineas": [
       {
        "quien": "nuez",
-       "es": "¡Hola! Soy Nuez. Dibujé tres estrellas para regalarles a mis amigos...",
-       "en": "¡Hola! Soy Nuez. Dibujé tres estrellas para regalarles a mis amigos..."
+       "es": "¡Hola! Soy Nuez y dibujé tres estrellas para regalarles a mis amigos...",
+       "en": "¡Hola! Soy Nuez y dibujé tres estrellas para regalarles a mis amigos..."
       },
       {
        "quien": "nuez",
-       "es": "...y se me cayó el dibujo de las tres estrellas. Está más adelante. ¿Me ayudas a encontrarlo?",
-       "en": "...y se me cayó el dibujo de las tres estrellas. Está más adelante. ¿Me ayudas a encontrarlo?"
+       "es": "...y se me cayó el dibujo de las tres estrellas, que está más adelante, ¿me ayudas a encontrarlo?",
+       "en": "...y se me cayó el dibujo de las tres estrellas, que está más adelante, ¿me ayudas a encontrarlo?"
       }
      ]
     },
@@ -3691,8 +3691,8 @@
      "lineas": [
       {
        "quien": "nuez",
-       "es": "Mmm, ahí no hay tres. ¡No pasa nada! Mira cuántas hay, de un vistazo.",
-       "en": "Mmm, ahí no hay tres. ¡No pasa nada! Mira cuántas hay, de un vistazo."
+       "es": "Mmm, ahí no hay tres, ¡pero no pasa nada! Mira cuántas hay de un vistazo.",
+       "en": "Mmm, ahí no hay tres, ¡pero no pasa nada! Mira cuántas hay de un vistazo."
       }
      ]
     },
@@ -3700,13 +3700,13 @@
      "lineas": [
       {
        "quien": "nuez",
-       "es": "¡Tres! Una, dos, tres. ¡Una estrella para cada amigo!",
-       "en": "¡Tres! Una, dos, tres. ¡Una estrella para cada amigo!"
+       "es": "¡Tres! Una, dos, tres: ¡una estrella para cada amigo!",
+       "en": "¡Tres! Una, dos, tres: ¡una estrella para cada amigo!"
       },
       {
        "quien": "nuez",
-       "es": "Lo guardé en tu álbum. ¡Gracias por compartir!",
-       "en": "Lo guardé en tu álbum. ¡Gracias por compartir!"
+       "es": "Lo guardé en tu álbum, ¡así que gracias por compartir!",
+       "en": "Lo guardé en tu álbum, ¡así que gracias por compartir!"
       }
      ]
     },
@@ -3790,7 +3790,7 @@
      "ancho": 96
     }
    },
-   "bienvenida": "¡Pasaste a la página dos! Este es el valle del río. Hay garzas blancas, mangos y puentes de madera. Vamos a contar y a cuidar el agua.",
+   "bienvenida": "¡Pasaste a la página dos! Este es el valle del río, donde hay garzas blancas, mangos y puentes de madera, así que vamos a contar y a cuidar el agua.",
    "misiones": [
     {
      "id": "cuadrito-p2-valle",
@@ -3846,17 +3846,17 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Estamos en el valle del río. Cuenta los mangos con cuidado. Cada puerta te pregunta.",
-       "en": "Estamos en el valle del río. Cuenta los mangos con cuidado. Cada puerta te pregunta."
+       "es": "Estamos en el valle del río, de modo que cuenta los mangos con cuidado porque cada puerta te pregunta.",
+       "en": "Estamos en el valle del río, de modo que cuenta los mangos con cuidado porque cada puerta te pregunta."
       }
      ],
      "familia": {
       "tema": "contar hasta 10 uno a uno",
-      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez. Al final pregunte: ¿cuántas hay en total? El último número que dice su hijo es la respuesta."
+      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez; al final pregunte «¿cuántas hay en total?», pues el último número que dice su hijo es la respuesta."
      },
      "plataformas": [
       {
-       "dice": "Recoge siete mangos. Cuéntalos uno por uno. Después sigue.",
+       "dice": "Recoge siete mangos cuéntandolos uno por uno, y después sigue.",
        "mapa": [
         "......................",
         "......o.o.....o.o.....",
@@ -3866,7 +3866,7 @@
        "fruta": "iconos/1f96d.svg"
       },
       {
-       "dice": "Empuja la caja al agua. Más adelante hay dos puertas.",
+       "dice": "Empuja la caja al agua, pues más adelante hay dos puertas.",
        "mapa": [
         "......................",
         "......................",
@@ -3920,7 +3920,7 @@
        ]
       },
       {
-       "dice": "Mueve la palanca para armar el puente. Luego usa la caja.",
+       "dice": "Mueve la palanca para armar el puente y luego usa la caja.",
        "mapa": [
         "........................",
         "........................",
@@ -3954,7 +3954,7 @@
        ]
       },
       {
-       "dice": "Pisa uno, dos y tres. Se abre el muro. Luego la puerta y la caja para subir.",
+       "dice": "Pisa uno, dos y tres para que se abra el muro, y luego usa la puerta y la caja para subir.",
        "mapa": [
         "........................",
         "......................M.",
@@ -4047,13 +4047,13 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Toca justo los que te pido. Ni uno más.",
-       "en": "Toca justo los que te pido. Ni uno más."
+       "es": "Toca justo los que te pido, sin tocar ni uno más.",
+       "en": "Toca justo los que te pido, sin tocar ni uno más."
       }
      ],
      "familia": {
       "tema": "contar hasta 10 uno a uno",
-      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez. Al final pregunte: ¿cuántas hay en total? El último número que dice su hijo es la respuesta."
+      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez; al final pregunte «¿cuántas hay en total?», pues el último número que dice su hijo es la respuesta."
      },
      "requiere": "cuadrito-p2-valle",
      "contar": {
@@ -4161,17 +4161,17 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "El puente de madera tiene números. Pisa en orden.",
-       "en": "El puente de madera tiene números. Pisa en orden."
+       "es": "El puente de madera tiene números, así que pisa en orden.",
+       "en": "El puente de madera tiene números, así que pisa en orden."
       }
      ],
      "familia": {
       "tema": "los números del 1 al 10 y el grupo de diez",
-      "idea": "Cuenten los diez dedos de las manos. Pida: muéstrame cinco, ahora siete. Pregunte cuántos años tiene y que lo muestre con los dedos: así el número vive en su cuerpo."
+      "idea": "Cuenten los diez dedos de las manos y pida: «muéstrame cinco, ahora siete»; luego pregunte cuántos años tiene y que lo muestre con los dedos, para que así el número viva en su cuerpo."
      },
      "plataformas": [
       {
-       "dice": "Las placas están revueltas. Písalas en orden, del uno al cinco.",
+       "dice": "Las placas están revueltas, por eso písalas en orden, del uno al cinco.",
        "mapa": [
         "........................",
         ".............N..........",
@@ -4205,7 +4205,7 @@
        ]
       },
       {
-       "dice": "Ahora son siete placas. Písalas en orden.",
+       "dice": "Ahora son siete placas, así que písalas en orden.",
        "mapa": [
         "........................",
         ".................N......",
@@ -4235,7 +4235,7 @@
        ]
       },
       {
-       "dice": "Nueve placas. Empieza por el uno y sigue hasta el nueve.",
+       "dice": "Son nueve placas, de modo que empieza por el uno y sigue hasta el nueve.",
        "mapa": [
         "........................",
         "....................N...",
@@ -4337,7 +4337,7 @@
      ],
      "familia": {
       "tema": "los números del 1 al 10 y el grupo de diez",
-      "idea": "Cuenten los diez dedos de las manos. Pida: muéstrame cinco, ahora siete. Pregunte cuántos años tiene y que lo muestre con los dedos: así el número vive en su cuerpo."
+      "idea": "Cuenten los diez dedos de las manos y pida: «muéstrame cinco, ahora siete»; luego pregunte cuántos años tiene y que lo muestre con los dedos, para que así el número viva en su cuerpo."
      },
      "requiere": "cuadrito-p2-numeros",
      "ordenar": [
@@ -4392,7 +4392,7 @@
        ]
       },
       {
-       "pide": "Ordena de menos a más. Cuenta los puntos.",
+       "pide": "Ordena de menos a más mientras cuentas los puntos.",
        "tarjetas": [
         {
          "dice": "tres",
@@ -4446,7 +4446,7 @@
        ]
       },
       {
-       "pide": "Ordena. Mira el número y los puntos.",
+       "pide": "Ordena observando el número y los puntos.",
        "tarjetas": [
         {
          "dice": "cuatro",
@@ -4471,7 +4471,7 @@
        ]
       },
       {
-       "pide": "Ordena del uno al diez. ¡Tú puedes!",
+       "pide": "Ordena del uno al diez, ¡que tú puedes!",
        "tarjetas": [
         {
          "dice": "uno",
@@ -4556,13 +4556,13 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Diez es un grupo grande. Vamos a juntar diez.",
-       "en": "Diez es un grupo grande. Vamos a juntar diez."
+       "es": "Diez es un grupo grande, así que vamos a juntar diez.",
+       "en": "Diez es un grupo grande, así que vamos a juntar diez."
       }
      ],
      "familia": {
       "tema": "los números del 1 al 10 y el grupo de diez",
-      "idea": "Cuenten los diez dedos de las manos. Pida: muéstrame cinco, ahora siete. Pregunte cuántos años tiene y que lo muestre con los dedos: así el número vive en su cuerpo."
+      "idea": "Cuenten los diez dedos de las manos y pida: «muéstrame cinco, ahora siete»; luego pregunte cuántos años tiene y que lo muestre con los dedos, para que así el número viva en su cuerpo."
      },
      "requiere": "cuadrito-p2-numeros-2",
      "contar": {
@@ -4583,13 +4583,13 @@
         "objeto": "iconos/1f56f.svg",
         "cantidad": 5,
         "total": 9,
-        "dice": "Toca cinco velitas. Son los años que tienes"
+        "dice": "Toca cinco velitas, que son los años que tienes"
        },
        {
         "objeto": "iconos/1f446.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez dedos. Son dos manos de cinco"
+        "dice": "Toca diez dedos, porque son dos manos de cinco."
        },
        {
         "objeto": "iconos/garza.svg",
@@ -4601,7 +4601,7 @@
         "objeto": "iconos/1f96d.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez mangos. ¡Un grupo de diez!"
+        "dice": "Toca diez mangos para formar un grupo de diez."
        },
        {
         "objeto": "iconos/1f41f.svg",
@@ -4613,7 +4613,7 @@
         "objeto": "iconos/botella.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez botellas. ¡Otro grupo de diez!"
+        "dice": "Toca diez botellas y arma otro grupo de diez."
        }
       ]
      }
@@ -4659,17 +4659,17 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "En el valle hay formas por todas partes. Cada puerta te pide una.",
-       "en": "En el valle hay formas por todas partes. Cada puerta te pide una."
+       "es": "En el valle hay formas por todas partes, así que cada puerta te pide una.",
+       "en": "En el valle hay formas por todas partes, así que cada puerta te pide una."
       }
      ],
      "familia": {
       "tema": "formas: círculo, cuadrado, triángulo y rectángulo; rueda y caja",
-      "idea": "Salgan a buscar formas: la ventana, la puerta, la rueda de la bici. Después pregunte: ¿qué rueda y qué se queda quieto? Prueben con una pelota y una caja."
+      "idea": "Salgan a buscar formas como la ventana, la puerta o la rueda de la bici y después pregunte qué rueda y qué se queda quieto, probando con una pelota y una caja."
      },
      "plataformas": [
       {
-       "dice": "Cada puerta te pide una forma. Escucha bien.",
+       "dice": "Cada puerta te pide una forma, así que escucha bien.",
        "mapa": [
         "......................",
         "......................",
@@ -4734,7 +4734,7 @@
        ]
       },
       {
-       "dice": "Enciende el puente. Después, dos puertas.",
+       "dice": "Enciende el puente y, después, dos puertas.",
        "mapa": [
         "......................",
         "......................",
@@ -4780,7 +4780,7 @@
        ]
       },
       {
-       "dice": "Vamos a armar figuras con piezas. Luego sube con la caja.",
+       "dice": "Vamos a armar figuras con piezas para que luego subas con la caja.",
        "mapa": [
         "......................",
         "....................M.",
@@ -4790,7 +4790,7 @@
        ],
        "retos": [
         {
-         "dice": "Para armar la casita necesito un cuadrado y un triángulo. Toca las piezas.",
+         "dice": "Para armar la casita necesito un cuadrado y un triángulo, así que toca las piezas.",
          "opciones": [
           {
            "imagen": "iconos/piezas-circulos.svg"
@@ -4834,7 +4834,7 @@
        ]
       },
       {
-       "dice": "Empuja la caja al agua. Dos puertas más.",
+       "dice": "Empuja la caja al agua para cruzar dos puertas más.",
        "mapa": [
         "........................",
         "........................",
@@ -4917,13 +4917,13 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Unas cosas ruedan y otras no. Las puertas lo saben.",
-       "en": "Unas cosas ruedan y otras no. Las puertas lo saben."
+       "es": "Unas cosas ruedan y otras no, pero las puertas lo saben.",
+       "en": "Unas cosas ruedan y otras no, pero las puertas lo saben."
       }
      ],
      "familia": {
       "tema": "formas: círculo, cuadrado, triángulo y rectángulo; rueda y caja",
-      "idea": "Salgan a buscar formas: la ventana, la puerta, la rueda de la bici. Después pregunte: ¿qué rueda y qué se queda quieto? Prueben con una pelota y una caja."
+      "idea": "Salgan a buscar formas como la ventana, la puerta o la rueda de la bici y después pregunte qué rueda y qué se queda quieto, probando con una pelota y una caja."
      },
      "requiere": "cuadrito-p2-formas",
      "plataformas": [
@@ -5020,7 +5020,7 @@
        ]
       },
       {
-       "dice": "Sube con la caja. La caja no rueda, pero ayuda.",
+       "dice": "Sube con la caja, la cual no rueda pero ayuda.",
        "mapa": [
         "......................",
         "....................M.",
@@ -5048,7 +5048,7 @@
        ]
       },
       {
-       "dice": "Pisa uno, dos, tres y cuatro. Después, dos puertas.",
+       "dice": "Pisa uno, dos, tres y cuatro para luego pasar por dos puertas.",
        "mapa": [
         "........................",
         "...........N............",
@@ -5150,17 +5150,17 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "El río es de todos. Recoge las botellas y llévalas a reciclar.",
-       "en": "El río es de todos. Recoge las botellas y llévalas a reciclar."
+       "es": "El río es de todos, así que recoge las botellas y llévalas a reciclar.",
+       "en": "El río es de todos, así que recoge las botellas y llévalas a reciclar."
       }
      ],
      "familia": {
       "tema": "cuidar el río: reciclar, no botar basura y sembrar",
-      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje. Siembren una semilla en una matera y rieguen con cuidado: el agua es de todos."
+      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje; además, siembren una semilla en una matera y rieguen con cuidado porque el agua es de todos."
      },
      "plataformas": [
       {
-       "dice": "Hay botellas en la orilla. Recógelas y cuéntalas para reciclar.",
+       "dice": "Hay botellas en la orilla, así que recógelas y cuéntalas para reciclar.",
        "mapa": [
         "......................",
         "......................",
@@ -5170,7 +5170,7 @@
        "fruta": "iconos/botella.svg"
       },
       {
-       "dice": "Más botellas, y el agua. Usa la caja. Cuenta ocho.",
+       "dice": "Más botellas y el agua, de modo que debes usar la caja y contar ocho.",
        "mapa": [
         "........................",
         "................o..o....",
@@ -5180,7 +5180,7 @@
        "fruta": "iconos/botella.svg"
       },
       {
-       "dice": "El río es de todos. Contesta con cuidado.",
+       "dice": "El río es de todos, por eso contesta con cuidado.",
        "mapa": [
         "........................",
         "........................",
@@ -5189,7 +5189,7 @@
        ],
        "retos": [
         {
-         "dice": "Una botella vacía. ¿Dónde la ponemos?",
+         "dice": "Hay una botella vacía, ¿dónde la ponemos?",
          "opciones": [
           {
            "imagen": "iconos/1f30a.svg"
@@ -5205,7 +5205,7 @@
          "bien": "¡En la caneca de reciclaje!"
         },
         {
-         "dice": "Cuidemos el agua. ¿Cuántas gotas hay?",
+         "dice": "Cuidemos el agua, ¿cuántas gotas hay?",
          "ver": {
           "imagen": "iconos/1f4a7.svg",
           "cantidad": 6
@@ -5253,7 +5253,7 @@
        ]
       },
       {
-       "dice": "Vamos a sembrar. Pisa uno, dos y tres. Después, el puente y la caja.",
+       "dice": "Vamos a sembrar, así que pisa uno, dos y tres antes de pasar por el puente y la caja.",
        "mapa": [
         "........................",
         "..............N.........",
@@ -5339,13 +5339,13 @@
      "antes": [
       {
        "quien": "cuadrito",
-       "es": "Los árboles cuidan el río. Toca los que te pido.",
-       "en": "Los árboles cuidan el río. Toca los que te pido."
+       "es": "Los árboles cuidan el río, por eso toca los que te pido.",
+       "en": "Los árboles cuidan el río, por eso toca los que te pido."
       }
      ],
      "familia": {
       "tema": "cuidar el río: reciclar, no botar basura y sembrar",
-      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje. Siembren una semilla en una matera y rieguen con cuidado: el agua es de todos."
+      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje; además, siembren una semilla en una matera y rieguen con cuidado porque el agua es de todos."
      },
      "requiere": "cuadrito-p2-cuidado",
      "contar": {
@@ -5366,7 +5366,7 @@
         "objeto": "iconos/1f333.svg",
         "cantidad": 5,
         "total": 9,
-        "dice": "Toca cinco árboles. Vamos a sembrar"
+        "dice": "Toca cinco árboles porque vamos a sembrar."
        },
        {
         "objeto": "iconos/1f331.svg",
@@ -5378,13 +5378,13 @@
         "objeto": "iconos/1f4a7.svg",
         "cantidad": 7,
         "total": 11,
-        "dice": "Toca siete gotas. Cuidemos el agua"
+        "dice": "Toca siete gotas para que cuidemos el agua."
        },
        {
         "objeto": "iconos/garza.svg",
         "cantidad": 8,
         "total": 12,
-        "dice": "Toca ocho garzas. Les gusta el río limpio"
+        "dice": "Toca ocho garzas, ya que les gusta el río limpio."
        },
        {
         "objeto": "iconos/botella.svg",
@@ -5396,7 +5396,7 @@
         "objeto": "iconos/1f333.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez árboles. ¡Un bosque!"
+        "dice": "Toca diez árboles y forma un bosque."
        }
       ]
      }
@@ -5619,12 +5619,12 @@
    "en": "Casi. Contemos otra vez, despacito."
   },
   "plataformas-agua": {
-   "es": "¡Uy, al agua! Goma te saca. Prueba otra vez.",
-   "en": "¡Uy, al agua! Goma te saca. Prueba otra vez."
+   "es": "¡Uy, al agua!, pero Goma te saca para que pruebes otra vez.",
+   "en": "¡Uy, al agua!, pero Goma te saca para que pruebes otra vez."
   },
   "plataformas-alto": {
-   "es": "Muy alto para un salto. Mira qué hay cerca que te ayude.",
-   "en": "Muy alto para un salto. Mira qué hay cerca que te ayude."
+   "es": "Está muy alto para un salto, así que mira qué hay cerca que te ayude.",
+   "en": "Está muy alto para un salto, así que mira qué hay cerca que te ayude."
   },
   "plataformas-reto": {
    "es": "Casi. Mira otra vez y cuenta despacito.",
@@ -5635,12 +5635,12 @@
    "en": "¡Llegaste!"
   },
   "plataformas-cesta": {
-   "es": "La cesta sigue cerrada: faltan frutas. ¡Búscalas!",
-   "en": "La cesta sigue cerrada: faltan frutas. ¡Búscalas!"
+   "es": "La cesta sigue cerrada porque faltan frutas, ¡búscalas!",
+   "en": "La cesta sigue cerrada porque faltan frutas, ¡búscalas!"
   },
   "plataformas-placa-orden": {
-   "es": "Todavía no. Busca el {n}.",
-   "en": "Todavía no. Busca el {n}."
+   "es": "Todavía no, así que busca el {n}.",
+   "en": "Todavía no, así que busca el {n}."
   },
   "plataformas-placas": {
    "es": "¡Muy bien! Se abrió el camino.",

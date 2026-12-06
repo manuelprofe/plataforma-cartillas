@@ -6,7 +6,7 @@
  "guia": "Cuadrito",
  "titulo": "El cuaderno de Cuadrito · 5.°",
  "fuente": "Contenidos programáticos de Matemáticas · Versión 1 · 24 de noviembre de 2026",
- "proposito": "cerrar la primaria con números naturales y racionales bien comprendidos, potenciación, proporcionalidad, área y volumen, plano cartesiano y estadística con media y mediana. Cierra el grupo de grados 4.°–5.° de los Estándares y es grado evaluado por Saber 5.°.",
+ "proposito": "cerrar la primaria con números naturales y racionales bien comprendidos, potenciación, proporcionalidad, área y volumen, plano cartesiano y estadística con media y mediana, puesto que cierra el grupo de grados 4.°–5.° de los Estándares y es grado evaluado por Saber 5.°.",
  "dba": [
   {
    "id": "1",
@@ -46,7 +46,7 @@
   },
   {
    "id": "10",
-   "texto": "Formula preguntas que requieren comparar dos grupos de datos, para lo cual recolecta, organiza y usa tablas de frecuencia, gráficos de barras, circulares, de línea, entre otros. Analiza la información presentada y comunica los resultados."
+   "texto": "Formula preguntas que requieren comparar dos grupos de datos, para lo cual recolecta, organiza y usa tablas de frecuencia, gráficos de barras, circulares, de línea, entre otros, y luego analiza la información presentada y comunica los resultados."
   },
   {
    "id": "11",

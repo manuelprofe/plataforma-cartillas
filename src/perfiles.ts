@@ -195,7 +195,7 @@ export const misionesInvitado = () => Object.keys(progresoDe(INVITADO).misiones)
 /** El invitado ya jugó algo (o eligió personaje): su cara cuenta como un perfil más. */
 export const invitadoUsado = () => {
   const p = progresoDe(INVITADO);
-  return Boolean(p.heroe) || Object.keys(p.misiones).length > 0;
+  return Boolean(p.heroe || p.pelota) || Object.keys(p.misiones).length > 0;
 };
 
 // ---------------------------------------------------------------- Códigos de grupo

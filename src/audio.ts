@@ -1,7 +1,54 @@
 // Voz y efectos de sonido.
 // La voz viene grabada en el paquete de la cartilla; la síntesis del navegador queda de respaldo.
+import { useSyncExternalStore } from 'react';
+import { AUDIO_BUM } from './pelotas';
+
+const CLAVE_SONIDO = 'pc_sonido_v1';
+let silenciado = (() => {
+  try {
+    return localStorage.getItem(CLAVE_SONIDO) === 'no';
+  } catch {
+    return false;
+  }
+})();
+const oyentesSilencio = new Set<() => void>();
+
+/** Indica si el sonido está apagado en este aparato. */
+export const estaSilenciado = () => silenciado;
+
+/** Enciende o apaga los sonidos de la plataforma en este aparato. */
+export function fijarSilencio(apagado: boolean) {
+  if (silenciado === apagado) return;
+  silenciado = apagado;
+  try {
+    localStorage.setItem(CLAVE_SONIDO, apagado ? 'no' : 'si');
+  } catch {
+    // Sin almacenamiento: la preferencia dura mientras la pestaña siga abierta.
+  }
+  if (apagado) {
+    pararAmbiente();
+    callar();
+  } else {
+    activarAudio();
+  }
+  oyentesSilencio.forEach((f) => f());
+}
+
+/** Estado reactivo del silencio para botones de sonido en la interfaz. */
+export function useSilencio(): boolean {
+  return useSyncExternalStore(
+    (f) => {
+      oyentesSilencio.add(f);
+      return () => oyentesSilencio.delete(f);
+    },
+    () => silenciado,
+  );
+}
 
 let ctx: AudioContext | null = null;
+let bumBuffer: AudioBuffer | null = null;
+let bumCargando: Promise<AudioBuffer | null> | null = null;
+let ultimoBum = 0;
 
 /** Debe llamarse dentro de un toque del usuario para que el navegador permita sonar. */
 export function activarAudio() {
@@ -14,8 +61,67 @@ export function activarAudio() {
   if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 }
 
+function cargarBum(c: AudioContext): Promise<AudioBuffer | null> {
+  if (bumBuffer) return Promise.resolve(bumBuffer);
+  if (!bumCargando) {
+    bumCargando = fetch(AUDIO_BUM)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((datos) => c.decodeAudioData(datos.slice(0)))
+      .then((buf) => {
+        bumBuffer = buf;
+        return buf;
+      })
+      .catch(() => {
+        bumCargando = null;
+        return null;
+      });
+  }
+  return bumCargando;
+}
+
+/** Respaldo ligero sintetizado por si bum.mp3 todavía está cargando en el primer rebote. */
+function bumSintetizado(c: AudioContext) {
+  const t = c.currentTime;
+  const osc = c.createOscillator();
+  const gan = c.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(165, t);
+  osc.frequency.exponentialRampToValueAtTime(55, t + 0.16);
+  gan.gain.setValueAtTime(0.0001, t);
+  gan.gain.exponentialRampToValueAtTime(0.24, t + 0.012);
+  gan.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  osc.connect(gan).connect(c.destination);
+  osc.start(t);
+  osc.stop(t + 0.22);
+}
+
+/**
+ * Reproduce el sonido "bum" de un rebote de la pelota, respetando siempre si el sonido está
+ * apagado y evitando que dos rebotes muy seguidos se monten uno encima del otro.
+ */
+export function sonarBum() {
+  if (silenciado) return;
+  const ahora = performance.now();
+  if (ahora - ultimoBum < 140) return;
+  ultimoBum = ahora;
+  if (!ctx) activarAudio();
+  const c = ctx;
+  if (!c || c.state !== 'running') return;
+  if (bumBuffer) {
+    const fuente = c.createBufferSource();
+    const gan = c.createGain();
+    gan.gain.value = 0.65;
+    fuente.buffer = bumBuffer;
+    fuente.connect(gan).connect(c.destination);
+    fuente.start();
+    return;
+  }
+  void cargarBum(c);
+  bumSintetizado(c);
+}
+
 function tono(frec: number, inicio: number, dur: number, tipo: OscillatorType = 'sine', vol = 0.14) {
-  if (!ctx) return;
+  if (!ctx || silenciado) return;
   const osc = ctx.createOscillator();
   const gan = ctx.createGain();
   const t = ctx.currentTime + inicio;
@@ -32,6 +138,7 @@ function tono(frec: number, inicio: number, dur: number, tipo: OscillatorType = 
 export type Efecto = 'toque' | 'acierto' | 'intenta' | 'salto' | 'estrella' | 'fiesta' | 'girar' | 'volver' | 'pareja' | 'atrapar' | 'frasco';
 
 export function sonar(efecto: Efecto) {
+  if (silenciado) return;
   switch (efecto) {
     case 'toque':
       tono(520, 0, 0.08, 'triangle', 0.08);
@@ -104,7 +211,7 @@ function nota(salida: AudioNode, frec: number, inicio: number, dur: number, vol:
 /** Enciende el sonido de fondo de un territorio. Requiere que el audio ya esté activado. */
 export function iniciarAmbiente(tipo: 'bosque-noche') {
   pararAmbiente();
-  if (!ctx || tipo !== 'bosque-noche') return;
+  if (silenciado || !ctx || tipo !== 'bosque-noche') return;
   const c = ctx;
   const nivel = c.createGain();
   nivel.gain.value = 0.0001;
@@ -235,6 +342,10 @@ export function decir(texto: string, idioma: string, alTerminar?: () => void) {
   const turno = ++turnoVoz;
   pararGrabacion();
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (silenciado) {
+    if (alTerminar) window.setTimeout(() => turno === turnoVoz && alTerminar(), 0);
+    return;
+  }
   // Pantallas a las que se llega sin pasar por "Jugar" (la de la familia): se intenta aquí.
   if (!ctx) activarAudio();
   const archivo = voz?.indice[idioma.slice(0, 2)]?.[texto.trim()];

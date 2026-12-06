@@ -159,7 +159,12 @@ export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, acces
         ))}
       </div>
 
-      {!hablando && !vestir.abierto && <div className="utiles">{vestir.boton}</div>}
+      {!hablando && !vestir.abierto && (
+        <div className="utiles">
+          {vestir.boton}
+          {vestir.sonido}
+        </div>
+      )}
       {vestir.panel}
       {dialogo}
     </div>

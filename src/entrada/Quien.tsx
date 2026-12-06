@@ -9,6 +9,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BotonSostenido } from '../BotonSostenido';
 import { sonar } from '../audio';
 import type { PerfilNino } from '../perfiles';
+import { progresoDe } from '../progreso';
+import type { DisenoPelota } from '../pelotas';
 import { Accion, Disco, Globo, Icono, type Paquete } from './comun';
 import './entrada.css';
 
@@ -49,13 +51,15 @@ interface Props {
   perfiles: PerfilNino[];
   /** Personaje del invitado, si ya eligió. */
   heroeInvitado?: string;
+  /** Pelota del invitado, si ya la eligió. */
+  pelotaInvitado?: DisenoPelota;
   onPerfil: (perfil: PerfilNino) => void;
   onInvitado: () => void;
   onTarjeta: () => void;
   onFamilia: () => void;
 }
 
-export function Quien({ paquete, perfiles, heroeInvitado, onPerfil, onInvitado, onTarjeta, onFamilia }: Props) {
+export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerfil, onInvitado, onTarjeta, onFamilia }: Props) {
   const [elegido, setElegido] = useState<string | null>(null);
   const [pista, setPista] = useState(false);
   const [preguntar, setPreguntar] = useState(() => !perfiles.length && preguntarQuien());
@@ -130,12 +134,12 @@ export function Quien({ paquete, perfiles, heroeInvitado, onPerfil, onInvitado, 
       <div className={`rejilla${elegido ? ' rejilla--eligiendo' : ''}`}>
         {perfiles.map((p) => (
           <button key={p.id} type="button" className={`cara${elegido === p.id ? ' cara--elegida' : ''}`} onClick={() => elegir(p.id, () => onPerfil(p))}>
-            <Disco paquete={paquete} avatar={p.avatar} />
+            <Disco paquete={paquete} avatar={p.avatar} pelota={progresoDe(p.id).pelota} />
             <span className="cara__apodo">{p.apodo}</span>
           </button>
         ))}
         <button type="button" className={`cara cara--invitado jugar-invitado${elegido === 'invitado' ? ' cara--elegida' : ''}`} onClick={() => elegir('invitado', onInvitado)}>
-          <Disco paquete={paquete} avatar={heroeInvitado} />
+          <Disco paquete={paquete} avatar={heroeInvitado} pelota={pelotaInvitado} />
           <span className="cara__apodo">Sin tarjeta</span>
         </button>
       </div>

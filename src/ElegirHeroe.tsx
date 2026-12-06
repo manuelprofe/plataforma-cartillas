@@ -1,51 +1,85 @@
-// Antes de empezar, el niño elige con qué personaje recorre Englishland.
-// Se elige tocando: cada personaje saluda en voz alta y un botón grande confirma.
+// Antes de empezar, el niño elige el diseño de su pelota para recorrer los mapas y los juegos.
+// Todo se elige tocando dibujos: la pelota elegida rebota con "bum" y un botón grande confirma.
 import { useState } from 'react';
 import type { Heroe } from './tipos';
-import { decir, sonar } from './audio';
+import { activarAudio, decir, fijarSilencio, sonar, useSilencio } from './audio';
+import { elegirPelota } from './progreso';
+import { DISENOS_PELOTA, iconoPelota, type DisenoPelota } from './pelotas';
+import { Pelota } from './Pelota';
 
 interface Props {
   heroes: Heroe[];
   base: string;
   vozEspanol: string;
   elegido?: string;
+  pelotaElegida?: DisenoPelota;
   onElegir: (id: string) => void;
 }
 
-export function ElegirHeroe({ heroes, base, vozEspanol, elegido, onElegir }: Props) {
-  const [marcado, setMarcado] = useState<string | undefined>(elegido);
+export function ElegirHeroe({ heroes, vozEspanol, elegido, pelotaElegida, onElegir }: Props) {
+  const [marcada, setMarcada] = useState<DisenoPelota | undefined>(pelotaElegida);
+  const silenciado = useSilencio();
 
   return (
     <div className="elegir">
-      <h1>¿Quién quieres ser?</h1>
-      <div className="elegir__fila">
-        {heroes.map((h) => (
-          <button
-            key={h.id}
-            type="button"
-            className={`elegir__heroe${marcado === h.id ? ' es-elegido' : ''}`}
-            aria-pressed={marcado === h.id}
-            aria-label={h.nombre}
-            onClick={() => {
-              sonar('salto');
-              setMarcado(h.id);
-              decir(h.saludo.es, vozEspanol);
-            }}
-          >
-            <img src={base + h.imagen} alt="" draggable={false} />
-            <span>{h.nombre}</span>
-          </button>
-        ))}
+      <div className="elegir__cabeza">
+        <h1>¿Con qué pelota quieres jugar?</h1>
+        <button
+          type="button"
+          className={`boton-sonido${silenciado ? ' es-silencio' : ''}`}
+          aria-pressed={silenciado}
+          aria-label={silenciado ? 'Activar el sonido para escuchar la pelota' : 'Apagar el sonido de la plataforma'}
+          onClick={() => {
+            fijarSilencio(!silenciado);
+            if (silenciado) sonar('toque');
+          }}
+        >
+          {silenciado ? '🔇' : '🔊'}
+        </button>
       </div>
+
+      <div className="elegir__pelotas" role="group" aria-label="Diseños de pelota">
+        {DISENOS_PELOTA.map((p) => {
+          const activa = marcada === p.id;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              className={`elegir__pelota${activa ? ' es-elegido' : ''}`}
+              aria-pressed={activa}
+              aria-label={`Pelota de ${p.nombre}`}
+              onClick={() => {
+                activarAudio();
+                setMarcada(p.id);
+                decir(p.saludo, vozEspanol);
+              }}
+            >
+              {activa ? (
+                <div className="elegir__muestra">
+                  <Pelota diseno={p.id} estela="numeros" tam={56} rebotando sonido />
+                </div>
+              ) : (
+                <div className="elegir__muestra">
+                  <img className="elegir__pelota-icono" src={iconoPelota(p.id)} alt="" width="68" height="68" draggable={false} />
+                </div>
+              )}
+              <span>{p.nombre}</span>
+            </button>
+          );
+        })}
+      </div>
+
       <button
         type="button"
         className="boton-jugar"
-        aria-label="Empezar"
-        disabled={!marcado}
+        aria-label="Empezar con esta pelota"
+        disabled={!marcada}
         onClick={() => {
-          if (!marcado) return;
+          if (!marcada) return;
+          activarAudio();
+          elegirPelota(marcada);
           sonar('fiesta');
-          onElegir(marcado);
+          onElegir(elegido ?? heroes[0]?.id ?? 'tavi');
         }}
       >
         ✓

@@ -9,11 +9,12 @@ import { agregarAlAlbum, fijarDestino, fijarEncargo, marcarAyudado, marcarVista,
 import { Album } from './Album';
 import { Cinematica } from './Cinematica';
 import { Vestidor } from './Vestidor';
-import { Figura, accesoriosPuestos } from './Figura';
+import { Pelota } from './Pelota';
+import { iconoPelota, pelotaDe, resolverEstelaPelota } from './pelotas';
 import { decirAyuda } from './juegos/ayuda';
 import { MiniMapa } from './MiniMapa';
 import { Calcomania } from './Calcomania';
-import { atenuarAmbiente, callar, decir, iniciarAmbiente, pararAmbiente, sonar } from './audio';
+import { atenuarAmbiente, callar, decir, fijarSilencio, iniciarAmbiente, pararAmbiente, sonar, useSilencio } from './audio';
 import { Dialogo } from './Dialogo';
 import { Caminos, type Circulo, type Punto } from './rutas';
 
@@ -23,8 +24,7 @@ const VELOCIDAD = 280; // px por segundo
 const ACELERACION = 900; // px/s²
 const FRENADO = 700; // px/s²: desde la velocidad máxima frena en unos 56 px
 const TROTE = 1.2; // en viajes largos, tras un segundo andando, va así de más rápido
-const ZANCADA = 150; // px que avanza en cada saltito del trote
-const ANTICIPACION = 0.08; // s que se agacha antes de arrancar desde quieto
+const ANTICIPACION = 0.06; // s breves al arrancar desde quieto
 // Con el dedo apoyado y moviéndose, la ruta se recalcula como mucho cada tanto.
 const MS_ENTRE_RUTAS = 220;
 const MS_DEDO_QUIETO = 650; // un toque más largo que esto, con el dedo quieto, también es "sígueme"
@@ -239,9 +239,10 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
   const ondas = useRef<HTMLDivElement>(null);
   const frente = useRef<HTMLDivElement>(null);
   const rastro = useRef<HTMLDivElement>(null);
-  const imagenGuia = useRef<HTMLDivElement>(null);
 
   const [tam, setTam] = useState({ ancho: 390, alto: 0 });
+  const [andando, setAndando] = useState(false);
+  const silenciado = useSilencio();
   const [cerca, setCerca] = useState<string | null>(null);
   const [charla, setCharla] = useState<Charla | null>(null);
   const [, repintar] = useState(0);
@@ -267,10 +268,10 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
     cargaGuardada = p;
     setCarga(p);
   };
+  const disenoPelota = pelotaDe(progreso.pelota);
+  const misionesHechas = Object.keys(progreso.misiones).length;
   const estela = estelas.find((e) => e.id === progreso.estela && progreso.estrellas >= e.estrellas) ?? estelas[0];
-  // Lo que lleva puesto (solo piezas que ya se abrieron) y si hay alguna abierta sin desenvolver.
-  const puestos = accesoriosPuestos(accesorios, progreso.accesorios, progreso.estrellas);
-  const hayPiezaNueva = accesorios.some((a) => progreso.estrellas >= a.estrellas && !progreso.accesoriosVistos?.includes(a.id));
+  const estelaPelota = resolverEstelaPelota(progreso.estela, misionesHechas, estela?.colores);
   const vecinoActivo = mundo.habitantes.find((h) => h.id === progreso.encargo && h.encargo && !progreso.ayudados.includes(h.id));
 
   const hechas = misiones.filter((m) => progreso.misiones[m.id]).length;
@@ -371,8 +372,8 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
     teclas: new Set<string>(),
     pausa: false,
   });
-  const vivo = useRef({ cosas, cerca, tam, palabras, rumbo, colores: estela.colores });
-  vivo.current = { cosas, cerca, tam, palabras, rumbo, colores: estela.colores };
+  const vivo = useRef({ cosas, cerca, tam, palabras, rumbo, estelaPelota });
+  vivo.current = { cosas, cerca, tam, palabras, rumbo, estelaPelota };
   const enPausa = charla !== null || panel !== null;
   useEffect(() => {
     mov.current.pausa = enPausa;
@@ -442,10 +443,8 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
     m.resto = largosHastaElFinal(ruta);
     m.avance = 0;
     if (m.rapidez < 30) m.andando = 0;
-    // Desde quieto, se agacha un instante antes de salir (anticipación).
     if (m.rapidez < 30 && !sinMovimiento() && m.resto[0] > 60) {
       m.arranque = ANTICIPACION;
-      imagenGuia.current?.animate([{ transform: 'none' }, { transform: 'translateY(3px) scale(1.09, 0.88)' }, { transform: 'none' }], { duration: 170, easing: 'ease-out' });
     }
     // El aro aparece con un rebote en el destino nuevo.
     if (arrastre) return ruta;
@@ -620,7 +619,6 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
     let esperaChispa = 0;
     let turnoChispa = 0;
     let cuadroVista = '';
-    let fase = 0;
     const quieto = sinMovimiento();
     const huida = mundo.criaturas.map(() => ({ x: 0, y: 0 }));
     const dentroX = (x: number) => Math.max(50, Math.min(mundo.ancho - 50, x));
@@ -640,18 +638,12 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
       repintar((n) => n + 1);
     };
 
-    // Al terminar la ruta: se asienta y abre lo que el niño había tocado.
+    // Al terminar la ruta: se detiene y abre lo que el niño había tocado.
     const llegar = () => {
       const pendiente = m.pendiente;
       m.ruta = null;
       m.rapidez = 0;
       m.pendiente = null;
-      if (!quieto) {
-        imagenGuia.current?.animate(
-          [{ transform: 'translateY(2px) scale(1.1, 0.88)' }, { transform: 'translateY(-2px) scale(0.97, 1.04)' }, { transform: 'none' }],
-          { duration: 300, easing: 'ease-out' },
-        );
-      }
       if (pendiente?.startsWith('luz-')) atrapar(Number(pendiente.slice(4)));
       else if (pendiente) {
         const tocada = vivo.current.cosas.find((c) => c.id === pendiente);
@@ -845,50 +837,49 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
           const tapa = m.y < a.y && m.y > a.y - tipo.alto * a.escala * 0.8 && Math.abs(m.x - a.x) < tipo.ancho * a.escala * 0.36 ? 'si' : 'no';
           if (el.dataset.tapa !== tapa) el.dataset.tapa = tapa;
         });
-        // Se inclina hacia donde va y trota mientras avanza.
+        // La pelota rebota mientras avanza y deja su estela detrás.
         const anda = Math.hypot(dx, dy) > 0.3;
         if (anda !== andaba) {
           andaba = anda;
           guia.current.dataset.anda = anda ? 'si' : 'no';
+          setAndando(anda);
         }
-        const inclina = Math.round(Math.max(-1, Math.min(1, dx / (VELOCIDAD * dt || 1))) * 13);
+        const inclina = Math.round(Math.max(-1, Math.min(1, dx / (VELOCIDAD * dt || 1))) * 8);
         if (inclina !== inclinacion) {
           inclinacion = inclina;
           guia.current.style.setProperty('--inclina', `${inclina}deg`);
         }
-        // Trote atado a lo que avanza: un saltito por zancada, más alto cuanto más rápido va,
-        // para que los pies no patinen al arrancar ni al frenar.
-        const img = imagenGuia.current;
-        if (img && !quieto) {
-          if (anda) {
-            const recorre = Math.hypot(dx, dy);
-            fase += (recorre / ZANCADA) * Math.PI;
-            const u = Math.abs(Math.sin(fase));
-            const k = Math.min(1, recorre / (VELOCIDAD * dt || 1)) * 0.75 + 0.25;
-            img.style.transform = `translateY(${((2 - 16 * u) * k).toFixed(1)}px) scale(${(1 + (0.07 - 0.12 * u) * k).toFixed(3)}, ${(1 + (0.14 * u - 0.08) * k).toFixed(3)})`;
-          } else if (img.style.transform) {
-            img.style.transform = '';
-            fase = 0;
-          }
-        }
 
-        // Estela de chispas detrás del guía.
+        // Estela elegida detrás de la pelota en coordenadas del mapa.
         esperaChispa -= dt * 1000;
         if (anda && !quieto && esperaChispa <= 0 && chispas.current) {
-          esperaChispa = MS_ENTRE_CHISPAS;
+          const est = vivo.current.estelaPelota;
+          esperaChispa = est.tipo === 'chispas' ? MS_ENTRE_CHISPAS : 120;
           const chispa = chispas.current.children[turnoChispa++ % CHISPAS] as HTMLElement;
           const largo = Math.hypot(dx, dy) || 1;
-          const cx = m.x - (dx / largo) * 30 + (Math.random() - 0.5) * 30;
-          const cy = m.y - 46 - (dy / largo) * 26 + (Math.random() - 0.5) * 40;
-          const colores = vivo.current.colores;
-          chispa.style.background = colores[Math.floor(Math.random() * colores.length)];
-          const giro = Math.random() * 180;
+          const cx = m.x - (dx / largo) * 32 + (Math.random() - 0.5) * 26;
+          const cy = m.y - 44 - (dy / largo) * 24 + (Math.random() - 0.5) * 34;
+          if (est.tipo === 'chispas') {
+            chispa.className = 'chispa';
+            chispa.textContent = '';
+            chispa.style.color = '';
+            chispa.style.background = est.colores[Math.floor(Math.random() * est.colores.length)] ?? '#ffcf3a';
+          } else {
+            chispa.className = `chispa ${est.tipo === 'emoji' ? 'chispa--emoji' : 'chispa--texto'}`;
+            chispa.style.background = '';
+            chispa.textContent = est.piezas[Math.floor(Math.random() * est.piezas.length)] ?? '★';
+            chispa.style.color = est.tipo === 'texto' ? (est.colores[Math.floor(Math.random() * est.colores.length)] ?? '#4f8fd8') : '';
+          }
+          const giro = est.tipo === 'chispas' ? Math.random() * 180 : (Math.random() - 0.5) * 26;
           chispa.animate(
             [
               { transform: `translate3d(${cx}px, ${cy}px, 0) scale(1) rotate(${giro}deg)`, opacity: 1 },
-              { transform: `translate3d(${cx - (dx / largo) * 36}px, ${cy - (dy / largo) * 36 + 22}px, 0) scale(0.15) rotate(${giro + 160}deg)`, opacity: 0 },
+              {
+                transform: `translate3d(${cx - (dx / largo) * 36}px, ${cy - (dy / largo) * 36 - (est.tipo === 'chispas' ? -22 : 16)}px, 0) scale(${est.tipo === 'chispas' ? 0.15 : 0.6}) rotate(${giro + (est.tipo === 'chispas' ? 160 : 12)}deg)`,
+                opacity: 0,
+              },
             ],
-            { duration: 620, easing: 'ease-out' },
+            { duration: est.tipo === 'chispas' ? 620 : 780, easing: 'ease-out' },
           );
         }
       }
@@ -1332,9 +1323,17 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
             </div>
 
             <div ref={guia} className="guia" data-anda="no">
-              <span className="guia__sombra" />
-              <div className="guia__cuerpo">
-                <Figura ref={imagenGuia} heroe={heroe} puestos={puestos} base={base} ancho={heroe.ancho} />
+              <div className="guia__cuerpo guia__cuerpo--pelota">
+                <Pelota
+                  diseno={disenoPelota}
+                  estela={estelaPelota.id}
+                  misionesHechas={misionesHechas}
+                  coloresEstela={estelaPelota.colores}
+                  tam={84}
+                  rebotando={andando && !enPausa}
+                  sonido={andando && !enPausa}
+                  mostrarEstela={false}
+                />
               </div>
               {carga && (
                 <span className="guia__carga" key={carga.en}>
@@ -1370,9 +1369,20 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
 
       {!charla && !panel && (
         <div className="utiles">
-          <button type="button" className={`utiles__vestidor${hayPiezaNueva ? ' es-nuevo' : ''}`} onClick={() => (sonar('toque'), setPanel('vestidor'))} aria-label={hayPiezaNueva ? 'Vestir al personaje: hay algo nuevo' : 'Vestir al personaje'}>
-            <img src={base + heroe.imagen} alt="" width="56" height="56" draggable={false} />
-            {hayPiezaNueva && <small>🎁</small>}
+          <button type="button" className="utiles__vestidor" onClick={() => (sonar('toque'), setPanel('vestidor'))} aria-label="Elegir tu pelota y tu estela">
+            <img src={iconoPelota(disenoPelota)} alt="" width="56" height="56" draggable={false} />
+          </button>
+          <button
+            type="button"
+            className={silenciado ? 'utiles__silencio' : undefined}
+            aria-pressed={silenciado}
+            aria-label={silenciado ? 'Activar el sonido de la plataforma' : 'Apagar el sonido de la plataforma'}
+            onClick={() => {
+              fijarSilencio(!silenciado);
+              if (silenciado) sonar('toque');
+            }}
+          >
+            {silenciado ? '🔇' : '🔊'}
           </button>
           <button type="button" onClick={() => (sonar('toque'), setPanel('album'))} aria-label={`Álbum: ${progreso.album.length} palabras`}>
             📖<small>{progreso.album.length}</small>
@@ -1432,7 +1442,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
           imagen={base + (mundo.mapaLapiz && !todoPintado ? mundo.mapaLapiz : mundo.mapa)}
           ancho={mundo.ancho}
           alto={mundo.alto}
-          yo={{ x: mov.current.x, y: mov.current.y, imagen: base + heroe.imagen }}
+          yo={{ x: mov.current.x, y: mov.current.y, imagen: iconoPelota(disenoPelota) }}
           misiones={misiones.map((m) => ({ id: m.id, x: m.x, y: m.y, icono: base + m.icono, hecha: Boolean(progreso.misiones[m.id]), elegida: progreso.destino === m.id, dormida: !despierta(m) }))}
           vecinos={mundo.habitantes.filter((h) => h.encargo).map((h) => ({ id: h.id, x: h.x, y: h.y, imagen: base + personajes[h.personaje].imagen, ayudado: progreso.ayudados.includes(h.id) }))}
           puente={{ x: puerta.x, y: puerta.y, abierto: puertaAbierta }}

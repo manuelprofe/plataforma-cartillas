@@ -4,6 +4,7 @@
 // El progreso de siempre (`pc_progreso_v4`) es el del invitado: lo que había no se mueve.
 import { useSyncExternalStore } from 'react';
 import type { Palabra, Ranura } from './tipos';
+import type { DisenoPelota } from './pelotas';
 
 export interface RegistroMision {
   veces: number;
@@ -62,6 +63,8 @@ export interface Progreso {
   misiones: Record<string, RegistroMision>;
   /** Personaje elegido para recorrer el mundo. */
   heroe?: string;
+  /** Diseño de pelota elegido por el niño en este aparato (sin cambiar la base de datos). */
+  pelota?: DisenoPelota;
   /** Estela elegida. */
   estela?: string;
   /** Accesorio que lleva puesto en cada ranura. */
@@ -339,6 +342,10 @@ export function elegirHeroe(id: string) {
   guardar({ ...estado, heroe: id });
 }
 
+export function elegirPelota(id: DisenoPelota) {
+  guardar({ ...estado, pelota: id });
+}
+
 export function elegirEstela(id: string) {
   guardar({ ...estado, estela: id });
 }
@@ -496,7 +503,7 @@ export const hayRespaldoInvitado = () => leerRespaldo(INVITADO) !== null;
 /** Guarda una copia del progreso de un perfil por 7 días, antes de vaciarlo. */
 function respaldar(perfil: string, p: Progreso) {
   try {
-    if (p.heroe || p.estrellas > 0 || Object.keys(p.misiones).length > 0) localStorage.setItem(respaldoDe(perfil), JSON.stringify({ fecha: Date.now(), progreso: p }));
+    if (p.heroe || p.pelota || p.estrellas > 0 || Object.keys(p.misiones).length > 0) localStorage.setItem(respaldoDe(perfil), JSON.stringify({ fecha: Date.now(), progreso: p }));
   } catch {
     // Sin espacio no hay copia; se vacía igual.
   }
@@ -571,6 +578,7 @@ function unirProgreso(cuenta: Progreso, otro: Progreso): Progreso {
     estrellas: sumar(registro),
     vistas: union(cuenta.vistas, otro.vistas),
     heroe: cuenta.heroe ?? otro.heroe,
+    pelota: cuenta.pelota ?? otro.pelota,
     estela: cuenta.estela ?? otro.estela,
     accesorios: cuenta.accesorios ?? otro.accesorios,
     accesoriosVistos: union(cuenta.accesoriosVistos, otro.accesoriosVistos),

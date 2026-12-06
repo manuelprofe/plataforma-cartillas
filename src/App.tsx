@@ -391,6 +391,7 @@ export function App() {
           paquete={paquete}
           perfiles={perfiles}
           heroeInvitado={progresoDe(INVITADO).heroe}
+          pelotaInvitado={progresoDe(INVITADO).pelota}
           onPerfil={(p) => {
             // Un solo niño en el celular: entra directo, sin PIN (ronda-2-docente §2.1).
             if (perfiles.length + (invitadoUsado() ? 1 : 0) === 1) entrarComo(p);
@@ -513,6 +514,7 @@ export function App() {
           base={BASE}
           vozEspanol={cartilla.idiomaHistoria}
           elegido={progreso.heroe}
+          pelotaElegida={progreso.pelota}
           onElegir={(id) => {
             elegirHeroe(id);
             irA(alMapa(), 'reemplazar');
@@ -526,7 +528,7 @@ export function App() {
 
       {pantalla.tipo === 'mapa' && heroe && (
         <button type="button" className="cambiar-jugador" aria-label="Cambiar de jugador" onClick={() => (sonar('toque'), callar(), irA({ tipo: 'inicio' }, 'volver'))}>
-          <Disco paquete={paquete} avatar={activo === INVITADO ? progreso.heroe : (perfilDe(activo)?.avatar ?? progreso.heroe)} />
+          <Disco paquete={paquete} avatar={activo === INVITADO ? progreso.heroe : (perfilDe(activo)?.avatar ?? progreso.heroe)} pelota={progreso.pelota} />
         </button>
       )}
       {pantalla.tipo === 'mapa' && heroe && (materias.length > 1 || tareaAqui !== undefined || hayCanciones) && (

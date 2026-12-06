@@ -175,7 +175,8 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   rebote: saltar a la respuesta, recta numérica, contar rebotes, sílabas. Manuel no ha confirmado la hoja. Juegos de pensar: complementan las plataformas (6 dic); faltan nombre y fecha.
 - 6 dic: ideas del panel del profe y de familias (inspiración ClassDojo) y plan por fases en
   `docs/plan/hoja-de-ruta-ideas.md` (orden aprobado el 6 dic; una fase a la vez).
-  Encabezados de seguridad agregados en `public/_headers`.
+  Encabezados de seguridad agregados en `public/_headers`. Política de privacidad publicada en
+  `/privacidad/` (página estática `public/privacidad/index.html`; el service worker la deja pasar a la red).
 - Nada de esto está en la plataforma todavía: subirlo solo con permiso de Manuel.
 
 ## Pendientes conocidos

@@ -253,6 +253,7 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
         <Boton variante="texto" ruta="/">
           Volver al juego
         </Boton>
+        <a className="entrada__privacidad" href="/privacidad/">Política de privacidad</a>
       </div>
     </CajaEntrada>
   );

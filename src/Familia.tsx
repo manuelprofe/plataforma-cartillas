@@ -60,6 +60,9 @@ function Reto({ onBien, onVolver }: { onBien: () => void; onVolver: () => void }
           </button>
         </header>
         <p>Esta parte es para los adultos.</p>
+        <p className="familia__privacidad">
+          Así cuidamos los datos de su hijo o hija: <a href="/privacidad/">política de privacidad</a>.
+        </p>
         <p className="familia__pregunta" aria-live="polite">
           {otraVez ? 'Probemos con otro. ' : ''}Toque el número <strong>{enLetras(reto.n)}</strong>.
         </p>

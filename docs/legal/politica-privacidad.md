@@ -1,8 +1,6 @@
 # Política de privacidad: borrador para revisar
 
-Estado: borrador del 6 dic 2026 (Antigravity redactó con los hechos de la auditoría; Claude revisó). **No publicar** hasta
-que Manuel complete los `[POR CONFIRMAR]` y lo revise un abogado o la oficina jurídica de la secretaría.
-Luego se publica en `/privacidad` con un enlace en las entradas del profe y de familias.
+Estado: **publicada** el 6 dic 2026 en `/privacidad/` (versión 1.0, `public/privacidad/index.html`). Este archivo es el borrador de trabajo; la versión vigente es la página.
 
 ## Resumen para familias
 

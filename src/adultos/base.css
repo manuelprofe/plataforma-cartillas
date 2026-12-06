@@ -474,6 +474,7 @@ a.fila:hover .fila__fin > .icono:last-child { transform: translateX(2px); }
 .entrada__amigos { display: flex; align-items: flex-end; gap: var(--e-4); opacity: 0.9; }
 .entrada__amigos img { width: 44px; height: auto; }
 .entrada__pie { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); }
+.entrada__privacidad { color: var(--a-goma); font-weight: 600; padding: 12px 0; min-height: 48px; display: inline-flex; align-items: center; }
 
 /* Mensajes de formulario y avisos de estado. El color nunca es la única señal: siempre hay texto. */
 .mensaje { margin: 0; }

@@ -173,6 +173,9 @@ img {
   line-height: 1.5;
 }
 
+.familia__privacidad a { color: #b23c5e; font-weight: 600; }
+.familia__privacidad { font-size: .95rem; }
+
 .familia__cabeza {
   display: flex;
   align-items: center;

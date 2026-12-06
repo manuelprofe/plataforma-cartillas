@@ -68,6 +68,8 @@ Marco teórico vigente (el de la tesis): Bruner, Ausubel, Vygotsky, Ryan y Deci,
   `docs/fichas/` que Manuel aprueba antes de programar.
 - El idioma del proyecto es español: interfaz, comentarios y mensajes de commit.
   El contenido de inglés va en inglés.
+- Redacción fluida: no encadenar frases cortas con punto seguido; unir las ideas con conectores
+  (regla de Manuel, detalle en `docs/reglamento.md`).
 - El equipo de agentes está en `.claude/agents/`. El flujo normal es
   líder → diseñador o pedagogo → desarrollador → revisor → auditor. Un solo agente de código
   a la vez sobre los mismos archivos; las reglas de orden y costo están en `lider.md`.

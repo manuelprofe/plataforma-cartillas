@@ -39,6 +39,9 @@ diseño y pedagogía en detalle siguen en `CLAUDE.md`; aquí va lo que no se neg
 - Las migraciones de Supabase las aplica Manuel a mano; nadie más.
 - Un hilo por día; sin hilos en paralelo salvo que Manuel lo pida.
 - Español en interfaz, comentarios y commits; el contenido de inglés va en inglés.
+- Redacción fluida (Manuel, 6 dic 2026): nada de frases cortas una tras otra separadas por punto seguido;
+  las ideas que van juntas se unen con conectores (porque, por eso, además, y, así que, sin embargo...).
+  Aplica a la interfaz, los documentos, las políticas y los mensajes a Manuel.
 
 ## Plantilla de ficha
 

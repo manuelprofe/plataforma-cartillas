@@ -1,6 +1,6 @@
 # Política de privacidad: borrador para revisar
 
-Estado: **publicada** el 6 dic 2026 en `/privacidad/` (versión 1.0, `public/privacidad/index.html`). Este archivo es el borrador de trabajo; la versión vigente es la página.
+Estado: **publicada** el 6 dic 2026 en `/privacidad/` (versión 1.1 con redacción fluida, `public/privacidad/index.html`). Este archivo es el borrador de trabajo; la versión vigente es la página.
 
 ## Resumen para familias
 

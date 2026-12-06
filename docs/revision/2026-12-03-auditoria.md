@@ -28,7 +28,7 @@ de `scripts/pruebas/` (pasan dos veces seguidas). La base se probó con
 
 ## Correcciones obligatorias antes de abrir a más colegios
 
-1. Aplicar la migración 020 en Supabase (paso 26 de `supabase/PASOS-MANUEL.md`).
+1. ~~Aplicar la migración 020 en Supabase~~ Hecho por Manuel el 6 dic.
 2. Probar en un Android real: instalar, jugar, modo avión, canciones y micrófono (DiBrilla).
 3. Pegar los correos en español de `supabase/correos/` (paso 9).
 

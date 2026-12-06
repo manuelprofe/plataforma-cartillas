@@ -66,6 +66,6 @@ cubrir el patio con baldosas (área), coordenadas para llevar a Cuadrito a (3, 4
 ## Lo que Manuel decide
 
 1. ¿Aprueba el estilo del boceto (bloques, luz cálida, niebla suave, paisajes de los 4 periodos)?
-2. ¿Los juegos de pensar reemplazan a las "plataformas más exigentes" de 3.° a 5.°?
+2. ~~¿Reemplazan a las plataformas de 3.° a 5.°?~~ Decidido (6 dic): **no las reemplazan, las complementan**.
 3. ¿Cómo se llama? Propuestas: *Los caminos de Cuadrito*, *Piensa y empuja* o *El taller de Cuadrito*.
 4. Fecha: el bloque del 14 dic, o adelantarlo para que 3.° arranque ya con este juego (15 dic).

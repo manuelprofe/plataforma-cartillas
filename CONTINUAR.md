@@ -150,6 +150,24 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - IA local: llamar a Ollama solo con `fabrica-videos/fabrica/ia_local.py --tarea "…"`; queda en la
   bitácora que Manuel ve en la Mesa de montaje (`/ia`).
 
+## Redacción fluida y Mesa con Gemini (6 dic tarde; sesión cerrada al 90 % del uso)
+Regla de Manuel: nada de frases cortas con punto seguido, unir con conectores (está en `docs/reglamento.md`).
+- Hecho y publicado: política de privacidad 1.1, toda la interfaz del profe y la familia (unos 105 textos),
+  correos de `supabase/correos/` y 275 textos de cartillas y juegos.
+- En curso en el PC de Manuel (sin gastar tokens de Claude): `fabrica-videos/redaccion/lotes.py`, Antigravity
+  desde el principio y Gemini (`api:gemini-3.5-flash --al-reves`) desde el final; 49 lotes de 2.777 textos,
+  cada lote queda en `redaccion/lotes/NNN.json` (26 listos al cerrar).
+- Para terminar: si faltan lotes, volver a correr `python lotes.py antigravity` (salta los hechos); luego
+  `python aplicar.py --seco` (revisión automática y muestras), mirar muestras, `python aplicar.py`,
+  `npm run build`, pruebas `estudiante`, `materiales`, `mundos`, `familia`, y publicar.
+  No se tocan: los `parrafos` del cuento (efecto literario) ni las frases con voz grabada de ingles-3.
+- Tests: para tipos usar `npx tsc --noEmit`, nunca `tsc -b` (suelta .js en src y rompe la compilación).
+- Mesa: Gemini por API (clave solo en la variable de Windows), reglas por IA en `fabrica/encargos/reglas-*.md`,
+  prevención de fallos y reparto en `fabrica/encargos/reparto.md`, tablero /ia con cerebro animado,
+  Tailscale entra sin clave, acceso directo "Mesa de montaje" en el escritorio.
+- Sigue: Fase 2, la pelota del niño (`docs/plan/hoja-de-ruta-ideas.md`), encargada a Antigravity; Claude verifica.
+  Manuel prueba en su Android cuando termine lo de redacción; el documento del piloto queda para después.
+
 ## Actualización visual (5 dic; sesión cerrada a las 12:50)
 
 - Regla de Manuel: antes de que se acabe el contexto, los créditos o la sesión, y al cerrar un hilo,

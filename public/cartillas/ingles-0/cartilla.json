@@ -984,8 +984,8 @@
      "antes": [
       {
        "quien": "goma",
-       "es": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas.",
-       "en": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas."
+       "es": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
       }
      ],
      "opcional": true,
@@ -3179,7 +3179,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
        "en": "Hi! I'm Goma. This notebook is magic: what you learn here comes to life."
       },
       {
@@ -3215,12 +3215,12 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
        "en": "Touch the screen and you walk to your finger. You can go anywhere!"
       },
       {
        "quien": "goma",
-       "es": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir.",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
        "en": "Each place has its own colored path. The signs show you which color to follow."
       },
       {
@@ -3264,7 +3264,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
        "en": "Look! Your mission colored the page and a new friend arrived. Where do we go now?"
       }
      ]
@@ -3301,7 +3301,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino.",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
        "en": "This drawing is still blank. It gets drawn when you finish the one before it on this path."
       }
      ]
@@ -3319,7 +3319,7 @@
      "lineas": [
       {
        "quien": "rayo",
-       "es": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente...",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
        "en": "Mail, mail! I'm Rayo. I carry letters to the next page..."
       },
       {
@@ -3366,7 +3366,7 @@
       },
       {
        "quien": "caro",
-       "es": "La guardé en tu álbum. ¡Gracias por tomarte tu tiempo conmigo!",
+       "es": "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!",
        "en": "I put it in your album. Thanks for taking your time with me!"
       }
      ]
@@ -3573,7 +3573,7 @@
       },
       {
        "quien": "goma",
-       "es": "Equivocarse es parte de aprender. Dilo conmigo.",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
        "en": "Mistakes help us learn. Say it with me.",
        "opciones": [
         {
@@ -3612,7 +3612,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
        "en": "Look! A new path got colored. Now it's quicker to get there!"
       }
      ]
@@ -6899,7 +6899,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
        "en": "Hi! I'm Goma. This notebook is magic: what you learn here comes to life."
       },
       {
@@ -6935,12 +6935,12 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
        "en": "Touch the screen and you walk to your finger. You can go anywhere!"
       },
       {
        "quien": "goma",
-       "es": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir.",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
        "en": "Each place has its own colored path. The signs show you which color to follow."
       },
       {
@@ -6984,7 +6984,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
        "en": "Look! Your mission colored the page and a new friend arrived. Where do we go now?"
       }
      ]
@@ -7021,7 +7021,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino.",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
        "en": "This drawing is still blank. It gets drawn when you finish the one before it on this path."
       }
      ]
@@ -7039,7 +7039,7 @@
      "lineas": [
       {
        "quien": "rayo",
-       "es": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente...",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
        "en": "Mail, mail! I'm Rayo. I carry letters to the next page..."
       },
       {
@@ -7293,7 +7293,7 @@
       },
       {
        "quien": "goma",
-       "es": "Equivocarse es parte de aprender. Dilo conmigo.",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
        "en": "Mistakes help us learn. Say it with me.",
        "opciones": [
         {
@@ -7332,7 +7332,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
        "en": "Look! A new path got colored. Now it's quicker to get there!"
       }
      ]
@@ -7533,15 +7533,15 @@
    "en": "Touch your three pictures"
   },
   "entrada-errado": {
-   "es": "Esas no son. Prueba otra vez con calma",
+   "es": "Esas no son, pero prueba otra vez con calma",
    "en": "Not those. Try again, calmly"
   },
   "entrada-descanso": {
-   "es": "Goma necesita un descanso. Busca tu tarjeta o pídele ayuda a un adulto",
+   "es": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto",
    "en": "Goma needs a rest. Find your card or ask a grown-up for help"
   },
   "entrada-ayuda": {
-   "es": "Goma necesita un descanso. Pídele ayuda a tu profe",
+   "es": "Goma necesita un descanso, por eso pídele ayuda a tu profe",
    "en": "Goma needs a rest. Ask your teacher for help"
   },
   "entrada-hola": {
@@ -7557,7 +7557,7 @@
    "en": "Goma added up your progress"
   },
   "entrada-sin-red": {
-   "es": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!",
+   "es": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!",
    "en": "To use your card you need internet once. Meanwhile, let's play!"
   },
   "entrada-materia": {

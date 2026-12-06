@@ -1153,8 +1153,8 @@
      "antes": [
       {
        "quien": "goma",
-       "es": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas.",
-       "en": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas."
+       "es": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
       }
      ],
      "opcional": true,
@@ -3334,8 +3334,8 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida.",
-       "en": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida."
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "en": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida."
       },
       {
        "quien": "goma",
@@ -3349,8 +3349,8 @@
       },
       {
        "quien": "goma",
-       "es": "La página está a lápiz: cada misión que terminas la llena de color. ¿Empezamos?",
-       "en": "La página está a lápiz: cada misión que terminas la llena de color. ¿Empezamos?",
+       "es": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
+       "en": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
        "opciones": [
         {
          "es": "¡Sí, vamos!",
@@ -3370,18 +3370,18 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!",
-       "en": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!"
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
+       "en": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!"
       },
       {
        "quien": "goma",
-       "es": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir.",
-       "en": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir."
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
+       "en": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir."
       },
       {
        "quien": "goma",
-       "es": "Los vecinos de esta página perdieron algo. ¡Ayúdalos a encontrarlo!",
-       "en": "Los vecinos de esta página perdieron algo. ¡Ayúdalos a encontrarlo!"
+       "es": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!",
+       "en": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!"
       }
      ],
      "luego": "elegir"
@@ -3419,8 +3419,8 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?",
-       "en": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?"
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
+       "en": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?"
       }
      ]
     },
@@ -3447,8 +3447,8 @@
       },
       {
        "quien": "goma",
-       "es": "¡La página está llena! La página 2 se abre muy pronto. ¡Te esperamos!",
-       "en": "¡La página está llena! La página 2 se abre muy pronto. ¡Te esperamos!"
+       "es": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!",
+       "en": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!"
       }
      ]
     },
@@ -3456,8 +3456,8 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino.",
-       "en": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino."
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
+       "en": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino."
       }
      ]
     },
@@ -3474,8 +3474,8 @@
      "lineas": [
       {
        "quien": "rayo",
-       "es": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente...",
-       "en": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente..."
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
+       "en": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente..."
       },
       {
        "quien": "rayo",
@@ -3728,8 +3728,8 @@
       },
       {
        "quien": "goma",
-       "es": "Equivocarse es parte de aprender. Dilo conmigo.",
-       "en": "Equivocarse es parte de aprender. Dilo conmigo.",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
+       "en": "Equivocarse es parte de aprender: dilo conmigo.",
        "opciones": [
         {
          "es": "¡Yo puedo!",
@@ -3767,8 +3767,8 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!",
-       "en": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!"
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
+       "en": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!"
       }
      ]
     }
@@ -5583,16 +5583,16 @@
    "en": "Toca tus tres dibujos"
   },
   "entrada-errado": {
-   "es": "Esas no son. Prueba otra vez con calma",
-   "en": "Esas no son. Prueba otra vez con calma"
+   "es": "Esas no son, pero prueba otra vez con calma",
+   "en": "Esas no son, pero prueba otra vez con calma"
   },
   "entrada-descanso": {
-   "es": "Goma necesita un descanso. Busca tu tarjeta o pídele ayuda a un adulto",
-   "en": "Goma necesita un descanso. Busca tu tarjeta o pídele ayuda a un adulto"
+   "es": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto",
+   "en": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto"
   },
   "entrada-ayuda": {
-   "es": "Goma necesita un descanso. Pídele ayuda a tu profe",
-   "en": "Goma necesita un descanso. Pídele ayuda a tu profe"
+   "es": "Goma necesita un descanso, por eso pídele ayuda a tu profe",
+   "en": "Goma necesita un descanso, por eso pídele ayuda a tu profe"
   },
   "entrada-hola": {
    "es": "¡Hola! Vamos al cuaderno",
@@ -5607,8 +5607,8 @@
    "en": "Goma sumó tu avance"
   },
   "entrada-sin-red": {
-   "es": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!",
-   "en": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!"
+   "es": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!",
+   "en": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!"
   },
   "entrada-materia": {
    "es": "¿Qué quieres aprender hoy?",

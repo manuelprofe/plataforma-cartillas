@@ -36,13 +36,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Te voy a contar un cuento. Escucha bien, que después te pregunto.",
-       "en": "Te voy a contar un cuento. Escucha bien, que después te pregunto."
+       "es": "Te voy a contar un cuento, así que escucha bien, que después te pregunto.",
+       "en": "Te voy a contar un cuento, así que escucha bien, que después te pregunto."
       }
      ],
      "familia": {
       "tema": "saludar y despedirse",
-      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos. Si su hijo lo dice primero, celébrelo."
+      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos, y si su hijo lo dice primero, celébrelo."
      },
      "cuento": {
       "paginas": [
@@ -56,7 +56,7 @@
        },
        {
         "imagen": "iconos/cuento-3.svg",
-        "texto": "Pío mira a su alrededor. Está solo y tiene miedo."
+        "texto": "Pío mira a su alrededor: está solo y tiene miedo."
        },
        {
         "imagen": "iconos/cuento-4.svg",
@@ -64,7 +64,7 @@
        },
        {
         "imagen": "iconos/cuento-5.svg",
-        "texto": "Mamá gallina corre, lo encuentra y lo abraza. ¡Qué alegría!"
+        "texto": "Mamá gallina corre, lo encuentra y lo abraza, ¡qué alegría!"
        }
       ],
       "preguntas": [
@@ -192,13 +192,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Ahora tú lo dices. Escucha y dilo con tu voz cuando quieras. ¡Cada intento cuenta!",
-       "en": "Ahora tú lo dices. Escucha y dilo con tu voz cuando quieras. ¡Cada intento cuenta!"
+       "es": "Ahora tú lo dices: escucha y dilo con tu voz cuando quieras, ¡cada intento cuenta!",
+       "en": "Ahora tú lo dices: escucha y dilo con tu voz cuando quieras, ¡cada intento cuenta!"
       }
      ],
      "familia": {
       "tema": "saludar y despedirse",
-      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos. Si su hijo lo dice primero, celébrelo."
+      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos, y si su hijo lo dice primero, celébrelo."
      },
      "requiere": "renglon-saludos"
     },
@@ -253,7 +253,7 @@
      ],
      "familia": {
       "tema": "saludar y despedirse",
-      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos. Si su hijo lo dice primero, celébrelo."
+      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos, y si su hijo lo dice primero, celébrelo."
      },
      "requiere": "renglon-saludos-2",
      "formas": [
@@ -341,7 +341,7 @@
      ],
      "familia": {
       "tema": "los sonidos de los animales",
-      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es. Si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
+      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es, y si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
      }
     },
     {
@@ -377,20 +377,20 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Este cuento pasa de noche. Escucha bien los sonidos.",
-       "en": "Este cuento pasa de noche. Escucha bien los sonidos."
+       "es": "Este cuento pasa de noche, por eso escucha bien los sonidos.",
+       "en": "Este cuento pasa de noche, por eso escucha bien los sonidos."
       }
      ],
      "familia": {
       "tema": "los sonidos de los animales",
-      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es. Si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
+      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es, y si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
      },
      "requiere": "renglon-animales",
      "cuento": {
       "paginas": [
        {
         "imagen": "iconos/ruido-1.svg",
-        "texto": "Es de noche. Lola no puede dormir: algo hace ruido."
+        "texto": "Es de noche y Lola no puede dormir: algo hace ruido."
        },
        {
         "imagen": "iconos/ruido-2.svg",
@@ -553,13 +553,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Escucha y haz el sonido con tu voz. ¡Cada intento cuenta!",
-       "en": "Escucha y haz el sonido con tu voz. ¡Cada intento cuenta!"
+       "es": "Escucha y haz el sonido con tu voz, ¡que cada intento cuenta!",
+       "en": "Escucha y haz el sonido con tu voz, ¡que cada intento cuenta!"
       }
      ],
      "familia": {
       "tema": "los sonidos de los animales",
-      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es. Si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
+      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es, y si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
      },
      "requiere": "renglon-animales-2"
     },
@@ -642,7 +642,7 @@
      ],
      "familia": {
       "tema": "los sonidos de las cosas",
-      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle. Luego imítenlas."
+      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle, y luego imítenlas."
      }
     },
     {
@@ -703,7 +703,7 @@
      ],
      "familia": {
       "tema": "los sonidos de las cosas",
-      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle. Luego imítenlas."
+      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle, y luego imítenlas."
      },
      "requiere": "renglon-cosas",
      "formas": [
@@ -743,13 +743,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Este cuento tiene un reloj que hace tic, tac. Escucha bien.",
-       "en": "Este cuento tiene un reloj que hace tic, tac. Escucha bien."
+       "es": "Este cuento tiene un reloj que hace tic, tac, así que escucha bien.",
+       "en": "Este cuento tiene un reloj que hace tic, tac, así que escucha bien."
       }
      ],
      "familia": {
       "tema": "los sonidos de las cosas",
-      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle. Luego imítenlas."
+      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle, y luego imítenlas."
      },
      "requiere": "renglon-cosas-2",
      "cuento": {
@@ -760,7 +760,7 @@
        },
        {
         "imagen": "iconos/reloj-2.svg",
-        "texto": "Una mañana el reloj se queda callado. Está dormido."
+        "texto": "Una mañana el reloj se queda callado: está dormido."
        },
        {
         "imagen": "iconos/reloj-3.svg",
@@ -946,8 +946,8 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Escucha el nombre de la ronda y dilo tú. Si te la sabes, ¡cántala! Cada intento cuenta.",
-       "en": "Escucha el nombre de la ronda y dilo tú. Si te la sabes, ¡cántala! Cada intento cuenta."
+       "es": "Escucha el nombre de la ronda y dilo tú, y si te la sabes, ¡cántala!, porque cada intento cuenta.",
+       "en": "Escucha el nombre de la ronda y dilo tú, y si te la sabes, ¡cántala!, porque cada intento cuenta."
       }
      ],
      "familia": {
@@ -974,8 +974,8 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Esta es una ronda de siempre, contada como un cuento. Escucha.",
-       "en": "Esta es una ronda de siempre, contada como un cuento. Escucha."
+       "es": "Esta es una ronda de siempre, contada como un cuento: escucha.",
+       "en": "Esta es una ronda de siempre, contada como un cuento: escucha."
       }
      ],
      "familia": {
@@ -1126,13 +1126,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Estos son los vecinos de la página. Escucha el nombre y toca a quien se llama así.",
-       "en": "Estos son los vecinos de la página. Escucha el nombre y toca a quien se llama así."
+       "es": "Estos son los vecinos de la página: escucha el nombre y toca a quien se llama así.",
+       "en": "Estos son los vecinos de la página: escucha el nombre y toca a quien se llama así."
       }
      ],
      "familia": {
       "tema": "mi nombre y el de mis compañeros",
-      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!». Escriba su nombre en una hoja y que lo decore."
+      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!», y luego escriba su nombre en una hoja y que lo decore."
      }
     },
     {
@@ -1180,7 +1180,7 @@
      ],
      "familia": {
       "tema": "mi nombre y el de mis compañeros",
-      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!». Escriba su nombre en una hoja y que lo decore."
+      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!», y luego escriba su nombre en una hoja y que lo decore."
      },
      "requiere": "renglon-nombres",
      "formas": [
@@ -1215,13 +1215,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Este cuento es de dos vecinos de la página. Escucha sus nombres.",
-       "en": "Este cuento es de dos vecinos de la página. Escucha sus nombres."
+       "es": "Este cuento es de dos vecinos de la página, así que escucha sus nombres.",
+       "en": "Este cuento es de dos vecinos de la página, así que escucha sus nombres."
       }
      ],
      "familia": {
       "tema": "mi nombre y el de mis compañeros",
-      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!». Escriba su nombre en una hoja y que lo decore."
+      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!», y luego escriba su nombre en una hoja y que lo decore."
      },
      "requiere": "renglon-nombres-2",
      "cuento": {
@@ -1232,7 +1232,7 @@
        },
        {
         "imagen": "iconos/tito-2.svg",
-        "texto": "Toca la puerta: toc, toc. ¿Quién es? ¡Soy Tito!"
+        "texto": "Toca la puerta: toc, toc, ¿quién es?, ¡soy Tito!"
        },
        {
         "imagen": "personajes/vecino-2.webp",
@@ -1386,7 +1386,7 @@
      ],
      "familia": {
       "tema": "escuchar en silencio",
-      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento. Luego imiten los sonidos."
+      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento, y luego imiten los sonidos."
      }
     },
     {
@@ -1452,13 +1452,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Escucha y hazlo con tu voz. ¡Cada intento cuenta!",
-       "en": "Escucha y hazlo con tu voz. ¡Cada intento cuenta!"
+       "es": "Escucha y hazlo con tu voz, ¡cada intento cuenta!",
+       "en": "Escucha y hazlo con tu voz, ¡cada intento cuenta!"
       }
      ],
      "familia": {
       "tema": "escuchar en silencio",
-      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento. Luego imiten los sonidos."
+      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento, y luego imiten los sonidos."
      },
      "requiere": "renglon-naturaleza"
     },
@@ -1505,20 +1505,20 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Cierra los ojos un ratico e imagina el cuento. Escucha los sonidos.",
-       "en": "Cierra los ojos un ratico e imagina el cuento. Escucha los sonidos."
+       "es": "Cierra los ojos un ratico, imagina el cuento y escucha los sonidos.",
+       "en": "Cierra los ojos un ratico, imagina el cuento y escucha los sonidos."
       }
      ],
      "familia": {
       "tema": "escuchar en silencio",
-      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento. Luego imiten los sonidos."
+      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento, y luego imiten los sonidos."
      },
      "requiere": "renglon-naturaleza-2",
      "cuento": {
       "paginas": [
        {
         "imagen": "iconos/lluvia-1.svg",
-        "texto": "El cielo se pone gris. ¡Fuuu!, sopla el viento."
+        "texto": "El cielo se pone gris y, ¡fuuu!, sopla el viento."
        },
        {
         "imagen": "iconos/lluvia-2.svg",
@@ -1641,8 +1641,8 @@
      "antes": [
       {
        "quien": "goma",
-       "es": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas.",
-       "en": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas."
+       "es": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
       }
      ],
      "opcional": true,
@@ -3843,23 +3843,23 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida.",
-       "en": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida."
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "en": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida."
       },
       {
        "quien": "goma",
-       "es": "Esta es la primera página de Renglón. Aquí jugamos con las palabras, los sonidos y las canciones.",
-       "en": "Esta es la primera página de Renglón. Aquí jugamos con las palabras, los sonidos y las canciones."
+       "es": "Esta es la primera página de Renglón, donde jugamos con las palabras, los sonidos y las canciones.",
+       "en": "Esta es la primera página de Renglón, donde jugamos con las palabras, los sonidos y las canciones."
       },
       {
        "quien": "renglon",
-       "es": "¡Hola! Soy Renglón. Me encanta escuchar, hablar y cantar.",
-       "en": "¡Hola! Soy Renglón. Me encanta escuchar, hablar y cantar."
+       "es": "¡Hola!, soy Renglón y me encanta escuchar, hablar y cantar.",
+       "en": "¡Hola!, soy Renglón y me encanta escuchar, hablar y cantar."
       },
       {
        "quien": "goma",
-       "es": "La página está a lápiz: cada misión que terminas la llena de color. ¿Empezamos?",
-       "en": "La página está a lápiz: cada misión que terminas la llena de color. ¿Empezamos?",
+       "es": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
+       "en": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
        "opciones": [
         {
          "es": "¡Sí, vamos!",
@@ -3879,18 +3879,18 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!",
-       "en": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!"
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
+       "en": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!"
       },
       {
        "quien": "goma",
-       "es": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir.",
-       "en": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir."
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
+       "en": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir."
       },
       {
        "quien": "goma",
-       "es": "Los vecinos de esta página perdieron algo. ¡Ayúdalos a encontrarlo!",
-       "en": "Los vecinos de esta página perdieron algo. ¡Ayúdalos a encontrarlo!"
+       "es": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!",
+       "en": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!"
       }
      ],
      "luego": "elegir"
@@ -3928,8 +3928,8 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?",
-       "en": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?"
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
+       "en": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?"
       }
      ]
     },
@@ -3956,8 +3956,8 @@
       },
       {
        "quien": "goma",
-       "es": "¡La página está llena! La página 2 se abre muy pronto. ¡Te esperamos!",
-       "en": "¡La página está llena! La página 2 se abre muy pronto. ¡Te esperamos!"
+       "es": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!",
+       "en": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!"
       }
      ]
     },
@@ -3965,8 +3965,8 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino.",
-       "en": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino."
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
+       "en": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino."
       }
      ]
     },
@@ -3983,8 +3983,8 @@
      "lineas": [
       {
        "quien": "rayo",
-       "es": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente...",
-       "en": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente..."
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
+       "en": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente..."
       },
       {
        "quien": "rayo",
@@ -4002,13 +4002,13 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Hooola... Soy Caro. Voy despacito, despacito... y se me perdió una palabra muy importante.",
-       "en": "Hooola... Soy Caro. Voy despacito, despacito... y se me perdió una palabra muy importante."
+       "es": "Hooola..., soy Caro; voy despacito, despacito... y se me perdió una palabra muy importante.",
+       "en": "Hooola..., soy Caro; voy despacito, despacito... y se me perdió una palabra muy importante."
       },
       {
        "quien": "caro",
-       "es": "Es la que digo al llegar, cuando saludo. Está más adelante, en este camino. ¿Me la traes?",
-       "en": "Es la que digo al llegar, cuando saludo. Está más adelante, en este camino. ¿Me la traes?"
+       "es": "Es la que digo al llegar, cuando saludo, y está más adelante, en este camino, ¿me la traes?",
+       "en": "Es la que digo al llegar, cuando saludo, y está más adelante, en este camino, ¿me la traes?"
       }
      ]
     },
@@ -4016,8 +4016,8 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Mmm... esa no es. ¡No pasa nada! Yo también me equivoco. ¿Qué digo cuando llego?",
-       "en": "Mmm... esa no es. ¡No pasa nada! Yo también me equivoco. ¿Qué digo cuando llego?"
+       "es": "Mmm... esa no es, ¡pero no pasa nada!, porque yo también me equivoco; ¿qué digo cuando llego?",
+       "en": "Mmm... esa no es, ¡pero no pasa nada!, porque yo también me equivoco; ¿qué digo cuando llego?"
       }
      ]
     },
@@ -4030,8 +4030,8 @@
       },
       {
        "quien": "caro",
-       "es": "La guardé en tu álbum. ¡Gracias por tomarte tu tiempo conmigo!",
-       "en": "La guardé en tu álbum. ¡Gracias por tomarte tu tiempo conmigo!"
+       "es": "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!",
+       "en": "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!"
       }
      ]
     },
@@ -4048,13 +4048,13 @@
      "lineas": [
       {
        "quien": "tito",
-       "es": "¡Hola, hola! Soy Tito. Mi perro se escondió y no lo encuentro.",
-       "en": "¡Hola, hola! Soy Tito. Mi perro se escondió y no lo encuentro."
+       "es": "¡Hola, hola!, soy Tito: mi perro se escondió y no lo encuentro.",
+       "en": "¡Hola, hola!, soy Tito: mi perro se escondió y no lo encuentro."
       },
       {
        "quien": "tito",
-       "es": "Hace guau guau. Búscalo por este camino, ¿sí?",
-       "en": "Hace guau guau. Búscalo por este camino, ¿sí?"
+       "es": "Hace guau guau, así que búscalo por este camino, ¿sí?",
+       "en": "Hace guau guau, así que búscalo por este camino, ¿sí?"
       }
      ]
     },
@@ -4094,13 +4094,13 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Buenas, amigo. Soy Abu. Llevo cien años escuchando los sonidos de esta página...",
-       "en": "Buenas, amigo. Soy Abu. Llevo cien años escuchando los sonidos de esta página..."
+       "es": "Buenas, amigo, soy Abu y llevo cien años escuchando los sonidos de esta página...",
+       "en": "Buenas, amigo, soy Abu y llevo cien años escuchando los sonidos de esta página..."
       },
       {
        "quien": "abu",
-       "es": "...y hoy se me perdió mi reloj. Hace tic tac. Está más adelante. Escucha con calma.",
-       "en": "...y hoy se me perdió mi reloj. Hace tic tac. Está más adelante. Escucha con calma."
+       "es": "...y hoy se me perdió mi reloj, que hace tic tac y está más adelante: escucha con calma.",
+       "en": "...y hoy se me perdió mi reloj, que hace tic tac y está más adelante: escucha con calma."
       }
      ]
     },
@@ -4108,8 +4108,8 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Mmm, eso suena distinto. Los sabios también se equivocan. Busca el que hace tic tac.",
-       "en": "Mmm, eso suena distinto. Los sabios también se equivocan. Busca el que hace tic tac."
+       "es": "Mmm, eso suena distinto, pero los sabios también se equivocan: busca el que hace tic tac.",
+       "en": "Mmm, eso suena distinto, pero los sabios también se equivocan: busca el que hace tic tac."
       }
      ]
     },
@@ -4122,8 +4122,8 @@
       },
       {
        "quien": "abu",
-       "es": "Guárdalo en tu álbum. Escuchar con calma es un tesoro.",
-       "en": "Guárdalo en tu álbum. Escuchar con calma es un tesoro."
+       "es": "Guárdalo en tu álbum, porque escuchar con calma es un tesoro.",
+       "en": "Guárdalo en tu álbum, porque escuchar con calma es un tesoro."
       }
      ]
     },
@@ -4140,13 +4140,13 @@
      "lineas": [
       {
        "quien": "pua",
-       "es": "¡Hola! Soy Púa. Me encanta cantar rondas, pero se me olvidó una...",
-       "en": "¡Hola! Soy Púa. Me encanta cantar rondas, pero se me olvidó una..."
+       "es": "¡Hola!, soy Púa y me encanta cantar rondas, pero se me olvidó una...",
+       "en": "¡Hola!, soy Púa y me encanta cantar rondas, pero se me olvidó una..."
       },
       {
        "quien": "pua",
-       "es": "Es la de los pollitos que dicen pío, pío, pío. Está por este camino. ¿Me la traes?",
-       "en": "Es la de los pollitos que dicen pío, pío, pío. Está por este camino. ¿Me la traes?"
+       "es": "Es la de los pollitos que dicen pío, pío, pío, y está por este camino, ¿me la traes?",
+       "en": "Es la de los pollitos que dicen pío, pío, pío, y está por este camino, ¿me la traes?"
       }
      ]
     },
@@ -4168,8 +4168,8 @@
       },
       {
        "quien": "pua",
-       "es": "La guardé en tu álbum. ¿La cantamos juntos?",
-       "en": "La guardé en tu álbum. ¿La cantamos juntos?"
+       "es": "La guardé en tu álbum, ¿la cantamos juntos?",
+       "en": "La guardé en tu álbum, ¿la cantamos juntos?"
       }
      ]
     },
@@ -4186,13 +4186,13 @@
      "lineas": [
       {
        "quien": "nuez",
-       "es": "¡Hola! Soy Nuez. Estoy buscando a mi amigo para jugar...",
-       "en": "¡Hola! Soy Nuez. Estoy buscando a mi amigo para jugar..."
+       "es": "¡Hola!, soy Nuez y estoy buscando a mi amigo para jugar...",
+       "en": "¡Hola!, soy Nuez y estoy buscando a mi amigo para jugar..."
       },
       {
        "quien": "nuez",
-       "es": "...se llama Rayo. ¿Me ayudas a encontrarlo? Está más adelante.",
-       "en": "...se llama Rayo. ¿Me ayudas a encontrarlo? Está más adelante."
+       "es": "...se llama Rayo y está más adelante, ¿me ayudas a encontrarlo?",
+       "en": "...se llama Rayo y está más adelante, ¿me ayudas a encontrarlo?"
       }
      ]
     },
@@ -4214,8 +4214,8 @@
       },
       {
        "quien": "nuez",
-       "es": "Lo guardé en tu álbum. ¡Ahora todos somos amigos!",
-       "en": "Lo guardé en tu álbum. ¡Ahora todos somos amigos!"
+       "es": "Lo guardé en tu álbum, ¡y ahora todos somos amigos!",
+       "en": "Lo guardé en tu álbum, ¡y ahora todos somos amigos!"
       }
      ]
     },
@@ -4223,8 +4223,8 @@
      "lineas": [
       {
        "quien": "nuez",
-       "es": "Yo soy Nuez. ¿Y tú cómo te llamas?",
-       "en": "Yo soy Nuez. ¿Y tú cómo te llamas?"
+       "es": "Yo soy Nuez, ¿y tú cómo te llamas?",
+       "en": "Yo soy Nuez, ¿y tú cómo te llamas?"
       }
      ]
     },
@@ -4237,8 +4237,8 @@
       },
       {
        "quien": "goma",
-       "es": "Equivocarse es parte de aprender. Dilo conmigo.",
-       "en": "Equivocarse es parte de aprender. Dilo conmigo.",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
+       "en": "Equivocarse es parte de aprender: dilo conmigo.",
        "opciones": [
         {
          "es": "¡Yo puedo!",
@@ -4276,8 +4276,8 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!",
-       "en": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!"
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
+       "en": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!"
       }
      ]
     }
@@ -4299,7 +4299,7 @@
      "ancho": 96
     }
    },
-   "bienvenida": "¡Llegamos al valle del río! Aquí cantan las garzas, crece el maíz y el agua corre clarita. Vamos a jugar con las rimas, las palmas y los primeros sonidos.",
+   "bienvenida": "¡Llegamos al valle del río!, donde cantan las garzas, crece el maíz y el agua corre clarita, y vamos a jugar con las rimas, las palmas y los primeros sonidos.",
    "misiones": [
     {
      "id": "renglon-p2-rimas",
@@ -4331,13 +4331,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Este cuento pasa en el río. Escucha cómo suenan las palabras al final.",
-       "en": "Este cuento pasa en el río. Escucha cómo suenan las palabras al final."
+       "es": "Este cuento pasa en el río: escucha cómo suenan las palabras al final.",
+       "en": "Este cuento pasa en el río: escucha cómo suenan las palabras al final."
       }
      ],
      "familia": {
       "tema": "palabras que riman",
-      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato». Si no la encuentra, díganla juntos y celébrenlo."
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato», y si no la encuentra, díganla juntos y celébrenlo."
      },
      "cuento": {
       "paginas": [
@@ -4351,7 +4351,7 @@
        },
        {
         "imagen": "iconos/garza-3.svg",
-        "texto": "En el agua flota un vaso de plástico. ¡Pobre río, pobre rana!"
+        "texto": "En el agua flota un vaso de plástico, ¡pobre río, pobre rana!"
        },
        {
         "imagen": "iconos/garza-4.svg",
@@ -4359,11 +4359,11 @@
        },
        {
         "imagen": "iconos/garza-5.svg",
-        "texto": "El agua queda clarita. La rana canta: ¡gracias, garza blanca!"
+        "texto": "El agua queda clarita y la rana canta: ¡gracias, garza blanca!"
        },
        {
         "imagen": "iconos/garza-6.svg",
-        "texto": "Tú también cuidas el río: la basura va en la caneca. ¡Gracias, amigo!"
+        "texto": "Tú también cuidas el río: la basura va en la caneca, ¡gracias, amigo!"
        }
       ],
       "preguntas": [
@@ -4507,7 +4507,7 @@
      ],
      "familia": {
       "tema": "palabras que riman",
-      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato». Si no la encuentra, díganla juntos y celébrenlo."
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato», y si no la encuentra, díganla juntos y celébrenlo."
      },
      "requiere": "renglon-p2-rimas"
     },
@@ -4553,7 +4553,7 @@
      ],
      "familia": {
       "tema": "palabras que riman",
-      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato». Si no la encuentra, díganla juntos y celébrenlo."
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato», y si no la encuentra, díganla juntos y celébrenlo."
      },
      "requiere": "renglon-p2-rimas-2",
      "formas": [
@@ -4591,13 +4591,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Esta es una retahíla: se repite y suena sabroso. Escucha y repite con tu voz.",
-       "en": "Esta es una retahíla: se repite y suena sabroso. Escucha y repite con tu voz."
+       "es": "Esta es una retahíla: se repite y suena sabroso, así que escucha y repite con tu voz.",
+       "en": "Esta es una retahíla: se repite y suena sabroso, así que escucha y repite con tu voz."
       }
      ],
      "familia": {
       "tema": "retahílas y adivinanzas",
-      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo. Luego inventen una sobre algo del patio, de la huerta o del río."
+      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo; luego inventen una sobre algo del patio, de la huerta o del río."
      },
      "cuento": {
       "paginas": [
@@ -4738,24 +4738,24 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Hoy hay adivinanzas. Escucha las pistas y piensa quién es.",
-       "en": "Hoy hay adivinanzas. Escucha las pistas y piensa quién es."
+       "es": "Hoy hay adivinanzas: escucha las pistas y piensa quién es.",
+       "en": "Hoy hay adivinanzas: escucha las pistas y piensa quién es."
       }
      ],
      "familia": {
       "tema": "retahílas y adivinanzas",
-      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo. Luego inventen una sobre algo del patio, de la huerta o del río."
+      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo; luego inventen una sobre algo del patio, de la huerta o del río."
      },
      "requiere": "renglon-p2-adivinanzas",
      "cuento": {
       "paginas": [
        {
         "imagen": "iconos/adivina-1.svg",
-        "texto": "Lucía va con su abuelo al río. Él dice: ¡adivina, adivinador!"
+        "texto": "Lucía va con su abuelo al río y él dice: ¡adivina, adivinador!"
        },
        {
         "imagen": "iconos/adivina-2.svg",
-        "texto": "Blanca como una nube, patas largas y pico fino, pesco en el río. ¿Quién soy?"
+        "texto": "Blanca como una nube, patas largas y pico fino, pesco en el río, ¿quién soy?"
        },
        {
         "imagen": "iconos/adivina-3.svg",
@@ -4763,7 +4763,7 @@
        },
        {
         "imagen": "iconos/adivina-4.svg",
-        "texto": "Cuelgo del árbol, soy dulce y tengo un hueso grande. ¿Qué soy?"
+        "texto": "Cuelgo del árbol, soy dulce y tengo un hueso grande, ¿qué soy?"
        },
        {
         "imagen": "iconos/adivina-5.svg",
@@ -4916,13 +4916,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una. Algunas sílabas sobran: no pasa nada.",
-       "en": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una. Algunas sílabas sobran: no pasa nada."
+       "es": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una; algunas sílabas sobran, pero no pasa nada.",
+       "en": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una; algunas sílabas sobran, pero no pasa nada."
       }
      ],
      "familia": {
       "tema": "palmas y sílabas",
-      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas, Pe-dro son dos. Cada nombre de la casa tiene su cantidad de palmas."
+      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas y Pe-dro son dos, porque cada nombre de la casa tiene su cantidad de palmas."
      },
      "silabas": [
       {
@@ -5058,40 +5058,40 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Mateo cruza un puente de madera aplaudiendo palabras. Aplaude con él.",
-       "en": "Mateo cruza un puente de madera aplaudiendo palabras. Aplaude con él."
+       "es": "Mateo cruza un puente de madera aplaudiendo palabras, así que aplaude con él.",
+       "en": "Mateo cruza un puente de madera aplaudiendo palabras, así que aplaude con él."
       }
      ],
      "familia": {
       "tema": "palmas y sílabas",
-      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas, Pe-dro son dos. Cada nombre de la casa tiene su cantidad de palmas."
+      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas y Pe-dro son dos, porque cada nombre de la casa tiene su cantidad de palmas."
      },
      "requiere": "renglon-p2-palmas",
      "cuento": {
       "paginas": [
        {
         "imagen": "iconos/puente-1.svg",
-        "texto": "Mateo cruza el puente de madera. ¡Tac, tac, tac!, suenan sus pasos."
+        "texto": "Mateo cruza el puente de madera mientras suenan sus pasos, ¡tac, tac, tac!"
        },
        {
         "imagen": "iconos/puente-2.svg",
-        "texto": "Ve un pez y dice: pez. ¡Una palma!"
+        "texto": "Ve un pez y dice: pez, ¡una palma!"
        },
        {
         "imagen": "iconos/puente-3.svg",
-        "texto": "Ve una rana y dice: ra-na. ¡Dos palmas!"
+        "texto": "Ve una rana y dice: ra-na, ¡dos palmas!"
        },
        {
         "imagen": "iconos/puente-4.svg",
-        "texto": "Ve una mariposa: ma-ri-po-sa. ¡Cuatro palmas!"
+        "texto": "Ve una mariposa: ma-ri-po-sa, ¡cuatro palmas!"
        },
        {
         "imagen": "iconos/puente-5.svg",
-        "texto": "Ve un plátano: plá-ta-no. ¡Tres palmas!"
+        "texto": "Ve un plátano: plá-ta-no, ¡tres palmas!"
        },
        {
         "imagen": "iconos/puente-6.svg",
-        "texto": "Mateo recoge un papel del puente y lo echa a la caneca. ¡Puente limpio!"
+        "texto": "Mateo recoge un papel del puente y lo echa a la caneca: ¡puente limpio!"
        }
       ],
       "preguntas": [
@@ -5235,8 +5235,8 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Estas palabras son más largas. Toca sus partes en orden y ve cuántas palmas necesitas. Si sobran sílabas, déjalas quietas.",
-       "en": "Estas palabras son más largas. Toca sus partes en orden y ve cuántas palmas necesitas. Si sobran sílabas, déjalas quietas."
+       "es": "Como estas palabras son más largas, toca sus partes en orden y ve cuántas palmas necesitas, y si sobran sílabas, déjalas quietas.",
+       "en": "Como estas palabras son más largas, toca sus partes en orden y ve cuántas palmas necesitas, y si sobran sílabas, déjalas quietas."
       }
      ],
      "familia": {
@@ -5391,8 +5391,8 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Los animales del río hacen una fila. Mira quién tiene el nombre más largo.",
-       "en": "Los animales del río hacen una fila. Mira quién tiene el nombre más largo."
+       "es": "Los animales del río hacen una fila; mira quién tiene el nombre más largo.",
+       "en": "Los animales del río hacen una fila; mira quién tiene el nombre más largo."
       }
      ],
      "familia": {
@@ -5408,11 +5408,11 @@
        },
        {
         "imagen": "iconos/fila-2.svg",
-        "texto": "Llegan el pez y la rana. Pez es cortita; ra-na es un poquito más larga."
+        "texto": "Llegan el pez y la rana: pez es cortita, mientras que ra-na es un poquito más larga."
        },
        {
         "imagen": "iconos/fila-3.svg",
-        "texto": "Llega la iguana: i-gua-na, tres palmas. ¡Más larga todavía!"
+        "texto": "Llega la iguana: i-gua-na, tres palmas, ¡más larga todavía!"
        },
        {
         "imagen": "iconos/fila-4.svg",
@@ -5424,7 +5424,7 @@
        },
        {
         "imagen": "iconos/fila-6.svg",
-        "texto": "El río queda limpio y los animales bailan. ¡Qué fiesta tan bonita!"
+        "texto": "El río queda limpio y los animales bailan: ¡qué fiesta tan bonita!"
        }
       ],
       "preguntas": [
@@ -5562,13 +5562,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Escucha la palabra y fíjate con qué sonido empieza. Toca el dibujo.",
-       "en": "Escucha la palabra y fíjate con qué sonido empieza. Toca el dibujo."
+       "es": "Escucha la palabra, fíjate con qué sonido empieza y luego toca el dibujo.",
+       "en": "Escucha la palabra, fíjate con qué sonido empieza y luego toca el dibujo."
       }
      ],
      "familia": {
       "tema": "¿con qué sonido empieza?",
-      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua). No digan la letra: digan el sonido, con la boca bien abierta."
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua), pero no digan la letra: digan el sonido, con la boca bien abierta."
      }
     },
     {
@@ -5638,13 +5638,13 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta. ¡Cada intento cuenta!",
-       "en": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta. ¡Cada intento cuenta!"
+       "es": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta: ¡cada intento cuenta!",
+       "en": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta: ¡cada intento cuenta!"
       }
      ],
      "familia": {
       "tema": "¿con qué sonido empieza?",
-      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua). No digan la letra: digan el sonido, con la boca bien abierta."
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua), pero no digan la letra: digan el sonido, con la boca bien abierta."
      },
      "requiere": "renglon-p2-inicial"
     },
@@ -5678,40 +5678,40 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Oso baja al río y encuentra amigos. Escucha con qué sonido empieza cada uno.",
-       "en": "Oso baja al río y encuentra amigos. Escucha con qué sonido empieza cada uno."
+       "es": "Oso baja al río y encuentra amigos; escucha con qué sonido empieza cada uno.",
+       "en": "Oso baja al río y encuentra amigos; escucha con qué sonido empieza cada uno."
       }
      ],
      "familia": {
       "tema": "¿con qué sonido empieza?",
-      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua). No digan la letra: digan el sonido, con la boca bien abierta."
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua), pero no digan la letra: digan el sonido, con la boca bien abierta."
      },
      "requiere": "renglon-p2-inicial-2",
      "cuento": {
       "paginas": [
        {
         "imagen": "iconos/osito-1.svg",
-        "texto": "Un oso baja al río con mucha sed. Oso empieza con o."
+        "texto": "Un oso baja al río con mucha sed, y oso empieza con o."
        },
        {
         "imagen": "iconos/osito-2.svg",
-        "texto": "Una abeja zumba cerca de las flores. Abeja empieza con a."
+        "texto": "Una abeja zumba cerca de las flores, y abeja empieza con a."
        },
        {
         "imagen": "iconos/osito-3.svg",
-        "texto": "Una iguana toma el sol sobre una piedra. Iguana empieza con i."
+        "texto": "Una iguana toma el sol sobre una piedra; iguana empieza con i."
        },
        {
         "imagen": "iconos/osito-4.svg",
-        "texto": "Oso se come una uva y deja la orilla limpia. Uva empieza con u."
+        "texto": "Oso se come una uva y deja la orilla limpia; uva empieza con u."
        },
        {
         "imagen": "iconos/osito-5.svg",
-        "texto": "Oso se sienta a mirar el valle. ¡Qué bonito es cuidarlo!"
+        "texto": "Oso se sienta a mirar el valle: ¡qué bonito es cuidarlo!"
        },
        {
         "imagen": "iconos/osito-6.svg",
-        "texto": "Sale una estrella. Oso bosteza y se duerme. Estrella empieza con e."
+        "texto": "Cuando sale una estrella, oso bosteza y se duerme; estrella empieza con e."
        }
       ],
       "preguntas": [
@@ -5918,8 +5918,8 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Escucha las dos palabras. Toca el dibujo de las dos que empiezan con el mismo sonido.",
-       "en": "Escucha las dos palabras. Toca el dibujo de las dos que empiezan con el mismo sonido."
+       "es": "Escucha las dos palabras y luego toca el dibujo de las dos que empiezan con el mismo sonido.",
+       "en": "Escucha las dos palabras y luego toca el dibujo de las dos que empiezan con el mismo sonido."
       }
      ],
      "familia": {
@@ -5958,8 +5958,8 @@
      "antes": [
       {
        "quien": "renglon",
-       "es": "Cinco amigos van a sembrar al valle. Escucha cómo empieza el nombre de cada uno.",
-       "en": "Cinco amigos van a sembrar al valle. Escucha cómo empieza el nombre de cada uno."
+       "es": "Cinco amigos van a sembrar al valle; escucha cómo empieza el nombre de cada uno.",
+       "en": "Cinco amigos van a sembrar al valle; escucha cómo empieza el nombre de cada uno."
       }
      ],
      "familia": {
@@ -5971,27 +5971,27 @@
       "paginas": [
        {
         "imagen": "iconos/vocales-1.svg",
-        "texto": "Ana, Eva, Inés, Olga y Uriel van al valle a sembrar. ¡Cada uno trae una sorpresa!"
+        "texto": "Ana, Eva, Inés, Olga y Uriel van al valle a sembrar, ¡y cada uno trae una sorpresa!"
        },
        {
         "imagen": "iconos/vocales-2.svg",
-        "texto": "Ana siembra un aguacate. Ana y aguacate empiezan con a."
+        "texto": "Ana siembra un aguacate; Ana y aguacate empiezan con a."
        },
        {
         "imagen": "iconos/vocales-3.svg",
-        "texto": "Eva sube por una escalera a recoger hojas. Eva y escalera empiezan con e."
+        "texto": "Eva sube por una escalera a recoger hojas; Eva y escalera empiezan con e."
        },
        {
         "imagen": "iconos/vocales-4.svg",
-        "texto": "Inés ve una iguana en el árbol y no la molesta. Inés e iguana empiezan con i."
+        "texto": "Inés ve una iguana en el árbol y no la molesta; Inés e iguana empiezan con i."
        },
        {
         "imagen": "iconos/vocales-5.svg",
-        "texto": "Olga mira una ola chiquita del río. Olga y ola empiezan con o."
+        "texto": "Olga mira una ola chiquita del río; Olga y ola empiezan con o."
        },
        {
         "imagen": "iconos/vocales-6.svg",
-        "texto": "Uriel trae uvas para el almuerzo. Uriel y uvas empiezan con u."
+        "texto": "Uriel trae uvas para el almuerzo; Uriel y uvas empiezan con u."
        }
       ],
       "preguntas": [
@@ -6263,16 +6263,16 @@
    "en": "Toca tus tres dibujos"
   },
   "entrada-errado": {
-   "es": "Esas no son. Prueba otra vez con calma",
-   "en": "Esas no son. Prueba otra vez con calma"
+   "es": "Esas no son, pero prueba otra vez con calma",
+   "en": "Esas no son, pero prueba otra vez con calma"
   },
   "entrada-descanso": {
-   "es": "Goma necesita un descanso. Busca tu tarjeta o pídele ayuda a un adulto",
-   "en": "Goma necesita un descanso. Busca tu tarjeta o pídele ayuda a un adulto"
+   "es": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto",
+   "en": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto"
   },
   "entrada-ayuda": {
-   "es": "Goma necesita un descanso. Pídele ayuda a tu profe",
-   "en": "Goma necesita un descanso. Pídele ayuda a tu profe"
+   "es": "Goma necesita un descanso, por eso pídele ayuda a tu profe",
+   "en": "Goma necesita un descanso, por eso pídele ayuda a tu profe"
   },
   "entrada-hola": {
    "es": "¡Hola! Vamos al cuaderno",
@@ -6287,8 +6287,8 @@
    "en": "Goma sumó tu avance"
   },
   "entrada-sin-red": {
-   "es": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!",
-   "en": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!"
+   "es": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!",
+   "en": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!"
   },
   "entrada-materia": {
    "es": "¿Qué quieres aprender hoy?",
@@ -6299,8 +6299,8 @@
    "en": "Ahora cuéntame qué recuerdas del cuento."
   },
   "cuento-otra-vez": {
-   "es": "Casi. Si quieres, toca el libro para ver el cuento otra vez.",
-   "en": "Casi. Si quieres, toca el libro para ver el cuento otra vez."
+   "es": "Casi; si quieres, toca el libro para ver el cuento otra vez.",
+   "en": "Casi; si quieres, toca el libro para ver el cuento otra vez."
   }
  },
  "imagenes": {

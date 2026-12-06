@@ -1,6 +1,6 @@
 # Ficha: la pelota del niño (personaje que se mueve por mapas y juegos)
 
-Estado: **aprobada por Manuel** (5 dic 2026, versión 2). Voz: prueba hecha el 6 dic (flujo de ElevenLabs "Voz de la pelota (prueba)"); falta que Manuel escoja. Todavía no hay código.
+Estado: **aprobada por Manuel** (5 dic 2026, versión 2). Voz: prueba hecha el 6 dic (flujo de ElevenLabs "Voz de la pelota (prueba)"); **Manuel escogió a Blackie** (`iFhPOZcajR7W3sDL39qJ`). Todavía no hay código.
 Muestra: `docs/fichas/pelota-del-nino.jpg` (6 diseños en 3 momentos del rebote). Fuentes y GIF en
 `fabrica-videos/visuales-ia/pelota/` (`pelota.py` en Blender, `sombra.py`, `estelas.py`; muestras `pelotas-rebotan.gif`, `estelas.mp4` con sonido).
 
@@ -46,4 +46,4 @@ Ya decidido: cara sí, voz de niño sí, sin accesorios, estelas desbloqueables 
 
 Tres voces infantiles latinoamericanas, una frase cada una (dos tomas por frase, unos 300 créditos):
 Fruna (2CGcaXd1E04jesxY7nfq, "¡Hola! Soy tu pelota..."), Charlee (cQIBhnciTWugZAxX52uW, "¿Cuántos sacos de
-café faltan...?") y Blackie (iFhPOZcajR7W3sDL39qJ, "¡Bum, bum, bum! ¡Lo logramos!..."). Manuel escoge.
+café faltan...?") y Blackie (iFhPOZcajR7W3sDL39qJ, "¡Bum, bum, bum! ¡Lo logramos!..."). **Elegida: Blackie** (6 dic). Pedir siempre de una toma (generations_count 1).

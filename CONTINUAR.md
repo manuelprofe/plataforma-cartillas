@@ -166,8 +166,8 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   estelas desbloqueables y "bum" al rebotar; versión 2 espera aprobación y permiso para la voz en
   ElevenLabs); los personajes quedan como guías. Ficha y muestra: `docs/fichas/pelota-del-nino.md` (esperan
   su aprobación). Render: `fabrica-videos/visuales-ia/pelota/` (`pelota.py`, luego `python sombra.py`).
-- Al cerrar (5 dic, 2 p. m.) esperan respuesta de Manuel: escoger la voz de la pelota (prueba hecha el 6 dic,
-  ver la ficha); las 4 preguntas de `docs/fichas/juegos-de-pensar.md`.
+- Al cerrar (5 dic, 2 p. m.) esperan respuesta de Manuel: nada de la pelota (voz elegida: Blackie,
+  `iFhPOZcajR7W3sDL39qJ`); las 4 preguntas de `docs/fichas/juegos-de-pensar.md`.
 - Hoja de ruta propuesta (5 dic noche; pelota v2 aprobada): lun 7 prueba Android y la pelota en la
   plataforma (dibujos, sombra, "bum", estelas, elección en el perfil); mar 8 y mié 9 mapa con el look
   nuevo, guías en 3D y Renglón; jue 10 y vie 11 plataformas de transición a 2.° con la pelota; 14 al 18

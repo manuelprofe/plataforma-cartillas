@@ -398,7 +398,7 @@ function FormClave({ titulo, texto, boton, alGuardar }: { titulo: string; texto:
   return (
     <CajaEntrada titulo={titulo} texto={texto} alEnviar={alEnviar}>
       <Campo id="clave-nueva" etiqueta="Contraseña nueva" autoComplete="new-password" valor={clave} alCambiar={setClave} error={error} ver={{ activo: ver, alternar: () => setVer(!ver) }} />
-      <p className="meta">Al menos 8 caracteres. Úsela solo en esta plataforma.</p>
+      <p className="meta">Debe tener al menos 8 caracteres, y es mejor usarla solo en esta plataforma.</p>
       <Boton variante="primario" ancho tipo="submit" disabled={enviando}>
         {enviando ? 'Guardando…' : boton}
       </Boton>
@@ -459,7 +459,7 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
     return <EnlaceVencido titulo="Aceptar la invitación" texto="Abra el enlace de la invitación que le llegó al correo, aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
   if (cuenta.tipo === 'sin-acceso')
     return (
-      <CajaEntrada titulo="No encontramos su invitación" texto={`${correo ? `El correo ${correo}` : 'Este correo'} no tiene una invitación vigente. Las invitaciones duran 14 días.`}>
+      <CajaEntrada titulo="No encontramos su invitación" texto={`${correo ? `El correo ${correo}` : 'Este correo'} no tiene una invitación vigente, porque las invitaciones duran 14 días.`}>
         <p className="sec">Pida a quien lo invitó que se la envíe de nuevo, con este mismo correo.</p>
         <Boton variante="primario" ancho icono="salir" onClick={cerrarSesion}>
           Salir
@@ -469,7 +469,7 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   return (
     <FormClave
       titulo={`Le damos la bienvenida, ${cuenta.perfil.nombre}`}
-      texto={`Entra como ${NOMBRE_ROL[cuenta.perfil.rol].toLowerCase()}${correo ? ` con ${correo}` : ''}. Cree su contraseña para las próximas veces.`}
+      texto={`Entra como ${NOMBRE_ROL[cuenta.perfil.rol].toLowerCase()}${correo ? ` con ${correo}` : ''}, así que cree su contraseña para las próximas veces.`}
       boton="Guardar y entrar"
       alGuardar={() => navegar(INICIO[cuenta.perfil.rol], true)}
     />

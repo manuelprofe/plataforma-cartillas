@@ -195,7 +195,7 @@ export function FormInvitar({ colegioId, roles, sinRed, alListo }: { colegioId?:
         texto:
           estado === 'ya-registrado'
             ? `${correo.trim()} ya tiene cuenta, así que la invitación quedó registrada y entra con "Olvidé mi contraseña".`
-            : `Invitación enviada a ${correo.trim()}. El enlace dura 14 días; si no llega, pida revisar el correo no deseado.`,
+            : `Invitación enviada a ${correo.trim()}, y el enlace dura 14 días; si no llega, pida revisar el correo no deseado.`,
       });
       setNombre('');
       setCorreo('');

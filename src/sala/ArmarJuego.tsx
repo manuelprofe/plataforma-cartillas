@@ -104,7 +104,7 @@ function Pasos({ cartillaId, previo }: { cartillaId: string; previo?: ReturnType
               </ul>
             </Panel>
             <Panel titulo={`3. Palabras (${elegidas.length} de ${MAXIMO})`} fin={elegidas.length > 0 && <Boton variante="texto" onClick={() => setElegidas([])}>Quitar todas</Boton>}>
-              <p className="sec">Toque de {MINIMO} a {MAXIMO} palabras. Puede mezclar temas para un repaso.</p>
+              <p className="sec">Toque de {MINIMO} a {MAXIMO} palabras, y si quiere un repaso, puede mezclar temas.</p>
               {grupos.map((g) => (
                 <div key={g} className="armar-juego__grupo">
                   <p className="armar-periodo">{g}</p>

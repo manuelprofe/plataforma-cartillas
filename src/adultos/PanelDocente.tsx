@@ -107,7 +107,7 @@ export function DocenteInicio({ colegioId }: { colegioId: string | null }) {
                         {primero.datos.proxima.atrasada && <span className="meta"> · aún sin marcar como dada</span>}
                       </p>
                     ) : (
-                      <p className="sec">Su grupo {lista[0].nombre} no tiene tema planeado. Empiece por el primero:</p>
+                      <p className="sec">Su grupo {lista[0].nombre} no tiene tema planeado, así que puede empezar por el primero:</p>
                     )}
                     <p>
                       <strong>{primero.datos.nombre}</strong> <span className="meta">· {primero.datos.titulo}</span>
@@ -393,7 +393,7 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
             </ul>
             {sinAutorizar > 0 && (
               <p className="meta panel__relleno">
-                {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada. Sin ella no entra con tarjeta; juega sin cuenta y en clase hace todo igual.
+                {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada, y sin ella no entra con tarjeta, aunque juega sin cuenta y en clase hace todo igual.
               </p>
             )}
           </>
@@ -544,7 +544,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
       setResultado({
         ok: fallas.length === 0,
         imprimir: r.creados.length > 0,
-        lineas: [r.creados.length > 0 ? `Se ${r.creados.length === 1 ? 'agregó 1 niño' : `agregaron ${r.creados.length} niños`}.` : '', ...fallas.map((f) => `${f.apodo}: ${f.motivo}. Si se repite un apodo, agregue una inicial (Juan M).`)].filter(Boolean),
+        lineas: [r.creados.length > 0 ? `Se ${r.creados.length === 1 ? 'agregó 1 niño' : `agregaron ${r.creados.length} niños`}.` : '', ...fallas.map((f) => `${f.apodo}: ${f.motivo}; si se repite un apodo, agregue una inicial (Juan M).`)].filter(Boolean),
       });
       if (r.creados.length) alListo();
     } catch (falla) {
@@ -575,7 +575,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
           ))}
           {resultado.imprimir && (
             <p className="meta">
-              Marque la autorización de cada niño para que pueda entrar. El PIN solo se ve al imprimir:{' '}
+              Marque la autorización de cada niño para que pueda entrar, y tenga en cuenta que el PIN solo se ve al imprimir:{' '}
               <Enlace ruta={rutaGrupo(grupo.id, '/tarjetas')} className="enlace">
                 imprimir tarjetas
               </Enlace>

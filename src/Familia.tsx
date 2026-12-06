@@ -171,7 +171,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
 
   // Las mismas frases se muestran y se leen en voz alta.
   const frases = {
-    avance: `${territorio.nombre}. Terminó ${encendidos} de ${faroles.length} misiones y tiene ${progreso.estrellas} ${progreso.estrellas === 1 ? 'calcomanía' : 'calcomanías'}.`,
+    avance: `${territorio.nombre}: terminó ${encendidos} de ${faroles.length} misiones y ya tiene ${progreso.estrellas} ${progreso.estrellas === 1 ? 'calcomanía' : 'calcomanías'}.`,
     vecinos: progreso.ayudados.length ? `Ayudó a ${progreso.ayudados.length === 1 ? '1 vecino' : `${progreso.ayudados.length} vecinos`}.` : '',
     dias: dias ? `Esta semana practicó ${dias === 1 ? '1 día' : `${dias} días`}.` : '',
     repaso: repetidas.length ? `Volvió a jugar ${lista(repetidas.map((m) => `"${m.titulo}"`))}${mejoradas.length ? ' y le fue mejor que la primera vez' : ''}.` : '',
@@ -370,7 +370,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
         <div className="familia__confirmar" role="alertdialog" aria-label="Quitar y descartar lo pendiente">
           <div>
             <p>
-              ¿Quitar a {nombreDescartando} de este celular y descartar lo que no ha subido? Esas misiones no llegarán a su cuenta del colegio desde este celular. El avance que ya está en su cuenta no se toca.
+              ¿Quitar a {nombreDescartando} de este celular y descartar lo que no ha subido? Esas misiones no llegarán a su cuenta del colegio desde este celular, aunque el avance que ya está en su cuenta no se toca.
             </p>
             <button type="button" className="familia__boton familia__boton--peligro" onClick={() => (setConfirmarDescarte(false), quitar(descartando, true))}>
               Sí, quitar y descartar

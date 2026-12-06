@@ -308,7 +308,7 @@ try {
     await p.waitForSelector('text=Imprimir la tarjeta');
     const t = await texto(p);
     comprobar(base.llamadas.at(-1) === `cambiar_pin ${sara.id}` && /^[0-9]{3}$/.test(base.pines.get(sara.id)), `cambiar PIN llama a la base con un PIN de 3 cifras (antes ${pinAntes ? 'había' : 'no había'})`);
-    comprobar(t.includes('Se ve solo en la tarjeta impresa') && !t.includes(base.pines.get(sara.id)), 'el PIN no aparece en pantalla');
+    comprobar(t.includes('solo se ve en la tarjeta impresa') && !t.includes(base.pines.get(sara.id)), 'el PIN no aparece en pantalla');
     await p.click('text=Imprimir la tarjeta');
     await p.waitForSelector('.tarjeta');
     comprobar(ruta(p) === `/docente/grupos/g1/tarjetas/${sara.id}` && (await p.locator('.tarjeta').count()) === 1, 'la tarjeta de un solo niño');

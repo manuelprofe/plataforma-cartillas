@@ -100,7 +100,7 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
               <p className="sec">El PIN de cada niño no se ve en pantalla porque sus tres imágenes aparecen solo en la hoja impresa, y por seguridad el PIN no se guarda legible, así que si recarga esta página, genere uno nuevo.</p>
               {sinAutorizar.length > 0 && (
                 <p className="meta">
-                  Sin autorización marcada: {sinAutorizar.map((n) => n.apodo).join(', ')}. Sus tarjetas no abren la entrada hasta que la marque.
+                  Sin autorización marcada: {sinAutorizar.map((n) => n.apodo).join(', ')}; sus tarjetas no abren la entrada hasta que la marque.
                 </p>
               )}
               {sinPin.length > 0 && (

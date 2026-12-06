@@ -272,7 +272,7 @@ function EntregarMes({ mes, planes, avisar }: { mes: string; planes: Plan[]; avi
   const [ocupado, setOcupado] = useState(false);
   const delMes = planes.filter((p) => p.fecha && mesDe(p.fecha) === mes);
   const entregar = async () => {
-    if (!delMes.length) return avisar({ ok: false, texto: `No tiene planeaciones con fecha en ${nombreMes(mes).toLowerCase()}. Póngales fecha y vuelva a entregar.` });
+    if (!delMes.length) return avisar({ ok: false, texto: `No tiene planeaciones con fecha en ${nombreMes(mes).toLowerCase()}, así que póngales fecha y vuelva a entregar.` });
     setOcupado(true);
     try {
       for (const p of delMes) await entregarPlan(p);

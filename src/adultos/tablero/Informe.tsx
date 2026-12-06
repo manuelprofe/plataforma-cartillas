@@ -125,7 +125,7 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
             <Boton variante="primario" icono="imprimir" onClick={() => imprimir('grupo')}>Imprimir el grupo</Boton>
             <Boton icono="imprimir" disabled={!conCuenta.length} onClick={() => imprimir('ninos')}>Imprimir hojas de los niños</Boton>
           </div>
-          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir. Las observaciones se guardan solo en este aparato y se borran al cerrar sesión.</p>
+          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las observaciones se guardan solo en este aparato y se borran al cerrar sesión.</p>
         </Panel>
       </div>
       <Cargado carga={carga}>

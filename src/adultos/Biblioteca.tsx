@@ -67,7 +67,7 @@ function Inicio() {
         {([historia, actividades, docs]) => (
           <>
             <Panel filas>
-              <Fila ruta="/docente/biblioteca/historia" icono="documento" titulo={`La historia: ${historia.titulo}`} detalle={`${historia.escenas.length} escenas${historia.escenas.some((e) => e.en) ? ' en español e inglés' : ''}. Para leer, proyectar o imprimir.`} />
+              <Fila ruta="/docente/biblioteca/historia" icono="documento" titulo={`La historia: ${historia.titulo}`} detalle={`${historia.escenas.length} escenas${historia.escenas.some((e) => e.en) ? ' en español e inglés' : ''}, para leer, proyectar o imprimir.`} />
               <Fila ruta="/docente/biblioteca/recursos" icono="descargar" titulo="Recursos por tema" detalle="Fichas, videos y juegos en línea, por periodo del pensum de 3.°." />
               <Fila ruta="/docente/biblioteca/actividades" icono="lista" titulo="Banco de actividades" detalle={`${actividades.actividades.length} actividades con sus fases enactiva, icónica y simbólica.`} />
             </Panel>

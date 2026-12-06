@@ -222,7 +222,7 @@ export function Cortina({ motivo, onMostrar, onInicio, onTermine }: { motivo: st
       <div className="cortina-a__caja">
         <Icono nombre="ojoTachado" />
         <h2 id="cortina-titulo">¿Su pantalla se ve en el telón?</h2>
-        <p className="sec">Esta sección muestra los apodos de los niños. {motivo}</p>
+        <p className="sec">Esta sección muestra los apodos de los niños, por eso: {motivo}</p>
         <Boton variante="primario" ancho onClick={onMostrar}>
           Mostrar la lista aquí
         </Boton>

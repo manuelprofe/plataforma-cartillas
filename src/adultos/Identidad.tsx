@@ -89,7 +89,7 @@ export function IdentidadColegio({ colegioId, sinRed }: { colegioId: string; sin
     try {
       setEscudo(await achicar(archivo));
     } catch {
-      setEstado({ tipo: 'error', texto: 'No se pudo leer esa imagen. Pruebe con una foto o un PNG del escudo.' });
+      setEstado({ tipo: 'error', texto: 'No se pudo leer esa imagen, así que pruebe con una foto o un PNG del escudo.' });
     }
   };
 

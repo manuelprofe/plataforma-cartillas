@@ -119,7 +119,7 @@ function FormRevisar({ entrega, alListo }: { entrega: Entrega; alListo: () => vo
     setAviso(undefined);
     try {
       await revisarEntrega(entrega, estado, comentario);
-      setAviso({ ok: true, texto: estado === 'revisada' ? 'Marcada como revisada, así que el docente lo ve en su planeación.' : 'Ajustes pedidos. El docente ve su comentario.' });
+      setAviso({ ok: true, texto: estado === 'revisada' ? 'Marcada como revisada, así que el docente lo ve en su planeación.' : 'Ajustes pedidos, y el docente ya ve su comentario.' });
       alListo();
     } catch (err) {
       setAviso({ ok: false, texto: textoAccion(err) });

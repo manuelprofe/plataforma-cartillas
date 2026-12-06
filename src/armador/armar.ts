@@ -94,8 +94,8 @@ export function armarMaterial(plan: Plan, tema: TemaDoc, pensum?: DelPensum): Ma
       fase: 'inicio',
       minutos: apertura,
       momento: laminas || !pensum
-        ? `**Apertura.** Salude y cuente qué se aprende hoy: ${tema.nombre.toLowerCase()}. Muestre las láminas (${palabras}) y diga cada una una vez; el grupo escucha y señala.`
-        : `**Apertura.** Salude y cuente qué se aprende hoy: ${tema.nombre.toLowerCase()}. Muestre con objetos del salón o dibujos en el tablero (${palabras}) y pregunte qué saben; el grupo mira, escucha y señala.`,
+        ? `**Apertura.** Salude y cuente qué se aprende hoy: ${tema.nombre.toLowerCase()}. Luego muestre las láminas (${palabras}) y diga cada una una vez mientras el grupo escucha y señala.`
+        : `**Apertura.** Salude y cuente qué se aprende hoy: ${tema.nombre.toLowerCase()}. Luego muestre con objetos del salón o dibujos en el tablero (${palabras}) y pregunte qué saben mientras el grupo mira, escucha y señala.`,
       ritmo: 'mirar',
       material: laminas || !pensum ? `Láminas de ${tema.nombre.toLowerCase()}` : 'Objetos del salón o dibujos en el tablero',
       observar: 'Quién mira y señala sin que se le pida',
@@ -119,7 +119,7 @@ export function armarMaterial(plan: Plan, tema: TemaDoc, pensum?: DelPensum): Ma
       tipo: 'momento',
       fase: 'cierre',
       minutos: cierre,
-      momento: `**Cierre.** Repasen en coro ${pensum ? 'lo que aprendieron hoy' : 'tres palabras de hoy'}. Cada niño muestra con la mano cómo se sintió (arriba, en medio, abajo) y dice qué le gustó.`,
+      momento: `**Cierre.** Repasen en coro ${pensum ? 'lo que aprendieron hoy' : 'tres palabras de hoy'}, y después cada niño muestra con la mano cómo se sintió (arriba, en medio, abajo) y dice qué le gustó.`,
       ritmo: 'autoevaluar',
       material: pensum ? 'Nada' : 'Láminas del tema',
       observar: pensum ? 'Cómo se sienten; qué recuerdan del tema' : 'Cómo se sienten; qué palabra recuerdan',

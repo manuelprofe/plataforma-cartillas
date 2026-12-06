@@ -113,7 +113,7 @@ export function Armador() {
           <Opciones etiqueta="Duración de la clase" valores={DURACIONES} valor={duracion} elegir={cambiarDuracion} texto={(d) => `${d} min`} />
         </Panel>
         <Panel titulo="2. ¿Cuántas actividades?">
-          <p className="sec">Además de la apertura y el cierre, que van siempre. Para {duracion} min sugerimos {SUGERIDAS[duracion]}.</p>
+          <p className="sec">Además de la apertura y el cierre, que van siempre; para {duracion} min sugerimos {SUGERIDAS[duracion]}.</p>
           <Opciones etiqueta="Cuántas actividades" valores={[1, 2, 3, 4] as const} valor={cuantas} elegir={cambiarCuantas} texto={(n) => String(n)} />
         </Panel>
         <Cargado carga={carga}>
@@ -302,7 +302,7 @@ function EntregarPlan({ plan }: { plan: Plan }) {
         <p className="sec">
           {e
             ? e.estado === 'por-revisar'
-              ? `La entregó el ${fecha(e.entregada)}. Su coordinador la verá en su panel.`
+              ? `La entregó el ${fecha(e.entregada)}, así que su coordinador la verá en su panel.`
               : `${e.estado === 'revisada' ? 'Revisada' : 'Su coordinador pidió ajustes'} el ${fecha(e.revisada ?? e.entregada)}.`
             : 'Su coordinador la recibe en su panel, en el formato del colegio, así que no hace falta imprimirla ni enviarla por correo.'}
         </p>

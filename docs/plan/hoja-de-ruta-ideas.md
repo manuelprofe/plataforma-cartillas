@@ -1,5 +1,9 @@
 # Hoja de ruta: ideas del 5 y 6 dic (orden aprobado por Manuel el 6 dic: una fase a la vez)
 
+**Regla de diseño (Manuel, 6 dic): la experiencia principal es el celular del profe, que conecta al
+proyector para dar la clase.** Todo se diseña primero para celular y para proyectar (modo `proyectar`);
+el PC es secundario (ahí la Brújula ocupa el espacio de la derecha).
+
 Origen: conversación con Manuel e IAs del PC (`fabrica-videos/ideas-profe/`: resumen, referencias,
 propuesta de valor). Inspiración principal: ClassDojo (y Seesaw, Khanmigo), adaptado a Los Patios.
 

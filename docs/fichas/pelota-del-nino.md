@@ -1,6 +1,6 @@
 # Ficha: la pelota del niño (personaje que se mueve por mapas y juegos)
 
-Estado: **versión 2 para aprobar** (5 dic 2026, con las respuestas de Manuel). Todavía no hay código.
+Estado: **aprobada por Manuel** (5 dic 2026, versión 2). Falta su permiso para probar la voz en ElevenLabs. Todavía no hay código.
 Muestra: `docs/fichas/pelota-del-nino.jpg` (6 diseños en 3 momentos del rebote). Fuentes y GIF en
 `fabrica-videos/visuales-ia/pelota/` (`pelota.py` en Blender, `sombra.py`, `estelas.py`; muestras `pelotas-rebotan.gif`, `estelas.mp4` con sonido).
 

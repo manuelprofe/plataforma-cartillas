@@ -171,7 +171,7 @@ function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string
   const falla: Falla = e instanceof ErrorCuenta ? e.falla : 'otro';
   switch (falla) {
     case 'red':
-      return contexto === 'entrar' ? SIN_RED_ENTRAR : 'Sin conexión. Intente de nuevo cuando vuelva la señal.';
+      return contexto === 'entrar' ? SIN_RED_ENTRAR : 'No hay conexión, así que intente de nuevo cuando vuelva la señal.';
     case 'credenciales':
       return 'El correo o la contraseña no coinciden.';
     case 'clave-corta':

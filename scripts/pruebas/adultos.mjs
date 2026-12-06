@@ -148,7 +148,7 @@ try {
     await p.goto(url('/adultos'));
     await p.waitForSelector('h1:has-text("Inicio")');
     await p.waitForSelector('.aviso-red');
-    comprobar(ruta(p) === '/docente' && (await p.locator('.aviso-red').textContent()).includes('Sin conexión'), 'con sesión y sin red: entra a su inicio con la banda de sin conexión');
+    comprobar(ruta(p) === '/docente' && (await p.locator('.aviso-red').textContent()).includes('No hay conexión'), 'con sesión y sin red: entra a su inicio con la banda de sin conexión');
     await p.screenshot({ path: `${CAPTURAS}/adultos-docente-sin-red-390.png` });
     comprobar(!errores.length, `sin errores de consola ${errores.join(' | ')}`);
     await c.close();

@@ -168,6 +168,11 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   su aprobación). Render: `fabrica-videos/visuales-ia/pelota/` (`pelota.py`, luego `python sombra.py`).
 - Al cerrar (5 dic, 2 p. m.) esperan respuesta de Manuel: el permiso para 3 frases
   de prueba con voz de niño en ElevenLabs (~150 créditos); las 4 preguntas de `docs/fichas/juegos-de-pensar.md`.
+- Hoja de ruta propuesta (5 dic noche; pelota v2 aprobada): lun 7 prueba Android y la pelota en la
+  plataforma (dibujos, sombra, "bum", estelas, elección en el perfil); mar 8 y mié 9 mapa con el look
+  nuevo, guías en 3D y Renglón; jue 10 y vie 11 plataformas de transición a 2.° con la pelota; 14 al 18
+  juegos de pensar 3.° a 5.°; 21 al 30 juegos del periodo 1 por grado, con estelas de premio. Juegos de
+  rebote: saltar a la respuesta, recta numérica, contar rebotes, sílabas. Manuel no ha confirmado la hoja.
 - Nada de esto está en la plataforma todavía: subirlo solo con permiso de Manuel.
 
 ## Pendientes conocidos

@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import type { Cartilla, Palabra, Territorio } from './tipos';
 import { callar, decir, sonar } from './audio';
 import { diaDe, hayAvanceBorrado, hayRespaldoInvitado, INVITADO, perfilActivo, recuperarProgreso, useActivo, useProgreso, usarPerfil } from './progreso';
-import { olvidarMundo } from './Mundo';
+import { olvidarMundo } from './estadoMundo';
 import { invitadoUsado, quitarPerfil, usePerfiles } from './perfiles';
 import { BotonSostenido } from './BotonSostenido';
 import { navegar } from './navegacion';

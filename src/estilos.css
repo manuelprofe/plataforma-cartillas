@@ -2055,6 +2055,110 @@ img {
   animation: brincar 0.7s ease-in-out infinite;
 }
 
+/* Botón de sonido compartido en los selectores de la pelota. */
+.boton-sonido {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--crema, #fff8ec);
+  color: var(--tinta, #3a3a3a);
+  border: 3px solid var(--oro, #ffcf3a);
+  box-shadow: 0 4px 0 rgb(44 42 49 / 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.boton-sonido.es-silencio {
+  background: #ece7dc;
+  border-color: #b7b0a4;
+  opacity: 0.9;
+}
+
+.elegir__cabeza {
+  width: min(100%, 720px);
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  gap: 8px;
+}
+
+.elegir__cabeza h1 {
+  grid-column: 2;
+}
+
+.elegir__cabeza .boton-sonido {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.elegir__pelotas {
+  width: min(100%, 760px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+  align-content: center;
+}
+
+.elegir__pelota {
+  min-height: 124px;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  padding: 8px 6px 10px;
+  border-radius: 22px;
+  border: 4px solid rgb(58 58 58 / 0.12);
+  background: rgb(255 255 255 / 0.72);
+  font-size: 1rem;
+  font-weight: 800;
+  transition: transform 0.2s cubic-bezier(0.2, 1.6, 0.4, 1), background 0.2s, border-color 0.2s;
+}
+
+.elegir__pelota:active {
+  transform: scale(0.96);
+}
+
+.elegir__pelota-icono {
+  width: min(100%, 68px);
+  height: min(100%, 68px);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px rgb(60 40 20 / 0.2));
+}
+
+.elegir__pelota.es-elegido {
+  background: #fff;
+  border-color: var(--oro);
+  box-shadow: 0 6px 0 rgb(44 42 49 / 0.16), 0 0 0 4px rgb(255 207 58 / 0.28);
+  transform: translateY(-4px) scale(1.03);
+}
+
+.elegir__muestra {
+  height: 94px;
+  display: grid;
+  place-items: end center;
+  overflow: visible;
+}
+
+@media (min-width: 720px) {
+  .elegir__pelotas {
+    gap: 16px;
+  }
+
+  .elegir__pelota {
+    min-height: 148px;
+    padding: 14px 10px;
+    font-size: 1.2rem;
+  }
+
+  .elegir__pelota-icono {
+    width: 96px;
+    height: 96px;
+  }
+}
+
 .boton-jugar:disabled {
   filter: grayscale(1);
   opacity: 0.45;

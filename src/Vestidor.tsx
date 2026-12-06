@@ -9,7 +9,7 @@ import { elegirEstela, elegirPelota, useProgreso } from './progreso';
 import { DISENOS_PELOTA, ESTELAS_PELOTA, iconoPelota, pelotaDe, resolverEstelaPelota, type DisenoPelota } from './pelotas';
 import { Pelota } from './Pelota';
 
-interface Props {
+export interface PropsVestidor {
   heroe: Heroe;
   accesorios: Accesorio[];
   estelas: Estela[];
@@ -23,7 +23,7 @@ interface Props {
   onCerrar: () => void;
 }
 
-export function Vestidor({ estelas, estrellas, alTocarCerrada, onCerrar }: Props) {
+export function Vestidor({ estelas, estrellas, alTocarCerrada, onCerrar }: PropsVestidor) {
   const progreso = useProgreso();
   const silenciado = useSilencio();
   const [tiembla, setTiembla] = useState<string | null>(null);

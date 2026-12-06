@@ -1,15 +1,17 @@
 // Lo que comparten los mundos propios de cada materia (camino de Cuadrito, biblioteca de
 // Renglón): en qué estado está cada misión, cómo se agrupan por tema y cómo se entra a una
 // (el guía dice su frase de "antes" y luego se abre el juego).
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { Escena, Heroe, Mision, Territorio } from '../tipos';
 import type { Progreso } from '../progreso';
 import { Dialogo } from '../Dialogo';
-import { Vestidor } from '../Vestidor';
+import type { PropsVestidor } from '../Vestidor';
 import { callar, decir, fijarSilencio, sonar, useSilencio } from '../audio';
 import { iconoPelota, pelotaDe } from '../pelotas';
 import { periodoAbierto, periodoPorCelebrar } from '../periodos';
 import { marcarVista } from '../progreso';
+
+const Vestidor = lazy(() => import('../Vestidor').then((m) => ({ default: m.Vestidor })));
 
 export type EstadoMision = 'hecha' | 'libre' | 'dormida';
 
@@ -96,7 +98,7 @@ interface PropsUtiles {
   heroe: Heroe;
   base: string;
   progreso: Progreso;
-  vestidor: Omit<Parameters<typeof Vestidor>[0], 'heroe' | 'base' | 'onCerrar' | 'alTocarCerrada' | 'estrellas' | 'puestos' | 'vistos' | 'estela'> & { estela: string };
+  vestidor: Omit<PropsVestidor, 'heroe' | 'base' | 'onCerrar' | 'alTocarCerrada' | 'estrellas' | 'puestos' | 'vistos' | 'estela'> & { estela: string };
   alTocarCerrada: () => void;
 }
 
@@ -125,18 +127,20 @@ export function useVestidor({ heroe, base, progreso, vestidor, alTocarCerrada }:
     </button>
   );
   const panel = abierto && (
-    <Vestidor
-      heroe={heroe}
-      accesorios={vestidor.accesorios}
-      estelas={vestidor.estelas}
-      estela={vestidor.estela}
-      estrellas={progreso.estrellas}
-      puestos={progreso.accesorios ?? {}}
-      vistos={progreso.accesoriosVistos ?? []}
-      base={base}
-      alTocarCerrada={alTocarCerrada}
-      onCerrar={() => (callar(), setAbierto(false))}
-    />
+    <Suspense fallback={null}>
+      <Vestidor
+        heroe={heroe}
+        accesorios={vestidor.accesorios}
+        estelas={vestidor.estelas}
+        estela={vestidor.estela}
+        estrellas={progreso.estrellas}
+        puestos={progreso.accesorios ?? {}}
+        vistos={progreso.accesoriosVistos ?? []}
+        base={base}
+        alTocarCerrada={alTocarCerrada}
+        onCerrar={() => (callar(), setAbierto(false))}
+      />
+    </Suspense>
   );
   return { boton, sonido, panel, abierto };
 }

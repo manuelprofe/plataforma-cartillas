@@ -4,9 +4,21 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './estilos.css';
 import { App } from './App';
-import { Jugar } from './sala/Jugar';
 
 export function montar(raiz: HTMLElement) {
-  const sala = location.pathname.startsWith('/jugar/');
-  createRoot(raiz).render(<StrictMode>{sala ? <Jugar ruta={location.pathname} /> : <App />}</StrictMode>);
+  if (location.pathname.startsWith('/jugar/')) {
+    void import('./sala/Jugar').then(({ Jugar }) => {
+      createRoot(raiz).render(
+        <StrictMode>
+          <Jugar ruta={location.pathname} />
+        </StrictMode>,
+      );
+    });
+    return;
+  }
+  createRoot(raiz).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
 }

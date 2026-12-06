@@ -1,11 +1,12 @@
 // Antes de empezar, el niño elige el diseño de su pelota para recorrer los mapas y los juegos.
 // Todo se elige tocando dibujos: la pelota elegida rebota con "bum" y un botón grande confirma.
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { Heroe } from './tipos';
 import { activarAudio, decir, fijarSilencio, sonar, useSilencio } from './audio';
 import { elegirPelota } from './progreso';
 import { DISENOS_PELOTA, iconoPelota, type DisenoPelota } from './pelotas';
-import { Pelota } from './Pelota';
+
+const Pelota = lazy(() => import('./Pelota').then((m) => ({ default: m.Pelota })));
 
 interface Props {
   heroes: Heroe[];
@@ -56,7 +57,9 @@ export function ElegirHeroe({ heroes, vozEspanol, elegido, pelotaElegida, onEleg
             >
               {activa ? (
                 <div className="elegir__muestra">
-                  <Pelota diseno={p.id} estela="numeros" tam={56} rebotando sonido />
+                  <Suspense fallback={<img className="elegir__pelota-icono" src={iconoPelota(p.id)} alt="" width="68" height="68" draggable={false} />}>
+                    <Pelota diseno={p.id} estela="numeros" tam={56} rebotando sonido />
+                  </Suspense>
                 </div>
               ) : (
                 <div className="elegir__muestra">

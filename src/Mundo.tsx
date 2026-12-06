@@ -3,20 +3,24 @@
 // decide a qué misión entrar. Los habitantes le piden palabras perdidas, los animales
 // le regalan otras para su álbum. El guía va por los caminos: al tocar, busca la ruta
 // (src/rutas.ts) y la recorre acelerando y frenando; el agua, el bosque y las casas no se atraviesan.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Accesorio, Cinematica as DatosCinematica, Estela, Frase, Heroe, Linea, ModoIdioma, Palabra, Territorio } from './tipos';
 import { agregarAlAlbum, fijarDestino, fijarEncargo, marcarAyudado, marcarVista, useProgreso } from './progreso';
-import { Album } from './Album';
-import { Cinematica } from './Cinematica';
-import { Vestidor } from './Vestidor';
 import { Pelota } from './Pelota';
 import { iconoPelota, pelotaDe, resolverEstelaPelota } from './pelotas';
 import { decirAyuda } from './juegos/ayuda';
-import { MiniMapa } from './MiniMapa';
 import { Calcomania } from './Calcomania';
 import { atenuarAmbiente, callar, decir, fijarSilencio, iniciarAmbiente, pararAmbiente, sonar, useSilencio } from './audio';
 import { Dialogo } from './Dialogo';
 import { Caminos, type Circulo, type Punto } from './rutas';
+import { estadoMundo, olvidarMundo } from './estadoMundo';
+
+export { olvidarMundo };
+
+const Album = lazy(() => import('./Album').then((m) => ({ default: m.Album })));
+const Cinematica = lazy(() => import('./Cinematica').then((m) => ({ default: m.Cinematica })));
+const Vestidor = lazy(() => import('./Vestidor').then((m) => ({ default: m.Vestidor })));
+const MiniMapa = lazy(() => import('./MiniMapa').then((m) => ({ default: m.MiniMapa })));
 
 // Más pausado tras las pruebas de noviembre: se movía muy rápido y era muy sensible al dedo.
 const VELOCIDAD = 280; // px por segundo
@@ -71,27 +75,7 @@ const MARGEN_VISTA = 420;
 const MS_ENCENDER = 1600;
 const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Se conservan mientras la app está abierta para volver al mismo punto tras una misión.
-let ultimaPosicion: { x: number; y: number } | null = null;
-let luzAnterior = 0;
-// Cuánto ha crecido la luz de cada zona (0 a 1), para no repetir el encendido al volver.
-const brilloZona = new Map<string, number>();
-// Misiones cuyo color ya se destapó con su animación: al volver no se repite.
-const pintadas = new Set<string>();
-const atrapadas = new Set<number>();
-const saludadas = new Map<number, number>();
-let cargaGuardada: Palabra | null = null;
-
-/** Devuelve el mundo a su estado inicial cuando el niño empieza de nuevo. */
-export function olvidarMundo() {
-  ultimaPosicion = null;
-  luzAnterior = 0;
-  brilloZona.clear();
-  pintadas.clear();
-  atrapadas.clear();
-  saludadas.clear();
-  cargaGuardada = null;
-}
+const { brilloZona, pintadas, atrapadas, saludadas } = estadoMundo;
 
 /** Rejilla por la que se camina; si el paquete no la trae, todo menos el agua. */
 function rejillaDe(mundo: Territorio['mundo']) {
@@ -255,17 +239,17 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
     .filter(([, c]) => progreso.vistas.includes(c.vista))
     .map(([id, c]) => ({ id, titulo: c.titulo ?? '', poster: c.poster }));
   const [ventana, setVentana] = useState(() => {
-    const x = ultimaPosicion?.x ?? mundo.inicio.x;
-    const y = ultimaPosicion?.y ?? mundo.inicio.y;
+    const x = estadoMundo.ultimaPosicion?.x ?? mundo.inicio.x;
+    const y = estadoMundo.ultimaPosicion?.y ?? mundo.inicio.y;
     return { x0: x - 1500, y0: y - 1500, x1: x + 1500, y1: y + 1500 };
   });
   const enVista = (x: number, y: number) => x > ventana.x0 && x < ventana.x1 && y > ventana.y0 && y < ventana.y1;
   const despierta = (m: { requiere?: string; requiereAlguna?: string[] }) =>
     (!m.requiere || Boolean(progreso.misiones[m.requiere])) && (!m.requiereAlguna || m.requiereAlguna.some((id) => progreso.misiones[id]));
   // Palabra que el niño lleva de vuelta a un habitante.
-  const [carga, setCarga] = useState<Palabra | null>(cargaGuardada);
+  const [carga, setCarga] = useState<Palabra | null>(estadoMundo.cargaGuardada);
   const ponerCarga = (p: Palabra | null) => {
-    cargaGuardada = p;
+    estadoMundo.cargaGuardada = p;
     setCarga(p);
   };
   const disenoPelota = pelotaDe(progreso.pelota);
@@ -340,8 +324,8 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
 
   // Estado del movimiento: vive fuera de React para no repintar en cada cuadro.
   const mov = useRef({
-    x: ultimaPosicion?.x ?? mundo.inicio.x,
-    y: ultimaPosicion?.y ?? mundo.inicio.y,
+    x: estadoMundo.ultimaPosicion?.x ?? mundo.inicio.x,
+    y: estadoMundo.ultimaPosicion?.y ?? mundo.inicio.y,
     // Ruta que está recorriendo, el punto al que va ahora y cuánto le queda desde cada punto.
     ruta: null as Punto[] | null,
     tramo: 0,
@@ -548,10 +532,10 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
       setCharla({ lineas: escenas.bienvenida.lineas });
       return;
     }
-    if (luz <= luzAnterior) return;
+    if (luz <= estadoMundo.luzAnterior) return;
     const t = window.setTimeout(() => {
       sonar('estrella');
-      luzAnterior = luz;
+      estadoMundo.luzAnterior = luz;
       const ahora = misiones.filter((m) => progreso.misiones[m.id]).map((m) => m.id);
       // Si la misión nueva abrió un atajo, Goma lo cuenta; si no, el comentario de siempre.
       const abreAtajo = (mundo.atajos ?? []).some((a) => ahora.includes(a.zona) && !encendidas.includes(a.zona));
@@ -761,7 +745,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
           if (m.rumbo.x > 0.25) m.mira = 1;
           else if (m.rumbo.x < -0.25) m.mira = -1;
         }
-        ultimaPosicion = { x: m.x, y: m.y };
+        estadoMundo.ultimaPosicion = { x: m.x, y: m.y };
 
         // Luciérnagas: al tocarlas dicen una palabra.
         mundo.luciernagas.forEach((l, i) => {
@@ -1394,60 +1378,68 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
       )}
 
       {panel === 'album' && (
-        <Album
-          palabras={progreso.album}
-          repasar={progreso.repasar}
-          total={palabrasDelMundo}
-          recuerdos={recuerdos}
-          sinVideo={sinVideo}
-          onVerRecuerdo={(id) => {
-            setSinVideo(null);
-            setPanel(null);
-            setCine(id);
-          }}
-          base={base}
-          vozIngles={vozIngles}
-          onCerrar={() => (setSinVideo(null), setPanel(null))}
-        />
+        <Suspense fallback={null}>
+          <Album
+            palabras={progreso.album}
+            repasar={progreso.repasar}
+            total={palabrasDelMundo}
+            recuerdos={recuerdos}
+            sinVideo={sinVideo}
+            onVerRecuerdo={(id) => {
+              setSinVideo(null);
+              setPanel(null);
+              setCine(id);
+            }}
+            base={base}
+            vozIngles={vozIngles}
+            onCerrar={() => (setSinVideo(null), setPanel(null))}
+          />
+        </Suspense>
       )}
       {cine && cinematicas[cine] && (
-        <Cinematica
-          cine={cinematicas[cine]}
-          base={base}
-          vozEspanol={vozEspanol}
-          onTerminar={(vista) => {
-            // Si no cargó, se vuelve al álbum y la tarjeta lo muestra; nada de mensajes de error.
-            setSinVideo(vista ? null : cine);
-            setCine(null);
-            setPanel('album');
-          }}
-        />
+        <Suspense fallback={null}>
+          <Cinematica
+            cine={cinematicas[cine]}
+            base={base}
+            vozEspanol={vozEspanol}
+            onTerminar={(vista) => {
+              // Si no cargó, se vuelve al álbum y la tarjeta lo muestra; nada de mensajes de error.
+              setSinVideo(vista ? null : cine);
+              setCine(null);
+              setPanel('album');
+            }}
+          />
+        </Suspense>
       )}
       {panel === 'vestidor' && (
-        <Vestidor
-          heroe={heroe}
-          accesorios={accesorios}
-          estelas={estelas}
-          estela={estela.id}
-          estrellas={progreso.estrellas}
-          puestos={progreso.accesorios ?? {}}
-          vistos={progreso.accesoriosVistos ?? []}
-          base={base}
-          alTocarCerrada={() => decirAyuda({ ayudas, modo, idiomaVoz: vozIngles, vozHistoria: vozEspanol }, 'vestidor-pronto')}
-          onCerrar={() => (callar(), setPanel(null))}
-        />
+        <Suspense fallback={null}>
+          <Vestidor
+            heroe={heroe}
+            accesorios={accesorios}
+            estelas={estelas}
+            estela={estela.id}
+            estrellas={progreso.estrellas}
+            puestos={progreso.accesorios ?? {}}
+            vistos={progreso.accesoriosVistos ?? []}
+            base={base}
+            alTocarCerrada={() => decirAyuda({ ayudas, modo, idiomaVoz: vozIngles, vozHistoria: vozEspanol }, 'vestidor-pronto')}
+            onCerrar={() => (callar(), setPanel(null))}
+          />
+        </Suspense>
       )}
       {panel === 'mapa' && (
-        <MiniMapa
-          imagen={base + (mundo.mapaLapiz && !todoPintado ? mundo.mapaLapiz : mundo.mapa)}
-          ancho={mundo.ancho}
-          alto={mundo.alto}
-          yo={{ x: mov.current.x, y: mov.current.y, imagen: iconoPelota(disenoPelota) }}
-          misiones={misiones.map((m) => ({ id: m.id, x: m.x, y: m.y, icono: base + m.icono, hecha: Boolean(progreso.misiones[m.id]), elegida: progreso.destino === m.id, dormida: !despierta(m) }))}
-          vecinos={mundo.habitantes.filter((h) => h.encargo).map((h) => ({ id: h.id, x: h.x, y: h.y, imagen: base + personajes[h.personaje].imagen, ayudado: progreso.ayudados.includes(h.id) }))}
-          puente={{ x: puerta.x, y: puerta.y, abierto: puertaAbierta }}
-          onCerrar={() => setPanel(null)}
-        />
+        <Suspense fallback={null}>
+          <MiniMapa
+            imagen={base + (mundo.mapaLapiz && !todoPintado ? mundo.mapaLapiz : mundo.mapa)}
+            ancho={mundo.ancho}
+            alto={mundo.alto}
+            yo={{ x: mov.current.x, y: mov.current.y, imagen: iconoPelota(disenoPelota) }}
+            misiones={misiones.map((m) => ({ id: m.id, x: m.x, y: m.y, icono: base + m.icono, hecha: Boolean(progreso.misiones[m.id]), elegida: progreso.destino === m.id, dormida: !despierta(m) }))}
+            vecinos={mundo.habitantes.filter((h) => h.encargo).map((h) => ({ id: h.id, x: h.x, y: h.y, imagen: base + personajes[h.personaje].imagen, ayudado: progreso.ayudados.includes(h.id) }))}
+            puente={{ x: puerta.x, y: puerta.y, abierto: puertaAbierta }}
+            onCerrar={() => setPanel(null)}
+          />
+        </Suspense>
       )}
 
       {aviso && !charla && !panel && (

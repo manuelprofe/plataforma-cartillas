@@ -1,66 +1,140 @@
-// Vestidor: abrir, tocar una cerrada, desenvolver y poner una pieza, quitarla, estelas, y verla en el mundo.
+// Vestidor de la pelota: abrir desde el mapa, 6 diseños, guardar pelota y verla en el mapa,
+// estela cerrada no se elige y abierta sí, toques de 56 px o más a 390 px y sin errores de consola.
+// Uso: `npm run build`, luego `node scripts/pruebas/vestidor.mjs`.
 import { chromium, servir, abrir, alMapa, foto, guardado, menorToque, conMisiones, FAROLES } from './comun.mjs';
+
+const fallos = [];
+const comprobar = (ok, texto) => {
+  console.log(ok ? 'bien ' : 'FALLA', texto);
+  if (!ok) fallos.push(texto);
+};
+
 const servidor = await servir();
 const navegador = await chromium.launch();
 try {
-  // 0 estrellas: todo en silueta.
-  let { pagina, errores } = await abrir(navegador, { progreso: conMisiones([]) });
-  await alMapa(pagina);
-  await pagina.click('.utiles__vestidor');
-  await pagina.waitForTimeout(600);
-  await foto(pagina, 'vestidor-vacio-390');
-  await pagina.click('.vestidor__una >> nth=0');
-  console.log('0 estrellas: cerradas', await pagina.locator('.vestidor__una.es-cerrada').count(), '| al tocar tiembla:', await pagina.locator('.vestidor__una.es-tiembla').count() >= 0, '| puesto', JSON.stringify((await guardado(pagina)).accesorios ?? {}), '| errores', errores);
-  await pagina.context().close();
-
-  // 4 misiones con carita (100 estrellas): bufanda y gafas abiertas y nuevas, estela menta abierta.
-  for (const heroe of ['mika', 'tavi', 'bruno']) {
-    const p = conMisiones(FAROLES.slice(0, 4), { heroe });
-    p.registro.push(...FAROLES.slice(0, 4).map((mision) => ({ conducta: 'autoevaluar', estrellas: 10, mision, origen: 'app' })));
-    p.estrellas = 100;
-    ({ pagina, errores } = await abrir(navegador, { progreso: p }));
+  // 1. 0 misiones a 390 px: 6 diseños, 2 estelas cerradas (signos y útiles), 2 abiertas (números y colores).
+  {
+    const { pagina, errores } = await abrir(navegador, { progreso: conMisiones([]) });
     await alMapa(pagina);
-    if (heroe === 'mika') {
-      await foto(pagina, 'vestidor-boton-390');
-      console.log('botón con aviso de nuevo:', await pagina.locator('.utiles__vestidor.es-nuevo').count(), '| toque mínimo en útiles', await menorToque(pagina, '.utiles button'));
-    }
+
+    const toqueUtiles = await menorToque(pagina, '.utiles button');
+    comprobar(toqueUtiles >= 56, `útiles del mapa miden al menos 56 px (${Math.round(toqueUtiles)} px)`);
+
     await pagina.click('.utiles__vestidor');
-    await pagina.waitForTimeout(500);
-    if (heroe === 'mika') {
-      await foto(pagina, 'vestidor-nuevas-390');
-      console.log('nuevas', await pagina.locator('.vestidor__una.es-nueva').count(), 'cerradas', await pagina.locator('.vestidor__una.es-cerrada').count(), 'estelas cerradas', await pagina.locator('.estelas__una.es-cerrada').count(),
-        '| toque mínimo: piezas', await menorToque(pagina, '.vestidor__una'), 'estelas', await menorToque(pagina, '.estelas__una'), 'cerrar', await menorToque(pagina, '.panel__cerrar'));
-    }
-    await pagina.click('.vestidor__una >> nth=0');
-    await pagina.click('.vestidor__una >> nth=1');
-    await pagina.click('.estelas__una >> nth=1');
-    await pagina.waitForTimeout(600);
-    await foto(pagina, `vestidor-puesto-${heroe}-390`);
-    let g = await guardado(pagina);
-    console.log(heroe, 'puesto', JSON.stringify(g.accesorios), 'vistos', g.accesoriosVistos, 'estela', g.estela, 'estrellas siguen', g.estrellas);
-    if (heroe === 'mika') {
-      await pagina.click('.vestidor__una >> nth=1');
-      console.log('al tocar la puesta se quita:', JSON.stringify((await guardado(pagina)).accesorios));
-      await pagina.click('.vestidor__una >> nth=1');
-    }
+    await pagina.waitForSelector('.vestidor', { timeout: 8000 });
+    await pagina.waitForTimeout(400);
+    await foto(pagina, 'vestidor-vacio-390');
+
+    const disenos = await pagina.locator('.vestidor__pelota').count();
+    comprobar(disenos === 6, `salen los 6 diseños de pelota (${disenos})`);
+
+    const toquePelotas = await menorToque(pagina, '.vestidor__pelota');
+    const toqueEstelas = await menorToque(pagina, '.estelas__una');
+    const toqueVestidor = await menorToque(pagina, '.vestidor button');
+    const sinDesborde = await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    comprobar(
+      toqueVestidor >= 56 && sinDesborde,
+      `toques del vestidor >= 56 px a 390 px (mínimo ${Math.round(toqueVestidor)} px: pelotas ${Math.round(toquePelotas)}, estelas ${Math.round(toqueEstelas)}, sin desborde ${sinDesborde})`,
+    );
+
+    const cerradas = await pagina.locator('.estelas__una.es-cerrada').count();
+    comprobar(cerradas === 2, `con 0 misiones hay 2 estelas cerradas (${cerradas})`);
+
+    // Tocar una estela cerrada no la elige ni la guarda en el progreso.
+    const primeraCerrada = pagina.locator('.estelas__una.es-cerrada').first();
+    await primeraCerrada.click();
+    await pagina.waitForTimeout(250);
+    const trasCerrada = await guardado(pagina);
+    comprobar(
+      !trasCerrada.estela && (await primeraCerrada.getAttribute('aria-pressed')) === 'false',
+      `una estela cerrada no se puede elegir (estela guardada: ${trasCerrada.estela ?? 'ninguna'})`,
+    );
+
+    // Tocar una estela abierta sí la elige y la guarda.
+    const abierta = pagina.locator('.estelas__una[aria-label="Estela de Chispas de colores"]');
+    await abierta.click();
+    await pagina.waitForTimeout(200);
+    const trasAbierta = await guardado(pagina);
+    comprobar(
+      trasAbierta.estela === 'colores' && (await abierta.getAttribute('aria-pressed')) === 'true',
+      `una estela abierta sí se elige (estela guardada: ${trasAbierta.estela})`,
+    );
+
+    // Tocar un diseño de pelota lo guarda en progreso.pelota y se refleja en el mapa.
+    const basquet = pagina.locator('.vestidor__pelota[aria-label="Pelota de Básquet"]');
+    await basquet.click();
+    await pagina.waitForTimeout(300);
+    await foto(pagina, 'vestidor-elegida-390');
+    const trasPelota = await guardado(pagina);
+    const vistaPrevia = await pagina.locator('.vestidor__pelota-escena .pelota__tira').getAttribute('src');
+    comprobar(
+      trasPelota.pelota === 'basquet' && /\/pelota\/basquet\.webp$/.test(vistaPrevia ?? ''),
+      `al tocar Básquet se guarda en progreso.pelota (${trasPelota.pelota}) y actualiza la muestra (${vistaPrevia})`,
+    );
+
     await pagina.click('.panel__cerrar');
-    await pagina.waitForTimeout(500);
-    await foto(pagina, `vestidor-mundo-${heroe}-390`);
-    console.log(heroe, 'en el mundo lleva', await pagina.locator('.guia .figura__accesorio').count(), 'piezas | aviso', await pagina.locator('.utiles__vestidor.es-nuevo').count(), '| errores', errores);
+    await pagina.waitForSelector('.vestidor', { state: 'detached' });
+    await pagina.waitForTimeout(400);
+    await foto(pagina, 'vestidor-mundo-390');
+
+    const enMapa = await pagina.locator('.guia .pelota__tira').getAttribute('src');
+    const enBoton = await pagina.locator('.utiles__vestidor img').getAttribute('src');
+    comprobar(
+      /\/pelota\/basquet\.webp$/.test(enMapa ?? '') && /\/pelota\/basquet-icono\.webp$/.test(enBoton ?? ''),
+      `la pelota elegida se ve en el mapa (${enMapa}) y en el botón (${enBoton})`,
+    );
+    comprobar(errores.length === 0, `0 misiones sin errores de consola ${errores.join(' | ')}`);
     await pagina.context().close();
   }
 
-  // Todo abierto, a 1280 px.
-  const todo = conMisiones(FAROLES, { accesorios: { cuello: 'bufanda', cara: 'gafas-estrella', cabeza: 'corona-flores', espalda: 'mochila-cohete' }, accesoriosVistos: ['bufanda', 'gafas-estrella', 'corona-flores', 'mochila-cohete', 'capa-hojas', 'antena-luciernaga'] });
-  todo.registro.push({ conducta: 'colaborar', estrellas: 300, origen: 'docente' });
-  todo.estrellas += 300;
-  ({ pagina, errores } = await abrir(navegador, { progreso: todo, ancho: 1280, alto: 800 }));
-  await alMapa(pagina);
-  await pagina.click('.utiles__vestidor');
-  await pagina.waitForTimeout(500);
-  await foto(pagina, 'vestidor-todo-1280');
-  console.log('1280: cerradas', await pagina.locator('.vestidor__una.es-cerrada').count(), '| errores', errores);
+  // 2. 4 misiones completadas a 390 px: todas las estelas abiertas y elegibles.
+  {
+    const { pagina, errores } = await abrir(navegador, { progreso: conMisiones(FAROLES.slice(0, 4)) });
+    await alMapa(pagina);
+    await pagina.click('.utiles__vestidor');
+    await pagina.waitForSelector('.vestidor', { timeout: 8000 });
+    await pagina.waitForTimeout(400);
+
+    const cerradas = await pagina.locator('.estelas__una.es-cerrada').count();
+    comprobar(cerradas === 0, `con 4 misiones todas las estelas están abiertas (cerradas: ${cerradas})`);
+
+    await pagina.click('.estelas__una[aria-label="Estela de Útiles del salón"]');
+    await pagina.click('.vestidor__pelota[aria-label="Pelota de Tenis"]');
+    await pagina.waitForTimeout(300);
+    await foto(pagina, 'vestidor-abiertas-390');
+    const g = await guardado(pagina);
+    comprobar(
+      g.pelota === 'tenis' && g.estela === 'utiles',
+      `con 4 misiones guarda pelota (${g.pelota}) y estela desbloqueada (${g.estela})`,
+    );
+
+    await pagina.click('.panel__cerrar');
+    await pagina.waitForSelector('.vestidor', { state: 'detached' });
+    await pagina.waitForTimeout(300);
+    const enMapa = await pagina.locator('.guia .pelota__tira').getAttribute('src');
+    comprobar(/\/pelota\/tenis\.webp$/.test(enMapa ?? ''), `en el mapa se ve la pelota de tenis (${enMapa})`);
+    comprobar(errores.length === 0, `4 misiones sin errores de consola ${errores.join(' | ')}`);
+    await pagina.context().close();
+  }
+
+  // 3. Todo abierto a 1280 × 800.
+  {
+    const { pagina, errores } = await abrir(navegador, { progreso: conMisiones(FAROLES), ancho: 1280, alto: 800 });
+    await alMapa(pagina);
+    await pagina.click('.utiles__vestidor');
+    await pagina.waitForSelector('.vestidor', { timeout: 8000 });
+    await pagina.waitForTimeout(400);
+    await foto(pagina, 'vestidor-todo-1280');
+
+    const disenos = await pagina.locator('.vestidor__pelota').count();
+    const cerradas = await pagina.locator('.estelas__una.es-cerrada').count();
+    comprobar(disenos === 6 && cerradas === 0, `1280 px: ${disenos} diseños y ${cerradas} estelas cerradas`);
+    comprobar(errores.length === 0, `1280 px sin errores de consola ${errores.join(' | ')}`);
+    await pagina.context().close();
+  }
 } finally {
   await navegador.close();
   servidor.kill();
 }
+console.log(fallos.length ? `\n${fallos.length} fallas` : '\nTodo bien');
+process.exit(fallos.length ? 1 : 0);

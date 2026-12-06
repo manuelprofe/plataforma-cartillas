@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { Cartilla, Mision, Palabra, PropsJuego, Territorio } from './tipos';
-import { Mundo, olvidarMundo } from './Mundo';
+import { olvidarMundo } from './estadoMundo';
 import { antesDePagina, paginasAbiertas, unirPeriodos } from './periodos';
 import { PestanasPagina } from './PestanasPagina';
 import { EscuchaToca } from './juegos/EscuchaToca';
@@ -12,8 +12,6 @@ import { Operacion } from './juegos/Operacion';
 import { Silabas } from './juegos/Silabas';
 import { Memoria } from './juegos/Memoria';
 import { ElegirHeroe } from './ElegirHeroe';
-import { Cinematica } from './Cinematica';
-import { Familia } from './Familia';
 import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
 import { cartillaDe, elegirCartillaInvitado, elegirMateria, volverAMateriaDelGrupo, traerAvanceDe, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
@@ -38,10 +36,13 @@ export const IMAGEN_FIESTA = 'personajes/goma-celebrar.webp';
 // Los de plataformas y cuento van aparte: el trabajador sin conexión lo guarda al instalar
 // (todo assets/ del niño entra al armazón), así que también abre sin red.
 const Plataformas = lazy(() => import('./juegos/plataformas/Plataformas').then((m) => ({ default: m.Plataformas })));
+const Mundo = lazy(() => import('./Mundo').then((m) => ({ default: m.Mundo })));
 const Camino = lazy(() => import('./mundos/Camino').then((m) => ({ default: m.Camino })));
 const Biblioteca = lazy(() => import('./mundos/Biblioteca').then((m) => ({ default: m.Biblioteca })));
 const Cuento = lazy(() => import('./juegos/cuento/Cuento').then((m) => ({ default: m.Cuento })));
 const Canciones = lazy(() => import('./canciones/Canciones').then((m) => ({ default: m.Canciones })));
+const Cinematica = lazy(() => import('./Cinematica').then((m) => ({ default: m.Cinematica })));
+const Familia = lazy(() => import('./Familia').then((m) => ({ default: m.Familia })));
 const BotonesMapa = lazy(() => import('./entrada/BotonesMapa').then((m) => ({ default: m.BotonesMapa })));
 const Escoger = lazy(() => import('./entrada/Escoger').then((m) => ({ default: m.Escoger })));
 const Puerta = lazy(() => import('./entrada/Puerta').then((m) => ({ default: m.Puerta })));
@@ -495,17 +496,19 @@ export function App() {
       )}
 
       {pantalla.tipo === 'familia' && (
-        <Familia
-          cartilla={cartilla}
-          territorio={territorio}
-          base={BASE}
-          onVolver={() => irA({ tipo: 'inicio' }, 'volver')}
-          onBorrar={() => {
-            reiniciarProgreso();
-            olvidarMundo();
-            irA({ tipo: 'inicio' }, 'volver');
-          }}
-        />
+        <Suspense fallback={null}>
+          <Familia
+            cartilla={cartilla}
+            territorio={territorio}
+            base={BASE}
+            onVolver={() => irA({ tipo: 'inicio' }, 'volver')}
+            onBorrar={() => {
+              reiniciarProgreso();
+              olvidarMundo();
+              irA({ tipo: 'inicio' }, 'volver');
+            }}
+          />
+        </Suspense>
       )}
 
       {pantalla.tipo === 'elegir' && (
@@ -523,7 +526,9 @@ export function App() {
       )}
 
       {pantalla.tipo === 'cine' && intro && (
-        <Cinematica cine={intro} base={BASE} vozEspanol={cartilla.idiomaHistoria} onTerminar={() => irA({ tipo: 'mapa' }, 'reemplazar', true)} />
+        <Suspense fallback={null}>
+          <Cinematica cine={intro} base={BASE} vozEspanol={cartilla.idiomaHistoria} onTerminar={() => irA({ tipo: 'mapa' }, 'reemplazar', true)} />
+        </Suspense>
       )}
 
       {pantalla.tipo === 'mapa' && heroe && (
@@ -571,7 +576,7 @@ export function App() {
         </Suspense>
       )}
       {pantalla.tipo === 'mapa' && heroe && !cartilla.vista && (
-        <>
+        <Suspense fallback={null}>
           <Mundo
             key={pagina}
             territorio={cartilla.territorios[pagina]}
@@ -594,7 +599,7 @@ export function App() {
             }
           />
           {abiertas > 1 && <PestanasPagina total={abiertas} actual={pagina} onElegir={(k) => (sonar('toque'), callar(), irAPagina(k))} />}
-        </>
+        </Suspense>
       )}
 
       {mision && Juego && (

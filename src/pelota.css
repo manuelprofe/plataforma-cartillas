@@ -103,96 +103,13 @@
   text-shadow: 0 3px 6px rgb(44 42 49 / 0.25);
 }
 
-/* Botón de sonido compartido en el mapa y en los selectores de la pelota. */
-.boton-sonido {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--crema, #fff8ec);
-  color: var(--tinta, #3a3a3a);
-  border: 3px solid var(--oro, #ffcf3a);
-  box-shadow: 0 4px 0 rgb(44 42 49 / 0.2);
-  display: grid;
-  place-items: center;
-  font-size: 1.45rem;
-  line-height: 1;
-}
-
-.boton-sonido.es-silencio {
-  background: #ece7dc;
-  border-color: #b7b0a4;
-  opacity: 0.9;
-}
-
-/* ---------- Selector de pelota (ElegirHeroe y Vestidor) ---------- */
-
-.elegir__cabeza {
-  width: min(100%, 720px);
-  display: grid;
-  grid-template-columns: 48px 1fr 48px;
-  align-items: center;
-  gap: 8px;
-}
-
-.elegir__cabeza h1 {
-  grid-column: 2;
-}
-
-.elegir__cabeza .boton-sonido {
-  grid-column: 3;
-  justify-self: end;
-}
-
-.elegir__pelotas {
-  width: min(100%, 760px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  align-items: stretch;
-  align-content: center;
-}
-
-.elegir__pelota {
-  min-height: 124px;
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  gap: 4px;
-  padding: 8px 6px 10px;
-  border-radius: 22px;
-  border: 4px solid rgb(58 58 58 / 0.12);
-  background: rgb(255 255 255 / 0.72);
-  font-size: 1rem;
-  font-weight: 800;
-  transition: transform 0.2s cubic-bezier(0.2, 1.6, 0.4, 1), background 0.2s, border-color 0.2s;
-}
-
-.elegir__pelota:active {
-  transform: scale(0.96);
-}
-
-.elegir__pelota-icono {
-  width: min(100%, 68px);
-  height: min(100%, 68px);
-  object-fit: contain;
-  filter: drop-shadow(0 5px 4px rgb(60 40 20 / 0.2));
-}
-
-.elegir__pelota.es-elegido {
-  background: #fff;
-  border-color: var(--oro);
-  box-shadow: 0 6px 0 rgb(44 42 49 / 0.16), 0 0 0 4px rgb(255 207 58 / 0.28);
-  transform: translateY(-4px) scale(1.03);
-}
-
-.elegir__muestra {
-  height: 94px;
-  display: grid;
-  place-items: end center;
-  overflow: visible;
-}
-
 /* Vestidor de pelota: diseño + estelas sin accesorios (decisión de Manuel). */
+.vestidor .boton-sonido,
+.vestidor .panel__cerrar {
+  width: 56px;
+  height: 56px;
+}
+
 .vestidor__pelota-escena {
   height: 196px;
   display: grid;
@@ -271,9 +188,10 @@
 
 .estelas__pelota .estelas__una {
   position: relative;
+  width: auto;
   min-width: 64px;
   height: 64px;
-  padding: 0 8px;
+  padding: 0 10px;
   border-radius: 18px;
   background: #fff;
   border: 4px solid rgb(58 58 58 / 0.14);
@@ -289,20 +207,23 @@
   transform: scale(1.06);
 }
 
-.estelas__muestra-texto {
+.estelas__pelota .estelas__muestra-texto {
   letter-spacing: -0.02em;
   color: #4f8fd8;
+  padding: 0;
+  background: none;
 }
 
-.estelas__muestra-chispas {
+.estelas__pelota .estelas__muestra-chispas {
   width: 30px;
   height: 30px;
+  padding: 0;
   border-radius: 50%;
   border: 2px solid #fff;
   box-shadow: 0 0 0 2px rgb(44 42 49 / 0.2);
 }
 
-.estelas__candado {
+.estelas__pelota .estelas__candado {
   position: absolute;
   bottom: -6px;
   right: -6px;
@@ -317,21 +238,6 @@
 
 /* Proyector y pantallas grandes: tarjetas amplias y nítidas desde el fondo del salón. */
 @media (min-width: 720px) {
-  .elegir__pelotas {
-    gap: 16px;
-  }
-
-  .elegir__pelota {
-    min-height: 148px;
-    padding: 14px 10px;
-    font-size: 1.2rem;
-  }
-
-  .elegir__pelota-icono {
-    width: 96px;
-    height: 96px;
-  }
-
   .vestidor__pelota-escena {
     height: 224px;
   }

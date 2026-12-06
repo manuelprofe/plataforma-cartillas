@@ -81,7 +81,7 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
   // La primera vez, el guía cuenta de qué se trata.
   useEffect(() => {
     if (!Object.keys(progreso.misiones).length) {
-      const t = window.setTimeout(() => decirGuia(`¡Hola! Soy ${territorio.personajes[territorio.guia]?.nombre}. Este es mi camino: en cada parada hay un juego. Toca la que brilla.`), 600);
+      const t = window.setTimeout(() => decirGuia(`¡Hola, soy ${territorio.personajes[territorio.guia]?.nombre}! Este es mi camino: en cada parada hay un juego, así que toca la que brilla.`), 600);
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -91,7 +91,7 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
     if (caminando) return;
     if (estado[i] === 'dormida') {
       sonar('intenta');
-      decirGuia('Esta parada todavía duerme. Primero juega la que brilla.');
+      decirGuia('Esta parada todavía duerme, así que primero juega la que brilla.');
       return;
     }
     if (i === donde) {

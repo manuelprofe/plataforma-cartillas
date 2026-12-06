@@ -229,7 +229,7 @@ export function PlaneacionArmada({ id }: { id: string }) {
   if (!plan)
     return (
       <Panel>
-        <Vacio titulo="No encontramos esa planeación" texto="Puede que la haya borrado. Si la armó en otro aparato, aparece aquí cuando ese aparato tenga señal.">
+        <Vacio titulo="No encontramos esa planeación" texto="Puede que la haya borrado, pero si la armó en otro aparato, aparece aquí cuando ese aparato tenga señal.">
           <Boton ruta={RUTA_ARMAR}>Armar una nueva</Boton>
         </Vacio>
       </Panel>
@@ -284,7 +284,7 @@ function EntregarPlan({ plan }: { plan: Plan }) {
     setAviso(undefined);
     try {
       await entregarPlan(plan);
-      setAviso({ ok: true, texto: 'Entregada. Su coordinador ya la puede ver.' });
+      setAviso({ ok: true, texto: 'Entregada, así que su coordinador ya la puede ver.' });
       setVuelta((v) => v + 1);
     } catch (e) {
       setAviso({ ok: false, texto: textoAccion(e) });
@@ -304,7 +304,7 @@ function EntregarPlan({ plan }: { plan: Plan }) {
             ? e.estado === 'por-revisar'
               ? `La entregó el ${fecha(e.entregada)}. Su coordinador la verá en su panel.`
               : `${e.estado === 'revisada' ? 'Revisada' : 'Su coordinador pidió ajustes'} el ${fecha(e.revisada ?? e.entregada)}.`
-            : 'Su coordinador la recibe en su panel, en el formato del colegio. No hace falta imprimirla ni enviarla por correo.'}
+            : 'Su coordinador la recibe en su panel, en el formato del colegio, así que no hace falta imprimirla ni enviarla por correo.'}
         </p>
         {e?.comentario && <blockquote className="entrega__comentario">{e.comentario}</blockquote>}
         <p className={`mensaje${aviso ? (aviso.ok ? ' mensaje--ok' : ' mensaje--error') : ''}`} role="status">

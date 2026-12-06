@@ -128,7 +128,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
     void quitarPerfil(id, descartar).then((r) => {
       if (r === 'pendiente') {
         setDescartando(id);
-        setAviso('Ese niño tiene juego sin subir. Conéctese a internet y vuelva a intentarlo para no perderlo. Para subirlo, el niño debe volver a entrar con su tarjeta y tener internet.');
+        setAviso('Ese niño tiene juego sin subir, así que conéctese a internet y vuelva a intentarlo para no perderlo; además, para subirlo, el niño debe volver a entrar con su tarjeta y tener internet.');
       } else if (activoAntes === id) olvidarMundo();
     });
   };
@@ -178,7 +178,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
     superadas: superadas.length ? `Ahora ya le ${superadas.length === 1 ? 'sale' : 'salen'}: ${lista(superadas)}.` : '',
     sentir: `Al terminar las misiones eligió ${lista(sentir.map((n, i) => (n ? `${CARAS[i]} ${veces(n)}` : '')).filter(Boolean))}.`,
     preguntar: sentir[2] > sentir[0] ? 'Si quiere, pregúntele qué le pareció difícil.' : '',
-    cierre: 'Usted no necesita saber inglés: él o ella le enseña. Cinco minutos bastan.',
+    cierre: 'Usted no necesita saber inglés, porque él o ella le enseña, y con cinco minutos basta.',
     nota: 'Las calcomanías reconocen el esfuerzo en el cuaderno; no son la nota.',
   };
   const hayCaritas = sentir.some(Boolean);
@@ -250,7 +250,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
         )}
 
         {hechas.length === 0 ? (
-          <p>Todavía no hay misiones completas. Cuando termine la primera, aquí verá las palabras que practicó.</p>
+          <p>Todavía no hay misiones completas, pero cuando termine la primera, aquí verá las palabras que practicó.</p>
         ) : (
           <>
             <button type="button" className="familia__boton familia__boton--claro" onClick={leer} aria-pressed={leyendo}>
@@ -330,7 +330,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
         {perfiles.length > 0 && (
           <section className="familia__celular">
             <h2>En este celular</h2>
-            <p>Niños que entraron con su tarjeta. Quitar uno lo borra de este celular, no de su cuenta del colegio.</p>
+            <p>Niños que entraron con su tarjeta: quitar uno lo borra de este celular, pero no de su cuenta del colegio.</p>
             <ul className="familia__lista-ninos">
               {perfiles.map((p) => (
                 <li key={p.id}>
@@ -389,7 +389,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
               <img src={imagenDe(progreso.heroe)} alt="" width="48" height="48" />
               <strong>Sin tarjeta</strong>
             </p>
-            <p>¿Borrar el avance de «Sin tarjeta» en este dispositivo? Se quitan las calcomanías, el álbum y lo que lleva puesto el personaje. Los niños con tarjeta no se tocan. Durante 7 días se puede recuperar desde esta misma pantalla.</p>
+            <p>¿Borrar el avance de «Sin tarjeta» en este dispositivo? Se quitan las calcomanías, el álbum y lo que lleva puesto el personaje, aunque los niños con tarjeta no se tocan y durante 7 días se puede recuperar desde esta misma pantalla.</p>
             <BotonSostenido ms={MS_BORRAR} className="familia__boton familia__boton--peligro" onListo={onBorrar}>
               Borrar (mantenga presionado 2 segundos)
             </BotonSostenido>

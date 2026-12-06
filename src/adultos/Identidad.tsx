@@ -98,7 +98,7 @@ export function IdentidadColegio({ colegioId, sinRed }: { colegioId: string; sin
     setEstado(undefined);
     try {
       await guardarIdentidad(colegioId, { escudo, color_1: color1, color_2: color2 });
-      setEstado({ tipo: 'ok', texto: 'Guardado. Las planeaciones ya salen así.' });
+      setEstado({ tipo: 'ok', texto: 'Guardado, de modo que las planeaciones ya salen así.' });
     } catch (falla) {
       setEstado({ tipo: 'error', texto: textoAccion(falla) });
     } finally {
@@ -108,7 +108,7 @@ export function IdentidadColegio({ colegioId, sinRed }: { colegioId: string; sin
 
   return (
     <Panel titulo="Escudo y colores del colegio">
-      <p className="sec">Salen en el encabezado de las planeaciones y hojas que imprimen o descargan sus docentes. Los niños no los ven.</p>
+      <p className="sec">Salen en el encabezado de las planeaciones y hojas que imprimen o descargan sus docentes, pero los niños no los ven.</p>
       <MuestraEncabezado nombre={nombre || 'Nombre del colegio'} escudo={escudo} color1={color1} color2={color2} />
       <div className="identidad-campos">
         <label className="boton boton--secundario identidad-subir">

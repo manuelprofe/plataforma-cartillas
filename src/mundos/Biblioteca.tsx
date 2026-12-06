@@ -65,7 +65,7 @@ export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, acces
 
   useEffect(() => {
     if (!Object.keys(progreso.misiones).length) {
-      const t = window.setTimeout(() => decirGuia(`¡Hola! Soy ${guia?.nombre}. Esta es mi biblioteca: cada libro es un cuento o un juego. Toca el que brilla.`), 600);
+      const t = window.setTimeout(() => decirGuia(`¡Hola, soy ${guia?.nombre}! Esta es mi biblioteca: cada libro es un cuento o un juego, así que toca el que brilla.`), 600);
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,7 +77,7 @@ export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, acces
       decirGuia(
         periodo(i) > 1 && misiones.every((_, k) => periodo(k) !== periodo(i) || estado[k] === 'dormida')
           ? 'Estos libros se abren cuando termines los del estante de arriba.'
-          : 'Este libro todavía duerme. Primero lee el que está antes en el estante.',
+          : 'Este libro todavía duerme, así que primero lee el que está antes en el estante.',
       );
       return;
     }

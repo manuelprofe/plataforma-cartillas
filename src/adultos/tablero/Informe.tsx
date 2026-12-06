@@ -132,7 +132,7 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
         {(l) =>
           !conCuenta.length ? (
             <Panel>
-              <Vacio titulo="Ningún niño tiene la autorización marcada" texto="El informe cuenta lo que los niños juegan con su tarjeta. Marque las autorizaciones en el grupo." />
+              <Vacio titulo="Ningún niño tiene la autorización marcada" texto="El informe cuenta lo que los niños juegan con su tarjeta, así que marque las autorizaciones en el grupo." />
             </Panel>
           ) : (
             <Contenido l={l} grupo={grupo} ninos={conCuenta} numero={numero} p={p} docente={docente} />
@@ -245,7 +245,7 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
           <textarea id="obs-grupo" rows={3} value={obs.grupo ?? ''} onChange={(e) => escribir('grupo', e.target.value)} />
           <p className="informe__obs-impresa">{obs.grupo}</p>
         </div>
-        <p className="informe__pie">Datos de El Cuaderno de Goma: cuenta lo que los niños juegan con su tarjeta. Complementa la evaluación institucional; no es una nota.</p>
+        <p className="informe__pie">Datos de El Cuaderno de Goma: cuenta lo que los niños juegan con su tarjeta y complementa la evaluación institucional, pero no es una nota.</p>
       </section>
 
       <section className="hojas-ninos" aria-label="Hojas de los niños">

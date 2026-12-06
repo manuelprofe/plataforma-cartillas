@@ -174,7 +174,7 @@ function Mes({ d, mes, planes, ocultos, dia, elegir, recargar, avisar }: PropsMe
       <aside className="mi-mes__lado">
         <Panel titulo={fechaLarga(dia)} fin={festivo(dia) ? <span className="meta">Festivo: {festivo(dia)}</span> : undefined}>
           {elDia.clases.length + elDia.planes.length === 0 ? (
-            <p className="meta">Nada en este día. Ponga aquí una planeación de la bandeja o arme el mes.</p>
+            <p className="meta">No hay nada en este día, así que ponga aquí una planeación de la bandeja o arme el mes.</p>
           ) : (
             <ul className="dia-lista">
               {elDia.clases.map((c) => {
@@ -310,7 +310,7 @@ function ArmarMes({ d, mes, cerrar, listo }: { d: DatosMes; mes: string; cerrar:
     setError(undefined);
     try {
       await guardarPropuesta(gm, propuesta);
-      listo(`Quedaron ${propuesta.length} ${propuesta.length === 1 ? 'tema' : 'temas'} de ${gm.g.nombre} en el calendario. Puede moverlos cuando quiera.`);
+      listo(`Quedaron ${propuesta.length} ${propuesta.length === 1 ? 'tema' : 'temas'} de ${gm.g.nombre} en el calendario, y puede moverlos cuando quiera.`);
     } catch (e) {
       setError(textoAccion(e));
     } finally {
@@ -352,9 +352,9 @@ function ArmarMes({ d, mes, cerrar, listo }: { d: DatosMes; mes: string; cerrar:
             ))}
           </div>
         </fieldset>
-        <p className="meta">Toma los temas del pensum que aún no tienen fecha, en orden, y salta los festivos de Colombia. No cambia lo que ya está en el calendario.</p>
+        <p className="meta">Toma los temas del pensum que aún no tienen fecha, en orden, y salta los festivos de Colombia, pero no cambia lo que ya está en el calendario.</p>
         {!gm.pensum ? (
-          <p className="mensaje mensaje--error">No se pudo leer el pensum de este grupo. Revise la conexión.</p>
+          <p className="mensaje mensaje--error">No se pudo leer el pensum de este grupo, así que revise la conexión.</p>
         ) : propuesta.length === 0 ? (
           <p className="meta">No hay días de clase libres en esas fechas, o ya todos los temas tienen fecha.</p>
         ) : (

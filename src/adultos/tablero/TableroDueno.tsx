@@ -110,7 +110,7 @@ export function TableroDueno() {
                   </table>
                 </div>
               </Panel>
-              <p className="t-nota">Los grupos con menos de 5 niños autorizados no suman cifras de niños. Sirve para acompañar a los colegios, no para compararlos en público.</p>
+              <p className="t-nota">Los grupos con menos de 5 niños autorizados no suman cifras de niños, porque el tablero sirve para acompañar a los colegios y no para compararlos en público.</p>
             </>
           );
         }}

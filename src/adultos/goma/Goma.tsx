@@ -170,7 +170,7 @@ function Ventana({ cerrar }: { cerrar: () => void }) {
           resultados.length ? (
             <Lista ids={resultados} />
           ) : (
-            <p className="meta">No encontré esa pregunta. Pruebe con otra palabra o elija un tema.</p>
+            <p className="meta">No encontré esa pregunta, así que pruebe con otra palabra o elija un tema.</p>
           )
         ) : nodo ? (
           <article className="goma-respuesta">

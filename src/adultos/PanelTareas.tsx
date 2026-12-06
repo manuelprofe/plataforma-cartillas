@@ -39,7 +39,7 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
       ) : !tareas.datos ? (
         <p className="meta panel__relleno">Cargando tareas…</p>
       ) : tareas.datos.length === 0 ? (
-        <p className="meta panel__relleno">Aún no hay tareas. Deje un juego para que los niños lo jueguen en casa; usted verá quién ya lo hizo.</p>
+        <p className="meta panel__relleno">Aún no hay tareas, así que deje un juego para que los niños lo jueguen en casa, y usted verá quién ya lo hizo.</p>
       ) : (
         <ul className="lista">
           {tareas.datos.map((t) => {

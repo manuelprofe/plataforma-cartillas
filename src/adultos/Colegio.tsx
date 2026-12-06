@@ -56,7 +56,7 @@ export function UsoYAvance() {
           if (grupos.length === 0)
             return (
               <Panel>
-                <Vacio titulo="Todavía no hay grupos" texto="Cuando sus docentes creen grupos, aquí verá el uso de la cartilla por grado. También puede crearlos usted en Docentes.">
+                <Vacio titulo="Todavía no hay grupos" texto="Cuando sus docentes creen grupos, aquí verá el uso de la cartilla por grado, y además puede crearlos usted en Docentes.">
                   <Boton ruta="/colegio/docentes">Ir a Docentes</Boton>
                 </Vacio>
               </Panel>
@@ -88,7 +88,7 @@ export function UsoYAvance() {
                 );
               })}
               <p className="meta">
-                Activos: niños que jugaron al menos una vez en los últimos 7 días. Misiones: cuántas veces un niño completó una misión por primera vez. Lo que viene de la app muestra solo a quienes juegan con cuenta; no sirve para calificar ni para comparar docentes.
+                Activos son los niños que jugaron al menos una vez en los últimos 7 días, y Misiones, cuántas veces un niño completó una misión por primera vez. Como lo que viene de la app muestra solo a quienes juegan con cuenta, no sirve para calificar ni para comparar docentes.
               </p>
             </>
           );
@@ -166,7 +166,7 @@ export function DocentesYGrupos({ sinRed }: { sinRed: boolean }) {
               <Panel titulo="Docentes" filas>
                 {docentes.length === 0 ? (
                   <div style={{ padding: 'var(--e-4)' }}>
-                    <Vacio titulo="Todavía no hay docentes" texto="Invite a su primer docente con su correo, más abajo. Cuando acepte, aparece aquí." />
+                    <Vacio titulo="Todavía no hay docentes" texto="Invite a su primer docente con su correo, más abajo, y cuando acepte, aparece aquí." />
                   </div>
                 ) : (
                   <ListaPersonas items={docentes} sinRed={sinRed} alCambiar={carga.recargar} puedeCambiar={() => true} />
@@ -251,9 +251,9 @@ function FilaGrupo({ g, docentes, lista, cartillas, nombreCartilla, sinRed, alCa
         <CampoOpciones id={`doc-${g.id}`} etiqueta="Cambiar docente" disabled={sinRed || ocupado} valor={g.docente_id} opciones={opciones} alCambiar={(v) => v !== g.docente_id && void correr(() => asignarDocente(g.id, v), 'Docente cambiado.')} />
         {/* Solo si el colegio tiene más de una cartilla habilitada (o el grupo usa una que ya no lo está). */}
         {opcionesCar.length > 1 && (
-          <CampoOpciones id={`car-${g.id}`} etiqueta="Cambiar cartilla" disabled={sinRed || ocupado} valor={cartillaDe(g)} opciones={opcionesCar} alCambiar={(v) => v !== cartillaDe(g) && void correr(() => cambiarCartillaGrupo(g.id, v), 'Cartilla cambiada. Los niños la ven la próxima vez que entren con el código.')} />
+          <CampoOpciones id={`car-${g.id}`} etiqueta="Cambiar cartilla" disabled={sinRed || ocupado} valor={cartillaDe(g)} opciones={opcionesCar} alCambiar={(v) => v !== cartillaDe(g) && void correr(() => cambiarCartillaGrupo(g.id, v), 'Cartilla cambiada, así que los niños la ven la próxima vez que entren con el código.')} />
         )}
-        <Confirmar etiqueta="Renovar código" pregunta="¿Renovar el código?" si="Sí, renovar" disabled={sinRed || ocupado} alConfirmar={() => void correr(() => renovarCodigo(g.id), 'Código renovado. El docente ve el nuevo en su grupo; los niños que ya entraron siguen dentro.')} />
+        <Confirmar etiqueta="Renovar código" pregunta="¿Renovar el código?" si="Sí, renovar" disabled={sinRed || ocupado} alConfirmar={() => void correr(() => renovarCodigo(g.id), 'Código renovado, de modo que el docente ve el nuevo en su grupo mientras los niños que ya entraron siguen dentro.')} />
       </div>
     </li>
   );
@@ -269,7 +269,7 @@ function FormGrupo({ lista, cartillas, sinRed, alListo }: { lista: Persona[]; ca
   const [enviando, setEnviando] = useState(false);
 
   if (lista.length === 0)
-    return <p className="nota">Para crear un grupo hace falta un docente que ya haya aceptado su invitación. Invítelo en "Invitar docente".</p>;
+    return <p className="nota">Para crear un grupo hace falta un docente que ya haya aceptado su invitación, así que invítelo en "Invitar docente".</p>;
 
   const alEnviar = async (e: FormEvent) => {
     e.preventDefault();

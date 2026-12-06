@@ -53,7 +53,7 @@ export function Jugar({ ruta }: { ruta: string }) {
   if (fallo || (cartilla && !hallado)) {
     return (
       <main className="sala-aviso">
-        <p>{fallo ? 'No pudimos abrir este juego. Hace falta señal la primera vez.' : 'No encontramos este juego.'}</p>
+        <p>{fallo ? 'No pudimos abrir este juego porque hace falta señal la primera vez.' : 'No encontramos este juego.'}</p>
         <button type="button" className="sala-aviso__boton" onClick={volverASala}>
           Volver a la sala de juegos
         </button>

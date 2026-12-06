@@ -56,7 +56,7 @@ export function AvanceGrupo({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[] }
         {(l) =>
           !l ? (
             <Panel>
-              <Vacio titulo="Todavía no hay niños en el grupo" texto="Agregue los apodos y entregue las tarjetas. Cuando jueguen con su cuenta, aquí verá su avance." />
+              <Vacio titulo="Todavía no hay niños en el grupo" texto="Agregue los apodos y entregue las tarjetas, y cuando jueguen con su cuenta, aquí verá su avance." />
             </Panel>
           ) : (
             <Tablero l={l} ninos={ninos} />
@@ -212,7 +212,7 @@ function Tablero({ l, ninos }: { l: Lectura; ninos: Nino[] }) {
         )}
       </Panel>
       <p className="t-nota">
-        Cuenta lo que los niños juegan con su tarjeta, en casa o en el colegio. Complementa la nota institucional; no sirve para calificar ni para comparar niños.
+        Cuenta lo que los niños juegan con su tarjeta, en casa o en el colegio, y complementa la nota institucional, pues no sirve para calificar ni para comparar niños.
       </p>
     </>
   );

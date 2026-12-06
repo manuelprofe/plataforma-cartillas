@@ -55,7 +55,7 @@ export function ResumenColegio({ grupos, entregas, orden }: { grupos: Cifra[]; e
 
   const alertas = [
     ...grupos.filter((g) => g.con_cifras && !g.practicaron_semana).map((g) => ({ titulo: `${g.nombre}: nadie practicó esta semana`, detalle: `Docente: ${g.docente}` })),
-    ...grupos.filter((g) => !g.con_cifras).map((g) => ({ titulo: `${g.nombre}: faltan autorizaciones`, detalle: `Tiene menos de 5 niños con autorización; sin ellas no se ven cifras. Docente: ${g.docente}` })),
+    ...grupos.filter((g) => !g.con_cifras).map((g) => ({ titulo: `${g.nombre}: faltan autorizaciones`, detalle: `Tiene menos de 5 niños con autorización y, sin ellas, no se ven cifras. Docente: ${g.docente}` })),
     ...grupos.filter((g) => !Object.keys(g.plan ?? {}).length).map((g) => ({ titulo: `${g.nombre}: sin temas en el plan`, detalle: `Docente: ${g.docente}` })),
     ...(porRevisar ? [{ titulo: <Enlace ruta="/colegio/planeaciones" className="enlace">{porRevisar === 1 ? '1 planeación por revisar' : `${porRevisar} planeaciones por revisar`}</Enlace> }] : []),
   ];

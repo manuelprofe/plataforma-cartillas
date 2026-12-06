@@ -164,7 +164,7 @@ function CajaEntrada({ titulo, texto, alEnviar, children }: { titulo: string; te
   );
 }
 
-const SIN_RED_ENTRAR = 'Sin conexión. Para entrar la primera vez hace falta internet.';
+const SIN_RED_ENTRAR = 'No hay conexión, y para entrar la primera vez hace falta internet.';
 
 /** Texto para el adulto según lo que falló. */
 function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string {
@@ -177,13 +177,13 @@ function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string
     case 'clave-corta':
       return 'Use una contraseña de al menos 8 caracteres.';
     case 'misma-clave':
-      return 'Esa es la contraseña que ya tenía. Escriba otra.';
+      return 'Esa es la contraseña que ya tenía, así que escriba otra.';
     case 'enlace':
-      return 'El enlace venció o ya se usó. Pida uno nuevo.';
+      return 'El enlace venció o ya se usó, así que pida uno nuevo.';
     case 'sin-config':
       return 'La entrada con cuenta no está disponible en esta copia de la plataforma.';
     default:
-      return e instanceof ErrorCuenta && e.message === 'demasiados' ? 'Se pidieron muchos correos seguidos. Espere unos minutos e intente de nuevo.' : 'No se pudo completar. Intente de nuevo en un momento.';
+      return e instanceof ErrorCuenta && e.message === 'demasiados' ? 'Se pidieron muchos correos seguidos, así que espere unos minutos e intente de nuevo.' : 'No se pudo completar, así que intente de nuevo en un momento.';
   }
 }
 
@@ -262,7 +262,7 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
 /** Hay sesión pero no hubo red para saber el perfil (por ejemplo al abrir el enlace de una invitación sin señal). */
 function SinRedPerfil() {
   return (
-    <CajaEntrada titulo="Sin conexión" texto="No pudimos terminar de entrar porque no hay señal. Su enlace sigue guardado en este aparato; no hace falta abrirlo de nuevo.">
+    <CajaEntrada titulo="Sin conexión" texto="No pudimos terminar de entrar porque no hay señal, pero su enlace sigue guardado en este aparato, así que no hace falta abrirlo de nuevo.">
       <Boton variante="primario" ancho onClick={() => void iniciar()}>
         Reintentar
       </Boton>
@@ -311,7 +311,7 @@ function ConfirmarEntrada({ alCambiar }: { alCambiar: () => void }) {
 function SinAcceso({ correo }: { correo?: string }) {
   return (
     <CajaEntrada titulo="Su cuenta no tiene acceso" texto={`${correo ? `La cuenta ${correo}` : 'Esta cuenta'} no tiene un colegio asignado o su acceso fue desactivado.`}>
-      <p className="sec">Si recibió una invitación, ábrala desde el enlace del correo. Si su acceso se desactivó, hable con la coordinación de su colegio.</p>
+      <p className="sec">Si recibió una invitación, ábrala desde el enlace del correo, pero si su acceso se desactivó, hable con la coordinación de su colegio.</p>
       <Boton variante="primario" ancho icono="salir" onClick={cerrarSesion}>
         Salir
       </Boton>
@@ -345,14 +345,14 @@ function Recuperar() {
 
   if (enviado)
     return (
-      <CajaEntrada titulo="Revise su correo" texto={`Si ${correo.trim()} tiene cuenta, le llegó un enlace para crear una contraseña nueva. Revise también el correo no deseado.`}>
+      <CajaEntrada titulo="Revise su correo" texto={`Si ${correo.trim()} tiene cuenta, le llegó un enlace para crear una contraseña nueva, y conviene revisar también el correo no deseado.`}>
         <Boton variante="primario" ancho ruta="/adultos">
           Volver a entrar
         </Boton>
       </CajaEntrada>
     );
   return (
-    <CajaEntrada titulo="Recuperar la contraseña" texto="Escriba el correo con el que entra. Le enviaremos un enlace para crear una contraseña nueva." alEnviar={alEnviar}>
+    <CajaEntrada titulo="Recuperar la contraseña" texto="Escriba el correo con el que entra y le enviaremos un enlace para crear una contraseña nueva." alEnviar={alEnviar}>
       <Campo id="correo" etiqueta="Correo" tipo="email" autoComplete="username" valor={correo} alCambiar={setCorreo} error={error} />
       <Boton variante="primario" ancho tipo="submit" disabled={enviando}>
         {enviando ? 'Enviando…' : 'Enviar el enlace'}
@@ -441,7 +441,7 @@ function ClaveNueva({ cuenta }: { cuenta: Estado }) {
   if (cuenta.tipo === 'cargando') return <Cargando />;
   if (cuenta.tipo === 'sin-red') return <SinRedPerfil />;
   if (enlace === 'enlace' || cuenta.tipo === 'fuera')
-    return <EnlaceVencido titulo="El enlace ya no sirve" texto="El enlace venció o ya se usó. Pida uno nuevo: llega en un par de minutos." accion={{ ruta: '/adultos/recuperar', etiqueta: 'Pedir un enlace nuevo' }} />;
+    return <EnlaceVencido titulo="El enlace ya no sirve" texto="El enlace venció o ya se usó, así que pida uno nuevo, que llega en un par de minutos." accion={{ ruta: '/adultos/recuperar', etiqueta: 'Pedir un enlace nuevo' }} />;
   return <FormClave titulo="Contraseña nueva" texto={correo ? `Para la cuenta ${correo}.` : 'Escriba la contraseña con la que va a entrar.'} boton="Guardar y entrar" alGuardar={() => navegar(cuenta.tipo === 'dentro' ? INICIO[cuenta.perfil.rol] : '/adultos', true)} />;
 }
 
@@ -454,9 +454,9 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   // Con sesión abierta y sin enlace (se recargó o se llegó a mano): a su inicio.
   if (cuenta.tipo === 'dentro' && enlace === 'nada') return <AlInicio ruta={INICIO[cuenta.perfil.rol]} />;
   if (enlace === 'enlace')
-    return <EnlaceVencido titulo="La invitación ya no sirve" texto="El enlace venció o ya se usó. Pida a quien lo invitó que se la envíe de nuevo. Si ya creó su contraseña, entre con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
+    return <EnlaceVencido titulo="La invitación ya no sirve" texto="El enlace venció o ya se usó, así que pida a quien lo invitó que se la envíe de nuevo, aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
   if (cuenta.tipo === 'fuera')
-    return <EnlaceVencido titulo="Aceptar la invitación" texto="Abra el enlace de la invitación que le llegó al correo. Si ya creó su contraseña, entre con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
+    return <EnlaceVencido titulo="Aceptar la invitación" texto="Abra el enlace de la invitación que le llegó al correo, aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
   if (cuenta.tipo === 'sin-acceso')
     return (
       <CajaEntrada titulo="No encontramos su invitación" texto={`${correo ? `El correo ${correo}` : 'Este correo'} no tiene una invitación vigente. Las invitaciones duran 14 días.`}>
@@ -506,8 +506,8 @@ const DOCENTE: Seccion[] = [
   { ruta: '/docente/mas', etiqueta: 'Más', icono: 'mas', solo: 'celular', activaEn: ['/docente/calendario', '/docente/ayuda', '/docente/cuenta'] },
 ];
 
-const SIN_RED_DOCENTE = 'Sin conexión. Lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
-const SIN_RED_LECTURA = 'Sin conexión. Ve lo último que se cargó; para cambiar algo hace falta internet.';
+const SIN_RED_DOCENTE = 'No hay conexión, pero lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
+const SIN_RED_LECTURA = 'No hay conexión, así que ve lo último que se cargó, y para cambiar algo hace falta internet.';
 
 function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
   const [seccion = '', ...mas] = resto;

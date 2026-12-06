@@ -71,7 +71,7 @@ export function DocenteInicio({ colegioId }: { colegioId: string | null }) {
           lista.length === 0 ? (
             <>
               <Panel>
-                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo y la plataforma le da el código que los niños usan en casa. Después agrega los apodos.">
+                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos.">
                   <Boton variante="primario" icono="crear" ruta="/docente/grupos">
                     Crear un grupo
                   </Boton>
@@ -202,7 +202,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
           <>
             {lista.length === 0 ? (
               <Panel>
-                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo y la plataforma le da el código que los niños usan en casa. Después agrega los apodos. Si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
+                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos, aunque si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
               </Panel>
             ) : (
               <Panel filas>
@@ -312,7 +312,7 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
       <>
         <Encabezado titulo="Grupo" volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }} />
         <Panel>
-          <Vacio titulo="No se encontró este grupo" texto="Puede que ya no sea suyo. Vuelva a Mis grupos." />
+          <Vacio titulo="No se encontró este grupo" texto="Puede que ya no sea suyo, así que vuelva a Mis grupos." />
         </Panel>
       </>
     );
@@ -423,7 +423,7 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
       )}
 
       <Panel titulo="Archivar el grupo">
-        <p className="meta">Al terminar el año o si el grupo ya no se usa. El código deja de servir y el grupo sale de su lista, pero nada se borra: su avance sigue en los informes y tableros, y lo puede sacar del archivo cuando quiera.</p>
+        <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
         <Confirmar
           etiqueta="Archivar el grupo"
           pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
@@ -497,7 +497,7 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
             ))}
           </fieldset>
           <div className="item__acciones">
-            <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado. Se ve solo en la tarjeta impresa.', imprimir: true })}>
+            <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado, que solo se ve en la tarjeta impresa.', imprimir: true })}>
               Cambiar PIN
             </Boton>
             <Confirmar etiqueta="Archivar" pregunta={`¿Archivar a ${n.apodo}? Sale del grupo y ya no entra con su tarjeta; su avance y sus calcomanías quedan guardados.`} si="Sí, archivar" disabled={bloqueado} alConfirmar={() => void hacer(() => archivarNino(n.id))} />
@@ -531,7 +531,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
     if (apodos.length === 0) return setResultado({ ok: false, lineas: ['Escriba al menos un apodo.'] });
     if (apodos.length > 60) return setResultado({ ok: false, lineas: ['Agregue hasta 60 niños a la vez.'] });
     const largo = apodos.find((a) => a.length > 30);
-    if (largo) return setResultado({ ok: false, lineas: [`"${largo}" tiene más de 30 letras. Use solo el apodo o el primer nombre.`] });
+    if (largo) return setResultado({ ok: false, lineas: [`"${largo}" tiene más de 30 letras, así que use solo el apodo o el primer nombre.`] });
     const existentes = new Set(ninos.map((n) => n.apodo.toLocaleLowerCase('es')));
     const repetidos = apodos.filter((a) => existentes.has(a.toLocaleLowerCase('es')));
     const nuevos = apodos.filter((a) => !existentes.has(a.toLocaleLowerCase('es')));
@@ -561,7 +561,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
         <label htmlFor="nuevos-apodos">Apodos</label>
         <textarea id="nuevos-apodos" ref={campo} rows={4} value={texto} onChange={(e) => setTexto(e.target.value)} autoCapitalize="words" spellCheck={false} autoComplete="off" aria-describedby="nuevos-ayuda" />
         <p id="nuevos-ayuda" className="meta">
-          Uno por línea. Para varios a la vez, pegue la lista. Solo el apodo o el primer nombre, sin apellidos; si se repite, agregue una inicial (Juan M).
+          Uno por línea, o para varios a la vez pegue la lista: use solo el apodo o el primer nombre, sin apellidos, y si se repite, agregue una inicial (Juan M).
         </p>
       </div>
       <CampoOpciones id="nuevos-personaje" etiqueta="Personaje" valor={avatar} alCambiar={setAvatar} vacio="Alternar entre los tres" opciones={paquete.heroes.map((h) => ({ valor: h.id, etiqueta: h.nombre }))} />
@@ -622,7 +622,7 @@ function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; 
 
   return (
     <>
-      <Encabezado titulo={`Calcomanías · ${grupo.nombre}`} meta="Toque a un niño y elija mano levantada (participar) o dos manos (colaborar). Cada una es una calcomanía, y una calcomanía pegada no se quita." volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
+      <Encabezado titulo={`Calcomanías · ${grupo.nombre}`} meta="Toque a un niño y elija mano levantada (participar) o dos manos (colaborar), pues cada una es una calcomanía, y una calcomanía pegada no se quita." volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
       {cola.rechazo && <Rechazo texto={cola.rechazo} />}
       {ninos.length === 0 ? (
         <Panel>

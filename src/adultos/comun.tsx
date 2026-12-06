@@ -18,12 +18,12 @@ export const correoValido = (c: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.t
 /** Texto para el adulto cuando una acción sobre los datos falla. */
 export function textoAccion(e: unknown): string {
   if (e instanceof ErrorCuenta) {
-    if (e.falla === 'red') return 'Sin conexión. Intente de nuevo cuando vuelva la señal.';
-    if (e.falla === 'credenciales') return 'Su sesión venció. Salga y vuelva a entrar.';
+    if (e.falla === 'red') return 'No hay conexión, así que intente de nuevo cuando vuelva la señal.';
+    if (e.falla === 'credenciales') return 'Su sesión venció, así que salga y vuelva a entrar.';
     if (e.falla === 'sin-config') return 'Esta copia de la plataforma no está conectada a Supabase.';
     if (e.falla === 'otro' && e.message && e.message !== 'otro' && !/^HTTP \d+$/.test(e.message)) return e.message;
   }
-  return 'No se pudo completar. Intente de nuevo en un momento.';
+  return 'No se pudo completar, así que intente de nuevo en un momento.';
 }
 
 const FECHA = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -194,7 +194,7 @@ export function FormInvitar({ colegioId, roles, sinRed, alListo }: { colegioId?:
         ok: true,
         texto:
           estado === 'ya-registrado'
-            ? `${correo.trim()} ya tiene cuenta. La invitación quedó registrada y entra con "Olvidé mi contraseña".`
+            ? `${correo.trim()} ya tiene cuenta, así que la invitación quedó registrada y entra con "Olvidé mi contraseña".`
             : `Invitación enviada a ${correo.trim()}. El enlace dura 14 días; si no llega, pida revisar el correo no deseado.`,
       });
       setNombre('');

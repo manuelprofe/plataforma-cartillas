@@ -97,7 +97,7 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
         <>
           <div className="no-imprimir imprimir-cabeza">
             <Panel>
-              <p className="sec">El PIN de cada niño no se ve en pantalla: sus tres imágenes aparecen solo en la hoja impresa. Por seguridad el PIN no se guarda legible: si recarga esta página, genere uno nuevo.</p>
+              <p className="sec">El PIN de cada niño no se ve en pantalla porque sus tres imágenes aparecen solo en la hoja impresa, y por seguridad el PIN no se guarda legible, así que si recarga esta página, genere uno nuevo.</p>
               {sinAutorizar.length > 0 && (
                 <p className="meta">
                   Sin autorización marcada: {sinAutorizar.map((n) => n.apodo).join(', ')}. Sus tarjetas no abren la entrada hasta que la marque.
@@ -163,7 +163,7 @@ export function ListaEstrellas({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[
       ) : (
         <div className="imprimible lista-hoja">
           <h2 className="solo-impresion">Lista del grupo {grupo.nombre} · Calcomanías</h2>
-          <p className="meta lista-hoja__ayuda">P: participar (mano levantada). C: colaborar (dos manos). Cada casilla es una calcomanía. Marque la casilla en la fecha de la clase y páselas a la plataforma después.</p>
+          <p className="meta lista-hoja__ayuda">P: participar (mano levantada) y C: colaborar (dos manos); como cada casilla es una calcomanía, marque la casilla en la fecha de la clase y páselas a la plataforma después.</p>
           <div className="lista-hoja__tabla">
             <table>
               <thead>

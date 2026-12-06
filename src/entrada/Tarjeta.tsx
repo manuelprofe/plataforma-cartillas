@@ -95,9 +95,9 @@ export function TarjetaCodigo({ paquete, inicial, onCaras, onInvitado, onVolver 
   const aviso = {
     escribiendo: '',
     buscando: 'Buscando el grupo…',
-    'no-existe': 'Ese código no existe. Revise la tarjeta.',
-    espera: 'Se probaron muchos códigos en este celular. Intente de nuevo en una hora.',
-    fallo: 'No se pudo consultar. Intente de nuevo en un momento.',
+    'no-existe': 'Ese código no existe, así que revise la tarjeta.',
+    espera: 'Se probaron muchos códigos en este celular, así que intente de nuevo en una hora.',
+    fallo: 'No se pudo consultar, así que intente de nuevo en un momento.',
   }[estado];
 
   return (

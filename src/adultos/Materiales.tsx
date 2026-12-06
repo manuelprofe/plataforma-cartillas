@@ -71,7 +71,7 @@ function TemasDelAno() {
       {([catalogo, p]) => (
         <>
           <Panel titulo="Temas del año">
-            <p className="sec">Matemáticas, español e inglés de transición a 5.°, con sus DBA y desempeños. Toque un tema para verlo y armar su clase.</p>
+            <p className="sec">Matemáticas, español e inglés de transición a 5.°, con sus DBA y desempeños, así que toque un tema para verlo y armar su clase.</p>
             <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={elegirPensum} />
           </Panel>
           {porPeriodo(p).map((per) => (
@@ -183,7 +183,7 @@ export function PlanTema({ tema }: { tema: string }) {
                 ))}
               </>
             ) : (
-              <Hueco titulo={`Aquí irá el plan de ${entrada.nombre.toLowerCase()}`} texto="Llega con la próxima versión de la cartilla. Traerá:" trae={indice.tipos.planeador?.trae} />
+              <Hueco titulo={`Aquí irá el plan de ${entrada.nombre.toLowerCase()}`} texto="Llega con la próxima versión de la cartilla y traerá:" trae={indice.tipos.planeador?.trae} />
             )}
           </>
         );

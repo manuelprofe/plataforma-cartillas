@@ -242,7 +242,7 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
   return (
     <>
       <Encabezado titulo="Recursos por tema" volver={VOLVER} />
-      <p className="sec">Recursos seleccionados: fichas descargables (British Council), videos de YouTube que se ven aquí mismo y juegos en línea. Revíselos antes de proyectarlos.</p>
+      <p className="sec">Recursos seleccionados: fichas descargables (British Council), videos de YouTube que se ven aquí mismo y juegos en línea, así que revíselos antes de proyectarlos.</p>
       <Cargado carga={carga}>
         {(d) =>
           Object.entries(d.niveles).map(([clave, nivel]) => {

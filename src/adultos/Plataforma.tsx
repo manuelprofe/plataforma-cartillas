@@ -39,7 +39,7 @@ function Colegios() {
         {([colegios, habilitadas]) =>
           colegios.length === 0 ? (
             <Panel>
-              <Vacio titulo="Todavía no hay colegios" texto="Cree el primero. Después podrá habilitarle la cartilla e invitar a su coordinador por correo.">
+              <Vacio titulo="Todavía no hay colegios" texto="Cree el primero, y después podrá habilitarle la cartilla e invitar a su coordinador por correo.">
                 <Boton variante="primario" icono="crear" ruta="/plataforma/colegios/nuevo">
                   Crear colegio
                 </Boton>
@@ -225,12 +225,12 @@ function FichaColegio({ c, cartillas, habilitadas, versiones, personas, invitaci
       <Panel titulo="Estado del colegio">
         {c.activo === false ? (
           <>
-            <p className="meta">Desactivado: sus profes, su coordinador y sus niños no entran. Sus datos siguen guardados y cuentan en el tablero.</p>
+            <p className="meta">Desactivado: sus profes, su coordinador y sus niños no entran, pero sus datos siguen guardados y cuentan en el tablero.</p>
             <Confirmar principal etiqueta="Reactivar colegio" pregunta={`¿Reactivar ${c.nombre}? Todos vuelven a entrar como antes.`} si="Sí, reactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(true)} />
           </>
         ) : (
           <>
-            <p className="meta">Si el colegio deja la plataforma, desactívelo. Nadie de ese colegio podrá entrar, pero nada se borra: su avance sigue en el tablero y se puede reactivar cuando quiera.</p>
+            <p className="meta">Si el colegio deja la plataforma, desactívelo para que nadie de ese colegio pueda entrar, pero nada se borra: su avance sigue en el tablero y se puede reactivar cuando quiera.</p>
             <Confirmar etiqueta="Desactivar colegio" pregunta={`¿Desactivar ${c.nombre}? Sus profes, coordinador y niños dejarán de entrar.`} si="Sí, desactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(false)} />
           </>
         )}
@@ -334,7 +334,7 @@ function Cartillas({ sinRed }: { sinRed: boolean }) {
                 </p>
               )}
             </Panel>
-            <p className="meta">Publicada: se puede habilitar para cualquier colegio desde su ficha. Oculta: no se ofrece a más colegios, y los que ya la tienen la siguen usando.</p>
+            <p className="meta">Publicada: se puede habilitar para cualquier colegio desde su ficha; oculta: ya no se ofrece a más colegios, aunque los que ya la tienen la siguen usando.</p>
           </>
         )}
       </Cargado>

@@ -149,7 +149,7 @@ export async function subir(): Promise<void> {
         if (!rechazada) break;
         console.warn('La base rechazó una calcomanía', (e as ErrorCuenta).status, (e as ErrorCuenta).codigo, (e as ErrorCuenta).message);
         if (uid !== uidActual) break;
-        poner(estado.acciones.filter((x) => x.accion !== a.accion), 'No se pudo guardar una calcomanía. Si le pasa de nuevo, avise a su coordinador.');
+        poner(estado.acciones.filter((x) => x.accion !== a.accion), 'No se pudo guardar una calcomanía, así que si le pasa de nuevo, avise a su coordinador.');
       }
     }
   } finally {

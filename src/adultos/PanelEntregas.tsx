@@ -32,7 +32,7 @@ function ListaEntregas() {
         {(lista) =>
           lista.length === 0 ? (
             <Panel>
-              <Vacio titulo="Todavía no hay entregas" texto="Cuando un docente arme su planeación y toque Entregar, llega aquí en el formato del colegio. Ya no hace falta pedirlas por correo ni impresas." />
+              <Vacio titulo="Todavía no hay entregas" texto="Cuando un docente arme su planeación y toque Entregar, llega aquí en el formato del colegio, así que ya no hace falta pedirlas por correo ni impresas." />
             </Panel>
           ) : (
             <>
@@ -119,7 +119,7 @@ function FormRevisar({ entrega, alListo }: { entrega: Entrega; alListo: () => vo
     setAviso(undefined);
     try {
       await revisarEntrega(entrega, estado, comentario);
-      setAviso({ ok: true, texto: estado === 'revisada' ? 'Marcada como revisada. El docente lo ve en su planeación.' : 'Ajustes pedidos. El docente ve su comentario.' });
+      setAviso({ ok: true, texto: estado === 'revisada' ? 'Marcada como revisada, así que el docente lo ve en su planeación.' : 'Ajustes pedidos. El docente ve su comentario.' });
       alListo();
     } catch (err) {
       setAviso({ ok: false, texto: textoAccion(err) });

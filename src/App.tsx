@@ -315,7 +315,7 @@ export function App() {
   if (fallo) {
     return (
       <div className="inicio">
-        <p>No se pudo abrir la cartilla. Revisa la conexión y vuelve a intentar.</p>
+        <p>No se pudo abrir la cartilla, así que revisa la conexión y vuelve a intentar.</p>
         <button type="button" className="boton-jugar" onClick={() => location.reload()} aria-label="Reintentar">
           ↻
         </button>

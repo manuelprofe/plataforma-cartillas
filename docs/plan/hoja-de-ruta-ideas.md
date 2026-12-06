@@ -1,4 +1,4 @@
-# Hoja de ruta: ideas del 5 y 6 dic (propuesta; Manuel decide el orden)
+# Hoja de ruta: ideas del 5 y 6 dic (orden aprobado por Manuel el 6 dic: una fase a la vez)
 
 Origen: conversación con Manuel e IAs del PC (`fabrica-videos/ideas-profe/`: resumen, referencias,
 propuesta de valor). Inspiración principal: ClassDojo (y Seesaw, Khanmigo), adaptado a Los Patios.

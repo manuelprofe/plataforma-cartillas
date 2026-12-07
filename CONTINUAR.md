@@ -150,6 +150,22 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - IA local: llamar a Ollama solo con `fabrica-videos/fabrica/ia_local.py --tarea "…"`; queda en la
   bitácora que Manuel ve en la Mesa de montaje (`/ia`).
 
+## Pelota, Mi día y juegos de AI Studio (6 y 7 dic noche)
+
+- Textos: los 2.381 textos con redacción fluida quedaron publicados sin revisión previa, porque Manuel los revisa
+  mientras usa la plataforma y avisa qué cambiar (esos cambios se encargan a las IAs).
+- Pelota (0a81f0b y 3fd47a9): auditada en la página publicada y con las pruebas en verde; el vestidor y la pelota
+  se cargan al entrar al mapa, así que la portada pesa 148 KB. Pendientes: frases de Blackie (ElevenLabs con permiso)
+  y la pelota dentro de los juegos.
+- Mi día y buzón de familias (372da50, ficha aprobada el 7 dic): migración 021 ya aplicada por Manuel; prueba
+  `scripts/pruebas/mi-dia.mjs`. Preguntas fijas de Goma en `public/goma/buzon-familias.json` (sin IA externa).
+  Los correos de Supabase (paso 9) también quedaron pegados.
+- Juegos con Google AI Studio: prompts en `docs/fichas/prompts-ai-studio.md` (6 juegos, con contexto del proyecto).
+  Manuel ya hizo los 6 bocetos; falta que los descargue en .zip a `Documentos/fabrica-videos/juegos-ai-studio`
+  (el enlace de AI Studio pide su sesión de Google). Luego Antigravity los pasa a la plataforma, los dibujos se
+  rehacen en Blender y Claude revisa y prueba (regla en `fabrica-videos/fabrica/encargos/reparto.md`).
+- Siguiente en el orden de fases: los juegos de AI Studio y después el boceto de la pantalla "Hoy".
+
 ## Redacción fluida y Mesa con Gemini (6 dic tarde; sesión cerrada al 90 % del uso)
 Regla de Manuel: nada de frases cortas con punto seguido, unir con conectores (está en `docs/reglamento.md`).
 - Hecho y publicado: política de privacidad 1.1, toda la interfaz del profe y la familia (unos 105 textos),

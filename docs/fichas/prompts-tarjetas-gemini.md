@@ -1,6 +1,6 @@
 # Prompts para Gemini: ilustraciones del resto de tarjetas
 
-Mismo estilo de las tres que ya hizo (biblioteca, juegos e informe), que quedaron muy bien. Genere cada una por aparte, descárguela y guárdela en `Documentosabrica-videos\imagenes gemini` con el nombre que dice cada título (por ejemplo `grupo.webp` o `grupo.png`). Claude las pasa a la plataforma con `python fabrica/importar_tarjetas.py`. Si alguna no sale bien, repítala; no hace falta hacerlas todas hoy.
+Mismo estilo de las tres que ya hizo (biblioteca, juegos e informe), que quedaron muy bien. Genere cada una por aparte, descárguela y guárdela en `Documentos\fabrica-videos\imagenes gemini` con el nombre que dice cada título (por ejemplo `grupo.webp` o `grupo.png`). Claude las pasa a la plataforma con `python fabrica/importar_tarjetas.py`. Si alguna no sale bien, repítala; no hace falta hacerlas todas hoy.
 
 ## 1. Pensum del año → `pensum`
 ```

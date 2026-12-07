@@ -28,9 +28,11 @@ try {
   p.on('pageerror', (e) => errores.push(String(e)));
   p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|ERR_FAILED/.test(m.text()) && errores.push(m.text()));
 
-  // 1. La pestaña Juegos abre la sala con las cartillas jugables.
+  // 1. En celular a 390 px, Más lleva a Juegos y abre la sala con las cartillas jugables.
   await p.goto(url('/docente'));
-  await p.click('.pestanas >> text=Juegos');
+  await p.click('.pestanas >> text=Más');
+  await p.waitForSelector('h1:has-text("Más")');
+  await p.click('main >> text=Juegos');
   await p.waitForSelector('.sala-juego');
   const secciones = await p.locator('.sala-cartilla__titulo').allTextContents();
   comprobar(secciones.some((s) => s.includes('Matemáticas')) && secciones.some((s) => s.includes('Español')) && secciones.some((s) => s.includes('Inglés')), `la sala trae las tres materias (${secciones.length} cartillas)`);

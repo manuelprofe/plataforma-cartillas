@@ -45,8 +45,10 @@ async function simular(contexto) {
       return responder(fallosPin[nino.id] >= 5 ? 'descanso' : 'errado');
     }
     if (u.pathname === '/rest/v1/rpc/registrar_mision') { registros.push(cuerpo); return responder(15); }
-    // Tareas del grupo (migración 016): en esta prueba no hay ninguna.
+    // Tareas del grupo (migración 016) y pelota del niño (migración 022).
     if (u.pathname === '/rest/v1/rpc/mis_tareas') return responder([]);
+    if (u.pathname === '/rest/v1/estudiantes') return responder([]);
+    if (u.pathname === '/rest/v1/rpc/guardar_pelota') return responder(null, 204);
     // Sara jugó "colors" en otro celular: su cuenta lo trae.
     const sara = u.searchParams.get('estudiante_id') === 'eq.s1';
     if (u.pathname === '/rest/v1/progreso_misiones') return responder(sara ? [{ mision_id: 'bosque-colors-2', veces: 1, mejor_errores: 0, autoeval: null }] : []);

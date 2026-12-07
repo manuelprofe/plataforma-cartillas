@@ -596,7 +596,12 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
 
 // ---------------------------------------------------------------- Dar calcomanías
 
-const NOMBRE_MOTIVO: Record<Motivo, string> = { participar: 'participar', colaborar: 'colaborar' };
+const NOMBRE_MOTIVO: Record<Motivo, string> = {
+  participar: 'participar',
+  colaborar: 'colaborar',
+  buen_companero: 'buen compañero',
+  superacion: 'superación',
+};
 
 function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; paquete: Paquete }) {
   useTitulo(`Calcomanías · ${grupo.nombre}`);
@@ -628,7 +633,7 @@ function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; 
 
   return (
     <>
-      <Encabezado titulo={`Calcomanías · ${grupo.nombre}`} meta="Toque a un niño y elija mano levantada (participar) o dos manos (colaborar), pues cada una es una calcomanía, y una calcomanía pegada no se quita." volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
+      <Encabezado titulo={`Calcomanías · ${grupo.nombre}`} meta="Toque a un niño y elija Participar, Colaborar, Buen compañero o Superación, pues cada una es una calcomanía y una vez pegada no se quita." volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
       {cola.rechazo && <Rechazo texto={cola.rechazo} />}
       {ninos.length === 0 ? (
         <Panel>
@@ -741,6 +746,14 @@ function HojaEstrellas({ nino, paquete, alElegir, alCerrar }: { nino: Nino; paqu
         <button type="button" className="boton boton--primario hoja__boton" onClick={() => alElegir('colaborar')}>
           <Calcomania tipo="colaborar" alto={28} />
           <span>Colaborar</span>
+        </button>
+        <button type="button" className="boton boton--secundario hoja__boton" onClick={() => alElegir('buen_companero')}>
+          <Icono nombre="companero" />
+          <span>Buen compañero</span>
+        </button>
+        <button type="button" className="boton boton--secundario hoja__boton" onClick={() => alElegir('superacion')}>
+          <Icono nombre="estrella" />
+          <span>Superación</span>
         </button>
         <Boton variante="texto" ancho onClick={alCerrar}>
           Cerrar

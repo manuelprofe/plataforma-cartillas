@@ -19,7 +19,16 @@ export interface RegistroMision {
  * Las cuatro primeras las da la app; `participar` y `colaborar` las dará el docente desde su
  * modo (aún no existe) y nunca cuentan para abrir el puente. `anterior` solo aparece al migrar.
  */
-export type Conducta = 'completar' | 'pronunciar' | 'mejorar' | 'autoevaluar' | 'participar' | 'colaborar' | 'anterior';
+export type Conducta =
+  | 'completar'
+  | 'pronunciar'
+  | 'mejorar'
+  | 'autoevaluar'
+  | 'participar'
+  | 'colaborar'
+  | 'buen_companero'
+  | 'superacion'
+  | 'anterior';
 
 /**
  * Calcomanías de cada conducta: una por conducta, contadas por tipo (decisión de Manuel, 24 nov
@@ -33,6 +42,8 @@ export const ESCALA: Record<Exclude<Conducta, 'anterior'>, number> = {
   autoevaluar: 1,
   participar: 1,
   colaborar: 1,
+  buen_companero: 1,
+  superacion: 1,
 };
 /** Puntos de antes (10 y 15 por conducta) que equivalen a una calcomanía, para lo ya guardado. */
 const PUNTOS_POR_CALCOMANIA = 12.5;
@@ -272,6 +283,7 @@ export interface Envio {
 }
 
 const CLAVE_COLA = 'pc_cola_v1';
+const CLAVE_PELOTAS = 'pc_pelota_pendiente_v1';
 let cartillaId = '';
 
 /** La cartilla que se está jugando (su id va en cada envío). */
@@ -320,6 +332,32 @@ export function anotarIntento(id: string) {
   guardarCola(leerCola().map((e) => (e.id === id ? { ...e, intentos: (e.intentos ?? 0) + 1 } : e)));
 }
 
+/** Pelotas elegidas por niños con tarjeta que aún esperan subir a Supabase (migración 022). */
+export function leerPelotasPendientes(): Record<string, DisenoPelota> {
+  try {
+    const p = JSON.parse(localStorage.getItem(CLAVE_PELOTAS) ?? '{}') as unknown;
+    return p && typeof p === 'object' && !Array.isArray(p) ? (p as Record<string, DisenoPelota>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function guardarPelotasPendientes(mapa: Record<string, DisenoPelota>) {
+  try {
+    if (Object.keys(mapa).length) localStorage.setItem(CLAVE_PELOTAS, JSON.stringify(mapa));
+    else localStorage.removeItem(CLAVE_PELOTAS);
+  } catch {
+    // Sin almacenamiento: la pelota queda en el progreso local de la sesión.
+  }
+}
+
+export function quitarPelotaPendiente(estudiante: string) {
+  const mapa = leerPelotasPendientes();
+  if (!(estudiante in mapa)) return;
+  delete mapa[estudiante];
+  guardarPelotasPendientes(mapa);
+}
+
 export function useProgreso(): Progreso {
   return useSyncExternalStore(
     (f) => {
@@ -344,6 +382,9 @@ export function elegirHeroe(id: string) {
 
 export function elegirPelota(id: DisenoPelota) {
   guardar({ ...estado, pelota: id });
+  if (activo !== INVITADO && activo !== PRUEBA) {
+    guardarPelotasPendientes({ ...leerPelotasPendientes(), [activo]: id });
+  }
 }
 
 export function elegirEstela(id: string) {
@@ -611,6 +652,8 @@ export function sumarInvitadoA(perfil: string, misionesDeLaCartilla?: Set<string
 export interface AvanceNube {
   misiones: { mision_id: string; veces: number; mejor_errores: number; autoeval: number | null }[];
   estrellas: { id: number; motivo: Exclude<Conducta, 'anterior'>; cantidad: number; mision_id: string | null; creado: string; otorgada_por?: string | null }[];
+  /** Pelota guardada en estudiantes.pelota (migración 022). */
+  pelota?: DisenoPelota;
 }
 
 /** Suma lo de la cuenta al progreso del aparato. Nunca quita nada de lo que ya había aquí. */
@@ -630,11 +673,20 @@ export function mezclarNube(perfil: string, nube: AvanceNube) {
       estrellas: e.cantidad,
       ...(e.mision_id ? { mision: e.mision_id } : {}),
       dia: e.creado.slice(0, 10),
-      origen: e.otorgada_por || e.motivo === 'participar' || e.motivo === 'colaborar' ? 'docente' : 'app',
+      origen:
+        e.otorgada_por ||
+        e.motivo === 'participar' ||
+        e.motivo === 'colaborar' ||
+        e.motivo === 'buen_companero' ||
+        e.motivo === 'superacion'
+          ? 'docente'
+          : 'app',
       nube: e.id,
     }),
   );
   const registro = unirRegistro(base.registro, deLaNube, true);
   const dias = union(base.dias, deLaNube.filter((e) => e.origen === 'app' && e.dia).map((e) => e.dia!)).sort();
-  escribir(perfil, { ...base, misiones, registro, estrellas: sumar(registro), dias });
+  const pendiente = leerPelotasPendientes()[perfil];
+  const pelota = pendiente ?? base.pelota ?? nube.pelota;
+  escribir(perfil, { ...base, misiones, registro, estrellas: sumar(registro), dias, ...(pelota ? { pelota } : {}) });
 }

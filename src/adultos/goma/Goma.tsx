@@ -8,7 +8,7 @@ import { dibujo } from '../../marca';
 import { navegar, useRuta } from '../../navegacion';
 import { hoyCo } from '../docente';
 
-interface Nodo {
+export interface NodoGuia {
   pregunta: string;
   respuesta: string[];
   siguientes: string[];
@@ -16,14 +16,14 @@ interface Nodo {
   pantallas?: string[];
   ir?: { ruta: string; etiqueta: string };
 }
-interface Guia {
+export interface Guia {
   frases: { tipo: 'frase' | 'tip'; texto: string }[];
   temas: { id: string; nombre: string; inicio: string[] }[];
-  nodos: Record<string, Nodo>;
+  nodos: Record<string, NodoGuia>;
 }
 
 let guia: Promise<Guia> | null = null;
-const cargarGuia = () =>
+export const cargarGuia = () =>
   (guia ??= fetch(`${import.meta.env.BASE_URL}goma/guia.json`)
     .then((r) => (r.ok ? (r.json() as Promise<Guia>) : Promise.reject(new Error(`HTTP ${r.status}`))))
     .catch((e) => {
@@ -124,7 +124,7 @@ function Ventana({ cerrar }: { cerrar: () => void }) {
   const deAqui = useMemo(() => {
     if (!g) return [];
     // La pantalla más específica primero ("/docente/grupos" antes que "/docente").
-    const largo = (n: Nodo) => Math.max(0, ...(n.pantallas ?? []).filter((p) => ruta === p || ruta.startsWith(`${p}/`)).map((p) => p.length));
+    const largo = (n: NodoGuia) => Math.max(0, ...(n.pantallas ?? []).filter((p) => ruta === p || ruta.startsWith(`${p}/`)).map((p) => p.length));
     return Object.entries(g.nodos)
       .map(([id, n]) => ({ id, l: largo(n) }))
       .filter((x) => x.l > 0)

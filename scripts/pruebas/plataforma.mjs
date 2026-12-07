@@ -370,7 +370,7 @@ try {
     comprobar((await p.locator('#clave-nueva-error').textContent()).includes('8 caracteres'), 'contraseña corta: aviso');
     await p.fill('#clave-nueva', 'una clave larga');
     await p.click('button:has-text("Guardar y entrar")');
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     comprobar(base.clave === 'una clave larga' && ruta(p) === '/docente', `elige contraseña y cae en ${ruta(p)}`);
     comprobar(!errores.length, `sin errores de consola ${errores.join(' | ')}`);
     await c.close();
@@ -400,7 +400,7 @@ try {
         comprobar((await p.evaluate((k) => JSON.parse(localStorage.getItem(k)).access, LLAVE_ADULTO)) === 'falso-coordinador', 'Continuar cambia a la cuenta del enlace');
       } else {
         await p.click('button:has-text("Cancelar")');
-        await p.waitForSelector('h1:has-text("Inicio")');
+        await p.waitForSelector('h1:has-text("Hoy")');
         comprobar(ruta(p) === '/docente' && (await p.evaluate((k) => JSON.parse(localStorage.getItem(k)).access, LLAVE_ADULTO)) === 'falso-docente', 'Cancelar deja la sesión anterior y vuelve a su inicio');
       }
       await c.close();
@@ -412,7 +412,7 @@ try {
     await p.waitForSelector('h1:has-text("Contraseña nueva")');
     comprobar(ruta(p) === '/adultos/clave-nueva', 'type=recovery lleva a la contraseña nueva aunque se abra en /invitacion');
     await p.goto(url('/adultos/invitacion'));
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     comprobar(ruta(p) === '/docente', '/adultos/invitacion con sesión y sin enlace va al inicio del rol');
     await c.close();
   }

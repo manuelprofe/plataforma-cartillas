@@ -8,14 +8,14 @@ import { Icono, type NombreIcono } from './Icono';
 import { dibujo, NOMBRE, type Personaje } from '../marca';
 
 /** Enlace real (se puede abrir en otra pestaña) que navega sin recargar dentro del mismo modo. */
-export function Enlace({ ruta, className, children, actual }: { ruta: string; className?: string; children: ReactNode; actual?: boolean }) {
+export function Enlace({ ruta, className, children, actual, zona }: { ruta: string; className?: string; children: ReactNode; actual?: boolean; zona?: string }) {
   const alTocar = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navegar(ruta);
   };
   return (
-    <a href={ruta} className={className} onClick={alTocar} aria-current={actual ? 'page' : undefined}>
+    <a href={ruta} className={className} onClick={alTocar} aria-current={actual ? 'page' : undefined} data-zona={zona}>
       {children}
     </a>
   );
@@ -29,6 +29,8 @@ export interface Seccion {
   solo?: 'celular' | 'computador';
   /** Otras rutas activas que marcan esta pestaña (p. ej. "Más" en el celular). */
   activaEn?: string[];
+  /** Identificador de color de zona (hoy, grupo, cartillas, mas). */
+  zona?: string;
 }
 
 /** Barra superior de 56 px: nombre de la plataforma y, a la derecha, el estado de guardado y acciones. */
@@ -54,7 +56,7 @@ export function Pestanas({ secciones, activa, nombre }: { secciones: Seccion[]; 
   return (
     <nav className="pestanas" aria-label={nombre}>
       {secciones.map((s) => (
-        <Enlace key={s.ruta} ruta={s.ruta} className={`pestanas__item${s.solo ? ` pestanas__item--${s.solo}` : ''}`} actual={s.ruta === activa || Boolean(s.activaEn?.includes(activa))}>
+        <Enlace key={s.ruta} ruta={s.ruta} zona={s.zona} className={`pestanas__item${s.solo ? ` pestanas__item--${s.solo}` : ''}`} actual={s.ruta === activa || Boolean(s.activaEn?.includes(activa))}>
           <Icono nombre={s.icono} />
           {s.etiqueta}
         </Enlace>

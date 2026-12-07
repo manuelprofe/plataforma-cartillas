@@ -4,6 +4,7 @@ import { lazy, Suspense, useState } from 'react';
 import type { Heroe } from './tipos';
 import { activarAudio, decir, fijarSilencio, sonar, useSilencio } from './audio';
 import { elegirPelota } from './progreso';
+import { sincronizar } from './perfiles';
 import { DISENOS_PELOTA, iconoPelota, type DisenoPelota } from './pelotas';
 
 const Pelota = lazy(() => import('./Pelota').then((m) => ({ default: m.Pelota })));
@@ -81,6 +82,7 @@ export function ElegirHeroe({ heroes, vozEspanol, elegido, pelotaElegida, onEleg
           if (!marcada) return;
           activarAudio();
           elegirPelota(marcada);
+          void sincronizar();
           sonar('fiesta');
           onElegir(elegido ?? heroes[0]?.id ?? 'tavi');
         }}

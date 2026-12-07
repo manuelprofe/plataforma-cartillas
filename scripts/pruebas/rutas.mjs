@@ -56,7 +56,7 @@ try {
     comprobar(new URL(p.url()).pathname === '/', 'atrás desde /mapa vuelve a la portada');
     await p.goto(url('/adultos')); await listo(p);
     await p.goto(url('/docente')); await listo(p);
-    await p.click('nav >> text=Grupos'); await p.waitForSelector('h1:has-text("Mis grupos")');
+    await p.click('nav >> text=Grupo'); await p.waitForSelector('h1:has-text("Mis grupos")');
     await p.click('nav >> text=Más'); await p.waitForSelector('h1:has-text("Más")');
     await p.click('main >> text=Ayuda'); await p.waitForSelector('h1:has-text("Ayuda")');
     const esperado = ['/docente/mas', '/docente/grupos', '/docente', '/adultos', '/'];
@@ -67,12 +67,12 @@ try {
     await p.click('.telon__terminar'); await p.click('.telon__confirmar button:has-text("Terminar")');
     await p.waitForSelector('h1:has-text("Proyección terminada")');
     comprobar(new URL(p.url()).pathname === '/proyectar/fin', 'terminar con confirmación lleva a /proyectar/fin');
-    await p.click('text=Ir a mi inicio'); await p.waitForSelector('h1:has-text("Inicio")');
+    await p.click('text=Ir a mi inicio'); await p.waitForSelector('h1:has-text("Hoy")');
     await p.goto(url('/docente/grupos/g3b')); await p.waitForSelector('.cortina-a');
     await p.screenshot({ path: `${CAPTURAS}/rutas-cortina-390.png` });
     await p.click('text=Ya terminé la clase');
     comprobar(!(await p.locator('.cortina-a').count()) && (await p.locator('text=Aquí aparecerán los niños de 3B').count()) === 1, 'cortina tras proyectar y "Ya terminé la clase" la quita');
-    await p.goto(url('/docente/nada')); await p.waitForSelector('h1:has-text("Inicio")');
+    await p.goto(url('/docente/nada')); await p.waitForSelector('h1:has-text("Hoy")');
     await p.goto(url('/cualquier-cosa')); await p.waitForSelector('.jugar-invitado');
     comprobar(new URL(p.url()).pathname === '/', 'ruta desconocida del niño cae en la portada');
     comprobar(!e.length, `sin errores de consola ${e.join(' | ')}`);

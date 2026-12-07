@@ -69,10 +69,14 @@ try {
     // Docente
     const d = await abrir(navegador, 'docente', ancho);
     await d.p.goto(url('/docente'));
-    await d.p.waitForSelector('h1:has-text("Inicio")');
+    await d.p.waitForSelector('h1:has-text("Hoy")');
     const pestanas = await d.p.locator('nav.pestanas a:visible').allInnerTexts();
-    comprobar(pestanas.some((t) => t.includes('Biblioteca')), `${ancho}: Biblioteca en el menú (${pestanas.join(', ')})`);
-    comprobar(ancho < 1024 ? pestanas.length <= 6 && pestanas.some((t) => t.includes('Más')) : !pestanas.some((t) => t.includes('Más')) && pestanas.some((t) => t.includes('Ayuda')), `${ancho}: menú ${ancho < 1024 ? 'del celular con Más' : 'lateral con todo, sin Más'}`);
+    comprobar(
+      ancho < 1024
+        ? pestanas.length === 4 && pestanas.join(',') === 'Hoy,Grupo,Cartillas,Más'
+        : !pestanas.some((t) => t.includes('Más')) && pestanas.some((t) => t.includes('Biblioteca')) && pestanas.some((t) => t.includes('Ayuda')),
+      `${ancho}: menú ${ancho < 1024 ? `del celular con 4 botones (${pestanas.join(', ')})` : `lateral con Biblioteca y Ayuda, sin Más (${pestanas.join(', ')})`}`,
+    );
     await d.p.click('a:has-text("Avance de 3B")');
     await d.p.waitForSelector('.t-cifras');
     const cifras = await d.p.locator('.t-cifra').allInnerTexts();

@@ -1,0 +1,1259 @@
+// Panel "Hoy" del docente (/docente): inicio diseñado primero para el celular que el profe
+// conecta al proyector (ficha docs/fichas/panel-hoy.md, migración 022).
+// Reúne en un solo lugar: buscador único sin internet, un aviso diario de Goma, la clase del día
+// con faroles y proyectar, las alertas prioritarias, tres herramientas de aula sin internet, la
+// cuadrícula del grupo con pelotas (ánimo privado + 4 estelas con deshacer de 5 s) y, en PC, la
+// Brújula del profe a la derecha.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import './hoy.css';
+import { dibujo, personajeDeMateria, type Personaje } from '../marca';
+import { navegar } from '../navegacion';
+import { iconoPelota, pelotaDe } from '../pelotas';
+import { marcarProyectando, minutosDesdeProyeccion, terminarClase } from '../proyectando';
+import { normalizarTexto } from '../horarioEscolar';
+import { cargarIndice, cargarTema, type EntradaTema } from '../materiales/datos';
+import { Boton, Cortina, Encabezado, Farol, Fila, Hueco, Panel, Vacio } from './base';
+import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
+import {
+  cargarGrupos,
+  cargarNinos,
+  cartillaDeGrupo,
+  hoyCo,
+  nombreColegio,
+  type GrupoDoc,
+  type Nino,
+} from './docente';
+import { useAhora } from './docenteComun';
+import {
+  darEstrellas,
+  deshacer,
+  NOMBRE_ESTELA,
+  olvidarRechazo,
+  useCola,
+  type Motivo,
+} from './estrellas';
+import { cargarPlan, diaDeClase, farolClase, proximaClase, type PlanTema } from './planGrupo';
+import { HoyEnMiMes } from './calendario/MiMes';
+import { buscar as buscarGuia, cargarGuia, type Guia, type NodoGuia } from './goma/Goma';
+import { responderMensaje } from './miDia';
+import {
+  avisoGomaOcultoHoy,
+  cargarResumenHoy,
+  fijarAvisoGomaOcultoHoy,
+  NOMBRE_ANIMO,
+  registrarAnimoHoy,
+  type ResumenHoyGrupo,
+  type TipoAnimo,
+} from './hoy';
+import {
+  EquiposAlAzar,
+  MedidorRuido,
+  ProyectorHoy,
+  TemporizadorGoma,
+  useTemporizador,
+  type DatosClaseProyector,
+  type TabProyectorHoy,
+} from './HerramientasHoy';
+import { Icono } from './Icono';
+
+const rutaGrupo = (id: string, sub = '') => `/docente/grupos/${encodeURIComponent(id)}${sub}`;
+
+const hoyEscrito = () => {
+  const t = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+interface InfoClaseHoy {
+  id: string;
+  nombre: string;
+  titulo: string;
+  materia: string;
+  proxima: ReturnType<typeof proximaClase>;
+  fila: PlanTema | undefined;
+  clases: string[];
+  personaje: Personaje;
+}
+
+async function proximaDelGrupo(g: GrupoDoc): Promise<InfoClaseHoy | null> {
+  const [indice, plan] = await Promise.all([
+    cargarIndice(),
+    cargarPlan(g.id, cartillaDeGrupo(g)).catch(() => [] as PlanTema[]),
+  ]);
+  const proxima = proximaClase(plan);
+  const e = (proxima && indice.temas.find((t) => t.id === proxima.tema)) || indice.temas.find((t) => t.estado === 'listo');
+  if (!e) return null;
+  const doc = e.estado === 'listo' ? await cargarTema(e).catch(() => undefined) : undefined;
+  const clases = doc?.materiales.filter((m) => m.tipo === 'planeador').map((m) => m.titulo) ?? [];
+  const materia = indice.cartilla.startsWith('matematicas')
+    ? 'Matemáticas'
+    : indice.cartilla.startsWith('espanol')
+      ? 'Español'
+      : 'Inglés';
+  return {
+    id: e.id,
+    nombre: e.nombre,
+    titulo: e.titulo,
+    materia,
+    proxima: proxima && proxima.tema === e.id ? proxima : null,
+    fila: plan.find((p) => p.tema_id === e.id),
+    clases,
+    personaje: personajeDeMateria(materia),
+  };
+}
+
+/** Ilustración SVG propia de cada carita de ánimo (sin emojis ni archivos externos). */
+function CaritaAnimo({ tipo, tam = 22 }: { tipo: TipoAnimo; tam?: number }) {
+  if (tipo === 'contento') {
+    return (
+      <svg width={tam} height={tam} viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#eaf6f0" stroke="#246346" strokeWidth="2" />
+        <circle cx="8.8" cy="9.5" r="1.4" fill="#246346" />
+        <circle cx="15.2" cy="9.5" r="1.4" fill="#246346" />
+        <path d="M8 14 Q12 18 16 14" fill="none" stroke="#246346" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (tipo === 'tranquilo') {
+    return (
+      <svg width={tam} height={tam} viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#fff7e6" stroke="#7d4d05" strokeWidth="2" />
+        <circle cx="8.8" cy="9.5" r="1.4" fill="#7d4d05" />
+        <circle cx="15.2" cy="9.5" r="1.4" fill="#7d4d05" />
+        <line x1="8.5" y1="15" x2="15.5" y2="15" stroke="#7d4d05" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg width={tam} height={tam} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#fbe3ea" stroke="#96294a" strokeWidth="2" />
+      <circle cx="8.8" cy="9.5" r="1.4" fill="#96294a" />
+      <circle cx="15.2" cy="9.5" r="1.4" fill="#96294a" />
+      <path d="M8.5 16.5 Q12 13.2 15.5 16.5" fill="none" stroke="#96294a" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+type HojaActiva =
+  | null
+  | { tipo: 'nino'; id: string }
+  | { tipo: 'timer' }
+  | { tipo: 'equipos' }
+  | { tipo: 'ruido' }
+  | { tipo: 'tareas' }
+  | { tipo: 'buzon' }
+  | { tipo: 'goma'; nodo: NodoGuia };
+
+export function PanelHoy({ colegioId, sinRed }: { colegioId: string | null; sinRed: boolean }) {
+  useTitulo('Hoy');
+  const grupos = useCarga(cargarGrupos, 'grupos');
+  const colegio = useCarga(() => nombreColegio(colegioId).catch(() => null), `colegio-${colegioId ?? ''}`);
+  const [grupoSelId, setGrupoSelId] = useState<string | null>(null);
+  const [minutosCortina, setMinutosCortina] = useState(minutosDesdeProyeccion);
+  const [mostrarTrasCortina, setMostrarTrasCortina] = useState(false);
+
+  const listaGrupos = grupos.datos ?? [];
+  const grupoActivo = useMemo(
+    () => listaGrupos.find((g) => g.id === grupoSelId) ?? listaGrupos[0] ?? null,
+    [listaGrupos, grupoSelId],
+  );
+
+  const ninosCarga = useCarga(
+    () => (grupoActivo ? cargarNinos(grupoActivo.id) : Promise.resolve([] as Nino[])),
+    `hoy-ninos-${grupoActivo?.id ?? 'ninguno'}`,
+  );
+
+  const ninosActivos = useMemo(
+    () => (ninosCarga.datos ?? []).filter((n) => !n.archivado_en),
+    [ninosCarga.datos],
+  );
+
+  // Si hay niños en el grupo y se proyectó hace poco desde este aparato, la cortina protege sus datos.
+  if (minutosCortina !== null && !mostrarTrasCortina && ninosActivos.length > 0) {
+    return (
+      <Cortina
+        motivo={
+          minutosCortina === 0
+            ? 'Hace menos de un minuto estaba proyectando desde este aparato.'
+            : `Hace ${minutosCortina} ${minutosCortina === 1 ? 'minuto' : 'minutos'} estaba proyectando desde este aparato.`
+        }
+        onMostrar={() => setMostrarTrasCortina(true)}
+        onInicio={() => navegar('/proyectar')}
+        onTermine={() => {
+          terminarClase();
+          setMinutosCortina(null);
+        }}
+      />
+    );
+  }
+
+  return (
+    <HoyContenido
+      colegio={colegio.datos ?? null}
+      grupos={grupos}
+      grupoActivo={grupoActivo}
+      ninos={ninosActivos}
+      alElegirGrupo={setGrupoSelId}
+      sinRed={sinRed}
+    />
+  );
+}
+
+function HoyContenido({
+  colegio,
+  grupos,
+  grupoActivo,
+  ninos,
+  alElegirGrupo,
+  sinRed,
+}: {
+  colegio: string | null;
+  grupos: ReturnType<typeof useCarga<GrupoDoc[]>>;
+  grupoActivo: GrupoDoc | null;
+  ninos: Nino[];
+  alElegirGrupo: (id: string) => void;
+  sinRed: boolean;
+}) {
+  const cola = useCola();
+  const timer = useTemporizador(180);
+  const cuadriculaRef = useRef<HTMLDivElement>(null);
+
+  const [hoja, setHoja] = useState<HojaActiva>(null);
+  const [proyectorTab, setProyectorTab] = useState<TabProyectorHoy | null>(null);
+  const [filtro, setFiltro] = useState<'todos' | 'sin-animo' | 'apoyo'>('todos');
+  const [animarNino, setAnimarNino] = useState<string | null>(null);
+  const [avisoAnimo, setAvisoAnimo] = useState<string>();
+  const [gomaOculta, setGomaOculta] = useState<boolean>(() => avisoGomaOcultoHoy());
+  const [busqueda, setBusqueda] = useState('');
+  const [animoLocal, setAnimoLocal] = useState<Record<string, TipoAnimo>>({});
+
+  // Guía de Goma e índice de temas (para el buscador único sin internet y el aviso diario)
+  const [guia, setGuia] = useState<Guia | null>(null);
+  const [temasIndice, setTemasIndice] = useState<EntradaTema[]>([]);
+  useEffect(() => {
+    let vivo = true;
+    cargarGuia().then((g) => vivo && setGuia(g), () => undefined);
+    cargarIndice().then((idx) => vivo && setTemasIndice(idx.temas), () => undefined);
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
+  const claseCarga = useCarga(
+    () => (grupoActivo ? proximaDelGrupo(grupoActivo).catch(() => null) : Promise.resolve(null)),
+    `hoy-clase-${grupoActivo?.id ?? 'ninguno'}`,
+  );
+
+  const resumenCarga = useCarga(
+    () => (grupoActivo ? cargarResumenHoy(grupoActivo, ninos) : Promise.resolve(null)),
+    `hoy-resumen-${grupoActivo?.id ?? 'ninguno'}-${ninos.length}`,
+  );
+
+  // Reinicia overrides locales de ánimo cuando cambia de grupo.
+  useEffect(() => {
+    setAnimoLocal({});
+    setAvisoAnimo(undefined);
+    setFiltro('todos');
+  }, [grupoActivo?.id]);
+
+  // Cierra hoja modal con Escape.
+  useEffect(() => {
+    if (!hoja) return;
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHoja(null);
+    };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [hoja]);
+
+  const resumen: ResumenHoyGrupo | null = resumenCarga.datos ?? null;
+
+  // Ánimo efectivo por niño (nube + cambios recientes en esta visita)
+  const animoPorNino = useMemo(
+    () => ({ ...(resumen?.animo.porNino ?? {}), ...animoLocal }),
+    [resumen?.animo.porNino, animoLocal],
+  );
+
+  // Estelas del día por niño (base + cola local no deshecha de hoy)
+  const hoyInicio = useMemo(() => Date.now() - 24 * 3600e3, []);
+  const estelasPorNino = useMemo(() => {
+    const mapa: Record<string, number> = {};
+    for (const [id, info] of Object.entries(resumen?.estelasHoy ?? {})) {
+      mapa[id] = info.total;
+    }
+    for (const a of cola.acciones) {
+      if (a.creado >= hoyInicio) {
+        for (const id of a.ninos) {
+          mapa[id] = (mapa[id] ?? 0) + 1;
+        }
+      }
+    }
+    return mapa;
+  }, [resumen?.estelasHoy, cola.acciones, hoyInicio]);
+
+  const totalEstelasHoy = useMemo(
+    () => Object.values(estelasPorNino).reduce((acc, v) => acc + v, 0),
+    [estelasPorNino],
+  );
+
+  const marcadosAnimo = useMemo(
+    () => ninos.filter((n) => Boolean(animoPorNino[n.id])).length,
+    [ninos, animoPorNino],
+  );
+  const sinAnimoCount = Math.max(0, ninos.length - marcadosAnimo);
+  const apoyoCount = useMemo(
+    () => ninos.filter((n) => animoPorNino[n.id] === 'apoyo').length,
+    [ninos, animoPorNino],
+  );
+
+  const totalTareasSinHacer = useMemo(() => {
+    if (!resumen?.tareasAbiertas) return 0;
+    return resumen.tareasAbiertas.reduce((acc, t) => acc + t.faltan.length, 0);
+  }, [resumen?.tareasAbiertas]);
+
+  const totalBuzonPendiente = resumen?.buzonPendiente?.length ?? 0;
+
+  // Reloj para los avisos de deshacer (5 segundos)
+  const hayPorDeshacer = cola.acciones.some((a) => a.listoEn > Date.now());
+  const ahora = useAhora(hayPorDeshacer);
+  const mapaNombres = useMemo(() => new Map(ninos.map((n) => [n.id, n.apodo])), [ninos]);
+  const avisosDeshacer = cola.acciones
+    .filter((a) => a.listoEn > ahora && a.ninos.some((id) => mapaNombres.has(id)))
+    .slice(-3)
+    .reverse();
+
+  // Marcar carita de ánimo (privada del profe)
+  const marcarAnimo = async (nino: Nino, valor: TipoAnimo) => {
+    if (!grupoActivo) return;
+    setAnimoLocal((prev) => ({ ...prev, [nino.id]: valor }));
+    try {
+      const r = await registrarAnimoHoy(grupoActivo.id, nino.id, valor);
+      if (r.falta022) {
+        setAvisoAnimo('El registro de ánimo en la nube se activa con la migración 022, así que por ahora se guarda en este aparato durante la jornada.');
+      } else {
+        setAvisoAnimo(undefined);
+      }
+    } catch (e) {
+      setAvisoAnimo(textoAccion(e));
+    }
+  };
+
+  // Entregar cualquiera de las 4 estelas en 1 toque desde la hoja rápida
+  const entregarEstela = (nino: Nino, motivo: Motivo) => {
+    if (!grupoActivo) return;
+    darEstrellas([nino.id], motivo, cartillaDeGrupo(grupoActivo));
+    setHoja(null);
+    setAnimarNino(nino.id);
+    window.setTimeout(() => setAnimarNino((id) => (id === nino.id ? null : id)), 500);
+  };
+
+  const abrirProyector = (tab: TabProyectorHoy) => {
+    marcarProyectando();
+    setHoja(null);
+    setProyectorTab(tab);
+  };
+
+  const cerrarProyector = () => {
+    terminarClase();
+    setProyectorTab(null);
+  };
+
+  // Resultados del buscador único (sin internet)
+  const resultadosBusqueda = useMemo(() => {
+    const q = normalizarTexto(busqueda.trim());
+    if (!q) return [];
+    const items: (
+      | { tipo: 'nino'; id: string; titulo: string; tag: string; pelota: string }
+      | { tipo: 'herr'; id: 'timer' | 'equipos' | 'ruido'; titulo: string; tag: string }
+      | { tipo: 'tema'; id: string; titulo: string; tag: string }
+      | { tipo: 'goma'; id: string; titulo: string; tag: string; nodo: NodoGuia }
+    )[] = [];
+
+    for (const n of ninos) {
+      if (normalizarTexto(n.apodo).includes(q)) {
+        items.push({ tipo: 'nino', id: n.id, titulo: n.apodo, tag: 'Niño', pelota: iconoPelota(pelotaDe(n.pelota)) });
+      }
+    }
+    const herramientas: { id: 'timer' | 'equipos' | 'ruido'; titulo: string; claves: string }[] = [
+      { id: 'timer', titulo: 'Temporizador con Goma', claves: 'temporizador reloj tiempo minutos alarma' },
+      { id: 'equipos', titulo: 'Armar equipos al azar', claves: 'equipos grupos azar mezclar parejas' },
+      { id: 'ruido', titulo: 'Medidor de ruido', claves: 'ruido silencio microfono volumen voz' },
+    ];
+    for (const h of herramientas) {
+      if (normalizarTexto(`${h.titulo} ${h.claves}`).includes(q)) {
+        items.push({ tipo: 'herr', id: h.id, titulo: h.titulo, tag: 'Herramienta' });
+      }
+    }
+    for (const t of temasIndice) {
+      if (normalizarTexto(`${t.nombre} ${t.titulo}`).includes(q)) {
+        items.push({ tipo: 'tema', id: t.id, titulo: t.nombre, tag: 'Tema' });
+      }
+    }
+    if (guia) {
+      for (const id of buscarGuia(guia, busqueda).slice(0, 3)) {
+        const nodo = guia.nodos[id];
+        if (nodo) items.push({ tipo: 'goma', id, titulo: nodo.pregunta, tag: 'Guía de Goma', nodo });
+      }
+    }
+    return items.slice(0, 8);
+  }, [busqueda, ninos, temasIndice, guia]);
+
+  // Aviso único de Goma del día
+  const fraseDelDia = useMemo(() => {
+    if (!guia?.frases.length) return null;
+    const dia = Math.floor(Date.parse(`${hoyCo()}T00:00:00Z`) / 86_400_000);
+    return guia.frases[dia % guia.frases.length];
+  }, [guia]);
+
+  const ninosFiltrados = useMemo(
+    () =>
+      ninos.filter((n) => {
+        if (filtro === 'sin-animo') return !animoPorNino[n.id];
+        if (filtro === 'apoyo') return animoPorNino[n.id] === 'apoyo';
+        return true;
+      }),
+    [ninos, filtro, animoPorNino],
+  );
+
+  const clase = claseCarga.datos ?? null;
+  const esClaseHoy = clase?.proxima?.fecha === hoyCo();
+  const datosProyector: DatosClaseProyector | null = clase
+    ? {
+        id: clase.id,
+        nombre: clase.nombre,
+        titulo: clase.titulo,
+        subtitulo: clase.proxima ? `${diaDeClase(clase.proxima.fecha)} · Clase ${clase.proxima.clase}` : clase.materia,
+        personaje: clase.personaje,
+      }
+    : null;
+
+  const listaGrupos = grupos.datos ?? [];
+  const sin022Animo = resumen !== null && !resumen.animo.activoEnNube;
+
+  return (
+    <>
+      <div className="hoy-cabeza">
+        <Encabezado titulo="Hoy" meta={colegio ? `${hoyEscrito()} · ${colegio}` : hoyEscrito()} />
+        <div className="hoy-cabeza__fin">
+          {grupoActivo && <span className="hoy-etiqueta">{grupoActivo.nombre}</span>}
+          <Boton variante="primario" icono="proyectar" onClick={() => abrirProyector('clase')}>
+            Proyectar
+          </Boton>
+        </div>
+      </div>
+
+      {listaGrupos.length > 1 && (
+        <div className="hoy-grupos-bar" role="group" aria-label="Elegir grupo activo">
+          {listaGrupos.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              className="hoy-chip"
+              aria-pressed={grupoActivo?.id === g.id}
+              onClick={() => alElegirGrupo(g.id)}
+            >
+              {g.nombre}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Buscador único sin internet */}
+      <div className="hoy-buscador">
+        <div className="hoy-buscador__caja">
+          <Icono nombre="buscar" />
+          <input
+            type="search"
+            className="hoy-buscador__input"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            placeholder="Buscar niño, tema, herramienta o duda…"
+            aria-label="Buscador único de niños, temas, herramientas o guía de Goma"
+          />
+          {busqueda && (
+            <button
+              type="button"
+              className="hoy-buscador__limpiar"
+              aria-label="Borrar búsqueda"
+              onClick={() => setBusqueda('')}
+            >
+              ✕
+            </button>
+          )}
+        </div>
+        {busqueda.trim() && (
+          <div className="hoy-buscador__resultados" role="listbox" aria-label="Resultados de búsqueda">
+            {resultadosBusqueda.length === 0 ? (
+              <p className="hoy-buscador__vacio">
+                No encontramos resultados para «{busqueda.trim()}», así que pruebe con el primer nombre de un niño, un tema o la palabra «equipos».
+              </p>
+            ) : (
+              resultadosBusqueda.map((it) => (
+                <button
+                  key={`${it.tipo}-${it.id}`}
+                  type="button"
+                  className="hoy-buscador__item"
+                  onClick={() => {
+                    setBusqueda('');
+                    if (it.tipo === 'nino') setHoja({ tipo: 'nino', id: it.id });
+                    else if (it.tipo === 'herr') setHoja({ tipo: it.id });
+                    else if (it.tipo === 'tema') navegar(`/docente/planear/${encodeURIComponent(it.id)}`);
+                    else setHoja({ tipo: 'goma', nodo: it.nodo });
+                  }}
+                >
+                  {it.tipo === 'nino' && <img src={it.pelota} alt="" width="30" height="30" />}
+                  <span>{it.titulo}</span>
+                  <span className="hoy-buscador__tag">{it.tag}</span>
+                </button>
+              ))
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Un solo aviso de Goma por día */}
+      {fraseDelDia &&
+        (!gomaOculta ? (
+          <aside className="frase-goma hoy-aviso-goma" aria-label={fraseDelDia.tipo === 'tip' ? 'Aviso de Goma: Tip de hoy' : 'Aviso de Goma: Frase de hoy'}>
+            <img src={dibujo('goma-saludar')} alt="" width="44" height="56" />
+            <div className="hoy-aviso-goma__cuerpo">
+              <p>
+                <span className="frase-goma__tipo">
+                  {fraseDelDia.tipo === 'tip' ? 'Tip de hoy' : 'Frase de hoy'} · Aviso de Goma
+                </span>
+                {fraseDelDia.texto}
+                {totalBuzonPendiente > 0
+                  ? ` Además, tiene ${totalBuzonPendiente} ${totalBuzonPendiente === 1 ? 'mensaje pendiente' : 'mensajes pendientes'} en el buzón para revisar cuando pueda.`
+                  : ''}
+              </p>
+              <button
+                type="button"
+                className="hoy-aviso-goma__cerrar"
+                onClick={() => {
+                  fijarAvisoGomaOcultoHoy(true);
+                  setGomaOculta(true);
+                }}
+              >
+                Entendido por hoy
+              </button>
+            </div>
+          </aside>
+        ) : (
+          <button
+            type="button"
+            className="hoy-aviso-reabrir"
+            onClick={() => {
+              fijarAvisoGomaOcultoHoy(false);
+              setGomaOculta(false);
+            }}
+          >
+            Volver a ver el aviso de Goma de hoy
+          </button>
+        ))}
+
+      <div className="hoy-layout">
+        <div className="hoy-principal">
+          <Cargado carga={grupos}>
+            {(lista) =>
+              lista.length === 0 ? (
+                <>
+                  <Panel>
+                    <Vacio
+                      titulo="Todavía no tiene grupos"
+                      texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos."
+                    >
+                      <Boton variante="primario" icono="crear" ruta="/docente/grupos">
+                        Crear un grupo
+                      </Boton>
+                    </Vacio>
+                  </Panel>
+                  <Panel titulo="Herramientas de aula" fin={<span className="hoy-etiqueta">Sin internet</span>}>
+                    <div className="hoy-herramientas">
+                      <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'timer' })}>
+                        <span className="hoy-herramienta__ico" aria-hidden="true">
+                          <Icono nombre="reloj" />
+                        </span>
+                        <span>Temporizador</span>
+                      </button>
+                      <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'equipos' })}>
+                        <span className="hoy-herramienta__ico" aria-hidden="true">
+                          <Icono nombre="grupos" />
+                        </span>
+                        <span>Equipos</span>
+                      </button>
+                      <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
+                        <span className="hoy-herramienta__ico" aria-hidden="true">
+                          <Icono nombre="microfono" />
+                        </span>
+                        <span>Ruido</span>
+                      </button>
+                    </div>
+                  </Panel>
+                  <Panel titulo="Mientras tanto puede proyectar">
+                    <p className="sec">Los juegos y las láminas funcionan sin grupo ni cuenta, así que puede abrirlos de inmediato.</p>
+                    <div>
+                      <Boton icono="proyectar" ruta="/proyectar">
+                        Abrir proyectar
+                      </Boton>
+                    </div>
+                  </Panel>
+                </>
+              ) : (
+                grupoActivo && (
+                  <>
+                    {/* Clase del día */}
+                    <section className="panel hoy-clase-panel">
+                      <div className="panel__cabeza">
+                        <h2 className="h3">
+                          {esClaseHoy ? `Clase de hoy · ${grupoActivo.nombre}` : `Próxima clase · ${grupoActivo.nombre}`}
+                        </h2>
+                        <div className="fila__fin">
+                          <span className="faroles">
+                            <Farol estado={farolClase(clase?.fila, 1)} de="Clase 1" />
+                            <Farol estado={farolClase(clase?.fila, 2)} de="Clase 2" />
+                          </span>
+                        </div>
+                      </div>
+                      <div className="panel__cuerpo">
+                        {clase ? (
+                          <>
+                            {clase.proxima ? (
+                              <p className="proxima-clase">
+                                <strong>
+                                  {diaDeClase(clase.proxima.fecha)} · Clase {clase.proxima.clase}
+                                </strong>
+                                {clase.proxima.atrasada && <span className="meta"> · aún sin marcar como dada</span>}
+                              </p>
+                            ) : (
+                              <p className="sec">
+                                Su grupo {grupoActivo.nombre} no tiene tema planeado, así que puede empezar por el primero:
+                              </p>
+                            )}
+                            <div className="hoy-clase__fila">
+                              <img className="hoy-clase__dibujo" src={dibujo(clase.personaje)} alt="" width="54" height="54" />
+                              <div>
+                                <p className="hoy-clase__tema">{clase.nombre}</p>
+                                <p className="meta">
+                                  {clase.materia} · {clase.titulo}
+                                </p>
+                              </div>
+                            </div>
+                            {clase.clases.length > 0 && (
+                              <p className="sec">
+                                {clase.proxima
+                                  ? (clase.clases[clase.proxima.clase - 1] ?? clase.clases.join('. '))
+                                  : clase.clases.join('. ')}
+                              </p>
+                            )}
+                            <div className="hoy-botones-par">
+                              <Boton variante="primario" icono="proyectar" onClick={() => abrirProyector('clase')}>
+                                Proyectar clase
+                              </Boton>
+                              <Boton icono="proyectar" ruta={`/proyectar/${clase.id}`}>
+                                Proyectar {clase.nombre.toLowerCase()}
+                              </Boton>
+                              <Boton icono="planear" ruta={`/docente/planear/${clase.id}`}>
+                                {clase.proxima ? 'Ver el planeador' : 'Planear el primer tema'}
+                              </Boton>
+                            </div>
+                          </>
+                        ) : (
+                          <Hueco titulo="Aquí irá su próxima clase" texto="El tema, si es la clase 1 o la 2, y el planeador." />
+                        )}
+                      </div>
+                    </section>
+
+                    {/* Alertas del día: tarjetas con dibujo, palabra y número */}
+                    <section aria-label="Alertas y resumen del día">
+                      <div className="hoy-kpis">
+                        <button type="button" className="hoy-kpi" onClick={() => setHoja({ tipo: 'tareas' })}>
+                          <span className="hoy-kpi__ico hoy-kpi__ico--tareas" aria-hidden="true">
+                            <Icono nombre="mochila" />
+                          </span>
+                          <span className="hoy-kpi__datos">
+                            <span className="hoy-kpi__num">{resumen?.tareasAbiertas === null ? '—' : totalTareasSinHacer}</span>
+                            <span className="hoy-kpi__palabra">Tareas sin hacer</span>
+                          </span>
+                        </button>
+
+                        <button type="button" className="hoy-kpi" onClick={() => setHoja({ tipo: 'buzon' })}>
+                          <span className="hoy-kpi__ico hoy-kpi__ico--buzon" aria-hidden="true">
+                            <Icono nombre="buzon" />
+                          </span>
+                          <span className="hoy-kpi__datos">
+                            <span className="hoy-kpi__num">{resumen?.buzonPendiente === null ? '—' : totalBuzonPendiente}</span>
+                            <span className="hoy-kpi__palabra">Buzón pendiente</span>
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          className="hoy-kpi"
+                          onClick={() => {
+                            setFiltro('sin-animo');
+                            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                        >
+                          <span className="hoy-kpi__ico hoy-kpi__ico--animo" aria-hidden="true">
+                            <Icono nombre="animo" />
+                          </span>
+                          <span className="hoy-kpi__datos">
+                            <span className="hoy-kpi__num">
+                              {marcadosAnimo}/{ninos.length}
+                            </span>
+                            <span className="hoy-kpi__palabra">Ánimo marcado</span>
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          className="hoy-kpi"
+                          onClick={() => {
+                            setFiltro('todos');
+                            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                        >
+                          <span className="hoy-kpi__ico hoy-kpi__ico--estelas" aria-hidden="true">
+                            <Icono nombre="estrella" />
+                          </span>
+                          <span className="hoy-kpi__datos">
+                            <span className="hoy-kpi__num">{totalEstelasHoy}</span>
+                            <span className="hoy-kpi__palabra">
+                              {cola.porSubir > 0 ? `Estelas (${cola.porSubir} por subir)` : 'Estelas hoy'}
+                            </span>
+                          </span>
+                        </button>
+                      </div>
+                    </section>
+
+                    {cola.porSubir > 0 && (
+                      <Panel filas>
+                        <Fila
+                          icono="subir"
+                          titulo={`${cola.porSubir} ${cola.porSubir === 1 ? 'calcomanía' : 'calcomanías'} por subir`}
+                          detalle="Se guardaron en este aparato y suben solas cuando vuelva la señal."
+                        />
+                      </Panel>
+                    )}
+
+                    {cola.rechazo && (
+                      <p className="nota" role="alert">
+                        {cola.rechazo}{' '}
+                        <Boton variante="texto" onClick={olvidarRechazo}>
+                          Entendido
+                        </Boton>
+                      </p>
+                    )}
+
+                    {/* Herramientas de aula sin internet */}
+                    <Panel titulo="Herramientas de aula" fin={<span className="hoy-etiqueta">Sin internet</span>}>
+                      <div className="hoy-herramientas">
+                        <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'timer' })}>
+                          <span className="hoy-herramienta__ico" aria-hidden="true">
+                            <Icono nombre="reloj" />
+                          </span>
+                          <span>Temporizador</span>
+                        </button>
+                        <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'equipos' })}>
+                          <span className="hoy-herramienta__ico" aria-hidden="true">
+                            <Icono nombre="grupos" />
+                          </span>
+                          <span>Equipos</span>
+                        </button>
+                        <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
+                          <span className="hoy-herramienta__ico" aria-hidden="true">
+                            <Icono nombre="microfono" />
+                          </span>
+                          <span>Ruido</span>
+                        </button>
+                      </div>
+                    </Panel>
+
+                    {/* Cuadrícula de pelotas del grupo */}
+                    <div ref={cuadriculaRef}>
+                      <Panel
+                        titulo={`${grupoActivo.nombre} · ${ninos.length} ${ninos.length === 1 ? 'niño' : 'niños'}`}
+                        fin={<span className="meta">Toque una pelota</span>}
+                      >
+                        {sin022Animo && (
+                          <p className="nota" role="status">
+                            El guardado en la nube del ánimo diario y las estelas nuevas se activa con la migración 022, pero mientras tanto puede registrar el ánimo de hoy en este aparato sin perder el resto del panel.
+                          </p>
+                        )}
+                        {avisoAnimo && !sin022Animo && (
+                          <p className="nota" role="status">
+                            {avisoAnimo}
+                          </p>
+                        )}
+                        {ninos.length === 0 ? (
+                          <Vacio
+                            titulo={`Todavía no hay niños en ${grupoActivo.nombre}`}
+                            texto="Agregue los apodos en Grupo para ver aquí sus pelotas, marcar su ánimo y entregar estelas en un toque."
+                          >
+                            <Boton variante="primario" icono="crear" ruta={rutaGrupo(grupoActivo.id)}>
+                              Agregar niños
+                            </Boton>
+                          </Vacio>
+                        ) : (
+                          <>
+                            <div className="hoy-filtros" role="group" aria-label="Filtrar lista del grupo">
+                              <button
+                                type="button"
+                                className="hoy-chip"
+                                aria-pressed={filtro === 'todos'}
+                                onClick={() => setFiltro('todos')}
+                              >
+                                Todos ({ninos.length})
+                              </button>
+                              <button
+                                type="button"
+                                className="hoy-chip"
+                                aria-pressed={filtro === 'sin-animo'}
+                                onClick={() => setFiltro('sin-animo')}
+                              >
+                                Sin ánimo ({sinAnimoCount})
+                              </button>
+                              <button
+                                type="button"
+                                className="hoy-chip"
+                                aria-pressed={filtro === 'apoyo'}
+                                onClick={() => setFiltro('apoyo')}
+                              >
+                                Necesita apoyo ({apoyoCount})
+                              </button>
+                            </div>
+
+                            {ninosFiltrados.length === 0 ? (
+                              <p className="meta">No hay niños en este filtro en este momento.</p>
+                            ) : (
+                              <div className="hoy-cuadricula" data-cuadricula-hoy="si">
+                                {ninosFiltrados.map((n) => {
+                                  const animo = animoPorNino[n.id];
+                                  const est = estelasPorNino[n.id] ?? 0;
+                                  return (
+                                    <button
+                                      key={n.id}
+                                      type="button"
+                                      className={`nino-pelota-card${animarNino === n.id ? ' nino-pelota-card--animar' : ''}`}
+                                      aria-label={`${n.apodo}, tocar para marcar ánimo o dar una estela`}
+                                      onClick={() => setHoja({ tipo: 'nino', id: n.id })}
+                                    >
+                                      {est > 0 && (
+                                        <span className="nino-pelota-card__estela" title={`${est} ${est === 1 ? 'estela hoy' : 'estelas hoy'}`}>
+                                          +{est}
+                                        </span>
+                                      )}
+                                      {animo ? (
+                                        <span className="nino-pelota-card__animo" title={`Ánimo: ${NOMBRE_ANIMO[animo]}`}>
+                                          <CaritaAnimo tipo={animo} tam={18} />
+                                        </span>
+                                      ) : (
+                                        <span className="nino-pelota-card__animo nino-pelota-card__animo--pendiente" title="Sin ánimo marcado hoy" />
+                                      )}
+                                      <img
+                                        className="nino-pelota-card__img"
+                                        src={iconoPelota(pelotaDe(n.pelota))}
+                                        alt=""
+                                        width="48"
+                                        height="48"
+                                      />
+                                      <span className="nino-pelota-card__nombre">{n.apodo}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            )}
+                            <p className="meta">
+                              Las caritas de ánimo solo las ve usted en su celular y nunca aparecen cuando conecta el proyector.
+                            </p>
+                          </>
+                        )}
+                      </Panel>
+                    </div>
+                  </>
+                )
+              )
+            }
+          </Cargado>
+        </div>
+
+        {/* Columna derecha en PC: Brújula del profe + Hoy en Mi mes */}
+        <aside className="hoy-brujula" aria-label="Brújula del profe">
+          <Panel titulo="Brújula del profe" fin={<span className="meta">Guía rápida</span>}>
+            <p className="sec">
+              {clase
+                ? `Para trabajar «${clase.nombre}» conviene abrir con una exploración corta, proyectar el material del tema y cerrar con equipos y estelas usando el temporizador de Goma.`
+                : 'Use esta brújula para tener a la mano el ritmo de la clase, los atajos del grupo y su agenda del día.'}
+            </p>
+            <ul className="hoy-brujula__lista">
+              <li>
+                <strong>1. Inicio (10 min)</strong>
+                <span className="meta">Saludo con Goma y exploración con ejemplos cercanos de la región.</span>
+              </li>
+              <li>
+                <strong>2. Desarrollo (25 min)</strong>
+                <span className="meta">Actividad en el proyector y trabajo en equipos con el temporizador sin internet.</span>
+              </li>
+              <li>
+                <strong>3. Cierre (10 min)</strong>
+                <span className="meta">Reconozca conductas con estelas de Buen compañero, Superación, Participar o Colaborar.</span>
+              </li>
+            </ul>
+            {grupoActivo && (
+              <div className="hoy-brujula__atajos">
+                <Boton variante="primario" icono="proyectar" onClick={() => abrirProyector('clase')}>
+                  Proyectar el salón
+                </Boton>
+                <Boton icono="estrella" ruta={rutaGrupo(grupoActivo.id, '/estrellas')}>
+                  Dar calcomanías
+                </Boton>
+                <Boton icono="lista" ruta={rutaGrupo(grupoActivo.id)}>
+                  Lista de {grupoActivo.nombre}
+                </Boton>
+                <Boton icono="imprimir" ruta={rutaGrupo(grupoActivo.id, '/lista')}>
+                  Imprimir lista
+                </Boton>
+                <Boton icono="uso" ruta={rutaGrupo(grupoActivo.id, '/avance')}>
+                  Avance de {grupoActivo.nombre} en los juegos
+                </Boton>
+                <Boton icono="buzon" ruta={rutaGrupo(grupoActivo.id, '/mi-dia')}>
+                  Mi día y buzón
+                </Boton>
+              </div>
+            )}
+          </Panel>
+
+          <HoyEnMiMes />
+        </aside>
+      </div>
+
+      {/* Avisos flotantes de Deshacer (5 segundos) */}
+      {avisosDeshacer.length > 0 && (
+        <div className="avisos" role="status" aria-live="polite">
+          {avisosDeshacer.map((a) => {
+            const primero = mapaNombres.get(a.ninos[0]) ?? 'Un niño';
+            const quien = a.ninos.length === 1 ? primero : `${primero} y ${a.ninos.length - 1} más`;
+            return (
+              <p key={a.accion} className="aviso-estrella">
+                <span>
+                  {quien}: {NOMBRE_ESTELA[a.motivo]}
+                </span>
+                <button type="button" className="boton boton--texto" onClick={() => deshacer(a.accion)}>
+                  Deshacer
+                </button>
+              </p>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Hojas modales */}
+      {hoja && (
+        <HojaModalHoy
+          hoja={hoja}
+          grupo={grupoActivo}
+          ninos={ninos}
+          animoPorNino={animoPorNino}
+          estelasPorNino={estelasPorNino}
+          resumen={resumen}
+          timer={timer}
+          sinRed={sinRed}
+          alMarcarAnimo={marcarAnimo}
+          alDarEstela={entregarEstela}
+          alProyectar={abrirProyector}
+          alRecargar={resumenCarga.recargar}
+          alCerrar={() => setHoja(null)}
+        />
+      )}
+
+      {/* Vista al proyectar (modo telón seguro) */}
+      {proyectorTab && (
+        <ProyectorHoy
+          tabInicial={proyectorTab}
+          grupo={grupoActivo}
+          ninos={ninos}
+          estelasPorNino={estelasPorNino}
+          clase={datosProyector}
+          timer={timer}
+          alSalir={cerrarProyector}
+        />
+      )}
+    </>
+  );
+}
+
+// ---------------------------------------------------------------- Hoja modal unificada
+
+function HojaModalHoy({
+  hoja,
+  grupo,
+  ninos,
+  animoPorNino,
+  estelasPorNino,
+  resumen,
+  timer,
+  sinRed,
+  alMarcarAnimo,
+  alDarEstela,
+  alProyectar,
+  alRecargar,
+  alCerrar,
+}: {
+  hoja: Exclude<HojaActiva, null>;
+  grupo: GrupoDoc | null;
+  ninos: Nino[];
+  animoPorNino: Record<string, TipoAnimo>;
+  estelasPorNino: Record<string, number>;
+  resumen: ResumenHoyGrupo | null;
+  timer: ReturnType<typeof useTemporizador>;
+  sinRed: boolean;
+  alMarcarAnimo: (nino: Nino, animo: TipoAnimo) => Promise<void>;
+  alDarEstela: (nino: Nino, motivo: Motivo) => void;
+  alProyectar: (tab: TabProyectorHoy) => void;
+  alRecargar: () => void;
+  alCerrar: () => void;
+}) {
+  const [respuestas, setRespuestas] = useState<Record<string, string>>({});
+  const [enviandoId, setEnviandoId] = useState<string | null>(null);
+  const [errorBuzon, setErrorBuzon] = useState<string>();
+
+  const ninoHoja = hoja.tipo === 'nino' ? ninos.find((x) => x.id === hoja.id) : undefined;
+  const mapaNombres = useMemo(() => new Map(ninos.map((n) => [n.id, n.apodo])), [ninos]);
+
+  const titulo =
+    hoja.tipo === 'nino'
+      ? (ninoHoja?.apodo ?? 'Estudiante')
+      : hoja.tipo === 'timer'
+        ? 'Temporizador con Goma'
+        : hoja.tipo === 'equipos'
+          ? 'Equipos al azar'
+          : hoja.tipo === 'ruido'
+            ? 'Medidor de ruido'
+            : hoja.tipo === 'tareas'
+              ? 'Tareas sin hacer'
+              : hoja.tipo === 'buzon'
+                ? 'Buzón de familias'
+                : 'Guía de Goma';
+
+  const enviarRespuesta = async (msgId: string) => {
+    const texto = (respuestas[msgId] ?? '').trim();
+    if (!texto) return;
+    setEnviandoId(msgId);
+    setErrorBuzon(undefined);
+    try {
+      await responderMensaje(msgId, texto);
+      setRespuestas((prev) => ({ ...prev, [msgId]: '' }));
+      alRecargar();
+    } catch (e) {
+      setErrorBuzon(textoAccion(e));
+    } finally {
+      setEnviandoId(null);
+    }
+  };
+
+  return (
+    <div className="hoja-fondo" onClick={(e) => e.target === e.currentTarget && alCerrar()}>
+      <div className="hoja hoy-hoja" role="dialog" aria-modal="true" aria-labelledby="hoy-hoja-titulo">
+        <div className="hoy-hoja__cabeza">
+          {hoja.tipo === 'nino' && ninoHoja && (
+            <img src={iconoPelota(pelotaDe(ninoHoja.pelota))} alt="" width="44" height="44" />
+          )}
+          <h2 id="hoy-hoja-titulo" className="h3">
+            {titulo}
+          </h2>
+          <button type="button" className="hoy-hoja__cerrar" aria-label="Cerrar" onClick={alCerrar}>
+            ✕
+          </button>
+        </div>
+
+        {hoja.tipo === 'nino' && ninoHoja && (
+          <>
+            <div>
+              <p className="meta" style={{ marginBottom: 8 }}>
+                <strong>1. Carita de ánimo de hoy</strong> (solo la ve usted durante el periodo)
+              </p>
+              <div className="hoy-animo-grid" role="group" aria-label={`Carita de ánimo de ${ninoHoja.apodo}`}>
+                {(['contento', 'tranquilo', 'apoyo'] as const).map((tipo) => (
+                  <button
+                    key={tipo}
+                    type="button"
+                    className="hoy-animo-btn"
+                    data-animo={tipo}
+                    aria-pressed={animoPorNino[ninoHoja.id] === tipo}
+                    onClick={() => void alMarcarAnimo(ninoHoja, tipo)}
+                  >
+                    <CaritaAnimo tipo={tipo} tam={34} />
+                    <span>{NOMBRE_ANIMO[tipo]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="meta" style={{ marginBottom: 8 }}>
+                <strong>2. Entregar una estela</strong> (un toque, con 5 segundos para deshacer)
+              </p>
+              <div className="hoy-estelas-lista">
+                <button type="button" className="hoy-estela-btn" onClick={() => alDarEstela(ninoHoja, 'buen_companero')}>
+                  <span className="hoy-estela-btn__ico hoy-estela-btn__ico--compa" aria-hidden="true">
+                    <Icono nombre="companero" />
+                  </span>
+                  <span className="hoy-estela-btn__texto">
+                    <strong>Buen compañero</strong>
+                    <span>Ayudó, compartió o escuchó al grupo</span>
+                  </span>
+                  <span className="hoy-estela-btn__mas">+1</span>
+                </button>
+
+                <button type="button" className="hoy-estela-btn" onClick={() => alDarEstela(ninoHoja, 'superacion')}>
+                  <span className="hoy-estela-btn__ico hoy-estela-btn__ico--supera" aria-hidden="true">
+                    <Icono nombre="estrella" />
+                  </span>
+                  <span className="hoy-estela-btn__texto">
+                    <strong>Superación</strong>
+                    <span>Se esforzó y volvió a intentarlo</span>
+                  </span>
+                  <span className="hoy-estela-btn__mas">+1</span>
+                </button>
+
+                <button type="button" className="hoy-estela-btn" onClick={() => alDarEstela(ninoHoja, 'participar')}>
+                  <span className="hoy-estela-btn__ico hoy-estela-btn__ico--participa" aria-hidden="true">
+                    <Icono nombre="animo" />
+                  </span>
+                  <span className="hoy-estela-btn__texto">
+                    <strong>Participar</strong>
+                    <span>Levantó la mano o aportó en clase</span>
+                  </span>
+                  <span className="hoy-estela-btn__mas">+1</span>
+                </button>
+
+                <button type="button" className="hoy-estela-btn" onClick={() => alDarEstela(ninoHoja, 'colaborar')}>
+                  <span className="hoy-estela-btn__ico hoy-estela-btn__ico--colabora" aria-hidden="true">
+                    <Icono nombre="grupos" />
+                  </span>
+                  <span className="hoy-estela-btn__texto">
+                    <strong>Colaborar</strong>
+                    <span>Trabajó en equipo con sus compañeros</span>
+                  </span>
+                  <span className="hoy-estela-btn__mas">+1</span>
+                </button>
+              </div>
+            </div>
+
+            <p className="meta">
+              Hoy lleva {estelasPorNino[ninoHoja.id] ?? 0} {(estelasPorNino[ninoHoja.id] ?? 0) === 1 ? 'estela' : 'estelas'}, y recuerde que las estelas confirmadas nunca se quitan y se guardan incluso sin internet.
+            </p>
+          </>
+        )}
+
+        {hoja.tipo === 'timer' && <TemporizadorGoma timer={timer} alProyectar={() => alProyectar('timer')} />}
+
+        {hoja.tipo === 'equipos' && <EquiposAlAzar ninos={ninos} alProyectar={() => alProyectar('equipos')} />}
+
+        {hoja.tipo === 'ruido' && <MedidorRuido alProyectar={() => alProyectar('ruido')} />}
+
+        {hoja.tipo === 'tareas' && (
+          <>
+            {resumen?.tareasAbiertas === null ? (
+              <p className="sec">
+                Las tareas para casa todavía no están activas en esta base de datos, pero el resto del panel funciona con normalidad.
+              </p>
+            ) : !resumen?.tareasAbiertas?.length ? (
+              <p className="sec">No hay tareas pendientes en este momento, así que puede dejar una nueva desde Grupo.</p>
+            ) : (
+              <ul className="hoy-lista-simple">
+                {resumen.tareasAbiertas.map(({ tarea, faltan }) => (
+                  <li key={tarea.id}>
+                    <strong>{tarea.mision_id}</strong>
+                    <span className="meta">
+                      {faltan.length === 0
+                        ? 'Todos los niños del grupo ya jugaron esta tarea.'
+                        : `Faltan ${faltan.length}: ${faltan.map((n) => n.apodo).join(', ')}`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="meta">Esta información es privada para usted y nunca aparece cuando proyecta en el salón.</p>
+            {grupo && (
+              <Boton variante="primario" ancho ruta={rutaGrupo(grupo.id)} onClick={alCerrar}>
+                Gestionar tareas en Grupo
+              </Boton>
+            )}
+          </>
+        )}
+
+        {hoja.tipo === 'buzon' && (
+          <>
+            {resumen?.buzonPendiente === null ? (
+              <p className="sec">
+                El buzón de familias se activa con la migración 021, pero mientras tanto puede seguir usando el resto del panel.
+              </p>
+            ) : !resumen?.buzonPendiente?.length ? (
+              <p className="sec">No tiene mensajes pendientes en el buzón de familias hoy.</p>
+            ) : (
+              <ul className="hoy-lista-simple">
+                {resumen.buzonPendiente.map((m) => (
+                  <li key={m.id}>
+                    <strong>Familia de {mapaNombres.get(m.estudiante_id ?? '') ?? 'un estudiante'}</strong>
+                    <p>{m.mensaje}</p>
+                    <div className="campo">
+                      <label htmlFor={`resp-hoy-${m.id}`}>Respuesta rápida</label>
+                      <input
+                        id={`resp-hoy-${m.id}`}
+                        type="text"
+                        value={respuestas[m.id] ?? ''}
+                        disabled={sinRed || enviandoId === m.id}
+                        placeholder="Escriba una respuesta breve…"
+                        onChange={(e) => setRespuestas((prev) => ({ ...prev, [m.id]: e.target.value }))}
+                      />
+                    </div>
+                    <Boton
+                      variante="primario"
+                      disabled={sinRed || enviandoId === m.id || !(respuestas[m.id] ?? '').trim()}
+                      onClick={() => void enviarRespuesta(m.id)}
+                    >
+                      {enviandoId === m.id ? 'Enviando…' : 'Enviar respuesta'}
+                    </Boton>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {errorBuzon && (
+              <p className="mensaje mensaje--error" role="alert">
+                {errorBuzon}
+              </p>
+            )}
+            {grupo && (
+              <Boton ancho ruta={rutaGrupo(grupo.id, '/mi-dia')} onClick={alCerrar}>
+                Abrir Mi día y buzón completo
+              </Boton>
+            )}
+          </>
+        )}
+
+        {hoja.tipo === 'goma' && (
+          <>
+            <h3 className="h3">{hoja.nodo.pregunta}</h3>
+            {hoja.nodo.respuesta.map((p, i) => (
+              <p key={i} className="sec">
+                {p}
+              </p>
+            ))}
+            {hoja.nodo.ir && (
+              <Boton
+                variante="primario"
+                ancho
+                onClick={() => {
+                  navegar(hoja.nodo.ir!.ruta);
+                  alCerrar();
+                }}
+              >
+                {hoja.nodo.ir.etiqueta}
+              </Boton>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

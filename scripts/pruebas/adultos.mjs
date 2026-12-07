@@ -61,13 +61,13 @@ try {
     comprobar(await p.locator('#clave').getAttribute('type') === 'text', '"Ver" muestra la contraseña');
     await p.fill('#clave', 'bien');
     await p.click('button:has-text("Entrar")');
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     comprobar(ruta(p) === '/docente', `docente entra y cae en ${ruta(p)}`);
     const guardada = await p.evaluate((k) => JSON.parse(localStorage.getItem(k)), LLAVE_ADULTO);
     comprobar(guardada?.perfil?.rol === 'docente' && !JSON.stringify(guardada).includes('bien'), 'la sesión guarda el rol y nunca la contraseña');
     for (const ajena of ['/colegio', '/plataforma/cartillas', '/adultos']) {
       await p.goto(url(ajena));
-      await p.waitForSelector('h1:has-text("Inicio")');
+      await p.waitForSelector('h1:has-text("Hoy")');
       comprobar(ruta(p) === '/docente', `docente que abre ${ajena} vuelve a /docente`);
     }
     await p.click('nav >> text=Más');
@@ -146,7 +146,7 @@ try {
     // Token vencido y Supabase inalcanzable: entra con lo último guardado, solo lectura.
     const { c, p, errores } = await abrirAdultos(navegador, { sesion: sesionAdulto('docente', { vence: Date.now() - 1000 }), extra: () => ({ abortar: true }) });
     await p.goto(url('/adultos'));
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForSelector('.aviso-red');
     comprobar(ruta(p) === '/docente' && (await p.locator('.aviso-red').textContent()).includes('No hay conexión'), 'con sesión y sin red: entra a su inicio con la banda de sin conexión');
     await p.screenshot({ path: `${CAPTURAS}/adultos-docente-sin-red-390.png` });
@@ -184,7 +184,7 @@ try {
     await p.fill('#clave-nueva', 'una clave larga');
     await p.screenshot({ path: `${CAPTURAS}/adultos-clave-nueva-390.png` });
     await p.click('button:has-text("Guardar y entrar")');
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     comprobar(ruta(p) === '/docente' && pedidos.some((x) => x.metodo === 'PUT' && x.ruta === '/auth/v1/user'), 'guarda la contraseña y entra a /docente');
     await c.close();
   }
@@ -215,7 +215,7 @@ try {
     await p.screenshot({ path: `${CAPTURAS}/adultos-invitacion-390.png` });
     await p.fill('#clave-nueva', 'una clave larga');
     await p.click('button:has-text("Guardar y entrar")');
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     comprobar(ruta(p) === '/docente', 'tras la invitación entra a /docente');
     await c.close();
   }

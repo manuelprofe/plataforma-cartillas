@@ -8,6 +8,28 @@ import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Token
 export { configurada, ErrorCuenta, type Falla } from '../supabase';
 
 const LLAVE = 'pc_adulto_v1';
+const LLAVE_CORREO = 'pc_adulto_correo_v1';
+
+/** Correo recordado en este aparato (nunca guarda la contraseña). */
+export function correoRecordado(): string {
+  try {
+    const v = localStorage.getItem(LLAVE_CORREO);
+    return typeof v === 'string' ? v.trim() : '';
+  } catch {
+    return '';
+  }
+}
+
+/** Guarda u olvida únicamente el correo en este aparato (jamás la contraseña). */
+export function guardarCorreoRecordado(correo: string | null) {
+  try {
+    const limpio = correo?.trim() ?? '';
+    if (limpio) localStorage.setItem(LLAVE_CORREO, limpio);
+    else localStorage.removeItem(LLAVE_CORREO);
+  } catch {
+    // Sin almacenamiento: el correo no se recuerda al volver a entrar.
+  }
+}
 
 export type Rol = 'dueno' | 'coordinador' | 'docente';
 export interface Perfil {

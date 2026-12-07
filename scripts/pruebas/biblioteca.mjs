@@ -22,10 +22,15 @@ try {
     const ir = async (r) => { await p.goto(new URL(r, URL_APP).href); await p.waitForLoadState('networkidle'); };
 
     await ir('/docente');
-    comprobar(await p.getByText('Primeros pasos').isVisible(), `${ancho}: Inicio muestra Primeros pasos`);
-    await p.getByRole('link', { name: /^Biblioteca/ }).first().click();
+    if (ancho < 1024) {
+      await p.locator('nav.pestanas a:has-text("Más")').click();
+      await p.waitForSelector('h1:has-text("Más")');
+      await p.locator('main').getByRole('link', { name: /^Biblioteca/ }).first().click();
+    } else {
+      await p.locator('nav.pestanas').getByRole('link', { name: /^Biblioteca/ }).first().click();
+    }
     await p.waitForURL(/\/docente\/biblioteca$/);
-    comprobar(true, `${ancho}: Inicio lleva a la biblioteca`);
+    comprobar(true, `${ancho}: acceso a la biblioteca desde ${ancho < 1024 ? 'Más' : 'el menú lateral'}`);
     await p.waitForSelector('a[href$="/doc/calcomanias"]');
     comprobar(await p.getByText(/La historia: .+/).isVisible() && (await p.locator('a[href*="/docente/biblioteca/doc/"]').count()) === 4, `${ancho}: la portada toma la historia y los fundamentos de la cartilla`);
     await p.screenshot({ path: `${CAPTURAS}/bib-${ancho}-inicio.png`, fullPage: true });
@@ -89,8 +94,12 @@ try {
     await p.screenshot({ path: `${CAPTURAS}/bib-${ancho}-doc.png` });
 
     await ir('/docente');
-    comprobar(await p.locator('nav.pestanas').getByRole('link', { name: /Biblioteca/ }).isVisible(), `${ancho}: Biblioteca está en las pestañas`);
-    comprobar((await p.locator('nav.pestanas a:visible').count()) <= 6 || ancho >= 1024, `${ancho}: no más de 6 pestañas en celular`);
+    if (ancho < 1024) {
+      const tabs = await p.locator('nav.pestanas a:visible').allInnerTexts();
+      comprobar(tabs.join(',') === 'Hoy,Grupo,Cartillas,Más', `${ancho}: 4 botones fijos abajo en celular (${tabs.join(', ')})`);
+    } else {
+      comprobar(await p.locator('nav.pestanas').getByRole('link', { name: /Biblioteca/ }).isVisible(), `${ancho}: Biblioteca está en el menú lateral`);
+    }
     comprobar(errores.length === 0, `${ancho}: sin errores (${errores.join(' | ')})`);
     await c.close();
   }

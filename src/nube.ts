@@ -3,7 +3,8 @@
 // carga de `/`. El aparato tiene una sesión anónima propia (no la del adulto, que vive en otra
 // llave): con ella `entrar_estudiante` une a cada niño con este aparato (varios por aparato).
 import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from './supabase';
-import { anotarIntento, cartillaActual, leerCola, mezclarNube, quitarDeCola, type AvanceNube } from './progreso';
+import { anotarIntento, cartillaActual, leerCola, leerPelotasPendientes, mezclarNube, quitarDeCola, quitarPelotaPendiente, type AvanceNube } from './progreso';
+import { esDisenoPelota } from './pelotas';
 import type { Busqueda, Cara, Entrada, TareaNino } from './perfiles';
 import { esFaltaMigracion, type DatosMiDiaFamilia, type MensajeBuzon } from './horarioEscolar';
 
@@ -114,18 +115,35 @@ export async function subir(): Promise<void> {
       else anotarIntento(envio.id);
     }
   }
+  await subirPelotas();
   for (const id of tocados) await traer(id).catch(() => undefined);
+}
+
+/** Sube los diseños de pelota elegidos por niños con tarjeta (migración 022). Sin la 022 se calla sin errores. */
+export async function subirPelotas(): Promise<void> {
+  const pendientes = leerPelotasPendientes();
+  for (const [estudiante, pelota] of Object.entries(pendientes)) {
+    try {
+      await rpc('guardar_pelota', { p_estudiante: estudiante, p_pelota: pelota });
+      quitarPelotaPendiente(estudiante);
+    } catch (e) {
+      if (esRed(e) || esFaltaMigracion(e)) return;
+      quitarPelotaPendiente(estudiante);
+    }
+  }
 }
 
 /** Trae lo que la cuenta tiene en Supabase de una cartilla (por omisión, la cargada) y lo suma al progreso del aparato. */
 export async function traer(estudiante: string, cartilla = cartillaActual()): Promise<void> {
   if (!cartilla) return;
   const filtro = `estudiante_id=eq.${encodeURIComponent(estudiante)}&cartilla_id=eq.${encodeURIComponent(cartilla)}`;
-  const [misiones, estrellas] = await Promise.all([
+  const [misiones, estrellas, filaEst] = await Promise.all([
     leer<AvanceNube['misiones'][number]>('progreso_misiones', `select=mision_id,veces,mejor_errores,autoeval&${filtro}`),
     leer<AvanceNube['estrellas'][number]>('estrellas', `select=id,motivo,cantidad,mision_id,creado,otorgada_por&${filtro}`),
+    leer<{ pelota?: string | null }>('estudiantes', `select=pelota&id=eq.${encodeURIComponent(estudiante)}`).catch(() => []),
   ]);
-  mezclarNube(estudiante, { misiones, estrellas });
+  const pelota = filaEst[0]?.pelota;
+  mezclarNube(estudiante, { misiones, estrellas, ...(esDisenoPelota(pelota) ? { pelota } : {}) });
 }
 
 /** Tareas vigentes del grupo de un niño de este aparato (`mis_tareas`, migración 016). */

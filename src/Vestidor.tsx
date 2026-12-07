@@ -6,6 +6,7 @@ import { Calcomania } from './Calcomania';
 import type { Accesorio, Estela, Heroe, Ranura } from './tipos';
 import { activarAudio, fijarSilencio, sonar, sonarBum, useSilencio } from './audio';
 import { elegirEstela, elegirPelota, useProgreso } from './progreso';
+import { sincronizar } from './perfiles';
 import { DISENOS_PELOTA, ESTELAS_PELOTA, iconoPelota, pelotaDe, resolverEstelaPelota, type DisenoPelota } from './pelotas';
 import { Pelota } from './Pelota';
 
@@ -43,6 +44,7 @@ export function Vestidor({ estelas, estrellas, alTocarCerrada, onCerrar }: Props
   const seleccionarPelota = (id: DisenoPelota) => {
     activarAudio();
     elegirPelota(id);
+    void sincronizar();
     sonarBum();
     setReboteExtra((n) => n + 1);
   };

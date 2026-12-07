@@ -6,14 +6,17 @@ import { dibujo, NOMBRE } from '../marca';
 import { StrictMode, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Fila, Hueco, Panel, type Seccion } from './base';
-import { aceptarEnlace, cambiarClave, correoDeSesion, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
+import { Boton, Cascaron, Encabezado, Fila, Hueco, Panel, Vacio, type Seccion } from './base';
+import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
-import { Campo, correoValido, useTitulo } from './comun';
+import { Campo, Cargado, correoValido, useCarga, useTitulo } from './comun';
 import { PaginaDueno } from './Plataforma';
-import { DocenteInicio, MisGrupos, PaginaGrupo } from './PanelDocente';
+import { MisGrupos, PaginaGrupo } from './PanelDocente';
+import { PanelHoy } from './PanelHoy';
 import { PaginaMiDiaDocente } from './PanelMiDia';
+import { InformePeriodo } from './tablero/Informe';
+import { ConCortina } from './docenteComun';
 import { MiMes } from './calendario/MiMes';
 import { GomaGuia } from './goma/Goma';
 import { fuenteJuegos, Sala } from '../sala/Sala';
@@ -25,7 +28,7 @@ import { MaterialPagina, Planear, PlanTema, TemaMateriales, TemaPensum } from '.
 import { Armador, PlaneacionArmada } from '../armador/Armador';
 import { Biblioteca } from './Biblioteca';
 import { useCartillaMateriales } from '../materiales/datos';
-import { olvidarLecturas } from './docente';
+import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 
 /** Resultado de leer la sesión que traen los enlaces de los correos (se lee antes de pintar). */
@@ -195,7 +198,9 @@ function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string
  */
 function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'administrador' }) {
   const [ver, setVer] = useState(false);
-  const [correo, setCorreo] = useState('');
+  const recordadoInicial = puerta === 'colegio' ? correoRecordado() : '';
+  const [correo, setCorreo] = useState(recordadoInicial);
+  const [recordar, setRecordar] = useState(Boolean(recordadoInicial));
   const [clave, setClave] = useState('');
   const [errores, setErrores] = useState<{ correo?: string; clave?: string; general?: string }>({});
   const [enviando, setEnviando] = useState(false);
@@ -224,6 +229,9 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
     setEnviando(true);
     try {
       await entrar(correo, clave);
+      if (puerta === 'colegio') {
+        guardarCorreoRecordado(recordar ? correo.trim() : null);
+      }
     } catch (falla) {
       const texto = textoFalla(falla, 'entrar');
       setErrores(falla instanceof ErrorCuenta && falla.falla === 'credenciales' ? { clave: texto } : { general: texto });
@@ -241,6 +249,28 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
       )}
       <Campo id="correo" etiqueta="Correo" tipo="email" autoComplete="username" valor={correo} alCambiar={setCorreo} error={errores.correo} />
       <Campo id="clave" etiqueta="Contraseña" autoComplete="current-password" valor={clave} alCambiar={setClave} error={errores.clave} ver={{ activo: ver, alternar: () => setVer(!ver) }} />
+      {puerta === 'colegio' && (
+        <label className="recordar-correo">
+          <span className="casilla">
+            <input
+              type="checkbox"
+              id="recordar-correo"
+              checked={recordar}
+              onChange={(e) => {
+                setRecordar(e.target.checked);
+                if (!e.target.checked) guardarCorreoRecordado(null);
+              }}
+            />
+            <span className="casilla__caja" aria-hidden="true">
+              <Icono nombre="marca" />
+            </span>
+          </span>
+          <span className="recordar-correo__texto">
+            <strong>Recordar mi correo en este aparato</strong>
+            <span className="meta">Solo guarda su correo para entrar con menos pasos, nunca la contraseña.</span>
+          </span>
+        </label>
+      )}
       <Boton variante="primario" ancho tipo="submit" disabled={enviando}>
         {enviando ? 'Entrando…' : 'Entrar'}
       </Boton>
@@ -477,9 +507,14 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   );
 }
 
-/** Cuenta del adulto: nombre, correo, rol y salir. */
+/** Cuenta del adulto: nombre, correo, rol, recordar correo, sesión larga y salir. */
 function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string; etiqueta: string } }) {
   useTitulo('Cuenta');
+  const [recordar, setRecordar] = useState(() => Boolean(correoRecordado()));
+  const alternarRecordar = (activo: boolean) => {
+    setRecordar(activo);
+    guardarCorreoRecordado(activo ? (cuenta.correo ?? '') : null);
+  };
   return (
     <>
       <Encabezado titulo="Cuenta" volver={volver} />
@@ -488,6 +523,36 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
         <Fila titulo={NOMBRE_ROL[cuenta.perfil.rol]} detalle="Rol en la plataforma" />
         <Fila alTocar={cerrarSesion} icono="salir" titulo="Salir" detalle="Cierra la sesión en este aparato" />
       </Panel>
+      {cuenta.perfil.rol !== 'dueno' && (
+        <Panel titulo="Menos clics en este aparato">
+          <label className="recordar-correo">
+            <span className="casilla">
+              <input
+                type="checkbox"
+                id="cuenta-recordar-correo"
+                checked={recordar}
+                onChange={(e) => alternarRecordar(e.target.checked)}
+              />
+              <span className="casilla__caja" aria-hidden="true">
+                <Icono nombre="marca" />
+              </span>
+            </span>
+            <span className="recordar-correo__texto">
+              <strong>Recordar mi correo al entrar</strong>
+              <span className="meta">
+                Solo guarda su correo en este aparato para entrar con menos pasos, nunca la contraseña.
+              </span>
+            </span>
+          </label>
+          <div className="recordar-correo" style={{ cursor: 'default' }}>
+            <span className="recordar-correo__texto">
+              <strong>Sesión larga en su aparato</strong>
+              <span className="meta">Activa en este navegador, así que no le pide clave cada mañana mientras no cierre sesión.</span>
+            </span>
+            <span className="hoy-etiqueta">Activa</span>
+          </div>
+        </Panel>
+      )}
     </>
   );
 }
@@ -495,17 +560,25 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
 // ---------------------------------------------------------------- Docente (/docente)
 
 const DOCENTE: Seccion[] = [
-  { ruta: '/docente', etiqueta: 'Inicio', icono: 'inicio' },
-  { ruta: '/docente/grupos', etiqueta: 'Grupos', icono: 'grupos' },
-  { ruta: '/docente/planear', etiqueta: 'Planear', icono: 'planear' },
+  { ruta: '/docente', etiqueta: 'Hoy', icono: 'inicio', zona: 'hoy' },
+  { ruta: '/docente/grupos', etiqueta: 'Grupo', icono: 'grupos', zona: 'grupo' },
+  { ruta: '/docente/planear', etiqueta: 'Cartillas', icono: 'materiales', zona: 'cartillas', activaEn: ['/docente/temas'] },
   { ruta: '/docente/mi-dia', etiqueta: 'Mi día y buzón', icono: 'buzon', solo: 'computador' },
   { ruta: '/docente/calendario', etiqueta: 'Mi mes', icono: 'calendario', solo: 'computador' },
-  { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos' },
-  { ruta: '/docente/biblioteca', etiqueta: 'Biblioteca', icono: 'documento' },
+  { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos', solo: 'computador' },
+  { ruta: '/docente/biblioteca', etiqueta: 'Biblioteca', icono: 'documento', solo: 'computador' },
+  { ruta: '/docente/informe', etiqueta: 'Informe', icono: 'uso', solo: 'computador' },
   { ruta: '/proyectar', etiqueta: 'Proyectar', icono: 'proyectar', solo: 'computador' },
   { ruta: '/docente/ayuda', etiqueta: 'Ayuda', icono: 'ayuda', solo: 'computador' },
   { ruta: '/docente/cuenta', etiqueta: 'Cuenta', icono: 'cuenta', solo: 'computador' },
-  { ruta: '/docente/mas', etiqueta: 'Más', icono: 'mas', solo: 'celular', activaEn: ['/docente/mi-dia', '/docente/calendario', '/docente/ayuda', '/docente/cuenta'] },
+  {
+    ruta: '/docente/mas',
+    etiqueta: 'Más',
+    icono: 'mas',
+    zona: 'mas',
+    solo: 'celular',
+    activaEn: ['/docente/mi-dia', '/docente/calendario', '/docente/juegos', '/docente/biblioteca', '/docente/informe', '/docente/ayuda', '/docente/cuenta'],
+  },
 ];
 
 const SIN_RED_DOCENTE = 'No hay conexión, pero lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
@@ -544,7 +617,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
 function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas: string[]; cuenta: Dentro; sinRed: boolean }) {
   switch (seccion) {
     case '':
-      return <DocenteInicio colegioId={cuenta.perfil.colegio_id} />;
+      return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />;
     case 'grupos':
       return mas[0] ? <PaginaGrupo resto={mas} sinRed={sinRed} /> : <MisGrupos sinRed={sinRed} />;
     case 'planear':
@@ -561,6 +634,8 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
       return <MiMes mes={mas[0]} />;
     case 'mi-dia':
       return <PaginaMiDiaDocente sinRed={sinRed} />;
+    case 'informe':
+      return <PaginaInformeDocente docente={cuenta.perfil.nombre} />;
     case 'ayuda':
       return <SeccionVacia titulo="Ayuda" hueco="Aquí irá la guía de uso de la plataforma" />;
     case 'cuenta':
@@ -572,17 +647,64 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
   }
 }
 
+/** Atajo al Informe de periodo desde Más o la barra lateral del docente. */
+function PaginaInformeDocente({ docente }: { docente: string }) {
+  useTitulo('Informe');
+  const grupos = useCarga(cargarGrupos, 'grupos');
+  const [elegido, setElegido] = useState<string | null>(null);
+  const lista = grupos.datos ?? [];
+  const grupo = lista.find((g) => g.id === elegido) ?? lista[0] ?? null;
+  const ninos = useCarga(
+    () => (grupo ? cargarNinos(grupo.id) : Promise.resolve([])),
+    `informe-ninos-${grupo?.id ?? 'ninguno'}`,
+  );
+  const activos = (ninos.datos ?? []).filter((n) => !n.archivado_en);
+
+  if (!grupos.datos) return <Cargado carga={grupos}>{() => null}</Cargado>;
+  if (!grupo) {
+    return (
+      <>
+        <Encabezado titulo="Informe de periodo" />
+        <Panel>
+          <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo en Grupo para consultar e imprimir el informe de periodo cuando los niños jueguen con su tarjeta.">
+            <Boton variante="primario" icono="crear" ruta="/docente/grupos">
+              Ir a Grupo
+            </Boton>
+          </Vacio>
+        </Panel>
+      </>
+    );
+  }
+  return (
+    <ConCortina>
+      {lista.length > 1 && (
+        <div className="hoy-grupos-bar no-imprimir" role="group" aria-label="Elegir grupo para el informe">
+          {lista.map((g) => (
+            <button key={g.id} type="button" className="hoy-chip" aria-pressed={grupo.id === g.id} onClick={() => setElegido(g.id)}>
+              {g.nombre}
+            </button>
+          ))}
+        </div>
+      )}
+      <Cargado carga={ninos}>{() => <InformePeriodo grupo={grupo} ninos={activos} docente={docente} />}</Cargado>
+    </ConCortina>
+  );
+}
+
 function DocenteMas() {
   useTitulo('Más');
   return (
     <>
-      <Encabezado titulo="Más" />
+      <Encabezado titulo="Más" meta="Mi día y buzón, Biblioteca, Informe, Cuenta y demás secciones" />
       <Panel filas>
         <Fila ruta="/docente/mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes, novedades y mensajes de las familias" />
+        <Fila ruta="/docente/biblioteca" icono="documento" titulo="Biblioteca" detalle="La historia, recursos por tema, actividades y fundamentos" />
+        <Fila ruta="/docente/informe" icono="uso" titulo="Informe de periodo" detalle="Resumen sin rankings del grupo y hojas para las familias" />
         <Fila ruta="/docente/calendario" icono="calendario" titulo="Mi mes" detalle="Calendario con sus clases y planeaciones" />
+        <Fila ruta="/docente/juegos" icono="juegos" titulo="Juegos" detalle="Sala de juegos de las cartillas y sus juegos armados" />
         <Fila ruta="/proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos y láminas en el tablero o el televisor" />
         <Fila ruta="/docente/ayuda" icono="ayuda" titulo="Ayuda" />
-        <Fila ruta="/docente/cuenta" icono="cuenta" titulo="Cuenta" />
+        <Fila ruta="/docente/cuenta" icono="cuenta" titulo="Cuenta" detalle="Recordar correo, sesión larga y datos de su cuenta" />
         <Fila alTocar={cerrarSesion} icono="salir" titulo="Salir" />
       </Panel>
     </>

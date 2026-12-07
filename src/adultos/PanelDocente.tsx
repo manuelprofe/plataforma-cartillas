@@ -201,21 +201,27 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
       <Cargado carga={grupos}>
         {(lista) => (
           <>
-            {lista.length === 0 ? (
-              <Panel>
-                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos, aunque si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
-              </Panel>
-            ) : (
-              <Panel filas>
-                {lista.map((g) => (
-                  <Fila key={g.id} ruta={rutaGrupo(g.id)} titulo={g.nombre} detalle={`${g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`} fin={<span className="codigo-chico">{g.codigo}</span>} />
-                ))}
-              </Panel>
-            )}
-            <Panel titulo="Crear un grupo">
-              <FormGrupo sinRed={sinRed} />
-            </Panel>
-            <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
+            <div className="adultos-par">
+              <div className="adultos-col">
+                {lista.length === 0 ? (
+                  <Panel>
+                    <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos, aunque si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
+                  </Panel>
+                ) : (
+                  <Panel filas>
+                    {lista.map((g) => (
+                      <Fila key={g.id} ruta={rutaGrupo(g.id)} titulo={g.nombre} detalle={`${g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`} fin={<span className="codigo-chico">{g.codigo}</span>} />
+                    ))}
+                  </Panel>
+                )}
+                <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
+              </div>
+              <div className="adultos-col">
+                <Panel titulo="Crear un grupo">
+                  <FormGrupo sinRed={sinRed} />
+                </Panel>
+              </div>
+            </div>
           </>
         )}
       </Cargado>
@@ -379,68 +385,74 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
         </div>
       </Panel>
 
-      <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
-
-      <Panel titulo="Niños" filas>
-        {ninos.length === 0 ? (
-          <div className="panel__relleno">
-            <Vacio titulo={`Aquí aparecerán los niños de ${grupo.nombre}`} texto="Escriba solo el apodo o el primer nombre, sin apellidos.">
-              <Boton variante="primario" icono="crear" onClick={() => campo.current?.focus()}>
-                Agregar niños
-              </Boton>
-            </Vacio>
-          </div>
-        ) : (
-          <>
-            <ul className="lista">
-              {ninos.map((n) => (
-                <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
-              ))}
-            </ul>
-            {sinAutorizar > 0 && (
-              <p className="meta panel__relleno">
-                {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada, y sin ella no entra con tarjeta, aunque juega sin cuenta y en clase hace todo igual.
-              </p>
+      <div className="adultos-par">
+        <div className="adultos-col">
+          <Panel titulo="Niños" filas>
+            {ninos.length === 0 ? (
+              <div className="panel__relleno">
+                <Vacio titulo={`Aquí aparecerán los niños de ${grupo.nombre}`} texto="Escriba solo el apodo o el primer nombre, sin apellidos.">
+                  <Boton variante="primario" icono="crear" onClick={() => campo.current?.focus()}>
+                    Agregar niños
+                  </Boton>
+                </Vacio>
+              </div>
+            ) : (
+              <>
+                <ul className="lista">
+                  {ninos.map((n) => (
+                    <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
+                  ))}
+                </ul>
+                {sinAutorizar > 0 && (
+                  <p className="meta panel__relleno">
+                    {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada, y sin ella no entra con tarjeta, aunque juega sin cuenta y en clase hace todo igual.
+                  </p>
+                )}
+              </>
             )}
-          </>
-        )}
-      </Panel>
+          </Panel>
 
-      <Panel titulo="Agregar niños">
-        <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
-      </Panel>
+          {archivados.length > 0 && (
+            <Panel titulo="Niños archivados" filas>
+              <ul className="lista">
+                {archivados.map((n) => (
+                  <li key={n.id} className="item archivado">
+                    <span className="nino__fila">
+                      <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                      <span className="nino__apodo">{n.apodo}</span>
+                    </span>
+                    <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
+                      Devolver al grupo
+                    </Boton>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+        </div>
 
-      {archivados.length > 0 && (
-        <Panel titulo="Niños archivados" filas>
-          <ul className="lista">
-            {archivados.map((n) => (
-              <li key={n.id} className="item archivado">
-                <span className="nino__fila">
-                  <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
-                  <span className="nino__apodo">{n.apodo}</span>
-                </span>
-                <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
-                  Devolver al grupo
-                </Boton>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
+        <div className="adultos-col">
+          <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
 
-      <Panel titulo="Archivar el grupo">
-        <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
-        <Confirmar
-          etiqueta="Archivar el grupo"
-          pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
-          si="Sí, archivar"
-          disabled={sinRed}
-          alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
-        />
-        <p className="mensaje mensaje--error" role="alert">
-          {errorArchivo}
-        </p>
-      </Panel>
+          <Panel titulo="Agregar niños">
+            <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
+          </Panel>
+
+          <Panel titulo="Archivar el grupo">
+            <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
+            <Confirmar
+              etiqueta="Archivar el grupo"
+              pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
+              si="Sí, archivar"
+              disabled={sinRed}
+              alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
+            />
+            <p className="mensaje mensaje--error" role="alert">
+              {errorArchivo}
+            </p>
+          </Panel>
+        </div>
+      </div>
     </>
   );
 }

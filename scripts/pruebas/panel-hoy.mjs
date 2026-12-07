@@ -10,7 +10,11 @@
 //   6. Recordar correo al entrar (nunca la contraseña) y sincronización de pelota desde el aparato del niño.
 //   7. Sin migración 022: todo sigue funcionando con aviso amable y sin errores en consola.
 // Uso: `npm run build`, luego `node scripts/pruebas/panel-hoy.mjs`.
-import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, sesionAdulto, simularSupabase } from './comun.mjs';
+import { mkdirSync } from 'node:fs';
+import { chromium, servir, abrir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, FAROLES, conMisiones, sesionAdulto, simularSupabase } from './comun.mjs';
+
+const CAPTURAS_REPO = 'scripts/pruebas/capturas';
+mkdirSync(CAPTURAS_REPO, { recursive: true });
 
 const url = (r) => new URL(r, URL_APP).href;
 const fallos = [];
@@ -164,9 +168,31 @@ try {
     comprobar(tabs.join(',') === 'Hoy,Grupo,Cartillas,Más', `celular 390: 4 botones fijos abajo (${tabs.join(', ')})`);
 
     // Toques >= 56 px y sin desborde en 390 px.
-    const med = await medir(p, '.hoy-chip, .hoy-kpi, .hoy-herramienta, .nino-pelota-card, .hoy-aviso-goma__cerrar, .hoy-clase-panel .boton, nav.pestanas a');
+    const med = await medir(p, '.hoy-chip, .hoy-kpi, .hoy-herramienta, .hoy-brujula-movil, .nino-pelota-card, .hoy-aviso-goma__cerrar, .hoy-clase-panel .boton, nav.pestanas a');
     comprobar(!med.desborde && med.toque >= 56, `Hoy a 390 px: sin desborde, toque mínimo ${Math.round(med.toque)} px (>= 56)`);
     await foto(p, '01-hoy-390');
+
+    // Brújula del profe en celular: tarjeta visible en Hoy, abre en 1 toque con el mismo contenido que en PC.
+    const brujulaBtn = p.locator('[data-abrir-brujula="si"]');
+    comprobar(await brujulaBtn.isVisible(), 'celular 390: tarjeta "Brújula del profe" visible en Hoy');
+    await brujulaBtn.click();
+    await p.waitForSelector('[data-hoja-brujula="si"]');
+    const brujulaTxt = await p.locator('.hoy-hoja').innerText();
+    const medBrujula = await medir(p, '.hoy-hoja button, .hoy-hoja a');
+    comprobar(
+      brujulaTxt.includes('Brújula del profe') &&
+      brujulaTxt.includes('1. Inicio (10 min)') &&
+      brujulaTxt.includes('2. Desarrollo (25 min)') &&
+      brujulaTxt.includes('3. Cierre (10 min)') &&
+      brujulaTxt.includes('Proyectar el salón') &&
+      brujulaTxt.includes('Lista de Transición A') &&
+      brujulaTxt.includes('Hoy ·'),
+      'celular 390: Brújula abre en 1 toque con el mismo contenido que en PC',
+    );
+    comprobar(!medBrujula.desborde && medBrujula.toque >= 56, `celular 390: Brújula sin desborde, toque mínimo ${Math.round(medBrujula.toque)} px (>= 56)`);
+    await p.screenshot({ path: `${CAPTURAS_REPO}/hoy-brujula-390.png` });
+    await p.click('.hoy-hoja__cerrar');
+    await p.waitForSelector('[data-hoja-brujula="si"]', { state: 'detached' });
 
     // Aviso único de Goma del día: se oculta y se vuelve a abrir.
     await p.waitForSelector('.hoy-aviso-goma');
@@ -290,8 +316,9 @@ try {
       !proyTxt.includes('Tranquilo') &&
       !proyTxt.includes('Necesita apoyo') &&
       !proyTxt.includes('Tareas sin hacer') &&
-      !proyTxt.includes('Familia de Isabela'),
-      'al proyectar se ven las pelotas, apodos y estelas del día, nunca caritas de ánimo ni alertas ni buzón',
+      !proyTxt.includes('Familia de Isabela') &&
+      !proyTxt.includes('Brújula del profe'),
+      'al proyectar se ven las pelotas, apodos y estelas del día, nunca caritas de ánimo, alertas, buzón ni Brújula',
     );
 
     // Al terminar proyección reaparece la cortina de privacidad antes de mostrar Hoy.
@@ -317,7 +344,7 @@ try {
     await c.close();
   }
 
-  // 2. PC 1280 px: menú lateral y la Brújula del profe a la derecha.
+  // 2. PC 1280 px y 1440 px: menú lateral, Brújula a la derecha y contenido usando >= 85 % del ancho.
   {
     const base = nuevaBase();
     const { c, p, errores } = await abrirDocente(navegador, base, { ancho: 1280, alto: 840 });
@@ -334,6 +361,86 @@ try {
     await foto(p, '05-hoy-1280');
     comprobar(!errores.length, `PC 1280 sin errores (${errores.join(' | ')})`);
     await c.close();
+  }
+
+  // 2b. PC 1440 px: Hoy, Grupo y Familia usan al menos el 85 % del ancho sin desborde + capturas.
+  {
+    const base = nuevaBase();
+    const { c, p, errores } = await abrirDocente(navegador, base, { ancho: 1440, alto: 900 });
+    await p.goto(url('/docente'));
+    await p.waitForSelector('.hoy-brujula');
+    await p.waitForSelector('[data-cuadricula-hoy="si"] .nino-pelota-card');
+    const anchoHoy = await p.evaluate(() => {
+      const main = document.querySelector('main.contenido');
+      const kpis = [...document.querySelectorAll('.hoy-kpi')].map((el) => Math.round(el.getBoundingClientRect().top));
+      const unaFilaKpis = kpis.length === 4 && Math.max(...kpis) - Math.min(...kpis) <= 4;
+      const rect = main ? main.getBoundingClientRect() : null;
+      return {
+        pct: rect ? (rect.width / window.innerWidth) * 100 : 0,
+        desborde: document.documentElement.scrollWidth > window.innerWidth,
+        unaFilaKpis,
+      };
+    });
+    comprobar(!anchoHoy.desborde && anchoHoy.pct >= 85, `Hoy a 1440 px usa ${anchoHoy.pct.toFixed(1)} % del ancho (>= 85 %) sin desborde`);
+    comprobar(anchoHoy.unaFilaKpis, 'Hoy a 1440 px: las 4 tarjetas de alertas quedan en una sola fila');
+    await p.screenshot({ path: `${CAPTURAS_REPO}/hoy-1440.png` });
+
+    // Grupo a 1440 px
+    await p.goto(url('/docente/grupos/g1'));
+    await p.waitForSelector('h1:has-text("Grupo Transición A")');
+    const anchoGrupo = await p.evaluate(() => {
+      const main = document.querySelector('main.contenido');
+      const rect = main ? main.getBoundingClientRect() : null;
+      return {
+        pct: rect ? (rect.width / window.innerWidth) * 100 : 0,
+        desborde: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+    comprobar(!anchoGrupo.desborde && anchoGrupo.pct >= 85, `Grupo a 1440 px usa ${anchoGrupo.pct.toFixed(1)} % del ancho (>= 85 %) sin desborde`);
+    await p.screenshot({ path: `${CAPTURAS_REPO}/grupo-1440.png` });
+    comprobar(!errores.length, `PC 1440 (Hoy y Grupo) sin errores (${errores.join(' | ')})`);
+    await c.close();
+
+    // Familia a 1440 px
+    const progFam = conMisiones(FAROLES.slice(0, 7), {
+      ayudados: ['caro', 'tito'],
+      dias: [hoyCo],
+      superadas: ['purple'],
+      repasar: [
+        { en: 'ruler', es: 'regla', icono: 'iconos/1f4cf.svg' },
+        { en: 'pink', es: 'rosado', icono: 'iconos/color-pink.svg' },
+      ],
+    });
+    const fam = await abrir(navegador, { progreso: progFam, ancho: 1440, alto: 900 });
+    const cajaPie = await fam.pagina.locator('.pie-familia').boundingBox();
+    await fam.pagina.mouse.move(cajaPie.x + cajaPie.width / 2, cajaPie.y + cajaPie.height / 2);
+    await fam.pagina.mouse.down();
+    await fam.pagina.waitForTimeout(3300);
+    await fam.pagina.mouse.up();
+    await fam.pagina.waitForSelector('.familia__numeros');
+    const enLetras = (n) => {
+      const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+      const V = ['', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+      const D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+      return n < 30 ? V[n - 20] : `${D[Math.floor(n / 10)]} y ${U[n % 10]}`;
+    };
+    const pedido = await fam.pagina.locator('.familia__pregunta strong').textContent();
+    const opciones = (await fam.pagina.locator('.familia__numero').allTextContents()).map(Number);
+    await fam.pagina.click(`.familia__numero:text-is("${opciones.find((n) => enLetras(n) === pedido)}")`);
+    await fam.pagina.waitForSelector('.familia__hoja:not(.familia__reto)');
+    await fam.pagina.waitForTimeout(400);
+    const anchoFam = await fam.pagina.evaluate(() => {
+      const hoja = document.querySelector('.familia__hoja');
+      const rect = hoja ? hoja.getBoundingClientRect() : null;
+      return {
+        pct: rect ? (rect.width / window.innerWidth) * 100 : 0,
+        desborde: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+    comprobar(!anchoFam.desborde && anchoFam.pct >= 85, `Familia a 1440 px usa ${anchoFam.pct.toFixed(1)} % del ancho (>= 85 %) sin desborde`);
+    await fam.pagina.screenshot({ path: `${CAPTURAS_REPO}/familia-1440.png` });
+    comprobar(!fam.errores.length, `Familia a 1440 px sin errores (${fam.errores.join(' | ')})`);
+    await fam.pagina.context().close();
   }
 
   // 3. Recordar correo al entrar (nunca la contraseña).

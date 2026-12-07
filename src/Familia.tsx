@@ -305,74 +305,80 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
         ) : hechas.length === 0 ? (
           <p>Todavía no hay misiones completas, pero cuando termine la primera, aquí verá las palabras que practicó.</p>
         ) : (
-          <>
-            <button type="button" className="familia__boton familia__boton--claro" onClick={leer} aria-pressed={leyendo}>
-              {leyendo ? '⏹ Detener' : '🔊 Escuchar este resumen'}
-            </button>
-            <p>
-              {frases.avance} {frases.vecinos} {frases.dias}
-            </p>
+          <div className="familia__resumen">
+            <div className="familia__resumen-principal">
+              <button type="button" className="familia__boton familia__boton--claro" onClick={leer} aria-pressed={leyendo}>
+                {leyendo ? '⏹ Detener' : '🔊 Escuchar este resumen'}
+              </button>
+              <p>
+                {frases.avance} {frases.vecinos} {frases.dias}
+              </p>
 
-            <h2>Ya las reconoce</h2>
-            {reconoce.map(([tema, palabras]) => (
-              <section key={tema}>
-                {tema && <h3>De {tema}</h3>}
-                <ul className="familia__chips">{palabras.map(ficha)}</ul>
-              </section>
-            ))}
-
-            {(frases.repaso || frases.superadas) && (
-              <>
-                <h2>Repasó por su cuenta</h2>
-                <p>
-                  {frases.repaso} {frases.superadas}
-                </p>
-              </>
-            )}
-
-            <h2>Para seguir practicando</h2>
-            {practicar.length ? (
-              <>
-                <p>
-                  Son palabras que todavía está aprendiendo. <span className="familia__pantalla-solo">Toque 🔊 para oírlas y pídale que las repita con usted.</span>
-                </p>
-                <ul className="familia__lista">{practicar.map(ficha)}</ul>
-              </>
-            ) : (
-              <p>Por ahora no hay palabras pendientes.</p>
-            )}
-
-            {hayCaritas && (
-              <>
-                <h2>Cómo se sintió</h2>
-                <p>
-                  {frases.sentir} {frases.preguntar}
-                </p>
-              </>
-            )}
-
-            {deLaIdea?.familia && (
-              <>
-                <h2>Una idea para hacer juntos, si tienen un ratico</h2>
-                <p>
-                  {deLaIdea.familia.idea} {frases.cierre}
-                </p>
-              </>
-            )}
-
-            <p className="familia__nota">{frases.nota}</p>
-
-            <div className="familia__imprimir-solo">
-              <p>Observaciones de la familia:</p>
-              <div className="familia__renglon" />
-              <p>Observaciones de la docente:</p>
-              <div className="familia__renglon" />
+              <h2>Ya las reconoce</h2>
+              {reconoce.map(([tema, palabras]) => (
+                <section key={tema}>
+                  {tema && <h3>De {tema}</h3>}
+                  <ul className="familia__chips">{palabras.map(ficha)}</ul>
+                </section>
+              ))}
             </div>
 
-            <button type="button" className="familia__boton" onClick={() => window.print()}>
-              Imprimir
-            </button>
-          </>
+            <div className="familia__resumen-lado">
+              {(frases.repaso || frases.superadas) && (
+                <section className="familia__bloque">
+                  <h2>Repasó por su cuenta</h2>
+                  <p>
+                    {frases.repaso} {frases.superadas}
+                  </p>
+                </section>
+              )}
+
+              <section className="familia__bloque">
+                <h2>Para seguir practicando</h2>
+                {practicar.length ? (
+                  <>
+                    <p>
+                      Son palabras que todavía está aprendiendo. <span className="familia__pantalla-solo">Toque 🔊 para oírlas y pídale que las repita con usted.</span>
+                    </p>
+                    <ul className="familia__lista">{practicar.map(ficha)}</ul>
+                  </>
+                ) : (
+                  <p>Por ahora no hay palabras pendientes.</p>
+                )}
+              </section>
+
+              {hayCaritas && (
+                <section className="familia__bloque">
+                  <h2>Cómo se sintió</h2>
+                  <p>
+                    {frases.sentir} {frases.preguntar}
+                  </p>
+                </section>
+              )}
+
+              {deLaIdea?.familia && (
+                <section className="familia__bloque">
+                  <h2>Una idea para hacer juntos, si tienen un ratico</h2>
+                  <p>
+                    {deLaIdea.familia.idea} {frases.cierre}
+                  </p>
+                </section>
+              )}
+
+              <p className="familia__nota">{frases.nota}</p>
+
+              <div className="familia__imprimir-solo">
+                <p>Observaciones de la familia:</p>
+                <div className="familia__renglon" />
+                <p>Observaciones de la docente:</p>
+                <div className="familia__renglon" />
+              </div>
+
+              <button type="button" className="familia__boton" onClick={() => window.print()}>
+                Imprimir
+              </button>
+            </div>
+          </div>
         )}
 
         {hayAvanceBorrado() && (

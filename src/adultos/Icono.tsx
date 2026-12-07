@@ -15,6 +15,7 @@ import {
   CheckCircle,
   ClipboardText,
   CloudArrowUp,
+  Compass,
   DotsThreeCircle,
   DownloadSimple,
   EnvelopeSimple,
@@ -91,6 +92,7 @@ const ICONOS = {
   animo: Smiley,
   mochila: Backpack,
   companero: UserPlus,
+  brujula: Compass,
 } satisfies Record<string, PhosphorIcon>;
 
 export type NombreIcono = keyof typeof ICONOS;

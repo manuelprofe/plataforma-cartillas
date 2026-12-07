@@ -27,7 +27,7 @@
 .informe__pie { margin: 0; font-size: 12px; color: var(--a-texto-suave, #555); }
 
 .hojas-ninos { display: grid; gap: var(--e-4); }
-@media (min-width: 900px) { .hojas-ninos { grid-template-columns: 1fr 1fr; } .hojas-ninos > h2 { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .hojas-ninos { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); } .hojas-ninos > h2 { grid-column: 1 / -1; } }
 .hojas-ninos > h2 { margin: var(--e-3) 0 0; color: var(--a-tinta); font-size: 20px; }
 .hoja-nino { display: flex; flex-direction: column; gap: 8px; }
 .hoja-nino p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }

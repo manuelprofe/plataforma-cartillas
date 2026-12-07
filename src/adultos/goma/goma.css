@@ -38,5 +38,6 @@
 @media screen { .contenido:has(> .goma-boton) { padding-bottom: calc(var(--alto-pestanas) + 88px + env(safe-area-inset-bottom)); } }
 @media screen and (min-width: 1024px) { .contenido:has(> .goma-boton) { padding-bottom: 104px; } }
 @media print { .goma-guia, .goma-boton, .frase-goma { display: none !important; } }
-/* En Dar calcomanías los avisos de abajo (Deshacer) van primero: Goma se aparta. */
-.contenido:has(.avisos) > .goma-boton { display: none; }
+/* En Dar calcomanías o al abrir una hoja modal, Goma se aparta. */
+.contenido:has(.avisos) > .goma-boton,
+.contenido:has(.hoja-fondo) > .goma-boton { display: none; }

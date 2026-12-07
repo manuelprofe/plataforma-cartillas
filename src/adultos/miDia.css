@@ -87,6 +87,13 @@
   flex-direction: column;
   gap: var(--e-4);
 }
+@media (min-width: 1024px) {
+  .midia-dias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-items: start;
+  }
+}
 
 .midia-dia {
   padding: var(--e-3);

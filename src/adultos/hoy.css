@@ -16,7 +16,7 @@
 
 /* Layout de Hoy: una columna en celular y dos columnas con la Brújula a la derecha en PC */
 .contenido:has(.hoy-layout) {
-  max-width: calc(1160px + 2 * var(--borde-pagina));
+  max-width: none;
 }
 .hoy-layout {
   display: flex;
@@ -31,16 +31,99 @@
   min-width: 0;
 }
 
+/* Tarjeta táctil de Brújula del profe visible en celular (1 toque sin desplazarse al final) */
+.hoy-brujula-movil {
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--z-profe-borde);
+  border-left: 4px solid var(--z-hoy);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: var(--a-texto);
+  font: inherit;
+}
+.hoy-brujula-movil:hover {
+  border-color: var(--z-hoy);
+  background: var(--z-hoy-suave);
+}
+.hoy-brujula-movil__ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--z-hoy-suave);
+  color: var(--z-hoy);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.hoy-brujula-movil__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hoy-brujula-movil__texto strong {
+  font: 700 16px/1.2 var(--f-marca);
+  color: var(--z-hoy);
+}
+.hoy-brujula-movil__texto span {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--a-texto-2);
+}
+.hoy-brujula-movil__fin {
+  color: var(--z-hoy);
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.hoy-brujula-hoja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+.hoy-brujula-hoja .enlace,
+.hoy-brujula-hoja .dia-item__titulo {
+  min-height: var(--toque);
+  display: inline-flex;
+  align-items: center;
+}
+
 @media (min-width: 1024px) {
+  .hoy-brujula-movil {
+    display: none;
+  }
   .hoy-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 330px;
     gap: var(--e-5);
     align-items: start;
   }
   .hoy-brujula {
+    display: flex;
     position: sticky;
     top: calc(var(--alto-barra) + var(--e-4));
+  }
+}
+@media (min-width: 1400px) {
+  .hoy-layout {
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: var(--e-6);
+  }
+}
+@media (min-width: 1700px) {
+  .hoy-layout {
+    grid-template-columns: minmax(0, 1fr) 410px;
   }
 }
 
@@ -294,6 +377,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+@media (min-width: 1024px) {
+  .hoy-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+}
 .hoy-kpi {
   min-height: 88px;
   padding: 12px;
@@ -399,6 +488,12 @@
 @media (min-width: 680px) {
   .hoy-cuadricula {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .hoy-cuadricula {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 12px;
   }
 }
 
@@ -838,9 +933,9 @@
 .proyector-hoy__cuerpo {
   flex: 1;
   width: 100%;
-  max-width: 960px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 20px 16px 32px;
+  padding: 20px 24px 32px;
   display: flex;
   flex-direction: column;
   gap: 16px;

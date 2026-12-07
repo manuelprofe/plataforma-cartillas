@@ -141,6 +141,7 @@ type HojaActiva =
   | { tipo: 'ruido' }
   | { tipo: 'tareas' }
   | { tipo: 'buzon' }
+  | { tipo: 'brujula' }
   | { tipo: 'goma'; nodo: NodoGuia };
 
 export function PanelHoy({ colegioId, sinRed }: { colegioId: string | null; sinRed: boolean }) {
@@ -550,6 +551,30 @@ function HoyContenido({
           </button>
         ))}
 
+      {/* Tarjeta de Brújula del profe en celular: abre en 1 toque la misma guía que en computador */}
+      <button
+        type="button"
+        className="hoy-brujula-movil"
+        data-abrir-brujula="si"
+        aria-haspopup="dialog"
+        onClick={() => setHoja({ tipo: 'brujula' })}
+      >
+        <span className="hoy-brujula-movil__ico" aria-hidden="true">
+          <Icono nombre="brujula" />
+        </span>
+        <span className="hoy-brujula-movil__texto">
+          <strong>Brújula del profe</strong>
+          <span>
+            {clase
+              ? `Ritmo de «${clase.nombre}», atajos y agenda de hoy`
+              : 'Ritmo de clase, atajos del grupo y agenda de hoy'}
+          </span>
+        </span>
+        <span className="hoy-brujula-movil__fin" aria-hidden="true">
+          <Icono nombre="siguiente" />
+        </span>
+      </button>
+
       <div className="hoy-layout">
         <div className="hoy-principal">
           <Cargado carga={grupos}>
@@ -879,47 +904,11 @@ function HoyContenido({
         {/* Columna derecha en PC: Brújula del profe + Hoy en Mi mes */}
         <aside className="hoy-brujula" aria-label="Brújula del profe">
           <Panel titulo="Brújula del profe" fin={<span className="meta">Guía rápida</span>}>
-            <p className="sec">
-              {clase
-                ? `Para trabajar «${clase.nombre}» conviene abrir con una exploración corta, proyectar el material del tema y cerrar con equipos y estelas usando el temporizador de Goma.`
-                : 'Use esta brújula para tener a la mano el ritmo de la clase, los atajos del grupo y su agenda del día.'}
-            </p>
-            <ul className="hoy-brujula__lista">
-              <li>
-                <strong>1. Inicio (10 min)</strong>
-                <span className="meta">Saludo con Goma y exploración con ejemplos cercanos de la región.</span>
-              </li>
-              <li>
-                <strong>2. Desarrollo (25 min)</strong>
-                <span className="meta">Actividad en el proyector y trabajo en equipos con el temporizador sin internet.</span>
-              </li>
-              <li>
-                <strong>3. Cierre (10 min)</strong>
-                <span className="meta">Reconozca conductas con estelas de Buen compañero, Superación, Participar o Colaborar.</span>
-              </li>
-            </ul>
-            {grupoActivo && (
-              <div className="hoy-brujula__atajos">
-                <Boton variante="primario" icono="proyectar" onClick={() => abrirProyector('clase')}>
-                  Proyectar el salón
-                </Boton>
-                <Boton icono="estrella" ruta={rutaGrupo(grupoActivo.id, '/estrellas')}>
-                  Dar calcomanías
-                </Boton>
-                <Boton icono="lista" ruta={rutaGrupo(grupoActivo.id)}>
-                  Lista de {grupoActivo.nombre}
-                </Boton>
-                <Boton icono="imprimir" ruta={rutaGrupo(grupoActivo.id, '/lista')}>
-                  Imprimir lista
-                </Boton>
-                <Boton icono="uso" ruta={rutaGrupo(grupoActivo.id, '/avance')}>
-                  Avance de {grupoActivo.nombre} en los juegos
-                </Boton>
-                <Boton icono="buzon" ruta={rutaGrupo(grupoActivo.id, '/mi-dia')}>
-                  Mi día y buzón
-                </Boton>
-              </div>
-            )}
+            <ContenidoBrujula
+              clase={clase}
+              grupoActivo={grupoActivo}
+              alProyectar={() => abrirProyector('clase')}
+            />
           </Panel>
 
           <HoyEnMiMes />
@@ -950,6 +939,7 @@ function HoyContenido({
       {hoja && (
         <HojaModalHoy
           hoja={hoja}
+          clase={clase}
           grupo={grupoActivo}
           ninos={ninos}
           animoPorNino={animoPorNino}
@@ -981,10 +971,71 @@ function HoyContenido({
   );
 }
 
+// ---------------------------------------------------------------- Contenido compartido de la Brújula
+
+function ContenidoBrujula({
+  clase,
+  grupoActivo,
+  alProyectar,
+  alNavegar,
+}: {
+  clase: InfoClaseHoy | null;
+  grupoActivo: GrupoDoc | null;
+  alProyectar: () => void;
+  alNavegar?: () => void;
+}) {
+  return (
+    <>
+      <p className="sec">
+        {clase
+          ? `Para trabajar «${clase.nombre}» conviene abrir con una exploración corta, proyectar el material del tema y cerrar con equipos y estelas usando el temporizador de Goma.`
+          : 'Use esta brújula para tener a la mano el ritmo de la clase, los atajos del grupo y su agenda del día.'}
+      </p>
+      <ul className="hoy-brujula__lista">
+        <li>
+          <strong>1. Inicio (10 min)</strong>
+          <span className="meta">Saludo con Goma y exploración con ejemplos cercanos de la región.</span>
+        </li>
+        <li>
+          <strong>2. Desarrollo (25 min)</strong>
+          <span className="meta">Actividad en el proyector y trabajo en equipos con el temporizador sin internet.</span>
+        </li>
+        <li>
+          <strong>3. Cierre (10 min)</strong>
+          <span className="meta">Reconozca conductas con estelas de Buen compañero, Superación, Participar o Colaborar.</span>
+        </li>
+      </ul>
+      {grupoActivo && (
+        <div className="hoy-brujula__atajos">
+          <Boton variante="primario" icono="proyectar" onClick={alProyectar}>
+            Proyectar el salón
+          </Boton>
+          <Boton icono="estrella" ruta={rutaGrupo(grupoActivo.id, '/estrellas')} onClick={alNavegar}>
+            Dar calcomanías
+          </Boton>
+          <Boton icono="lista" ruta={rutaGrupo(grupoActivo.id)} onClick={alNavegar}>
+            Lista de {grupoActivo.nombre}
+          </Boton>
+          <Boton icono="imprimir" ruta={rutaGrupo(grupoActivo.id, '/lista')} onClick={alNavegar}>
+            Imprimir lista
+          </Boton>
+          <Boton icono="uso" ruta={rutaGrupo(grupoActivo.id, '/avance')} onClick={alNavegar}>
+            Avance de {grupoActivo.nombre} en los juegos
+          </Boton>
+          <Boton icono="buzon" ruta={rutaGrupo(grupoActivo.id, '/mi-dia')} onClick={alNavegar}>
+            Mi día y buzón
+          </Boton>
+        </div>
+      )}
+    </>
+  );
+}
+
 // ---------------------------------------------------------------- Hoja modal unificada
 
 function HojaModalHoy({
   hoja,
+  clase,
   grupo,
   ninos,
   animoPorNino,
@@ -999,6 +1050,7 @@ function HojaModalHoy({
   alCerrar,
 }: {
   hoja: Exclude<HojaActiva, null>;
+  clase: InfoClaseHoy | null;
   grupo: GrupoDoc | null;
   ninos: Nino[];
   animoPorNino: Record<string, TipoAnimo>;
@@ -1032,7 +1084,9 @@ function HojaModalHoy({
               ? 'Tareas sin hacer'
               : hoja.tipo === 'buzon'
                 ? 'Buzón de familias'
-                : 'Guía de Goma';
+                : hoja.tipo === 'brujula'
+                  ? 'Brújula del profe'
+                  : 'Guía de Goma';
 
   const enviarRespuesta = async (msgId: string) => {
     const texto = (respuestas[msgId] ?? '').trim();
@@ -1229,6 +1283,18 @@ function HojaModalHoy({
               </Boton>
             )}
           </>
+        )}
+
+        {hoja.tipo === 'brujula' && (
+          <div className="hoy-brujula-hoja" data-hoja-brujula="si">
+            <ContenidoBrujula
+              clase={clase}
+              grupoActivo={grupo}
+              alProyectar={() => alProyectar('clase')}
+              alNavegar={alCerrar}
+            />
+            <HoyEnMiMes />
+          </div>
         )}
 
         {hoja.tipo === 'goma' && (

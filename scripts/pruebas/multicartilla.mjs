@@ -62,6 +62,9 @@ async function simular(contexto) {
     }
     if (u.pathname === '/rest/v1/rpc/registrar_mision') { registros.push(cuerpo); return responder(15); }
     if (u.pathname === '/rest/v1/rpc/mis_tareas') return responder([]);
+    // Pelota del niño (migración 022).
+    if (u.pathname === '/rest/v1/estudiantes') return responder([]);
+    if (u.pathname === '/rest/v1/rpc/guardar_pelota') return responder(null, 204);
     if (u.pathname === '/rest/v1/progreso_misiones' || u.pathname === '/rest/v1/estrellas') return responder([]);
     otras.push(`${q.method()} ${u.pathname}`);
     return responder({ message: 'sin simular' }, 404);

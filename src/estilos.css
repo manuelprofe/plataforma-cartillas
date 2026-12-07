@@ -178,6 +178,61 @@ img {
   line-height: 1.48;
 }
 
+@media screen and (min-width: 960px) {
+  .familia__hoja:not(.familia__reto) {
+    max-width: none;
+    padding: 28px 40px 48px;
+  }
+
+  .familia__hoja .familia__chips {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  }
+
+  .familia__resumen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
+    gap: 28px 36px;
+    align-items: start;
+  }
+
+  .familia__resumen-principal,
+  .familia__resumen-lado {
+    min-width: 0;
+  }
+
+  .familia__resumen-lado {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .familia__bloque {
+    padding: 18px 20px;
+    border-radius: var(--r-panel);
+    background: var(--superficie);
+    border: 1.5px solid var(--z-familia-borde);
+    border-top: 4px solid var(--z-familia);
+    box-shadow: var(--capa-1);
+  }
+
+  .familia__bloque h2 {
+    margin-top: 0;
+  }
+
+  .familia__resumen-lado .familia__nota {
+    margin-top: 4px !important;
+  }
+
+  .familia__resumen-lado > .familia__boton {
+    align-self: flex-start;
+  }
+
+  .familia__lista-ninos {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px 24px;
+  }
+}
+
 .familia__privacidad a { color: var(--goma); font-weight: 600; }
 .familia__privacidad { font-size: 0.95rem; }
 

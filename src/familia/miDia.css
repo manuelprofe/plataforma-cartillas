@@ -10,6 +10,15 @@
   font-family: var(--f-ui);
 }
 
+@media screen and (min-width: 1024px) {
+  .fmidia {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+}
+
 .fmidia__tarjeta {
   padding: 16px;
   border-radius: var(--r-panel);

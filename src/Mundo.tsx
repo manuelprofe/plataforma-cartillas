@@ -4,6 +4,7 @@
 // le regalan otras para su álbum. El guía va por los caminos: al tocar, busca la ruta
 // (src/rutas.ts) y la recorre acelerando y frenando; el agua, el bosque y las casas no se atraviesan.
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import '@fontsource/outfit/latin-800.css';
 import type { Accesorio, Cinematica as DatosCinematica, Estela, Frase, Heroe, Linea, ModoIdioma, Palabra, Territorio } from './tipos';
 import { agregarAlAlbum, fijarDestino, fijarEncargo, marcarAyudado, marcarVista, useProgreso } from './progreso';
 import { Pelota } from './Pelota';

@@ -102,7 +102,7 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
     };
     return (
       <Suspense fallback={<main className="nino" aria-busy="true" />}>
-        <Portada paquete={paquete} onEstudiante={elegirEstudiante} onAdulto={irAAdultos} />
+        <Portada paquete={paquete} onEstudiante={elegirEstudiante} onAdulto={irAAdultos} onFamilia={onFamilia} />
       </Suspense>
     );
   }

@@ -1,7 +1,13 @@
 // Componentes base de los modos de adultos (esqueleto §8, tanda 1): barra, pestañas, panel,
 // fila, botón, hueco, farol y cortina. Sin datos: cada pantalla les pasa lo que muestra.
 import type { MouseEvent, ReactNode } from 'react';
-import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource/outfit/latin-400.css';
+import '@fontsource/outfit/latin-500.css';
+import '@fontsource/outfit/latin-600.css';
+import '@fontsource/outfit/latin-700.css';
+import '@fontsource/outfit/latin-800.css';
+import '@fontsource/andika/latin-400.css';
+import '@fontsource/andika/latin-700.css';
 import './base.css';
 import { navegar } from '../navegacion';
 import { Icono, type NombreIcono } from './Icono';
@@ -66,9 +72,9 @@ export function Pestanas({ secciones, activa, nombre }: { secciones: Seccion[]; 
 }
 
 /** Cascarón de una pantalla de adultos: barra, pestañas, un aviso opcional y el contenido. */
-export function Cascaron(props: { inicio: string; estado?: ReactNode; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; children: ReactNode }) {
+export function Cascaron(props: { inicio: string; estado?: ReactNode; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; zona?: string; children: ReactNode }) {
   return (
-    <div className="cascaron">
+    <div className="cascaron" data-zona={props.zona}>
       <Barra inicio={props.inicio} estado={props.estado} fin={props.fin} />
       <Pestanas secciones={props.secciones} activa={props.activa} nombre={props.nombre} />
       <main className="contenido">

@@ -10,11 +10,20 @@ export const COLOR_1 = '#2a1458';
 export const COLOR_2 = '#f5c542';
 const LARGO_MAXIMO = 200000;
 
-/** Blanco o tinta sobre un color de fondo, según cuánto brilla. */
+/** Blanco o tinta (#182236) sobre un color de fondo, usando luminancia relativa WCAG AA. */
 export function tintaSobre(c: string): string {
-  const n = parseInt(c.replace('#', ''), 16);
+  const hex = c.replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(hex)) return '#ffffff';
+  const n = parseInt(hex, 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#1f2430' : '#ffffff';
+  const lin = (v: number) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const cBlanco = (1.0 + 0.05) / (lum + 0.05);
+  const cTinta = (lum + 0.05) / (0.0168 + 0.05);
+  return cTinta > cBlanco ? '#182236' : '#ffffff';
 }
 
 
@@ -43,17 +52,62 @@ async function achicar(archivo: File): Promise<string> {
   }
 }
 
-/** Franja de encabezado tal como sale en la planeación: escudo, nombre y colores. */
-export function MuestraEncabezado({ nombre, escudo, color1, color2 }: { nombre: string; escudo: string | null; color1: string; color2: string }) {
+/** Franja de encabezado institucional: escudo, nombre y dos colores propios del colegio (solo encabezado e impresión). */
+export function MuestraEncabezado({
+  nombre,
+  escudo,
+  color1,
+  color2,
+  subtitulo = 'Planeador de clase',
+}: {
+  nombre: string;
+  escudo: string | null;
+  color1: string;
+  color2: string;
+  subtitulo?: string;
+}) {
+  const tinta = tintaSobre(color1);
   return (
-    <div className="identidad-muestra" style={{ borderColor: color1 }} aria-label="Así sale el encabezado de las planeaciones">
-      {escudo ? <img src={escudo} alt="" /> : <span className="identidad-muestra__hueco">Escudo</span>}
-      <div>
-        <strong style={{ color: color1 }}>{nombre}</strong>
-        <span>Planeador de clase</span>
+    <div
+      className="identidad-muestra franja-escuela"
+      style={{ background: color1, color: tinta, borderBottomColor: color2 }}
+      aria-label="Así sale el encabezado de las planeaciones"
+    >
+      <span className="franja-escuela__escudo">
+        {escudo ? <img src={escudo} alt="" /> : <span className="identidad-muestra__hueco">Escudo</span>}
+      </span>
+      <div className="franja-escuela__texto">
+        <strong style={{ color: tinta }}>{nombre}</strong>
+        <span style={{ color: tinta }}>{subtitulo}</span>
       </div>
-      <span className="identidad-muestra__raya" style={{ background: color2 }} />
     </div>
+  );
+}
+
+/** Encabezado de la Zona Colegio: muestra el escudo y los dos colores propios del colegio solo aquí y en lo impreso. */
+export function EncabezadoColegio({ colegioId }: { colegioId: string | null }) {
+  const [datos, setDatos] = useState<{ nombre: string; escudo: string | null; color_1: string | null; color_2: string | null } | null>(null);
+  useEffect(() => {
+    if (!colegioId) return;
+    let vigente = true;
+    identidadColegio(colegioId)
+      .then((d) => {
+        if (vigente && d) setDatos(d);
+      })
+      .catch(() => {});
+    return () => {
+      vigente = false;
+    };
+  }, [colegioId]);
+  if (!datos) return null;
+  return (
+    <MuestraEncabezado
+      nombre={datos.nombre}
+      escudo={datos.escudo}
+      color1={datos.color_1 ?? COLOR_1}
+      color2={datos.color_2 ?? COLOR_2}
+      subtitulo="Zona Colegio"
+    />
   );
 }
 

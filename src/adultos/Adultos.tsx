@@ -1,7 +1,7 @@
 // Paquete de adultos: entrada, docente, coordinador y dueño (esqueleto §1.5, §2 y §3).
 // Tanda 2: entrada con cuenta (correo y contraseña, recuperar, invitación) y redirección por rol.
 // Las secciones siguen con sus huecos hasta las tandas 4 a 7.
-import { IdentidadColegio } from './Identidad';
+import { EncabezadoColegio, IdentidadColegio } from './Identidad';
 import { dibujo, NOMBRE } from '../marca';
 import { StrictMode, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -584,9 +584,17 @@ const DOCENTE: Seccion[] = [
 const SIN_RED_DOCENTE = 'No hay conexión, pero lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
 const SIN_RED_LECTURA = 'No hay conexión, así que ve lo último que se cargó, y para cambiar algo hace falta internet.';
 
+function zonaDocente(seccion: string): 'hoy' | 'grupo' | 'cartillas' | 'mas' {
+  if (seccion === '') return 'hoy';
+  if (seccion === 'grupos') return 'grupo';
+  if (seccion === 'planear' || seccion === 'temas') return 'cartillas';
+  return 'mas';
+}
+
 function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
   const [seccion = '', ...mas] = resto;
   const activa = seccion === '' ? '/docente' : seccion === 'temas' ? '/docente/planear' : `/docente/${seccion}`;
+  const zona = zonaDocente(seccion);
   const cola = useCola();
   const cartilla = useCartillaMateriales();
   useEffect(iniciarCola, []);
@@ -606,7 +614,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
     </>
   );
   return (
-    <Cascaron inicio="/docente" estado={estado} aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />} secciones={DOCENTE} activa={activa} nombre="Secciones del docente">
+    <Cascaron inicio="/docente" zona={zona} estado={estado} aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />} secciones={DOCENTE} activa={activa} nombre="Secciones del docente">
       {/* Al cambiar de cartilla, Planear y Biblioteca se vuelven a cargar con la nueva. */}
       <PaginaDocente key={cartilla} seccion={seccion} mas={mas} cuenta={cuenta} sinRed={sinRed} />
       <GomaGuia />
@@ -772,7 +780,8 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
       pagina = <AlInicio ruta="/colegio" />;
   }
   return (
-    <Cascaron inicio="/colegio" fin={BOTON_SALIR} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={COLEGIO} activa={activa} nombre="Secciones del colegio">
+    <Cascaron inicio="/colegio" zona="colegio" fin={BOTON_SALIR} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={COLEGIO} activa={activa} nombre="Secciones del colegio">
+      <EncabezadoColegio colegioId={cuenta.perfil.colegio_id} />
       {pagina}
     </Cascaron>
   );

@@ -5,7 +5,7 @@
 .informe__periodo { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: end; margin-bottom: var(--e-3); }
 .informe__numeros { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
 .informe__periodo .campo { margin: 0; min-width: 0; flex: 1 1 140px; }
-.informe__periodo input { min-height: 48px; width: 100%; box-sizing: border-box; }
+.informe__periodo input { min-height: var(--toque); width: 100%; box-sizing: border-box; }
 
 .informe-grupo, .hoja-nino { background: var(--a-superficie); border: 1px solid var(--a-linea); border-radius: 12px; padding: var(--e-4); box-shadow: var(--capa-1); min-width: 0; }
 .informe-grupo { display: flex; flex-direction: column; gap: var(--e-3); }

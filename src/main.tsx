@@ -1,6 +1,5 @@
 // Entrada: decide por la dirección qué paquete cargar (niño, adultos o proyectar) y solo
 // carga ese. Así la primera carga de `/` no trae nada de los adultos ni del telón.
-import '@fontsource-variable/baloo-2';
 import { modoDe, type Modo } from './modos';
 import { fijarMomentoSeguro, registrarSinConexion } from './sinConexion';
 

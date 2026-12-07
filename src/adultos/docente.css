@@ -59,7 +59,7 @@
   color: transparent;
   transition: background-color var(--m-rapido) var(--m-curva);
 }
-.casilla__caja .icono { width: 18px; height: 18px; stroke-width: 2.5; }
+.casilla__caja .icono { width: 18px; height: 18px; }
 input:checked + .casilla__caja { background: var(--a-tinta); border-color: var(--a-tinta); color: #fff; }
 input:focus-visible + .casilla__caja { outline: 3px solid var(--a-foco); outline-offset: 2px; }
 input:disabled + .casilla__caja { opacity: 0.5; }

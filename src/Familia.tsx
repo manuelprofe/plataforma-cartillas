@@ -5,6 +5,11 @@
 // los niños guardados en este celular y la entrada discreta de los adultos (esqueleto.md §1.4).
 // Se entra con un reto que un niño que no lee no resuelve.
 import { lazy, Suspense, useEffect, useState } from 'react';
+import '@fontsource/outfit/latin-400.css';
+import '@fontsource/outfit/latin-500.css';
+import '@fontsource/outfit/latin-600.css';
+import '@fontsource/outfit/latin-700.css';
+import '@fontsource/outfit/latin-800.css';
 import './familia/pestanas.css';
 import type { Cartilla, Palabra, Territorio } from './tipos';
 import { callar, decir, sonar } from './audio';

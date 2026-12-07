@@ -3,6 +3,7 @@
 // (las que aún no tienen misiones se ven cerradas al final). El héroe del niño espera en la
 // parada que sigue y camina hasta la que se toque.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import '@fontsource/outfit/latin-800.css';
 import type { Accesorio, Estela, Heroe, Territorio } from '../tipos';
 import { useProgreso } from '../progreso';
 import { estados, porTema, useCelebrarPeriodo, useEntrada, useVestidor } from './comun';

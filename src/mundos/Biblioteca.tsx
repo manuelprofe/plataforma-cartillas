@@ -2,6 +2,7 @@
 // los cuentos llevan tapa ilustrada. Un libro terminado lleva su cinta y el que sigue brilla.
 // Los periodos que aún no tienen libros se ven como estantes cerrados al final.
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import '@fontsource/outfit/latin-800.css';
 import type { Accesorio, Estela, Heroe, Territorio } from '../tipos';
 import { useProgreso } from '../progreso';
 import { estados, porTema, useCelebrarPeriodo, useEntrada, useVestidor } from './comun';

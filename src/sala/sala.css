@@ -4,8 +4,8 @@
 .sala-chips::-webkit-scrollbar { display: none; }
 @media (min-width: 720px) { .sala-chips { flex-wrap: wrap; overflow: visible; } }
 .sala-chip {
-  flex: none; min-height: 40px; padding: 0 var(--e-4); border-radius: 999px; font: 500 15px/1 var(--f-texto);
-  color: var(--a-texto-2); background: var(--a-superficie); border: 1px solid var(--a-linea-fuerte); cursor: pointer;
+  flex: none; min-height: var(--toque); padding: 0 var(--e-4); border-radius: 999px; font: 600 15px/1 var(--f-texto);
+  color: var(--a-texto-2); background: var(--a-superficie); border: 1.5px solid var(--a-linea-fuerte); cursor: pointer;
   transition: background var(--m-rapido) var(--m-curva), color var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva);
 }
 /* El chip mide 40 px a la vista y 48 de toque. */

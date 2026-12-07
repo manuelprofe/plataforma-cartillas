@@ -8,16 +8,14 @@
 }
 
 .familia__pestana {
-  min-height: 56px;
-  min-width: 56px;
+  min-height: var(--toque);
+  min-width: var(--toque);
   padding: 8px 6px;
-  border-radius: 14px;
-  border: 2px solid #d9d0e6;
-  background: #f6f2fb;
-  color: var(--tinta);
-  font-weight: 700;
-  font-size: 0.98rem;
-  line-height: 1.15;
+  border-radius: 15px;
+  border: 2px solid var(--z-familia-borde);
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,7 +23,7 @@
 }
 
 .familia__pestana[aria-selected='true'] {
-  background: var(--noche);
-  border-color: var(--noche);
-  color: var(--crema);
+  background: var(--z-familia);
+  border-color: var(--z-familia);
+  color: #ffffff;
 }

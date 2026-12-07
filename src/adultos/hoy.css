@@ -4,19 +4,7 @@
  * contraste WCAG AA (>= 4,5:1) y en computador (>= 1024 px) la Brújula del profe a la derecha.
  */
 
-:root {
-  --z-hoy: #1f3866;
-  --z-hoy-suave: #edf3fc;
-  --z-grupo: #246346;
-  --z-grupo-suave: #eaf6f0;
-  --z-cartillas: #7d4d05;
-  --z-cartillas-suave: #fff7e6;
-  --z-mas: #513c8c;
-  --z-mas-suave: #f3f0fc;
-  --toque-hoy: 56px;
-}
-
-/* Color de zona en las 4 pestañas fijas del celular */
+/* Color de zona en las 4 pestañas fijas del celular (variables definidas en src/tokens.css) */
 .pestanas__item[data-zona='hoy'][aria-current='page'] { color: var(--z-hoy); }
 .pestanas__item[data-zona='hoy'][aria-current='page']::before { background: var(--z-hoy); }
 .pestanas__item[data-zona='grupo'][aria-current='page'] { color: var(--z-grupo); }
@@ -79,7 +67,7 @@
   gap: var(--e-2);
 }
 .hoy-btn-proyectar {
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   padding: 0 18px;
 }
 
@@ -96,8 +84,8 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: var(--toque-hoy);
-  min-width: var(--toque-hoy);
+  min-height: var(--toque);
+  min-width: var(--toque);
   padding: 0 14px;
   border-radius: 999px;
   border: 1.5px solid var(--a-linea-fuerte);
@@ -142,7 +130,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   padding: 0 8px 0 14px;
   border-radius: var(--r-tarjeta);
   border: 1.5px solid var(--a-linea-fuerte);
@@ -151,10 +139,10 @@
 }
 .hoy-buscador__caja:focus-within {
   border-color: var(--z-hoy);
-  box-shadow: 0 0 0 3px rgb(31 56 102 / 0.14);
+  box-shadow: 0 0 0 3px var(--z-profe-suave);
 }
 .hoy-buscador__caja .icono {
-  color: var(--a-texto-2);
+  color: var(--z-hoy);
 }
 .hoy-buscador__input {
   flex: 1;
@@ -190,7 +178,7 @@
 }
 .hoy-buscador__item {
   width: 100%;
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   padding: 10px 14px;
   border: 0;
   border-top: 1px solid var(--a-linea);
@@ -234,8 +222,8 @@
 /* Aviso único de Goma del día */
 .hoy-aviso-goma {
   align-items: flex-start;
-  border: 1.5px solid #e7bccb;
-  background: #fdf3f6;
+  border: 1.5px solid var(--goma-borde);
+  background: var(--goma-suave);
 }
 .hoy-aviso-goma__cuerpo {
   flex: 1;
@@ -245,29 +233,29 @@
   gap: 8px;
 }
 .hoy-aviso-goma .frase-goma__tipo {
-  color: #96294a;
+  color: var(--goma);
 }
 .hoy-aviso-goma__cerrar {
   align-self: flex-start;
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   padding: 0 16px;
   border-radius: var(--r-control);
-  border: 1.5px solid #d494aa;
-  background: #fff;
-  color: #96294a;
-  font: 700 14px/1.2 var(--f-texto);
+  border: 1.5px solid var(--goma-borde);
+  background: var(--superficie);
+  color: var(--goma-tinta);
+  font: 700 15px/1.2 var(--f-texto);
   cursor: pointer;
 }
 .hoy-aviso-goma__cerrar:hover {
-  background: #fbe3ea;
+  background: var(--goma-suave);
 }
 .hoy-aviso-reabrir {
   align-self: flex-start;
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   padding: 0 12px;
   border: 0;
   background: none;
-  color: #96294a;
+  color: var(--goma-tinta);
   font: 700 14px/1.2 var(--f-texto);
   text-decoration: underline;
   cursor: pointer;
@@ -297,7 +285,7 @@
   gap: 10px;
 }
 .hoy-botones-par .boton {
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
 }
 
 /* Tarjetas KPI de alertas (dibujo + palabra + número) */
@@ -333,8 +321,8 @@
   place-items: center;
   flex: none;
 }
-.hoy-kpi__ico--tareas { background: #fff4d6; color: #7a4c00; }
-.hoy-kpi__ico--buzon { background: #fbe3ea; color: #96294a; }
+.hoy-kpi__ico--tareas { background: var(--aviso-suave); color: var(--aviso); }
+.hoy-kpi__ico--buzon { background: var(--goma-suave); color: var(--goma); }
 .hoy-kpi__ico--animo { background: var(--z-grupo-suave); color: var(--z-grupo); }
 .hoy-kpi__ico--estelas { background: var(--z-hoy-suave); color: var(--z-hoy); }
 .hoy-kpi__datos {
@@ -343,7 +331,7 @@
   min-width: 0;
 }
 .hoy-kpi__num {
-  font: 800 24px/1.05 var(--f-marca);
+  font: 800 26px/1 var(--f-marca);
   color: var(--a-texto);
   font-variant-numeric: tabular-nums;
 }
@@ -416,12 +404,13 @@
 
 .nino-pelota-card {
   position: relative;
-  min-height: 104px;
-  min-width: var(--toque-hoy);
+  min-height: 112px;
+  min-width: var(--toque);
   padding: 12px 4px 8px;
   border-radius: var(--r-tarjeta);
   border: 1.5px solid var(--a-linea);
-  background: var(--a-fondo);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -434,8 +423,8 @@
   transition: transform var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva);
 }
 .nino-pelota-card:hover {
-  background: var(--z-hoy-suave);
-  border-color: var(--z-hoy);
+  background: var(--z-grupo-suave);
+  border-color: var(--z-grupo);
 }
 .nino-pelota-card:active {
   transform: scale(0.97);
@@ -481,8 +470,9 @@
   padding: 0 5px;
   border-radius: 999px;
   background: var(--a-farol);
-  color: #4a3300;
+  color: var(--a-farol-tinta);
   font: 800 12px/22px var(--f-marca);
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 .nino-pelota-card--animar {
@@ -510,8 +500,8 @@
   color: var(--z-hoy);
 }
 .hoy-hoja__cerrar {
-  min-width: var(--toque-hoy);
-  min-height: var(--toque-hoy);
+  min-width: var(--toque);
+  min-height: var(--toque);
   border-radius: var(--r-control);
   border: 1.5px solid var(--a-linea-fuerte);
   background: var(--a-hundido);
@@ -551,9 +541,9 @@
   color: var(--z-cartillas);
 }
 .hoy-animo-btn[aria-pressed='true'][data-animo='apoyo'] {
-  border-color: #96294a;
-  background: #fbe3ea;
-  color: #96294a;
+  border-color: var(--goma);
+  background: var(--goma-suave);
+  color: var(--goma-tinta);
 }
 
 .hoy-estelas-lista {
@@ -609,9 +599,10 @@
   margin-left: auto;
   padding: 6px 10px;
   border-radius: 10px;
-  background: #fff4d6;
-  color: #5c4000;
-  font: 800 16px/1 var(--f-marca);
+  background: var(--farol);
+  color: var(--farol-tinta);
+  font: 800 15px/1 var(--f-marca);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Temporizador con Goma */
@@ -808,31 +799,31 @@
   font-weight: 700;
 }
 .proyector-hoy__terminar {
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   padding: 0 18px;
   border: 0;
   border-radius: var(--r-control);
-  background: #b23c5e;
+  background: var(--goma);
   color: #fff;
   font: 700 15px/1.2 var(--f-texto);
   cursor: pointer;
 }
 .proyector-hoy__terminar:hover {
-  background: #96294a;
+  background: var(--goma-tinta);
 }
 .proyector-hoy__tabs {
   display: flex;
   gap: 8px;
   padding: 10px 16px;
-  background: #f5ebd6;
-  border-bottom: 1px solid rgb(31 35 48 / 0.14);
+  background: #f4ead6;
+  border-bottom: 1.5px solid rgb(24 34 54 / 0.12);
   overflow-x: auto;
 }
 .proyector-hoy__tab {
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   padding: 0 16px;
-  border-radius: 12px;
-  border: 1.5px solid rgb(31 56 102 / 0.25);
+  border-radius: var(--r-control);
+  border: 2px solid rgb(31 56 102 / 0.22);
   background: #fff;
   color: var(--p-control);
   font: 700 15px/1 var(--f-marca);
@@ -879,13 +870,18 @@
 .proyector-hoy__pelota-item {
   position: relative;
   background: #fff;
-  border: 1.5px solid rgb(31 56 102 / 0.16);
-  border-radius: 14px;
+  border: 2px solid rgb(31 56 102 / 0.14);
+  border-radius: var(--r-tarjeta);
   padding: 12px 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 5px;
+  font-family: var(--f-nino);
+}
+.proyector-hoy__pelota-item .nino-pelota-card__nombre {
+  font-family: var(--f-nino);
+  font-weight: 700;
 }
 
 /* Cortina de privacidad al terminar proyección */
@@ -916,7 +912,7 @@
   color: var(--z-hoy);
 }
 .cortina-hoy__caja .boton {
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
 }
 
 /* Recordar correo en Entrada y Cuenta */
@@ -967,7 +963,7 @@
   gap: 8px;
 }
 .hoy-brujula__atajos .boton {
-  min-height: var(--toque-hoy);
+  min-height: var(--toque);
   justify-content: flex-start;
 }
 

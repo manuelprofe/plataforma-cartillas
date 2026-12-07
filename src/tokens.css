@@ -1,0 +1,126 @@
+/*
+ * Identidad visual aprobada de El Cuaderno de Goma (docs/fichas/identidad-visual.md).
+ * Fuente única de colores por zona, fondo crema cálido, tipografías, tamaños y radios.
+ */
+:root {
+  /* Papel y tinta base (toda la plataforma, incluida Zona Colegio) */
+  --papel: #faf7f0;
+  --papel-nino: #fbf6ec;
+  --superficie: #ffffff;
+  --hundido: #f2ede2;
+  --linea: rgb(31 56 102 / 0.12);
+  --linea-fuerte: rgb(31 56 102 / 0.24);
+  --cuadricula: rgb(31 56 102 / 0.048);
+  --renglon: #d6e0ee;
+  --margen-nino: #eebebe;
+
+  --texto: #1b2233;
+  --texto-2: #424b5e;
+  --texto-3: #576075;
+
+  /* Zona Profe y sus subzonas */
+  --z-profe: #1f3866;
+  --z-profe-act: #2b4b83;
+  --z-profe-suave: #e9f0fb;
+  --z-profe-borde: #c2d5f2;
+  --z-hoy: var(--z-profe);
+  --z-hoy-suave: var(--z-profe-suave);
+
+  --z-grupo: #1f6b4a;
+  --z-grupo-act: #18553b;
+  --z-grupo-suave: #e7f5ee;
+  --z-grupo-borde: #b8dfcb;
+
+  --z-cartillas: #8f5600;
+  --z-cartillas-act: #734500;
+  --z-cartillas-suave: #fff5e0;
+  --z-cartillas-borde: #efd5a3;
+
+  --z-mas: #564196;
+  --z-mas-act: #44327a;
+  --z-mas-suave: #f1edfb;
+  --z-mas-borde: #d3c6f0;
+
+  /* Zona Familia */
+  --z-familia: #5b3e96;
+  --z-familia-act: #492f7d;
+  --z-familia-suave: #f2edfc;
+  --z-familia-borde: #d8cbf2;
+
+  /* Zona Niño */
+  --z-nino-oro: #ffcf3a;
+  --z-nino-oro-hondo: #e59c00;
+  --z-nino-menta: #19c6b1;
+  --z-nino-menta-hondo: #0e7c6d;
+  --z-nino-tinta: #1f2433;
+
+  /* Zona Proyectar */
+  --z-proyectar-fondo: #fff8ec;
+  --z-proyectar-marco: #182236;
+  --z-proyectar-control: #1f3866;
+
+  /* Zona Colegio (verde fijo) */
+  --z-colegio: #1b5e50;
+  --z-colegio-act: #154b3f;
+  --z-colegio-suave: #e6f4f0;
+  --z-colegio-borde: #bde0d6;
+
+  /* Materias (Cuadrito, Renglón, Postal) */
+  --m-mate: #1d64b8;
+  --m-mate-suave: #e8f2fd;
+  --m-espa: #1e7544;
+  --m-espa-suave: #e6f6ec;
+  --m-ingl: #945800;
+  --m-ingl-suave: #fff4db;
+
+  /* Marca Goma y semántica (contraste WCAG AA verificado) */
+  --goma: #b23c5e;
+  --goma-tinta: #8c2443;
+  --goma-suave: #fdebf0;
+  --goma-borde: #efc4d2;
+  --ok: #1f6b4a;
+  --ok-suave: #e7f5ee;
+  --aviso: #8a5400;
+  --aviso-suave: #fff4db;
+  --farol: #f4c443;
+  --farol-tinta: #573c00;
+  --alerta: #b42318;
+  --alerta-texto: #8a1c14;
+  --alerta-suave: #fef3f2;
+  --foco: #0e7c6d;
+
+  /* Capas */
+  --capa-1: 0 1px 0 rgb(31 56 102 / 0.05), 0 2px 6px -2px rgb(31 56 102 / 0.08);
+  --capa-2: 0 1px 0 rgb(31 56 102 / 0.05), 0 6px 18px -10px rgb(31 56 102 / 0.22);
+  --capa-3: 0 4px 12px rgb(24 34 54 / 0.1), 0 24px 48px -20px rgb(24 34 54 / 0.32);
+
+  /* Tipografía aprobada */
+  --f-ui: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-nino: 'Andika', system-ui, -apple-system, sans-serif;
+
+  /* Escala tipográfica */
+  --t-meta: 14px;   --l-meta: 20px;
+  --t-texto: 17px;  --l-texto: 25px;
+  --t-lead: 18px;   --l-lead: 26px;
+  --t-h3: 18px;     --l-h3: 23px;
+  --t-h2: 20px;     --l-h2: 24px;
+  --t-h1: 28px;     --l-h1: 31px;
+
+  /* Espaciado, tamaños táctiles y radios */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 64px;
+  --toque: 56px;
+  --toque-fila: 56px;
+  --fila-tabla: 48px;
+  --r-control: 14px;
+  --r-tarjeta: 18px;
+  --r-panel: 20px;
+
+  /* Movimiento */
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --m-curva: var(--curva);
+  --m-rapido: 120ms;
+  --m-medio: 180ms;
+  --m-entrada: 240ms;
+
+  color-scheme: light;
+}

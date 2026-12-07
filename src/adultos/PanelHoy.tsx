@@ -106,29 +106,29 @@ function CaritaAnimo({ tipo, tam = 22 }: { tipo: TipoAnimo; tam?: number }) {
   if (tipo === 'contento') {
     return (
       <svg width={tam} height={tam} viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="#eaf6f0" stroke="#246346" strokeWidth="2" />
-        <circle cx="8.8" cy="9.5" r="1.4" fill="#246346" />
-        <circle cx="15.2" cy="9.5" r="1.4" fill="#246346" />
-        <path d="M8 14 Q12 18 16 14" fill="none" stroke="#246346" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="10" fill="#e7f5ee" stroke="#1f6b4a" strokeWidth="2" />
+        <circle cx="8.8" cy="9.5" r="1.4" fill="#1f6b4a" />
+        <circle cx="15.2" cy="9.5" r="1.4" fill="#1f6b4a" />
+        <path d="M8 14 Q12 18 16 14" fill="none" stroke="#1f6b4a" strokeWidth="2" strokeLinecap="round" />
       </svg>
     );
   }
   if (tipo === 'tranquilo') {
     return (
       <svg width={tam} height={tam} viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="#fff7e6" stroke="#7d4d05" strokeWidth="2" />
-        <circle cx="8.8" cy="9.5" r="1.4" fill="#7d4d05" />
-        <circle cx="15.2" cy="9.5" r="1.4" fill="#7d4d05" />
-        <line x1="8.5" y1="15" x2="15.5" y2="15" stroke="#7d4d05" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="10" fill="#fff5e0" stroke="#8f5600" strokeWidth="2" />
+        <circle cx="8.8" cy="9.5" r="1.4" fill="#8f5600" />
+        <circle cx="15.2" cy="9.5" r="1.4" fill="#8f5600" />
+        <line x1="8.5" y1="15" x2="15.5" y2="15" stroke="#8f5600" strokeWidth="2" strokeLinecap="round" />
       </svg>
     );
   }
   return (
     <svg width={tam} height={tam} viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="#fbe3ea" stroke="#96294a" strokeWidth="2" />
-      <circle cx="8.8" cy="9.5" r="1.4" fill="#96294a" />
-      <circle cx="15.2" cy="9.5" r="1.4" fill="#96294a" />
-      <path d="M8.5 16.5 Q12 13.2 15.5 16.5" fill="none" stroke="#96294a" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="10" fill="#fdebf0" stroke="#b23c5e" strokeWidth="2" />
+      <circle cx="8.8" cy="9.5" r="1.4" fill="#b23c5e" />
+      <circle cx="15.2" cy="9.5" r="1.4" fill="#b23c5e" />
+      <path d="M8.5 16.5 Q12 13.2 15.5 16.5" fill="none" stroke="#b23c5e" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }

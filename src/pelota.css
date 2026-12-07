@@ -209,7 +209,7 @@
 
 .estelas__pelota .estelas__muestra-texto {
   letter-spacing: -0.02em;
-  color: #4f8fd8;
+  color: var(--m-mate);
   padding: 0;
   background: none;
 }

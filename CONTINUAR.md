@@ -150,6 +150,27 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - IA local: llamar a Ollama solo con `fabrica-videos/fabrica/ia_local.py --tarea "…"`; queda en la
   bitácora que Manuel ve en la Mesa de montaje (`/ia`).
 
+## Panel Hoy e identidad visual nueva (7 dic madrugada; sesión cerrada y PC apagado)
+
+- Publicado (último 44b2c9e, 43 pruebas en verde; materiales.mjs falla desde antes en "escuela: el guion de la
+  ficha sale del .md", probablemente por la reescritura de textos: arreglarlo con Antigravity):
+  - Panel "Hoy" del profe (ficha `docs/fichas/panel-hoy.md`), migración 022 ya aplicada por Manuel: caritas,
+    estelas Buen compañero y Superación, pelota del niño en la base. Menú Hoy, Grupo, Cartillas y Más.
+  - Identidad visual aprobada (`docs/fichas/identidad-visual.md` y su boceto): Outfit y Andika (la "a" de un piso,
+    regla de Manuel), íconos Phosphor dos tonos, color por zona, fondo crema, "Soy familia" visible en la portada.
+  - Brújula también en el celular y pantallas de adultos a todo el ancho en computador.
+  - 19 ilustraciones 3D de tarjetas (Manuel en Gemini) en `public/tarjetas/`; se importan con
+    `python fabrica/importar_tarjetas.py` desde `fabrica-videos/imagenes gemini`.
+- Siguiente (Antigravity se quedó sin cuota a las 11:30 p. m.): correr el encargo guardado en
+  `fabrica-videos/fabrica/encargos/pendiente-tarjetas.txt` (Biblioteca, Juegos e Informe en tarjetas con ilustración,
+  cristal solo en barras y menús con respaldo para gama baja, fondos quietos en celular, botón de Goma redondo y
+  arrastrable). Parcial descartado guardado en `encargos/tarjetas-parcial-main.patch`.
+- Faltan imágenes de Manuel (Gemini sin cuota): tarjetas colegio, cuenta y ayuda; los 7 personajes 3D de
+  `docs/fichas/prompts-personajes-3d.md` (reemplazan los dibujos planos de `public/marca/`, quitarles el fondo).
+- Juegos de AI Studio: código en `fabrica-videos/juegos-ai-studio/cuadernodegoma-juegos` (repo
+  manuelprofe/cuadernodegoma-juegos), en pausa por decisión de Manuel hasta terminar la interfaz; la "postal" que
+  llama a Gemini no se pasa.
+
 ## Pelota, Mi día y juegos de AI Studio (6 y 7 dic noche)
 
 - Textos: los 2.381 textos con redacción fluida quedaron publicados sin revisión previa, porque Manuel los revisa

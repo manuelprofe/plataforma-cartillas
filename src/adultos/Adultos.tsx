@@ -13,6 +13,7 @@ import { DocentesYGrupos, UsoYAvance } from './Colegio';
 import { Campo, correoValido, useTitulo } from './comun';
 import { PaginaDueno } from './Plataforma';
 import { DocenteInicio, MisGrupos, PaginaGrupo } from './PanelDocente';
+import { PaginaMiDiaDocente } from './PanelMiDia';
 import { MiMes } from './calendario/MiMes';
 import { GomaGuia } from './goma/Goma';
 import { fuenteJuegos, Sala } from '../sala/Sala';
@@ -497,13 +498,14 @@ const DOCENTE: Seccion[] = [
   { ruta: '/docente', etiqueta: 'Inicio', icono: 'inicio' },
   { ruta: '/docente/grupos', etiqueta: 'Grupos', icono: 'grupos' },
   { ruta: '/docente/planear', etiqueta: 'Planear', icono: 'planear' },
+  { ruta: '/docente/mi-dia', etiqueta: 'Mi día y buzón', icono: 'buzon', solo: 'computador' },
   { ruta: '/docente/calendario', etiqueta: 'Mi mes', icono: 'calendario', solo: 'computador' },
   { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos' },
   { ruta: '/docente/biblioteca', etiqueta: 'Biblioteca', icono: 'documento' },
   { ruta: '/proyectar', etiqueta: 'Proyectar', icono: 'proyectar', solo: 'computador' },
   { ruta: '/docente/ayuda', etiqueta: 'Ayuda', icono: 'ayuda', solo: 'computador' },
   { ruta: '/docente/cuenta', etiqueta: 'Cuenta', icono: 'cuenta', solo: 'computador' },
-  { ruta: '/docente/mas', etiqueta: 'Más', icono: 'mas', solo: 'celular', activaEn: ['/docente/calendario', '/docente/ayuda', '/docente/cuenta'] },
+  { ruta: '/docente/mas', etiqueta: 'Más', icono: 'mas', solo: 'celular', activaEn: ['/docente/mi-dia', '/docente/calendario', '/docente/ayuda', '/docente/cuenta'] },
 ];
 
 const SIN_RED_DOCENTE = 'No hay conexión, pero lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
@@ -557,6 +559,8 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
       return <Biblioteca resto={mas} />;
     case 'calendario':
       return <MiMes mes={mas[0]} />;
+    case 'mi-dia':
+      return <PaginaMiDiaDocente sinRed={sinRed} />;
     case 'ayuda':
       return <SeccionVacia titulo="Ayuda" hueco="Aquí irá la guía de uso de la plataforma" />;
     case 'cuenta':
@@ -574,6 +578,7 @@ function DocenteMas() {
     <>
       <Encabezado titulo="Más" />
       <Panel filas>
+        <Fila ruta="/docente/mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes, novedades y mensajes de las familias" />
         <Fila ruta="/docente/calendario" icono="calendario" titulo="Mi mes" detalle="Calendario con sus clases y planeaciones" />
         <Fila ruta="/proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos y láminas en el tablero o el televisor" />
         <Fila ruta="/docente/ayuda" icono="ayuda" titulo="Ayuda" />

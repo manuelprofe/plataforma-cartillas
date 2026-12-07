@@ -4,7 +4,8 @@
 // Todo sale del progreso y del paquete de la cartilla. Aquí viven también "Empezar de nuevo",
 // los niños guardados en este celular y la entrada discreta de los adultos (esqueleto.md §1.4).
 // Se entra con un reto que un niño que no lee no resuelve.
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import './familia/pestanas.css';
 import type { Cartilla, Palabra, Territorio } from './tipos';
 import { callar, decir, sonar } from './audio';
 import { diaDe, hayAvanceBorrado, hayRespaldoInvitado, INVITADO, perfilActivo, recuperarProgreso, useActivo, useProgreso, usarPerfil } from './progreso';
@@ -12,6 +13,12 @@ import { olvidarMundo } from './estadoMundo';
 import { invitadoUsado, quitarPerfil, usePerfiles } from './perfiles';
 import { BotonSostenido } from './BotonSostenido';
 import { navegar } from './navegacion';
+
+const VistaMiDiaBuzon = lazy(() =>
+  import('./familia/VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
+);
+
+type PestanaFamilia = 'resumen' | 'mi-dia' | 'buzon';
 
 interface Props {
   cartilla: Cartilla;
@@ -99,6 +106,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
   const activo = useActivo();
   const perfiles = usePerfiles();
   const [leyendo, setLeyendo] = useState(false);
+  const [pestana, setPestana] = useState<PestanaFamilia>('resumen');
   const [borrar, setBorrar] = useState(false);
   const [aviso, setAviso] = useState('');
   // Niño con juego sin subir que el adulto quiere quitar igual (pide confirmación).
@@ -249,7 +257,47 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
           </div>
         )}
 
-        {hechas.length === 0 ? (
+        <div className="familia__pestanas familia__pantalla-solo" role="tablist" aria-label="Secciones para la familia">
+          <button
+            type="button"
+            role="tab"
+            className="familia__pestana"
+            aria-selected={pestana === 'resumen'}
+            onClick={() => (callar(), setLeyendo(false), setPestana('resumen'))}
+          >
+            Resumen
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="familia__pestana"
+            aria-selected={pestana === 'mi-dia'}
+            onClick={() => (callar(), setLeyendo(false), setPestana('mi-dia'))}
+          >
+            Mi día
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="familia__pestana"
+            aria-selected={pestana === 'buzon'}
+            onClick={() => (callar(), setLeyendo(false), setPestana('buzon'))}
+          >
+            Buzón
+          </button>
+        </div>
+
+        {pestana !== 'resumen' ? (
+          <Suspense fallback={<p>Cargando…</p>}>
+            <VistaMiDiaBuzon
+              vista={pestana}
+              estudianteId={activo}
+              apodo={ninos.find((n) => n.id === activo)?.apodo ?? 'Sin tarjeta'}
+              cartillaId={cartilla.id}
+              idiomaVoz={cartilla.idiomaHistoria}
+            />
+          </Suspense>
+        ) : hechas.length === 0 ? (
           <p>Todavía no hay misiones completas, pero cuando termine la primera, aquí verá las palabras que practicó.</p>
         ) : (
           <>

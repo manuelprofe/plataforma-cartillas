@@ -1,0 +1,386 @@
+/*
+ * Estilos de "Mi día" y "Buzón de familias" en la vista de la familia.
+ * Toques de al menos 56 px, pensado para 390 px y celulares de gama baja.
+ */
+
+.fmidia {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fmidia__tarjeta {
+  padding: 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid #e4dcf0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fmidia__fecha {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1f3866;
+}
+
+.fmidia__sub {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #5b4a7a;
+}
+
+/* Botón de Goma para leer en voz alta */
+.fmidia__goma-voz {
+  min-height: 56px;
+  width: 100%;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: #fbe3ea;
+  border: 2px solid #b23c5e;
+  color: #7c1f3c;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.fmidia__goma-voz[aria-pressed='true'] {
+  background: #b23c5e;
+  color: #ffffff;
+}
+
+.fmidia__goma-voz img {
+  width: 36px;
+  height: auto;
+  flex: none;
+}
+
+/* Selector de días de la semana */
+.fmidia__dias {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fmidia__dia-btn {
+  min-height: 56px;
+  min-width: 56px;
+  padding: 6px 2px;
+  border-radius: 12px;
+  border: 1.5px solid #d9d0e6;
+  background: #f6f2fb;
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.fmidia__dia-btn[aria-pressed='true'] {
+  background: #1f3866;
+  border-color: #1f3866;
+  color: #ffffff;
+}
+
+/* Tarjeta principal de uniforme y horario */
+.fmidia__rutina {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.fmidia__uniforme-caja {
+  width: 88px;
+  height: 88px;
+  border-radius: 16px;
+  background: #eef4fc;
+  border: 1.5px solid #c9daf5;
+  display: grid;
+  place-items: center;
+}
+
+.fmidia__rutina-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fmidia__rutina-texto h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #1f3866;
+}
+
+.fmidia__horas {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #f4f7fc;
+  color: #1f3866;
+  font-weight: 700;
+  font-size: 0.98rem;
+  align-self: flex-start;
+}
+
+/* Temas de clase */
+.fmidia__temas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fmidia__temas li {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #eefaf7;
+  border: 1px solid #bfeee6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Novedades del muro */
+.fmidia__novedades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fmidia__novedad {
+  padding: 14px;
+  border-radius: 14px;
+  background: #faf8fd;
+  border: 1.5px solid #dfd6ec;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fmidia__novedad--cambio {
+  background: #fef3f2;
+  border: 2px solid #b42318;
+  color: #8a1c14;
+}
+
+.fmidia__badge-cambio {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #b42318;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.fmidia__novedad-texto {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fmidia__novedad--cambio .fmidia__novedad-texto {
+  color: #8a1c14;
+  font-weight: 700;
+}
+
+.fmidia__confirmar-btn {
+  min-height: 56px;
+  width: 100%;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: #1f3866;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.fmidia__confirmar-btn:disabled {
+  opacity: 0.55;
+}
+
+.fmidia__leida {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #216e4e;
+}
+
+/* Buzón de familias */
+.fbuzon__goma-cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.fbuzon__goma-cabeza img {
+  width: 48px;
+  height: auto;
+  flex: none;
+}
+
+.fbuzon__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fbuzon__campo label {
+  font-weight: 700;
+}
+
+.fbuzon__campo input,
+.fbuzon__campo textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #c5bad6;
+  background: #ffffff;
+  font: inherit;
+  color: var(--tinta);
+}
+
+.fbuzon__campo textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.fbuzon__lista-faq {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fbuzon__faq-btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #d9d0e6;
+  background: #f6f2fb;
+  color: var(--tinta);
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.fbuzon__faq-btn[aria-expanded='true'] {
+  background: #ece4f6;
+  border-color: #5b4a7a;
+}
+
+.fbuzon__respuesta-goma {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff8ec;
+  border: 1.5px solid #f0d7a0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fbuzon__auto {
+  padding: 14px;
+  border-radius: 14px;
+  background: #fbe3ea;
+  border: 2px solid #b23c5e;
+  color: #6b1a34;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.fbuzon__auto img {
+  width: 40px;
+  height: auto;
+  flex: none;
+}
+
+.fbuzon__accion {
+  min-height: 56px;
+  width: 100%;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--noche);
+  color: var(--crema);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.fbuzon__accion--claro {
+  background: #ece4f6;
+  color: var(--tinta);
+}
+
+.fbuzon__accion:disabled {
+  opacity: 0.55;
+}
+
+.fbuzon__error {
+  margin: 0;
+  color: #a1453a;
+  font-weight: 700;
+}
+
+.fbuzon__mensajes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fbuzon__msg {
+  padding: 14px;
+  border-radius: 14px;
+  background: #faf8fd;
+  border: 1.5px solid #dfd6ec;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fbuzon__msg-resp {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #eefaf7;
+  border-left: 4px solid #216e4e;
+}
+
+.fbuzon__estado {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5b4a7a;
+}
+
+.fbuzon__estado--ok {
+  color: #216e4e;
+}
+
+@media (max-width: 360px) {
+  .fmidia__rutina {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

@@ -5,6 +5,7 @@
 import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from './supabase';
 import { anotarIntento, cartillaActual, leerCola, mezclarNube, quitarDeCola, type AvanceNube } from './progreso';
 import type { Busqueda, Cara, Entrada, TareaNino } from './perfiles';
+import { esFaltaMigracion, type DatosMiDiaFamilia, type MensajeBuzon } from './horarioEscolar';
 
 const LLAVE = 'pc_aparato_v1';
 /** Envíos que fallan por algo que no es la red: tras estos intentos salen de la cola (el avance sigue en el aparato). */
@@ -140,4 +141,26 @@ export async function soltar(estudiante: string): Promise<void> {
   } catch (e) {
     if (!esRed(e)) throw e;
   }
+}
+
+/** Datos de "Mi día" y "Buzón" del niño (`mi_dia_familia`, migración 021). Devuelve `null` si aún no está aplicada. */
+export async function miDiaFamilia(estudiante: string, fecha?: string): Promise<DatosMiDiaFamilia | null> {
+  try {
+    const args: Record<string, unknown> = { p_estudiante: estudiante };
+    if (fecha) args.p_fecha = fecha;
+    return await rpc<DatosMiDiaFamilia>('mi_dia_familia', args);
+  } catch (e) {
+    if (esFaltaMigracion(e)) return null;
+    throw e;
+  }
+}
+
+/** Confirma lectura de una novedad del muro para este niño (`marcar_novedad_leida`, migración 021). */
+export async function marcarNovedadLeida(novedad: string, estudiante: string): Promise<void> {
+  await rpc<void>('marcar_novedad_leida', { p_novedad: novedad, p_estudiante: estudiante });
+}
+
+/** Envía un mensaje privado al docente del grupo (`enviar_mensaje_buzon`, migración 021). */
+export async function enviarMensajeBuzon(estudiante: string, mensaje: string): Promise<MensajeBuzon> {
+  return await rpc<MensajeBuzon>('enviar_mensaje_buzon', { p_estudiante: estudiante, p_mensaje: mensaje });
 }

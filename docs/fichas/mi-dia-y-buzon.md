@@ -12,4 +12,4 @@
 
 **Cómo sabemos que quedó bien:** Se comprueba que el dibujo del uniforme cambie correctamente según el día de la semana, que los textos en rojo solo aparezcan cuando el docente marca una modificación y que el docente pueda ver la lista de confirmación de lectura de cada novedad publicada en el muro. Además, se debe verificar que la respuesta automática de Goma se active correctamente fuera del horario escolar configurado.
 
-**Estado:** Borrador
+**Estado:** Aprobada por Manuel (7 dic 2026). Programación encargada a Antigravity; migración 021 para que Manuel la aplique.

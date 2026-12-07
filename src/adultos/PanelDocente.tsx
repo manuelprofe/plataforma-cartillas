@@ -16,6 +16,7 @@ import { Tarjetas, ListaEstrellas } from './Imprimibles';
 import { AvanceGrupo } from './tablero/AvanceGrupo';
 import { InformePeriodo } from './tablero/Informe';
 import { TareasGrupo } from './PanelTareas';
+import { PanelMiDia } from './PanelMiDia';
 import { HoyEnMiMes } from './calendario/MiMes';
 import { FraseDelDia } from './goma/Goma';
 import { cargarIndice, cargarTema } from '../materiales/datos';
@@ -335,6 +336,8 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
         <InformePeriodo grupo={grupo} ninos={ninos.datos} />
       ) : sub === 'lista' ? (
         <ListaEstrellas grupo={grupo} ninos={ninos.datos} />
+      ) : sub === 'mi-dia' ? (
+        <PanelMiDia grupo={grupo} ninos={ninos.datos} sinRed={sinRed} volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
       ) : (
         <Grupo grupo={grupo} ninos={ninos.datos} archivados={archivadosNinos} paquete={paquete.datos} sinRed={sinRed} recargar={() => (todos.recargar(), grupos.recargar())} />
       )}
@@ -360,6 +363,9 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
           </Boton>
           <Boton icono="uso" ruta={rutaGrupo(grupo.id, '/avance')}>
             Ver avance
+          </Boton>
+          <Boton icono="buzon" ruta={rutaGrupo(grupo.id, '/mi-dia')}>
+            Mi día y buzón
           </Boton>
           <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/informe')}>
             Informe de periodo

@@ -1,0 +1,747 @@
+// Pantallas de la familia: "Mi día" y "Buzón de familias" (ficha docs/fichas/mi-dia-y-buzon.md).
+// Se cargan bajo demanda desde Familia.tsx para no sumar peso a la portada del niño.
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import './miDia.css';
+import { callar, decir } from '../audio';
+import { rutaCartilla } from '../cartillas';
+import { dibujo } from '../marca';
+import { hayNube } from '../perfiles';
+import { INVITADO } from '../progreso';
+import { infoUniforme, UniformeSvg } from '../UniformeSvg';
+import {
+  ahoraColombia,
+  DIAS_ESCOLARES,
+  estadoHorarioEscolar,
+  fechaHoraCo,
+  fechaLargaCo,
+  formatearHoraCo,
+  NOMBRE_DIA,
+  normalizarTexto,
+  proximoDiaEscolar,
+  type DatosMiDiaFamilia,
+  type MensajeBuzon,
+  type TemaPlaneado,
+} from '../horarioEscolar';
+
+interface PreguntaFrecuente {
+  id: string;
+  pregunta: string;
+  palabras: string[];
+  respuesta: string;
+}
+
+interface ContenidoBuzon {
+  saludo: string;
+  sinCoincidencia: string;
+  preguntas: PreguntaFrecuente[];
+}
+
+let promesaFaq: Promise<ContenidoBuzon> | null = null;
+function cargarFaq(): Promise<ContenidoBuzon> {
+  return (promesaFaq ??= fetch(`${import.meta.env.BASE_URL}goma/buzon-familias.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<ContenidoBuzon>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .catch((e) => {
+      promesaFaq = null;
+      throw e;
+    }));
+}
+
+function buscarPreguntas(lista: PreguntaFrecuente[], consulta: string): PreguntaFrecuente[] {
+  const tokens = normalizarTexto(consulta)
+    .split(/[^a-z0-9ñ]+/)
+    .filter((p) => p.length > 2)
+    .map((p) => (p.length > 5 ? p.replace(/(es|s)$/, '') : p));
+  if (!tokens.length) return [];
+  return lista
+    .map((item) => {
+      const claves = normalizarTexto(item.palabras.join(' '));
+      const preg = normalizarTexto(item.pregunta);
+      const resp = normalizarTexto(item.respuesta);
+      const puntos = tokens.reduce(
+        (acc, tok) => acc + (claves.includes(tok) ? 3 : 0) + (preg.includes(tok) ? 2 : 0) + (resp.includes(tok) ? 1 : 0),
+        0,
+      );
+      return { item, puntos };
+    })
+    .filter((x) => x.puntos > 0)
+    .sort((a, b) => b.puntos - a.puntos)
+    .slice(0, 3)
+    .map((x) => x.item);
+}
+
+/** Carga títulos legibles de los temas de una cartilla desde su índice de materiales, si existe. */
+async function nombresTemas(cartillaId: string): Promise<Record<string, string>> {
+  try {
+    const r = await fetch(`${rutaCartilla(cartillaId)}materiales/indice.json`);
+    if (!r.ok) return {};
+    const d = (await r.json()) as { temas?: { id: string; nombre: string; titulo?: string }[] };
+    return Object.fromEntries(
+      (d.temas ?? []).map((t) => [t.id, t.titulo ? `${t.nombre} · ${t.titulo}` : t.nombre]),
+    );
+  } catch {
+    return {};
+  }
+}
+
+export function VistaMiDiaBuzon({
+  vista,
+  estudianteId,
+  apodo,
+  cartillaId,
+  idiomaVoz,
+}: {
+  vista: 'mi-dia' | 'buzon';
+  estudianteId: string;
+  apodo: string;
+  cartillaId: string;
+  idiomaVoz: string;
+}) {
+  const sinTarjeta = estudianteId === INVITADO;
+  const [estado, setEstado] = useState<{
+    cargando: boolean;
+    datos: DatosMiDiaFamilia | null | undefined;
+    error: string;
+  }>({
+    cargando: !sinTarjeta && hayNube,
+    datos: undefined,
+    error: '',
+  });
+  const [titulos, setTitulos] = useState<Record<string, string>>({});
+  const [version, setVersion] = useState(0);
+
+  useEffect(() => callar, []);
+
+  useEffect(() => {
+    if (sinTarjeta || !hayNube) {
+      setEstado({ cargando: false, datos: undefined, error: '' });
+      return;
+    }
+    let vivo = true;
+    setEstado((e) => ({ ...e, cargando: true, error: '' }));
+    import('../nube')
+      .then((n) => n.miDiaFamilia(estudianteId))
+      .then((datos) => {
+        if (!vivo) return;
+        setEstado({ cargando: false, datos, error: '' });
+      })
+      .catch(() => {
+        if (!vivo) return;
+        setEstado({
+          cargando: false,
+          datos: undefined,
+          error: 'No pudimos cargar los datos del colegio en este momento, así que revise su conexión e intente de nuevo.',
+        });
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [estudianteId, sinTarjeta, version]);
+
+  const cartillaParaTemas = estado.datos?.cartilla_id || cartillaId;
+  useEffect(() => {
+    if (!estado.datos?.temas?.length) return;
+    let vivo = true;
+    void nombresTemas(cartillaParaTemas).then((mapa) => vivo && setTitulos(mapa));
+    return () => {
+      vivo = false;
+    };
+  }, [cartillaParaTemas, estado.datos?.temas?.length]);
+
+  const alActualizarDatos = (cambio: (prev: DatosMiDiaFamilia) => DatosMiDiaFamilia) => {
+    setEstado((prev) => (prev.datos ? { ...prev, datos: cambio(prev.datos) } : prev));
+  };
+
+  if (vista === 'mi-dia') {
+    return (
+      <MiDiaFamilia
+        estudianteId={estudianteId}
+        apodo={apodo}
+        idiomaVoz={idiomaVoz}
+        sinTarjeta={sinTarjeta}
+        cargando={estado.cargando}
+        datos={estado.datos}
+        error={estado.error}
+        titulos={titulos}
+        alReintentar={() => setVersion((v) => v + 1)}
+        alMarcarLeida={(id) =>
+          alActualizarDatos((d) => ({
+            ...d,
+            novedades: d.novedades.map((n) =>
+              n.id === id ? { ...n, leida: true, leida_en: new Date().toISOString() } : n,
+            ),
+          }))
+        }
+      />
+    );
+  }
+
+  return (
+    <BuzonFamilia
+      estudianteId={estudianteId}
+      idiomaVoz={idiomaVoz}
+      sinTarjeta={sinTarjeta}
+      cargando={estado.cargando}
+      datos={estado.datos}
+      error={estado.error}
+      alNuevoMensaje={(msg) =>
+        alActualizarDatos((d) => ({
+          ...d,
+          mensajes: [msg, ...d.mensajes],
+        }))
+      }
+    />
+  );
+}
+
+// ---------------------------------------------------------------- Mi día
+
+function nombreTema(t: TemaPlaneado, titulos: Record<string, string>): string {
+  return titulos[t.tema_id] ?? t.tema_id.replace(/-/g, ' ');
+}
+
+function MiDiaFamilia({
+  estudianteId,
+  apodo,
+  idiomaVoz,
+  sinTarjeta,
+  cargando,
+  datos,
+  error,
+  titulos,
+  alReintentar,
+  alMarcarLeida,
+}: {
+  estudianteId: string;
+  apodo: string;
+  idiomaVoz: string;
+  sinTarjeta: boolean;
+  cargando: boolean;
+  datos: DatosMiDiaFamilia | null | undefined;
+  error: string;
+  titulos: Record<string, string>;
+  alReintentar: () => void;
+  alMarcarLeida: (id: string) => void;
+}) {
+  const ahora = useMemo(() => ahoraColombia(), []);
+  const fechaHoy = datos?.fecha ?? ahora.fechaIso;
+  const diaHoy = datos?.dia_semana ?? ahora.diaSemana;
+  const [diaElegido, setDiaElegido] = useState<number>(diaHoy);
+  const [leyendo, setLeyendo] = useState(false);
+  const [marcandoId, setMarcandoId] = useState<string | null>(null);
+  const [errorLectura, setErrorLectura] = useState('');
+
+  useEffect(() => {
+    setDiaElegido(diaHoy);
+  }, [diaHoy]);
+
+  const calendario = datos?.calendario ?? [];
+  const filaElegida = calendario.find((c) => c.dia_semana === diaElegido) ?? null;
+  const siguienteDia = !filaElegida && diaElegido === diaHoy ? proximoDiaEscolar(calendario, diaHoy) : null;
+  const filaVisible = filaElegida ?? siguienteDia;
+  const esHoy = diaElegido === diaHoy;
+  const esDescansoHoy = esHoy && !filaElegida && calendario.length > 0;
+  const uniforme = filaVisible ? infoUniforme(filaVisible.uniforme) : null;
+
+  const leerEnVozAlta = () => {
+    if (leyendo) {
+      callar();
+      setLeyendo(false);
+      return;
+    }
+    const partes: string[] = [`Hola, soy Goma. Hoy es ${fechaLargaCo(fechaHoy)}.`];
+    if (filaVisible && uniforme) {
+      if (esDescansoHoy) {
+        const nomSig = (NOMBRE_DIA[filaVisible.dia_semana] ?? 'el próximo día').toLowerCase();
+        partes.push(
+          `Hoy no hay jornada escolar, y para el ${nomSig} toca ${uniforme.nombre.toLowerCase()}, con entrada a las ${formatearHoraCo(filaVisible.hora_entrada)} y salida a las ${formatearHoraCo(filaVisible.hora_salida)}`,
+        );
+      } else {
+        const prefijo = esHoy ? 'Hoy' : `El ${(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}`;
+        partes.push(
+          `${prefijo} toca ${uniforme.nombre.toLowerCase()}, porque la entrada es a las ${formatearHoraCo(filaVisible.hora_entrada)} y la salida a las ${formatearHoraCo(filaVisible.hora_salida)}`,
+        );
+      }
+    }
+    if (datos?.temas.length) {
+      const listaTemas = datos.temas.map((t) => nombreTema(t, titulos)).join(', ');
+      partes.push(`En clase están viendo ${listaTemas}.`);
+    }
+    if (datos?.novedades.length) {
+      for (const n of datos.novedades) {
+        partes.push(n.es_cambio ? `Atención, hay un cambio importante: ${n.texto}.` : `Novedad del docente: ${n.texto}.`);
+      }
+    } else if (datos) {
+      partes.push('Por ahora no hay novedades nuevas del docente.');
+    }
+    setLeyendo(true);
+    decir(partes.join(' '), idiomaVoz || 'es-CO', () => setLeyendo(false));
+  };
+
+  const confirmarLectura = async (novedadId: string) => {
+    setErrorLectura('');
+    setMarcandoId(novedadId);
+    try {
+      const nube = await import('../nube');
+      await nube.marcarNovedadLeida(novedadId, estudianteId);
+      alMarcarLeida(novedadId);
+    } catch {
+      setErrorLectura('No se pudo guardar la confirmación de lectura, así que revise su conexión e intente de nuevo.');
+    } finally {
+      setMarcandoId(null);
+    }
+  };
+
+  return (
+    <section className="fmidia" aria-label="Mi día">
+      <div className="fmidia__tarjeta">
+        <p className="fmidia__fecha">{fechaLargaCo(fechaHoy)}</p>
+        {datos?.grupo && (
+          <p className="fmidia__sub">
+            Grupo {datos.grupo} · {apodo}
+          </p>
+        )}
+
+        {!sinTarjeta && datos && (
+          <button
+            type="button"
+            className="fmidia__goma-voz"
+            aria-pressed={leyendo}
+            onClick={leerEnVozAlta}
+          >
+            <img src={dibujo('goma-saludar')} alt="" width="36" height="46" />
+            <span>{leyendo ? 'Detener la lectura de Goma' : 'Goma lee mi día en voz alta'}</span>
+          </button>
+        )}
+      </div>
+
+      {sinTarjeta ? (
+        <div className="fmidia__tarjeta">
+          <p>
+            Para ver el uniforme del día, las horas de entrada y salida, los temas de clase y las novedades del docente, primero ingrese con la tarjeta escolar del niño desde la pantalla de inicio.
+          </p>
+        </div>
+      ) : !hayNube ? (
+        <div className="fmidia__tarjeta">
+          <p>
+            Esta copia de la plataforma no está conectada al colegio, así que por ahora Mi día no tiene horario ni novedades activas.
+          </p>
+        </div>
+      ) : cargando ? (
+        <div className="fmidia__tarjeta">
+          <p>Cargando el horario, el uniforme y las novedades de hoy…</p>
+        </div>
+      ) : error ? (
+        <div className="fmidia__tarjeta">
+          <p className="fbuzon__error" role="alert">
+            {error}
+          </p>
+          <button type="button" className="fbuzon__accion" onClick={alReintentar}>
+            Volver a intentar
+          </button>
+        </div>
+      ) : datos === null ? (
+        <div className="fmidia__tarjeta">
+          <p>
+            Mi día todavía no está activo en este colegio porque falta aplicar la actualización de la base de datos, pero mientras tanto el resumen de juegos sigue funcionando como siempre.
+          </p>
+        </div>
+      ) : datos ? (
+        <>
+          <div className="fmidia__tarjeta">
+            {calendario.length === 0 ? (
+              <p>
+                El docente todavía no ha configurado el horario ni los uniformes de este grupo, así que apenas los guarde los verá aquí cada mañana.
+              </p>
+            ) : (
+              <>
+                <div className="fmidia__dias" role="group" aria-label="Elegir día de la semana">
+                  {DIAS_ESCOLARES.map((d) => (
+                    <button
+                      key={d.dia}
+                      type="button"
+                      className="fmidia__dia-btn"
+                      aria-pressed={diaElegido === d.dia}
+                      onClick={() => setDiaElegido(d.dia)}
+                    >
+                      <span>{d.corto}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {esDescansoHoy && filaVisible && (
+                  <p className="fmidia__sub">
+                    Hoy no hay jornada escolar, pero aquí puede ver lo que toca el {(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}:
+                  </p>
+                )}
+
+                {filaVisible && uniforme && (
+                  <div className="fmidia__rutina">
+                    <div className="fmidia__uniforme-caja">
+                      <UniformeSvg tipo={filaVisible.uniforme} tamano={72} />
+                    </div>
+                    <div className="fmidia__rutina-texto">
+                      <h2>{uniforme.nombre}</h2>
+                      <p className="fmidia__sub">{uniforme.descripcion}</p>
+                      <span className="fmidia__horas">
+                        Entrada: {formatearHoraCo(filaVisible.hora_entrada)} · Salida: {formatearHoraCo(filaVisible.hora_salida)}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {datos.temas.length > 0 && (
+            <div className="fmidia__tarjeta">
+              <h2>Temas de clase</h2>
+              <p className="fmidia__sub">
+                Estos son los temas que el docente tiene en la planeación del grupo para estos días.
+              </p>
+              <ul className="fmidia__temas">
+                {datos.temas.map((t) => (
+                  <li key={`${t.cartilla_id}-${t.tema_id}`}>
+                    <strong>{nombreTema(t, titulos)}</strong>
+                    <span className="fmidia__sub">
+                      {t.clase1 === fechaHoy
+                        ? 'Planeado para hoy (clase 1)'
+                        : t.clase2 === fechaHoy
+                          ? 'Planeado para hoy (clase 2)'
+                          : 'Tema en curso'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="fmidia__tarjeta">
+            <h2>Novedades del muro</h2>
+            {datos.novedades.length === 0 ? (
+              <p>
+                Por ahora no hay novedades publicadas para el grupo, así que cuando el docente comparta un aviso o un cambio de rutina lo verá aquí.
+              </p>
+            ) : (
+              <ul className="fmidia__novedades">
+                {datos.novedades.map((n) => (
+                  <li
+                    key={n.id}
+                    className={n.es_cambio ? 'fmidia__novedad fmidia__novedad--cambio' : 'fmidia__novedad'}
+                    data-cambio={n.es_cambio ? 'si' : 'no'}
+                  >
+                    {n.es_cambio && <span className="fmidia__badge-cambio">Cambio importante</span>}
+                    <p className="fmidia__novedad-texto">{n.texto}</p>
+                    <p className="fmidia__sub">{fechaLargaCo(n.fecha)}</p>
+                    {n.leida ? (
+                      <p className="fmidia__leida">
+                        Lectura confirmada{n.leida_en ? ` · ${fechaHoraCo(n.leida_en)}` : ''}
+                      </p>
+                    ) : (
+                      <button
+                        type="button"
+                        className="fmidia__confirmar-btn"
+                        disabled={marcandoId === n.id}
+                        onClick={() => void confirmarLectura(n.id)}
+                      >
+                        {marcandoId === n.id ? 'Confirmando…' : 'Confirmar lectura'}
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {errorLectura && (
+              <p className="fbuzon__error" role="alert">
+                {errorLectura}
+              </p>
+            )}
+          </div>
+        </>
+      ) : null}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- Buzón de familias
+
+function BuzonFamilia({
+  estudianteId,
+  idiomaVoz,
+  sinTarjeta,
+  cargando,
+  datos,
+  error,
+  alNuevoMensaje,
+}: {
+  estudianteId: string;
+  idiomaVoz: string;
+  sinTarjeta: boolean;
+  cargando: boolean;
+  datos: DatosMiDiaFamilia | null | undefined;
+  error: string;
+  alNuevoMensaje: (m: MensajeBuzon) => void;
+}) {
+  const [faq, setFaq] = useState<ContenidoBuzon | null>(null);
+  const [consulta, setConsulta] = useState('');
+  const [abiertaFaq, setAbiertaFaq] = useState('');
+  const [mostrarForm, setMostrarForm] = useState(false);
+  const [mensaje, setMensaje] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const [errorEnvio, setErrorEnvio] = useState('');
+  const [avisoEnvio, setAvisoEnvio] = useState<{ texto: string; auto?: boolean } | null>(null);
+
+  useEffect(() => {
+    let vivo = true;
+    void cargarFaq().then((d) => vivo && setFaq(d), () => undefined);
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
+  const resultados = useMemo(
+    () => (faq && consulta.trim() ? buscarPreguntas(faq.preguntas, consulta) : []),
+    [faq, consulta],
+  );
+  const sinRespuestaGoma = Boolean(faq && consulta.trim().length >= 3 && resultados.length === 0);
+
+  const horarioEstado = useMemo(
+    () => estadoHorarioEscolar(datos?.calendario ?? []),
+    [datos?.calendario],
+  );
+
+  const abrirFormConConsulta = () => {
+    if (!mensaje.trim() && consulta.trim()) setMensaje(consulta.trim());
+    setMostrarForm(true);
+  };
+
+  const enviar = async (e: FormEvent) => {
+    e.preventDefault();
+    const limpio = mensaje.trim();
+    if (!limpio) {
+      setErrorEnvio('Escriba primero su mensaje para el docente.');
+      return;
+    }
+    setErrorEnvio('');
+    setAvisoEnvio(null);
+    setEnviando(true);
+    try {
+      const nube = await import('../nube');
+      const creado = await nube.enviarMensajeBuzon(estudianteId, limpio);
+      const respuestaAuto =
+        creado.respuesta_automatica ?? (horarioEstado.fueraHorario ? horarioEstado.mensajeAuto : null);
+      const mensajeFinal: MensajeBuzon = {
+        ...creado,
+        fuera_horario: creado.fuera_horario || horarioEstado.fueraHorario,
+        respuesta_automatica: respuestaAuto,
+      };
+      alNuevoMensaje(mensajeFinal);
+      setMensaje('');
+      setConsulta('');
+      setAvisoEnvio(
+        mensajeFinal.fuera_horario && respuestaAuto
+          ? { texto: respuestaAuto, auto: true }
+          : { texto: 'Su mensaje ya llegó a la bandeja privada del docente, quien le responderá dentro de la jornada escolar.' },
+      );
+    } catch {
+      setErrorEnvio('No pudimos enviar su mensaje en este momento, así que revise la conexión e intente de nuevo.');
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  const puedeEscribir = !sinTarjeta && hayNube && Boolean(datos);
+
+  return (
+    <section className="fmidia" aria-label="Buzón de familias">
+      <div className="fmidia__tarjeta">
+        <div className="fbuzon__goma-cabeza">
+          <img src={dibujo('goma-saludar')} alt="" width="48" height="61" />
+          <div>
+            <h2>Pregúntele primero a Goma</h2>
+            <p className="fmidia__sub">
+              {faq?.saludo ?? 'Cargando las dudas frecuentes de Goma…'}
+            </p>
+          </div>
+        </div>
+
+        <div className="fbuzon__campo">
+          <label htmlFor="buzon-buscar">¿Qué necesita saber?</label>
+          <input
+            id="buzon-buscar"
+            type="search"
+            value={consulta}
+            onChange={(e) => setConsulta(e.target.value)}
+            placeholder="Ejemplo: uniforme, horario, tareas, PIN…"
+          />
+        </div>
+
+        {faq && consulta.trim() ? (
+          resultados.length > 0 ? (
+            <ul className="fbuzon__lista-faq">
+              {resultados.map((p) => (
+                <li key={p.id}>
+                  <div className="fbuzon__respuesta-goma">
+                    <strong>{p.pregunta}</strong>
+                    <p>{p.respuesta}</p>
+                    <button
+                      type="button"
+                      className="fbuzon__accion fbuzon__accion--claro"
+                      onClick={() => decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO')}
+                    >
+                      Escuchar respuesta de Goma
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : sinRespuestaGoma ? (
+            <div className="fbuzon__respuesta-goma" role="status">
+              <p>{faq.sinCoincidencia}</p>
+            </div>
+          ) : null
+        ) : faq ? (
+          <ul className="fbuzon__lista-faq">
+            {faq.preguntas.map((p) => {
+              const abierta = abiertaFaq === p.id;
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    className="fbuzon__faq-btn"
+                    aria-expanded={abierta}
+                    onClick={() => setAbiertaFaq(abierta ? '' : p.id)}
+                  >
+                    {p.pregunta}
+                  </button>
+                  {abierta && (
+                    <div className="fbuzon__respuesta-goma">
+                      <p>{p.respuesta}</p>
+                      <button
+                        type="button"
+                        className="fbuzon__accion fbuzon__accion--claro"
+                        onClick={() => decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO')}
+                      >
+                        Escuchar respuesta de Goma
+                      </button>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+
+        {!mostrarForm && !sinRespuestaGoma && (
+          <button
+            type="button"
+            className="fbuzon__accion fbuzon__accion--claro"
+            onClick={abrirFormConConsulta}
+          >
+            Mi duda no está aquí, escribirle al docente
+          </button>
+        )}
+      </div>
+
+      {(mostrarForm || sinRespuestaGoma || avisoEnvio) && (
+        <div className="fmidia__tarjeta">
+          <h2>Mensaje privado al docente</h2>
+          {sinTarjeta ? (
+            <p>
+              Para enviar un mensaje privado al docente, ingrese primero con la tarjeta escolar del niño desde la pantalla de inicio.
+            </p>
+          ) : !hayNube ? (
+            <p>
+              Esta copia de la plataforma no está conectada al colegio, así que el buzón privado no está activo aquí.
+            </p>
+          ) : cargando ? (
+            <p>Preparando el buzón del grupo…</p>
+          ) : error ? (
+            <p className="fbuzon__error" role="alert">
+              {error}
+            </p>
+          ) : datos === null ? (
+            <p>
+              El buzón privado con el docente todavía no está activo en este colegio porque falta aplicar la actualización de la base de datos, aunque las preguntas rápidas de Goma ya están disponibles arriba.
+            </p>
+          ) : puedeEscribir ? (
+            <>
+              {horarioEstado.fueraHorario && !avisoEnvio && (
+                <div className="fbuzon__auto" role="status">
+                  <img src={dibujo('goma-senalar')} alt="" width="40" height="46" />
+                  <p>
+                    En este momento estamos fuera del horario escolar, pero puede dejar su mensaje y el docente le contestará {horarioEstado.cuandoResponden}{horarioEstado.cuandoResponden?.endsWith('.') ? '' : '.'}
+                  </p>
+                </div>
+              )}
+
+              <form className="fmidia" onSubmit={enviar} noValidate>
+                <div className="fbuzon__campo">
+                  <label htmlFor="buzon-mensaje">Su mensaje para el docente</label>
+                  <textarea
+                    id="buzon-mensaje"
+                    rows={4}
+                    maxLength={800}
+                    value={mensaje}
+                    onChange={(e) => setMensaje(e.target.value)}
+                    placeholder="Escriba su pregunta o comentario breve (sin correos, datos sensibles ni archivos)…"
+                  />
+                </div>
+                <p className="fmidia__sub">
+                  Este mensaje es privado entre su familia y el docente del grupo, por eso nadie más puede verlo y no se reciben archivos ni videos.
+                </p>
+                <button type="submit" className="fbuzon__accion" disabled={enviando}>
+                  {enviando ? 'Enviando mensaje…' : 'Enviar mensaje al docente'}
+                </button>
+                {errorEnvio && (
+                  <p className="fbuzon__error" role="alert">
+                    {errorEnvio}
+                  </p>
+                )}
+              </form>
+
+              {avisoEnvio && (
+                <div
+                  className={avisoEnvio.auto ? 'fbuzon__auto' : 'fbuzon__respuesta-goma'}
+                  role="status"
+                  data-respuesta-automatica={avisoEnvio.auto ? 'si' : 'no'}
+                >
+                  {avisoEnvio.auto && <img src={dibujo('goma-saludar')} alt="" width="40" height="51" />}
+                  <p>{avisoEnvio.texto}</p>
+                </div>
+              )}
+            </>
+          ) : null}
+        </div>
+      )}
+
+      {puedeEscribir && datos && datos.mensajes.length > 0 && (
+        <div className="fmidia__tarjeta">
+          <h2>Sus mensajes anteriores</h2>
+          <ul className="fbuzon__mensajes">
+            {datos.mensajes.map((m) => (
+              <li key={m.id} className="fbuzon__msg">
+                <span className={m.estado === 'respondido' ? 'fbuzon__estado fbuzon__estado--ok' : 'fbuzon__estado'}>
+                  {m.estado === 'respondido' ? 'Respondido por el docente' : 'Esperando respuesta del docente'} · {fechaHoraCo(m.creado)}
+                </span>
+                <p>{m.mensaje}</p>
+                {m.fuera_horario && m.respuesta_automatica && !m.respuesta && (
+                  <p className="fmidia__sub" data-respuesta-automatica="si">
+                    <strong>Respuesta automática de Goma:</strong> {m.respuesta_automatica}
+                  </p>
+                )}
+                {m.respuesta && (
+                  <div className="fbuzon__msg-resp">
+                    <p>
+                      <strong>Respuesta del docente:</strong> {m.respuesta}
+                    </p>
+                    {m.respondido_en && <p className="fmidia__sub">{fechaHoraCo(m.respondido_en)}</p>}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}

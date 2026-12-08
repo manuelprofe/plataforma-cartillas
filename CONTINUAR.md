@@ -171,7 +171,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - Intro del canal de 15 s aprobada: `canal-youtube/para-subir/Intro del canal (YouTube|Shorts).mp4`. La Mesa NO aplica
   sola las notas de cambio (quedan en `muestras/decisiones.json`): hay que procesarlas.
 - En curso al cerrar: Antigravity con "Saltar a la respuesta" (migración 023, prueba por `?vista-previa=1`); el diff
-  queda en `fabrica/encargos/resultado-saltar.patch` y el estado al principio de `pendiente-juego-saltar.md`. Para
+  quedó a medias (juego, prueba, migración 023 y misión creados, sin tsc ni pruebas) en `fabrica/encargos/resultado-saltar-parcial.patch`, con el estado al principio de `pendiente-juego-saltar.md`. Para
   publicar: aplicarlo en un worktree sobre la rama, probar y pedir el permiso de Manuel (el PC solo hace push con su
   mensaje). Siguen: Blender con las referencias (piedras, pelota, paisaje cafetero; Renglón), mapa con el look nuevo.
 - Antigravity ya usa Gemini 4 Neon (High) por defecto; Hydrogen disponible para comparar (anotado en `reparto.md`).

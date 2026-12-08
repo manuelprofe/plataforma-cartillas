@@ -1,6 +1,6 @@
 # Contenidos programáticos de Educación Artística · Transición a 5.°
 
-**Artística · Guía general con Goma en la plataforma** · Versión 1 (borrador para validar) · 8 de diciembre de 2026
+**Artística · Guía general con Goma en la plataforma** · Versión 1 (borrador de Gemini revisado por Claude, para validar con un docente de artística) · 8 de diciembre de 2026
 
 Este documento constituye la malla curricular de Educación Artística que fundamenta las cartillas digitales de la plataforma desde la educación inicial (transición) hasta quinto de primaria, definiendo los propósitos pedagógicos, las competencias transversales, los lenguajes artísticos trabajados en cada unidad y la manera en que la creación estética se enlaza orgánicamente con el pensamiento matemático.
 
@@ -23,16 +23,16 @@ Este documento constituye la malla curricular de Educación Artística que funda
 
 | Referente | Qué aporta a esta malla | Grados |
 | --- | --- | --- |
-| **Ley 115 de 1994** (`[verificar]` artículos) | Fundamenta la educación artística y cultural como un área obligatoria y fundamental del plan de estudios en la educación básica primaria. | 1.° a 5.° |
+| **Ley 115 de 1994**, artículo 23, numeral 3 | Fundamenta la educación artística y cultural como un área obligatoria y fundamental del plan de estudios en la educación básica primaria. | 1.° a 5.° |
 | **Documento 21**, *El arte en la educación inicial* (MEN, 2014) | Fundamenta la experiencia artística en el preescolar como un lenguaje natural basado en el juego, la exploración del medio y la literatura. | Transición |
 | **Documento 16**, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010) | Define las tres competencias centrales del área: sensibilidad, apreciación estética y comunicación, estructuradas a través de los cuatro lenguajes artísticos. | 1.° a 5.° |
 | **Bases Curriculares para la educación inicial y preescolar** (MEN, 2017) | Sustenta el aprendizaje integrado sin asignaturas rígidas, promoviendo ambientes donde la infancia crea libremente sin juicios punitivos. | Transición |
-| **Decreto 1290 de 2009** (compilado en el Decreto 1075 de 2015 `[verificar]`) | Otorga autonomía a las instituciones educativas para definir los procesos de evaluación formativa dentro de su SIEE. | Todos |
+| **Decreto 1290 de 2009**, compilado en el Decreto 1075 de 2015 | Otorga autonomía a las instituciones educativas para definir los procesos de evaluación formativa dentro de su SIEE. | Todos |
 
 ### 2.2 Decisiones de diseño pedagógico y curricular
 
 1. **Sin calificación punitiva ni competencia:** en concordancia con los referentes del MEN, la producción artística infantil no se somete a puntajes, estrellas clasificatorias ni concursos de popularidad, por lo que la plataforma guarda el avance como una galería personal que visibiliza el proceso individual.
-2. **El arte como puente hacia el pensamiento abstracto:** la simetría refuerza las transformaciones geométricas, el ritmo fundamenta las fracciones y los patrones numéricos, mientras que la perspectiva y el modelado virtual consolidan la noción de escala y espacio.
+2. **El arte como puente hacia el pensamiento abstracto:** la simetría refuerza las transformaciones geométricas, el ritmo fundamenta las fracciones y los patrones numéricos, mientras que la perspectiva y el dibujo a escala en cuadrícula consolidan la noción de escala y espacio.
 3. **Inclusión de la cultura regional:** los contenidos integran elementos propios de Norte de Santander y Colombia, tales como las casas de bahareque de Pamplona, el páramo de Santurbán, la flora del Catatumbo, las festividades de Cúcuta y la música tradicional con instrumentos como la tambora, las maracas y el tiple.
 4. **Accesibilidad digital y alternativa análoga:** cada experiencia centrada en la interacción digital cuenta con su equivalente opcional en papel imprimible mediante guías de trazado, plantillas de colorear y esquemas de origami sencillo, asegurando el trabajo continuo en aulas con conectividad limitada.
 
@@ -603,6 +603,6 @@ Leídas y consultadas para la estructuración de este documento:
 - Ministerio de Educación Nacional (2010). *Documento 16. Orientaciones pedagógicas para la educación artística en básica y media.* Bogotá: MEN.
 - Ministerio de Educación Nacional (2014). *Documento 21. El arte en la educación inicial.* Serie de orientaciones pedagógicas para la educación inicial en el marco de la atención integral. Bogotá: MEN.
 - Ministerio de Educación Nacional (2017). *Bases Curriculares para la educación inicial y preescolar.* Bogotá: MEN.
-- Congreso de la República de Colombia. *Ley 115 de 1994 (Ley General de Educación)*. (`[verificar]` artículos).
-- Presidencia de la República de Colombia. *Decreto 1290 de 2009* (compilado en el Decreto 1075 de 2015 `[verificar]`).
+- Congreso de la República de Colombia. *Ley 115 de 1994 (Ley General de Educación)*, artículo 23.
+- Presidencia de la República de Colombia. *Decreto 1290 de 2009*, compilado en el Decreto Único Reglamentario del Sector Educación 1075 de 2015.
 - Ley 1581 de 2012 de Protección de Datos Personales (aplicada al tratamiento de obras y galerías digitales de menores en la plataforma).

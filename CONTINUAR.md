@@ -150,6 +150,32 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 - IA local: llamar a Ollama solo con `fabrica-videos/fabrica/ia_local.py --tarea "…"`; queda en la
   bitácora que Manuel ve en la Mesa de montaje (`/ia`).
 
+## Martes 8 dic (sesión cerrada a la 1:30 p. m. por el 90 % del uso; se retoma a las 5 p. m.)
+
+- Publicado y probado a 390 px: personajes 3D de Manuel sin fondo en `public/marca` (7 poses, con `goma-pensar`; recorte
+  con rembg u2net, isnet para "goma señala"), las 22 ilustraciones de `public/tarjetas`, y las tarjetas de Antigravity
+  (091750c: Biblioteca, Sala de juegos e Informe en cuadrícula con ilustración, cristal en barras y menús, botón de Goma
+  redondo y arrastrable; `src/adultos/tarjetas.ts`).
+- Decisión de Manuel: juegos del niño CERRADOS al público hasta terminarlos (aviso con Goma en `src/entrada/Quien.tsx`,
+  `JUEGOS_PUBLICOS = false`); vista previa con `?vista-previa=1` o `?cartilla=`. Niños con tarjeta y pruebas entran.
+- Pruebas calladas (`comun.mjs`: sin voz ni sonido; `PRUEBAS_CON_VOZ=1` para oír) y con la vista previa puesta.
+- Artística es materia propia (aprobada): ficha y prompts en `docs/fichas/taller-banda-artistica.md` (Taller de Cuadrito,
+  Banda de Goma, Mi lienzo; obras en Proyectar solo con consentimiento de la familia); malla en
+  `docs/pedagogia/pensum/artistica.md` (falta confirmar páginas de los Documentos 16 y 21 y lectura de un licenciado;
+  aún no pasa por `pensum_a_json.py`). Manuel arma el boceto "Mi lienzo" en AI Studio (solo transición).
+- Ideas de pantalla de los 6 juegos en `docs/fichas/ideas-juegos/`; hojas de referencia para Blender (Gemini Neon, 39
+  recortes) en `fabrica-videos/visuales-ia/referencias-blender/`.
+- Paquetes para AI Studio en `fabrica-videos/para-ai-studio/`: `ingles/` (5 juegos, LEEME con prompts) y `mapa-ingles/`
+  (el mapa con vecinos y misiones, sin caminos de colores; adjuntar Mundo.tsx, mapa-pagina-1.json, fondo y
+  referencia-look). Manuel los prueba y manda enlace o .zip; luego Antigravity los pasa.
+- Intro del canal de 15 s aprobada: `canal-youtube/para-subir/Intro del canal (YouTube|Shorts).mp4`. La Mesa NO aplica
+  sola las notas de cambio (quedan en `muestras/decisiones.json`): hay que procesarlas.
+- En curso al cerrar: Antigravity con "Saltar a la respuesta" (migración 023, prueba por `?vista-previa=1`); el diff
+  queda en `fabrica/encargos/resultado-saltar.patch` y el estado al principio de `pendiente-juego-saltar.md`. Para
+  publicar: aplicarlo en un worktree sobre la rama, probar y pedir el permiso de Manuel (el PC solo hace push con su
+  mensaje). Siguen: Blender con las referencias (piedras, pelota, paisaje cafetero; Renglón), mapa con el look nuevo.
+- Antigravity ya usa Gemini 4 Neon (High) por defecto; Hydrogen disponible para comparar (anotado en `reparto.md`).
+
 ## Panel Hoy e identidad visual nueva (7 dic madrugada; sesión cerrada y PC apagado)
 
 - Publicado (último 44b2c9e, 43 pruebas en verde; materiales.mjs falla desde antes en "escuela: el guion de la
@@ -161,12 +187,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   - Brújula también en el celular y pantallas de adultos a todo el ancho en computador.
   - 19 ilustraciones 3D de tarjetas (Manuel en Gemini) en `public/tarjetas/`; se importan con
     `python fabrica/importar_tarjetas.py` desde `fabrica-videos/imagenes gemini`.
-- Siguiente (Antigravity se quedó sin cuota a las 11:30 p. m.): correr el encargo guardado en
-  `fabrica-videos/fabrica/encargos/pendiente-tarjetas.txt` (Biblioteca, Juegos e Informe en tarjetas con ilustración,
-  cristal solo en barras y menús con respaldo para gama baja, fondos quietos en celular, botón de Goma redondo y
-  arrastrable). Parcial descartado guardado en `encargos/tarjetas-parcial-main.patch`.
-- Faltan imágenes de Manuel (Gemini sin cuota): tarjetas colegio, cuenta y ayuda; los 7 personajes 3D de
-  `docs/fichas/prompts-personajes-3d.md` (reemplazan los dibujos planos de `public/marca/`, quitarles el fondo).
+- Hecho el 8 dic: las tarjetas (encargo de Antigravity) y las imágenes que faltaban (ver la sección del 8 dic).
 - Juegos de AI Studio: código en `fabrica-videos/juegos-ai-studio/cuadernodegoma-juegos` (repo
   manuelprofe/cuadernodegoma-juegos), en pausa por decisión de Manuel hasta terminar la interfaz; la "postal" que
   llama a Gemini no se pasa.

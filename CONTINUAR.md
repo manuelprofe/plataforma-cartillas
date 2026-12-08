@@ -37,9 +37,6 @@ profe, Mi día y buzón de familias, tarjetas con ilustración, la pelota del ni
   `node scripts/pruebas/<nombre>.mjs` (estudiante, docente, biblioteca, materiales, rutas, adultos,
   multicartilla, docente-cartillas, plan-grupo…). `gama-baja.mjs` mide las plantillas en un celular
   barato emulado (CPU 4x, 4G lenta): el 27 nov todas por debajo de 50 ms por toque y la portada en 206 KB.
-- Calendario: `herramientas/calendario.py` genera el plan y los archivos de cada día
-  (`--sin-pisar` no sobrescribe los días ya editados). Los detalles de cada bloque están en
-  `herramientas/calendario_detalle.py`.
 
 ## Mapa del código (dónde está cada cosa)
 
@@ -221,8 +218,7 @@ profe, Mi día y buzón de familias, tarjetas con ilustración, la pelota del ni
 
 ## Para después de diciembre (sin fecha)
 
-Territorios 2 a 4 de cada cartilla; cinemática C del puente (`docs/cinematicas/guiones.md`); mapa
-ronda 2 (`docs/diseno/ronda-2-mapa.md`); voces de vecinos y héroes; medición antes y después del
+Territorios 2 a 4 de cada cartilla; voces de vecinos y héroes; medición antes y después del
 piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md`.
 
 ## Tableros con gráficos (27 nov)

@@ -74,8 +74,8 @@ Marco teórico vigente (el de la tesis): Bruner, Ausubel, Vygotsky, Ryan y Deci,
   Los juegos nuevos nacen como boceto en Google AI Studio (Manuel) y Antigravity los pasa a la plataforma. Los
   agentes de `.claude/agents/` (Sonnet y Haiku) quedan para cuando el PC esté apagado.
 - Las skills están en `.claude/skills/`. Antes de instalar una skill externa se lee completa.
-- Cada día es una sesión nueva que empieza con `/hoy`: lee `CONTINUAR.md` y solo el plan del día
-  (`docs/plan/dias/`). Al cerrar, lo terminado se borra del contexto (queda en git).
+- Cada día es un hilo nuevo que empieza con `/hoy`: lee `CONTINUAR.md` y el plan vivo
+  (`docs/plan/hoja-de-ruta-ideas.md`). Al cerrar, lo terminado sale de `CONTINUAR.md` (queda en git).
 - Todo cambio visible se comprueba en un navegador a 390 px de ancho antes de darlo por hecho.
 - Los juegos del niño están cerrados al público hasta terminarlos (`JUEGOS_PUBLICOS` en `src/entrada/Quien.tsx`);
   vista previa con `?vista-previa=1`. El juego 3D de AI Studio vive en `manuelprofe/juegos-cuaderno-de-goma`.

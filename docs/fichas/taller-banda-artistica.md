@@ -23,7 +23,7 @@ Tres ideas que Manuel aprobó hoy como rumbo, para que las matemáticas se cruce
 ## Qué falta decidir (Manuel)
 
 1. Decidido por Manuel (8 dic): Artística es una materia propia, con sus cartillas de transición a 5.° y su puerta en "Soy estudiante", que sigue las orientaciones del MEN para educación artística y además refuerza las matemáticas (simetría, patrones, fracciones, medidas y escala).
-2. Si las obras del niño se pueden mostrar al grupo en Proyectar, siempre por decisión del profe.
+2. Decidido por Manuel (8 dic): mostrar las obras al grupo en Proyectar es una opción que viene apagada y que el profe solo puede encender cuando la familia dio su consentimiento (se registra en la plataforma, Ley 1581 de 2012), y aun así cada obra se muestra solo si el profe la elige, sin votos ni puntajes.
 3. El orden: recomiendo primero el lienzo de Artística de transición, porque sirve también a matemáticas y español con sellos y fichas.
 
 ---

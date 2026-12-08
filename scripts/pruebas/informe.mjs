@@ -1,8 +1,11 @@
 // Informe de periodo (/docente/grupos/g1/informe): cifras correctas, el informe del grupo sin
 // nombres de niños, impresión del grupo en 1 hoja y de las familias en 2 niños por hoja.
 // Uso: `npm run build`, luego `node scripts/pruebas/informe.mjs`.
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+
+const CAPTURAS_REPO = 'scripts/pruebas/capturas';
+mkdirSync(CAPTURAS_REPO, { recursive: true });
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -70,6 +73,16 @@ try {
     await p.fill('#obs-grupo', 'Buen periodo, falta reforzar colores.');
     comprobar(!(await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)), `${ancho}: sin desborde a lo ancho`);
     await p.screenshot({ path: `${CAPTURAS}/informe-${ancho}.png`, fullPage: true });
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(100);
+    if (ancho === 390) await p.screenshot({ path: `${CAPTURAS_REPO}/informe-390.png`, fullPage: true });
+    if (ancho === 1280) {
+      await p.setViewportSize({ width: 1440, height: 900 });
+      await p.evaluate(() => window.scrollTo(0, 0));
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${CAPTURAS_REPO}/informe-1440.png`, fullPage: true });
+      await p.setViewportSize({ width: 1280, height: 900 });
+    }
     if (ancho === 1280) {
       await p.click('button:has-text("Imprimir el grupo")');
       await p.waitForTimeout(150);

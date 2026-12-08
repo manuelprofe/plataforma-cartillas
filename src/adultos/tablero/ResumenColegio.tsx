@@ -63,11 +63,11 @@ export function ResumenColegio({ grupos, entregas, orden }: { grupos: Cifra[]; e
   return (
     <>
       <Cifras>
-        <CifraGrande valor={fmt(t.semana)} de={`de ${fmt(t.conCuenta)}`} etiqueta="Niños activos esta semana" nota={t.conCuenta ? porciento(t.semana, t.conCuenta) : undefined} />
-        <CifraGrande valor={fmt(t.mes)} etiqueta="Activos en el último mes" />
-        <CifraGrande valor={fmt(t.misiones)} etiqueta="Misiones completadas" />
-        <CifraGrande valor={fmt(t.temasHechos)} etiqueta="Temas dados" nota={t.temasEnCurso ? `${t.temasEnCurso} en curso` : undefined} />
-        {entregas && <CifraGrande valor={fmt(entregas.length)} etiqueta="Planeaciones entregadas" nota={porRevisar ? `${porRevisar} por revisar` : 'Todas revisadas'} />}
+        <CifraGrande icono="grupos" valor={fmt(t.semana)} de={`de ${fmt(t.conCuenta)}`} etiqueta="Niños activos esta semana" nota={t.conCuenta ? porciento(t.semana, t.conCuenta) : undefined} />
+        <CifraGrande icono="calendario" valor={fmt(t.mes)} etiqueta="Activos en el último mes" />
+        <CifraGrande icono="estrella" valor={fmt(t.misiones)} etiqueta="Misiones completadas" />
+        <CifraGrande icono="planear" valor={fmt(t.temasHechos)} etiqueta="Temas dados" nota={t.temasEnCurso ? `${t.temasEnCurso} en curso` : undefined} />
+        {entregas && <CifraGrande icono="documento" valor={fmt(entregas.length)} etiqueta="Planeaciones entregadas" nota={porRevisar ? `${porRevisar} por revisar` : 'Todas revisadas'} />}
       </Cifras>
 
       <div className="no-imprimir">

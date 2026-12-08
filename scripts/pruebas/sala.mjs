@@ -3,7 +3,11 @@
 // docente arma un juego con palabras del banco y lo juega sin tocar el progreso de ningún niño;
 // Planear muestra los temas de las tres materias de transición a 5.°.
 // Uso: `npm run build`, luego `node scripts/pruebas/sala.mjs`.
+import { mkdirSync } from 'node:fs';
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+
+const CAPTURAS_REPO = 'scripts/pruebas/capturas';
+mkdirSync(CAPTURAS_REPO, { recursive: true });
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -32,13 +36,21 @@ try {
   await p.goto(url('/docente'));
   await p.click('.pestanas >> text=Más');
   await p.waitForSelector('h1:has-text("Más")');
-  await p.click('main >> text=Juegos');
+  await p.locator('main a[href="/docente/juegos"]').click();
   await p.waitForSelector('.sala-juego');
   const secciones = await p.locator('.sala-cartilla__titulo').allTextContents();
   comprobar(secciones.some((s) => s.includes('Matemáticas')) && secciones.some((s) => s.includes('Español')) && secciones.some((s) => s.includes('Inglés')), `la sala trae las tres materias (${secciones.length} cartillas)`);
   const total = await p.locator('.sala-rejilla .sala-juego').count();
   comprobar(total > 40, `muestra todos los juegos (${total})`);
   await foto(p, '1-sala');
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.screenshot({ path: `${CAPTURAS_REPO}/juegos-390.png`, fullPage: true, clip: { x: 0, y: 0, width: 390, height: 1400 } });
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.waitForTimeout(200);
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.screenshot({ path: `${CAPTURAS_REPO}/juegos-1440.png`, fullPage: true, clip: { x: 0, y: 0, width: 1440, height: 1350 } });
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.waitForTimeout(150);
 
   // 2. Filtros: materia y tipo de juego.
   await p.click('.sala-chips[aria-label="Materia"] >> text=Matemáticas');
@@ -91,7 +103,7 @@ try {
   const periodos = await p.locator('.panel__titulo, h2').filter({ hasText: 'Matemáticas · 5.° · Periodo' }).count();
   comprobar(periodos === 4, `matemáticas 5.° trae sus 4 periodos (${periodos})`);
   await foto(p, '5-temas');
-  await p.locator('a.fila[href*="/docente/planear/tema/matematicas-5/"]').first().click();
+  await p.locator('a[href*="/docente/planear/tema/matematicas-5/"]').first().click();
   await p.waitForSelector('text=Armar la clase de este tema');
   comprobar(await p.locator('text=Desempeños').count() > 0, 'la ficha del tema trae sus desempeños');
   const temaFicha = await p.locator('h1').textContent();

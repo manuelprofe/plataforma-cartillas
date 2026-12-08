@@ -1,7 +1,9 @@
 /* Tableros de adultos: cifras, barras, columnas y alertas. Tokens de adultos/base.css. */
-.t-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--e-3); }
-.t-cifra { display: flex; flex-direction: column; gap: 2px; padding: var(--e-3) var(--e-4); border-radius: var(--r-tarjeta); background: var(--a-superficie); border: 1px solid var(--a-linea); box-shadow: var(--capa-1); }
-.t-cifra__valor { margin: 0; font: 600 30px/36px var(--f-marca); color: var(--a-tinta); font-variant-numeric: tabular-nums; }
+.t-cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); }
+@media (min-width: 720px) { .t-cifras { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); } }
+.t-cifra { display: flex; flex-direction: column; gap: 4px; padding: var(--e-3) var(--e-4); border-radius: var(--r-tarjeta); background: var(--a-superficie); border: 1.5px solid var(--a-linea); box-shadow: var(--capa-1); }
+.t-cifra__ico { width: 42px; height: 42px; border-radius: 12px; background: var(--a-tinta-suave); color: var(--a-tinta); display: grid; place-items: center; margin-bottom: 2px; }
+.t-cifra__valor { margin: 0; font: 800 28px/32px var(--f-marca); color: var(--a-tinta); font-variant-numeric: tabular-nums; }
 .t-cifra__de { font: 500 15px/20px var(--f-texto); color: var(--a-texto-3); }
 .t-cifra__etiqueta { margin: 0; font-weight: 600; color: var(--a-texto-2); }
 

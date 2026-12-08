@@ -2,6 +2,7 @@
 // Una sola tinta para la magnitud; el texto va siempre en las tintas de texto; cada marca lleva
 // su valor en `title` (se ve al pasar el dedo o el ratón) y los valores clave van escritos.
 import type { ReactNode } from 'react';
+import { Icono, type NombreIcono } from '../Icono';
 import './tablero.css';
 
 export interface Dato {
@@ -16,9 +17,14 @@ export interface Dato {
 }
 
 /** Cifra grande con su explicación debajo: para lo que es una sola respuesta. */
-export function Cifra({ valor, de, etiqueta, nota }: { valor: string; de?: string; etiqueta: string; nota?: string }) {
+export function Cifra({ valor, de, etiqueta, nota, icono }: { valor: string; de?: string; etiqueta: string; nota?: string; icono?: NombreIcono }) {
   return (
     <div className="t-cifra">
+      {icono && (
+        <span className="t-cifra__ico no-imprimir" aria-hidden="true">
+          <Icono nombre={icono} tam={24} />
+        </span>
+      )}
       <p className="t-cifra__valor">
         {valor}
         {de && <span className="t-cifra__de"> {de}</span>}

@@ -253,7 +253,7 @@
 }
 .hoy-buscador__resultados {
   margin-top: 8px;
-  background: var(--a-superficie);
+  background: rgba(255, 255, 255, 0.94);
   border: 1.5px solid var(--a-linea-fuerte);
   border-radius: var(--r-tarjeta);
   box-shadow: var(--capa-2);
@@ -403,12 +403,19 @@
   border-color: var(--z-hoy);
 }
 .hoy-kpi__ico {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   display: grid;
   place-items: center;
   flex: none;
+  overflow: hidden;
+}
+.hoy-kpi__ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .hoy-kpi__ico--tareas { background: var(--aviso-suave); color: var(--aviso); }
 .hoy-kpi__ico--buzon { background: var(--goma-suave); color: var(--goma); }
@@ -460,13 +467,21 @@
   border-color: var(--z-hoy);
 }
 .hoy-herramienta__ico {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   background: var(--z-hoy-suave);
   color: var(--z-hoy);
   display: grid;
   place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--a-linea);
+}
+.hoy-herramienta__ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Cuadrícula de pelotas del grupo */
@@ -875,6 +890,7 @@
   background: var(--p-marco);
   color: #fff;
   padding: 12px 16px;
+  border-bottom: 2px solid rgb(255 255 255 / 0.32);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -911,7 +927,7 @@
   gap: 8px;
   padding: 10px 16px;
   background: #f4ead6;
-  border-bottom: 1.5px solid rgb(24 34 54 / 0.12);
+  border-bottom: 2px solid var(--p-marco);
   overflow-x: auto;
 }
 .proyector-hoy__tab {

@@ -58,7 +58,7 @@ try {
     await p.goto(url('/docente')); await listo(p);
     await p.click('nav >> text=Grupo'); await p.waitForSelector('h1:has-text("Mis grupos")');
     await p.click('nav >> text=Más'); await p.waitForSelector('h1:has-text("Más")');
-    await p.click('main >> text=Ayuda'); await p.waitForSelector('h1:has-text("Ayuda")');
+    await p.locator('main a[href="/docente/ayuda"]').click(); await p.waitForSelector('h1:has-text("Ayuda")');
     const esperado = ['/docente/mas', '/docente/grupos', '/docente', '/adultos', '/'];
     const visto = [];
     for (const r of esperado) { await p.goBack(); await listo(p); visto.push(new URL(p.url()).pathname); }

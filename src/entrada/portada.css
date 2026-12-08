@@ -61,6 +61,21 @@
     linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px;
 }
+/* Resplandor suave sobre el crema: quieto en celular y gama baja; movimiento muy lento solo en portada en PC ancho. */
+.portada__velo::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 18%, rgb(178 60 94 / 0.09), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 84% 78%, rgb(31 56 102 / 0.09), transparent 72%);
+  transform: translate3d(0, 0, 0);
+}
+@keyframes po-halo {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.05); opacity: 1; }
+}
 
 .portada__contenido {
   position: relative;
@@ -313,7 +328,7 @@
     width: min(100%, 480px);
     padding: 28px 32px;
     border-radius: 28px;
-    background: rgb(250 247 240 / 0.94);
+    background: rgba(250, 247, 240, 0.92);
     border: 1.5px solid var(--linea);
     box-shadow: var(--capa-3);
   }
@@ -323,10 +338,24 @@
       linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
       linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px;
   }
+  html:not(.gama-baja) .portada__velo::after {
+    animation: po-halo 26s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+}
+
+@supports (backdrop-filter: blur(0px)) {
+  @media (min-width: 768px) {
+    html:not(.gama-baja) .portada__contenido {
+      backdrop-filter: saturate(1.25) blur(10px);
+      -webkit-backdrop-filter: saturate(1.25) blur(10px);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .portada__cinta,
+  .portada__velo::after,
   .portada__goma,
   .portada__titulo,
   .portada__lema,

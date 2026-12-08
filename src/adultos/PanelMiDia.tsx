@@ -105,6 +105,7 @@ export function PanelMiDia({
         titulo={`Mi día y buzón · ${grupo.nombre}`}
         meta="Configure una sola vez el horario y el uniforme de cada día, publique novedades para las familias y responda el buzón privado sin usar WhatsApp."
         volver={volver}
+        ilustracion="mi-dia"
       />
 
       {otrosGrupos && (

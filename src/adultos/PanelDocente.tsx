@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import './docente.css';
 import { navegar } from '../navegacion';
-import { Boton, Encabezado, Enlace, Fila, Hueco, Panel, Farol, Vacio } from './base';
+import { Boton, Encabezado, Enlace, Fila, Hueco, Panel, Farol, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
 import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, nombreColegio, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
@@ -197,7 +197,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
   const grupos = useCarga(cargarGrupos, 'grupos');
   return (
     <>
-      <Encabezado titulo="Mis grupos" />
+      <Encabezado titulo="Mis grupos" ilustracion="grupo" />
       <Cargado carga={grupos}>
         {(lista) => (
           <>
@@ -208,11 +208,19 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                     <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos, aunque si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
                   </Panel>
                 ) : (
-                  <Panel filas>
+                  <RejillaTarjetas>
                     {lista.map((g) => (
-                      <Fila key={g.id} ruta={rutaGrupo(g.id)} titulo={g.nombre} detalle={`${g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`} fin={<span className="codigo-chico">{g.codigo}</span>} />
+                      <TarjetaNav
+                        key={g.id}
+                        ruta={rutaGrupo(g.id)}
+                        ilustracion="grupo"
+                        icono="grupos"
+                        titulo={g.nombre}
+                        cifra={<span className="codigo-chico">{g.codigo}</span>}
+                        detalle={`${g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`}
+                      />
                     ))}
-                  </Panel>
+                  </RejillaTarjetas>
                 )}
                 <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
               </div>

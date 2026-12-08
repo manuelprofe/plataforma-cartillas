@@ -102,7 +102,7 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
   return (
     <div className={`informe informe--${modo}`}>
       <div className="no-imprimir informe__controles">
-        <Encabezado titulo="Informe de periodo" meta={`Grupo ${grupo.nombre} · para la comisión de evaluación y la reunión de padres`} volver={volver} />
+        <Encabezado titulo="Informe de periodo" meta={`Grupo ${grupo.nombre} · para la comisión de evaluación y la reunión de padres`} volver={volver} ilustracion="informe" />
         <Panel titulo="Periodo">
           <div className="informe__periodo">
             <div className="informe__numeros" role="group" aria-label="Periodo">
@@ -214,13 +214,13 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
           <span><b>Periodo:</b> {numero} ({fechaCorta(p.desde)} a {fechaCorta(p.hasta)})</span>
         </p>
         <Cifras>
-          <Cifra valor={String(activos.size)} de={`de ${N}`} etiqueta="Practicaron en el periodo" nota={porciento(activos.size, N)} />
-          <Cifra valor={activos.size ? (l.dias.length / activos.size).toLocaleString('es-CO', { maximumFractionDigits: 1 }) : '0'} etiqueta="Días de práctica por niño activo" />
-          <Cifra valor={String(l.progreso.length)} etiqueta="Misiones completadas" />
-          <Cifra valor={String(refuerzo)} etiqueta="Necesitan refuerzo" nota="Sin nombres en este informe" />
+          <Cifra icono="grupos" valor={String(activos.size)} de={`de ${N}`} etiqueta="Practicaron en el periodo" nota={porciento(activos.size, N)} />
+          <Cifra icono="calendario" valor={activos.size ? (l.dias.length / activos.size).toLocaleString('es-CO', { maximumFractionDigits: 1 }) : '0'} etiqueta="Días de práctica por niño activo" />
+          <Cifra icono="estrella" valor={String(l.progreso.length)} etiqueta="Misiones completadas" />
+          <Cifra icono="ayuda" valor={String(refuerzo)} etiqueta="Necesitan refuerzo" nota="Sin nombres en este informe" />
         </Cifras>
         <div className="informe__dos">
-          <div>
+          <div className="informe__bloque">
             <h3>Temas dados en clase</h3>
             {dados.length + misPlanes.length ? (
               <ul className="informe__lista">
@@ -231,9 +231,13 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
               <p className="meta">Sin temas con fecha en este periodo (se ponen en Mi mes).</p>
             )}
           </div>
-          <div>
+          <div className="informe__bloque">
             <h3>Cómo se sintieron</h3>
-            <p className="informe__caritas">😄 {caritas[0]} · 🙂 {caritas[1]} · 🤔 {caritas[2]}</p>
+            <p className="informe__caritas">
+              <span className="informe__carita"><strong>{caritas[0]}</strong> <span>😄 Muy bien</span></span>
+              <span className="informe__carita"><strong>{caritas[1]}</strong> <span>🙂 Bien</span></span>
+              <span className="informe__carita"><strong>{caritas[2]}</strong> <span>🤔 Con reto</span></span>
+            </p>
             <h3>Conductas reconocidas</h3>
             <Barras datos={conductas} />
           </div>
@@ -267,6 +271,16 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
             <article key={n.id} className="hoja-nino">
               {membrete(`Periodo ${numero} · ${grupo.nombre}`)}
               <h3 className="hoja-nino__nombre">{n.apodo}</h3>
+              <div className="hoja-nino__resumen no-imprimir" aria-hidden="true">
+                <span className="hoja-nino__dato">
+                  <strong>{dias}</strong>
+                  <span>{dias === 1 ? 'día' : 'días'}</span>
+                </span>
+                <span className="hoja-nino__dato">
+                  <strong>{prog.length}</strong>
+                  <span>{prog.length === 1 ? 'misión' : 'misiones'}</span>
+                </span>
+              </div>
               <p>
                 Practicó <b>{dias}</b> {dias === 1 ? 'día' : 'días'} y completó <b>{prog.length}</b> {prog.length === 1 ? 'misión' : 'misiones'} entre el {fechaCorta(p.desde)} y el {fechaCorta(p.hasta)}.
               </p>

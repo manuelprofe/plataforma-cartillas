@@ -28,7 +28,7 @@
 .bib-pensum dd { margin: 0; }
 @media (max-width: 480px) { .bib-pensum { grid-template-columns: 1fr; } .bib-pensum dd { margin-bottom: var(--e-2); } }
 .bib-temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--e-4); margin-top: var(--e-3); }
-.bib-tema { background: #fff; border: 1px solid #e3e4e8; border-radius: 14px; padding: var(--e-4); min-width: 0; }
+.bib-tema { background: var(--a-superficie); border: 1.5px solid var(--a-linea); border-radius: var(--r-tarjeta); padding: var(--e-4); box-shadow: var(--capa-1); min-width: 0; }
 .bib-tema--destacado { border-color: var(--p-control, #1f3866); box-shadow: 0 0 0 2px var(--p-control, #1f3866) inset; }
 .bib-tema__cabeza { display: grid; grid-template-columns: 64px 1fr; gap: var(--e-3); align-items: start; }
 .bib-tema__cabeza img { width: 64px; height: 64px; object-fit: contain; }
@@ -49,7 +49,7 @@
 
 .bib-filtros { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: flex-end; margin-bottom: var(--e-4); }
 .bib-filtros .campo { flex: 1 1 160px; min-width: 0; }
-.bib-actividad { background: #fff; border: 1px solid #e3e4e8; border-radius: 14px; padding: var(--e-4); margin-bottom: var(--e-4); break-inside: avoid; }
+.bib-actividad { background: var(--a-superficie); border: 1.5px solid var(--a-linea); border-radius: var(--r-tarjeta); padding: var(--e-4); margin-bottom: var(--e-4); box-shadow: var(--capa-1); break-inside: avoid; }
 .bib-actividad h2 { margin: 0 0 var(--e-2); }
 .bib-ficha { display: grid; grid-template-columns: 1fr; gap: 2px var(--e-3); margin: 0 0 var(--e-3); }
 .bib-ficha dt { font-weight: 600; margin-top: var(--e-2); }

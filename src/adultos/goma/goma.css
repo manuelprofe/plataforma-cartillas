@@ -4,17 +4,65 @@
 .frase-goma p { margin: 0; display: flex; flex-direction: column; gap: 2px; color: var(--a-texto); font-size: 16px; line-height: 24px; }
 .frase-goma__tipo { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--a-goma); }
 
-.goma-boton { position: fixed; z-index: 30; right: 16px; bottom: calc(var(--alto-pestanas) + 12px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 8px; min-height: var(--toque); min-width: var(--toque); padding: 4px 16px 4px 8px; border: 1.5px solid var(--a-linea); border-radius: 999px; background: var(--a-superficie); box-shadow: var(--capa-3); font: inherit; font-weight: 700; color: var(--a-tinta); cursor: pointer; }
-.goma-boton:hover { transform: translateY(-1px); }
-.goma-boton[aria-expanded='true'] { background: var(--a-tinta); color: #fff; }
-@media (max-width: 719px) { .goma-boton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .goma-boton { padding: 4px 8px; } }
-@media (min-width: 1024px) { .goma-boton { bottom: 24px; right: 24px; } }
+.goma-boton {
+  position: fixed;
+  z-index: 30;
+  width: var(--toque);
+  height: var(--toque);
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 2px;
+  border: 2px solid var(--goma-borde);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--capa-3);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: left 200ms var(--m-curva), top 200ms var(--m-curva), transform var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva);
+}
+.goma-boton:hover { transform: scale(1.05); border-color: var(--a-goma); }
+.goma-boton--arrastrando { cursor: grabbing; transform: scale(1.08); transition: none; }
+.goma-boton[aria-expanded='true'] { border-color: var(--a-tinta); box-shadow: 0 0 0 3px var(--a-tinta-suave), var(--capa-3); }
+.goma-boton__cara {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+  background: var(--goma-suave);
+  pointer-events: none;
+}
+.goma-boton__cara img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 8%;
+  transform: scale(1.42);
+  transform-origin: 50% 18%;
+  pointer-events: none;
+  user-select: none;
+}
 
-.goma-guia { position: fixed; z-index: 31; left: 8px; right: 8px; bottom: calc(var(--alto-pestanas) + 72px + env(safe-area-inset-bottom)); max-height: min(70vh, 620px); display: flex; flex-direction: column; border-radius: var(--r-tarjeta); background: var(--a-superficie); border: 1px solid var(--a-linea); box-shadow: var(--capa-3); outline: none; animation: goma-sube var(--m-entrada) var(--m-curva); }
+.goma-guia { position: fixed; z-index: 31; left: 8px; right: 8px; bottom: calc(var(--alto-pestanas) + 72px + env(safe-area-inset-bottom)); max-height: min(70vh, 620px); display: flex; flex-direction: column; border-radius: var(--r-tarjeta); background: rgba(255, 255, 255, 0.92); border: 1.5px solid var(--a-linea); box-shadow: var(--capa-3); outline: none; animation: goma-sube var(--m-entrada) var(--m-curva); }
 @keyframes goma-sube { from { opacity: 0; transform: translateY(12px); } }
-@media (min-width: 720px) { .goma-guia { left: auto; right: 16px; width: 400px; } }
-@media (min-width: 1024px) { .goma-guia { right: 24px; bottom: 92px; } }
-@media (prefers-reduced-motion: reduce) { .goma-guia { animation: none; } }
+@media (min-width: 720px) {
+  .goma-guia { left: auto; right: 16px; width: 400px; }
+  .goma-guia--izq { left: 16px; right: auto; }
+}
+@media (min-width: 1024px) {
+  .goma-guia { right: 24px; bottom: 92px; }
+  .goma-guia--izq { left: 24px; right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goma-guia { animation: none; }
+  .goma-boton { transition: none; }
+  .goma-boton:hover, .goma-boton--arrastrando { transform: none; }
+}
 .goma-guia__cabeza { display: flex; gap: var(--e-3); align-items: center; padding: var(--e-3) var(--e-3) var(--e-2) var(--e-4); }
 .goma-guia__cabeza > div { flex: 1; min-width: 0; }
 .goma-guia__cabeza p { margin: 0; }

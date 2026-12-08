@@ -55,6 +55,7 @@ import {
   type TabProyectorHoy,
 } from './HerramientasHoy';
 import { Icono } from './Icono';
+import { ilustracionTarjeta } from './tarjetas';
 
 const rutaGrupo = (id: string, sub = '') => `/docente/grupos/${encodeURIComponent(id)}${sub}`;
 
@@ -595,19 +596,19 @@ function HoyContenido({
                     <div className="hoy-herramientas">
                       <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'timer' })}>
                         <span className="hoy-herramienta__ico" aria-hidden="true">
-                          <Icono nombre="reloj" />
+                          {ilustracionTarjeta('temporizador') ? <img src={ilustracionTarjeta('temporizador')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="reloj" />}
                         </span>
                         <span>Temporizador</span>
                       </button>
                       <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'equipos' })}>
                         <span className="hoy-herramienta__ico" aria-hidden="true">
-                          <Icono nombre="grupos" />
+                          {ilustracionTarjeta('equipos') ? <img src={ilustracionTarjeta('equipos')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="grupos" />}
                         </span>
                         <span>Equipos</span>
                       </button>
                       <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
                         <span className="hoy-herramienta__ico" aria-hidden="true">
-                          <Icono nombre="microfono" />
+                          {ilustracionTarjeta('ruido') ? <img src={ilustracionTarjeta('ruido')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="microfono" />}
                         </span>
                         <span>Ruido</span>
                       </button>
@@ -692,7 +693,7 @@ function HoyContenido({
                       <div className="hoy-kpis">
                         <button type="button" className="hoy-kpi" onClick={() => setHoja({ tipo: 'tareas' })}>
                           <span className="hoy-kpi__ico hoy-kpi__ico--tareas" aria-hidden="true">
-                            <Icono nombre="mochila" />
+                            {ilustracionTarjeta('tareas') ? <img src={ilustracionTarjeta('tareas')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="mochila" />}
                           </span>
                           <span className="hoy-kpi__datos">
                             <span className="hoy-kpi__num">{resumen?.tareasAbiertas === null ? '—' : totalTareasSinHacer}</span>
@@ -702,7 +703,7 @@ function HoyContenido({
 
                         <button type="button" className="hoy-kpi" onClick={() => setHoja({ tipo: 'buzon' })}>
                           <span className="hoy-kpi__ico hoy-kpi__ico--buzon" aria-hidden="true">
-                            <Icono nombre="buzon" />
+                            {ilustracionTarjeta('buzon') ? <img src={ilustracionTarjeta('buzon')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="buzon" />}
                           </span>
                           <span className="hoy-kpi__datos">
                             <span className="hoy-kpi__num">{resumen?.buzonPendiente === null ? '—' : totalBuzonPendiente}</span>
@@ -774,19 +775,19 @@ function HoyContenido({
                       <div className="hoy-herramientas">
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'timer' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            <Icono nombre="reloj" />
+                            {ilustracionTarjeta('temporizador') ? <img src={ilustracionTarjeta('temporizador')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="reloj" />}
                           </span>
                           <span>Temporizador</span>
                         </button>
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'equipos' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            <Icono nombre="grupos" />
+                            {ilustracionTarjeta('equipos') ? <img src={ilustracionTarjeta('equipos')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="grupos" />}
                           </span>
                           <span>Equipos</span>
                         </button>
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            <Icono nombre="microfono" />
+                            {ilustracionTarjeta('ruido') ? <img src={ilustracionTarjeta('ruido')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="microfono" />}
                           </span>
                           <span>Ruido</span>
                         </button>

@@ -20,6 +20,7 @@
   gap: var(--e-4);
   padding: var(--e-3) var(--e-6);
   background: var(--p-marco);
+  border-bottom: 2px solid rgb(255 255 255 / 0.32);
   color: #fff;
 }
 .telon__cabeza h1 { font-size: clamp(24px, 4.2vh, 36px); line-height: 1.1; }
@@ -81,7 +82,8 @@
   animation: aparecer var(--m-medio) var(--m-curva) both;
 }
 .telon__confirmar > div {
-  background: var(--p-fondo);
+  background: rgba(255, 248, 236, 0.96);
+  border: 2px solid var(--p-marco);
   border-radius: var(--r-panel);
   padding: var(--e-6);
   display: flex;
@@ -149,7 +151,7 @@ a.tarjeta-t:active { transform: scale(0.98); }
 .deck__opcion--si { border-color: var(--a-ok); border-width: 5px; }
 .deck__respuesta { font: 700 clamp(28px, 5.2vh, 44px) / 1.1 var(--f-nino); }
 
-.deck__ctl { min-height: 112px; display: flex; align-items: center; justify-content: center; gap: var(--e-4); padding: var(--e-3) var(--e-6); border-top: 1px solid rgb(36 18 63 / 0.12); position: relative; }
+.deck__ctl { min-height: 112px; display: flex; align-items: center; justify-content: center; gap: var(--e-4); padding: var(--e-3) var(--e-6); background: rgba(255, 248, 236, 0.94); border-top: 2px solid var(--p-marco); position: relative; }
 .deck__btn { min-width: 72px; height: 72px; padding: 0 var(--e-5); display: inline-flex; align-items: center; justify-content: center; gap: var(--e-3); background: #fff; border: 1.5px solid rgb(36 18 63 / 0.2); border-radius: 16px; color: var(--p-control); font: 600 clamp(20px, 3vh, 26px) var(--f-marca); cursor: pointer; }
 .deck__btn .icono { width: 28px; height: 28px; }
 .deck__btn--primario { background: var(--p-control); color: #fff; border-color: transparent; }

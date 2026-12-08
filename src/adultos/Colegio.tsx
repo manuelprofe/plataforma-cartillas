@@ -38,7 +38,7 @@ export function UsoYAvance() {
   return (
     <div className="tablero-uso tablero">
       <div className="cabeza-pagina">
-        <Encabezado titulo="Uso y avance" meta={`${hoy} · se actualiza solo · ${hora}`} />
+        <Encabezado titulo="Uso y avance" meta={`${hoy} · se actualiza solo · ${hora}`} ilustracion="colegio" />
         <div className="no-imprimir">
           <Boton icono="descargar" onClick={() => descargarTablero('Uso y avance')}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>

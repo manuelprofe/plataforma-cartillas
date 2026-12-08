@@ -12,6 +12,7 @@ import './base.css';
 import { navegar } from '../navegacion';
 import { Icono, type NombreIcono } from './Icono';
 import { dibujo, NOMBRE, type Personaje } from '../marca';
+import { ilustracionTarjeta } from './tarjetas';
 
 /** Enlace real (se puede abrir en otra pestaña) que navega sin recargar dentro del mismo modo. */
 export function Enlace({ ruta, className, children, actual, zona }: { ruta: string; className?: string; children: ReactNode; actual?: boolean; zona?: string }) {
@@ -85,8 +86,9 @@ export function Cascaron(props: { inicio: string; estado?: ReactNode; fin?: Reac
   );
 }
 
-/** Título de la página, con una línea de apoyo y, si hace falta, el enlace para volver. */
-export function Encabezado({ titulo, meta, volver }: { titulo: string; meta?: ReactNode; volver?: { ruta: string; etiqueta: string } }) {
+/** Título de la página, con una línea de apoyo, ilustración opcional y, si hace falta, enlace para volver. */
+export function Encabezado({ titulo, meta, volver, ilustracion }: { titulo: string; meta?: ReactNode; volver?: { ruta: string; etiqueta: string }; ilustracion?: string }) {
+  const arte = ilustracionTarjeta(ilustracion);
   return (
     <div className="encabezado">
       {volver && (
@@ -95,11 +97,113 @@ export function Encabezado({ titulo, meta, volver }: { titulo: string; meta?: Re
           {volver.etiqueta}
         </Enlace>
       )}
-      <div className="encabezado__margen">
-        <h1>{titulo}</h1>
-        {meta && <p className="meta">{meta}</p>}
+      <div className={arte ? 'encabezado__margen encabezado__margen--con-arte' : 'encabezado__margen'}>
+        {arte && <img className="encabezado__arte no-imprimir" src={arte} alt="" width={68} height={68} loading="lazy" decoding="async" />}
+        <div className="encabezado__texto">
+          <h1>{titulo}</h1>
+          {meta && <p className="meta">{meta}</p>}
+        </div>
       </div>
     </div>
+  );
+}
+
+/** Ilustración 3D de public/tarjetas/, miniatura propia o ícono Phosphor dos tonos (sin 404). */
+export function ArteTarjeta({ ilustracion, miniatura, icono = 'documento', tam = 72 }: { ilustracion?: string | null; miniatura?: string | null; icono?: NombreIcono; tam?: number }) {
+  const src = miniatura || ilustracionTarjeta(ilustracion);
+  if (src) {
+    return (
+      <span className="tarjeta-nav__arte" aria-hidden="true">
+        <img src={src} alt="" width={tam} height={tam} loading="lazy" decoding="async" />
+      </span>
+    );
+  }
+  return (
+    <span className="tarjeta-nav__arte tarjeta-nav__arte--icono" aria-hidden="true">
+      <Icono nombre={icono} tam={34} />
+    </span>
+  );
+}
+
+/** Cuadrícula de tarjetas: 2 columnas en celular y tantas como quepan en computador. */
+export function RejillaTarjetas({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={className ? `tarjetas-rejilla ${className}` : 'tarjetas-rejilla'}>{children}</div>;
+}
+
+/** Tarjeta táctil (>= 56 px) con ilustración 3D / ícono grande, título corto, cifra opcional y una línea gris. */
+export function TarjetaNav({
+  ruta,
+  href,
+  alTocar,
+  ilustracion,
+  miniatura,
+  icono,
+  titulo,
+  cifra,
+  detalle,
+  tenue,
+  className,
+}: {
+  ruta?: string;
+  href?: string;
+  alTocar?: () => void;
+  ilustracion?: string | null;
+  miniatura?: string | null;
+  icono?: NombreIcono;
+  titulo: ReactNode;
+  cifra?: ReactNode;
+  detalle?: ReactNode;
+  tenue?: boolean;
+  className?: string;
+}) {
+  const clase = ['tarjeta-nav', tenue ? 'tarjeta-nav--tenue' : '', className ?? ''].filter(Boolean).join(' ');
+  const dentro = (
+    <>
+      <ArteTarjeta ilustracion={ilustracion} miniatura={miniatura} icono={icono} />
+      <span className="tarjeta-nav__cuerpo">
+        <span className="tarjeta-nav__titulo">{titulo}</span>
+        {cifra && <span className="tarjeta-nav__cifra">{cifra}</span>}
+        {detalle && <span className="tarjeta-nav__detalle">{detalle}</span>}
+      </span>
+    </>
+  );
+  if (alTocar) {
+    return (
+      <button type="button" className={clase} onClick={alTocar}>
+        {dentro}
+      </button>
+    );
+  }
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener" className={clase}>
+        {dentro}
+      </a>
+    );
+  }
+  if (ruta) {
+    return (
+      <Enlace ruta={ruta} className={clase}>
+        {dentro}
+      </Enlace>
+    );
+  }
+  return <div className={clase}>{dentro}</div>;
+}
+
+/** Grupo de tarjetas con su título de sección. */
+export function SeccionTarjetas({ titulo, meta, fin, children }: { titulo: string; meta?: ReactNode; fin?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="seccion-tarjetas">
+      <div className="seccion-tarjetas__cabeza">
+        <div>
+          <h2>{titulo}</h2>
+          {meta && <p className="meta">{meta}</p>}
+        </div>
+        {fin && <div className="fila__fin">{fin}</div>}
+      </div>
+      <RejillaTarjetas>{children}</RejillaTarjetas>
+    </section>
   );
 }
 

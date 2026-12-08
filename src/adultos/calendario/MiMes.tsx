@@ -36,7 +36,7 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
   return (
     <div className="mi-mes">
       <div className="cabeza-pagina">
-        <Encabezado titulo={`Mi mes · ${nombreMes(mes)}`} meta="Sus clases por grupo y sus planeaciones con fecha" />
+        <Encabezado titulo={`Mi mes · ${nombreMes(mes)}`} meta="Sus clases por grupo y sus planeaciones con fecha" ilustracion="mi-mes" />
         <div className="mi-mes__navegar no-imprimir">
           <button type="button" className="boton boton--secundario mi-mes__flecha" aria-label="Mes anterior" onClick={() => navegar(rutaMes(mesSiguiente(mes, -1)))}>
             ‹

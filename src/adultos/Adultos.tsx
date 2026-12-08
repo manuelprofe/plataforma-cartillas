@@ -6,7 +6,7 @@ import { dibujo, NOMBRE } from '../marca';
 import { StrictMode, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Fila, Hueco, Panel, Vacio, type Seccion } from './base';
+import { Boton, Cascaron, Encabezado, Fila, Hueco, Panel, SeccionTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
 import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
@@ -30,11 +30,13 @@ import { Biblioteca } from './Biblioteca';
 import { useCartillaMateriales } from '../materiales/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
+import { minutosDesdeProyeccion } from '../proyectando';
 
 /** Resultado de leer la sesión que traen los enlaces de los correos (se lee antes de pintar). */
 let enlace: ReturnType<typeof tomarEnlace> = 'nada';
 
 export function montar(raiz: HTMLElement) {
+  if (minutosDesdeProyeccion() !== null) document.documentElement.classList.add('proyectando');
   if (/^\/adultos\/(clave-nueva|invitacion)\/?$/.test(location.pathname)) {
     // El `type` del enlace decide la pantalla: invite → invitación, recovery → contraseña nueva.
     const tipo = new URLSearchParams(location.hash.slice(1)).get('type');
@@ -517,7 +519,7 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
   };
   return (
     <>
-      <Encabezado titulo="Cuenta" volver={volver} />
+      <Encabezado titulo="Cuenta" volver={volver} ilustracion="cuenta" />
       <Panel filas>
         <Fila icono="cuenta" titulo={cuenta.perfil.nombre} detalle={cuenta.correo} />
         <Fila titulo={NOMBRE_ROL[cuenta.perfil.rol]} detalle="Rol en la plataforma" />
@@ -645,7 +647,7 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
     case 'informe':
       return <PaginaInformeDocente docente={cuenta.perfil.nombre} />;
     case 'ayuda':
-      return <SeccionVacia titulo="Ayuda" hueco="Aquí irá la guía de uso de la plataforma" />;
+      return <SeccionVacia titulo="Ayuda" hueco="Aquí irá la guía de uso de la plataforma" ilustracion="ayuda" />;
     case 'cuenta':
       return <MiCuenta cuenta={cuenta} />;
     case 'mas':
@@ -672,7 +674,7 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
   if (!grupo) {
     return (
       <>
-        <Encabezado titulo="Informe de periodo" />
+        <Encabezado titulo="Informe de periodo" ilustracion="informe" />
         <Panel>
           <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo en Grupo para consultar e imprimir el informe de periodo cuando los niños jueguen con su tarjeta.">
             <Boton variante="primario" icono="crear" ruta="/docente/grupos">
@@ -704,27 +706,31 @@ function DocenteMas() {
   return (
     <>
       <Encabezado titulo="Más" meta="Mi día y buzón, Biblioteca, Informe, Cuenta y demás secciones" />
-      <Panel filas>
-        <Fila ruta="/docente/mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes, novedades y mensajes de las familias" />
-        <Fila ruta="/docente/biblioteca" icono="documento" titulo="Biblioteca" detalle="La historia, recursos por tema, actividades y fundamentos" />
-        <Fila ruta="/docente/informe" icono="uso" titulo="Informe de periodo" detalle="Resumen sin rankings del grupo y hojas para las familias" />
-        <Fila ruta="/docente/calendario" icono="calendario" titulo="Mi mes" detalle="Calendario con sus clases y planeaciones" />
-        <Fila ruta="/docente/juegos" icono="juegos" titulo="Juegos" detalle="Sala de juegos de las cartillas y sus juegos armados" />
-        <Fila ruta="/proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos y láminas en el tablero o el televisor" />
-        <Fila ruta="/docente/ayuda" icono="ayuda" titulo="Ayuda" />
-        <Fila ruta="/docente/cuenta" icono="cuenta" titulo="Cuenta" detalle="Recordar correo, sesión larga y datos de su cuenta" />
-        <Fila alTocar={cerrarSesion} icono="salir" titulo="Salir" />
-      </Panel>
+      <SeccionTarjetas titulo="Clase y familias">
+        <TarjetaNav ruta="/docente/mi-dia" ilustracion="mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes y mensajes" />
+        <TarjetaNav ruta="/docente/calendario" ilustracion="mi-mes" icono="calendario" titulo="Mi mes" detalle="Clases y planeaciones" />
+        <TarjetaNav ruta="/proyectar" ilustracion="proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos y láminas en el salón" />
+      </SeccionTarjetas>
+      <SeccionTarjetas titulo="Recursos y seguimiento">
+        <TarjetaNav ruta="/docente/biblioteca" ilustracion="biblioteca" icono="documento" titulo="Biblioteca" detalle="Historia, recursos y actividades" />
+        <TarjetaNav ruta="/docente/juegos" ilustracion="juegos" icono="juegos" titulo="Juegos" detalle="Sala de juegos y juegos armados" />
+        <TarjetaNav ruta="/docente/informe" ilustracion="informe" icono="uso" titulo="Informe de periodo" detalle="Resumen del grupo y familias" />
+      </SeccionTarjetas>
+      <SeccionTarjetas titulo="Cuenta y ayuda">
+        <TarjetaNav ruta="/docente/ayuda" ilustracion="ayuda" icono="ayuda" titulo="Ayuda" detalle="Guía de uso de la plataforma" />
+        <TarjetaNav ruta="/docente/cuenta" ilustracion="cuenta" icono="cuenta" titulo="Cuenta" detalle="Correo y sesión en este aparato" />
+        <TarjetaNav alTocar={cerrarSesion} icono="salir" titulo="Salir" detalle="Cerrar sesión" />
+      </SeccionTarjetas>
     </>
   );
 }
 
 /** Sección todavía sin contenido: su título y el hueco donde caerá. */
-function SeccionVacia({ titulo, hueco, texto, volver }: { titulo: string; hueco: string; texto?: string; volver?: { ruta: string; etiqueta: string } }) {
+function SeccionVacia({ titulo, hueco, texto, volver, ilustracion }: { titulo: string; hueco: string; texto?: string; volver?: { ruta: string; etiqueta: string }; ilustracion?: string }) {
   useTitulo(titulo);
   return (
     <>
-      <Encabezado titulo={titulo} volver={volver} />
+      <Encabezado titulo={titulo} volver={volver} ilustracion={ilustracion} />
       <Hueco titulo={hueco} texto={texto} />
     </>
   );

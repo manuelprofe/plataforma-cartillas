@@ -27,6 +27,39 @@ try {
     await p.waitForSelector('.frase-goma');
     comprobar(/Frase de hoy|Tip de hoy/.test(await p.locator('.frase-goma').innerText()), `${ancho}: frase o tip del día en Inicio`);
     await p.goto(url('/docente/grupos'));
+    // Botón redondo de 56 px con etiqueta accesible, arrastrable con memoria y sin tapar la barra de abajo.
+    const btn = p.locator('.goma-boton');
+    await btn.waitFor({ state: 'visible' });
+    const infoBtn = await btn.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      return { w: Math.round(r.width), h: Math.round(r.height), label: el.getAttribute('aria-label'), radio: parseFloat(s.borderTopLeftRadius) };
+    });
+    comprobar(infoBtn.w === 56 && infoBtn.h === 56 && infoBtn.label === 'Pregúntale a Goma' && infoBtn.radio >= 28, `${ancho}: botón de Goma redondo 56 px con etiqueta accesible (${JSON.stringify(infoBtn)})`);
+
+    const box0 = await btn.boundingBox();
+    // Arrastrar hacia el borde izquierdo y abajo (en celular no debe tapar la barra de pestañas).
+    await p.mouse.move(box0.x + box0.width / 2, box0.y + box0.height / 2);
+    await p.mouse.down();
+    await p.mouse.move(70, ancho < 1024 ? 820 : 260, { steps: 12 });
+    await p.mouse.up();
+    await p.waitForTimeout(260);
+    comprobar((await p.locator('.goma-guia').count()) === 0, `${ancho}: arrastrar el botón de Goma no abre el globo`);
+    const boxTras = await btn.boundingBox();
+    const pestanasBox = ancho < 1024 ? await p.locator('nav.pestanas').boundingBox() : null;
+    const noTapaAbajo = !pestanasBox || boxTras.y + boxTras.height <= pestanasBox.y + 1;
+    comprobar(boxTras.x <= 24 && noTapaAbajo, `${ancho}: al soltar se pega al borde más cercano (x=${Math.round(boxTras.x)}) sin tapar la barra de abajo`);
+
+    // Recargar y comprobar que recuerda su posición en el aparato.
+    await p.reload();
+    await p.waitForSelector('.goma-boton');
+    await p.waitForTimeout(200);
+    const boxRecarga = await p.locator('.goma-boton').boundingBox();
+    comprobar(
+      Math.abs(boxRecarga.x - boxTras.x) <= 2 && Math.abs(boxRecarga.y - boxTras.y) <= 4,
+      `${ancho}: al recargar recuerda su posición (${Math.round(boxRecarga.x)}, ${Math.round(boxRecarga.y)})`,
+    );
+
     await p.locator('.goma-boton').click();
     await p.waitForSelector('.goma-guia .goma-temas');
     const aqui = await p.locator('.goma-preguntas button').allInnerTexts();

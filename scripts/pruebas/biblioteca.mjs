@@ -1,7 +1,11 @@
 // Biblioteca del docente: historia (bilingüe, telón), recursos por tema, actividades con filtros
 // y documentos. Sin desborde a 390 px; el acceso desde Inicio y desde Más.
 // Uso: `npm run build`, luego `node scripts/pruebas/biblioteca.mjs`.
+import { mkdirSync } from 'node:fs';
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+
+const CAPTURAS_REPO = 'scripts/pruebas/capturas';
+mkdirSync(CAPTURAS_REPO, { recursive: true });
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -32,8 +36,18 @@ try {
     await p.waitForURL(/\/docente\/biblioteca$/);
     comprobar(true, `${ancho}: acceso a la biblioteca desde ${ancho < 1024 ? 'Más' : 'el menú lateral'}`);
     await p.waitForSelector('a[href$="/doc/calcomanias"]');
-    comprobar(await p.getByText(/La historia: .+/).isVisible() && (await p.locator('a[href*="/docente/biblioteca/doc/"]').count()) === 4, `${ancho}: la portada toma la historia y los fundamentos de la cartilla`);
+    const histTexto = await p.locator('a[href$="/docente/biblioteca/historia"]').innerText();
+    comprobar(/La historia/.test(histTexto) && /escenas/.test(histTexto) && histTexto.trim().split('\n').length >= 3 && (await p.locator('a[href*="/docente/biblioteca/doc/"]').count()) === 4, `${ancho}: la portada toma la historia y los fundamentos de la cartilla`);
+    const imgsRotas = await p.evaluate(() => [...document.querySelectorAll('main img')].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
+    comprobar(imgsRotas.length === 0, `${ancho}: ilustraciones 3D de biblioteca cargan sin errores (${imgsRotas.join(', ')})`);
     await p.screenshot({ path: `${CAPTURAS}/bib-${ancho}-inicio.png`, fullPage: true });
+    if (ancho === 390) await p.screenshot({ path: `${CAPTURAS_REPO}/biblioteca-390.png`, fullPage: true });
+    if (ancho === 1280) {
+      await p.setViewportSize({ width: 1440, height: 900 });
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${CAPTURAS_REPO}/biblioteca-1440.png`, fullPage: true });
+      await p.setViewportSize({ width: 1280, height: 844 });
+    }
 
     await ir('/docente/biblioteca/historia');
     comprobar((await p.locator('.bib-personajes img').count()) === 5 && (await p.locator('.bib-escena img').count()) === 7, `${ancho}: personajes del cuaderno con su imagen`);

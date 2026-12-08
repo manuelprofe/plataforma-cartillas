@@ -170,10 +170,14 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   referencia-look). Manuel los prueba y manda enlace o .zip; luego Antigravity los pasa.
 - Intro del canal de 15 s aprobada: `canal-youtube/para-subir/Intro del canal (YouTube|Shorts).mp4`. La Mesa NO aplica
   sola las notas de cambio (quedan en `muestras/decisiones.json`): hay que procesarlas.
-- En curso al cerrar: Antigravity con "Saltar a la respuesta" (migración 023, prueba por `?vista-previa=1`); el diff
-  quedó a medias (juego, prueba, migración 023 y misión creados, sin tsc ni pruebas) en `fabrica/encargos/resultado-saltar-parcial.patch`, con el estado al principio de `pendiente-juego-saltar.md`. Para
-  publicar: aplicarlo en un worktree sobre la rama, probar y pedir el permiso de Manuel (el PC solo hace push con su
-  mensaje). Siguen: Blender con las referencias (piedras, pelota, paisaje cafetero; Renglón), mapa con el look nuevo.
+- Al cerrar, Antigravity TERMINÓ "Saltar a la respuesta" (según su informe pasan tsc, build, saltar.mjs, mundos, periodos,
+  estudiante, rutas 155,7 KB y gama-baja; no se volvieron a correr): diff de 14 archivos en
+  `fabrica/encargos/resultado-saltar.patch`, sin commit. ANTES de publicar: al regenerar matematicas-0 se perdió la
+  redacción fluida de unos 170 textos de misiones viejas (estaba solo en el cartilla.json generado, no en
+  `docs/pedagogia/cartillas/matematicas-0.json`): pasar esos textos a la fuente y regenerar; agregar la etiqueta "saltar"
+  en la Sala de juegos del profe; Manuel aplica la migración 023. Luego aplicar en un worktree sobre la rama, probar a
+  390 px y pedir su permiso para el push. Siguen: Blender con las referencias (piedras, pelota, paisaje cafetero;
+  Renglón) y el mapa con el look nuevo.
 - Antigravity ya usa Gemini 4 Neon (High) por defecto; Hydrogen disponible para comparar (anotado en `reparto.md`).
 
 ## Panel Hoy e identidad visual nueva (7 dic madrugada; sesión cerrada y PC apagado)

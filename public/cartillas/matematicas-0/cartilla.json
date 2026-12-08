@@ -1160,6 +1160,208 @@
      "opcional": true,
      "x": 1257,
      "y": 1405
+    },
+    {
+     "id": "cuadrito-saltar",
+     "titulo": "Saltar a la respuesta",
+     "plantilla": "saltar",
+     "icono": "iconos/saltar.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "dos",
+       "icono": "iconos/dos.svg",
+       "frase": "Dos estrellas.",
+       "aceptar": [
+        "2"
+       ],
+       "en": "dos"
+      },
+      {
+       "es": "tres",
+       "icono": "iconos/tres.svg",
+       "frase": "Tres estrellas.",
+       "aceptar": [
+        "3"
+       ],
+       "en": "tres"
+      }
+     ],
+     "x": 1257,
+     "y": 1405,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Vamos a saltar sobre las piedras del valle, así que escucha cada cuenta y toca el número correcto para que tu pelota rebote hasta allá.",
+       "en": "Vamos a saltar sobre las piedras del valle, así que escucha cada cuenta y toca el número correcto para que tu pelota rebote hasta allá."
+      }
+     ],
+     "familia": {
+      "tema": "sumas y restas hasta diez",
+      "idea": "En la cocina o en la mesa, ponga algunas frutas o cucharas y jueguen a agregar o quitar unas pocas para descubrir juntos cuántas quedan."
+     },
+     "opcional": true,
+     "saltar": [
+      {
+       "operacion": "suma",
+       "a": 2,
+       "b": 1,
+       "respuesta": 3,
+       "opciones": [
+        4,
+        2,
+        3
+       ],
+       "objeto": "mango",
+       "texto": "Mira estos dos mangos dulces y sumemos un mango más, así que toca la piedra con el total para que tu pelota salte.",
+       "pista": "Esa piedra se hundió un poquito, pero no pasa nada porque tu pelota vuelve y puedes contar los mangos uno por uno con calma.",
+       "felicitacion": "¡Saltaste de maravilla, porque dos mangos más un mango nos dan tres mangos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 3,
+       "b": 2,
+       "respuesta": 5,
+       "opciones": [
+        4,
+        5,
+        6
+       ],
+       "objeto": "mango",
+       "texto": "En la vereda recogimos tres mangos y después llegaron dos mangos más, entonces ¿a qué piedra debe saltar tu pelota?",
+       "pista": "Esa piedra bajó suave, así que cuenta los tres mangos primeros y sigue contando dos más sin afán.",
+       "felicitacion": "¡Qué gran salto diste, ya que tres mangos más dos mangos son cinco mangos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 2,
+       "b": 4,
+       "respuesta": 6,
+       "opciones": [
+        5,
+        8,
+        6
+       ],
+       "objeto": "arepa",
+       "texto": "En la mesa hay dos arepas calientes y trajeron cuatro arepas más, así que busca la piedra que tiene el total.",
+       "pista": "Volvamos a mirar con tranquilidad, porque si cuentas todas las arepas del dibujo sabrás a cuál piedra saltar.",
+       "felicitacion": "¡Muy bien hecho, porque dos arepas más cuatro arepas son seis arepas!"
+      },
+      {
+       "operacion": "suma",
+       "a": 4,
+       "b": 3,
+       "respuesta": 7,
+       "opciones": [
+        7,
+        6,
+        9
+       ],
+       "objeto": "panela",
+       "texto": "Tenemos cuatro panelas de la finca y luego agregamos tres panelas más, entonces ¿qué número debemos tocar?",
+       "pista": "Esa piedra todavía no es la respuesta, pero si cuentas las cuatro panelas junto con las otras tres encontrarás el número.",
+       "felicitacion": "¡Caíste justo en el centro, porque cuatro panelas más tres panelas suman siete panelas!"
+      },
+      {
+       "operacion": "resta",
+       "a": 5,
+       "b": 2,
+       "respuesta": 3,
+       "opciones": [
+        2,
+        3,
+        4
+       ],
+       "objeto": "guayaba",
+       "texto": "Había cinco guayabas en el árbol y regalamos dos guayabas tachadas, así que ¿cuántas guayabas quedaron?",
+       "pista": "Fíjate con calma en las guayabas que quedaron sin tachar, porque ese número es el de la piedra correcta.",
+       "felicitacion": "¡Súper bien, ya que si a cinco guayabas les quitamos dos, nos quedan tres guayabas!"
+      },
+      {
+       "operacion": "suma",
+       "a": 5,
+       "b": 3,
+       "respuesta": 8,
+       "opciones": [
+        7,
+        9,
+        8
+       ],
+       "objeto": "naranja",
+       "texto": "Recogimos cinco naranjas en la loma y luego cogimos tres naranjas más, entonces ¿hasta qué piedra salta tu pelota?",
+       "pista": "Tómate tu tiempo para contar desde cinco y sumar tres naranjas más, pues así verás la piedra correcta.",
+       "felicitacion": "¡Qué buen brinco diste, porque cinco naranjas más tres naranjas nos dan ocho naranjas!"
+      },
+      {
+       "operacion": "resta",
+       "a": 7,
+       "b": 3,
+       "respuesta": 4,
+       "opciones": [
+        4,
+        3,
+        5
+       ],
+       "objeto": "mango",
+       "texto": "Teníamos siete mangos en la canasta y compartimos tres mangos tachados, así que ¿cuántos mangos quedan ahora?",
+       "pista": "Intentemos otra vez sin afán, pues solo debes contar los mangos que siguen libres sin tachar.",
+       "felicitacion": "¡Lo lograste genial, porque siete mangos menos tres mangos dejan cuatro mangos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 6,
+       "b": 3,
+       "respuesta": 9,
+       "opciones": [
+        8,
+        9,
+        10
+       ],
+       "objeto": "cafe",
+       "texto": "En el cafetal había seis sacos de café y trajeron tres sacos más, entonces ¿qué piedra marca el total?",
+       "pista": "No pasa nada si esa piedra se hundió, porque al contar todos los sacos de café uno a uno verás el número.",
+       "felicitacion": "¡Saltaste altísimo, ya que seis sacos de café más tres son nueve sacos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 6,
+       "b": 4,
+       "respuesta": 10,
+       "opciones": [
+        8,
+        9,
+        10
+       ],
+       "objeto": "arepa",
+       "texto": "Preparamos seis arepas en la mañana y luego asamos cuatro arepas más, así que ¿qué número completa la cuenta?",
+       "pista": "Cuenta con calma las seis arepas y luego las cuatro más, así tu pelota caerá en la piedra correcta.",
+       "felicitacion": "¡Fantástico salto, porque seis arepas más cuatro arepas completan diez arepas!"
+      },
+      {
+       "operacion": "resta",
+       "a": 9,
+       "b": 4,
+       "respuesta": 5,
+       "opciones": [
+        6,
+        5,
+        4
+       ],
+       "objeto": "panela",
+       "texto": "Esta es la última pregunta del valle, donde teníamos nueve panelas y usamos cuatro tachadas, así que ¿cuántas quedaron?",
+       "pista": "Ya estás en el último salto, así que cuenta despacio las panelas sin tachar para llegar a la meta.",
+       "felicitacion": "¡Llegaste a la meta de maravilla, porque nueve panelas menos cuatro nos dejan cinco panelas!"
+      }
+     ]
     }
    ],
    "personajes": {

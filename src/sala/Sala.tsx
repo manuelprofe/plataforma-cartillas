@@ -33,6 +33,7 @@ export const TIPOS: Record<string, { nombre: string; hace: string }> = {
   operacion: { nombre: 'Sumas y restas', hace: 'Ve la cuenta con objetos y elige el resultado.' },
   silabas: { nombre: 'Arma la palabra', hace: 'Toca las sílabas en orden para armar la palabra.' },
   plataformas: { nombre: 'Plataformas', hace: 'Salta, mueve cajas y abre puertas razonando.' },
+  saltar: { nombre: 'Saltar a la respuesta', hace: 'Resuelve sumas y restas y lleva la pelota saltando hasta la piedra con la respuesta.' },
   cuento: { nombre: 'Cuento vivo', hace: 'Escucha o lee un cuento y muestra que lo entendió.' },
 };
 export const nombreTipo = (p: string) => TIPOS[p]?.nombre ?? p;

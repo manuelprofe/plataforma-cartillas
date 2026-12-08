@@ -1,13 +1,13 @@
 {
  "_nota": "Contenido del territorio 2 (periodo 2) de El cuaderno de Cuadrito · Transición. Malla: U3 Los números del 1 al 10 y U4 Formas que me rodean (DBA T-3b, T-3c). Ambiente: el valle del río (Norte de Santander). Todo se juega con voz e imagen, sin leer.",
  "territorio": "Cuadrito · Página 2",
- "bienvenida": "¡Pasaste a la página dos! Este es el valle del río. Hay garzas blancas, mangos y puentes de madera. Vamos a contar y a cuidar el agua.",
+ "bienvenida": "¡Pasaste a la página dos! Este es el valle del río, donde hay garzas blancas, mangos y puentes de madera, así que vamos a contar y a cuidar el agua.",
  "zonas": {
   "valle-contar": {
    "id": "cuadrito-p2-valle",
    "familia": {
     "tema": "contar hasta 10 uno a uno",
-    "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez. Al final pregunte: ¿cuántas hay en total? El último número que dice su hijo es la respuesta."
+    "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez; al final pregunte «¿cuántas hay en total?», pues el último número que dice su hijo es la respuesta."
    },
    "misiones": [
     {
@@ -21,7 +21,7 @@
       "diez",
       "mango"
      ],
-     "antes": "Estamos en el valle del río. Cuenta los mangos con cuidado. Cada puerta te pregunta.",
+     "antes": "Estamos en el valle del río, de modo que cuenta los mangos con cuidado porque cada puerta te pregunta.",
      "numeros": [
       "uno",
       "dos",
@@ -36,7 +36,7 @@
      ],
      "plataformas": [
       {
-       "dice": "Recoge siete mangos. Cuéntalos uno por uno. Después sigue.",
+       "dice": "Recoge siete mangos cuéntandolos uno por uno, y después sigue.",
        "mapa": [
         "......................",
         "......o.o.....o.o.....",
@@ -46,7 +46,7 @@
        "fruta": "iconos/1f96d.svg"
       },
       {
-       "dice": "Empuja la caja al agua. Más adelante hay dos puertas.",
+       "dice": "Empuja la caja al agua, pues más adelante hay dos puertas.",
        "mapa": [
         "......................",
         "......................",
@@ -100,7 +100,7 @@
        ]
       },
       {
-       "dice": "Mueve la palanca para armar el puente. Luego usa la caja.",
+       "dice": "Mueve la palanca para armar el puente y luego usa la caja.",
        "mapa": [
         "........................",
         "........................",
@@ -134,7 +134,7 @@
        ]
       },
       {
-       "dice": "Pisa uno, dos y tres. Se abre el muro. Luego la puerta y la caja para subir.",
+       "dice": "Pisa uno, dos y tres para que se abra el muro, y luego usa la puerta y la caja para subir.",
        "mapa": [
         "........................",
         "......................M.",
@@ -180,7 +180,7 @@
       "seis",
       "garza"
      ],
-     "antes": "Toca justo los que te pido. Ni uno más.",
+     "antes": "Toca justo los que te pido, sin tocar ni uno más.",
      "contar": {
       "numeros": [
        "uno",
@@ -252,7 +252,7 @@
    "id": "cuadrito-p2-numeros",
    "familia": {
     "tema": "los números del 1 al 10 y el grupo de diez",
-    "idea": "Cuenten los diez dedos de las manos. Pida: muéstrame cinco, ahora siete. Pregunte cuántos años tiene y que lo muestre con los dedos: así el número vive en su cuerpo."
+    "idea": "Cuenten los diez dedos de las manos y pida: «muéstrame cinco, ahora siete»; luego pregunte cuántos años tiene y que lo muestre con los dedos, para que así el número viva en su cuerpo."
    },
    "misiones": [
     {
@@ -264,7 +264,7 @@
       "cinco",
       "nueve"
      ],
-     "antes": "El puente de madera tiene números. Pisa en orden.",
+     "antes": "El puente de madera tiene números, así que pisa en orden.",
      "numeros": [
       "uno",
       "dos",
@@ -279,7 +279,7 @@
      ],
      "plataformas": [
       {
-       "dice": "Las placas están revueltas. Písalas en orden, del uno al cinco.",
+       "dice": "Las placas están revueltas, por eso písalas en orden, del uno al cinco.",
        "mapa": [
         "........................",
         ".............N..........",
@@ -313,7 +313,7 @@
        ]
       },
       {
-       "dice": "Ahora son siete placas. Písalas en orden.",
+       "dice": "Ahora son siete placas, así que písalas en orden.",
        "mapa": [
         "........................",
         ".................N......",
@@ -343,7 +343,7 @@
        ]
       },
       {
-       "dice": "Nueve placas. Empieza por el uno y sigue hasta el nueve.",
+       "dice": "Son nueve placas, de modo que empieza por el uno y sigue hasta el nueve.",
        "mapa": [
         "........................",
         "....................N...",
@@ -449,7 +449,7 @@
        ]
       },
       {
-       "pide": "Ordena de menos a más. Cuenta los puntos.",
+       "pide": "Ordena de menos a más mientras cuentas los puntos.",
        "tarjetas": [
         {
          "dice": "tres",
@@ -503,7 +503,7 @@
        ]
       },
       {
-       "pide": "Ordena. Mira el número y los puntos.",
+       "pide": "Ordena observando el número y los puntos.",
        "tarjetas": [
         {
          "dice": "cuatro",
@@ -528,7 +528,7 @@
        ]
       },
       {
-       "pide": "Ordena del uno al diez. ¡Tú puedes!",
+       "pide": "Ordena del uno al diez, ¡que tú puedes!",
        "tarjetas": [
         {
          "dice": "uno",
@@ -583,7 +583,7 @@
       "nueve",
       "diez"
      ],
-     "antes": "Diez es un grupo grande. Vamos a juntar diez.",
+     "antes": "Diez es un grupo grande, así que vamos a juntar diez.",
      "contar": {
       "numeros": [
        "uno",
@@ -602,13 +602,13 @@
         "objeto": "iconos/1f56f.svg",
         "cantidad": 5,
         "total": 9,
-        "dice": "Toca cinco velitas. Son los años que tienes"
+        "dice": "Toca cinco velitas, que son los años que tienes"
        },
        {
         "objeto": "iconos/1f446.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez dedos. Son dos manos de cinco"
+        "dice": "Toca diez dedos, porque son dos manos de cinco."
        },
        {
         "objeto": "iconos/garza.svg",
@@ -620,7 +620,7 @@
         "objeto": "iconos/1f96d.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez mangos. ¡Un grupo de diez!"
+        "dice": "Toca diez mangos para formar un grupo de diez."
        },
        {
         "objeto": "iconos/1f41f.svg",
@@ -632,7 +632,7 @@
         "objeto": "iconos/botella.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez botellas. ¡Otro grupo de diez!"
+        "dice": "Toca diez botellas y arma otro grupo de diez."
        }
       ]
      }
@@ -643,7 +643,7 @@
    "id": "cuadrito-p2-formas",
    "familia": {
     "tema": "formas: círculo, cuadrado, triángulo y rectángulo; rueda y caja",
-    "idea": "Salgan a buscar formas: la ventana, la puerta, la rueda de la bici. Después pregunte: ¿qué rueda y qué se queda quieto? Prueben con una pelota y una caja."
+    "idea": "Salgan a buscar formas como la ventana, la puerta o la rueda de la bici y después pregunte qué rueda y qué se queda quieto, probando con una pelota y una caja."
    },
    "misiones": [
     {
@@ -656,7 +656,7 @@
       "triangulo",
       "rectangulo"
      ],
-     "antes": "En el valle hay formas por todas partes. Cada puerta te pide una.",
+     "antes": "En el valle hay formas por todas partes, así que cada puerta te pide una.",
      "numeros": [
       "uno",
       "dos",
@@ -671,7 +671,7 @@
      ],
      "plataformas": [
       {
-       "dice": "Cada puerta te pide una forma. Escucha bien.",
+       "dice": "Cada puerta te pide una forma, así que escucha bien.",
        "mapa": [
         "......................",
         "......................",
@@ -736,7 +736,7 @@
        ]
       },
       {
-       "dice": "Enciende el puente. Después, dos puertas.",
+       "dice": "Enciende el puente y, después, dos puertas.",
        "mapa": [
         "......................",
         "......................",
@@ -782,7 +782,7 @@
        ]
       },
       {
-       "dice": "Vamos a armar figuras con piezas. Luego sube con la caja.",
+       "dice": "Vamos a armar figuras con piezas para que luego subas con la caja.",
        "mapa": [
         "......................",
         "....................M.",
@@ -792,7 +792,7 @@
        ],
        "retos": [
         {
-         "dice": "Para armar la casita necesito un cuadrado y un triángulo. Toca las piezas.",
+         "dice": "Para armar la casita necesito un cuadrado y un triángulo, así que toca las piezas.",
          "opciones": [
           {
            "imagen": "iconos/piezas-circulos.svg"
@@ -836,7 +836,7 @@
        ]
       },
       {
-       "dice": "Empuja la caja al agua. Dos puertas más.",
+       "dice": "Empuja la caja al agua para cruzar dos puertas más.",
        "mapa": [
         "........................",
         "........................",
@@ -891,7 +891,7 @@
       "rueda",
       "caja"
      ],
-     "antes": "Unas cosas ruedan y otras no. Las puertas lo saben.",
+     "antes": "Unas cosas ruedan y otras no, pero las puertas lo saben.",
      "numeros": [
       "uno",
       "dos",
@@ -998,7 +998,7 @@
        ]
       },
       {
-       "dice": "Sube con la caja. La caja no rueda, pero ayuda.",
+       "dice": "Sube con la caja, la cual no rueda pero ayuda.",
        "mapa": [
         "......................",
         "....................M.",
@@ -1026,7 +1026,7 @@
        ]
       },
       {
-       "dice": "Pisa uno, dos, tres y cuatro. Después, dos puertas.",
+       "dice": "Pisa uno, dos, tres y cuatro para luego pasar por dos puertas.",
        "mapa": [
         "........................",
         "...........N............",
@@ -1086,7 +1086,7 @@
    "id": "cuadrito-p2-cuidado",
    "familia": {
     "tema": "cuidar el río: reciclar, no botar basura y sembrar",
-    "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje. Siembren una semilla en una matera y rieguen con cuidado: el agua es de todos."
+    "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje; además, siembren una semilla en una matera y rieguen con cuidado porque el agua es de todos."
    },
    "misiones": [
     {
@@ -1098,7 +1098,7 @@
       "caneca",
       "rio"
      ],
-     "antes": "El río es de todos. Recoge las botellas y llévalas a reciclar.",
+     "antes": "El río es de todos, así que recoge las botellas y llévalas a reciclar.",
      "numeros": [
       "uno",
       "dos",
@@ -1113,7 +1113,7 @@
      ],
      "plataformas": [
       {
-       "dice": "Hay botellas en la orilla. Recógelas y cuéntalas para reciclar.",
+       "dice": "Hay botellas en la orilla, así que recógelas y cuéntalas para reciclar.",
        "mapa": [
         "......................",
         "......................",
@@ -1123,7 +1123,7 @@
        "fruta": "iconos/botella.svg"
       },
       {
-       "dice": "Más botellas, y el agua. Usa la caja. Cuenta ocho.",
+       "dice": "Más botellas y el agua, de modo que debes usar la caja y contar ocho.",
        "mapa": [
         "........................",
         "................o..o....",
@@ -1133,7 +1133,7 @@
        "fruta": "iconos/botella.svg"
       },
       {
-       "dice": "El río es de todos. Contesta con cuidado.",
+       "dice": "El río es de todos, por eso contesta con cuidado.",
        "mapa": [
         "........................",
         "........................",
@@ -1142,7 +1142,7 @@
        ],
        "retos": [
         {
-         "dice": "Una botella vacía. ¿Dónde la ponemos?",
+         "dice": "Hay una botella vacía, ¿dónde la ponemos?",
          "opciones": [
           {
            "imagen": "iconos/1f30a.svg"
@@ -1158,7 +1158,7 @@
          "bien": "¡En la caneca de reciclaje!"
         },
         {
-         "dice": "Cuidemos el agua. ¿Cuántas gotas hay?",
+         "dice": "Cuidemos el agua, ¿cuántas gotas hay?",
          "ver": {
           "imagen": "iconos/1f4a7.svg",
           "cantidad": 6
@@ -1206,7 +1206,7 @@
        ]
       },
       {
-       "dice": "Vamos a sembrar. Pisa uno, dos y tres. Después, el puente y la caja.",
+       "dice": "Vamos a sembrar, así que pisa uno, dos y tres antes de pasar por el puente y la caja.",
        "mapa": [
         "........................",
         "..............N.........",
@@ -1250,7 +1250,7 @@
       "cinco",
       "diez"
      ],
-     "antes": "Los árboles cuidan el río. Toca los que te pido.",
+     "antes": "Los árboles cuidan el río, por eso toca los que te pido.",
      "contar": {
       "numeros": [
        "uno",
@@ -1269,7 +1269,7 @@
         "objeto": "iconos/1f333.svg",
         "cantidad": 5,
         "total": 9,
-        "dice": "Toca cinco árboles. Vamos a sembrar"
+        "dice": "Toca cinco árboles porque vamos a sembrar."
        },
        {
         "objeto": "iconos/1f331.svg",
@@ -1281,13 +1281,13 @@
         "objeto": "iconos/1f4a7.svg",
         "cantidad": 7,
         "total": 11,
-        "dice": "Toca siete gotas. Cuidemos el agua"
+        "dice": "Toca siete gotas para que cuidemos el agua."
        },
        {
         "objeto": "iconos/garza.svg",
         "cantidad": 8,
         "total": 12,
-        "dice": "Toca ocho garzas. Les gusta el río limpio"
+        "dice": "Toca ocho garzas, ya que les gusta el río limpio."
        },
        {
         "objeto": "iconos/botella.svg",
@@ -1299,7 +1299,7 @@
         "objeto": "iconos/1f333.svg",
         "cantidad": 10,
         "total": 12,
-        "dice": "Toca diez árboles. ¡Un bosque!"
+        "dice": "Toca diez árboles y forma un bosque."
        }
       ]
      }

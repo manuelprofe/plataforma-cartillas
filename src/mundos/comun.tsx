@@ -26,7 +26,12 @@ export function estados(misiones: Mision[], progreso: Progreso, enOrden: boolean
     if (hecha(m.id)) return 'hecha';
     // Un periodo se abre cuando el anterior está completo (las Mission Stars no abren periodos).
     if ((m.periodo ?? 1) > abierto) return 'dormida';
-    if (enOrden) return i === 0 || hecha(misiones[i - 1].id) ? 'libre' : 'dormida';
+    if (enOrden) {
+      // Las misiones opcionales nunca bloquean la siguiente parada ni el periodo que sigue.
+      let j = i - 1;
+      while (j >= 0 && misiones[j].opcional) j--;
+      return j < 0 || hecha(misiones[j].id) ? 'libre' : 'dormida';
+    }
     if (m.requiere && !hecha(m.requiere)) return 'dormida';
     if (m.requiereAlguna && !m.requiereAlguna.some(hecha)) return 'dormida';
     return 'libre';

@@ -33,9 +33,10 @@ export const IMAGEN_FIESTA = 'personajes/goma-celebrar.webp';
  * Qué componente juega cada plantilla del contenido. Van en la carga inicial (unos 10 kB
  * comprimidos entre los cuatro): así abrir un juego sin conexión nunca deja la pantalla en blanco.
  */
-// Los de plataformas y cuento van aparte: el trabajador sin conexión lo guarda al instalar
+// Los de plataformas, cuento y saltar van aparte: el trabajador sin conexión lo guarda al instalar
 // (todo assets/ del niño entra al armazón), así que también abre sin red.
 const Plataformas = lazy(() => import('./juegos/plataformas/Plataformas').then((m) => ({ default: m.Plataformas })));
+const Saltar = lazy(() => import('./juegos/saltar/Saltar').then((m) => ({ default: m.Saltar })));
 const Mundo = lazy(() => import('./Mundo').then((m) => ({ default: m.Mundo })));
 const Camino = lazy(() => import('./mundos/Camino').then((m) => ({ default: m.Camino })));
 const Biblioteca = lazy(() => import('./mundos/Biblioteca').then((m) => ({ default: m.Biblioteca })));
@@ -58,6 +59,7 @@ export const JUEGOS: Record<Mision['plantilla'], ComponentType<PropsJuego>> = {
   silabas: Silabas,
   plataformas: Plataformas,
   cuento: Cuento,
+  saltar: Saltar,
 };
 
 type Pantalla =

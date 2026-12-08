@@ -603,3 +603,12 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+/* Juegos cerrados al público mientras se terminan (8 dic). */
+.nino__aviso {
+  max-width: 22rem;
+  margin: 0.5rem auto 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-align: center;
+}

@@ -34,6 +34,8 @@ export const chromium = {
     const crear = navegador.newContext.bind(navegador);
     navegador.newContext = async ({ portada = false, ...opciones } = {}) => {
       const contexto = await crear(opciones);
+      // Los juegos están cerrados al público (8 dic): las pruebas entran con la vista previa abierta.
+      await contexto.addInitScript(() => { try { localStorage.setItem('pc_vista_previa_v1', '1'); } catch {} });
       if (callar) await contexto.addInitScript(() => {
         const S = window.SpeechSynthesis?.prototype;
         if (S && !S.__callado) { const hablar = S.speak; S.speak = function (u) { try { u.volume = 0; } catch {} return hablar.call(this, u); }; S.__callado = true; }

@@ -1,4 +1,4 @@
-# Ficha corta: Taller de Cuadrito, Banda de Goma y Artística (8 dic, espera aprobación de Manuel)
+# Ficha corta: Taller de Cuadrito, Banda de Goma y Artística (8 dic, aprobada por Manuel)
 
 Tres ideas que Manuel aprobó hoy como rumbo, para que las matemáticas se crucen con el arte y la música y para que Artística sea una materia digital de verdad, no un listado de manualidades sueltas. Se empieza por transición, se prueba el boceto en Google AI Studio desde el celular y, si divierte y enseña, Antigravity lo pasa a la plataforma con Goma, la pelota, el audio y el avance, mientras Blender rehace los dibujos con las referencias de Gemini.
 
@@ -24,7 +24,7 @@ Tres ideas que Manuel aprobó hoy como rumbo, para que las matemáticas se cruce
 
 1. Decidido por Manuel (8 dic): Artística es una materia propia, con sus cartillas de transición a 5.° y su puerta en "Soy estudiante", que sigue las orientaciones del MEN para educación artística y además refuerza las matemáticas (simetría, patrones, fracciones, medidas y escala).
 2. Decidido por Manuel (8 dic): mostrar las obras al grupo en Proyectar es una opción que viene apagada y que el profe solo puede encender cuando la familia dio su consentimiento (se registra en la plataforma, Ley 1581 de 2012), y aun así cada obra se muestra solo si el profe la elige, sin votos ni puntajes.
-3. El orden: recomiendo primero el lienzo de Artística de transición, porque sirve también a matemáticas y español con sellos y fichas.
+3. Decidido por Manuel (8 dic): se construye desde preescolar, empezando por el lienzo de Artística de transición, y todo sale de la malla de Artística alineada con el MEN (Documento 21 de educación inicial y Orientaciones pedagógicas para la educación artística en básica) y con el pensum de la plataforma.
 
 ---
 

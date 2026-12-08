@@ -11,6 +11,12 @@ para decidir si la mecánica divierte y enseña.
 Van en el orden del plan: primero los juegos de rebote para transición a 2.°, luego los juegos de pensar de
 matemáticas para 3.° a 5.° y al final el Detective Renglón de español para 3.° a 5.°.
 
+**Ideas de pantalla (8 dic, Manuel en Gemini):** en `docs/fichas/ideas-juegos/` está una imagen por juego, en el
+mismo orden de esta lista (`1-saltar`, `2-recta-numerica`, `3-contar-rebotes`, `4-silabas`, `5-balsa` y
+`6-detective-renglon`), y sirven de guía de aspecto tanto para pedir cambios en AI Studio como para que Antigravity
+pase cada juego a la plataforma con ese look: hoja de cuaderno arriba con la pregunta y el parlante, paisajes del
+campo colombiano con café, mangos y bambú, la pelota con cara que rebota y dice "¡bum!", y botones grandes abajo.
+
 ---
 
 ## 1. Saltar a la respuesta (transición a 2.°, matemáticas)

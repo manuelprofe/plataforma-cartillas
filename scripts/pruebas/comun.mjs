@@ -22,10 +22,22 @@ export const LLAVE_SOY = 'pc_soy_v1';
 export const chromium = {
   ...original,
   launch: async (...args) => {
+    // Las pruebas corren calladas (pedido de Manuel, 8 dic): sin esto, en Windows la voz del aparato lee en voz alta
+    // las indicaciones de Goma en cada prueba. Los juegos funcionan igual (mismos eventos), solo que sin volumen.
+    // Para oírlas: PRUEBAS_CON_VOZ=1.
+    const callar = !process.env.PRUEBAS_CON_VOZ;
+    if (callar) {
+      const [op = {}, ...resto] = args;
+      args = [{ ...op, args: [...(op.args ?? []), '--mute-audio'] }, ...resto];
+    }
     const navegador = await original.launch(...args);
     const crear = navegador.newContext.bind(navegador);
     navegador.newContext = async ({ portada = false, ...opciones } = {}) => {
       const contexto = await crear(opciones);
+      if (callar) await contexto.addInitScript(() => {
+        const S = window.SpeechSynthesis?.prototype;
+        if (S && !S.__callado) { const hablar = S.speak; S.speak = function (u) { try { u.volume = 0; } catch {} return hablar.call(this, u); }; S.__callado = true; }
+      });
       // Además, "Jugar" entra directo a la cartilla de siempre (como la vista previa), sin elegir grado, materia y periodo.
       if (!portada) await contexto.addInitScript((k) => { try { if (!localStorage.getItem(k)) localStorage.setItem(k, 'estudiante'); if (!sessionStorage.getItem('pc_cartilla_prueba')) sessionStorage.setItem('pc_cartilla_prueba', 'ingles-3'); } catch {} }, LLAVE_SOY);
       return contexto;

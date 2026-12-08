@@ -22,7 +22,7 @@ Tres ideas que Manuel aprobó hoy como rumbo, para que las matemáticas se cruce
 
 ## Qué falta decidir (Manuel)
 
-1. Si Artística es una cartilla propia en "Soy estudiante" (con su puerta de materia) o una sección dentro de cada cartilla.
+1. Decidido por Manuel (8 dic): Artística es una materia propia, con sus cartillas de transición a 5.° y su puerta en "Soy estudiante", que sigue las orientaciones del MEN para educación artística y además refuerza las matemáticas (simetría, patrones, fracciones, medidas y escala).
 2. Si las obras del niño se pueden mostrar al grupo en Proyectar, siempre por decisión del profe.
 3. El orden: recomiendo primero el lienzo de Artística de transición, porque sirve también a matemáticas y español con sellos y fichas.
 

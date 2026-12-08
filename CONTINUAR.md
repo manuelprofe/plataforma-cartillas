@@ -1,17 +1,17 @@
 # Cómo continuar
 
-Cada día es una sesión nueva: escriba **/hoy** y Claude lee solo el plan del día
-(`docs/plan/dias/AAAA-MM-DD.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
+Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan vivo
+(`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
 ## Meta
 
-Diciembre de 2026 (orden de Manuel, 1 dic): del 2 al 4 dic cerrar la plataforma (deudas, pruebas
-rotas, revisión, auditoría, Android real; unir con main solo con su permiso). Del 7 al 30 dic, los
-juegos del periodo 1 de 1.° a 5.°, grado por grado (matemáticas, español, inglés). Ya están: los
-materiales del docente de las 18 cartillas en sus 4 periodos (borradores), transición con los
-periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4 de transición y 2 a
-4 de los demás grados. Lunes a viernes, 6 h al día. Plan: `docs/plan/calendario-diciembre.md`.
+Diciembre de 2026: los juegos de cada grado de transición a 5.° con el flujo nuevo (prompt de Claude, boceto de
+Manuel en Google AI Studio, Antigravity lo pasa a la plataforma, Blender pule el arte, Claude revisa, prueba y
+publica). Los juegos del niño están cerrados al público hasta terminarlos. Ya están: materiales del docente de las
+18 cartillas (borradores), transición con los periodos 1 y 2 jugables, inglés 3 con el periodo 1, panel "Hoy" del
+profe, Mi día y buzón de familias, tarjetas con ilustración, la pelota del niño y la malla de Artística. Plan vivo:
+`docs/plan/hoja-de-ruta-ideas.md`.
 
 ## Datos de trabajo
 
@@ -180,84 +180,26 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   Renglón) y el mapa con el look nuevo.
 - Antigravity ya usa Gemini 4 Neon (High) por defecto; Hydrogen disponible para comparar (anotado en `reparto.md`).
 
-## Panel Hoy e identidad visual nueva (7 dic madrugada; sesión cerrada y PC apagado)
+## Lo vigente del 5 al 7 dic (resumen)
 
-- Publicado (último 44b2c9e, 43 pruebas en verde; materiales.mjs falla desde antes en "escuela: el guion de la
-  ficha sale del .md", probablemente por la reescritura de textos: arreglarlo con Antigravity):
-  - Panel "Hoy" del profe (ficha `docs/fichas/panel-hoy.md`), migración 022 ya aplicada por Manuel: caritas,
-    estelas Buen compañero y Superación, pelota del niño en la base. Menú Hoy, Grupo, Cartillas y Más.
-  - Identidad visual aprobada (`docs/fichas/identidad-visual.md` y su boceto): Outfit y Andika (la "a" de un piso,
-    regla de Manuel), íconos Phosphor dos tonos, color por zona, fondo crema, "Soy familia" visible en la portada.
-  - Brújula también en el celular y pantallas de adultos a todo el ancho en computador.
-  - 19 ilustraciones 3D de tarjetas (Manuel en Gemini) en `public/tarjetas/`; se importan con
-    `python fabrica/importar_tarjetas.py` desde `fabrica-videos/imagenes gemini`.
-- Hecho el 8 dic: las tarjetas (encargo de Antigravity) y las imágenes que faltaban (ver la sección del 8 dic).
-- Juegos de AI Studio: código en `fabrica-videos/juegos-ai-studio/cuadernodegoma-juegos` (repo
-  manuelprofe/cuadernodegoma-juegos), en pausa por decisión de Manuel hasta terminar la interfaz; la "postal" que
-  llama a Gemini no se pasa.
-
-## Pelota, Mi día y juegos de AI Studio (6 y 7 dic noche)
-
-- Textos: los 2.381 textos con redacción fluida quedaron publicados sin revisión previa, porque Manuel los revisa
-  mientras usa la plataforma y avisa qué cambiar (esos cambios se encargan a las IAs).
-- Pelota (0a81f0b y 3fd47a9): auditada en la página publicada y con las pruebas en verde; el vestidor y la pelota
-  se cargan al entrar al mapa, así que la portada pesa 148 KB. Pendientes: frases de Blackie (ElevenLabs con permiso)
-  y la pelota dentro de los juegos.
-- Mi día y buzón de familias (372da50, ficha aprobada el 7 dic): migración 021 ya aplicada por Manuel; prueba
-  `scripts/pruebas/mi-dia.mjs`. Preguntas fijas de Goma en `public/goma/buzon-familias.json` (sin IA externa).
-  Los correos de Supabase (paso 9) también quedaron pegados.
-- Juegos con Google AI Studio: prompts en `docs/fichas/prompts-ai-studio.md` (6 juegos, con contexto del proyecto).
-  Manuel ya hizo los 6 bocetos; falta que los descargue en .zip a `Documentos/fabrica-videos/juegos-ai-studio`
-  (el enlace de AI Studio pide su sesión de Google). Luego Antigravity los pasa a la plataforma, los dibujos se
-  rehacen en Blender y Claude revisa y prueba (regla en `fabrica-videos/fabrica/encargos/reparto.md`).
-- Siguiente en el orden de fases: los juegos de AI Studio y después el boceto de la pantalla "Hoy".
-
-## Redacción fluida y Mesa con Gemini (6 dic tarde; sesión cerrada al 90 % del uso)
-Regla de Manuel: nada de frases cortas con punto seguido, unir con conectores (está en `docs/reglamento.md`).
-- Hecho y publicado: política de privacidad 1.1, toda la interfaz del profe y la familia (unos 105 textos),
-  correos de `supabase/correos/` y 275 textos de cartillas y juegos.
-- En curso en el PC de Manuel (sin gastar tokens de Claude): `fabrica-videos/redaccion/lotes.py`, Antigravity
-  desde el principio y Gemini (`api:gemini-3.5-flash --al-reves`) desde el final; 49 lotes de 2.777 textos,
-  cada lote queda en `redaccion/lotes/NNN.json` (26 listos al cerrar).
-- Para terminar: si faltan lotes, volver a correr `python lotes.py antigravity` (salta los hechos); luego
-  `python aplicar.py --seco` (revisión automática y muestras), mirar muestras, `python aplicar.py`,
-  `npm run build`, pruebas `estudiante`, `materiales`, `mundos`, `familia`, y publicar.
-  No se tocan: los `parrafos` del cuento (efecto literario) ni las frases con voz grabada de ingles-3.
-- Tests: para tipos usar `npx tsc --noEmit`, nunca `tsc -b` (suelta .js en src y rompe la compilación).
-- Mesa: Gemini por API (clave solo en la variable de Windows), reglas por IA en `fabrica/encargos/reglas-*.md`,
-  prevención de fallos y reparto en `fabrica/encargos/reparto.md`, tablero /ia con cerebro animado,
-  Tailscale entra sin clave, acceso directo "Mesa de montaje" en el escritorio.
-- Sigue: Fase 2, la pelota del niño (`docs/plan/hoja-de-ruta-ideas.md`), encargada a Antigravity; Claude verifica.
-  Manuel prueba en su Android cuando termine lo de redacción; el documento del piloto queda para después.
-
-## Actualización visual (5 dic; sesión cerrada a las 12:50)
-
-- Regla de Manuel: antes de que se acabe el contexto, los créditos o la sesión, y al cerrar un hilo,
-  dejar esta sección al día (qué se hizo, qué falta, dónde está) para no releer la conversación.
-- Look aprobado (5 dic): personajes 3D "estilo película" de Antigravity como guía, construidos en
-  Blender para que caminen. Referencias: `fabrica-videos/visuales-ia/personajes/propuesta-3d-*.png`.
-- Caminado listo y aprobado por Manuel (Cuadrito con lentes, Goma con rosita roja y boca abierta, cejas en relieve, boca cálida, manos con dedos) para Cuadrito, Goma y Postal: `fabrica-videos/visuales-ia/caminar/`
-  (`personaje_camina.py`, se usa con `bash armar.sh <cuadrito|goma|postal>`; sale `r-<n>/` sin
-  sombra, `s-<n>/` con sombra, `<n>-camina.gif`, 8 cuadros, vistas `se` y `so`).
-- Siguiente paso: Renglón (gusano, necesita otro esqueleto), vistas de espalda (`ne`, `no`) para los mapas,
-  mapas y misiones con el look nuevo, paisajes río, bosque y páramo. Tablero de juegos de pensar:
-  conceptos en `visuales-ia/juegos-de-pensar/` (Manuel prefiere los colores del A).
-- Decisión de Manuel (5 dic, tarde): el niño mueve **una pelota que rebota** (cara y voz de niño, sin accesorios,
-  estelas desbloqueables y "bum" al rebotar; versión 2 espera aprobación y permiso para la voz en
-  ElevenLabs); los personajes quedan como guías. Ficha y muestra: `docs/fichas/pelota-del-nino.md` (esperan
-  su aprobación). Render: `fabrica-videos/visuales-ia/pelota/` (`pelota.py`, luego `python sombra.py`).
-- Al cerrar (5 dic, 2 p. m.) esperan respuesta de Manuel: nada de la pelota (voz elegida: Blackie,
-  `iFhPOZcajR7W3sDL39qJ`); las 4 preguntas de `docs/fichas/juegos-de-pensar.md`.
-- Hoja de ruta propuesta (5 dic noche; pelota v2 aprobada): lun 7 prueba Android y la pelota en la
-  plataforma (dibujos, sombra, "bum", estelas, elección en el perfil); mar 8 y mié 9 mapa con el look
-  nuevo, guías en 3D y Renglón; jue 10 y vie 11 plataformas de transición a 2.° con la pelota; 14 al 18
-  juegos de pensar 3.° a 5.°; 21 al 30 juegos del periodo 1 por grado, con estelas de premio. Juegos de
-  rebote: saltar a la respuesta, recta numérica, contar rebotes, sílabas. Manuel no ha confirmado la hoja. Juegos de pensar: complementan las plataformas (6 dic); faltan nombre y fecha.
-- 6 dic: ideas del panel del profe y de familias (inspiración ClassDojo) y plan por fases en
-  `docs/plan/hoja-de-ruta-ideas.md` (orden aprobado el 6 dic; una fase a la vez).
-  Encabezados de seguridad agregados en `public/_headers`. Política de privacidad publicada en
-  `/privacidad/` (página estática `public/privacidad/index.html`; el service worker la deja pasar a la red).
-- Nada de esto está en la plataforma todavía: subirlo solo con permiso de Manuel.
+- Publicado: panel "Hoy" del profe (migración 022), identidad visual (`docs/fichas/identidad-visual.md`: Outfit y
+  Andika con "a" de un piso, Phosphor dos tonos, fondo crema), Brújula en celular, pelota del niño (vestidor y pelota
+  se cargan al entrar al mapa), Mi día y buzón de familias (migración 021, `public/goma/buzon-familias.json`, prueba
+  `mi-dia.mjs`), política de privacidad 1.1 en `/privacidad/`, encabezados de seguridad en `public/_headers` y los
+  textos con redacción fluida (Manuel los revisa usando la plataforma y avisa qué cambiar).
+- Falla vieja conocida: `materiales.mjs` en "escuela: el guion de la ficha sale del .md" (por la reescritura de
+  textos); arreglarla con Antigravity.
+- Ilustraciones: se importan con `python fabrica/importar_tarjetas.py` desde `fabrica-videos/imagenes gemini`.
+- Personajes que caminan (Blender): `fabrica-videos/visuales-ia/caminar/` (`bash armar.sh <cuadrito|goma|postal>`);
+  falta Renglón (otro esqueleto) y vistas de espalda. Pelota: `visuales-ia/pelota/`. Voz de la pelota: Blackie
+  (`iFhPOZcajR7W3sDL39qJ`), frases con ElevenLabs solo con permiso.
+- Juegos de pensar 3.° a 5.° (empujar sacos): complementan las plataformas; conceptos en
+  `visuales-ia/juegos-de-pensar/`, faltan nombre y fecha. Prompts de los 6 bocetos en `docs/fichas/prompts-ai-studio.md`.
+- Mesa de montaje: Gemini por API (clave solo en la variable de Windows), reglas por IA en
+  `fabrica/encargos/reglas-*.md`, reparto en `fabrica/encargos/reparto.md`, tablero `/ia`, Tailscale sin clave.
+  Redacción en lotes: `fabrica-videos/redaccion/lotes.py` y `aplicar.py --seco` antes de `aplicar.py`.
+- Tests: para tipos `npx tsc --noEmit`, nunca `tsc -b` (suelta .js en src).
+- Pendiente de Manuel: Android real.
 
 ## Pendientes conocidos
 

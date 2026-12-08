@@ -1,10 +1,11 @@
 # Plataforma de cartillas
 
-Plataforma web donde viven cartillas interactivas por materia y grado. La primera cartilla es
-**English Adventure Quest** (inglés, grado tercero), nacida del trabajo de grado de Manuel Vega
-en la I.E. Jorge Barco Mora (Los Patios, Norte de Santander: municipio propio del área
-metropolitana de Cúcuta, no es Cúcuta). El piloto en aula está previsto
-para el próximo año escolar con grado tercero; después vienen preescolar y el resto de primaria.
+Plataforma web **El Cuaderno de Goma**, donde viven cartillas interactivas por materia y grado, de transición a
+5.°: matemáticas, español, inglés y artística (materia propia desde el 8 dic 2026). Nació del trabajo de grado de
+Manuel Vega en la I.E. Jorge Barco Mora (Los Patios, Norte de Santander: municipio propio del área metropolitana de
+Cúcuta, no es Cúcuta) con la cartilla de inglés de 3.°, que después cambió de identidad. El piloto en aula está
+previsto para el próximo año escolar. Sitio: https://cuadernodegoma.pages.dev (cada push a la rama de trabajo se
+publica solo).
 
 ## Para quién se construye
 
@@ -32,9 +33,9 @@ cómodo, que los identifique y les dé ganas de volver.
    Se adapta a tableta y computador.
 4. **Liviano y sin conexión.** Primera carga por debajo de 2 MB. Imágenes en WebP o AVIF al
    tamaño en que se muestran. El sitio anterior descargaba 53 MB; eso no se repite.
-5. **Mission Stars reconoce conductas, no solo aciertos.** Participar 10, completar una misión
+5. **Las calcomanías reconocen conductas, no solo aciertos.** Participar 10, completar una misión
    15, pronunciar 10, trabajo colaborativo 15, corregir y mejorar 15, autoevaluarse 10.
-   Complementa la nota institucional, no la reemplaza. Nunca se quitan estrellas.
+   Complementa la nota institucional, no la reemplaza. Nunca se quitan.
 6. **El error es parte del juego.** Sin pantallas de "perdiste", sin tablas de posiciones que
    expongan al que va despacio. La práctica de voz es privada y premia el intento.
 7. **Datos de menores, lo mínimo.** Nombre o apodo y progreso. Sin correo del niño, sin
@@ -43,22 +44,16 @@ cómodo, que los identifique y les dé ganas de volver.
    de exportación en el modo estudiante.
 9. **Alternativa análoga.** Todo material de clase debe poder imprimirse.
 
-## Universo de English Adventure Quest
+## Universo de El Cuaderno de Goma
 
-Englishland es un mundo donde las palabras perdieron su luz; los estudiantes la recuperan.
-
-| Nivel | Territorio | Guía | Contenido |
-| --- | --- | --- | --- |
-| 1 English Explorer | Bosque de los Sonidos | Cosmo | School objects, colors, numbers, body parts, time |
-| 2 Word Builder | Valle de las Palabras | Nova | Emotions, food, clothes, animals |
-| 3 Sentence Hero | Ciudad de las Frases | Astro | Daily routine, action verbs, present simple |
-| 4 English Communicator | Plaza del Encuentro | Nebu | Places in town, there is/are, dialogues |
-
-La puerta de cada territorio se abre cuando todos sus faroles brillan (cada misión completada
-enciende el suyo). Las Mission Stars no abren puertas: abren estelas y accesorios y las ve el
-docente; las que da el docente (participar, colaborar) nunca bloquean el avance del niño.
-
-Pixie introduce la aventura. Lumi acompaña todo el recorrido y normaliza el error.
+Un cuaderno escolar que cobra vida en paisajes de Norte de Santander (escuela, valle del río, bosque de montaña y
+páramo de Santurbán, uno por periodo, con el cuidado de la naturaleza en los diálogos). Goma (un borrador) es la guía
+general; Cuadrito acompaña matemáticas, Renglón español y Postal inglés; los héroes Garabato y los vecinos a crayón
+encargan misiones. El niño juega con su propia pelota que rebota ("bum"), con estelas que se desbloquean. Cada
+materia tiene su mundo: inglés el mapa con misiones, matemáticas plataformas de lado, español la biblioteca de
+cuentos, y cada juego tiene 4 niveles, uno por periodo. Prohibido en contenido nuevo: English Adventure Quest,
+Englishland, Lumi, Pixie, Cosmo, Nova, Astro, Nebu, Mission Stars y la metáfora de la luz (derechos con la
+universidad). Personajes 3D aprobados en `public/marca/`; biblia de estilo en `docs/fichas/identidad-visual.md`.
 
 Marco teórico vigente (el de la tesis): Bruner, Ausubel, Vygotsky, Ryan y Deci, Krashen, Kapp.
 
@@ -73,12 +68,14 @@ Marco teórico vigente (el de la tesis): Bruner, Ausubel, Vygotsky, Ryan y Deci,
 - El equipo de agentes está en `.claude/agents/`. El flujo normal es
   líder → diseñador o pedagogo → desarrollador → revisor → auditor. Un solo agente de código
   a la vez sobre los mismos archivos; las reglas de orden y costo están en `lider.md`.
-- Claude con Opus es el orquestador: reparte el trabajo y aprueba que todo quede correcto. Los
-  agentes corren en modelos menores para ahorrar uso (Sonnet para construir, diseñar, revisar y
-  auditar; Haiku para el líder y la investigación), fijados en `.claude/agents/`.
+- Claude con Opus es el orquestador: dirige, revisa, prueba y publica, pero no hace el trabajo pesado. Lo pesado
+  lo hacen las IAs del PC de Manuel (Antigravity con Gemini 4 Neon para código, Gemini por API para textos y
+  referencias, gemma3:4b para borradores, Blender para 3D), registrado en la bitácora `/ia` de la Mesa de montaje.
+  Los juegos nuevos nacen como boceto en Google AI Studio (Manuel) y Antigravity los pasa a la plataforma. Los
+  agentes de `.claude/agents/` (Sonnet y Haiku) quedan para cuando el PC esté apagado.
 - Las skills están en `.claude/skills/`. Antes de instalar una skill externa se lee completa.
 - Cada día es una sesión nueva que empieza con `/hoy`: lee `CONTINUAR.md` y solo el plan del día
   (`docs/plan/dias/`). Al cerrar, lo terminado se borra del contexto (queda en git).
 - Todo cambio visible se comprueba en un navegador a 390 px de ancho antes de darlo por hecho.
-- El sitio anterior está en `manuelprofe/cartillaenglishadventure`; de ahí se reutilizan
-  personajes, fondos, narrativa y bancos de contenido, no el código.
+- Los juegos del niño están cerrados al público hasta terminarlos (`JUEGOS_PUBLICOS` en `src/entrada/Quien.tsx`);
+  vista previa con `?vista-previa=1`. El juego 3D de AI Studio vive en `manuelprofe/juegos-cuaderno-de-goma`.

@@ -13,7 +13,7 @@ de la cartilla (`public/cartillas/<id>/`), no en documentos.
 
 - Generas en Canva (herramientas `mcp__Canva__*`; cárgalas con ToolSearch). `CONTINUAR.md`
   explica cómo sacar una imagen a tamaño completo y qué diseños de referencia existen.
-- Mantienes el estilo de Englishland: el mapa original y los personajes son la referencia.
+- Mantienes el estilo de El Cuaderno de Goma: los mapas pintados, los personajes 3D de `public/marca/` y `docs/fichas/identidad-visual.md` son la referencia.
   No inventas personajes nuevos sin consultarlo.
 - Pides las hojas de figuras sobre fondo blanco y las recortas con
   `herramientas/recortar.py`.

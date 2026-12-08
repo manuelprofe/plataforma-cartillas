@@ -8,7 +8,7 @@ diseño y pedagogía en detalle siguen en `CLAUDE.md`; aquí va lo que no se neg
 - Todo tema, desempeño y actividad se apoya en una fuente oficial: MEN (DBA, EBC, lineamientos),
   Colombia Aprende y, para inglés, British Council y el Currículo Sugerido de Inglés del MEN.
 - La malla de cada grado sale de `docs/pedagogia/pensum/`. Lo que no esté allí no entra sin fuente.
-- Mission Stars (calcomanías) reconoce conductas, no solo aciertos. Nunca se quitan.
+- Las calcomanías reconocen conductas, no solo aciertos. Nunca se quitan.
 - El error es parte del juego: sin "perdiste", sin tablas de posiciones, voz privada.
 
 ## 2. Identidad Cuaderno Vivo

@@ -50,6 +50,10 @@ de los juegos y exporta modelos livianos (GLB o sprites WebP); Flow (Veo) queda 
 final; NotebookLM verifica mallas y DBA del MEN, citas de la tesis y arma audios de capacitación para profes.
 Antigravity queda de respaldo para traslados grandes en el PC.
 
+**Juego principal (9 dic, Manuel).** El juego del niño que queda es el 3D de AI Studio (React + Three.js); de los
+juegos anteriores de la plataforma (mapa de inglés, plataformas, cuentos, saltar) se adaptan al 3D las misiones ya
+hechas y los minijuegos que valgan la pena, mejorados.
+
 **Orden de trabajo.**
 1. Semana del 9 al 11 dic, cerrar lo que está a medias: "Saltar a la respuesta" (Manuel aplica la migración 023
    y da permiso de publicar), las 5 correcciones del panel docente en AI Studio y luego unir los paneles a la rama,

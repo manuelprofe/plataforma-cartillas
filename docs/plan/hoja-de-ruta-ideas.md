@@ -1,4 +1,4 @@
-# Hoja de ruta (plan vivo; orden aprobado por Manuel el 6 dic, al día el 8 dic: una fase a la vez)
+# Hoja de ruta (plan vivo; orden aprobado por Manuel el 6 dic, al día el 9 dic: una fase a la vez)
 
 **Regla de diseño (Manuel, 6 dic): la experiencia principal es el celular del profe, que conecta al
 proyector para dar la clase.** Todo se diseña primero para celular y para proyectar (modo `proyectar`);
@@ -38,6 +38,29 @@ propuesta de valor). Inspiración principal: ClassDojo (y Seesaw, Khanmigo), ada
 - Herramientas de aula: temporizador con Goma, armar equipos, medidor de ruido (sin internet).
 - Estilo: color por zona, letra redonda y grande, tarjetas con dibujo + palabra + número, 4 botones fijos.
 - Menos clics: recordar correo, sesión larga en su aparato, buscador único.
+
+## Orden nuevo (9 dic, Manuel): Google hace, Claude revisa y adapta
+
+**Quién hace qué.** Google AI Studio programa los bocetos y los cambios, y los sube solo a los repos aparte
+(`manuelprofe/juegos-cuaderno-de-goma` para el juego 3D y los juegos, `manuelprofe/cuaderno-goma-adultos-ui` para
+los paneles de adultos). Claude escribe los prompts en Markdown, revisa cada commit nuevo de esos repos y adapta lo
+bueno a esta rama (reglas del reglamento, contenido como datos, peso, 390 px), y publica solo con permiso. Gemini
+(app y API) genera imágenes de personajes y fondos, textos en lotes y hojas de referencia; Blender pule el arte 3D
+de los juegos y exporta modelos livianos (GLB o sprites WebP); Flow (Veo) queda para los videos cuando haya fórmula
+final; NotebookLM verifica mallas y DBA del MEN, citas de la tesis y arma audios de capacitación para profes.
+Antigravity queda de respaldo para traslados grandes en el PC.
+
+**Orden de trabajo.**
+1. Semana del 9 al 11 dic, cerrar lo que está a medias: "Saltar a la respuesta" (Manuel aplica la migración 023
+   y da permiso de publicar), las 5 correcciones del panel docente en AI Studio y luego unir los paneles a la rama,
+   cargar `misiones-todas.md` de transición en el juego 3D y medir el 3D en un Android barato.
+2. Semana del 14 al 18 dic, pasar los juegos por Blender (personajes, pelota y paisajes del periodo 1 en modelos
+   livianos) y adaptar en AI Studio los demás juegos (los 5 de inglés, el mapa con vecinos, plataformas de
+   transición a 2.° con la pelota); ficha y maqueta del panel administrador con sedes.
+3. Del 21 al 30 dic, periodo 1 de 1.° a 5.° dentro del juego 3D con misiones del pensum, revisando mallas con
+   NotebookLM, y Artística ("Mi lienzo") en AI Studio.
+4. Enero, videos con Flow cuando la fórmula esté aprobada (la serie no se publica hasta entonces; los recordatorios
+   del calendario se borraron el 9 dic), portafolio y lo de la sección Enero.
 
 ## Fase 5 · Juegos (en curso desde el 8 dic; juegos cerrados al público hasta terminarlos)
 - Flujo: prompt de Claude, boceto de Manuel en Google AI Studio, Antigravity lo pasa a la plataforma, Blender pule el

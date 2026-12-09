@@ -13,6 +13,14 @@ publica). Los juegos del niño están cerrados al público hasta terminarlos. Ya
 profe, Mi día y buzón de familias, tarjetas con ilustración, la pelota del niño y la malla de Artística. Plan vivo:
 `docs/plan/hoja-de-ruta-ideas.md`.
 
+## Orden nuevo (9 dic)
+
+Google AI Studio hace el trabajo y lo sube a los repos aparte (`juegos-cuaderno-de-goma` y
+`cuaderno-goma-adultos-ui`, ya agregados al proyecto); Claude revisa cada commit y lo adapta a esta rama. Gemini
+hace imágenes y textos, Blender pule el arte 3D, Flow queda para los videos y NotebookLM para verificar mallas.
+Orden por semanas en `docs/plan/hoja-de-ruta-ideas.md` ("Orden nuevo"). Los eventos de publicación de videos del
+calendario de Manuel se borraron el 9 dic porque la serie aún no está lista.
+
 ## Datos de trabajo
 
 - Rama `ccr-c31d414e-rt7zgq` (`main` atrasada; unirla solo con permiso). Sin `push --force`.

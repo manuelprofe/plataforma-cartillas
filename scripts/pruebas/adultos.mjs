@@ -93,7 +93,7 @@ try {
     comprobar(ruta(p) === '/adultos/administrador', 'sin sesión, /plataforma lleva a la puerta de administración');
     await p.goto(url('/adultos'));
     await p.waitForSelector('h1:has-text("Entrar")');
-    for (const [rol, inicio, titulo, puerta] of [['coordinador', '/colegio', 'Uso y avance', '/adultos'], ['dueno', '/plataforma', 'Colegios', '/adultos/administrador']]) {
+    for (const [rol, inicio, titulo, puerta] of [['coordinador', '/colegio', 'Hoy en el colegio', '/adultos'], ['dueno', '/plataforma', 'Colegios', '/adultos/administrador']]) {
       if (ruta(p) !== puerta) await p.goto(url(puerta));
       await p.waitForSelector('#correo');
       await intentar(`${rol}@prueba.co`);
@@ -120,7 +120,7 @@ try {
     await p.fill('#correo', 'coordinador@prueba.co');
     await p.fill('#clave', 'bien');
     await p.click('button:has-text("Entrar")');
-    await p.waitForSelector('h1:has-text("Uso y avance")');
+    await p.waitForSelector('h1:has-text("Hoy en el colegio")');
     await p.click('nav >> text=Cuenta');
     await p.waitForSelector('h1:has-text("Cuenta")');
     comprobar(await p.locator('text=coordinador@prueba.co').count() === 1, 'la cuenta muestra el correo');

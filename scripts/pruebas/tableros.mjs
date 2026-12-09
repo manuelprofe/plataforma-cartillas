@@ -97,12 +97,11 @@ try {
 
     // Coordinador
     const k = await abrir(navegador, 'coordinador', ancho);
-    await k.p.goto(url('/colegio'));
+    await k.p.goto(url('/colegio/avance'));
     await k.p.waitForSelector('.t-cifras');
     const kc = await k.p.locator('.t-cifra').allInnerTexts();
     comprobar(kc[0].includes('12') && kc[0].includes('de 38'), `${ancho}: activos 12 de 38 (${kc[0].replace(/\n/g, ' ')})`);
-    const atender = await k.p.locator('.panel', { hasText: 'Para atender' }).innerText();
-    comprobar(atender.includes('3A: nadie practicó') && atender.includes('Transición A: faltan autorizaciones') && atender.includes('1 planeación por revisar'), `${ancho}: alertas del coordinador`);
+    // Los avisos ("Para atender") viven en el inicio /colegio: ver inicio-colegio.mjs.
     const ejec = await k.p.locator('.panel', { hasText: 'Ejecución del plan' }).innerText();
     comprobar(ejec.includes('Ana Docente') && ejec.includes('1 + 1') && ejec.includes('Luis Docente'), `${ancho}: ejecución del plan por docente`);
     comprobar((await k.p.locator('.panel', { hasText: 'Participación por grado' }).innerText()).includes('Grado 3°'), `${ancho}: participación por grado`);

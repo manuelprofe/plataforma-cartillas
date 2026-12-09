@@ -58,7 +58,7 @@ function Tableros(props: PropsJuego) {
   const [hechas, setHechas] = useState<string[]>([]);
   const [pista, setPista] = useState<number[]>([]);
   const [latido, setLatido] = useState<number | null>(null);
-  // Gesto de Lumi: inclina la cabeza (mira, no juzga) o brinca cuando ayuda. n reinicia la animación.
+  // Gesto de Goma: inclina la cabeza (mira, no juzga) o brinca cuando ayuda. n reinicia la animación.
   const [gesto, setGesto] = useState<{ tipo: 'inclina' | 'habla'; n: number } | null>(null);
   const [demo, setDemo] = useState(() => !progreso.vistas.includes('tutorial-memoria'));
   const [manita, setManita] = useState(false);
@@ -105,7 +105,7 @@ function Tableros(props: PropsJuego) {
     return () => document.removeEventListener('visibilitychange', cambio);
   }, []);
 
-  // Primera vez en la vida: Lumi gira sola una pareja, despacio, y luego aparece la manita.
+  // Primera vez en la vida: Goma gira sola una pareja, despacio, y luego aparece la manita.
   useEffect(() => {
     if (!demo) return;
     const a = cartas[0];
@@ -125,7 +125,7 @@ function Tableros(props: PropsJuego) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Ayuda si se queda quieto: a los 15 s habla Lumi, a los 25 s marca una carta.
+  // Ayuda si se queda quieto: a los 15 s habla Goma, a los 25 s marca una carta.
   useEffect(() => {
     if (fin || demo) return;
     const reloj = window.setInterval(() => {
@@ -229,7 +229,7 @@ function Tableros(props: PropsJuego) {
       }
       return;
     }
-    // No son pareja: se ven y se oyen un momento y vuelven. Lumi inclina la cabeza; nada más.
+    // No son pareja: se ven y se oyen un momento y vuelven. Goma inclina la cabeza; nada más.
     errores.current += 1;
     seguidos.current += 1;
     // Costó: girar 2 veces o más una carta de la pareja sin acertar, ya vistas sus dos cartas.
@@ -253,12 +253,12 @@ function Tableros(props: PropsJuego) {
   };
 
   const halo = [0.15, 0.35, 0.55, 0.8, 1][Math.min(4, Math.round((hechas.length / (cartas.length / 2)) * 4))];
-  const conLumiAlCentro = cartas.length === 8;
-  const lumi = (
+  const conPresentadorAlCentro = cartas.length === 8;
+  const presentador = (
     <button
       type="button"
-      key="lumi"
-      className="memoria__lumi"
+      key="presentador"
+      className="memoria__presentador"
       style={{ '--halo': halo } as CSSProperties}
       onClick={() => {
         if (demo) return;
@@ -272,7 +272,7 @@ function Tableros(props: PropsJuego) {
     </button>
   );
 
-  const celdas: (Carta | 'lumi')[] = conLumiAlCentro ? [...cartas.slice(0, 4), 'lumi', ...cartas.slice(4)] : cartas;
+  const celdas: (Carta | 'presentador')[] = conPresentadorAlCentro ? [...cartas.slice(0, 4), 'presentador', ...cartas.slice(4)] : cartas;
 
   return (
     <div className="mision memoria">
@@ -293,10 +293,10 @@ function Tableros(props: PropsJuego) {
 
       {!fin && (
         <main className="memoria__juego">
-          {!conLumiAlCentro && lumi}
-          <div className={`memoria__tablero${conLumiAlCentro ? ' memoria__tablero--centro' : ''}`} key={tablero}>
+          {!conPresentadorAlCentro && presentador}
+          <div className={`memoria__tablero${conPresentadorAlCentro ? ' memoria__tablero--centro' : ''}`} key={tablero}>
             {celdas.map((c, i) => {
-              if (c === 'lumi') return lumi;
+              if (c === 'presentador') return presentador;
               const boca = arriba.includes(c.id) || hechas.includes(c.palabra.en);
               const enPareja = hechas.includes(c.palabra.en);
               return (

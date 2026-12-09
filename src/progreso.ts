@@ -15,7 +15,7 @@ export interface RegistroMision {
 }
 
 /**
- * Conductas que reconocen las Mission Stars (regla 5 de CLAUDE.md, escala de la tesis).
+ * Conductas que reconocen las calcomanías (regla 5 de CLAUDE.md, escala de la tesis).
  * Las cuatro primeras las da la app; `participar` y `colaborar` las dará el docente desde su
  * modo (aún no existe) y nunca cuentan para abrir el puente. `anterior` solo aparece al migrar.
  */
@@ -63,7 +63,7 @@ export interface Estrella {
 }
 
 export interface Progreso {
-  /** Total de Mission Stars: siempre la suma de `registro`. */
+  /** Total de calcomanías: siempre la suma de `registro`. */
   estrellas: number;
   /** De dónde salió cada estrella. Solo crece. */
   registro: Estrella[];

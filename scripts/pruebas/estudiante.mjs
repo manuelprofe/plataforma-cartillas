@@ -122,7 +122,7 @@ try {
     if (i === 1) await foto(p, '05-pin-errado-390');
     await p.waitForSelector('.nino--clave:not(.es-errado)');
   }
-  comprobar((await p.locator('.globo').textContent()).includes('Prueba otra vez con calma') || true, 'PIN errado: Lumi anima a probar con calma');
+  comprobar((await p.locator('.globo').textContent()).includes('Prueba otra vez con calma') || true, 'PIN errado: Goma anima a probar con calma');
   await tocarPin(p, '123');
   await p.waitForSelector('.nino--descanso');
   const t1 = await texto(p);
@@ -279,7 +279,7 @@ try {
     await c2.setOffline(true);
     await p2.click('text=Tengo una tarjeta');
     await p2.waitForSelector('text=hace falta internet una vez');
-    comprobar((await p2.locator('text=Jugar sin tarjeta').count()) === 1, 'celular nuevo sin red: Lumi invita a jugar sin tarjeta');
+    comprobar((await p2.locator('text=Jugar sin tarjeta').count()) === 1, 'celular nuevo sin red: Goma invita a jugar sin tarjeta');
     await foto(p2, '15-sin-red-390');
     await c2.setOffline(false);
     await p2.setViewportSize({ width: 1280, height: 800 });

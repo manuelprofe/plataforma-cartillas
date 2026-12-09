@@ -24,7 +24,7 @@ export function estados(misiones: Mision[], progreso: Progreso, enOrden: boolean
   const abierto = periodoAbierto(misiones, progreso);
   return misiones.map((m, i) => {
     if (hecha(m.id)) return 'hecha';
-    // Un periodo se abre cuando el anterior está completo (las Mission Stars no abren periodos).
+    // Un periodo se abre cuando el anterior está completo (las calcomanías no abren periodos).
     if ((m.periodo ?? 1) > abierto) return 'dormida';
     if (enOrden) {
       // Las misiones opcionales nunca bloquean la siguiente parada ni el periodo que sigue.

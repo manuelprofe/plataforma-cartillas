@@ -88,7 +88,7 @@ img {
   opacity: 0.85;
 }
 
-.inicio__lumi {
+.inicio__presentador {
   animation: flotar 3.2s ease-in-out infinite;
 }
 
@@ -2815,7 +2815,7 @@ img {
   animation: brincar 0.9s ease-in-out infinite;
 }
 
-.memoria__lumi {
+.memoria__presentador {
   position: relative;
   display: grid;
   place-items: center;
@@ -2823,13 +2823,13 @@ img {
   min-height: 64px;
 }
 
-.memoria__juego > .memoria__lumi {
+.memoria__juego > .memoria__presentador {
   width: 110px;
   aspect-ratio: 1;
 }
 
 /* La luz que vuelve: solo cambia su opacidad. */
-.memoria__lumi::before {
+.memoria__presentador::before {
   content: '';
   position: absolute;
   inset: -6%;
@@ -2839,18 +2839,18 @@ img {
   transition: opacity 0.4s;
 }
 
-.memoria__lumi img {
+.memoria__presentador img {
   position: relative;
   width: 92%;
   height: auto;
   animation: flotar 2.6s ease-in-out infinite;
 }
 
-.memoria__lumi img.es-inclina {
+.memoria__presentador img.es-inclina {
   animation: inclinar 0.4s ease-in-out 2 alternate;
 }
 
-.memoria__lumi img.es-habla {
+.memoria__presentador img.es-habla {
   animation: brincar 0.9s ease-in-out 2;
 }
 
@@ -2891,7 +2891,7 @@ img {
   contain: layout paint;
 }
 
-/* Pantalla apaisada y baja: Cosmo a la izquierda, el cielo al centro y el frasco a la derecha. */
+/* Pantalla apaisada y baja: Postal a la izquierda, el cielo al centro y el frasco a la derecha. */
 @media (orientation: landscape) and (max-height: 560px) {
   .escucha-atrapa {
     grid-template-columns: auto 1fr auto;
@@ -3019,7 +3019,7 @@ img {
   animation: celebrar 0.6s ease-out;
 }
 
-.frasco__lumi {
+.frasco__presentador {
   position: absolute;
   left: 50%;
   bottom: 70%;

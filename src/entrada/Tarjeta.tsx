@@ -1,6 +1,6 @@
 // La tarjeta de entrada (esqueleto.md §1.3): el adulto escribe el código del grupo (o lo trae el
 // QR de la tarjeta: /t/CÓDIGO) y el niño busca su cara. El código se escribe una vez por grupo:
-// el celular lo recuerda. Sin red en un celular nuevo, Lumi invita a jugar sin tarjeta.
+// el celular lo recuerda. Sin red en un celular nuevo, Goma invita a jugar sin tarjeta.
 import { useEffect, useRef, useState } from 'react';
 import { sonar } from '../audio';
 import { buscarGrupo, codigosRecordados, LETRAS_CODIGO, type Cara } from '../perfiles';

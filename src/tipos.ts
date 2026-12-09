@@ -254,7 +254,7 @@ export interface PropsJuego {
   /** Guía del territorio, para los juegos que lo muestran. */
   imagenGuia: string;
   imagenFiesta: string;
-  /** Frases de ayuda de los juegos (Lumi, Cosmo); se dicen en el idioma que toca según el avance. */
+  /** Frases de ayuda de los juegos (Goma, Postal); se dicen en el idioma que toca según el avance. */
   ayudas: Record<string, Frase>;
   modo: ModoIdioma;
   vozHistoria: string;
@@ -290,7 +290,7 @@ export interface Heroe {
 export type Ranura = 'cabeza' | 'cara' | 'cuello' | 'espalda';
 
 /**
- * Pieza para vestir al personaje. Se abre al llegar a ese total de Mission Stars (no se gastan).
+ * Pieza para vestir al personaje. Se abre al llegar a ese total de calcomanías (no se gastan).
  * Los umbrales los fija el contenido; de dónde salen está anotado en herramientas/construir_bosque.py.
  */
 export interface Accesorio {
@@ -306,7 +306,7 @@ export interface Accesorio {
   ancho: number;
 }
 
-/** Estela que deja el personaje al caminar; se abre al llegar a ese total de Mission Stars. */
+/** Estela que deja el personaje al caminar; se abre al llegar a ese total de calcomanías. */
 export interface Estela {
   id: string;
   estrellas: number;

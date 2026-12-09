@@ -1,6 +1,6 @@
 // PIN de tres imágenes (`/clave`, boceto 02). Diez imágenes grandes siempre en el mismo sitio;
 // cada toque llena la ranura siguiente y a la tercera se comprueba. Errar no suena a error ni
-// cuenta intentos; tras varios errores Lumi "descansa" y ofrece jugar mientras tanto. Nunca
+// cuenta intentos; tras varios errores Goma "descansa" y ofrece jugar mientras tanto. Nunca
 // se dice "bloqueado" (regla 6). Ninguna voz nombra la imagen tocada.
 import { useEffect, useRef, useState } from 'react';
 import { sonar } from '../audio';
@@ -124,7 +124,7 @@ export function Clave({ paquete, nino, onEntrar, onInvitado, onQuien, onVolver }
       </div>
       {bien ? (
         <div className="nino__centro">
-          <Globo paquete={paquete} texto={`¡Hola, ${nino.apodo}! ${paquete.frase('entrada-hola').replace(/^¡Hola!\s*/, '')}`} clave="entrada-hola" imagen={paquete.lumiFiesta} grande />
+          <Globo paquete={paquete} texto={`¡Hola, ${nino.apodo}! ${paquete.frase('entrada-hola').replace(/^¡Hola!\s*/, '')}`} clave="entrada-hola" imagen={paquete.presentadorFiesta} grande />
         </div>
       ) : (
         <>

@@ -42,7 +42,7 @@ const RADIO_TOQUE_LUCIERNAGA = 70;
 const RASTROS = 30;
 const SEPARACION_RASTRO = 46;
 const RUTA_LARGA = 380; // px: desde aquí se dibujan los puntitos
-// Idea anotada, pendiente de Manuel: si el destino queda muy lejos, viaje rápido con Lumi desde
+// Idea anotada, pendiente de Manuel: si el destino queda muy lejos, viaje rápido con Goma desde
 // el mini mapa, solo a lugares ya encendidos (docs/referencias/juegos.md, M7). Por ahora se camina.
 const RADIO_CERCA = 110;
 // Cubre las luciérnagas que quedan hasta ~97 px del camino: se atrapan al pasar caminando.

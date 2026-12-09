@@ -130,7 +130,7 @@ export function App() {
   const [codigoQR, setCodigoQR] = useState<string | undefined>();
   const [grupo, setGrupo] = useState<{ codigo: string; caras: Cara[] } | null>(null);
   const [elegido, setElegido] = useState<(Cara & { codigo: string }) | null>(null);
-  // Mientras Lumi cuenta las estrellas del invitado ya sumado, /unir sigue en pantalla.
+  // Mientras Goma cuenta las estrellas del invitado ya sumado, /unir sigue en pantalla.
   const [uniendo, setUniendo] = useState(false);
   // Eligió otra materia en la puerta: al llegar esa cartilla, sigue a su mapa.
   const [aMateria, setAMateria] = useState(false);
@@ -297,7 +297,7 @@ export function App() {
     );
   };
 
-  // Lo que las pantallas de entrada toman del paquete: Lumi, personajes y sus frases.
+  // Lo que las pantallas de entrada toman del paquete: Goma, personajes y sus frases.
   const paquete = useMemo<Paquete | null>(() => {
     if (!cartilla) return null;
     const frase = (clave: string) => cartilla.ayudas?.[clave]?.es ?? '';
@@ -305,8 +305,8 @@ export function App() {
       base: BASE,
       titulo: cartilla.titulo,
       heroes: cartilla.heroes,
-      lumi: cartilla.imagenes?.portada ?? 'personajes/goma-saludar.webp',
-      lumiFiesta: cartilla.imagenes?.fiesta ?? IMAGEN_FIESTA,
+      presentador: cartilla.imagenes?.portada ?? 'personajes/goma-saludar.webp',
+      presentadorFiesta: cartilla.imagenes?.fiesta ?? IMAGEN_FIESTA,
       frase,
       hablar: (clave) => {
         const texto = frase(clave);

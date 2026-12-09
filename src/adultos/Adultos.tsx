@@ -10,6 +10,7 @@ import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, Panel, SeccionTarjeta
 import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
+import { InicioColegio } from './InicioColegio';
 import { Campo, Cargado, correoValido, useCarga, useTitulo } from './comun';
 import { PaginaDueno } from './Plataforma';
 import { MisGrupos, PaginaGrupo } from './PanelDocente';
@@ -754,7 +755,8 @@ function SeccionVacia({ titulo, hueco, texto, volver, ilustracion }: { titulo: s
 // ---------------------------------------------------------------- Coordinador (/colegio)
 
 const COLEGIO: Seccion[] = [
-  { ruta: '/colegio', etiqueta: 'Uso y avance', icono: 'uso' },
+  { ruta: '/colegio', etiqueta: 'Inicio', icono: 'inicio' },
+  { ruta: '/colegio/avance', etiqueta: 'Avance', icono: 'uso' },
   { ruta: '/colegio/docentes', etiqueta: 'Docentes', icono: 'grupos' },
   { ruta: '/colegio/planeaciones', etiqueta: 'Planeaciones', icono: 'planear' },
   { ruta: '/colegio/cierre', etiqueta: 'Cierre', icono: 'cierre' },
@@ -774,6 +776,9 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   let pagina;
   switch (seccion) {
     case '':
+      pagina = <InicioColegio nombre={cuenta.perfil.nombre} sinRed={sinRed} />;
+      break;
+    case 'avance':
       pagina = <UsoYAvance />;
       break;
     case 'docentes':

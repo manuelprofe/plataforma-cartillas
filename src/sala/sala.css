@@ -1,5 +1,15 @@
 /* Sala de juegos y armador de juegos del docente. Tokens de adultos (adultos/base.css). */
 .sala-filtros { display: flex; flex-direction: column; gap: var(--e-3); }
+.sala-buscar {
+  display: flex; align-items: center; gap: var(--e-2);
+  min-height: var(--toque); padding: 0 var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte); border-radius: var(--r-control);
+  background: var(--a-superficie); color: var(--a-texto-2);
+}
+.sala-buscar:focus-within { border-color: var(--a-tinta); }
+.sala-buscar input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--a-tinta); align-self: stretch; min-height: 46px; }
+.sala-buscar__limpiar { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--a-texto-2); cursor: pointer; }
+.sala-filtros__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); }
 .sala-chips { display: flex; gap: var(--e-2); overflow-x: auto; padding: 2px 2px var(--e-1); margin: 0 -2px; scrollbar-width: none; }
 .sala-chips::-webkit-scrollbar { display: none; }
 @media (min-width: 720px) { .sala-chips { flex-wrap: wrap; overflow: visible; } }

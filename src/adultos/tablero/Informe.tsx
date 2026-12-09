@@ -78,6 +78,87 @@ async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<
   return { progreso: delPeriodo, estrellas, dias, sala, plan, pensum, indice, identidad };
 }
 
+function EsqueletoInforme() {
+  return (
+    <div className="esqueleto-pila" aria-busy="true" aria-label="Cargando informe">
+      <div className="esqueleto esqueleto--tarjeta" />
+      <div className="esqueleto-rejilla">
+        <div className="esqueleto esqueleto--kpi" />
+        <div className="esqueleto esqueleto--kpi" />
+      </div>
+      <div className="esqueleto esqueleto--tarjeta" />
+    </div>
+  );
+}
+
+function sugerenciasObservacion({
+  apodo,
+  dias,
+  misiones,
+  bien,
+  practicar,
+  calcos,
+}: {
+  apodo: string;
+  dias: number;
+  misiones: number;
+  bien: string[];
+  practicar: string[];
+  calcos: string[];
+}): { etiqueta: string; texto: string }[] {
+  const lista: { etiqueta: string; texto: string }[] = [];
+
+  if (bien.length > 0) {
+    const temasBien = bien.slice(0, 2).join(' y ');
+    lista.push({
+      etiqueta: 'Destacar logro',
+      texto: `${apodo} mostró buen avance en ${temasBien} durante este periodo y participó con entusiasmo en las actividades.`,
+    });
+  } else if (misiones > 0) {
+    lista.push({
+      etiqueta: 'Destacar avance',
+      texto: `${apodo} avanzó con constancia en las actividades del periodo y completó ${misiones} ${misiones === 1 ? 'misión' : 'misiones'}.`,
+    });
+  } else {
+    lista.push({
+      etiqueta: 'Motivar inicio',
+      texto: `${apodo} participa en clase y le ayudará mucho empezar a practicar en casa con su tarjeta del Cuaderno de Goma.`,
+    });
+  }
+
+  if (calcos.length > 0) {
+    lista.push({
+      etiqueta: 'Actitud en clase',
+      texto: `En clase se destacó por ${calcos.slice(0, 2).join(' y ')}, aportando un ambiente amable al grupo.`,
+    });
+  } else {
+    lista.push({
+      etiqueta: 'Actitud en clase',
+      texto: `${apodo} se esfuerza en las actividades del salón y responde bien cuando se le acompaña paso a paso.`,
+    });
+  }
+
+  if (practicar.length > 0) {
+    const temaPracticar = practicar[0].replace(/\s*\(juego.*$/, '');
+    lista.push({
+      etiqueta: 'Práctica en casa',
+      texto: `En casa conviene repasar ${temaPracticar} en sesiones cortas de 10 minutos para ganar más seguridad.`,
+    });
+  } else if (dias >= 5) {
+    lista.push({
+      etiqueta: 'Agradecer apoyo',
+      texto: 'Gracias a la familia por acompañar la práctica en casa; mantener esta rutina corta ayudará a afianzar los próximos temas.',
+    });
+  } else {
+    lista.push({
+      etiqueta: 'Sugerir rutina',
+      texto: 'Sugerimos practicar en casa dos o tres veces por semana en sesiones cortas para afianzar lo visto en clase.',
+    });
+  }
+
+  return lista;
+}
+
 export function InformePeriodo({ grupo, ninos, docente, soloLectura = false }: { grupo: GrupoDoc; ninos: Nino[]; docente?: string; soloLectura?: boolean }) {
   useTitulo(`Informe de ${grupo.nombre}`);
   const hoy = hoyCo();
@@ -130,7 +211,7 @@ export function InformePeriodo({ grupo, ninos, docente, soloLectura = false }: {
           <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las observaciones se guardan solo en este aparato y se borran al cerrar sesión.</p>
         </Panel>
       </div>
-      <Cargado carga={carga}>
+      <Cargado carga={carga} esqueleto={<EsqueletoInforme />}>
         {(l) =>
           !conCuenta.length ? (
             <Panel>
@@ -150,7 +231,7 @@ export function InformePeriodo({ grupo, ninos, docente, soloLectura = false }: {
               </Vacio>
             </Panel>
           ) : (
-            <Contenido l={l} grupo={grupo} ninos={conCuenta} numero={numero} p={p} docente={docente} />
+            <Contenido key={`${grupo.id}|${p.desde}`} l={l} grupo={grupo} ninos={conCuenta} numero={numero} p={p} docente={docente} />
           )
         }
       </Cargado>
@@ -176,11 +257,23 @@ function temasDeSala(sala: CartillaJuegos | null): TemaJuegos[] {
 function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo: GrupoDoc; ninos: Nino[]; numero: string; p: Periodo; docente?: string }) {
   const llaveObs = `${grupo.id}|${p.desde}`;
   const [obs, setObs] = useState<Record<string, string>>(() => leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {})[llaveObs] ?? {});
+  const [vista, setVista] = useState<'grupo' | 'ninos'>('grupo');
+  const [soloPendientes, setSoloPendientes] = useState(false);
+
   useEffect(() => {
     const todas = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {});
     guardarJson(LLAVE_OBS, { ...todas, [llaveObs]: obs });
   }, [obs, llaveObs]);
+
   const escribir = (k: string, v: string) => setObs((o) => ({ ...o, [k]: v }));
+  const aplicarSugerencia = (id: string, frase: string) => {
+    setObs((prev) => {
+      const actual = (prev[id] ?? '').trim();
+      if (!actual) return { ...prev, [id]: frase };
+      if (actual.includes(frase)) return prev;
+      return { ...prev, [id]: `${actual} ${frase}` };
+    });
+  };
 
   const temas = useMemo(() => temasDeSala(l.sala), [l.sala]);
   const N = ninos.length;
@@ -208,6 +301,9 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
   const caritas = ([3, 2, 1] as const).map((v) => l.progreso.filter((x) => x.autoeval === v).length);
   const refuerzo = ninos.filter((n) => !activos.has(n.id) || l.progreso.filter((x) => x.estudiante_id === n.id && x.mejor_errores >= COSTO).length >= 2).length;
   const materia = [l.pensum?.materia, l.pensum?.gradoNombre].filter(Boolean).join(' · ');
+  const conObs = ninos.filter((n) => Boolean(obs[n.id]?.trim())).length;
+  const sinObs = ninos.length - conObs;
+
   const membrete = (titulo: string) => (
     <div className="informe__membrete" style={{ ['--c1' as string]: l.identidad?.color_1 ?? '#1f3866', ['--c2' as string]: l.identidad?.color_2 ?? '#c94a6d' }}>
       {l.identidad?.escudo ? <img src={l.identidad.escudo} alt="" /> : <span className="informe__escudo-hueco" aria-hidden="true" />}
@@ -219,7 +315,28 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
   );
 
   return (
-    <>
+    <div className={`informe-vista informe-vista--${vista}`}>
+      <div className="informe__tabs no-imprimir" role="tablist" aria-label="Partes del informe">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={vista === 'grupo'}
+          className={`informe__tab${vista === 'grupo' ? ' informe__tab--activa' : ''}`}
+          onClick={() => setVista('grupo')}
+        >
+          Resumen del grupo
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={vista === 'ninos'}
+          className={`informe__tab${vista === 'ninos' ? ' informe__tab--activa' : ''}`}
+          onClick={() => setVista('ninos')}
+        >
+          Hojas de los niños ({ninos.length})
+        </button>
+      </div>
+
       <section className="informe-grupo hoja-informe" aria-label="Informe del grupo">
         {membrete(`Informe del periodo ${numero}`)}
         <p className="informe__datos">
@@ -262,13 +379,39 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
         <div className="campo informe__obs">
           <label htmlFor="obs-grupo">Observación del docente</label>
           <textarea id="obs-grupo" rows={3} value={obs.grupo ?? ''} onChange={(e) => escribir('grupo', e.target.value)} />
+          {obs.grupo?.trim() && <span className="informe__guardado no-imprimir">Guardada en este aparato</span>}
           <p className="informe__obs-impresa">{obs.grupo}</p>
         </div>
         <p className="informe__pie">Datos de El Cuaderno de Goma: cuenta lo que los niños juegan con su tarjeta y complementa la evaluación institucional, pero no es una nota.</p>
       </section>
 
       <section className="hojas-ninos" aria-label="Hojas de los niños">
-        <h2 className="no-imprimir">Hojas para las familias</h2>
+        <div className="hojas-ninos__barra no-imprimir">
+          <div>
+            <h2>Hojas para las familias</h2>
+            <p className="meta">
+              Observaciones listas: {conObs} de {ninos.length}
+            </p>
+          </div>
+          <button
+            type="button"
+            className={`informe__filtro-chip${soloPendientes ? ' informe__filtro-chip--activo' : ''}`}
+            aria-pressed={soloPendientes}
+            onClick={() => setSoloPendientes((v) => !v)}
+          >
+            Solo pendientes ({sinObs})
+          </button>
+        </div>
+
+        {soloPendientes && sinObs === 0 && (
+          <div className="hojas-ninos__completo no-imprimir">
+            <p>Todas las observaciones de los niños están listas.</p>
+            <Boton variante="secundario" onClick={() => setSoloPendientes(false)}>
+              Ver todas las hojas
+            </Boton>
+          </div>
+        )}
+
         {ninos.map((n) => {
           const prog = l.progreso.filter((x) => x.estudiante_id === n.id);
           const dias = l.dias.filter((d) => d.estudiante_id === n.id).length;
@@ -282,8 +425,19 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
             if (Math.min(...hechas.map((x) => x.mejor_errores)) <= 1 && !peor) bien.push(t.nombre);
             if (peor) practicar.push(`${t.nombre} (juego "${t.juegos.find((j) => j.id === peor.mision_id)?.titulo}")`);
           }
+          const tieneObs = Boolean(obs[n.id]?.trim());
+          const ocultoEnPantalla = soloPendientes && tieneObs;
+          const sugerencias = sugerenciasObservacion({
+            apodo: n.apodo,
+            dias,
+            misiones: prog.length,
+            bien,
+            practicar,
+            calcos: suyas.map(({ m }) => CALCOMANIAS[m].nombre.toLowerCase()),
+          });
+
           return (
-            <article key={n.id} className="hoja-nino">
+            <article key={n.id} className={`hoja-nino${ocultoEnPantalla ? ' hoja-nino--oculta-pantalla' : ''}`}>
               {membrete(`Periodo ${numero} · ${grupo.nombre}`)}
               <h3 className="hoja-nino__nombre">{n.apodo}</h3>
               <div className="hoja-nino__resumen no-imprimir" aria-hidden="true">
@@ -312,7 +466,20 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
               <p><b>Para seguir practicando en casa:</b> {practicar.length ? practicar.join(', ') : dias ? 'repetir sus juegos favoritos para afianzar' : 'entrar con su tarjeta y jugar una misión al día'}.</p>
               <div className="campo informe__obs">
                 <label htmlFor={`obs-${n.id}`}>Observación para {n.apodo}</label>
+                <div className="informe__sugerencias no-imprimir" role="group" aria-label={`Sugerencias de observación para ${n.apodo}`}>
+                  {sugerencias.map((s) => (
+                    <button
+                      key={s.etiqueta}
+                      type="button"
+                      className="informe__sug-chip"
+                      onClick={() => aplicarSugerencia(n.id, s.texto)}
+                    >
+                      + {s.etiqueta}
+                    </button>
+                  ))}
+                </div>
                 <textarea id={`obs-${n.id}`} rows={2} value={obs[n.id] ?? ''} onChange={(e) => escribir(n.id, e.target.value)} />
+                {tieneObs && <span className="informe__guardado no-imprimir">Guardada en este aparato</span>}
                 <p className="informe__obs-impresa">{obs[n.id]}</p>
               </div>
               <p className="hoja-nino__firma">Firma del acudiente: ______________________________</p>
@@ -320,6 +487,6 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
           );
         })}
       </section>
-    </>
+    </div>
   );
 }

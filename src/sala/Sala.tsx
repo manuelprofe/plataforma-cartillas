@@ -87,11 +87,20 @@ function Chips({ etiqueta, opciones, valor, elegir }: { etiqueta: string; opcion
   );
 }
 
+function normalizarTexto(texto: string): string {
+  return texto
+    .toLocaleLowerCase('es')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
 export function Sala() {
   useTitulo('Sala de juegos');
   const carga = useCarga(cargarSala, 'sala');
   const propios = useJuegosPropios();
   const [filtro, setFiltro] = useState<Filtro>(filtroInicial);
+  const [consulta, setConsulta] = useState('');
   const cambiar = (f: Partial<Filtro>) => {
     const nuevo = { ...filtro, ...f };
     if (f.materia !== undefined && f.materia !== filtro.materia) nuevo.grado = '';
@@ -102,6 +111,14 @@ export function Sala() {
       // Sin almacenamiento: el filtro dura lo que dure la pantalla.
     }
   };
+
+  const limpiarFiltros = () => {
+    setConsulta('');
+    cambiar({ materia: '', grado: '', tipo: '' });
+  };
+
+  const q = normalizarTexto(consulta);
+  const hayFiltros = Boolean(filtro.materia || filtro.grado || filtro.tipo || q);
 
   return (
     <>
@@ -125,21 +142,66 @@ export function Sala() {
           const grados = [...new Map(deMateria.map((c) => [String(c.grado), c.gradoNombre])).entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
           const visibles = deMateria.filter((c) => !filtro.grado || String(c.grado) === filtro.grado);
           const tipos = [...new Set(visibles.flatMap((c) => c.juegos.map((j) => j.plantilla)))];
-          const total = visibles.reduce((n, c) => n + c.juegos.filter((j) => !filtro.tipo || j.plantilla === filtro.tipo).length, 0);
+          const coincideJuego = (c: CartillaJuegos, j: JuegoIndice) => {
+            if (filtro.tipo && tipos.includes(filtro.tipo) && j.plantilla !== filtro.tipo) return false;
+            if (!q) return true;
+            const texto = normalizarTexto([j.titulo, j.tema ?? '', j.lugar, nombreTipo(j.plantilla), c.materia, c.gradoNombre].join(' '));
+            return texto.includes(q);
+          };
+          const porCartilla = visibles
+            .map((c) => ({ c, juegos: c.juegos.filter((j) => coincideJuego(c, j)) }))
+            .filter((x) => x.juegos.length > 0);
+          const total = porCartilla.reduce((n, x) => n + x.juegos.length, 0);
           return (
             <>
               <section className="sala-filtros" aria-label="Filtrar juegos">
+                <div className="sala-buscar">
+                  <Icono nombre="buscar" tam={18} />
+                  <input
+                    type="search"
+                    value={consulta}
+                    onChange={(e) => setConsulta(e.target.value)}
+                    placeholder="Buscar juego por nombre o tema…"
+                    aria-label="Buscar juego por nombre o tema"
+                  />
+                  {consulta && (
+                    <button
+                      type="button"
+                      className="sala-buscar__limpiar"
+                      onClick={() => setConsulta('')}
+                      aria-label="Borrar búsqueda"
+                    >
+                      <Icono nombre="cerrar" tam={16} />
+                    </button>
+                  )}
+                </div>
                 <Chips etiqueta="Materia" valor={filtro.materia} elegir={(materia) => cambiar({ materia })} opciones={[{ valor: '', etiqueta: 'Todas' }, ...materias.map((m) => ({ valor: m, etiqueta: m }))]} />
                 <Chips etiqueta="Grado" valor={filtro.grado} elegir={(grado) => cambiar({ grado })} opciones={[{ valor: '', etiqueta: 'Todos los grados' }, ...grados.map(([v, e]) => ({ valor: v, etiqueta: e }))]} />
                 <Chips etiqueta="Tipo de juego" valor={tipos.includes(filtro.tipo) ? filtro.tipo : ''} elegir={(tipo) => cambiar({ tipo })} opciones={[{ valor: '', etiqueta: 'Todos los tipos' }, ...tipos.map((t) => ({ valor: t, etiqueta: nombreTipo(t) }))]} />
-                <p className="meta" role="status">
-                  {total} {total === 1 ? 'juego' : 'juegos'}
-                </p>
+                <div className="sala-filtros__pie">
+                  <p className="meta" role="status">
+                    {total} {total === 1 ? 'juego' : 'juegos'}
+                  </p>
+                  {hayFiltros && (
+                    <Boton variante="texto" onClick={limpiarFiltros}>
+                      Limpiar filtros
+                    </Boton>
+                  )}
+                </div>
               </section>
-              {visibles.map((c) => {
-                const juegos = c.juegos.filter((j) => !filtro.tipo || !tipos.includes(filtro.tipo) || j.plantilla === filtro.tipo);
-                if (!juegos.length) return null;
-                return (
+              {total === 0 && cartillas.length > 0 ? (
+                <Panel>
+                  <Vacio
+                    titulo="No hay juegos con ese filtro"
+                    texto="Pruebe con otra palabra o limpie los filtros para ver todos los juegos disponibles."
+                  >
+                    <Boton variante="primario" onClick={limpiarFiltros}>
+                      Ver todos los juegos
+                    </Boton>
+                  </Vacio>
+                </Panel>
+              ) : (
+                porCartilla.map(({ c, juegos }) => (
                   <section key={c.id} className="sala-cartilla">
                     <h2 className="sala-cartilla__titulo">
                       <span>
@@ -159,8 +221,8 @@ export function Sala() {
                       ))}
                     </ul>
                   </section>
-                );
-              })}
+                ))
+              )}
               {cartillas.length > 0 && (
                 <p className="meta sala-pie">Las demás materias y grados suman sus juegos a medida que se terminan sus cartillas; aparecen aquí solos.</p>
               )}
@@ -175,6 +237,8 @@ export function Sala() {
 function TarjetaJuego({ cartilla, id, titulo, icono, tipo, detalle, repaso }: { cartilla: string; id: string; titulo: string; icono?: string; tipo: string; detalle?: string; repaso?: boolean }) {
   const ruta = rutaJugar(cartilla, id);
   const imgSrc = icono ? rutaCartilla(cartilla) + icono : ilustracionTarjeta('juegos');
+  const [errorSrc, setErrorSrc] = useState<string | null>(null);
+  const mostrarImg = Boolean(imgSrc) && errorSrc !== imgSrc;
   return (
     <a
       className="sala-juego"
@@ -186,7 +250,11 @@ function TarjetaJuego({ cartilla, id, titulo, icono, tipo, detalle, repaso }: { 
       }}
     >
       <span className="sala-juego__dibujo" aria-hidden="true">
-        {imgSrc ? <img src={imgSrc} alt="" width="72" height="72" loading="lazy" decoding="async" /> : <Icono nombre="juegos" tam={34} />}
+        {mostrarImg && imgSrc ? (
+          <img src={imgSrc} alt="" width="72" height="72" loading="lazy" decoding="async" onError={() => setErrorSrc(imgSrc)} />
+        ) : (
+          <Icono nombre="juegos" tam={34} />
+        )}
       </span>
       <span className="sala-juego__texto">
         <span className="sala-juego__titulo">{titulo}</span>

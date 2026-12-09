@@ -63,8 +63,44 @@
 .bib-doc p, .bib-doc li { line-height: 1.6; }
 .bib-doc li { margin-bottom: var(--e-2); overflow-wrap: anywhere; }
 
+.bib-buscar {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--toque);
+  padding: 0 var(--e-3);
+  margin: var(--e-3) 0;
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  color: var(--a-texto-2);
+}
+.bib-buscar:focus-within {
+  border-color: var(--a-tinta);
+}
+.bib-buscar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--a-tinta);
+  outline: none;
+}
+.bib-buscar__limpiar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--a-texto-2);
+  cursor: pointer;
+}
+
 @media print {
-  .no-imprimir, .cascaron__barra, .pestanas, nav { display: none !important; }
+  .no-imprimir, .barra, .pestanas, nav { display: none !important; }
   .bib-escena, .bib-actividad, .bib-tema { break-inside: avoid; }
   .bib-telon { position: static; }
 }

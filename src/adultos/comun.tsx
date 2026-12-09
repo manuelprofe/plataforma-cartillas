@@ -58,10 +58,18 @@ export function useCarga<T>(cargar: () => Promise<T>, clave: string): Carga<T> {
   return { ...estado, recargar: () => setN((v) => v + 1) };
 }
 
-/** Muestra "Cargando", el error con reintento o, cuando hay datos, el contenido. */
-export function Cargado<T>({ carga, children }: { carga: Carga<T>; children: (datos: T) => ReactNode }) {
+/** Muestra "Cargando" (o un esqueleto opcional), el error con reintento o, cuando hay datos, el contenido. */
+export function Cargado<T>({ carga, esqueleto, children }: { carga: Carga<T>; esqueleto?: ReactNode; children: (datos: T) => ReactNode }) {
   if (carga.datos === undefined) {
-    if (carga.cargando) return <p className="sec" role="status">Cargando…</p>;
+    if (carga.cargando) {
+      return esqueleto ? (
+        <div role="status" aria-busy="true" aria-label="Cargando">
+          {esqueleto}
+        </div>
+      ) : (
+        <p className="sec" role="status">Cargando…</p>
+      );
+    }
     return (
       <Panel>
         <Vacio titulo="No se pudo cargar" texto={carga.error ?? 'Intente de nuevo.'}>

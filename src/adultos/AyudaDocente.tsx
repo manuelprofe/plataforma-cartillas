@@ -310,7 +310,11 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
             </Vacio>
           </div>
         ) : !guia ? (
-          <p className="meta panel__relleno">Cargando preguntas frecuentes…</p>
+          <div className="panel__relleno esqueleto-pila" aria-busy="true" aria-label="Cargando preguntas frecuentes">
+            <div className="esqueleto esqueleto--linea" />
+            <div className="esqueleto esqueleto--linea" />
+            <div className="esqueleto esqueleto--linea" />
+          </div>
         ) : preguntas.length === 0 ? (
           <div className="panel__relleno">
             <Vacio

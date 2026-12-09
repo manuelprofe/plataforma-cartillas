@@ -3,7 +3,7 @@
 // estándares y desempeños) y la clase por momentos (inicio, desarrollo, cierre) con su tiempo,
 // actividades, recursos y evaluación. En celular las filas se apilan; impreso cabe en carta.
 // El contenido sale del documento del material; aquí solo se acomoda.
-import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Enlace } from '../adultos/base';
 import { Icono } from '../adultos/Icono';
 import { leer, useCuenta } from '../adultos/cuenta';
@@ -180,25 +180,223 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
     );
   };
 
+  const [modoGuion, setModoGuion] = useState(false);
+  const [hechos, setHechos] = useState<Record<number, boolean>>({});
+  const [pasoTimer, setPasoTimer] = useState<{ idx: number; titulo: string; baseSeg: number } | null>(null);
+  const [restanteSeg, setRestanteSeg] = useState(0);
+  const [corriendo, setCorriendo] = useState(false);
+  const finRef = useRef(0);
+
+  useEffect(() => {
+    if (!corriendo) return;
+    const id = window.setInterval(() => {
+      const falta = Math.max(0, Math.ceil((finRef.current - Date.now()) / 1000));
+      setRestanteSeg(falta);
+      if (falta <= 0) setCorriendo(false);
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [corriendo]);
+
+  const iniciarTimerPaso = (idx: number, titulo: string, minutos: number) => {
+    const seg = Math.max(60, Math.round(minutos * 60));
+    setPasoTimer({ idx, titulo, baseSeg: seg });
+    setRestanteSeg(seg);
+    finRef.current = Date.now() + seg * 1000;
+    setCorriendo(true);
+  };
+
+  const alternarTimer = () => {
+    if (!pasoTimer) return;
+    if (corriendo) {
+      setCorriendo(false);
+    } else {
+      const base = restanteSeg > 0 ? restanteSeg : pasoTimer.baseSeg;
+      setRestanteSeg(base);
+      finRef.current = Date.now() + base * 1000;
+      setCorriendo(true);
+    }
+  };
+
+  const sumar30Seg = () => {
+    if (!pasoTimer) return;
+    const nuevo = restanteSeg + 30;
+    setRestanteSeg(nuevo);
+    if (corriendo) finRef.current = Date.now() + nuevo * 1000;
+  };
+
+  const reiniciarTimer = () => {
+    if (!pasoTimer) return;
+    setCorriendo(false);
+    setRestanteSeg(pasoTimer.baseSeg);
+  };
+
+  const formatoTiempo = (seg: number) => {
+    const m = Math.floor(seg / 60);
+    const s = seg % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  const totalHechos = filas.reduce((acc, _, i) => acc + (hechos[i] ? 1 : 0), 0);
+
   return (
     <div className="plan-formato" style={{ '--plan-color-1': color1, '--plan-color-2': color2, '--plan-tinta-1': tintaSobre(color1) } as CSSProperties}>
       {!impreso && (
         <div className="plan-acciones no-imprimir">
           {!original.duracionFija && (
-          <div className="plan-duracion" role="group" aria-label="Duración de la clase">
-            <span className="plan-duracion__et">Duración</span>
-            {DURACIONES.map((d) => (
-              <button key={d} type="button" className="boton boton--secundario" aria-pressed={duracion === d} onClick={() => elegirDuracion(d)}>
-                {d} min
-              </button>
-            ))}
-          </div>
+            <div className="plan-duracion" role="group" aria-label="Duración de la clase">
+              <span className="plan-duracion__et">Duración</span>
+              {DURACIONES.map((d) => (
+                <button key={d} type="button" className="boton boton--secundario" aria-pressed={duracion === d} onClick={() => elegirDuracion(d)}>
+                  {d} min
+                </button>
+              ))}
+            </div>
           )}
-          <Boton icono="descargar" onClick={() => void import('./word').then((w) => w.descargarPlaneador({ material, nombreTema, docente, colegio, identidad, area: material.referentes?.area ?? area, grado: material.referentes?.grado ?? grado }))}>
-            Descargar en Word
-          </Boton>
+          <div className="plan-acciones__der">
+            {filas.length > 0 && (
+              <div className="plan-vista-toggle" role="group" aria-label="Modo de vista del planeador">
+                <button
+                  type="button"
+                  className={`plan-vista-btn${!modoGuion ? ' plan-vista-btn--activo' : ''}`}
+                  aria-pressed={!modoGuion}
+                  onClick={() => setModoGuion(false)}
+                >
+                  Formato completo
+                </button>
+                <button
+                  type="button"
+                  className={`plan-vista-btn${modoGuion ? ' plan-vista-btn--activo' : ''}`}
+                  aria-pressed={modoGuion}
+                  onClick={() => setModoGuion(true)}
+                >
+                  <Icono nombre="reloj" tam={18} />
+                  Guion de bolsillo
+                </button>
+              </div>
+            )}
+            <Boton icono="descargar" onClick={() => void import('./word').then((w) => w.descargarPlaneador({ material, nombreTema, docente, colegio, identidad, area: material.referentes?.area ?? area, grado: material.referentes?.grado ?? grado }))}>
+              Descargar en Word
+            </Boton>
+          </div>
         </div>
       )}
+
+      {!impreso && modoGuion && (
+        <section className="plan-guion no-imprimir" aria-label="Guion de bolsillo de la clase">
+          <div className="plan-guion__resumen">
+            <div>
+              <strong>{material.titulo}</strong>
+              <p className="meta">
+                Pasos listos: {totalHechos} de {filas.length} · {total} min en total
+              </p>
+            </div>
+            {totalHechos > 0 && (
+              <Boton variante="texto" onClick={() => setHechos({})}>
+                Reiniciar pasos
+              </Boton>
+            )}
+          </div>
+
+          {pasoTimer && (
+            <div className={`plan-guion__timer${restanteSeg === 0 && !corriendo ? ' plan-guion__timer--listo' : ''}`} role="region" aria-label="Temporizador del bloque">
+              <div className="plan-guion__timer-info">
+                <span className="meta">Bloque en curso</span>
+                <strong>{pasoTimer.titulo}</strong>
+              </div>
+              <div className="plan-guion__timer-reloj" aria-live="off">
+                {formatoTiempo(restanteSeg)}
+              </div>
+              {restanteSeg === 0 && !corriendo && (
+                <p className="plan-guion__timer-fin" role="status">
+                  Tiempo del bloque cumplido.
+                </p>
+              )}
+              <div className="plan-guion__timer-acciones">
+                <Boton variante="primario" icono="reloj" onClick={alternarTimer}>
+                  {corriendo ? 'Pausar' : restanteSeg === 0 ? 'Repetir' : 'Reanudar'}
+                </Boton>
+                <Boton variante="secundario" onClick={sumar30Seg}>
+                  +30 s
+                </Boton>
+                <Boton variante="secundario" onClick={reiniciarTimer}>
+                  Reiniciar
+                </Boton>
+                <Boton variante="texto" onClick={() => { setCorriendo(false); setPasoTimer(null); }}>
+                  Cerrar
+                </Boton>
+              </div>
+            </div>
+          )}
+
+          <ol className="plan-guion__lista">
+            {filas.map(({ m, fase: f }, i) => {
+              const { titulo, cuerpo, punto } = partes(m);
+              const listo = Boolean(hechos[i]);
+              const enTimer = pasoTimer?.idx === i;
+              return (
+                <li
+                  key={i}
+                  className={`plan-guion__paso plan-guion__paso--${f}${listo ? ' plan-guion__paso--hecho' : ''}${enTimer ? ' plan-guion__paso--activo' : ''}`}
+                >
+                  <div className="plan-guion__paso-cabeza">
+                    <span className="plan-guion__fase">{NOMBRE_FASE[f]}</span>
+                    <span className="plan-guion__min">{m.minutos} min</span>
+                  </div>
+                  <h4 className="plan-guion__titulo">{titulo}</h4>
+                  {cuerpo && (
+                    <p className="plan-guion__cuerpo">
+                      {punto ? '' : ''}
+                      <Texto t={cuerpo} />
+                    </p>
+                  )}
+                  {(m.enlaces?.length || m.material) && (
+                    <div className="plan-guion__recursos">
+                      {enlaces(m)}
+                      {m.material && <span className="plan-material">{m.material}</span>}
+                    </div>
+                  )}
+                  {(m.observar || m.sinProyector) && (
+                    <details className="plan-guion__detalles">
+                      <summary>Qué observar y opción sin proyector</summary>
+                      {m.observar && (
+                        <p>
+                          <strong>Qué observar:</strong> {m.observar}
+                        </p>
+                      )}
+                      {m.sinProyector && (
+                        <p>
+                          <strong>Sin proyector:</strong> {m.sinProyector}
+                        </p>
+                      )}
+                    </details>
+                  )}
+                  <div className="plan-guion__botones">
+                    <button
+                      type="button"
+                      className={`boton ${listo ? 'boton--primario' : 'boton--secundario'}`}
+                      aria-pressed={listo}
+                      onClick={() => setHechos((prev) => ({ ...prev, [i]: !prev[i] }))}
+                    >
+                      <Icono nombre="marca" tam={18} />
+                      {listo ? 'Hecho' : 'Marcar hecho'}
+                    </button>
+                    <button
+                      type="button"
+                      className="boton boton--secundario"
+                      onClick={() => iniciarTimerPaso(i, titulo, m.minutos)}
+                    >
+                      <Icono nombre="reloj" tam={18} />
+                      Temporizador ({m.minutos} min)
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      <div className={!impreso && modoGuion ? 'plan-institucional plan-institucional--oculto-pantalla' : 'plan-institucional'}>
       <div className="plan-membrete">
         {identidad?.escudo ? <img src={identidad.escudo} alt="" className="plan-membrete__escudo" /> : <span className="plan-membrete__escudo plan-membrete__escudo--hueco">Escudo</span>}
         <div className="plan-membrete__texto">
@@ -329,6 +527,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

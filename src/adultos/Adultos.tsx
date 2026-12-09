@@ -6,7 +6,7 @@ import { dibujo, NOMBRE } from '../marca';
 import { StrictMode, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Fila, Hueco, Panel, SeccionTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
+import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, Panel, SeccionTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
 import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
@@ -29,6 +29,7 @@ import { MaterialPagina, Planear, PlanTema, TemaMateriales, TemaPensum } from '.
 import { Armador, PlaneacionArmada } from '../armador/Armador';
 import { Biblioteca } from './Biblioteca';
 import { useCartillaMateriales } from '../materiales/datos';
+import { cargarCatalogo, nombreCartilla } from '../pensum/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 import { minutosDesdeProyeccion } from '../proyectando';
@@ -620,7 +621,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
     <Cascaron inicio="/docente" zona={zona} estado={estado} aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />} secciones={DOCENTE} activa={activa} nombre="Secciones del docente">
       {/* Al cambiar de cartilla, Planear y Biblioteca se vuelven a cargar con la nueva. */}
       <PaginaDocente key={cartilla} seccion={seccion} mas={mas} cuenta={cuenta} sinRed={sinRed} />
-      <GomaGuia />
+      {seccion !== 'ayuda' && <GomaGuia />}
     </Cascaron>
   );
 }
@@ -698,15 +699,28 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
         </div>
       )}
       <Cargado carga={ninos}>{() => <InformePeriodo grupo={grupo} ninos={activos} docente={docente} />}</Cargado>
+      <p className="meta no-imprimir">
+        ¿Busca el informe de un grupo archivado?{' '}
+        <Enlace ruta="/docente/grupos" className="enlace">
+          Vaya a Mis grupos
+        </Enlace>
+        .
+      </p>
     </ConCortina>
   );
 }
 
 function DocenteMas() {
   useTitulo('Más');
+  const cartilla = useCartillaMateriales();
+  const catalogo = useCarga(cargarCatalogo, 'catalogo-mas');
+  const actual = catalogo.datos?.find((c) => c.id === cartilla);
+  const meta = actual
+    ? `Cartilla activa: ${nombreCartilla(actual)} · Mi día y buzón, Biblioteca, Informe y Cuenta`
+    : 'Mi día y buzón, Biblioteca, Informe, Cuenta y demás secciones';
   return (
     <>
-      <Encabezado titulo="Más" meta="Mi día y buzón, Biblioteca, Informe, Cuenta y demás secciones" />
+      <Encabezado titulo="Más" meta={meta} />
       <SeccionTarjetas titulo="Clase y familias">
         <TarjetaNav ruta="/docente/mi-dia" ilustracion="mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes y mensajes" />
         <TarjetaNav ruta="/docente/calendario" ilustracion="mi-mes" icono="calendario" titulo="Mi mes" detalle="Clases y planeaciones" />

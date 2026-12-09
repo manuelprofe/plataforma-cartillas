@@ -99,9 +99,12 @@ try {
   await p.waitForSelector('text=Temas del año');
   await p.click('.elegir-pensum >> text=Matemáticas');
   await p.click('.elegir-pensum >> text=5.°');
-  await p.waitForSelector('text=Matemáticas · 5.° · Periodo 1');
-  const periodos = await p.locator('.panel__titulo, h2').filter({ hasText: 'Matemáticas · 5.° · Periodo' }).count();
+  // Los temas del año van en pestañas por periodo (tanda 1 de AI Studio, 9 dic).
+  await p.waitForSelector('.plan-periodo-tab');
+  const periodos = await p.locator('.plan-periodo-tab').count();
   comprobar(periodos === 4, `matemáticas 5.° trae sus 4 periodos (${periodos})`);
+  await p.click('.plan-periodo-tab >> text=Periodo 1');
+  await p.waitForSelector('text=Matemáticas · 5.° · Periodo 1');
   await foto(p, '5-temas');
   await p.locator('a[href*="/docente/planear/tema/matematicas-5/"]').first().click();
   await p.waitForSelector('text=Armar la clase de este tema');
@@ -116,6 +119,7 @@ try {
   await p.goto(url('/docente/planear'));
   await p.click('.elegir-pensum >> text=Español');
   await p.click('.elegir-pensum >> text=Transición');
+  await p.waitForSelector('.plan-periodo-tab'); await p.click('.plan-periodo-tab >> text=Periodo 1');
   await p.waitForSelector('text=Español · Transición · Periodo 1');
   comprobar(true, 'español transición aparece en Planear');
 

@@ -5,9 +5,20 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Boton, Encabezado, Panel, SeccionTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
+import { Icono } from './Icono';
 import { base } from '../materiales/datos';
 import { PaginaPensum } from '../pensum/PaginaPensum';
 import './biblioteca.css';
+
+const URL_GUIA = `${import.meta.env.BASE_URL}guias/guia-docentes.pdf`;
+
+function normalizarTexto(texto: string): string {
+  return texto
+    .toLocaleLowerCase('es')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
 
 type Idioma = 'es' | 'en';
 interface Escena { n: number; imagen?: string | null; es: { titulo: string; parrafos: string[] }; en?: { titulo: string; parrafos: string[] }; palabras: string[] }
@@ -51,11 +62,43 @@ const ICONO_DOC: Record<string, 'cartillas' | 'estrella'> = { pensum: 'cartillas
 
 function Inicio() {
   useTitulo('Biblioteca');
+  const [estadoPdf, setEstadoPdf] = useState<'verificando' | 'disponible' | 'error'>('verificando');
   // Títulos y cantidades salen del paquete de la cartilla elegida, no de aquí.
   const carga = useCarga(
     () => Promise.all([pedir<Historia>('historia.json'), pedir<{ actividades: Actividad[] }>('actividades.json'), pedir<Documentos>('documentos.json')]),
     base(),
   );
+
+  useEffect(() => {
+    let vivo = true;
+    const verificar = async () => {
+      try {
+        const r = await fetch(URL_GUIA, { method: 'HEAD' });
+        const tipo = r.headers.get('content-type') ?? '';
+        if (r.ok && !tipo.includes('text/html')) {
+          if (vivo) setEstadoPdf('disponible');
+          return;
+        }
+      } catch {
+        // Sin red el HEAD puede fallar aunque el PDF esté guardado en caché.
+      }
+      try {
+        const enCache = typeof caches !== 'undefined' ? await caches.match(URL_GUIA) : undefined;
+        if (enCache?.ok && !(enCache.headers.get('content-type') ?? '').includes('text/html')) {
+          if (vivo) setEstadoPdf('disponible');
+          return;
+        }
+      } catch {
+        // Sin acceso a Cache API en este navegador.
+      }
+      if (vivo) setEstadoPdf('error');
+    };
+    void verificar();
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
   return (
     <>
       <Encabezado titulo="Biblioteca" meta="Historia, recursos, actividades y fundamentos de la cartilla" ilustracion="biblioteca" />
@@ -112,14 +155,20 @@ function Inicio() {
         )}
       </Cargado>
       <SeccionTarjetas titulo="Guía rápida para docentes">
-        <TarjetaNav
-          href="/guias/guia-docentes.pdf"
-          ilustracion="ayuda"
-          icono="descargar"
-          titulo="Abrir la guía (PDF)"
-          cifra="2 páginas"
-          detalle="Cuenta, grupos, tarjetas y materiales"
-        />
+        {estadoPdf === 'error' ? (
+          <Panel>
+            <p className="meta">La guía en PDF no se pudo abrir en este momento. Intente de nuevo cuando vuelva la conexión o consúltela en Ayuda.</p>
+          </Panel>
+        ) : (
+          <TarjetaNav
+            href={URL_GUIA}
+            ilustracion="ayuda"
+            icono="descargar"
+            titulo="Abrir la guía (PDF)"
+            cifra="2 páginas"
+            detalle="Cuenta, grupos, tarjetas y materiales"
+          />
+        )}
       </SeccionTarjetas>
     </>
   );
@@ -272,68 +321,113 @@ const nombreArchivo = (url: string) => decodeURIComponent(url.split('/').pop() ?
 function PaginaRecursos({ destacar }: { destacar?: string }) {
   useTitulo('Recursos por tema');
   const carga = useCarga(() => pedir<Recursos>('recursos.json'), 'bib-recursos');
+  const [consulta, setConsulta] = useState('');
+
   useEffect(() => {
     if (destacar) setTimeout(() => document.getElementById(`tema-${destacar}`)?.scrollIntoView({ block: 'start' }), 200);
   }, [destacar]);
+
+  const q = normalizarTexto(consulta);
+
   return (
     <>
       <Encabezado titulo="Recursos por tema" volver={VOLVER} />
       <p className="sec">Recursos seleccionados: fichas descargables (British Council), videos de YouTube que se ven aquí mismo y juegos en línea, así que revíselos antes de proyectarlos.</p>
+      <div className="bib-buscar no-imprimir">
+        <Icono nombre="buscar" tam={18} />
+        <input
+          type="search"
+          value={consulta}
+          onChange={(e) => setConsulta(e.target.value)}
+          placeholder="Buscar tema, ficha o video…"
+          aria-label="Buscar recursos por tema"
+        />
+        {consulta && (
+          <button type="button" className="bib-buscar__limpiar" onClick={() => setConsulta('')} aria-label="Borrar búsqueda">
+            <Icono nombre="cerrar" tam={16} />
+          </button>
+        )}
+      </div>
       <Cargado carga={carga}>
-        {(d) =>
-          Object.entries(d.niveles).map(([clave, nivel]) => {
-            const temas = d.recursos.filter((r) => r.nivel === clave);
-            if (!temas.length) return null;
+        {(d) => {
+          const secciones = Object.entries(d.niveles)
+            .map(([clave, nivel]) => {
+              const temas = d.recursos.filter((r) => {
+                if (r.nivel !== clave) return false;
+                if (!q) return true;
+                const bloque = normalizarTexto(
+                  [r.tema, r.nota ?? '', nivel.titulo, nivel.territorio, nivel.pensum ?? '', ...r.descargables.map(nombreArchivo)].join(' '),
+                );
+                return bloque.includes(q);
+              });
+              return { clave, nivel, temas };
+            })
+            .filter((s) => s.temas.length > 0);
+
+          if (!secciones.length) {
             return (
-              <section key={clave} className="bib-nivel">
-                <h2>{nivel.titulo}</h2>
-                <p className="meta">{nivel.territorio}</p>
-                {(nivel.importancia || nivel.pensum || nivel.evidencia) && (
-                  <dl className="bib-pensum">
-                    {nivel.importancia && (<><dt>Meta</dt><dd>{nivel.importancia}</dd></>)}
-                    {nivel.pensum && (<><dt>Qué se ve</dt><dd>{nivel.pensum}</dd></>)}
-                    {nivel.evidencia && (<><dt>Evidencia</dt><dd>{nivel.evidencia}</dd></>)}
-                  </dl>
-                )}
-                <div className="bib-temas">
-                  {temas.map((r) => (
-                    <article key={r.id} id={`tema-${r.id}`} className={`bib-tema${destacar === r.id ? ' bib-tema--destacado' : ''}`}>
-                      <div className="bib-tema__cabeza">
-                        {r.imagen && <img src={base() + r.imagen} alt="" loading="lazy" />}
-                        <div>
-                          <h3>{r.tema}</h3>
-                          {r.nota && <p className="sec">{r.nota}</p>}
-                        </div>
-                      </div>
-                      {r.videos.length > 0 && (
-                        <ul className="bib-videos">
-                          {r.videos.map((v) => {
-                            const vid = idVideo(v);
-                            return (
-                              <li key={v}>
-                                {vid ? (
-                                  <VideoYoutube url={v} id={vid} />
-                                ) : (
-                                  <a href={v} target="_blank" rel="noopener">Ver el video</a>
-                                )}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                      <ul className="bib-enlaces">
-                        {r.descargables.map((f) => (
-                          <li key={f}><a href={f} target="_blank" rel="noopener">Ficha: {nombreArchivo(f)}</a></li>
-                        ))}
-                        {r.juego_en_linea && <li><a href={r.juego_en_linea} target="_blank" rel="noopener">Juego en línea (Kahoot)</a></li>}
-                      </ul>
-                    </article>
-                  ))}
-                </div>
-              </section>
+              <Panel>
+                <Vacio
+                  titulo="No hay recursos con esa búsqueda"
+                  texto="Pruebe con otra palabra o limpie la búsqueda para ver todos los recursos por tema."
+                >
+                  <Boton variante="primario" onClick={() => setConsulta('')}>
+                    Ver todos los recursos
+                  </Boton>
+                </Vacio>
+              </Panel>
             );
-          })
-        }
+          }
+
+          return secciones.map(({ clave, nivel, temas }) => (
+            <section key={clave} className="bib-nivel">
+              <h2>{nivel.titulo}</h2>
+              <p className="meta">{nivel.territorio}</p>
+              {(nivel.importancia || nivel.pensum || nivel.evidencia) && (
+                <dl className="bib-pensum">
+                  {nivel.importancia && (<><dt>Meta</dt><dd>{nivel.importancia}</dd></>)}
+                  {nivel.pensum && (<><dt>Qué se ve</dt><dd>{nivel.pensum}</dd></>)}
+                  {nivel.evidencia && (<><dt>Evidencia</dt><dd>{nivel.evidencia}</dd></>)}
+                </dl>
+              )}
+              <div className="bib-temas">
+                {temas.map((r) => (
+                  <article key={r.id} id={`tema-${r.id}`} className={`bib-tema${destacar === r.id ? ' bib-tema--destacado' : ''}`}>
+                    <div className="bib-tema__cabeza">
+                      {r.imagen && <img src={base() + r.imagen} alt="" loading="lazy" />}
+                      <div>
+                        <h3>{r.tema}</h3>
+                        {r.nota && <p className="sec">{r.nota}</p>}
+                      </div>
+                    </div>
+                    {r.videos.length > 0 && (
+                      <ul className="bib-videos">
+                        {r.videos.map((v) => {
+                          const vid = idVideo(v);
+                          return (
+                            <li key={v}>
+                              {vid ? (
+                                <VideoYoutube url={v} id={vid} />
+                              ) : (
+                                <a href={v} target="_blank" rel="noopener">Ver el video</a>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                    <ul className="bib-enlaces">
+                      {r.descargables.map((f) => (
+                        <li key={f}><a href={f} target="_blank" rel="noopener">Ficha: {nombreArchivo(f)}</a></li>
+                      ))}
+                      {r.juego_en_linea && <li><a href={r.juego_en_linea} target="_blank" rel="noopener">Juego en línea (Kahoot)</a></li>}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ));
+        }}
       </Cargado>
     </>
   );
@@ -373,11 +467,34 @@ function PaginaActividades() {
 }
 
 function Actividades({ lista, nivel, setNivel, tema, setTema }: { lista: Actividad[]; nivel: string; setNivel: (v: string) => void; tema: string; setTema: (v: string) => void }) {
+  const [consulta, setConsulta] = useState('');
   const niveles = useMemo(() => [...new Map(lista.map((a) => [a.nivel, a.nivel_nombre])).entries()], [lista]);
   const temas = useMemo(() => [...new Set(lista.filter((a) => !nivel || a.nivel === nivel).map((a) => a.tema))], [lista, nivel]);
-  const vista = lista.filter((a) => (!nivel || a.nivel === nivel) && (!tema || a.tema === tema));
+  const q = normalizarTexto(consulta);
+  const vista = lista.filter((a) => {
+    if (nivel && a.nivel !== nivel) return false;
+    if (tema && a.tema !== tema) return false;
+    if (!q) return true;
+    const texto = normalizarTexto([a.nombre, a.tema, a.recurso, a.dba, a.estandar, a.estilo, a.adaptacion].join(' '));
+    return texto.includes(q);
+  });
   return (
     <>
+      <div className="bib-buscar no-imprimir">
+        <Icono nombre="buscar" tam={18} />
+        <input
+          type="search"
+          value={consulta}
+          onChange={(e) => setConsulta(e.target.value)}
+          placeholder="Buscar actividad, recurso o DBA…"
+          aria-label="Buscar en el banco de actividades"
+        />
+        {consulta && (
+          <button type="button" className="bib-buscar__limpiar" onClick={() => setConsulta('')} aria-label="Borrar búsqueda">
+            <Icono nombre="cerrar" tam={16} />
+          </button>
+        )}
+      </div>
       <div className="bib-filtros no-imprimir">
         <label className="campo">
           <span className="campo__etiqueta">Nivel</span>
@@ -399,9 +516,9 @@ function Actividades({ lista, nivel, setNivel, tema, setTema }: { lista: Activid
         <Panel>
           <Vacio
             titulo="No hay actividades con ese filtro"
-            texto="Pruebe con otro nivel o tema, o limpie los filtros para ver todas las actividades disponibles."
+            texto="Pruebe con otro nivel, tema o palabra, o limpie los filtros para ver todas las actividades disponibles."
           >
-            <Boton variante="primario" onClick={() => (setNivel(''), setTema(''))}>
+            <Boton variante="primario" onClick={() => (setNivel(''), setTema(''), setConsulta(''))}>
               Ver todas las actividades
             </Boton>
           </Vacio>

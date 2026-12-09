@@ -9,7 +9,7 @@ import { Boton } from './base';
 import { Icono } from './Icono';
 import type { GrupoDoc, Nino } from './docente';
 
-export type TabProyectorHoy = 'clase' | 'timer' | 'equipos' | 'ruido' | 'pelotas';
+export type TabProyectorHoy = 'clase' | 'timer' | 'equipos' | 'ruido' | 'turno' | 'pelotas';
 
 const COLORES_EQUIPO = ['#1f3866', '#246346', '#7d4d05', '#513c8c', '#96294a', '#165a72'];
 
@@ -203,10 +203,12 @@ export function EquiposAlAzar({
   ninos,
   enProyector = false,
   alProyectar,
+  alCambiarEquipos,
 }: {
   ninos: Nino[];
   enProyector?: boolean;
   alProyectar?: () => void;
+  alCambiarEquipos?: (grupos: Nino[][]) => void;
 }) {
   const opciones = useMemo(() => {
     if (ninos.length <= 4) return [2];
@@ -230,6 +232,10 @@ export function EquiposAlAzar({
     orden.forEach((n, idx) => res[idx % cantidadEfectiva].push(n));
     return res;
   }, [orden, cantidadEfectiva]);
+
+  useEffect(() => {
+    alCambiarEquipos?.(grupos);
+  }, [grupos, alCambiarEquipos]);
 
   if (ninos.length === 0) {
     return (
@@ -453,6 +459,208 @@ export function MedidorRuido({
   );
 }
 
+// ---------------------------------------------------------------- Tu turno (participación motivadora, sin marcas negativas)
+
+const FRASES_TURNO = ['¡Tú puedes!', 'Te escuchamos', 'Es tu momento', '¡Adelante con confianza!'];
+
+export function TuTurno({
+  ninos,
+  pasaron,
+  enProyector = false,
+  alRegistrarPaso,
+  alReiniciarRonda,
+  alDarCalcomania,
+  alProyectar,
+}: {
+  ninos: Nino[];
+  pasaron: string[];
+  enProyector?: boolean;
+  alRegistrarPaso: (id: string) => void;
+  alReiniciarRonda: () => void;
+  alDarCalcomania?: (ids: string[], motivo: 'participar' | 'colaborar') => void;
+  alProyectar?: () => void;
+}) {
+  const pendientes = useMemo(() => ninos.filter((n) => !pasaron.includes(n.id)), [ninos, pasaron]);
+  const [actualId, setActualId] = useState<string | null>(() => {
+    if (!pendientes.length) return null;
+    return pendientes[Math.floor(Math.random() * pendientes.length)].id;
+  });
+  const [fraseIdx, setFraseIdx] = useState(0);
+  const [eligiendoAmigo, setEligiendoAmigo] = useState(false);
+  const [confirmacion, setConfirmacion] = useState<string | null>(null);
+
+  const actual = useMemo(() => pendientes.find((n) => n.id === actualId) ?? null, [pendientes, actualId]);
+  const companeros = useMemo(() => (actual ? ninos.filter((n) => n.id !== actual.id) : []), [ninos, actual]);
+
+  const sortearOtro = (excluirId?: string) => {
+    const base = excluirId && pendientes.length > 1 ? pendientes.filter((n) => n.id !== excluirId) : pendientes;
+    if (!base.length) {
+      setActualId(null);
+      return;
+    }
+    const elegido = base[Math.floor(Math.random() * base.length)];
+    setActualId(elegido.id);
+    setFraseIdx((i) => (i + 1) % FRASES_TURNO.length);
+    setEligiendoAmigo(false);
+  };
+
+  useEffect(() => {
+    if (actualId && !pendientes.some((n) => n.id === actualId)) {
+      if (pendientes.length > 0) {
+        setActualId(pendientes[Math.floor(Math.random() * pendientes.length)].id);
+      } else {
+        setActualId(null);
+      }
+      setEligiendoAmigo(false);
+    }
+  }, [pendientes, actualId]);
+
+  if (ninos.length === 0) {
+    return (
+      <p className="sec">
+        No hay niños presentes en este grupo, así que agregue niños o revise la asistencia del día para usar Tu turno sin internet.
+      </p>
+    );
+  }
+
+  if (pendientes.length === 0) {
+    return (
+      <div className="hoy-turno" data-herramienta="turno">
+        <img src={dibujo('goma-celebrar')} alt="" width={enProyector ? 78 : 60} height={enProyector ? 100 : 76} />
+        <h3 className="hoy-turno__frase">Todos los niños presentes ya tuvieron su turno hoy</h3>
+        <p className="meta">Puede empezar una nueva ronda cuando quiera para seguir practicando juntos.</p>
+        <Boton
+          variante="primario"
+          ancho
+          onClick={() => {
+            alReiniciarRonda();
+            setConfirmacion(null);
+          }}
+        >
+          Empezar nueva ronda
+        </Boton>
+      </div>
+    );
+  }
+
+  const elegirLoIntento = () => {
+    if (!actual) return;
+    alDarCalcomania?.([actual.id], 'participar');
+    alRegistrarPaso(actual.id);
+    setConfirmacion(`${actual.apodo} recibió la calcomanía de participar.`);
+    setEligiendoAmigo(false);
+  };
+
+  const elegirConAmigo = (amigo: Nino) => {
+    if (!actual) return;
+    alDarCalcomania?.([actual.id, amigo.id], 'colaborar');
+    alRegistrarPaso(actual.id);
+    setConfirmacion(`${actual.apodo} y ${amigo.apodo} recibieron la calcomanía de colaborar.`);
+    setEligiendoAmigo(false);
+  };
+
+  const elegirPaso = () => {
+    if (!actual) return;
+    setConfirmacion(null);
+    // Vuelve a la lista sin ninguna marca negativa ni registro.
+    sortearOtro(actual.id);
+  };
+
+  const presentesTotal = ninos.length;
+  const pasaronCount = presentesTotal - pendientes.length;
+
+  return (
+    <div className="hoy-turno" data-herramienta="turno">
+      {actual ? (
+        <div className={`hoy-turno__escenario${enProyector ? ' hoy-turno__escenario--proyector' : ''}`}>
+          <img
+            className="hoy-turno__pelota"
+            src={iconoPelota(pelotaDe(actual.pelota))}
+            alt=""
+            width={enProyector ? 116 : 84}
+            height={enProyector ? 116 : 84}
+          />
+          <p className="hoy-turno__nombre">{actual.apodo}</p>
+          <p className="hoy-turno__frase">{FRASES_TURNO[fraseIdx]}</p>
+        </div>
+      ) : (
+        <Boton variante="primario" ancho icono="azar" onClick={() => sortearOtro()}>
+          Elegir quién sigue
+        </Boton>
+      )}
+
+      {!enProyector && confirmacion && (
+        <p className="mensaje mensaje--ok" role="status">
+          {confirmacion}
+        </p>
+      )}
+
+      {enProyector ? (
+        <div className="hoy-botones-par" style={{ width: '100%', maxWidth: 460 }}>
+          <Boton
+            variante="primario"
+            icono="azar"
+            onClick={() => {
+              if (actual) alRegistrarPaso(actual.id);
+              else sortearOtro();
+            }}
+          >
+            Siguiente turno
+          </Boton>
+          <Boton onClick={() => sortearOtro(actual?.id)}>Otro compañero</Boton>
+        </div>
+      ) : (
+        actual && (
+          <>
+            <div className="hoy-turno__acciones">
+              <Boton variante="primario" ancho icono="marca" onClick={elegirLoIntento}>
+                Lo intentó
+              </Boton>
+              <Boton
+                ancho
+                icono="companero"
+                disabled={companeros.length === 0}
+                onClick={() => setEligiendoAmigo((v) => !v)}
+              >
+                Con ayuda de un amigo
+              </Boton>
+              <Boton variante="texto" ancho onClick={elegirPaso}>
+                Paso por ahora
+              </Boton>
+            </div>
+
+            {eligiendoAmigo && companeros.length > 0 && (
+              <div className="hoy-turno__amigos" role="region" aria-label="Elegir amigo que acompaña">
+                <p className="meta">Elija quién acompaña a {actual.apodo}; ambos reciben la calcomanía de colaborar:</p>
+                <div className="hoy-turno__amigos-grid">
+                  {companeros.map((c) => (
+                    <button key={c.id} type="button" className="hoy-turno__amigo" onClick={() => elegirConAmigo(c)}>
+                      <img src={iconoPelota(pelotaDe(c.pelota))} alt="" width="28" height="28" />
+                      <span>{c.apodo}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
+        )
+      )}
+
+      {!enProyector && (
+        <p className="meta">
+          Han pasado {pasaronCount} de {presentesTotal} presentes hoy · nunca se registran fallos ni marcas negativas.
+        </p>
+      )}
+
+      {!enProyector && alProyectar && (
+        <Boton ancho icono="proyectar" onClick={alProyectar}>
+          Mostrar Tu turno en proyector
+        </Boton>
+      )}
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------- Vista al proyectar (modo telón seguro)
 
 export interface DatosClaseProyector {
@@ -467,17 +675,23 @@ export function ProyectorHoy({
   tabInicial,
   grupo,
   ninos,
+  pasaronTurno,
   estelasPorNino,
   clase,
   timer,
+  alRegistrarPasoTurno,
+  alReiniciarTurno,
   alSalir,
 }: {
   tabInicial: TabProyectorHoy;
   grupo: GrupoDoc | null;
   ninos: Nino[];
+  pasaronTurno: string[];
   estelasPorNino: Record<string, number>;
   clase: DatosClaseProyector | null;
   timer: EstadoTimer;
+  alRegistrarPasoTurno: (id: string) => void;
+  alReiniciarTurno: () => void;
   alSalir: () => void;
 }) {
   const [tab, setTab] = useState<TabProyectorHoy>(tabInicial);
@@ -496,6 +710,7 @@ export function ProyectorHoy({
     { id: 'timer', etiqueta: 'Temporizador' },
     { id: 'equipos', etiqueta: 'Equipos' },
     { id: 'ruido', etiqueta: 'Ruido' },
+    { id: 'turno', etiqueta: 'Tu turno' },
     { id: 'pelotas', etiqueta: 'Pelotas del salón' },
   ];
 
@@ -572,6 +787,19 @@ export function ProyectorHoy({
             <div className="proyector-hoy__tarjeta">
               <h2>Medidor de ruido</h2>
               <MedidorRuido enProyector />
+            </div>
+          )}
+
+          {tab === 'turno' && (
+            <div className="proyector-hoy__tarjeta">
+              <h2>Tu turno</h2>
+              <TuTurno
+                ninos={ninos}
+                pasaron={pasaronTurno}
+                enProyector
+                alRegistrarPaso={alRegistrarPasoTurno}
+                alReiniciarRonda={alReiniciarTurno}
+              />
             </div>
           )}
 

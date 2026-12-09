@@ -47,6 +47,115 @@
 .hoja-nino__calco { width: auto; height: 28px; }
 .hoja-nino__firma { margin-top: auto !important; padding-top: 12px; }
 
+.informe-vista { display: flex; flex-direction: column; gap: var(--e-4); }
+.informe__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2);
+  padding: 4px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+}
+.informe__tab {
+  min-height: var(--toque);
+  padding: 0 var(--e-3);
+  border: 0;
+  border-radius: calc(var(--r-control) - 4px);
+  background: transparent;
+  color: var(--a-texto-2);
+  font: 600 var(--t-meta) / 1.2 var(--f-marca);
+  cursor: pointer;
+}
+.informe__tab--activa {
+  background: var(--a-tinta);
+  color: #fff;
+}
+@media screen {
+  .informe-vista--grupo .hojas-ninos,
+  .informe-vista--ninos .informe-grupo,
+  .hoja-nino--oculta-pantalla {
+    display: none;
+  }
+}
+
+.hojas-ninos__barra {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+.hojas-ninos__barra h2 {
+  margin: 0;
+  color: var(--a-tinta);
+  font-size: 20px;
+}
+.hojas-ninos__barra .meta {
+  margin: 2px 0 0;
+}
+.informe__filtro-chip {
+  min-height: 48px;
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  color: var(--a-tinta);
+  font: 600 var(--t-meta) / 1 var(--f-texto);
+  cursor: pointer;
+}
+.informe__filtro-chip--activo {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+.hojas-ninos__completo {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--a-linea);
+  background: var(--a-superficie);
+}
+.hojas-ninos__completo p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--a-tinta);
+}
+
+.informe__sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.informe__sug-chip {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--a-linea-fuerte);
+  border-radius: 999px;
+  background: var(--a-fondo);
+  color: var(--a-tinta);
+  font: 600 13px / 1.2 var(--f-texto);
+  cursor: pointer;
+}
+.informe__sug-chip:hover {
+  border-color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+}
+.informe__guardado {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--a-texto-2);
+}
+
 @media print {
   .informe { display: block; }
   .informe--grupo .hojas-ninos, .informe--ninos .informe-grupo { display: none !important; }

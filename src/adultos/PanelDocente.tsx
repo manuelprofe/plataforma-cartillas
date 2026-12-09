@@ -2,12 +2,12 @@
 // personaje, archivar) y Dar estrellas. Lo imprimible vive en Imprimibles.tsx.
 // Mis grupos nunca muestra apodos; solo el grupo y las estrellas los muestran, y ambos
 // van detrás de la cortina si se proyectó hace poco desde este aparato.
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import './docente.css';
 import { navegar } from '../navegacion';
 import { AvisoEncabezado, Boton, Encabezado, Enlace, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
-import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, type GrupoDoc, type Nino, type Paquete } from './docente';
+import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
 import { darEstrellas, deshacer, olvidarRechazo, useCola, type Motivo } from './estrellas';
 import { Calcomania } from '../Calcomania';
@@ -32,15 +32,37 @@ function Rechazo({ texto }: { texto: string }) {
 
 // ---------------------------------------------------------------- Mis grupos
 
+function normalizarTexto(texto: string): string {
+  return texto
+    .toLocaleLowerCase('es')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function EsqueletoGrupos() {
+  return (
+    <div className="esqueleto-pila" aria-busy="true" aria-label="Cargando grupos">
+      <div className="esqueleto-rejilla">
+        <div className="esqueleto esqueleto--tarjeta" />
+        <div className="esqueleto esqueleto--tarjeta" />
+      </div>
+    </div>
+  );
+}
+
 export function MisGrupos({ sinRed }: { sinRed: boolean }) {
   useTitulo('Mis grupos');
   const grupos = useCarga(cargarGrupos, 'grupos');
+  const [mostrarCrear, setMostrarCrear] = useState(false);
+
   return (
     <>
       <Encabezado titulo="Mis grupos" ilustracion="grupo" />
-      <Cargado carga={grupos}>
-        {(lista) => (
-          <>
+      <Cargado carga={grupos} esqueleto={<EsqueletoGrupos />}>
+        {(lista) => {
+          const abrirFormulario = lista.length === 0 || mostrarCrear;
+          return (
             <div className="adultos-par">
               <div className="adultos-col">
                 {lista.length === 0 ? (
@@ -80,13 +102,35 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                 <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
               </div>
               <div className="adultos-col">
-                <Panel titulo="Crear un grupo">
-                  <FormGrupo sinRed={sinRed} />
-                </Panel>
+                {lista.length > 0 && !abrirFormulario ? (
+                  <div className="grupo-crear-toggle">
+                    <Boton
+                      variante="secundario"
+                      icono="crear"
+                      ancho
+                      onClick={() => setMostrarCrear(true)}
+                    >
+                      Crear otro grupo
+                    </Boton>
+                  </div>
+                ) : (
+                  <Panel
+                    titulo="Crear un grupo"
+                    fin={
+                      lista.length > 0 ? (
+                        <Boton variante="texto" onClick={() => setMostrarCrear(false)}>
+                          Ocultar
+                        </Boton>
+                      ) : undefined
+                    }
+                  >
+                    <FormGrupo sinRed={sinRed} />
+                  </Panel>
+                )}
               </div>
             </div>
-          </>
-        )}
+          );
+        }}
       </Cargado>
     </>
   );
@@ -319,9 +363,49 @@ function Grupo({
   recargar: () => void;
 }) {
   const [errorArchivo, setErrorArchivo] = useState<string>();
+  const [copiado, setCopiado] = useState<'codigo' | 'invitacion' | null>(null);
+  const [respaldoCopiar, setRespaldoCopiar] = useState<{ etiqueta: string; texto: string } | null>(null);
+  const [busquedaNino, setBusquedaNino] = useState('');
+  const [soloSinAut, setSoloSinAut] = useState(false);
   const campo = useRef<HTMLTextAreaElement>(null);
   const tareasRef = useRef<HTMLDivElement>(null);
+  const respaldoRef = useRef<HTMLTextAreaElement>(null);
   const sinAutorizar = ninos.filter((n) => !n.autorizacion).length;
+
+  useEffect(() => {
+    if (!copiado) return;
+    const t = window.setTimeout(() => setCopiado(null), 2600);
+    return () => window.clearTimeout(t);
+  }, [copiado]);
+
+  useEffect(() => {
+    if (!respaldoCopiar || !respaldoRef.current) return;
+    respaldoRef.current.focus();
+    respaldoRef.current.select();
+  }, [respaldoCopiar]);
+
+  const invitacionFamilias = `Hola familias de ${grupo.nombre}. En El Cuaderno de Goma pueden entrar a practicar desde casa:\n1. Abran ${URL_PUBLICA}\n2. Escriban el código del grupo: ${grupo.codigo}\n3. Elijan el apodo del niño e ingresen las tres imágenes de su tarjeta.`;
+
+  const copiarTexto = async (texto: string, tipo: 'codigo' | 'invitacion', etiqueta: string) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('sin-portapapeles');
+      await navigator.clipboard.writeText(texto);
+      setRespaldoCopiar(null);
+      setCopiado(tipo);
+    } catch {
+      setCopiado(null);
+      setRespaldoCopiar({ etiqueta, texto });
+    }
+  };
+
+  const ninosVisibles = useMemo(() => {
+    const q = normalizarTexto(busquedaNino);
+    return ninos.filter((n) => {
+      if (soloSinAut && n.autorizacion) return false;
+      if (q && !normalizarTexto(n.apodo).includes(q)) return false;
+      return true;
+    });
+  }, [ninos, busquedaNino, soloSinAut]);
 
   const irAAgregar = () => {
     campo.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -340,7 +424,7 @@ function Grupo({
         volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }}
       />
 
-      {/* Accesos directos en un solo toque: 2 por fila en celular y 1 sola fila en computador */}
+      {/* Accesos directos en un solo toque: 2x3 en celular y 3x2 / 6 en computador */}
       <RejillaTarjetas className={soloLectura ? 'grupo-atajos grupo-atajos--archivo' : 'grupo-atajos'}>
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/avance')} icono="uso" titulo="Avance" detalle="Progreso y Excel" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} ilustracion="informe" icono="documento" titulo="Informe" detalle="Periodo y familias" />
@@ -353,6 +437,9 @@ function Grupo({
         {!soloLectura && (
           <TarjetaNav ruta="/proyectar" ilustracion="proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos en el salón" />
         )}
+        {!soloLectura && (
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/mi-dia')} ilustracion="mi-dia" icono="buzon" titulo="Mi día" detalle="Horario y buzón" />
+        )}
         {soloLectura && (
           <TarjetaNav ruta={rutaGrupo(grupo.id, '/lista')} icono="imprimir" titulo="Imprimir lista" detalle="Lista en papel" />
         )}
@@ -360,9 +447,44 @@ function Grupo({
 
       {!soloLectura && (
         <Panel titulo="Código del grupo">
-          <p className="codigo-grande" aria-label={`Código ${grupo.codigo.split('').join(' ')}`}>
-            {grupo.codigo}
-          </p>
+          <div className="codigo-fila">
+            <p className="codigo-grande" aria-label={`Código ${grupo.codigo.split('').join(' ')}`}>
+              {grupo.codigo}
+            </p>
+            <div className="codigo-copiar">
+              <Boton
+                icono="copiar"
+                onClick={() => void copiarTexto(grupo.codigo, 'codigo', 'Código del grupo')}
+              >
+                {copiado === 'codigo' ? 'Código copiado' : 'Copiar código'}
+              </Boton>
+              <Boton
+                icono="buzon"
+                onClick={() => void copiarTexto(invitacionFamilias, 'invitacion', 'Invitación para familias')}
+              >
+                {copiado === 'invitacion' ? 'Invitación copiada' : 'Copiar invitación para familias'}
+              </Boton>
+            </div>
+          </div>
+          {respaldoCopiar && (
+            <div className="codigo-respaldo" role="status">
+              <div className="codigo-respaldo__cabeza">
+                <strong>{respaldoCopiar.etiqueta}</strong>
+                <Boton variante="texto" onClick={() => setRespaldoCopiar(null)}>
+                  Cerrar
+                </Boton>
+              </div>
+              <p className="meta">Mantenga presionado para copiar.</p>
+              <textarea
+                ref={respaldoRef}
+                readOnly
+                rows={respaldoCopiar.texto.includes('\n') ? 4 : 1}
+                value={respaldoCopiar.texto}
+                aria-label={respaldoCopiar.etiqueta}
+                onFocus={(e) => e.currentTarget.select()}
+              />
+            </div>
+          )}
           <p className="meta">Va en la tarjeta de cada niño y en su QR, aunque solo muestra a los niños con autorización y para entrar hace falta además su PIN.</p>
           <div className="acciones">
             <Boton variante="primario" icono="estrella" ruta={rutaGrupo(grupo.id, '/estrellas')}>
@@ -400,25 +522,87 @@ function Grupo({
               </div>
             ) : (
               <>
-                <ul className="lista">
-                  {ninos.map((n) =>
-                    soloLectura ? (
-                      <li key={n.id} className="nino">
-                        <div className="nino__fila">
-                          <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
-                          <span className="nino__texto">
-                            <span className="nino__apodo">{n.apodo}</span>
-                            <span className={n.autorizacion ? 'meta' : 'meta meta--aviso'}>
-                              {n.autorizacion ? `Autorización: ${fechaCorta(n.autorizacion)}` : 'Sin autorización marcada'}
+                {ninos.length > 8 && (
+                  <div className="ninos-filtro-bar">
+                    <div className="ninos-filtro-bar__campo">
+                      <Icono nombre="buscar" tam={18} />
+                      <input
+                        type="search"
+                        value={busquedaNino}
+                        onChange={(e) => setBusquedaNino(e.target.value)}
+                        placeholder="Buscar niño…"
+                        aria-label="Buscar niño en el grupo"
+                      />
+                      {busquedaNino && (
+                        <button
+                          type="button"
+                          className="ninos-filtro-bar__limpiar"
+                          onClick={() => setBusquedaNino('')}
+                          aria-label="Borrar búsqueda"
+                        >
+                          <Icono nombre="cerrar" tam={16} />
+                        </button>
+                      )}
+                    </div>
+                    <div className="ninos-filtro-bar__chips" role="group" aria-label="Filtrar lista de niños">
+                      <button
+                        type="button"
+                        className={`ninos-chip${!soloSinAut ? ' ninos-chip--activo' : ''}`}
+                        aria-pressed={!soloSinAut}
+                        onClick={() => setSoloSinAut(false)}
+                      >
+                        Todos ({ninos.length})
+                      </button>
+                      <button
+                        type="button"
+                        className={`ninos-chip${soloSinAut ? ' ninos-chip--activo' : ''}`}
+                        aria-pressed={soloSinAut}
+                        onClick={() => setSoloSinAut(true)}
+                      >
+                        Sin autorización ({sinAutorizar})
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {ninosVisibles.length === 0 ? (
+                  <div className="panel__relleno">
+                    <Vacio
+                      titulo="No hay niños con ese filtro"
+                      texto="Pruebe con otro apodo o muestre la lista completa del grupo."
+                    >
+                      <Boton
+                        variante="secundario"
+                        onClick={() => {
+                          setBusquedaNino('');
+                          setSoloSinAut(false);
+                        }}
+                      >
+                        Ver todos los niños
+                      </Boton>
+                    </Vacio>
+                  </div>
+                ) : (
+                  <ul className="lista">
+                    {ninosVisibles.map((n) =>
+                      soloLectura ? (
+                        <li key={n.id} className="nino">
+                          <div className="nino__fila">
+                            <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                            <span className="nino__texto">
+                              <span className="nino__apodo">{n.apodo}</span>
+                              <span className={n.autorizacion ? 'meta' : 'meta meta--aviso'}>
+                                {n.autorizacion ? `Autorización: ${fechaCorta(n.autorizacion)}` : 'Sin autorización marcada'}
+                              </span>
                             </span>
-                          </span>
-                        </div>
-                      </li>
-                    ) : (
-                      <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
-                    ),
-                  )}
-                </ul>
+                          </div>
+                        </li>
+                      ) : (
+                        <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
+                      ),
+                    )}
+                  </ul>
+                )}
                 {!soloLectura && sinAutorizar > 0 && (
                   <p className="meta panel__relleno">
                     {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada, y sin ella no entra con tarjeta, aunque juega sin cuenta y en clase hace todo igual.

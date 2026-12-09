@@ -205,7 +205,41 @@
   color: var(--z-cartillas);
 }
 
-/* Buscador único sin internet */
+/* Buscador único sin internet + atajo a estudiantes */
+.hoy-buscador-fila {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (min-width: 720px) {
+  .hoy-buscador-fila {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .hoy-buscador-fila .hoy-buscador {
+    flex: 1;
+  }
+}
+.hoy-ir-estudiantes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--toque);
+  padding: 0 16px;
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--z-grupo);
+  background: var(--z-grupo-suave);
+  color: var(--z-grupo);
+  font: 700 14.5px/1.2 var(--f-marca);
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+.hoy-ir-estudiantes:hover {
+  background: var(--z-grupo);
+  color: #fff;
+}
 .hoy-buscador {
   position: relative;
 }
@@ -248,7 +282,8 @@
   border-radius: var(--r-control);
   background: var(--a-hundido);
   color: var(--a-texto);
-  font: 700 15px/1 var(--f-texto);
+  display: grid;
+  place-items: center;
   cursor: pointer;
 }
 .hoy-buscador__resultados {
@@ -438,11 +473,16 @@
   line-height: 1.25;
 }
 
-/* Herramientas de aula sin internet */
+/* Herramientas de aula sin internet: 2x2 en celular, 4 en fila en pantalla amplia */
 .hoy-herramientas {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+@media (min-width: 680px) {
+  .hoy-herramientas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .hoy-herramienta {
   min-height: 92px;
@@ -616,8 +656,12 @@
   border: 1.5px solid var(--a-linea-fuerte);
   background: var(--a-hundido);
   color: var(--a-texto);
-  font: 700 16px/1 var(--f-texto);
+  display: grid;
+  place-items: center;
   cursor: pointer;
+}
+.hoy-hoja__subtitulo {
+  margin-bottom: 8px;
 }
 .hoy-animo-grid {
   display: grid;
@@ -1201,6 +1245,193 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--e-2);
+}
+
+/* Modos rápidos de la cuadrícula: calcomanía a varios y asistencia local del día */
+.hoy-modos-grupo,
+.hoy-seleccion-rapida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hoy-modo-aviso {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  background: var(--z-hoy-suave);
+  color: var(--z-hoy);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.nino-pelota-card--marcado {
+  border-color: var(--z-hoy);
+  background: var(--z-hoy-suave);
+  box-shadow: inset 0 0 0 1.5px var(--z-hoy);
+}
+.nino-pelota-card--ausente {
+  opacity: 0.52;
+  border-style: dashed;
+}
+.nino-pelota-card--ausente:disabled {
+  cursor: not-allowed;
+}
+.nino-pelota-card__marca {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--z-hoy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.nino-pelota-card__ausente-tag {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--a-hundido);
+  color: var(--a-texto-2);
+  font-size: 11px;
+  font-weight: 700;
+}
+.hoy-barra-varios {
+  position: sticky;
+  bottom: calc(var(--alto-pestanas) + env(safe-area-inset-bottom) + 8px);
+  z-index: 12;
+  padding: 12px;
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--z-hoy);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (min-width: 1024px) {
+  .hoy-barra-varios {
+    bottom: 12px;
+  }
+}
+.hoy-barra-varios__cuenta {
+  margin: 0;
+  font: 700 14px/1.3 var(--f-marca);
+  color: var(--z-hoy);
+}
+.hoy-barra-varios__motivos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 680px) {
+  .hoy-barra-varios__motivos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.hoy-barra-varios__btn {
+  min-height: var(--toque);
+  padding: 0 10px;
+  border-radius: var(--r-control);
+  border: 0;
+  background: var(--z-hoy);
+  color: #fff;
+  font: 700 14px/1.2 var(--f-texto);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hoy-barra-varios__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Herramienta Tu turno (enfoque motivador sin marcas negativas) */
+.hoy-turno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: center;
+}
+.hoy-turno__escenario {
+  width: 100%;
+  padding: 20px 14px;
+  border-radius: var(--r-tarjeta);
+  background: var(--z-grupo-suave);
+  border: 1.5px solid var(--z-grupo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.hoy-turno__escenario--proyector {
+  padding: 28px 20px;
+  background: #f2fbf6;
+}
+.hoy-turno__pelota {
+  object-fit: contain;
+  display: block;
+}
+.hoy-turno__nombre {
+  margin: 0;
+  font: 800 28px/1.15 var(--f-marca);
+  color: var(--z-hoy);
+}
+.hoy-turno__escenario--proyector .hoy-turno__nombre {
+  font-size: 40px;
+}
+.hoy-turno__frase {
+  margin: 0;
+  font: 700 18px/1.25 var(--f-marca);
+  color: var(--z-grupo);
+}
+.hoy-turno__acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hoy-turno__amigos {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--r-tarjeta);
+  background: var(--a-fondo);
+  border: 1px solid var(--a-linea-fuerte);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.hoy-turno__amigos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.hoy-turno__amigo {
+  min-height: var(--toque);
+  padding: 6px 10px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px/1.2 var(--f-texto);
+  color: var(--a-texto);
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: left;
+}
+.hoy-turno__amigo:hover {
+  border-color: var(--z-grupo);
+  background: var(--z-grupo-suave);
+}
+.hoy-turno__amigo img {
+  flex: none;
+  object-fit: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {

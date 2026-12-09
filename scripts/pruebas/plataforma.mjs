@@ -266,6 +266,9 @@ try {
     base.habilitadas.push({ colegio_id: 'col-1', cartilla_id: 'ingles-3', version: '2027.1' }, { colegio_id: 'col-1', cartilla_id: 'matematicas-1', version: '2027.1' });
     const { c, p, errores } = await abrir(navegador, base, { rol: 'coordinador' });
     await p.goto(url('/colegio'));
+    await p.waitForSelector('h2:has-text("Crear el primer grupo o invitar docentes")');
+    comprobar(true, 'coordinador sin grupos: el inicio guía al primer paso');
+    await p.goto(url('/colegio/avance'));
     await p.waitForSelector('h2:has-text("Todavía no hay grupos")');
     comprobar(true, 'coordinador sin grupos: vacío en Uso y avance');
     await p.goto(url('/colegio/docentes'));
@@ -316,7 +319,7 @@ try {
     await p.screenshot({ path: `${CAPTURAS}/colegio-docentes-390.png`, fullPage: true });
     // Tablero por grado: 3A con cifras, 3B sin (menos de 5 con autorización), 1A en otro grado.
     base.grupos.push({ id: 'gr-x', colegio_id: 'col-1', docente_id: 'u-1', nombre: '3A', grado: '3°' }, { id: 'gr-y', colegio_id: 'col-1', docente_id: 'u-2', nombre: '1A', grado: '1°' });
-    await p.goto(url('/colegio'));
+    await p.goto(url('/colegio/avance'));
     await p.waitForSelector('.tablero-uso__grupo:has-text("3A")');
     const titulos = (await p.locator('main h2').allTextContents()).filter((t) => /^(Grado|Preescolar)/.test(t));
     comprobar(titulos.join('|') === 'Grado 1°|Grado 3°', `un tablero por grado, en orden (${titulos.join(', ')})`);

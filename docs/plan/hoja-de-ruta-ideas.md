@@ -54,6 +54,12 @@ Antigravity queda de respaldo para traslados grandes en el PC.
 juegos anteriores de la plataforma (mapa de inglés, plataformas, cuentos, saltar) se adaptan al 3D las misiones ya
 hechas y los minijuegos que valgan la pena, mejorados.
 
+**Minijuegos 3D que enganchen (9 dic, Manuel).** Los minijuegos dejan de ser planos y pasan a escenas 3D en primera
+o tercera persona: lanzar la pelota para atrapar sílabas y palabras (inspirado en los juegos de resortera, sin
+destruir nada), avioncito de papel que atraviesa aros con respuestas, y después carrera de carriles, bolos, pesca en
+el río, linterna en el bosque, canasta de sílabas, balsa por el río y bloques para pensar. Prompt en la carpeta del
+proyecto `ai-studio/prompt-minijuegos-3d-lanzar-y-naves.md`.
+
 **Orden de trabajo.**
 1. Semana del 9 al 11 dic, cerrar lo que está a medias: "Saltar a la respuesta" (Manuel aplica la migración 023
    y da permiso de publicar), las 5 correcciones del panel docente en AI Studio y luego unir los paneles a la rama,

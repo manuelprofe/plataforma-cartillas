@@ -159,6 +159,44 @@ function sugerenciasObservacion({
   return lista;
 }
 
+function textoParaFamilia({
+  apodo,
+  grupo,
+  numero,
+  desde,
+  hasta,
+  dias,
+  misiones,
+  bien,
+  practicar,
+  observacion,
+}: {
+  apodo: string;
+  grupo: string;
+  numero: string;
+  desde: string;
+  hasta: string;
+  dias: number;
+  misiones: number;
+  bien: string[];
+  practicar: string[];
+  observacion: string;
+}): string {
+  const lineas = [
+    `Resumen del periodo ${numero} · Grupo ${grupo}`,
+    `Estudiante: ${apodo}`,
+    '',
+    `Entre el ${fechaCorta(desde)} y el ${fechaCorta(hasta)} practicó ${dias} ${dias === 1 ? 'día' : 'días'} y completó ${misiones} ${misiones === 1 ? 'misión' : 'misiones'} en El Cuaderno de Goma.`,
+    `Avanza bien en: ${bien.length ? bien.join(', ') : 'sigue explorando los temas del periodo'}.`,
+    `Para seguir practicando en casa: ${practicar.length ? practicar.join(', ') : dias ? 'repetir sus juegos favoritos para afianzar' : 'entrar con su tarjeta y jugar una misión al día'}.`,
+  ];
+  const obsLimpia = observacion.trim();
+  if (obsLimpia) {
+    lineas.push(`Observación: ${obsLimpia}`);
+  }
+  return lineas.join('\n');
+}
+
 export function InformePeriodo({ grupo, ninos, docente, soloLectura = false }: { grupo: GrupoDoc; ninos: Nino[]; docente?: string; soloLectura?: boolean }) {
   useTitulo(`Informe de ${grupo.nombre}`);
   const hoy = hoyCo();
@@ -259,11 +297,31 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
   const [obs, setObs] = useState<Record<string, string>>(() => leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {})[llaveObs] ?? {});
   const [vista, setVista] = useState<'grupo' | 'ninos'>('grupo');
   const [soloPendientes, setSoloPendientes] = useState(false);
+  const [copiadoId, setCopiadoId] = useState<string | null>(null);
+  const [respaldoCopiar, setRespaldoCopiar] = useState<{ id: string; texto: string } | null>(null);
 
   useEffect(() => {
     const todas = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {});
     guardarJson(LLAVE_OBS, { ...todas, [llaveObs]: obs });
   }, [obs, llaveObs]);
+
+  useEffect(() => {
+    if (!copiadoId) return;
+    const t = window.setTimeout(() => setCopiadoId(null), 2500);
+    return () => window.clearTimeout(t);
+  }, [copiadoId]);
+
+  const copiarParaFamilia = async (id: string, texto: string) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('sin-portapapeles');
+      await navigator.clipboard.writeText(texto);
+      setRespaldoCopiar((prev) => (prev?.id === id ? null : prev));
+      setCopiadoId(id);
+    } catch {
+      setCopiadoId(null);
+      setRespaldoCopiar({ id, texto });
+    }
+  };
 
   const escribir = (k: string, v: string) => setObs((o) => ({ ...o, [k]: v }));
   const aplicarSugerencia = (id: string, frase: string) => {
@@ -481,6 +539,49 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
                 <textarea id={`obs-${n.id}`} rows={2} value={obs[n.id] ?? ''} onChange={(e) => escribir(n.id, e.target.value)} />
                 {tieneObs && <span className="informe__guardado no-imprimir">Guardada en este aparato</span>}
                 <p className="informe__obs-impresa">{obs[n.id]}</p>
+              </div>
+              <div className="hoja-nino__copiar no-imprimir">
+                <Boton
+                  variante="secundario"
+                  icono={copiadoId === n.id ? 'marca' : 'copiar'}
+                  onClick={() =>
+                    void copiarParaFamilia(
+                      n.id,
+                      textoParaFamilia({
+                        apodo: n.apodo,
+                        grupo: grupo.nombre,
+                        numero,
+                        desde: p.desde,
+                        hasta: p.hasta,
+                        dias,
+                        misiones: prog.length,
+                        bien,
+                        practicar,
+                        observacion: obs[n.id] ?? '',
+                      }),
+                    )
+                  }
+                >
+                  {copiadoId === n.id ? 'Mensaje copiado' : 'Copiar para la familia'}
+                </Boton>
+                {copiadoId === n.id && (
+                  <span className="meta" role="status">
+                    Listo para pegar en WhatsApp o correo (solo el apodo, sin datos sensibles).
+                  </span>
+                )}
+                {respaldoCopiar?.id === n.id && (
+                  <div className="hoja-nino__respaldo">
+                    <p className="meta">Mantenga presionado para copiar.</p>
+                    <textarea
+                      readOnly
+                      rows={5}
+                      value={respaldoCopiar.texto}
+                      aria-label={`Resumen para la familia de ${n.apodo}`}
+                      onFocus={(e) => e.currentTarget.select()}
+                    />
+                    <Boton onClick={() => setRespaldoCopiar(null)}>Cerrar</Boton>
+                  </div>
+                )}
               </div>
               <p className="hoja-nino__firma">Firma del acudiente: ______________________________</p>
             </article>

@@ -176,10 +176,27 @@ export const fuentePlanes: FuenteCreaciones<Plan> = {
 };
 
 export function guardarPlan(p: Omit<Plan, 'id' | 'creada'>): Plan {
-  const plan: Plan = conDueno({ ...p, id: `p${Date.now().toString(36)}`, creada: new Date().toISOString() });
+  let id = `p${Date.now().toString(36)}`;
+  if (planes.some((x) => x.id === id)) id = `${id}${Math.random().toString(36).slice(2, 5)}`;
+  const plan: Plan = conDueno({ ...p, id, creada: new Date().toISOString() });
   escribir([plan, ...planes]);
   void subirCreacion(fuentePlanes, plan);
   return plan;
+}
+
+/** Duplica una planeación armada para un curso paralelo, sin fecha ni entrega previa. */
+export function duplicarPlan(original: Plan, etiquetaCurso?: string): Plan {
+  const etiqueta = etiquetaCurso?.trim();
+  const baseNombre = original.nombreTema.replace(/\s*\(copia\)$/i, '').trim();
+  const nombreTema = etiqueta ? `${baseNombre} · ${etiqueta}` : `${baseNombre} (copia)`;
+  return guardarPlan({
+    cartilla: original.cartilla,
+    tema: original.tema,
+    nombreTema,
+    duracion: original.duracion,
+    actividades: [...original.actividades],
+    fuente: original.fuente,
+  });
 }
 
 /** Pone o quita la fecha de una planeación ("Mi mes") y la sube a la cuenta. */

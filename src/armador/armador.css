@@ -35,3 +35,19 @@
 .estado-entrega--ajustar { background: #fbefd6; color: var(--a-aviso); }
 .revisar-atajo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-2) var(--e-2) var(--e-2) var(--e-4); border-radius: var(--r-panel); background: var(--a-superficie); box-shadow: var(--capa-1); border: 1px solid var(--a-linea); }
 #revision { scroll-margin-top: calc(var(--alto-barra) + var(--e-4)); }
+
+.armar-duplicar { margin-top: var(--e-4); }
+.armar-duplicar__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.armar-duplicar__caja {
+  display: flex; flex-direction: column; gap: var(--e-3);
+  padding: var(--e-4); border-radius: var(--r-panel);
+  border: 1.5px solid var(--a-linea-fuerte); background: var(--a-superficie);
+}
+.armar-duplicar__chips { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.armar-duplicar__chips .boton[aria-pressed='true'] { background: var(--a-tinta); border-color: var(--a-tinta); color: #fff; }
+.armar-duplicar__caja input {
+  min-height: var(--toque); padding: 0 var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte); border-radius: var(--r-control);
+  background: var(--a-superficie); font: inherit; color: var(--a-tinta);
+}
+.armar-duplicar__caja input:focus-visible { outline: 3px solid var(--a-foco); outline-offset: 2px; border-color: var(--a-tinta); }

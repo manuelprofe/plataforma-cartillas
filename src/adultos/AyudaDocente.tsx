@@ -20,6 +20,15 @@ interface PasoInicio {
   enlaces: { ruta: string; etiqueta: string; primario?: boolean }[];
 }
 
+interface CasoSalon {
+  id: string;
+  titulo: string;
+  solucion: string;
+  icono: NombreIcono;
+  ruta: string;
+  boton: string;
+}
+
 export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
   useTitulo('Ayuda');
   const grupos = useCarga(cargarGrupos, 'grupos');
@@ -120,6 +129,41 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
     },
   ];
 
+  const casosSalon: CasoSalon[] = [
+    {
+      id: 'internet',
+      titulo: 'Se cayó el internet',
+      solucion: 'El plan de clase, las láminas y el guion de bolsillo siguen funcionando sin señal. Abra su clase desde Hoy y registre el avance cuando vuelva la conexión.',
+      icono: 'sinRed',
+      ruta: '/docente',
+      boton: 'Ir a Hoy',
+    },
+    {
+      id: 'pin',
+      titulo: 'Un niño perdió su PIN',
+      solucion: 'Entre al grupo, toque el apodo del niño y consulte su tarjeta o cambie la clave al instante. Si está proyectando, mantenga cerrada la cortina de privacidad.',
+      icono: 'grupos',
+      ruta: primerGrupo ? `/docente/grupos/${encodeURIComponent(primerGrupo.id)}` : '/docente/grupos',
+      boton: primerGrupo ? `Ir a ${primerGrupo.nombre}` : 'Ir al grupo',
+    },
+    {
+      id: 'audio',
+      titulo: 'No suena el audio',
+      solucion: 'Revise el volumen del equipo y toque una vez la pantalla para activar el sonido. Si el parlante falla, cada planeador trae cómo leer las palabras en voz alta.',
+      icono: 'sonido',
+      ruta: '/docente/planear',
+      boton: 'Ver planeadores',
+    },
+    {
+      id: 'proyector',
+      titulo: 'No conecta el proyector',
+      solucion: 'Use la variante sin proyector del planeador o una actividad corta de tablero. En la Biblioteca puede filtrar al instante por «Sin proyector».',
+      icono: 'proyectar',
+      ruta: '/docente/biblioteca/actividades',
+      boton: 'Abrir Biblioteca',
+    },
+  ];
+
   const preguntas = useMemo(() => {
     if (!guia) return [];
     const texto = consulta.trim();
@@ -204,7 +248,35 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
         )}
       </Panel>
 
-      {/* Bloque b) Cómo empezar en 4 pasos */}
+      {/* Bloque b) Si pasa esto en el salón */}
+      <section className="seccion-tarjetas" id="si-pasa-en-el-salon" aria-labelledby="ayuda-salon-titulo">
+        <div className="seccion-tarjetas__cabeza">
+          <div>
+            <h2 id="ayuda-salon-titulo">Si pasa esto en el salón</h2>
+            <p className="meta">Soluciones rápidas para resolver imprevistos durante la clase</p>
+          </div>
+        </div>
+        <div className="ayuda-salon">
+          {casosSalon.map((c) => (
+            <article key={c.id} className="ayuda-salon__tarjeta">
+              <div className="ayuda-salon__cabeza">
+                <span className="ayuda-salon__icono" aria-hidden="true">
+                  <Icono nombre={c.icono} tam={24} />
+                </span>
+                <h3 className="ayuda-salon__titulo">{c.titulo}</h3>
+              </div>
+              <p className="ayuda-salon__solucion">{c.solucion}</p>
+              <div className="ayuda-salon__acciones">
+                <Boton variante="secundario" ruta={c.ruta}>
+                  {c.boton}
+                </Boton>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Bloque c) Cómo empezar en 4 pasos */}
       <section className="seccion-tarjetas" id="primeros-pasos" aria-labelledby="ayuda-pasos-titulo">
         <div className="seccion-tarjetas__cabeza">
           <div>

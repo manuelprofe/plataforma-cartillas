@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Boton, Panel, Vacio } from './base';
 import { CampoOpciones, Confirmar, textoAccion, useCarga } from './comun';
-import { cartillaDeGrupo, hoyCo, type GrupoDoc, type Nino } from './docente';
+import { cartillaDeGrupo, cargarGrupos, hoyCo, type GrupoDoc, type Nino } from './docente';
 import { fechaCorta } from './docenteComun';
 import { abierta, asignarTarea, cargarTareas, quitarTarea, type TareaConAvance } from './tareas';
 import { rutaCartilla } from '../cartillas';
@@ -12,6 +12,18 @@ import { cargarSala, type CartillaJuegos } from '../sala/Sala';
 
 /** El juego que llega desde la Sala de juegos (?tarea=cartilla/juego). */
 const pedidoDeSala = () => new URLSearchParams(location.search).get('tarea') ?? '';
+
+function sumarDiasIso(iso: string, dias: number): string {
+  const [a, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(a, m - 1, d + dias)).toISOString().slice(0, 10);
+}
+
+function proximoViernesIso(iso: string): string {
+  const [a, m, d] = iso.split('-').map(Number);
+  const dow = new Date(Date.UTC(a, m - 1, d)).getUTCDay();
+  const faltan = dow < 5 ? 5 - dow : dow === 5 ? 7 : 6;
+  return sumarDiasIso(iso, faltan);
+}
 
 export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: Nino[]; sinRed: boolean }) {
   const ids = ninos.map((n) => n.id);
@@ -132,30 +144,83 @@ function Quitar({ id, titulo, sinRed, alListo }: { id: string; titulo: string; s
 
 function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; materias: CartillaJuegos[]; sinRed: boolean; alListo: () => void }) {
   const opciones = materias.flatMap((c) => c.juegos.map((j) => ({ valor: `${c.id}/${j.id}`, etiqueta: materias.length > 1 ? `${c.materia} · ${j.titulo}` : j.titulo })));
+  const cargaGrupos = useCarga(cargarGrupos, 'grupos');
+  const otrosMismoGrado = (cargaGrupos.datos ?? []).filter((g) => g.id !== grupo.id && g.grado === grupo.grado);
+
   const [juego, setJuego] = useState(() => (opciones.some((o) => o.valor === pedidoDeSala()) ? pedidoDeSala() : ''));
   const [hasta, setHasta] = useState('');
+  const [extraIds, setExtraIds] = useState<string[]>([]);
   const [estado, setEstado] = useState<{ enviando?: boolean; error?: string; sinJuego?: string; listo?: string }>({});
   const hoy = hoyCo();
   const forma = useRef<HTMLFormElement>(null);
+
+  const fechasRapidas = [
+    { etiqueta: 'Para mañana', fecha: sumarDiasIso(hoy, 1) },
+    { etiqueta: 'Para el viernes', fecha: proximoViernesIso(hoy) },
+    { etiqueta: 'Próxima semana', fecha: sumarDiasIso(hoy, 7) },
+  ];
+
   // Si llegó desde la Sala de juegos, se muestra el formulario con el juego ya elegido.
   useEffect(() => {
     if (pedidoDeSala()) forma.current?.scrollIntoView({ block: 'center' });
   }, []);
 
-  const enviar = (e: FormEvent) => {
+  const alternarExtra = (id: string) => {
+    setExtraIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const todosExtrasSeleccionados =
+    otrosMismoGrado.length > 0 && otrosMismoGrado.every((g) => extraIds.includes(g.id));
+
+  const alternarTodosExtras = () => {
+    setExtraIds(todosExtrasSeleccionados ? [] : otrosMismoGrado.map((g) => g.id));
+  };
+
+  const gruposDestino = [grupo, ...otrosMismoGrado.filter((g) => extraIds.includes(g.id))];
+  const nombresDestino =
+    gruposDestino.length === 1
+      ? grupo.nombre
+      : `${gruposDestino.slice(0, -1).map((g) => g.nombre).join(', ')} y ${gruposDestino[gruposDestino.length - 1].nombre}`;
+
+  const enviar = async (e: FormEvent) => {
     e.preventDefault();
     if (!juego) return setEstado({ sinJuego: 'Elija el juego que van a jugar en casa.' });
     const [cartilla, mision] = juego.split('/');
+    const etiquetaJuego = opciones.find((o) => o.valor === juego)?.etiqueta ?? mision;
     setEstado({ enviando: true });
-    asignarTarea(grupo.id, cartilla, mision, hasta || null).then(
-      () => {
-        setEstado({ listo: opciones.find((o) => o.valor === juego)?.etiqueta });
-        setJuego('');
-        setHasta('');
-        alListo();
-      },
-      (err) => setEstado({ error: textoAccion(err) }),
+    const resultados = await Promise.allSettled(
+      gruposDestino.map((g) => asignarTarea(g.id, cartilla, mision, hasta || null)),
     );
+    const exitosos = gruposDestino.filter((_, idx) => resultados[idx].status === 'fulfilled');
+    const fallidos = gruposDestino.filter((_, idx) => resultados[idx].status === 'rejected');
+
+    if (exitosos.length === 0) {
+      const primerError = resultados.find((r): r is PromiseRejectedResult => r.status === 'rejected')?.reason;
+      setEstado({ error: textoAccion(primerError) });
+      return;
+    }
+
+    if (exitosos.some((g) => g.id === grupo.id)) {
+      alListo();
+    }
+
+    const textoExitos =
+      exitosos.length === 1
+        ? `Listo: «${etiquetaJuego}» quedó de tarea.`
+        : `Listo: «${etiquetaJuego}» quedó de tarea en ${exitosos.slice(0, -1).map((g) => g.nombre).join(', ')} y ${exitosos[exitosos.length - 1].nombre}.`;
+
+    setJuego('');
+    setHasta('');
+    setExtraIds([]);
+
+    if (fallidos.length > 0) {
+      setEstado({
+        listo: textoExitos,
+        error: `No se pudo dejar en ${fallidos.map((g) => g.nombre).join(', ')}. Intente de nuevo desde ese grupo.`,
+      });
+    } else {
+      setEstado({ listo: textoExitos });
+    }
   };
 
   return (
@@ -165,8 +230,55 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
       <div className="campo">
         <label htmlFor="tarea-hasta">Fecha de entrega (si quiere)</label>
         <input id="tarea-hasta" type="date" value={hasta} min={hoy} onChange={(e) => setHasta(e.target.value)} />
+        <div className="tarea-rapidas" role="group" aria-label="Fechas rápidas de entrega">
+          {fechasRapidas.map((op) => {
+            const activo = hasta === op.fecha;
+            return (
+              <button
+                key={op.etiqueta}
+                type="button"
+                className="tarea-chip"
+                aria-pressed={activo}
+                onClick={() => setHasta(activo ? '' : op.fecha)}
+              >
+                {op.etiqueta}
+              </button>
+            );
+          })}
+        </div>
       </div>
-      <p className="meta">Al entrar, los niños de {grupo.nombre} verán el juego con una mochila, y se abre aunque todavía no hayan llegado a él en el camino.</p>
+      {otrosMismoGrado.length > 0 && (
+        <div className="tarea-grupos-extra">
+          <p className="tarea-grupos-extra__titulo">También dejarla en otros grupos de {grupo.grado}</p>
+          <div className="tarea-rapidas" role="group" aria-label={`Otros grupos de ${grupo.grado}`}>
+            {otrosMismoGrado.map((g) => {
+              const activo = extraIds.includes(g.id);
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  className="tarea-chip"
+                  aria-pressed={activo}
+                  onClick={() => alternarExtra(g.id)}
+                >
+                  {g.nombre}
+                </button>
+              );
+            })}
+            {otrosMismoGrado.length > 1 && (
+              <button
+                type="button"
+                className="tarea-chip"
+                aria-pressed={todosExtrasSeleccionados}
+                onClick={alternarTodosExtras}
+              >
+                Todos los de {grupo.grado}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+      <p className="meta">Al entrar, los niños de {nombresDestino} verán el juego con una mochila, y se abre aunque todavía no hayan llegado a él en el camino.</p>
       <div className="acciones">
         <Boton variante="primario" tipo="submit" icono="lista" disabled={sinRed || estado.enviando}>
           {estado.enviando ? 'Dejando la tarea…' : 'Dejar la tarea'}
@@ -174,7 +286,7 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
       </div>
       {sinRed && <p className="meta">Necesita internet.</p>}
       {estado.error && <p className="mensaje mensaje--error" role="alert">{estado.error}</p>}
-      {estado.listo && <p role="status">Listo: «{estado.listo}» quedó de tarea.</p>}
+      {estado.listo && <p role="status">{estado.listo}</p>}
     </form>
   );
 }

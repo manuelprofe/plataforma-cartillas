@@ -741,27 +741,46 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
   );
 }
 
+function analizarListaApodos(texto: string, existentesLista: Nino[]) {
+  const crudos = apodosDe(texto.replace(/[,;]+/g, '\n'));
+  const vistos = new Set<string>();
+  const unicos: string[] = [];
+  let repetidosLista = 0;
+  for (const a of crudos) {
+    const clave = a.toLocaleLowerCase('es');
+    if (vistos.has(clave)) {
+      repetidosLista++;
+    } else {
+      vistos.add(clave);
+      unicos.push(a);
+    }
+  }
+  const existentes = new Set(existentesLista.map((n) => n.apodo.toLocaleLowerCase('es')));
+  const yaEstan = unicos.filter((a) => existentes.has(a.toLocaleLowerCase('es')));
+  const nuevos = unicos.filter((a) => !existentes.has(a.toLocaleLowerCase('es')));
+  const largos = nuevos.filter((a) => a.length > 30);
+  return { unicos, nuevos, yaEstan, repetidosLista, largos };
+}
+
 function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo: GrupoDoc; ninos: Nino[]; paquete: Paquete; sinRed: boolean; alListo: () => void; campo: React.RefObject<HTMLTextAreaElement | null> }) {
   const [texto, setTexto] = useState('');
   const [avatar, setAvatar] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [resultado, setResultado] = useState<{ ok: boolean; lineas: string[]; imprimir?: boolean }>();
 
+  const vistaPrevia = useMemo(() => analizarListaApodos(texto, ninos), [texto, ninos]);
+
   const alEnviar = async (e: FormEvent) => {
     e.preventDefault();
-    const apodos = apodosDe(texto);
-    if (apodos.length === 0) return setResultado({ ok: false, lineas: ['Escriba al menos un apodo.'] });
-    if (apodos.length > 60) return setResultado({ ok: false, lineas: ['Agregue hasta 60 niños a la vez.'] });
-    const largo = apodos.find((a) => a.length > 30);
-    if (largo) return setResultado({ ok: false, lineas: [`"${largo}" tiene más de 30 letras, así que use solo el apodo o el primer nombre.`] });
-    const existentes = new Set(ninos.map((n) => n.apodo.toLocaleLowerCase('es')));
-    const repetidos = apodos.filter((a) => existentes.has(a.toLocaleLowerCase('es')));
-    const nuevos = apodos.filter((a) => !existentes.has(a.toLocaleLowerCase('es')));
+    const { unicos, nuevos, yaEstan, largos } = analizarListaApodos(texto, ninos);
+    if (unicos.length === 0) return setResultado({ ok: false, lineas: ['Escriba al menos un apodo.'] });
+    if (nuevos.length > 60) return setResultado({ ok: false, lineas: ['Agregue hasta 60 niños a la vez.'] });
+    if (largos.length > 0) return setResultado({ ok: false, lineas: [`"${largos[0]}" tiene más de 30 letras, así que use solo el apodo o el primer nombre.`] });
     setOcupado(true);
     setResultado(undefined);
     try {
       const r = await agregarNinos(grupo.id, nuevos, avatar, paquete.heroes, ninos.length);
-      const fallas = [...repetidos.map((apodo) => ({ apodo, motivo: 'ya está en el grupo' })), ...r.fallas];
+      const fallas = [...yaEstan.map((apodo) => ({ apodo, motivo: 'ya está en el grupo' })), ...r.fallas];
       setTexto(fallas.map((f) => f.apodo).join('\n'));
       setResultado({
         ok: fallas.length === 0,
@@ -783,9 +802,45 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
         <label htmlFor="nuevos-apodos">Apodos</label>
         <textarea id="nuevos-apodos" ref={campo} rows={4} value={texto} onChange={(e) => setTexto(e.target.value)} autoCapitalize="words" spellCheck={false} autoComplete="off" aria-describedby="nuevos-ayuda" />
         <p id="nuevos-ayuda" className="meta">
-          Uno por línea, o para varios a la vez pegue la lista: use solo el apodo o el primer nombre, sin apellidos, y si se repite, agregue una inicial (Juan M).
+          Uno por línea o separados por comas: use solo el apodo o el primer nombre, sin apellidos, y si se repite, agregue una inicial (Juan M).
         </p>
       </div>
+      {vistaPrevia.unicos.length > 0 && (
+        <div className="apodos-preview" aria-live="polite">
+          <p className="apodos-preview__titulo">
+            Vista previa: {vistaPrevia.nuevos.length} {vistaPrevia.nuevos.length === 1 ? 'niño listo' : 'niños listos'} para agregar
+          </p>
+          {vistaPrevia.nuevos.length > 0 && (
+            <ul className="apodos-preview__lista">
+              {vistaPrevia.nuevos.slice(0, 24).map((a) => (
+                <li key={a} className={a.length > 30 ? 'apodos-preview__chip apodos-preview__chip--aviso' : 'apodos-preview__chip'}>
+                  {a}
+                </li>
+              ))}
+              {vistaPrevia.nuevos.length > 24 && (
+                <li className="apodos-preview__chip apodos-preview__chip--mas">
+                  +{vistaPrevia.nuevos.length - 24} más
+                </li>
+              )}
+            </ul>
+          )}
+          {vistaPrevia.repetidosLista > 0 && (
+            <p className="meta">
+              Se {vistaPrevia.repetidosLista === 1 ? 'omitió 1 nombre repetido' : `omitieron ${vistaPrevia.repetidosLista} nombres repetidos`} en la lista pegada.
+            </p>
+          )}
+          {vistaPrevia.yaEstan.length > 0 && (
+            <p className="meta meta--aviso">
+              Ya {vistaPrevia.yaEstan.length === 1 ? 'está' : 'están'} en el grupo: {vistaPrevia.yaEstan.join(', ')}.
+            </p>
+          )}
+          {vistaPrevia.largos.length > 0 && (
+            <p className="meta meta--aviso">
+              Acorte a 30 letras o menos: {vistaPrevia.largos.join(', ')}.
+            </p>
+          )}
+        </div>
+      )}
       <CampoOpciones id="nuevos-personaje" etiqueta="Personaje" valor={avatar} alCambiar={setAvatar} vacio="Alternar entre los tres" opciones={paquete.heroes.map((h) => ({ valor: h.id, etiqueta: h.nombre }))} />
       <Boton variante="primario" tipo="submit" icono="crear" disabled={ocupado || sinRed}>
         {sinRed ? SIN_INTERNET : ocupado ? 'Agregando…' : 'Agregar'}

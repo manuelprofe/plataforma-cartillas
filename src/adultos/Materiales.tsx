@@ -1,11 +1,12 @@
 // Docente: Planear y Materiales del tema (esqueleto §2.2). Todo sale del paquete de la cartilla
 // (src/materiales); no hay datos de niños, así que estas pantallas no llevan cortina.
 // El plan por grupo (fechas de la clase 1 y 2 y su estado) vive en FechasPlan.tsx.
-import { useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Boton, Encabezado, Fila, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { hoyCo } from './docente';
 import { ElegirCartilla } from './ElegirCartilla';
+import { Icono } from './Icono';
 import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, elegirCartillaMateriales, indiceDe, RANURAS, type EntradaTema, type Indice, type Material } from '../materiales/datos';
 import { useDuracion } from '../materiales/duracion';
 import { navegar } from '../navegacion';
@@ -21,6 +22,171 @@ const rutaPlan = (t: string) => `/docente/planear/${encodeURIComponent(t)}`;
 
 /** "Clase 1: mirar y jugar" desde el título del planeador (el texto viene del .md). */
 const nombreClase = (m: Material) => m.titulo;
+
+// ---------------------------------------------------------------- Antes de entrar al salón (localStorage)
+
+const CLAVE_ANTES_SALON = 'cuaderno.docente.antes_salon.v1';
+
+interface ItemAntesSalon {
+  id: string;
+  texto: string;
+  hecho: boolean;
+  propio?: boolean;
+}
+
+type MapaAntesSalon = Record<string, ItemAntesSalon[]>;
+
+function leerMapaAntesSalon(): MapaAntesSalon {
+  try {
+    const crudo = localStorage.getItem(CLAVE_ANTES_SALON);
+    if (!crudo) return {};
+    const parsed = JSON.parse(crudo) as MapaAntesSalon;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function guardarListaAntesSalon(clave: string, items: ItemAntesSalon[]): void {
+  try {
+    const mapa = leerMapaAntesSalon();
+    mapa[clave] = items;
+    localStorage.setItem(CLAVE_ANTES_SALON, JSON.stringify(mapa));
+  } catch {
+    // Sin espacio o modo privado: la lista sigue funcionando durante la sesión.
+  }
+}
+
+function itemsInicialesAntesSalon(tipos: string[]): ItemAntesSalon[] {
+  const tiene = (t: string) => tipos.includes(t);
+  const lista: ItemAntesSalon[] = [];
+  if (tiene('lamina')) {
+    lista.push({ id: 'laminas', texto: 'Probar las láminas o el proyector antes de iniciar', hecho: false });
+  } else {
+    lista.push({ id: 'proposito', texto: 'Revisar el propósito y los tiempos de cada momento', hecho: false });
+  }
+  if (tiene('ficha') || tiene('reto')) {
+    lista.push({ id: 'fichas', texto: 'Tener listas las fichas impresas o el cuaderno del grupo', hecho: false });
+  } else {
+    lista.push({ id: 'material', texto: 'Alistar el material impreso o del tablero', hecho: false });
+  }
+  lista.push({ id: 'sin-red', texto: 'Tener a la mano el plan sin proyector ni internet', hecho: false });
+  lista.push({ id: 'tarjetas', texto: 'Alistar las tarjetas o la lista de apodos del grupo', hecho: false });
+  if (tiene('nota')) {
+    lista.push({ id: 'nota-casa', texto: 'Dejar lista la nota para la casa si la va a enviar', hecho: false });
+  }
+  return lista;
+}
+
+function AntesDeEntrar({
+  temaClave,
+  nombreTema,
+  tiposMaterial = [],
+}: {
+  temaClave: string;
+  nombreTema: string;
+  tiposMaterial?: string[];
+}) {
+  const firmaTipos = tiposMaterial.join(',');
+  const [items, setItems] = useState<ItemAntesSalon[]>(() => {
+    const guardados = leerMapaAntesSalon()[temaClave];
+    return guardados && guardados.length > 0 ? guardados : itemsInicialesAntesSalon(tiposMaterial);
+  });
+  const [nuevo, setNuevo] = useState('');
+
+  useEffect(() => {
+    const guardados = leerMapaAntesSalon()[temaClave];
+    setItems(guardados && guardados.length > 0 ? guardados : itemsInicialesAntesSalon(firmaTipos ? firmaTipos.split(',') : []));
+    setNuevo('');
+  }, [temaClave, firmaTipos]);
+
+  const actualizar = (siguiente: ItemAntesSalon[]) => {
+    setItems(siguiente);
+    guardarListaAntesSalon(temaClave, siguiente);
+  };
+
+  const alternar = (id: string) => {
+    actualizar(items.map((it) => (it.id === id ? { ...it, hecho: !it.hecho } : it)));
+  };
+
+  const agregar = (ev: FormEvent) => {
+    ev.preventDefault();
+    const texto = nuevo.trim();
+    if (!texto) return;
+    actualizar([...items, { id: `p-${Date.now().toString(36)}`, texto, hecho: false, propio: true }]);
+    setNuevo('');
+  };
+
+  const quitar = (id: string) => {
+    actualizar(items.filter((it) => it.id !== id));
+  };
+
+  const desmarcar = () => {
+    actualizar(items.map((it) => ({ ...it, hecho: false })));
+  };
+
+  const hechos = items.filter((it) => it.hecho).length;
+
+  return (
+    <div className="no-imprimir">
+      <Panel
+        titulo="Antes de entrar al salón"
+        fin={<span className="meta">Listos: {hechos} de {items.length}</span>}
+      >
+        <p className="sec">
+          Lista rápida para preparar {nombreTema.toLowerCase()}. Se guarda en este aparato y funciona sin internet.
+        </p>
+        <ul className="antes-lista">
+          {items.map((it) => (
+            <li key={it.id} className={`antes-item${it.hecho ? ' antes-item--hecho' : ''}`}>
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={it.hecho}
+                className="antes-item__btn"
+                onClick={() => alternar(it.id)}
+              >
+                <span className="antes-item__caja" aria-hidden="true">
+                  {it.hecho && <Icono nombre="marca" tam={16} />}
+                </span>
+                <span className="antes-item__texto">{it.texto}</span>
+              </button>
+              {it.propio && (
+                <button
+                  type="button"
+                  className="antes-item__quitar"
+                  onClick={() => quitar(it.id)}
+                  aria-label={`Quitar «${it.texto}»`}
+                >
+                  <Icono nombre="cerrar" tam={16} />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+        <form className="antes-form" onSubmit={agregar}>
+          <input
+            type="text"
+            className="campo__control"
+            value={nuevo}
+            onChange={(e) => setNuevo(e.target.value)}
+            placeholder="Agregar recordatorio propio…"
+            maxLength={90}
+            aria-label="Nuevo recordatorio antes de entrar al salón"
+          />
+          <Boton tipo="submit" disabled={!nuevo.trim()}>
+            Agregar
+          </Boton>
+          {hechos > 0 && (
+            <Boton onClick={desmarcar}>
+              Desmarcar todo
+            </Boton>
+          )}
+        </form>
+      </Panel>
+    </div>
+  );
+}
 
 function periodoActualCo(): number {
   const [, mesStr, diaStr] = hoyCo().split('-');
@@ -181,6 +347,11 @@ export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: str
                 Juegos de {p.materia.toLowerCase()} {p.gradoNombre}
               </Boton>
             </div>
+            <AntesDeEntrar
+              temaClave={`pensum:${p.cartilla}:${un.id}`}
+              nombreTema={un.titulo}
+              tiposMaterial={temas.flatMap((t) => t.materiales.map((m) => m.tipo))}
+            />
             {temas.length > 0 && (
               <Panel titulo="Materiales de clase" filas>
                 {temas.map((t) => (
@@ -235,6 +406,11 @@ export function PlanTema({ tema }: { tema: string }) {
                   </Boton>
                 </div>
                 <FechasDelTema tema={entrada.id} nombre={entrada.nombre} />
+                <AntesDeEntrar
+                  temaClave={`tema:${cartillaMateriales()}:${entrada.id}`}
+                  nombreTema={entrada.nombre}
+                  tiposMaterial={entrada.materiales.map((m) => m.tipo)}
+                />
                 {planeadores.map((m) => (
                   <section key={m.id} className="plan-clase">
                     <h2 className="h3">{m.titulo}</h2>
@@ -301,6 +477,11 @@ export function TemaMateriales({ tema }: { tema: string }) {
                 </Vacio>
               </Panel>
             )}
+            <AntesDeEntrar
+              temaClave={`tema:${cartillaMateriales()}:${e.id}`}
+              nombreTema={e.nombre}
+              tiposMaterial={e.materiales.map((m) => m.tipo)}
+            />
             <Panel filas>{RANURAS.filter((r) => !e.ranuras || e.ranuras.includes(r.ranura)).map((r) => fila(e, r, indice))}</Panel>
           </>
         );

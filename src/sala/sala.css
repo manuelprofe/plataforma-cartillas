@@ -52,17 +52,27 @@
 .sala-juego__texto { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; width: 100%; }
 .sala-juego__titulo { font: 700 15.5px/1.2 var(--f-titulo); color: var(--a-tinta); overflow-wrap: anywhere; }
 @media (min-width: 720px) { .sala-juego__titulo { font-size: 16.5px; } }
+.sala-juego__etiquetas {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px;
+}
 .sala-juego__tipo {
   display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
   background: var(--goma-suave); color: var(--goma-tinta); font-size: 12.5px; line-height: 1.3; font-weight: 700;
 }
+.sala-juego__tarea {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  background: var(--a-ok-fondo, #e4f3e8); color: var(--a-ok, #1b7f4b); font-size: 12px; line-height: 1.3; font-weight: 700;
+}
 .sala-juego__detalle { font-size: 13px; color: var(--a-texto-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; max-width: 100%; }
 .sala-mio__acciones {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
-  padding: 2px 6px; border-top: 1px solid var(--a-linea); background: var(--papel);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  padding: 6px; border-top: 1px solid var(--a-linea); background: var(--papel);
 }
-.sala-mio__acciones .boton { font-size: 13.5px; padding: 0 8px; flex: 1 1 auto; }
+.sala-mio__acciones .boton { font-size: 13.5px; padding: 0 10px; min-height: var(--toque); flex: 1 1 auto; }
 .sala-mio__acciones .meta { padding: 6px 8px; text-align: center; }
+.sala-chip:focus-visible, .sala-buscar__limpiar:focus-visible, .sala-juego:focus-visible {
+  outline: 3px solid var(--a-foco); outline-offset: 2px;
+}
 .sala-pie { text-align: center; }
 .sala-listo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); padding: var(--e-4); border-radius: var(--r-tarjeta); background: var(--a-goma-suave); animation: sala-entra var(--m-entrada) var(--m-curva) both; }
 .sala-listo p { margin: 0; flex: 1 1 220px; }

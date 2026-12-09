@@ -345,3 +345,88 @@ li:first-child > .estrella-fila { border-top: 0; }
 .nota--archivo { display: flex; flex-direction: column; gap: var(--e-2); border: 1px solid var(--a-linea-fuerte); border-left: 4px solid var(--a-tinta); }
 .nota--archivo__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); }
 .nota--archivo__fila p { flex: 1 1 240px; }
+
+/* Vista previa limpia al agregar niños (Tanda 2 #17) */
+.apodos-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border: 1px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-fondo);
+}
+.apodos-preview__titulo {
+  margin: 0;
+  font-weight: 600;
+  color: var(--a-tinta);
+}
+.apodos-preview__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.apodos-preview__chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--a-superficie);
+  border: 1px solid var(--a-linea-fuerte);
+  font-size: var(--t-meta);
+  font-weight: 600;
+  color: var(--a-tinta);
+}
+.apodos-preview__chip--aviso {
+  border-color: var(--a-aviso);
+  color: var(--a-aviso);
+}
+.apodos-preview__chip--mas {
+  background: var(--a-hundido);
+  color: var(--a-texto-2);
+}
+
+/* Fechas rápidas y grupos paralelos al dejar tarea (Tanda 2 #25) */
+.tarea-rapidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+}
+.tarea-chip {
+  min-height: 48px;
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  color: var(--a-tinta);
+  font: 600 var(--t-meta) / 1.2 var(--f-texto);
+  cursor: pointer;
+}
+.tarea-chip:hover {
+  border-color: var(--a-tinta);
+}
+.tarea-chip[aria-pressed='true'] {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+.tarea-chip:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+.tarea-grupos-extra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  border: 1px solid var(--a-linea);
+  background: var(--a-fondo);
+}
+.tarea-grupos-extra__titulo {
+  margin: 0;
+  font-weight: 600;
+  color: var(--a-tinta);
+}

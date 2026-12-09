@@ -5,6 +5,7 @@ import {
   ArrowDown,
   ArrowLeft,
   Backpack,
+  BookmarkSimple,
   BookOpen,
   Buildings,
   CalendarBlank,
@@ -101,6 +102,7 @@ const ICONOS = {
   mochila: Backpack,
   companero: UserPlus,
   brujula: Compass,
+  marcador: BookmarkSimple,
 } satisfies Record<string, PhosphorIcon>;
 
 export type NombreIcono = keyof typeof ICONOS;

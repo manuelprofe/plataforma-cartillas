@@ -331,3 +331,103 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
 .plan-guion__botones .boton {
   flex: 1 1 160px;
 }
+
+/* ---------- Lista "Antes de entrar al salón" ---------- */
+
+.antes-lista {
+  list-style: none;
+  margin: var(--e-2) 0 var(--e-3);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+.antes-item {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  border: 1.5px solid var(--a-linea);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+}
+.antes-item--hecho {
+  background: var(--a-fondo);
+  border-color: var(--a-ok-fondo, #d7efe0);
+}
+.antes-item__btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--toque);
+  padding: var(--e-2) var(--e-3);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--a-tinta);
+  font: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  cursor: pointer;
+}
+.antes-item__btn:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+.antes-item__caja {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 7px;
+  border: 2px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.antes-item--hecho .antes-item__caja {
+  background: var(--a-ok, #1b7f4b);
+  border-color: var(--a-ok, #1b7f4b);
+}
+.antes-item__texto {
+  line-height: 1.4;
+}
+.antes-item--hecho .antes-item__texto {
+  text-decoration: line-through;
+  color: var(--a-texto-2);
+}
+.antes-item__quitar {
+  flex: none;
+  width: var(--toque);
+  height: var(--toque);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--a-texto-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.antes-item__quitar:hover {
+  background: var(--a-hundido);
+  color: var(--a-tinta);
+}
+.antes-item__quitar:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+.antes-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  align-items: stretch;
+}
+.antes-form .campo__control {
+  flex: 1 1 220px;
+  min-height: var(--toque);
+}
+.antes-form .campo__control:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+

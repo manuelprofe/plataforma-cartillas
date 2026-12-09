@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Boton, Encabezado, Fila, Panel, Vacio } from '../adultos/base';
 import { Cargado, textoAccion, useCarga, useTitulo } from '../adultos/comun';
+import { cargarGrupos } from '../adultos/docente';
 import { entregarPlan, miEntrega, NOMBRE_ESTADO, retirarEntrega } from '../adultos/entregas';
 import { DocenteDelPlan } from '../materiales/Planeador';
 import { cargarIndice, cargarTema, cartillaMateriales, elegirCartillaMateriales, type EntradaTema, type TemaDoc } from '../materiales/datos';
@@ -12,7 +13,7 @@ import { MaterialPantalla } from '../materiales/Material';
 import { navegar } from '../navegacion';
 import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, referentesDe, usePensumElegido, type Pensum, type Unidad } from '../pensum/datos';
 import { ElegirPensum } from '../pensum/ElegirPensum';
-import { ACTIVIDADES, armarMaterial, borrarPlan, guardarPlan, sugeridas, SUGERIDAS, useMisPlanes, type DelPensum, type Plan } from './armar';
+import { ACTIVIDADES, armarMaterial, borrarPlan, duplicarPlan, guardarPlan, sugeridas, SUGERIDAS, useMisPlanes, type DelPensum, type Plan } from './armar';
 import './armador.css';
 
 export const RUTA_ARMAR = '/docente/planear/armar';
@@ -234,7 +235,17 @@ async function cargarFormato(plan: Plan) {
 export function PlaneacionArmada({ id }: { id: string }) {
   const planes = useMisPlanes();
   const plan = planes.find((p) => p.id === id);
+  const grupos = useCarga(cargarGrupos, 'grupos');
+  const [abriendoCopia, setAbriendoCopia] = useState(false);
+  const [etiquetaCurso, setEtiquetaCurso] = useState('');
+  const [avisoCopia, setAvisoCopia] = useState('');
   useTitulo('Mi planeación');
+
+  useEffect(() => {
+    setAbriendoCopia(false);
+    setEtiquetaCurso('');
+  }, [id]);
+
   if (!plan)
     return (
       <Panel>
@@ -243,21 +254,87 @@ export function PlaneacionArmada({ id }: { id: string }) {
         </Vacio>
       </Panel>
     );
+
+  const crearCopia = (etiqueta?: string) => {
+    const elegida = (etiqueta ?? etiquetaCurso).trim();
+    const copia = duplicarPlan(plan, elegida);
+    setAbriendoCopia(false);
+    setEtiquetaCurso('');
+    setAvisoCopia(elegida ? `Copia creada para ${elegida}. Puede ponerle su fecha en Mi mes.` : 'Copia creada en Mis planeaciones. Puede ponerle su fecha en Mi mes.');
+    navegar(`${RUTA_ARMAR}/${copia.id}`);
+  };
+
   return (
-    <PlanEnFormato plan={plan} volver={{ ruta: RUTA_ARMAR, etiqueta: 'Armar' }}>
+    <PlanEnFormato
+      plan={plan}
+      volver={{ ruta: RUTA_ARMAR, etiqueta: 'Armar' }}
+      antes={
+        avisoCopia ? (
+          <p className="nota no-imprimir" role="status">
+            {avisoCopia}
+          </p>
+        ) : undefined
+      }
+    >
       <EntregarPlan plan={plan} />
-      <div className="mat-acciones no-imprimir armar-borrar">
-        <Boton
-          variante="texto"
-          onClick={() => {
-            borrarPlan(plan.id);
-            void retirarEntrega(plan.id).catch(() => {});
-            navegar(RUTA_ARMAR, true);
-          }}
-        >
-          Borrar esta planeación
-        </Boton>
-      </div>
+      <section className="armar-duplicar no-imprimir" aria-label="Duplicar planeación para otro curso">
+        {!abriendoCopia ? (
+          <div className="armar-duplicar__fila">
+            <Boton variante="secundario" icono="copiar" onClick={() => setAbriendoCopia(true)}>
+              Duplicar para otro curso
+            </Boton>
+            <Boton
+              variante="texto"
+              onClick={() => {
+                borrarPlan(plan.id);
+                void retirarEntrega(plan.id).catch(() => {});
+                navegar(RUTA_ARMAR, true);
+              }}
+            >
+              Borrar esta planeación
+            </Boton>
+          </div>
+        ) : (
+          <div className="armar-duplicar__caja">
+            <h2 className="h3">Duplicar para un curso paralelo</h2>
+            <p className="sec">Se guarda una copia independiente con las mismas actividades, lista para elegir otra fecha en Mi mes o entregarla aparte.</p>
+            {(grupos.datos?.length ?? 0) > 0 && (
+              <div className="armar-duplicar__chips" role="group" aria-label="Elegir un grupo para la copia">
+                {grupos.datos!.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    className="boton boton--secundario"
+                    aria-pressed={etiquetaCurso === g.nombre}
+                    onClick={() => setEtiquetaCurso(g.nombre)}
+                  >
+                    {g.nombre}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="campo">
+              <label htmlFor="copia-curso">Nombre del curso o etiqueta (opcional)</label>
+              <input
+                id="copia-curso"
+                type="text"
+                value={etiquetaCurso}
+                onChange={(e) => setEtiquetaCurso(e.target.value)}
+                placeholder="Por ejemplo 3B"
+                maxLength={24}
+              />
+            </div>
+            <div className="acciones">
+              <Boton variante="primario" icono="copiar" onClick={() => crearCopia()}>
+                Crear copia
+              </Boton>
+              <Boton variante="texto" onClick={() => setAbriendoCopia(false)}>
+                Cancelar
+              </Boton>
+            </div>
+          </div>
+        )}
+      </section>
     </PlanEnFormato>
   );
 }

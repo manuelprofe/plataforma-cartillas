@@ -1,4 +1,4 @@
-// Plantilla "Listen & Catch" (escucha y atrapa): Cosmo dice una palabra y desde arriba bajan
+// Plantilla "Listen & Catch" (escucha y atrapa): Postal dice una palabra y desde arriba bajan
 // farolitos con dibujos por carriles fijos. El niño toca el que lleva la palabra y el farolito
 // vuela al frasco, que se llena de luz. No contiene vocabulario: recibe las palabras de la
 // misión, y el ritmo (segundos de caída y distractores) viene del contenido.
@@ -170,7 +170,7 @@ function Atrapa(props: PropsJuego) {
     lentoRonda.current = 1;
     cancelarCorreccion();
     setFarolitos(lista);
-    // La primera ronda la anuncia la instrucción de Cosmo (ver siguienteCarta).
+    // La primera ronda la anuncia la instrucción de Postal (ver siguienteCarta).
     if (indice === 0) return;
     const t = luego(() => decir(objetivo.en, idiomaVoz), 350);
     return () => clearTimeout(t);
@@ -416,7 +416,7 @@ function Atrapa(props: PropsJuego) {
           <div className={`frasco${lleno ? ' es-lleno' : ''}`} ref={frasco} aria-hidden="true">
             <span className="frasco__luz" style={{ transform: `translateY(${(1 - Math.min(llenas, seleccion.length) / seleccion.length) * 100}%)` }} />
             <span className="frasco__tapa" />
-            {lleno && <img className="frasco__lumi" src={base + imagenFiesta} alt="" width="112" height="100" draggable={false} />}
+            {lleno && <img className="frasco__presentador" src={base + imagenFiesta} alt="" width="112" height="100" draggable={false} />}
           </div>
         </main>
       )}

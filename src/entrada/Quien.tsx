@@ -1,5 +1,5 @@
 // "¿Quién va a jugar?" (`/`): la portada del celular de la familia (esqueleto.md §1.3, boceto 01).
-// Sin niños con tarjeta: Lumi, "Jugar sin tarjeta" y "Tengo una tarjeta". Con niños: una cara
+// Sin niños con tarjeta: Goma, "Jugar sin tarjeta" y "Tengo una tarjeta". Con niños: una cara
 // por niño, la del invitado ("Sin tarjeta") y "Otro niño con tarjeta". El pie es la puerta del
 // adulto (sostener 3 s), como siempre.
 // La primera vez en un aparato sin niños ni avance se pregunta antes quién entra: el estudiante
@@ -133,7 +133,7 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
     return (
       <main className="nino nino--quien">
         <div className="nino__centro">
-          <img className="nino__lumi" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
+          <img className="nino__presentador" src={paquete.base + paquete.presentador} alt="" width="280" height="263" draggable={false} />
           <h1 className="nino__titulo">Los juegos se están terminando</h1>
           <p className="nino__aviso">
             Goma y sus amigos están pintando los mapas nuevos y armando los juegos de cada grado, y muy pronto los podrás jugar
@@ -154,7 +154,7 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
     return (
       <main className="nino nino--quien">
         <div className="nino__centro">
-          <img className="nino__lumi" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
+          <img className="nino__presentador" src={paquete.base + paquete.presentador} alt="" width="280" height="263" draggable={false} />
           <h1 className="nino__titulo">{paquete.titulo}</h1>
           <Globo paquete={paquete} clave="entrada-quien" imagen={undefined} />
         </div>
@@ -173,7 +173,7 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
 
   return (
     <main className="nino nino--quien">
-      <Globo paquete={paquete} clave={elegido ? undefined : 'entrada-quien'} texto={elegido ? `¡Hola${apodo ? `, ${apodo}` : ''}!` : undefined} imagen={elegido ? paquete.lumiFiesta : undefined} />
+      <Globo paquete={paquete} clave={elegido ? undefined : 'entrada-quien'} texto={elegido ? `¡Hola${apodo ? `, ${apodo}` : ''}!` : undefined} imagen={elegido ? paquete.presentadorFiesta : undefined} />
       <div className={`rejilla${elegido ? ' rejilla--eligiendo' : ''}`}>
         {perfiles.map((p) => (
           <button key={p.id} type="button" className={`cara${elegido === p.id ? ' cara--elegida' : ''}`} onClick={() => elegir(p.id, () => onPerfil(p))}>

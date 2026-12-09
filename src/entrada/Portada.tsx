@@ -35,7 +35,7 @@ export function Portada({
       </div>
 
       <div className="portada__contenido">
-        <img className="portada__goma" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
+        <img className="portada__goma" src={paquete.base + paquete.presentador} alt="" width="280" height="263" draggable={false} />
         <h1 className="portada__titulo">{paquete.titulo}</h1>
         <p className="portada__lema">Cartillas vivas de matemáticas, español e inglés, de transición a quinto.</p>
 

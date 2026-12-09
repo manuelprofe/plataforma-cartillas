@@ -32,7 +32,7 @@
   grid-template-columns: 1.4fr 1fr;
 }
 
-.nino__lumi {
+.nino__presentador {
   width: 180px;
   height: auto;
   animation: flotar 3.2s ease-in-out infinite;
@@ -53,31 +53,31 @@
   align-items: flex-start;
 }
 
-/* ---------- Lumi y su globo ---------- */
+/* ---------- Goma y su globo ---------- */
 
-.lumi-dice {
+.presentador-dice {
   display: flex;
   align-items: flex-end;
   gap: 8px;
 }
 
-.lumi-dice img {
+.presentador-dice img {
   width: 88px;
   height: auto;
   flex: none;
 }
 
-.lumi-dice--grande {
+.presentador-dice--grande {
   flex-direction: column;
   align-items: center;
   gap: 16px;
 }
 
-.lumi-dice--grande img {
+.presentador-dice--grande img {
   width: 170px;
 }
 
-.nino__centro .lumi-dice:not(.lumi-dice--grande) img {
+.nino__centro .presentador-dice:not(.presentador-dice--grande) img {
   display: none;
 }
 
@@ -103,7 +103,7 @@
   color: var(--goma);
 }
 
-.lumi-dice--grande .globo {
+.presentador-dice--grande .globo {
   border-radius: 20px;
   max-width: 360px;
 }
@@ -572,7 +572,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nino__lumi,
+  .nino__presentador,
   .ranura--llena,
   .es-errado .ranuras {
     animation: none;

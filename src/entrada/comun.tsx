@@ -1,5 +1,5 @@
-// Piezas de las pantallas de entrada del niño: Lumi con su globo (tocarlo repite la frase),
-// la cara de un niño y los íconos. Todo lo que dice Lumi sale del paquete (`ayudas`).
+// Piezas de las pantallas de entrada del niño: Goma con su globo (tocarlo repite la frase),
+// la cara de un niño y los íconos. Todo lo que dice Goma sale del paquete (`ayudas`).
 import type { ReactNode } from 'react';
 import type { Heroe } from '../tipos';
 import { activarAudio } from '../audio';
@@ -10,12 +10,12 @@ export interface Paquete {
   base: string;
   titulo: string;
   heroes: Heroe[];
-  /** Lumi saludando y celebrando. */
-  lumi: string;
-  lumiFiesta: string;
-  /** Texto de una frase de Lumi del paquete. */
+  /** Goma saludando y celebrando. */
+  presentador: string;
+  presentadorFiesta: string;
+  /** Texto de una frase de Goma del paquete. */
   frase: (clave: string) => string;
-  /** Dice en voz alta una frase de Lumi del paquete. */
+  /** Dice en voz alta una frase de Goma del paquete. */
   hablar: (clave: string) => void;
 }
 
@@ -63,12 +63,12 @@ export function Icono({ nombre, tam = 28 }: { nombre: keyof typeof TRAZOS; tam?:
   );
 }
 
-/** Lumi y su globo. Tocar el globo repite la frase en voz alta. */
+/** Goma y su globo. Tocar el globo repite la frase en voz alta. */
 export function Globo({ paquete, clave, texto, imagen, grande = false, alTocar }: { paquete: Paquete; clave?: string; texto?: string; imagen?: string; grande?: boolean; alTocar?: () => void }) {
   const dice = texto ?? (clave ? paquete.frase(clave) : '');
   return (
-    <div className={`lumi-dice${grande ? ' lumi-dice--grande' : ''}`}>
-      <img src={paquete.base + (imagen ?? paquete.lumi)} alt="" width="280" height="263" draggable={false} />
+    <div className={`presentador-dice${grande ? ' presentador-dice--grande' : ''}`}>
+      <img src={paquete.base + (imagen ?? paquete.presentador)} alt="" width="280" height="263" draggable={false} />
       <button
         type="button"
         className="globo"
@@ -100,7 +100,7 @@ export function Disco({ paquete, avatar, pelota, className = '' }: { paquete: Pa
   const y = heroe?.anclas?.cara ? Math.max(0, heroe.anclas.cara.y * 100 - 18) : 20;
   return (
     <span className={`disco ${className}`}>
-      <img src={paquete.base + (heroe?.imagen ?? paquete.lumi)} alt="" width="170" height="280" draggable={false} style={{ objectPosition: `50% ${y}%` }} />
+      <img src={paquete.base + (heroe?.imagen ?? paquete.presentador)} alt="" width="170" height="280" draggable={false} style={{ objectPosition: `50% ${y}%` }} />
     </span>
   );
 }

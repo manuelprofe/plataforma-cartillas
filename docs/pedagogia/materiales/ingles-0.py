@@ -80,7 +80,7 @@ TEMAS = [
         ],
         "viene": "los saludos y el nombre que el niño ya usa en español en casa y en las rondas del colegio (\"Los pollitos dicen\", la ronda de saludo).",
         "prepara": "el periodo 2 de transición: preguntar y decir cómo se siente (How are you? I am happy), y en primero de inglés presentarse con nombre, edad y una frase más (I am six).",
-        "misiones": {"postal-hello": "Escucha y toca el saludo que oye.", "postal-hello-2": "Dice hello con Lumi; el intento siempre suma.", "postal-hello-3": "Busca las parejas de saludos."},
+        "misiones": {"postal-hello": "Escucha y toca el saludo que oye.", "postal-hello-2": "Dice hello con Postal; el intento siempre suma.", "postal-hello-3": "Busca las parejas de saludos."},
         "juegosAula": ["**Saludo con títere:** el títere de bolsa de papel saluda a cada niño en inglés y espera su gesto.", "**Simon says** (juego tradicional) con \"Wave hello\", \"Wave goodbye\".", "**Mi escarapela:** cada niño decora su nombre; el docente lo nombra con \"My name is…\"."],
         "laminas": "Una lámina por saludo. Muéstrela, haga el gesto, diga la palabra en inglés y deje que el grupo la imite con el cuerpo antes de hablar.",
         "clases": {
@@ -163,7 +163,7 @@ TEMAS = [
         ],
         "viene": "\"Hello\": el niño ya sabe seguir una orden corta del docente con el cuerpo; ahora las órdenes nombran el cuerpo. También las rondas en español de partes del cuerpo.",
         "prepara": "el periodo 2: \"How are you?\" y las emociones se muestran con la cara (happy, sad); y en primero, decir lo que le duele o lo que ve con partes del cuerpo (I have two eyes).",
-        "misiones": {"postal-face": "Escucha y toca la parte de la cara que oye.", "postal-face-2": "Atrapa la parte de la cara que dice Cosmo.", "postal-face-3": "Dice la parte de la cara; el intento suma."},
+        "misiones": {"postal-face": "Escucha y toca la parte de la cara que oye.", "postal-face-2": "Atrapa la parte de la cara que dice Postal.", "postal-face-3": "Dice la parte de la cara; el intento suma."},
         "juegosAula": ["**Simon says del cuerpo:** \"Simon says: touch your nose\"; si el docente no dice Simon, nadie se mueve (sin eliminar a nadie: los que se equivocan hacen una vuelta).", "**Head, shoulders, knees and toes** cantada cada vez más rápido (dominio público).", "**Cara para completar:** cada niño pega ojos, nariz y boca en una cara en blanco (imprimible)."],
         "laminas": "Una lámina por palabra. Antes de mostrarla, el docente toca la parte en su propia cara; los niños la tocan en la suya y luego miran la lámina.",
         "clases": {
@@ -244,7 +244,7 @@ TEMAS = [
         ],
         "viene": "los colores que el niño ya conoce en español (rojo, amarillo, azul) y la bandera de Colombia que ya vio en las izadas de bandera del colegio.",
         "prepara": "el periodo 2: colores nuevos (green, orange, purple) con el repaso de red, yellow y blue; y en primero, describir objetos con color y tamaño (a big red ball).",
-        "misiones": {"postal-colors": "Escucha y toca el color que oye.", "postal-colors-2": "Atrapa el color que dice Cosmo.", "postal-colors-3": "Dice el color; el intento suma."},
+        "misiones": {"postal-colors": "Escucha y toca el color que oye.", "postal-colors-2": "Atrapa el color que dice Postal.", "postal-colors-3": "Dice el color; el intento suma."},
         "juegosAula": ["**Color hunt:** \"Find something red\": cada niño busca y señala algo de ese color sin salir de su puesto.", "**Simon says de colores:** \"Simon says: touch something blue\".", "**Colorear la bandera** de Colombia diciendo red, yellow, blue."],
         "laminas": "Una lámina por color. Antes de mostrarla, muestre un objeto real de ese color; todos lo señalan y luego miran la lámina.",
         "clases": {

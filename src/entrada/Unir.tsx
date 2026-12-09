@@ -1,6 +1,6 @@
 // "¿Este camino lo recorriste tú?" (`/unir`, ronda-2-docente §2.3): un niño entra con su
 // tarjeta y en el celular hay avance del invitado. Sí: se suma a su cuenta (nada se pierde ni
-// se pisa) y Lumi cuenta sus estrellas. No: queda como invitado para quien lo reclame.
+// se pisa) y Goma cuenta sus estrellas. No: queda como invitado para quien lo reclame.
 import { useEffect, useRef, useState } from 'react';
 import { sonar } from '../audio';
 import type { Mision } from '../tipos';
@@ -46,7 +46,7 @@ export function Unir({ paquete, heroe, misiones, onSi, onNo, onListo }: Props) {
 
   return (
     <main className={`nino nino--unir${sumando ? ' es-sumando' : ''}`}>
-      <Globo paquete={paquete} clave={sumando ? 'entrada-contadas' : 'entrada-unir'} imagen={sumando ? paquete.lumiFiesta : undefined} />
+      <Globo paquete={paquete} clave={sumando ? 'entrada-contadas' : 'entrada-unir'} imagen={sumando ? paquete.presentadorFiesta : undefined} />
       <div className="nino__centro">
         <Disco paquete={paquete} avatar={heroe} className="disco--grande disco--borde" />
         <ul className="faroles" aria-label={`${misiones.length} ${misiones.length === 1 ? 'misión terminada' : 'misiones terminadas'}`}>

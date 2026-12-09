@@ -85,6 +85,9 @@ proyecto `ai-studio/prompt-minijuegos-3d-lanzar-y-naves.md`.
 - Después: plataformas de transición a 2.° con la pelota, juegos de pensar 3.° a 5.° y el periodo 1 de cada grado.
 
 ## Enero
+- Historia más inmersiva (9 dic, Manuel), DESPUÉS de terminar la interfaz y todo lo del docente: un contexto mayor
+  que los niños entiendan (por qué existe el cuaderno, qué pasa en cada paisaje y por qué ayudan a los vecinos), sin
+  nada de la idea anterior de Englishland.
 - Portafolio con foto del cuaderno y voz (en clase con el aparato del profe; en casa con el de la familia).
 - Apoyo al PIAR en la Brújula, pausas activas con Goma, cápsulas de emociones (inspiradas en Amigo Mumú y las
   series de ClassDojo, sin copiar), puente entre grados con diagnóstico, horas de descanso del profe.

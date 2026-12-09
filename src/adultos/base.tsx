@@ -1,6 +1,6 @@
 // Componentes base de los modos de adultos (esqueleto §8, tanda 1): barra, pestañas, panel,
 // fila, botón, hueco, farol y cortina. Sin datos: cada pantalla les pasa lo que muestra.
-import type { MouseEvent, ReactNode } from 'react';
+import { createContext, useContext, type MouseEvent, type ReactNode } from 'react';
 import '@fontsource/outfit/latin-400.css';
 import '@fontsource/outfit/latin-500.css';
 import '@fontsource/outfit/latin-600.css';
@@ -87,9 +87,14 @@ export function Cascaron(props: { inicio: string; estado?: ReactNode; fin?: Reac
 }
 
 /** Título de la página, con una línea de apoyo, ilustración opcional y, si hace falta, enlace para volver. */
+/** Aviso que va debajo del encabezado de la pantalla (p. ej., grupo archivado). */
+export const AvisoEncabezado = createContext<ReactNode>(null);
+
 export function Encabezado({ titulo, meta, volver, ilustracion }: { titulo: string; meta?: ReactNode; volver?: { ruta: string; etiqueta: string }; ilustracion?: string }) {
   const arte = ilustracionTarjeta(ilustracion);
+  const aviso = useContext(AvisoEncabezado);
   return (
+    <>
     <div className="encabezado">
       {volver && (
         <Enlace ruta={volver.ruta} className="boton boton--texto encabezado__volver">
@@ -105,6 +110,8 @@ export function Encabezado({ titulo, meta, volver, ilustracion }: { titulo: stri
         </div>
       </div>
     </div>
+    {aviso}
+    </>
   );
 }
 

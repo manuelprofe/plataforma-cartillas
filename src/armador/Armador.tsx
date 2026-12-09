@@ -36,7 +36,16 @@ export function MisPlaneaciones({ vacio }: { vacio?: boolean }) {
           />
         ))
       ) : (
-        <Vacio titulo="Aún no ha armado planeaciones" texto="Las que arme quedan aquí y en su cuenta, para verlas también en otro aparato." />
+        <div className="panel__relleno">
+          <Vacio
+            titulo="Aún no ha armado planeaciones"
+            texto="Las que arme quedan guardadas aquí y en su cuenta, así que puede verlas también desde otro aparato."
+          >
+            <Boton variante="primario" icono="planear" ruta={RUTA_ARMAR}>
+              Armar mi planeación
+            </Boton>
+          </Vacio>
+        </div>
       )}
     </Panel>
   );
@@ -266,7 +275,16 @@ export function PlanEnFormato({ plan, volver, docente, antes, children }: { plan
             {children}
           </DocenteDelPlan.Provider>
         ) : (
-          <Vacio titulo="Ese tema ya no está en la cartilla" texto="Arme una planeación nueva." />
+          <Panel>
+            <Vacio
+              titulo="Ese tema ya no está en la cartilla"
+              texto="Puede volver atrás o armar una planeación nueva con los temas vigentes."
+            >
+              <Boton variante="primario" ruta={volver.ruta}>
+                Volver a {volver.etiqueta}
+              </Boton>
+            </Vacio>
+          </Panel>
         )
       }
     </Cargado>

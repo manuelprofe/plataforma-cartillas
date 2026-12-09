@@ -78,7 +78,7 @@ async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<
   return { progreso: delPeriodo, estrellas, dias, sala, plan, pensum, indice, identidad };
 }
 
-export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; ninos: Nino[]; docente?: string }) {
+export function InformePeriodo({ grupo, ninos, docente, soloLectura = false }: { grupo: GrupoDoc; ninos: Nino[]; docente?: string; soloLectura?: boolean }) {
   useTitulo(`Informe de ${grupo.nombre}`);
   const hoy = hoyCo();
   const ano = Number(hoy.slice(0, 4));
@@ -98,7 +98,9 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
     setModo(m);
     window.setTimeout(() => window.print(), 50);
   };
-  const volver = { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
+  const volver = soloLectura
+    ? { ruta: '/docente/grupos', etiqueta: 'Mis grupos' }
+    : { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
   return (
     <div className={`informe informe--${modo}`}>
       <div className="no-imprimir informe__controles">
@@ -132,7 +134,20 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
         {(l) =>
           !conCuenta.length ? (
             <Panel>
-              <Vacio titulo="Ningún niño tiene la autorización marcada" texto="El informe cuenta lo que los niños juegan con su tarjeta, así que marque las autorizaciones en el grupo." />
+              <Vacio
+                titulo="Ningún niño tiene la autorización marcada"
+                texto={
+                  soloLectura
+                    ? 'Este grupo archivado no tiene niños con autorización marcada para generar el informe.'
+                    : 'El informe reúne lo que los niños juegan con su tarjeta, así que marque las autorizaciones de las familias en el grupo.'
+                }
+              >
+                {!soloLectura && (
+                  <Boton variante="primario" icono="grupos" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}`}>
+                    Ir al grupo
+                  </Boton>
+                )}
+              </Vacio>
             </Panel>
           ) : (
             <Contenido l={l} grupo={grupo} ninos={conCuenta} numero={numero} p={p} docente={docente} />
@@ -234,9 +249,9 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
           <div className="informe__bloque">
             <h3>Cómo se sintieron</h3>
             <p className="informe__caritas">
-              <span className="informe__carita"><strong>{caritas[0]}</strong> <span>😄 Muy bien</span></span>
-              <span className="informe__carita"><strong>{caritas[1]}</strong> <span>🙂 Bien</span></span>
-              <span className="informe__carita"><strong>{caritas[2]}</strong> <span>🤔 Con reto</span></span>
+              <span className="informe__carita"><strong>{caritas[0]}</strong> <span>Muy bien</span></span>
+              <span className="informe__carita"><strong>{caritas[1]}</strong> <span>Bien</span></span>
+              <span className="informe__carita"><strong>{caritas[2]}</strong> <span>Con reto</span></span>
             </p>
             <h3>Conductas reconocidas</h3>
             <Barras datos={conductas} />

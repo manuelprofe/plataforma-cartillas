@@ -12,7 +12,7 @@ import { iconoPelota, pelotaDe } from '../pelotas';
 import { marcarProyectando, minutosDesdeProyeccion, terminarClase } from '../proyectando';
 import { normalizarTexto } from '../horarioEscolar';
 import { cargarIndice, cargarTema, type EntradaTema } from '../materiales/datos';
-import { Boton, Cortina, Encabezado, Farol, Fila, Hueco, Panel, Vacio } from './base';
+import { Boton, Cortina, Encabezado, Farol, Fila, Panel, Vacio } from './base';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
 import {
   cargarGrupos,
@@ -429,6 +429,7 @@ function HoyContenido({
     : null;
 
   const listaGrupos = grupos.datos ?? [];
+  const sinGrupos = grupos.datos !== undefined && listaGrupos.length === 0;
   const sin022Animo = resumen !== null && !resumen.animo.activoEnNube;
 
   return (
@@ -553,76 +554,81 @@ function HoyContenido({
         ))}
 
       {/* Tarjeta de Brújula del profe en celular: abre en 1 toque la misma guía que en computador */}
-      <button
-        type="button"
-        className="hoy-brujula-movil"
-        data-abrir-brujula="si"
-        aria-haspopup="dialog"
-        onClick={() => setHoja({ tipo: 'brujula' })}
-      >
-        <span className="hoy-brujula-movil__ico" aria-hidden="true">
-          <Icono nombre="brujula" />
-        </span>
-        <span className="hoy-brujula-movil__texto">
-          <strong>Brújula del profe</strong>
-          <span>
-            {clase
-              ? `Ritmo de «${clase.nombre}», atajos y agenda de hoy`
-              : 'Ritmo de clase, atajos del grupo y agenda de hoy'}
+      {!sinGrupos && (
+        <button
+          type="button"
+          className="hoy-brujula-movil"
+          data-abrir-brujula="si"
+          aria-haspopup="dialog"
+          onClick={() => setHoja({ tipo: 'brujula' })}
+        >
+          <span className="hoy-brujula-movil__ico" aria-hidden="true">
+            <Icono nombre="brujula" />
           </span>
-        </span>
-        <span className="hoy-brujula-movil__fin" aria-hidden="true">
-          <Icono nombre="siguiente" />
-        </span>
-      </button>
+          <span className="hoy-brujula-movil__texto">
+            <strong>Brújula del profe</strong>
+            <span>
+              {clase
+                ? `Ritmo de «${clase.nombre}», atajos y agenda de hoy`
+                : 'Ritmo de clase, atajos del grupo y agenda de hoy'}
+            </span>
+          </span>
+          <span className="hoy-brujula-movil__fin" aria-hidden="true">
+            <Icono nombre="siguiente" />
+          </span>
+        </button>
+      )}
 
-      <div className="hoy-layout">
+      <div className={sinGrupos ? 'hoy-layout hoy-layout--unico' : 'hoy-layout'}>
         <div className="hoy-principal">
           <Cargado carga={grupos}>
             {(lista) =>
               lista.length === 0 ? (
-                <>
-                  <Panel>
-                    <Vacio
-                      titulo="Todavía no tiene grupos"
-                      texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos."
-                    >
-                      <Boton variante="primario" icono="crear" ruta="/docente/grupos">
-                        Crear un grupo
-                      </Boton>
-                    </Vacio>
-                  </Panel>
-                  <Panel titulo="Herramientas de aula" fin={<span className="hoy-etiqueta">Sin internet</span>}>
-                    <div className="hoy-herramientas">
-                      <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'timer' })}>
-                        <span className="hoy-herramienta__ico" aria-hidden="true">
-                          {ilustracionTarjeta('temporizador') ? <img src={ilustracionTarjeta('temporizador')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="reloj" />}
-                        </span>
-                        <span>Temporizador</span>
-                      </button>
-                      <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'equipos' })}>
-                        <span className="hoy-herramienta__ico" aria-hidden="true">
-                          {ilustracionTarjeta('equipos') ? <img src={ilustracionTarjeta('equipos')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="grupos" />}
-                        </span>
-                        <span>Equipos</span>
-                      </button>
-                      <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
-                        <span className="hoy-herramienta__ico" aria-hidden="true">
-                          {ilustracionTarjeta('ruido') ? <img src={ilustracionTarjeta('ruido')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="microfono" />}
-                        </span>
-                        <span>Ruido</span>
-                      </button>
-                    </div>
-                  </Panel>
-                  <Panel titulo="Mientras tanto puede proyectar">
-                    <p className="sec">Los juegos y las láminas funcionan sin grupo ni cuenta, así que puede abrirlos de inmediato.</p>
-                    <div>
-                      <Boton icono="proyectar" ruta="/proyectar">
-                        Abrir proyectar
+                <div className="hoy-bienvenida">
+                  <section className="panel hoy-primer-grupo" aria-labelledby="hoy-primer-grupo-titulo">
+                    <div className="hoy-primer-grupo__cuerpo">
+                      <span className="hoy-primer-grupo__arte" aria-hidden="true">
+                        {ilustracionTarjeta('grupo') ? (
+                          <img src={ilustracionTarjeta('grupo')!} alt="" width={72} height={72} decoding="async" />
+                        ) : (
+                          <Icono nombre="grupos" />
+                        )}
+                      </span>
+                      <div className="hoy-primer-grupo__texto">
+                        <h2 id="hoy-primer-grupo-titulo" className="h2">
+                          Crear mi primer grupo
+                        </h2>
+                        <p className="sec">
+                          Cree su primer salón para recibir el código del grupo, agregar a los niños con sus nombres o apodos e imprimir sus tarjetas de acceso.
+                        </p>
+                      </div>
+                      <Boton variante="primario" icono="crear" ruta="/docente/grupos" ancho>
+                        Crear mi primer grupo
                       </Boton>
                     </div>
-                  </Panel>
-                </>
+                  </section>
+
+                  <a
+                    className="hoy-ayuda-pasos"
+                    href="/docente/ayuda"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      navegar('/docente/ayuda');
+                    }}
+                  >
+                    <span className="hoy-ayuda-pasos__ico" aria-hidden="true">
+                      <Icono nombre="ayuda" />
+                    </span>
+                    <span className="hoy-ayuda-pasos__texto">
+                      <strong>Cómo empezar en 4 pasos</strong>
+                      <span>Abra la guía rápida y la guía para imprimir en la página de Ayuda.</span>
+                    </span>
+                    <span className="hoy-ayuda-pasos__fin" aria-hidden="true">
+                      <Icono nombre="siguiente" />
+                    </span>
+                  </a>
+                </div>
               ) : (
                 grupoActivo && (
                   <>
@@ -683,7 +689,15 @@ function HoyContenido({
                             </div>
                           </>
                         ) : (
-                          <Hueco titulo="Aquí irá su próxima clase" texto="El tema, si es la clase 1 o la 2, y el planeador." />
+                          <Vacio
+                            titulo="Todavía no hay una clase programada"
+                            texto="Elija un tema en Cartillas o póngale fecha en Mi mes para verlo aquí listo para proyectar."
+                            personaje={null}
+                          >
+                            <Boton variante="primario" icono="planear" ruta="/docente/planear">
+                              Ir a Cartillas
+                            </Boton>
+                          </Vacio>
                         )}
                       </div>
                     </section>
@@ -813,7 +827,7 @@ function HoyContenido({
                         {ninos.length === 0 ? (
                           <Vacio
                             titulo={`Todavía no hay niños en ${grupoActivo.nombre}`}
-                            texto="Agregue los apodos en Grupo para ver aquí sus pelotas, marcar su ánimo y entregar estelas en un toque."
+                            texto="Agregue los nombres o apodos en Grupo para ver aquí sus pelotas, marcar su ánimo y entregar estelas en un toque."
                           >
                             <Boton variante="primario" icono="crear" ruta={rutaGrupo(grupoActivo.id)}>
                               Agregar niños
@@ -849,7 +863,12 @@ function HoyContenido({
                             </div>
 
                             {ninosFiltrados.length === 0 ? (
-                              <p className="meta">No hay niños en este filtro en este momento.</p>
+                              <div className="hoy-filtro-vacio">
+                                <p className="meta">No hay niños en este filtro en este momento.</p>
+                                <Boton variante="texto" onClick={() => setFiltro('todos')}>
+                                  Ver todos los niños
+                                </Boton>
+                              </div>
                             ) : (
                               <div className="hoy-cuadricula" data-cuadricula-hoy="si">
                                 {ninosFiltrados.map((n) => {
@@ -903,17 +922,19 @@ function HoyContenido({
         </div>
 
         {/* Columna derecha en PC: Brújula del profe + Hoy en Mi mes */}
-        <aside className="hoy-brujula" aria-label="Brújula del profe">
-          <Panel titulo="Brújula del profe" fin={<span className="meta">Guía rápida</span>}>
-            <ContenidoBrujula
-              clase={clase}
-              grupoActivo={grupoActivo}
-              alProyectar={() => abrirProyector('clase')}
-            />
-          </Panel>
+        {!sinGrupos && (
+          <aside className="hoy-brujula" aria-label="Brújula del profe">
+            <Panel titulo="Brújula del profe" fin={<span className="meta">Guía rápida</span>}>
+              <ContenidoBrujula
+                clase={clase}
+                grupoActivo={grupoActivo}
+                alProyectar={() => abrirProyector('clase')}
+              />
+            </Panel>
 
-          <HoyEnMiMes />
-        </aside>
+            <HoyEnMiMes />
+          </aside>
+        )}
       </div>
 
       {/* Avisos flotantes de Deshacer (5 segundos) */}

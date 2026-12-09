@@ -81,6 +81,7 @@
 .goma-respuesta h3 { margin: 0; font-size: 18px; line-height: 24px; color: var(--a-tinta); }
 .goma-respuesta p { margin: 0; line-height: 24px; }
 .goma-respuesta > .boton--primario { align-self: flex-start; }
+.goma-sin-resultados { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-3); }
 .goma-volver { align-self: flex-start; padding-left: 0; }
 /* Espacio para que el botón de Goma no tape lo último de la página. */
 @media screen { .contenido:has(> .goma-boton) { padding-bottom: calc(var(--alto-pestanas) + 88px + env(safe-area-inset-bottom)); } }

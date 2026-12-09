@@ -324,7 +324,21 @@ function Ventana({ lado, cerrar }: { lado: 'izq' | 'der'; cerrar: () => void }) 
           resultados.length ? (
             <Lista ids={resultados} />
           ) : (
-            <p className="meta">No encontré esa pregunta, así que pruebe con otra palabra o elija un tema.</p>
+            <div className="goma-sin-resultados">
+              <p className="meta">No encontré esa pregunta, así que pruebe con otra palabra o consulte toda la ayuda.</p>
+              <a
+                href="/docente/ayuda"
+                className="boton boton--secundario"
+                onClick={(e) => {
+                  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  navegar('/docente/ayuda');
+                  cerrar();
+                }}
+              >
+                Ver toda la ayuda
+              </a>
+            </div>
           )
         ) : nodo ? (
           <article className="goma-respuesta">

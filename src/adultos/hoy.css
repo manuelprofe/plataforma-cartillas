@@ -1078,9 +1078,135 @@
   justify-content: flex-start;
 }
 
+/* Primera visita sin grupos: una sola tarjeta grande + enlace a la Ayuda en 4 pasos */
+@media (min-width: 1024px) {
+  .hoy-layout--unico {
+    display: flex;
+    flex-direction: column;
+    max-width: 680px;
+  }
+}
+
+.hoy-bienvenida {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.hoy-primer-grupo {
+  border: 1.5px solid var(--z-profe-borde);
+  border-top: 4px solid var(--z-grupo);
+  box-shadow: var(--capa-2);
+}
+
+.hoy-primer-grupo__cuerpo {
+  padding: var(--e-6) var(--e-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-4);
+}
+
+.hoy-primer-grupo__arte {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--z-grupo-suave);
+  color: var(--z-grupo);
+  border: 1px solid var(--a-linea);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+}
+
+.hoy-primer-grupo__arte img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hoy-primer-grupo__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.hoy-primer-grupo__texto h2 {
+  font-family: var(--f-marca);
+  color: var(--z-grupo);
+}
+
+.hoy-ayuda-pasos {
+  min-height: 68px;
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-1);
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  color: var(--a-texto);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: border-color var(--m-rapido) var(--m-curva), background-color var(--m-rapido) var(--m-curva);
+}
+
+.hoy-ayuda-pasos:hover {
+  border-color: var(--z-hoy);
+  background: var(--z-hoy-suave);
+}
+
+.hoy-ayuda-pasos__ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--z-hoy-suave);
+  color: var(--z-hoy);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.hoy-ayuda-pasos__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hoy-ayuda-pasos__texto strong {
+  font: 700 16px/1.25 var(--f-marca);
+  color: var(--z-hoy);
+}
+
+.hoy-ayuda-pasos__texto span {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--a-texto-2);
+}
+
+.hoy-ayuda-pasos__fin {
+  color: var(--z-hoy);
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.hoy-filtro-vacio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nino-pelota-card--animar { animation: none; }
   .hoy-ruido__relleno { transition: none; }
+  .hoy-ayuda-pasos { transition: none; }
 }
 @media print {
   .proyector-hoy,

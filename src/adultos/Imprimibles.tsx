@@ -91,7 +91,14 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
       </div>
       {elegidos.length === 0 ? (
         <Panel>
-          <Vacio titulo="No hay tarjetas para imprimir" texto="Agregue niños al grupo y vuelva aquí." />
+          <Vacio
+            titulo="Todavía no hay tarjetas para imprimir"
+            texto="Todavía no hay niños en este grupo, así que puede agregarlos con sus nombres o apodos y volver aquí para sacar sus tarjetas."
+          >
+            <Boton variante="primario" icono="crear" ruta={rutaGrupo(grupo.id)}>
+              Agregar niños
+            </Boton>
+          </Vacio>
         </Panel>
       ) : (
         <>
@@ -142,12 +149,15 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
 /** Cuántas fechas lleva la lista: ocho clases bastan para un período. */
 const FECHAS = 8;
 
-export function ListaEstrellas({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[] }) {
+export function ListaEstrellas({ grupo, ninos, soloLectura = false }: { grupo: GrupoDoc; ninos: Nino[]; soloLectura?: boolean }) {
   useTitulo(`Lista · ${grupo.nombre}`);
+  const volver = soloLectura
+    ? { ruta: '/docente/grupos', etiqueta: 'Mis grupos' }
+    : { ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` };
   return (
     <>
       <div className="no-imprimir">
-        <Encabezado titulo="Lista para calcomanías" meta="En orden alfabético, con casillas para participar y colaborar por fecha." volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
+        <Encabezado titulo="Lista para calcomanías" meta="En orden alfabético, con casillas para participar y colaborar por fecha." volver={volver} />
         {ninos.length > 0 && (
           <div className="imprimir-cabeza">
             <Boton variante="primario" icono="imprimir" onClick={() => window.print()}>
@@ -158,7 +168,20 @@ export function ListaEstrellas({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[
       </div>
       {ninos.length === 0 ? (
         <Panel>
-          <Vacio titulo="No hay niños en la lista" texto="Agregue niños al grupo y vuelva aquí." />
+          <Vacio
+            titulo="Todavía no hay niños en esta lista"
+            texto={
+              soloLectura
+                ? 'Este grupo archivado no tiene niños registrados para imprimir la lista.'
+                : 'Todavía no hay niños en este grupo, así que puede agregarlos con sus nombres o apodos para imprimir la lista de calcomanías.'
+            }
+          >
+            {!soloLectura && (
+              <Boton variante="primario" icono="crear" ruta={rutaGrupo(grupo.id)}>
+                Agregar niños
+              </Boton>
+            )}
+          </Vacio>
         </Panel>
       ) : (
         <div className="imprimible lista-hoja">

@@ -1,13 +1,13 @@
-// Docente (esqueleto §2, tanda 4): Inicio, Mis grupos, un Grupo (código, niños, autorización, PIN,
+// Docente (esqueleto §2, tanda 4): Mis grupos, un Grupo (código, niños, autorización, PIN,
 // personaje, archivar) y Dar estrellas. Lo imprimible vive en Imprimibles.tsx.
-// Inicio y Mis grupos nunca muestran apodos; solo el grupo y las estrellas los muestran, y ambos
+// Mis grupos nunca muestra apodos; solo el grupo y las estrellas los muestran, y ambos
 // van detrás de la cortina si se proyectó hace poco desde este aparato.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import './docente.css';
 import { navegar } from '../navegacion';
-import { Boton, Encabezado, Enlace, Fila, Hueco, Panel, Farol, RejillaTarjetas, TarjetaNav, Vacio } from './base';
+import { AvisoEncabezado, Boton, Encabezado, Enlace, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
-import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, nombreColegio, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, type GrupoDoc, type Nino, type Paquete } from './docente';
+import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
 import { darEstrellas, deshacer, olvidarRechazo, useCola, type Motivo } from './estrellas';
 import { Calcomania } from '../Calcomania';
@@ -17,170 +17,10 @@ import { AvanceGrupo } from './tablero/AvanceGrupo';
 import { InformePeriodo } from './tablero/Informe';
 import { TareasGrupo } from './PanelTareas';
 import { PanelMiDia } from './PanelMiDia';
-import { HoyEnMiMes } from './calendario/MiMes';
-import { FraseDelDia } from './goma/Goma';
-import { cargarIndice, cargarTema } from '../materiales/datos';
-import { cargarPlan, diaDeClase, farolClase, proximaClase, type PlanTema } from './planGrupo';
 
 const SIN_INTERNET = 'Necesita internet';
 
-/**
- * La próxima clase del primer grupo según su plan (tema, clase 1 o 2 y fecha). Sin plan, el primer
- * tema con materiales, para invitar a planearlo.
- */
-async function proximaDelGrupo(g: GrupoDoc) {
-  const [indice, plan] = await Promise.all([cargarIndice(), cargarPlan(g.id, cartillaDeGrupo(g)).catch(() => [] as PlanTema[])]);
-  const proxima = proximaClase(plan);
-  const e = (proxima && indice.temas.find((t) => t.id === proxima.tema)) || indice.temas.find((t) => t.estado === 'listo');
-  if (!e) throw new Error('sin temas');
-  const doc = e.estado === 'listo' ? await cargarTema(e) : undefined;
-  const clases = doc?.materiales.filter((m) => m.tipo === 'planeador').map((m) => m.titulo) ?? [];
-  return {
-    id: e.id,
-    nombre: e.nombre,
-    titulo: e.titulo,
-    proxima: proxima && proxima.tema === e.id ? proxima : null,
-    fila: plan.find((p) => p.tema_id === e.id),
-    clases,
-  };
-}
-
-const hoyEscrito = () => {
-  const t = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  return t.charAt(0).toUpperCase() + t.slice(1);
-};
-
 const rutaGrupo = (id: string, sub = '') => `/docente/grupos/${encodeURIComponent(id)}${sub}`;
-
-// ---------------------------------------------------------------- Inicio
-
-export function DocenteInicio({ colegioId }: { colegioId: string | null }) {
-  useTitulo('Inicio');
-  const grupos = useCarga(cargarGrupos, 'grupos');
-  const colegio = useCarga(() => nombreColegio(colegioId).catch(() => null), 'colegio');
-  const cola = useCola();
-  const primero = useCarga(async () => {
-    const lista = await cargarGrupos();
-    return lista[0] ? proximaDelGrupo(lista[0]) : null;
-  }, 'proxima-clase');
-  return (
-    <>
-      <Encabezado titulo="Inicio" meta={colegio.datos ? `${hoyEscrito()} · ${colegio.datos}` : hoyEscrito()} />
-      <FraseDelDia />
-      <Cargado carga={grupos}>
-        {(lista) =>
-          lista.length === 0 ? (
-            <>
-              <Panel>
-                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos.">
-                  <Boton variante="primario" icono="crear" ruta="/docente/grupos">
-                    Crear un grupo
-                  </Boton>
-                </Vacio>
-              </Panel>
-              <Panel titulo="Mientras tanto puede proyectar">
-                <p className="sec">Los juegos y las láminas no necesitan grupo ni cuenta.</p>
-                <div>
-                  <Boton icono="proyectar" ruta="/proyectar">
-                    Abrir proyectar
-                  </Boton>
-                </div>
-              </Panel>
-            </>
-          ) : (
-            <>
-              <Panel
-                titulo={`Próxima clase · ${lista[0].nombre}`}
-                fin={
-                  <span className="faroles">
-                    <Farol estado={farolClase(primero.datos?.fila, 1)} de="Clase 1" />
-                    <Farol estado={farolClase(primero.datos?.fila, 2)} de="Clase 2" />
-                  </span>
-                }
-              >
-                {primero.datos ? (
-                  <>
-                    {primero.datos.proxima ? (
-                      <p className="proxima-clase">
-                        <strong>
-                          {diaDeClase(primero.datos.proxima.fecha)} · Clase {primero.datos.proxima.clase}
-                        </strong>
-                        {primero.datos.proxima.atrasada && <span className="meta"> · aún sin marcar como dada</span>}
-                      </p>
-                    ) : (
-                      <p className="sec">Su grupo {lista[0].nombre} no tiene tema planeado, así que puede empezar por el primero:</p>
-                    )}
-                    <p>
-                      <strong>{primero.datos.nombre}</strong> <span className="meta">· {primero.datos.titulo}</span>
-                    </p>
-                    {primero.datos.clases.length > 0 && (
-                      <p className="sec">{primero.datos.proxima ? primero.datos.clases[primero.datos.proxima.clase - 1] ?? primero.datos.clases.join('. ') : primero.datos.clases.join('. ')}</p>
-                    )}
-                    <div className="atajos">
-                      <Boton variante="primario" icono="proyectar" ruta={`/proyectar/${primero.datos.id}`}>
-                        Proyectar {primero.datos.nombre.toLowerCase()}
-                      </Boton>
-                      <Boton icono="planear" ruta={`/docente/planear/${primero.datos.id}`}>
-                        {primero.datos.proxima ? 'Ver el planeador' : 'Planear el primer tema'}
-                      </Boton>
-                    </div>
-                  </>
-                ) : (
-                  <Hueco titulo="Aquí irá su próxima clase" texto="El tema, si es la clase 1 o la 2, y el planeador." />
-                )}
-              </Panel>
-              <HoyEnMiMes />
-              <div className="atajos atajos--cuatro">
-                <Boton variante="primario" icono="proyectar" ruta="/proyectar">
-                  Proyectar
-                </Boton>
-                <Boton icono="estrella" ruta={rutaGrupo(lista[0].id, '/estrellas')}>
-                  Dar calcomanías
-                </Boton>
-                <Boton icono="lista" ruta={rutaGrupo(lista[0].id)}>
-                  Lista de {lista[0].nombre}
-                </Boton>
-                <Boton icono="imprimir" ruta={rutaGrupo(lista[0].id, '/lista')}>
-                  Imprimir lista
-                </Boton>
-                <Boton icono="uso" ruta={rutaGrupo(lista[0].id, '/avance')}>
-                  Avance de {lista[0].nombre} en los juegos
-                </Boton>
-              </div>
-              {cola.porSubir > 0 && (
-                <Panel filas>
-                  <Fila icono="subir" titulo={`${cola.porSubir} ${cola.porSubir === 1 ? 'calcomanía' : 'calcomanías'} por subir`} detalle="Suben solas cuando hay señal" />
-                </Panel>
-              )}
-              {cola.rechazo && <Rechazo texto={cola.rechazo} />}
-              {lista.length > 1 && (
-                <p className="meta otros-grupos">
-                  Otros grupos:{' '}
-                  {lista.slice(1).map((g, i) => (
-                    <span key={g.id}>
-                      {i > 0 && ', '}
-                      <Enlace ruta={rutaGrupo(g.id)}>{g.nombre}</Enlace>
-                    </span>
-                  ))}
-                </p>
-              )}
-            </>
-          )
-        }
-      </Cargado>
-      <Panel titulo="Primeros pasos" filas>
-        <Fila ruta="/docente/biblioteca" icono="documento" titulo="Biblioteca" detalle="La historia, recursos por tema, actividades y fundamentos" />
-        <a className="fila" href="/guias/guia-docentes.pdf" target="_blank" rel="noopener">
-          <Icono nombre="descargar" />
-          <span className="fila__texto">
-            <span>Guía rápida para docentes</span>
-            <span className="meta">PDF de dos páginas</span>
-          </span>
-        </a>
-      </Panel>
-    </>
-  );
-}
 
 function Rechazo({ texto }: { texto: string }) {
   return (
@@ -205,7 +45,22 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
               <div className="adultos-col">
                 {lista.length === 0 ? (
                   <Panel>
-                    <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos, aunque si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
+                    <Vacio
+                      titulo="Todavía no tiene grupos"
+                      texto="Cree su primer grupo para obtener el código que los niños usan en casa y luego agregue sus apodos, aunque si su coordinador ya debía asignarle uno, pídaselo para que aparezca aquí."
+                    >
+                      <Boton
+                        variante="primario"
+                        icono="crear"
+                        onClick={() => {
+                          const campo = document.getElementById('grupo-nombre');
+                          campo?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                          campo?.focus();
+                        }}
+                      >
+                        Crear mi primer grupo
+                      </Boton>
+                    </Vacio>
                   </Panel>
                 ) : (
                   <RejillaTarjetas>
@@ -237,7 +92,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
   );
 }
 
-/** Grupos archivados: ya no dejan entrar, pero su avance sigue en los tableros y se pueden traer de vuelta. */
+/** Grupos archivados: ya no dejan entrar, pero su avance sigue disponible en solo lectura y se pueden traer de vuelta. */
 function Archivados({ sinRed, alCambiar }: { sinRed: boolean; alCambiar: () => void }) {
   const archivados = useCarga(gruposArchivados, 'grupos-archivados');
   const [error, setError] = useState<string>();
@@ -248,21 +103,31 @@ function Archivados({ sinRed, alCambiar }: { sinRed: boolean; alCambiar: () => v
       <ul className="lista">
         {lista.map((g) => (
           <li key={g.id} className="item archivado">
-            <span>
+            <span className="item__texto">
               <strong>{g.nombre}</strong>
-              <span className="meta"> · {g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · archivado el {fechaCorta(g.archivado_en.slice(0, 10))}</span>
+              <span className="meta">
+                {g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · archivado el {fechaCorta(g.archivado_en.slice(0, 10))}
+              </span>
             </span>
-            <Boton
-              disabled={sinRed}
-              onClick={() =>
-                void archivarGrupo(g.id, false).then(
-                  () => (archivados.recargar(), alCambiar()),
-                  (e) => setError(textoAccion(e)),
-                )
-              }
-            >
-              Sacar del archivo
-            </Boton>
+            <div className="item__acciones">
+              <Boton icono="uso" ruta={rutaGrupo(g.id, '/avance')}>
+                Ver avance
+              </Boton>
+              <Boton icono="documento" ruta={rutaGrupo(g.id, '/informe')}>
+                Informe de periodo
+              </Boton>
+              <Boton
+                disabled={sinRed}
+                onClick={() =>
+                  void archivarGrupo(g.id, false).then(
+                    () => (archivados.recargar(), alCambiar()),
+                    (e) => setError(textoAccion(e)),
+                  )
+                }
+              >
+                Sacar del archivo
+              </Boton>
+            </div>
           </li>
         ))}
       </ul>
@@ -307,111 +172,254 @@ function FormGrupo({ sinRed }: { sinRed: boolean }) {
 
 // ---------------------------------------------------------------- Un grupo
 
-/** Rutas bajo /docente/grupos/:g: el grupo, sus estrellas y lo imprimible. */
-export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolean }) {
+/** Rutas bajo /docente/grupos/:g: el grupo, sus estrellas, avance, informe y lo imprimible. */
+export function PaginaGrupo({
+  resto,
+  sinRed,
+  colegioId,
+  docente,
+}: {
+  resto: string[];
+  sinRed: boolean;
+  colegioId?: string | null;
+  docente?: string;
+}) {
   const id = decodeURIComponent(resto[0]);
   const sub = resto[1] ?? '';
   const grupos = useCarga(cargarGrupos, 'grupos');
+  const archivadosCarga = useCarga(gruposArchivados, 'grupos-archivados');
   const todos = useCarga(() => cargarNinos(id), `ninos-${id}`);
-  // Los archivados no cuentan en el grupo: solo se ven abajo, para devolverlos.
+  const [sacando, setSacando] = useState(false);
+  const [errorSacar, setErrorSacar] = useState<string>();
+
+  // Los niños archivados no cuentan en el grupo: solo se ven abajo, para devolverlos.
   const ninos = { ...todos, datos: todos.datos?.filter((n) => !n.archivado_en) };
   const archivadosNinos = todos.datos?.filter((n) => n.archivado_en) ?? [];
-  const grupo = grupos.datos?.find((g) => g.id === id);
+  const grupoActivo = grupos.datos?.find((g) => g.id === id);
+  const grupoArch = !grupoActivo ? archivadosCarga.datos?.find((g) => g.id === id && g.archivado_en) : undefined;
+  const esArchivado = Boolean(grupoArch);
+  const grupo: GrupoDoc | undefined =
+    grupoActivo ??
+    (grupoArch
+      ? {
+          id: grupoArch.id,
+          nombre: grupoArch.nombre,
+          grado: grupoArch.grado,
+          colegio_id: colegioId ?? '',
+          codigo: '',
+          ninos: ninos.datos?.length ?? 0,
+        }
+      : undefined);
+
   // Los personajes son los de la cartilla del grupo: se piden cuando se sabe cuál es.
   const cartilla = grupo ? cartillaDeGrupo(grupo) : '';
   const paquete = useCarga(() => (cartilla ? cargarPaquete(cartilla) : new Promise<Paquete>(() => {})), `paquete-${cartilla}`);
   useTitulo(grupo ? `Grupo ${grupo.nombre}` : 'Grupo');
 
-  if (grupos.datos && !grupo)
+  const listoBuscando = Boolean(grupos.datos && archivadosCarga.datos);
+  if (listoBuscando && !grupo)
     return (
       <>
         <Encabezado titulo="Grupo" volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }} />
         <Panel>
-          <Vacio titulo="No se encontró este grupo" texto="Puede que ya no sea suyo, así que vuelva a Mis grupos." />
+          <Vacio titulo="No se encontró este grupo" texto="Puede que ya no sea suyo o que haya cambiado el enlace, así que vuelva a Mis grupos para elegirlo.">
+            <Boton variante="primario" icono="volver" ruta="/docente/grupos">
+              Volver a Mis grupos
+            </Boton>
+          </Vacio>
         </Panel>
       </>
     );
-  if (!grupo || !paquete.datos || !ninos.datos)
+  if (!grupo || !paquete.datos || !ninos.datos) {
+    const pendiente = !grupos.datos ? grupos : !grupo ? archivadosCarga : !paquete.datos ? paquete : todos;
     return (
       <>
         <Encabezado titulo="Grupo" volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }} />
-        <Cargado carga={(!grupo ? grupos : !paquete.datos ? paquete : todos) as typeof grupos}>{() => null}</Cargado>
+        <Cargado carga={pendiente as typeof grupos}>{() => null}</Cargado>
       </>
     );
+  }
+
+  const sacarDelArchivo = () => {
+    setSacando(true);
+    setErrorSacar(undefined);
+    void archivarGrupo(grupo.id, false).then(
+      () => {
+        grupos.recargar();
+        archivadosCarga.recargar();
+        setSacando(false);
+      },
+      (e) => {
+        setErrorSacar(textoAccion(e));
+        setSacando(false);
+      },
+    );
+  };
+
   return (
     <ConCortina>
-      {sub === 'estrellas' ? (
-        <Estrellas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} />
-      ) : sub === 'tarjetas' ? (
-        <Tarjetas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} solo={resto[2]} sinRed={sinRed} />
-      ) : sub === 'avance' ? (
-        <AvanceGrupo grupo={grupo} ninos={ninos.datos} />
+      <AvisoEncabezado.Provider value={esArchivado && (
+        <div className="nota nota--archivo no-imprimir" role="status">
+          <div className="nota--archivo__fila">
+            <p>Este grupo está archivado, por eso lo ve en modo de solo lectura y puede sacarlo del archivo cuando lo necesite.</p>
+            <Boton disabled={sinRed || sacando} onClick={sacarDelArchivo}>
+              {sinRed ? SIN_INTERNET : sacando ? 'Sacando…' : 'Sacar del archivo'}
+            </Boton>
+          </div>
+          {errorSacar && (
+            <p className="mensaje mensaje--error" role="alert">
+              {errorSacar}
+            </p>
+          )}
+        </div>
+      )}>
+      {sub === 'avance' ? (
+        <AvanceGrupo grupo={grupo} ninos={ninos.datos} soloLectura={esArchivado} />
       ) : sub === 'informe' ? (
-        <InformePeriodo grupo={grupo} ninos={ninos.datos} />
+        <InformePeriodo grupo={grupo} ninos={ninos.datos} docente={docente} soloLectura={esArchivado} />
       ) : sub === 'lista' ? (
-        <ListaEstrellas grupo={grupo} ninos={ninos.datos} />
-      ) : sub === 'mi-dia' ? (
+        <ListaEstrellas grupo={grupo} ninos={ninos.datos} soloLectura={esArchivado} />
+      ) : !esArchivado && sub === 'estrellas' ? (
+        <Estrellas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} />
+      ) : !esArchivado && sub === 'tarjetas' ? (
+        <Tarjetas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} solo={resto[2]} sinRed={sinRed} />
+      ) : !esArchivado && sub === 'mi-dia' ? (
         <PanelMiDia grupo={grupo} ninos={ninos.datos} sinRed={sinRed} volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
       ) : (
-        <Grupo grupo={grupo} ninos={ninos.datos} archivados={archivadosNinos} paquete={paquete.datos} sinRed={sinRed} recargar={() => (todos.recargar(), grupos.recargar())} />
+        <Grupo
+          grupo={grupo}
+          ninos={ninos.datos}
+          archivados={archivadosNinos}
+          paquete={paquete.datos}
+          sinRed={sinRed}
+          soloLectura={esArchivado}
+          recargar={() => (todos.recargar(), grupos.recargar())}
+        />
       )}
+      </AvisoEncabezado.Provider>
     </ConCortina>
   );
 }
 
-function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo: GrupoDoc; ninos: Nino[]; archivados: Nino[]; paquete: Paquete; sinRed: boolean; recargar: () => void }) {
+function Grupo({
+  grupo,
+  ninos,
+  archivados,
+  paquete,
+  sinRed,
+  soloLectura,
+  recargar,
+}: {
+  grupo: GrupoDoc;
+  ninos: Nino[];
+  archivados: Nino[];
+  paquete: Paquete;
+  sinRed: boolean;
+  soloLectura: boolean;
+  recargar: () => void;
+}) {
   const [errorArchivo, setErrorArchivo] = useState<string>();
   const campo = useRef<HTMLTextAreaElement>(null);
+  const tareasRef = useRef<HTMLDivElement>(null);
   const sinAutorizar = ninos.filter((n) => !n.autorizacion).length;
+
+  const irAAgregar = () => {
+    campo.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    campo.current?.focus();
+  };
+
+  const irATareas = () => {
+    tareasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <>
-      <Encabezado titulo={`Grupo ${grupo.nombre}`} meta={`${grupo.grado === 'Preescolar' ? grupo.grado : `Grado ${grupo.grado}`} · ${ninos.length} ${ninos.length === 1 ? 'niño' : 'niños'}`} volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }} />
-      <Panel titulo="Código del grupo">
-        <p className="codigo-grande" aria-label={`Código ${grupo.codigo.split('').join(' ')}`}>
-          {grupo.codigo}
-        </p>
-        <p className="meta">Va en la tarjeta de cada niño y en su QR. Solo muestra a los niños con autorización; para entrar hace falta además su PIN.</p>
-        <div className="acciones">
-          <Boton variante="primario" icono="estrella" ruta={rutaGrupo(grupo.id, '/estrellas')}>
-            Dar calcomanías
-          </Boton>
-          <Boton icono="uso" ruta={rutaGrupo(grupo.id, '/avance')}>
-            Ver avance
-          </Boton>
-          <Boton icono="buzon" ruta={rutaGrupo(grupo.id, '/mi-dia')}>
-            Mi día y buzón
-          </Boton>
-          <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/informe')}>
-            Informe de periodo
-          </Boton>
-          <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/tarjetas')}>
-            Imprimir tarjetas
-          </Boton>
-          <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/lista')}>
-            Imprimir lista
-          </Boton>
-        </div>
-      </Panel>
+      <Encabezado
+        titulo={`Grupo ${grupo.nombre}`}
+        meta={`${grupo.grado === 'Preescolar' ? grupo.grado : `Grado ${grupo.grado}`} · ${ninos.length} ${ninos.length === 1 ? 'niño' : 'niños'}`}
+        volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }}
+      />
 
-      <div className="adultos-par">
+      {/* Accesos directos en un solo toque: 2 por fila en celular y 1 sola fila en computador */}
+      <RejillaTarjetas className={soloLectura ? 'grupo-atajos grupo-atajos--archivo' : 'grupo-atajos'}>
+        <TarjetaNav ruta={rutaGrupo(grupo.id, '/avance')} icono="uso" titulo="Avance" detalle="Progreso y Excel" />
+        <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} ilustracion="informe" icono="documento" titulo="Informe" detalle="Periodo y familias" />
+        {!soloLectura && (
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/tarjetas')} icono="imprimir" titulo="Tarjetas" detalle="Imprimir QR y PIN" />
+        )}
+        {!soloLectura && (
+          <TarjetaNav alTocar={irATareas} ilustracion="tareas" icono="mochila" titulo="Tareas" detalle="Juegos para casa" />
+        )}
+        {!soloLectura && (
+          <TarjetaNav ruta="/proyectar" ilustracion="proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos en el salón" />
+        )}
+        {soloLectura && (
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/lista')} icono="imprimir" titulo="Imprimir lista" detalle="Lista en papel" />
+        )}
+      </RejillaTarjetas>
+
+      {!soloLectura && (
+        <Panel titulo="Código del grupo">
+          <p className="codigo-grande" aria-label={`Código ${grupo.codigo.split('').join(' ')}`}>
+            {grupo.codigo}
+          </p>
+          <p className="meta">Va en la tarjeta de cada niño y en su QR, aunque solo muestra a los niños con autorización y para entrar hace falta además su PIN.</p>
+          <div className="acciones">
+            <Boton variante="primario" icono="estrella" ruta={rutaGrupo(grupo.id, '/estrellas')}>
+              Dar calcomanías
+            </Boton>
+            <Boton icono="buzon" ruta={rutaGrupo(grupo.id, '/mi-dia')}>
+              Mi día y buzón
+            </Boton>
+            <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/lista')}>
+              Imprimir lista
+            </Boton>
+          </div>
+        </Panel>
+      )}
+
+      <div className={soloLectura ? 'adultos-col' : 'adultos-par'}>
         <div className="adultos-col">
           <Panel titulo="Niños" filas>
             {ninos.length === 0 ? (
               <div className="panel__relleno">
-                <Vacio titulo={`Aquí aparecerán los niños de ${grupo.nombre}`} texto="Escriba solo el apodo o el primer nombre, sin apellidos.">
-                  <Boton variante="primario" icono="crear" onClick={() => campo.current?.focus()}>
-                    Agregar niños
-                  </Boton>
+                <Vacio
+                  titulo={`Todavía no hay niños en ${grupo.nombre}`}
+                  texto={
+                    soloLectura
+                      ? 'Este grupo archivado no tiene niños registrados.'
+                      : 'Puede agregarlos con sus nombres o apodos, sin apellidos.'
+                  }
+                >
+                  {!soloLectura && (
+                    <Boton variante="primario" icono="crear" onClick={irAAgregar}>
+                      Agregar niños
+                    </Boton>
+                  )}
                 </Vacio>
               </div>
             ) : (
               <>
                 <ul className="lista">
-                  {ninos.map((n) => (
-                    <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
-                  ))}
+                  {ninos.map((n) =>
+                    soloLectura ? (
+                      <li key={n.id} className="nino">
+                        <div className="nino__fila">
+                          <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                          <span className="nino__texto">
+                            <span className="nino__apodo">{n.apodo}</span>
+                            <span className={n.autorizacion ? 'meta' : 'meta meta--aviso'}>
+                              {n.autorizacion ? `Autorización: ${fechaCorta(n.autorizacion)}` : 'Sin autorización marcada'}
+                            </span>
+                          </span>
+                        </div>
+                      </li>
+                    ) : (
+                      <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
+                    ),
+                  )}
                 </ul>
-                {sinAutorizar > 0 && (
+                {!soloLectura && sinAutorizar > 0 && (
                   <p className="meta panel__relleno">
                     {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada, y sin ella no entra con tarjeta, aunque juega sin cuenta y en clase hace todo igual.
                   </p>
@@ -420,7 +428,7 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
             )}
           </Panel>
 
-          {archivados.length > 0 && (
+          {!soloLectura && archivados.length > 0 && (
             <Panel titulo="Niños archivados" filas>
               <ul className="lista">
                 {archivados.map((n) => (
@@ -439,27 +447,31 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
           )}
         </div>
 
-        <div className="adultos-col">
-          <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
+        {!soloLectura && (
+          <div className="adultos-col">
+            <div ref={tareasRef}>
+              <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
+            </div>
 
-          <Panel titulo="Agregar niños">
-            <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
-          </Panel>
+            <Panel titulo="Agregar niños">
+              <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
+            </Panel>
 
-          <Panel titulo="Archivar el grupo">
-            <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
-            <Confirmar
-              etiqueta="Archivar el grupo"
-              pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
-              si="Sí, archivar"
-              disabled={sinRed}
-              alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
-            />
-            <p className="mensaje mensaje--error" role="alert">
-              {errorArchivo}
-            </p>
-          </Panel>
-        </div>
+            <Panel titulo="Archivar el grupo">
+              <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
+              <Confirmar
+                etiqueta="Archivar el grupo"
+                pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
+                si="Sí, archivar"
+                disabled={sinRed}
+                alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
+              />
+              <p className="mensaje mensaje--error" role="alert">
+                {errorArchivo}
+              </p>
+            </Panel>
+          </div>
+        )}
       </div>
     </>
   );
@@ -657,7 +669,10 @@ function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; 
       {cola.rechazo && <Rechazo texto={cola.rechazo} />}
       {ninos.length === 0 ? (
         <Panel>
-          <Vacio titulo="Todavía no hay niños" texto="Cuando agregue niños al grupo podrá darles calcomanías aquí.">
+          <Vacio
+            titulo="Todavía no hay niños en este grupo"
+            texto="Puede agregarlos con sus nombres o apodos para entregarles calcomanías en clase."
+          >
             <Boton variante="primario" icono="crear" ruta={rutaGrupo(grupo.id)}>
               Agregar niños
             </Boton>

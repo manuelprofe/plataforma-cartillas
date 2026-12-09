@@ -244,20 +244,20 @@ try {
     const { c, p, errores } = await abrir(navegador, base);
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
-    await p.waitForSelector('text=Todavía no tiene grupos');
+    await p.waitForSelector('h2:has-text("Crear mi primer grupo")');
     await foto(p, '07-sin-grupos-390');
-    await p.click('main >> text=Crear un grupo');
+    await p.click('main >> a:has-text("Crear mi primer grupo")');
     await p.waitForSelector('h1:has-text("Mis grupos")');
     // La lista llega después del título: se espera a que cargue antes de leerla.
     await p.waitForSelector('text=Todavía no tiene grupos').catch(() => {});
-    comprobar((await texto(p)).includes('pídaselo a él'), 'sin grupos explica a quién pedirlo (el coordinador)');
+    comprobar((await texto(p)).includes('pídaselo para que aparezca'), 'sin grupos explica a quién pedirlo (el coordinador)');
     await p.click('button:has-text("Crear grupo")');
     comprobar((await p.locator('#grupo-nombre').inputValue()) === '' && (await texto(p)).includes('Escriba el nombre del grupo'), 'crear sin nombre pide el nombre');
     await p.fill('#grupo-nombre', '3B');
     await p.click('button:has-text("Crear grupo")');
     await p.waitForSelector('h1:has-text("Grupo 3B")');
     comprobar(ruta(p) === '/docente/grupos/g1' && (await p.locator('.codigo-grande').innerText()) === 'K7M2P', 'crea su grupo y ve el código K7M2P');
-    comprobar((await texto(p)).includes('Aquí aparecerán los niños de 3B'), 'grupo vacío: texto del esqueleto');
+    comprobar((await texto(p)).includes('Todavía no hay niños en 3B'), 'grupo vacío: texto del esqueleto');
     await foto(p, '08-grupo-vacio-390');
 
     // Lista pegada con numeración, un repetido y un apodo largo aparte.
@@ -342,7 +342,7 @@ try {
     await c.setOffline(false);
 
     // Tarjetas del grupo: PIN solo al imprimir; 9 niños → 2 hojas (8 por hoja); lista en orden.
-    await p.click('text=Imprimir tarjetas');
+    await p.click('main >> a:has-text("Imprimir QR y PIN")');
     await p.waitForSelector('.tarjetas');
     const hay = await p.locator('.tarjeta').count();
     comprobar(hay === 9 - 0 && (await texto(p)).includes('Sin autorización marcada'), `tarjetas con PIN de esta sesión: ${hay}, avisa quiénes no tienen autorización`);

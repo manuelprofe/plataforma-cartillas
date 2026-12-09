@@ -14,6 +14,7 @@ import { Campo, Cargado, correoValido, useCarga, useTitulo } from './comun';
 import { PaginaDueno } from './Plataforma';
 import { MisGrupos, PaginaGrupo } from './PanelDocente';
 import { PanelHoy } from './PanelHoy';
+import { AyudaDocente } from './AyudaDocente';
 import { PaginaMiDiaDocente } from './PanelMiDia';
 import { InformePeriodo } from './tablero/Informe';
 import { ConCortina } from './docenteComun';
@@ -629,7 +630,7 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
     case '':
       return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />;
     case 'grupos':
-      return mas[0] ? <PaginaGrupo resto={mas} sinRed={sinRed} /> : <MisGrupos sinRed={sinRed} />;
+      return mas[0] ? <PaginaGrupo resto={mas} sinRed={sinRed} colegioId={cuenta.perfil.colegio_id} docente={cuenta.perfil.nombre} /> : <MisGrupos sinRed={sinRed} />;
     case 'planear':
       if (mas[0] === 'tema') return <TemaPensum cartilla={mas[1] ?? ''} unidad={mas[2] ?? ''} />;
       if (mas[0] === 'armar') return mas[1] ? <PlaneacionArmada id={mas[1]} /> : <Armador />;
@@ -647,7 +648,7 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
     case 'informe':
       return <PaginaInformeDocente docente={cuenta.perfil.nombre} />;
     case 'ayuda':
-      return <SeccionVacia titulo="Ayuda" hueco="Aquí irá la guía de uso de la plataforma" ilustracion="ayuda" />;
+      return <AyudaDocente sinRed={sinRed} />;
     case 'cuenta':
       return <MiCuenta cuenta={cuenta} />;
     case 'mas':

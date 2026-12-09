@@ -55,7 +55,7 @@ try {
     const errores = [];
     p.on('pageerror', (e) => errores.push(String(e)));
     await p.goto(url('/docente/grupos/g1'));
-    await p.click('a:has-text("Informe de periodo")');
+    await p.click('main >> a:has-text("Periodo y familias")');
     await p.waitForSelector('.informe-grupo .t-cifra');
     const cifras = await p.locator('.informe-grupo .t-cifra').allInnerTexts();
     comprobar(cifras[0].startsWith('3') && cifras[0].includes('de 5'), `${ancho}: practicaron 3 de 5 con autorización (${cifras[0].replace(/\n/g, ' ')})`);

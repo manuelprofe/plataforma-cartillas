@@ -2,7 +2,7 @@
 // la cartilla como tarea, ver cuántos niños ya lo jugaron y quiénes, y quitarla.
 // Si la base todavía no tiene la migración 016, el panel lo dice en una línea y no hace nada más.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Boton, Panel } from './base';
+import { Boton, Panel, Vacio } from './base';
 import { CampoOpciones, Confirmar, textoAccion, useCarga } from './comun';
 import { cartillaDeGrupo, hoyCo, type GrupoDoc, type Nino } from './docente';
 import { fechaCorta } from './docenteComun';
@@ -39,7 +39,27 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
       ) : !tareas.datos ? (
         <p className="meta panel__relleno">Cargando tareas…</p>
       ) : tareas.datos.length === 0 ? (
-        <p className="meta panel__relleno">Aún no hay tareas, así que deje un juego para que los niños lo jueguen en casa, y usted verá quién ya lo hizo.</p>
+        <div className="panel__relleno">
+          <Vacio
+            titulo="Todavía no ha dejado tareas"
+            texto="Elija un juego en el formulario de abajo para enviarlo a casa, y aquí verá quién ya lo jugó."
+            personaje={null}
+          >
+            {materias.length > 0 && (
+              <Boton
+                variante="primario"
+                icono="lista"
+                onClick={() => {
+                  const sel = document.getElementById('tarea-juego');
+                  sel?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  sel?.focus();
+                }}
+              >
+                Elegir un juego
+              </Boton>
+            )}
+          </Vacio>
+        </div>
       ) : (
         <ul className="lista">
           {tareas.datos.map((t) => {

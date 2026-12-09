@@ -395,7 +395,18 @@ function Actividades({ lista, nivel, setNivel, tema, setTema }: { lista: Activid
         </label>
         <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
       </div>
-      {vista.length === 0 && <Vacio texto="No hay actividades con ese filtro." />}
+      {vista.length === 0 && (
+        <Panel>
+          <Vacio
+            titulo="No hay actividades con ese filtro"
+            texto="Pruebe con otro nivel o tema, o limpie los filtros para ver todas las actividades disponibles."
+          >
+            <Boton variante="primario" onClick={() => (setNivel(''), setTema(''))}>
+              Ver todas las actividades
+            </Boton>
+          </Vacio>
+        </Panel>
+      )}
       {vista.map((a) => (
         <article key={`${a.nivel}-${a.nombre}`} className="bib-actividad">
           <p className="meta">{a.nivel_nombre} · {a.tema} · {a.estilo}</p>
@@ -430,7 +441,19 @@ function PaginaDocumento({ id }: { id: string }) {
     <Cargado carga={carga}>
       {(d) => {
         const doc = d.documentos.find((x) => x.id === id);
-        if (!doc) return <Vacio titulo="No se encontró este documento" texto="Vuelva a la biblioteca." />;
+        if (!doc)
+          return (
+            <Panel>
+              <Vacio
+                titulo="No se encontró este documento"
+                texto="Puede que el enlace haya cambiado, así que vuelva a la biblioteca para elegir otro documento."
+              >
+                <Boton variante="primario" ruta="/docente/biblioteca">
+                  Volver a la biblioteca
+                </Boton>
+              </Vacio>
+            </Panel>
+          );
         return <Documento titulo={doc.titulo} bloques={doc.bloques} />;
       }}
     </Cargado>

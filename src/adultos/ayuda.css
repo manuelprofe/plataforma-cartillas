@@ -1,0 +1,320 @@
+/*
+ * Ayuda del docente (/docente/ayuda): guía rápida en PDF, primeros pasos en 4 tarjetas
+ * y preguntas frecuentes de Goma con buscador sin internet. Usa únicamente tokens de tokens.css y base.css.
+ */
+
+.ayuda-guia {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--a-tinta-borde);
+  background: var(--a-tinta-suave);
+}
+.ayuda-guia--desactivada {
+  border-color: var(--a-linea);
+  background: var(--a-hundido);
+  opacity: 0.78;
+}
+.ayuda-guia__principal {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--toque);
+  color: var(--a-texto);
+  text-decoration: none;
+  border-radius: var(--r-control);
+}
+.ayuda-guia__principal:hover .ayuda-guia__titulo {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ayuda-guia__arte {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--a-superficie);
+  border: 1px solid var(--a-linea);
+  color: var(--a-tinta);
+}
+.ayuda-guia__arte img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ayuda-guia__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ayuda-guia__titulo {
+  font: 700 18px / 1.25 var(--f-titulo);
+  color: var(--a-tinta);
+}
+.ayuda-guia--desactivada .ayuda-guia__titulo {
+  color: var(--a-texto-2);
+}
+.ayuda-guia__flecha {
+  color: var(--a-tinta);
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.ayuda-guia__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+/* ---------- 4 pasos para empezar ---------- */
+
+.ayuda-pasos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-3);
+}
+@media (min-width: 960px) {
+  .ayuda-pasos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--e-4);
+  }
+}
+.ayuda-paso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: 14px 12px;
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--a-linea);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-1);
+}
+.ayuda-paso__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+.ayuda-paso__num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--a-tinta);
+  color: #fff;
+  font: 800 15px / 1 var(--f-titulo);
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.ayuda-paso__arte {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--papel);
+  border: 1px solid var(--a-linea);
+  color: var(--a-tinta);
+}
+.ayuda-paso__arte--icono {
+  background: var(--a-tinta-suave);
+  border-color: var(--a-tinta-borde);
+}
+.ayuda-paso__arte img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ayuda-paso__titulo {
+  font: 700 16px / 1.25 var(--f-titulo);
+  color: var(--a-tinta);
+}
+.ayuda-paso__detalle {
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--a-texto-2);
+}
+.ayuda-paso__acciones {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+.ayuda-paso__acciones .boton {
+  width: 100%;
+  padding: 0 var(--e-3);
+  font-size: 14.5px;
+}
+
+/* ---------- Buscador y preguntas frecuentes de Goma ---------- */
+
+.ayuda-faq__controles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+.ayuda-buscar {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--toque);
+  padding: 0 var(--e-2) 0 var(--e-3);
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-fondo);
+}
+.ayuda-buscar:focus-within {
+  border-color: var(--a-tinta);
+  background: var(--a-superficie);
+  box-shadow: 0 0 0 3px var(--a-tinta-suave);
+}
+.ayuda-buscar > .icono {
+  color: var(--a-tinta);
+}
+.ayuda-buscar__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--a-texto);
+}
+.ayuda-buscar__input:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+.ayuda-buscar__limpiar {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--a-texto-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.ayuda-buscar__limpiar:hover {
+  background: var(--a-hundido);
+  color: var(--a-texto);
+}
+
+.ayuda-temas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+.ayuda-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  min-width: var(--toque);
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  color: var(--a-texto);
+  font: 600 14px / 1.2 var(--f-texto);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva), color var(--m-rapido) var(--m-curva);
+}
+.ayuda-tema:hover {
+  border-color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+}
+.ayuda-tema[aria-pressed='true'] {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+
+.ayuda-faq {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--a-linea);
+}
+.ayuda-faq__item {
+  border-bottom: 1px solid var(--a-linea);
+}
+.ayuda-faq__item:last-child {
+  border-bottom: 0;
+}
+.ayuda-faq__pregunta {
+  list-style: none;
+  min-height: var(--toque);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  font: 600 16px / 1.35 var(--f-texto);
+  color: var(--a-texto);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--m-rapido) var(--m-curva), color var(--m-rapido) var(--m-curva);
+}
+.ayuda-faq__pregunta::-webkit-details-marker {
+  display: none;
+}
+.ayuda-faq__pregunta:hover {
+  background: var(--a-hundido);
+}
+.ayuda-faq__item[open] > .ayuda-faq__pregunta {
+  color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+}
+.ayuda-faq__flecha {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--a-tinta);
+  transition: transform var(--m-medio) var(--m-curva);
+}
+.ayuda-faq__item[open] > .ayuda-faq__pregunta .ayuda-faq__flecha {
+  transform: rotate(90deg);
+}
+.ayuda-faq__cuerpo {
+  padding: var(--e-3) var(--e-4) var(--e-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-3);
+  color: var(--a-texto-2);
+  animation: ayuda-abrir var(--m-medio) var(--m-curva);
+}
+@keyframes ayuda-abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ayuda-faq__flecha,
+  .ayuda-faq__pregunta,
+  .ayuda-tema {
+    transition: none;
+  }
+  .ayuda-faq__cuerpo {
+    animation: none;
+  }
+}

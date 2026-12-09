@@ -17,10 +17,11 @@
 .panel__relleno { padding: var(--e-4); }
 .codigo-grande { font: 600 36px / 1.1 var(--f-marca); letter-spacing: 0.16em; color: var(--a-tinta); }
 .codigo-chico { font: 600 16px / 1 var(--f-marca); letter-spacing: 0.12em; color: var(--a-tinta); }
-.otros-grupos a { color: var(--a-tinta); }
-.atajos--cuatro { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 720px) {
-  .atajos--cuatro { grid-template-columns: repeat(4, 1fr); }
+/* Accesos en un toque dentro de un grupo: 2 por fila en celular y 1 sola fila en computador. */
+.grupo-atajos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1024px) {
+  .grupo-atajos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .grupo-atajos--archivo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .enlace { color: var(--a-tinta); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 14px 0; margin: -14px 0; }
 .meta--aviso { color: var(--a-aviso); }
@@ -206,8 +207,6 @@ li:first-child > .estrella-fila { border-top: 0; }
   .lista-hoja tr { break-inside: avoid; }
   .lista-hoja thead { display: table-header-group; }
 }
-.atajos--cuatro > :nth-child(5):last-child { grid-column: 1 / -1; }
-
 /* ---------- Tareas para casa (migración 016) ---------- */
 .tarea { border-top: 1px solid var(--a-linea); }
 .tarea:first-child { border-top: 0; }
@@ -231,5 +230,11 @@ li:first-child > .estrella-fila { border-top: 0; }
 @media (max-width: 480px) { .tarea__detalle { padding-left: var(--e-4); } }
 @media (prefers-reduced-motion: reduce) { .tarea__fila { transition: none; } }
 
-/* Grupos y niños archivados (019): nada se borra; se pueden traer de vuelta. */
-.item.archivado { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; color: var(--a-texto-suave, inherit); }
+/* Grupos y niños archivados (019): nada se borra; se consultan en solo lectura y se pueden traer de vuelta. */
+.item.archivado { flex-direction: column; align-items: stretch; gap: var(--e-3); color: var(--a-texto-2); }
+@media (min-width: 720px) {
+  .item.archivado { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+}
+.nota--archivo { display: flex; flex-direction: column; gap: var(--e-2); border: 1px solid var(--a-linea-fuerte); border-left: 4px solid var(--a-tinta); }
+.nota--archivo__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.nota--archivo__fila p { flex: 1 1 240px; }

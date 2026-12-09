@@ -36,30 +36,45 @@ async function leerAvance(cartilla: string, ninos: Nino[]): Promise<Lectura> {
   return { progreso, estrellas, dias, sala };
 }
 
-export function AvanceGrupo({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[] }) {
+export function AvanceGrupo({ grupo, ninos, soloLectura = false }: { grupo: GrupoDoc; ninos: Nino[]; soloLectura?: boolean }) {
   useTitulo(`Avance de ${grupo.nombre}`);
   const cartilla = cartillaDeGrupo(grupo);
   const carga = useCarga(() => (ninos.length ? leerAvance(cartilla, ninos) : Promise.resolve(null)), `avance-${grupo.id}`);
   const hora = useEnVivo(carga.recargar, Boolean(carga.datos));
-  const volver = { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
+  const volver = soloLectura
+    ? { ruta: '/docente/grupos', etiqueta: 'Mis grupos' }
+    : { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
   return (
     <div className="tablero">
       <div className="cabeza-pagina">
         <Encabezado titulo={`Avance de ${grupo.nombre}`} meta={`En los juegos de la cartilla · se actualiza solo · ${hora}`} volver={volver} />
-        <div className="no-imprimir">
+        <div className="no-imprimir acciones">
           <Boton icono="descargar" onClick={() => descargarTablero(`Avance ${grupo.nombre}`)}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
-          <Boton icono="imprimir" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}/informe`}>Informe de periodo</Boton>
+          <Boton icono="documento" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}/informe`}>Informe de periodo</Boton>
         </div>
       </div>
       <Cargado carga={carga}>
         {(l) =>
           !l ? (
             <Panel>
-              <Vacio titulo="Todavía no hay niños en el grupo" texto="Agregue los apodos y entregue las tarjetas, y cuando jueguen con su cuenta, aquí verá su avance." />
+              <Vacio
+                titulo="Todavía no hay niños en este grupo"
+                texto={
+                  soloLectura
+                    ? 'Este grupo archivado no tiene niños registrados para mostrar su avance.'
+                    : 'Todavía no hay niños en este grupo, así que puede agregarlos con sus nombres o apodos y luego ver aquí su avance.'
+                }
+              >
+                {!soloLectura && (
+                  <Boton variante="primario" icono="crear" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}`}>
+                    Agregar niños
+                  </Boton>
+                )}
+              </Vacio>
             </Panel>
           ) : (
-            <Tablero l={l} ninos={ninos} />
+            <Tablero l={l} grupo={grupo} ninos={ninos} soloLectura={soloLectura} />
           )
         }
       </Cargado>
@@ -67,7 +82,7 @@ export function AvanceGrupo({ grupo, ninos }: { grupo: GrupoDoc; ninos: Nino[] }
   );
 }
 
-function Tablero({ l, ninos }: { l: Lectura; ninos: Nino[] }) {
+function Tablero({ l, grupo, ninos, soloLectura }: { l: Lectura; grupo: GrupoDoc; ninos: Nino[]; soloLectura: boolean }) {
   const hoy = hoyCo();
   const conCuenta = ninos.filter((n) => n.autorizacion);
   const N = conCuenta.length;
@@ -113,9 +128,9 @@ function Tablero({ l, ninos }: { l: Lectura; ninos: Nino[] }) {
   });
   const caritas: Dato[] = (
     [
-      [3, '😄 Muy bien'],
-      [2, '🙂 Bien'],
-      [1, '🤔 Me costó'],
+      [3, 'Muy bien'],
+      [2, 'Bien'],
+      [1, 'Me costó'],
     ] as const
   ).map(([v, e]) => ({ etiqueta: e, nombre: e, valor: l.progreso.filter((p) => p.autoeval === v).length }));
   const totalCaritas = caritas.reduce((a, d) => a + d.valor, 0);
@@ -167,7 +182,21 @@ function Tablero({ l, ninos }: { l: Lectura; ninos: Nino[] }) {
         {porTema.length ? (
           <Barras datos={porTema} maximo={N} leyenda={['Con 0 o 1 error', 'Les costó más']} />
         ) : (
-          <p className="meta">Todavía nadie completa una misión de esta cartilla.</p>
+          <Vacio
+            titulo="Todavía no hay avance en los juegos"
+            texto={
+              soloLectura
+                ? 'Este grupo archivado no registró misiones completadas en esta cartilla.'
+                : 'Entregue las tarjetas con QR y PIN o proyecte una misión en clase para empezar a ver aquí el progreso por tema.'
+            }
+            personaje={null}
+          >
+            {!soloLectura && (
+              <Boton icono="imprimir" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}/tarjetas`}>
+                Imprimir tarjetas
+              </Boton>
+            )}
+          </Vacio>
         )}
         {sinEmpezar > 0 && porTema.length > 0 && <p className="t-nota">{sinEmpezar === 1 ? 'Un tema aún sin empezar' : `${sinEmpezar} temas aún sin empezar`}.</p>}
       </Panel>
@@ -176,14 +205,28 @@ function Tablero({ l, ninos }: { l: Lectura; ninos: Nino[] }) {
         <Panel titulo="Conductas reconocidas" fin={<span className="meta">Calcomanías</span>}>
           <Barras datos={conductas} />
         </Panel>
-        <Panel titulo="Cómo se sintieron" fin={<span className="meta">Caritas al cerrar la misión</span>}>
-          {totalCaritas ? <Barras datos={caritas} maximo={totalCaritas} /> : <p className="meta">Aún no hay caritas.</p>}
+        <Panel titulo="Cómo se sintieron" fin={<span className="meta">Autoevaluación al cerrar la misión</span>}>
+          {totalCaritas ? <Barras datos={caritas} maximo={totalCaritas} /> : <p className="meta">Todavía no hay respuestas de autoevaluación en este grupo.</p>}
         </Panel>
       </div>
 
       <Panel titulo="Cada niño" fin={<span className="meta">En orden alfabético</span>}>
         {filas.length === 0 ? (
-          <p className="meta">Ningún niño tiene la autorización marcada todavía.</p>
+          <Vacio
+            titulo="Falta marcar las autorizaciones"
+            texto={
+              soloLectura
+                ? 'Ningún niño de este grupo archivado tiene la autorización marcada.'
+                : 'Marque la autorización recibida de cada familia en el grupo para que los niños entren con su tarjeta y aparezca aquí su progreso.'
+            }
+            personaje={null}
+          >
+            {!soloLectura && (
+              <Boton icono="grupos" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}`}>
+                Marcar autorizaciones
+              </Boton>
+            )}
+          </Vacio>
         ) : (
           <div className="t-tabla-caja">
             <table className="t-tabla">

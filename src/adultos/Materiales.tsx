@@ -1,7 +1,7 @@
 // Docente: Planear y Materiales del tema (esqueleto §2.2). Todo sale del paquete de la cartilla
 // (src/materiales); no hay datos de niños, así que estas pantallas no llevan cortina.
 // El plan por grupo (fechas de la clase 1 y 2 y su estado) vive en FechasPlan.tsx.
-import { Boton, Encabezado, Fila, Hueco, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
+import { Boton, Encabezado, Fila, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
 import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, elegirCartillaMateriales, indiceDe, RANURAS, type EntradaTema, type Indice, type Material } from '../materiales/datos';
@@ -163,12 +163,12 @@ export function PlanTema({ tema }: { tema: string }) {
   const carga = useCarga(async () => {
     const indice = await cargarIndice();
     const entrada = indice.temas.find((t) => t.id === tema);
-    return { indice, entrada, doc: entrada?.estado === 'listo' ? await cargarTema(entrada) : undefined };
+    return { entrada, doc: entrada?.estado === 'listo' ? await cargarTema(entrada) : undefined };
   }, tema);
   useTitulo(`Plan de ${carga.datos?.entrada?.nombre ?? 'un tema'}`);
   return (
     <Cargado carga={carga}>
-      {({ indice, entrada, doc }) => {
+      {({ entrada, doc }) => {
         if (!entrada) return <NoHay volver="/docente/planear" etiqueta="Planear" />;
         const planeadores = doc?.materiales.filter((m) => m.tipo === 'planeador') ?? [];
         return (
@@ -198,7 +198,16 @@ export function PlanTema({ tema }: { tema: string }) {
                 ))}
               </>
             ) : (
-              <Hueco titulo={`Aquí irá el plan de ${entrada.nombre.toLowerCase()}`} texto="Llega con la próxima versión de la cartilla y traerá:" trae={indice.tipos.planeador?.trae} />
+              <Panel>
+                <Vacio
+                  titulo={`El plan de ${entrada.nombre.toLowerCase()} aún no está disponible`}
+                  texto="Mientras se publican las láminas y el planeador de este tema, puede armar su propia clase a partir del pensum."
+                >
+                  <Boton variante="primario" icono="planear" ruta={RUTA_ARMAR}>
+                    Armar mi planeación
+                  </Boton>
+                </Vacio>
+              </Panel>
             )}
           </>
         );
@@ -231,7 +240,16 @@ export function TemaMateriales({ tema }: { tema: string }) {
                 </Boton>
               </div>
             ) : (
-              <Vacio texto={`Los materiales de ${e.nombre.toLowerCase()} llegan con la próxima versión de la cartilla.`} />
+              <Panel>
+                <Vacio
+                  titulo={`Los materiales de ${e.nombre.toLowerCase()} están en preparación`}
+                  texto="Mientras se publican las láminas y fichas de este tema, puede armar una planeación con las actividades del pensum."
+                >
+                  <Boton variante="primario" icono="planear" ruta={RUTA_ARMAR}>
+                    Armar mi planeación
+                  </Boton>
+                </Vacio>
+              </Panel>
             )}
             <Panel filas>{RANURAS.filter((r) => !e.ranuras || e.ranuras.includes(r.ranura)).map((r) => fila(e, r, indice))}</Panel>
           </>
@@ -247,7 +265,7 @@ function fila(e: EntradaTema, r: (typeof RANURAS)[number], _indice: Indice) {
   return listo ? (
     <Fila key={id} ruta={rutaTema(e.id, id)} icono="documento" titulo={listo.titulo} detalle={listo.subtitulo} />
   ) : (
-    <Fila key={id} ruta={rutaTema(e.id, id)} icono="documento" tenue titulo={r.nombre} detalle="Aquí irá" />
+    <Fila key={id} ruta={rutaTema(e.id, id)} icono="documento" tenue titulo={r.nombre} detalle="En preparación" />
   );
 }
 

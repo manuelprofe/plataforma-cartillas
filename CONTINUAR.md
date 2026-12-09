@@ -37,12 +37,14 @@ inmersiva va después de terminar docente e interfaz.
   Atrapa la sílaba y el Avioncito tras el Encargo 5; luego 1.° a 5.° y medir en Android barato. Misiones en
   `/mnt/project-files/ai-studio/misiones/`, rondas en `ai-studio/prompt-juego3d-ronda1..4`.
 - **Panel docente:** publicado 4130288 (pulido con 5 correcciones) y 46cd982 (tanda 1: Tu turno, asistencia del
-  día, calcomanía a varios, clase dada, invitación a familias, guion de bolsillo, frases y pendientes del informe).
-  **Falta** revisar y unir la tanda 2 (adultos-ui 3f77834, `encargos/docente.md`) y la tanda 3 (bitácora privada,
-  historial de asistencia y notas para Web Colegios), que depende de la migración 024.
+  día, calcomanía a varios, clase dada, invitación a familias, guion de bolsillo, frases y pendientes del informe) y,
+  el 9 dic en la noche, 47ddf37 (tanda 2 de adultos-ui 3f77834: niños por comas con vista previa, duplicar planeación,
+  lista antes del salón, guardados y filtros en Biblioteca, fechas rápidas y tarea a varios grupos, filtros y Proyectar
+  en la Sala, casos del salón en Ayuda y copiar para la familia). **Falta** la tanda 3 (bitácora privada, historial de
+  asistencia y notas para Web Colegios), que depende de la migración 024.
 - **Panel del coordinador:** inicio "Hoy en el colegio" en `/colegio` (avisos, cifras y tarjetas) y tablero movido a
-  `/colegio/avance`, probado con `scripts/pruebas/inicio-colegio.mjs`, **sin publicar**: commits 6bd348f y 526c32d en
-  la rama `claude/project-thread-va39bd`, que se traen aquí con permiso de Manuel tras la segunda vuelta. **Falta**
+  `/colegio/avance`, **publicado el 9 dic en la noche** (b41a7b9 y 4f7b34d) por pedido de Manuel sin esperar la
+  segunda vuelta. **Falta**
   la segunda vuelta (`encargos/coordinador.md` en adultos-ui: avisos compactos, máximo tres, Cierre fuera de la barra
   del celular); luego revisar planeaciones, cierre del año y sedes (con migración).
 - **Panel del estudiante y la familia:** ficha aprobada (`docs/fichas/panel-estudiante-familia.md`): un solo panel

@@ -2,10 +2,7 @@
 
 **Qué hace:** Reúne en una sola casa todo lo que el niño y su familia necesitan del colegio, de manera que el estudiante entra a jugar, hacer sus tareas juego y ver sus logros, mientras la familia sigue el progreso, revisa las tareas que dejó la profe, consulta el horario y el uniforme, conversa con la profe por el buzón y conoce lo que el niño aprende en el periodo, siempre desde el punto de vista del estudiante y nunca con la mirada del docente.
 
-**Para quién:** Niños de transición a 5.° y sus familias, con dos caras de un mismo panel que se reconocen por la forma de entrar.
-
-- **Cara del niño** (Soy estudiante, con su tarjeta o PIN): letra Andika, íconos grandes que suenan al tocarlos, nada que exija leer, la pelota del niño sin accesorios rebotando en la portada del panel, sin estrellas, sin puntajes y sin pantallas de perder.
-- **Cara de la familia** (Soy familia, con la invitación que ya genera el panel docente): el estilo sobrio de adultos (Outfit, fondo crema, verde del colegio), con un poco más de texto, pero tan corto como sea posible.
+**Para quién:** Niños de transición a 5.° y sus familias, que comparten un mismo panel con una sola entrada y un solo aspecto, hecho para el niño (letra Andika, íconos grandes que suenan al tocarlos, nada que exija leer, la pelota del niño sin accesorios rebotando, sin estrellas, sin puntajes y sin pantallas de perder), porque en casa casi siempre lo miran juntos en el mismo celular. Lo que es solo para adultos (Progreso, Asistencia, Notas y escribir en el buzón) queda dentro de la tarjeta "Para la familia", que se abre con el PIN de la familia para que el niño no entre por accidente.
 
 **Cómo se usa:** La entrada muestra tarjetas en cuadrícula con ícono grande y palabra corta, como miniaturas de videos, y cada tarjeta abre su sección:
 
@@ -16,9 +13,9 @@
 5. **Buzón:** conserva el canal privado familia–profe que ya existe y agrega el **chat del grupo**, donde la profe publica y decide con un interruptor si todas las familias pueden escribir o si solo ella escribe (modo anuncios, que viene encendido por defecto).
 6. **Lo que aprendo:** el pensum del periodo contado al niño ("Este periodo aprendo a contar hasta 20 y a leer palabras con m"), con lo que ya practicó marcado, y para la familia la misma lista con una idea para reforzar en casa.
 7. **Videos:** los capítulos de la serie del canal que acompañan cada tema, cuando estén publicados, abiertos dentro del panel y sin publicidad.
-8. **Progreso** (solo en la cara de la familia): el resumen que ya existe en `src/Familia.tsx`, mejorado con lo que hizo en tareas y en el 3D.
-9. **Asistencia** (solo familia): los días que el niño fue y faltó en el periodo, leídos del historial de asistencia que guarda el panel docente, con un botón "Avisar que hoy no va" que le llega a la profe por el buzón privado, de manera que la excusa quede registrada sin pasar por WhatsApp.
-10. **Notas** (solo familia): las notas del periodo por materia cuando la profe las publica, con la misma escala del colegio y la observación del informe, porque son las mismas que la profe prepara para Web Colegios; el niño no ve números, sino sus calcomanías y lo que ya aprendió.
+8. **Progreso** (dentro de "Para la familia"): el resumen que ya existe en `src/Familia.tsx`, mejorado con lo que hizo en tareas y en el 3D.
+9. **Asistencia** (dentro de "Para la familia"): los días que el niño fue y faltó en el periodo, leídos del historial de asistencia que guarda el panel docente, con un botón "Avisar que hoy no va" que le llega a la profe por el buzón privado, de manera que la excusa quede registrada sin pasar por WhatsApp.
+10. **Notas** (dentro de "Para la familia"): las notas del periodo por materia cuando la profe las publica, con la misma escala del colegio y la observación del informe, porque son las mismas que la profe prepara para Web Colegios; el niño no ve números, sino sus calcomanías y lo que ya aprendió.
 
 **Qué no hace:** No muestra datos de otros niños ni compara a un niño con otro, no tiene tablas de posiciones y al niño no le muestra notas ni faltas, porque las calcomanías complementan la nota institucional sin reemplazarla y esa información es para la familia. En el chat del grupo los niños no escriben texto libre (solo pueden mandar una carita o una calcomanía de saludo), las familias no se escriben en privado entre ellas, nadie envía fotos ni archivos pesados, y la profe puede ocultar un mensaje, que queda archivado y no se borra. Tampoco crea las tareas juego, que se arman en el panel docente, ni programa los motores, que vienen de los minijuegos 3D.
 

@@ -6,7 +6,7 @@
  "guia": "Cuadrito",
  "titulo": "El cuaderno de Cuadrito · 4.°",
  "fuente": "Contenidos programáticos de Matemáticas · Versión 1 · 24 de noviembre de 2026",
- "proposito": "operar con naturales grandes, comprender las fracciones en sus cuatro sentidos (parte-todo, cociente, razón y operador), pasar a los decimales, medir magnitudes nuevas (masa, capacidad, temperatura) y transformar figuras. Estándares 4.°–5.° (MEN, 2006).",
+ "proposito": "operar con naturales grandes, comprender las fracciones en sus cuatro sentidos (parte-todo, cociente, razón y operador), pasar a los decimales, medir magnitudes nuevas (masa, capacidad, temperatura) y transformar figuras, según los Estándares 4.°–5.° (MEN, 2006).",
  "dba": [
   {
    "id": "1",
@@ -46,7 +46,7 @@
   },
   {
    "id": "10",
-   "texto": "Recopila y organiza datos en tablas de doble entrada y los representa en gráficos de barras agrupadas o gráficos de líneas, para dar respuesta a una pregunta planteada. Interpreta la información y comunica sus conclusiones."
+   "texto": "Recopila y organiza datos en tablas de doble entrada y los representa en gráficos de barras agrupadas o gráficos de líneas, para dar respuesta a una pregunta planteada; además, interpreta la información y comunica sus conclusiones."
   },
   {
    "id": "11",

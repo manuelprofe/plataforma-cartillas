@@ -52,10 +52,11 @@ export interface Mision {
    * Juego con que se practica: escuchar y tocar, atrapar lo que se oye, decir la palabra,
    * Memory, contar y tocar (cantidades), ordenar (números, secuencias, sucesos de un cuento),
    * completar la operación (sumas y restas), armar la palabra con sus sílabas, el juego de
-   * plataformas de matemáticas (saltar, empujar cajas y abrir puertas razonando) o el cuento
-   * vivo de español (escuchar o leer un cuento y mostrar que se entendió).
+   * plataformas de matemáticas (saltar, empujar cajas y abrir puertas razonando), el cuento
+   * vivo de español (escuchar o leer un cuento y mostrar que se entendió) o saltar a la
+   * respuesta (sumas y restas hasta 10 saltando con la pelota a la piedra correcta).
    */
-  plantilla: 'escucha-toca' | 'escucha-atrapa' | 'di-brilla' | 'memoria' | 'contar-toca' | 'ordenar' | 'operacion' | 'silabas' | 'plataformas' | 'cuento';
+  plantilla: 'escucha-toca' | 'escucha-atrapa' | 'di-brilla' | 'memoria' | 'contar-toca' | 'ordenar' | 'operacion' | 'silabas' | 'plataformas' | 'cuento' | 'saltar';
   icono: string;
   x: number;
   y: number;
@@ -94,6 +95,8 @@ export interface Mision {
   numeros?: string[];
   /** Cuento vivo: las páginas del cuento y las preguntas que se hacen al terminarlo. */
   cuento?: AjustesCuento;
+  /** Saltar a la respuesta: lista de preguntas de suma o resta hasta 10 con dibujos, pistas y felicitaciones. */
+  saltar?: PreguntaSaltar[];
   /**
    * Di y brilla para leer en voz alta: la palabra se ve escrita desde el principio y la voz no
    * la dice antes; el niño la lee y puede tocarla para oírla. Sin esto, se escucha y se repite.
@@ -203,6 +206,27 @@ export interface NivelPlataformas {
 export interface AjustesCuento {
   paginas: { imagen: string; texto: string }[];
   preguntas: PreguntaCuento[];
+}
+
+export type OperacionSaltar = 'suma' | 'resta';
+
+export type ObjetoSaltar = 'mango' | 'arepa' | 'panela' | 'cafe' | 'naranja' | 'guayaba';
+
+/**
+ * Una pregunta de "Saltar a la respuesta" (matemáticas, transición a 2.°): la operación con
+ * objetos dibujados, tres opciones en piedras flotantes, el texto que se lee y se ve, la pista
+ * tranquila si la piedra se hunde y la felicitación al acertar.
+ */
+export interface PreguntaSaltar {
+  operacion: OperacionSaltar;
+  a: number;
+  b: number;
+  respuesta: number;
+  opciones: [number, number, number];
+  objeto: ObjetoSaltar;
+  texto: string;
+  pista: string;
+  felicitacion: string;
 }
 
 export type PreguntaCuento =

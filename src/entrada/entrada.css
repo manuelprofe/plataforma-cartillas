@@ -41,10 +41,10 @@
 .nino__titulo {
   margin: 0;
   font-size: 1.9rem;
-  font-weight: 800;
-  line-height: 1.05;
+  font-weight: 700;
+  line-height: 1.08;
   text-align: center;
-  color: #d9547a;
+  color: var(--goma);
 }
 
 .nino__barra {
@@ -88,17 +88,19 @@
   gap: 10px;
   padding: 10px 16px;
   border-radius: 20px 20px 20px 6px;
-  background: var(--crema);
-  color: var(--tinta);
-  font-size: 1.3rem;
-  font-weight: 600;
-  line-height: 1.2;
+  background: rgb(255 250 240 / 0.96);
+  border: 2px solid #e7cfa0;
+  color: var(--z-nino-tinta);
+  font-family: var(--f-nino);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.32;
   text-align: left;
 }
 
 .globo .icono {
   flex: none;
-  color: var(--noche);
+  color: var(--goma);
 }
 
 .lumi-dice--grande .globo {
@@ -180,13 +182,13 @@
   height: 48px;
 }
 
-/* Puerta del adulto: discreta, pero con 48 px de alto para el dedo del adulto. */
+/* Puerta del adulto: discreta, con 56 px de alto para el dedo del adulto. */
 .pie-familia {
   align-self: center;
-  min-height: 48px;
+  min-height: var(--toque);
   padding: 0 20px;
-  color: var(--tinta);
-  opacity: 0.6;
+  color: var(--z-familia);
+  font-weight: 700;
   font-size: 1rem;
 }
 
@@ -570,6 +572,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nino__lumi,
+  .ranura--llena,
   .es-errado .ranuras {
     animation: none;
   }
@@ -587,16 +591,24 @@
 /* Enlace discreto a la entrada de los adultos, debajo de "Para la familia". */
 .pie-adulto {
   align-self: center;
-  min-height: 48px;
+  min-height: var(--toque);
   margin-top: -8px;
   padding: 0 20px;
   border: 0;
   background: none;
-  color: var(--tinta);
-  opacity: 0.55;
+  color: var(--z-profe);
   font: inherit;
   font-size: 0.95rem;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+
+/* Juegos cerrados al público mientras se terminan (8 dic). */
+.nino__aviso {
+  max-width: 22rem;
+  margin: 0.5rem auto 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-align: center;
 }

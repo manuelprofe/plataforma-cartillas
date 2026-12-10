@@ -25,7 +25,7 @@ Work like a designer doing a redline pass, one layer at a time, across the whole
 >   En el **modo estudiante** (niños de 5 a 9 años) manda la skill `diseno-infantil`: allí los
 >   iconos grandes de colores, la animación que guía, los mensajes de ánimo y el error como juego
 >   son a propósito, no "slop". No se aplica unslop a pantallas del niño.
-> - La identidad ya existe: mundo de Englishland, personajes, fondos pintados y la fuente Baloo 2.
+> - La identidad ya existe: El Cuaderno de Goma (`docs/fichas/identidad-visual.md`): personajes 3D, mapas pintados, Outfit y Andika.
 >   Es marca real; la dirección se construye a partir de ella, no se inventa otra.
 > - Celular primero (390 px) y proyector para el docente; objetivos de toque de 48 px o más,
 >   aunque la skill sugiera filas de 32 a 36 px. Nada de fuentes ni imágenes pesadas: la primera

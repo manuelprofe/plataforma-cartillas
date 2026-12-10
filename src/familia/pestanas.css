@@ -1,0 +1,29 @@
+/* Pestañas de la zona de la familia (Resumen, Mi día, Buzón). Se cargan solo con Familia.tsx. */
+
+.familia__pestanas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.familia__pestana {
+  min-height: var(--toque);
+  min-width: var(--toque);
+  padding: 8px 6px;
+  border-radius: 15px;
+  border: 2px solid var(--z-familia-borde);
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.familia__pestana[aria-selected='true'] {
+  background: var(--z-familia);
+  border-color: var(--z-familia);
+  color: #ffffff;
+}

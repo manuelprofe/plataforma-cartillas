@@ -1,17 +1,26 @@
 # Cómo continuar
 
-Cada día es una sesión nueva: escriba **/hoy** y Claude lee solo el plan del día
-(`docs/plan/dias/AAAA-MM-DD.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
+Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan vivo
+(`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
 ## Meta
 
-Diciembre de 2026 (orden de Manuel, 1 dic): del 2 al 4 dic cerrar la plataforma (deudas, pruebas
-rotas, revisión, auditoría, Android real; unir con main solo con su permiso). Del 7 al 30 dic, los
-juegos del periodo 1 de 1.° a 5.°, grado por grado (matemáticas, español, inglés). Ya están: los
-materiales del docente de las 18 cartillas en sus 4 periodos (borradores), transición con los
-periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4 de transición y 2 a
-4 de los demás grados. Lunes a viernes, 6 h al día. Plan: `docs/plan/calendario-diciembre.md`.
+Diciembre de 2026: los juegos de cada grado de transición a 5.° con el flujo nuevo (prompt de Claude, boceto de
+Manuel en Google AI Studio, Antigravity lo pasa a la plataforma, Blender pule el arte, Claude revisa, prueba y
+publica). Los juegos del niño están cerrados al público hasta terminarlos. Ya están: materiales del docente de las
+18 cartillas (borradores), transición con los periodos 1 y 2 jugables, inglés 3 con el periodo 1, panel "Hoy" del
+profe, Mi día y buzón de familias, tarjetas con ilustración, la pelota del niño y la malla de Artística. Plan vivo:
+`docs/plan/hoja-de-ruta-ideas.md`.
+
+## Orden nuevo (9 dic)
+
+Google AI Studio hace el trabajo y lo sube a los repos aparte (`juegos-cuaderno-de-goma` y
+`cuaderno-goma-adultos-ui`, ya agregados al proyecto); Claude revisa cada commit y lo adapta a esta rama. Gemini
+hace imágenes y textos, Blender pule el arte 3D, Flow queda para los videos y NotebookLM para verificar mallas.
+Orden por semanas en `docs/plan/hoja-de-ruta-ideas.md` ("Orden nuevo"). "Saltar a la respuesta" quedó publicado (cerrado al público) el 9 dic con la migración 023 aplicada. El juego
+principal del niño será el 3D de AI Studio; los juegos de la plataforma aportan misiones y minijuegos. Los eventos de publicación de videos del
+calendario de Manuel se borraron el 9 dic porque la serie aún no está lista.
 
 ## Datos de trabajo
 
@@ -21,7 +30,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   (rama de producción `ccr-c31d414e-rt7zgq`, `npm run build:cloudflare`, salida `dist`). Hacer push
   solo con trabajo probado. Netlify quedó congelado el 24 nov (sin créditos).
 - Supabase `https://jpwwmzfhbdnzsvwuciqa.supabase.co`. Clave pública en `.env.example` y
-  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones hasta la 019 (1 dic 2026). Manuel
+  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones hasta la 020 (la 020 aplicada por Manuel el 6 dic 2026). Manuel
   aplica las nuevas siguiendo `supabase/PASOS-MANUEL.md`. Prueba local: `supabase/prueba_local.sql`
   (correr una copia sin las líneas `create role`).
 - ElevenLabs: secreto del entorno (`ELEVENLABS_API_KEY=proxy-injected`); 40.000 créditos al mes.
@@ -37,9 +46,6 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
   `node scripts/pruebas/<nombre>.mjs` (estudiante, docente, biblioteca, materiales, rutas, adultos,
   multicartilla, docente-cartillas, plan-grupo…). `gama-baja.mjs` mide las plantillas en un celular
   barato emulado (CPU 4x, 4G lenta): el 27 nov todas por debajo de 50 ms por toque y la portada en 206 KB.
-- Calendario: `herramientas/calendario.py` genera el plan y los archivos de cada día
-  (`--sin-pisar` no sobrescribe los días ya editados). Los detalles de cada bloque están en
-  `herramientas/calendario_detalle.py`.
 
 ## Mapa del código (dónde está cada cosa)
 
@@ -141,8 +147,65 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 
 ## Revisión y auditoría (2–3 dic)
 - Hallazgos y su estado: `docs/revision/2026-12-03-hallazgos.md`; auditoría: `docs/revision/2026-12-03-auditoria.md`
-  (repetible con `node scripts/pruebas/auditoria.mjs`). Migración 020 escrita y probada (Manuel la aplica).
-- Falta: Android real, unir con main (con permiso), contraste y teclado en adultos, hallazgo 5b del informe.
+  (repetible con `node scripts/pruebas/auditoria.mjs`). Migración 020 aplicada por Manuel el 2 dic.
+- Rama unida con main el 2 dic. 5 dic: contraste y teclado de adultos medidos y cerrados
+  (`scripts/pruebas/accesibilidad-adultos.mjs`; rosa de Goma `--a-goma` ahora #b23c5e) y hallazgo 5b
+  corregido (el informe toma el periodo de la estrella de "completar"). Falta: Android real (Manuel).
+- Guía docente: `herramientas/guia-docentes/guia.html` (3 hojas, con lo nuevo de diciembre);
+  `node herramientas/guia-docentes/pdf.mjs` escribe `public/guias/guia-docentes.pdf`.
+- IA local: llamar a Ollama solo con `fabrica-videos/fabrica/ia_local.py --tarea "…"`; queda en la
+  bitácora que Manuel ve en la Mesa de montaje (`/ia`).
+
+## Martes 8 dic (sesión cerrada a la 1:30 p. m. por el 90 % del uso; se retoma a las 5 p. m.)
+
+- Publicado y probado a 390 px: personajes 3D de Manuel sin fondo en `public/marca` (7 poses, con `goma-pensar`; recorte
+  con rembg u2net, isnet para "goma señala"), las 22 ilustraciones de `public/tarjetas`, y las tarjetas de Antigravity
+  (091750c: Biblioteca, Sala de juegos e Informe en cuadrícula con ilustración, cristal en barras y menús, botón de Goma
+  redondo y arrastrable; `src/adultos/tarjetas.ts`).
+- Decisión de Manuel: juegos del niño CERRADOS al público hasta terminarlos (aviso con Goma en `src/entrada/Quien.tsx`,
+  `JUEGOS_PUBLICOS = false`); vista previa con `?vista-previa=1` o `?cartilla=`. Niños con tarjeta y pruebas entran.
+- Pruebas calladas (`comun.mjs`: sin voz ni sonido; `PRUEBAS_CON_VOZ=1` para oír) y con la vista previa puesta.
+- Artística es materia propia (aprobada): ficha y prompts en `docs/fichas/taller-banda-artistica.md` (Taller de Cuadrito,
+  Banda de Goma, Mi lienzo; obras en Proyectar solo con consentimiento de la familia); malla en
+  `docs/pedagogia/pensum/artistica.md` (falta confirmar páginas de los Documentos 16 y 21 y lectura de un licenciado;
+  aún no pasa por `pensum_a_json.py`). Manuel arma el boceto "Mi lienzo" en AI Studio (solo transición).
+- Ideas de pantalla de los 6 juegos en `docs/fichas/ideas-juegos/`; hojas de referencia para Blender (Gemini Neon, 39
+  recortes) en `fabrica-videos/visuales-ia/referencias-blender/`.
+- Paquetes para AI Studio en `fabrica-videos/para-ai-studio/`: `ingles/` (5 juegos, LEEME con prompts) y `mapa-ingles/`
+  (el mapa con vecinos y misiones, sin caminos de colores; adjuntar Mundo.tsx, mapa-pagina-1.json, fondo y
+  referencia-look). Manuel los prueba y manda enlace o .zip; luego Antigravity los pasa.
+- Intro del canal de 15 s aprobada: `canal-youtube/para-subir/Intro del canal (YouTube|Shorts).mp4`. La Mesa NO aplica
+  sola las notas de cambio (quedan en `muestras/decisiones.json`): hay que procesarlas.
+- Al cerrar, Antigravity TERMINÓ "Saltar a la respuesta" (según su informe pasan tsc, build, saltar.mjs, mundos, periodos,
+  estudiante, rutas 155,7 KB y gama-baja; no se volvieron a correr): diff de 14 archivos en
+  `fabrica/encargos/resultado-saltar.patch`, sin commit. ANTES de publicar: al regenerar matematicas-0 se perdió la
+  redacción fluida de unos 170 textos de misiones viejas (estaba solo en el cartilla.json generado, no en
+  `docs/pedagogia/cartillas/matematicas-0.json`): pasar esos textos a la fuente y regenerar; agregar la etiqueta "saltar"
+  en la Sala de juegos del profe; Manuel aplica la migración 023. Luego aplicar en un worktree sobre la rama, probar a
+  390 px y pedir su permiso para el push. Siguen: Blender con las referencias (piedras, pelota, paisaje cafetero;
+  Renglón) y el mapa con el look nuevo.
+- Antigravity ya usa Gemini 4 Neon (High) por defecto; Hydrogen disponible para comparar (anotado en `reparto.md`).
+
+## Lo vigente del 5 al 7 dic (resumen)
+
+- Publicado: panel "Hoy" del profe (migración 022), identidad visual (`docs/fichas/identidad-visual.md`: Outfit y
+  Andika con "a" de un piso, Phosphor dos tonos, fondo crema), Brújula en celular, pelota del niño (vestidor y pelota
+  se cargan al entrar al mapa), Mi día y buzón de familias (migración 021, `public/goma/buzon-familias.json`, prueba
+  `mi-dia.mjs`), política de privacidad 1.1 en `/privacidad/`, encabezados de seguridad en `public/_headers` y los
+  textos con redacción fluida (Manuel los revisa usando la plataforma y avisa qué cambiar).
+- Falla vieja conocida: `materiales.mjs` en "escuela: el guion de la ficha sale del .md" (por la reescritura de
+  textos); arreglarla con Antigravity.
+- Ilustraciones: se importan con `python fabrica/importar_tarjetas.py` desde `fabrica-videos/imagenes gemini`.
+- Personajes que caminan (Blender): `fabrica-videos/visuales-ia/caminar/` (`bash armar.sh <cuadrito|goma|postal>`);
+  falta Renglón (otro esqueleto) y vistas de espalda. Pelota: `visuales-ia/pelota/`. Voz de la pelota: Blackie
+  (`iFhPOZcajR7W3sDL39qJ`), frases con ElevenLabs solo con permiso.
+- Juegos de pensar 3.° a 5.° (empujar sacos): complementan las plataformas; conceptos en
+  `visuales-ia/juegos-de-pensar/`, faltan nombre y fecha. Prompts de los 6 bocetos en `docs/fichas/prompts-ai-studio.md`.
+- Mesa de montaje: Gemini por API (clave solo en la variable de Windows), reglas por IA en
+  `fabrica/encargos/reglas-*.md`, reparto en `fabrica/encargos/reparto.md`, tablero `/ia`, Tailscale sin clave.
+  Redacción en lotes: `fabrica-videos/redaccion/lotes.py` y `aplicar.py --seco` antes de `aplicar.py`.
+- Tests: para tipos `npx tsc --noEmit`, nunca `tsc -b` (suelta .js en src).
+- Pendiente de Manuel: Android real.
 
 ## Pendientes conocidos
 
@@ -164,8 +227,7 @@ periodos 1 y 2 jugables e inglés 3 con el periodo 1. Para enero: periodos 3 y 4
 
 ## Para después de diciembre (sin fecha)
 
-Territorios 2 a 4 de cada cartilla; cinemática C del puente (`docs/cinematicas/guiones.md`); mapa
-ronda 2 (`docs/diseno/ronda-2-mapa.md`); voces de vecinos y héroes; medición antes y después del
+Territorios 2 a 4 de cada cartilla; voces de vecinos y héroes; medición antes y después del
 piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md`.
 
 ## Tableros con gráficos (27 nov)

@@ -16,8 +16,8 @@ pantalla, qué pasa al tocar cada cosa, qué se oye, cómo entra y cómo sale.
 
 - El niño debe entender qué hacer en tres segundos, sin leer.
 - Cada toque tiene respuesta inmediata: se mueve, suena o brilla.
-- Un acierto se celebra; un error invita a intentar de nuevo, con Lumi si hace falta.
-- El progreso se ve en el mundo (la luz que vuelve a Englishland), no en barras ni porcentajes.
+- Un acierto se celebra; un error invita a intentar de nuevo, con Goma si hace falta.
+- El progreso se ve en el mundo (los paisajes que se colorean al avanzar), no en barras ni porcentajes.
 - Diseña primero a 390 px de ancho en vertical; después tableta y computador.
 - Usa los personajes y territorios existentes. No inventes personajes nuevos sin consultarlo.
 
@@ -29,7 +29,7 @@ pantalla, qué pasa al tocar cada cosa, qué se oye, cómo entra y cómo sale.
 
 ## Qué entregas
 
-1. Paleta, tipografías y escala como variables, coherentes con el universo de Englishland.
+1. Paleta, tipografías y escala como variables, coherentes con la identidad de El Cuaderno de Goma (`docs/fichas/identidad-visual.md`).
 2. Un boceto por pantalla (ASCII o HTML estático) con estados: inicial, acierto, error, vacío.
 3. Lista de animaciones con duración y qué las dispara. Respeta `prefers-reduced-motion`.
 4. Lista de sonidos y de recursos gráficos que faltan, con tamaño final en píxeles.

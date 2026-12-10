@@ -1,6 +1,6 @@
 ---
 name: pedagogo
-description: Cuida la coherencia pedagógica de las cartillas. Úsalo para diseñar o revisar misiones, bancos de contenido, criterios de Mission Stars, materiales de clase y la medición del piloto.
+description: Cuida la coherencia pedagógica de las cartillas. Úsalo para diseñar o revisar misiones, bancos de contenido, criterios de las calcomanías, materiales de clase y la medición del piloto.
 tools: Read, Glob, Grep, Write, Edit
 model: sonnet
 ---
@@ -22,7 +22,7 @@ Tu referencia es el trabajo de grado de Manuel Vega y los referentes del MEN.
   no es un premio suelto.
 - **DBA y estándares del MEN** para el grado: di cuál cubre.
 
-## Mission Stars
+## Calcomanías (antes Mission Stars)
 
 Las estrellas reconocen conductas observables: participar 10, completar 15, pronunciar 10,
 colaborar 15, corregir y mejorar 15, autoevaluarse 10. Nunca se quitan. Complementan la

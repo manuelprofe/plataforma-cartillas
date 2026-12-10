@@ -3,10 +3,13 @@
 // (las que aún no tienen misiones se ven cerradas al final). El héroe del niño espera en la
 // parada que sigue y camina hasta la que se toque.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import '@fontsource/outfit/latin-800.css';
 import type { Accesorio, Estela, Heroe, Territorio } from '../tipos';
 import { useProgreso } from '../progreso';
 import { estados, porTema, useCelebrarPeriodo, useEntrada, useVestidor } from './comun';
 import { sonar } from '../audio';
+import { Pelota } from '../Pelota';
+import { pelotaDe, resolverEstelaPelota } from '../pelotas';
 import './camino.css';
 
 const PASO = 150;
@@ -42,6 +45,7 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
   );
   const [donde, setDonde] = useState(siguiente);
   const [caminando, setCaminando] = useState(false);
+  const [direccion, setDireccion] = useState<1 | -1>(1);
   const lienzo = useRef<HTMLDivElement>(null);
   const { abrir, decirGuia, dialogo, hablando } = useEntrada({
     territorio,
@@ -49,7 +53,10 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
     voz,
     onEntrar,
   });
+  const disenoPelota = pelotaDe(progreso.pelota);
+  const misionesHechas = Object.keys(progreso.misiones).length;
   const estela = estelas.find((e) => e.id === progreso.estela && progreso.estrellas >= e.estrellas) ?? estelas[0];
+  const estelaPelota = resolverEstelaPelota(progreso.estela, misionesHechas, estela?.colores);
   const vestir = useVestidor({
     heroe,
     base,
@@ -81,7 +88,7 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
   // La primera vez, el guía cuenta de qué se trata.
   useEffect(() => {
     if (!Object.keys(progreso.misiones).length) {
-      const t = window.setTimeout(() => decirGuia(`¡Hola! Soy ${territorio.personajes[territorio.guia]?.nombre}. Este es mi camino: en cada parada hay un juego. Toca la que brilla.`), 600);
+      const t = window.setTimeout(() => decirGuia(`¡Hola, soy ${territorio.personajes[territorio.guia]?.nombre}! Este es mi camino: en cada parada hay un juego, así que toca la que brilla.`), 600);
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -91,14 +98,14 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
     if (caminando) return;
     if (estado[i] === 'dormida') {
       sonar('intenta');
-      decirGuia('Esta parada todavía duerme. Primero juega la que brilla.');
+      decirGuia('Esta parada todavía duerme, así que primero juega la que brilla.');
       return;
     }
     if (i === donde) {
       abrir(i);
       return;
     }
-    sonar('salto');
+    setDireccion(i >= donde ? 1 : -1);
     setCaminando(true);
     setDonde(i);
     const ms = Math.min(1400, 260 + Math.abs(i - donde) * 260);
@@ -186,13 +193,23 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
           ))}
 
           <div
-            className={`camino__heroe${caminando ? ' camino__heroe--anda' : ''}`}
+            className={`camino__heroe camino__heroe--pelota${caminando ? ' camino__heroe--anda' : ''}`}
             style={{
               left: x(donde),
-              bottom: `calc(var(--suelo) + ${alto(donde) + 86}px)`,
+              bottom: `calc(var(--suelo) + ${alto(donde) + 64}px)`,
             }}
           >
-            <img src={base + heroe.imagen} alt="" draggable={false} />
+            <Pelota
+              diseno={disenoPelota}
+              estela={estelaPelota.id}
+              misionesHechas={misionesHechas}
+              coloresEstela={estelaPelota.colores}
+              tam={74}
+              rebotando={caminando}
+              sonido={caminando}
+              direccion={direccion}
+              mostrarEstela
+            />
           </div>
         </div>
       </div>
@@ -202,7 +219,12 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
         <span>{periodos[periodo(donde) - 1]?.nombre ?? territorio.nombre}</span>
       </div>
 
-      {!hablando && !vestir.abierto && <div className="utiles">{vestir.boton}</div>}
+      {!hablando && !vestir.abierto && (
+        <div className="utiles">
+          {vestir.boton}
+          {vestir.sonido}
+        </div>
+      )}
       {vestir.panel}
       {dialogo}
     </div>

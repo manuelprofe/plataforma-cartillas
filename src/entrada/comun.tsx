@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import type { Heroe } from '../tipos';
 import { activarAudio } from '../audio';
+import { iconoPelota, type DisenoPelota } from '../pelotas';
 
 /** Lo que las pantallas de entrada necesitan del paquete de la cartilla. */
 export interface Paquete {
@@ -85,8 +86,15 @@ export function Globo({ paquete, clave, texto, imagen, grande = false, alTocar }
   );
 }
 
-/** La cara de un niño: su personaje en un círculo. Sin personaje conocido, Lumi. */
-export function Disco({ paquete, avatar, className = '' }: { paquete: Paquete; avatar?: string; className?: string }) {
+/** La cara de un niño: su pelota si ya la eligió, o su personaje en un círculo. */
+export function Disco({ paquete, avatar, pelota, className = '' }: { paquete: Paquete; avatar?: string; pelota?: DisenoPelota; className?: string }) {
+  if (pelota) {
+    return (
+      <span className={`disco ${className}`}>
+        <img src={iconoPelota(pelota)} alt="" width="128" height="128" draggable={false} style={{ objectFit: 'contain', padding: '6px' }} />
+      </span>
+    );
+  }
   const heroe = paquete.heroes.find((h) => h.id === avatar);
   // Se encuadra la cara con el ancla que el paquete ya trae para los accesorios.
   const y = heroe?.anclas?.cara ? Math.max(0, heroe.anclas.cara.y * 100 - 18) : 20;

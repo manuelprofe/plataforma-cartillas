@@ -5,6 +5,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
 import { Boton, Encabezado, Panel, Vacio } from '../adultos/base';
 import { Cargado, Confirmar, useCarga, useTitulo } from '../adultos/comun';
 import { Icono } from '../adultos/Icono';
+import { ilustracionTarjeta } from '../adultos/tarjetas';
 import { rutaCartilla } from '../cartillas';
 import { navegar } from '../navegacion';
 import { MATERIAS } from '../pensum/datos';
@@ -32,6 +33,7 @@ export const TIPOS: Record<string, { nombre: string; hace: string }> = {
   operacion: { nombre: 'Sumas y restas', hace: 'Ve la cuenta con objetos y elige el resultado.' },
   silabas: { nombre: 'Arma la palabra', hace: 'Toca las sílabas en orden para armar la palabra.' },
   plataformas: { nombre: 'Plataformas', hace: 'Salta, mueve cajas y abre puertas razonando.' },
+  saltar: { nombre: 'Saltar a la respuesta', hace: 'Resuelve sumas y restas y lleva la pelota saltando hasta la piedra con la respuesta.' },
   cuento: { nombre: 'Cuento vivo', hace: 'Escucha o lee un cuento y muestra que lo entendió.' },
 };
 export const nombreTipo = (p: string) => TIPOS[p]?.nombre ?? p;
@@ -103,7 +105,7 @@ export function Sala() {
 
   return (
     <>
-      <Encabezado titulo="Sala de juegos" meta="Todos los juegos de las cartillas, para probarlos o proyectarlos en clase" />
+      <Encabezado titulo="Sala de juegos" meta="Todos los juegos de las cartillas, para probarlos o proyectarlos en clase" ilustracion="juegos" />
       <JuegoListo propios={propios} />
       <Panel titulo="Mis juegos" fin={<Boton variante="texto" icono="crear" ruta={RUTA_ARMAR_JUEGO}>Armar un juego</Boton>}>
         {propios.length ? (
@@ -140,8 +142,13 @@ export function Sala() {
                 return (
                   <section key={c.id} className="sala-cartilla">
                     <h2 className="sala-cartilla__titulo">
-                      {c.materia} · {c.gradoNombre}
-                      <span className="meta"> · con {c.guia}</span>
+                      <span>
+                        {c.materia} · {c.gradoNombre}
+                      </span>
+                      <span className="tarjeta-nav__cifra">
+                        {juegos.length} {juegos.length === 1 ? 'juego' : 'juegos'}
+                      </span>
+                      <span className="meta">con {c.guia}</span>
                     </h2>
                     <ul className="sala-rejilla">
                       {juegos.map((j) => (
@@ -167,6 +174,7 @@ export function Sala() {
 
 function TarjetaJuego({ cartilla, id, titulo, icono, tipo, detalle, repaso }: { cartilla: string; id: string; titulo: string; icono?: string; tipo: string; detalle?: string; repaso?: boolean }) {
   const ruta = rutaJugar(cartilla, id);
+  const imgSrc = icono ? rutaCartilla(cartilla) + icono : ilustracionTarjeta('juegos');
   return (
     <a
       className="sala-juego"
@@ -178,7 +186,7 @@ function TarjetaJuego({ cartilla, id, titulo, icono, tipo, detalle, repaso }: { 
       }}
     >
       <span className="sala-juego__dibujo" aria-hidden="true">
-        {icono && <img src={rutaCartilla(cartilla) + icono} alt="" width="56" height="56" loading="lazy" decoding="async" />}
+        {imgSrc ? <img src={imgSrc} alt="" width="72" height="72" loading="lazy" decoding="async" /> : <Icono nombre="juegos" tam={34} />}
       </span>
       <span className="sala-juego__texto">
         <span className="sala-juego__titulo">{titulo}</span>
@@ -187,10 +195,6 @@ function TarjetaJuego({ cartilla, id, titulo, icono, tipo, detalle, repaso }: { 
           {repaso ? ' · repaso' : ''}
         </span>
         {detalle && <span className="meta sala-juego__detalle">{detalle}</span>}
-      </span>
-      <span className="sala-juego__jugar">
-        <Icono nombre="proyectar" />
-        Jugar
       </span>
     </a>
   );

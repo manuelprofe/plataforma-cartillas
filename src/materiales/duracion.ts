@@ -61,7 +61,7 @@ export function ajustarDuracion(material: Material, total: Duracion): Material {
     // La "hora tipo" describe la clase de 55; con otra duración se dice cómo se ajustó.
     if (b.tipo === 'parrafo' && /^Hora tipo/.test(b.texto)) {
       const resto = b.texto.replace(/^Hora tipo[\s\S]*?Suman \d+\.\s*/, '');
-      return [{ ...b, texto: `Tiempos repartidos para ${total} min a partir de la clase tipo de ${actual} min. Ajústelos a su grupo.${resto && resto !== b.texto ? ` ${resto}` : ''}` }];
+      return [{ ...b, texto: `Tiempos repartidos para ${total} min a partir de la clase tipo de ${actual} min, así que ajústelos a su grupo.${resto && resto !== b.texto ? ` ${resto}` : ''}` }];
     }
     return [b];
   });

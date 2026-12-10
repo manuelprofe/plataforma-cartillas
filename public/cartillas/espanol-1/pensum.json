@@ -67,7 +67,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F5",
@@ -157,7 +157,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F2",
@@ -190,7 +190,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F2",
@@ -251,7 +251,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F2",
@@ -285,7 +285,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     }
    ],
    "desempenos": [
@@ -313,7 +313,7 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden. Comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
+     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden; asimismo, comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
     }
    ],
    "desempenos": [
@@ -370,7 +370,7 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden. Comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
+     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden; asimismo, comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
     }
    ],
    "desempenos": [
@@ -397,7 +397,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F5",

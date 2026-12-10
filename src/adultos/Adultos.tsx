@@ -1,18 +1,23 @@
 // Paquete de adultos: entrada, docente, coordinador y dueño (esqueleto §1.5, §2 y §3).
 // Tanda 2: entrada con cuenta (correo y contraseña, recuperar, invitación) y redirección por rol.
 // Las secciones siguen con sus huecos hasta las tandas 4 a 7.
-import { IdentidadColegio } from './Identidad';
+import { EncabezadoColegio, IdentidadColegio } from './Identidad';
 import { dibujo, NOMBRE } from '../marca';
 import { StrictMode, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Fila, Hueco, Panel, type Seccion } from './base';
-import { aceptarEnlace, cambiarClave, correoDeSesion, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
+import { Boton, Cascaron, Encabezado, Fila, Hueco, Panel, SeccionTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
+import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
-import { Campo, correoValido, useTitulo } from './comun';
+import { InicioColegio } from './InicioColegio';
+import { Campo, Cargado, correoValido, useCarga, useTitulo } from './comun';
 import { PaginaDueno } from './Plataforma';
-import { DocenteInicio, MisGrupos, PaginaGrupo } from './PanelDocente';
+import { MisGrupos, PaginaGrupo } from './PanelDocente';
+import { PanelHoy } from './PanelHoy';
+import { PaginaMiDiaDocente } from './PanelMiDia';
+import { InformePeriodo } from './tablero/Informe';
+import { ConCortina } from './docenteComun';
 import { MiMes } from './calendario/MiMes';
 import { GomaGuia } from './goma/Goma';
 import { fuenteJuegos, Sala } from '../sala/Sala';
@@ -24,13 +29,15 @@ import { MaterialPagina, Planear, PlanTema, TemaMateriales, TemaPensum } from '.
 import { Armador, PlaneacionArmada } from '../armador/Armador';
 import { Biblioteca } from './Biblioteca';
 import { useCartillaMateriales } from '../materiales/datos';
-import { olvidarLecturas } from './docente';
+import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
+import { minutosDesdeProyeccion } from '../proyectando';
 
 /** Resultado de leer la sesión que traen los enlaces de los correos (se lee antes de pintar). */
 let enlace: ReturnType<typeof tomarEnlace> = 'nada';
 
 export function montar(raiz: HTMLElement) {
+  if (minutosDesdeProyeccion() !== null) document.documentElement.classList.add('proyectando');
   if (/^\/adultos\/(clave-nueva|invitacion)\/?$/.test(location.pathname)) {
     // El `type` del enlace decide la pantalla: invite → invitación, recovery → contraseña nueva.
     const tipo = new URLSearchParams(location.hash.slice(1)).get('type');
@@ -164,26 +171,26 @@ function CajaEntrada({ titulo, texto, alEnviar, children }: { titulo: string; te
   );
 }
 
-const SIN_RED_ENTRAR = 'Sin conexión. Para entrar la primera vez hace falta internet.';
+const SIN_RED_ENTRAR = 'No hay conexión, y para entrar la primera vez hace falta internet.';
 
 /** Texto para el adulto según lo que falló. */
 function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string {
   const falla: Falla = e instanceof ErrorCuenta ? e.falla : 'otro';
   switch (falla) {
     case 'red':
-      return contexto === 'entrar' ? SIN_RED_ENTRAR : 'Sin conexión. Intente de nuevo cuando vuelva la señal.';
+      return contexto === 'entrar' ? SIN_RED_ENTRAR : 'No hay conexión, así que intente de nuevo cuando vuelva la señal.';
     case 'credenciales':
       return 'El correo o la contraseña no coinciden.';
     case 'clave-corta':
       return 'Use una contraseña de al menos 8 caracteres.';
     case 'misma-clave':
-      return 'Esa es la contraseña que ya tenía. Escriba otra.';
+      return 'Esa es la contraseña que ya tenía, así que escriba otra.';
     case 'enlace':
-      return 'El enlace venció o ya se usó. Pida uno nuevo.';
+      return 'El enlace venció o ya se usó, así que pida uno nuevo.';
     case 'sin-config':
       return 'La entrada con cuenta no está disponible en esta copia de la plataforma.';
     default:
-      return e instanceof ErrorCuenta && e.message === 'demasiados' ? 'Se pidieron muchos correos seguidos. Espere unos minutos e intente de nuevo.' : 'No se pudo completar. Intente de nuevo en un momento.';
+      return e instanceof ErrorCuenta && e.message === 'demasiados' ? 'Se pidieron muchos correos seguidos, así que espere unos minutos e intente de nuevo.' : 'No se pudo completar, así que intente de nuevo en un momento.';
   }
 }
 
@@ -194,7 +201,9 @@ function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string
  */
 function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'administrador' }) {
   const [ver, setVer] = useState(false);
-  const [correo, setCorreo] = useState('');
+  const recordadoInicial = puerta === 'colegio' ? correoRecordado() : '';
+  const [correo, setCorreo] = useState(recordadoInicial);
+  const [recordar, setRecordar] = useState(Boolean(recordadoInicial));
   const [clave, setClave] = useState('');
   const [errores, setErrores] = useState<{ correo?: string; clave?: string; general?: string }>({});
   const [enviando, setEnviando] = useState(false);
@@ -223,6 +232,9 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
     setEnviando(true);
     try {
       await entrar(correo, clave);
+      if (puerta === 'colegio') {
+        guardarCorreoRecordado(recordar ? correo.trim() : null);
+      }
     } catch (falla) {
       const texto = textoFalla(falla, 'entrar');
       setErrores(falla instanceof ErrorCuenta && falla.falla === 'credenciales' ? { clave: texto } : { general: texto });
@@ -240,6 +252,28 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
       )}
       <Campo id="correo" etiqueta="Correo" tipo="email" autoComplete="username" valor={correo} alCambiar={setCorreo} error={errores.correo} />
       <Campo id="clave" etiqueta="Contraseña" autoComplete="current-password" valor={clave} alCambiar={setClave} error={errores.clave} ver={{ activo: ver, alternar: () => setVer(!ver) }} />
+      {puerta === 'colegio' && (
+        <label className="recordar-correo">
+          <span className="casilla">
+            <input
+              type="checkbox"
+              id="recordar-correo"
+              checked={recordar}
+              onChange={(e) => {
+                setRecordar(e.target.checked);
+                if (!e.target.checked) guardarCorreoRecordado(null);
+              }}
+            />
+            <span className="casilla__caja" aria-hidden="true">
+              <Icono nombre="marca" />
+            </span>
+          </span>
+          <span className="recordar-correo__texto">
+            <strong>Recordar mi correo en este aparato</strong>
+            <span className="meta">Solo guarda su correo para entrar con menos pasos, nunca la contraseña.</span>
+          </span>
+        </label>
+      )}
       <Boton variante="primario" ancho tipo="submit" disabled={enviando}>
         {enviando ? 'Entrando…' : 'Entrar'}
       </Boton>
@@ -253,6 +287,7 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
         <Boton variante="texto" ruta="/">
           Volver al juego
         </Boton>
+        <a className="entrada__privacidad" href="/privacidad/">Política de privacidad</a>
       </div>
     </CajaEntrada>
   );
@@ -261,7 +296,7 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
 /** Hay sesión pero no hubo red para saber el perfil (por ejemplo al abrir el enlace de una invitación sin señal). */
 function SinRedPerfil() {
   return (
-    <CajaEntrada titulo="Sin conexión" texto="No pudimos terminar de entrar porque no hay señal. Su enlace sigue guardado en este aparato; no hace falta abrirlo de nuevo.">
+    <CajaEntrada titulo="Sin conexión" texto="No pudimos terminar de entrar porque no hay señal, pero su enlace sigue guardado en este aparato, así que no hace falta abrirlo de nuevo.">
       <Boton variante="primario" ancho onClick={() => void iniciar()}>
         Reintentar
       </Boton>
@@ -310,7 +345,7 @@ function ConfirmarEntrada({ alCambiar }: { alCambiar: () => void }) {
 function SinAcceso({ correo }: { correo?: string }) {
   return (
     <CajaEntrada titulo="Su cuenta no tiene acceso" texto={`${correo ? `La cuenta ${correo}` : 'Esta cuenta'} no tiene un colegio asignado o su acceso fue desactivado.`}>
-      <p className="sec">Si recibió una invitación, ábrala desde el enlace del correo. Si su acceso se desactivó, hable con la coordinación de su colegio.</p>
+      <p className="sec">Si recibió una invitación, ábrala desde el enlace del correo, pero si su acceso se desactivó, hable con la coordinación de su colegio.</p>
       <Boton variante="primario" ancho icono="salir" onClick={cerrarSesion}>
         Salir
       </Boton>
@@ -344,14 +379,14 @@ function Recuperar() {
 
   if (enviado)
     return (
-      <CajaEntrada titulo="Revise su correo" texto={`Si ${correo.trim()} tiene cuenta, le llegó un enlace para crear una contraseña nueva. Revise también el correo no deseado.`}>
+      <CajaEntrada titulo="Revise su correo" texto={`Si ${correo.trim()} tiene cuenta, le llegó un enlace para crear una contraseña nueva, y conviene revisar también el correo no deseado.`}>
         <Boton variante="primario" ancho ruta="/adultos">
           Volver a entrar
         </Boton>
       </CajaEntrada>
     );
   return (
-    <CajaEntrada titulo="Recuperar la contraseña" texto="Escriba el correo con el que entra. Le enviaremos un enlace para crear una contraseña nueva." alEnviar={alEnviar}>
+    <CajaEntrada titulo="Recuperar la contraseña" texto="Escriba el correo con el que entra y le enviaremos un enlace para crear una contraseña nueva." alEnviar={alEnviar}>
       <Campo id="correo" etiqueta="Correo" tipo="email" autoComplete="username" valor={correo} alCambiar={setCorreo} error={error} />
       <Boton variante="primario" ancho tipo="submit" disabled={enviando}>
         {enviando ? 'Enviando…' : 'Enviar el enlace'}
@@ -397,7 +432,7 @@ function FormClave({ titulo, texto, boton, alGuardar }: { titulo: string; texto:
   return (
     <CajaEntrada titulo={titulo} texto={texto} alEnviar={alEnviar}>
       <Campo id="clave-nueva" etiqueta="Contraseña nueva" autoComplete="new-password" valor={clave} alCambiar={setClave} error={error} ver={{ activo: ver, alternar: () => setVer(!ver) }} />
-      <p className="meta">Al menos 8 caracteres. Úsela solo en esta plataforma.</p>
+      <p className="meta">Debe tener al menos 8 caracteres, y es mejor usarla solo en esta plataforma.</p>
       <Boton variante="primario" ancho tipo="submit" disabled={enviando}>
         {enviando ? 'Guardando…' : boton}
       </Boton>
@@ -440,7 +475,7 @@ function ClaveNueva({ cuenta }: { cuenta: Estado }) {
   if (cuenta.tipo === 'cargando') return <Cargando />;
   if (cuenta.tipo === 'sin-red') return <SinRedPerfil />;
   if (enlace === 'enlace' || cuenta.tipo === 'fuera')
-    return <EnlaceVencido titulo="El enlace ya no sirve" texto="El enlace venció o ya se usó. Pida uno nuevo: llega en un par de minutos." accion={{ ruta: '/adultos/recuperar', etiqueta: 'Pedir un enlace nuevo' }} />;
+    return <EnlaceVencido titulo="El enlace ya no sirve" texto="El enlace venció o ya se usó, así que pida uno nuevo, que llega en un par de minutos." accion={{ ruta: '/adultos/recuperar', etiqueta: 'Pedir un enlace nuevo' }} />;
   return <FormClave titulo="Contraseña nueva" texto={correo ? `Para la cuenta ${correo}.` : 'Escriba la contraseña con la que va a entrar.'} boton="Guardar y entrar" alGuardar={() => navegar(cuenta.tipo === 'dentro' ? INICIO[cuenta.perfil.rol] : '/adultos', true)} />;
 }
 
@@ -453,12 +488,12 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   // Con sesión abierta y sin enlace (se recargó o se llegó a mano): a su inicio.
   if (cuenta.tipo === 'dentro' && enlace === 'nada') return <AlInicio ruta={INICIO[cuenta.perfil.rol]} />;
   if (enlace === 'enlace')
-    return <EnlaceVencido titulo="La invitación ya no sirve" texto="El enlace venció o ya se usó. Pida a quien lo invitó que se la envíe de nuevo. Si ya creó su contraseña, entre con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
+    return <EnlaceVencido titulo="La invitación ya no sirve" texto="El enlace venció o ya se usó, así que pida a quien lo invitó que se la envíe de nuevo, aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
   if (cuenta.tipo === 'fuera')
-    return <EnlaceVencido titulo="Aceptar la invitación" texto="Abra el enlace de la invitación que le llegó al correo. Si ya creó su contraseña, entre con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
+    return <EnlaceVencido titulo="Aceptar la invitación" texto="Abra el enlace de la invitación que le llegó al correo, aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
   if (cuenta.tipo === 'sin-acceso')
     return (
-      <CajaEntrada titulo="No encontramos su invitación" texto={`${correo ? `El correo ${correo}` : 'Este correo'} no tiene una invitación vigente. Las invitaciones duran 14 días.`}>
+      <CajaEntrada titulo="No encontramos su invitación" texto={`${correo ? `El correo ${correo}` : 'Este correo'} no tiene una invitación vigente, porque las invitaciones duran 14 días.`}>
         <p className="sec">Pida a quien lo invitó que se la envíe de nuevo, con este mismo correo.</p>
         <Boton variante="primario" ancho icono="salir" onClick={cerrarSesion}>
           Salir
@@ -468,24 +503,59 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   return (
     <FormClave
       titulo={`Le damos la bienvenida, ${cuenta.perfil.nombre}`}
-      texto={`Entra como ${NOMBRE_ROL[cuenta.perfil.rol].toLowerCase()}${correo ? ` con ${correo}` : ''}. Cree su contraseña para las próximas veces.`}
+      texto={`Entra como ${NOMBRE_ROL[cuenta.perfil.rol].toLowerCase()}${correo ? ` con ${correo}` : ''}, así que cree su contraseña para las próximas veces.`}
       boton="Guardar y entrar"
       alGuardar={() => navegar(INICIO[cuenta.perfil.rol], true)}
     />
   );
 }
 
-/** Cuenta del adulto: nombre, correo, rol y salir. */
+/** Cuenta del adulto: nombre, correo, rol, recordar correo, sesión larga y salir. */
 function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string; etiqueta: string } }) {
   useTitulo('Cuenta');
+  const [recordar, setRecordar] = useState(() => Boolean(correoRecordado()));
+  const alternarRecordar = (activo: boolean) => {
+    setRecordar(activo);
+    guardarCorreoRecordado(activo ? (cuenta.correo ?? '') : null);
+  };
   return (
     <>
-      <Encabezado titulo="Cuenta" volver={volver} />
+      <Encabezado titulo="Cuenta" volver={volver} ilustracion="cuenta" />
       <Panel filas>
         <Fila icono="cuenta" titulo={cuenta.perfil.nombre} detalle={cuenta.correo} />
         <Fila titulo={NOMBRE_ROL[cuenta.perfil.rol]} detalle="Rol en la plataforma" />
         <Fila alTocar={cerrarSesion} icono="salir" titulo="Salir" detalle="Cierra la sesión en este aparato" />
       </Panel>
+      {cuenta.perfil.rol !== 'dueno' && (
+        <Panel titulo="Menos clics en este aparato">
+          <label className="recordar-correo">
+            <span className="casilla">
+              <input
+                type="checkbox"
+                id="cuenta-recordar-correo"
+                checked={recordar}
+                onChange={(e) => alternarRecordar(e.target.checked)}
+              />
+              <span className="casilla__caja" aria-hidden="true">
+                <Icono nombre="marca" />
+              </span>
+            </span>
+            <span className="recordar-correo__texto">
+              <strong>Recordar mi correo al entrar</strong>
+              <span className="meta">
+                Solo guarda su correo en este aparato para entrar con menos pasos, nunca la contraseña.
+              </span>
+            </span>
+          </label>
+          <div className="recordar-correo" style={{ cursor: 'default' }}>
+            <span className="recordar-correo__texto">
+              <strong>Sesión larga en su aparato</strong>
+              <span className="meta">Activa en este navegador, así que no le pide clave cada mañana mientras no cierre sesión.</span>
+            </span>
+            <span className="hoy-etiqueta">Activa</span>
+          </div>
+        </Panel>
+      )}
     </>
   );
 }
@@ -493,24 +563,41 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
 // ---------------------------------------------------------------- Docente (/docente)
 
 const DOCENTE: Seccion[] = [
-  { ruta: '/docente', etiqueta: 'Inicio', icono: 'inicio' },
-  { ruta: '/docente/grupos', etiqueta: 'Grupos', icono: 'grupos' },
-  { ruta: '/docente/planear', etiqueta: 'Planear', icono: 'planear' },
+  { ruta: '/docente', etiqueta: 'Hoy', icono: 'inicio', zona: 'hoy' },
+  { ruta: '/docente/grupos', etiqueta: 'Grupo', icono: 'grupos', zona: 'grupo' },
+  { ruta: '/docente/planear', etiqueta: 'Cartillas', icono: 'materiales', zona: 'cartillas', activaEn: ['/docente/temas'] },
+  { ruta: '/docente/mi-dia', etiqueta: 'Mi día y buzón', icono: 'buzon', solo: 'computador' },
   { ruta: '/docente/calendario', etiqueta: 'Mi mes', icono: 'calendario', solo: 'computador' },
-  { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos' },
-  { ruta: '/docente/biblioteca', etiqueta: 'Biblioteca', icono: 'documento' },
+  { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos', solo: 'computador' },
+  { ruta: '/docente/biblioteca', etiqueta: 'Biblioteca', icono: 'documento', solo: 'computador' },
+  { ruta: '/docente/informe', etiqueta: 'Informe', icono: 'uso', solo: 'computador' },
   { ruta: '/proyectar', etiqueta: 'Proyectar', icono: 'proyectar', solo: 'computador' },
   { ruta: '/docente/ayuda', etiqueta: 'Ayuda', icono: 'ayuda', solo: 'computador' },
   { ruta: '/docente/cuenta', etiqueta: 'Cuenta', icono: 'cuenta', solo: 'computador' },
-  { ruta: '/docente/mas', etiqueta: 'Más', icono: 'mas', solo: 'celular', activaEn: ['/docente/calendario', '/docente/ayuda', '/docente/cuenta'] },
+  {
+    ruta: '/docente/mas',
+    etiqueta: 'Más',
+    icono: 'mas',
+    zona: 'mas',
+    solo: 'celular',
+    activaEn: ['/docente/mi-dia', '/docente/calendario', '/docente/juegos', '/docente/biblioteca', '/docente/informe', '/docente/ayuda', '/docente/cuenta'],
+  },
 ];
 
-const SIN_RED_DOCENTE = 'Sin conexión. Lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
-const SIN_RED_LECTURA = 'Sin conexión. Ve lo último que se cargó; para cambiar algo hace falta internet.';
+const SIN_RED_DOCENTE = 'No hay conexión, pero lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
+const SIN_RED_LECTURA = 'No hay conexión, así que ve lo último que se cargó, y para cambiar algo hace falta internet.';
+
+function zonaDocente(seccion: string): 'hoy' | 'grupo' | 'cartillas' | 'mas' {
+  if (seccion === '') return 'hoy';
+  if (seccion === 'grupos') return 'grupo';
+  if (seccion === 'planear' || seccion === 'temas') return 'cartillas';
+  return 'mas';
+}
 
 function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
   const [seccion = '', ...mas] = resto;
   const activa = seccion === '' ? '/docente' : seccion === 'temas' ? '/docente/planear' : `/docente/${seccion}`;
+  const zona = zonaDocente(seccion);
   const cola = useCola();
   const cartilla = useCartillaMateriales();
   useEffect(iniciarCola, []);
@@ -530,7 +617,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
     </>
   );
   return (
-    <Cascaron inicio="/docente" estado={estado} aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />} secciones={DOCENTE} activa={activa} nombre="Secciones del docente">
+    <Cascaron inicio="/docente" zona={zona} estado={estado} aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />} secciones={DOCENTE} activa={activa} nombre="Secciones del docente">
       {/* Al cambiar de cartilla, Planear y Biblioteca se vuelven a cargar con la nueva. */}
       <PaginaDocente key={cartilla} seccion={seccion} mas={mas} cuenta={cuenta} sinRed={sinRed} />
       <GomaGuia />
@@ -541,7 +628,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
 function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas: string[]; cuenta: Dentro; sinRed: boolean }) {
   switch (seccion) {
     case '':
-      return <DocenteInicio colegioId={cuenta.perfil.colegio_id} />;
+      return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />;
     case 'grupos':
       return mas[0] ? <PaginaGrupo resto={mas} sinRed={sinRed} /> : <MisGrupos sinRed={sinRed} />;
     case 'planear':
@@ -556,8 +643,12 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
       return <Biblioteca resto={mas} />;
     case 'calendario':
       return <MiMes mes={mas[0]} />;
+    case 'mi-dia':
+      return <PaginaMiDiaDocente sinRed={sinRed} />;
+    case 'informe':
+      return <PaginaInformeDocente docente={cuenta.perfil.nombre} />;
     case 'ayuda':
-      return <SeccionVacia titulo="Ayuda" hueco="Aquí irá la guía de uso de la plataforma" />;
+      return <SeccionVacia titulo="Ayuda" hueco="Aquí irá la guía de uso de la plataforma" ilustracion="ayuda" />;
     case 'cuenta':
       return <MiCuenta cuenta={cuenta} />;
     case 'mas':
@@ -567,28 +658,80 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
   }
 }
 
+/** Atajo al Informe de periodo desde Más o la barra lateral del docente. */
+function PaginaInformeDocente({ docente }: { docente: string }) {
+  useTitulo('Informe');
+  const grupos = useCarga(cargarGrupos, 'grupos');
+  const [elegido, setElegido] = useState<string | null>(null);
+  const lista = grupos.datos ?? [];
+  const grupo = lista.find((g) => g.id === elegido) ?? lista[0] ?? null;
+  const ninos = useCarga(
+    () => (grupo ? cargarNinos(grupo.id) : Promise.resolve([])),
+    `informe-ninos-${grupo?.id ?? 'ninguno'}`,
+  );
+  const activos = (ninos.datos ?? []).filter((n) => !n.archivado_en);
+
+  if (!grupos.datos) return <Cargado carga={grupos}>{() => null}</Cargado>;
+  if (!grupo) {
+    return (
+      <>
+        <Encabezado titulo="Informe de periodo" ilustracion="informe" />
+        <Panel>
+          <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo en Grupo para consultar e imprimir el informe de periodo cuando los niños jueguen con su tarjeta.">
+            <Boton variante="primario" icono="crear" ruta="/docente/grupos">
+              Ir a Grupo
+            </Boton>
+          </Vacio>
+        </Panel>
+      </>
+    );
+  }
+  return (
+    <ConCortina>
+      {lista.length > 1 && (
+        <div className="hoy-grupos-bar no-imprimir" role="group" aria-label="Elegir grupo para el informe">
+          {lista.map((g) => (
+            <button key={g.id} type="button" className="hoy-chip" aria-pressed={grupo.id === g.id} onClick={() => setElegido(g.id)}>
+              {g.nombre}
+            </button>
+          ))}
+        </div>
+      )}
+      <Cargado carga={ninos}>{() => <InformePeriodo grupo={grupo} ninos={activos} docente={docente} />}</Cargado>
+    </ConCortina>
+  );
+}
+
 function DocenteMas() {
   useTitulo('Más');
   return (
     <>
-      <Encabezado titulo="Más" />
-      <Panel filas>
-        <Fila ruta="/docente/calendario" icono="calendario" titulo="Mi mes" detalle="Calendario con sus clases y planeaciones" />
-        <Fila ruta="/proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos y láminas en el tablero o el televisor" />
-        <Fila ruta="/docente/ayuda" icono="ayuda" titulo="Ayuda" />
-        <Fila ruta="/docente/cuenta" icono="cuenta" titulo="Cuenta" />
-        <Fila alTocar={cerrarSesion} icono="salir" titulo="Salir" />
-      </Panel>
+      <Encabezado titulo="Más" meta="Mi día y buzón, Biblioteca, Informe, Cuenta y demás secciones" />
+      <SeccionTarjetas titulo="Clase y familias">
+        <TarjetaNav ruta="/docente/mi-dia" ilustracion="mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes y mensajes" />
+        <TarjetaNav ruta="/docente/calendario" ilustracion="mi-mes" icono="calendario" titulo="Mi mes" detalle="Clases y planeaciones" />
+        <TarjetaNav ruta="/proyectar" ilustracion="proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos y láminas en el salón" />
+      </SeccionTarjetas>
+      <SeccionTarjetas titulo="Recursos y seguimiento">
+        <TarjetaNav ruta="/docente/biblioteca" ilustracion="biblioteca" icono="documento" titulo="Biblioteca" detalle="Historia, recursos y actividades" />
+        <TarjetaNav ruta="/docente/juegos" ilustracion="juegos" icono="juegos" titulo="Juegos" detalle="Sala de juegos y juegos armados" />
+        <TarjetaNav ruta="/docente/informe" ilustracion="informe" icono="uso" titulo="Informe de periodo" detalle="Resumen del grupo y familias" />
+      </SeccionTarjetas>
+      <SeccionTarjetas titulo="Cuenta y ayuda">
+        <TarjetaNav ruta="/docente/ayuda" ilustracion="ayuda" icono="ayuda" titulo="Ayuda" detalle="Guía de uso de la plataforma" />
+        <TarjetaNav ruta="/docente/cuenta" ilustracion="cuenta" icono="cuenta" titulo="Cuenta" detalle="Correo y sesión en este aparato" />
+        <TarjetaNav alTocar={cerrarSesion} icono="salir" titulo="Salir" detalle="Cerrar sesión" />
+      </SeccionTarjetas>
     </>
   );
 }
 
 /** Sección todavía sin contenido: su título y el hueco donde caerá. */
-function SeccionVacia({ titulo, hueco, texto, volver }: { titulo: string; hueco: string; texto?: string; volver?: { ruta: string; etiqueta: string } }) {
+function SeccionVacia({ titulo, hueco, texto, volver, ilustracion }: { titulo: string; hueco: string; texto?: string; volver?: { ruta: string; etiqueta: string }; ilustracion?: string }) {
   useTitulo(titulo);
   return (
     <>
-      <Encabezado titulo={titulo} volver={volver} />
+      <Encabezado titulo={titulo} volver={volver} ilustracion={ilustracion} />
       <Hueco titulo={hueco} texto={texto} />
     </>
   );
@@ -597,7 +740,8 @@ function SeccionVacia({ titulo, hueco, texto, volver }: { titulo: string; hueco:
 // ---------------------------------------------------------------- Coordinador (/colegio)
 
 const COLEGIO: Seccion[] = [
-  { ruta: '/colegio', etiqueta: 'Uso y avance', icono: 'uso' },
+  { ruta: '/colegio', etiqueta: 'Inicio', icono: 'inicio' },
+  { ruta: '/colegio/avance', etiqueta: 'Avance', icono: 'uso' },
   { ruta: '/colegio/docentes', etiqueta: 'Docentes', icono: 'grupos' },
   { ruta: '/colegio/planeaciones', etiqueta: 'Planeaciones', icono: 'planear' },
   { ruta: '/colegio/cierre', etiqueta: 'Cierre', icono: 'cierre' },
@@ -617,6 +761,9 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   let pagina;
   switch (seccion) {
     case '':
+      pagina = <InicioColegio nombre={cuenta.perfil.nombre} sinRed={sinRed} />;
+      break;
+    case 'avance':
       pagina = <UsoYAvance />;
       break;
     case 'docentes':
@@ -644,7 +791,8 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
       pagina = <AlInicio ruta="/colegio" />;
   }
   return (
-    <Cascaron inicio="/colegio" fin={BOTON_SALIR} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={COLEGIO} activa={activa} nombre="Secciones del colegio">
+    <Cascaron inicio="/colegio" zona="colegio" fin={BOTON_SALIR} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={COLEGIO} activa={activa} nombre="Secciones del colegio">
+      <EncabezadoColegio colegioId={cuenta.perfil.colegio_id} />
       {pagina}
     </Cascaron>
   );

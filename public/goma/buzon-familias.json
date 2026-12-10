@@ -1,0 +1,66 @@
+{
+  "saludo": "Hola, soy Goma y antes de escribirle al docente puedo ayudarle con las dudas más frecuentes sobre el horario, el uniforme y el cuaderno.",
+  "sinCoincidencia": "No encontré esa respuesta en mis ayudas rápidas, así que puede enviarle el mensaje directamente al docente de su grupo desde el formulario de abajo.",
+  "preguntas": [
+    {
+      "id": "uniforme",
+      "pregunta": "¿Qué uniforme toca hoy y dónde lo veo?",
+      "palabras": ["uniforme", "ropa", "sudadera", "gala", "diario", "educacion", "fisica", "vestir", "camisa"],
+      "respuesta": "El dibujo del uniforme que corresponde hoy aparece en la pestaña Mi día, porque el docente lo deja configurado para toda la semana, y además puede tocar los botones de lunes a viernes para revisar desde la noche anterior cuál alistar."
+    },
+    {
+      "id": "horario",
+      "pregunta": "¿A qué hora es la entrada y la salida?",
+      "palabras": ["hora", "horario", "entrada", "salida", "jornada", "llegar", "recoger", "tarde", "temprano"],
+      "respuesta": "Las horas de entrada y salida de cada día se muestran en la pestaña Mi día junto al dibujo del uniforme, y si hay algún cambio especial el docente lo publica en las novedades del muro resaltado en rojo."
+    },
+    {
+      "id": "novedades",
+      "pregunta": "¿Por qué algunas novedades aparecen en rojo?",
+      "palabras": ["rojo", "cambio", "novedad", "aviso", "muro", "alerta", "modificacion"],
+      "respuesta": "Las novedades solo se muestran en rojo cuando el docente marca que hubo un cambio importante en la rutina, como una salida distinta o un cambio de uniforme, mientras que los avisos habituales aparecen en tono normal para que usted los distinga de un vistazo."
+    },
+    {
+      "id": "tareas",
+      "pregunta": "¿Cómo sé si el docente dejó una tarea para casa?",
+      "palabras": ["tarea", "tareas", "casa", "mision", "juego", "mochila", "deber", "practicar"],
+      "respuesta": "Cuando el docente deja un juego como tarea para casa, al entrar con la tarjeta el niño ve un botón con mochila en su mapa que abre ese juego de inmediato, y el avance queda guardado para que el docente sepa que ya lo practicó."
+    },
+    {
+      "id": "pin",
+      "pregunta": "¿Qué hago si olvidamos el PIN de imágenes o se perdió la tarjeta?",
+      "palabras": ["pin", "clave", "contrasena", "tarjeta", "codigo", "qr", "perdio", "olvido", "entrar"],
+      "respuesta": "Si olvidaron las tres imágenes del PIN o perdieron la tarjeta, escríbanle al docente por este mismo buzón para que genere una tarjeta nueva, pues por seguridad el PIN nunca se muestra en pantalla y solo aparece impreso."
+    },
+    {
+      "id": "calcomanias",
+      "pregunta": "¿Las calcomanías reemplazan la nota del boletín?",
+      "palabras": ["calcomania", "calcomanias", "estrella", "estrellas", "nota", "boletin", "calificacion", "perder"],
+      "respuesta": "Las calcomanías reconocen el esfuerzo, la participación y el trabajo en equipo dentro de El Cuaderno de Goma, pero nunca se quitan ni reemplazan la nota institucional del colegio."
+    },
+    {
+      "id": "sin-internet",
+      "pregunta": "¿Mi hijo puede practicar si se va el internet en la casa?",
+      "palabras": ["internet", "wifi", "datos", "senal", "conexion", "offline", "avion"],
+      "respuesta": "Sí, porque una vez el niño entra con su tarjeta y su cartilla queda guardada en el celular puede seguir jugando sin señal, y apenas vuelva el internet su avance sube solo al colegio."
+    },
+    {
+      "id": "privacidad",
+      "pregunta": "¿Qué datos de mi hijo guarda la plataforma y quién ve mis mensajes?",
+      "palabras": ["datos", "privacidad", "correo", "foto", "ley", "1581", "seguro", "quien", "ve", "otras", "familias"],
+      "respuesta": "En cumplimiento de la Ley 1581 de 2012 la plataforma solo guarda el apodo del niño, su avance pedagógico, las confirmaciones de lectura y los mensajes de este buzón, sin pedir correos ni datos sensibles de menores, y cada familia ve únicamente lo de su propio hijo."
+    },
+    {
+      "id": "ayudar-casa",
+      "pregunta": "¿Necesito saber inglés para acompañarle en casa?",
+      "palabras": ["ingles", "pronunciar", "ayudar", "acompanar", "leer", "voz", "audio", "postal", "cuadrito", "renglon"],
+      "respuesta": "No necesita saber inglés ni preocuparse si su hijo todavía está aprendiendo a leer, porque los juegos de Cuadrito, Renglón y Postal funcionan primero con dibujos y voz, así que con cinco minutos de compañía en casa es suficiente."
+    },
+    {
+      "id": "cuando-responde",
+      "pregunta": "¿Cuándo responde el docente los mensajes del buzón?",
+      "palabras": ["responder", "contestar", "responde", "contesta", "espera", "horario", "mensaje", "buzon", "whatsapp"],
+      "respuesta": "El docente lee y contesta los mensajes dentro de su jornada escolar, de modo que si usted escribe fuera del horario configurado en Mi día, Goma le avisará de inmediato cuándo recibirá respuesta."
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+/*
+ * Estilos de "Mi día y buzón de familias" para el docente.
+ * Toques de al menos 56 px, pensado para celular a 390 px y gama baja.
+ */
+
+.midia-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-2);
+}
+
+.midia-tab {
+  min-height: var(--toque);
+  padding: var(--e-2);
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  color: var(--a-texto-2);
+  font: 600 14px / 1.2 var(--f-texto);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.midia-tab[aria-selected='true'] {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+
+.midia-tab__badge {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--a-goma);
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.midia-tab[aria-selected='true'] .midia-tab__badge {
+  background: #fff;
+  color: var(--a-tinta);
+}
+
+/* Selector de grupos si el docente tiene más de uno */
+.midia-grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.midia-grupos .boton {
+  min-height: var(--toque);
+}
+
+/* Horario general rápido */
+.midia-general {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-3);
+  align-items: end;
+}
+
+.midia-general__aplicar {
+  grid-column: 1 / -1;
+}
+
+.midia-general input[type='time'],
+.midia-dia__horas input[type='time'],
+.midia-form input[type='date'],
+.midia-form button,
+.midia-form .boton,
+.midia-buzon-resp button {
+  min-height: var(--toque);
+}
+
+/* Tarjeta por día de la semana */
+.midia-dias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+@media (min-width: 1024px) {
+  .midia-dias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    align-items: start;
+  }
+}
+
+.midia-dia {
+  padding: var(--e-3);
+  border: 1px solid var(--a-linea);
+  border-radius: var(--r-tarjeta);
+  background: var(--a-fondo);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.midia-dia__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  flex-wrap: wrap;
+}
+
+.midia-dia__nombre {
+  font-weight: 700;
+  color: var(--a-tinta);
+  font-size: 17px;
+}
+
+.midia-dia__horas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2);
+}
+
+.midia-uniformes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-2);
+}
+
+.midia-uniforme-btn {
+  min-height: 88px;
+  padding: var(--e-2) var(--e-1);
+  border-radius: var(--r-control);
+  border: 2px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  color: var(--a-texto);
+  font: 600 13px / 1.2 var(--f-texto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+}
+
+.midia-uniforme-btn[aria-pressed='true'] {
+  border-color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+  color: var(--a-tinta);
+  box-shadow: inset 0 0 0 1px var(--a-tinta);
+}
+
+/* Publicar novedad */
+.midia-cambio-check {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--toque);
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  cursor: pointer;
+}
+
+.midia-cambio-check:has(input:checked) {
+  border-color: var(--alerta);
+  background: var(--alerta-suave);
+  color: var(--alerta-texto);
+}
+
+.midia-cambio-check input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--alerta);
+}
+
+/* Lista de novedades */
+.midia-novedad {
+  border-top: 1px solid var(--a-linea);
+}
+
+.midia-novedad:first-child {
+  border-top: 0;
+}
+
+.midia-novedad--cambio {
+  background: var(--alerta-suave);
+  border-left: 4px solid var(--alerta);
+}
+
+.midia-novedad__fila {
+  width: 100%;
+  min-height: 64px;
+  padding: var(--e-3) var(--e-4);
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-3);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.midia-novedad__cuerpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.midia-novedad__texto {
+  overflow-wrap: anywhere;
+}
+
+.midia-novedad--cambio .midia-novedad__texto {
+  color: var(--alerta-texto);
+  font-weight: 600;
+}
+
+.midia-etiqueta-cambio {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--alerta);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.midia-novedad__cuenta {
+  flex: none;
+  text-align: right;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--a-tinta);
+}
+
+.midia-novedad__detalle {
+  padding: 0 var(--e-4) var(--e-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.midia-lecturas-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.midia-lecturas-lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-2);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--a-fondo);
+  font-size: 14px;
+}
+
+/* Buzón privado del docente */
+.midia-msg {
+  padding: var(--e-4);
+  border-top: 1px solid var(--a-linea);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.midia-msg:first-child {
+  border-top: 0;
+}
+
+.midia-msg__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.midia-msg__texto {
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  background: var(--a-fondo);
+  overflow-wrap: anywhere;
+}
+
+.midia-msg__resp {
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  background: var(--ok-suave);
+  border-left: 3px solid var(--a-ok);
+  overflow-wrap: anywhere;
+}
+
+.midia-buzon-resp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.midia-buzon-resp textarea {
+  min-height: 88px;
+  padding: var(--e-3);
+  border: 1px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+}

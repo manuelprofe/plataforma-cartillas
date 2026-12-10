@@ -69,10 +69,14 @@ try {
     // Docente
     const d = await abrir(navegador, 'docente', ancho);
     await d.p.goto(url('/docente'));
-    await d.p.waitForSelector('h1:has-text("Inicio")');
+    await d.p.waitForSelector('h1:has-text("Hoy")');
     const pestanas = await d.p.locator('nav.pestanas a:visible').allInnerTexts();
-    comprobar(pestanas.some((t) => t.includes('Biblioteca')), `${ancho}: Biblioteca en el menú (${pestanas.join(', ')})`);
-    comprobar(ancho < 1024 ? pestanas.length <= 6 && pestanas.some((t) => t.includes('Más')) : !pestanas.some((t) => t.includes('Más')) && pestanas.some((t) => t.includes('Ayuda')), `${ancho}: menú ${ancho < 1024 ? 'del celular con Más' : 'lateral con todo, sin Más'}`);
+    comprobar(
+      ancho < 1024
+        ? pestanas.length === 4 && pestanas.join(',') === 'Hoy,Grupo,Cartillas,Más'
+        : !pestanas.some((t) => t.includes('Más')) && pestanas.some((t) => t.includes('Biblioteca')) && pestanas.some((t) => t.includes('Ayuda')),
+      `${ancho}: menú ${ancho < 1024 ? `del celular con 4 botones (${pestanas.join(', ')})` : `lateral con Biblioteca y Ayuda, sin Más (${pestanas.join(', ')})`}`,
+    );
     await d.p.click('a:has-text("Avance de 3B")');
     await d.p.waitForSelector('.t-cifras');
     const cifras = await d.p.locator('.t-cifra').allInnerTexts();
@@ -93,12 +97,11 @@ try {
 
     // Coordinador
     const k = await abrir(navegador, 'coordinador', ancho);
-    await k.p.goto(url('/colegio'));
+    await k.p.goto(url('/colegio/avance'));
     await k.p.waitForSelector('.t-cifras');
     const kc = await k.p.locator('.t-cifra').allInnerTexts();
     comprobar(kc[0].includes('12') && kc[0].includes('de 38'), `${ancho}: activos 12 de 38 (${kc[0].replace(/\n/g, ' ')})`);
-    const atender = await k.p.locator('.panel', { hasText: 'Para atender' }).innerText();
-    comprobar(atender.includes('3A: nadie practicó') && atender.includes('Transición A: faltan autorizaciones') && atender.includes('1 planeación por revisar'), `${ancho}: alertas del coordinador`);
+    // Los avisos ("Para atender") viven en el inicio /colegio: ver inicio-colegio.mjs.
     const ejec = await k.p.locator('.panel', { hasText: 'Ejecución del plan' }).innerText();
     comprobar(ejec.includes('Ana Docente') && ejec.includes('1 + 1') && ejec.includes('Luis Docente'), `${ancho}: ejecución del plan por docente`);
     comprobar((await k.p.locator('.panel', { hasText: 'Participación por grado' }).innerText()).includes('Grado 3°'), `${ancho}: participación por grado`);

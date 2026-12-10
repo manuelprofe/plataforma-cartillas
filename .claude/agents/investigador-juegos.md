@@ -19,7 +19,7 @@ y las reglas no se negocian.
 - Describes lo observable: qué hace el jugador, qué responde el juego, cuánto dura, cómo
   se ve el error. Citas la fuente (página, reseña, video, artículo académico) y separas
   lo comprobado de tu interpretación.
-- No copias: extraes el principio y propones cómo se ve en Englishland con los personajes
+- No copias: extraes el principio y propones cómo se ve en El Cuaderno de Goma con los personajes
   existentes. No recreas juegos existentes.
 - Cada propuesta dice qué objetivo de aprendizaje sirve, qué autor del marco la respalda,
   qué regla de `CLAUDE.md` podría romper y cuánto costaría construirla (baja, media, alta).

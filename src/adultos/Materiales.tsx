@@ -1,7 +1,7 @@
 // Docente: Planear y Materiales del tema (esqueleto §2.2). Todo sale del paquete de la cartilla
 // (src/materiales); no hay datos de niños, así que estas pantallas no llevan cortina.
 // El plan por grupo (fechas de la clase 1 y 2 y su estado) vive en FechasPlan.tsx.
-import { Boton, Encabezado, Fila, Hueco, Panel, Vacio } from './base';
+import { Boton, Encabezado, Fila, Hueco, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
 import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, elegirCartillaMateriales, indiceDe, RANURAS, type EntradaTema, type Indice, type Material } from '../materiales/datos';
@@ -29,18 +29,14 @@ export function Planear() {
   const carga = useCarga(() => cargarIndice().catch(() => null), 'indice-planear');
   return (
     <>
-      <Encabezado titulo="Planear" meta="Todos los temas del año, de transición a 5.°" />
+      <Encabezado titulo="Planear" meta="Todos los temas del año, de transición a 5.°" ilustracion="cartillas" />
       <ElegirCartilla />
       <Panel titulo="Mi planeación">
         <p className="sec">Elija la duración, cuántas actividades, el tema y las actividades; sale en el formato del colegio, para imprimir o bajar en Word.</p>
-        <div className="acciones">
-          <Boton variante="primario" icono="planear" ruta={RUTA_ARMAR}>
-            Armar mi planeación
-          </Boton>
-          <Boton icono="calendario" ruta="/docente/calendario">
-            Mi mes
-          </Boton>
-        </div>
+        <RejillaTarjetas>
+          <TarjetaNav ruta={RUTA_ARMAR} ilustracion="planear" icono="planear" titulo="Armar mi planeación" detalle="Imprimir o bajar en Word" />
+          <TarjetaNav ruta="/docente/calendario" ilustracion="mi-mes" icono="calendario" titulo="Mi mes" detalle="Fechas de clases del grupo" />
+        </RejillaTarjetas>
       </Panel>
       <MisPlaneaciones />
       <Cargado carga={carga}>
@@ -48,10 +44,20 @@ export function Planear() {
           indice && (
             <>
               <PlanDeGrupos indice={indice} />
-              <Panel titulo="Temas con láminas de la cartilla" filas>
-                {indice.temas.map((t) => (
-                  <Fila key={t.id} ruta={t.estado === 'listo' ? rutaPlan(t.id) : rutaTema(t.id)} icono="planear" tenue={t.estado === 'pendiente'} titulo={t.nombre} detalle={t.estado === 'listo' ? `${t.titulo} · 2 clases de ${duracion} minutos · ${t.materiales.length} materiales` : 'Láminas en camino'} />
-                ))}
+              <Panel titulo="Temas con láminas de la cartilla">
+                <RejillaTarjetas>
+                  {indice.temas.map((t) => (
+                    <TarjetaNav
+                      key={t.id}
+                      ruta={t.estado === 'listo' ? rutaPlan(t.id) : rutaTema(t.id)}
+                      icono="planear"
+                      tenue={t.estado === 'pendiente'}
+                      titulo={t.nombre}
+                      cifra={t.estado === 'listo' ? `${t.materiales.length} materiales` : 'En camino'}
+                      detalle={t.estado === 'listo' ? `${t.titulo} · 2 clases de ${duracion} min` : 'Láminas en camino'}
+                    />
+                  ))}
+                </RejillaTarjetas>
               </Panel>
             </>
           )
@@ -71,14 +77,23 @@ function TemasDelAno() {
       {([catalogo, p]) => (
         <>
           <Panel titulo="Temas del año">
-            <p className="sec">Matemáticas, español e inglés de transición a 5.°, con sus DBA y desempeños. Toque un tema para verlo y armar su clase.</p>
+            <p className="sec">Matemáticas, español e inglés de transición a 5.°, con sus DBA y desempeños, así que toque un tema para verlo y armar su clase.</p>
             <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={elegirPensum} />
           </Panel>
           {porPeriodo(p).map((per) => (
-            <Panel key={per.numero} titulo={`${nombreCartilla(p)} · Periodo ${per.numero}${per.titulo ? ` · ${per.titulo}` : ''}`} filas>
-              {per.unidades.map((u) => (
-                <Fila key={u.id} ruta={rutaTemaPensum(p.cartilla, u.id)} icono="documento" titulo={u.eje ? u.titulo : nombreUnidad(u)} detalle={resumen(u.temas)} />
-              ))}
+            <Panel key={per.numero} titulo={`${nombreCartilla(p)} · Periodo ${per.numero}${per.titulo ? ` · ${per.titulo}` : ''}`}>
+              <RejillaTarjetas>
+                {per.unidades.map((u) => (
+                  <TarjetaNav
+                    key={u.id}
+                    ruta={rutaTemaPensum(p.cartilla, u.id)}
+                    icono="documento"
+                    titulo={u.eje ? u.titulo : nombreUnidad(u)}
+                    cifra={`${u.temas.length} ${u.temas.length === 1 ? 'tema' : 'temas'}`}
+                    detalle={resumen(u.temas)}
+                  />
+                ))}
+              </RejillaTarjetas>
             </Panel>
           ))}
         </>
@@ -183,7 +198,7 @@ export function PlanTema({ tema }: { tema: string }) {
                 ))}
               </>
             ) : (
-              <Hueco titulo={`Aquí irá el plan de ${entrada.nombre.toLowerCase()}`} texto="Llega con la próxima versión de la cartilla. Traerá:" trae={indice.tipos.planeador?.trae} />
+              <Hueco titulo={`Aquí irá el plan de ${entrada.nombre.toLowerCase()}`} texto="Llega con la próxima versión de la cartilla y traerá:" trae={indice.tipos.planeador?.trae} />
             )}
           </>
         );

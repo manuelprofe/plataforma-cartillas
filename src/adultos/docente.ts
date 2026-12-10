@@ -3,7 +3,9 @@
 // Supabase decide qué ve y qué cambia. Nunca se guarda un PIN legible: se genera aquí, se manda
 // a la base (que guarda solo su huella) y se conserva en memoria hasta imprimir la tarjeta.
 import { CARTILLA_PREDETERMINADA, esIdCartilla, rutaCartilla } from '../cartillas';
+import type { DisenoPelota } from '../pelotas';
 import { alCerrarSesion, ErrorCuenta, escribir, leer, miId, rpc } from './cuenta';
+import type { Motivo } from './estrellas';
 
 export interface GrupoDoc {
   id: string;
@@ -25,6 +27,8 @@ export interface Nino {
   autorizacion: string | null;
   /** Desde cuándo está archivado (migración 019); los archivados no salen en el grupo. */
   archivado_en?: string | null;
+  /** Diseño de pelota elegido por el niño en su aparato (migración 022). */
+  pelota?: DisenoPelota | null;
 }
 
 export interface Heroe {
@@ -188,7 +192,17 @@ const alfabetico = (a: Nino, b: Nino) => a.apodo.localeCompare(b.apodo, 'es', { 
 export async function cargarNinos(grupo: string): Promise<Nino[]> {
   try {
     const g = encodeURIComponent(grupo);
-    const filas = await leerSinArchivo<Nino>('estudiantes', `select=id,apodo,avatar,autorizacion,archivado_en&grupo_id=eq.${g}`, `select=id,apodo,avatar,autorizacion&grupo_id=eq.${g}`);
+    let filas: Nino[];
+    try {
+      filas = await leer<Nino>('estudiantes', `select=id,apodo,avatar,autorizacion,archivado_en,pelota&grupo_id=eq.${g}`);
+    } catch (e) {
+      if (e instanceof ErrorCuenta && (e.falla === 'red' || e.falla === 'credenciales')) throw e;
+      filas = await leerSinArchivo<Nino>(
+        'estudiantes',
+        `select=id,apodo,avatar,autorizacion,archivado_en&grupo_id=eq.${g}`,
+        `select=id,apodo,avatar,autorizacion&grupo_id=eq.${g}`,
+      );
+    }
     const ninos = filas.sort(alfabetico);
     guardarLectura((l) => ((l.ninos ??= {})[grupo] = ninos));
     return ninos;
@@ -197,11 +211,43 @@ export async function cargarNinos(grupo: string): Promise<Nino[]> {
   }
 }
 
-/** Niños del grupo que ya recibieron participar o colaborar hoy del docente (para el punto suave). */
+/** Niños del grupo que ya recibieron una estela hoy del docente (para el punto suave). */
 export async function reconocidosHoy(ids: string[]): Promise<Set<string>> {
   if (ids.length === 0) return new Set();
-  const filas = await leer<{ estudiante_id: string }>('estrellas', `select=estudiante_id&creado=eq.${hoyCo()}&motivo=in.(participar,colaborar)&estudiante_id=in.(${ids.join(',')})`);
+  const filas = await leer<{ estudiante_id: string }>(
+    'estrellas',
+    `select=estudiante_id&creado=eq.${hoyCo()}&motivo=in.(participar,colaborar,buen_companero,superacion)&estudiante_id=in.(${ids.join(',')})`,
+  );
   return new Set(filas.map((f) => f.estudiante_id));
+}
+
+export interface EstelasNinoHoy {
+  total: number;
+  porMotivo: Partial<Record<Motivo, number>>;
+}
+
+/** Cuenta las estelas del docente recibidas hoy por cada niño del grupo. */
+export async function contarEstelasHoy(ids: string[]): Promise<Record<string, EstelasNinoHoy>> {
+  if (ids.length === 0) return {};
+  try {
+    const filas = await leer<{ estudiante_id: string; motivo?: string; cantidad?: number }>(
+      'estrellas',
+      `select=estudiante_id,motivo,cantidad&creado=eq.${hoyCo()}&motivo=in.(participar,colaborar,buen_companero,superacion)&estudiante_id=in.(${ids.join(',')})`,
+    );
+    const mapa: Record<string, EstelasNinoHoy> = {};
+    for (const f of filas) {
+      if (!f.estudiante_id) continue;
+      const entry = (mapa[f.estudiante_id] ??= { total: 0, porMotivo: {} });
+      const cant = typeof f.cantidad === 'number' && f.cantidad > 0 ? f.cantidad : 1;
+      entry.total += cant;
+      if (f.motivo === 'participar' || f.motivo === 'colaborar' || f.motivo === 'buen_companero' || f.motivo === 'superacion') {
+        entry.porMotivo[f.motivo] = (entry.porMotivo[f.motivo] ?? 0) + cant;
+      }
+    }
+    return mapa;
+  } catch {
+    return {};
+  }
 }
 
 export async function nombreColegio(id: string | null): Promise<string | null> {

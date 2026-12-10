@@ -12,9 +12,20 @@ const LLAVE = 'pc_cola_estrellas_v1';
 export const ESPERA_DESHACER_MS = 5000;
 const REINTENTO_MS = 15000;
 
-export type Motivo = 'participar' | 'colaborar';
+export type Motivo = 'participar' | 'colaborar' | 'buen_companero' | 'superacion';
 /** Cada reconocimiento del docente es una calcomanía (ya no 10 y 15 puntos). */
-export const VALOR: Record<Motivo, number> = { participar: 1, colaborar: 1 };
+export const VALOR: Record<Motivo, number> = {
+  participar: 1,
+  colaborar: 1,
+  buen_companero: 1,
+  superacion: 1,
+};
+export const NOMBRE_ESTELA: Record<Motivo, string> = {
+  participar: 'Participar',
+  colaborar: 'Colaborar',
+  buen_companero: 'Buen compañero',
+  superacion: 'Superación',
+};
 
 export interface Accion {
   accion: string;
@@ -147,9 +158,20 @@ export async function subir(): Promise<void> {
         // del servidor (5xx), el límite de peticiones o cualquier falla sin código se reintenta.
         const rechazada = e instanceof ErrorCuenta && e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 429 && Boolean(e.codigo);
         if (!rechazada) break;
-        console.warn('La base rechazó una calcomanía', (e as ErrorCuenta).status, (e as ErrorCuenta).codigo, (e as ErrorCuenta).message);
+        const falta022 =
+          (a.motivo === 'buen_companero' || a.motivo === 'superacion') &&
+          e instanceof ErrorCuenta &&
+          /Ese reconocimiento no lo da el docente|estrellas_motivo_check/i.test(e.message);
+        if (!falta022) {
+          console.warn('La base rechazó una calcomanía', (e as ErrorCuenta).status, (e as ErrorCuenta).codigo, (e as ErrorCuenta).message);
+        }
         if (uid !== uidActual) break;
-        poner(estado.acciones.filter((x) => x.accion !== a.accion), 'No se pudo guardar una calcomanía. Si le pasa de nuevo, avise a su coordinador.');
+        poner(
+          estado.acciones.filter((x) => x.accion !== a.accion),
+          falta022
+            ? 'Las estelas Buen compañero y Superación necesitan activar la migración 022 en la base, así que mientras tanto puede usar Participar y Colaborar.'
+            : 'No se pudo guardar una calcomanía, así que si le pasa de nuevo, avise a su coordinador.',
+        );
       }
     }
   } finally {

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto · Juegos de pensar (matemáticas 3.° a 5.°)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3e3c3; font-family: system-ui, sans-serif; }
+  .escena { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 390 / 760; overflow: hidden;
+    background: linear-gradient(#f6d9a8 0%, #f1c890 30%, #b9cfa0 55%, #8fb27a 100%); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .niebla { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(255, 240, 215, .55) 100%),
+                linear-gradient(rgba(255, 244, 222, .65), transparent 28%, transparent 80%, rgba(255, 244, 222, .5)); }
+  .reto { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: #fffaf0; border-radius: 18px; padding: 8px 16px;
+    box-shadow: 0 3px 0 #d9b98a; font-weight: 800; color: #4a3b2c; font-size: 22px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .reto small { font-weight: 600; font-size: 13px; color: #7a6450; }
+  .botones { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+  .botones span { width: 58px; height: 58px; border-radius: 16px; background: #fffaf0; box-shadow: 0 4px 0 #d9b98a; display: grid; place-items: center; font-size: 26px; color: #4a3b2c; }
+  .nota { max-width: 420px; margin: 10px auto; font-size: 13px; color: #5a4632; padding: 0 12px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="escena">
+  <svg id="s" viewBox="0 0 390 760" role="img" aria-label="Boceto de un tablero isométrico con cajas de café numeradas, un río y Cuadrito"></svg>
+  <div class="niebla"></div>
+  <div class="reto">⚖️ 12 <small>lleva a la balsa cajas que sumen 12</small></div>
+  <div class="botones"><span>↖</span><span>↗</span><span>↙</span><span>↘</span><span>↶</span></div>
+</div>
+<p class="nota"><b>Boceto, no es el juego.</b> Tablero de casillas en perspectiva (2,5D, dibujos con volumen prerrenderizados, sin motor 3D). Luz cálida de tarde y niebla suave del páramo.
+Cuadrito empuja sacos de café numerados; la balsa solo cruza el río cuando lleva exactamente 12. Una caja mal puesta bloquea el paso: hay que pensar antes de empujar (y hay botón de deshacer ↶).</p>
+<script>
+// Dibujo isométrico simple: cada casilla es un rombo; cada bloque, un cubo con tres caras.
+const s = document.getElementById('s');
+const W = 27, H = 13.5, OX = 200, OY = 330;              // medio ancho, medio alto del rombo y origen
+const iso = (x, y, z = 0) => [OX + (x - y) * W, OY + (x + y) * H - z * 2 * H * 0.95];
+const sombra = (c, f) => { const n = parseInt(c.slice(1), 16); const k = (v) => Math.max(0, Math.min(255, Math.round(v * f)));
+  return `rgb(${k(n >> 16)},${k((n >> 8) & 255)},${k(n & 255)})`; };
+const el = (t, a) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); s.appendChild(e); return e; };
+function cubo(x, y, z, alto, color, etiqueta) {
+  const [ax, ay] = iso(x, y, z + alto), [bx, by] = iso(x + 1, y, z + alto), [cx, cy] = iso(x + 1, y + 1, z + alto), [dx, dy] = iso(x, y + 1, z + alto);
+  const [bx0, by0] = iso(x + 1, y, z), [cx0, cy0] = iso(x + 1, y + 1, z), [dx0, dy0] = iso(x, y + 1, z);
+  el('polygon', { points: `${dx},${dy} ${cx},${cy} ${cx0},${cy0} ${dx0},${dy0}`, fill: sombra(color, .78) });  // cara izquierda
+  el('polygon', { points: `${cx},${cy} ${bx},${by} ${bx0},${by0} ${cx0},${cy0}`, fill: sombra(color, .62) });  // cara derecha
+  el('polygon', { points: `${ax},${ay} ${bx},${by} ${cx},${cy} ${dx},${dy}`, fill: color });                    // tapa
+  if (etiqueta != null) {
+    const t = el('text', { x: (ax + cx) / 2, y: (ay + cy) / 2 + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#3b2a1a', 'font-family': 'system-ui' });
+    t.textContent = etiqueta;
+  }
+}
+function piso(x, y, color) { const [ax, ay] = iso(x, y), [bx, by] = iso(x + 1, y), [cx, cy] = iso(x + 1, y + 1), [dx, dy] = iso(x, y + 1);
+  el('polygon', { points: `${ax},${ay} ${bx},${by} ${cx},${cy} ${dx},${dy}`, fill: color, stroke: sombra(color, .9), 'stroke-width': .6 }); }
+
+// Montañas del fondo (páramo) y frailejones.
+el('path', { d: 'M0 300 L70 220 L120 260 L190 190 L260 255 L320 210 L390 280 L390 300 L0 380 Z', fill: '#a8b98e', opacity: .7 });
+el('path', { d: 'M0 330 L90 275 L170 315 L250 270 L330 310 L390 295 L390 320 L0 400 Z', fill: '#93ab78', opacity: .8 });
+
+// Tablero: 6 x 7. r = río, b = balsa, p = placa de la balsa.
+const MAPA = ['gggggg', 'gggggg', 'gggggg', 'rrbrrr', 'gggggg', 'gggggg', 'gggggg'];
+MAPA.forEach((fila, y) => [...fila].forEach((c, x) => {
+  cubo(x, y, -0.35, 0.35, c === 'r' ? '#5fa8c7' : c === 'b' ? '#5fa8c7' : ((x + y) % 2 ? '#9cc46f' : '#a6cc79'));
+}));
+// Balsa de guadua con su placa.
+cubo(2, 3, 0, 0.12, '#c99a5b', '');
+// Elementos ordenados de atrás hacia adelante para que se tapen bien.
+const cosas = [
+  { x: 5, y: 0, t: 'arbol' }, { x: 0, y: 0, t: 'farol' }, { x: 1, y: 2, t: 'caja', n: 5 }, { x: 4, y: 2, t: 'caja', n: 4 },
+  { x: 3, y: 1, t: 'caja', n: 3 }, { x: 0, y: 5, t: 'farol' }, { x: 2, y: 5, t: 'cuadrito' }, { x: 4, y: 5, t: 'caja', n: 7 },
+  { x: 5, y: 6, t: 'arbol' }, { x: 1, y: 6, t: 'caja', n: 2 },
+].sort((a, b) => (a.x + a.y) - (b.x + b.y));
+for (const c of cosas) {
+  if (c.t === 'caja') cubo(c.x + .1, c.y + .1, 0, .8, '#d8a35d', c.n);
+  if (c.t === 'arbol') { cubo(c.x + .38, c.y + .38, 0, .9, '#8a5a3a'); cubo(c.x + .1, c.y + .1, .9, .9, '#5f9a4e'); cubo(c.x + .25, c.y + .25, 1.8, .5, '#6fae5a'); }
+  if (c.t === 'farol') { cubo(c.x + .42, c.y + .42, 0, 1.4, '#6b4a33'); const [lx, ly] = iso(c.x + .5, c.y + .5, 1.6);
+    el('circle', { cx: lx, cy: ly, r: 26, fill: '#ffd27a', opacity: .35 }); el('circle', { cx: lx, cy: ly, r: 7, fill: '#ffe39a' }); }
+  if (c.t === 'cuadrito') { cubo(c.x + .25, c.y + .25, 0, .55, '#3f78c9'); cubo(c.x + .2, c.y + .2, .55, .6, '#f2f2f2');
+    const [ox, oy] = iso(c.x + .55, c.y + .9, .85); el('circle', { cx: ox - 6, cy: oy, r: 2.6, fill: '#222' }); el('circle', { cx: ox + 5, cy: oy - 2, r: 2.6, fill: '#222' }); }
+}
+// Indicador de la balsa: lleva 0 de 12.
+const [px, py] = iso(2.5, 3.5, .4);
+const t = el('text', { x: px, y: py - 14, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#fffaf0', stroke: '#3b2a1a', 'stroke-width': .6, 'font-family': 'system-ui' });
+t.textContent = 'lleva 0 de 12';
+</script>
+</body>
+</html>

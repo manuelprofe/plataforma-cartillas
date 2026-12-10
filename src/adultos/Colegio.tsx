@@ -38,7 +38,7 @@ export function UsoYAvance() {
   return (
     <div className="tablero-uso tablero">
       <div className="cabeza-pagina">
-        <Encabezado titulo="Uso y avance" meta={`${hoy} · se actualiza solo · ${hora}`} />
+        <Encabezado titulo="Uso y avance" meta={`${hoy} · se actualiza solo · ${hora}`} ilustracion="colegio" />
         <div className="no-imprimir">
           <Boton icono="descargar" onClick={() => descargarTablero('Uso y avance')}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
@@ -56,7 +56,7 @@ export function UsoYAvance() {
           if (grupos.length === 0)
             return (
               <Panel>
-                <Vacio titulo="Todavía no hay grupos" texto="Cuando sus docentes creen grupos, aquí verá el uso de la cartilla por grado. También puede crearlos usted en Docentes.">
+                <Vacio titulo="Todavía no hay grupos" texto="Cuando sus docentes creen grupos, aquí verá el uso de la cartilla por grado, y además puede crearlos usted en Docentes.">
                   <Boton ruta="/colegio/docentes">Ir a Docentes</Boton>
                 </Vacio>
               </Panel>
@@ -67,28 +67,30 @@ export function UsoYAvance() {
               {interruptor}
               <ResumenColegio grupos={grupos} entregas={entregas} orden={(a, b) => ordenGrado(a) - ordenGrado(b) || a.localeCompare(b)} />
               <h2 className="tablero__seccion">Por grado y grupo</h2>
-              {grados.map((grado) => {
-                const delGrado = grupos.filter((g) => g.grado === grado);
-                const conCifras = delGrado.filter((g) => g.con_cifras);
-                const total = juntar(conCifras.map(cuentaDe));
-                return (
-                  <Panel key={grado} titulo={etiquetaGrado(grado)} fin={<span className="meta">{delGrado.length === 1 ? '1 grupo' : `${delGrado.length} grupos`}</span>}>
-                    {conCifras.length > 0 && delGrado.length > 1 && (
-                      <div className="tablero-uso__total">
-                        <span className="meta">Todo el grado{conCifras.length < delGrado.length ? ' (solo grupos con cifras)' : ''}</span>
-                        <Cifras c={total} />
-                      </div>
-                    )}
-                    <ul className="lista">
-                      {delGrado.map((g) => (
-                        <FilaCifras key={g.grupo_id} g={g} />
-                      ))}
-                    </ul>
-                  </Panel>
-                );
-              })}
+              <div className="tablero__grados">
+                {grados.map((grado) => {
+                  const delGrado = grupos.filter((g) => g.grado === grado);
+                  const conCifras = delGrado.filter((g) => g.con_cifras);
+                  const total = juntar(conCifras.map(cuentaDe));
+                  return (
+                    <Panel key={grado} titulo={etiquetaGrado(grado)} fin={<span className="meta">{delGrado.length === 1 ? '1 grupo' : `${delGrado.length} grupos`}</span>}>
+                      {conCifras.length > 0 && delGrado.length > 1 && (
+                        <div className="tablero-uso__total">
+                          <span className="meta">Todo el grado{conCifras.length < delGrado.length ? ' (solo grupos con cifras)' : ''}</span>
+                          <Cifras c={total} />
+                        </div>
+                      )}
+                      <ul className="lista">
+                        {delGrado.map((g) => (
+                          <FilaCifras key={g.grupo_id} g={g} />
+                        ))}
+                      </ul>
+                    </Panel>
+                  );
+                })}
+              </div>
               <p className="meta">
-                Activos: niños que jugaron al menos una vez en los últimos 7 días. Misiones: cuántas veces un niño completó una misión por primera vez. Lo que viene de la app muestra solo a quienes juegan con cuenta; no sirve para calificar ni para comparar docentes.
+                Activos son los niños que jugaron al menos una vez en los últimos 7 días, y Misiones, cuántas veces un niño completó una misión por primera vez. Como lo que viene de la app muestra solo a quienes juegan con cuenta, no sirve para calificar ni para comparar docentes.
               </p>
             </>
           );
@@ -163,47 +165,59 @@ export function DocentesYGrupos({ sinRed }: { sinRed: boolean }) {
           const nombreDe = (id: string) => cartillas.find((c) => c.valor === id)?.etiqueta ?? catalogo.find((k) => k.id === id)?.titulo ?? id;
           return (
             <>
-              <Panel titulo="Docentes" filas>
-                {docentes.length === 0 ? (
-                  <div style={{ padding: 'var(--e-4)' }}>
-                    <Vacio titulo="Todavía no hay docentes" texto="Invite a su primer docente con su correo, más abajo. Cuando acepte, aparece aquí." />
-                  </div>
-                ) : (
-                  <ListaPersonas items={docentes} sinRed={sinRed} alCambiar={carga.recargar} puedeCambiar={() => true} />
-                )}
-              </Panel>
-
-              <Panel titulo="Invitar docente">
-                <FormInvitar roles={['docente']} sinRed={sinRed} alListo={carga.recargar} />
-              </Panel>
-
-              {invitaciones.length > 0 && (
-                <Panel titulo="Invitaciones" filas>
-                  <ListaInvitaciones items={invitaciones} sinRed={sinRed} alCambiar={carga.recargar} puedeCancelar={(i) => !i.del_dueno} />
-                </Panel>
-              )}
-
-              {grupos.length === 0 ? (
-                <Panel titulo="Grupos">
-                  <Vacio titulo="Todavía no hay grupos" texto="Cree el primero y asígnelo a un docente que ya haya aceptado su invitación." />
-                </Panel>
-              ) : (
-                grados.map((grado) => (
-                  <Panel key={grado} titulo={`Grupos de ${GRADOS.find((x) => x.valor === grado)?.etiqueta.replace('Grado ', 'grado ') ?? grado}`} filas>
-                    <ul className="lista">
-                      {grupos
-                        .filter((g) => g.grado === grado)
-                        .map((g) => (
-                          <FilaGrupo key={g.id} g={g} docentes={docentes} lista={lista} cartillas={cartillas} nombreCartilla={nombreDe(cartillaDe(g))} sinRed={sinRed} alCambiar={carga.recargar} />
-                        ))}
-                    </ul>
+              <div className="adultos-par">
+                <div className="adultos-col">
+                  <Panel titulo="Docentes" filas>
+                    {docentes.length === 0 ? (
+                      <div style={{ padding: 'var(--e-4)' }}>
+                        <Vacio titulo="Todavía no hay docentes" texto="Invite a su primer docente con su correo, más abajo, y cuando acepte, aparece aquí." />
+                      </div>
+                    ) : (
+                      <ListaPersonas items={docentes} sinRed={sinRed} alCambiar={carga.recargar} puedeCambiar={() => true} />
+                    )}
                   </Panel>
-                ))
-              )}
 
-              <Panel titulo="Crear grupo">
-                <FormGrupo lista={lista} cartillas={cartillas} sinRed={sinRed} alListo={carga.recargar} />
-              </Panel>
+                  {invitaciones.length > 0 && (
+                    <Panel titulo="Invitaciones" filas>
+                      <ListaInvitaciones items={invitaciones} sinRed={sinRed} alCambiar={carga.recargar} puedeCancelar={(i) => !i.del_dueno} />
+                    </Panel>
+                  )}
+                </div>
+
+                <div className="adultos-col">
+                  <Panel titulo="Invitar docente">
+                    <FormInvitar roles={['docente']} sinRed={sinRed} alListo={carga.recargar} />
+                  </Panel>
+                </div>
+              </div>
+
+              <div className="adultos-par">
+                <div className="adultos-col">
+                  {grupos.length === 0 ? (
+                    <Panel titulo="Grupos">
+                      <Vacio titulo="Todavía no hay grupos" texto="Cree el primero y asígnelo a un docente que ya haya aceptado su invitación." />
+                    </Panel>
+                  ) : (
+                    grados.map((grado) => (
+                      <Panel key={grado} titulo={`Grupos de ${GRADOS.find((x) => x.valor === grado)?.etiqueta.replace('Grado ', 'grado ') ?? grado}`} filas>
+                        <ul className="lista">
+                          {grupos
+                            .filter((g) => g.grado === grado)
+                            .map((g) => (
+                              <FilaGrupo key={g.id} g={g} docentes={docentes} lista={lista} cartillas={cartillas} nombreCartilla={nombreDe(cartillaDe(g))} sinRed={sinRed} alCambiar={carga.recargar} />
+                            ))}
+                        </ul>
+                      </Panel>
+                    ))
+                  )}
+                </div>
+
+                <div className="adultos-col">
+                  <Panel titulo="Crear grupo">
+                    <FormGrupo lista={lista} cartillas={cartillas} sinRed={sinRed} alListo={carga.recargar} />
+                  </Panel>
+                </div>
+              </div>
             </>
           );
         }}
@@ -251,9 +265,9 @@ function FilaGrupo({ g, docentes, lista, cartillas, nombreCartilla, sinRed, alCa
         <CampoOpciones id={`doc-${g.id}`} etiqueta="Cambiar docente" disabled={sinRed || ocupado} valor={g.docente_id} opciones={opciones} alCambiar={(v) => v !== g.docente_id && void correr(() => asignarDocente(g.id, v), 'Docente cambiado.')} />
         {/* Solo si el colegio tiene más de una cartilla habilitada (o el grupo usa una que ya no lo está). */}
         {opcionesCar.length > 1 && (
-          <CampoOpciones id={`car-${g.id}`} etiqueta="Cambiar cartilla" disabled={sinRed || ocupado} valor={cartillaDe(g)} opciones={opcionesCar} alCambiar={(v) => v !== cartillaDe(g) && void correr(() => cambiarCartillaGrupo(g.id, v), 'Cartilla cambiada. Los niños la ven la próxima vez que entren con el código.')} />
+          <CampoOpciones id={`car-${g.id}`} etiqueta="Cambiar cartilla" disabled={sinRed || ocupado} valor={cartillaDe(g)} opciones={opcionesCar} alCambiar={(v) => v !== cartillaDe(g) && void correr(() => cambiarCartillaGrupo(g.id, v), 'Cartilla cambiada, así que los niños la ven la próxima vez que entren con el código.')} />
         )}
-        <Confirmar etiqueta="Renovar código" pregunta="¿Renovar el código?" si="Sí, renovar" disabled={sinRed || ocupado} alConfirmar={() => void correr(() => renovarCodigo(g.id), 'Código renovado. El docente ve el nuevo en su grupo; los niños que ya entraron siguen dentro.')} />
+        <Confirmar etiqueta="Renovar código" pregunta="¿Renovar el código?" si="Sí, renovar" disabled={sinRed || ocupado} alConfirmar={() => void correr(() => renovarCodigo(g.id), 'Código renovado, de modo que el docente ve el nuevo en su grupo mientras los niños que ya entraron siguen dentro.')} />
       </div>
     </li>
   );
@@ -269,7 +283,7 @@ function FormGrupo({ lista, cartillas, sinRed, alListo }: { lista: Persona[]; ca
   const [enviando, setEnviando] = useState(false);
 
   if (lista.length === 0)
-    return <p className="nota">Para crear un grupo hace falta un docente que ya haya aceptado su invitación. Invítelo en "Invitar docente".</p>;
+    return <p className="nota">Para crear un grupo hace falta un docente que ya haya aceptado su invitación, así que invítelo en "Invitar docente".</p>;
 
   const alEnviar = async (e: FormEvent) => {
     e.preventDefault();

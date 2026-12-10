@@ -2,7 +2,7 @@
 // actividades y los fundamentos (pensum, calcomanías, referencias), leídos del paquete de la
 // cartilla (`biblioteca/*.json`, que se editan a mano). Nada de contenido escrito aquí.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Boton, Encabezado, Fila, Panel, Vacio } from './base';
+import { Boton, Encabezado, Panel, SeccionTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
 import { base } from '../materiales/datos';
@@ -58,33 +58,69 @@ function Inicio() {
   );
   return (
     <>
-      <Encabezado titulo="Biblioteca" meta="Historia, recursos, actividades y fundamentos de la cartilla" />
-      <Panel filas>
-        <Fila ruta="/docente/biblioteca/pensum" icono="cartillas" titulo="Pensum del año" detalle="Matemáticas, español e inglés de transición a 5.°: temas por periodo, DBA y desempeños." />
-      </Panel>
+      <Encabezado titulo="Biblioteca" meta="Historia, recursos, actividades y fundamentos de la cartilla" ilustracion="biblioteca" />
       <ElegirCartilla />
       <Cargado carga={carga}>
         {([historia, actividades, docs]) => (
           <>
-            <Panel filas>
-              <Fila ruta="/docente/biblioteca/historia" icono="documento" titulo={`La historia: ${historia.titulo}`} detalle={`${historia.escenas.length} escenas${historia.escenas.some((e) => e.en) ? ' en español e inglés' : ''}. Para leer, proyectar o imprimir.`} />
-              <Fila ruta="/docente/biblioteca/recursos" icono="descargar" titulo="Recursos por tema" detalle="Fichas, videos y juegos en línea, por periodo del pensum de 3.°." />
-              <Fila ruta="/docente/biblioteca/actividades" icono="lista" titulo="Banco de actividades" detalle={`${actividades.actividades.length} actividades con sus fases enactiva, icónica y simbólica.`} />
-            </Panel>
-            <Panel titulo="Fundamentos" filas>
+            <SeccionTarjetas titulo="De la cartilla">
+              <TarjetaNav
+                ruta="/docente/biblioteca/pensum"
+                ilustracion="pensum"
+                icono="cartillas"
+                titulo="Pensum del año"
+                cifra="Transición a 5.°"
+                detalle="Temas por periodo, DBA y desempeños"
+              />
+              <TarjetaNav
+                ruta="/docente/biblioteca/historia"
+                ilustracion="historia"
+                icono="documento"
+                titulo="La historia"
+                cifra={`${historia.escenas.length} escenas`}
+                detalle={historia.titulo}
+              />
+              <TarjetaNav
+                ruta="/docente/biblioteca/recursos"
+                ilustracion="recursos"
+                icono="descargar"
+                titulo="Recursos por tema"
+                cifra="Por periodo"
+                detalle="Fichas, videos y juegos en línea"
+              />
+              <TarjetaNav
+                ruta="/docente/biblioteca/actividades"
+                ilustracion="actividades"
+                icono="lista"
+                titulo="Banco de actividades"
+                cifra={`${actividades.actividades.length} actividades`}
+                detalle="Fases enactiva, icónica y simbólica"
+              />
+            </SeccionTarjetas>
+            <SeccionTarjetas titulo="Fundamentos">
               {docs.documentos.map((d) => (
-                <Fila key={d.id} ruta={`/docente/biblioteca/doc/${d.id}`} icono={ICONO_DOC[d.id] ?? 'documento'} titulo={d.titulo} />
+                <TarjetaNav
+                  key={d.id}
+                  ruta={`/docente/biblioteca/doc/${d.id}`}
+                  ilustracion={d.id === 'fundamentacion' ? 'fundamentos' : undefined}
+                  icono={ICONO_DOC[d.id] ?? 'documento'}
+                  titulo={d.titulo}
+                />
               ))}
-            </Panel>
+            </SeccionTarjetas>
           </>
         )}
       </Cargado>
-      <Panel titulo="Guía rápida para docentes">
-        <p>Cómo activar la cuenta, crear el grupo, imprimir tarjetas y usar los materiales, en dos páginas.</p>
-        <div className="atajos">
-          <a className="boton boton--secundario" href="/guias/guia-docentes.pdf" target="_blank" rel="noopener">Abrir la guía (PDF)</a>
-        </div>
-      </Panel>
+      <SeccionTarjetas titulo="Guía rápida para docentes">
+        <TarjetaNav
+          href="/guias/guia-docentes.pdf"
+          ilustracion="ayuda"
+          icono="descargar"
+          titulo="Abrir la guía (PDF)"
+          cifra="2 páginas"
+          detalle="Cuenta, grupos, tarjetas y materiales"
+        />
+      </SeccionTarjetas>
     </>
   );
 }
@@ -242,7 +278,7 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
   return (
     <>
       <Encabezado titulo="Recursos por tema" volver={VOLVER} />
-      <p className="sec">Recursos seleccionados: fichas descargables (British Council), videos de YouTube que se ven aquí mismo y juegos en línea. Revíselos antes de proyectarlos.</p>
+      <p className="sec">Recursos seleccionados: fichas descargables (British Council), videos de YouTube que se ven aquí mismo y juegos en línea, así que revíselos antes de proyectarlos.</p>
       <Cargado carga={carga}>
         {(d) =>
           Object.entries(d.niveles).map(([clave, nivel]) => {

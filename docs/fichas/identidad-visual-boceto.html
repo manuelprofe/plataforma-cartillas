@@ -1,0 +1,3509 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Identidad visual aprobada · Boceto navegable · El Cuaderno de Goma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /*
+     * Boceto navegable de la identidad visual aprobada por Manuel (7 dic 2026)
+     * para El Cuaderno de Goma.
+     * - Tipografía: Outfit (títulos, cifras, profe, familia y colegio) y Andika
+     *   (todo lo que leen los niños: cartillas, juegos, mapa y lo que lee Goma).
+     *   En la plataforma se empaquetan localmente con @fontsource; aquí se cargan
+     *   de Google Fonts.
+     * - Íconos: Phosphor Icons (MIT) en estilo dos tonos (duotone) con el color
+     *   de cada zona, incrustados como SVG en línea; en la plataforma se usará
+     *   @phosphor-icons/react importando solo los íconos usados.
+     * - Fondo crema cálido (#faf7f0) en toda la plataforma, incluido el colegio.
+     * - "Soy familia" visible en portada con reto antes de abrir datos.
+     * - Zona Colegio en verde fijo (#1b5e50); escudo y colores del colegio solo
+     *   en el encabezado y en lo que se imprime.
+     * - Botones de 56 px en todo, salvo filas de 48 px en tablas largas de
+     *   coordinador y dueño.
+     */
+    :root {
+      /* Papel y tinta base */
+      --papel: #faf7f0;
+      --papel-nino: #fbf6ec;
+      --superficie: #ffffff;
+      --hundido: #f2ede2;
+      --linea: rgb(31 56 102 / 0.12);
+      --linea-fuerte: rgb(31 56 102 / 0.24);
+      --cuadricula: rgb(31 56 102 / 0.048);
+      --renglon: #d6e0ee;
+      --margen-nino: #eebebe;
+
+      --texto: #1b2233;
+      --texto-2: #424b5e;
+      --texto-3: #576075;
+
+      /* Color por zona (profe, familia, niño, proyectar, colegio) */
+      --z-profe: #1f3866;
+      --z-profe-act: #2b4b83;
+      --z-profe-suave: #e9f0fb;
+      --z-profe-borde: #c2d5f2;
+
+      --z-grupo: #1f6b4a;
+      --z-grupo-suave: #e7f5ee;
+      --z-grupo-borde: #b8dfcb;
+
+      --z-cartillas: #8f5600;
+      --z-cartillas-suave: #fff5e0;
+
+      --z-mas: #564196;
+      --z-mas-suave: #f1edfb;
+
+      --z-familia: #5b3e96;
+      --z-familia-act: #492f7d;
+      --z-familia-suave: #f2edfc;
+      --z-familia-borde: #d8cbf2;
+
+      --z-nino-oro: #ffcf3a;
+      --z-nino-oro-hondo: #e59c00;
+      --z-nino-menta: #19c6b1;
+      --z-nino-menta-hondo: #0e7c6d;
+      --z-nino-tinta: #1f2433;
+
+      --z-proyectar-fondo: #fff8ec;
+      --z-proyectar-marco: #182236;
+      --z-proyectar-control: #1f3866;
+
+      --z-colegio: #1b5e50;
+      --z-colegio-act: #154b3f;
+      --z-colegio-suave: #e6f4f0;
+      --z-colegio-borde: #bde0d6;
+
+      /* Colores propios del colegio de ejemplo (SOLO encabezado e impresión) */
+      --escuela-1: #163a70;
+      --escuela-2: #f0b429;
+      --escuela-tinta: #ffffff;
+
+      /* Materias */
+      --m-mate: #1d64b8;
+      --m-mate-suave: #e8f2fd;
+      --m-espa: #1e7544;
+      --m-espa-suave: #e6f6ec;
+      --m-ingl: #945800;
+      --m-ingl-suave: #fff4db;
+
+      /* Marca Goma y semántica */
+      --goma: #b23c5e;
+      --goma-suave: #fdebf0;
+      --goma-borde: #efc4d2;
+      --ok: #1f6b4a;
+      --ok-suave: #e7f5ee;
+      --aviso: #8a5400;
+      --aviso-suave: #fff4db;
+      --farol: #f4c443;
+      --farol-tinta: #573c00;
+      --alerta: #b42318;
+      --alerta-texto: #8a1c14;
+      --alerta-suave: #fef3f2;
+      --foco: #0e7c6d;
+
+      /* Capas */
+      --capa-1: 0 1px 0 rgb(31 56 102 / 0.05), 0 2px 6px -2px rgb(31 56 102 / 0.08);
+      --capa-2: 0 1px 0 rgb(31 56 102 / 0.05), 0 6px 18px -10px rgb(31 56 102 / 0.22);
+      --capa-3: 0 4px 12px rgb(24 34 54 / 0.1), 0 24px 48px -20px rgb(24 34 54 / 0.32);
+
+      /* Tipografía aprobada */
+      --f-ui: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --f-nino: 'Andika', system-ui, -apple-system, sans-serif;
+
+      /* Tamaños táctiles y radios */
+      --toque: 56px;
+      --fila-tabla: 48px;
+      --r-control: 14px;
+      --r-tarjeta: 18px;
+      --r-panel: 20px;
+      --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--f-ui);
+      font-size: 17px;
+      line-height: 1.48;
+      color: var(--texto);
+      background: #e6dfd1;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+    button, input, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--foco);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Barra superior del selector de muestras del boceto ---------- */
+    .muestra-barra {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #182236;
+      color: #ffffff;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgb(255 255 255 / 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .muestra-barra__fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .muestra-barra__titulo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 15px/1.1 var(--f-ui);
+      color: #fff8ec;
+      flex-wrap: wrap;
+    }
+    .muestra-barra__pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgb(255 207 58 / 0.22);
+      color: #ffcf3a;
+      font: 600 12px/1.3 var(--f-ui);
+    }
+    .muestra-controles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-modo {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgb(255 255 255 / 0.28);
+      background: rgb(255 255 255 / 0.08);
+      color: #ffffff;
+      font: 600 13px/1 var(--f-ui);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-modo[aria-pressed='true'] {
+      background: #ffcf3a;
+      border-color: #ffcf3a;
+      color: #182236;
+    }
+    .muestra-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .muestra-tab {
+      flex: none;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgb(255 255 255 / 0.22);
+      background: rgb(255 255 255 / 0.08);
+      color: #f3f0e8;
+      font: 600 14px/1 var(--f-ui);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: background-color 160ms var(--curva), border-color 160ms var(--curva), transform 120ms var(--curva);
+    }
+    .muestra-tab:active { transform: scale(0.97); }
+    .muestra-tab__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+      border: 1.5px solid rgb(255 255 255 / 0.7);
+    }
+    .muestra-tab[aria-selected='true'] {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #182236;
+    }
+
+    /* ---------- Contenedor principal a 390 px (celular real borde a borde) ---------- */
+    .escenario {
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .marco {
+      width: 100%;
+      max-width: 390px;
+      min-height: calc(100dvh - 104px);
+      background:
+        linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--papel);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+    @media (min-width: 460px) {
+      .escenario {
+        padding: 18px 16px 32px;
+      }
+      .marco {
+        border-radius: 28px;
+        border: 1.5px solid rgb(31 56 102 / 0.16);
+        box-shadow: 0 26px 64px -26px rgb(24 34 54 / 0.42);
+        overflow: hidden;
+        min-height: 760px;
+      }
+      body.vista-proyector .marco {
+        max-width: 820px;
+      }
+      body.vista-pc .marco {
+        max-width: 920px;
+      }
+    }
+
+    .pantalla {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .pantalla.activa {
+      display: flex;
+      animation: entra-vista 220ms var(--curva) both;
+    }
+    @keyframes entra-vista {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Íconos Phosphor Duotone inline ---------- */
+    .ph {
+      width: 22px;
+      height: 22px;
+      flex: none;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ph--18 { width: 18px; height: 18px; }
+    .ph--24 { width: 24px; height: 24px; }
+    .ph--28 { width: 28px; height: 28px; }
+    .ph--32 { width: 32px; height: 32px; }
+
+    /* ---------- Componentes comunes (56 px en todo salvo filas de 48 px) ---------- */
+    .btn {
+      min-height: var(--toque);
+      padding: 0 14px;
+      border-radius: var(--r-control);
+      border: 1.5px solid var(--linea-fuerte);
+      background: var(--superficie);
+      color: var(--texto);
+      font: 700 16px/1.15 var(--f-ui);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 120ms var(--curva), background-color 140ms var(--curva), border-color 140ms var(--curva);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn--ancho { width: 100%; }
+    .btn--profe {
+      background: var(--z-profe);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 14px -8px rgb(31 56 102 / 0.65);
+    }
+    .btn--profe:hover { background: var(--z-profe-act); }
+    .btn--grupo {
+      background: var(--z-grupo);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn--familia {
+      background: var(--z-familia);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn--familia:hover { background: var(--z-familia-act); }
+    .btn--colegio {
+      background: var(--z-colegio);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn--colegio:hover { background: var(--z-colegio-act); }
+    .btn--goma {
+      background: var(--goma-suave);
+      border: 2px solid var(--goma);
+      color: #8c2443;
+    }
+    .btn--goma[aria-pressed='true'] {
+      background: var(--goma);
+      color: #ffffff;
+    }
+    .btn--alerta {
+      background: var(--alerta);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn--texto {
+      border-color: transparent;
+      background: none;
+      color: var(--texto-2);
+      min-height: var(--toque);
+      padding: 0 10px;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: var(--superficie);
+      border: 1.5px solid var(--linea);
+      border-radius: var(--r-panel);
+      box-shadow: var(--capa-2);
+      overflow: hidden;
+    }
+    .panel--profe { border-top: 4px solid var(--z-profe); }
+    .panel--grupo { border-top: 4px solid var(--z-grupo); }
+    .panel--familia { border-top: 4px solid var(--z-familia); }
+    .panel--colegio { border-top: 4px solid var(--z-colegio); }
+    .panel__cabeza {
+      padding: 14px 15px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel__titulo {
+      font: 700 20px/1.2 var(--f-ui);
+      color: var(--z-profe);
+    }
+    .panel--grupo .panel__titulo { color: var(--z-grupo); }
+    .panel--familia .panel__titulo { color: var(--z-familia); }
+    .panel--colegio .panel__titulo { color: var(--z-colegio); }
+    .panel__cuerpo {
+      padding: 6px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .encabezado {
+      padding: 2px 0 2px 13px;
+      border-left: 4px solid var(--goma);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .encabezado h1 {
+      font: 800 28px/1.1 var(--f-ui);
+      color: var(--z-profe);
+    }
+    .encabezado--grupo h1 { color: var(--z-grupo); }
+    .encabezado--familia h1 { color: var(--z-familia); }
+    .encabezado--colegio h1 { color: var(--z-colegio); }
+
+    .meta { font: 500 14px/1.32 var(--f-ui); color: var(--texto-3); }
+    .sec { font: 400 17px/1.48 var(--f-ui); color: var(--texto-2); }
+
+    /* Globo amable de Goma */
+    .globo-goma {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: var(--goma-suave);
+      border: 1.5px solid var(--goma-borde);
+      box-shadow: var(--capa-1);
+    }
+    .globo-goma__cuerpo {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .globo-goma__tag {
+      font: 700 13px/1.1 var(--f-ui);
+      color: var(--goma);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .globo-goma__txt {
+      font: 400 16px/1.44 var(--f-ui);
+      color: var(--texto);
+    }
+    .globo-goma__accion {
+      align-self: flex-start;
+      margin-top: 2px;
+      min-height: var(--toque);
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--goma-borde);
+      background: #ffffff;
+      color: var(--goma);
+      font: 700 15px/1 var(--f-ui);
+      cursor: pointer;
+    }
+
+    /* Barra superior de adultos (acomoda botones de 56 px sin desbordar a 390 px) */
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 68px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgb(255 255 255 / 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--linea);
+    }
+    .barra__marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 800 15px/1.05 var(--f-ui);
+      color: var(--z-profe);
+      min-width: 0;
+    }
+    .barra__fin {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+    .pill-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--ok-suave);
+      color: var(--ok);
+      font: 600 13px/1.2 var(--f-ui);
+      white-space: nowrap;
+    }
+    .btn-barra {
+      min-height: var(--toque);
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--z-profe);
+      color: #ffffff;
+      font: 700 14px/1 var(--f-ui);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cuerpo-app {
+      flex: 1;
+      padding: 16px 14px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* =====================================================================
+       PANTALLA 1: ENTRADA (Soy estudiante, Soy profe, Soy familia + Colegio)
+       ===================================================================== */
+    .entrada {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(to bottom, #e6f2fb 0%, #f5efe0 30%, var(--papel) 52%),
+        var(--papel);
+    }
+    .entrada__paisaje {
+      position: relative;
+      padding: 18px 16px 12px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .entrada__paisaje svg.montanas {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+    }
+    .entrada__heroe {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .entrada__goma-anim {
+      animation: flotar-suave 3.4s ease-in-out infinite;
+    }
+    @keyframes flotar-suave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .entrada__titulo {
+      font: 800 30px/1.08 var(--f-ui);
+      color: var(--goma);
+    }
+    .entrada__lema {
+      font: 400 16px/1.4 var(--f-ui);
+      color: var(--texto-2);
+      max-width: 30ch;
+    }
+    .entrada__cuerpo {
+      flex: 1;
+      padding: 10px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .entrada__pregunta {
+      font: 700 18px/1.2 var(--f-ui);
+      color: var(--texto);
+      text-align: center;
+      margin-bottom: 2px;
+    }
+    .rol-card {
+      width: 100%;
+      min-height: 88px;
+      padding: 12px 13px;
+      border-radius: 20px;
+      border: 2px solid var(--linea);
+      background: var(--superficie);
+      box-shadow: var(--capa-2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      color: var(--texto);
+      transition: transform 120ms var(--curva), border-color 160ms var(--curva);
+    }
+    .rol-card:active { transform: scale(0.98); }
+    .rol-card--nino { border-color: #f0c238; background: linear-gradient(135deg, #fffdf5 0%, #fff7db 100%); }
+    .rol-card--profe { border-color: var(--z-profe-borde); }
+    .rol-card--familia { border-color: var(--z-familia-borde); }
+    .rol-card__ico {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .rol-card--nino .rol-card__ico { background: var(--z-nino-oro); color: var(--z-nino-tinta); }
+    .rol-card--profe .rol-card__ico { background: var(--z-profe-suave); color: var(--z-profe); }
+    .rol-card--familia .rol-card__ico { background: var(--z-familia-suave); color: var(--z-familia); }
+    .rol-card__txt {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rol-card__titulo {
+      font: 800 20px/1.12 var(--f-ui);
+    }
+    .rol-card--nino .rol-card__titulo {
+      font: 700 20px/1.2 var(--f-nino);
+      color: var(--z-nino-tinta);
+    }
+    .rol-card--nino .rol-card__sub {
+      font: 400 14px/1.38 var(--f-nino);
+      color: var(--texto-2);
+    }
+    .rol-card--profe .rol-card__titulo { color: var(--z-profe); }
+    .rol-card--familia .rol-card__titulo { color: var(--z-familia); }
+    .rol-card__sub {
+      font: 400 14px/1.34 var(--f-ui);
+      color: var(--texto-2);
+    }
+    .rol-card__sello {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      font: 600 13px/1.2 var(--f-ui);
+      color: var(--z-familia);
+    }
+    .rol-card__flecha {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--hundido);
+      display: grid;
+      place-items: center;
+      color: var(--texto-2);
+      flex: none;
+    }
+    .entrada__pie {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .colegio-card {
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--z-colegio-borde);
+      background: var(--z-colegio-suave);
+      color: var(--z-colegio);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 14px/1.25 var(--f-ui);
+      cursor: pointer;
+      min-height: var(--toque);
+      text-align: left;
+    }
+    .entrada__priv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px;
+      font: 500 13px/1.3 var(--f-ui);
+      color: var(--texto-3);
+    }
+    .entrada__priv strong { color: var(--goma); }
+
+    /* =====================================================================
+       PANTALLA 2: INICIO DEL NIÑO CON SU MAPA Y SU PELOTA (ANDIKA)
+       ===================================================================== */
+    .nino-vista {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(to right, transparent 22px, var(--margen-nino) 22px 24px, transparent 24px),
+        repeating-linear-gradient(to bottom, transparent 0 33px, var(--renglon) 33px 34.5px),
+        var(--papel-nino);
+      padding: 14px 14px 22px;
+      gap: 13px;
+      font-family: var(--f-nino);
+    }
+    .nino-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nino-saludo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #ffffff;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      border: 2px solid #e7d8be;
+      box-shadow: var(--capa-1);
+      min-width: 0;
+    }
+    .nino-saludo strong {
+      font: 700 18px/1.2 var(--f-nino);
+      color: var(--z-nino-tinta);
+      display: block;
+    }
+    .nino-calcomanias {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: var(--toque);
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--z-nino-oro);
+      color: var(--z-nino-tinta);
+      font: 800 20px/1 var(--f-ui);
+      font-variant-numeric: tabular-nums;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 0 var(--z-nino-oro-hondo);
+      flex: none;
+    }
+    .nino-materias {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .materia-btn {
+      min-height: 70px;
+      padding: 7px 4px;
+      border-radius: 18px;
+      border: 2.5px solid #e2d8c5;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font: 700 14px/1.2 var(--f-nino);
+      color: var(--texto);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .materia-btn[aria-pressed='true'][data-mat='mate'] {
+      border-color: var(--m-mate);
+      background: var(--m-mate-suave);
+      color: var(--m-mate);
+    }
+    .materia-btn[aria-pressed='true'][data-mat='espa'] {
+      border-color: var(--m-espa);
+      background: var(--m-espa-suave);
+      color: var(--m-espa);
+    }
+    .materia-btn[aria-pressed='true'][data-mat='ingl'] {
+      border-color: var(--m-ingl);
+      background: var(--m-ingl-suave);
+      color: var(--m-ingl);
+    }
+
+    /* Mapa interactivo ilustrado (Páramo de Santurbán y valle) */
+    .mapa-caja {
+      position: relative;
+      border-radius: 24px;
+      border: 3px solid #ffffff;
+      box-shadow: var(--capa-2);
+      overflow: hidden;
+      background: linear-gradient(180deg, #cfe9fa 0%, #e7f5df 45%, #d6eab6 100%);
+      min-height: 296px;
+    }
+    .mapa-etiqueta {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 74px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: calc(100% - 84px);
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.94);
+      border: 1.5px solid #d5e2c4;
+      font: 700 14px/1.25 var(--f-nino);
+      color: var(--z-profe);
+    }
+    .mapa-voz-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: var(--toque);
+      height: var(--toque);
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      background: var(--z-nino-menta);
+      color: var(--z-nino-tinta);
+      box-shadow: 0 5px 0 var(--z-nino-menta-hondo);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .mapa-voz-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--z-nino-menta-hondo); }
+    .mapa-pelota-wrap {
+      position: absolute;
+      left: 52%;
+      top: 40%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 4px;
+    }
+    .pelota-rebote {
+      animation: pelota-salta 1.15s ease-in-out infinite;
+      transform-origin: 50% 85%;
+    }
+    @keyframes pelota-salta {
+      0%, 100% { transform: translateY(0) scale(1.06, 0.94); }
+      45% { transform: translateY(-16px) scale(0.95, 1.05); }
+    }
+    .mapa-estela-txt {
+      position: absolute;
+      left: -34px;
+      top: 18px;
+      font: 800 16px/1 var(--f-ui);
+      color: var(--m-mate);
+      text-shadow: 0 1px 0 #ffffff, 0 -1px 0 #ffffff, 1px 0 0 #ffffff, -1px 0 0 #ffffff;
+      pointer-events: none;
+      animation: flota-estela 1.15s ease-in-out infinite;
+    }
+    @keyframes flota-estela {
+      0%, 100% { opacity: 0.35; transform: translate(6px, 4px); }
+      50% { opacity: 1; transform: translate(-4px, -6px); }
+    }
+    .mapa-globo {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 4;
+      background: rgb(255 250 240 / 0.96);
+      border: 2px solid #e7cfa0;
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font: 400 16px/1.38 var(--f-nino);
+      color: var(--z-nino-tinta);
+    }
+
+    /* Selector visual de pelotas (6 diseños reales, sin accesorios) */
+    .selector-pelotas {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 2px solid #e7dcc7;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .selector-pelotas__cabeza {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font: 700 16px/1.2 var(--f-nino);
+      color: var(--texto);
+    }
+    .pelotas-fila {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .pelota-opt {
+      min-height: var(--toque);
+      padding: 4px 2px;
+      border-radius: 14px;
+      border: 2px solid #e6dfd1;
+      background: var(--papel);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .pelota-opt[aria-pressed='true'] {
+      border-color: var(--z-nino-oro-hondo);
+      background: #fff9db;
+      box-shadow: 0 3px 0 rgb(229 156 0 / 0.35);
+    }
+    .btn-jugar-grande {
+      min-height: 68px;
+      width: 100%;
+      border-radius: 24px;
+      border: 0;
+      background: var(--z-nino-oro);
+      color: var(--z-nino-tinta);
+      font: 700 22px/1.15 var(--f-nino);
+      box-shadow: 0 6px 0 var(--z-nino-oro-hondo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-jugar-grande:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--z-nino-oro-hondo);
+    }
+
+    /* =====================================================================
+       PANTALLAS 3 Y 4: PROFE HOY Y PROFE GRUPO (OUTFIT)
+       ===================================================================== */
+    .profe-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex: 1;
+    }
+    .brujula-pc {
+      display: none;
+    }
+    body.vista-pc .profe-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      align-items: start;
+      gap: 18px;
+    }
+    body.vista-pc .brujula-pc {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 78px;
+    }
+
+    .buscador-caja {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--toque);
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--linea-fuerte);
+      background: var(--superficie);
+      box-shadow: var(--capa-1);
+      color: var(--z-profe);
+    }
+    .buscador-caja:focus-within {
+      border-color: var(--z-profe);
+      box-shadow: 0 0 0 3px var(--z-profe-suave);
+    }
+    .buscador-caja input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: none;
+      font: 400 16px/1.2 var(--f-ui);
+      color: var(--texto);
+      outline: none;
+      min-height: 52px;
+    }
+    .buscador-res {
+      display: none;
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1.5px solid var(--linea-fuerte);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--capa-2);
+    }
+    .buscador-res.visible { display: block; }
+    .buscador-res button {
+      width: 100%;
+      min-height: var(--toque);
+      padding: 8px 14px;
+      border: 0;
+      border-top: 1px solid var(--linea);
+      background: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 500 15px/1.2 var(--f-ui);
+      color: var(--texto);
+      cursor: pointer;
+      text-align: left;
+    }
+    .buscador-res button:first-child { border-top: 0; }
+    .buscador-res button:hover { background: var(--z-profe-suave); }
+
+    /* Faroles */
+    .faroles { display: inline-flex; gap: 6px; align-items: center; }
+    .farol {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid var(--texto-3);
+      background: #ffffff;
+      display: inline-block;
+    }
+    .farol--si { background: var(--z-profe); border-color: var(--z-profe); }
+    .farol--medio {
+      border-color: var(--z-profe);
+      background: linear-gradient(135deg, var(--goma-suave) 50%, #ffffff 50%);
+    }
+
+    .clase-fila {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .clase-tema {
+      font: 700 18px/1.22 var(--f-ui);
+      color: var(--texto);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* Tarjetas con dibujo Phosphor + palabra + número */
+    .kpi-card {
+      min-height: 92px;
+      padding: 11px 10px;
+      border-radius: var(--r-tarjeta);
+      border: 1.5px solid var(--linea);
+      background: var(--superficie);
+      box-shadow: var(--capa-1);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--texto);
+      min-width: 0;
+    }
+    .kpi-card:active { transform: scale(0.98); }
+    .kpi-card__ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .kpi-ico--amber { background: var(--aviso-suave); color: var(--aviso); }
+    .kpi-ico--goma { background: var(--goma-suave); color: var(--goma); }
+    .kpi-ico--grupo { background: var(--z-grupo-suave); color: var(--z-grupo); }
+    .kpi-ico--profe { background: var(--z-profe-suave); color: var(--z-profe); }
+    .kpi-ico--colegio { background: var(--z-colegio-suave); color: var(--z-colegio); }
+    .kpi-card__body { min-width: 0; flex: 1; }
+    .kpi-card__num {
+      font: 800 26px/1 var(--f-ui);
+      font-variant-numeric: tabular-nums;
+      color: var(--texto);
+    }
+    .kpi-card__pal {
+      font: 600 13.5px/1.2 var(--f-ui);
+      color: var(--texto-2);
+      margin-top: 2px;
+    }
+
+    /* Herramientas de aula */
+    .herr-btn {
+      min-height: 98px;
+      padding: 10px 6px;
+      border-radius: var(--r-tarjeta);
+      border: 1.5px solid var(--z-profe-borde);
+      background: var(--superficie);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      color: var(--z-profe);
+      font: 700 14px/1.18 var(--f-ui);
+      text-align: center;
+    }
+    .herr-btn:hover { background: var(--z-profe-suave); }
+    .herr-btn__ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--z-profe-suave);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Navegación fija inferior del profe (4 botones con color por subzona) */
+    .nav-profe {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      min-height: 68px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgb(255 255 255 / 0.96);
+      border-top: 1.5px solid var(--linea);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-profe__btn {
+      position: relative;
+      min-height: 62px;
+      border: 0;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font: 600 13px/1.1 var(--f-ui);
+      color: var(--texto-3);
+      cursor: pointer;
+    }
+    .nav-profe__btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 20%; right: 20%;
+      height: 4px;
+      border-radius: 0 0 4px 4px;
+      background: currentColor;
+      transform: scaleX(0);
+      transition: transform 160ms var(--curva);
+    }
+    .nav-profe__btn[aria-current='page']::before { transform: scaleX(1); }
+    .nav-profe__btn[data-sub='hoy'][aria-current='page'] { color: var(--z-profe); font-weight: 700; }
+    .nav-profe__btn[data-sub='grupo'][aria-current='page'] { color: var(--z-grupo); font-weight: 700; }
+    .nav-profe__btn[data-sub='cartillas'][aria-current='page'] { color: var(--z-cartillas); font-weight: 700; }
+    .nav-profe__btn[data-sub='mas'][aria-current='page'] { color: var(--z-mas); font-weight: 700; }
+
+    /* Cuadrícula del grupo */
+    .filtros {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      min-height: var(--toque);
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--linea-fuerte);
+      background: #ffffff;
+      color: var(--texto-2);
+      font: 600 14px/1 var(--f-ui);
+      cursor: pointer;
+    }
+    .chip[aria-pressed='true'] {
+      background: var(--z-grupo);
+      border-color: var(--z-grupo);
+      color: #ffffff;
+    }
+    .cuadricula-ninos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .nino-card {
+      position: relative;
+      min-height: 112px;
+      padding: 12px 6px 9px;
+      border-radius: 18px;
+      border: 1.5px solid var(--linea);
+      background: var(--superficie);
+      box-shadow: var(--capa-1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      cursor: pointer;
+      color: var(--texto);
+      transition: transform 120ms var(--curva), border-color 140ms var(--curva);
+    }
+    .nino-card:hover { border-color: var(--z-grupo); }
+    .nino-card:active { transform: scale(0.96); }
+    .nino-card.premio-anim {
+      animation: rebote-premio 420ms var(--curva);
+    }
+    @keyframes rebote-premio {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.07) translateY(-4px); }
+      100% { transform: scale(1); }
+    }
+    .nino-card__nombre {
+      font: 600 14px/1.15 var(--f-ui);
+      text-align: center;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nino-card__estela {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--farol);
+      color: var(--farol-tinta);
+      font: 800 12px/22px var(--f-ui);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .nino-card__animo {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+    }
+    .nino-card__animo--sin {
+      border: 1.5px dashed var(--linea-fuerte);
+      box-shadow: none;
+    }
+
+    /* =====================================================================
+       PANTALLA 5: MI DÍA DE LA FAMILIA (OUTFIT)
+       ===================================================================== */
+    .fam-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .fam-tab {
+      min-height: var(--toque);
+      padding: 6px;
+      border-radius: 15px;
+      border: 2px solid var(--z-familia-borde);
+      background: var(--z-familia-suave);
+      color: var(--z-familia);
+      font: 700 15px/1.1 var(--f-ui);
+      cursor: pointer;
+    }
+    .fam-tab[aria-selected='true'] {
+      background: var(--z-familia);
+      border-color: var(--z-familia);
+      color: #ffffff;
+    }
+    .fam-dias {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .fam-dia {
+      min-height: var(--toque);
+      border-radius: 13px;
+      border: 1.5px solid var(--z-familia-borde);
+      background: var(--superficie);
+      color: var(--texto);
+      font: 700 14px/1.1 var(--f-ui);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .fam-dia[aria-pressed='true'] {
+      background: var(--z-familia);
+      border-color: var(--z-familia);
+      color: #ffffff;
+    }
+    .rutina-grid {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .uniforme-caja {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      background: var(--z-familia-suave);
+      border: 1.5px solid var(--z-familia-borde);
+      display: grid;
+      place-items: center;
+    }
+    .horas-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--z-familia-suave);
+      color: var(--z-familia);
+      font: 700 14px/1.25 var(--f-ui);
+    }
+    .clase-fam-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--papel);
+      border: 1px solid var(--linea);
+    }
+    .novedad-alerta {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--alerta-suave);
+      border: 2px solid var(--alerta);
+      color: var(--alerta-texto);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .badge-alerta {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--alerta);
+      color: #ffffff;
+      font: 700 13px/1.2 var(--f-ui);
+    }
+
+    /* =====================================================================
+       PANTALLA 6: VISTA AL PROYECTAR (TELÓN: OUTFIT CONTROLES + ANDIKA NIÑOS)
+       ===================================================================== */
+    .telon {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--z-proyectar-fondo);
+      color: var(--z-proyectar-marco);
+      font-family: var(--f-ui);
+    }
+    .telon__cabeza {
+      background: var(--z-proyectar-marco);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .telon__seguro {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgb(31 107 74 / 0.35);
+      border: 1px solid rgb(146 232 192 / 0.55);
+      color: #d6fae8;
+      font: 600 13px/1.2 var(--f-ui);
+    }
+    .telon__tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #f4ead6;
+      border-bottom: 1.5px solid rgb(24 34 54 / 0.12);
+      overflow-x: auto;
+    }
+    .telon__tab {
+      min-height: var(--toque);
+      padding: 0 15px;
+      border-radius: 14px;
+      border: 2px solid rgb(31 56 102 / 0.22);
+      background: #ffffff;
+      color: var(--z-proyectar-control);
+      font: 700 15px/1 var(--f-ui);
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+    }
+    .telon__tab[aria-selected='true'] {
+      background: var(--z-proyectar-control);
+      border-color: var(--z-proyectar-control);
+      color: #ffffff;
+    }
+    .telon__cuerpo {
+      flex: 1;
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .telon-card {
+      background: #ffffff;
+      border: 2px solid rgb(31 56 102 / 0.16);
+      border-radius: 22px;
+      padding: 20px 16px;
+      box-shadow: var(--capa-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .telon-palabra {
+      font: 700 40px/1.15 var(--f-nino);
+      color: var(--z-proyectar-marco);
+    }
+    .telon-suena {
+      font: 400 20px/1.3 var(--f-nino);
+      color: var(--texto-2);
+    }
+    .telon-pelotas {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+    }
+    .telon-pelota-card {
+      background: #ffffff;
+      border: 2px solid rgb(31 56 102 / 0.14);
+      border-radius: 18px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+
+    /* =====================================================================
+       PANTALLA 7: ZONA COLEGIO (CREMA CÁLIDO + VERDE FIJO + TABLA 48 PX)
+       ===================================================================== */
+    .franja-escuela {
+      background: var(--escuela-1);
+      color: var(--escuela-tinta);
+      border-radius: 18px;
+      padding: 14px;
+      border-bottom: 5px solid var(--escuela-2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--capa-2);
+    }
+    .franja-escuela__escudo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+    }
+    .franja-escuela__nom {
+      font: 800 18px/1.15 var(--f-ui);
+      color: var(--escuela-tinta);
+    }
+    .franja-escuela__sub {
+      font: 500 13px/1.3 var(--f-ui);
+      color: var(--escuela-tinta);
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+    .tabla-colegio {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tabla-colegio__cabeza {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 68px 78px;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--z-colegio-suave);
+      color: var(--z-colegio);
+      font: 700 13px/1.2 var(--f-ui);
+      border-bottom: 1.5px solid var(--z-colegio-borde);
+    }
+    .tabla-colegio__fila {
+      width: 100%;
+      min-height: var(--fila-tabla); /* Única excepción aprobada: 48 px */
+      padding: 6px 12px;
+      border: 0;
+      border-top: 1px solid var(--linea);
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 68px 78px;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+      font: 500 15px/1.25 var(--f-ui);
+      color: var(--texto);
+      cursor: pointer;
+    }
+    .tabla-colegio__fila:hover { background: var(--papel); }
+    .tabla-colegio__num {
+      text-align: right;
+      font: 700 15px/1 var(--f-ui);
+      font-variant-numeric: tabular-nums;
+      color: var(--z-colegio);
+    }
+    .impresion-preview {
+      border: 1.5px solid var(--linea-fuerte);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .impresion-preview__head {
+      background: var(--escuela-1);
+      color: var(--escuela-tinta);
+      border-bottom: 4px solid var(--escuela-2);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .impresion-preview__body {
+      padding: 12px 14px;
+      font: 400 14px/1.45 var(--f-ui);
+      color: var(--texto-2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ---------- Hojas modales (bottom sheet), reto familia, cortina y toast ---------- */
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgb(24 34 54 / 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-fondo.abierto { display: flex; }
+    .hoja {
+      width: 100%;
+      max-width: 390px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--capa-3);
+      animation: sube-hoja 220ms var(--curva);
+    }
+    @keyframes sube-hoja {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hoja__cabeza {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hoja__cabeza h2 {
+      font: 800 20px/1.15 var(--f-ui);
+      color: var(--z-profe);
+      flex: 1;
+      min-width: 0;
+    }
+    .hoja__cerrar {
+      min-width: var(--toque);
+      min-height: var(--toque);
+      border-radius: 14px;
+      border: 1.5px solid var(--linea-fuerte);
+      background: var(--hundido);
+      color: var(--texto);
+      font: 700 16px/1 var(--f-ui);
+      cursor: pointer;
+      flex: none;
+    }
+    .animo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .animo-btn {
+      min-height: 82px;
+      padding: 8px 4px;
+      border-radius: 16px;
+      border: 2px solid var(--linea);
+      background: var(--papel);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font: 600 13px/1.15 var(--f-ui);
+      color: var(--texto);
+      cursor: pointer;
+      text-align: center;
+    }
+    .animo-btn[aria-pressed='true'] {
+      border-color: var(--z-grupo);
+      background: var(--z-grupo-suave);
+      color: var(--z-grupo);
+    }
+    .estela-btn {
+      min-height: var(--toque);
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--linea-fuerte);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font: 600 15px/1.2 var(--f-ui);
+      color: var(--texto);
+      cursor: pointer;
+    }
+    .estela-btn:hover { background: var(--aviso-suave); border-color: var(--aviso); }
+    .estela-plus {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--farol);
+      color: var(--farol-tinta);
+      font: 800 14px/1.2 var(--f-ui);
+      font-variant-numeric: tabular-nums;
+    }
+    .reto-opciones {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 95;
+      width: min(362px, calc(100vw - 24px));
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #182236;
+      color: #ffffff;
+      box-shadow: var(--capa-3);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font: 500 15px/1.35 var(--f-ui);
+    }
+    .toast.visible { display: flex; }
+    .toast button {
+      min-height: var(--toque);
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 0;
+      background: #ffcf3a;
+      color: #182236;
+      font: 700 14px/1 var(--f-ui);
+      cursor: pointer;
+      flex: none;
+    }
+
+    /* Cortina de privacidad */
+    .cortina-fondo {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--papel);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .cortina-fondo.visible { display: flex; }
+    .cortina-caja {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 22px;
+      border-top: 4px solid var(--goma);
+      padding: 22px 18px;
+      box-shadow: var(--capa-3);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cortina-caja h2 {
+      font: 800 22px/1.15 var(--f-ui);
+      color: var(--z-profe);
+    }
+
+    /* Reducir movimiento: preferencia del sistema O botón de prueba del boceto */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0ms !important;
+      }
+    }
+    body.sin-movimiento *,
+    body.sin-movimiento *::before,
+    body.sin-movimiento *::after {
+      animation: none !important;
+      transition-duration: 0ms !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra de navegación entre las 7 vistas del boceto -->
+  <header class="muestra-barra" aria-label="Selector de pantallas del boceto">
+    <div class="muestra-barra__fila">
+      <div class="muestra-barra__titulo">
+        <span>El Cuaderno de Goma</span>
+        <span class="muestra-barra__pill">Aprobada · Outfit + Andika · Phosphor</span>
+      </div>
+      <div class="muestra-controles">
+        <button type="button" class="btn-modo" id="btn-reducir-mov" aria-pressed="false">Reducir movimiento</button>
+        <button type="button" class="btn-modo" id="btn-vista-pc" aria-pressed="false">Vista PC (Brújula)</button>
+      </div>
+    </div>
+    <nav class="muestra-tabs" role="tablist" aria-label="Pantallas de ejemplo">
+      <button type="button" role="tab" class="muestra-tab" data-pantalla="entrada" aria-selected="true">
+        <span class="muestra-tab__dot" style="background:#b23c5e"></span>Entrada
+      </button>
+      <button type="button" role="tab" class="muestra-tab" data-pantalla="nino" aria-selected="false">
+        <span class="muestra-tab__dot" style="background:#ffcf3a"></span>Niño y mapa
+      </button>
+      <button type="button" role="tab" class="muestra-tab" data-pantalla="hoy" aria-selected="false">
+        <span class="muestra-tab__dot" style="background:#1f3866"></span>Hoy (profe)
+      </button>
+      <button type="button" role="tab" class="muestra-tab" data-pantalla="grupo" aria-selected="false">
+        <span class="muestra-tab__dot" style="background:#1f6b4a"></span>Grupo (profe)
+      </button>
+      <button type="button" role="tab" class="muestra-tab" data-pantalla="familia" aria-selected="false">
+        <span class="muestra-tab__dot" style="background:#5b3e96"></span>Mi día (familia)
+      </button>
+      <button type="button" role="tab" class="muestra-tab" data-pantalla="proyectar" aria-selected="false">
+        <span class="muestra-tab__dot" style="background:#fff8ec"></span>Proyectar
+      </button>
+      <button type="button" role="tab" class="muestra-tab" data-pantalla="colegio" aria-selected="false">
+        <span class="muestra-tab__dot" style="background:#1b5e50"></span>Colegio
+      </button>
+    </nav>
+  </header>
+
+  <main class="escenario">
+    <div class="marco" id="marco">
+
+      <!-- ================================================================
+           1. ENTRADA (Soy estudiante, Soy profe, Soy familia + Colegio)
+           ================================================================ -->
+      <section class="pantalla activa" id="pantalla-entrada" aria-label="Entrada de la plataforma">
+        <div class="entrada">
+          <div class="entrada__paisaje">
+            <!-- Montañas suaves de Norte de Santander -->
+            <svg class="montanas" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 78 Q65 32 135 66 T280 54 T390 74 L390 110 L0 110 Z" fill="#dcecd8" />
+              <path d="M0 92 Q95 54 195 82 T390 68 L390 110 L0 110 Z" fill="#eef4e4" />
+            </svg>
+            <div class="entrada__heroe">
+              <div class="entrada__goma-anim" data-svg="goma-grande"></div>
+              <h1 class="entrada__titulo">El Cuaderno de Goma</h1>
+              <p class="entrada__lema">Cartillas vivas de matemáticas, español e inglés para transición a quinto en Colombia.</p>
+            </div>
+          </div>
+
+          <div class="entrada__cuerpo">
+            <p class="entrada__pregunta">¿Cómo desea entrar hoy?</p>
+
+            <button type="button" class="rol-card rol-card--nino" data-ir="nino">
+              <span class="rol-card__ico" data-pelota="futbol" data-tam="46"></span>
+              <span class="rol-card__txt">
+                <span class="rol-card__titulo">Soy estudiante</span>
+                <span class="rol-card__sub">Juega con tu pelota en el mapa y gana calcomanías</span>
+              </span>
+              <span class="rol-card__flecha" aria-hidden="true" data-ph="caret-right" data-tam="22"></span>
+            </button>
+
+            <button type="button" class="rol-card rol-card--profe" data-ir="hoy">
+              <span class="rol-card__ico" aria-hidden="true" data-ph="chalkboard" data-tam="28"></span>
+              <span class="rol-card__txt">
+                <span class="rol-card__titulo">Soy profe</span>
+                <span class="rol-card__sub">Clase de hoy, grupo, cartillas y vista para proyectar</span>
+              </span>
+              <span class="rol-card__flecha" aria-hidden="true" data-ph="caret-right" data-tam="22"></span>
+            </button>
+
+            <button type="button" class="rol-card rol-card--familia" id="btn-portada-familia">
+              <span class="rol-card__ico" aria-hidden="true" data-ph="house" data-tam="28"></span>
+              <span class="rol-card__txt">
+                <span class="rol-card__titulo">Soy familia</span>
+                <span class="rol-card__sub">Horario, uniforme del día, novedades y buzón privado</span>
+                <span class="rol-card__sello">
+                  <span data-ph="lock-simple" data-tam="18"></span>
+                  <span>Pide reto sencillo antes de abrir datos</span>
+                </span>
+              </span>
+              <span class="rol-card__flecha" aria-hidden="true" data-ph="caret-right" data-tam="22"></span>
+            </button>
+
+            <div class="entrada__pie">
+              <button type="button" class="colegio-card" data-ir="colegio">
+                <span data-ph="buildings" data-tam="24"></span>
+                <span>Zona Colegio · Coordinación y rectoría</span>
+              </button>
+              <div class="entrada__priv">
+                <span style="display:inline-flex;align-items:center;gap:5px">
+                  <span data-ph="shield-check" data-tam="18" style="color:var(--ok)"></span>
+                  <span>Datos mínimos de menores (Ley 1581)</span>
+                </span>
+                <strong>Privacidad</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. INICIO DEL NIÑO CON SU MAPA Y SU PELOTA (ANDIKA)
+           ================================================================ -->
+      <section class="pantalla" id="pantalla-nino" aria-label="Inicio del niño con mapa y pelota">
+        <div class="nino-vista">
+          <div class="nino-top">
+            <div class="nino-saludo">
+              <span id="nino-mini-pelota"></span>
+              <div>
+                <strong>¡Hola, Mateo!</strong>
+                <div class="meta">Grado 3.° · Los Patios</div>
+              </div>
+            </div>
+            <div class="nino-calcomanias" aria-label="14 calcomanías ganadas">
+              <span data-ph="star" data-tam="22"></span>
+              <span>14</span>
+            </div>
+          </div>
+
+          <!-- Materias con sus personajes oficiales -->
+          <div class="nino-materias" role="group" aria-label="Elige tu cartilla">
+            <button type="button" class="materia-btn" data-mat="mate" aria-pressed="false">
+              <span data-svg="cuadrito"></span>
+              <span>Matemáticas</span>
+            </button>
+            <button type="button" class="materia-btn" data-mat="espa" aria-pressed="false">
+              <span data-svg="renglon"></span>
+              <span>Español</span>
+            </button>
+            <button type="button" class="materia-btn" data-mat="ingl" aria-pressed="true">
+              <span data-svg="postal"></span>
+              <span>Inglés</span>
+            </button>
+          </div>
+
+          <!-- Mapa ilustrado de Norte de Santander -->
+          <div class="mapa-caja">
+            <div class="mapa-etiqueta" id="mapa-territorio">Páramo de Santurbán · Inglés</div>
+            <button type="button" class="mapa-voz-btn" id="btn-voz-nino" aria-label="Escuchar a Goma y a tu pelota">
+              <span data-ph="speaker-high" data-tam="28"></span>
+            </button>
+
+            <!-- Escena ilustrada del mapa con camino y 4 nodos -->
+            <svg viewBox="0 0 362 296" width="100%" height="296" style="display:block" aria-hidden="true">
+              <circle cx="305" cy="54" r="24" fill="#ffe17d" />
+              <path d="M0 135 Q65 72 130 118 T275 102 T362 128 L362 296 L0 296 Z" fill="#9bd09c" />
+              <path d="M0 172 Q95 126 190 162 T362 146 L362 296 L0 296 Z" fill="#bfe29b" />
+              <path d="M292 146 Q256 178 294 205 T265 278" fill="none" stroke="#85cdf0" stroke-width="18" stroke-linecap="round" opacity="0.85" />
+              <path d="M58 230 C110 215, 118 178, 184 152 C238 132, 260 112, 294 102" fill="none" stroke="#f7e6c4" stroke-width="26" stroke-linecap="round" />
+              <path d="M58 230 C110 215, 118 178, 184 152 C238 132, 260 112, 294 102" fill="none" stroke="#d5b37c" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
+              <g transform="translate(36 112)">
+                <rect x="8" y="16" width="6" height="16" rx="3" fill="#6b563c" />
+                <ellipse cx="11" cy="14" rx="12" ry="7" fill="#6ca875" />
+                <ellipse cx="11" cy="11" rx="8" ry="5" fill="#92c997" />
+              </g>
+              <g transform="translate(58 228)">
+                <ellipse cx="0" cy="15" rx="22" ry="9" fill="#599a62" />
+                <circle cx="0" cy="0" r="20" fill="#fff8ec" stroke="#ffcf3a" stroke-width="4" />
+                <path d="M-7 0 L-2 5 L8 -6" fill="none" stroke="#1f6b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(124 188)">
+                <ellipse cx="0" cy="15" rx="22" ry="9" fill="#599a62" />
+                <circle cx="0" cy="0" r="20" fill="#fff8ec" stroke="#ffcf3a" stroke-width="4" />
+                <path d="M-7 0 L-2 5 L8 -6" fill="none" stroke="#1f6b4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(188 148)">
+                <ellipse cx="0" cy="16" rx="26" ry="11" fill="#468c58" />
+                <circle cx="0" cy="0" r="24" fill="#ffcf3a" stroke="#ffffff" stroke-width="4" />
+              </g>
+              <g transform="translate(292 102)" opacity="0.72">
+                <ellipse cx="0" cy="14" rx="20" ry="8" fill="#a2a6b2" />
+                <circle cx="0" cy="0" r="19" fill="#eef1f5" stroke="#8b92a3" stroke-width="3" stroke-dasharray="5 4" />
+                <path d="M-5 -2 V-5 A5 5 0 0 1 5 -5 V-2 M-7 -2 H7 V7 H-7 Z" fill="none" stroke="#576075" stroke-width="2" />
+              </g>
+            </svg>
+
+            <!-- Pelota elegida rebotando sobre el nodo activo -->
+            <button type="button" class="mapa-pelota-wrap" id="btn-tocar-pelota" aria-label="Tu pelota: tócala para hacerla rebotar">
+              <span class="mapa-estela-txt" id="mapa-estela-txt">1 2 3</span>
+              <div class="pelota-rebote" id="mapa-pelota-grande"></div>
+            </button>
+
+            <div class="mapa-globo" id="mapa-globo-msg">
+              <span data-svg="goma-chica"></span>
+              <span>¡Toca Jugar para seguir en el mapa con tu pelota!</span>
+            </div>
+          </div>
+
+          <!-- Selector rápido de las 6 pelotas (sin leer) -->
+          <div class="selector-pelotas">
+            <div class="selector-pelotas__cabeza">
+              <span>Elige tu pelota</span>
+              <span class="meta" id="pelota-nombre-activo">Fútbol · estela 123</span>
+            </div>
+            <div class="pelotas-fila" id="pelotas-selector" role="group" aria-label="Diseños de pelota"></div>
+          </div>
+
+          <button type="button" class="btn-jugar-grande" id="btn-jugar-mision">
+            <span data-ph="play" data-tam="28"></span>
+            <span>Jugar misión 3</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3. HOY DEL PROFE (panel Hoy + Brújula en vista PC)
+           ================================================================ -->
+      <section class="pantalla" id="pantalla-hoy" aria-label="Panel Hoy del docente">
+        <div class="barra">
+          <div class="barra__marca">
+            <span data-svg="goma-barra"></span>
+            <span>Cuaderno de Goma</span>
+          </div>
+          <div class="barra__fin">
+            <span class="pill-ok">Guardado</span>
+            <button type="button" class="btn-barra" data-ir="proyectar">
+              <span data-ph="projector-screen" data-tam="18"></span>
+              <span>Proyectar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cuerpo-app">
+          <div class="profe-layout">
+            <div style="display:flex;flex-direction:column;gap:15px">
+              <div class="encabezado">
+                <h1>Hoy</h1>
+                <p class="meta">Lunes 8 de diciembre · I.E. Jorge Barco Mora (Los Patios) · 3.° A</p>
+              </div>
+
+              <!-- Buscador único -->
+              <div>
+                <div class="buscador-caja">
+                  <span data-ph="magnifying-glass" data-tam="22"></span>
+                  <input type="search" id="buscador-profe" placeholder="Buscar niño, tema o guía de Goma..." aria-label="Buscar niño, tema o guía de Goma" />
+                </div>
+                <div class="buscador-res" id="buscador-res"></div>
+              </div>
+
+              <!-- Un solo globo de Goma del día -->
+              <aside class="globo-goma" id="globo-hoy" aria-label="Aviso de Goma para hoy">
+                <span data-svg="goma-med"></span>
+                <div class="globo-goma__cuerpo">
+                  <span class="globo-goma__tag">Goma le sugiere hoy</span>
+                  <p class="globo-goma__txt">Antes de abrir los cuadernos, proyecte dos minutos las láminas de útiles escolares para que todos escuchen y repitan juntos.</p>
+                  <button type="button" class="globo-goma__accion" id="cerrar-globo-hoy">Entendido</button>
+                </div>
+              </aside>
+
+              <!-- Clase del día -->
+              <article class="panel panel--profe">
+                <div class="panel__cabeza">
+                  <h2 class="panel__titulo">Clase de hoy · 3.° A</h2>
+                  <span class="faroles" aria-label="Clase 1 hecha, clase 2 en curso">
+                    <span class="farol farol--si" title="Clase 1 hecha"></span>
+                    <span class="farol farol--medio" title="Clase 2 en curso"></span>
+                  </span>
+                </div>
+                <div class="panel__cuerpo">
+                  <div class="clase-fila">
+                    <span data-svg="postal"></span>
+                    <div>
+                      <div class="clase-tema">Inglés · Mi salón y mis útiles</div>
+                      <div class="meta">Clase 2 de 2 · Láminas y juego en grupo</div>
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <button type="button" class="btn btn--profe" data-ir="proyectar">
+                      <span data-ph="projector-screen" data-tam="22"></span>
+                      <span>Proyectar</span>
+                    </button>
+                    <button type="button" class="btn" id="btn-planeador">
+                      <span data-ph="book-open" data-tam="22" style="color:var(--z-profe)"></span>
+                      <span>Planeador</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Tarjetas con ícono Phosphor dos tonos + palabra + número -->
+              <div class="grid-2">
+                <button type="button" class="kpi-card" data-toast="3 familias todavía no han completado la práctica de útiles escolares.">
+                  <span class="kpi-card__ico kpi-ico--amber" data-ph="file-text" data-tam="24"></span>
+                  <span class="kpi-card__body">
+                    <div class="kpi-card__num">3</div>
+                    <div class="kpi-card__pal">Tareas pendientes</div>
+                  </span>
+                </button>
+                <button type="button" class="kpi-card" data-ir="familia">
+                  <span class="kpi-card__ico kpi-ico--goma" data-ph="envelope-simple" data-tam="24"></span>
+                  <span class="kpi-card__body">
+                    <div class="kpi-card__num">2</div>
+                    <div class="kpi-card__pal">Buzón familias</div>
+                  </span>
+                </button>
+                <button type="button" class="kpi-card" data-ir="grupo">
+                  <span class="kpi-card__ico kpi-ico--grupo" data-ph="smiley" data-tam="24"></span>
+                  <span class="kpi-card__body">
+                    <div class="kpi-card__num" id="kpi-animo-hoy">9</div>
+                    <div class="kpi-card__pal">Ánimo marcado</div>
+                  </span>
+                </button>
+                <button type="button" class="kpi-card" data-ir="grupo">
+                  <span class="kpi-card__ico kpi-ico--profe" data-ph="star" data-tam="24"></span>
+                  <span class="kpi-card__body">
+                    <div class="kpi-card__num" id="kpi-estelas-hoy">15</div>
+                    <div class="kpi-card__pal">Estelas de hoy</div>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Herramientas de aula sin internet -->
+              <article class="panel">
+                <div class="panel__cabeza">
+                  <h2 class="panel__titulo">Herramientas de aula</h2>
+                  <span class="pill-ok">Sin internet</span>
+                </div>
+                <div class="panel__cuerpo">
+                  <div class="grid-3">
+                    <button type="button" class="herr-btn" id="abrir-timer">
+                      <span class="herr-btn__ico" data-ph="timer" data-tam="24"></span>
+                      <span>Reloj con Goma</span>
+                    </button>
+                    <button type="button" class="herr-btn" id="abrir-equipos">
+                      <span class="herr-btn__ico" data-ph="users" data-tam="24"></span>
+                      <span>Armar equipos</span>
+                    </button>
+                    <button type="button" class="herr-btn" id="abrir-ruido">
+                      <span class="herr-btn__ico" data-ph="microphone" data-tam="24"></span>
+                      <span>Medidor ruido</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Columna derecha secundaria en PC: Brújula del profe -->
+            <aside class="brujula-pc" aria-label="Brújula del profe en computador">
+              <article class="panel panel--profe">
+                <div class="panel__cabeza">
+                  <h2 class="panel__titulo">Brújula del profe</h2>
+                  <span class="meta">Solo en PC</span>
+                </div>
+                <div class="panel__cuerpo">
+                  <p class="sec">Actividades que funcionan bien en 3.° para <strong>Mi salón y mis útiles</strong>:</p>
+                  <div class="clase-fam-item">
+                    <span data-svg="postal"></span>
+                    <div>
+                      <strong>1. Bolsa misteriosa (5 min)</strong>
+                      <div class="meta">Un niño toca un útil y el grupo dice su nombre en inglés.</div>
+                    </div>
+                  </div>
+                  <div class="clase-fam-item">
+                    <span data-svg="goma-chica"></span>
+                    <div>
+                      <strong>2. Pareja de apoyo</strong>
+                      <div class="meta">Entregue la estela Buen compañero cuando se ayuden a pronunciar.</div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn--profe btn--ancho" data-ir="proyectar">Abrir láminas en el telón</button>
+                </div>
+              </article>
+            </aside>
+          </div>
+        </div>
+
+        <nav class="nav-profe" aria-label="Secciones del docente">
+          <button type="button" class="nav-profe__btn" data-sub="hoy" aria-current="page" data-ir="hoy">
+            <span data-ph="house" data-tam="24"></span>
+            <span>Hoy</span>
+          </button>
+          <button type="button" class="nav-profe__btn" data-sub="grupo" data-ir="grupo">
+            <span data-ph="users" data-tam="24"></span>
+            <span>Grupo</span>
+          </button>
+          <button type="button" class="nav-profe__btn" data-sub="cartillas" data-toast="Zona Cartillas en ámbar miel (#8f5600): planeaciones, biblioteca y materiales imprimibles.">
+            <span data-ph="book-open" data-tam="24"></span>
+            <span>Cartillas</span>
+          </button>
+          <button type="button" class="nav-profe__btn" data-sub="mas" data-toast="Zona Más en morado cuaderno (#564196): Mi día, Mi mes, informes, ayuda y cuenta.">
+            <span data-ph="dots-three-circle" data-tam="24"></span>
+            <span>Más</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ================================================================
+           4. GRUPO DEL PROFE (cuadrícula de pelotas en 1 toque)
+           ================================================================ -->
+      <section class="pantalla" id="pantalla-grupo" aria-label="Grupo del docente">
+        <div class="barra">
+          <div class="barra__marca" style="color:var(--z-grupo)">
+            <span data-svg="goma-barra"></span>
+            <span>Grupo 3.° A</span>
+          </div>
+          <div class="barra__fin">
+            <span class="meta" style="font-weight:700">PAT-3A</span>
+            <button type="button" class="btn-barra" style="background:var(--z-grupo)" data-ir="proyectar">
+              <span data-ph="projector-screen" data-tam="18"></span>
+              <span>Proyectar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cuerpo-app">
+          <div class="encabezado encabezado--grupo">
+            <h1>Grado 3.° A</h1>
+            <p class="meta">12 estudiantes de muestra · Toque una pelota para marcar ánimo o dar estela</p>
+          </div>
+
+          <div class="filtros" role="group" aria-label="Filtrar estudiantes">
+            <button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todos (12)</button>
+            <button type="button" class="chip" data-filtro="sin" aria-pressed="false">Sin ánimo</button>
+            <button type="button" class="chip" data-filtro="apoyo" aria-pressed="false">Necesita apoyo</button>
+          </div>
+
+          <div class="cuadricula-ninos" id="cuadricula-grupo"></div>
+
+          <article class="panel panel--grupo">
+            <div class="panel__cuerpo">
+              <p class="sec">Las caritas de ánimo son privadas para usted y desaparecen solas al tocar <strong>Proyectar</strong>.</p>
+              <button type="button" class="btn btn--grupo btn--ancho" data-toast="Tarjetas de acceso con código QR listas para imprimir en hoja carta.">
+                <span data-ph="printer" data-tam="22"></span>
+                <span>Imprimir tarjetas del grupo</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <nav class="nav-profe" aria-label="Secciones del docente">
+          <button type="button" class="nav-profe__btn" data-sub="hoy" data-ir="hoy">
+            <span data-ph="house" data-tam="24"></span>
+            <span>Hoy</span>
+          </button>
+          <button type="button" class="nav-profe__btn" data-sub="grupo" aria-current="page" data-ir="grupo">
+            <span data-ph="users" data-tam="24"></span>
+            <span>Grupo</span>
+          </button>
+          <button type="button" class="nav-profe__btn" data-sub="cartillas" data-toast="Zona Cartillas en ámbar miel (#8f5600).">
+            <span data-ph="book-open" data-tam="24"></span>
+            <span>Cartillas</span>
+          </button>
+          <button type="button" class="nav-profe__btn" data-sub="mas" data-toast="Zona Más en morado cuaderno (#564196).">
+            <span data-ph="dots-three-circle" data-tam="24"></span>
+            <span>Más</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ================================================================
+           5. MI DÍA DE LA FAMILIA
+           ================================================================ -->
+      <section class="pantalla" id="pantalla-familia" aria-label="Mi día de la familia">
+        <div class="barra">
+          <div class="barra__marca" style="color:var(--z-familia)">
+            <span data-svg="goma-barra"></span>
+            <span>Zona familia</span>
+          </div>
+          <div class="barra__fin">
+            <button type="button" class="btn btn--texto" data-ir="nino">Volver al juego</button>
+          </div>
+        </div>
+
+        <div class="cuerpo-app">
+          <div class="encabezado encabezado--familia">
+            <h1>Mi día · Mateo</h1>
+            <p class="meta">Grado 3.° A · Profe Laura Ramírez · I.E. Jorge Barco Mora</p>
+          </div>
+
+          <div class="fam-tabs" role="tablist" aria-label="Secciones para la familia">
+            <button type="button" role="tab" class="fam-tab" data-famtab="midia" aria-selected="true">Mi día</button>
+            <button type="button" role="tab" class="fam-tab" data-famtab="resumen" aria-selected="false">Avance</button>
+            <button type="button" role="tab" class="fam-tab" data-famtab="buzon" aria-selected="false">Buzón</button>
+          </div>
+
+          <!-- Subvista Mi día -->
+          <div id="fam-vista-midia" style="display:flex;flex-direction:column;gap:14px">
+            <button type="button" class="btn btn--goma btn--ancho" id="btn-leer-midia" aria-pressed="false">
+              <span data-ph="speaker-high" data-tam="22"></span>
+              <span id="txt-leer-midia">Escuchar Mi día en voz alta</span>
+            </button>
+
+            <div class="fam-dias" role="group" aria-label="Días de la semana" id="fam-dias">
+              <button type="button" class="fam-dia" data-dia="1" aria-pressed="true"><span>Lun</span><span style="font-size:12px;opacity:.85">8</span></button>
+              <button type="button" class="fam-dia" data-dia="2" aria-pressed="false"><span>Mar</span><span style="font-size:12px;opacity:.85">9</span></button>
+              <button type="button" class="fam-dia" data-dia="3" aria-pressed="false"><span>Mié</span><span style="font-size:12px;opacity:.85">10</span></button>
+              <button type="button" class="fam-dia" data-dia="4" aria-pressed="false"><span>Jue</span><span style="font-size:12px;opacity:.85">11</span></button>
+              <button type="button" class="fam-dia" data-dia="5" aria-pressed="false"><span>Vie</span><span style="font-size:12px;opacity:.85">12</span></button>
+            </div>
+
+            <!-- Uniforme y horario del día elegido -->
+            <article class="panel panel--familia">
+              <div class="panel__cabeza">
+                <h2 class="panel__titulo" id="fam-dia-titulo">Lunes 8 de diciembre</h2>
+              </div>
+              <div class="panel__cuerpo">
+                <div class="rutina-grid">
+                  <div class="uniforme-caja" id="fam-uniforme-svg"></div>
+                  <div>
+                    <strong style="font:700 18px/1.2 var(--f-ui);color:var(--z-familia)" id="fam-uniforme-nom">Uniforme de diario</strong>
+                    <p class="meta" id="fam-uniforme-desc">Polo escolar con pantalón o falda azul oscuro.</p>
+                    <span class="horas-pill" id="fam-horario">6:30 a. m. a 10:30 a. m.</span>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px" id="fam-clases-lista"></div>
+              </div>
+            </article>
+
+            <!-- Muro de novedades con cambio en rojo -->
+            <article class="panel">
+              <div class="panel__cabeza">
+                <h2 class="panel__titulo" style="color:var(--z-familia)">Novedades del salón</h2>
+              </div>
+              <div class="panel__cuerpo">
+                <div class="novedad-alerta">
+                  <span class="badge-alerta">Cambio importante</span>
+                  <p style="font-weight:700;font-size:16px;line-height:1.4">Hoy lunes salen a las 10:30 a. m. por reunión pedagógica de docentes en la sede principal.</p>
+                  <button type="button" class="btn btn--alerta btn--ancho" id="btn-confirmar-lectura">Confirmar que ya leí</button>
+                  <p id="estado-lectura-fam" class="meta" style="color:var(--ok);font-weight:700;display:none">Lectura confirmada: la profe ya puede ver que usted recibió este aviso.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subvista Avance (tranquila, sin notas ni comparaciones) -->
+          <div id="fam-vista-resumen" style="display:none;flex-direction:column;gap:14px">
+            <article class="panel panel--familia">
+              <div class="panel__cabeza">
+                <h2 class="panel__titulo">Lo que Mateo logró esta semana</h2>
+              </div>
+              <div class="panel__cuerpo">
+                <div class="grid-2">
+                  <div class="kpi-card" style="cursor:default">
+                    <span class="kpi-card__ico kpi-ico--grupo" data-ph="check-circle" data-tam="24"></span>
+                    <span class="kpi-card__body">
+                      <div class="kpi-card__num">2</div>
+                      <div class="kpi-card__pal">Misiones listas</div>
+                    </span>
+                  </div>
+                  <div class="kpi-card" style="cursor:default">
+                    <span class="kpi-card__ico kpi-ico--amber" data-ph="star" data-tam="24"></span>
+                    <span class="kpi-card__body">
+                      <div class="kpi-card__num">14</div>
+                      <div class="kpi-card__pal">Calcomanías</div>
+                    </span>
+                  </div>
+                </div>
+                <p class="sec">Para seguir practicando en casa con calma: escuchar dos veces los nombres de los útiles escolares en inglés, sin afán y celebrando cada intento.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Subvista Buzón -->
+          <div id="fam-vista-buzon" style="display:none;flex-direction:column;gap:14px">
+            <aside class="globo-goma">
+              <span data-svg="goma-med"></span>
+              <div class="globo-goma__cuerpo">
+                <span class="globo-goma__tag">Goma responde primero</span>
+                <p class="globo-goma__txt">Pregunte por tareas, horario o cómo practicar sin internet; si necesita escribirle a la profe, su mensaje llega de forma privada sin usar WhatsApp.</p>
+              </div>
+            </aside>
+            <article class="panel panel--familia">
+              <div class="panel__cabeza">
+                <h2 class="panel__titulo">Preguntas frecuentes</h2>
+              </div>
+              <div class="panel__cuerpo">
+                <button type="button" class="btn btn--ancho" style="justify-content:flex-start;text-align:left" data-toast="Goma dice: la práctica de hoy toma 4 minutos y funciona sin internet desde el celular.">¿Cuál es la práctica de esta semana?</button>
+                <button type="button" class="btn btn--ancho" style="justify-content:flex-start;text-align:left" data-toast="Goma dice: la profe atiende el buzón de 6:30 a. m. a 12:30 p. m.; fuera de horario queda guardado para el siguiente día escolar.">¿En qué horario responde la profe?</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           6. VISTA AL PROYECTAR (TELÓN DE AULA SEGURO)
+           ================================================================ -->
+      <section class="pantalla" id="pantalla-proyectar" aria-label="Vista al proyectar en el salón">
+        <div class="telon">
+          <div class="telon__cabeza">
+            <div>
+              <div style="font:800 22px/1.1 var(--f-ui)">Proyectar · 3.° A</div>
+              <div class="telon__seguro">
+                <span data-ph="shield-check" data-tam="18"></span>
+                <span>Modo seguro: sin caritas ni buzón</span>
+              </div>
+            </div>
+            <button type="button" class="btn" id="btn-terminar-proyeccion" style="background:transparent;color:#ffffff;border-color:rgb(255 255 255 / 0.48)">Terminar</button>
+          </div>
+
+          <div class="telon__tabs" role="tablist" aria-label="Escenas para proyectar">
+            <button type="button" role="tab" class="telon__tab" data-proy="lamina" aria-selected="true">Lámina de clase</button>
+            <button type="button" role="tab" class="telon__tab" data-proy="pelotas" aria-selected="false">Pelotas del salón</button>
+            <button type="button" role="tab" class="telon__tab" data-proy="reloj" aria-selected="false">Reloj con Goma</button>
+          </div>
+
+          <div class="telon__cuerpo">
+            <!-- Escena A: Lámina (Andika para lo que leen los niños) -->
+            <div id="proy-lamina" class="telon-card">
+              <div style="display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap">
+                <span data-svg="postal-grande"></span>
+                <svg width="108" height="108" viewBox="0 0 112 112" aria-hidden="true">
+                  <rect x="24" y="28" width="64" height="68" rx="18" fill="#1d64b8" stroke="#182236" stroke-width="4" />
+                  <path d="M40 28 V20 A16 16 0 0 1 72 20 V28" fill="none" stroke="#182236" stroke-width="5" stroke-linecap="round" />
+                  <rect x="34" y="58" width="44" height="26" rx="9" fill="#ffcf3a" stroke="#182236" stroke-width="3.5" />
+                  <line x1="42" y1="67" x2="70" y2="67" stroke="#182236" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="telon-palabra">Backpack</div>
+              <div class="telon-suena">Suena: bak-pak · Morral para guardar tus guías</div>
+              <div class="grid-2" style="width:100%;max-width:420px">
+                <button type="button" class="btn btn--profe" style="min-height:64px;font-size:17px" data-toast="Sonando: Backpack (velocidad normal).">
+                  <span data-ph="speaker-high" data-tam="22"></span>
+                  <span>Otra vez</span>
+                </button>
+                <button type="button" class="btn" style="min-height:64px;font-size:17px" data-toast="Sonando despacio: Bak... pak.">Despacio</button>
+              </div>
+            </div>
+
+            <!-- Escena B: Pelotas del salón (SIN caritas de ánimo ni alertas) -->
+            <div id="proy-pelotas" class="telon-card" style="display:none">
+              <h2 style="font:700 24px/1.2 var(--f-nino);color:var(--z-proyectar-control)">¡Buen trabajo, 3.° A!</h2>
+              <p class="meta">Solo se muestran pelotas y estelas positivas del día, nunca caritas ni pendientes.</p>
+              <div class="telon-pelotas" id="telon-pelotas-grid"></div>
+            </div>
+
+            <!-- Escena C: Reloj con Goma en el telón -->
+            <div id="proy-reloj" class="telon-card" style="display:none">
+              <div data-svg="goma-grande"></div>
+              <div style="font:800 54px/1 var(--f-ui);font-variant-numeric:tabular-nums;color:var(--z-proyectar-control)" id="proy-timer-txt">05:00</div>
+              <p style="font:700 20px/1.3 var(--f-nino);color:var(--texto-2)">Trabajamos en pareja con voz suave y alegría</p>
+              <div class="grid-2" style="width:100%;max-width:360px">
+                <button type="button" class="btn btn--profe" style="min-height:64px;font-size:17px" id="proy-timer-toggle">Iniciar</button>
+                <button type="button" class="btn" style="min-height:64px;font-size:17px" id="proy-timer-reset">Reiniciar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           7. ZONA COLEGIO (CREMA CÁLIDO + VERDE FIJO + TABLA DE 48 PX)
+           ================================================================ -->
+      <section class="pantalla" id="pantalla-colegio" aria-label="Zona Colegio de coordinación y rectoría">
+        <div class="barra">
+          <div class="barra__marca" style="color:var(--z-colegio)">
+            <span data-svg="goma-barra"></span>
+            <span>Zona Colegio</span>
+          </div>
+          <div class="barra__fin">
+            <span class="pill-ok" style="background:var(--z-colegio-suave);color:var(--z-colegio)">Verde fijo</span>
+            <button type="button" class="btn-barra" style="background:var(--z-colegio)" data-ir="entrada">Inicio</button>
+          </div>
+        </div>
+
+        <div class="cuerpo-app">
+          <!-- Franja institucional: único lugar en pantalla donde salen escudo y colores del colegio -->
+          <div class="franja-escuela" id="franja-escuela">
+            <div class="franja-escuela__escudo" id="escuela-escudo-svg"></div>
+            <div style="min-width:0;flex:1">
+              <div class="franja-escuela__nom" id="escuela-nombre">I.E. Jorge Barco Mora</div>
+              <div class="franja-escuela__sub" id="escuela-ciudad">Los Patios · Norte de Santander · Escudo y colores solo aquí e impresiones</div>
+            </div>
+          </div>
+
+          <div class="encabezado encabezado--colegio">
+            <h1>Uso y avance</h1>
+            <p class="meta">Fondo crema cálido (#faf7f0) y verde institucional fijo (#1b5e50) en toda la zona</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="kpi-card" style="cursor:default">
+              <span class="kpi-card__ico kpi-ico--colegio" data-ph="users" data-tam="24"></span>
+              <span class="kpi-card__body">
+                <div class="kpi-card__num">142</div>
+                <div class="kpi-card__pal">Activos semana</div>
+              </span>
+            </div>
+            <div class="kpi-card" style="cursor:default">
+              <span class="kpi-card__ico kpi-ico--colegio" data-ph="chart-bar" data-tam="24"></span>
+              <span class="kpi-card__body">
+                <div class="kpi-card__num">418</div>
+                <div class="kpi-card__pal">Misiones listas</div>
+              </span>
+            </div>
+          </div>
+
+          <!-- Tabla larga con filas de 48 px (única excepción aprobada a los 56 px) -->
+          <article class="panel panel--colegio">
+            <div class="panel__cabeza">
+              <h2 class="panel__titulo">Resumen por grado</h2>
+              <span class="meta">Filas de 48 px</span>
+            </div>
+            <div class="tabla-colegio__cabeza">
+              <span>Grado y grupo</span>
+              <span style="text-align:right">Activos</span>
+              <span style="text-align:right">Misiones</span>
+            </div>
+            <div id="tabla-colegio-filas"></div>
+            <div style="padding:10px 14px 14px">
+              <p class="meta">Cifras agregadas por grupo; nunca muestra apodos individuales ni compara docentes. Las filas de 48 px son la única excepción a los botones de 56 px.</p>
+            </div>
+          </article>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button type="button" class="btn btn--colegio btn--ancho" id="btn-ver-impresion">
+              <span data-ph="printer" data-tam="22"></span>
+              <span>Vista previa de hoja imprimible</span>
+            </button>
+            <button type="button" class="btn btn--ancho" id="btn-cambiar-escuela">
+              <span data-ph="buildings" data-tam="22" style="color:var(--z-colegio)"></span>
+              <span>Probar colores de otro colegio</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Hoja inferior (bottom sheet) reutilizable para niño, herramientas, reto familia e impresión -->
+  <div class="modal-fondo" id="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="hoja">
+      <div class="hoja__cabeza">
+        <div id="modal-ico"></div>
+        <h2 id="modal-titulo">Detalle</h2>
+        <button type="button" class="hoja__cerrar" id="modal-cerrar" aria-label="Cerrar">X</button>
+      </div>
+      <div id="modal-cuerpo" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </div>
+
+  <!-- Cortina de privacidad al terminar proyección -->
+  <div class="cortina-fondo" id="cortina-privacidad" role="dialog" aria-modal="true" aria-labelledby="cortina-h2">
+    <div class="cortina-caja">
+      <span data-ph="eye-slash" data-tam="32" style="color:var(--goma)"></span>
+      <h2 id="cortina-h2">¿Su pantalla sigue en el proyector?</h2>
+      <p class="sec">Antes de mostrar las caritas de ánimo o el buzón de familias, confirme que el celular ya no está conectado al televisor o al video beam.</p>
+      <button type="button" class="btn btn--profe btn--ancho" id="cortina-volver-hoy">Ya desconecté, ir a Hoy</button>
+      <button type="button" class="btn btn--ancho" id="cortina-seguir">Seguir proyectando</button>
+    </div>
+  </div>
+
+  <!-- Aviso flotante con Deshacer (botón de 56 px) -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-txt"></span>
+    <button type="button" id="toast-deshacer" style="display:none">Deshacer</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Phosphor Icons (MIT) · Estilo dos tonos (duotone) en SVG en línea ---------- */
+      const PHOSPHOR = {
+        'caret-right':
+          '<polygon points="96 48 176 128 96 208 96 48" fill="currentColor" opacity="0.2"/>' +
+          '<polygon points="96 48 176 128 96 208 96 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'chalkboard':
+          '<rect x="64" y="80" width="128" height="120" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M32,200V56a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8V200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="16" y1="200" x2="240" y2="200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="120 200 120 168 192 168 192 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="64 200 64 80 192 80 192 136" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'house':
+          '<path d="M152,208V160a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V115.54a8,8,0,0,1,2.62-5.92l80-75.54a8,8,0,0,1,10.77,0l80,75.54a8,8,0,0,1,2.62,5.92V208a8,8,0,0,1-8,8H160A8,8,0,0,1,152,208Z" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M152,208V160a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V115.54a8,8,0,0,1,2.62-5.92l80-75.54a8,8,0,0,1,10.77,0l80,75.54a8,8,0,0,1,2.62,5.92V208a8,8,0,0,1-8,8H160A8,8,0,0,1,152,208Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'buildings':
+          '<path d="M144,216H32V40a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8Z" fill="currentColor" opacity="0.2"/>' +
+          '<line x1="16" y1="216" x2="240" y2="216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M144,216V40a8,8,0,0,0-8-8H40a8,8,0,0,0-8,8V216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M224,216V104a8,8,0,0,0-8-8H144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="64" y1="72" x2="96" y2="72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="80" y1="136" x2="112" y2="136" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="64" y1="176" x2="96" y2="176" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="176" y1="176" x2="192" y2="176" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="176" y1="136" x2="192" y2="136" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'star':
+          '<path d="M135.34,28.9l23.23,55.36a8,8,0,0,0,6.67,4.88l59.46,5.14a8,8,0,0,1,4.54,14.07L184.13,147.7a8.08,8.08,0,0,0-2.54,7.89l13.52,58.54a8,8,0,0,1-11.89,8.69l-51.1-31a7.93,7.93,0,0,0-8.24,0l-51.1,31a8,8,0,0,1-11.89-8.69l13.52-58.54a8.08,8.08,0,0,0-2.54-7.89L26.76,108.35a8,8,0,0,1,4.54-14.07l59.46-5.14a8,8,0,0,0,6.67-4.88L120.66,28.9A8,8,0,0,1,135.34,28.9Z" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M135.34,28.9l23.23,55.36a8,8,0,0,0,6.67,4.88l59.46,5.14a8,8,0,0,1,4.54,14.07L184.13,147.7a8.08,8.08,0,0,0-2.54,7.89l13.52,58.54a8,8,0,0,1-11.89,8.69l-51.1-31a7.93,7.93,0,0,0-8.24,0l-51.1,31a8,8,0,0,1-11.89-8.69l13.52-58.54a8.08,8.08,0,0,0-2.54-7.89L26.76,108.35a8,8,0,0,1,4.54-14.07l59.46-5.14a8,8,0,0,0,6.67-4.88L120.66,28.9A8,8,0,0,1,135.34,28.9Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'speaker-high':
+          '<path d="M80,168H32a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8H80Z" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M80,168H32a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8H80l72-56V224Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="80" y1="88" x2="80" y2="168" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M192,106.85a32,32,0,0,1,0,42.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M221.67,80a72,72,0,0,1,0,96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'play':
+          '<path d="M228.14,121.17,84.17,33.17A8,8,0,0,0,72,40V216a8,8,0,0,0,12.17,6.83l144-88A8,8,0,0,0,228.14,121.17Z" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M228.14,121.17,84.17,33.17A8,8,0,0,0,72,40V216a8,8,0,0,0,12.17,6.83l144-88A8,8,0,0,0,228.14,121.17Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'projector-screen':
+          '<rect x="48" y="72" width="160" height="112" fill="currentColor" opacity="0.2"/>' +
+          '<line x1="48" y1="184" x2="48" y2="72" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="208" y1="72" x2="208" y2="184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<rect x="32" y="40" width="192" height="32" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="128" y1="184" x2="128" y2="212" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<circle cx="128" cy="226" r="14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="32" y1="184" x2="224" y2="184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'magnifying-glass':
+          '<circle cx="112" cy="112" r="80" fill="currentColor" opacity="0.2"/>' +
+          '<circle cx="112" cy="112" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="168.57" y1="168.57" x2="224" y2="224" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'file-text':
+          '<polygon points="152 32 152 88 208 88 152 32" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M200,224H56a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96l56,56V216A8,8,0,0,1,200,224Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="152 32 152 88 208 88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="96" y1="136" x2="160" y2="136" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="96" y1="168" x2="160" y2="168" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'envelope-simple':
+          '<polygon points="224 56 128 144 32 56 224 56" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M32,56H224V192a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="224 56 128 144 32 56" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'smiley':
+          '<circle cx="128" cy="128" r="96" fill="currentColor" opacity="0.2"/>' +
+          '<circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<circle cx="92" cy="108" r="12" fill="currentColor"/>' +
+          '<circle cx="164" cy="108" r="12" fill="currentColor"/>' +
+          '<path d="M168,152c-8.3,14.35-22.23,24-40,24s-31.7-9.65-40-24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'timer':
+          '<circle cx="128" cy="136" r="88" fill="currentColor" opacity="0.2"/>' +
+          '<circle cx="128" cy="136" r="88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="128" y1="136" x2="168" y2="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="104" y1="16" x2="152" y2="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'users':
+          '<circle cx="84" cy="108" r="52" fill="currentColor" opacity="0.2"/>' +
+          '<circle cx="84" cy="108" r="52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M10.23,200a88,88,0,0,1,147.54,0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M172,160a87.93,87.93,0,0,1,73.77,40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M152.69,59.7A52,52,0,1,1,172,160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'microphone':
+          '<rect x="88" y="24" width="80" height="144" rx="40" fill="currentColor" opacity="0.2"/>' +
+          '<rect x="88" y="24" width="80" height="144" rx="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<line x1="128" y1="200" x2="128" y2="232" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M199.6,136a72.12,72.12,0,0,1-143.2,0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'book-open':
+          '<path d="M128,88a32,32,0,0,0-32-32H24V200H96a32,32,0,0,1,32,32V88a32,32,0,0,1,32-32h72V200H160a32,32,0,0,0-32,32Z" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M128,88a32,32,0,0,1,32-32h72V200H160a32,32,0,0,0-32,32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M24,200H96a32,32,0,0,1,32,32V88A32,32,0,0,0,96,56H24Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'dots-three-circle':
+          '<circle cx="128" cy="128" r="96" fill="currentColor" opacity="0.2"/>' +
+          '<circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<circle cx="84" cy="128" r="12" fill="currentColor"/>' +
+          '<circle cx="128" cy="128" r="12" fill="currentColor"/>' +
+          '<circle cx="172" cy="128" r="12" fill="currentColor"/>',
+        'check-circle':
+          '<circle cx="128" cy="128" r="96" fill="currentColor" opacity="0.2"/>' +
+          '<circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="88 136 112 160 168 104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'eye-slash':
+          '<path d="M128,56C48,56,16,128,16,128s32,72,112,72,112-72,112-72S208,56,128,56Z" fill="currentColor" opacity="0.2"/>' +
+          '<line x1="48" y1="40" x2="208" y2="216" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M154.91,157.6a40,40,0,0,1-53.82-59.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M135.53,88.71a40,40,0,0,1,32.3,35.53" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M208.61,169.1C230.41,149.58,240,128,240,128S208,56,128,56a126,126,0,0,0-20.68,1.68" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M74,68.6C33.23,89.24,16,128,16,128s32,72,112,72a118.05,118.05,0,0,0,54-12.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'lock-simple':
+          '<rect x="40" y="88" width="176" height="128" rx="8" fill="currentColor" opacity="0.2"/>' +
+          '<rect x="40" y="88" width="176" height="128" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M88,88V56a40,40,0,0,1,80,0V88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'shield-check':
+          '<path d="M216,112V56a8,8,0,0,0-8-8H48a8,8,0,0,0-8,8v56c0,96,88,120,88,120S216,208,216,112Z" fill="currentColor" opacity="0.2"/>' +
+          '<path d="M216,112V56a8,8,0,0,0-8-8H48a8,8,0,0,0-8,8v56c0,96,88,120,88,120S216,208,216,112Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="88 136 112 160 168 104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'chart-bar':
+          '<rect x="152" y="40" width="56" height="168" fill="currentColor" opacity="0.2"/>' +
+          '<line x1="224" y1="208" x2="32" y2="208" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="48 208 48 136 96 136" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="96 208 96 88 152 88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<polyline points="152 208 152 40 208 40 208 208" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>',
+        'printer':
+          '<path d="M216,80H40A16,16,0,0,0,24,96v80H64V152H192v24h40V96A16,16,0,0,0,216,80Z" fill="currentColor" opacity="0.2"/>' +
+          '<polyline points="64 80 64 40 192 40 192 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<rect x="64" y="152" width="128" height="64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<path d="M64,176H24V96A16,16,0,0,1,40,80H216a16,16,0,0,1,16,16v80H192" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>' +
+          '<circle cx="188" cy="116" r="12" fill="currentColor"/>'
+      };
+
+      function svgPhosphor(nombre, tam) {
+        const s = Number(tam || 22);
+        const trazo = PHOSPHOR[nombre] || '';
+        return '<svg class="ph" style="width:' + s + 'px;height:' + s + 'px" viewBox="0 0 256 256" fill="none" aria-hidden="true">' + trazo + '</svg>';
+      }
+
+      document.querySelectorAll('[data-ph]').forEach(function (el) {
+        el.innerHTML = svgPhosphor(el.getAttribute('data-ph'), el.getAttribute('data-tam') || 22);
+      });
+
+      /* ---------- Ilustraciones SVG inline (personajes y pelotas oficiales) ---------- */
+      function svgGoma(w) {
+        const h = Math.round(w * 1.24);
+        return `
+          <svg width="${w}" height="${h}" viewBox="0 0 80 99" fill="none" aria-hidden="true">
+            <ellipse cx="42" cy="94" rx="22" ry="4" fill="#d9c6b4" opacity="0.65"/>
+            <path d="M19 52 C8 46, 7 35, 13 31" stroke="#e2768c" stroke-width="7" stroke-linecap="round"/>
+            <path d="M62 56 C70 59, 71 67, 67 71" stroke="#e2768c" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M31 80 V91 M51 80 V91" stroke="#df6b84" stroke-width="7.5" stroke-linecap="round"/>
+            <rect x="17" y="10" width="46" height="71" rx="16" fill="#df718a"/>
+            <rect x="22" y="8" width="43" height="71" rx="15" fill="#f39ab0" stroke="#cf607a" stroke-width="1.8"/>
+            <path d="M29 31 Q34 27 39 30 M47 30 Q52 27 57 31" stroke="#3b2229" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="34" cy="42" r="7.5" fill="#ffffff" stroke="#3b2229" stroke-width="1.6"/>
+            <circle cx="52" cy="42" r="7.5" fill="#ffffff" stroke="#3b2229" stroke-width="1.6"/>
+            <circle cx="35.5" cy="42.5" r="4.4" fill="#1d1820"/>
+            <circle cx="53.5" cy="42.5" r="4.4" fill="#1d1820"/>
+            <circle cx="37" cy="40.5" r="1.6" fill="#ffffff"/>
+            <circle cx="55" cy="40.5" r="1.6" fill="#ffffff"/>
+            <ellipse cx="28" cy="51" rx="4.5" ry="2.6" fill="#e5667e" opacity="0.6"/>
+            <ellipse cx="58" cy="51" rx="4.5" ry="2.6" fill="#e5667e" opacity="0.6"/>
+            <path d="M38 52 Q43 58 49 52" stroke="#3b2229" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>`;
+      }
+
+      function svgCuadrito(w) {
+        return `
+          <svg width="${w}" height="${w}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="10" y="9" width="44" height="44" rx="10" fill="#4696e5"/>
+            <rect x="14" y="7" width="42" height="44" rx="10" fill="#8fd0ff" stroke="#1d64b8" stroke-width="2"/>
+            <path d="M24 7 V51 M35 7 V51 M46 7 V51 M14 18 H56 M14 29 H56 M14 40 H56" stroke="#3a88d6" stroke-width="1.2" opacity="0.55"/>
+            <circle cx="28" cy="26" r="5.2" fill="#ffffff" stroke="#1b2233" stroke-width="1.5"/>
+            <circle cx="42" cy="26" r="5.2" fill="#ffffff" stroke="#1b2233" stroke-width="1.5"/>
+            <circle cx="29" cy="26.5" r="2.8" fill="#1b2233"/>
+            <circle cx="43" cy="26.5" r="2.8" fill="#1b2233"/>
+            <path d="M29 35 Q35 42 41 35 Z" fill="#63232a" stroke="#1b2233" stroke-width="1.4"/>
+          </svg>`;
+      }
+
+      function svgRenglon(w) {
+        return `
+          <svg width="${w}" height="${w}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M18 18 C18 9 32 9 32 20 C32 32 39 36 48 36 C55 36 58 43 54 49 C49 55 34 55 24 49 C16 44 16 30 18 18 Z" fill="#8bd972" stroke="#1e7544" stroke-width="2"/>
+            <path d="M18 30 Q26 33 33 27 M21 40 Q31 43 38 35 M34 51 Q41 44 43 36" stroke="#1c8ea8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="22" cy="21" r="4.3" fill="#ffffff" stroke="#1b2233" stroke-width="1.3"/>
+            <circle cx="30" cy="21" r="4.3" fill="#ffffff" stroke="#1b2233" stroke-width="1.3"/>
+            <circle cx="22.8" cy="21.5" r="2.3" fill="#1b2233"/>
+            <circle cx="30.8" cy="21.5" r="2.3" fill="#1b2233"/>
+            <path d="M23 28 Q26 31 29 28" stroke="#1b2233" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`;
+      }
+
+      function svgPostal(w) {
+        return `
+          <svg width="${w}" height="${w}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="12" y="10" width="40" height="46" rx="7" fill="#ffd963" stroke="#945800" stroke-width="2"/>
+            <rect x="38" y="8" width="14" height="16" rx="2" fill="#4aa0e6" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="45" cy="16" r="3.2" fill="#ffffff"/>
+            <path d="M21 30 Q24 26 27 30 M35 30 Q38 26 41 30" stroke="#1b2233" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M25 36 Q31 44 37 36 Z" fill="#63232a" stroke="#1b2233" stroke-width="1.4"/>
+            <circle cx="45" cy="43" r="6" stroke="#cf5338" stroke-width="1.5" opacity="0.7"/>
+          </svg>`;
+      }
+
+      function svgPelota(tipo, tam) {
+        const s = tam || 52;
+        const fondos = {
+          futbol: `<circle cx="32" cy="29" r="22" fill="#faf8f3" stroke="#d5cfc2" stroke-width="1.5"/>
+                   <polygon points="32,10 38,14 36,20 28,20 26,14" fill="#2a2d36"/>
+                   <polygon points="14,22 18,26 16,33 11,31" fill="#2a2d36"/>
+                   <polygon points="50,22 46,26 48,33 53,31" fill="#2a2d36"/>`,
+          basquet: `<circle cx="32" cy="29" r="22" fill="#ef7e34" stroke="#b95216" stroke-width="1.5"/>
+                    <path d="M32 7 V51 M10 29 H54 M16 14 Q28 29 16 44 M48 14 Q36 29 48 44" stroke="#3b2218" stroke-width="1.6" fill="none" opacity="0.65"/>`,
+          voleibol: `<circle cx="32" cy="29" r="22" fill="#fffdf7" stroke="#d4d7e0" stroke-width="1.5"/>
+                     <path d="M32 7 A22 22 0 0 1 53 24 Q40 22 32 29 Z" fill="#2e67b8"/>
+                     <path d="M32 7 A22 22 0 0 0 12 22 Q24 22 32 29 Z" fill="#f7c838"/>
+                     <path d="M12 36 A22 22 0 0 0 52 36 Q32 45 12 36 Z" fill="#f7c838" opacity="0.9"/>`,
+          tenis: `<circle cx="32" cy="29" r="22" fill="#d5e546" stroke="#9eb01d" stroke-width="1.5"/>
+                  <path d="M15 15 Q26 29 15 43 M49 15 Q38 29 49 43" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+          beisbol: `<circle cx="32" cy="29" r="22" fill="#faf4e8" stroke="#d9cfbe" stroke-width="1.5"/>
+                    <path d="M16 14 Q24 29 16 44 M48 14 Q40 29 48 44" stroke="#c7392e" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>`,
+          colores: `<circle cx="32" cy="29" r="22" fill="#f8cc3d" stroke="#d5a31a" stroke-width="1.5"/>
+                    <path d="M13 18 A22 22 0 0 1 51 18 Q32 10 13 18 Z" fill="#e86f93"/>
+                    <path d="M11 35 Q32 46 53 35 A22 22 0 0 1 11 35 Z" fill="#46a868"/>
+                    <path d="M16 44 Q32 52 48 44 A22 22 0 0 1 16 44 Z" fill="#3a7fd5"/>`
+        };
+        const cuerpo = fondos[tipo] || fondos.futbol;
+        return `
+          <svg width="${s}" height="${Math.round(s * 1.04)}" viewBox="0 0 64 66" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="59" rx="16" ry="4.5" fill="#9c8f7a" opacity="0.42"/>
+            ${cuerpo}
+            <path d="M22 21 Q25 18 28 20 M36 20 Q39 18 42 21" stroke="#241c1d" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="25.5" cy="28" r="5.3" fill="#ffffff" stroke="#241c1d" stroke-width="1.5"/>
+            <circle cx="38.5" cy="28" r="5.3" fill="#ffffff" stroke="#241c1d" stroke-width="1.5"/>
+            <circle cx="26.2" cy="28.6" r="3" fill="#1c1820"/>
+            <circle cx="39.2" cy="28.6" r="3" fill="#1c1820"/>
+            <circle cx="27.3" cy="27.2" r="1.2" fill="#ffffff"/>
+            <circle cx="40.3" cy="27.2" r="1.2" fill="#ffffff"/>
+            <ellipse cx="20" cy="34" rx="3.2" ry="1.8" fill="#e86b7f" opacity="0.65"/>
+            <ellipse cx="44" cy="34" rx="3.2" ry="1.8" fill="#e86b7f" opacity="0.65"/>
+            <path d="M28 35 Q32 40 36 35 Z" fill="#6f222a" stroke="#241c1d" stroke-width="1.3"/>
+          </svg>`;
+      }
+
+      function svgUniforme(tipo) {
+        if (tipo === 'educacion-fisica') {
+          return `<svg width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M22 10 L10 17 L6 28 L16 31 L19 24 L19 42 L45 42 L45 24 L48 31 L58 28 L54 17 L42 10 Q32 17 22 10 Z" fill="#1f6b4a" stroke="#182236" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M22 44 H42 L46 58 H35 L32 50 L29 58 H18 Z" fill="#1f3866" stroke="#182236" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>`;
+        }
+        if (tipo === 'gala') {
+          return `<svg width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M22 10 L11 16 L7 28 L16 31 L19 24 L19 46 L45 46 L45 24 L48 31 L57 28 L53 16 L42 10 L32 18 Z" fill="#ffffff" stroke="#1f3866" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M30 18 H34 L36 38 L32 43 L28 38 Z" fill="#b23c5e"/>
+            <rect x="21" y="46" width="22" height="10" rx="2" fill="#1f3866"/>
+          </svg>`;
+        }
+        return `<svg width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M22 10 L11 16 L7 28 L16 31 L19 24 L19 44 L45 44 L45 24 L48 31 L57 28 L53 16 L42 10 L37 14 C34 16 30 16 27 14 Z" fill="#ffffff" stroke="#1f3866" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M22 10 L29 19 L32 15 L35 19 L42 10" fill="#d9e7fa" stroke="#1f3866" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="20" y="44" width="24" height="12" rx="3" fill="#1f3866"/>
+        </svg>`;
+      }
+
+      function svgCarita(tipo) {
+        if (tipo === 'contento') {
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e7f5ee" stroke="#1f6b4a" stroke-width="2.2"/><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5" stroke="#1f6b4a" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="9.5" r="1.4" fill="#1f6b4a"/><circle cx="15" cy="9.5" r="1.4" fill="#1f6b4a"/></svg>`;
+        }
+        if (tipo === 'tranquilo') {
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff4db" stroke="#8a5400" stroke-width="2.2"/><line x1="8.5" y1="15" x2="15.5" y2="15" stroke="#8a5400" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="9.5" r="1.4" fill="#8a5400"/><circle cx="15" cy="9.5" r="1.4" fill="#8a5400"/></svg>`;
+        }
+        if (tipo === 'apoyo') {
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fdebf0" stroke="#b23c5e" stroke-width="2.2"/><path d="M8.5 16c1-1.6 2.2-2.2 3.5-2.2s2.5.6 3.5 2.2" stroke="#b23c5e" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="9.5" r="1.4" fill="#b23c5e"/><circle cx="15" cy="9.5" r="1.4" fill="#b23c5e"/></svg>`;
+        }
+        return '';
+      }
+
+      function svgEscudo(c1, c2, letras) {
+        return `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 4 L40 10 V24 C40 34 32 41 24 44 C16 41 8 34 8 24 V10 Z" fill="${c1}" stroke="${c2}" stroke-width="3"/>
+          <path d="M12 24 H36" stroke="${c2}" stroke-width="2.5"/>
+          <text x="24" y="21" text-anchor="middle" fill="#ffffff" font-family="Outfit, sans-serif" font-size="11" font-weight="800">${letras}</text>
+          <circle cx="24" cy="33" r="4" fill="${c2}"/>
+        </svg>`;
+      }
+
+      /* Inyectar personajes fijos */
+      document.querySelectorAll('[data-svg]').forEach(function (el) {
+        const k = el.getAttribute('data-svg');
+        if (k === 'goma-grande') el.innerHTML = svgGoma(80);
+        else if (k === 'goma-med') el.innerHTML = svgGoma(46);
+        else if (k === 'goma-barra') el.innerHTML = svgGoma(24);
+        else if (k === 'goma-chica') el.innerHTML = svgGoma(32);
+        else if (k === 'cuadrito') el.innerHTML = svgCuadrito(40);
+        else if (k === 'renglon') el.innerHTML = svgRenglon(40);
+        else if (k === 'postal') el.innerHTML = svgPostal(42);
+        else if (k === 'postal-grande') el.innerHTML = svgPostal(74);
+      });
+      document.querySelectorAll('[data-pelota]').forEach(function (el) {
+        el.innerHTML = svgPelota(el.getAttribute('data-pelota'), Number(el.getAttribute('data-tam') || 46));
+      });
+
+      /* ---------- Estado y datos colombianos de ejemplo ---------- */
+      const PELOTAS = [
+        { id: 'futbol', nombre: 'Fútbol', estela: '1 2 3' },
+        { id: 'basquet', nombre: 'Básquet', estela: '+ × =' },
+        { id: 'voleibol', nombre: 'Voleibol', estela: '1 2 3' },
+        { id: 'tenis', nombre: 'Tenis', estela: '+ × =' },
+        { id: 'beisbol', nombre: 'Béisbol', estela: '1 2 3' },
+        { id: 'colores', nombre: 'Colores', estela: '★ ★' }
+      ];
+
+      const ESTUDIANTES = [
+        { id: '1', nombre: 'Mateo', pelota: 'futbol', animo: 'contento', estelas: 3 },
+        { id: '2', nombre: 'Sofía', pelota: 'colores', animo: 'contento', estelas: 2 },
+        { id: '3', nombre: 'Samuel', pelota: 'basquet', animo: 'tranquilo', estelas: 1 },
+        { id: '4', nombre: 'Mariana', pelota: 'voleibol', animo: 'contento', estelas: 2 },
+        { id: '5', nombre: 'Jerónimo', pelota: 'tenis', animo: 'apoyo', estelas: 1 },
+        { id: '6', nombre: 'Valentina', pelota: 'beisbol', animo: 'contento', estelas: 2 },
+        { id: '7', nombre: 'Sebastián', pelota: 'futbol', animo: null, estelas: 1 },
+        { id: '8', nombre: 'Luciana', pelota: 'colores', animo: 'tranquilo', estelas: 1 },
+        { id: '9', nombre: 'Emiliano', pelota: 'basquet', animo: null, estelas: 0 },
+        { id: '10', nombre: 'Salomé', pelota: 'voleibol', animo: 'contento', estelas: 1 },
+        { id: '11', nombre: 'Matías', pelota: 'tenis', animo: 'apoyo', estelas: 1 },
+        { id: '12', nombre: 'Isabella', pelota: 'beisbol', animo: null, estelas: 0 }
+      ];
+
+      const HORARIO_FAMILIA = {
+        1: {
+          titulo: 'Lunes 8 de diciembre',
+          uniforme: 'diario',
+          uNombre: 'Uniforme de diario',
+          uDesc: 'Polo escolar con pantalón o falda azul oscuro.',
+          hora: '6:30 a. m. a 10:30 a. m. (cambio hoy)',
+          clases: [
+            { mat: 'postal', nom: 'Inglés', tema: 'Mi salón y mis útiles (Backpack, pencil)' },
+            { mat: 'cuadrito', nom: 'Matemáticas', tema: 'Conteo por decenas con sacos de café' }
+          ]
+        },
+        2: {
+          titulo: 'Martes 9 de diciembre',
+          uniforme: 'educacion-fisica',
+          uNombre: 'Uniforme de educación física',
+          uDesc: 'Camiseta deportiva verde y sudadera azul cómoda.',
+          hora: '6:30 a. m. a 11:45 a. m.',
+          clases: [
+            { mat: 'renglon', nom: 'Español', tema: 'Lectura de relatos del Catatumbo' },
+            { mat: 'cuadrito', nom: 'Matemáticas', tema: 'Sumas en el mercado de Pamplona' }
+          ]
+        },
+        3: {
+          titulo: 'Miércoles 10 de diciembre',
+          uniforme: 'diario',
+          uNombre: 'Uniforme de diario',
+          uDesc: 'Polo escolar con pantalón o falda azul oscuro.',
+          hora: '6:30 a. m. a 11:45 a. m.',
+          clases: [
+            { mat: 'postal', nom: 'Inglés', tema: 'Colores y objetos del salón' },
+            { mat: 'renglon', nom: 'Español', tema: 'Oraciones claras con Renglón' }
+          ]
+        },
+        4: {
+          titulo: 'Jueves 11 de diciembre',
+          uniforme: 'educacion-fisica',
+          uNombre: 'Uniforme de educación física',
+          uDesc: 'Camiseta deportiva verde y sudadera azul cómoda.',
+          hora: '6:30 a. m. a 11:45 a. m.',
+          clases: [
+            { mat: 'cuadrito', nom: 'Matemáticas', tema: 'Problemas de reparto en equipo' },
+            { mat: 'postal', nom: 'Inglés', tema: 'Canción del salón con Postal' }
+          ]
+        },
+        5: {
+          titulo: 'Viernes 12 de diciembre',
+          uniforme: 'gala',
+          uNombre: 'Uniforme de gala',
+          uDesc: 'Camisa blanca con corbata institucional por izada de bandera.',
+          hora: '6:30 a. m. a 11:45 a. m.',
+          clases: [
+            { mat: 'renglon', nom: 'Español', tema: 'Cuento del páramo de Santurbán' },
+            { mat: 'goma', nom: 'Dirección de grupo', tema: 'Celebración de estelas de la semana' }
+          ]
+        }
+      };
+
+      const GRADOS_COLEGIO = [
+        { grupo: 'Transición A', activos: 22, misiones: 58 },
+        { grupo: 'Grado 1.° A', activos: 24, misiones: 71 },
+        { grupo: 'Grado 2.° A', activos: 25, misiones: 74 },
+        { grupo: 'Grado 3.° A', activos: 26, misiones: 84 },
+        { grupo: 'Grado 4.° A', activos: 23, misiones: 69 },
+        { grupo: 'Grado 5.° A', activos: 22, misiones: 62 }
+      ];
+
+      const COLEGIOS_MUESTRA = [
+        { nom: 'I.E. Jorge Barco Mora', ciudad: 'Los Patios · Norte de Santander', c1: '#163a70', c2: '#f0b429', letras: 'JBM' },
+        { nom: 'I.E. San José de Cúcuta', ciudad: 'Cúcuta · Norte de Santander', c1: '#6e1b2d', c2: '#f2c14e', letras: 'SJC' }
+      ];
+
+      let colegioIdx = 0;
+      let pelotaElegida = 'futbol';
+      let filtroGrupo = 'todos';
+      let ultimaAccionDeshacer = null;
+      let timerToast = null;
+
+      /* ---------- Toast ---------- */
+      const toastEl = document.getElementById('toast');
+      const toastTxt = document.getElementById('toast-txt');
+      const toastUndo = document.getElementById('toast-deshacer');
+
+      function mostrarToast(texto, fnDeshacer) {
+        clearTimeout(timerToast);
+        toastTxt.textContent = texto;
+        ultimaAccionDeshacer = fnDeshacer || null;
+        toastUndo.style.display = fnDeshacer ? 'inline-block' : 'none';
+        toastEl.classList.add('visible');
+        timerToast = setTimeout(function () {
+          toastEl.classList.remove('visible');
+          ultimaAccionDeshacer = null;
+        }, 5000);
+      }
+
+      toastUndo.addEventListener('click', function () {
+        if (ultimaAccionDeshacer) ultimaAccionDeshacer();
+        toastEl.classList.remove('visible');
+        clearTimeout(timerToast);
+      });
+
+      document.querySelectorAll('[data-toast]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          mostrarToast(b.getAttribute('data-toast'));
+        });
+      });
+
+      /* ---------- Navegación entre las 7 pantallas ---------- */
+      function irAPantalla(id) {
+        document.querySelectorAll('.pantalla').forEach(function (p) {
+          p.classList.toggle('activa', p.id === 'pantalla-' + id);
+        });
+        document.querySelectorAll('.muestra-tab').forEach(function (t) {
+          t.setAttribute('aria-selected', t.getAttribute('data-pantalla') === id ? 'true' : 'false');
+        });
+        document.body.classList.toggle('vista-proyector', id === 'proyectar');
+        if (id !== 'hoy' && document.body.classList.contains('vista-pc')) {
+          document.body.classList.remove('vista-pc');
+          document.getElementById('btn-vista-pc').setAttribute('aria-pressed', 'false');
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      document.querySelectorAll('.muestra-tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          irAPantalla(t.getAttribute('data-pantalla'));
+        });
+      });
+      document.querySelectorAll('[data-ir]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          irAPantalla(el.getAttribute('data-ir'));
+        });
+      });
+
+      /* Reto sencillo de adultos al tocar "Soy familia" en la portada */
+      document.getElementById('btn-portada-familia').addEventListener('click', function () {
+        abrirModal(
+          '<span style="color:var(--z-familia)">' + svgPhosphor('lock-simple', 28) + '</span>',
+          'Reto antes de abrir datos',
+          '<p class="sec">Para cuidar la información del niño, responda esta suma sencilla antes de entrar a <strong>Zona familia</strong>:</p>' +
+          '<div style="text-align:center;padding:12px;border-radius:16px;background:var(--z-familia-suave);color:var(--z-familia);font:800 28px/1 var(--f-ui)">4 + 3 = ?</div>' +
+          '<button type="button" class="btn btn--goma btn--ancho" id="reto-voz">' + svgPhosphor('speaker-high', 22) + '<span>Escuchar pregunta</span></button>' +
+          '<div class="reto-opciones">' +
+            '<button type="button" class="btn" data-reto-ans="6">6</button>' +
+            '<button type="button" class="btn btn--familia" data-reto-ans="7">7</button>' +
+            '<button type="button" class="btn" data-reto-ans="9">9</button>' +
+          '</div>'
+        );
+        document.getElementById('reto-voz').addEventListener('click', function () {
+          const frase = 'Reto para familias: ¿cuánto es cuatro más tres?';
+          mostrarToast(frase);
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(frase);
+              u.lang = 'es-CO';
+              window.speechSynthesis.speak(u);
+            } catch (e) {}
+          }
+        });
+        document.querySelectorAll('[data-reto-ans]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (btn.getAttribute('data-reto-ans') === '7') {
+              cerrarModal();
+              irAPantalla('familia');
+              mostrarToast('Acceso verificado para familia.');
+            } else {
+              mostrarToast('Intente de nuevo: sume 4 más 3.');
+            }
+          });
+        });
+      });
+
+      /* Controles globales: Reducir movimiento y Vista PC (Brújula) */
+      const btnMov = document.getElementById('btn-reducir-mov');
+      btnMov.addEventListener('click', function () {
+        const activo = document.body.classList.toggle('sin-movimiento');
+        btnMov.setAttribute('aria-pressed', activo ? 'true' : 'false');
+        mostrarToast(activo ? 'Reducir movimiento activado: se pausan rebotes y flotaciones.' : 'Movimiento suave activado.');
+      });
+
+      const btnPc = document.getElementById('btn-vista-pc');
+      btnPc.addEventListener('click', function () {
+        const activo = !document.body.classList.contains('vista-pc');
+        if (activo) irAPantalla('hoy');
+        document.body.classList.toggle('vista-pc', activo);
+        btnPc.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      });
+
+      /* ---------- Pantalla Niño: pelotas, materias y voz ---------- */
+      function pintarPelotaNino() {
+        const info = PELOTAS.find(function (p) { return p.id === pelotaElegida; }) || PELOTAS[0];
+        document.getElementById('nino-mini-pelota').innerHTML = svgPelota(pelotaElegida, 38);
+        document.getElementById('mapa-pelota-grande').innerHTML = svgPelota(pelotaElegida, 64);
+        document.getElementById('mapa-estela-txt').textContent = info.estela;
+        document.getElementById('pelota-nombre-activo').textContent = info.nombre + ' · estela ' + info.estela;
+        document.querySelectorAll('.pelota-opt').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-pid') === pelotaElegida ? 'true' : 'false');
+        });
+      }
+
+      const selPelotas = document.getElementById('pelotas-selector');
+      PELOTAS.forEach(function (p) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pelota-opt';
+        b.setAttribute('data-pid', p.id);
+        b.setAttribute('aria-label', 'Pelota de ' + p.nombre);
+        b.innerHTML = svgPelota(p.id, 36);
+        b.addEventListener('click', function () {
+          pelotaElegida = p.id;
+          pintarPelotaNino();
+          document.getElementById('mapa-globo-msg').querySelector('span:last-child').textContent =
+            '¡Bum! Elegiste tu pelota de ' + p.nombre.toLowerCase() + ' para jugar en el mapa.';
+        });
+        selPelotas.appendChild(b);
+      });
+      pintarPelotaNino();
+
+      const TERRITORIOS = {
+        mate: 'Valle de Pamplona · Matemáticas',
+        espa: 'Sendero del Catatumbo · Español',
+        ingl: 'Páramo de Santurbán · Inglés'
+      };
+      document.querySelectorAll('.materia-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const m = b.getAttribute('data-mat');
+          document.querySelectorAll('.materia-btn').forEach(function (x) {
+            x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+          });
+          document.getElementById('mapa-territorio').textContent = TERRITORIOS[m];
+        });
+      });
+
+      document.getElementById('btn-tocar-pelota').addEventListener('click', function () {
+        document.getElementById('mapa-globo-msg').querySelector('span:last-child').textContent =
+          '¡Bum, bum! Vamos a jugar juntos la misión 3.';
+      });
+      document.getElementById('btn-voz-nino').addEventListener('click', function () {
+        const frase = '¡Hola, Mateo! Toca el botón amarillo grande para jugar tu misión tres.';
+        document.getElementById('mapa-globo-msg').querySelector('span:last-child').textContent = frase;
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(frase);
+            u.lang = 'es-CO';
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }
+      });
+      document.getElementById('btn-jugar-mision').addEventListener('click', function () {
+        mostrarToast('¡Listo! Aquí se abre el juego de 3 minutos con voz y letra Andika.');
+      });
+
+      /* ---------- Pantalla Profe Hoy: buscador, globo y herramientas ---------- */
+      document.getElementById('cerrar-globo-hoy').addEventListener('click', function () {
+        document.getElementById('globo-hoy').style.display = 'none';
+        mostrarToast('Aviso de Goma guardado por hoy.');
+      });
+
+      document.getElementById('btn-planeador').addEventListener('click', function () {
+        abrirModal(
+          svgPostal(44),
+          'Planeador · Mi salón y mis útiles',
+          '<p class="sec"><strong>Clase 2 de 2 · Grado 3.° A</strong></p>' +
+          '<p class="sec">1. Proyecte las láminas de morral, lápiz, cuaderno y borrador por 4 minutos.</p>' +
+          '<p class="sec">2. Practique en parejas con la pelota del grupo sin señalar errores en público.</p>' +
+          '<button type="button" class="btn btn--profe btn--ancho" id="m-ir-proy">Proyectar ahora</button>'
+        );
+        document.getElementById('m-ir-proy').addEventListener('click', function () {
+          cerrarModal();
+          irAPantalla('proyectar');
+        });
+      });
+
+      const busqInput = document.getElementById('buscador-profe');
+      const busqRes = document.getElementById('buscador-res');
+      busqInput.addEventListener('input', function () {
+        const q = busqInput.value.trim().toLowerCase();
+        if (!q) {
+          busqRes.classList.remove('visible');
+          busqRes.innerHTML = '';
+          return;
+        }
+        const hallados = ESTUDIANTES.filter(function (e) {
+          return e.nombre.toLowerCase().includes(q);
+        }).slice(0, 4);
+        if (!hallados.length) {
+          busqRes.innerHTML = '<button type="button"><span>Sin coincidencias locales para "' + q.replace(/</g, '') + '"</span></button>';
+        } else {
+          busqRes.innerHTML = hallados.map(function (e) {
+            return '<button type="button" data-nid="' + e.id + '"><span>' + e.nombre + ' · 3.° A</span><span class="meta">Abrir</span></button>';
+          }).join('');
+          busqRes.querySelectorAll('[data-nid]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              busqInput.value = '';
+              busqRes.classList.remove('visible');
+              abrirHojaNino(btn.getAttribute('data-nid'));
+            });
+          });
+        }
+        busqRes.classList.add('visible');
+      });
+
+      /* ---------- Pantalla Profe Grupo: cuadrícula + hoja rápida ---------- */
+      function actualizarKpis() {
+        const conAnimo = ESTUDIANTES.filter(function (e) { return Boolean(e.animo); }).length;
+        const totalEstelas = ESTUDIANTES.reduce(function (a, e) { return a + e.estelas; }, 0);
+        document.getElementById('kpi-animo-hoy').textContent = String(conAnimo);
+        document.getElementById('kpi-estelas-hoy').textContent = String(totalEstelas);
+      }
+
+      function pintarGrupo(animarId) {
+        const cont = document.getElementById('cuadricula-grupo');
+        const lista = ESTUDIANTES.filter(function (e) {
+          if (filtroGrupo === 'sin') return !e.animo;
+          if (filtroGrupo === 'apoyo') return e.animo === 'apoyo';
+          return true;
+        });
+        cont.innerHTML = lista.map(function (e) {
+          const animoHtml = e.animo
+            ? '<span class="nino-card__animo" title="Ánimo: ' + e.animo + '">' + svgCarita(e.animo) + '</span>'
+            : '<span class="nino-card__animo nino-card__animo--sin" title="Ánimo sin marcar"></span>';
+          const estelaHtml = e.estelas > 0 ? '<span class="nino-card__estela">+' + e.estelas + '</span>' : '';
+          return '<button type="button" class="nino-card' + (animarId === e.id ? ' premio-anim' : '') + '" data-nino="' + e.id + '">' +
+            estelaHtml + animoHtml +
+            '<div style="margin-top:6px">' + svgPelota(e.pelota, 54) + '</div>' +
+            '<span class="nino-card__nombre">' + e.nombre + '</span>' +
+          '</button>';
+        }).join('');
+
+        cont.querySelectorAll('[data-nino]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            abrirHojaNino(b.getAttribute('data-nino'));
+          });
+        });
+        pintarPelotasProyector();
+        actualizarKpis();
+      }
+
+      function pintarPelotasProyector() {
+        const grid = document.getElementById('telon-pelotas-grid');
+        /* En el proyector NUNCA se pintan caritas de ánimo ni alertas individuales; los nombres van en Andika */
+        grid.innerHTML = ESTUDIANTES.map(function (e) {
+          const badge = e.estelas > 0 ? '<span class="nino-card__estela">+' + e.estelas + '</span>' : '';
+          return '<div class="telon-pelota-card">' + badge + svgPelota(e.pelota, 56) +
+            '<span style="font:700 16px/1.2 var(--f-nino);color:#182236">' + e.nombre + '</span></div>';
+        }).join('');
+      }
+
+      document.querySelectorAll('.chip[data-filtro]').forEach(function (c) {
+        c.addEventListener('click', function () {
+          filtroGrupo = c.getAttribute('data-filtro');
+          document.querySelectorAll('.chip[data-filtro]').forEach(function (x) {
+            x.setAttribute('aria-pressed', x === c ? 'true' : 'false');
+          });
+          pintarGrupo();
+        });
+      });
+
+      function abrirHojaNino(id) {
+        const n = ESTUDIANTES.find(function (e) { return e.id === id; });
+        if (!n) return;
+        abrirModal(
+          svgPelota(n.pelota, 48),
+          n.nombre + ' · 3.° A',
+          '<p class="meta">¿Cómo llegó hoy? (solo lo ve usted)</p>' +
+          '<div class="animo-grid">' +
+            '<button type="button" class="animo-btn" data-set-animo="contento" aria-pressed="' + (n.animo === 'contento') + '">' + svgCarita('contento') + '<span>Contento</span></button>' +
+            '<button type="button" class="animo-btn" data-set-animo="tranquilo" aria-pressed="' + (n.animo === 'tranquilo') + '">' + svgCarita('tranquilo') + '<span>Tranquilo</span></button>' +
+            '<button type="button" class="animo-btn" data-set-animo="apoyo" aria-pressed="' + (n.animo === 'apoyo') + '">' + svgCarita('apoyo') + '<span>Necesita apoyo</span></button>' +
+          '</div>' +
+          '<p class="meta" style="margin-top:4px">Entregar estela en un toque (nunca se quitan)</p>' +
+          '<button type="button" class="estela-btn" data-dar-estela="Buen compañero"><span>Buen compañero</span><span class="estela-plus">+1</span></button>' +
+          '<button type="button" class="estela-btn" data-dar-estela="Superación"><span>Superación</span><span class="estela-plus">+1</span></button>' +
+          '<button type="button" class="estela-btn" data-dar-estela="Participación"><span>Participación</span><span class="estela-plus">+1</span></button>'
+        );
+
+        document.querySelectorAll('[data-set-animo]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const val = btn.getAttribute('data-set-animo');
+            n.animo = val;
+            pintarGrupo();
+            cerrarModal();
+            mostrarToast('Ánimo de ' + n.nombre + ' guardado.');
+          });
+        });
+        document.querySelectorAll('[data-dar-estela]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const motivo = btn.getAttribute('data-dar-estela');
+            n.estelas += 1;
+            pintarGrupo(n.id);
+            cerrarModal();
+            mostrarToast('Estela "' + motivo + '" para ' + n.nombre + '.', function () {
+              n.estelas = Math.max(0, n.estelas - 1);
+              pintarGrupo();
+            });
+          });
+        });
+      }
+
+      /* ---------- Modal reutilizable + Herramientas de aula ---------- */
+      const modalFondo = document.getElementById('modal-fondo');
+      const modalIco = document.getElementById('modal-ico');
+      const modalTitulo = document.getElementById('modal-titulo');
+      const modalCuerpo = document.getElementById('modal-cuerpo');
+
+      function abrirModal(icoHtml, titulo, cuerpoHtml) {
+        modalIco.innerHTML = icoHtml || '';
+        modalTitulo.textContent = titulo;
+        modalCuerpo.innerHTML = cuerpoHtml;
+        modalFondo.classList.add('abierto');
+      }
+      function cerrarModal() {
+        modalFondo.classList.remove('abierto');
+      }
+      document.getElementById('modal-cerrar').addEventListener('click', cerrarModal);
+      modalFondo.addEventListener('click', function (e) {
+        if (e.target === modalFondo) cerrarModal();
+      });
+
+      /* Herramienta 1: Reloj con Goma */
+      document.getElementById('abrir-timer').addEventListener('click', function () {
+        abrirModal(
+          svgGoma(42),
+          'Reloj con Goma (sin internet)',
+          '<div style="text-align:center;font:800 44px/1 var(--f-ui);color:var(--z-profe);font-variant-numeric:tabular-nums" id="m-timer-num">03:00</div>' +
+          '<p class="sec" style="text-align:center">Goma acompaña la actividad sin sobresaltos y puede proyectarse en el salón.</p>' +
+          '<div class="grid-2"><button type="button" class="btn btn--profe" id="m-t-proy">Proyectar</button><button type="button" class="btn" id="m-t-ok">Cerrar</button></div>'
+        );
+        document.getElementById('m-t-proy').addEventListener('click', function () {
+          cerrarModal();
+          irAPantalla('proyectar');
+          activarTabProyector('reloj');
+        });
+        document.getElementById('m-t-ok').addEventListener('click', cerrarModal);
+      });
+
+      /* Herramienta 2: Armar equipos al azar */
+      function renderEquipos() {
+        const copia = ESTUDIANTES.slice().sort(function () { return Math.random() - 0.5; });
+        const grupos = [copia.slice(0, 4), copia.slice(4, 8), copia.slice(8, 12)];
+        const nombres = ['Equipo Santurbán', 'Equipo Pamplonita', 'Equipo Catatumbo'];
+        return grupos.map(function (g, idx) {
+          return '<div style="padding:10px 12px;border-radius:14px;background:var(--papel);border:1px solid var(--linea)">' +
+            '<strong style="font:700 16px/1.2 var(--f-ui);color:var(--z-profe)">' + nombres[idx] + '</strong>' +
+            '<div style="margin-top:4px;font-size:15px">' + g.map(function (x) { return x.nombre; }).join(' · ') + '</div></div>';
+        }).join('');
+      }
+      document.getElementById('abrir-equipos').addEventListener('click', function () {
+        abrirModal(
+          '<span style="color:var(--z-profe)">' + svgPhosphor('users', 28) + '</span>',
+          'Armar equipos al azar',
+          '<div id="m-eq-lista" style="display:flex;flex-direction:column;gap:8px">' + renderEquipos() + '</div>' +
+          '<button type="button" class="btn btn--profe btn--ancho" id="m-eq-otro">Mezclar otra vez</button>'
+        );
+        document.getElementById('m-eq-otro').addEventListener('click', function () {
+          document.getElementById('m-eq-lista').innerHTML = renderEquipos();
+        });
+      });
+
+      /* Herramienta 3: Medidor de ruido (simulado sin grabar audio) */
+      document.getElementById('abrir-ruido').addEventListener('click', function () {
+        abrirModal(
+          svgGoma(40),
+          'Medidor de ruido del salón',
+          '<div style="text-align:center;font:800 22px/1.2 var(--f-ui);color:var(--ok)" id="m-ruido-est">Voz de trabajo suave</div>' +
+          '<div style="height:24px;border-radius:999px;background:var(--hundido);overflow:hidden;border:1px solid var(--linea-fuerte)"><div id="m-ruido-bar" style="height:100%;width:32%;background:var(--ok);border-radius:999px"></div></div>' +
+          '<label class="meta" for="m-ruido-rng">Mueva la barra para probar los niveles en el boceto:</label>' +
+          '<input id="m-ruido-rng" type="range" min="10" max="100" value="32" style="width:100%;min-height:56px" />' +
+          '<div style="padding:10px 12px;border-radius:12px;background:var(--ok-suave);color:var(--ok);font-size:14px;font-weight:600">Funciona sin internet y nunca graba ni guarda el sonido del salón.</div>'
+        );
+        const rng = document.getElementById('m-ruido-rng');
+        const bar = document.getElementById('m-ruido-bar');
+        const est = document.getElementById('m-ruido-est');
+        rng.addEventListener('input', function () {
+          const v = Number(rng.value);
+          bar.style.width = v + '%';
+          if (v < 50) {
+            bar.style.background = '#1f6b4a'; est.style.color = '#1f6b4a'; est.textContent = 'Voz de trabajo suave';
+          } else if (v < 80) {
+            bar.style.background = '#8a5400'; est.style.color = '#8a5400'; est.textContent = 'Bajemos un poquito la voz';
+          } else {
+            bar.style.background = '#b42318'; est.style.color = '#b42318'; est.textContent = 'Pausa de calma con Goma';
+          }
+        });
+      });
+
+      /* ---------- Pantalla Colegio: verde fijo, tabla 48 px y colores propios solo en encabezado/impresión ---------- */
+      function pintarColegio() {
+        const col = COLEGIOS_MUESTRA[colegioIdx];
+        document.documentElement.style.setProperty('--escuela-1', col.c1);
+        document.documentElement.style.setProperty('--escuela-2', col.c2);
+        document.getElementById('escuela-escudo-svg').innerHTML = svgEscudo(col.c1, col.c2, col.letras);
+        document.getElementById('escuela-nombre').textContent = col.nom;
+        document.getElementById('escuela-ciudad').textContent = col.ciudad + ' · Escudo y colores solo en encabezado e impresiones';
+
+        const cont = document.getElementById('tabla-colegio-filas');
+        cont.innerHTML = GRADOS_COLEGIO.map(function (g) {
+          return '<button type="button" class="tabla-colegio__fila" data-grado="' + g.grupo + '">' +
+            '<span>' + g.grupo + '</span>' +
+            '<span class="tabla-colegio__num">' + g.activos + '</span>' +
+            '<span class="tabla-colegio__num">' + g.misiones + '</span>' +
+          '</button>';
+        }).join('');
+        cont.querySelectorAll('[data-grado]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            mostrarToast(btn.getAttribute('data-grado') + ': solo cifras agregadas (fila de 48 px).');
+          });
+        });
+      }
+      pintarColegio();
+
+      document.getElementById('btn-cambiar-escuela').addEventListener('click', function () {
+        colegioIdx = (colegioIdx + 1) % COLEGIOS_MUESTRA.length;
+        pintarColegio();
+        mostrarToast('Solo cambiaron el escudo y el encabezado; toda la Zona Colegio sigue en verde fijo (#1b5e50).');
+      });
+
+      document.getElementById('btn-ver-impresion').addEventListener('click', function () {
+        const col = COLEGIOS_MUESTRA[colegioIdx];
+        abrirModal(
+          '<span style="color:var(--z-colegio)">' + svgPhosphor('printer', 28) + '</span>',
+          'Hoja imprimible del colegio',
+          '<div class="impresion-preview">' +
+            '<div class="impresion-preview__head">' +
+              '<div style="width:42px;height:42px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none">' + svgEscudo(col.c1, col.c2, col.letras) + '</div>' +
+              '<div><strong style="font:800 16px/1.15 var(--f-ui);display:block">' + col.nom + '</strong><span style="font-size:12px;opacity:.9">Reporte mensual agregado · ' + col.ciudad + '</span></div>' +
+            '</div>' +
+            '<div class="impresion-preview__body">' +
+              '<strong>Resumen de la semana (6 grupos):</strong>' +
+              '<span>Estudiantes activos: 142 · Misiones completadas: 418</span>' +
+              '<span>El escudo y los dos colores institucionales aparecen aquí en el membrete impreso, mientras la plataforma conserva su verde fijo.</span>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn--colegio btn--ancho" id="m-imp-ok">Entendido</button>'
+        );
+        document.getElementById('m-imp-ok').addEventListener('click', cerrarModal);
+      });
+
+      /* ---------- Pantalla Familia: Mi día, días de semana y lectura en voz alta ---------- */
+      let diaFam = 1;
+      function pintarDiaFamilia(d) {
+        diaFam = d;
+        const info = HORARIO_FAMILIA[d];
+        document.getElementById('fam-dia-titulo').textContent = info.titulo;
+        document.getElementById('fam-uniforme-svg').innerHTML = svgUniforme(info.uniforme);
+        document.getElementById('fam-uniforme-nom').textContent = info.uNombre;
+        document.getElementById('fam-uniforme-desc').textContent = info.uDesc;
+        document.getElementById('fam-horario').textContent = info.hora;
+        document.getElementById('fam-clases-lista').innerHTML = info.clases.map(function (c) {
+          const ico = c.mat === 'cuadrito' ? svgCuadrito(34) : c.mat === 'renglon' ? svgRenglon(34) : c.mat === 'postal' ? svgPostal(34) : svgGoma(28);
+          return '<div class="clase-fam-item">' + ico + '<div><strong>' + c.nom + '</strong><div class="meta">' + c.tema + '</div></div></div>';
+        }).join('');
+        document.querySelectorAll('.fam-dia').forEach(function (b) {
+          b.setAttribute('aria-pressed', Number(b.getAttribute('data-dia')) === d ? 'true' : 'false');
+        });
+      }
+      document.querySelectorAll('.fam-dia').forEach(function (b) {
+        b.addEventListener('click', function () {
+          pintarDiaFamilia(Number(b.getAttribute('data-dia')));
+        });
+      });
+      pintarDiaFamilia(1);
+
+      document.querySelectorAll('.fam-tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          const k = t.getAttribute('data-famtab');
+          document.querySelectorAll('.fam-tab').forEach(function (x) {
+            x.setAttribute('aria-selected', x === t ? 'true' : 'false');
+          });
+          document.getElementById('fam-vista-midia').style.display = k === 'midia' ? 'flex' : 'none';
+          document.getElementById('fam-vista-resumen').style.display = k === 'resumen' ? 'flex' : 'none';
+          document.getElementById('fam-vista-buzon').style.display = k === 'buzon' ? 'flex' : 'none';
+        });
+      });
+
+      const btnLeer = document.getElementById('btn-leer-midia');
+      btnLeer.addEventListener('click', function () {
+        const leyendo = btnLeer.getAttribute('aria-pressed') === 'true';
+        if (leyendo) {
+          btnLeer.setAttribute('aria-pressed', 'false');
+          document.getElementById('txt-leer-midia').textContent = 'Escuchar Mi día en voz alta';
+          if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
+          return;
+        }
+        const info = HORARIO_FAMILIA[diaFam];
+        const texto = info.titulo + '. Corresponde ' + info.uNombre + '. Horario: ' + info.hora + '. Hay un cambio importante: hoy lunes salen a las diez y treinta de la mañana.';
+        btnLeer.setAttribute('aria-pressed', 'true');
+        document.getElementById('txt-leer-midia').textContent = 'Detener lectura de Goma';
+        mostrarToast('Goma está leyendo Mi día en voz alta.');
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(texto);
+            u.lang = 'es-CO';
+            u.onend = function () {
+              btnLeer.setAttribute('aria-pressed', 'false');
+              document.getElementById('txt-leer-midia').textContent = 'Escuchar Mi día en voz alta';
+            };
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }
+      });
+
+      document.getElementById('btn-confirmar-lectura').addEventListener('click', function () {
+        this.style.display = 'none';
+        document.getElementById('estado-lectura-fam').style.display = 'block';
+        mostrarToast('Gracias: quedó registrada su confirmación de lectura.');
+      });
+
+      /* ---------- Pantalla Proyectar: pestañas, reloj y cortina ---------- */
+      function activarTabProyector(k) {
+        document.querySelectorAll('.telon__tab').forEach(function (t) {
+          t.setAttribute('aria-selected', t.getAttribute('data-proy') === k ? 'true' : 'false');
+        });
+        document.getElementById('proy-lamina').style.display = k === 'lamina' ? 'flex' : 'none';
+        document.getElementById('proy-pelotas').style.display = k === 'pelotas' ? 'flex' : 'none';
+        document.getElementById('proy-reloj').style.display = k === 'reloj' ? 'flex' : 'none';
+      }
+      document.querySelectorAll('.telon__tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          activarTabProyector(t.getAttribute('data-proy'));
+        });
+      });
+
+      let segProy = 300;
+      let intProy = null;
+      function fmtReloj(s) {
+        const m = String(Math.floor(s / 60)).padStart(2, '0');
+        const r = String(s % 60).padStart(2, '0');
+        return m + ':' + r;
+      }
+      document.getElementById('proy-timer-toggle').addEventListener('click', function () {
+        if (intProy) {
+          clearInterval(intProy);
+          intProy = null;
+          this.textContent = 'Iniciar';
+          return;
+        }
+        const btn = this;
+        btn.textContent = 'Pausar';
+        intProy = setInterval(function () {
+          segProy = Math.max(0, segProy - 1);
+          document.getElementById('proy-timer-txt').textContent = fmtReloj(segProy);
+          if (segProy === 0) {
+            clearInterval(intProy);
+            intProy = null;
+            btn.textContent = 'Iniciar';
+            mostrarToast('Tiempo cumplido con Goma.');
+          }
+        }, 1000);
+      });
+      document.getElementById('proy-timer-reset').addEventListener('click', function () {
+        clearInterval(intProy);
+        intProy = null;
+        segProy = 300;
+        document.getElementById('proy-timer-txt').textContent = '05:00';
+        document.getElementById('proy-timer-toggle').textContent = 'Iniciar';
+      });
+
+      const cortina = document.getElementById('cortina-privacidad');
+      document.getElementById('btn-terminar-proyeccion').addEventListener('click', function () {
+        cortina.classList.add('visible');
+      });
+      document.getElementById('cortina-volver-hoy').addEventListener('click', function () {
+        cortina.classList.remove('visible');
+        irAPantalla('hoy');
+      });
+      document.getElementById('cortina-seguir').addEventListener('click', function () {
+        cortina.classList.remove('visible');
+      });
+
+      pintarGrupo();
+    })();
+  </script>
+</body>
+</html>

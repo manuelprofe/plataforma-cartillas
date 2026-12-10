@@ -39,7 +39,7 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
       ) : !tareas.datos ? (
         <p className="meta panel__relleno">Cargando tareas…</p>
       ) : tareas.datos.length === 0 ? (
-        <p className="meta panel__relleno">Aún no hay tareas. Deje un juego para que los niños lo jueguen en casa; usted verá quién ya lo hizo.</p>
+        <p className="meta panel__relleno">Aún no hay tareas, así que deje un juego para que los niños lo jueguen en casa, y usted verá quién ya lo hizo.</p>
       ) : (
         <ul className="lista">
           {tareas.datos.map((t) => {
@@ -77,7 +77,7 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
                         <strong>Todavía no:</strong> {no.map((n) => n.apodo).join(', ')}
                       </p>
                     )}
-                    <p className="meta">Cuenta solo lo jugado desde el {fechaCorta(t.desde)}, con la cuenta del niño. Lo que hagan sin cuenta no aparece.</p>
+                    <p className="meta">Cuenta solo lo jugado desde el {fechaCorta(t.desde)}, con la cuenta del niño, así que lo que hagan sin cuenta no aparece.</p>
                     <Quitar id={t.id} titulo={j?.titulo ?? 'esta tarea'} sinRed={sinRed} alListo={tareas.recargar} />
                   </div>
                 )}
@@ -146,7 +146,7 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
         <label htmlFor="tarea-hasta">Fecha de entrega (si quiere)</label>
         <input id="tarea-hasta" type="date" value={hasta} min={hoy} onChange={(e) => setHasta(e.target.value)} />
       </div>
-      <p className="meta">Al entrar, los niños de {grupo.nombre} verán el juego con una mochila. Se abre aunque todavía no hayan llegado a él en el camino.</p>
+      <p className="meta">Al entrar, los niños de {grupo.nombre} verán el juego con una mochila, y se abre aunque todavía no hayan llegado a él en el camino.</p>
       <div className="acciones">
         <Boton variante="primario" tipo="submit" icono="lista" disabled={sinRed || estado.enviando}>
           {estado.enviando ? 'Dejando la tarea…' : 'Dejar la tarea'}

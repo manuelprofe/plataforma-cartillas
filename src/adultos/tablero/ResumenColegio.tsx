@@ -4,7 +4,7 @@
 import { Enlace, Panel } from '../base';
 import type { Cifra } from '../datos';
 import type { Entrega } from '../entregas';
-import { Alertas, Barras, Cifra as CifraGrande, Cifras, type Dato } from './graficos';
+import { Barras, Cifra as CifraGrande, Cifras, type Dato } from './graficos';
 import { porciento } from './vivo';
 
 const sumar = (o?: Record<string, number> | null) => Object.values(o ?? {}).reduce((a, b) => a + Number(b || 0), 0);
@@ -25,6 +25,25 @@ export function totales(grupos: Cifra[]) {
     calcomanias: con.reduce((a, g) => a + sumar(g.estrellas), 0),
     temasHechos: planes.filter((p) => p.estado === 'hecho').length,
     temasEnCurso: planes.filter((p) => p.estado === 'en-curso').length,
+  };
+}
+
+export interface AlertasGrupos {
+  sinPractica: Cifra[];
+  sinAutorizaciones: Cifra[];
+  sinPlan: Cifra[];
+}
+
+/**
+ * Clasifica los grupos activos que requieren acompañamiento, ordenados alfabéticamente por nombre
+ * para no construir rankings ni comparaciones entre docentes.
+ */
+export function alertasDeGrupos(grupos: Cifra[]): AlertasGrupos {
+  const porNombre = (a: Cifra, b: Cifra) => a.nombre.localeCompare(b.nombre, 'es');
+  return {
+    sinPractica: grupos.filter((g) => g.con_cifras && !g.practicaron_semana).sort(porNombre),
+    sinAutorizaciones: grupos.filter((g) => !g.con_cifras).sort(porNombre),
+    sinPlan: grupos.filter((g) => !Object.keys(g.plan ?? {}).length).sort(porNombre),
   };
 }
 
@@ -53,28 +72,15 @@ export function ResumenColegio({ grupos, entregas, orden }: { grupos: Cifra[]; e
     return { etiqueta: d, nombre: d, valor: revisadas, resto: suyas.length - revisadas, texto: String(suyas.length) };
   });
 
-  const alertas = [
-    ...grupos.filter((g) => g.con_cifras && !g.practicaron_semana).map((g) => ({ titulo: `${g.nombre}: nadie practicó esta semana`, detalle: `Docente: ${g.docente}` })),
-    ...grupos.filter((g) => !g.con_cifras).map((g) => ({ titulo: `${g.nombre}: faltan autorizaciones`, detalle: `Tiene menos de 5 niños con autorización; sin ellas no se ven cifras. Docente: ${g.docente}` })),
-    ...grupos.filter((g) => !Object.keys(g.plan ?? {}).length).map((g) => ({ titulo: `${g.nombre}: sin temas en el plan`, detalle: `Docente: ${g.docente}` })),
-    ...(porRevisar ? [{ titulo: <Enlace ruta="/colegio/planeaciones" className="enlace">{porRevisar === 1 ? '1 planeación por revisar' : `${porRevisar} planeaciones por revisar`}</Enlace> }] : []),
-  ];
-
   return (
     <>
       <Cifras>
-        <CifraGrande valor={fmt(t.semana)} de={`de ${fmt(t.conCuenta)}`} etiqueta="Niños activos esta semana" nota={t.conCuenta ? porciento(t.semana, t.conCuenta) : undefined} />
-        <CifraGrande valor={fmt(t.mes)} etiqueta="Activos en el último mes" />
-        <CifraGrande valor={fmt(t.misiones)} etiqueta="Misiones completadas" />
-        <CifraGrande valor={fmt(t.temasHechos)} etiqueta="Temas dados" nota={t.temasEnCurso ? `${t.temasEnCurso} en curso` : undefined} />
-        {entregas && <CifraGrande valor={fmt(entregas.length)} etiqueta="Planeaciones entregadas" nota={porRevisar ? `${porRevisar} por revisar` : 'Todas revisadas'} />}
+        <CifraGrande icono="grupos" valor={fmt(t.semana)} de={`de ${fmt(t.conCuenta)}`} etiqueta="Niños activos esta semana" nota={t.conCuenta ? porciento(t.semana, t.conCuenta) : undefined} />
+        <CifraGrande icono="calendario" valor={fmt(t.mes)} etiqueta="Activos en el último mes" />
+        <CifraGrande icono="estrella" valor={fmt(t.misiones)} etiqueta="Misiones completadas" />
+        <CifraGrande icono="planear" valor={fmt(t.temasHechos)} etiqueta="Temas dados" nota={t.temasEnCurso ? `${t.temasEnCurso} en curso` : undefined} />
+        {entregas && <CifraGrande icono="documento" valor={fmt(entregas.length)} etiqueta="Planeaciones entregadas" nota={porRevisar ? `${porRevisar} por revisar` : 'Todas revisadas'} />}
       </Cifras>
-
-      <div className="no-imprimir">
-        <Panel titulo="Para atender">
-          <Alertas items={alertas} vacio="Todos los grupos tienen actividad, autorizaciones y plan." />
-        </Panel>
-      </div>
 
       <div className="tablero__par">
         <Panel titulo="Ejecución del plan por docente" fin={<span className="meta">Temas</span>}>

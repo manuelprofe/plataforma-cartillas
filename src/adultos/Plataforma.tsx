@@ -39,7 +39,7 @@ function Colegios() {
         {([colegios, habilitadas]) =>
           colegios.length === 0 ? (
             <Panel>
-              <Vacio titulo="Todavía no hay colegios" texto="Cree el primero. Después podrá habilitarle la cartilla e invitar a su coordinador por correo.">
+              <Vacio titulo="Todavía no hay colegios" texto="Cree el primero, y después podrá habilitarle la cartilla e invitar a su coordinador por correo.">
                 <Boton variante="primario" icono="crear" ruta="/plataforma/colegios/nuevo">
                   Crear colegio
                 </Boton>
@@ -168,76 +168,82 @@ function FichaColegio({ c, cartillas, habilitadas, versiones, personas, invitaci
     <>
       <Encabezado titulo={c.nombre} meta={detalleColegio(c) || undefined} volver={{ ruta: '/plataforma', etiqueta: 'Colegios' }} />
 
-      <Panel titulo="Cartillas" filas>
-        {visibles.length === 0 ? (
-          <div style={{ padding: 'var(--e-4)' }}>
-            <Vacio titulo="No hay cartillas publicadas" texto="Publique una cartilla y aquí podrá habilitarla para este colegio.">
-              <Boton ruta="/plataforma/cartillas">Ver cartillas</Boton>
-            </Vacio>
-          </div>
-        ) : (
-          visibles.map((k) => {
-            const h = habilitadas.find((x) => x.cartilla_id === k.id);
-            const ultima = ultimaVersion(versiones, k.id);
-            const nombre = nombreCartilla(k);
-            const detalle = h ? `Versión ${h.version} habilitada: sus docentes la ven` : ultima ? `Versión ${ultima.version} lista para habilitar` : 'Falta cargar una versión';
-            const accion =
-              ultima && (!h || h.version !== ultima.version) ? (
-                <Confirmar principal={!h} etiqueta={h ? `Pasar a ${ultima.version}` : `Habilitar ${ultima.version}`} pregunta={`¿${h ? 'Pasar' : 'Habilitar'} ${k.titulo} ${ultima.version} para ${c.nombre}?`} si={h ? 'Sí, pasar' : 'Sí, habilitar'} disabled={sinRed || ocupado} alConfirmar={() => void habilitar(ultima)} />
-              ) : undefined;
-            return <Fila key={k.id} icono="cartillas" personaje={personajeDeMateria(k.materia)} titulo={nombre} detalle={detalle} fin={accion} />;
-          })
-        )}
-        {error && (
-          <p className="mensaje mensaje--error" role="alert" style={{ padding: '0 var(--e-4)' }}>
-            {error}
-          </p>
-        )}
-      </Panel>
+      <div className="adultos-par">
+        <div className="adultos-col">
+          <Panel titulo="Cartillas" filas>
+            {visibles.length === 0 ? (
+              <div style={{ padding: 'var(--e-4)' }}>
+                <Vacio titulo="No hay cartillas publicadas" texto="Publique una cartilla y aquí podrá habilitarla para este colegio.">
+                  <Boton ruta="/plataforma/cartillas">Ver cartillas</Boton>
+                </Vacio>
+              </div>
+            ) : (
+              visibles.map((k) => {
+                const h = habilitadas.find((x) => x.cartilla_id === k.id);
+                const ultima = ultimaVersion(versiones, k.id);
+                const nombre = nombreCartilla(k);
+                const detalle = h ? `Versión ${h.version} habilitada: sus docentes la ven` : ultima ? `Versión ${ultima.version} lista para habilitar` : 'Falta cargar una versión';
+                const accion =
+                  ultima && (!h || h.version !== ultima.version) ? (
+                    <Confirmar principal={!h} etiqueta={h ? `Pasar a ${ultima.version}` : `Habilitar ${ultima.version}`} pregunta={`¿${h ? 'Pasar' : 'Habilitar'} ${k.titulo} ${ultima.version} para ${c.nombre}?`} si={h ? 'Sí, pasar' : 'Sí, habilitar'} disabled={sinRed || ocupado} alConfirmar={() => void habilitar(ultima)} />
+                  ) : undefined;
+                return <Fila key={k.id} icono="cartillas" personaje={personajeDeMateria(k.materia)} titulo={nombre} detalle={detalle} fin={accion} />;
+              })
+            )}
+            {error && (
+              <p className="mensaje mensaje--error" role="alert" style={{ padding: '0 var(--e-4)' }}>
+                {error}
+              </p>
+            )}
+          </Panel>
 
-      <IdentidadColegio colegioId={c.id} sinRed={sinRed} />
+          <Panel titulo="Personas" filas>
+            {personas.length === 0 ? (
+              <div style={{ padding: 'var(--e-4)' }}>
+                <Vacio titulo="Todavía no hay personas" texto="Invite al coordinador o rector de este colegio; cuando acepte, aparece aquí." />
+              </div>
+            ) : (
+              <ListaPersonas items={[...personas].sort((a, b) => Number(b.rol === 'coordinador') - Number(a.rol === 'coordinador'))} sinRed={sinRed} alCambiar={recargar} puedeCambiar={(p) => p.rol !== 'dueno'} />
+            )}
+          </Panel>
 
-      <Panel titulo="Invitar por correo">
-        <p className="sec">La persona recibe un enlace, crea su contraseña y entra a la parte que le corresponde.</p>
-        <FormInvitar colegioId={c.id} roles={['coordinador', 'docente']} sinRed={sinRed} alListo={recargar} />
-      </Panel>
+          <Panel titulo={pendientes ? `Invitaciones (${pendientes} sin aceptar)` : 'Invitaciones'} filas>
+            {invitaciones.length === 0 ? (
+              <div style={{ padding: 'var(--e-4)' }}>
+                <Vacio texto="Todavía no ha enviado invitaciones a este colegio." />
+              </div>
+            ) : (
+              <ListaInvitaciones items={invitaciones} sinRed={sinRed} alCambiar={recargar} />
+            )}
+          </Panel>
+        </div>
 
-      <Panel titulo="Personas" filas>
-        {personas.length === 0 ? (
-          <div style={{ padding: 'var(--e-4)' }}>
-            <Vacio titulo="Todavía no hay personas" texto="Invite al coordinador o rector de este colegio; cuando acepte, aparece aquí." />
-          </div>
-        ) : (
-          <ListaPersonas items={[...personas].sort((a, b) => Number(b.rol === 'coordinador') - Number(a.rol === 'coordinador'))} sinRed={sinRed} alCambiar={recargar} puedeCambiar={(p) => p.rol !== 'dueno'} />
-        )}
-      </Panel>
+        <div className="adultos-col">
+          <IdentidadColegio colegioId={c.id} sinRed={sinRed} />
 
-      <Panel titulo={pendientes ? `Invitaciones (${pendientes} sin aceptar)` : 'Invitaciones'} filas>
-        {invitaciones.length === 0 ? (
-          <div style={{ padding: 'var(--e-4)' }}>
-            <Vacio texto="Todavía no ha enviado invitaciones a este colegio." />
-          </div>
-        ) : (
-          <ListaInvitaciones items={invitaciones} sinRed={sinRed} alCambiar={recargar} />
-        )}
-      </Panel>
+          <Panel titulo="Invitar por correo">
+            <p className="sec">La persona recibe un enlace, crea su contraseña y entra a la parte que le corresponde.</p>
+            <FormInvitar colegioId={c.id} roles={['coordinador', 'docente']} sinRed={sinRed} alListo={recargar} />
+          </Panel>
 
-      <Panel titulo="Estado del colegio">
-        {c.activo === false ? (
-          <>
-            <p className="meta">Desactivado: sus profes, su coordinador y sus niños no entran. Sus datos siguen guardados y cuentan en el tablero.</p>
-            <Confirmar principal etiqueta="Reactivar colegio" pregunta={`¿Reactivar ${c.nombre}? Todos vuelven a entrar como antes.`} si="Sí, reactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(true)} />
-          </>
-        ) : (
-          <>
-            <p className="meta">Si el colegio deja la plataforma, desactívelo. Nadie de ese colegio podrá entrar, pero nada se borra: su avance sigue en el tablero y se puede reactivar cuando quiera.</p>
-            <Confirmar etiqueta="Desactivar colegio" pregunta={`¿Desactivar ${c.nombre}? Sus profes, coordinador y niños dejarán de entrar.`} si="Sí, desactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(false)} />
-          </>
-        )}
-        <p className="mensaje mensaje--error" role="alert">
-          {errorEstado}
-        </p>
-      </Panel>
+          <Panel titulo="Estado del colegio">
+            {c.activo === false ? (
+              <>
+                <p className="meta">Desactivado: sus profes, su coordinador y sus niños no entran, pero sus datos siguen guardados y cuentan en el tablero.</p>
+                <Confirmar principal etiqueta="Reactivar colegio" pregunta={`¿Reactivar ${c.nombre}? Todos vuelven a entrar como antes.`} si="Sí, reactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(true)} />
+              </>
+            ) : (
+              <>
+                <p className="meta">Si el colegio deja la plataforma, desactívelo para que nadie de ese colegio pueda entrar, pero nada se borra: su avance sigue en el tablero y se puede reactivar cuando quiera.</p>
+                <Confirmar etiqueta="Desactivar colegio" pregunta={`¿Desactivar ${c.nombre}? Sus profes, coordinador y niños dejarán de entrar.`} si="Sí, desactivar" disabled={sinRed || ocupado} alConfirmar={() => void cambiarEstado(false)} />
+              </>
+            )}
+            <p className="mensaje mensaje--error" role="alert">
+              {errorEstado}
+            </p>
+          </Panel>
+        </div>
+      </div>
     </>
   );
 }
@@ -334,7 +340,7 @@ function Cartillas({ sinRed }: { sinRed: boolean }) {
                 </p>
               )}
             </Panel>
-            <p className="meta">Publicada: se puede habilitar para cualquier colegio desde su ficha. Oculta: no se ofrece a más colegios, y los que ya la tienen la siguen usando.</p>
+            <p className="meta">Publicada: se puede habilitar para cualquier colegio desde su ficha; oculta: ya no se ofrece a más colegios, aunque los que ya la tienen la siguen usando.</p>
           </>
         )}
       </Cargado>

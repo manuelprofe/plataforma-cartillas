@@ -81,9 +81,9 @@ try {
 
     await p.goto(url('/docente/planear'));
     await p.waitForSelector('text=Temas con láminas de la cartilla');
-    const filas = await p.locator('.panel', { hasText: 'Temas con láminas de la cartilla' }).locator('.fila').count();
+    const filas = await p.locator('.panel', { hasText: 'Temas con láminas de la cartilla' }).locator('.tarjeta-nav, .fila').count();
     comprobar(filas === 12, `Planear lista los 12 temas (${filas})`);
-    comprobar((await p.locator('.pestanas [aria-current="page"]').innerText()) === 'Planear', 'en Planear y Materiales la pestaña activa es Planear');
+    comprobar((await p.locator('.pestanas [aria-current="page"]').innerText()) === 'Cartillas', 'en Planear y Materiales la pestaña activa es Cartillas');
     await foto(p, 'planear-390');
 
     await p.goto(url('/docente/planear/colores'));

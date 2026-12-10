@@ -2,7 +2,7 @@
 // Las ve en el formato del colegio, las marca como revisadas o pide ajustes con un comentario,
 // y las baja en Word desde el mismo formato. Datos en entregas_planeacion (migración 015).
 import { useState } from 'react';
-import { Boton, Encabezado, Fila, Panel, Vacio } from './base';
+import { Boton, Encabezado, Fila, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
 import { entregasColegio, NOMBRE_ESTADO, revisarEntrega, type Entrega, type EstadoEntrega } from './entregas';
 import { PlanEnFormato } from '../armador/Armador';
@@ -27,12 +27,12 @@ function ListaEntregas() {
   const carga = useCarga(entregasColegio, 'entregas');
   return (
     <>
-      <Encabezado titulo="Planeaciones" meta="Las que entregan sus docentes, para revisar y bajar en Word" />
+      <Encabezado titulo="Planeaciones" meta="Las que entregan sus docentes, para revisar y bajar en Word" ilustracion="planear" />
       <Cargado carga={carga}>
         {(lista) =>
           lista.length === 0 ? (
             <Panel>
-              <Vacio titulo="Todavía no hay entregas" texto="Cuando un docente arme su planeación y toque Entregar, llega aquí en el formato del colegio. Ya no hace falta pedirlas por correo ni impresas." />
+              <Vacio titulo="Todavía no hay entregas" texto="Cuando un docente arme su planeación y toque Entregar, llega aquí en el formato del colegio, así que ya no hace falta pedirlas por correo ni impresas." />
             </Panel>
           ) : (
             <>
@@ -41,10 +41,20 @@ function ListaEntregas() {
                 const del = lista.filter((e) => e.estado === estado);
                 if (!del.length) return null;
                 return (
-                  <Panel key={estado} titulo={`${NOMBRE_ESTADO[estado]} (${del.length})`} filas>
-                    {del.map((e) => (
-                      <Fila key={`${e.docente_id}-${e.planeacion_id}`} ruta={rutaEntrega(e)} icono="planear" titulo={e.titulo} detalle={`${e.docente_nombre} · entregada el ${fecha(e.entregada)}`} />
-                    ))}
+                  <Panel key={estado} titulo={`${NOMBRE_ESTADO[estado]} (${del.length})`}>
+                    <RejillaTarjetas>
+                      {del.map((e) => (
+                        <TarjetaNav
+                          key={`${e.docente_id}-${e.planeacion_id}`}
+                          ruta={rutaEntrega(e)}
+                          ilustracion="planear"
+                          icono="planear"
+                          titulo={e.titulo}
+                          cifra={fecha(e.entregada)}
+                          detalle={e.docente_nombre}
+                        />
+                      ))}
+                    </RejillaTarjetas>
                   </Panel>
                 );
               })}
@@ -119,7 +129,7 @@ function FormRevisar({ entrega, alListo }: { entrega: Entrega; alListo: () => vo
     setAviso(undefined);
     try {
       await revisarEntrega(entrega, estado, comentario);
-      setAviso({ ok: true, texto: estado === 'revisada' ? 'Marcada como revisada. El docente lo ve en su planeación.' : 'Ajustes pedidos. El docente ve su comentario.' });
+      setAviso({ ok: true, texto: estado === 'revisada' ? 'Marcada como revisada, así que el docente lo ve en su planeación.' : 'Ajustes pedidos, y el docente ya ve su comentario.' });
       alListo();
     } catch (err) {
       setAviso({ ok: false, texto: textoAccion(err) });

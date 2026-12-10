@@ -9,6 +9,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BotonSostenido } from '../BotonSostenido';
 import { sonar } from '../audio';
 import type { PerfilNino } from '../perfiles';
+import { progresoDe } from '../progreso';
+import type { DisenoPelota } from '../pelotas';
 import { Accion, Disco, Globo, Icono, type Paquete } from './comun';
 import './entrada.css';
 
@@ -38,6 +40,23 @@ function recordarSoy(valor: 'estudiante' | 'adulto' | null) {
   }
 }
 
+// Juegos cerrados al público mientras se terminan los mapas y juegos nuevos (decisión de Manuel, 8 dic). Para
+// probarlos se abre una vez el sitio con `?vista-previa=1` (o una vista previa `?cartilla=`), que queda en el
+// aparato; `?vista-previa=0` la quita. Cuando estén listos, basta con poner JUEGOS_PUBLICOS en true.
+const JUEGOS_PUBLICOS = false;
+const LLAVE_VISTA = 'pc_vista_previa_v1';
+function juegosAbiertos(): boolean {
+  if (JUEGOS_PUBLICOS) return true;
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('vista-previa') === '0') localStorage.removeItem(LLAVE_VISTA);
+    else if (q.get('vista-previa') === '1' || q.get('cartilla')) localStorage.setItem(LLAVE_VISTA, '1');
+    return localStorage.getItem(LLAVE_VISTA) === '1';
+  } catch {
+    return false;
+  }
+}
+
 const irAAdultos = () => {
   sonar('toque');
   recordarSoy('adulto');
@@ -49,13 +68,15 @@ interface Props {
   perfiles: PerfilNino[];
   /** Personaje del invitado, si ya eligió. */
   heroeInvitado?: string;
+  /** Pelota del invitado, si ya la eligió. */
+  pelotaInvitado?: DisenoPelota;
   onPerfil: (perfil: PerfilNino) => void;
   onInvitado: () => void;
   onTarjeta: () => void;
   onFamilia: () => void;
 }
 
-export function Quien({ paquete, perfiles, heroeInvitado, onPerfil, onInvitado, onTarjeta, onFamilia }: Props) {
+export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerfil, onInvitado, onTarjeta, onFamilia }: Props) {
   const [elegido, setElegido] = useState<string | null>(null);
   const [pista, setPista] = useState(false);
   const [preguntar, setPreguntar] = useState(() => !perfiles.length && preguntarQuien());
@@ -98,8 +119,34 @@ export function Quien({ paquete, perfiles, heroeInvitado, onPerfil, onInvitado, 
     };
     return (
       <Suspense fallback={<main className="nino" aria-busy="true" />}>
-        <Portada paquete={paquete} onEstudiante={elegirEstudiante} onAdulto={irAAdultos} />
+        <Portada paquete={paquete} onEstudiante={elegirEstudiante} onAdulto={irAAdultos} onFamilia={onFamilia} />
       </Suspense>
+    );
+  }
+
+  if (!perfiles.length && !juegosAbiertos()) {
+    const volver = () => {
+      sonar('toque');
+      recordarSoy(null);
+      setPreguntar(true);
+    };
+    return (
+      <main className="nino nino--quien">
+        <div className="nino__centro">
+          <img className="nino__lumi" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
+          <h1 className="nino__titulo">Los juegos se están terminando</h1>
+          <p className="nino__aviso">
+            Goma y sus amigos están pintando los mapas nuevos y armando los juegos de cada grado, y muy pronto los podrás jugar
+            con tu profe en el colegio.
+          </p>
+        </div>
+        <div className="nino__abajo">
+          <Accion icono="atras" tipo="tarjeta" onClick={volver}>
+            Volver
+          </Accion>
+        </div>
+        {pie}
+      </main>
     );
   }
 
@@ -130,12 +177,12 @@ export function Quien({ paquete, perfiles, heroeInvitado, onPerfil, onInvitado, 
       <div className={`rejilla${elegido ? ' rejilla--eligiendo' : ''}`}>
         {perfiles.map((p) => (
           <button key={p.id} type="button" className={`cara${elegido === p.id ? ' cara--elegida' : ''}`} onClick={() => elegir(p.id, () => onPerfil(p))}>
-            <Disco paquete={paquete} avatar={p.avatar} />
+            <Disco paquete={paquete} avatar={p.avatar} pelota={progresoDe(p.id).pelota} />
             <span className="cara__apodo">{p.apodo}</span>
           </button>
         ))}
         <button type="button" className={`cara cara--invitado jugar-invitado${elegido === 'invitado' ? ' cara--elegida' : ''}`} onClick={() => elegir('invitado', onInvitado)}>
-          <Disco paquete={paquete} avatar={heroeInvitado} />
+          <Disco paquete={paquete} avatar={heroeInvitado} pelota={pelotaInvitado} />
           <span className="cara__apodo">Sin tarjeta</span>
         </button>
       </div>

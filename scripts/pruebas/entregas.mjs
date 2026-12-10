@@ -59,9 +59,9 @@ try {
   await k.p.goto(url('/colegio'));
   await k.p.click('.pestanas >> text=Planeaciones');
   await k.p.waitForSelector('text=Por revisar (1)');
-  comprobar((await k.p.locator('.fila', { hasText: 'Ana Docente' }).count()) >= 1, 'el coordinador ve la entrega y el resumen por docente');
+  comprobar((await k.p.locator('.tarjeta-nav, .fila', { hasText: 'Ana Docente' }).count()) >= 1, 'el coordinador ve la entrega y el resumen por docente');
   await k.p.screenshot({ path: `${CAPTURAS}/entregas-lista.png`, fullPage: true });
-  await k.p.click('a.fila:has-text("Colores · 55 min")');
+  await k.p.click('a.tarjeta-nav:has-text("Colores · 55 min"), a.fila:has-text("Colores · 55 min")');
   await k.p.waitForSelector('.plan-membrete');
   comprobar((await k.p.locator('.plan-cab').first().innerText()).includes('Ana Docente'), 'el formato lleva el nombre del docente que la entregó');
   comprobar(await k.p.getByRole('button', { name: 'Descargar en Word' }).count() > 0, 'el coordinador la puede bajar en Word');

@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import './docente.css';
 import { navegar } from '../navegacion';
-import { Boton, Encabezado, Enlace, Fila, Hueco, Panel, Farol, Vacio } from './base';
+import { Boton, Encabezado, Enlace, Fila, Hueco, Panel, Farol, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
 import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, nombreColegio, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
@@ -16,6 +16,7 @@ import { Tarjetas, ListaEstrellas } from './Imprimibles';
 import { AvanceGrupo } from './tablero/AvanceGrupo';
 import { InformePeriodo } from './tablero/Informe';
 import { TareasGrupo } from './PanelTareas';
+import { PanelMiDia } from './PanelMiDia';
 import { HoyEnMiMes } from './calendario/MiMes';
 import { FraseDelDia } from './goma/Goma';
 import { cargarIndice, cargarTema } from '../materiales/datos';
@@ -71,7 +72,7 @@ export function DocenteInicio({ colegioId }: { colegioId: string | null }) {
           lista.length === 0 ? (
             <>
               <Panel>
-                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo y la plataforma le da el código que los niños usan en casa. Después agrega los apodos.">
+                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos.">
                   <Boton variante="primario" icono="crear" ruta="/docente/grupos">
                     Crear un grupo
                   </Boton>
@@ -107,7 +108,7 @@ export function DocenteInicio({ colegioId }: { colegioId: string | null }) {
                         {primero.datos.proxima.atrasada && <span className="meta"> · aún sin marcar como dada</span>}
                       </p>
                     ) : (
-                      <p className="sec">Su grupo {lista[0].nombre} no tiene tema planeado. Empiece por el primero:</p>
+                      <p className="sec">Su grupo {lista[0].nombre} no tiene tema planeado, así que puede empezar por el primero:</p>
                     )}
                     <p>
                       <strong>{primero.datos.nombre}</strong> <span className="meta">· {primero.datos.titulo}</span>
@@ -196,25 +197,39 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
   const grupos = useCarga(cargarGrupos, 'grupos');
   return (
     <>
-      <Encabezado titulo="Mis grupos" />
+      <Encabezado titulo="Mis grupos" ilustracion="grupo" />
       <Cargado carga={grupos}>
         {(lista) => (
           <>
-            {lista.length === 0 ? (
-              <Panel>
-                <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo y la plataforma le da el código que los niños usan en casa. Después agrega los apodos. Si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
-              </Panel>
-            ) : (
-              <Panel filas>
-                {lista.map((g) => (
-                  <Fila key={g.id} ruta={rutaGrupo(g.id)} titulo={g.nombre} detalle={`${g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`} fin={<span className="codigo-chico">{g.codigo}</span>} />
-                ))}
-              </Panel>
-            )}
-            <Panel titulo="Crear un grupo">
-              <FormGrupo sinRed={sinRed} />
-            </Panel>
-            <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
+            <div className="adultos-par">
+              <div className="adultos-col">
+                {lista.length === 0 ? (
+                  <Panel>
+                    <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo para que la plataforma le dé el código que los niños usan en casa, y después agrega los apodos, aunque si su coordinador ya debía asignarle uno, pídaselo a él y aparecerá aquí." />
+                  </Panel>
+                ) : (
+                  <RejillaTarjetas>
+                    {lista.map((g) => (
+                      <TarjetaNav
+                        key={g.id}
+                        ruta={rutaGrupo(g.id)}
+                        ilustracion="grupo"
+                        icono="grupos"
+                        titulo={g.nombre}
+                        cifra={<span className="codigo-chico">{g.codigo}</span>}
+                        detalle={`${g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`}
+                      />
+                    ))}
+                  </RejillaTarjetas>
+                )}
+                <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
+              </div>
+              <div className="adultos-col">
+                <Panel titulo="Crear un grupo">
+                  <FormGrupo sinRed={sinRed} />
+                </Panel>
+              </div>
+            </div>
           </>
         )}
       </Cargado>
@@ -312,7 +327,7 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
       <>
         <Encabezado titulo="Grupo" volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }} />
         <Panel>
-          <Vacio titulo="No se encontró este grupo" texto="Puede que ya no sea suyo. Vuelva a Mis grupos." />
+          <Vacio titulo="No se encontró este grupo" texto="Puede que ya no sea suyo, así que vuelva a Mis grupos." />
         </Panel>
       </>
     );
@@ -335,6 +350,8 @@ export function PaginaGrupo({ resto, sinRed }: { resto: string[]; sinRed: boolea
         <InformePeriodo grupo={grupo} ninos={ninos.datos} />
       ) : sub === 'lista' ? (
         <ListaEstrellas grupo={grupo} ninos={ninos.datos} />
+      ) : sub === 'mi-dia' ? (
+        <PanelMiDia grupo={grupo} ninos={ninos.datos} sinRed={sinRed} volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
       ) : (
         <Grupo grupo={grupo} ninos={ninos.datos} archivados={archivadosNinos} paquete={paquete.datos} sinRed={sinRed} recargar={() => (todos.recargar(), grupos.recargar())} />
       )}
@@ -361,6 +378,9 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
           <Boton icono="uso" ruta={rutaGrupo(grupo.id, '/avance')}>
             Ver avance
           </Boton>
+          <Boton icono="buzon" ruta={rutaGrupo(grupo.id, '/mi-dia')}>
+            Mi día y buzón
+          </Boton>
           <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/informe')}>
             Informe de periodo
           </Boton>
@@ -373,68 +393,74 @@ function Grupo({ grupo, ninos, archivados, paquete, sinRed, recargar }: { grupo:
         </div>
       </Panel>
 
-      <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
-
-      <Panel titulo="Niños" filas>
-        {ninos.length === 0 ? (
-          <div className="panel__relleno">
-            <Vacio titulo={`Aquí aparecerán los niños de ${grupo.nombre}`} texto="Escriba solo el apodo o el primer nombre, sin apellidos.">
-              <Boton variante="primario" icono="crear" onClick={() => campo.current?.focus()}>
-                Agregar niños
-              </Boton>
-            </Vacio>
-          </div>
-        ) : (
-          <>
-            <ul className="lista">
-              {ninos.map((n) => (
-                <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
-              ))}
-            </ul>
-            {sinAutorizar > 0 && (
-              <p className="meta panel__relleno">
-                {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada. Sin ella no entra con tarjeta; juega sin cuenta y en clase hace todo igual.
-              </p>
+      <div className="adultos-par">
+        <div className="adultos-col">
+          <Panel titulo="Niños" filas>
+            {ninos.length === 0 ? (
+              <div className="panel__relleno">
+                <Vacio titulo={`Aquí aparecerán los niños de ${grupo.nombre}`} texto="Escriba solo el apodo o el primer nombre, sin apellidos.">
+                  <Boton variante="primario" icono="crear" onClick={() => campo.current?.focus()}>
+                    Agregar niños
+                  </Boton>
+                </Vacio>
+              </div>
+            ) : (
+              <>
+                <ul className="lista">
+                  {ninos.map((n) => (
+                    <FilaNino key={n.id} n={n} grupo={grupo} paquete={paquete} sinRed={sinRed} alCambiar={recargar} />
+                  ))}
+                </ul>
+                {sinAutorizar > 0 && (
+                  <p className="meta panel__relleno">
+                    {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada, y sin ella no entra con tarjeta, aunque juega sin cuenta y en clase hace todo igual.
+                  </p>
+                )}
+              </>
             )}
-          </>
-        )}
-      </Panel>
+          </Panel>
 
-      <Panel titulo="Agregar niños">
-        <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
-      </Panel>
+          {archivados.length > 0 && (
+            <Panel titulo="Niños archivados" filas>
+              <ul className="lista">
+                {archivados.map((n) => (
+                  <li key={n.id} className="item archivado">
+                    <span className="nino__fila">
+                      <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                      <span className="nino__apodo">{n.apodo}</span>
+                    </span>
+                    <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
+                      Devolver al grupo
+                    </Boton>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+        </div>
 
-      {archivados.length > 0 && (
-        <Panel titulo="Niños archivados" filas>
-          <ul className="lista">
-            {archivados.map((n) => (
-              <li key={n.id} className="item archivado">
-                <span className="nino__fila">
-                  <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
-                  <span className="nino__apodo">{n.apodo}</span>
-                </span>
-                <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
-                  Devolver al grupo
-                </Boton>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
+        <div className="adultos-col">
+          <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
 
-      <Panel titulo="Archivar el grupo">
-        <p className="meta">Al terminar el año o si el grupo ya no se usa. El código deja de servir y el grupo sale de su lista, pero nada se borra: su avance sigue en los informes y tableros, y lo puede sacar del archivo cuando quiera.</p>
-        <Confirmar
-          etiqueta="Archivar el grupo"
-          pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
-          si="Sí, archivar"
-          disabled={sinRed}
-          alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
-        />
-        <p className="mensaje mensaje--error" role="alert">
-          {errorArchivo}
-        </p>
-      </Panel>
+          <Panel titulo="Agregar niños">
+            <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
+          </Panel>
+
+          <Panel titulo="Archivar el grupo">
+            <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
+            <Confirmar
+              etiqueta="Archivar el grupo"
+              pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
+              si="Sí, archivar"
+              disabled={sinRed}
+              alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
+            />
+            <p className="mensaje mensaje--error" role="alert">
+              {errorArchivo}
+            </p>
+          </Panel>
+        </div>
+      </div>
     </>
   );
 }
@@ -497,7 +523,7 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
             ))}
           </fieldset>
           <div className="item__acciones">
-            <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado. Se ve solo en la tarjeta impresa.', imprimir: true })}>
+            <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado, que solo se ve en la tarjeta impresa.', imprimir: true })}>
               Cambiar PIN
             </Boton>
             <Confirmar etiqueta="Archivar" pregunta={`¿Archivar a ${n.apodo}? Sale del grupo y ya no entra con su tarjeta; su avance y sus calcomanías quedan guardados.`} si="Sí, archivar" disabled={bloqueado} alConfirmar={() => void hacer(() => archivarNino(n.id))} />
@@ -531,7 +557,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
     if (apodos.length === 0) return setResultado({ ok: false, lineas: ['Escriba al menos un apodo.'] });
     if (apodos.length > 60) return setResultado({ ok: false, lineas: ['Agregue hasta 60 niños a la vez.'] });
     const largo = apodos.find((a) => a.length > 30);
-    if (largo) return setResultado({ ok: false, lineas: [`"${largo}" tiene más de 30 letras. Use solo el apodo o el primer nombre.`] });
+    if (largo) return setResultado({ ok: false, lineas: [`"${largo}" tiene más de 30 letras, así que use solo el apodo o el primer nombre.`] });
     const existentes = new Set(ninos.map((n) => n.apodo.toLocaleLowerCase('es')));
     const repetidos = apodos.filter((a) => existentes.has(a.toLocaleLowerCase('es')));
     const nuevos = apodos.filter((a) => !existentes.has(a.toLocaleLowerCase('es')));
@@ -544,7 +570,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
       setResultado({
         ok: fallas.length === 0,
         imprimir: r.creados.length > 0,
-        lineas: [r.creados.length > 0 ? `Se ${r.creados.length === 1 ? 'agregó 1 niño' : `agregaron ${r.creados.length} niños`}.` : '', ...fallas.map((f) => `${f.apodo}: ${f.motivo}. Si se repite un apodo, agregue una inicial (Juan M).`)].filter(Boolean),
+        lineas: [r.creados.length > 0 ? `Se ${r.creados.length === 1 ? 'agregó 1 niño' : `agregaron ${r.creados.length} niños`}.` : '', ...fallas.map((f) => `${f.apodo}: ${f.motivo}; si se repite un apodo, agregue una inicial (Juan M).`)].filter(Boolean),
       });
       if (r.creados.length) alListo();
     } catch (falla) {
@@ -561,7 +587,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
         <label htmlFor="nuevos-apodos">Apodos</label>
         <textarea id="nuevos-apodos" ref={campo} rows={4} value={texto} onChange={(e) => setTexto(e.target.value)} autoCapitalize="words" spellCheck={false} autoComplete="off" aria-describedby="nuevos-ayuda" />
         <p id="nuevos-ayuda" className="meta">
-          Uno por línea. Para varios a la vez, pegue la lista. Solo el apodo o el primer nombre, sin apellidos; si se repite, agregue una inicial (Juan M).
+          Uno por línea, o para varios a la vez pegue la lista: use solo el apodo o el primer nombre, sin apellidos, y si se repite, agregue una inicial (Juan M).
         </p>
       </div>
       <CampoOpciones id="nuevos-personaje" etiqueta="Personaje" valor={avatar} alCambiar={setAvatar} vacio="Alternar entre los tres" opciones={paquete.heroes.map((h) => ({ valor: h.id, etiqueta: h.nombre }))} />
@@ -575,7 +601,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
           ))}
           {resultado.imprimir && (
             <p className="meta">
-              Marque la autorización de cada niño para que pueda entrar. El PIN solo se ve al imprimir:{' '}
+              Marque la autorización de cada niño para que pueda entrar, y tenga en cuenta que el PIN solo se ve al imprimir:{' '}
               <Enlace ruta={rutaGrupo(grupo.id, '/tarjetas')} className="enlace">
                 imprimir tarjetas
               </Enlace>
@@ -590,7 +616,12 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
 
 // ---------------------------------------------------------------- Dar calcomanías
 
-const NOMBRE_MOTIVO: Record<Motivo, string> = { participar: 'participar', colaborar: 'colaborar' };
+const NOMBRE_MOTIVO: Record<Motivo, string> = {
+  participar: 'participar',
+  colaborar: 'colaborar',
+  buen_companero: 'buen compañero',
+  superacion: 'superación',
+};
 
 function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; paquete: Paquete }) {
   useTitulo(`Calcomanías · ${grupo.nombre}`);
@@ -622,7 +653,7 @@ function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; 
 
   return (
     <>
-      <Encabezado titulo={`Calcomanías · ${grupo.nombre}`} meta="Toque a un niño y elija mano levantada (participar) o dos manos (colaborar). Cada una es una calcomanía, y una calcomanía pegada no se quita." volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
+      <Encabezado titulo={`Calcomanías · ${grupo.nombre}`} meta="Toque a un niño y elija Participar, Colaborar, Buen compañero o Superación, pues cada una es una calcomanía y una vez pegada no se quita." volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
       {cola.rechazo && <Rechazo texto={cola.rechazo} />}
       {ninos.length === 0 ? (
         <Panel>
@@ -735,6 +766,14 @@ function HojaEstrellas({ nino, paquete, alElegir, alCerrar }: { nino: Nino; paqu
         <button type="button" className="boton boton--primario hoja__boton" onClick={() => alElegir('colaborar')}>
           <Calcomania tipo="colaborar" alto={28} />
           <span>Colaborar</span>
+        </button>
+        <button type="button" className="boton boton--secundario hoja__boton" onClick={() => alElegir('buen_companero')}>
+          <Icono nombre="companero" />
+          <span>Buen compañero</span>
+        </button>
+        <button type="button" className="boton boton--secundario hoja__boton" onClick={() => alElegir('superacion')}>
+          <Icono nombre="estrella" />
+          <span>Superación</span>
         </button>
         <Boton variante="texto" ancho onClick={alCerrar}>
           Cerrar

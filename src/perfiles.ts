@@ -5,7 +5,7 @@
 // entra en la primera carga de `/`.
 import { useSyncExternalStore } from 'react';
 import { CARTILLA_PREDETERMINADA, esIdCartilla } from './cartillas';
-import { descartarDeCola, INVITADO, leerCola, olvidarProgreso, perfilActivo, progresoDe, sumarInvitadoA, usarPerfil } from './progreso';
+import { descartarDeCola, INVITADO, leerCola, leerPelotasPendientes, olvidarProgreso, perfilActivo, progresoDe, quitarPelotaPendiente, sumarInvitadoA, usarPerfil } from './progreso';
 
 // Vista previa de una cartilla que aún no está publicada: `/?cartilla=matematicas-0` la abre como
 // invitado en esta pestaña (sin cuenta, sin datos). Sirve para que el dueño la pruebe antes de
@@ -195,7 +195,7 @@ export const misionesInvitado = () => Object.keys(progresoDe(INVITADO).misiones)
 /** El invitado ya jugó algo (o eligió personaje): su cara cuenta como un perfil más. */
 export const invitadoUsado = () => {
   const p = progresoDe(INVITADO);
-  return Boolean(p.heroe) || Object.keys(p.misiones).length > 0;
+  return Boolean(p.heroe || p.pelota) || Object.keys(p.misiones).length > 0;
 };
 
 // ---------------------------------------------------------------- Códigos de grupo
@@ -307,7 +307,8 @@ let subiendo: Promise<void> | null = null;
  */
 export function sincronizar(): Promise<void> {
   if (subiendo) return subiendo;
-  if (!hayNube || !navigator.onLine || location.pathname.startsWith('/mision/') || !leerCola().length) return Promise.resolve();
+  const hayPelotas = Object.keys(leerPelotasPendientes()).length > 0;
+  if (!hayNube || !navigator.onLine || location.pathname.startsWith('/mision/') || (!leerCola().length && !hayPelotas)) return Promise.resolve();
   subiendo = import('./nube')
     .then((n) => n.subir())
     .then(() => traerTareas(true))
@@ -337,6 +338,7 @@ export async function quitarPerfil(id: string, descartar = false): Promise<'ok' 
     }
   }
   guardar(perfiles.filter((p) => p.id !== id));
+  quitarPelotaPendiente(id);
   olvidarProgreso(id);
   return 'ok';
 }

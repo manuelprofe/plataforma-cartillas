@@ -12,6 +12,8 @@ export const CALCOMANIAS: Record<Tipo, { nombre: string; dibujo: string }> = {
   colaborar: { nombre: 'Trabajo en equipo', dibujo: 'colaborar' },
   mejorar: { nombre: 'Goma: corregí y mejoré', dibujo: 'mejorar' },
   autoevaluar: { nombre: 'Espejo: pensé en lo que aprendí', dibujo: 'autoevaluar' },
+  buen_companero: { nombre: 'Buen compañero', dibujo: 'colaborar' },
+  superacion: { nombre: 'Superación', dibujo: 'mejorar' },
 };
 
 export const imagenCalcomania = (tipo: Conducta) =>

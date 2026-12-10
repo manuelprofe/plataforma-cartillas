@@ -8,7 +8,7 @@ diseño y pedagogía en detalle siguen en `CLAUDE.md`; aquí va lo que no se neg
 - Todo tema, desempeño y actividad se apoya en una fuente oficial: MEN (DBA, EBC, lineamientos),
   Colombia Aprende y, para inglés, British Council y el Currículo Sugerido de Inglés del MEN.
 - La malla de cada grado sale de `docs/pedagogia/pensum/`. Lo que no esté allí no entra sin fuente.
-- Mission Stars (calcomanías) reconoce conductas, no solo aciertos. Nunca se quitan.
+- Las calcomanías reconocen conductas, no solo aciertos. Nunca se quitan.
 - El error es parte del juego: sin "perdiste", sin tablas de posiciones, voz privada.
 
 ## 2. Identidad Cuaderno Vivo
@@ -39,6 +39,9 @@ diseño y pedagogía en detalle siguen en `CLAUDE.md`; aquí va lo que no se neg
 - Las migraciones de Supabase las aplica Manuel a mano; nadie más.
 - Un hilo por día; sin hilos en paralelo salvo que Manuel lo pida.
 - Español en interfaz, comentarios y commits; el contenido de inglés va en inglés.
+- Redacción fluida (Manuel, 6 dic 2026): nada de frases cortas una tras otra separadas por punto seguido;
+  las ideas que van juntas se unen con conectores (porque, por eso, además, y, así que, sin embargo...).
+  Aplica a la interfaz, los documentos, las políticas y los mensajes a Manuel.
 
 ## Plantilla de ficha
 

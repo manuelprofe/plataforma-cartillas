@@ -6,7 +6,7 @@
  "guia": "Renglón",
  "titulo": "El cuaderno de Renglón · 3.°",
  "fuente": "Contenidos programáticos de Español · Versión 1 · 24 de noviembre de 2026",
- "proposito": "Leer y escribir textos con sentido completo: narrar con estructura, comprender lo que no está dicho (inferir) y escribir cuidando la gramática y la ortografía. Cierra el ciclo 1.° a 3.° y lo evalúa Saber 3.°.",
+ "proposito": "Leer y escribir textos con sentido completo: narrar con estructura, comprender lo que no está dicho (inferir) y escribir cuidando la gramática y la ortografía; esto cierra el ciclo 1.° a 3.° y lo evalúa Saber 3.°.",
  "dba": [
   {
    "id": "1",
@@ -124,7 +124,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F3",
@@ -185,7 +185,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     }
    ],
    "desempenos": [
@@ -241,7 +241,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     }
    ],
    "desempenos": [
@@ -271,7 +271,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     }
    ],
    "desempenos": [
@@ -305,7 +305,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     }
    ],
    "desempenos": [
@@ -333,7 +333,7 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden. Comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
+     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden; asimismo, comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
     }
    ],
    "desempenos": [
@@ -360,7 +360,7 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden. Comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
+     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden; asimismo, comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
     }
    ],
    "desempenos": [
@@ -389,7 +389,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F5",

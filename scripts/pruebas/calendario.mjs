@@ -50,7 +50,7 @@ try {
   for (const ancho of [1280, 390]) {
     const { c, p, errores, guardados } = await abrir(navegador, ancho);
     await p.goto(url('/docente'));
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForSelector('.panel:has-text("Hoy ·")');
     comprobar((await p.locator('.panel', { hasText: 'Hoy ·' }).innerText()).includes('Números'), `${ancho}: Inicio muestra la planeación de hoy`);
 

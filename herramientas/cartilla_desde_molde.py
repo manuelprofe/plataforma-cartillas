@@ -129,7 +129,7 @@ def pagina_nueva(t1: dict, p: dict, periodo: int, palabra, linea, guia: dict, mo
                 mision['requiere'] = lugar if i == 1 else f'{lugar}-{i}'
             if m['plantilla'] == 'escucha-atrapa':
                 mision['atrapa'] = atrapa
-            for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'numeros', 'opcional'):
+            for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'numeros', 'opcional', 'saltar'):
                 if extra in m:
                     mision[extra] = m[extra]
             nuevas.append(mision)
@@ -140,6 +140,20 @@ def pagina_nueva(t1: dict, p: dict, periodo: int, palabra, linea, guia: dict, mo
     pozo.update({'id': pozo_molde, 'titulo': p['pozo']['titulo'], 'antes': [linea('goma', p['pozo']['antes'])],
                  'palabrasDe': primeras, 'requiereAlguna': primeras})
     nuevas.append(pozo)
+    # Misiones extra al cierre del periodo 1 (por ejemplo, juegos opcionales nuevos en mundos propios).
+    for m in contenido.get('extras', []):
+        mision = {
+            'id': m['id'], 'titulo': m['titulo'], 'plantilla': m['plantilla'], 'icono': m['icono'],
+            'palabras': [palabra(p) for p in m.get('palabras', [])],
+            'x': pozo['x'], 'y': pozo['y'],
+            'antes': [linea(guia['id'], *m['antes']) if isinstance(m['antes'], list) else linea(guia['id'], m['antes'])],
+        }
+        if 'familia' in m:
+            mision['familia'] = m['familia']
+        for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'plataformas', 'cuento', 'numeros', 'opcional', 'saltar'):
+            if extra in m:
+                mision[extra] = m[extra]
+        nuevas.append(mision)
     t['misiones'] = nuevas
     t['id'] = f'pagina-{periodo}'
     t['nombre'] = p['territorio']
@@ -258,7 +272,7 @@ def main() -> int:
                 mision['requiere'] = z['id'] if i == 1 else f'{z["id"]}-{i}'
             if m['plantilla'] == 'escucha-atrapa':
                 mision['atrapa'] = base.get('atrapa') or next(x['atrapa'] for x in t['misiones'] if 'atrapa' in x)
-            for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'plataformas', 'cuento', 'numeros'):
+            for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'plataformas', 'cuento', 'numeros', 'opcional', 'saltar'):
                 if extra in m:
                     mision[extra] = m[extra]
             nuevas.append(mision)
@@ -272,6 +286,20 @@ def main() -> int:
     pozo['palabrasDe'] = sorted({nombres[x] for x in pozo_molde['palabrasDe'] if x in nombres}, key=lambda x: [m['id'] for m in nuevas].index(x))
     pozo['requiereAlguna'] = [nombres[x] for x in pozo_molde['requiereAlguna'] if x in nombres]
     nuevas.append(pozo)
+    # Misiones extra al cierre del periodo 1 (por ejemplo, juegos opcionales nuevos en mundos propios).
+    for m in contenido.get('extras', []):
+        mision = {
+            'id': m['id'], 'titulo': m['titulo'], 'plantilla': m['plantilla'], 'icono': m['icono'],
+            'palabras': [palabra(p) for p in m.get('palabras', [])],
+            'x': pozo['x'], 'y': pozo['y'],
+            'antes': [linea(guia['id'], *m['antes']) if isinstance(m['antes'], list) else linea(guia['id'], m['antes'])],
+        }
+        if 'familia' in m:
+            mision['familia'] = m['familia']
+        for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'plataformas', 'cuento', 'numeros', 'opcional', 'saltar'):
+            if extra in m:
+                mision[extra] = m[extra]
+        nuevas.append(mision)
     t['misiones'] = nuevas
 
     # El mundo (letreros, casas, vecinos) nombra misiones del molde: pasan a las nuevas.
@@ -336,7 +364,7 @@ def main() -> int:
                 previa = nuevo
                 if m['plantilla'] == 'escucha-atrapa':
                     mision['atrapa'] = next(x['atrapa'] for x in molde['territorios'][0]['misiones'] if 'atrapa' in x)
-                for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'plataformas', 'cuento', 'numeros', 'opcional'):
+                for extra in ('contar', 'ordenar', 'operacion', 'silabas', 'formas', 'parejas', 'leer', 'plataformas', 'cuento', 'numeros', 'opcional', 'saltar'):
                     if extra in m:
                         mision[extra] = m[extra]
                 lista.append(mision)

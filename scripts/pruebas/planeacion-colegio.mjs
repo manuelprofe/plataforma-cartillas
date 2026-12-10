@@ -50,7 +50,7 @@ try {
     await p.waitForSelector('.identidad-muestra img');
     await p.locator('.identidad-color input').first().fill('#0b6e4f');
     await p.getByRole('button', { name: 'Guardar escudo y colores' }).click();
-    await p.waitForSelector('text=Guardado. Las planeaciones ya salen así.');
+    await p.waitForSelector('text=Guardado, de modo que las planeaciones ya salen así.');
     comprobar(guardado?.p_colegio === 'c1' && guardado.p_escudo?.startsWith('data:image/png;base64,') && guardado.p_color_1 === '#0b6e4f' && /^#[0-9a-f]{6}$/.test(guardado.p_color_2), 'el coordinador guarda escudo (PNG) y colores de su colegio');
     comprobar(await sinDesborde(p), 'Cuenta del coordinador a 390 px sin desborde');
     await p.screenshot({ path: `${CAPTURAS}/identidad-390.png`, fullPage: true });

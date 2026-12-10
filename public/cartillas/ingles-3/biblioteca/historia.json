@@ -1,7 +1,7 @@
 {
  "titulo": "El cuaderno que se dibuja solo",
  "en_titulo": "The Notebook That Draws Itself",
- "intro": "La historia del Cuaderno Verde de 3.°, para presentarlo en clase. Se lee en español o en inglés, se proyecta o se imprime. Las palabras resaltadas son las que Postal enseña en el año.",
+ "intro": "La historia del Cuaderno Verde de 3.°, pensada para presentarlo en clase, se lee en español o en inglés y se proyecta o se imprime, mientras que las palabras resaltadas son las que Postal enseña en el año.",
  "escenas": [
   {
    "n": 1,
@@ -168,27 +168,27 @@
   {
    "nombre": "Goma",
    "imagen": "personajes/goma-saludar.webp",
-   "funcion": "Guía de todo el cuaderno. Normaliza el error: borrar no es perder, es mejorar. Baja el filtro afectivo (Krashen) para que el niño se atreva a intentar."
+   "funcion": "Guía de todo el cuaderno que normaliza el error porque borrar no es perder, sino mejorar; de este modo, baja el filtro afectivo (Krashen) para que el niño se atreva a intentar."
   },
   {
    "nombre": "Postal",
    "imagen": "personajes/postal-saludar.webp",
-   "funcion": "Guía de la sección de inglés. Solo habla inglés, con gestos, imágenes y canciones: es la entrada comprensible (Krashen) y el modelo que el niño imita con apoyo (Vygotsky, Bruner)."
+   "funcion": "Guía de la sección de inglés que solo habla inglés con gestos, imágenes y canciones: es la entrada comprensible (Krashen) y el modelo que el niño imita con apoyo (Vygotsky, Bruner)."
   },
   {
    "nombre": "Garabato",
    "imagen": "personajes/heroe-1.webp",
-   "funcion": "El personaje que dibuja cada niño (Coco, Nube o Rulo). Le da autonomía y sentido de pertenencia (Ryan y Deci): el cuaderno es suyo."
+   "funcion": "El personaje que dibuja cada niño (Coco, Nube o Rulo), que le da autonomía y sentido de pertenencia (Ryan y Deci): el cuaderno es suyo."
   },
   {
    "nombre": "Cuadrito",
    "imagen": "personajes/cuadrito-saludar.webp",
-   "funcion": "Guía de la Cuadrícula (matemáticas). Aparece en inglés cuando se cuenta, se mide o se hace una encuesta."
+   "funcion": "Guía de la Cuadrícula (matemáticas) que aparece en inglés cuando se cuenta, se mide o se hace una encuesta."
   },
   {
    "nombre": "Renglón",
    "imagen": "personajes/renglon-saludar.webp",
-   "funcion": "Guía de los Renglones (español). Conecta las palabras nuevas en inglés con las que el niño ya sabe en su lengua."
+   "funcion": "Guía de los Renglones (español) que conecta las palabras nuevas en inglés con las que el niño ya sabe en su lengua."
   }
  ]
 }

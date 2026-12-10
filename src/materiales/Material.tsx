@@ -352,7 +352,7 @@ function BloqueUno({ b, ctx }: { b: Bloque; ctx: Ctx }) {
           <p>
             <Texto t={b.texto} />
           </p>
-          {ctx.modo === 'pantalla' && <p className="meta">Solo en su pantalla y en la hoja del docente. Nunca se proyecta.</p>}
+          {ctx.modo === 'pantalla' && <p className="meta">Solo aparece en su pantalla y en la hoja del docente, y nunca se proyecta.</p>}
         </div>
       );
     case 'casillas':
@@ -396,7 +396,7 @@ function BloqueUno({ b, ctx }: { b: Bloque; ctx: Ctx }) {
       );
     case 'hueco':
       if (ctx.modo === 'impresion') return b.imprime ? <div className="mat-hueco-imp">{b.titulo}</div> : null;
-      return <Hueco titulo={b.titulo} texto="Llega con la próxima versión de la cartilla. Traerá:" trae={b.trae} />;
+      return <Hueco titulo={b.titulo} texto="Llega con la próxima versión de la cartilla y traerá:" trae={b.trae} />;
     case 'cancion':
       return ctx.modo === 'impresion' ? <LetraImpresa ingles={b.ingles} lineas={b.lineas} /> : <CancionPantalla audio={b.audio} ingles={b.ingles} lineas={b.lineas} />;
     default:
@@ -627,7 +627,7 @@ export function MaterialHueco({ nombre, aqui, tipo, tema, volver, mientras }: { 
             Imprimir
           </Boton>
         </div>
-        <Hueco titulo={`Aquí irá ${aqui}`} texto="Llega con la próxima versión de la cartilla. Traerá:" trae={tipo?.trae} />
+        <Hueco titulo={`Aquí irá ${aqui}`} texto="Llega con la próxima versión de la cartilla y traerá:" trae={tipo?.trae} />
         {mientras.length > 0 && (
           <>
             <h2 className="h3">Mientras tanto</h2>

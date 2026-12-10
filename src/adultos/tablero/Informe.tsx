@@ -20,7 +20,7 @@ import '../calendario/calendario.css';
 import './informe.css';
 
 interface Progreso { estudiante_id: string; mision_id: string; mejor_errores: number; autoeval: number | null; actualizado: string }
-interface Estrella { estudiante_id: string; motivo: string; cantidad: number }
+interface Estrella { estudiante_id: string; motivo: string; cantidad: number; mision_id?: string | null }
 interface Dia { estudiante_id: string; fecha: string }
 interface Lectura { progreso: Progreso[]; estrellas: Estrella[]; dias: Dia[]; sala: CartillaJuegos | null; plan: PlanTema[]; pensum: Pensum | null; indice: Indice | null; identidad: IdentidadColegio | null }
 
@@ -62,8 +62,10 @@ async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<
   // estrellas.creado lleva hora: "hasta el 15" debe incluir todo el 15 (hora de Colombia).
   const rangoHora = (campo: string) => `${campo}=gte.${p.desde}T00:00:00-05:00&${campo}=lt.${encodeURIComponent(new Date(Date.parse(`${p.hasta}T00:00:00-05:00`) + 864e5).toISOString())}`;
   const [progreso, estrellas, dias, sala, plan, pensum, indice, identidad] = await Promise.all([
-    ids ? leer<Progreso>('progreso_misiones', `select=estudiante_id,mision_id,mejor_errores,autoeval,actualizado&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rango('actualizado')}`) : [],
-    ids ? leer<Estrella>('estrellas', `select=estudiante_id,motivo,cantidad&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rangoHora('creado')}`) : [],
+    // Sin filtro de fecha: `actualizado` salta a la última repetición (hallazgo 5b). El periodo de
+    // cada misión lo dice su estrella de "completar", que se da una sola vez, la primera.
+    ids ? leer<Progreso>('progreso_misiones', `select=estudiante_id,mision_id,mejor_errores,autoeval,actualizado&cartilla_id=eq.${c}&estudiante_id=in.(${ids})`) : [],
+    ids ? leer<Estrella>('estrellas', `select=estudiante_id,motivo,cantidad,mision_id&cartilla_id=eq.${c}&estudiante_id=in.(${ids})&${rangoHora('creado')}`) : [],
     ids ? leer<Dia>('dias_practica', `select=estudiante_id,fecha&estudiante_id=in.(${ids})&${rango('fecha')}`) : [],
     cargarSala().then((cs) => cs.find((x) => x.id === cartilla) ?? null).catch(() => null),
     cargarPlan(grupo.id, cartilla).catch(() => [] as PlanTema[]),
@@ -71,7 +73,9 @@ async function leerInforme(grupo: GrupoDoc, ninos: Nino[], p: Periodo): Promise<
     cargarIndice().catch(() => null),
     identidadColegio(grupo.colegio_id).catch(() => null),
   ]);
-  return { progreso, estrellas, dias, sala, plan, pensum, indice, identidad };
+  const primeraVez = new Set(estrellas.filter((e) => e.motivo === 'completar' && e.mision_id).map((e) => `${e.estudiante_id}|${e.mision_id}`));
+  const delPeriodo = progreso.filter((x) => primeraVez.has(`${x.estudiante_id}|${x.mision_id}`));
+  return { progreso: delPeriodo, estrellas, dias, sala, plan, pensum, indice, identidad };
 }
 
 export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; ninos: Nino[]; docente?: string }) {
@@ -98,7 +102,7 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
   return (
     <div className={`informe informe--${modo}`}>
       <div className="no-imprimir informe__controles">
-        <Encabezado titulo="Informe de periodo" meta={`Grupo ${grupo.nombre} · para la comisión de evaluación y la reunión de padres`} volver={volver} />
+        <Encabezado titulo="Informe de periodo" meta={`Grupo ${grupo.nombre} · para la comisión de evaluación y la reunión de padres`} volver={volver} ilustracion="informe" />
         <Panel titulo="Periodo">
           <div className="informe__periodo">
             <div className="informe__numeros" role="group" aria-label="Periodo">
@@ -121,14 +125,14 @@ export function InformePeriodo({ grupo, ninos, docente }: { grupo: GrupoDoc; nin
             <Boton variante="primario" icono="imprimir" onClick={() => imprimir('grupo')}>Imprimir el grupo</Boton>
             <Boton icono="imprimir" disabled={!conCuenta.length} onClick={() => imprimir('ninos')}>Imprimir hojas de los niños</Boton>
           </div>
-          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir. Las observaciones se guardan solo en este aparato y se borran al cerrar sesión.</p>
+          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las observaciones se guardan solo en este aparato y se borran al cerrar sesión.</p>
         </Panel>
       </div>
       <Cargado carga={carga}>
         {(l) =>
           !conCuenta.length ? (
             <Panel>
-              <Vacio titulo="Ningún niño tiene la autorización marcada" texto="El informe cuenta lo que los niños juegan con su tarjeta. Marque las autorizaciones en el grupo." />
+              <Vacio titulo="Ningún niño tiene la autorización marcada" texto="El informe cuenta lo que los niños juegan con su tarjeta, así que marque las autorizaciones en el grupo." />
             </Panel>
           ) : (
             <Contenido l={l} grupo={grupo} ninos={conCuenta} numero={numero} p={p} docente={docente} />
@@ -210,13 +214,13 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
           <span><b>Periodo:</b> {numero} ({fechaCorta(p.desde)} a {fechaCorta(p.hasta)})</span>
         </p>
         <Cifras>
-          <Cifra valor={String(activos.size)} de={`de ${N}`} etiqueta="Practicaron en el periodo" nota={porciento(activos.size, N)} />
-          <Cifra valor={activos.size ? (l.dias.length / activos.size).toLocaleString('es-CO', { maximumFractionDigits: 1 }) : '0'} etiqueta="Días de práctica por niño activo" />
-          <Cifra valor={String(l.progreso.length)} etiqueta="Misiones completadas" />
-          <Cifra valor={String(refuerzo)} etiqueta="Necesitan refuerzo" nota="Sin nombres en este informe" />
+          <Cifra icono="grupos" valor={String(activos.size)} de={`de ${N}`} etiqueta="Practicaron en el periodo" nota={porciento(activos.size, N)} />
+          <Cifra icono="calendario" valor={activos.size ? (l.dias.length / activos.size).toLocaleString('es-CO', { maximumFractionDigits: 1 }) : '0'} etiqueta="Días de práctica por niño activo" />
+          <Cifra icono="estrella" valor={String(l.progreso.length)} etiqueta="Misiones completadas" />
+          <Cifra icono="ayuda" valor={String(refuerzo)} etiqueta="Necesitan refuerzo" nota="Sin nombres en este informe" />
         </Cifras>
         <div className="informe__dos">
-          <div>
+          <div className="informe__bloque">
             <h3>Temas dados en clase</h3>
             {dados.length + misPlanes.length ? (
               <ul className="informe__lista">
@@ -227,9 +231,13 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
               <p className="meta">Sin temas con fecha en este periodo (se ponen en Mi mes).</p>
             )}
           </div>
-          <div>
+          <div className="informe__bloque">
             <h3>Cómo se sintieron</h3>
-            <p className="informe__caritas">😄 {caritas[0]} · 🙂 {caritas[1]} · 🤔 {caritas[2]}</p>
+            <p className="informe__caritas">
+              <span className="informe__carita"><strong>{caritas[0]}</strong> <span>😄 Muy bien</span></span>
+              <span className="informe__carita"><strong>{caritas[1]}</strong> <span>🙂 Bien</span></span>
+              <span className="informe__carita"><strong>{caritas[2]}</strong> <span>🤔 Con reto</span></span>
+            </p>
             <h3>Conductas reconocidas</h3>
             <Barras datos={conductas} />
           </div>
@@ -241,7 +249,7 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
           <textarea id="obs-grupo" rows={3} value={obs.grupo ?? ''} onChange={(e) => escribir('grupo', e.target.value)} />
           <p className="informe__obs-impresa">{obs.grupo}</p>
         </div>
-        <p className="informe__pie">Datos de El Cuaderno de Goma: cuenta lo que los niños juegan con su tarjeta. Complementa la evaluación institucional; no es una nota.</p>
+        <p className="informe__pie">Datos de El Cuaderno de Goma: cuenta lo que los niños juegan con su tarjeta y complementa la evaluación institucional, pero no es una nota.</p>
       </section>
 
       <section className="hojas-ninos" aria-label="Hojas de los niños">
@@ -263,6 +271,16 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
             <article key={n.id} className="hoja-nino">
               {membrete(`Periodo ${numero} · ${grupo.nombre}`)}
               <h3 className="hoja-nino__nombre">{n.apodo}</h3>
+              <div className="hoja-nino__resumen no-imprimir" aria-hidden="true">
+                <span className="hoja-nino__dato">
+                  <strong>{dias}</strong>
+                  <span>{dias === 1 ? 'día' : 'días'}</span>
+                </span>
+                <span className="hoja-nino__dato">
+                  <strong>{prog.length}</strong>
+                  <span>{prog.length === 1 ? 'misión' : 'misiones'}</span>
+                </span>
+              </div>
               <p>
                 Practicó <b>{dias}</b> {dias === 1 ? 'día' : 'días'} y completó <b>{prog.length}</b> {prog.length === 1 ? 'misión' : 'misiones'} entre el {fechaCorta(p.desde)} y el {fechaCorta(p.hasta)}.
               </p>

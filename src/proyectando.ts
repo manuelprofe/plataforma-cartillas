@@ -7,6 +7,7 @@ const CLAVE = 'pc_proyectando';
 export const MINUTOS_CORTINA = 90;
 
 export function marcarProyectando() {
+  document.documentElement.classList.add('proyectando');
   try {
     localStorage.setItem(CLAVE, String(Date.now()));
   } catch {
@@ -28,6 +29,7 @@ export function minutosDesdeProyeccion(): number | null {
 
 /** "Ya terminé la clase": quita la cortina hasta la próxima proyección. */
 export function terminarClase() {
+  document.documentElement.classList.remove('proyectando');
   try {
     localStorage.removeItem(CLAVE);
   } catch {

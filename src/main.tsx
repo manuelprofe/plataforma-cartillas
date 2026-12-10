@@ -1,10 +1,17 @@
 // Entrada: decide por la dirección qué paquete cargar (niño, adultos o proyectar) y solo
 // carga ese. Así la primera carga de `/` no trae nada de los adultos ni del telón.
-import '@fontsource-variable/baloo-2';
 import { modoDe, type Modo } from './modos';
 import { fijarMomentoSeguro, registrarSinConexion } from './sinConexion';
 
 const raiz = document.getElementById('raiz')!;
+
+// En celulares lentos o con poca memoria se desactiva el desenfoque (cristal) y las animaciones de fondo.
+{
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  const pocaMemoria = typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2;
+  const pocosNucleos = typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4;
+  if (pocaMemoria || pocosNucleos) document.documentElement.classList.add('gama-baja');
+}
 
 // El enlace del correo de Supabase (invitación o contraseña olvidada) trae la sesión en el hash:
 // `#access_token=…&type=invite`. Si Supabase lo manda a una dirección distinta de las pantallas

@@ -7,3 +7,4 @@ dist-artefacto
 !.env.example
 !.env.production
 __pycache__/
+scripts/pruebas/capturas/

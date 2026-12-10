@@ -6,7 +6,7 @@
 .mi-mes__barra { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; justify-content: space-between; }
 .mi-mes__chips { display: flex; flex-wrap: wrap; gap: var(--e-2); }
 
-.mes-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--a-linea-fuerte); background: var(--a-superficie); color: var(--a-texto); font: inherit; font-weight: 600; cursor: pointer; }
+.mes-chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: var(--toque); padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--a-linea-fuerte); background: var(--a-superficie); color: var(--a-texto); font: inherit; font-weight: 600; cursor: pointer; }
 .mes-chip::after { content: ''; position: absolute; inset: -4px 0; }
 .mes-chip[aria-pressed='true'] { background: var(--a-tinta); border-color: var(--a-tinta); color: #fff; }
 .mes-chip__punto { width: 12px; height: 12px; border-radius: 50%; background: var(--color); box-shadow: 0 0 0 2px #fff; }
@@ -24,8 +24,8 @@
 .mes__dia-corto { display: none; }
 .mes__celda { position: relative; min-height: 112px; padding: 6px; border-right: 1px solid var(--a-linea); border-bottom: 1px solid var(--a-linea); display: flex; flex-direction: column; gap: 4px; min-width: 0; cursor: pointer; transition: background var(--m-rapido, 120ms); }
 .mes__celda:nth-child(7n) { border-right: 0; }
-.mes__celda--finde, .mes__celda--festivo { background: #f5f7fa; }
-.mes__celda--fuera { background: #fafbfc; }
+.mes__celda--finde, .mes__celda--festivo { background: var(--a-fondo); }
+.mes__celda--fuera { background: var(--a-hundido); }
 .mes__celda--fuera .mes__numero { color: var(--a-texto-3); opacity: 0.6; }
 .mes__celda--elegida { box-shadow: inset 0 0 0 2px var(--a-tinta); }
 .mes__celda--sobre { background: #e7eefb; box-shadow: inset 0 0 0 2px var(--a-goma); }
@@ -47,8 +47,8 @@
 .dia-item[draggable='true'] { cursor: grab; }
 .dia-item__titulo { font-weight: 600; color: var(--a-texto); }
 .cambiar-fecha { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; margin-top: 4px; }
-.cambiar-fecha input { min-height: 40px; padding: 0 8px; border: 1px solid var(--a-linea-fuerte); border-radius: var(--r-control); font: inherit; background: var(--a-superficie); }
-.cambiar-fecha .boton--texto { min-height: 40px; padding: 0 4px; }
+.cambiar-fecha input { min-height: var(--toque); padding: 0 8px; border: 1px solid var(--a-linea-fuerte); border-radius: var(--r-control); font: inherit; background: var(--a-superficie); }
+.cambiar-fecha .boton--texto { min-height: var(--toque); padding: 0 8px; }
 
 /* Armar el mes */
 .armar-mes { display: flex; flex-direction: column; gap: var(--e-3); }

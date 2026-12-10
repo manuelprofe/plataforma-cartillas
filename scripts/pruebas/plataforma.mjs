@@ -266,6 +266,9 @@ try {
     base.habilitadas.push({ colegio_id: 'col-1', cartilla_id: 'ingles-3', version: '2027.1' }, { colegio_id: 'col-1', cartilla_id: 'matematicas-1', version: '2027.1' });
     const { c, p, errores } = await abrir(navegador, base, { rol: 'coordinador' });
     await p.goto(url('/colegio'));
+    await p.waitForSelector('h2:has-text("Crear el primer grupo o invitar docentes")');
+    comprobar(true, 'coordinador sin grupos: el inicio guía al primer paso');
+    await p.goto(url('/colegio/avance'));
     await p.waitForSelector('h2:has-text("Todavía no hay grupos")');
     comprobar(true, 'coordinador sin grupos: vacío en Uso y avance');
     await p.goto(url('/colegio/docentes'));
@@ -316,7 +319,7 @@ try {
     await p.screenshot({ path: `${CAPTURAS}/colegio-docentes-390.png`, fullPage: true });
     // Tablero por grado: 3A con cifras, 3B sin (menos de 5 con autorización), 1A en otro grado.
     base.grupos.push({ id: 'gr-x', colegio_id: 'col-1', docente_id: 'u-1', nombre: '3A', grado: '3°' }, { id: 'gr-y', colegio_id: 'col-1', docente_id: 'u-2', nombre: '1A', grado: '1°' });
-    await p.goto(url('/colegio'));
+    await p.goto(url('/colegio/avance'));
     await p.waitForSelector('.tablero-uso__grupo:has-text("3A")');
     const titulos = (await p.locator('main h2').allTextContents()).filter((t) => /^(Grado|Preescolar)/.test(t));
     comprobar(titulos.join('|') === 'Grado 1°|Grado 3°', `un tablero por grado, en orden (${titulos.join(', ')})`);
@@ -370,7 +373,7 @@ try {
     comprobar((await p.locator('#clave-nueva-error').textContent()).includes('8 caracteres'), 'contraseña corta: aviso');
     await p.fill('#clave-nueva', 'una clave larga');
     await p.click('button:has-text("Guardar y entrar")');
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     comprobar(base.clave === 'una clave larga' && ruta(p) === '/docente', `elige contraseña y cae en ${ruta(p)}`);
     comprobar(!errores.length, `sin errores de consola ${errores.join(' | ')}`);
     await c.close();
@@ -400,7 +403,7 @@ try {
         comprobar((await p.evaluate((k) => JSON.parse(localStorage.getItem(k)).access, LLAVE_ADULTO)) === 'falso-coordinador', 'Continuar cambia a la cuenta del enlace');
       } else {
         await p.click('button:has-text("Cancelar")');
-        await p.waitForSelector('h1:has-text("Inicio")');
+        await p.waitForSelector('h1:has-text("Hoy")');
         comprobar(ruta(p) === '/docente' && (await p.evaluate((k) => JSON.parse(localStorage.getItem(k)).access, LLAVE_ADULTO)) === 'falso-docente', 'Cancelar deja la sesión anterior y vuelve a su inicio');
       }
       await c.close();
@@ -412,7 +415,7 @@ try {
     await p.waitForSelector('h1:has-text("Contraseña nueva")');
     comprobar(ruta(p) === '/adultos/clave-nueva', 'type=recovery lleva a la contraseña nueva aunque se abra en /invitacion');
     await p.goto(url('/adultos/invitacion'));
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     comprobar(ruta(p) === '/docente', '/adultos/invitacion con sesión y sin enlace va al inicio del rol');
     await c.close();
   }

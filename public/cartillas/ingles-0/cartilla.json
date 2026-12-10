@@ -69,7 +69,7 @@
      ],
      "familia": {
       "tema": "saludar en inglés",
-      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night. Al salir de casa, goodbye."
+      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night; al salir de casa, goodbye."
      }
     },
     {
@@ -117,13 +117,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Escucha y dilo tú, como Postal. ¡Cada intento cuenta!",
+       "es": "Escucha y dilo tú, como Postal, ¡porque cada intento cuenta!",
        "en": "Listen and say it, like Postal. Every try counts!"
       }
      ],
      "familia": {
       "tema": "saludar en inglés",
-      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night. Al salir de casa, goodbye."
+      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night; al salir de casa, goodbye."
      },
      "requiere": "postal-hello"
     },
@@ -178,7 +178,7 @@
      ],
      "familia": {
       "tema": "saludar en inglés",
-      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night. Al salir de casa, goodbye."
+      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night; al salir de casa, goodbye."
      },
      "requiere": "postal-hello-2",
      "formas": [
@@ -222,7 +222,7 @@
      ],
      "familia": {
       "tema": "los colores red, yellow y blue",
-      "idea": "Busquen en la casa cosas red, yellow y blue. Usted dice el color en inglés y su hijo lo trae."
+      "idea": "Busquen en la casa cosas red, yellow y blue: usted dice el color en inglés y su hijo lo trae."
      }
     },
     {
@@ -255,13 +255,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Los colores pasan volando. Atrapa el que escuchas.",
+       "es": "Los colores pasan volando, así que atrapa el que escuchas.",
        "en": "The colors fly by. Catch the one you hear."
       }
      ],
      "familia": {
       "tema": "los colores red, yellow y blue",
-      "idea": "Busquen en la casa cosas red, yellow y blue. Usted dice el color en inglés y su hijo lo trae."
+      "idea": "Busquen en la casa cosas red, yellow y blue: usted dice el color en inglés y su hijo lo trae."
      },
      "requiere": "postal-colors",
      "atrapa": {
@@ -304,13 +304,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira el color y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Mira el color y dilo en inglés, ¡que cada intento cuenta!",
        "en": "Look at the color and say it. Every try counts!"
       }
      ],
      "familia": {
       "tema": "los colores red, yellow y blue",
-      "idea": "Busquen en la casa cosas red, yellow y blue. Usted dice el color en inglés y su hijo lo trae."
+      "idea": "Busquen en la casa cosas red, yellow y blue: usted dice el color en inglés y su hijo lo trae."
      },
      "requiere": "postal-colors-2"
     },
@@ -357,7 +357,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Escucha cuántos te pido y tócalos. Postal cuenta contigo.",
+       "es": "Escucha cuántos te pido y tócalos mientras Postal cuenta contigo.",
        "en": "Listen and tap how many. Postal counts with you."
       }
      ],
@@ -502,7 +502,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Cuenta las estrellas y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Cuenta las estrellas y dilo en inglés, ¡pues cada intento cuenta!",
        "en": "Count the stars and say it. Every try counts!"
       }
      ],
@@ -675,7 +675,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Toca tu cara y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Toca tu cara y dilo en inglés, ¡porque cada intento cuenta!",
        "en": "Touch your face and say it. Every try counts!"
       }
      ],
@@ -736,7 +736,7 @@
      ],
      "familia": {
       "tema": "los juguetes",
-      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike. ¿Cuál es su favorito? My favorite toy is..."
+      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike; luego pregúntele cuál es su favorito para responder: My favorite toy is..."
      }
     },
     {
@@ -784,7 +784,7 @@
      ],
      "familia": {
       "tema": "los juguetes",
-      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike. ¿Cuál es su favorito? My favorite toy is..."
+      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike; luego pregúntele cuál es su favorito para responder: My favorite toy is..."
      },
      "requiere": "postal-toys",
      "formas": [
@@ -837,13 +837,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira el juguete y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Mira el juguete y dilo en inglés, ¡que cada intento cuenta!",
        "en": "Look at the toy and say it. Every try counts!"
       }
      ],
      "familia": {
       "tema": "los juguetes",
-      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike. ¿Cuál es su favorito? My favorite toy is..."
+      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike; luego pregúntele cuál es su favorito para responder: My favorite toy is..."
      },
      "requiere": "postal-toys-2"
     },
@@ -895,7 +895,7 @@
      ],
      "familia": {
       "tema": "formas y tamaños",
-      "idea": "Busquen un plato (circle), una ventana (square) y un pedazo de sándwich (triangle). ¿Es big o small?"
+      "idea": "Busquen un plato (circle), una ventana (square) y un pedazo de sándwich (triangle) y pregúntense: ¿es big o small?"
      }
     },
     {
@@ -940,13 +940,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Mira y dilo en inglés, ¡pues cada intento cuenta!",
        "en": "Look and say it. Every try counts!"
       }
      ],
      "familia": {
       "tema": "formas y tamaños",
-      "idea": "Busquen un plato (circle), una ventana (square) y un pedazo de sándwich (triangle). ¿Es big o small?"
+      "idea": "Busquen un plato (circle), una ventana (square) y un pedazo de sándwich (triangle) y pregúntense: ¿es big o small?"
      },
      "requiere": "postal-shapes"
     },
@@ -984,8 +984,8 @@
      "antes": [
       {
        "quien": "goma",
-       "es": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas.",
-       "en": "Este es el pozo de los recuerdos. Gira dos cartas y busca las que van juntas."
+       "es": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
       }
      ],
      "opcional": true,
@@ -3179,12 +3179,12 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
        "en": "Hi! I'm Goma. This notebook is magic: what you learn here comes to life."
       },
       {
        "quien": "goma",
-       "es": "Esta es la primera página de Postales. Aquí aprendemos inglés.",
+       "es": "Esta es la primera página de Postales, donde aprendemos inglés.",
        "en": "This is the first page of Postcards. Here we learn English."
       },
       {
@@ -3194,7 +3194,7 @@
       },
       {
        "quien": "goma",
-       "es": "Postal habla en inglés. La página está a lápiz: cada misión que terminas la llena de color. ¿Empezamos?",
+       "es": "Postal habla en inglés y la página está a lápiz, pero cada misión que terminas la llena de color, ¿empezamos?",
        "en": "Postal speaks English. The page is in pencil: every mission you finish fills it with color. Shall we start?",
        "opciones": [
         {
@@ -3215,17 +3215,17 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
        "en": "Touch the screen and you walk to your finger. You can go anywhere!"
       },
       {
        "quien": "goma",
-       "es": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir.",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
        "en": "Each place has its own colored path. The signs show you which color to follow."
       },
       {
        "quien": "goma",
-       "es": "Los vecinos de esta página perdieron sus palabras. ¡Ayúdalos a encontrarlas!",
+       "es": "Los vecinos de esta página perdieron sus palabras, ¡ayúdalos a encontrarlas!",
        "en": "The neighbors on this page lost their words. Help them find them!"
       }
      ],
@@ -3264,7 +3264,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
        "en": "Look! Your mission colored the page and a new friend arrived. Where do we go now?"
       }
      ]
@@ -3301,7 +3301,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino.",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
        "en": "This drawing is still blank. It gets drawn when you finish the one before it on this path."
       }
      ]
@@ -3319,7 +3319,7 @@
      "lineas": [
       {
        "quien": "rayo",
-       "es": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente...",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
        "en": "Mail, mail! I'm Rayo. I carry letters to the next page..."
       },
       {
@@ -3338,12 +3338,12 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Hooola... Soy Caro. Voy despacito, despacito... y me levanté tan tarde que olvidé cómo se saluda en la mañana.",
+       "es": "Hooola..., soy Caro; voy despacito, despacito... y me levanté tan tarde que olvidé cómo se saluda en la mañana.",
        "en": "Hellooo... I'm Caro. I go slowly, slowly... and I woke up so late I forgot how to say hello in the morning."
       },
       {
        "quien": "caro",
-       "es": "La palabra está más adelante, en este camino. Escucha cuál es y tráemela, ¿sí?",
+       "es": "La palabra está más adelante, en este camino, así que escucha cuál es y tráemela, ¿sí?",
        "en": "The word is up ahead on this path. Listen and bring it to me, okay?"
       }
      ]
@@ -3352,7 +3352,7 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Mmm... esa no es. ¡No pasa nada! Yo también me equivoco. Escucha otra vez.",
+       "es": "Mmm... esa no es, ¡no pasa nada!, porque yo también me equivoco; escucha otra vez.",
        "en": "Hmm... that's not it. That's okay! I make mistakes too. Listen again."
       }
      ]
@@ -3366,7 +3366,7 @@
       },
       {
        "quien": "caro",
-       "es": "La guardé en tu álbum. ¡Gracias por tomarte tu tiempo conmigo!",
+       "es": "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!",
        "en": "I put it in your album. Thanks for taking your time with me!"
       }
      ]
@@ -3384,12 +3384,12 @@
      "lineas": [
       {
        "quien": "tito",
-       "es": "¡Hola! Soy Tito. Mi sombrero tenía un color muy bonito... ¡y olvidé cómo se llama!",
+       "es": "¡Hola!, soy Tito; mi sombrero tenía un color muy bonito... ¡y olvidé cómo se llama!",
        "en": "Hello! I'm Tito. My hat had a beautiful color... and I forgot its name!"
       },
       {
        "quien": "tito",
-       "es": "La palabra rodó por este camino. Escúchala y tráemela, por favor.",
+       "es": "Como la palabra rodó por este camino, escúchala y tráemela, por favor.",
        "en": "The word rolled down this path. Listen to it and bring it to me, please."
       }
      ]
@@ -3398,7 +3398,7 @@
      "lineas": [
       {
        "quien": "tito",
-       "es": "¡Uy! Ese no es el color de mi sombrero. ¡No pasa nada! Escucha otra vez y prueba otro.",
+       "es": "¡Uy!, ese no es el color de mi sombrero, ¡pero no pasa nada!; escucha otra vez y prueba otro.",
        "en": "Oops! That's not the color of my hat. That's okay! Listen again and try another one."
       }
      ]
@@ -3412,7 +3412,7 @@
       },
       {
        "quien": "tito",
-       "es": "Ya está en tu álbum. ¡Escuchaste con mucha atención!",
+       "es": "Ya está en tu álbum, ¡porque escuchaste con mucha atención!",
        "en": "It's in your album now. You listened very carefully!"
       }
      ]
@@ -3430,12 +3430,12 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Buenas, amigo. Soy Abu. Llevo cien años contando las piedras del camino...",
+       "es": "Buenas, amigo, soy Abu y llevo cien años contando las piedras del camino...",
        "en": "Good day, friend. I'm Abu. I've counted the stones on this path for a hundred years..."
       },
       {
        "quien": "abu",
-       "es": "...y hoy se me perdió un número. Está más adelante. Escucha bien cuál es.",
+       "es": "...y hoy se me perdió un número que está más adelante; escucha bien cuál es.",
        "en": "...and today I lost a number. It's up ahead. Listen carefully."
       }
      ]
@@ -3444,7 +3444,7 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Mmm, ese es otro número. Los sabios también se equivocan. Escucha de nuevo, con calma.",
+       "es": "Mmm, ese es otro número, pero los sabios también se equivocan, así que escucha de nuevo, con calma.",
        "en": "Hmm, that's a different number. Wise ones make mistakes too. Listen again, calmly."
       }
      ]
@@ -3458,7 +3458,7 @@
       },
       {
        "quien": "abu",
-       "es": "Guárdalo en tu álbum. Un número nunca sobra.",
+       "es": "Guárdalo en tu álbum, porque un número nunca sobra.",
        "en": "Keep it in your album. A number is always useful."
       }
      ]
@@ -3476,12 +3476,12 @@
      "lineas": [
       {
        "quien": "pua",
-       "es": "¡Frutas, frutas frescas! Soy Púa... pero hoy no huelo nada. ¡Nada de nada!",
-       "en": "Fruit, fresh fruit! I'm Púa... but today I can't smell a thing. Nothing at all!"
+       "es": "¡Frutas, frutas frescas!, soy Púa... pero hoy no huelo nada, ¡nada de nada!",
+       "en": "Fruit, fresh fruit! I'm Púa... but today I can't smell a thing, nothing at all!"
       },
       {
        "quien": "pua",
-       "es": "Se me perdió la palabra de lo que uso para oler. ¿Me la buscas en este camino?",
+       "es": "Se me perdió la palabra de lo que uso para oler, ¿me la buscas en este camino?",
        "en": "I lost the word for what I smell with. Can you find it on this path?"
       }
      ]
@@ -3504,7 +3504,7 @@
       },
       {
        "quien": "pua",
-       "es": "Toma, va para tu álbum. ¡Y gracias por ayudarme!",
+       "es": "Toma, va para tu álbum, ¡y gracias por ayudarme!",
        "en": "Here, it goes in your album. And thank you for helping me!"
       }
      ]
@@ -3513,7 +3513,7 @@
      "lineas": [
       {
        "quien": "pua",
-       "es": "Con mi nose huelo las frutas. ¿Y tú, qué hueles?",
+       "es": "Con mi nose huelo las frutas, ¿y tú, qué hueles?",
        "en": "With my nose I smell the fruit. And you, what can you smell?"
       }
      ]
@@ -3522,12 +3522,12 @@
      "lineas": [
       {
        "quien": "nuez",
-       "es": "¡Pan calientito! Soy Nuez, la panadera. Quiero jugar en el recreo...",
+       "es": "¡Pan calientito!, soy Nuez, la panadera, y quiero jugar en el recreo...",
        "en": "Warm bread! I'm Nuez, the baker. I want to play at break time..."
       },
       {
        "quien": "nuez",
-       "es": "...pero se me fue rodando la palabra de mi juguete redondo. ¿Me la traes?",
+       "es": "...pero se me fue rodando la palabra de mi juguete redondo, ¿me la traes?",
        "en": "...but the word for my round toy rolled away. Can you bring it?"
       }
      ]
@@ -3550,7 +3550,7 @@
       },
       {
        "quien": "nuez",
-       "es": "Queda en tu álbum. ¡Gracias, amigo!",
+       "es": "Queda en tu álbum, ¡gracias, amigo!",
        "en": "It's in your album. Thank you, friend!"
       }
      ]
@@ -3573,7 +3573,7 @@
       },
       {
        "quien": "goma",
-       "es": "Equivocarse es parte de aprender. Dilo conmigo.",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
        "en": "Mistakes help us learn. Say it with me.",
        "opciones": [
         {
@@ -3612,7 +3612,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
        "en": "Look! A new path got colored. Now it's quicker to get there!"
       }
      ]
@@ -3787,7 +3787,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira la carita y dilo: I am happy. ¡Cada intento cuenta!",
+       "es": "Mira la carita y dilo: I am happy; ¡cada intento cuenta!",
        "en": "Look at the face and say it: I am happy. Every try counts!"
       }
      ],
@@ -3908,7 +3908,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Los colores caen del árbol. Atrapa el que escuchas.",
+       "es": "Mientras los colores caen del árbol, atrapa el que escuchas.",
        "en": "The colors fall from the tree. Catch the one you hear."
       }
      ],
@@ -3978,7 +3978,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira el color y dilo: It's green. ¡Cada intento cuenta!",
+       "es": "Mira el color y dilo: It's green; ¡cada intento cuenta!",
        "en": "Look at the color and say it: It's green. Every try counts!"
       }
      ],
@@ -4030,7 +4030,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Escucha cuántos te pido y tócalos. Postal cuenta contigo.",
+       "es": "Escucha cuántos te pido y tócalos mientras Postal cuenta contigo.",
        "en": "Listen and tap how many. Postal counts with you."
       }
      ],
@@ -4215,7 +4215,7 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Cuenta las estrellas y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Cuenta las estrellas y dilo en inglés, ¡pues cada intento cuenta!",
        "en": "Count the stars and say it. Every try counts!"
       }
      ],
@@ -4288,7 +4288,7 @@
      ],
      "familia": {
       "tema": "up, down y las órdenes del salón",
-      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen. Luego su hijo da las órdenes."
+      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen; luego su hijo da las órdenes."
      }
     },
     {
@@ -4354,7 +4354,7 @@
      ],
      "familia": {
       "tema": "up, down y las órdenes del salón",
-      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen. Luego su hijo da las órdenes."
+      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen; luego su hijo da las órdenes."
      },
      "requiere": "postal-p2-ordenes",
      "atrapa": {
@@ -4424,13 +4424,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Mira y dilo en inglés, ¡pues cada intento cuenta!",
        "en": "Look and say it. Every try counts!"
       }
      ],
      "familia": {
       "tema": "up, down y las órdenes del salón",
-      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen. Luego su hijo da las órdenes."
+      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen; luego su hijo da las órdenes."
      },
      "requiere": "postal-p2-ordenes-2"
     },
@@ -4495,7 +4495,7 @@
      ],
      "familia": {
       "tema": "materiales: playdough, clay, paint, paper",
-      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough». Recojan y guarden los materiales juntos."
+      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough»; luego recojan y guarden los materiales juntos."
      }
     },
     {
@@ -4544,7 +4544,7 @@
      ],
      "familia": {
       "tema": "materiales: playdough, clay, paint, paper",
-      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough». Recojan y guarden los materiales juntos."
+      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough»; luego recojan y guarden los materiales juntos."
      },
      "requiere": "postal-p2-materiales",
      "formas": [
@@ -4607,13 +4607,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira el material y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Mira el material y dilo en inglés, ¡porque cada intento cuenta!",
        "en": "Look at the material and say it. Every try counts!"
       }
      ],
      "familia": {
       "tema": "materiales: playdough, clay, paint, paper",
-      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough». Recojan y guarden los materiales juntos."
+      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough»; luego recojan y guarden los materiales juntos."
      },
      "requiere": "postal-p2-materiales-2"
     },
@@ -4665,7 +4665,7 @@
      ],
      "familia": {
       "tema": "el río y sus garzas",
-      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos, sembramos un árbol. Repasen en inglés: heron, river, tree, flower."
+      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos y sembramos un árbol; luego repasen en inglés: heron, river, tree, flower."
      }
     },
     {
@@ -4730,7 +4730,7 @@
      ],
      "familia": {
       "tema": "el río y sus garzas",
-      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos, sembramos un árbol. Repasen en inglés: heron, river, tree, flower."
+      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos y sembramos un árbol; luego repasen en inglés: heron, river, tree, flower."
      },
      "requiere": "postal-p2-rio",
      "atrapa": {
@@ -4785,13 +4785,13 @@
      "antes": [
       {
        "quien": "postal",
-       "es": "Mira y dilo en inglés. ¡Cada intento cuenta!",
+       "es": "Mira y dilo en inglés, ¡pues cada intento cuenta!",
        "en": "Look and say it. Every try counts!"
       }
      ],
      "familia": {
       "tema": "el río y sus garzas",
-      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos, sembramos un árbol. Repasen en inglés: heron, river, tree, flower."
+      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos y sembramos un árbol; luego repasen en inglés: heron, river, tree, flower."
      },
      "requiere": "postal-p2-rio-2"
     },
@@ -4825,8 +4825,8 @@
      "antes": [
       {
        "quien": "goma",
-       "es": "Este es el pozo del río. Gira dos cartas y busca las que van juntas.",
-       "en": "Este es el pozo del río. Gira dos cartas y busca las que van juntas."
+       "es": "Este es el pozo del río: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo del río: gira dos cartas y busca las que van juntas."
       }
      ],
      "opcional": true,
@@ -6899,12 +6899,12 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Hola! Soy Goma. Este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
        "en": "Hi! I'm Goma. This notebook is magic: what you learn here comes to life."
       },
       {
        "quien": "goma",
-       "es": "Esta es la primera página de Postales. Aquí aprendemos inglés.",
+       "es": "Esta es la primera página de Postales, donde aprendemos inglés.",
        "en": "This is the first page of Postcards. Here we learn English."
       },
       {
@@ -6914,7 +6914,7 @@
       },
       {
        "quien": "goma",
-       "es": "Postal habla en inglés. La página está a lápiz: cada misión que terminas la llena de color. ¿Empezamos?",
+       "es": "Postal habla en inglés y la página está a lápiz, pero cada misión que terminas la llena de color, ¿empezamos?",
        "en": "Postal speaks English. The page is in pencil: every mission you finish fills it with color. Shall we start?",
        "opciones": [
         {
@@ -6935,17 +6935,17 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Toca la pantalla y caminas hasta tu dedo. ¡Puedes ir a donde quieras!",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
        "en": "Touch the screen and you walk to your finger. You can go anywhere!"
       },
       {
        "quien": "goma",
-       "es": "Cada lugar tiene su camino de color. Los letreros te muestran qué color seguir.",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
        "en": "Each place has its own colored path. The signs show you which color to follow."
       },
       {
        "quien": "goma",
-       "es": "Los vecinos de esta página perdieron sus palabras. ¡Ayúdalos a encontrarlas!",
+       "es": "Los vecinos de esta página perdieron sus palabras, ¡ayúdalos a encontrarlas!",
        "en": "The neighbors on this page lost their words. Help them find them!"
       }
      ],
@@ -6984,7 +6984,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Tu misión coloreó la página y llegó un amigo nuevo. ¿A dónde vamos ahora?",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
        "en": "Look! Your mission colored the page and a new friend arrived. Where do we go now?"
       }
      ]
@@ -6993,7 +6993,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "El puente de madera aún está cerrado. Primero ayudemos a los vecinos del valle y cuidemos el río.",
+       "es": "El puente de madera aún está cerrado, así que primero ayudemos a los vecinos del valle y cuidemos el río.",
        "en": "The wooden bridge is still closed. First let's help the valley neighbors and take care of the river."
       },
       {
@@ -7021,7 +7021,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "Este dibujo todavía está en blanco. Se dibuja cuando termines el que está antes en este camino.",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
        "en": "This drawing is still blank. It gets drawn when you finish the one before it on this path."
       }
      ]
@@ -7039,7 +7039,7 @@
      "lineas": [
       {
        "quien": "rayo",
-       "es": "¡Correo, correo! Soy Rayo. Llevo cartas a la página siguiente...",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
        "en": "Mail, mail! I'm Rayo. I carry letters to the next page..."
       },
       {
@@ -7058,12 +7058,12 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Hooola... Soy Caro. Fui despacito hasta el río y vi a una garza muy... muy... ¡cansada!",
+       "es": "Hooola... soy Caro: fui despacito hasta el río y vi a una garza muy... muy... ¡cansada!",
        "en": "Hellooo... I'm Caro. I went slowly to the river and saw a very... very... tired heron!"
       },
       {
        "quien": "caro",
-       "es": "Yo también estoy así y no me sale la palabra. Escucha cuál es y tráemela, ¿sí?",
+       "es": "Yo también estoy así y no me sale la palabra, entonces escucha cuál es y tráemela, ¿sí?",
        "en": "I feel the same and I can't find the word. Listen and bring it to me, okay?"
       }
      ]
@@ -7072,7 +7072,7 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "Mmm... esa no es. ¡No pasa nada! Escucha otra vez cómo se siente la garza.",
+       "es": "Mmm... esa no es, ¡pero no pasa nada!, escucha otra vez cómo se siente la garza.",
        "en": "Hmm... that's not it. That's okay! Listen again to how the heron feels."
       }
      ]
@@ -7081,12 +7081,12 @@
      "lineas": [
       {
        "quien": "caro",
-       "es": "¡Tired! Sí, tired. Ahora la dejo descansar en paz.",
+       "es": "¡Tired!, sí, tired, y ahora la dejo descansar en paz.",
        "en": "Tired! Yes, tired. Now I'll let her rest in peace."
       },
       {
        "quien": "caro",
-       "es": "Quedó en tu álbum. Y esta vez nadie bota basura en su río.",
+       "es": "Quedó en tu álbum, y esta vez nadie bota basura en su río.",
        "en": "It's in your album. And this time nobody throws trash in her river."
       }
      ]
@@ -7109,7 +7109,7 @@
       },
       {
        "quien": "tito",
-       "es": "Quiero el color de las hojas, pero se me escapó la palabra. ¿Me la traes?",
+       "es": "Quiero el color de las hojas, pero se me escapó la palabra, ¿me la traes?",
        "en": "I want the color of the leaves, but the word escaped. Can you bring it?"
       }
      ]
@@ -7118,7 +7118,7 @@
      "lineas": [
       {
        "quien": "tito",
-       "es": "Ese es un color bonito, pero no el de las hojas. ¡Intenta otra vez!",
+       "es": "Ese es un color bonito, pero no el de las hojas: ¡intenta otra vez!",
        "en": "That's a nice color, but not the leaves'. Try again!"
       }
      ]
@@ -7132,7 +7132,7 @@
       },
       {
        "quien": "tito",
-       "es": "Va a tu álbum. ¡Gracias, amigo!",
+       "es": "Va a tu álbum, ¡gracias, amigo!",
        "en": "It goes in your album. Thanks, friend!"
       }
      ]
@@ -7150,12 +7150,12 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Buenas, mijo. Soy Abu. Cada tarde cuento las garzas que llegan al río, pero hoy se me perdió un número.",
+       "es": "Buenas, mijo, soy Abu: cada tarde cuento las garzas que llegan al río, pero hoy se me perdió un número.",
        "en": "Hello, dear. I'm Abu. Every afternoon I count the herons that come to the river, but today I lost a number."
       },
       {
        "quien": "abu",
-       "es": "Fueron las manos completas. Escucha y tráeme el número, que no quiero contar mal.",
+       "es": "Fueron las manos completas: escucha y tráeme el número, que no quiero contar mal.",
        "en": "It was one full hand. Listen and bring me the number so I don't count wrong."
       }
      ]
@@ -7164,7 +7164,7 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "Casi, mijo. Cuenta con los deditos: ¡uno, dos, tres...! Prueba otra vez.",
+       "es": "Casi, mijo, cuenta con los deditos: ¡uno, dos, tres...!, y prueba otra vez.",
        "en": "Almost, dear. Count on your fingers: one, two, three...! Try again."
       }
      ]
@@ -7173,12 +7173,12 @@
      "lineas": [
       {
        "quien": "abu",
-       "es": "¡Five! Cinco garzas. One, two, three, four, five... ¡qué río tan lindo!",
+       "es": "¡Five!, cinco garzas: One, two, three, four, five... ¡qué río tan lindo!",
        "en": "Five! Five herons. One, two, three, four, five... what a lovely river!"
       },
       {
        "quien": "abu",
-       "es": "Guárdalo en tu álbum. Si cuidamos el agua, ellas vuelven.",
+       "es": "Guárdalo en tu álbum; si cuidamos el agua, ellas vuelven.",
        "en": "Keep it in your album. If we take care of the water, they come back."
       }
      ]
@@ -7196,12 +7196,12 @@
      "lineas": [
       {
        "quien": "pua",
-       "es": "¡Pua, pua, pua! Soy Pua, la artista del platanal. Hoy hago figuras con lo que otros botan.",
+       "es": "¡Pua, pua, pua!, soy Pua, la artista del platanal, y hoy hago figuras con lo que otros botan.",
        "en": "Pua, pua, pua! I'm Pua, the artist of the plantain grove. Today I make figures with what others throw away."
       },
       {
        "quien": "pua",
-       "es": "Pero la palabra de mi material se me quedó pegada en el pelo. ¿Me ayudas a encontrarla?",
+       "es": "Pero la palabra de mi material se me quedó pegada en el pelo, ¿me ayudas a encontrarla?",
        "en": "But the word for my material got stuck in my hair. Can you help me find it?"
       }
      ]
@@ -7219,12 +7219,12 @@
      "lineas": [
       {
        "quien": "pua",
-       "es": "¡Clay! Con la arcilla hago una garza. ¡Gracias, artista!",
+       "es": "¡Clay!, con la arcilla hago una garza, ¡gracias, artista!",
        "en": "Clay! With clay I make a heron. Thanks, artist!"
       },
       {
        "quien": "pua",
-       "es": "Va a tu álbum. Y el papel viejo lo reciclo, no lo boto.",
+       "es": "Va a tu álbum, y el papel viejo lo reciclo, no lo boto.",
        "en": "It goes in your album. And old paper I recycle, I don't throw it away."
       }
      ]
@@ -7242,12 +7242,12 @@
      "lineas": [
       {
        "quien": "nuez",
-       "es": "¡Pan calientito! Soy Nuez, la panadera. Hoy hago pan morado con harina de mora...",
+       "es": "¡Pan calientito!, soy Nuez, la panadera, y hoy hago pan morado con harina de mora...",
        "en": "Warm bread! I'm Nuez, the baker. Today I'm making purple bread with blackberries..."
       },
       {
        "quien": "nuez",
-       "es": "...pero mi caneca de reciclaje se quedó sin su palabra. ¿Me la traes?",
+       "es": "...pero mi caneca de reciclaje se quedó sin su palabra, ¿me la traes?",
        "en": "...but my recycling bin lost its word. Can you bring it?"
       }
      ]
@@ -7270,7 +7270,7 @@
       },
       {
        "quien": "nuez",
-       "es": "Queda en tu álbum. ¡Gracias, amigo!",
+       "es": "Queda en tu álbum, ¡gracias, amigo!",
        "en": "It's in your album. Thank you, friend!"
       }
      ]
@@ -7293,7 +7293,7 @@
       },
       {
        "quien": "goma",
-       "es": "Equivocarse es parte de aprender. Dilo conmigo.",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
        "en": "Mistakes help us learn. Say it with me.",
        "opciones": [
         {
@@ -7332,7 +7332,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira! Se coloreó un camino nuevo. ¡Ahora es más corto llegar!",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
        "en": "Look! A new path got colored. Now it's quicker to get there!"
       }
      ]
@@ -7341,7 +7341,7 @@
      "lineas": [
       {
        "quien": "goma",
-       "es": "¡Mira, Postal! Un valle con un río y dos puentes de madera. Aquí viven las garzas.",
+       "es": "¡Mira, Postal!, un valle con un río y dos puentes de madera: aquí viven las garzas.",
        "en": "Look, Postal! A valley with a river and two wooden bridges. The herons live here."
       },
       {
@@ -7533,15 +7533,15 @@
    "en": "Touch your three pictures"
   },
   "entrada-errado": {
-   "es": "Esas no son. Prueba otra vez con calma",
+   "es": "Esas no son, pero prueba otra vez con calma",
    "en": "Not those. Try again, calmly"
   },
   "entrada-descanso": {
-   "es": "Goma necesita un descanso. Busca tu tarjeta o pídele ayuda a un adulto",
+   "es": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto",
    "en": "Goma needs a rest. Find your card or ask a grown-up for help"
   },
   "entrada-ayuda": {
-   "es": "Goma necesita un descanso. Pídele ayuda a tu profe",
+   "es": "Goma necesita un descanso, por eso pídele ayuda a tu profe",
    "en": "Goma needs a rest. Ask your teacher for help"
   },
   "entrada-hola": {
@@ -7557,7 +7557,7 @@
    "en": "Goma added up your progress"
   },
   "entrada-sin-red": {
-   "es": "Para usar tu tarjeta hace falta internet una vez. Mientras tanto, ¡a jugar!",
+   "es": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!",
    "en": "To use your card you need internet once. Meanwhile, let's play!"
   },
   "entrada-materia": {

@@ -1,14 +1,17 @@
 // Lo que comparten los mundos propios de cada materia (camino de Cuadrito, biblioteca de
 // Renglón): en qué estado está cada misión, cómo se agrupan por tema y cómo se entra a una
 // (el guía dice su frase de "antes" y luego se abre el juego).
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { Escena, Heroe, Mision, Territorio } from '../tipos';
 import type { Progreso } from '../progreso';
 import { Dialogo } from '../Dialogo';
-import { Vestidor } from '../Vestidor';
-import { callar, decir, sonar } from '../audio';
+import type { PropsVestidor } from '../Vestidor';
+import { callar, decir, fijarSilencio, sonar, useSilencio } from '../audio';
+import { iconoPelota, pelotaDe } from '../pelotas';
 import { periodoAbierto, periodoPorCelebrar } from '../periodos';
 import { marcarVista } from '../progreso';
+
+const Vestidor = lazy(() => import('../Vestidor').then((m) => ({ default: m.Vestidor })));
 
 export type EstadoMision = 'hecha' | 'libre' | 'dormida';
 
@@ -23,7 +26,12 @@ export function estados(misiones: Mision[], progreso: Progreso, enOrden: boolean
     if (hecha(m.id)) return 'hecha';
     // Un periodo se abre cuando el anterior está completo (las Mission Stars no abren periodos).
     if ((m.periodo ?? 1) > abierto) return 'dormida';
-    if (enOrden) return i === 0 || hecha(misiones[i - 1].id) ? 'libre' : 'dormida';
+    if (enOrden) {
+      // Las misiones opcionales nunca bloquean la siguiente parada ni el periodo que sigue.
+      let j = i - 1;
+      while (j >= 0 && misiones[j].opcional) j--;
+      return j < 0 || hecha(misiones[j].id) ? 'libre' : 'dormida';
+    }
     if (m.requiere && !hecha(m.requiere)) return 'dormida';
     if (m.requiereAlguna && !m.requiereAlguna.some(hecha)) return 'dormida';
     return 'libre';
@@ -95,35 +103,51 @@ interface PropsUtiles {
   heroe: Heroe;
   base: string;
   progreso: Progreso;
-  vestidor: Omit<Parameters<typeof Vestidor>[0], 'heroe' | 'base' | 'onCerrar' | 'alTocarCerrada' | 'estrellas' | 'puestos' | 'vistos' | 'estela'> & { estela: string };
+  vestidor: Omit<PropsVestidor, 'heroe' | 'base' | 'onCerrar' | 'alTocarCerrada' | 'estrellas' | 'puestos' | 'vistos' | 'estela'> & { estela: string };
   alTocarCerrada: () => void;
 }
 
-/** Botón para vestir al héroe (las calcomanías abren piezas) y su panel. */
+/** Botón para elegir la pelota y su estela, más el botón de sonido, junto con su panel. */
 export function useVestidor({ heroe, base, progreso, vestidor, alTocarCerrada }: PropsUtiles) {
   const [abierto, setAbierto] = useState(false);
-  const nueva = vestidor.accesorios.some((a) => progreso.estrellas >= a.estrellas && !progreso.accesoriosVistos?.includes(a.id));
+  const silenciado = useSilencio();
+  const diseno = pelotaDe(progreso.pelota);
   const boton = (
-    <button type="button" className={`utiles__vestidor${nueva ? ' es-nuevo' : ''}`} onClick={() => (sonar('toque'), setAbierto(true))} aria-label={nueva ? 'Vestir al personaje: hay algo nuevo' : 'Vestir al personaje'}>
-      <img src={base + heroe.imagen} alt="" width="56" height="56" draggable={false} />
-      {nueva && <small>🎁</small>}
+    <button type="button" className="utiles__vestidor" onClick={() => (sonar('toque'), setAbierto(true))} aria-label="Elegir tu pelota y tu estela">
+      <img src={iconoPelota(diseno)} alt="" width="56" height="56" draggable={false} />
+    </button>
+  );
+  const sonido = (
+    <button
+      type="button"
+      className={silenciado ? 'utiles__silencio' : undefined}
+      aria-pressed={silenciado}
+      aria-label={silenciado ? 'Activar el sonido de la plataforma' : 'Apagar el sonido de la plataforma'}
+      onClick={() => {
+        fijarSilencio(!silenciado);
+        if (silenciado) sonar('toque');
+      }}
+    >
+      {silenciado ? '🔇' : '🔊'}
     </button>
   );
   const panel = abierto && (
-    <Vestidor
-      heroe={heroe}
-      accesorios={vestidor.accesorios}
-      estelas={vestidor.estelas}
-      estela={vestidor.estela}
-      estrellas={progreso.estrellas}
-      puestos={progreso.accesorios ?? {}}
-      vistos={progreso.accesoriosVistos ?? []}
-      base={base}
-      alTocarCerrada={alTocarCerrada}
-      onCerrar={() => (callar(), setAbierto(false))}
-    />
+    <Suspense fallback={null}>
+      <Vestidor
+        heroe={heroe}
+        accesorios={vestidor.accesorios}
+        estelas={vestidor.estelas}
+        estela={vestidor.estela}
+        estrellas={progreso.estrellas}
+        puestos={progreso.accesorios ?? {}}
+        vistos={progreso.accesoriosVistos ?? []}
+        base={base}
+        alTocarCerrada={alTocarCerrada}
+        onCerrar={() => (callar(), setAbierto(false))}
+      />
+    </Suspense>
   );
-  return { boton, panel, abierto };
+  return { boton, sonido, panel, abierto };
 }
 
 /**

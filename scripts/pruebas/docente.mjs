@@ -136,17 +136,17 @@ try {
     const base = nuevaBase({ ninos: [['s1', 'Sara', 'mika', '2026-11-10'], ['s2', 'Leo', 'bruno', '2026-11-10'], ['s3', 'Juan M', 'tavi', null], ['s4', 'Ana', 'tavi', '2026-11-10']] });
     const { c, p, errores } = await abrir(navegador, base);
     await p.goto(url('/docente'));
-    await p.waitForSelector('h1:has-text("Inicio")');
-    await p.waitForSelector('.atajos--cuatro');
+    await p.waitForSelector('h1:has-text("Hoy")');
+    await p.waitForSelector('.hoy-cuadricula');
     const t = await texto(p);
-    comprobar(['Sara', 'Leo', 'Juan', 'Ana'].every((a) => !t.includes(a)) && !(await p.content()).match(/Sara|Juan M/), 'Inicio no contiene ningún apodo (texto y DOM)');
-    comprobar(t.includes('Jorge Barco Mora') && t.includes('3B'), 'Inicio muestra el colegio y el grupo, sin niños');
-    const enlaces = await p.$$eval('.atajos--cuatro a', (as) => as.map((a) => a.getAttribute('href')));
-    comprobar(enlaces.includes('/proyectar') && enlaces.includes('/docente/grupos/g1/estrellas') && enlaces.includes('/docente/grupos/g1') && enlaces.includes('/docente/grupos/g1/lista'), `a un toque: proyectar, dar estrellas, lista (${enlaces.join(' ')})`);
+    comprobar(t.includes('Jorge Barco Mora') && t.includes('3B'), 'Hoy muestra el colegio y el grupo');
+    comprobar(['Sara', 'Leo', 'Juan M', 'Ana'].every((a) => t.includes(a)), 'Hoy muestra las pelotas del grupo con sus apodos');
+    const enlaces = await p.$$eval('.hoy-brujula__atajos a, .hoy-clase-panel a', (as) => as.map((a) => a.getAttribute('href')));
+    comprobar(enlaces.some((h) => h?.startsWith('/proyectar')) && enlaces.includes('/docente/grupos/g1/estrellas') && enlaces.includes('/docente/grupos/g1') && enlaces.includes('/docente/grupos/g1/lista'), `a un toque: proyectar, dar calcomanías, lista (${enlaces.join(' ')})`);
     const m = await medir(p);
-    comprobar(!m.desborde && m.toque >= 48, `Inicio a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
+    comprobar(!m.desborde && m.toque >= 48, `Hoy a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
     await foto(p, '01-inicio-390');
-    await p.click('.atajos--cuatro >> text=Dar calcomanías');
+    await p.click('.hoy-brujula__atajos >> text=Dar calcomanías');
     await p.waitForSelector('.estrella-fila');
     comprobar(ruta(p) === '/docente/grupos/g1/estrellas', 'Dar estrellas abre la lista de estrellas');
     const orden = await p.$$eval('.estrella-fila .nino__apodo', (e) => e.map((x) => x.textContent));
@@ -243,7 +243,7 @@ try {
   {
     const { c, p, errores } = await abrir(navegador, base);
     await p.goto(url('/docente'));
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForSelector('text=Todavía no tiene grupos');
     await foto(p, '07-sin-grupos-390');
     await p.click('main >> text=Crear un grupo');
@@ -308,7 +308,7 @@ try {
     await p.waitForSelector('text=Imprimir la tarjeta');
     const t = await texto(p);
     comprobar(base.llamadas.at(-1) === `cambiar_pin ${sara.id}` && /^[0-9]{3}$/.test(base.pines.get(sara.id)), `cambiar PIN llama a la base con un PIN de 3 cifras (antes ${pinAntes ? 'había' : 'no había'})`);
-    comprobar(t.includes('Se ve solo en la tarjeta impresa') && !t.includes(base.pines.get(sara.id)), 'el PIN no aparece en pantalla');
+    comprobar(t.includes('solo se ve en la tarjeta impresa') && !t.includes(base.pines.get(sara.id)), 'el PIN no aparece en pantalla');
     await p.click('text=Imprimir la tarjeta');
     await p.waitForSelector('.tarjeta');
     comprobar(ruta(p) === `/docente/grupos/g1/tarjetas/${sara.id}` && (await p.locator('.tarjeta').count()) === 1, 'la tarjeta de un solo niño');
@@ -381,7 +381,7 @@ try {
     await p.waitForTimeout(5600);
     comprobar((await estado(p)) === '2 por subir', 'docente A sin servidor: "2 por subir"');
     await p.goto(url('/docente'));
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     await p.click('nav >> text=Más');
     await p.click('main button:has-text("Salir"), main a:has-text("Salir"), main >> text=Salir');
     await p.waitForSelector('h1:has-text("Entrar")');
@@ -391,7 +391,7 @@ try {
     await p.fill('#correo', 'docenteb@prueba.co');
     await p.fill('#clave', 'bien');
     await p.click('button:has-text("Entrar")');
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForTimeout(1500);
     comprobar(!b.llamadas.some((l) => l.startsWith('dar_estrellas')) && (await estado(p)) === 'Todo guardado', 'el docente B no sube las estrellas de A y no las ve');
     comprobar((await cola(p)).length === 2, 'la cola de A sigue guardada en el aparato');
@@ -402,7 +402,7 @@ try {
     await p.fill('#correo', 'docente@prueba.co');
     await p.fill('#clave', 'bien');
     await p.click('button:has-text("Entrar")');
-    await p.waitForSelector('h1:has-text("Inicio")');
+    await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForFunction(() => true);
     await p.waitForTimeout(500);
     await p.evaluate(() => dispatchEvent(new Event('online')));
@@ -433,7 +433,7 @@ try {
     const b = nuevaBase({ ninos: [['s1', 'Sara', 'mika', '2026-11-10'], ['s2', 'Leo', 'bruno', null], ['s3', 'Ana', 'tavi', '2026-11-10']] });
     const { c, p } = await abrir(navegador, b, { ancho: 1280, alto: 800 });
     await p.goto(url('/docente'));
-    await p.waitForSelector('.atajos--cuatro');
+    await p.waitForSelector('.hoy-brujula');
     await foto(p, '15-inicio-1280');
     await p.goto(url('/docente/grupos'));
     await p.waitForSelector('text=Grado 3°');

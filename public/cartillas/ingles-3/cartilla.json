@@ -66,7 +66,7 @@
      ],
      "familia": {
       "tema": "los útiles del salón",
-      "idea": "Al alistar la mochila por la noche, pídale que saque cada cosa y la nombre en inglés. Si no se acuerdan, óiganla juntos aquí."
+      "idea": "Al alistar la mochila por la noche, pídale que saque cada cosa y la nombre en inglés, pero si no se acuerdan, óiganla juntos aquí."
      }
     },
     {
@@ -117,7 +117,7 @@
      ],
      "familia": {
       "tema": "los útiles del salón",
-      "idea": "Al alistar la mochila por la noche, pídale que saque cada cosa y la nombre en inglés. Si no se acuerdan, óiganla juntos aquí."
+      "idea": "Al alistar la mochila por la noche, pídale que saque cada cosa y la nombre en inglés, pero si no se acuerdan, óiganla juntos aquí."
      },
      "atrapa": {
       "cruceInicio": 6,
@@ -178,7 +178,7 @@
      ],
      "familia": {
       "tema": "los útiles del salón",
-      "idea": "Al alistar la mochila por la noche, pídale que saque cada cosa y la nombre en inglés. Si no se acuerdan, óiganla juntos aquí."
+      "idea": "Al alistar la mochila por la noche, pídale que saque cada cosa y la nombre en inglés, pero si no se acuerdan, óiganla juntos aquí."
      },
      "requiere": "bosque-school-2"
     },
@@ -741,7 +741,7 @@
      ],
      "familia": {
       "tema": "los saludos y la familia",
-      "idea": "Digan \"Good morning\" al levantarse y \"Good night\" al acostarse. Miren fotos y nombren quién es quién."
+      "idea": "Digan \"Good morning\" al levantarse y \"Good night\" al acostarse; además, miren fotos y nombren quién es quién."
      }
     },
     {
@@ -804,7 +804,7 @@
      ],
      "familia": {
       "tema": "los saludos y la familia",
-      "idea": "Digan \"Good morning\" al levantarse y \"Good night\" al acostarse. Miren fotos y nombren quién es quién."
+      "idea": "Digan \"Good morning\" al levantarse y \"Good night\" al acostarse; además, miren fotos y nombren quién es quién."
      },
      "atrapa": {
       "cruceInicio": 6,
@@ -868,7 +868,7 @@
      ],
      "familia": {
       "tema": "los saludos y la familia",
-      "idea": "Digan \"Good morning\" al levantarse y \"Good night\" al acostarse. Miren fotos y nombren quién es quién."
+      "idea": "Digan \"Good morning\" al levantarse y \"Good night\" al acostarse; además, miren fotos y nombren quién es quién."
      },
      "requiere": "bosque-family-2"
     },
@@ -3518,7 +3518,7 @@
       {
        "quien": "pua",
        "es": "¡Frutas, frutas frescas! Soy Púa... pero hoy no huelo nada. ¡Nada de nada!",
-       "en": "Fruit, fresh fruit! I'm Púa... but today I can't smell a thing. Nothing at all!"
+       "en": "Fruit, fresh fruit! I'm Púa... but today I can't smell a thing, nothing at all!"
       },
       {
        "quien": "pua",

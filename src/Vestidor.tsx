@@ -1,14 +1,16 @@
-// Vestidor: el niño toca a su personaje y le pone lo que ha abierto con sus Mission Stars.
-// Las calcomanías no se gastan: cada pieza y cada estela se abre al llegar a su número y se
-// queda abierta. Qué piezas hay, cómo se llaman y con cuánto se abren lo dice el contenido.
-import { Calcomania } from './Calcomania';
+// Personalizador de la pelota del niño: permite cambiar el diseño de la pelota y su estela
+// desbloqueable en cualquier momento desde el mapa, guardando la elección en el perfil local
+// sin tocar la base de datos y sin accesorios (decisión de Manuel en docs/fichas/pelota-del-nino.md).
 import { useState } from 'react';
+import { Calcomania } from './Calcomania';
 import type { Accesorio, Estela, Heroe, Ranura } from './tipos';
-import { sonar } from './audio';
-import { elegirEstela, ponerAccesorio } from './progreso';
-import { Figura, accesoriosPuestos } from './Figura';
+import { activarAudio, fijarSilencio, sonar, sonarBum, useSilencio } from './audio';
+import { elegirEstela, elegirPelota, useProgreso } from './progreso';
+import { sincronizar } from './perfiles';
+import { DISENOS_PELOTA, ESTELAS_PELOTA, iconoPelota, pelotaDe, resolverEstelaPelota, type DisenoPelota } from './pelotas';
+import { Pelota } from './Pelota';
 
-interface Props {
+export interface PropsVestidor {
   heroe: Heroe;
   accesorios: Accesorio[];
   estelas: Estela[];
@@ -17,100 +19,147 @@ interface Props {
   puestos: Partial<Record<Ranura, string>>;
   vistos: string[];
   base: string;
-  /** Tocó algo que aún no se abre: Lumi lo anima (la frase es del contenido). */
+  /** Tocó una estela que aún no se abre: el guía lo anima. */
   alTocarCerrada: () => void;
   onCerrar: () => void;
 }
 
-export function Vestidor({ heroe, accesorios, estelas, estela, estrellas, puestos, vistos, base, alTocarCerrada, onCerrar }: Props) {
-  // Ficha que tiembla porque todavía está cerrada, y contador para que el héroe celebre cada cambio.
+export function Vestidor({ estelas, estrellas, alTocarCerrada, onCerrar }: PropsVestidor) {
+  const progreso = useProgreso();
+  const silenciado = useSilencio();
   const [tiembla, setTiembla] = useState<string | null>(null);
-  const [cambios, setCambios] = useState(0);
+  const [reboteExtra, setReboteExtra] = useState(0);
 
-  const cerrada = (id: string) => {
+  const diseno: DisenoPelota = pelotaDe(progreso.pelota);
+  const misionesHechas = Object.keys(progreso.misiones).length;
+  const estelaCartilla = estelas.find((e) => e.id === progreso.estela && estrellas >= e.estrellas) ?? estelas[0];
+  const estelaActiva = resolverEstelaPelota(progreso.estela, misionesHechas, estelaCartilla?.colores);
+
+  const tocarCerrada = (id: string) => {
     sonar('intenta');
     setTiembla(id);
     alTocarCerrada();
   };
 
-  const tocarPieza = (a: Accesorio) => {
-    if (estrellas < a.estrellas) return cerrada(a.id);
-    if (puestos[a.ranura] === a.id) {
-      sonar('volver');
-      ponerAccesorio(a.ranura, undefined);
-      return;
-    }
-    sonar(vistos.includes(a.id) ? 'acierto' : 'estrella');
-    ponerAccesorio(a.ranura, a.id);
-    setCambios(cambios + 1);
+  const seleccionarPelota = (id: DisenoPelota) => {
+    activarAudio();
+    elegirPelota(id);
+    void sincronizar();
+    sonarBum();
+    setReboteExtra((n) => n + 1);
   };
 
   return (
-    <div className="panel" role="dialog" aria-label="Vestir al personaje">
+    <div className="panel" role="dialog" aria-label="Elegir tu pelota y tu estela">
       <div className="panel__caja vestidor">
         <div className="panel__cabeza">
-          <strong className="vestidor__cuenta" aria-label={`${estrellas} calcomanías`}>
+          <strong className="vestidor__cuenta" aria-label={`${estrellas} calcomanías y ${misionesHechas} misiones completadas`}>
             <Calcomania alto={30} /> {estrellas}
           </strong>
-          <button type="button" className="panel__cerrar" onClick={onCerrar} aria-label="Cerrar">
-            ✕
-          </button>
+          <div className="vestidor__acciones">
+            <button
+              type="button"
+              className={`boton-sonido${silenciado ? ' es-silencio' : ''}`}
+              aria-pressed={silenciado}
+              aria-label={silenciado ? 'Activar el sonido para oír los rebotes' : 'Apagar el sonido de la plataforma'}
+              onClick={() => {
+                fijarSilencio(!silenciado);
+                if (silenciado) sonar('toque');
+              }}
+            >
+              {silenciado ? '🔇' : '🔊'}
+            </button>
+            <button type="button" className="panel__cerrar" onClick={onCerrar} aria-label="Cerrar">
+              ✕
+            </button>
+          </div>
         </div>
 
         <div className="vestidor__cuerpo">
-          <div className="vestidor__escena">
-            <div className="vestidor__heroe" key={cambios}>
-              <Figura heroe={heroe} puestos={accesoriosPuestos(accesorios, puestos, estrellas)} base={base} ancho={110} />
-            </div>
-          </div>
+          <button
+            type="button"
+            className="vestidor__pelota-escena"
+            aria-label="Hacer rebotar tu pelota para escuchar su sonido"
+            onClick={() => {
+              activarAudio();
+              sonarBum();
+              setReboteExtra((n) => n + 1);
+            }}
+          >
+            <Pelota
+              key={reboteExtra}
+              diseno={diseno}
+              estela={estelaActiva.id}
+              misionesHechas={misionesHechas}
+              coloresEstela={estelaActiva.colores}
+              tam={98}
+              rebotando
+              sonido={false}
+              mostrarEstela
+            />
+          </button>
 
-          <div className="estelas" role="group" aria-label="Estela del personaje">
-            {estelas.map((e) => {
-              const abierta = estrellas >= e.estrellas;
-              return (
+          <section className="vestidor__seccion" aria-label="Diseño de la pelota">
+            <h2 className="vestidor__titulo">Elige tu pelota</h2>
+            <div className="vestidor__pelotas" role="group" aria-label="Diseños de pelota">
+              {DISENOS_PELOTA.map((p) => (
                 <button
-                  key={e.id}
+                  key={p.id}
                   type="button"
-                  className={`estelas__una${estela === e.id ? ' es-elegido' : ''}${abierta ? '' : ' es-cerrada'}${tiembla === e.id ? ' es-tiembla' : ''}`}
-                  aria-pressed={estela === e.id}
-                  aria-label={abierta ? `Estela ${e.id}` : `Estela ${e.id}: se abre con ${e.estrellas} calcomanías`}
-                  style={{ background: `conic-gradient(${[...e.colores, e.colores[0]].join(', ')})` }}
-                  onAnimationEnd={() => setTiembla(null)}
-                  onClick={() => {
-                    if (!abierta) return cerrada(e.id);
-                    sonar('acierto');
-                    elegirEstela(e.id);
-                  }}
+                  className={`vestidor__pelota${diseno === p.id ? ' es-elegido' : ''}`}
+                  aria-pressed={diseno === p.id}
+                  aria-label={`Pelota de ${p.nombre}`}
+                  onClick={() => seleccionarPelota(p.id)}
                 >
-                  {!abierta && <span className="vestidor__falta"><Calcomania alto={14} />{e.estrellas}</span>}
+                  <img src={iconoPelota(p.id)} alt="" width="50" height="50" draggable={false} />
+                  <span>{p.nombre}</span>
                 </button>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          </section>
 
-          {accesorios.length > 0 && (
-            <div className="vestidor__grilla" role="group" aria-label="Accesorios">
-              {accesorios.map((a) => {
-                const abierta = estrellas >= a.estrellas;
-                const puesta = abierta && puestos[a.ranura] === a.id;
-                const nueva = abierta && !vistos.includes(a.id);
+          <section className="vestidor__seccion" aria-label="Estela de la pelota">
+            <h2 className="vestidor__titulo">Elige tu estela</h2>
+            <div className="estelas__pelota" role="group" aria-label="Estelas disponibles">
+              {ESTELAS_PELOTA.map((e) => {
+                const abierta = misionesHechas >= e.misiones;
+                const elegida = estelaActiva.id === e.id;
                 return (
                   <button
-                    key={a.id}
+                    key={e.id}
                     type="button"
-                    className={`vestidor__una${puesta ? ' es-elegido' : ''}${abierta ? '' : ' es-cerrada'}${nueva ? ' es-nueva' : ''}${tiembla === a.id ? ' es-tiembla' : ''}`}
-                    aria-pressed={puesta}
-                    aria-label={abierta ? `${a.nombre.es}${nueva ? ' (nueva)' : ''}` : `${a.nombre.es}: se abre con ${a.estrellas} calcomanías`}
+                    className={`estelas__una${elegida ? ' es-elegido' : ''}${abierta ? '' : ' es-cerrada'}${tiembla === e.id ? ' es-tiembla' : ''}`}
+                    aria-pressed={elegida}
+                    aria-label={abierta ? `Estela de ${e.nombre}` : `Estela de ${e.nombre}, que se abre al completar ${e.misiones} misiones`}
                     onAnimationEnd={() => setTiembla(null)}
-                    onClick={() => tocarPieza(a)}
+                    onClick={() => {
+                      if (!abierta) return tocarCerrada(e.id);
+                      activarAudio();
+                      sonar('acierto');
+                      elegirEstela(e.id);
+                    }}
                   >
-                    <img src={base + a.imagen} alt="" width="72" height="72" draggable={false} />
-                    {!abierta && <span className="vestidor__falta"><Calcomania alto={16} />{a.estrellas}</span>}
+                    {e.tipo === 'chispas' ? (
+                      <span
+                        className="estelas__muestra-chispas"
+                        style={{ background: `conic-gradient(${[...e.colores, e.colores[0]].join(', ')})` }}
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <span className={e.tipo === 'texto' ? 'estelas__muestra-texto' : undefined} aria-hidden="true">
+                        {e.muestra}
+                      </span>
+                    )}
+                    {!abierta && (
+                      <span className="estelas__candado" aria-hidden="true">
+                        🔒 {e.misiones}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
-          )}
+          </section>
         </div>
       </div>
     </div>

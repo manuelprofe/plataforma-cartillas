@@ -152,7 +152,7 @@ function Cargando() {
 function SinRed({ alReintentar }: { alReintentar?: () => void }) {
   return (
     <main className="telon__cuerpo">
-      <Hueco titulo="No se pudo abrir el tema" texto="Hace falta señal la primera vez. Las láminas impresas sostienen la clase.">
+      <Hueco titulo="No se pudo abrir el tema" texto="Hace falta señal la primera vez, pero las láminas impresas sostienen la clase.">
         <div>
           <Boton onClick={alReintentar ?? (() => location.reload())}>Reintentar</Boton>
         </div>

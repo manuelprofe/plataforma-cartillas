@@ -33,6 +33,7 @@ import { useCartillaMateriales } from '../materiales/datos';
 import { cargarCatalogo, nombreCartilla } from '../pensum/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
+import { iniciarColaRegistro, useColaRegistro } from './registro';
 import { minutosDesdeProyeccion } from '../proyectando';
 
 /** Resultado de leer la sesión que traen los enlaces de los correos (se lee antes de pintar). */
@@ -601,16 +602,19 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const activa = seccion === '' ? '/docente' : seccion === 'temas' ? '/docente/planear' : `/docente/${seccion}`;
   const zona = zonaDocente(seccion);
   const cola = useCola();
+  const colaReg = useColaRegistro();
   const cartilla = useCartillaMateriales();
   useEffect(iniciarCola, []);
+  useEffect(iniciarColaRegistro, []);
   // Las planeaciones y juegos que armó en otro aparato bajan; lo de aquí sube (migración 014).
   useEffect(() => {
     void sincronizarCreaciones(fuentePlanes).then(() => sincronizarCreaciones(fuenteJuegos));
   }, []);
-  const estado = cola.porSubir > 0 ? (
+  const totalPorSubir = cola.porSubir + colaReg.totalPorSubir;
+  const estado = totalPorSubir > 0 ? (
     <>
       <Icono nombre="subir" />
-      {cola.porSubir} por subir
+      {totalPorSubir} por subir
     </>
   ) : (
     <>

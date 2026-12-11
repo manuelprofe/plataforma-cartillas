@@ -1,0 +1,821 @@
+// Notas del periodo para Web Colegios (/docente/grupos/:g/notas, migración 024).
+// Permite registrar nota (1.0 a 5.0) y observación corta por materia y periodo, con ayudas
+// para ahorrar tiempo (misma nota para varios, sugerencia por misiones y calcomanías, avance
+// "X de Y listas"), copiar la columna en el orden de la lista para pegar en Web Colegios,
+// imprimir la planilla y publicar o retirar las notas para las familias.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import './registro.css';
+import { Boton, Encabezado, Panel, Vacio } from './base';
+import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
+import {
+  cartillaDeGrupo,
+  hoyCo,
+  identidadColegio,
+  type GrupoDoc,
+  type Nino,
+  type Paquete,
+} from './docente';
+import { Cara, fechaCorta } from './docenteComun';
+import { Icono } from './Icono';
+import {
+  cargarNotasPeriodo,
+  cargarSugerenciasNotas,
+  formatearNota,
+  guardarNotasPeriodo,
+  leerPeriodos,
+  MATERIAS_SUGERIDAS,
+  materiaPorCartilla,
+  parsearNota,
+  periodoActual,
+  publicarNotasPeriodo,
+  useColaRegistro,
+  type FilaNotaPeriodo,
+  type NotaEntrada,
+} from './registro';
+
+interface BorradorFila {
+  valorTexto: string;
+  observacion: string;
+  publicada: boolean;
+  modificada: boolean;
+}
+
+const PRESETS_NOTA = ['3.0', '3.5', '4.0', '4.5', '5.0'];
+
+export function PanelNotas({
+  grupo,
+  ninos,
+  paquete,
+  docente,
+  sinRed,
+  soloLectura = false,
+}: {
+  grupo: GrupoDoc;
+  ninos: Nino[];
+  paquete: Paquete;
+  docente?: string;
+  sinRed: boolean;
+  soloLectura?: boolean;
+}) {
+  useTitulo(`Notas · ${grupo.nombre}`);
+  const hoy = hoyCo();
+  const periodos = useMemo(() => leerPeriodos(Number(hoy.slice(0, 4))), [hoy]);
+  const [periodo, setPeriodo] = useState<number>(() => periodoActual(periodos, hoy));
+  const [materiaBase, setMateriaBase] = useState<string>(() => materiaPorCartilla(cartillaDeGrupo(grupo)));
+  const [otraMateria, setOtraMateria] = useState('');
+  const materia = materiaBase === '__otra__' ? otraMateria.trim() || 'Otra materia' : materiaBase;
+
+  const [filtro, setFiltro] = useState<'todos' | 'faltan' | 'sin-publicar'>('todos');
+  const [borradores, setBorradores] = useState<Record<string, BorradorFila>>({});
+  const [modoVarios, setModoVarios] = useState(false);
+  const [elegidos, setElegidos] = useState<string[]>([]);
+  const [notaMasiva, setNotaMasiva] = useState('4.5');
+  const [separadorCopia, setSeparadorCopia] = useState<'.' | ','>(',');
+  const [guardando, setGuardando] = useState(false);
+  const [publicando, setPublicando] = useState(false);
+  const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null);
+  const [copiado, setCopiado] = useState(false);
+  const [respaldoCopiar, setRespaldoCopiar] = useState<string | null>(null);
+
+  const inputsNotaRef = useRef<Record<string, HTMLInputElement | null>>({});
+  const colaReg = useColaRegistro();
+
+  const ids = useMemo(() => ninos.map((n) => n.id), [ninos]);
+  const rango = periodos[String(periodo)] ?? periodos['1'];
+
+  const notasCarga = useCarga(
+    () => cargarNotasPeriodo(grupo.id, ids, periodo, materia),
+    `notas-${grupo.id}-${periodo}-${materia}-${ids.length}`,
+  );
+  const sugCarga = useCarga(
+    () => cargarSugerenciasNotas(grupo, ninos, rango),
+    `notas-sug-${grupo.id}-${rango.desde}-${rango.hasta}-${ids.length}`,
+  );
+  const identidadCarga = useCarga(
+    () => identidadColegio(grupo.colegio_id).catch(() => null),
+    `identidad-notas-${grupo.colegio_id}`,
+  );
+
+  // Al cargar notas de la materia/periodo, inicializa el estado editable de la planilla.
+  useEffect(() => {
+    if (!notasCarga.datos) return;
+    const porId = new Map<string, FilaNotaPeriodo>(
+      notasCarga.datos.notas.map((f) => [f.estudiante_id, f]),
+    );
+    const next: Record<string, BorradorFila> = {};
+    for (const n of ninos) {
+      const f = porId.get(n.id);
+      next[n.id] = {
+        valorTexto: f && Number.isFinite(Number(f.valor)) ? formatearNota(Number(f.valor), '.') : '',
+        observacion: f?.observacion ?? '',
+        publicada: Boolean(f?.publicada),
+        modificada: false,
+      };
+    }
+    setBorradores(next);
+    setElegidos([]);
+    setAviso(null);
+  }, [notasCarga.datos, ninos]);
+
+  useEffect(() => {
+    if (!copiado) return;
+    const t = window.setTimeout(() => setCopiado(false), 2600);
+    return () => window.clearTimeout(t);
+  }, [copiado]);
+
+  const sugerencias = sugCarga.datos ?? {};
+  const falta024 = notasCarga.datos?.activoEnNube === false || colaReg.falta024;
+
+  const volver = soloLectura
+    ? { ruta: '/docente/grupos', etiqueta: 'Mis grupos' }
+    : { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
+
+  const filaDe = (id: string): BorradorFila =>
+    borradores[id] ?? { valorTexto: '', observacion: '', publicada: false, modificada: false };
+
+  const actualizarValor = (id: string, valorTexto: string) => {
+    setBorradores((prev) => {
+      const actual = prev[id] ?? { valorTexto: '', observacion: '', publicada: false, modificada: false };
+      return {
+        ...prev,
+        [id]: {
+          ...actual,
+          valorTexto,
+          publicada: false,
+          modificada: true,
+        },
+      };
+    });
+  };
+
+  const actualizarObs = (id: string, observacion: string) => {
+    setBorradores((prev) => {
+      const actual = prev[id] ?? { valorTexto: '', observacion: '', publicada: false, modificada: false };
+      return {
+        ...prev,
+        [id]: {
+          ...actual,
+          observacion,
+          publicada: false,
+          modificada: true,
+        },
+      };
+    });
+  };
+
+  // Estadísticas y validaciones de la planilla
+  const resumenPlanilla = useMemo(() => {
+    let listas = 0;
+    let invalidas = 0;
+    let publicadas = 0;
+    let pendientesGuardar = 0;
+    for (const n of ninos) {
+      const f = borradores[n.id];
+      if (!f) continue;
+      if (f.modificada) pendientesGuardar++;
+      if (!f.valorTexto.trim()) continue;
+      const num = parsearNota(f.valorTexto);
+      if (num === null) invalidas++;
+      else {
+        listas++;
+        if (f.publicada) publicadas++;
+      }
+    }
+    return { listas, invalidas, publicadas, pendientesGuardar };
+  }, [ninos, borradores]);
+
+  const ninosVisibles = useMemo(() => {
+    return ninos.filter((n) => {
+      const f = borradores[n.id];
+      const tieneNota = f ? parsearNota(f.valorTexto) !== null : false;
+      if (filtro === 'faltan') return !tieneNota;
+      if (filtro === 'sin-publicar') return tieneNota && !f?.publicada;
+      return true;
+    });
+  }, [ninos, borradores, filtro]);
+
+  const aplicarNotaMasiva = (soloVacias: boolean) => {
+    const num = parsearNota(notaMasiva);
+    if (num === null) {
+      setAviso({ ok: false, texto: 'Escriba una nota válida entre 1.0 y 5.0 para aplicarla.' });
+      return;
+    }
+    const objetivos = soloVacias
+      ? ninos.filter((n) => !filaDe(n.id).valorTexto.trim()).map((n) => n.id)
+      : elegidos;
+    if (!objetivos.length) {
+      setAviso({
+        ok: false,
+        texto: soloVacias
+          ? 'Todos los niños ya tienen una nota escrita.'
+          : 'Seleccione al menos un niño para aplicar esa nota.',
+      });
+      return;
+    }
+    const texto = formatearNota(num, '.');
+    setBorradores((prev) => {
+      const next = { ...prev };
+      for (const id of objetivos) {
+        const actual = next[id] ?? { valorTexto: '', observacion: '', publicada: false, modificada: false };
+        next[id] = { ...actual, valorTexto: texto, publicada: false, modificada: true };
+      }
+      return next;
+    });
+    setAviso({
+      ok: true,
+      texto: `Se puso ${texto} a ${objetivos.length} ${objetivos.length === 1 ? 'niño' : 'niños'}; toque Guardar notas para confirmar.`,
+    });
+    if (!soloVacias) {
+      setElegidos([]);
+      setModoVarios(false);
+    }
+  };
+
+  const aplicarSugerenciasVacias = () => {
+    let aplicadas = 0;
+    setBorradores((prev) => {
+      const next = { ...prev };
+      for (const n of ninos) {
+        const actual = next[n.id] ?? { valorTexto: '', observacion: '', publicada: false, modificada: false };
+        if (actual.valorTexto.trim()) continue;
+        const sug = sugerencias[n.id];
+        if (!sug) continue;
+        next[n.id] = {
+          ...actual,
+          valorTexto: formatearNota(sug.nota, '.'),
+          publicada: false,
+          modificada: true,
+        };
+        aplicadas++;
+      }
+      return next;
+    });
+    setAviso(
+      aplicadas > 0
+        ? {
+            ok: true,
+            texto: `Se llenaron ${aplicadas} ${aplicadas === 1 ? 'nota sugerida' : 'notas sugeridas'}; puede cambiar cualquiera antes de guardar.`,
+          }
+        : {
+            ok: false,
+            texto: 'No había casillas vacías con actividad registrada en este periodo para sugerir.',
+          },
+    );
+  };
+
+  const construirPayload = (): { ok: true; notas: NotaEntrada[] } | { ok: false; error: string } => {
+    const notas: NotaEntrada[] = [];
+    for (const n of ninos) {
+      const f = filaDe(n.id);
+      if (!f.valorTexto.trim()) continue;
+      const num = parsearNota(f.valorTexto);
+      if (num === null) {
+        return {
+          ok: false,
+          error: `Revise la nota de ${n.apodo}: debe estar entre 1.0 y 5.0.`,
+        };
+      }
+      notas.push({ estudiante: n.id, valor: num, observacion: f.observacion.trim() });
+    }
+    return { ok: true, notas };
+  };
+
+  const guardar = async (): Promise<boolean> => {
+    const validado = construirPayload();
+    if (!validado.ok) {
+      setAviso({ ok: false, texto: validado.error });
+      return false;
+    }
+    if (!validado.notas.length) {
+      setAviso({ ok: false, texto: 'Escriba al menos una nota antes de guardar.' });
+      return false;
+    }
+    setGuardando(true);
+    setAviso(null);
+    try {
+      const res = await guardarNotasPeriodo(grupo.id, periodo, materia, validado.notas);
+      setBorradores((prev) => {
+        const next = { ...prev };
+        for (const n of validado.notas) {
+          if (next[n.estudiante]) next[n.estudiante] = { ...next[n.estudiante], modificada: false };
+        }
+        return next;
+      });
+      if (res.falta024) {
+        setAviso({
+          ok: true,
+          texto: 'Notas guardadas en este aparato (la nube se activa con la migración 024).',
+        });
+      } else if (res.enNube) {
+        setAviso({
+          ok: true,
+          texto: `Se guardaron ${validado.notas.length} ${validado.notas.length === 1 ? 'nota' : 'notas'} de ${materia} (Periodo ${periodo}).`,
+        });
+      } else {
+        setAviso({
+          ok: true,
+          texto: 'Sin señal: las notas quedaron guardadas en este aparato y suben solas cuando vuelva internet.',
+        });
+      }
+      return true;
+    } catch (e) {
+      setAviso({ ok: false, texto: textoAccion(e) });
+      return false;
+    } finally {
+      setGuardando(false);
+    }
+  };
+
+  const cambiarPublicacion = async (publicar: boolean) => {
+    if (sinRed) {
+      setAviso({ ok: false, texto: 'Necesita internet para publicar o retirar notas para las familias.' });
+      return;
+    }
+    if (publicar && resumenPlanilla.pendientesGuardar > 0) {
+      const ok = await guardar();
+      if (!ok) return;
+    }
+    setPublicando(true);
+    setAviso(null);
+    try {
+      const res = await publicarNotasPeriodo(grupo.id, periodo, materia, publicar);
+      if (res.falta024) {
+        setAviso({
+          ok: false,
+          texto: 'Publicar notas para familias requiere activar la migración 024 en la base de datos.',
+        });
+      } else {
+        setBorradores((prev) => {
+          const next = { ...prev };
+          for (const n of ninos) {
+            if (next[n.id] && parsearNota(next[n.id].valorTexto) !== null) {
+              next[n.id] = { ...next[n.id], publicada: publicar, modificada: false };
+            }
+          }
+          return next;
+        });
+        setAviso({
+          ok: true,
+          texto: publicar
+            ? `Las notas de ${materia} del periodo ${periodo} ya están visibles para las familias.`
+            : `Se retiró la publicación de ${materia} (Periodo ${periodo}); las familias ya no las ven.`,
+        });
+      }
+    } catch (e) {
+      setAviso({ ok: false, texto: textoAccion(e) });
+    } finally {
+      setPublicando(false);
+    }
+  };
+
+  // Copia la columna exacta de notas en el orden alfabético de la lista para pegar en Web Colegios.
+  const copiarColumnaWebColegios = async () => {
+    const lineas = ninos.map((n) => {
+      const num = parsearNota(filaDe(n.id).valorTexto);
+      return num === null ? '' : formatearNota(num, separadorCopia);
+    });
+    const texto = lineas.join('\n');
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('sin-portapapeles');
+      await navigator.clipboard.writeText(texto);
+      setRespaldoCopiar(null);
+      setCopiado(true);
+    } catch {
+      setCopiado(false);
+      setRespaldoCopiar(texto);
+    }
+  };
+
+  const saltarSiguiente = (indiceActual: number) => {
+    const siguiente = ninosVisibles[indiceActual + 1];
+    if (siguiente) {
+      const input = inputsNotaRef.current[siguiente.id];
+      input?.focus();
+      input?.select();
+    }
+  };
+
+  const haySugerencias = Object.keys(sugerencias).length > 0;
+  const todasPublicadas = resumenPlanilla.listas > 0 && resumenPlanilla.publicadas === resumenPlanilla.listas;
+
+  return (
+    <>
+      <div className="no-imprimir">
+        <Encabezado
+          titulo={`Notas del periodo · ${grupo.nombre}`}
+          meta="Escriba la nota (1.0 a 5.0) y una observación corta, copie la columna para Web Colegios o publíquelas para las familias."
+          volver={volver}
+        />
+      </div>
+
+      {falta024 && (
+        <p className="nota no-imprimir" role="status">
+          Las notas en la nube y su publicación para familias se activan con la migración 024; mientras tanto puede llenar la planilla aquí, copiarla para Web Colegios e imprimirla.
+        </p>
+      )}
+
+      {colaReg.notasPorSubir > 0 && !falta024 && (
+        <p className="nota no-imprimir" role="status">
+          Tiene {colaReg.notasPorSubir}{' '}
+          {colaReg.notasPorSubir === 1 ? 'planilla de notas' : 'planillas de notas'} por subir; se guardarán en la nube apenas vuelva la señal.
+        </p>
+      )}
+
+      <div className="no-imprimir">
+      <Panel titulo="Periodo y materia">
+        <div className="reg-chips" role="group" aria-label="Elegir periodo">
+          {[1, 2, 3, 4].map((num) => (
+            <button
+              key={num}
+              type="button"
+              className="reg-chip"
+              aria-pressed={periodo === num}
+              onClick={() => setPeriodo(num)}
+            >
+              Periodo {num}
+            </button>
+          ))}
+        </div>
+
+        <div className="reg-barra-controles">
+          <div className="campo">
+            <label htmlFor="notas-materia">Materia</label>
+            <select
+              id="notas-materia"
+              value={materiaBase}
+              onChange={(e) => setMateriaBase(e.target.value)}
+            >
+              {MATERIAS_SUGERIDAS.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+              <option value="__otra__">Otra materia…</option>
+            </select>
+          </div>
+          {materiaBase === '__otra__' && (
+            <div className="campo">
+              <label htmlFor="notas-otra-materia">Nombre de la materia</label>
+              <input
+                id="notas-otra-materia"
+                type="text"
+                maxLength={40}
+                placeholder="Ej. Geometría"
+                value={otraMateria}
+                onChange={(e) => setOtraMateria(e.target.value)}
+              />
+            </div>
+          )}
+        </div>
+
+        <div className="notas-progreso">
+          <span className="notas-progreso__cifra">
+            {resumenPlanilla.listas} de {ninos.length} listas
+          </span>
+          <span className="reg-chips">
+            {todasPublicadas ? (
+              <span className="reg-insignia reg-insignia--ok">Publicadas para familias</span>
+            ) : resumenPlanilla.publicadas > 0 ? (
+              <span className="reg-insignia reg-insignia--aviso">
+                {resumenPlanilla.publicadas} publicadas · {resumenPlanilla.listas - resumenPlanilla.publicadas} sin publicar
+              </span>
+            ) : (
+              <span className="reg-insignia">Sin publicar todavía</span>
+            )}
+          </span>
+        </div>
+
+        {!soloLectura && ninos.length > 0 && (
+          <div className="notas-masiva">
+            <p className="meta">
+              <strong>Ayudas rápidas:</strong> ponga la misma nota a varios o use las sugerencias según las misiones y calcomanías del periodo ({fechaCorta(rango.desde)} a {fechaCorta(rango.hasta)}). Siempre puede cambiar cualquier valor.
+            </p>
+            <div className="notas-masiva__fila">
+              <input
+                type="text"
+                inputMode="decimal"
+                className="notas-input-num"
+                aria-label="Nota para aplicar a varios"
+                value={notaMasiva}
+                onChange={(e) => setNotaMasiva(e.target.value)}
+              />
+              <div className="reg-chips">
+                {PRESETS_NOTA.map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    className="reg-chip"
+                    aria-pressed={notaMasiva === v}
+                    onClick={() => setNotaMasiva(v)}
+                  >
+                    {v}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="notas-masiva__fila">
+              <Boton variante="secundario" onClick={() => aplicarNotaMasiva(true)}>
+                Poner {notaMasiva} a las vacías
+              </Boton>
+              <Boton
+                variante="secundario"
+                onClick={() => {
+                  setModoVarios((m) => !m);
+                  setElegidos([]);
+                }}
+              >
+                {modoVarios ? 'Cancelar selección' : 'Elegir niños para esta nota'}
+              </Boton>
+              {modoVarios && elegidos.length > 0 && (
+                <Boton variante="primario" onClick={() => aplicarNotaMasiva(false)}>
+                  Poner {notaMasiva} a {elegidos.length}
+                </Boton>
+              )}
+              {haySugerencias && (
+                <Boton variante="secundario" icono="estrella" onClick={aplicarSugerenciasVacias}>
+                  Aplicar sugerencias a las vacías
+                </Boton>
+              )}
+            </div>
+          </div>
+        )}
+
+        {aviso && (
+          <p
+            className={`mensaje ${aviso.ok ? 'mensaje--ok' : 'mensaje--error'}`}
+            role={aviso.ok ? 'status' : 'alert'}
+          >
+            {aviso.texto}
+          </p>
+        )}
+      </Panel>
+      </div>
+
+      <Cargado carga={notasCarga}>
+        {() =>
+          ninos.length === 0 ? (
+            <div className="no-imprimir">
+              <Panel>
+                <Vacio
+                  titulo={`Todavía no hay niños en ${grupo.nombre}`}
+                  texto="Agregue los niños del grupo para registrar sus notas del periodo y copiarlas a Web Colegios."
+                >
+                  {!soloLectura && (
+                    <Boton variante="primario" icono="crear" ruta={`/docente/grupos/${encodeURIComponent(grupo.id)}`}>
+                      Agregar niños
+                    </Boton>
+                  )}
+                </Vacio>
+              </Panel>
+            </div>
+          ) : (
+            <>
+              <div className="no-imprimir">
+              <Panel
+                titulo={`Planilla · ${materia}`}
+                fin={
+                  <div className="reg-chips" role="group" aria-label="Filtrar planilla">
+                    <button
+                      type="button"
+                      className="reg-chip"
+                      aria-pressed={filtro === 'todos'}
+                      onClick={() => setFiltro('todos')}
+                    >
+                      Todos ({ninos.length})
+                    </button>
+                    <button
+                      type="button"
+                      className="reg-chip"
+                      aria-pressed={filtro === 'faltan'}
+                      onClick={() => setFiltro('faltan')}
+                    >
+                      Faltan ({ninos.length - resumenPlanilla.listas})
+                    </button>
+                    <button
+                      type="button"
+                      className="reg-chip"
+                      aria-pressed={filtro === 'sin-publicar'}
+                      onClick={() => setFiltro('sin-publicar')}
+                    >
+                      Sin publicar ({Math.max(0, resumenPlanilla.listas - resumenPlanilla.publicadas)})
+                    </button>
+                  </div>
+                }
+                filas
+              >
+                <ul className="notas-lista">
+                  {ninosVisibles.map((n, idx) => {
+                    const f = filaDe(n.id);
+                    const sug = sugerencias[n.id];
+                    const invalida = f.valorTexto.trim() !== '' && parsearNota(f.valorTexto) === null;
+                    const seleccionado = elegidos.includes(n.id);
+                    return (
+                      <li key={n.id} className="nota-fila">
+                        <div className="nota-fila__nino">
+                          {modoVarios && !soloLectura && (
+                            <label className="casilla" title={`Seleccionar a ${n.apodo}`}>
+                              <input
+                                type="checkbox"
+                                checked={seleccionado}
+                                aria-label={`Seleccionar a ${n.apodo}`}
+                                onChange={() =>
+                                  setElegidos((prev) =>
+                                    prev.includes(n.id) ? prev.filter((x) => x !== n.id) : [...prev, n.id],
+                                  )
+                                }
+                              />
+                              <span className="casilla__caja" aria-hidden="true">
+                                <Icono nombre="marca" />
+                              </span>
+                            </label>
+                          )}
+                          <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                          <div className="nota-fila__nombre">
+                            <strong>{n.apodo}</strong>
+                            {sug && (
+                              <span className="meta">
+                                {sug.misiones} {sug.misiones === 1 ? 'misión' : 'misiones'} · {sug.calcomanias}{' '}
+                                {sug.calcomanias === 1 ? 'calcomanía' : 'calcomanías'}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="nota-fila__nota-bloque">
+                          <input
+                            ref={(el) => {
+                              inputsNotaRef.current[n.id] = el;
+                            }}
+                            type="text"
+                            inputMode="decimal"
+                            disabled={soloLectura}
+                            placeholder="1.0–5.0"
+                            aria-label={`Nota de ${n.apodo} en ${materia}`}
+                            className={`notas-input-num${invalida ? ' notas-input-num--error' : ''}`}
+                            value={f.valorTexto}
+                            onChange={(e) => actualizarValor(n.id, e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                saltarSiguiente(idx);
+                              }
+                            }}
+                          />
+                          {sug && !soloLectura && (
+                            <button
+                              type="button"
+                              className="nota-fila__sug"
+                              title="Tocar para poner la nota sugerida"
+                              onClick={() => actualizarValor(n.id, formatearNota(sug.nota, '.'))}
+                            >
+                              Sugerida: {formatearNota(sug.nota, '.')}
+                            </button>
+                          )}
+                        </div>
+
+                        <input
+                          type="text"
+                          className="nota-fila__obs"
+                          disabled={soloLectura}
+                          maxLength={180}
+                          placeholder="Observación corta (opcional)…"
+                          aria-label={`Observación de ${n.apodo} en ${materia}`}
+                          value={f.observacion}
+                          onChange={(e) => actualizarObs(n.id, e.target.value)}
+                        />
+
+                        <div>
+                          {invalida ? (
+                            <span className="reg-insignia reg-insignia--peligro">Use 1.0 a 5.0</span>
+                          ) : f.modificada ? (
+                            <span className="reg-insignia reg-insignia--aviso">Sin guardar</span>
+                          ) : f.publicada ? (
+                            <span className="reg-insignia reg-insignia--ok">Publicada</span>
+                          ) : f.valorTexto.trim() ? (
+                            <span className="reg-insignia">Sin publicar</span>
+                          ) : (
+                            <span className="meta">—</span>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Panel>
+              </div>
+
+              {/* Barra fija con guardar, copiar para Web Colegios, imprimir y publicar */}
+              <div className="notas-barra-acciones no-imprimir" role="region" aria-label="Acciones de la planilla">
+                {!soloLectura && (
+                  <Boton
+                    variante="primario"
+                    icono="guardado"
+                    disabled={guardando || resumenPlanilla.invalidas > 0}
+                    onClick={() => void guardar()}
+                  >
+                    {guardando ? 'Guardando…' : 'Guardar notas'}
+                  </Boton>
+                )}
+
+                <Boton icono={copiado ? 'marca' : 'copiar'} onClick={() => void copiarColumnaWebColegios()}>
+                  {copiado ? 'Columna copiada' : 'Copiar columna para Web Colegios'}
+                </Boton>
+
+                <button
+                  type="button"
+                  className="reg-chip"
+                  title="Cambiar entre coma y punto decimal al copiar para Web Colegios"
+                  onClick={() => setSeparadorCopia((s) => (s === ',' ? '.' : ','))}
+                >
+                  Decimal: {separadorCopia === ',' ? 'coma (4,5)' : 'punto (4.5)'}
+                </button>
+
+                <Boton icono="imprimir" onClick={() => window.print()}>
+                  Imprimir planilla
+                </Boton>
+
+                {!soloLectura && (
+                  todasPublicadas ? (
+                    <Boton
+                      disabled={publicando || sinRed}
+                      onClick={() => void cambiarPublicacion(false)}
+                    >
+                      {publicando ? 'Retirando…' : 'Retirar publicación'}
+                    </Boton>
+                  ) : (
+                    <Boton
+                      variante="secundario"
+                      disabled={publicando || sinRed || resumenPlanilla.listas === 0}
+                      onClick={() => void cambiarPublicacion(true)}
+                    >
+                      {publicando ? 'Publicando…' : 'Publicar para familias'}
+                    </Boton>
+                  )
+                )}
+              </div>
+
+              {respaldoCopiar !== null && (
+                <div className="no-imprimir">
+                  <Panel titulo="Columna lista para Web Colegios">
+                    <p className="meta">
+                      Mantenga presionado y copie esta columna; va en el orden alfabético exacto de la lista.
+                    </p>
+                    <div className="campo">
+                      <textarea
+                        readOnly
+                        rows={Math.min(12, Math.max(4, ninos.length))}
+                        value={respaldoCopiar}
+                        aria-label="Columna de notas para Web Colegios"
+                        onFocus={(e) => e.currentTarget.select()}
+                      />
+                    </div>
+                    <Boton onClick={() => setRespaldoCopiar(null)}>Cerrar</Boton>
+                  </Panel>
+                </div>
+              )}
+
+              {/* Planilla limpia exclusiva para impresión */}
+              <section className="notas-planilla-imprimir" aria-label="Planilla de notas para imprimir">
+                <h2>
+                  {identidadCarga.datos?.nombre ?? 'Institución educativa'} · Planilla de notas
+                </h2>
+                <p>
+                  <strong>Grupo:</strong> {grupo.nombre} · <strong>Materia:</strong> {materia} ·{' '}
+                  <strong>Periodo:</strong> {periodo} ({fechaCorta(rango.desde)} a {fechaCorta(rango.hasta)})
+                  {docente ? ` · Docente: ${docente}` : ''}
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Estudiante</th>
+                      <th scope="col" className="num">Nota</th>
+                      <th scope="col">Observación</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ninos.map((n, i) => {
+                      const f = filaDe(n.id);
+                      const num = parsearNota(f.valorTexto);
+                      return (
+                        <tr key={n.id}>
+                          <td className="num">{i + 1}</td>
+                          <td>{n.apodo}</td>
+                          <td className="num">{num === null ? '—' : formatearNota(num, separadorCopia)}</td>
+                          <td>{f.observacion || ''}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                <p className="notas-planilla-imprimir__firma">
+                  Firma del docente: ______________________________________ · Fecha de impresión: {fechaCorta(hoy)}
+                </p>
+              </section>
+            </>
+          )
+        }
+      </Cargado>
+    </>
+  );
+}

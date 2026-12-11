@@ -16,7 +16,9 @@ import { useMisPlanes } from '../../armador/armar';
 import { tituloPlan } from '../entregas';
 import { Barras, Cifra, Cifras, type Dato } from './graficos';
 import { porciento } from './vivo';
+import { cargarBitacoraEstudiantes, type NotaBitacora } from '../registro';
 import '../calendario/calendario.css';
+import '../registro.css';
 import './informe.css';
 
 interface Progreso { estudiante_id: string; mision_id: string; mejor_errores: number; autoeval: number | null; actualizado: string }
@@ -300,6 +302,22 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
   const [copiadoId, setCopiadoId] = useState<string | null>(null);
   const [respaldoCopiar, setRespaldoCopiar] = useState<{ id: string; texto: string } | null>(null);
 
+  const idsNinos = useMemo(() => ninos.map((n) => n.id), [ninos]);
+  const bitacoraCarga = useCarga(
+    () => cargarBitacoraEstudiantes(idsNinos),
+    `informe-bitacora-${grupo.id}-${idsNinos.length}`,
+  );
+  const bitacoraPorNino = useMemo(() => {
+    const mapa = new Map<string, NotaBitacora[]>();
+    for (const nota of bitacoraCarga.datos?.notas ?? []) {
+      const lista = mapa.get(nota.estudiante_id) ?? [];
+      lista.push(nota);
+      mapa.set(nota.estudiante_id, lista);
+    }
+    return mapa;
+  }, [bitacoraCarga.datos]);
+  const falta024Bitacora = bitacoraCarga.datos?.activoEnNube === false;
+
   useEffect(() => {
     const todas = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {});
     guardarJson(LLAVE_OBS, { ...todas, [llaveObs]: obs });
@@ -522,24 +540,57 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
               )}
               <p><b>Avanza bien en:</b> {bien.length ? bien.join(', ') : 'sigue explorando los temas del periodo'}.</p>
               <p><b>Para seguir practicando en casa:</b> {practicar.length ? practicar.join(', ') : dias ? 'repetir sus juegos favoritos para afianzar' : 'entrar con su tarjeta y jugar una misión al día'}.</p>
-              <div className="campo informe__obs">
-                <label htmlFor={`obs-${n.id}`}>Observación para {n.apodo}</label>
-                <div className="informe__sugerencias no-imprimir" role="group" aria-label={`Sugerencias de observación para ${n.apodo}`}>
-                  {sugerencias.map((s) => (
-                    <button
-                      key={s.etiqueta}
-                      type="button"
-                      className="informe__sug-chip"
-                      onClick={() => aplicarSugerencia(n.id, s.texto)}
-                    >
-                      + {s.etiqueta}
-                    </button>
-                  ))}
-                </div>
-                <textarea id={`obs-${n.id}`} rows={2} value={obs[n.id] ?? ''} onChange={(e) => escribir(n.id, e.target.value)} />
-                {tieneObs && <span className="informe__guardado no-imprimir">Guardada en este aparato</span>}
-                <p className="informe__obs-impresa">{obs[n.id]}</p>
-              </div>
+              {(() => {
+                const notasPrivadas = bitacoraPorNino.get(n.id) ?? [];
+                const mostrarPanelLado = notasPrivadas.length > 0 || falta024Bitacora;
+                return (
+                  <div className={`informe-obs-con-bitacora${mostrarPanelLado ? ' informe-obs-con-bitacora--con-panel' : ''}`}>
+                    <div className="campo informe__obs">
+                      <label htmlFor={`obs-${n.id}`}>Observación para {n.apodo}</label>
+                      <div className="informe__sugerencias no-imprimir" role="group" aria-label={`Sugerencias de observación para ${n.apodo}`}>
+                        {sugerencias.map((s) => (
+                          <button
+                            key={s.etiqueta}
+                            type="button"
+                            className="informe__sug-chip"
+                            onClick={() => aplicarSugerencia(n.id, s.texto)}
+                          >
+                            + {s.etiqueta}
+                          </button>
+                        ))}
+                      </div>
+                      <textarea id={`obs-${n.id}`} rows={2} value={obs[n.id] ?? ''} onChange={(e) => escribir(n.id, e.target.value)} />
+                      {tieneObs && <span className="informe__guardado no-imprimir">Guardada en este aparato</span>}
+                      <p className="informe__obs-impresa">{obs[n.id]}</p>
+                    </div>
+                    {mostrarPanelLado && (
+                      <aside className="informe-bitacora-lado no-imprimir" aria-label={`Bitácora privada de ${n.apodo}`}>
+                        <div className="informe-bitacora-lado__cabeza">
+                          <span>Bitácora privada</span>
+                          <span className="meta">No se imprime</span>
+                        </div>
+                        {falta024Bitacora && notasPrivadas.length === 0 ? (
+                          <p className="meta">
+                            La bitácora en la nube se activa con la migración 024.
+                          </p>
+                        ) : (
+                          <ul className="bitacora__lista">
+                            {notasPrivadas.slice(0, 5).map((nota, idx) => (
+                              <li key={`${nota.creado_en}-${idx}`} className="bitacora__item">
+                                <div className="bitacora__item-meta">
+                                  <span>{fechaCorta(nota.creado_en.slice(0, 10))}</span>
+                                  {nota.etiqueta && <span className="bitacora__tag">{nota.etiqueta}</span>}
+                                </div>
+                                <p>{nota.texto}</p>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </aside>
+                    )}
+                  </div>
+                );
+              })()}
               <div className="hoja-nino__copiar no-imprimir">
                 <Boton
                   variante="secundario"

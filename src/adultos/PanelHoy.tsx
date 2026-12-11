@@ -58,6 +58,13 @@ import {
 } from './HerramientasHoy';
 import { Icono } from './Icono';
 import { ilustracionTarjeta } from './tarjetas';
+import { BitacoraNino } from './BitacoraNino';
+import {
+  cargarAsistenciaDia,
+  guardarAsistenciaDia,
+  type EstadoAsistencia,
+  type MarcaAsistencia,
+} from './registro';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
 const LLAVE_TURNO = 'cuaderno.tu_turno.v1';
@@ -277,6 +284,9 @@ function HoyContenido({
   const [modoCuadricula, setModoCuadricula] = useState<'normal' | 'varios' | 'ausentes'>('normal');
   const [elegidos, setElegidos] = useState<string[]>([]);
   const [ausentes, setAusentes] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_AUSENTES, grupoActivo.id) : []));
+  const [asistenciaHoy, setAsistenciaHoy] = useState<Record<string, EstadoAsistencia>>({});
+  const [avisoAsistencia, setAvisoAsistencia] = useState<string | null>(null);
+  const [falta024Asist, setFalta024Asist] = useState(false);
   const [pasaronTurno, setPasaronTurno] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_TURNO, grupoActivo.id) : []));
   const [equiposRecientes, setEquiposRecientes] = useState<Nino[][]>([]);
   const [marcandoClase, setMarcandoClase] = useState(false);
@@ -313,17 +323,41 @@ function HoyContenido({
     `hoy-resumen-${grupoActivo?.id ?? 'ninguno'}-${ninos.length}`,
   );
 
-  // Reinicia estados locales por grupo y carga ausentes/turnos del día en este aparato.
+  // Reinicia estados locales por grupo y carga asistencia/turnos del día (nube + respaldo local).
   useEffect(() => {
     setAnimoLocal({});
     setAvisoAnimo(undefined);
+    setAvisoAsistencia(null);
+    setFalta024Asist(false);
     setFiltro('todos');
     setModoCuadricula('normal');
     setElegidos([]);
     setEquiposRecientes([]);
     setAvisoClase(null);
-    setAusentes(grupoActivo ? leerListaDia(LLAVE_AUSENTES, grupoActivo.id) : []);
+    const localAus = grupoActivo ? leerListaDia(LLAVE_AUSENTES, grupoActivo.id) : [];
+    setAusentes(localAus);
+    setAsistenciaHoy(Object.fromEntries(localAus.map((id) => [id, 'ausente' as const])));
     setPasaronTurno(grupoActivo ? leerListaDia(LLAVE_TURNO, grupoActivo.id) : []);
+
+    if (!grupoActivo) return;
+    let vivo = true;
+    cargarAsistenciaDia(grupoActivo.id)
+      .then((res) => {
+        if (!vivo) return;
+        setFalta024Asist(!res.activoEnNube);
+        if (Object.keys(res.porNino).length > 0) {
+          setAsistenciaHoy(res.porNino);
+          const faltaron = Object.entries(res.porNino)
+            .filter(([, est]) => est === 'ausente' || est === 'excusa')
+            .map(([id]) => id);
+          setAusentes(faltaron);
+          guardarListaDia(LLAVE_AUSENTES, grupoActivo.id, faltaron);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      vivo = false;
+    };
   }, [grupoActivo?.id]);
 
   // Cierra hoja modal con Escape.
@@ -428,12 +462,38 @@ function HoyContenido({
 
   const alternarAusente = (id: string) => {
     if (!grupoActivo) return;
-    setAusentes((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      guardarListaDia(LLAVE_AUSENTES, grupoActivo.id, next);
-      return next;
-    });
+    const actual: EstadoAsistencia = asistenciaHoy[id] ?? (ausentesSet.has(id) ? 'ausente' : 'presente');
+    const siguiente: EstadoAsistencia =
+      actual === 'presente' ? 'ausente' : actual === 'ausente' ? 'excusa' : 'presente';
+    const nuevoMapa: Record<string, EstadoAsistencia> = { ...asistenciaHoy, [id]: siguiente };
+    setAsistenciaHoy(nuevoMapa);
+
+    const faltaron = ninos
+      .filter((n) => {
+        const e = nuevoMapa[n.id] ?? 'presente';
+        return e === 'ausente' || e === 'excusa';
+      })
+      .map((n) => n.id);
+    setAusentes(faltaron);
+    guardarListaDia(LLAVE_AUSENTES, grupoActivo.id, faltaron);
     setElegidos((prev) => prev.filter((x) => x !== id));
+
+    const marcas: MarcaAsistencia[] = ninos.map((n) => ({
+      estudiante: n.id,
+      estado: nuevoMapa[n.id] ?? 'presente',
+    }));
+    void guardarAsistenciaDia(grupoActivo.id, hoyCo(), marcas)
+      .then((r) => {
+        if (r.falta024) {
+          setFalta024Asist(true);
+          setAvisoAsistencia(null);
+        } else if (!r.enNube) {
+          setAvisoAsistencia('Sin señal: la asistencia quedó guardada en este aparato y sube sola cuando vuelva internet.');
+        } else {
+          setAvisoAsistencia('Asistencia de hoy guardada en la nube.');
+        }
+      })
+      .catch((e) => setAvisoAsistencia(textoAccion(e)));
   };
 
   const registrarPasoTurno = (id: string) => {
@@ -1069,9 +1129,22 @@ function HoyContenido({
                             </div>
 
                             {modoCuadricula === 'ausentes' && (
-                              <p className="hoy-modo-aviso" role="status">
-                                Todos empiezan presentes, así que toque solo a quienes faltaron hoy; se guarda en este aparato para la jornada y no entran en equipos ni en Tu turno.
-                              </p>
+                              <div className="hoy-modo-aviso" role="status">
+                                <p>
+                                  Todos empiezan presentes: toque una vez para marcar <strong>Ausente</strong>, otra vez para <strong>Excusa</strong> y otra para volver a <strong>Presente</strong>. Se guarda en la nube (o sube sola al volver la señal) y quienes faltan no entran en equipos ni en Tu turno.
+                                </p>
+                                {falta024Asist && (
+                                  <p className="meta">
+                                    La asistencia en la nube se activa con la migración 024; mientras tanto se guarda en este aparato.
+                                  </p>
+                                )}
+                                {avisoAsistencia && !falta024Asist && <p className="meta">{avisoAsistencia}</p>}
+                                <div style={{ marginTop: 8 }}>
+                                  <Boton variante="secundario" icono="asistencia" ruta={rutaGrupo(grupoActivo.id, '/asistencia')}>
+                                    Ver historial y resumen del periodo
+                                  </Boton>
+                                </div>
+                              </div>
                             )}
 
                             {modoCuadricula === 'varios' && (
@@ -1186,7 +1259,9 @@ function HoyContenido({
                                         </span>
                                       )}
                                       {ausente ? (
-                                        <span className="nino-pelota-card__ausente-tag">Ausente</span>
+                                        <span className="nino-pelota-card__ausente-tag">
+                                          {asistenciaHoy[n.id] === 'excusa' ? 'Excusa' : 'Ausente'}
+                                        </span>
                                       ) : animo ? (
                                         <span className="nino-pelota-card__animo" title={`Ánimo: ${NOMBRE_ANIMO[animo]}`}>
                                           <CaritaAnimo tipo={animo} tam={18} />
@@ -1370,6 +1445,12 @@ function ContenidoBrujula({
           </Boton>
           <Boton icono="estrella" ruta={rutaGrupo(grupoActivo.id, '/estrellas')} onClick={alNavegar}>
             Dar calcomanías
+          </Boton>
+          <Boton icono="asistencia" ruta={rutaGrupo(grupoActivo.id, '/asistencia')} onClick={alNavegar}>
+            Asistencia del grupo
+          </Boton>
+          <Boton icono="registro" ruta={rutaGrupo(grupoActivo.id, '/notas')} onClick={alNavegar}>
+            Notas del periodo
           </Boton>
           <Boton icono="lista" ruta={rutaGrupo(grupoActivo.id)} onClick={alNavegar}>
             Lista de {grupoActivo.nombre}
@@ -1570,6 +1651,13 @@ function HojaModalHoy({
             <p className="meta">
               Hoy lleva {estelasPorNino[ninoHoja.id] ?? 0} {(estelasPorNino[ninoHoja.id] ?? 0) === 1 ? 'estela' : 'estelas'}, y recuerde que las estelas confirmadas nunca se quitan y se guardan incluso sin internet.
             </p>
+
+            <div>
+              <p className="meta hoy-hoja__subtitulo">
+                <strong>3. Bitácora privada</strong> (nunca la ve la familia, el coordinador ni el proyector)
+              </p>
+              <BitacoraNino estudianteId={ninoHoja.id} apodo={ninoHoja.apodo} compacta />
+            </div>
           </>
         )}
 

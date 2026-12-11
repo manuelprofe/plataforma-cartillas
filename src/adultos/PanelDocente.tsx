@@ -17,6 +17,9 @@ import { AvanceGrupo } from './tablero/AvanceGrupo';
 import { InformePeriodo } from './tablero/Informe';
 import { TareasGrupo } from './PanelTareas';
 import { PanelMiDia } from './PanelMiDia';
+import { PanelAsistencia } from './PanelAsistencia';
+import { PanelNotas } from './PanelNotas';
+import { BitacoraNino } from './BitacoraNino';
 
 const SIN_INTERNET = 'Necesita internet';
 
@@ -321,6 +324,10 @@ export function PaginaGrupo({
         <AvanceGrupo grupo={grupo} ninos={ninos.datos} soloLectura={esArchivado} />
       ) : sub === 'informe' ? (
         <InformePeriodo grupo={grupo} ninos={ninos.datos} docente={docente} soloLectura={esArchivado} />
+      ) : sub === 'asistencia' ? (
+        <PanelAsistencia grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} soloLectura={esArchivado} />
+      ) : sub === 'notas' ? (
+        <PanelNotas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} docente={docente} sinRed={sinRed} soloLectura={esArchivado} />
       ) : sub === 'lista' ? (
         <ListaEstrellas grupo={grupo} ninos={ninos.datos} soloLectura={esArchivado} />
       ) : !esArchivado && sub === 'estrellas' ? (
@@ -424,8 +431,10 @@ function Grupo({
         volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }}
       />
 
-      {/* Accesos directos en un solo toque: 2x3 en celular y 3x2 / 6 en computador */}
+      {/* Accesos directos en un solo toque: 2 columnas en celular y 4x2 en computador */}
       <RejillaTarjetas className={soloLectura ? 'grupo-atajos grupo-atajos--archivo' : 'grupo-atajos'}>
+        <TarjetaNav ruta={rutaGrupo(grupo.id, '/asistencia')} icono="asistencia" titulo="Asistencia" detalle="Historial y periodo" />
+        <TarjetaNav ruta={rutaGrupo(grupo.id, '/notas')} icono="registro" titulo="Notas" detalle="Planilla Web Colegios" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/avance')} icono="uso" titulo="Avance" detalle="Progreso y Excel" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} ilustracion="informe" icono="documento" titulo="Informe" detalle="Periodo y familias" />
         {!soloLectura && (
@@ -718,6 +727,7 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
               </label>
             ))}
           </fieldset>
+          <BitacoraNino estudianteId={n.id} apodo={n.apodo} />
           <div className="item__acciones">
             <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado, que solo se ve en la tarjeta impresa.', imprimir: true })}>
               Cambiar PIN

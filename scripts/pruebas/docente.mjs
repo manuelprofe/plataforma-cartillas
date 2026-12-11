@@ -285,6 +285,20 @@ try {
     if (m.toque < 48) console.log(await p.evaluate(() => [...document.querySelectorAll('main a, main button, main input, main select, main textarea')].filter((b) => b.offsetParent && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < 48).map((b) => `${b.tagName}.${b.className} ${b.textContent.slice(0, 20)} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`)));
     comprobar(!m.desborde && m.toque >= 48, `Grupo a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
 
+    // Tanda 3 (024): Asistencia y Notas del grupo abren a 390 sin desborde y con toques de 48 px o más.
+    const rutaG = new URL(p.url()).pathname;
+    for (const [sub, titulo] of [['asistencia', 'Asistencia'], ['notas', 'Notas']]) {
+      await p.click(`main a[href="${rutaG}/${sub}"]`);
+      await p.waitForSelector(`h1:has-text("${titulo}")`);
+      await p.waitForTimeout(400);
+      const ms = await medir(p);
+      if (ms.toque < 48) console.log(await p.evaluate(() => [...document.querySelectorAll('main a, main button, main input, main select, main textarea')].filter((b) => b.offsetParent && Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height) < 48).map((b) => `${b.tagName}.${b.className} ${b.getAttribute('aria-label') ?? b.textContent.slice(0, 20)} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`)));
+      comprobar(!ms.desborde && ms.toque >= 48, `${titulo} a 390: sin desborde, toque mínimo ${Math.round(ms.toque)}`);
+      await foto(p, `09-${sub}-390`);
+      await p.goBack();
+    }
+    await p.waitForSelector('.nino');
+
     // Autorización con fecha.
     comprobar((await p.locator('.nino:has-text("Sara") .meta--aviso').innerText()) === 'Falta la autorización', 'sin autorización: "Falta la autorización"');
     await p.click('input[aria-label="Autorización recibida de Sara"]');

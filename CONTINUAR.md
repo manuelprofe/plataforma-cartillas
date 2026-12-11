@@ -17,43 +17,33 @@ juegos viejos de la plataforma aportan misiones y minijuegos. Los juegos del ni�
 público (`?vista-previa=1`). Orden por semanas en `docs/plan/hoja-de-ruta-ideas.md` ("Orden nuevo"); la historia más
 inmersiva va después de terminar docente e interfaz.
 
-## Estado por área al cerrar el 9 dic
+## Estado por área al cerrar el 10 dic
 
-- **Plataforma (esta rama):** publicado "Saltar a la respuesta" (cerrado al público, migración 023 aplicada por
-  Manuel) y quitado todo lo de Englishland (textos del profe con Postal, 8 imágenes y 3 audios viejos fuera, Lumi,
-  Cosmo y Mission Stars renombrados en el código; quedan menciones solo en `docs/diseno/` viejos). Eventos de
-  publicación de videos borrados del calendario de Manuel.
-- **Minijuegos 3D** (`minijuegos-cuaderno-de-goma`, encargo en `ENCARGO.md`, copia en
-  `/mnt/project-files/ai-studio/juegos/ENCARGO-minijuegos.md`): "Atrapa la sílaba" aprobado; "Avioncito del cuaderno"
-  probado (piruetas, control de dedo, 7 misiones con transición, tablas y reparto). **Falta:** que Manuel diga "lee
-  ENCARGO.md y hazlo" para el **Encargo 5** (subir la cámara para que el avión no tape los aros), revisar su plan,
-  probar y avisar al hilo del juego 3D para que los integre. AI Studio guarda adjuntos en `public/assets/aistudio/`:
-  no copiarla al integrar. Prueba: `npm install --legacy-peer-deps`, build, `vite preview` y Playwright a 390 × 844
-  con `--use-gl=swiftshader`; borrar `package-lock.json` después. Ideas siguientes en
-  `/mnt/project-files/ai-studio/prompt-minijuegos-3d-lanzar-y-naves.md`.
-- **Juego 3D principal** (`juegos-cuaderno-de-goma`, commit 796ec63): 34 misiones revisadas de transición con dibujo
-  en todas las opciones, tres motores nuevos, sin estrellas ni accesorios, 273 KB gzip, probado a 390 px. **Falta la
-  ronda 5** (espera "dale" de Manuel): reescribir los retos de 20 misiones de transición para su motor e integrar
-  Atrapa la sílaba y el Avioncito tras el Encargo 5; luego 1.° a 5.° y medir en Android barato. Misiones en
-  `/mnt/project-files/ai-studio/misiones/`, rondas en `ai-studio/prompt-juego3d-ronda1..4`.
-- **Panel docente:** publicado 4130288 (pulido con 5 correcciones) y 46cd982 (tanda 1: Tu turno, asistencia del
-  día, calcomanía a varios, clase dada, invitación a familias, guion de bolsillo, frases y pendientes del informe) y,
-  el 9 dic en la noche, 47ddf37 (tanda 2 de adultos-ui 3f77834: niños por comas con vista previa, duplicar planeación,
-  lista antes del salón, guardados y filtros en Biblioteca, fechas rápidas y tarea a varios grupos, filtros y Proyectar
-  en la Sala, casos del salón en Ayuda y copiar para la familia). **Falta** la tanda 3 (bitácora privada, historial de
-  asistencia y notas para Web Colegios), que depende de la migración 024.
-- **Panel del coordinador:** inicio "Hoy en el colegio" en `/colegio` (avisos, cifras y tarjetas) y tablero movido a
-  `/colegio/avance`, **publicado el 9 dic en la noche** (b41a7b9 y 4f7b34d) por pedido de Manuel sin esperar la
-  segunda vuelta. **Falta**
-  la segunda vuelta (`encargos/coordinador.md` en adultos-ui: avisos compactos, máximo tres, Cierre fuera de la barra
-  del celular); luego revisar planeaciones, cierre del año y sedes (con migración).
-- **Panel del estudiante y la familia:** ficha aprobada (`docs/fichas/panel-estudiante-familia.md`): un solo panel
-  con la parte de adultos dentro de "Para la familia". Encargo ronda 1 (solo plan) en adultos-ui
-  `encargos/estudiante.md` (4035176); falta que Manuel lo lance. Migración 024 en **borrador sin probar ni aplicar**
-  (`supabase/migraciones/024-asistencia-notas-tareas-juego-chat.sql`, 62f3e2f): probarla en Postgres local y que la
-  revise el hilo docente antes de pasársela a Manuel.
-- **Pendiente de Manuel:** lanzar los encargos de AI Studio (minijuegos Encargo 5, coordinador, estudiante), el
-  "dale" de la ronda 5 del juego 3D, Android real y la revisión jurídica de la privacidad.
+- **Pauta nueva de Manuel para todos los juegos (10 dic):** el niño puede ir más rápido si ya sabe, nunca se le dice
+  la respuesta correcta y en inglés se usa spanglish, con consignas en español y palabras y frases señal en inglés que
+  crecen poco a poco. Ya está aplicada en los minijuegos (Encargo 7) y en el juego 3D (ronda 6).
+- **Plataforma (esta rama, todo publicado el 10 dic):** coordinador con la segunda vuelta del inicio (b43085f: avisos
+  compactos, máximo tres a la vista y Cierre fuera de la barra del celular); docente tanda 3 (b44e7ca, unida en
+  5a0d409: asistencia con historial y resumen por periodo, notas para Web Colegios y bitácora privada por niño); y el
+  panel del estudiante y la familia (a0c0fbb, unido en 635b46b: portada con "Estudiante y familia" y "Soy profe",
+  bienvenida de Goma, casa del niño y zona "Para la familia"). La **migración 024** ya la aplicó Manuel (prueba de la
+  parte docente en `supabase/prueba_024.sql`). **Falta:** poner al día 7 pruebas viejas que esperan `.mundo` o la
+  portada vieja al entrar (docente, rutas, puerta-tareas, estudiante, familia, familia-ninos y mi-dia; la prueba nueva
+  es `casa-familia.mjs`), sumar las comprobaciones de la parte de familia de la 024 (es_mio, notas publicadas, chat
+  anónimo y modo anuncios) y escribir la migración siguiente del **código único por niño** (COLEGIO-GRADOGRUPO-INICIALES
+  con PIN, aparato "del salón" y renovar tarjeta cierra sesiones; detalle en la memoria panel-estudiante-familia).
+- **Minijuegos 3D** (`minijuegos-cuaderno-de-goma`): Encargo 6 (timón flotante y "Carrera de la pelota",
+  `carrera_carriles`) y Encargo 7 (pautas de Manuel y páramo con frailejones, 7422611) hechos y probados a 390 px a
+  60 cuadros. **Falta:** que Manuel diga "lee ENCARGO.md y hazlo" para el **Encargo 8, "Bolos del recreo"**
+  (`bolos_recreo`, 0d1f9f8, solo plan), revisar el plan antes del "aprobado", probar y avisar al hilo del 3D.
+- **Juego 3D principal** (`juegos-cuaderno-de-goma`): ronda 5 (832d56c, 20 misiones con su motor) y ronda 6 (19d1b6f:
+  Atrapa la sílaba, Avioncito y Carrera integrados con 18 misiones extra en carga perezosa, pautas aplicadas, fuentes
+  locales, 275 KB comprimida la primera carga) probadas a 390 px. Transición queda completa. **Falta:** la **ronda 7**
+  (32 misiones de 1.°, subida como `ENCARGO.md` en e56dee2): Manuel sincroniza AI Studio y dice "lee ENCARGO.md y
+  hazlo"; en la ronda siguiente se re-copian los minijuegos desde 7422611. Después 2.° a 5.° igual y medir en Android
+  barato.
+- **Pendiente de Manuel:** lanzar el Encargo 8 de minijuegos y la ronda 7 del 3D, probar en Android real y la revisión
+  jurídica de la privacidad.
 
 ## Datos de trabajo
 
@@ -63,7 +53,7 @@ inmersiva va después de terminar docente e interfaz.
   (rama de producción `ccr-c31d414e-rt7zgq`, `npm run build:cloudflare`, salida `dist`). Hacer push
   solo con trabajo probado. Netlify quedó congelado el 24 nov (sin créditos).
 - Supabase `https://jpwwmzfhbdnzsvwuciqa.supabase.co`. Clave pública en `.env.example` y
-  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones hasta la 023 (la 023 el 9 dic 2026; la 024 está en borrador). Manuel
+  `netlify.toml`; la secreta nunca se pide en el chat. Aplicadas las migraciones hasta la 024 (Manuel la corrió el 10 dic, 7:20 p. m.). Manuel
   aplica las nuevas siguiendo `supabase/PASOS-MANUEL.md`. Prueba local: `supabase/prueba_local.sql`
   (correr una copia sin las líneas `create role`).
 - ElevenLabs: secreto del entorno (`ELEVENLABS_API_KEY=proxy-injected`); 40.000 créditos al mes.

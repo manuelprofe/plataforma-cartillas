@@ -1,6 +1,6 @@
-/* Portada de la plataforma (primera vez en el aparato): tres puertas visibles (Soy estudiante,
-   Soy profe y Soy familia) sobre papel crema cálido con los cuatro mapas pasando despacio al fondo.
-   Tipografía Outfit para la portada y Andika para la tarjeta del estudiante. */
+/* Portada de la plataforma (primera vez en el aparato): dos puertas grandes (Estudiante y familia,
+   y Soy profe) sobre papel crema cálido con los cuatro mapas pasando despacio al fondo, y la
+   entrada discreta del colegio abajo. Tipografía Outfit para la portada y Andika para la tarjeta del estudiante. */
 
 .portada {
   position: fixed;
@@ -92,13 +92,12 @@
 .portada__goma {
   width: 112px;
   height: auto;
-  filter: drop-shadow(0 8px 14px rgb(31 56 102 / 0.18));
   animation: po-entra 0.65s var(--curva) both, po-flota 3.8s ease-in-out 0.7s infinite;
 }
 
 .portada__titulo {
   margin: 0;
-  font: 800 30px / 1.08 var(--f-ui);
+  font: 700 30px / 1.08 var(--f-ui);
   color: var(--goma);
   text-shadow: 0 2px 0 #ffffff, 0 0 16px rgb(250 247 240 / 0.92);
   animation: po-sube 0.5s var(--curva) 0.1s both;
@@ -204,7 +203,7 @@
 }
 
 .rol-card__titulo {
-  font: 800 20px / 1.15 var(--f-ui);
+  font: 700 20px / 1.15 var(--f-ui);
 }
 
 .rol-card__sub {
@@ -351,6 +350,13 @@
       -webkit-backdrop-filter: saturate(1.25) blur(10px);
     }
   }
+}
+
+html.gama-baja .portada__cinta,
+html.gama-baja .portada__velo::after,
+html.gama-baja .portada__goma {
+  animation: none;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,3003 @@
+/*
+ * Estilos del panel unificado del estudiante y la familia (/familia).
+ * - Casa del niño y subvistas infantiles: Andika en títulos y textos, colores alegres sobre papel crema,
+ *   tarjetas grandes en cuadrícula y toques >= 56 px.
+ * - Zona "Para la familia": Outfit y paleta sobria (Zona Familia + verde del colegio).
+ * - Liquid glass en barras superiores, movimiento suave con soporte para prefers-reduced-motion y .gama-baja.
+ * - Celular primero (390 px) y expansión a pantalla completa en computador (1280 px).
+ */
+
+/* ---------- Contenedor base infantil (Casa del niño) ---------- */
+
+.casa {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 26px 26px,
+    var(--papel-nino);
+  color: var(--z-nino-tinta);
+  font-family: var(--f-nino);
+  touch-action: pan-y;
+}
+
+.casa::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 14% 12%, rgb(25 198 177 / 0.13), transparent 72%),
+    radial-gradient(ellipse 48% 42% at 88% 18%, rgb(255 207 58 / 0.16), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 50% 92%, rgb(178 60 94 / 0.08), transparent 74%);
+  animation: casa-brisa 18s ease-in-out infinite alternate;
+}
+
+@keyframes casa-brisa {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
+  }
+}
+
+.casa :is(button, a, input, textarea):focus-visible,
+.zfamilia :is(button, a, input, textarea):focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra superior con efecto liquid glass ---------- */
+
+.casa__barra,
+.zfamilia__barra {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: rgb(250 247 240 / 0.84);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  border-bottom: 1px solid rgb(31 56 102 / 0.12);
+  box-shadow: 0 4px 16px -12px rgb(31 56 102 / 0.25);
+}
+
+.gama-baja .casa__barra,
+.gama-baja .zfamilia__barra {
+  background: var(--papel);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.casa__barra-int,
+.zfamilia__barra-int {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.casa__btn-icono {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 2px solid rgb(31 56 102 / 0.14);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  box-shadow: 0 3px 0 rgb(31 56 102 / 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 700 16px / 1.1 var(--f-nino);
+  cursor: pointer;
+  flex: none;
+  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva);
+}
+
+.casa__btn-icono:active {
+  transform: translateY(2px);
+}
+
+.casa__btn-icono--voz {
+  background: var(--goma-suave);
+  border-color: var(--goma-borde);
+  color: var(--goma-tinta);
+}
+
+.casa__btn-icono--silencio {
+  background: var(--hundido);
+  color: var(--texto-2);
+}
+
+.casa__quien-titulo {
+  margin: 0;
+  font: 700 20px / 1.15 var(--f-nino);
+  color: var(--z-nino-tinta);
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.casa__acciones-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* ---------- Cuerpo de la Casa del niño ---------- */
+
+.casa__cuerpo {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 14px max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Saludo con pelota rebotando (sin accesorios) */
+.casa__saludo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.88);
+  border: 2px solid rgb(25 198 177 / 0.35);
+  box-shadow: var(--capa-2);
+}
+
+.casa__pelota-btn {
+  position: relative;
+  width: 94px;
+  height: 112px;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 4px;
+  border-radius: 22px;
+  border: 2px solid rgb(255 207 58 / 0.65);
+  background: radial-gradient(circle at 50% 35%, #fffdf5 0%, #fff4cc 100%);
+  display: grid;
+  place-items: end center;
+  flex: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--m-rapido) var(--curva);
+}
+
+.casa__pelota-btn:active {
+  transform: scale(0.95);
+}
+
+.casa__pelota-respaldo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--z-nino-oro-hondo);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.casa__pelota-respaldo--visible {
+  opacity: 1;
+}
+
+/* Avisos de Goma en la casa del niño (celebración de tarea hecha y juegos cerrados / muy pronto) */
+.casa__aviso-goma {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--superficie);
+  border: 2px solid var(--goma-borde);
+  border-top: 5px solid var(--goma);
+  box-shadow: var(--capa-2);
+}
+
+.casa__aviso-goma--fiesta {
+  border-color: var(--z-colegio-borde);
+  border-top-color: var(--z-colegio);
+  background: linear-gradient(165deg, #f3fcf8 0%, #ffffff 70%);
+}
+
+.casa__aviso-goma-img {
+  width: 64px;
+  height: auto;
+  flex: none;
+}
+
+.casa__aviso-goma-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.casa__aviso-goma-txt strong {
+  font: 700 19px / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.casa__aviso-goma-txt p {
+  margin: 0;
+  font: 400 15px / 1.45 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.casa__sello-celebracion {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio);
+  color: var(--z-colegio);
+  font: 700 14px / 1.2 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.casa__aviso-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media screen and (min-width: 560px) {
+  .casa__aviso-goma {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.casa__saludo-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.casa__saludo-cabeza {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.casa__saludo-titulo {
+  margin: 0;
+  font: 700 24px / 1.15 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.casa__saludo-goma {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 15.5px / 1.35 var(--f-nino);
+  color: var(--z-colegio);
+}
+
+.casa__saludo-goma-ico {
+  width: 28px;
+  height: auto;
+  flex: none;
+}
+
+.casa__saludo-sub {
+  margin: 0;
+  font: 400 14.5px / 1.35 var(--f-nino);
+  color: var(--texto-2);
+}
+
+/* Selector rápido de niños si hay varios perfiles */
+.casa__perfiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.casa__perfil-chip {
+  min-height: 48px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 700 15px / 1.1 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.casa__perfil-chip[aria-pressed='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+/* Tarjeta compacta "Tarea del día" arriba de la cuadrícula */
+.casa__tarea-dia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #f3fbf8 0%, #e5f4ff 100%);
+  border: 2.5px solid var(--m-mate);
+  box-shadow:
+    0 0 0 3px rgb(25 198 177 / 0.22),
+    0 5px 0 rgb(29 100 184 / 0.25);
+  animation: casa-brillo-suave 2.8s ease-in-out infinite;
+}
+
+.casa__tarea-dia--seleccionada {
+  box-shadow: 0 0 0 4px var(--foco), 0 5px 0 rgb(14 124 109 / 0.3);
+}
+
+.casa__tarea-dia-cuerpo {
+  flex: 1;
+  min-width: 0;
+  padding: 2px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--z-nino-tinta);
+  font-family: var(--f-nino);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.casa__tarea-dia-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.casa__tarea-dia-metas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.casa__tarea-dia-insignia {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--z-nino-oro);
+  border: 1.5px solid var(--z-nino-oro-hondo);
+  color: #573600;
+  font: 700 13px / 1.2 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.casa__tarea-dia-titulo {
+  margin: 0;
+  font: 700 19px / 1.2 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.casa__tarea-dia-desc {
+  margin: 0;
+  font: 400 15px / 1.35 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.casa__tarea-dia-cta {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 2px solid var(--z-nino-menta-hondo);
+  background: var(--z-nino-menta);
+  color: #073831;
+  box-shadow: 0 3px 0 rgb(14 124 109 / 0.35);
+  font: 700 16.5px / 1.15 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.casa__tarea-dia-cuerpo:active .casa__tarea-dia-cta {
+  transform: translateY(2px);
+}
+
+.casa__tarea-dia-voz {
+  align-self: flex-start;
+}
+
+/* Cuadrícula de tarjetas del niño (2 columnas en 390 px, 3 columnas en PC) */
+.casa__rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.casa__tarjeta {
+  position: relative;
+  min-height: 146px;
+  padding: 16px 12px 14px;
+  border-radius: 24px;
+  border: 2.5px solid transparent;
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--m-rapido) var(--curva);
+}
+
+.casa__tarjeta:active {
+  transform: translateY(3px) scale(0.98);
+}
+
+.casa__tarjeta--seleccionada {
+  box-shadow: 0 0 0 4px var(--foco), 0 6px 0 rgb(14 124 109 / 0.28);
+  transform: translateY(-2px);
+}
+
+.casa__tarjeta--sugerida {
+  box-shadow:
+    0 0 0 3px rgb(25 198 177 / 0.45),
+    0 5px 0 rgb(29 100 184 / 0.28);
+  animation: casa-brillo-suave 2.6s ease-in-out infinite;
+}
+
+/* Pulso solo con transform para no repintar box-shadow en celulares de gama baja. */
+@keyframes casa-brillo-suave {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0) scale(1.012);
+  }
+}
+
+.casa__tarjeta-hoy {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--z-nino-oro);
+  color: #573600;
+  border: 1.5px solid var(--z-nino-oro-hondo);
+  font: 700 12px / 1.35 var(--f-nino);
+  white-space: nowrap;
+}
+
+.casa__tarjeta-paso {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--foco);
+  color: #ffffff;
+  font: 700 12px / 1.3 var(--f-nino);
+  white-space: nowrap;
+}
+
+.casa__tarjeta-hoy--nueva {
+  background: var(--goma);
+  border-color: var(--goma-tinta);
+  color: #ffffff;
+}
+
+.casa__tarjeta-sello--hecha {
+  background: var(--z-colegio) !important;
+  color: #ffffff !important;
+}
+
+.casa__tarjeta-ico {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.casa__tarjeta-nombre {
+  font: 700 19px / 1.15 var(--f-nino);
+  letter-spacing: -0.01em;
+}
+
+.casa__tarjeta-sub {
+  max-width: 100%;
+  font: 700 13px / 1.2 var(--f-nino);
+  color: #6b4600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.casa__tarjeta-sello--seguir {
+  background: var(--z-colegio);
+  color: #ffffff;
+}
+
+.casa__tarjeta-sello {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font: 700 13px / 28px var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Paleta alegre por tarjeta infantil */
+.casa__tarjeta--jugar {
+  background: linear-gradient(165deg, #fffdf4 0%, #fff2c2 100%);
+  border-color: var(--z-nino-oro-hondo);
+  box-shadow: 0 5px 0 rgb(229 156 0 / 0.35);
+}
+.casa__tarjeta--jugar .casa__tarjeta-ico {
+  background: var(--z-nino-oro);
+  color: #573600;
+}
+
+.casa__tarjeta--tareas {
+  background: linear-gradient(165deg, #f8fbff 0%, #e4f0ff 100%);
+  border-color: var(--m-mate);
+  box-shadow: 0 5px 0 rgb(29 100 184 / 0.28);
+}
+.casa__tarjeta--tareas .casa__tarjeta-ico {
+  background: #d2e6ff;
+  color: var(--m-mate);
+}
+.casa__tarjeta--tareas .casa__tarjeta-sello {
+  background: var(--m-mate);
+  color: #ffffff;
+}
+
+.casa__tarjeta--logros {
+  background: linear-gradient(165deg, #fffaf2 0%, #ffebd1 100%);
+  border-color: #c97312;
+  box-shadow: 0 5px 0 rgb(201 115 18 / 0.28);
+}
+.casa__tarjeta--logros .casa__tarjeta-ico {
+  background: #ffe0b5;
+  color: #944e00;
+}
+.casa__tarjeta--logros .casa__tarjeta-sello {
+  background: #944e00;
+  color: #ffffff;
+}
+
+.casa__tarjeta--midia {
+  background: linear-gradient(165deg, #f9f6ff 0%, #ece4ff 100%);
+  border-color: var(--z-familia);
+  box-shadow: 0 5px 0 rgb(91 62 150 / 0.26);
+}
+.casa__tarjeta--midia .casa__tarjeta-ico {
+  background: #dfd2fa;
+  color: var(--z-familia);
+}
+
+.casa__tarjeta--aprendo {
+  background: linear-gradient(165deg, #f5fcf9 0%, #dff5ec 100%);
+  border-color: var(--z-colegio);
+  box-shadow: 0 5px 0 rgb(27 94 80 / 0.28);
+}
+.casa__tarjeta--aprendo .casa__tarjeta-ico {
+  background: #c7ecdf;
+  color: var(--z-colegio);
+}
+
+.casa__tarjeta--videos {
+  background: linear-gradient(165deg, #fff7f9 0%, #fce5ec 100%);
+  border-color: var(--goma);
+  box-shadow: 0 5px 0 rgb(178 60 94 / 0.24);
+}
+.casa__tarjeta--videos .casa__tarjeta-ico {
+  background: #fad4e0;
+  color: var(--goma-tinta);
+}
+.casa__tarjeta--videos .casa__tarjeta-sello {
+  background: var(--goma);
+  color: #ffffff;
+}
+
+/* Tarjeta sostenida "Para la familia" al pie de la casa */
+.casa__familia-caja {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.casa__puerta-familia {
+  width: 100%;
+  min-height: 76px;
+  height: auto;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--z-familia-borde);
+  background: var(--superficie);
+  color: var(--z-familia);
+  box-shadow: var(--capa-1);
+  font-family: var(--f-ui);
+  cursor: pointer;
+}
+
+.casa__puerta-familia .sostenido__barra {
+  background: rgb(91 62 150 / 0.22);
+}
+
+.casa__puerta-familia .sostenido__texto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+.casa__puerta-familia-izq {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.casa__puerta-familia-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.casa__puerta-familia-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.casa__puerta-familia-titulo {
+  display: block;
+  font: 700 17px / 1.25 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.casa__puerta-familia-sub {
+  display: block;
+  font: 500 13.5px / 1.35 var(--f-ui);
+  color: var(--texto-3);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.casa__pista-familia {
+  margin: 0;
+  font: 600 14px / 1.35 var(--f-ui);
+  color: var(--z-familia);
+  text-align: center;
+}
+
+/* ---------- Paneles y subvistas del niño ---------- */
+
+.subvista__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.9);
+  border: 2px solid var(--linea);
+  box-shadow: var(--capa-1);
+}
+
+.subvista__titulo {
+  margin: 0;
+  font: 700 24px / 1.18 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.subvista__intro {
+  margin: 4px 0 0;
+  font: 400 16px / 1.4 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.subvista__lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* Tareas del niño */
+.tarea-card {
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--superficie);
+  border: 2px solid var(--linea-fuerte);
+  border-top: 5px solid var(--m-mate);
+  box-shadow: var(--capa-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarea-card--hecha {
+  border-top-color: var(--z-colegio);
+  background: linear-gradient(180deg, #f6fdf9 0%, #ffffff 60%);
+}
+
+.tarea-card__oir-bloque {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.tarea-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.tarea-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tarea-card__materia {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--m-mate-suave);
+  color: var(--m-mate);
+  font: 700 14px / 1.2 var(--f-nino);
+}
+
+.tarea-card__motor {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--hundido);
+  color: var(--texto-2);
+  font: 700 13px / 1.2 var(--f-nino);
+}
+
+.tarea-card__titulo {
+  margin: 0;
+  font: 700 20px / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.tarea-card__desc {
+  margin: 0;
+  font: 400 16px / 1.4 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.tarea-card__fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 14px / 1.25 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.tarea-card__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.sello-hecha {
+  min-height: 48px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: var(--z-colegio-suave);
+  border: 2px solid var(--z-colegio);
+  color: var(--z-colegio);
+  font: 700 16px / 1.15 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-nino-principal {
+  min-height: var(--toque);
+  padding: 0 20px;
+  border-radius: 18px;
+  border: 2px solid var(--z-nino-menta-hondo);
+  background: var(--z-nino-menta);
+  color: #073831;
+  box-shadow: 0 4px 0 rgb(14 124 109 / 0.35);
+  font: 700 17px / 1.15 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-nino-principal:active {
+  transform: translateY(2px);
+}
+
+.btn-nino-suave {
+  min-height: var(--toque);
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 2px solid var(--z-colegio-borde);
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+  font: 700 16px / 1.15 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Mis logros */
+.logros__bloque {
+  padding: 16px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.92);
+  border: 2px solid var(--linea);
+  box-shadow: var(--capa-1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.logros__bloque-titulo {
+  margin: 0;
+  font: 700 21px / 1.2 var(--f-nino);
+  color: var(--z-nino-tinta);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logros__escenario {
+  min-height: 176px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 2.5px solid rgb(255 207 58 / 0.7);
+  background: radial-gradient(circle at 50% 35%, #fffef8 0%, #fff4cc 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.logros__pelota-caja {
+  position: relative;
+  width: 96px;
+  height: 136px;
+  display: grid;
+  place-items: end center;
+}
+
+.logros__pelotas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.logros__pelota-item {
+  min-height: 74px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 700 16px / 1.15 var(--f-nino);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logros__pelota-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex: none;
+}
+
+.logros__pelota-mini {
+  width: 38px;
+  height: 46px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logros__pelota-item[aria-pressed='true'] {
+  background: #fff8d6;
+  border-color: var(--z-nino-oro-hondo);
+  box-shadow: 0 3px 0 rgb(229 156 0 / 0.35);
+}
+
+.logros__subtitulo {
+  margin: 4px 0 0;
+  font: 700 17px / 1.2 var(--f-nino);
+  color: var(--z-nino-tinta);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logros__colores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.logros__color-item {
+  min-height: var(--toque);
+  padding: 8px 12px;
+  border-radius: 18px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 700 15px / 1.15 var(--f-nino);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logros__color-item[aria-pressed='true'] {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio);
+  color: var(--z-colegio);
+  box-shadow: 0 3px 0 rgb(27 94 80 / 0.25);
+}
+
+.logros__color-muestra {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  flex: none;
+}
+
+.logros__estelas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.logros__estela-btn {
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 700 15px / 1.2 var(--f-nino);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.logros__estela-btn[aria-pressed='true'] {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio);
+  color: var(--z-colegio);
+}
+
+.logros__estela-btn--cerrada {
+  opacity: 0.72;
+  background: var(--hundido);
+}
+
+.logros__chispas-disco {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgb(31 56 102 / 0.16);
+}
+
+.logros__calcomanias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Pequeña fiesta en Mis logros al estrenar calcomanía nueva */
+.logros__fiesta {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 26px;
+  background: linear-gradient(155deg, #fffdf2 0%, #fff2c6 55%, #e5fbf4 100%);
+  border: 2.5px solid var(--z-nino-oro-hondo);
+  box-shadow: 0 6px 0 rgb(229 156 0 / 0.3);
+  animation: logros-fiesta-entrada 0.45s var(--curva) both;
+}
+
+@keyframes logros-fiesta-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.logros__fiesta-confeti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.logros__fiesta-confeti span {
+  position: absolute;
+  top: -10px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  opacity: 0.82;
+  animation: logros-confeti-caer 2.8s ease-in-out infinite;
+}
+
+.logros__fiesta-confeti span:nth-child(1) {
+  left: 10%;
+  background: #e85d75;
+  animation-delay: 0s;
+}
+.logros__fiesta-confeti span:nth-child(2) {
+  left: 26%;
+  background: #19c6b1;
+  border-radius: 3px;
+  animation-delay: 0.4s;
+}
+.logros__fiesta-confeti span:nth-child(3) {
+  left: 44%;
+  background: #f5b800;
+  animation-delay: 0.8s;
+}
+.logros__fiesta-confeti span:nth-child(4) {
+  left: 62%;
+  background: #2b7de9;
+  border-radius: 3px;
+  animation-delay: 0.2s;
+}
+.logros__fiesta-confeti span:nth-child(5) {
+  left: 78%;
+  background: #7e57c2;
+  animation-delay: 0.6s;
+}
+.logros__fiesta-confeti span:nth-child(6) {
+  left: 91%;
+  background: #1b5e50;
+  border-radius: 3px;
+  animation-delay: 1s;
+}
+
+@keyframes logros-confeti-caer {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(180px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.logros__fiesta-cuerpo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.logros__fiesta-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.logros__fiesta-txt strong {
+  font: 700 20px / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.logros__fiesta-insignia {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--goma);
+  color: #ffffff;
+  font: 700 14px / 1.2 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logros__fiesta-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.logros__fiesta-item {
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.92);
+  border: 2px solid var(--z-nino-oro-hondo);
+  font: 700 15px / 1.2 var(--f-nino);
+  color: var(--z-nino-tinta);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media screen and (min-width: 560px) {
+  .logros__fiesta-cuerpo {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.logros__calco-btn {
+  position: relative;
+  min-height: 112px;
+  padding: 12px 10px;
+  border-radius: 20px;
+  border: 2px solid var(--z-nino-oro-hondo);
+  background: linear-gradient(180deg, #fffdf7 0%, #fff6db 100%);
+  color: var(--z-nino-tinta);
+  font: 700 15px / 1.2 var(--f-nino);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.logros__calco-btn--pendiente {
+  border-color: var(--linea-fuerte);
+  background: var(--papel);
+  opacity: 0.78;
+}
+
+.logros__calco-btn--nueva {
+  border-color: var(--goma);
+  box-shadow: 0 0 0 3px rgb(178 60 94 / 0.2), 0 4px 0 rgb(178 60 94 / 0.24);
+}
+
+.logros__calco-nueva-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--goma);
+  color: #ffffff;
+  font: 700 11.5px / 1.3 var(--f-nino);
+}
+
+.logros__calco-cuenta {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--z-colegio);
+  color: #ffffff;
+  font: 700 14px / 1.3 var(--f-nino);
+}
+
+/* Lo que aprendo */
+.aprendo__periodos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aprendo__periodo-btn {
+  min-height: var(--toque);
+  padding: 6px 8px;
+  border-radius: 16px;
+  border: 2px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 15px / 1.15 var(--f-nino);
+  cursor: pointer;
+}
+
+@media screen and (min-width: 480px) {
+  .aprendo__periodos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.aprendo__periodo-btn[aria-pressed='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+.aprendo__tema {
+  width: 100%;
+  padding: 16px;
+  border-radius: 22px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  box-shadow: var(--capa-1);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aprendo__tema--practicado {
+  border-color: var(--z-colegio);
+  background: linear-gradient(165deg, #f5fcf9 0%, #ffffff 70%);
+}
+
+.aprendo__tema-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.aprendo__tema-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.aprendo__tema-titulo {
+  margin: 0;
+  font: 700 18px / 1.25 var(--f-nino);
+}
+
+.aprendo__tema-desc {
+  margin: 0;
+  font: 400 15px / 1.4 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.aprendo__estado {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 700 13px / 1.3 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aprendo__estado--si {
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+}
+
+.aprendo__estado--proximo {
+  background: var(--hundido);
+  color: var(--texto-2);
+}
+
+/* Vista previa de Videos (Muy pronto) */
+.videos__tarjeta {
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--superficie);
+  border: 2px solid var(--goma-borde);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.videos__num {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--goma-suave);
+  color: var(--goma-tinta);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.videos__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.videos__titulo {
+  font: 700 18px / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.videos__voz {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--goma-suave);
+  color: var(--goma-tinta);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* ---------- Zona "Para la familia" (estilo sobrio de adultos en Outfit) ---------- */
+
+.zfamilia {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--papel);
+  color: var(--texto);
+  font-family: var(--f-ui);
+  touch-action: pan-y;
+}
+
+.zfamilia__cuerpo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 16px max(40px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zfamilia__titulo-barra {
+  margin: 0;
+  font: 800 20px / 1.15 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.zfamilia__sub-barra {
+  margin: 2px 0 0;
+  font: 500 13px / 1.25 var(--f-ui);
+  color: var(--texto-3);
+}
+
+.zfamilia__volver {
+  min-height: var(--toque);
+  min-width: var(--toque);
+  padding: 0 14px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--superficie);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* 4 pestañas de la zona adulta: 2x2 en 390 px, 4 columnas en PC */
+.zfamilia__pestanas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.zfamilia__pestana {
+  min-height: var(--toque);
+  padding: 10px 12px;
+  border-radius: 15px;
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--superficie);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.zfamilia__pestana--destacada {
+  grid-column: 1 / -1;
+}
+
+.zfamilia__pestana[aria-selected='true'] {
+  background: var(--z-familia);
+  border-color: var(--z-familia);
+  color: #ffffff;
+  box-shadow: var(--capa-1);
+}
+
+/* Mi semana para la familia (lunes a viernes en una sola pantalla) */
+.semana {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.semana__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.semana__kpi {
+  padding: 12px 10px;
+  border-radius: var(--r-tarjeta);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.semana__kpi--ok {
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.semana__kpi--tareas {
+  background: var(--m-mate-suave);
+  border: 1.5px solid rgb(29 100 184 / 0.28);
+  color: var(--m-mate);
+}
+
+.semana__kpi--nov {
+  background: var(--z-familia-suave);
+  border: 1.5px solid var(--z-familia-borde);
+  color: var(--z-familia);
+}
+
+.semana__kpi-num {
+  font: 800 24px / 1.05 var(--f-ui);
+}
+
+.semana__kpi-txt {
+  font: 600 13px / 1.2 var(--f-ui);
+}
+
+.semana__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.semana__dia {
+  padding: 14px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--z-familia-borde);
+  border-top: 4px solid var(--z-familia-borde);
+  box-shadow: var(--capa-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.semana__dia--hoy {
+  border-color: var(--z-colegio);
+  border-top-color: var(--z-colegio);
+  background: linear-gradient(180deg, #f3fbf7 0%, #ffffff 42%);
+}
+
+.semana__dia-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.semana__dia-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.semana__dia-titulo h3 {
+  margin: 0;
+  font: 700 17px / 1.15 var(--f-ui);
+  color: var(--texto);
+}
+
+.semana__dia--hoy .semana__dia-titulo h3 {
+  color: var(--z-colegio);
+}
+
+.semana__dia-fecha {
+  font: 500 13px / 1.2 var(--f-ui);
+  color: var(--texto-3);
+}
+
+.semana__chip-neutro {
+  background: var(--hundido);
+  color: var(--texto-3);
+}
+
+.semana__dia-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.semana__nota-asist {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  font: 500 13.5px / 1.35 var(--f-ui);
+  color: var(--texto-2);
+}
+
+.semana__bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.semana__bloque-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 13px / 1.2 var(--f-ui);
+}
+
+.semana__bloque-etiqueta--ok {
+  color: var(--z-colegio);
+}
+
+.semana__bloque-etiqueta--tarea {
+  color: var(--m-mate);
+}
+
+.semana__bloque-etiqueta--nov {
+  color: var(--z-familia);
+}
+
+.semana__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.semana__item {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: 500 13.5px / 1.35 var(--f-ui);
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.semana__item strong {
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.semana__item--hecha {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+}
+
+.semana__item--cambio {
+  background: var(--alerta-suave);
+  border-color: var(--alerta);
+  color: var(--alerta-texto);
+}
+
+.semana__tag-cambio {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--alerta);
+  color: #ffffff;
+  font: 700 11.5px / 1.2 var(--f-ui);
+}
+
+.semana__vacio {
+  margin: 0;
+  font: 500 13.5px / 1.35 var(--f-ui);
+  color: var(--texto-3);
+}
+
+/* Tarjetas adultas reutilizables */
+.zfamilia__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.zfamilia__card {
+  padding: 18px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--z-familia-borde);
+  border-top: 4px solid var(--z-familia);
+  box-shadow: var(--capa-1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zfamilia__card--colegio {
+  border-color: var(--z-colegio-borde);
+  border-top-color: var(--z-colegio);
+}
+
+.zfamilia__card h2 {
+  margin: 0;
+  font: 700 20px / 1.2 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.zfamilia__card--colegio h2 {
+  color: var(--z-colegio);
+}
+
+.zfamilia__card p {
+  margin: 0;
+  font: 400 16px / 1.48 var(--f-ui);
+  color: var(--texto-2);
+}
+
+/* Preferencia modo doble toque en Para la familia */
+.zfamilia__preferencia {
+  gap: 14px;
+}
+
+.zfamilia__preferencia-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zfamilia__preferencia-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.zfamilia__toggle {
+  min-height: var(--toque);
+  padding: 0 18px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--papel);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  align-self: flex-start;
+  flex: none;
+}
+
+.zfamilia__toggle--activo {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+@media screen and (min-width: 760px) {
+  .zfamilia__preferencia {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .zfamilia__toggle {
+    align-self: center;
+  }
+}
+
+/* Selector de periodos 1 a 4 en Asistencia y Notas (botones >= 56 px) */
+.zfamilia__periodos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.zfamilia__periodo-btn {
+  min-height: var(--toque);
+  padding: 6px 4px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 14px / 1.15 var(--f-ui);
+  cursor: pointer;
+}
+
+.zfamilia__periodo-btn[aria-pressed='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+  box-shadow: var(--capa-1);
+}
+
+@media screen and (min-width: 440px) {
+  .zfamilia__periodo-btn {
+    font-size: 15px;
+    padding: 6px 10px;
+  }
+}
+
+/* Asistencia */
+.asistencia__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.asistencia__kpi {
+  padding: 14px;
+  border-radius: var(--r-tarjeta);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.asistencia__kpi--ok {
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.asistencia__kpi--falto {
+  background: var(--aviso-suave);
+  border: 1.5px solid var(--z-cartillas-borde);
+  color: var(--aviso);
+}
+
+.asistencia__num {
+  font: 800 32px / 1 var(--f-ui);
+}
+
+.asistencia__etiqueta {
+  font: 600 14px / 1.25 var(--f-ui);
+}
+
+.asistencia__motivos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.asistencia__motivo-btn {
+  min-height: var(--toque);
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--papel);
+  color: var(--texto);
+  font: 600 14px / 1.2 var(--f-ui);
+  cursor: pointer;
+}
+
+.asistencia__motivo-btn[aria-pressed='true'] {
+  background: var(--z-familia);
+  border-color: var(--z-familia);
+  color: #ffffff;
+}
+
+.asistencia__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asistencia__fila {
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.asistencia__chip {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font: 700 13px / 1.2 var(--f-ui);
+}
+
+.asistencia__chip--asistio {
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+}
+
+.asistencia__chip--excusa {
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+}
+
+.asistencia__chip--falto {
+  background: var(--aviso-suave);
+  color: var(--aviso);
+}
+
+/* Notas por materia */
+.nota__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nota__valor {
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+  font: 800 18px / 1.1 var(--f-ui);
+  white-space: nowrap;
+}
+
+.nota__pendiente {
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1px dashed var(--linea-fuerte);
+  color: var(--texto-3);
+  font: 500 15px / 1.4 var(--f-ui);
+}
+
+/* Buzón y Chat del grupo */
+.buzon__subtabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.buzon__subtab {
+  min-height: var(--toque);
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.buzon__subtab[aria-selected='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+.chat__banner-anuncios {
+  padding: 14px;
+  border-radius: var(--r-control);
+  background: var(--z-familia-suave);
+  border: 1.5px solid var(--z-familia-borde);
+  color: var(--z-familia);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font: 600 15px / 1.4 var(--f-ui);
+}
+
+.chat__mensajes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat__burbuja {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--papel);
+  border: 1.5px solid var(--linea);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat__burbuja--docente {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+}
+
+.chat__autor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 700 14px / 1.2 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.chat__burbuja--docente .chat__autor {
+  color: var(--z-colegio);
+}
+
+.chat__hora {
+  font: 500 13px / 1.2 var(--f-ui);
+  color: var(--texto-3);
+}
+
+.chat__entendido-fila {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.chat__entendido-btn {
+  min-height: var(--toque);
+  padding: 0 16px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-colegio);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.chat__entendido-ok {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--superficie);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+  font: 700 14px / 1.2 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat__normas {
+  padding: 16px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1.5px solid var(--z-colegio-borde);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat__normas-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--z-colegio);
+  font: 700 16px / 1.25 var(--f-ui);
+}
+
+.zfamilia__exito {
+  padding: 14px;
+  border-radius: var(--r-control);
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio);
+  color: var(--z-colegio);
+  font: 600 15px / 1.4 var(--f-ui);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.zfamilia__aviso-demo {
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  color: var(--texto-3);
+  font: 500 14px / 1.4 var(--f-ui);
+}
+
+.zfamilia__boton-colegio {
+  min-height: var(--toque);
+  padding: 0 20px;
+  border-radius: var(--r-control);
+  border: none;
+  background: var(--z-colegio);
+  color: #ffffff;
+  font: 700 16px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.zfamilia__boton-colegio:disabled {
+  opacity: 0.55;
+}
+
+/* Ajustes del resumen heredado dentro de ZonaFamilia */
+.zfamilia__resumen-envoltura .familia__hoja {
+  max-width: none;
+  padding: 0;
+}
+
+.zfamilia__resumen-envoltura .familia {
+  height: auto;
+  overflow: visible;
+  background: none;
+}
+
+/* ---------- Computador (pantallas medianas y 1280 px) ---------- */
+
+@media screen and (min-width: 760px) {
+  .casa__cuerpo {
+    padding: 22px 28px 44px;
+    gap: 22px;
+  }
+
+  .casa__tarea-dia {
+    padding: 18px 20px;
+    align-items: center;
+  }
+
+  .casa__tarea-dia-cuerpo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .casa__tarea-dia-cta {
+    align-self: center;
+    flex: none;
+  }
+
+  .casa__tarea-dia-voz {
+    align-self: center;
+  }
+
+  .casa__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .casa__tarjeta {
+    min-height: 184px;
+    padding: 22px 16px 18px;
+  }
+
+  .casa__tarjeta-ico {
+    width: 84px;
+    height: 84px;
+  }
+
+  .casa__tarjeta-nombre {
+    font-size: 22px;
+  }
+
+  .subvista__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .logros__pelotas,
+  .logros__colores,
+  .logros__calcomanias {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .logros__estelas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .zfamilia__cuerpo {
+    padding: 24px 36px 48px;
+    gap: 22px;
+  }
+
+  .zfamilia__pestanas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .zfamilia__pestanas--cinco {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .zfamilia__pestana--destacada {
+    grid-column: auto;
+  }
+
+  .semana__rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .zfamilia__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+}
+
+@media screen and (min-width: 1100px) {
+  .casa__saludo {
+    padding: 16px 24px;
+  }
+
+  .casa__saludo-titulo {
+    font-size: 28px;
+  }
+
+  .asistencia__motivos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .semana__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .semana__rejilla {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.zfamilia__resumen-envoltura .enlace {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 8px;
+}
+
+/* ---------- Movimiento reducido y gama baja ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .casa::before,
+  .casa__tarjeta--sugerida,
+  .casa__tarea-dia,
+  .logros__fiesta,
+  .logros__fiesta-confeti span {
+    animation: none;
+  }
+  .logros__fiesta-confeti {
+    display: none;
+  }
+  .casa__tarjeta,
+  .casa__btn-icono,
+  .casa__pelota-btn {
+    transition: none;
+  }
+}
+
+.gama-baja .casa::before,
+.gama-baja .casa__tarjeta--sugerida,
+.gama-baja .casa__tarea-dia,
+.gama-baja .logros__fiesta,
+.gama-baja .logros__fiesta-confeti span {
+  animation: none;
+}
+
+.gama-baja .logros__fiesta-confeti {
+  display: none;
+}
+
+/* Tareas juego para imprimir (en Para la familia) */
+.tareas-imp__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.tareas-imp__fila {
+  padding: 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1.5px solid var(--linea-fuerte);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tareas-imp__fila--hecha {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+}
+
+.tareas-imp__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tareas-imp__metas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tareas-imp__chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--m-mate-suave);
+  color: var(--m-mate);
+  font: 700 12.5px / 1.2 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tareas-imp__chip--suave {
+  background: var(--hundido);
+  color: var(--texto-2);
+}
+
+.tareas-imp__chip--hecha {
+  background: var(--z-colegio);
+  color: #ffffff;
+}
+
+.tareas-imp__titulo {
+  font: 700 17px / 1.25 var(--f-ui);
+  color: var(--texto);
+}
+
+.tareas-imp__btn {
+  align-self: flex-start;
+  flex: none;
+  border-color: var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.semana__imprimir-btn {
+  margin-top: 6px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 13.5px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+@media screen and (min-width: 640px) {
+  .tareas-imp__fila {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tareas-imp__btn {
+    align-self: center;
+  }
+}
+
+@media screen and (min-width: 960px) {
+  .tareas-imp__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Vista previa e impresión de Hoja de cuaderno (HojaTareaImprimir) */
+.hoja-tarea-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow-y: auto;
+  background: rgb(25 32 48 / 0.56);
+  padding: 14px 14px max(32px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.hoja-tarea__barra-pantalla {
+  width: 100%;
+  max-width: 780px;
+  padding: 12px 14px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--z-familia-borde);
+  box-shadow: var(--capa-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hoja-tarea__barra-titulo {
+  font: 700 16px / 1.25 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.hoja-tarea__barra-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hoja-tarea {
+  width: 100%;
+  max-width: 780px;
+  padding: 26px 24px 28px 44px;
+  border-radius: 12px;
+  background:
+    linear-gradient(90deg, transparent 28px, rgb(214 96 112 / 0.45) 28px, rgb(214 96 112 / 0.45) 30px, transparent 30px),
+    repeating-linear-gradient(
+      180deg,
+      #ffffff 0px,
+      #ffffff 31px,
+      rgb(160 194 232 / 0.34) 31px,
+      rgb(160 194 232 / 0.34) 32px
+    );
+  border: 1.5px solid #cbd5e1;
+  box-shadow: var(--capa-2);
+  color: #162235;
+  font-family: var(--f-nino);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hoja-tarea__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1b5e50;
+}
+
+.hoja-tarea__sello-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hoja-tarea__sello-marca strong {
+  font: 800 18px / 1.15 var(--f-ui);
+  color: #1b5e50;
+}
+
+.hoja-tarea__sello-marca span {
+  font: 600 13px / 1.2 var(--f-ui);
+  color: #475569;
+}
+
+.hoja-tarea__meta-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #1b5e50;
+  background: #f0faf6;
+  color: #1b5e50;
+  font: 700 13px / 1.2 var(--f-ui);
+}
+
+.hoja-tarea__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font: 400 15px / 1.4 var(--f-ui);
+}
+
+.hoja-tarea__datos p {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.hoja-tarea__linea-inline {
+  display: inline-block;
+  min-width: 130px;
+  border-bottom: 1.5px solid #334155;
+}
+
+.hoja-tarea__intro h1 {
+  margin: 0;
+  font: 700 22px / 1.2 var(--f-nino);
+  color: #162235;
+}
+
+.hoja-tarea__tema {
+  margin: 4px 0 0;
+  font: 700 14.5px / 1.3 var(--f-ui);
+  color: #1b5e50;
+}
+
+.hoja-tarea__instruccion {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.88);
+  border: 1.5px dashed #64748b;
+  font: 400 15px / 1.45 var(--f-nino);
+  color: #1e293b;
+}
+
+.hoja-tarea__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hoja-tarea__ejercicio {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.92);
+  border: 1.5px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  break-inside: avoid;
+}
+
+.hoja-tarea__ejercicio--fila {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hoja-tarea__enunciado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font: 700 18px / 1.25 var(--f-nino);
+}
+
+.hoja-tarea__num {
+  color: #1b5e50;
+  min-width: 24px;
+}
+
+.hoja-tarea__op,
+.hoja-tarea__palabra {
+  font: 700 20px / 1.2 var(--f-nino);
+  color: #0f172a;
+}
+
+.hoja-tarea__caja-resp {
+  display: inline-block;
+  width: 68px;
+  height: 36px;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  background: #ffffff;
+}
+
+.hoja-tarea__recta {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  position: relative;
+  padding-top: 12px;
+}
+
+.hoja-tarea__recta::before {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 18px;
+  height: 2px;
+  background: #334155;
+}
+
+.hoja-tarea__recta-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font: 700 13px / 1 var(--f-ui);
+  color: #334155;
+}
+
+.hoja-tarea__recta-raya {
+  width: 2px;
+  height: 12px;
+  background: #334155;
+  position: relative;
+  z-index: 1;
+}
+
+.hoja-tarea__bloques {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hoja-tarea__decena {
+  display: grid;
+  grid-template-columns: repeat(5, 18px);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1.5px solid #1b5e50;
+  background: #f0faf6;
+}
+
+.hoja-tarea__cuadro {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #1b5e50;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.hoja-tarea__mas {
+  font: 800 20px / 1 var(--f-ui);
+  color: #334155;
+}
+
+.hoja-tarea__dibujo-mini {
+  flex: 1;
+  min-width: 160px;
+  min-height: 54px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px dashed #64748b;
+  font: 500 13px / 1.3 var(--f-ui);
+  color: #64748b;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hoja-tarea__silabas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hoja-tarea__silaba-caja {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 2px solid #1b5e50;
+  background: #f0faf6;
+  font: 700 18px / 1.2 var(--f-nino);
+}
+
+.hoja-tarea__flecha {
+  color: #475569;
+}
+
+.hoja-tarea__renglon-corto {
+  display: inline-block;
+  flex: 1;
+  min-width: 120px;
+  height: 28px;
+  border-bottom: 2px solid #334155;
+}
+
+.hoja-tarea__renglon-doble {
+  height: 26px;
+  border-bottom: 1.5px solid #334155;
+  position: relative;
+}
+
+.hoja-tarea__renglon-doble::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed #94a3b8;
+}
+
+.hoja-tarea__memoria-izq {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hoja-tarea__pista {
+  margin: 0;
+  font: 400 13.5px / 1.3 var(--f-ui);
+  color: #475569;
+}
+
+.hoja-tarea__caja-dibujo {
+  width: 96px;
+  min-height: 82px;
+  border-radius: 10px;
+  border: 1.5px dashed #64748b;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 6px;
+  font: 600 12px / 1 var(--f-ui);
+  color: #64748b;
+  flex: none;
+}
+
+.hoja-tarea__pie {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1.5px solid #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font: 600 14px / 1.35 var(--f-ui);
+  color: #1e293b;
+  break-inside: avoid;
+}
+
+.hoja-tarea__caritas {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hoja-tarea__caritas span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+}
+
+.hoja-tarea__firma {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Aviso suave de modo sin internet y sincronización de cola */
+.aviso-sin-internet {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff9e8;
+  border: 1.5px solid #e0be6b;
+  color: #5c4200;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--f-nino);
+}
+
+.aviso-sin-internet--familia {
+  border-radius: var(--r-control);
+  font-family: var(--f-ui);
+}
+
+.aviso-sin-internet--ok {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.aviso-sin-internet__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.aviso-sin-internet__txt strong {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.aviso-sin-internet__txt span {
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
+/* Aviso de protección automática y bloque "Quitar a este niño de este celular" */
+.zfamilia__dispositivo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-color: rgb(180 56 68 / 0.28);
+  background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
+}
+
+.zfamilia__dispositivo-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zfamilia__dispositivo-txt h2 {
+  margin: 0;
+  font: 700 18px / 1.25 var(--f-ui);
+  color: var(--texto);
+}
+
+.zfamilia__dispositivo-txt p {
+  margin: 0;
+  font: 400 15px / 1.48 var(--f-ui);
+  color: var(--texto-2);
+}
+
+.zfamilia__boton-peligro {
+  min-height: var(--toque);
+  padding: 0 18px;
+  border-radius: var(--r-control);
+  border: 1.5px solid #b43844;
+  background: #fdf2f3;
+  color: #9e2632;
+  font: 700 15.5px / 1.2 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.zfamilia__boton-peligro:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.zfamilia__proteccion {
+  margin: 0;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 500 13.5px / 1.4 var(--f-ui);
+  color: var(--texto-3);
+  text-align: center;
+}
+
+.zfamilia__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 18px;
+  background: rgb(25 32 48 / 0.56);
+  display: grid;
+  place-items: center;
+}
+
+.zfamilia__modal-caja {
+  width: min(100%, 460px);
+  padding: 22px 20px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--linea-fuerte);
+  box-shadow: var(--capa-3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zfamilia__modal-caja h2 {
+  margin: 0;
+  font: 800 20px / 1.2 var(--f-ui);
+  color: var(--texto);
+}
+
+.zfamilia__modal-caja p {
+  margin: 0;
+  font: 400 15px / 1.5 var(--f-ui);
+  color: var(--texto-2);
+}
+
+.zfamilia__modal-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.zfamilia__modal-acciones .zfamilia__boton-peligro,
+.zfamilia__modal-acciones .zfamilia__volver {
+  width: 100%;
+  justify-content: center;
+}
+
+@media screen and (min-width: 640px) {
+  .zfamilia__dispositivo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .zfamilia__dispositivo-txt {
+    flex: 1;
+    min-width: 0;
+  }
+  .zfamilia__dispositivo .zfamilia__boton-peligro {
+    align-self: center;
+    flex: none;
+  }
+  .zfamilia__modal-acciones {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .zfamilia__modal-acciones .zfamilia__boton-peligro,
+  .zfamilia__modal-acciones .zfamilia__volver {
+    width: auto;
+    flex: 1;
+  }
+}
+
+@media print {
+  .zfamilia {
+    height: auto;
+    overflow: visible;
+    background: #ffffff;
+  }
+  .zfamilia__barra,
+  .zfamilia__pestanas,
+  .buzon__subtabs,
+  .zfamilia__aviso-demo,
+  .zfamilia__dispositivo,
+  .zfamilia__proteccion,
+  .zfamilia__modal,
+  .zfamilia button,
+  .hoja-tarea__barra-pantalla,
+  .aviso-sin-internet {
+    display: none !important;
+  }
+  .zfamilia--imprimiendo-tarea .zfamilia__cuerpo {
+    display: none !important;
+  }
+  .hoja-tarea-overlay {
+    position: static;
+    inset: auto;
+    overflow: visible;
+    background: transparent;
+    padding: 0;
+    display: block;
+  }
+  .hoja-tarea {
+    max-width: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12mm 12mm 12mm 18mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

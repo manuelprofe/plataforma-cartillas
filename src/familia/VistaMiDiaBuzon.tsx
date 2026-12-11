@@ -1,13 +1,21 @@
 // Pantallas de la familia: "Mi día" y "Buzón de familias" (ficha docs/fichas/mi-dia-y-buzon.md).
 // Se cargan bajo demanda desde Familia.tsx para no sumar peso a la portada del niño.
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { SpeakerHigh, WifiSlash } from '@phosphor-icons/react';
 import './miDia.css';
-import { callar, decir } from '../audio';
+import { activarAudio, callar, decir, sonar } from '../audio';
 import { rutaCartilla } from '../cartillas';
 import { dibujo } from '../marca';
 import { hayNube } from '../perfiles';
 import { INVITADO } from '../progreso';
 import { infoUniforme, UniformeSvg } from '../UniformeSvg';
+import {
+  actualizarCacheMiDia,
+  estaSinInternet,
+  leerMiDiaEnCache,
+  miDia as cargarMiDia,
+  useEstadoConexion,
+} from './datosFamilia';
 import {
   ahoraColombia,
   DIAS_ESCOLARES,
@@ -89,22 +97,49 @@ export function VistaMiDiaBuzon({
   apodo,
   cartillaId,
   idiomaVoz,
+  datosEjemplo,
+  ocultarAvisoOffline = false,
+  modoNino = false,
 }: {
   vista: 'mi-dia' | 'buzon';
   estudianteId: string;
   apodo: string;
   cartillaId: string;
   idiomaVoz: string;
+  /** Datos locales de respaldo cuando todavía no hay conexión o migración aplicada. */
+  datosEjemplo?: DatosMiDiaFamilia;
+  /** Si el contenedor padre ya muestra el aviso "Sin internet: viendo lo último guardado". */
+  ocultarAvisoOffline?: boolean;
+  /** Cuando se abre desde la Casa del niño: usa tono infantil y oculta acciones de adultos. */
+  modoNino?: boolean;
 }) {
   const sinTarjeta = estudianteId === INVITADO;
+  const conexion = useEstadoConexion(estudianteId);
   const [estado, setEstado] = useState<{
     cargando: boolean;
     datos: DatosMiDiaFamilia | null | undefined;
     error: string;
-  }>({
-    cargando: !sinTarjeta && hayNube,
-    datos: undefined,
-    error: '',
+    esEjemplo: boolean;
+    desdeCache: boolean;
+  }>(() => {
+    const cache = leerMiDiaEnCache(estudianteId);
+    if (cache) {
+      return {
+        cargando: false,
+        datos: cache.datos,
+        error: '',
+        esEjemplo: cache.esEjemplo,
+        desdeCache: estaSinInternet(),
+      };
+    }
+    const modoEjemploInicial = Boolean(datosEjemplo && (sinTarjeta || !hayNube));
+    return {
+      cargando: !sinTarjeta && hayNube && !estaSinInternet(),
+      datos: modoEjemploInicial ? datosEjemplo : undefined,
+      error: '',
+      esEjemplo: modoEjemploInicial,
+      desdeCache: false,
+    };
   });
   const [titulos, setTitulos] = useState<Record<string, string>>({});
   const [version, setVersion] = useState(0);
@@ -112,30 +147,71 @@ export function VistaMiDiaBuzon({
   useEffect(() => callar, []);
 
   useEffect(() => {
-    if (sinTarjeta || !hayNube) {
-      setEstado({ cargando: false, datos: undefined, error: '' });
-      return;
-    }
     let vivo = true;
-    setEstado((e) => ({ ...e, cargando: true, error: '' }));
-    import('../nube')
-      .then((n) => n.miDiaFamilia(estudianteId))
-      .then((datos) => {
+    const cache = leerMiDiaEnCache(estudianteId);
+    if (cache) {
+      setEstado((e) => ({
+        ...e,
+        cargando: false,
+        datos: cache.datos,
+        error: '',
+        esEjemplo: cache.esEjemplo,
+        desdeCache: estaSinInternet(),
+      }));
+    } else if (!sinTarjeta && hayNube && !estaSinInternet()) {
+      setEstado((e) => ({ ...e, cargando: true, error: '', esEjemplo: false, desdeCache: false }));
+    }
+
+    void cargarMiDia(estudianteId, cartillaId)
+      .then((res) => {
         if (!vivo) return;
-        setEstado({ cargando: false, datos, error: '' });
+        const datosFinales = res.esEjemplo && datosEjemplo ? datosEjemplo : res.datos;
+        if (res.esEjemplo && datosEjemplo) {
+          actualizarCacheMiDia(estudianteId, datosEjemplo, true);
+        }
+        setEstado({
+          cargando: false,
+          datos: datosFinales,
+          error: '',
+          esEjemplo: res.esEjemplo,
+          desdeCache: Boolean(res.desdeCache),
+        });
       })
       .catch(() => {
         if (!vivo) return;
+        const respaldo = leerMiDiaEnCache(estudianteId);
+        if (respaldo) {
+          setEstado({
+            cargando: false,
+            datos: respaldo.datos,
+            error: '',
+            esEjemplo: respaldo.esEjemplo,
+            desdeCache: true,
+          });
+          return;
+        }
+        if (datosEjemplo) {
+          setEstado({
+            cargando: false,
+            datos: datosEjemplo,
+            error: '',
+            esEjemplo: true,
+            desdeCache: true,
+          });
+          return;
+        }
         setEstado({
           cargando: false,
           datos: undefined,
           error: 'No pudimos cargar los datos del colegio en este momento, así que revise su conexión e intente de nuevo.',
+          esEjemplo: false,
+          desdeCache: false,
         });
       });
     return () => {
       vivo = false;
     };
-  }, [estudianteId, sinTarjeta, version]);
+  }, [estudianteId, cartillaId, sinTarjeta, version, datosEjemplo, conexion.sinInternet]);
 
   const cartillaParaTemas = estado.datos?.cartilla_id || cartillaId;
   useEffect(() => {
@@ -148,20 +224,39 @@ export function VistaMiDiaBuzon({
   }, [cartillaParaTemas, estado.datos?.temas?.length]);
 
   const alActualizarDatos = (cambio: (prev: DatosMiDiaFamilia) => DatosMiDiaFamilia) => {
-    setEstado((prev) => (prev.datos ? { ...prev, datos: cambio(prev.datos) } : prev));
+    setEstado((prev) => {
+      if (!prev.datos) return prev;
+      const nuevos = cambio(prev.datos);
+      actualizarCacheMiDia(estudianteId, nuevos, prev.esEjemplo);
+      return { ...prev, datos: nuevos };
+    });
   };
+
+  const mostrarBannerOffline = !ocultarAvisoOffline && (conexion.sinInternet || estado.desdeCache);
 
   if (vista === 'mi-dia') {
     return (
-      <MiDiaFamilia
+      <>
+        {mostrarBannerOffline && (
+          <div className="aviso-sin-internet" role="status" aria-live="polite" style={{ marginBottom: 14 }}>
+            <WifiSlash size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+            <div className="aviso-sin-internet__txt">
+              <strong>Sin internet: viendo lo último guardado</strong>
+              <span>Apenas vuelva la señal se actualizarán los avisos y el horario del grupo.</span>
+            </div>
+          </div>
+        )}
+        <MiDiaFamilia
         estudianteId={estudianteId}
         apodo={apodo}
         idiomaVoz={idiomaVoz}
         sinTarjeta={sinTarjeta}
+        esEjemplo={estado.esEjemplo}
         cargando={estado.cargando}
         datos={estado.datos}
         error={estado.error}
         titulos={titulos}
+        modoNino={modoNino}
         alReintentar={() => setVersion((v) => v + 1)}
         alMarcarLeida={(id) =>
           alActualizarDatos((d) => ({
@@ -172,24 +267,37 @@ export function VistaMiDiaBuzon({
           }))
         }
       />
+      </>
     );
   }
 
   return (
-    <BuzonFamilia
-      estudianteId={estudianteId}
-      idiomaVoz={idiomaVoz}
-      sinTarjeta={sinTarjeta}
-      cargando={estado.cargando}
-      datos={estado.datos}
-      error={estado.error}
-      alNuevoMensaje={(msg) =>
-        alActualizarDatos((d) => ({
-          ...d,
-          mensajes: [msg, ...d.mensajes],
-        }))
-      }
-    />
+    <>
+      {mostrarBannerOffline && (
+        <div className="aviso-sin-internet" role="status" aria-live="polite" style={{ marginBottom: 14 }}>
+          <WifiSlash size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+          <div className="aviso-sin-internet__txt">
+            <strong>Sin internet: viendo lo último guardado</strong>
+            <span>Cuando vuelva la señal podrá enviar nuevos mensajes al docente.</span>
+          </div>
+        </div>
+      )}
+      <BuzonFamilia
+        estudianteId={estudianteId}
+        idiomaVoz={idiomaVoz}
+        sinTarjeta={sinTarjeta}
+        esEjemplo={estado.esEjemplo}
+        cargando={estado.cargando}
+        datos={estado.datos}
+        error={estado.error}
+        alNuevoMensaje={(msg) =>
+          alActualizarDatos((d) => ({
+            ...d,
+            mensajes: [msg, ...d.mensajes],
+          }))
+        }
+      />
+    </>
   );
 }
 
@@ -204,10 +312,12 @@ function MiDiaFamilia({
   apodo,
   idiomaVoz,
   sinTarjeta,
+  esEjemplo,
   cargando,
   datos,
   error,
   titulos,
+  modoNino = false,
   alReintentar,
   alMarcarLeida,
 }: {
@@ -215,10 +325,12 @@ function MiDiaFamilia({
   apodo: string;
   idiomaVoz: string;
   sinTarjeta: boolean;
+  esEjemplo: boolean;
   cargando: boolean;
   datos: DatosMiDiaFamilia | null | undefined;
   error: string;
   titulos: Record<string, string>;
+  modoNino?: boolean;
   alReintentar: () => void;
   alMarcarLeida: (id: string) => void;
 }) {
@@ -243,6 +355,8 @@ function MiDiaFamilia({
   const uniforme = filaVisible ? infoUniforme(filaVisible.uniforme) : null;
 
   const leerEnVozAlta = () => {
+    activarAudio();
+    sonar('toque');
     if (leyendo) {
       callar();
       setLeyendo(false);
@@ -278,13 +392,21 @@ function MiDiaFamilia({
   };
 
   const confirmarLectura = async (novedadId: string) => {
+    activarAudio();
     setErrorLectura('');
+    if (esEjemplo) {
+      sonar('acierto');
+      alMarcarLeida(novedadId);
+      return;
+    }
     setMarcandoId(novedadId);
     try {
       const nube = await import('../nube');
       await nube.marcarNovedadLeida(novedadId, estudianteId);
+      sonar('acierto');
       alMarcarLeida(novedadId);
     } catch {
+      sonar('intenta');
       setErrorLectura('No se pudo guardar la confirmación de lectura, así que revise su conexión e intente de nuevo.');
     } finally {
       setMarcandoId(null);
@@ -292,7 +414,7 @@ function MiDiaFamilia({
   };
 
   return (
-    <section className="fmidia" aria-label="Mi día">
+    <section className={`fmidia${modoNino ? ' fmidia--nino' : ''}`} aria-label="Mi día">
       <div className="fmidia__tarjeta">
         <p className="fmidia__fecha">{fechaLargaCo(fechaHoy)}</p>
         {datos?.grupo && (
@@ -301,29 +423,41 @@ function MiDiaFamilia({
           </p>
         )}
 
-        {!sinTarjeta && datos && (
+        {datos && (
           <button
             type="button"
             className="fmidia__goma-voz"
             aria-pressed={leyendo}
             onClick={leerEnVozAlta}
           >
-            <img src={dibujo('goma-saludar')} alt="" width="36" height="46" />
-            <span>{leyendo ? 'Detener la lectura de Goma' : 'Goma lee mi día en voz alta'}</span>
+            <img
+              src={dibujo('goma-saludar')}
+              alt=""
+              width="36"
+              height="46"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+            <span>{leyendo ? 'Detener a Goma' : 'Goma lee mi día en voz alta'}</span>
           </button>
         )}
       </div>
 
-      {sinTarjeta ? (
+      {sinTarjeta && !esEjemplo ? (
         <div className="fmidia__tarjeta">
           <p>
-            Para ver el uniforme del día, las horas de entrada y salida, los temas de clase y las novedades del docente, primero ingrese con la tarjeta escolar del niño desde la pantalla de inicio.
+            {modoNino
+              ? 'Cuando entres con tu tarjeta del colegio, verás aquí tu uniforme, tus horas y los avisos de tu profe.'
+              : 'Para ver el uniforme del día, las horas de entrada y salida, los temas de clase y las novedades del docente, primero ingrese con la tarjeta escolar del niño desde la pantalla de inicio.'}
           </p>
         </div>
-      ) : !hayNube ? (
+      ) : !hayNube && !esEjemplo ? (
         <div className="fmidia__tarjeta">
           <p>
-            Esta copia de la plataforma no está conectada al colegio, así que por ahora Mi día no tiene horario ni novedades activas.
+            {modoNino
+              ? 'Cuando tu colegio se conecte, aquí verás tu uniforme y los avisos del día.'
+              : 'Esta copia de la plataforma no está conectada al colegio, así que por ahora Mi día no tiene horario ni novedades activas.'}
           </p>
         </div>
       ) : cargando ? (
@@ -335,14 +469,24 @@ function MiDiaFamilia({
           <p className="fbuzon__error" role="alert">
             {error}
           </p>
-          <button type="button" className="fbuzon__accion" onClick={alReintentar}>
+          <button
+            type="button"
+            className="fbuzon__accion"
+            onClick={() => {
+              activarAudio();
+              sonar('toque');
+              alReintentar();
+            }}
+          >
             Volver a intentar
           </button>
         </div>
       ) : datos === null ? (
         <div className="fmidia__tarjeta">
           <p>
-            Mi día todavía no está activo en este colegio porque falta aplicar la actualización de la base de datos, pero mientras tanto el resumen de juegos sigue funcionando como siempre.
+            {modoNino
+              ? 'Muy pronto tu profe activará tu horario y los avisos del salón aquí.'
+              : 'Mi día se mostrará aquí apenas el colegio active el horario del grupo.'}
           </p>
         </div>
       ) : datos ? (
@@ -350,7 +494,9 @@ function MiDiaFamilia({
           <div className="fmidia__tarjeta">
             {calendario.length === 0 ? (
               <p>
-                El docente todavía no ha configurado el horario ni los uniformes de este grupo, así que apenas los guarde los verá aquí cada mañana.
+                {modoNino
+                  ? 'Apenas tu profe guarde el horario del salón, aquí verás tu uniforme de cada día.'
+                  : 'El docente todavía no ha configurado el horario ni los uniformes de este grupo, así que apenas los guarde los verá aquí cada mañana.'}
               </p>
             ) : (
               <>
@@ -361,7 +507,22 @@ function MiDiaFamilia({
                       type="button"
                       className="fmidia__dia-btn"
                       aria-pressed={diaElegido === d.dia}
-                      onClick={() => setDiaElegido(d.dia)}
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        setDiaElegido(d.dia);
+                        setLeyendo(false);
+                        const filaDia = calendario.find((c) => c.dia_semana === d.dia);
+                        if (filaDia) {
+                          const uniDia = infoUniforme(filaDia.uniforme);
+                          decir(
+                            `${d.nombre}. ${uniDia.nombre}. Entrada ${formatearHoraCo(filaDia.hora_entrada)}, salida ${formatearHoraCo(filaDia.hora_salida)}.`,
+                            idiomaVoz || 'es-CO',
+                          );
+                        } else {
+                          decir(d.nombre, idiomaVoz || 'es-CO');
+                        }
+                      }}
                     >
                       <span>{d.corto}</span>
                     </button>
@@ -370,7 +531,9 @@ function MiDiaFamilia({
 
                 {esDescansoHoy && filaVisible && (
                   <p className="fmidia__sub">
-                    Hoy no hay jornada escolar, pero aquí puede ver lo que toca el {(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}:
+                    {modoNino
+                      ? `Hoy es descanso. Mira lo que toca el ${(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}:`
+                      : `Hoy no hay jornada escolar, pero aquí puede ver lo que toca el ${(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}:`}
                   </p>
                 )}
 
@@ -394,32 +557,61 @@ function MiDiaFamilia({
 
           {datos.temas.length > 0 && (
             <div className="fmidia__tarjeta">
-              <h2>Temas de clase</h2>
-              <p className="fmidia__sub">
-                Estos son los temas que el docente tiene en la planeación del grupo para estos días.
-              </p>
+              <h2>{modoNino ? 'Lo que vemos en clase' : 'Temas de clase'}</h2>
+              {!modoNino && (
+                <p className="fmidia__sub">
+                  Estos son los temas que el docente tiene en la planeación del grupo para estos días.
+                </p>
+              )}
               <ul className="fmidia__temas">
-                {datos.temas.map((t) => (
-                  <li key={`${t.cartilla_id}-${t.tema_id}`}>
-                    <strong>{nombreTema(t, titulos)}</strong>
-                    <span className="fmidia__sub">
-                      {t.clase1 === fechaHoy
-                        ? 'Planeado para hoy (clase 1)'
-                        : t.clase2 === fechaHoy
-                          ? 'Planeado para hoy (clase 2)'
-                          : 'Tema en curso'}
-                    </span>
-                  </li>
-                ))}
+                {datos.temas.map((t) => {
+                  const nombre = nombreTema(t, titulos);
+                  const momento =
+                    t.clase1 === fechaHoy || t.clase2 === fechaHoy ? 'Para hoy' : 'En clase esta semana';
+                  return (
+                    <li key={`${t.cartilla_id}-${t.tema_id}`}>
+                      <div className="fmidia__tema-fila">
+                        <div className="fmidia__tema-txt">
+                          <strong>{nombre}</strong>
+                          <span className="fmidia__sub">
+                            {modoNino
+                              ? momento
+                              : t.clase1 === fechaHoy
+                                ? 'Planeado para hoy (clase 1)'
+                                : t.clase2 === fechaHoy
+                                  ? 'Planeado para hoy (clase 2)'
+                                  : 'Tema en curso'}
+                          </span>
+                        </div>
+                        {modoNino && (
+                          <button
+                            type="button"
+                            className="fmidia__voz-item"
+                            aria-label={`Escuchar tema ${nombre}`}
+                            onClick={() => {
+                              activarAudio();
+                              sonar('toque');
+                              decir(`${nombre}. ${momento}.`, idiomaVoz || 'es-CO');
+                            }}
+                          >
+                            <SpeakerHigh size={22} weight="duotone" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
 
           <div className="fmidia__tarjeta">
-            <h2>Novedades del muro</h2>
+            <h2>{modoNino ? 'Avisos de tu profe' : 'Novedades del muro'}</h2>
             {datos.novedades.length === 0 ? (
               <p>
-                Por ahora no hay novedades publicadas para el grupo, así que cuando el docente comparta un aviso o un cambio de rutina lo verá aquí.
+                {modoNino
+                  ? 'Hoy no hay avisos nuevos de tu profe.'
+                  : 'Por ahora no hay novedades publicadas para el grupo, así que cuando el docente comparta un aviso o un cambio de rutina lo verá aquí.'}
               </p>
             ) : (
               <ul className="fmidia__novedades">
@@ -429,23 +621,43 @@ function MiDiaFamilia({
                     className={n.es_cambio ? 'fmidia__novedad fmidia__novedad--cambio' : 'fmidia__novedad'}
                     data-cambio={n.es_cambio ? 'si' : 'no'}
                   >
-                    {n.es_cambio && <span className="fmidia__badge-cambio">Cambio importante</span>}
-                    <p className="fmidia__novedad-texto">{n.texto}</p>
-                    <p className="fmidia__sub">{fechaLargaCo(n.fecha)}</p>
-                    {n.leida ? (
-                      <p className="fmidia__leida">
-                        Lectura confirmada{n.leida_en ? ` · ${fechaHoraCo(n.leida_en)}` : ''}
-                      </p>
-                    ) : (
+                    <div className="fmidia__novedad-cabeza">
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        {n.es_cambio && <span className="fmidia__badge-cambio">Cambio importante</span>}
+                        <p className="fmidia__novedad-texto">{n.texto}</p>
+                        <p className="fmidia__sub">{fechaLargaCo(n.fecha)}</p>
+                      </div>
                       <button
                         type="button"
-                        className="fmidia__confirmar-btn"
-                        disabled={marcandoId === n.id}
-                        onClick={() => void confirmarLectura(n.id)}
+                        className="fmidia__voz-item"
+                        aria-label="Escuchar aviso"
+                        onClick={() => {
+                          activarAudio();
+                          sonar('toque');
+                          decir(
+                            `${n.es_cambio ? 'Cambio importante. ' : ''}${n.texto}`,
+                            idiomaVoz || 'es-CO',
+                          );
+                        }}
                       >
-                        {marcandoId === n.id ? 'Confirmando…' : 'Confirmar lectura'}
+                        <SpeakerHigh size={22} weight="duotone" aria-hidden="true" />
                       </button>
-                    )}
+                    </div>
+                    {!modoNino &&
+                      (n.leida ? (
+                        <p className="fmidia__leida">
+                          Lectura confirmada{n.leida_en ? ` · ${fechaHoraCo(n.leida_en)}` : ''}
+                        </p>
+                      ) : (
+                        <button
+                          type="button"
+                          className="fmidia__confirmar-btn"
+                          disabled={marcandoId === n.id}
+                          onClick={() => void confirmarLectura(n.id)}
+                        >
+                          {marcandoId === n.id ? 'Confirmando…' : 'Confirmar lectura'}
+                        </button>
+                      ))}
                   </li>
                 ))}
               </ul>
@@ -468,6 +680,7 @@ function BuzonFamilia({
   estudianteId,
   idiomaVoz,
   sinTarjeta,
+  esEjemplo,
   cargando,
   datos,
   error,
@@ -476,6 +689,7 @@ function BuzonFamilia({
   estudianteId: string;
   idiomaVoz: string;
   sinTarjeta: boolean;
+  esEjemplo: boolean;
   cargando: boolean;
   datos: DatosMiDiaFamilia | null | undefined;
   error: string;
@@ -510,19 +724,46 @@ function BuzonFamilia({
   );
 
   const abrirFormConConsulta = () => {
+    activarAudio();
+    sonar('toque');
     if (!mensaje.trim() && consulta.trim()) setMensaje(consulta.trim());
     setMostrarForm(true);
   };
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
+    activarAudio();
     const limpio = mensaje.trim();
     if (!limpio) {
+      sonar('intenta');
       setErrorEnvio('Escriba primero su mensaje para el docente.');
       return;
     }
     setErrorEnvio('');
     setAvisoEnvio(null);
+    if (esEjemplo) {
+      sonar('acierto');
+      const respuestaAuto = horarioEstado.fueraHorario ? horarioEstado.mensajeAuto : null;
+      const mensajeLocal: MensajeBuzon = {
+        id: `demo-buzon-${Date.now()}`,
+        mensaje: limpio,
+        estado: 'pendiente',
+        fuera_horario: horarioEstado.fueraHorario,
+        respuesta_automatica: respuestaAuto,
+        respuesta: null,
+        creado: new Date().toISOString(),
+        respondido_en: null,
+      };
+      alNuevoMensaje(mensajeLocal);
+      setMensaje('');
+      setConsulta('');
+      setAvisoEnvio(
+        mensajeLocal.fuera_horario && respuestaAuto
+          ? { texto: respuestaAuto, auto: true }
+          : { texto: 'Su mensaje de ejemplo quedó guardado en esta vista previa del canal privado con el docente.' },
+      );
+      return;
+    }
     setEnviando(true);
     try {
       const nube = await import('../nube');
@@ -534,6 +775,7 @@ function BuzonFamilia({
         fuera_horario: creado.fuera_horario || horarioEstado.fueraHorario,
         respuesta_automatica: respuestaAuto,
       };
+      sonar('acierto');
       alNuevoMensaje(mensajeFinal);
       setMensaje('');
       setConsulta('');
@@ -543,19 +785,28 @@ function BuzonFamilia({
           : { texto: 'Su mensaje ya llegó a la bandeja privada del docente, quien le responderá dentro de la jornada escolar.' },
       );
     } catch {
+      sonar('intenta');
       setErrorEnvio('No pudimos enviar su mensaje en este momento, así que revise la conexión e intente de nuevo.');
     } finally {
       setEnviando(false);
     }
   };
 
-  const puedeEscribir = !sinTarjeta && hayNube && Boolean(datos);
+  const puedeEscribir = (esEjemplo || (!sinTarjeta && hayNube)) && Boolean(datos);
 
   return (
     <section className="fmidia" aria-label="Buzón de familias">
       <div className="fmidia__tarjeta">
         <div className="fbuzon__goma-cabeza">
-          <img src={dibujo('goma-saludar')} alt="" width="48" height="61" />
+          <img
+            src={dibujo('goma-saludar')}
+            alt=""
+            width="48"
+            height="61"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
           <div>
             <h2>Pregúntele primero a Goma</h2>
             <p className="fmidia__sub">
@@ -586,7 +837,11 @@ function BuzonFamilia({
                     <button
                       type="button"
                       className="fbuzon__accion fbuzon__accion--claro"
-                      onClick={() => decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO')}
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO');
+                      }}
                     >
                       Escuchar respuesta de Goma
                     </button>
@@ -609,7 +864,11 @@ function BuzonFamilia({
                     type="button"
                     className="fbuzon__faq-btn"
                     aria-expanded={abierta}
-                    onClick={() => setAbiertaFaq(abierta ? '' : p.id)}
+                    onClick={() => {
+                      activarAudio();
+                      sonar('toque');
+                      setAbiertaFaq(abierta ? '' : p.id);
+                    }}
                   >
                     {p.pregunta}
                   </button>
@@ -619,7 +878,11 @@ function BuzonFamilia({
                       <button
                         type="button"
                         className="fbuzon__accion fbuzon__accion--claro"
-                        onClick={() => decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO')}
+                        onClick={() => {
+                          activarAudio();
+                          sonar('toque');
+                          decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO');
+                        }}
                       >
                         Escuchar respuesta de Goma
                       </button>
@@ -645,11 +908,11 @@ function BuzonFamilia({
       {(mostrarForm || sinRespuestaGoma || avisoEnvio) && (
         <div className="fmidia__tarjeta">
           <h2>Mensaje privado al docente</h2>
-          {sinTarjeta ? (
+          {sinTarjeta && !esEjemplo ? (
             <p>
               Para enviar un mensaje privado al docente, ingrese primero con la tarjeta escolar del niño desde la pantalla de inicio.
             </p>
-          ) : !hayNube ? (
+          ) : !hayNube && !esEjemplo ? (
             <p>
               Esta copia de la plataforma no está conectada al colegio, así que el buzón privado no está activo aquí.
             </p>
@@ -661,13 +924,21 @@ function BuzonFamilia({
             </p>
           ) : datos === null ? (
             <p>
-              El buzón privado con el docente todavía no está activo en este colegio porque falta aplicar la actualización de la base de datos, aunque las preguntas rápidas de Goma ya están disponibles arriba.
+              El buzón privado con el docente se activará cuando el colegio habilite esta opción; mientras tanto puede consultar las preguntas rápidas de Goma arriba.
             </p>
           ) : puedeEscribir ? (
             <>
               {horarioEstado.fueraHorario && !avisoEnvio && (
                 <div className="fbuzon__auto" role="status">
-                  <img src={dibujo('goma-senalar')} alt="" width="40" height="46" />
+                  <img
+                    src={dibujo('goma-senalar')}
+                    alt=""
+                    width="40"
+                    height="46"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
                   <p>
                     En este momento estamos fuera del horario escolar, pero puede dejar su mensaje y el docente le contestará {horarioEstado.cuandoResponden}{horarioEstado.cuandoResponden?.endsWith('.') ? '' : '.'}
                   </p>
@@ -705,7 +976,17 @@ function BuzonFamilia({
                   role="status"
                   data-respuesta-automatica={avisoEnvio.auto ? 'si' : 'no'}
                 >
-                  {avisoEnvio.auto && <img src={dibujo('goma-saludar')} alt="" width="40" height="51" />}
+                  {avisoEnvio.auto && (
+                    <img
+                      src={dibujo('goma-saludar')}
+                      alt=""
+                      width="40"
+                      height="51"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  )}
                   <p>{avisoEnvio.texto}</p>
                 </div>
               )}

@@ -1,29 +1,33 @@
-// Resumen para la familia: una página tranquila para el adulto, que también se imprime.
-// Abre con lo logrado y cierra con una sugerencia. Sin notas, porcentajes ni comparaciones:
-// lo que falta se nombra como "para seguir practicando" (pedagogía, ronda 1, sección 4).
-// Todo sale del progreso y del paquete de la cartilla. Aquí viven también "Empezar de nuevo",
-// los niños guardados en este celular y la entrada discreta de los adultos (esqueleto.md §1.4).
-// Se entra con un reto que un niño que no lee no resuelve.
+// Panel unificado del estudiante y la familia (/familia):
+// Abre en la Casa del niño (aspecto infantil con tarjetas parlantes y pelota rebotando sin accesorios)
+// y ofrece la tarjeta sostenida "Para la familia" hacia la zona sobria de adultos (Progreso conservado,
+// Asistencia, Notas publicadas y Buzón con canal privado + chat del grupo).
 import { lazy, Suspense, useEffect, useState } from 'react';
 import '@fontsource/outfit/latin-400.css';
-import '@fontsource/outfit/latin-500.css';
 import '@fontsource/outfit/latin-600.css';
 import '@fontsource/outfit/latin-700.css';
-import '@fontsource/outfit/latin-800.css';
-import './familia/pestanas.css';
+import { Printer, Smiley, SmileyBlank, SmileyMeh, SpeakerHigh, Stop } from '@phosphor-icons/react';
+import './familia/casa.css';
 import type { Cartilla, Palabra, Territorio } from './tipos';
-import { callar, decir, sonar } from './audio';
-import { diaDe, hayAvanceBorrado, hayRespaldoInvitado, INVITADO, perfilActivo, recuperarProgreso, useActivo, useProgreso, usarPerfil } from './progreso';
+import { activarAudio, callar, decir, sonar } from './audio';
+import {
+  diaDe,
+  hayAvanceBorrado,
+  hayRespaldoInvitado,
+  INVITADO,
+  perfilActivo,
+  recuperarProgreso,
+  useActivo,
+  useProgreso,
+  usarPerfil,
+} from './progreso';
 import { olvidarMundo } from './estadoMundo';
-import { invitadoUsado, quitarPerfil, usePerfiles } from './perfiles';
+import { invitadoUsado, usePerfiles } from './perfiles';
 import { BotonSostenido } from './BotonSostenido';
 import { navegar } from './navegacion';
+import { CasaEstudiante } from './familia/CasaEstudiante';
 
-const VistaMiDiaBuzon = lazy(() =>
-  import('./familia/VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
-);
-
-type PestanaFamilia = 'resumen' | 'mi-dia' | 'buzon';
+const ZonaFamilia = lazy(() => import('./familia/ZonaFamilia').then((m) => ({ default: m.ZonaFamilia })));
 
 interface Props {
   cartilla: Cartilla;
@@ -32,124 +36,118 @@ interface Props {
   onVolver: () => void;
   /** Borra el avance del dispositivo (ya confirmado por el adulto). */
   onBorrar: () => void;
+  /** Enlaza al juego local del niño cuando el puente decide abrir la cartilla actual. */
+  onJugar?: () => void;
+  /** Enlaza a una misión local cuando el puente abre una tarea o continúa una misión a medias. */
+  onAbrirMision?: (misionId: string, tareaId?: string) => void;
+  /** Si el acudiente entró por "Soy el acudiente", abre la zona adulta una sola vez. */
+  abrirAdultoInicial?: boolean;
+  /** Limpia el indicador transitorio apenas se abre la zona adulta. */
+  onConsumirAdultoInicial?: () => void;
 }
 
 const MAX_PRACTICAR = 3;
 const MS_BORRAR = 2000;
 const veces = (n: number) => (n === 1 ? '1 vez' : `${n} veces`);
 /** "a, b y c" */
-const lista = (partes: string[]) => (partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`);
-
-const UNIDADES = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
-const VEINTI = ['', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
-const DECENAS = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
-/** 21 a 99 sin decenas exactas, en letras. */
-const enLetras = (n: number) => (n < 30 ? VEINTI[n - 20] : `${DECENAS[Math.floor(n / 10)]} y ${UNIDADES[n % 10]}`);
-const azar = () => {
-  let n = 0;
-  while (n % 10 === 0) n = 21 + Math.floor(Math.random() * 79);
-  return n;
-};
-
-/** Reto para adultos: "Toque el número veintisiete". Al fallar, otro número; sin castigo. */
-function Reto({ onBien, onVolver }: { onBien: () => void; onVolver: () => void }) {
-  const nuevo = () => {
-    const n = azar();
-    // Distractores que se parecen: las cifras al revés y vecinos.
-    const otros = new Set<number>();
-    for (const c of [(n % 10) * 10 + Math.floor(n / 10), n + 10, n - 10, n + 1, n - 1, n + 11]) if (c !== n && c > 10 && c < 100 && otros.size < 3) otros.add(c);
-    return { n, opciones: [n, ...otros].sort(() => Math.random() - 0.5) };
-  };
-  const [reto, setReto] = useState(nuevo);
-  const [otraVez, setOtraVez] = useState(false);
-  return (
-    <div className="familia">
-      <div className="familia__hoja familia__reto">
-        <header className="familia__cabeza">
-          <h1>Para la familia</h1>
-          <button type="button" className="familia__boton" onClick={onVolver}>
-            Volver al juego
-          </button>
-        </header>
-        <p>Esta parte es para los adultos.</p>
-        <p className="familia__privacidad">
-          Así cuidamos los datos de su hijo o hija: <a href="/privacidad/">política de privacidad</a>.
-        </p>
-        <p className="familia__pregunta" aria-live="polite">
-          {otraVez ? 'Probemos con otro. ' : ''}Toque el número <strong>{enLetras(reto.n)}</strong>.
-        </p>
-        <div className="familia__numeros">
-          {reto.opciones.map((o) => (
-            <button
-              key={o}
-              type="button"
-              className="familia__numero"
-              onClick={() => {
-                if (o === reto.n) onBien();
-                else {
-                  setOtraVez(true);
-                  setReto(nuevo());
-                }
-              }}
-            >
-              {o}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+const lista = (partes: string[]) =>
+  partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
 
 export function Familia(props: Props) {
-  const [abierta, setAbierta] = useState(false);
-  return abierta ? <Resumen {...props} /> : <Reto onBien={() => setAbierta(true)} onVolver={props.onVolver} />;
-}
-
-function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
-  const progreso = useProgreso();
+  const [modo, setModo] = useState<'casa' | 'adulto'>(() => (props.abrirAdultoInicial ? 'adulto' : 'casa'));
   const activo = useActivo();
   const perfiles = usePerfiles();
-  const [leyendo, setLeyendo] = useState(false);
-  const [pestana, setPestana] = useState<PestanaFamilia>('resumen');
-  const [borrar, setBorrar] = useState(false);
-  const [aviso, setAviso] = useState('');
-  // Niño con juego sin subir que el adulto quiere quitar igual (pide confirmación).
-  const [descartando, setDescartando] = useState<string | null>(null);
-  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
-  useEffect(() => callar, []);
-  /** Cambia el niño que se ve; el mundo del mapa también se olvida para que el otro no herede posición ni brillos. */
+
+  useEffect(() => {
+    if (!props.abrirAdultoInicial) return;
+    setModo('adulto');
+    props.onConsumirAdultoInicial?.();
+    // Solo cuando se solicita abrir la zona de adultos desde la entrada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.abrirAdultoInicial]);
+
+  const ninos = [
+    ...perfiles.map((p) => ({ id: p.id, apodo: p.apodo, avatar: p.avatar })),
+    ...(invitadoUsado() || !perfiles.length || hayRespaldoInvitado()
+      ? [{ id: INVITADO, apodo: 'Sin tarjeta', avatar: undefined }]
+      : []),
+  ];
+
+  const primero = ninos[0]?.id;
+  const enLista = ninos.some((n) => n.id === activo);
+  useEffect(() => {
+    if (!enLista && primero) {
+      usarPerfil(primero);
+      olvidarMundo();
+    }
+  }, [enLista, primero]);
+
   const cambiarNino = (id: string) => {
     if (id === perfilActivo()) return;
     usarPerfil(id);
     olvidarMundo();
   };
-  // Niños de este celular: los de tarjeta y el invitado, si ya jugó.
-  const ninos = [...perfiles.map((p) => ({ id: p.id, apodo: p.apodo, avatar: p.avatar })), ...(invitadoUsado() || !perfiles.length || hayRespaldoInvitado() ? [{ id: INVITADO, apodo: 'Sin tarjeta', avatar: undefined }] : [])];
-  // Se muestra siempre el resumen de un niño de la lista (el invitado vacío no aparece en ella).
-  const primero = ninos[0]?.id;
-  const enLista = ninos.some((n) => n.id === activo);
-  useEffect(() => {
-    if (!enLista && primero) cambiarNino(primero);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enLista, primero]);
-  const imagenDe = (avatar?: string) => base + (cartilla.heroes.find((h) => h.id === avatar)?.imagen ?? cartilla.imagenes?.portada ?? '');
-  const quitar = (id: string, descartar = false) => {
-    setAviso('');
-    setDescartando(null);
-    const activoAntes = perfilActivo();
-    void quitarPerfil(id, descartar).then((r) => {
-      if (r === 'pendiente') {
-        setDescartando(id);
-        setAviso('Ese niño tiene juego sin subir, así que conéctese a internet y vuelva a intentarlo para no perderlo; además, para subirlo, el niño debe volver a entrar con su tarjeta y tener internet.');
-      } else if (activoAntes === id) olvidarMundo();
-    });
+
+  const apodoActual = ninos.find((n) => n.id === activo)?.apodo ?? 'Sin tarjeta';
+
+  const abrirJuegoLocal = () => {
+    if (props.onJugar) props.onJugar();
+    else navegar('/mapa');
   };
-  const nombreDescartando = perfiles.find((p) => p.id === descartando)?.apodo;
+
+  const abrirMisionLocal = (misionId: string, tareaId?: string) => {
+    if (props.onAbrirMision) props.onAbrirMision(misionId, tareaId);
+    else navegar(`/mision/${encodeURIComponent(misionId)}`);
+  };
+
+  if (modo === 'adulto') {
+    return (
+      <Suspense fallback={<div className="zfamilia" aria-busy="true" />}>
+        <ZonaFamilia
+          estudianteId={activo}
+          apodo={apodoActual}
+          cartillaId={props.cartilla.id}
+          idiomaVoz={props.cartilla.idiomaHistoria}
+          ninos={ninos.map((n) => ({ id: n.id, apodo: n.apodo }))}
+          onCambiarNino={cambiarNino}
+          onVolverACasa={() => setModo('casa')}
+          onNinoQuitado={() => {
+            setModo('casa');
+            olvidarMundo();
+            props.onVolver();
+          }}
+          renderProgreso={() => <ResumenProgreso {...props} />}
+        />
+      </Suspense>
+    );
+  }
+
+  return (
+    <CasaEstudiante
+      cartilla={props.cartilla}
+      territorio={props.territorio}
+      onVolver={props.onVolver}
+      onJugar={abrirJuegoLocal}
+      onAbrirMision={abrirMisionLocal}
+      onAbrirFamilia={() => setModo('adulto')}
+    />
+  );
+}
+
+function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
+  const progreso = useProgreso();
+  const activo = useActivo();
+  const [leyendo, setLeyendo] = useState(false);
+  const [borrar, setBorrar] = useState(false);
+
+  useEffect(() => callar, []);
+
+  const imagenDe = (avatar?: string) =>
+    base + (cartilla.heroes.find((h) => h.id === avatar)?.imagen ?? cartilla.imagenes?.portada ?? '');
 
   const hechas = territorio.misiones.filter((m) => progreso.misiones[m.id]);
-  const faroles = territorio.misiones.filter((m) => !m.opcional);
-  const encendidos = faroles.filter((m) => progreso.misiones[m.id]).length;
+  const principales = territorio.misiones.filter((m) => !m.opcional);
+  const completas = principales.filter((m) => progreso.misiones[m.id]).length;
 
   // Días de práctica de los últimos siete (contando hoy).
   const haceUnaSemana = new Date();
@@ -173,23 +171,29 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
   const practicar = progreso.repasar.slice(0, MAX_PRACTICAR);
 
   const sentir = [3, 2, 1].map((valor) => hechas.filter((m) => progreso.misiones[m.id].autoeval === valor).length);
-  const CARAS = ['😄', '🙂', '🤔'];
-  const NOMBRE_CARA = ['contento', 'tranquilo', 'pensativo'];
+  const NOMBRE_CARA = ['contento', 'tranquilo', 'pensativo'] as const;
 
   // La idea para hacer juntos: la del tema con más palabras por practicar; si no hay, la del último tema jugado.
   const conIdea = territorio.misiones.filter((m) => m.familia);
   const pendientes = (m: (typeof conIdea)[number]) => m.palabras.filter((p) => porRepasar.has(p.en)).length;
   const ultima = [...progreso.registro].reverse().find((e) => conIdea.some((m) => m.id === e.mision))?.mision;
-  const deLaIdea = [...conIdea].sort((a, b) => pendientes(b) - pendientes(a)).find((m) => pendientes(m) > 0) ?? conIdea.find((m) => m.id === ultima) ?? hechas.find((m) => m.familia);
+  const deLaIdea =
+    [...conIdea].sort((a, b) => pendientes(b) - pendientes(a)).find((m) => pendientes(m) > 0) ??
+    conIdea.find((m) => m.id === ultima) ??
+    hechas.find((m) => m.familia);
 
   // Las mismas frases se muestran y se leen en voz alta.
   const frases = {
-    avance: `${territorio.nombre}: terminó ${encendidos} de ${faroles.length} misiones y ya tiene ${progreso.estrellas} ${progreso.estrellas === 1 ? 'calcomanía' : 'calcomanías'}.`,
-    vecinos: progreso.ayudados.length ? `Ayudó a ${progreso.ayudados.length === 1 ? '1 vecino' : `${progreso.ayudados.length} vecinos`}.` : '',
+    avance: `${territorio.nombre}: terminó ${completas} de ${principales.length} actividades y ya tiene ${progreso.estrellas} ${progreso.estrellas === 1 ? 'calcomanía' : 'calcomanías'}.`,
+    vecinos: progreso.ayudados.length
+      ? `Ayudó a ${progreso.ayudados.length === 1 ? '1 vecino' : `${progreso.ayudados.length} vecinos`}.`
+      : '',
     dias: dias ? `Esta semana practicó ${dias === 1 ? '1 día' : `${dias} días`}.` : '',
-    repaso: repetidas.length ? `Volvió a jugar ${lista(repetidas.map((m) => `"${m.titulo}"`))}${mejoradas.length ? ' y le fue mejor que la primera vez' : ''}.` : '',
+    repaso: repetidas.length
+      ? `Volvió a jugar ${lista(repetidas.map((m) => `"${m.titulo}"`))}${mejoradas.length ? ' y le fue mejor que la primera vez' : ''}.`
+      : '',
     superadas: superadas.length ? `Ahora ya le ${superadas.length === 1 ? 'sale' : 'salen'}: ${lista(superadas)}.` : '',
-    sentir: `Al terminar las misiones eligió ${lista(sentir.map((n, i) => (n ? `${CARAS[i]} ${veces(n)}` : '')).filter(Boolean))}.`,
+    sentirVoz: `Al terminar las actividades dijo que se sintió ${lista(sentir.map((n, i) => (n ? `${NOMBRE_CARA[i]} ${veces(n)}` : '')).filter(Boolean))}.`,
     preguntar: sentir[2] > sentir[0] ? 'Si quiere, pregúntele qué le pareció difícil.' : '',
     cierre: 'Usted no necesita saber inglés, porque él o ella le enseña, y con cinco minutos basta.',
     nota: 'Las calcomanías reconocen el esfuerzo en el cuaderno; no son la nota.',
@@ -197,6 +201,8 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
   const hayCaritas = sentir.some(Boolean);
 
   const leer = () => {
+    activarAudio();
+    sonar('toque');
     if (leyendo) {
       callar();
       setLeyendo(false);
@@ -210,7 +216,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
       frases.repaso,
       frases.superadas,
       practicar.length ? `Para seguir practicando: ${lista(practicar.map((p) => p.es))}.` : 'Por ahora no hay palabras pendientes.',
-      hayCaritas ? `Al terminar las misiones dijo que se sintió ${lista(sentir.map((n, i) => (n ? `${NOMBRE_CARA[i]} ${veces(n)}` : '')).filter(Boolean))}.` : '',
+      hayCaritas ? frases.sentirVoz : '',
       frases.preguntar,
       deLaIdea?.familia ? `Una idea para hacer juntos, si tienen un ratico. ${deLaIdea.familia.idea} ${frases.cierre}` : '',
       frases.nota,
@@ -222,18 +228,28 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
   };
 
   const oir = (p: Palabra) => {
+    activarAudio();
     sonar('toque');
     setLeyendo(false);
     decir(p.en, cartilla.idiomaVoz);
   };
+
   const ficha = (p: Palabra) => (
     <li key={p.en}>
-      <img src={base + p.icono} alt="" width="36" height="36" />
+      <img
+        src={base + p.icono}
+        alt=""
+        width="36"
+        height="36"
+        onError={(e) => {
+          e.currentTarget.style.display = 'none';
+        }}
+      />
       <span>
         <strong lang="en">{p.en}</strong> <small>{p.es}</small>
       </span>
       <button type="button" className="familia__oir" onClick={() => oir(p)} aria-label={`Oír ${p.en}`}>
-        🔊
+        <SpeakerHigh size={22} weight="duotone" aria-hidden="true" />
       </button>
     </li>
   );
@@ -242,73 +258,41 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
     <div className="familia">
       <div className="familia__hoja">
         <p className="familia__imprimir-solo">
-          {cartilla.titulo} · {cartilla.materia}, grado {cartilla.grado} · {new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}
+          {cartilla.titulo} · {cartilla.materia}, grado {cartilla.grado} ·{' '}
+          {new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}
         </p>
+
         <header className="familia__cabeza">
           <h1>Lo que practicó en {cartilla.materia.toLowerCase()}</h1>
-          <button type="button" className="familia__boton" onClick={onVolver}>
-            Volver al juego
-          </button>
         </header>
 
-        {ninos.length > 1 && (
-          <div className="familia__ninos" role="group" aria-label="Ver lo de">
-            {ninos.map((n) => (
-              <button key={n.id} type="button" className="familia__nino" aria-pressed={n.id === activo} onClick={() => (callar(), setLeyendo(false), cambiarNino(n.id))}>
-                <img src={imagenDe(n.avatar)} alt="" width="48" height="48" />
-                <span>{n.apodo}</span>
-              </button>
-            ))}
+        {hechas.length === 0 ? (
+          <div className="zfamilia__card">
+            <p>
+              Todavía no hay actividades completas en esta cartilla, pero apenas termine la primera podrá consultar aquí las palabras practicadas, los repasos y una idea sencilla para compartir en casa.
+            </p>
           </div>
-        )}
-
-        <div className="familia__pestanas familia__pantalla-solo" role="tablist" aria-label="Secciones para la familia">
-          <button
-            type="button"
-            role="tab"
-            className="familia__pestana"
-            aria-selected={pestana === 'resumen'}
-            onClick={() => (callar(), setLeyendo(false), setPestana('resumen'))}
-          >
-            Resumen
-          </button>
-          <button
-            type="button"
-            role="tab"
-            className="familia__pestana"
-            aria-selected={pestana === 'mi-dia'}
-            onClick={() => (callar(), setLeyendo(false), setPestana('mi-dia'))}
-          >
-            Mi día
-          </button>
-          <button
-            type="button"
-            role="tab"
-            className="familia__pestana"
-            aria-selected={pestana === 'buzon'}
-            onClick={() => (callar(), setLeyendo(false), setPestana('buzon'))}
-          >
-            Buzón
-          </button>
-        </div>
-
-        {pestana !== 'resumen' ? (
-          <Suspense fallback={<p>Cargando…</p>}>
-            <VistaMiDiaBuzon
-              vista={pestana}
-              estudianteId={activo}
-              apodo={ninos.find((n) => n.id === activo)?.apodo ?? 'Sin tarjeta'}
-              cartillaId={cartilla.id}
-              idiomaVoz={cartilla.idiomaHistoria}
-            />
-          </Suspense>
-        ) : hechas.length === 0 ? (
-          <p>Todavía no hay misiones completas, pero cuando termine la primera, aquí verá las palabras que practicó.</p>
         ) : (
           <div className="familia__resumen">
             <div className="familia__resumen-principal">
-              <button type="button" className="familia__boton familia__boton--claro" onClick={leer} aria-pressed={leyendo}>
-                {leyendo ? '⏹ Detener' : '🔊 Escuchar este resumen'}
+              <button
+                type="button"
+                className="familia__boton familia__boton--claro"
+                onClick={leer}
+                aria-pressed={leyendo}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+              >
+                {leyendo ? (
+                  <>
+                    <Stop size={20} weight="duotone" aria-hidden="true" />
+                    <span>Detener lectura</span>
+                  </>
+                ) : (
+                  <>
+                    <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+                    <span>Escuchar este resumen</span>
+                  </>
+                )}
               </button>
               <p>
                 {frases.avance} {frases.vecinos} {frases.dias}
@@ -338,7 +322,7 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
                 {practicar.length ? (
                   <>
                     <p>
-                      Son palabras que todavía está aprendiendo. <span className="familia__pantalla-solo">Toque 🔊 para oírlas y pídale que las repita con usted.</span>
+                      Son palabras que todavía está aprendiendo, así que puede tocar el botón de sonido para oírlas y pedirle que las repita con usted.
                     </p>
                     <ul className="familia__lista">{practicar.map(ficha)}</ul>
                   </>
@@ -350,9 +334,24 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
               {hayCaritas && (
                 <section className="familia__bloque">
                   <h2>Cómo se sintió</h2>
-                  <p>
-                    {frases.sentir} {frases.preguntar}
+                  <p style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+                    {sentir[0] > 0 && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <Smiley size={22} weight="duotone" aria-hidden="true" /> Contento: {veces(sentir[0])}
+                      </span>
+                    )}
+                    {sentir[1] > 0 && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <SmileyMeh size={22} weight="duotone" aria-hidden="true" /> Tranquilo: {veces(sentir[1])}
+                      </span>
+                    )}
+                    {sentir[2] > 0 && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <SmileyBlank size={22} weight="duotone" aria-hidden="true" /> Pensativo: {veces(sentir[2])}
+                      </span>
+                    )}
                   </p>
+                  {frases.preguntar && <p>{frases.preguntar}</p>}
                 </section>
               )}
 
@@ -374,85 +373,105 @@ function Resumen({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
                 <div className="familia__renglon" />
               </div>
 
-              <button type="button" className="familia__boton" onClick={() => window.print()}>
-                Imprimir
+              <button
+                type="button"
+                className="familia__boton"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+                onClick={() => {
+                  activarAudio();
+                  sonar('toque');
+                  window.print();
+                }}
+              >
+                <Printer size={20} weight="duotone" aria-hidden="true" />
+                <span>Imprimir</span>
               </button>
             </div>
           </div>
         )}
 
         {hayAvanceBorrado() && (
-          <button type="button" className="familia__boton familia__boton--claro" onClick={() => (recuperarProgreso(), onVolver())}>
+          <button
+            type="button"
+            className="familia__boton familia__boton--claro"
+            onClick={() => {
+              activarAudio();
+              sonar('acierto');
+              recuperarProgreso();
+              onVolver();
+            }}
+          >
             Recuperar el avance que se borró
           </button>
         )}
-        {perfiles.length > 0 && (
-          <section className="familia__celular">
-            <h2>En este celular</h2>
-            <p>Niños que entraron con su tarjeta: quitar uno lo borra de este celular, pero no de su cuenta del colegio.</p>
-            <ul className="familia__lista-ninos">
-              {perfiles.map((p) => (
-                <li key={p.id}>
-                  <img src={imagenDe(p.avatar)} alt="" width="40" height="40" />
-                  <span>
-                    {p.apodo} <small>{p.grupo}</small>
-                  </span>
-                  <button type="button" className="familia__boton familia__boton--claro" onClick={() => quitar(p.id)}>
-                    Quitar de este celular
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p role="status">{aviso}</p>
-            {descartando && (
-              <button type="button" className="familia__boton familia__boton--peligro" onClick={() => setConfirmarDescarte(true)}>
-                Quitar y descartar lo pendiente
-              </button>
-            )}
-          </section>
-        )}
 
         {activo === INVITADO && (hechas.length > 0 || progreso.heroe) && (
-          <button type="button" className="enlace familia__borrar" onClick={() => setBorrar(true)}>
+          <button
+            type="button"
+            className="enlace familia__borrar"
+            onClick={() => {
+              activarAudio();
+              sonar('toque');
+              setBorrar(true);
+            }}
+          >
             Empezar de nuevo: borrar el avance de «Sin tarjeta»
           </button>
         )}
 
         <p className="familia__adultos">
-          <button type="button" className="enlace" onClick={() => navegar('/adultos')}>
+          <button
+            type="button"
+            className="enlace"
+            onClick={() => {
+              activarAudio();
+              sonar('toque');
+              navegar('/adultos');
+            }}
+          >
             ¿Es docente o directivo? Entrar
           </button>
         </p>
       </div>
 
-      {confirmarDescarte && descartando && (
-        <div className="familia__confirmar" role="alertdialog" aria-label="Quitar y descartar lo pendiente">
-          <div>
-            <p>
-              ¿Quitar a {nombreDescartando} de este celular y descartar lo que no ha subido? Esas misiones no llegarán a su cuenta del colegio desde este celular, aunque el avance que ya está en su cuenta no se toca.
-            </p>
-            <button type="button" className="familia__boton familia__boton--peligro" onClick={() => (setConfirmarDescarte(false), quitar(descartando, true))}>
-              Sí, quitar y descartar
-            </button>
-            <button type="button" className="familia__boton familia__boton--claro" onClick={() => setConfirmarDescarte(false)}>
-              No quitar
-            </button>
-          </div>
-        </div>
-      )}
-
       {borrar && (
         <div className="familia__confirmar" role="alertdialog" aria-label="Borrar el avance">
           <div>
             <p className="familia__quien">
-              <img src={imagenDe(progreso.heroe)} alt="" width="48" height="48" />
+              <img
+                src={imagenDe(progreso.heroe)}
+                alt=""
+                width="48"
+                height="48"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
               <strong>Sin tarjeta</strong>
             </p>
-            <p>¿Borrar el avance de «Sin tarjeta» en este dispositivo? Se quitan las calcomanías, el álbum y lo que lleva puesto el personaje, aunque los niños con tarjeta no se tocan y durante 7 días se puede recuperar desde esta misma pantalla.</p>
-            <BotonSostenido ms={MS_BORRAR} className="familia__boton familia__boton--peligro" onListo={onBorrar}>
+            <p>
+              ¿Borrar el avance de «Sin tarjeta» en este dispositivo? Se quitan las calcomanías, el álbum y las preferencias guardadas, aunque los niños con tarjeta no se tocan y durante 7 días se puede recuperar desde esta misma pantalla.
+            </p>
+            <BotonSostenido
+              ms={MS_BORRAR}
+              className="familia__boton familia__boton--peligro"
+              onListo={() => {
+                activarAudio();
+                sonar('toque');
+                onBorrar();
+              }}
+            >
               Borrar (mantenga presionado 2 segundos)
             </BotonSostenido>
-            <button type="button" className="familia__boton familia__boton--claro" onClick={() => setBorrar(false)}>
+            <button
+              type="button"
+              className="familia__boton familia__boton--claro"
+              onClick={() => {
+                activarAudio();
+                sonar('toque');
+                setBorrar(false);
+              }}
+            >
               No borrar
             </button>
           </div>

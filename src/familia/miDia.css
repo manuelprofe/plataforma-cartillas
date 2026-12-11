@@ -79,8 +79,9 @@
 }
 
 .fmidia__dia-btn {
-  min-height: var(--toque);
-  min-width: var(--toque);
+  min-height: 48px;
+  min-width: 0;
+  width: 100%;
   padding: 6px 2px;
   border-radius: 13px;
   border: 1.5px solid var(--z-familia-borde);
@@ -388,4 +389,82 @@
     grid-template-columns: 1fr;
     justify-items: start;
   }
+}
+
+.fmidia__tema-fila,
+.fmidia__novedad-cabeza {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fmidia__tema-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fmidia__voz-item {
+  min-width: 48px;
+  min-height: 48px;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 14px;
+  border: 1.5px solid var(--goma-borde);
+  background: var(--goma-suave);
+  color: var(--goma-tinta);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Modo infantil de "Mi día" dentro de la Casa del niño: Andika y colores cálidos. */
+.fmidia--nino {
+  font-family: var(--f-nino);
+}
+
+.fmidia--nino .fmidia__tarjeta {
+  border-color: #ecd9a8;
+  border-top-color: var(--z-nino-oro-hondo);
+}
+
+.fmidia--nino .fmidia__fecha,
+.fmidia--nino .fmidia__rutina-texto h2 {
+  font-family: var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.fmidia--nino .fmidia__sub,
+.fmidia--nino .fmidia__goma-voz,
+.fmidia--nino .fmidia__dia-btn,
+.fmidia--nino .fmidia__horas {
+  font-family: var(--f-nino);
+}
+
+.fmidia--nino .fmidia__dia-btn {
+  border-color: #e6d3a3;
+}
+
+.fmidia--nino .fmidia__dia-btn[aria-pressed='true'] {
+  background: var(--z-nino-oro);
+  border-color: var(--z-nino-oro-hondo);
+  color: var(--z-nino-tinta);
+}
+
+.fmidia--nino .fmidia__uniforme-caja {
+  background: #fff9e5;
+  border-color: #ecd9a8;
+}
+
+.fmidia--nino .fmidia__horas {
+  background: #dff6ee;
+  color: #136146;
+}
+
+.fmidia--nino .fmidia__novedad:not(.fmidia__novedad--cambio) {
+  border-color: #ecd9a8;
 }

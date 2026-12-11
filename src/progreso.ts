@@ -4,7 +4,7 @@
 // El progreso de siempre (`pc_progreso_v4`) es el del invitado: lo que había no se mueve.
 import { useSyncExternalStore } from 'react';
 import type { Palabra, Ranura } from './tipos';
-import type { DisenoPelota } from './pelotas';
+import type { ColorPelota, DisenoPelota } from './pelotas';
 
 export interface RegistroMision {
   veces: number;
@@ -76,6 +76,8 @@ export interface Progreso {
   heroe?: string;
   /** Diseño de pelota elegido por el niño en este aparato (sin cambiar la base de datos). */
   pelota?: DisenoPelota;
+  /** Color de pelota elegido por el niño en este aparato (sin accesorios). */
+  colorPelota?: ColorPelota;
   /** Estela elegida. */
   estela?: string;
   /** Accesorio que lleva puesto en cada ranura. */
@@ -387,6 +389,10 @@ export function elegirPelota(id: DisenoPelota) {
   }
 }
 
+export function elegirColorPelota(color: ColorPelota) {
+  guardar({ ...estado, colorPelota: color });
+}
+
 export function elegirEstela(id: string) {
   guardar({ ...estado, estela: id });
 }
@@ -620,6 +626,7 @@ function unirProgreso(cuenta: Progreso, otro: Progreso): Progreso {
     vistas: union(cuenta.vistas, otro.vistas),
     heroe: cuenta.heroe ?? otro.heroe,
     pelota: cuenta.pelota ?? otro.pelota,
+    colorPelota: cuenta.colorPelota ?? otro.colorPelota,
     estela: cuenta.estela ?? otro.estela,
     accesorios: cuenta.accesorios ?? otro.accesorios,
     accesoriosVistos: union(cuenta.accesoriosVistos, otro.accesoriosVistos),

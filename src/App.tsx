@@ -23,6 +23,7 @@ import { Unir } from './entrada/Unir';
 import { Disco, type Paquete } from './entrada/comun';
 import { rutaCartilla } from './cartillas';
 import { fijarCartillasEnUso, fijarMomentoSeguro } from './sinConexion';
+import { guardarMisionEnCurso, limpiarMisionEnCurso, rutaRegresoTareaHecha } from './familia/puenteJuegos';
 
 const MS_CORTINA = 420;
 /** Celular quieto este rato con más de un niño: al volver se pregunta otra vez quién juega. */
@@ -134,6 +135,12 @@ export function App() {
   const [uniendo, setUniendo] = useState(false);
   // Eligió otra materia en la puerta: al llegar esa cartilla, sigue a su mapa.
   const [aMateria, setAMateria] = useState(false);
+  // Si el niño abrió una tarea desde su casa (/familia), al terminarla vuelve a /familia?tarea-hecha=<id>.
+  const [tareaEnJuego, setTareaEnJuego] = useState<string | null>(null);
+  // Si el adulto tocó "Soy el acudiente" en "¿Quién va a jugar?", /familia abre directo en ZonaFamilia una sola vez.
+  const [abrirZonaFamilia, setAbrirZonaFamilia] = useState(false);
+  // Evita volver a redirigir automáticamente cuando el usuario regresa manualmente a "/" desde la casa.
+  const autoEntradoRef = useRef(false);
   const esperas = useRef<number[]>([]);
 
   const territorio = useMemo(() => (cartilla ? unirPeriodos(cartilla) : undefined), [cartilla]);
@@ -177,19 +184,33 @@ export function App() {
       return;
     }
     // Pasos de la entrada que se abren sin lo que necesitan (recarga): a la portada.
-    const sinDatos = (pantalla.tipo === 'materias' && materiasDe(activo).length < 2) || (pantalla.tipo === 'caras' && !grupo) || (pantalla.tipo === 'clave' && !elegido) || (pantalla.tipo === 'unir' && !uniendo && (activo === INVITADO || !preguntarSiEsSuyo(activo)));
-    if (!pantallaDe(ruta, territorio) || sinDatos || (sinHeroe && ['mapa', 'mision', 'cine'].includes(pantalla.tipo))) navegar(RUTAS.inicio, true);
+    // El niño con perfil/tarjeta ya tiene grado por su grupo: nunca entra a la pantalla de escoger grado.
+    const sinDatos = (pantalla.tipo === 'escoger' && activo !== INVITADO && !hayVistaPrevia) || (pantalla.tipo === 'materias' && materiasDe(activo).length < 2) || (pantalla.tipo === 'caras' && !grupo) || (pantalla.tipo === 'clave' && !elegido) || (pantalla.tipo === 'unir' && !uniendo && (activo === INVITADO || !preguntarSiEsSuyo(activo)));
+    if (!pantallaDe(ruta, territorio) || sinDatos || (sinHeroe && ['mapa', 'mision', 'cine'].includes(pantalla.tipo))) navegar(pantalla.tipo === 'escoger' && activo !== INVITADO ? RUTAS.familia : RUTAS.inicio, true);
   }, [ruta, cartilla, territorio, sinHeroe, pantalla.tipo, grupo, elegido, activo, uniendo]);
 
-  // Lo jugado por los niños con tarjeta sube cuando hay red, fuera de las misiones.
+  // Lo jugado por los niños con tarjeta sube cuando hay red, fuera de las misiones. La cola de la
+  // familia solo carga su módulo (y Supabase) si tiene algo pendiente, para no pesar en la primera carga.
+  const hayColaFamilia = () => {
+    try {
+      const cola = localStorage.getItem('cuaderno.familia.cache.colaResultados');
+      return !!cola && cola !== '[]';
+    } catch {
+      return false;
+    }
+  };
   useEffect(() => {
-    if (pantalla.tipo === 'mapa' || pantalla.tipo === 'inicio') {
+    if (pantalla.tipo === 'mapa' || pantalla.tipo === 'inicio' || pantalla.tipo === 'familia') {
       void sincronizar();
       void traerTareas();
+      if (hayColaFamilia()) void import('./familia/datosFamilia').then((m) => m.sincronizarPendientesFamilia()).catch(() => undefined);
     }
   }, [pantalla.tipo]);
   useEffect(() => {
-    const alVolverLaRed = () => void sincronizar();
+    const alVolverLaRed = () => {
+      void sincronizar();
+      if (hayColaFamilia()) void import('./familia/datosFamilia').then((m) => m.sincronizarPendientesFamilia()).catch(() => undefined);
+    };
     window.addEventListener('online', alVolverLaRed);
     return () => window.removeEventListener('online', alVolverLaRed);
   }, []);
@@ -212,6 +233,13 @@ export function App() {
     };
   }, [varios, territorio]);
 
+  // Guarda la última misión abierta por el niño para retomarla si sale a medias ("Seguir donde quedé").
+  useEffect(() => {
+    if (pantalla.tipo === 'mision' && mision) {
+      guardarMisionEnCurso(activo, { misionId: mision.id, cartillaId, titulo: mision.titulo });
+    }
+  }, [pantalla.tipo, mision, activo, cartillaId]);
+
   // Salir de una misión con el atrás del celular: que no siga sonando la voz del juego.
   const tipoAnterior = useRef(pantalla.tipo);
   useEffect(() => {
@@ -224,19 +252,37 @@ export function App() {
   useEffect(() => {
     let vigente = true;
     setFallo(false);
+    const claveCacheCartilla = `cuaderno.familia.cache.cartilla.${cartillaId}`;
+    const aplicarCartilla = (c: Cartilla) => {
+      // Progreso de antes de la opción B: las misiones de voz ya hechas reciben "pronunciar".
+      fijarCartilla(c.id);
+      reconocerVoz(c.territorios.flatMap((t) => t.misiones.filter((m) => m.plantilla === 'di-brilla').map((m) => m.id)));
+      configurarVoz(BASE, c.voz);
+      setCargada({ id: cartillaId, datos: c });
+      traerAvanceDe(activo, c.id);
+    };
     fetch(`${BASE}cartilla.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((c: Cartilla) => {
         if (!vigente) return;
-        // Progreso de antes de la opción B: las misiones de voz ya hechas reciben "pronunciar".
-        fijarCartilla(c.id);
-        reconocerVoz(c.territorios.flatMap((t) => t.misiones.filter((m) => m.plantilla === 'di-brilla').map((m) => m.id)));
-        configurarVoz(BASE, c.voz);
-        setCargada({ id: cartillaId, datos: c });
-        traerAvanceDe(activo, c.id);
+        try {
+          localStorage.setItem(claveCacheCartilla, JSON.stringify(c));
+        } catch {
+          /* sin espacio en almacenamiento local */
+        }
+        aplicarCartilla(c);
       })
       .catch(() => {
         if (!vigente) return;
+        try {
+          const guardada = localStorage.getItem(claveCacheCartilla);
+          if (guardada) {
+            aplicarCartilla(JSON.parse(guardada) as Cartilla);
+            return;
+          }
+        } catch {
+          /* sin caché local válida */
+        }
         // Eligió en la puerta una materia que este aparato no guardó y no hay red: vuelve a la de su grupo.
         if (activo !== INVITADO && volverAMateriaDelGrupo(activo)) {
           setAMateria(true);
@@ -268,6 +314,36 @@ export function App() {
     seguirEntrada(pendiente);
   });
 
+  // Sesión iniciada: al abrir la app con un solo niño guardado en el celular, entra directo a su
+  // casa con el saludo sin volver a pedir el PIN ni detenerse en "¿Quién va a jugar?".
+  const esperandoAutoEntrada =
+    Boolean(cartilla) &&
+    pantalla.tipo === 'inicio' &&
+    !autoEntradoRef.current &&
+    perfiles.length === 1 &&
+    !hayVistaPrevia;
+  useEffect(() => {
+    if (!cartilla || autoEntradoRef.current) return;
+    if (pantalla.tipo !== 'inicio') {
+      autoEntradoRef.current = true;
+      return;
+    }
+    autoEntradoRef.current = true;
+    if (perfiles.length === 1 && !hayVistaPrevia) {
+      const unico = perfiles[0];
+      cambiarA(unico.id);
+      if (cartillaDe(unico.id) !== cartillaId) {
+        setPendiente(unico);
+      } else {
+        if (!progresoDe(unico.id).heroe && cartilla.heroes.some((h) => h.id === unico.avatar)) {
+          elegirHeroe(unico.avatar);
+        }
+        navegar(preguntarSiEsSuyo(unico.id) ? RUTAS.unir : RUTAS.familia, true);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartilla, pantalla.tipo, perfiles.length]);
+
   // Solo en la portada, sin cortina, puede entrar una versión nueva de la app (recarga).
   useEffect(() => fijarMomentoSeguro(pantalla.tipo === 'inicio' && !cortina), [pantalla.tipo, cortina]);
 
@@ -275,13 +351,11 @@ export function App() {
   // atiende otro cambio, salvo que se pida esperar: así una cinemática que falla enseguida
   // (sin red) no deja al niño en una pantalla vacía.
   const ocupada = useRef(false);
-  const irA = (destino: Pantalla, paso: Paso = 'sumar', esperar = false) => {
+  const irARuta = (hacia: string, paso: Paso = 'sumar', esperar = false) => {
     if (ocupada.current) {
-      if (esperar) esperas.current.push(window.setTimeout(() => irA(destino, paso, true), MS_CORTINA));
+      if (esperar) esperas.current.push(window.setTimeout(() => irARuta(hacia, paso, true), MS_CORTINA));
       return;
     }
-    if (!territorio) return;
-    const hacia = rutaDe(destino, territorio);
     ocupada.current = true;
     setCortina('cierra');
     esperas.current.push(
@@ -295,6 +369,11 @@ export function App() {
         setCortina(null);
       }, MS_CORTINA * 2),
     );
+  };
+
+  const irA = (destino: Pantalla, paso: Paso = 'sumar', esperar = false) => {
+    if (!territorio) return;
+    irARuta(rutaDe(destino, territorio), paso, esperar);
   };
 
   // Lo que las pantallas de entrada toman del paquete: Goma, personajes y sus frases.
@@ -352,10 +431,10 @@ export function App() {
       setPaginaElegida(null);
     }
   };
-  /** Sin tarjeta: primero grado, materia y periodo (salvo en la vista previa de una cartilla). */
+  /** Sin tarjeta: llega a la casa del niño (/familia) y desde ahí entra a Jugar. */
   const jugarInvitado = () => {
     cambiarA(INVITADO);
-    irA(hayVistaPrevia ? destinoDe(INVITADO) : { tipo: 'escoger' });
+    irA({ tipo: 'familia' });
   };
   const escogido = (id: string, p: number) => {
     elegirCartillaInvitado(id);
@@ -367,7 +446,7 @@ export function App() {
     if (id !== cartillaId) setAMateria(true);
     else irA(destinoDe(INVITADO), 'reemplazar');
   };
-  /** Un niño con tarjeta entra: su personaje es el que le puso el docente (esqueleto.md §9, pregunta 1). */
+  /** Un niño con tarjeta entra: su personaje es el que le puso el docente y llega a su casa (/familia). */
   const entrarComo = (nino: Cara) => {
     cambiarA(nino.id);
     // Su grupo usa otra cartilla: se sigue cuando llegue (efecto de abajo).
@@ -377,10 +456,45 @@ export function App() {
   function seguirEntrada(nino: Cara) {
     if (!cartilla) return;
     if (!progresoDe(nino.id).heroe && cartilla.heroes.some((h) => h.id === nino.avatar)) elegirHeroe(nino.avatar);
-    irA(preguntarSiEsSuyo(nino.id) ? { tipo: 'unir' } : alEntrar(nino.id), pantalla.tipo === 'inicio' ? 'sumar' : 'reemplazar', true);
+    const destino: Pantalla = abrirZonaFamilia
+      ? { tipo: 'familia' }
+      : preguntarSiEsSuyo(nino.id)
+        ? { tipo: 'unir' }
+        : { tipo: 'familia' };
+    irA(destino, pantalla.tipo === 'inicio' ? 'sumar' : 'reemplazar', true);
   }
-  /** Con varias materias en su grupo, el niño pasa primero por la puerta. */
+  /** El acudiente entra desde "¿Quién va a jugar?" directo a la zona "Para la familia" del niño elegido. */
+  const abrirComoAcudiente = (nino?: Cara) => {
+    setAbrirZonaFamilia(true);
+    if (!nino) {
+      cambiarA(INVITADO);
+      irA({ tipo: 'familia' });
+      return;
+    }
+    cambiarA(nino.id);
+    if (cartillaDe(nino.id) !== cartillaId) {
+      setPendiente(nino);
+    } else {
+      if (!progresoDe(nino.id).heroe && cartilla.heroes.some((h) => h.id === nino.avatar)) elegirHeroe(nino.avatar);
+      irA({ tipo: 'familia' });
+    }
+  };
+  /** Con varias materias en su grupo, el niño pasa primero por la puerta al tocar Jugar. */
   const alEntrar = (perfil: string): Pantalla => (materiasDe(perfil).length > 1 ? { tipo: 'materias' } : destinoDe(perfil));
+  /** Abre el juego local actual (mapa, puerta de materias o selector de grado) desde el puente de juegos. */
+  const irAlJuegoLocal = () =>
+    irA(activo === INVITADO && !hayVistaPrevia && !invitadoUsado() ? { tipo: 'escoger' } : alEntrar(activo));
+  /** Abre una misión local desde la casa del niño (por tarea o para seguir donde quedó). */
+  const irAMisionDesdeCasa = (misionId: string, tareaId?: string) => {
+    const indice = territorio.misiones.findIndex((m) => m.id === misionId);
+    if (indice < 0) {
+      irAlJuegoLocal();
+      return;
+    }
+    if (sinHeroe && cartilla.heroes[0]) elegirHeroe(cartilla.heroes[0].id);
+    setTareaEnJuego(tareaId ?? null);
+    irA({ tipo: 'mision', indice });
+  };
   const materias = activo === INVITADO ? [] : materiasDe(activo);
   const pendientes = activo === INVITADO ? [] : tareasDe(activo);
   const tareaAqui = pendientes.map((t) => (t.cartilla === cartillaId ? territorio.misiones.findIndex((m) => m.id === t.mision) : -1)).find((i) => i >= 0);
@@ -389,30 +503,34 @@ export function App() {
 
   return (
     <>
-      {pantalla.tipo === 'inicio' && (
-        <Quien
-          paquete={paquete}
-          perfiles={perfiles}
-          heroeInvitado={progresoDe(INVITADO).heroe}
-          pelotaInvitado={progresoDe(INVITADO).pelota}
-          onPerfil={(p) => {
-            // Un solo niño en el celular: entra directo, sin PIN (ronda-2-docente §2.1).
-            if (perfiles.length + (invitadoUsado() ? 1 : 0) === 1) entrarComo(p);
-            else {
-              setElegido(p);
+      {pantalla.tipo === 'inicio' &&
+        (esperandoAutoEntrada ? (
+          <div className="inicio" aria-busy="true" />
+        ) : (
+          <Quien
+            paquete={paquete}
+            perfiles={perfiles}
+            heroeInvitado={progresoDe(INVITADO).heroe}
+            pelotaInvitado={progresoDe(INVITADO).pelota}
+            colorPelotaInvitado={progresoDe(INVITADO).colorPelota}
+            onPerfil={(p) => {
+              // El celular recuerda a los niños que ya entraron: entran directo sin pedir el PIN otra vez.
+              setAbrirZonaFamilia(false);
+              entrarComo(p);
+            }}
+            onInvitado={() => {
+              setAbrirZonaFamilia(false);
+              jugarInvitado();
+            }}
+            onTarjeta={() => {
+              setAbrirZonaFamilia(false);
+              setCodigoQR(undefined);
               prepararNube();
-              irA({ tipo: 'clave' });
-            }
-          }}
-          onInvitado={jugarInvitado}
-          onTarjeta={() => {
-            setCodigoQR(undefined);
-            prepararNube();
-            irA({ tipo: 'tarjeta' });
-          }}
-          onFamilia={() => irA({ tipo: 'familia' })}
-        />
-      )}
+              irA({ tipo: 'tarjeta' });
+            }}
+            onAcudiente={abrirComoAcudiente}
+          />
+        ))}
 
       {pantalla.tipo === 'tarjeta' && (
         <TarjetaCodigo
@@ -464,10 +582,10 @@ export function App() {
           }}
           onNo={() => {
             noEsMio(activo);
-            irA(alEntrar(activo), 'reemplazar');
+            irA({ tipo: 'familia' }, 'reemplazar');
           }}
           onListo={() => {
-            irA(alEntrar(activo), 'reemplazar');
+            irA({ tipo: 'familia' }, 'reemplazar');
             window.setTimeout(() => setUniendo(false), MS_CORTINA * 2);
           }}
         />
@@ -503,7 +621,14 @@ export function App() {
             cartilla={cartilla}
             territorio={territorio}
             base={BASE}
-            onVolver={() => irA({ tipo: 'inicio' }, 'volver')}
+            abrirAdultoInicial={abrirZonaFamilia}
+            onConsumirAdultoInicial={() => setAbrirZonaFamilia(false)}
+            onVolver={() => {
+              setAbrirZonaFamilia(false);
+              irA({ tipo: 'inicio' }, 'volver');
+            }}
+            onJugar={irAlJuegoLocal}
+            onAbrirMision={irAMisionDesdeCasa}
             onBorrar={() => {
               reiniciarProgreso();
               olvidarMundo();
@@ -534,7 +659,7 @@ export function App() {
       )}
 
       {pantalla.tipo === 'mapa' && heroe && (
-        <button type="button" className="cambiar-jugador" aria-label="Cambiar de jugador" onClick={() => (sonar('toque'), callar(), irA({ tipo: 'inicio' }, 'volver'))}>
+        <button type="button" className="cambiar-jugador" aria-label="Volver a mi casa" onClick={() => (sonar('toque'), callar(), irA({ tipo: 'familia' }, 'volver'))}>
           <Disco paquete={paquete} avatar={activo === INVITADO ? progreso.heroe : (perfilDe(activo)?.avatar ?? progreso.heroe)} pelota={progreso.pelota} />
         </button>
       )}
@@ -546,7 +671,7 @@ export function App() {
             tareaIcono={tareaAqui !== undefined ? BASE + territorio.misiones[tareaAqui].icono : undefined}
             canciones={hayCanciones}
             alMaterias={() => (sonar('toque'), callar(), irA({ tipo: 'materias' }))}
-            alTarea={() => tareaAqui !== undefined && (sonar('toque'), callar(), irA({ tipo: 'mision', indice: tareaAqui }))}
+            alTarea={() => tareaAqui !== undefined && (sonar('toque'), callar(), setTareaEnJuego(null), irA({ tipo: 'mision', indice: tareaAqui }))}
             alCanciones={() => (sonar('toque'), callar(), irA({ tipo: 'canciones' }))}
           />
         </Suspense>
@@ -570,7 +695,7 @@ export function App() {
                 accesorios={cartilla.accesorios ?? []}
                 base={BASE}
                 voz={cartilla.idiomaVoz}
-                onEntrar={(indice) => (setPeriodoVisto(null), irA({ tipo: 'mision', indice }))}
+                onEntrar={(indice) => (setPeriodoVisto(null), setTareaEnJuego(null), irA({ tipo: 'mision', indice }))}
                 periodoVisto={periodoVisto?.cartilla === cartillaId ? periodoVisto.p : undefined}
               />
             );
@@ -590,7 +715,7 @@ export function App() {
             base={BASE}
             vozIngles={cartilla.idiomaVoz}
             vozEspanol={cartilla.idiomaHistoria}
-            onEntrar={(indice) => irA({ tipo: 'mision', indice: antesDePagina(cartilla, pagina) + indice })}
+            onEntrar={(indice) => (setTareaEnJuego(null), irA({ tipo: 'mision', indice: antesDePagina(cartilla, pagina) + indice }))}
             onPasarPagina={
               pagina + 1 < cartilla.territorios.length
                 ? () => {
@@ -618,10 +743,20 @@ export function App() {
             vozHistoria={cartilla.idiomaHistoria}
             imagenHeroe={heroe?.imagen}
             onTerminar={() => {
+              limpiarMisionEnCurso(activo, mision.id);
               if (activo !== INVITADO) marcarTarea(activo, cartillaId, mision.id);
-              irA({ tipo: 'mapa' }, 'volver');
+              const tareaId = tareaEnJuego;
+              setTareaEnJuego(null);
+              if (tareaId) {
+                irARuta(rutaRegresoTareaHecha(tareaId), 'reemplazar');
+              } else {
+                irA({ tipo: 'familia' }, 'volver');
+              }
             }}
-            onSalir={() => irA({ tipo: 'mapa' }, 'volver')}
+            onSalir={() => {
+              setTareaEnJuego(null);
+              irA({ tipo: 'familia' }, 'volver');
+            }}
           />
         </Suspense>
       )}

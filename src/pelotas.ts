@@ -53,6 +53,80 @@ export function iconoPelota(id: DisenoPelota): string {
 
 export const AUDIO_BUM = `${import.meta.env.BASE_URL}pelota/bum.mp3`;
 
+// ---------- Colores elegibles de la pelota (sin accesorios) ----------
+
+export type ColorPelota = 'original' | 'dorado' | 'verde' | 'azul' | 'coral' | 'morado';
+
+export interface InfoColorPelota {
+  id: ColorPelota;
+  nombre: string;
+  hex: string;
+  suave: string;
+  borde: string;
+  /** Filtro suave aplicado sobre la tira WebP cuando el niño elige un color propio. */
+  filtroWebp?: string;
+}
+
+export const COLOR_PELOTA_PREDETERMINADO: ColorPelota = 'original';
+
+export const COLORES_PELOTA: readonly InfoColorPelota[] = [
+  { id: 'original', nombre: 'Clásico', hex: '#f4a62a', suave: '#fff6d8', borde: '#d98a12' },
+  {
+    id: 'dorado',
+    nombre: 'Amarillo sol',
+    hex: '#f5b800',
+    suave: '#fff5cc',
+    borde: '#c48600',
+    filtroWebp: 'sepia(0.32) saturate(1.55) hue-rotate(8deg) brightness(1.04)',
+  },
+  {
+    id: 'verde',
+    nombre: 'Verde menta',
+    hex: '#19a974',
+    suave: '#dff7ee',
+    borde: '#137a55',
+    filtroWebp: 'sepia(0.35) saturate(1.5) hue-rotate(95deg)',
+  },
+  {
+    id: 'azul',
+    nombre: 'Azul cielo',
+    hex: '#2b7de9',
+    suave: '#e3f0ff',
+    borde: '#1c59ad',
+    filtroWebp: 'sepia(0.35) saturate(1.6) hue-rotate(175deg)',
+  },
+  {
+    id: 'coral',
+    nombre: 'Coral alegre',
+    hex: '#e85d75',
+    suave: '#fde7ec',
+    borde: '#b53a51',
+    filtroWebp: 'sepia(0.35) saturate(1.6) hue-rotate(312deg)',
+  },
+  {
+    id: 'morado',
+    nombre: 'Morado uva',
+    hex: '#7e57c2',
+    suave: '#efe8fb',
+    borde: '#5a3998',
+    filtroWebp: 'sepia(0.35) saturate(1.55) hue-rotate(235deg)',
+  },
+];
+
+const IDS_COLOR_PELOTA = new Set<string>(COLORES_PELOTA.map((c) => c.id));
+
+export function esColorPelota(valor: unknown): valor is ColorPelota {
+  return typeof valor === 'string' && IDS_COLOR_PELOTA.has(valor);
+}
+
+export function colorPelotaDe(valor: unknown): ColorPelota {
+  return esColorPelota(valor) ? valor : COLOR_PELOTA_PREDETERMINADO;
+}
+
+export function infoColorPelota(id: ColorPelota): InfoColorPelota {
+  return COLORES_PELOTA.find((c) => c.id === id) ?? COLORES_PELOTA[0];
+}
+
 // ---------- Estelas desbloqueables de la pelota ----------
 
 export type IdEstelaPelota = 'numeros' | 'signos' | 'utiles' | 'colores';
@@ -94,10 +168,10 @@ export const ESTELAS_PELOTA: readonly EstelaPelota[] = [
     id: 'utiles',
     nombre: 'Útiles del salón',
     misiones: 4,
-    muestra: '✏️⭐',
-    tipo: 'emoji',
-    piezas: ['✏️', '📏', '📚', '🖍️', '⭐', '📐'],
-    colores: ['#ffcf3a', '#19c6b1', '#ff5fa2'],
+    muestra: '▲●■',
+    tipo: 'texto',
+    piezas: ['▲', '●', '■', '◆', '△', '○'],
+    colores: ['#f0a500', '#19a974', '#e85d75', '#2b7de9'],
   },
   {
     id: 'colores',

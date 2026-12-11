@@ -284,6 +284,16 @@
   background: var(--crema);
 }
 
+.disco--pelota {
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #e7cfa0;
+}
+
+.disco--pelota .pelota {
+  transform: translateY(-6px);
+}
+
 .disco img {
   width: 100%;
   height: 100%;
@@ -588,20 +598,575 @@
   }
 }
 
-/* Enlace discreto a la entrada de los adultos, debajo de "Para la familia". */
+/* ---------- Pantalla de bienvenida del estudiante y la familia (Quien.tsx) ---------- */
+
+.nino.bienvenida {
+  position: relative;
+  overflow-x: hidden;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  background: var(--fondo-cuaderno);
+  color: var(--z-nino-tinta);
+  font-family: var(--f-nino);
+}
+
+.bienvenida::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 14% 14%, rgb(25 198 177 / 0.13), transparent 72%),
+    radial-gradient(ellipse 48% 42% at 86% 18%, rgb(255 207 58 / 0.16), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 50% 92%, rgb(178 60 94 / 0.08), transparent 74%);
+  animation: bienvenida-brisa 18s ease-in-out infinite alternate;
+}
+
+.gama-baja .bienvenida::before {
+  animation: none;
+}
+
+@keyframes bienvenida-brisa {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
+  }
+}
+
+.bienvenida__marco {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bienvenida--con-ninos .bienvenida__marco {
+  gap: 12px;
+}
+
+.bienvenida__saludo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bienvenida__goma {
+  width: 132px;
+  height: auto;
+  flex: none;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: flotar 3.4s ease-in-out infinite;
+}
+
+.bienvenida__goma--fiesta {
+  transform: scale(1.05);
+}
+
+.bienvenida__globo {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.94);
+  border: 2px solid var(--goma-borde);
+  box-shadow: var(--capa-2);
+  cursor: pointer;
+}
+
+.bienvenida__titulo {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font: 700 1.32rem / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+  text-align: left;
+}
+
+.bienvenida__voz {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  width: var(--toque);
+  height: var(--toque);
+  flex: none;
+  border-radius: 18px;
+  border: 2px solid var(--goma-borde);
+  background: var(--goma-suave);
+  color: var(--goma-tinta);
+  box-shadow: 0 3px 0 rgb(178 60 94 / 0.18);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva);
+}
+
+.bienvenida__voz:hover {
+  background: #fadbe4;
+}
+
+.bienvenida__voz:active {
+  transform: translateY(2px) scale(0.96);
+}
+
+/* En celular con niños guardados, Goma y su burbuja van en fila compacta para que todo quepa sin bajar. */
+.bienvenida--con-ninos .bienvenida__saludo {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.bienvenida--con-ninos .bienvenida__goma {
+  width: 78px;
+}
+
+.bienvenida--con-ninos .bienvenida__globo {
+  border-radius: 22px 22px 22px 8px;
+  padding: 10px 10px 10px 14px;
+}
+
+.bienvenida--con-ninos .bienvenida__titulo {
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+
+.bienvenida__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bienvenida--con-ninos .bienvenida__panel {
+  gap: 12px;
+}
+
+.bienvenida__ninos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bienvenida__subtitulo {
+  margin: 0;
+  font: 700 1.12rem / 1.25 var(--f-nino);
+  color: var(--z-colegio);
+  text-align: center;
+}
+
+.bienvenida__pelotas {
+  margin-top: 0;
+  gap: 12px;
+}
+
+.bienvenida__pelotas--uno {
+  grid-template-columns: minmax(0, 236px);
+  justify-content: center;
+}
+
+.bienvenida__cara {
+  min-height: 146px;
+  padding: 12px 8px;
+  gap: 8px;
+  border-radius: 22px;
+  background: var(--superficie);
+  border: 2px solid #e7cfa0;
+  box-shadow: 0 4px 0 rgb(31 56 102 / 0.1);
+  justify-content: center;
+}
+
+.bienvenida__cara:hover {
+  border-color: var(--z-nino-oro-hondo);
+  transform: translateY(-2px);
+}
+
+.bienvenida__cara:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+.bienvenida__cara .disco {
+  width: 90px;
+  height: 90px;
+}
+
+.bienvenida__cara .cara__apodo {
+  font: 700 1.18rem / 1.15 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.bienvenida__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bienvenida__accion-fila {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.bienvenida__accion-fila > .bienvenida__btn-tarjeta,
+.bienvenida__accion-fila > .bienvenida__btn-invitado {
+  flex: 1;
+  min-width: 0;
+}
+
+.bienvenida__accion-voz {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  width: var(--toque);
+  flex: none;
+  border-radius: 18px;
+  border: 2px solid var(--z-nino-oro-hondo);
+  background: #fff4c8;
+  color: var(--z-nino-tinta);
+  box-shadow: 0 4px 0 rgb(217 148 16 / 0.35);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva);
+}
+
+.bienvenida__accion-voz:active {
+  transform: translateY(2px) scale(0.96);
+}
+
+.bienvenida__accion-voz--suave {
+  border-color: var(--linea-fuerte);
+  background: rgb(255 255 255 / 0.9);
+  color: var(--z-colegio);
+  box-shadow: none;
+}
+
+/* Botón principal amarillo y grande: "Entrar con mi tarjeta" */
+.bienvenida__btn-tarjeta {
+  min-height: 76px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffd857 0%, var(--z-nino-oro) 100%);
+  border: 2px solid var(--z-nino-oro-hondo);
+  color: var(--z-nino-tinta);
+  box-shadow: 0 6px 0 var(--z-nino-oro-hondo);
+  font: 700 1.28rem / 1.2 var(--f-nino);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--m-rapido) var(--curva), box-shadow var(--m-rapido) var(--curva);
+}
+
+.bienvenida__btn-tarjeta:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--z-nino-oro-hondo);
+}
+
+.bienvenida__btn-ico {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--z-nino-tinta);
+  color: var(--z-nino-oro);
+}
+
+.bienvenida__btn-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.bienvenida--con-ninos .bienvenida__btn-tarjeta {
+  min-height: 64px;
+  padding: 8px 16px;
+  font-size: 1.16rem;
+}
+
+.bienvenida--con-ninos .bienvenida__btn-ico {
+  width: 44px;
+  height: 44px;
+}
+
+/* Botón secundario más discreto: "Probar sin tarjeta" */
+.bienvenida__btn-invitado {
+  min-height: var(--toque);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.86);
+  border: 1.5px solid var(--linea-fuerte);
+  color: var(--texto-2);
+  font: 700 1.02rem / 1.2 var(--f-nino);
+  cursor: pointer;
+  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva), border-color var(--m-rapido) var(--curva);
+}
+
+.bienvenida__btn-invitado:hover {
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  border-color: var(--z-nino-menta-hondo);
+}
+
+.bienvenida__btn-invitado:active {
+  transform: scale(0.98);
+}
+
+/* Pie discreto en la bienvenida: "Soy el acudiente", "Cambiar quién entra" y "Soy profe o coordinador". */
+.quien__pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-top: 2px;
+}
+
+.quien__pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 10px;
+}
+
+.pie-acudiente {
+  align-self: center;
+  min-height: var(--toque);
+  padding: 0 18px;
+  border: 1.5px solid var(--z-familia-borde);
+  border-radius: 999px;
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  font-family: var(--f-nino);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.pie-acudiente--sostenido {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pie-acudiente--sostenido .sostenido__barra {
+  background: rgb(118 68 150 / 0.22);
+}
+
+.pie-acudiente__contenido {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.quien__pista-acudiente {
+  margin: 6px 0 2px;
+  max-width: 34ch;
+  font: 600 0.88rem / 1.35 var(--f-ui);
+  color: var(--z-familia);
+  text-align: center;
+}
+
+.bienvenida__voz:focus-visible,
+.bienvenida__accion-voz:focus-visible,
+.bienvenida__cara:focus-visible,
+.bienvenida__btn-tarjeta:focus-visible,
+.bienvenida__btn-invitado:focus-visible,
+.pie-acudiente:focus-visible,
+.pie-adulto:focus-visible,
+.quien__acudiente-cancelar:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.quien__acudiente-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--superficie);
+  border: 2px solid var(--z-familia-borde);
+  box-shadow: var(--capa-1);
+  font-family: var(--f-ui);
+  text-align: left;
+}
+
+.quien__acudiente-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.quien__acudiente-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--z-familia);
+}
+
+.quien__acudiente-titulo {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--texto);
+}
+
+.quien__acudiente-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.38;
+  color: var(--texto-2);
+}
+
+.quien__acudiente-cancelar {
+  min-height: var(--toque);
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  font-family: var(--f-ui);
+  font-size: 0.94rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  flex: none;
+}
+
+.cara--acudiente {
+  border-color: var(--z-familia-borde);
+}
+
+/* Enlace discreto a la entrada de los adultos, debajo de "Soy el acudiente". */
 .pie-adulto {
   align-self: center;
   min-height: var(--toque);
-  margin-top: -8px;
-  padding: 0 20px;
+  padding: 0 12px;
   border: 0;
   background: none;
   color: var(--z-profe);
-  font: inherit;
-  font-size: 0.95rem;
+  font-family: var(--f-nino);
+  font-size: 0.94rem;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+
+/* En computador (>= 900 px): dos columnas amplias, Goma a la izquierda y opciones a la derecha. */
+@media (min-width: 900px) {
+  .nino.bienvenida {
+    padding: 32px clamp(28px, 4vw, 56px);
+  }
+
+  .bienvenida__marco,
+  .bienvenida--con-ninos .bienvenida__marco {
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: minmax(320px, 0.92fr) minmax(380px, 1.08fr);
+    align-items: center;
+    gap: 32px 48px;
+  }
+
+  .bienvenida__saludo,
+  .bienvenida--con-ninos .bienvenida__saludo {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .bienvenida__goma,
+  .bienvenida--con-ninos .bienvenida__goma {
+    width: clamp(176px, 18vw, 224px);
+  }
+
+  .bienvenida__globo,
+  .bienvenida--con-ninos .bienvenida__globo {
+    border-radius: 26px;
+    padding: 18px 18px 18px 24px;
+  }
+
+  .bienvenida__titulo,
+  .bienvenida--con-ninos .bienvenida__titulo {
+    font-size: clamp(1.52rem, 2.2vw, 1.88rem);
+    line-height: 1.24;
+  }
+
+  .bienvenida__panel,
+  .bienvenida--con-ninos .bienvenida__panel {
+    padding: 28px 30px;
+    border-radius: 28px;
+    background: rgb(255 255 255 / 0.9);
+    border: 2px solid rgb(31 56 102 / 0.12);
+    box-shadow: var(--capa-2);
+    gap: 18px;
+  }
+
+  .bienvenida__subtitulo {
+    font-size: 1.22rem;
+  }
+
+  .bienvenida__cara {
+    min-height: 164px;
+    padding: 14px 10px;
+  }
+
+  .bienvenida__cara .disco {
+    width: 104px;
+    height: 104px;
+  }
+
+  .bienvenida__btn-tarjeta,
+  .bienvenida--con-ninos .bienvenida__btn-tarjeta {
+    min-height: 78px;
+    padding: 12px 20px;
+    font-size: 1.32rem;
+  }
+
+  .bienvenida--con-ninos .bienvenida__btn-ico {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@supports (backdrop-filter: blur(0px)) {
+  @media (min-width: 900px) {
+    html:not(.gama-baja) .bienvenida__panel {
+      backdrop-filter: blur(10px) saturate(1.15);
+      -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    }
+  }
 }
 
 /* Juegos cerrados al público mientras se terminan (8 dic). */
@@ -611,4 +1176,23 @@
   font-size: 1.15rem;
   line-height: 1.45;
   text-align: center;
+}
+
+html.gama-baja .bienvenida::before,
+html.gama-baja .bienvenida__goma {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida::before,
+  .bienvenida__goma {
+    animation: none;
+  }
+  .bienvenida__voz,
+  .bienvenida__accion-voz,
+  .bienvenida__cara,
+  .bienvenida__btn-tarjeta,
+  .bienvenida__btn-invitado {
+    transition: none;
+  }
 }

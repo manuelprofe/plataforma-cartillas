@@ -8,6 +8,14 @@ import { chromium, servir, URL_APP, CAPTURAS, CLAVE, conMisiones, cerrarCharla, 
 
 const url = (r) => new URL(r, URL_APP).href;
 const ruta = (p) => new URL(p.url()).pathname;
+/** Al entrar, el niño llega a su casa; desde ahí "Jugar" abre el mundo. */
+const aMundo = async (p, timeout = 30000) => {
+  await p.waitForSelector('.mundo, .casa', { timeout });
+  if (await p.locator('.casa').count()) {
+    await p.click('.casa__tarjeta--jugar');
+    await p.waitForSelector('.mundo', { timeout });
+  }
+};
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
 const foto = (p, n) => p.screenshot({ path: `${CAPTURAS}/estudiante-${n}.png` });
@@ -90,12 +98,12 @@ try {
   await p.waitForSelector('.jugar-invitado');
   await p.waitForTimeout(500);
   comprobar(!pedidos.some((r) => /nube|supabase/.test(r)), 'la primera carga de / no trae el cliente de Supabase');
-  comprobar((await p.locator('text=Jugar sin tarjeta').count()) === 1 && (await p.locator('text=Tengo una tarjeta').count()) === 1, 'sin niños con tarjeta: "Jugar sin tarjeta" y "Tengo una tarjeta"');
+  comprobar((await p.locator('text=Probar sin tarjeta').count()) === 1 && (await p.locator('text=Entrar con mi tarjeta').count()) === 1, 'sin niños con tarjeta: "Probar sin tarjeta" y "Entrar con mi tarjeta"');
   await medir(p, 'vacío');
   await foto(p, '01-vacio-390');
 
   // 2. Tarjeta: código escrito con el teclado propio, caras del grupo, Juan erra 5 veces.
-  await p.click('text=Tengo una tarjeta');
+  await p.click('text=Entrar con mi tarjeta');
   await p.waitForSelector('.teclado-codigo');
   comprobar(pedidos.some((r) => /nube/.test(r)), 'el cliente de Supabase se carga al usar la tarjeta');
   for (const l of 'K7M2X') await p.click(`.teclado-codigo button:text-is("${l}")`);
@@ -129,11 +137,11 @@ try {
   comprobar(t1.includes('Goma necesita un descanso') && t1.includes('Jugar mientras tanto') && !/bloque/i.test(t1), 'PIN errado 5 veces: descanso y "Jugar mientras tanto", sin "bloqueado"');
   await medir(p, 'descanso');
   await foto(p, '06-descanso-390');
-  await p.click('text=¿Quién va a jugar?');
+  await p.click('text=Volver a la bienvenida');
   await p.waitForSelector('.jugar-invitado');
 
   // 3. Leo: la base responde 'ayuda' → "pídele ayuda a tu profe".
-  await p.click('text=Tengo una tarjeta');
+  await p.click('text=Entrar con mi tarjeta');
   await p.waitForSelector('.tarjeta__recordado');
   comprobar((await p.locator('.tarjeta__recordado').textContent()).includes('K7M2P'), 'el celular recuerda el código del grupo');
   await p.click('.tarjeta__recordado');
@@ -144,11 +152,11 @@ try {
   const t2 = await texto(p);
   comprobar(t2.includes('Pídele ayuda a tu profe') && !/bloque/i.test(t2), "'ayuda': \"Pídele ayuda a tu profe\", sin \"bloqueado\"");
   await foto(p, '07-ayuda-390');
-  await p.click('text=¿Quién va a jugar?');
+  await p.click('text=Volver a la bienvenida');
   await p.waitForSelector('.jugar-invitado');
 
   // 4. Sara entra con su PIN; el celular tenía avance del invitado: "¿Este camino lo recorriste tú?" → Sí.
-  await p.click('text=Tengo una tarjeta');
+  await p.click('text=Entrar con mi tarjeta');
   await p.click('.tarjeta__recordado');
   await p.waitForSelector('.nino--caras');
   await p.click('.cara:has-text("Sara")');
@@ -160,7 +168,7 @@ try {
   await medir(p, 'unir');
   await foto(p, '09-unir-390');
   await p.click('.accion--si');
-  await p.waitForSelector('.mundo', { timeout: 15000 });
+  await aMundo(p, 15000);
   await p.waitForTimeout(1200);
   await cerrarCharla(p);
   const sara = await local(p, `${CLAVE}:s1`);
@@ -175,6 +183,8 @@ try {
 
   // 5. Cambiar de jugador; Thiago (otro grupo) entra por el QR de su tarjeta.
   await p.click('.cambiar-jugador');
+  await p.waitForSelector('.casa');
+  await p.click('.casa button:has-text("Inicio")');
   await p.waitForSelector('.nino--quien .cara');
   comprobar(ruta(p) === '/' && (await p.locator('.cara').count()) === 2, 'cambiar de jugador: "¿Quién va a jugar?" con Sara y el invitado');
   await foto(p, '11-quien-390');
@@ -183,7 +193,7 @@ try {
   comprobar(ruta(p) === '/tarjeta/quien', 'el QR /t/CÓDIGO lleva directo a las caras del grupo');
   await p.click('.cara:has-text("Thiago")');
   await tocarPin(p, '345');
-  await p.waitForSelector('.mundo', { timeout: 20000 });
+  await aMundo(p, 20000);
   await p.waitForTimeout(1200);
   await cerrarCharla(p);
   const thiago = await local(p, `${CLAVE}:t1`);
@@ -197,7 +207,7 @@ try {
   await p.click('.carita');
   await p.waitForTimeout(400);
   await p.click('.boton-seguir');
-  await p.waitForSelector('.mundo');
+  await aMundo(p);
   await p.waitForTimeout(800);
   const cola = await local(p, 'pc_cola_v1');
   comprobar(cola?.length === 1 && cola[0].estudiante === 't1' && cola[0].autoeval, 'sin red: la misión de Thiago queda en la cola con su carita');
@@ -205,6 +215,8 @@ try {
   await c.setOffline(false);
   await p.waitForTimeout(2000);
   await p.click('.cambiar-jugador');
+  await p.waitForSelector('.casa');
+  await p.click('.casa button:has-text("Inicio")');
   await p.waitForSelector('.nino--quien .cara');
   await p.waitForTimeout(800);
   const deThiago = registros.filter((r) => r.p_estudiante === 't1');
@@ -219,11 +231,13 @@ try {
   await p.waitForSelector('.es-errado');
   await p.waitForSelector('.nino--clave:not(.es-errado)');
   await tocarPin(p, '172');
-  await p.waitForSelector('.mundo', { timeout: 10000 });
+  await aMundo(p, 10000);
   comprobar(ruta(p) === '/mapa', 'en modo avión, un perfil ya usado entra con su PIN (y el errado se sacude)');
   await p.waitForTimeout(1000);
   await cerrarCharla(p);
   await p.click('.cambiar-jugador');
+  await p.waitForSelector('.casa');
+  await p.click('.casa button:has-text("Inicio")');
   await p.waitForSelector('.nino--quien .cara');
 
   // 8. Invitado aparte: "Sin tarjeta" lleva a elegir personaje (su avance se sumó a Sara).
@@ -236,9 +250,9 @@ try {
   await c.setOffline(false);
 
   // 9. Familia: sostener 3 s, reto para adultos y entrada de adultos.
-  await p.locator('.pie-familia').scrollIntoViewIfNeeded();
+  await p.locator('.pie-acudiente').scrollIntoViewIfNeeded();
   await foto(p, '11b-quien-tres-390');
-  const pie = await p.locator('.pie-familia').boundingBox();
+  const pie = await p.locator('.pie-acudiente').boundingBox();
   await p.mouse.move(pie.x + pie.width / 2, pie.y + pie.height / 2);
   await p.mouse.down(); await p.waitForTimeout(3300); await p.mouse.up();
   await p.waitForSelector('.familia__numeros');
@@ -271,22 +285,22 @@ try {
   comprobar(!otras.length, `sin llamadas no previstas ${otras.join(' | ')}`);
   await c.close();
 
-  // 10. Celular nuevo sin red: "Tengo una tarjeta" invita a jugar sin tarjeta. Capturas a 1280.
+  // 10. Celular nuevo sin red: "Entrar con mi tarjeta" invita a jugar sin tarjeta. Capturas a 1280.
   {
     const { c: c2, p: p2 } = await nuevo(navegador);
     await p2.goto(url('/'));
     await p2.waitForSelector('.jugar-invitado');
     await c2.setOffline(true);
-    await p2.click('text=Tengo una tarjeta');
+    await p2.click('text=Entrar con mi tarjeta');
     await p2.waitForSelector('text=hace falta internet una vez');
-    comprobar((await p2.locator('text=Jugar sin tarjeta').count()) === 1, 'celular nuevo sin red: Goma invita a jugar sin tarjeta');
+    comprobar((await p2.locator('text=Probar sin tarjeta').count()) === 1, 'celular nuevo sin red: Goma invita a jugar sin tarjeta');
     await foto(p2, '15-sin-red-390');
     await c2.setOffline(false);
     await p2.setViewportSize({ width: 1280, height: 800 });
     await p2.goto(url('/'));
     await p2.waitForSelector('.jugar-invitado');
     await foto(p2, '16-vacio-1280');
-    await p2.click('text=Tengo una tarjeta');
+    await p2.click('text=Entrar con mi tarjeta');
     await p2.waitForSelector('.teclado-codigo');
     await p2.keyboard.type('k7m2p');
     await p2.waitForSelector('.nino--caras', { timeout: 8000 });

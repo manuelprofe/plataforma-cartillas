@@ -253,8 +253,55 @@
   }
 }
 
+/* Respaldo vectorial limpio cuando la tira WebP no está presente en el entorno. */
+.pelota__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pelota__svg--rebota .pelota__svg-cuerpo {
+  transform-origin: 60px 164px;
+  animation: pelota-svg-rebote 0.85s cubic-bezier(0.32, 0.72, 0.25, 1) infinite;
+}
+
+.pelota__svg--rebota .pelota__svg-sombra {
+  transform-origin: 60px 170px;
+  animation: pelota-svg-sombra 0.85s ease-in-out infinite;
+}
+
+@keyframes pelota-svg-rebote {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1.06) scaleY(0.92);
+  }
+  45% {
+    transform: translateY(-48px) scaleX(0.96) scaleY(1.04);
+  }
+}
+
+@keyframes pelota-svg-sombra {
+  0%,
+  100% {
+    transform: scaleX(1.05);
+    opacity: 0.26;
+  }
+  45% {
+    transform: scaleX(0.62);
+    opacity: 0.12;
+  }
+}
+
+html.gama-baja .pelota--reposo .pelota__visor,
+html.gama-baja .pelota__svg--rebota .pelota__svg-cuerpo,
+html.gama-baja .pelota__svg--rebota .pelota__svg-sombra {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pelota--reposo .pelota__visor {
+  .pelota--reposo .pelota__visor,
+  .pelota__svg--rebota .pelota__svg-cuerpo,
+  .pelota__svg--rebota .pelota__svg-sombra {
     animation: none;
   }
 }

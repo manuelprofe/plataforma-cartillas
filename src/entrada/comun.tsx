@@ -1,9 +1,10 @@
 // Piezas de las pantallas de entrada del niño: Goma con su globo (tocarlo repite la frase),
-// la cara de un niño y los íconos. Todo lo que dice Goma sale del paquete (`ayudas`).
-import type { ReactNode } from 'react';
+// la cara o pelota de un niño y los íconos. Todo lo que dice Goma sale del paquete (`ayudas`).
+import { useState, type ReactNode } from 'react';
 import type { Heroe } from '../tipos';
-import { activarAudio } from '../audio';
-import { iconoPelota, type DisenoPelota } from '../pelotas';
+import { activarAudio, sonar } from '../audio';
+import { Pelota } from '../Pelota';
+import { colorPelotaDe, iconoPelota, infoColorPelota, type ColorPelota, type DisenoPelota } from '../pelotas';
 
 /** Lo que las pantallas de entrada necesitan del paquete de la cartilla. */
 export interface Paquete {
@@ -75,6 +76,7 @@ export function Globo({ paquete, clave, texto, imagen, grande = false, alTocar }
         aria-live="polite"
         onClick={() => {
           activarAudio();
+          sonar('toque');
           if (alTocar) alTocar();
           else if (clave) paquete.hablar(clave);
         }}
@@ -86,14 +88,64 @@ export function Globo({ paquete, clave, texto, imagen, grande = false, alTocar }
   );
 }
 
-/** La cara de un niño: su pelota si ya la eligió, o su personaje en un círculo. */
-export function Disco({ paquete, avatar, pelota, className = '' }: { paquete: Paquete; avatar?: string; pelota?: DisenoPelota; className?: string }) {
+function DiscoPelota({
+  pelota,
+  colorPelota,
+  className = '',
+}: {
+  pelota: DisenoPelota;
+  colorPelota?: ColorPelota;
+  className?: string;
+}) {
+  const [sinIcono, setSinIcono] = useState(false);
+  const color = colorPelotaDe(colorPelota);
+  const infoColor = infoColorPelota(color);
+
+  return (
+    <span
+      className={`disco disco--pelota ${className}`}
+      style={{
+        background: `radial-gradient(circle at 50% 35%, #ffffff 0%, ${infoColor.suave} 100%)`,
+        borderColor: infoColor.borde,
+      }}
+    >
+      {sinIcono ? (
+        <Pelota diseno={pelota} color={color} tam={62} rebotando={false} sonido={false} mostrarEstela={false} />
+      ) : (
+        <img
+          src={iconoPelota(pelota)}
+          alt=""
+          width="128"
+          height="128"
+          draggable={false}
+          style={{
+            objectFit: 'contain',
+            padding: '8px',
+            ...(infoColor.filtroWebp ? { filter: infoColor.filtroWebp } : {}),
+          }}
+          onError={() => setSinIcono(true)}
+        />
+      )}
+    </span>
+  );
+}
+
+/** La cara de un niño: su pelota (con diseño y color), o su personaje en un círculo. */
+export function Disco({
+  paquete,
+  avatar,
+  pelota,
+  colorPelota,
+  className = '',
+}: {
+  paquete: Paquete;
+  avatar?: string;
+  pelota?: DisenoPelota;
+  colorPelota?: ColorPelota;
+  className?: string;
+}) {
   if (pelota) {
-    return (
-      <span className={`disco ${className}`}>
-        <img src={iconoPelota(pelota)} alt="" width="128" height="128" draggable={false} style={{ objectFit: 'contain', padding: '6px' }} />
-      </span>
-    );
+    return <DiscoPelota key={`${pelota}-${colorPelota ?? 'original'}`} pelota={pelota} colorPelota={colorPelota} className={className} />;
   }
   const heroe = paquete.heroes.find((h) => h.id === avatar);
   // Se encuadra la cara con el ancla que el paquete ya trae para los accesorios.

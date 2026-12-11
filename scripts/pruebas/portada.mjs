@@ -26,7 +26,7 @@ try {
     await p.waitForSelector('.portada .soy-estudiante');
     await p.waitForTimeout(1500);
     comprobar(await p.locator('.portada__cinta img').count() >= 4, `${ancho}: los mapas pasan al fondo`);
-    comprobar(await p.evaluate(() => getComputedStyle(document.querySelector('.portada__cinta')).animationName) === 'po-cinta', `${ancho}: el fondo se mueve`);
+    comprobar(await p.evaluate(() => document.documentElement.classList.contains('gama-baja') ? getComputedStyle(document.querySelector('.portada__cinta')).animationName === 'none' : getComputedStyle(document.querySelector('.portada__cinta')).animationName === 'po-cinta'), `${ancho}: el fondo se mueve (y se queda quieto en gama baja)`);
     comprobar(!(await desborde(p)), `${ancho}: sin desborde`);
     comprobar((await toque(p)) >= 48, `${ancho}: toques de 48 px o más (${Math.round(await toque(p))})`);
     await p.screenshot({ path: `${CAPTURAS}/portada-${ancho}.png` });
@@ -37,7 +37,7 @@ try {
       await p.reload();
       await p.waitForSelector('.jugar-invitado');
       comprobar(!(await p.locator('.portada').count()), 'al volver, el estudiante no ve otra vez la portada');
-      await p.click('.pie-adulto');
+      await p.click('.pie-adulto:has-text("Soy profe o coordinador")');
       await p.waitForURL('**/adultos');
       await p.waitForSelector('h1');
       comprobar(new URL(p.url()).pathname === '/adultos', 'el enlace discreto lleva a la entrada de adultos');

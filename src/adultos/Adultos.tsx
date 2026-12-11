@@ -763,7 +763,7 @@ const COLEGIO: Seccion[] = [
   { ruta: '/colegio/avance', etiqueta: 'Avance', icono: 'uso' },
   { ruta: '/colegio/docentes', etiqueta: 'Docentes', icono: 'grupos' },
   { ruta: '/colegio/planeaciones', etiqueta: 'Planeaciones', icono: 'planear' },
-  { ruta: '/colegio/cierre', etiqueta: 'Cierre', icono: 'cierre' },
+  { ruta: '/colegio/cierre', etiqueta: 'Cierre', icono: 'cierre', solo: 'computador' },
   { ruta: '/colegio/cuenta', etiqueta: 'Cuenta', icono: 'cuenta' },
 ];
 

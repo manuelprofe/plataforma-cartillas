@@ -54,6 +54,9 @@ try {
     await p.goto(url('/colegio'));
     await p.waitForSelector('h1:has-text("Hoy en el colegio")');
     await p.waitForSelector('text=Para atender hoy');
+    comprobar(await p.locator('.inicio-atencion > article').count() === 3, `${ancho}: máximo 3 avisos a la vista`);
+    await p.screenshot({ path: `${CAPTURAS}/inicio-colegio-${ancho}-arriba.png` });
+    await p.locator('button:has-text("Ver los otros")').click();
     const texto = await p.locator('main').innerText();
     comprobar(/Buen(os|as) (días|tardes|noches)/.test(texto), `${ancho}: saluda según la hora`);
     comprobar(texto.includes('1 planeación por revisar'), `${ancho}: planeaciones por revisar`);

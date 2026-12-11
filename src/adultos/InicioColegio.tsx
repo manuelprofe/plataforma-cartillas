@@ -1,7 +1,7 @@
 // Inicio del coordinador o rector (/colegio): "Hoy en el colegio".
 // Muestra en pocos segundos qué requiere atención hoy, 3–4 cifras semanales del colegio y los
 // accesos directos en cuadrícula. Nunca muestra nombres de niños ni rankings de docentes.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import './inicioColegio.css';
 import { Boton, Encabezado, Enlace, Panel, SeccionTarjetas, TarjetaNav, Vacio } from './base';
 import { textoAccion, useCarga, useTitulo } from './comun';
@@ -173,6 +173,7 @@ function ParaAtenderHoy({
 }) {
   const [reenviandoId, setReenviandoId] = useState<string | null>(null);
   const [avisoInv, setAvisoInv] = useState<{ ok: boolean; texto: string }>();
+  const [mostrarTodos, setMostrarTodos] = useState(false);
 
   const porRevisar = entregas?.filter((e) => e.estado === 'por-revisar').length ?? 0;
 
@@ -206,13 +207,270 @@ function ParaAtenderHoy({
     }
   };
 
-  const hayAlgo =
-    porRevisar > 0 ||
-    vencidas.length > 0 ||
-    pendientes.length > 0 ||
-    alertas.sinPractica.length > 0 ||
-    alertas.sinAutorizaciones.length > 0 ||
-    alertas.sinPlan.length > 0;
+  // Avisos ordenados por importancia (se muestran máximo 3 por defecto).
+  const avisos: { clave: string; nodo: ReactNode }[] = [];
+
+  if (porRevisar > 0) {
+    avisos.push({
+      clave: 'por-revisar',
+      nodo: (
+        <article key="por-revisar" className="inicio-accion inicio-accion--prioritaria">
+          <div className="inicio-accion__arriba">
+            <Enlace ruta="/colegio/planeaciones" className="inicio-accion__info inicio-accion__fila-enlace">
+              <span className="inicio-accion__ico" aria-hidden="true">
+                <Icono nombre="planear" />
+              </span>
+              <span className="inicio-accion__texto">
+                <span className="inicio-accion__titulo">
+                  {porRevisar === 1 ? '1 planeación por revisar' : `${porRevisar} planeaciones por revisar`}
+                </span>
+                <span className="meta">
+                  {porRevisar === 1
+                    ? 'Un docente entregó su planeación y espera su revisión.'
+                    : 'Hay entregas de sus docentes esperando su revisión.'}
+                </span>
+              </span>
+              <span className="inicio-accion__flecha" aria-hidden="true">
+                <Icono nombre="siguiente" tam={18} />
+              </span>
+            </Enlace>
+            <div className="inicio-accion__botones inicio-accion__botones--solo-pc">
+              <Boton variante="primario" icono="planear" ruta="/colegio/planeaciones">
+                Revisar
+              </Boton>
+            </div>
+          </div>
+        </article>
+      ),
+    });
+  }
+
+  if (vencidas.length > 0) {
+    const tieneDosBotones = reenviables.length > 0;
+    avisos.push({
+      clave: 'vencidas',
+      nodo: (
+        <article
+          key="vencidas"
+          className={`inicio-accion${tieneDosBotones ? ' inicio-accion--botones-abajo' : ''}`}
+        >
+          <div className="inicio-accion__arriba">
+            <Enlace ruta="/colegio/docentes" className="inicio-accion__info inicio-accion__fila-enlace">
+              <span className="inicio-accion__ico inicio-accion__ico--aviso" aria-hidden="true">
+                <Icono nombre="buzon" />
+              </span>
+              <span className="inicio-accion__texto">
+                <span className="inicio-accion__titulo">
+                  {vencidas.length === 1
+                    ? '1 invitación de docente vencida'
+                    : `${vencidas.length} invitaciones de docentes vencidas`}
+                </span>
+                <span className="meta">
+                  {vencidas.length === 1
+                    ? vencidas[0].del_dueno
+                      ? `El enlace de ${vencidas[0].nombre} (${vencidas[0].correo}) venció y lo envió administración, así que puede pedir que lo renueven.`
+                      : `El enlace de ${vencidas[0].nombre} (${vencidas[0].correo}) superó los 14 días, así que puede reenviarlo ahora mismo.`
+                    : 'Estos enlaces superaron los 14 días y conviene reenviarlos para que puedan entrar.'}
+                </span>
+              </span>
+              <span className="inicio-accion__flecha" aria-hidden="true">
+                <Icono nombre="siguiente" tam={18} />
+              </span>
+            </Enlace>
+            <div
+              className={`inicio-accion__botones${!tieneDosBotones ? ' inicio-accion__botones--solo-pc' : ' inicio-accion__botones--con-reenvio'}`}
+            >
+              {reenviables.length > 0 && (
+                <Boton
+                  variante="primario"
+                  icono="buzon"
+                  disabled={sinRed || reenviandoId !== null}
+                  onClick={() => void ejecutarReenvio(reenviables)}
+                >
+                  {reenviandoId
+                    ? 'Reenviando…'
+                    : reenviables.length === 1
+                      ? 'Reenviar'
+                      : 'Reenviar todas'}
+                </Boton>
+              )}
+              <span className="inicio-accion__solo-pc">
+                <Boton variante="secundario" ruta="/colegio/docentes">
+                  Ir a Docentes
+                </Boton>
+              </span>
+            </div>
+          </div>
+          {avisoInv && (
+            <p
+              className={`inicio-accion__aviso mensaje ${avisoInv.ok ? 'mensaje--ok' : 'mensaje--error'}`}
+              role={avisoInv.ok ? 'status' : 'alert'}
+            >
+              {avisoInv.texto}
+            </p>
+          )}
+          {vencidas.length > 1 && (
+            <details className="inicio-desplegable">
+              <summary className="inicio-desplegable__resumen">
+                <span>Ver las {vencidas.length} invitaciones vencidas</span>
+                <span className="inicio-desplegable__flecha" aria-hidden="true">
+                  <Icono nombre="siguiente" tam={18} />
+                </span>
+              </summary>
+              <ul className="inicio-desplegable__lista">
+                {vencidas.map((inv) => (
+                  <li key={inv.id} className="inicio-desplegable__item">
+                    <span className="inicio-desplegable__item-texto">
+                      <strong>{inv.nombre}</strong>
+                      <span className="meta">
+                        {inv.correo}
+                        {inv.del_dueno ? ' · enviada por administración' : ''}
+                      </span>
+                    </span>
+                    {!inv.del_dueno && (
+                      <Boton
+                        variante="secundario"
+                        disabled={sinRed || reenviandoId !== null}
+                        onClick={() => void ejecutarReenvio([inv])}
+                      >
+                        {reenviandoId === inv.id ? 'Reenviando…' : 'Reenviar'}
+                      </Boton>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </article>
+      ),
+    });
+  }
+
+  if (pendientes.length > 0) {
+    avisos.push({
+      clave: 'pendientes',
+      nodo: (
+        <article key="pendientes" className="inicio-accion">
+          <div className="inicio-accion__arriba">
+            <Enlace ruta="/colegio/docentes" className="inicio-accion__info inicio-accion__fila-enlace">
+              <span className="inicio-accion__ico" aria-hidden="true">
+                <Icono nombre="companero" />
+              </span>
+              <span className="inicio-accion__texto">
+                <span className="inicio-accion__titulo">
+                  {pendientes.length === 1
+                    ? '1 invitación de docente pendiente'
+                    : `${pendientes.length} invitaciones de docentes pendientes`}
+                </span>
+                <span className="meta">
+                  {pendientes.length === 1
+                    ? `${pendientes[0].nombre} todavía no ha aceptado el correo de acceso.`
+                    : 'Estos docentes todavía no han aceptado su correo de invitación.'}
+                </span>
+              </span>
+              <span className="inicio-accion__flecha" aria-hidden="true">
+                <Icono nombre="siguiente" tam={18} />
+              </span>
+            </Enlace>
+            <div className="inicio-accion__botones inicio-accion__botones--solo-pc">
+              <Boton variante="secundario" icono="grupos" ruta="/colegio/docentes">
+                Ir a Docentes
+              </Boton>
+            </div>
+          </div>
+          {pendientes.length > 1 && (
+            <details className="inicio-desplegable">
+              <summary className="inicio-desplegable__resumen">
+                <span>Ver invitaciones pendientes ({pendientes.length})</span>
+                <span className="inicio-desplegable__flecha" aria-hidden="true">
+                  <Icono nombre="siguiente" tam={18} />
+                </span>
+              </summary>
+              <ul className="inicio-desplegable__lista">
+                {pendientes.map((inv) => (
+                  <li key={inv.id} className="inicio-desplegable__item">
+                    <span className="inicio-desplegable__item-texto">
+                      <strong>{inv.nombre}</strong>
+                      <span className="meta">{inv.correo}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </article>
+      ),
+    });
+  }
+
+  if (alertas.sinPractica.length > 0) {
+    avisos.push({
+      clave: 'sin-practica',
+      nodo: (
+        <TarjetaGruposAlerta
+          key="sin-practica"
+          icono="uso"
+          aviso
+          titulo={
+            alertas.sinPractica.length === 1
+              ? '1 grupo sin práctica esta semana'
+              : `${alertas.sinPractica.length} grupos sin práctica esta semana`
+          }
+          detalle="Ningún niño con cuenta registró práctica en los últimos 7 días."
+          grupos={alertas.sinPractica}
+          etiquetaBoton="Ver avance"
+          ruta="/colegio/avance"
+        />
+      ),
+    });
+  }
+
+  if (alertas.sinAutorizaciones.length > 0) {
+    avisos.push({
+      clave: 'sin-autorizaciones',
+      nodo: (
+        <TarjetaGruposAlerta
+          key="sin-autorizaciones"
+          icono="escudo"
+          aviso
+          titulo={
+            alertas.sinAutorizaciones.length === 1
+              ? '1 grupo con menos de 5 autorizaciones'
+              : `${alertas.sinAutorizaciones.length} grupos con menos de 5 autorizaciones`
+          }
+          detalle="Por privacidad no se muestran cifras hasta completar al menos 5 autorizaciones firmadas."
+          grupos={alertas.sinAutorizaciones}
+          etiquetaBoton="Ver en Docentes"
+          ruta="/colegio/docentes"
+        />
+      ),
+    });
+  }
+
+  if (alertas.sinPlan.length > 0) {
+    avisos.push({
+      clave: 'sin-plan',
+      nodo: (
+        <TarjetaGruposAlerta
+          key="sin-plan"
+          icono="calendario"
+          titulo={
+            alertas.sinPlan.length === 1
+              ? '1 grupo sin temas en el plan'
+              : `${alertas.sinPlan.length} grupos sin temas en el plan`
+          }
+          detalle="Todavía no tienen fechas ni temas registrados en el plan del grupo."
+          grupos={alertas.sinPlan}
+          etiquetaBoton="Ver avance"
+          ruta="/colegio/avance"
+        />
+      ),
+    });
+  }
+
+  const MAX_VISIBLES = 3;
+  const visibles = mostrarTodos ? avisos : avisos.slice(0, MAX_VISIBLES);
+  const ocultos = Math.max(0, avisos.length - MAX_VISIBLES);
 
   return (
     <section className="inicio-colegio__seccion" aria-labelledby="inicio-atencion-titulo">
@@ -220,7 +478,7 @@ function ParaAtenderHoy({
         <h2 id="inicio-atencion-titulo">Para atender hoy</h2>
       </div>
 
-      {!hayAlgo ? (
+      {avisos.length === 0 ? (
         <div className="inicio-al-dia" role="status">
           <span className="inicio-al-dia__ico" aria-hidden="true">
             <Icono nombre="guardado" tam={24} />
@@ -233,221 +491,31 @@ function ParaAtenderHoy({
           </div>
         </div>
       ) : (
-        <div className="inicio-atencion">
-          {/* 1. Planeaciones por revisar */}
-          {porRevisar > 0 && (
-            <article className="inicio-accion inicio-accion--prioritaria">
-              <div className="inicio-accion__arriba">
-                <div className="inicio-accion__info">
-                  <span className="inicio-accion__ico" aria-hidden="true">
-                    <Icono nombre="planear" />
-                  </span>
-                  <div className="inicio-accion__texto">
-                    <span className="inicio-accion__titulo">
-                      {porRevisar === 1 ? '1 planeación por revisar' : `${porRevisar} planeaciones por revisar`}
-                    </span>
-                    <span className="meta">
-                      {porRevisar === 1
-                        ? 'Un docente entregó su planeación y espera su revisión.'
-                        : 'Hay entregas de sus docentes esperando su revisión.'}
-                    </span>
-                  </div>
-                </div>
-                <div className="inicio-accion__botones">
-                  <Boton variante="primario" icono="planear" ruta="/colegio/planeaciones">
-                    Revisar
-                  </Boton>
-                </div>
-              </div>
-            </article>
+        <>
+          <div className="inicio-atencion">{visibles.map((a) => a.nodo)}</div>
+          {ocultos > 0 && (
+            <button
+              type="button"
+              className="inicio-atencion__mas"
+              aria-expanded={mostrarTodos}
+              onClick={() => setMostrarTodos((v) => !v)}
+            >
+              <span>
+                {mostrarTodos
+                  ? 'Mostrar solo los 3 avisos principales'
+                  : ocultos === 1
+                    ? 'Ver el otro aviso'
+                    : `Ver los otros ${ocultos} avisos`}
+              </span>
+              <span
+                className={`inicio-atencion__flecha${mostrarTodos ? ' inicio-atencion__flecha--abierta' : ''}`}
+                aria-hidden="true"
+              >
+                <Icono nombre="siguiente" tam={18} />
+              </span>
+            </button>
           )}
-
-          {/* 2a. Invitaciones de docentes vencidas */}
-          {vencidas.length > 0 && (
-            <article className="inicio-accion">
-              <div className="inicio-accion__arriba">
-                <div className="inicio-accion__info">
-                  <span className="inicio-accion__ico inicio-accion__ico--aviso" aria-hidden="true">
-                    <Icono nombre="buzon" />
-                  </span>
-                  <div className="inicio-accion__texto">
-                    <span className="inicio-accion__titulo">
-                      {vencidas.length === 1
-                        ? '1 invitación de docente vencida'
-                        : `${vencidas.length} invitaciones de docentes vencidas`}
-                    </span>
-                    <span className="meta">
-                      {vencidas.length === 1
-                        ? vencidas[0].del_dueno
-                          ? `El enlace de ${vencidas[0].nombre} (${vencidas[0].correo}) venció y lo envió administración, así que puede pedir que lo renueven.`
-                          : `El enlace de ${vencidas[0].nombre} (${vencidas[0].correo}) superó los 14 días, así que puede reenviarlo ahora mismo.`
-                        : 'Estos enlaces superaron los 14 días y conviene reenviarlos para que puedan entrar.'}
-                    </span>
-                  </div>
-                </div>
-                <div className="inicio-accion__botones">
-                  {reenviables.length > 0 && (
-                    <Boton
-                      variante="primario"
-                      icono="buzon"
-                      disabled={sinRed || reenviandoId !== null}
-                      onClick={() => void ejecutarReenvio(reenviables)}
-                    >
-                      {reenviandoId
-                        ? 'Reenviando…'
-                        : reenviables.length === 1
-                          ? 'Reenviar'
-                          : 'Reenviar todas'}
-                    </Boton>
-                  )}
-                  <Boton variante="secundario" ruta="/colegio/docentes">
-                    Ir a Docentes
-                  </Boton>
-                </div>
-              </div>
-              {avisoInv && (
-                <p
-                  className={`inicio-accion__aviso mensaje ${avisoInv.ok ? 'mensaje--ok' : 'mensaje--error'}`}
-                  role={avisoInv.ok ? 'status' : 'alert'}
-                >
-                  {avisoInv.texto}
-                </p>
-              )}
-              {vencidas.length > 1 && (
-                <details className="inicio-desplegable">
-                  <summary className="inicio-desplegable__resumen">
-                    <span>Ver las {vencidas.length} invitaciones vencidas</span>
-                    <span className="inicio-desplegable__flecha" aria-hidden="true">
-                      <Icono nombre="siguiente" tam={18} />
-                    </span>
-                  </summary>
-                  <ul className="inicio-desplegable__lista">
-                    {vencidas.map((inv) => (
-                      <li key={inv.id} className="inicio-desplegable__item">
-                        <span className="inicio-desplegable__item-texto">
-                          <strong>{inv.nombre}</strong>
-                          <span className="meta">
-                            {inv.correo}
-                            {inv.del_dueno ? ' · enviada por administración' : ''}
-                          </span>
-                        </span>
-                        {!inv.del_dueno && (
-                          <Boton
-                            variante="secundario"
-                            disabled={sinRed || reenviandoId !== null}
-                            onClick={() => void ejecutarReenvio([inv])}
-                          >
-                            {reenviandoId === inv.id ? 'Reenviando…' : 'Reenviar'}
-                          </Boton>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-            </article>
-          )}
-
-          {/* 2b. Invitaciones de docentes pendientes */}
-          {pendientes.length > 0 && (
-            <article className="inicio-accion">
-              <div className="inicio-accion__arriba">
-                <div className="inicio-accion__info">
-                  <span className="inicio-accion__ico" aria-hidden="true">
-                    <Icono nombre="companero" />
-                  </span>
-                  <div className="inicio-accion__texto">
-                    <span className="inicio-accion__titulo">
-                      {pendientes.length === 1
-                        ? '1 invitación de docente pendiente'
-                        : `${pendientes.length} invitaciones de docentes pendientes`}
-                    </span>
-                    <span className="meta">
-                      {pendientes.length === 1
-                        ? `${pendientes[0].nombre} todavía no ha aceptado el correo de acceso.`
-                        : 'Estos docentes todavía no han aceptado su correo de invitación.'}
-                    </span>
-                  </div>
-                </div>
-                <div className="inicio-accion__botones">
-                  <Boton variante="secundario" icono="grupos" ruta="/colegio/docentes">
-                    Ir a Docentes
-                  </Boton>
-                </div>
-              </div>
-              {pendientes.length > 1 && (
-                <details className="inicio-desplegable">
-                  <summary className="inicio-desplegable__resumen">
-                    <span>Ver invitaciones pendientes ({pendientes.length})</span>
-                    <span className="inicio-desplegable__flecha" aria-hidden="true">
-                      <Icono nombre="siguiente" tam={18} />
-                    </span>
-                  </summary>
-                  <ul className="inicio-desplegable__lista">
-                    {pendientes.map((inv) => (
-                      <li key={inv.id} className="inicio-desplegable__item">
-                        <span className="inicio-desplegable__item-texto">
-                          <strong>{inv.nombre}</strong>
-                          <span className="meta">{inv.correo}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-            </article>
-          )}
-
-          {/* 3a. Grupos sin práctica esta semana */}
-          {alertas.sinPractica.length > 0 && (
-            <TarjetaGruposAlerta
-              icono="uso"
-              aviso
-              titulo={
-                alertas.sinPractica.length === 1
-                  ? '1 grupo sin práctica esta semana'
-                  : `${alertas.sinPractica.length} grupos sin práctica esta semana`
-              }
-              detalle="Ningún niño con cuenta registró práctica en los últimos 7 días."
-              grupos={alertas.sinPractica}
-              etiquetaBoton="Ver avance"
-              ruta="/colegio/avance"
-            />
-          )}
-
-          {/* 3b. Grupos con menos de 5 niños autorizados */}
-          {alertas.sinAutorizaciones.length > 0 && (
-            <TarjetaGruposAlerta
-              icono="escudo"
-              aviso
-              titulo={
-                alertas.sinAutorizaciones.length === 1
-                  ? '1 grupo con menos de 5 autorizaciones'
-                  : `${alertas.sinAutorizaciones.length} grupos con menos de 5 autorizaciones`
-              }
-              detalle="Por privacidad no se muestran cifras hasta completar al menos 5 autorizaciones firmadas."
-              grupos={alertas.sinAutorizaciones}
-              etiquetaBoton="Ver en Docentes"
-              ruta="/colegio/docentes"
-            />
-          )}
-
-          {/* 3c. Grupos sin temas en el plan */}
-          {alertas.sinPlan.length > 0 && (
-            <TarjetaGruposAlerta
-              icono="calendario"
-              titulo={
-                alertas.sinPlan.length === 1
-                  ? '1 grupo sin temas en el plan'
-                  : `${alertas.sinPlan.length} grupos sin temas en el plan`
-              }
-              detalle="Todavía no tienen fechas ni temas registrados en el plan del grupo."
-              grupos={alertas.sinPlan}
-              etiquetaBoton="Ver avance"
-              ruta="/colegio/avance"
-            />
-          )}
-        </div>
+        </>
       )}
     </section>
   );
@@ -473,19 +541,22 @@ function TarjetaGruposAlerta({
   return (
     <article className="inicio-accion">
       <div className="inicio-accion__arriba">
-        <div className="inicio-accion__info">
+        <Enlace ruta={ruta} className="inicio-accion__info inicio-accion__fila-enlace">
           <span
             className={aviso ? 'inicio-accion__ico inicio-accion__ico--aviso' : 'inicio-accion__ico'}
             aria-hidden="true"
           >
             <Icono nombre={icono} />
           </span>
-          <div className="inicio-accion__texto">
+          <span className="inicio-accion__texto">
             <span className="inicio-accion__titulo">{titulo}</span>
             <span className="meta">{detalle}</span>
-          </div>
-        </div>
-        <div className="inicio-accion__botones">
+          </span>
+          <span className="inicio-accion__flecha" aria-hidden="true">
+            <Icono nombre="siguiente" tam={18} />
+          </span>
+        </Enlace>
+        <div className="inicio-accion__botones inicio-accion__botones--solo-pc">
           <Boton variante="secundario" ruta={ruta}>
             {etiquetaBoton}
           </Boton>
@@ -522,7 +593,7 @@ function ColegioEstaSemana({ grupos, entregas }: { grupos: Cifra[]; entregas: En
   const porRevisar = entregas?.filter((e) => e.estado === 'por-revisar').length ?? 0;
   return (
     <section className="inicio-colegio__seccion" aria-labelledby="inicio-semana-titulo">
-      <div className="inicio-colegio__cabeza">
+      <div className="inicio-colegio__cabeza inicio-colegio__cabeza--semana">
         <h2 id="inicio-semana-titulo">El colegio esta semana</h2>
         <Enlace ruta="/colegio/avance" className="inicio-colegio__enlace">
           Ver tablero completo
@@ -562,43 +633,46 @@ function ColegioEstaSemana({ grupos, entregas }: { grupos: Cifra[]; entregas: En
 function SeccionIrA({ entregas }: { entregas: Entrega[] | null }) {
   const porRevisar = entregas?.filter((e) => e.estado === 'por-revisar').length ?? 0;
   return (
-    <SeccionTarjetas titulo="Ir a">
-      <TarjetaNav
-        ruta="/colegio/avance"
-        ilustracion="informe"
-        icono="uso"
-        titulo="Avance"
-        detalle="Tablero por grado, Excel e impresión"
-      />
-      <TarjetaNav
-        ruta="/colegio/docentes"
-        ilustracion="grupo"
-        icono="grupos"
-        titulo="Docentes"
-        detalle="Equipo, invitaciones y grupos"
-      />
-      <TarjetaNav
-        ruta="/colegio/planeaciones"
-        ilustracion="planear"
-        icono="planear"
-        titulo="Planeaciones"
-        cifra={porRevisar > 0 ? `${porRevisar} por revisar` : undefined}
-        detalle="Entregas de sus docentes"
-      />
-      <TarjetaNav
-        ruta="/colegio/cierre"
-        icono="cierre"
-        titulo="Cierre"
-        detalle="Cierre del año escolar"
-      />
-      <TarjetaNav
-        ruta="/colegio/cuenta"
-        ilustracion="cuenta"
-        icono="cuenta"
-        titulo="Cuenta"
-        detalle="Sesión e identidad del colegio"
-      />
-    </SeccionTarjetas>
+    <div className="inicio-ir-a">
+      <SeccionTarjetas titulo="Ir a">
+        <TarjetaNav
+          ruta="/colegio/avance"
+          ilustracion="informe"
+          icono="uso"
+          titulo="Avance"
+          detalle="Tablero por grado, Excel e impresión"
+        />
+        <TarjetaNav
+          ruta="/colegio/docentes"
+          ilustracion="grupo"
+          icono="grupos"
+          titulo="Docentes"
+          detalle="Equipo, invitaciones y grupos"
+        />
+        <TarjetaNav
+          ruta="/colegio/planeaciones"
+          ilustracion="planear"
+          icono="planear"
+          titulo="Planeaciones"
+          cifra={porRevisar > 0 ? `${porRevisar} por revisar` : undefined}
+          detalle="Entregas de sus docentes"
+        />
+        <TarjetaNav
+          ruta="/colegio/cierre"
+          ilustracion="mi-mes"
+          icono="cierre"
+          titulo="Cierre"
+          detalle="Cierre del año escolar"
+        />
+        <TarjetaNav
+          ruta="/colegio/cuenta"
+          ilustracion="cuenta"
+          icono="cuenta"
+          titulo="Cuenta"
+          detalle="Sesión e identidad del colegio"
+        />
+      </SeccionTarjetas>
+    </div>
   );
 }
 
@@ -634,7 +708,7 @@ function EsqueletoInicio() {
         </div>
       </div>
 
-      <div className="inicio-colegio__seccion" aria-hidden="true">
+      <div className="inicio-colegio__seccion inicio-ir-a" aria-hidden="true">
         <span className="inicio-esqueleto__titulo" />
         <div className="tarjetas-rejilla">
           {[0, 1, 2, 3, 4].map((i) => (

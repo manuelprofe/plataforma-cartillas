@@ -31,8 +31,15 @@ del profe, junto al de planeaciones y al de juegos (idea de Manuel del 12 dic, i
 - *Artística:* **dibujar con guía** (cuadrícula para copiar, terminar la otra mitad simétrica, punto a punto),
   **colorear** (por números o libre con los personajes y paisajes de Norte de Santander), recortar y armar (máscaras,
   títeres de dedo y plegados) y mezcla de colores.
-- *Para todas:* laberinto con los personajes, encontrar las diferencias, autoevaluación con caritas al pie y
-  certificado o diploma del tema.
+- *Pasatiempos para todas las materias:* sopa de letras y crucigrama con las palabras del tema (también en inglés),
+  laberinto con los personajes, encontrar las diferencias, mensaje secreto con código de dibujos, sudoku de dibujos
+  o números (4×4 para los pequeños), pinta según el resultado, pirámide y cuadro mágico de sumas, adivinanzas con
+  dibujo, ordenar la historia en viñetas, une los puntos, bingo y dominó para recortar, tangram y mandalas.
+- *Para todas:* autoevaluación con caritas al pie y certificado o diploma del tema.
+
+**Imágenes:** casi todo se dibuja solo (números, letras, cuadrículas, sopas y crucigramas). Las imágenes las genera
+Manuel en Gemini en blanco y negro con un mismo estilo (lista de prompts en un .md aparte): objetos del vocabulario
+de cada tema, los personajes en pocas poses y láminas para colorear de los paisajes.
 
 **Qué no hace:** no guarda datos nuevos de los niños (el apodo sale del grupo y no se guarda la hoja), no usa
 emojis ni imágenes de internet sino nuestros personajes y dibujos, y no pone nota.

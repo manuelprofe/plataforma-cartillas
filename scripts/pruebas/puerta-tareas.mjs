@@ -32,6 +32,9 @@ try {
   p.on('pageerror', (e) => errores.push(String(e)));
   await p.goto(URL_APP);
   await p.click('.cara >> text=Ana');
+  // Entrar lleva a la casa del niño; "Jugar" abre la puerta de materias (tiene 3 en su grupo).
+  await p.waitForSelector('.casa', { timeout: 15000 });
+  await p.click('.casa__tarjeta--jugar');
   await p.waitForSelector('.nino--puerta .materia', { timeout: 15000 });
   await p.waitForTimeout(600);
   comprobar(await p.locator('.materia').count() === 3, 'la puerta muestra las 3 materias');

@@ -1,32 +1,29 @@
 // Resumen para la familia: puerta del adulto, estados vacío y con datos, impresión y "Empezar de nuevo".
+// La puerta del adulto ya no es un reto numérico: se abre sosteniendo "Soy el acudiente" y se accede al
+// resumen desde la pestaña Progreso de la zona Para la familia.
 import { chromium, servir, abrir, foto, guardado, menorToque, conMisiones, FAROLES, CAPTURAS, BASE_JUGADO } from './comun.mjs';
 const servidor = await servir();
 const navegador = await chromium.launch();
 const sostener = async (pagina, selector, ms) => {
   const caja = await pagina.locator(selector).boundingBox();
   await pagina.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
-  await pagina.mouse.down();
-  await pagina.waitForTimeout(ms);
-  await pagina.mouse.up();
+  await pagina.mouse.down(); await pagina.waitForTimeout(ms); await pagina.mouse.up();
 };
-const enLetras = (n) => { const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve']; const V = ['', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve']; const D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa']; return n < 30 ? V[n - 20] : `${D[Math.floor(n / 10)]} y ${U[n % 10]}`; };
-/** Puerta de la familia: sostener "Para la familia" 3 s y resolver el reto del adulto. */
+/** Abre la zona Para la familia desde la bienvenida y sitúa el resumen (pestaña Progreso). */
 const entrarFamilia = async (pagina) => {
-  await sostener(pagina, '.pie-familia', 3300);
-  await pagina.waitForSelector('.familia__numeros');
-  const pedido = await pagina.locator('.familia__pregunta strong').textContent();
-  const opciones = (await pagina.locator('.familia__numero').allTextContents()).map(Number);
-  await pagina.click(`.familia__numero:text-is("${opciones.find((n) => enLetras(n) === pedido)}")`);
-  await pagina.waitForSelector('.familia__hoja:not(.familia__reto)');
+  await sostener(pagina, '.pie-acudiente', 3300);
+  await pagina.waitForSelector('.zfamilia');
+  await pagina.click('[role="tab"]:has-text("Progreso")');
+  await pagina.waitForSelector('.familia__hoja');
   await pagina.waitForTimeout(900);
 };
 try {
   // Vacío: sin misiones no hay imprimir. Un toque corto no abre nada.
   let { pagina, errores } = await abrir(navegador, { progreso: BASE_JUGADO });
-  console.log('en la portada no está "Empezar de nuevo":', !(await pagina.locator('.nino').textContent()).includes('Empezar de nuevo'), '| toque mínimo del pie', await menorToque(pagina, '.pie-familia'));
-  await pagina.click('.pie-familia');
+  console.log('en la portada no está "Empezar de nuevo":', !(await pagina.locator('.nino').textContent()).includes('Empezar de nuevo'), '| toque mínimo del pie', await menorToque(pagina, '.pie-acudiente'));
+  await pagina.click('.pie-acudiente');
   await pagina.waitForTimeout(900);
-  console.log('toque corto: abre', await pagina.locator('.familia').count(), '| pista:', await pagina.locator('.pie-familia__pista').textContent());
+  console.log('toque corto: pista visible', await pagina.locator('.quien__pista-acudiente').count(), '| pista:', await pagina.locator('.quien__pista-acudiente').textContent());
   await foto(pagina, 'familia-portada-390');
   await entrarFamilia(pagina);
   await foto(pagina, 'familia-vacio-390');
@@ -34,8 +31,7 @@ try {
   await pagina.context().close();
 
   // Con datos.
-  const p = conMisiones(FAROLES.slice(0, Number(process.env.MISIONES ?? 7)), { ayudados: ['caro', 'tito'], dias: [new Date().toISOString().slice(0, 10), '2020-01-01'], superadas: ['purple'], album: [{ en: 'frog', es: 'rana', icono: 'iconos/1f438.svg' }],
-    repasar: [{ en: 'ruler', es: 'regla', icono: 'iconos/1f4cf.svg' }, { en: 'white', es: 'blanco', icono: 'iconos/26aa.svg' }, { en: 'pink', es: 'rosado', icono: 'iconos/color-pink.svg' }, { en: 'brown', es: 'café', icono: 'iconos/1f7e4.svg' }] });
+  const p = conMisiones(FAROLES.slice(0, Number(process.env.MISIONES ?? 7)), { ayudados: ['caro', 'tito'], dias: [new Date().toISOString().slice(0, 10), '2020-01-01'], superadas: ['purple'], album: [{ en: 'frog', es: 'rana', icono: 'iconos/1f438.svg' }], repasar: [{ en: 'ruler', es: 'regla', icono: 'iconos/1f4cf.svg' }, { en: 'white', es: 'blanco', icono: 'iconos/26aa.svg' }, { en: 'pink', es: 'rosado', icono: 'iconos/color-pink.svg' }, { en: 'brown', es: 'café', icono: 'iconos/1f7e4.svg' }] });
   Object.assign(p.misiones['bosque-colors'], { veces: 2, mejoras: 1, autoeval: 3 });
   p.misiones['bosque-school'].autoeval = 1; p.misiones['bosque-school-2'].autoeval = 1;
   ({ pagina, errores } = await abrir(navegador, { progreso: p }));

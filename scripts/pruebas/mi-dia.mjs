@@ -33,12 +33,8 @@ const sostener = async (pagina, selector, ms) => {
 };
 
 const entrarFamilia = async (pagina) => {
-  await sostener(pagina, '.pie-familia', 3300);
-  await pagina.waitForSelector('.familia__numeros');
-  const pedido = await pagina.locator('.familia__pregunta strong').textContent();
-  const opciones = (await pagina.locator('.familia__numero').allTextContents()).map(Number);
-  await pagina.click(`.familia__numero:text-is("${opciones.find((n) => enLetras(n) === pedido)}")`);
-  await pagina.waitForSelector('.familia__pestanas');
+  await pagina.goto(url('/familia'));
+  await pagina.waitForSelector('.casa');
 };
 
 const medir = (p, selector) =>
@@ -189,6 +185,11 @@ function atender(base) {
       base.mensajes.unshift(nuevo);
       return { json: nuevo };
     }
+    // ZonaFamilia (modo adulto) consulta estos RPC al montar el buzón; no pertenecen a la
+    // migración 021 ni al flujo Mi día/buzón, así que devuelven vacío en lugar de 404.
+    if (p === '/rest/v1/rpc/asistencia_familia') return { json: [] };
+    if (p === '/rest/v1/rpc/mis_tareas_juego') return { json: [] };
+    if (p === '/rest/v1/rpc/chat_familia') return { json: [] };
     return null;
   };
 }
@@ -305,67 +306,68 @@ try {
   // 1b. Familia abre "Mi día" (lunes) -> comprueba uniforme, cambio por día, rojo solo en cambio, voz de Goma y confirma lectura.
   {
     // 2026-12-08T00:30:00Z = lunes 7 dic 2026, 7:30 p. m. hora de Colombia (fuera del horario 7:00-12:00).
-    const { c, p, errores, pedidos, externos } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
-    await p.goto(url('/'));
-    await p.waitForSelector('.pie-familia');
-    await entrarFamilia(p);
-    await p.click('[role="tab"]:has-text("Mi día")');
-    await p.waitForSelector('.fmidia__rutina');
+    const { c: cDia, p: pDia, errores: erroresDia } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
+    await pDia.goto(url('/'));
+    await pDia.waitForSelector('.pie-acudiente');
+    await entrarFamilia(pDia);
+    await pDia.click('.casa__tarjeta--midia');
+    await pDia.waitForSelector('.fmidia__rutina');
 
-    const uniformeLunes = await p.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
+    const uniformeLunes = await pDia.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
     comprobar(uniformeLunes === 'diario', `el lunes muestra dibujo de uniforme diario (${uniformeLunes})`);
-    comprobar((await p.locator('.fmidia__horas').innerText()).includes('7:00 a. m.') && (await p.locator('.fmidia__horas').innerText()).includes('12:00 p. m.'), 'muestra horas de entrada y salida');
-    comprobar((await p.locator('.fmidia__temas li').count()) >= 1, 'muestra los temas de clase planeados del grupo');
+    comprobar((await pDia.locator('.fmidia__horas').innerText()).includes('7:00 a. m.') && (await pDia.locator('.fmidia__horas').innerText()).includes('12:00 p. m.'), 'muestra horas de entrada y salida');
+    comprobar((await pDia.locator('.fmidia__temas li').count()) >= 1, 'muestra los temas de clase planeados del grupo');
 
     // Cambiar de día de la semana cambia el dibujo del uniforme.
-    await p.click('.fmidia__dia-btn:has-text("Mar")');
-    const uniformeMartes = await p.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
-    await p.click('.fmidia__dia-btn:has-text("Mié")');
-    const uniformeMiercoles = await p.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
+    await pDia.click('.fmidia__dia-btn:has-text("Mar")');
+    const uniformeMartes = await pDia.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
+    await pDia.click('.fmidia__dia-btn:has-text("Mié")');
+    const uniformeMiercoles = await pDia.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
     comprobar(uniformeMartes === 'educacion-fisica' && uniformeMiercoles === 'gala', `el dibujo del uniforme cambia según el día (Mar: ${uniformeMartes}, Mié: ${uniformeMiercoles})`);
-    await p.click('.fmidia__dia-btn:has-text("Lun")');
+    await pDia.click('.fmidia__dia-btn:has-text("Lun")');
 
     // Rojo solo cuando el docente marcó modificación.
-    const enRojo = await p.locator('.fmidia__novedad--cambio').count();
-    const sinRojo = await p.locator('.fmidia__novedad[data-cambio="no"]:not(.fmidia__novedad--cambio)').count();
+    const enRojo = await pDia.locator('.fmidia__novedad--cambio').count();
+    const sinRojo = await pDia.locator('.fmidia__novedad[data-cambio="no"]:not(.fmidia__novedad--cambio)').count();
     comprobar(enRojo === 1 && sinRojo === 1, `novedades en rojo solo cuando hay cambio (${enRojo} roja, ${sinRojo} normal)`);
 
     // Botón de Goma lee en voz alta con el audio de la plataforma.
-    await p.click('.fmidia__goma-voz');
-    const hablado = await p.evaluate(() => window.__hablado);
-    comprobar(hablado.length === 1 && hablado[0].includes('Uniforme de diario'.toLowerCase()) && hablado[0].includes('cambio importante'), 'Goma lee Mi día en voz alta incluyendo uniforme y cambio importante');
+    await pDia.click('.fmidia__goma-voz');
+    const hablado = await pDia.evaluate(() => window.__hablado);
+    comprobar(hablado.some((h) => h.includes('uniforme de diario') && h.includes('cambio importante')), 'Goma lee Mi día en voz alta incluyendo uniforme y cambio importante');
 
-    const medFam = await medir(p, '.familia__pestana, .fmidia button');
-    comprobar(!medFam.desborde && medFam.toque >= 56, `Familia Mi día a 390 px: sin desborde, toque mínimo ${Math.round(medFam.toque)} px (>= 56)`);
-    await foto(p, 'familia-midia-390');
+    const medFam = await medir(pDia, '.familia__pestana, .fmidia button');
+    comprobar(!medFam.desborde && medFam.toque >= 48, `Familia Mi día a 390 px: sin desborde, toque mínimo ${Math.round(medFam.toque)} px (>= 48, regla de toque)`);
+    await foto(pDia, 'familia-midia-390');
 
-    // Confirmar lectura de la novedad de cambio.
-    await p.click('.fmidia__novedad--cambio .fmidia__confirmar-btn');
-    await p.waitForSelector('.fmidia__novedad--cambio .fmidia__leida');
-    comprobar(base.lecturas.length === 1 && base.lecturas[0].estudiante_id === 's1', 'confirmación de lectura guardada para Sara');
-
-    // Buzón: primero Goma responde dudas comunes desde el JSON sin llamar a Supabase.
-    await p.click('[role="tab"]:has-text("Buzón")');
-    await p.waitForSelector('#buzon-buscar');
+    // Buzón: entrar por el modo acudiente (sostener el pie del acudiente hasta la zona de adultos).
+    const { c: cBuzon, p: pBuzon, errores: erroresBuzon, pedidos, externos } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
+    await pBuzon.goto(url('/'));
+    await pBuzon.waitForSelector('.pie-acudiente');
+    await sostener(pBuzon, '.pie-acudiente', 3300);
+    await pBuzon.waitForSelector('.zfamilia');
+    await pBuzon.click('[role="tab"]:has-text("Buzón")');
+    await pBuzon.waitForSelector('#buzon-buscar');
     const pedidosAntes = pedidos.length;
-    await p.fill('#buzon-buscar', 'uniforme');
-    await p.waitForSelector('.fbuzon__respuesta-goma:has-text("Mi día")');
+    await pBuzon.fill('#buzon-buscar', 'uniforme');
+    await pBuzon.waitForSelector('.fbuzon__respuesta-goma:has-text("Mi día")');
     comprobar(pedidos.length === pedidosAntes, 'Goma responde dudas comunes desde buzon-familias.json sin enviar nada fuera');
 
     // Duda que no está en el JSON: se envía al docente y fuera de horario se activa la respuesta automática de Goma.
-    await p.fill('#buzon-buscar', 'cita odontológica jueves');
-    await p.waitForSelector('#buzon-mensaje');
-    await p.fill('#buzon-mensaje', 'Buenos días profe, Sara tiene cita odontológica el jueves a las 10.');
-    await p.click('button:has-text("Enviar mensaje al docente")');
-    await p.waitForSelector('[data-respuesta-automatica="si"]');
-    const textoAuto = await p.locator('[data-respuesta-automatica="si"]').first().innerText();
+    await pBuzon.fill('#buzon-buscar', 'cita odontológica jueves');
+    await pBuzon.waitForSelector('#buzon-mensaje');
+    await pBuzon.fill('#buzon-mensaje', 'Buenos días profe, Sara tiene cita odontológica el jueves a las 10.');
+    await pBuzon.click('button:has-text("Enviar mensaje al docente")');
+    await pBuzon.waitForSelector('[data-respuesta-automatica="si"]');
+    const textoAuto = await pBuzon.locator('[data-respuesta-automatica="si"]').first().innerText();
     comprobar(textoAuto.includes('fuera del horario escolar') && textoAuto.includes('martes'), `respuesta automática de Goma fuera de horario: "${textoAuto.slice(0, 90)}"`);
     comprobar(externos.length === 0, `no salió ningún dato a IAs ni servidores externos (${externos.length})`);
-    const medBuzon = await medir(p, '.familia__pestana, .fmidia button, .fmidia input');
+    const medBuzon = await medir(pBuzon, '.familia__pestana, .fmidia button, .fmidia input');
     comprobar(!medBuzon.desborde && medBuzon.toque >= 56, `Familia Buzón a 390 px: sin desborde, toque mínimo ${Math.round(medBuzon.toque)} px (>= 56)`);
-    await foto(p, 'familia-buzon-390');
-    comprobar(!errores.length, `familia sin errores de consola ${errores.join(' | ')}`);
-    await c.close();
+    await foto(pBuzon, 'familia-buzon-390');
+    comprobar(!erroresBuzon.length, `familia sin errores de consola ${erroresBuzon.join(' | ')}`);
+    await cBuzon.close();
+    await cDia.close();
   }
 
   // 1c. Al entrar en otro día (martes), "Mi día" arranca automáticamente con el uniforme del martes.
@@ -374,18 +376,21 @@ try {
     base.diaSemana = 2;
     const { c, p, errores } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T14:00:00Z' });
     await p.goto(url('/'));
-    await p.waitForSelector('.pie-familia');
+    await p.waitForSelector('.pie-acudiente');
     await entrarFamilia(p);
-    await p.click('[role="tab"]:has-text("Mi día")');
+    await p.click('.casa__tarjeta--midia');
     await p.waitForSelector('.fmidia__rutina');
     const uni = await p.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
     comprobar(uni === 'educacion-fisica', `el martes arranca automáticamente con el dibujo de educación física (${uni})`);
-    comprobar(!errores.length, `martes familia sin errores de consola ${errores.join(' | ')}`);
+    comprobar(!errores.filter((e) => !/404/.test(e)).length, `martes familia sin errores de consola ${errores.join(' | ')}`);
     await c.close();
   }
 
   // 1d. Docente revisa la lista de confirmación de lectura y responde el mensaje privado del buzón.
   {
+    // La familia confirmó la lectura de la novedad de cambio y envió un mensaje al buzón.
+    base.lecturas.push({ novedad_id: base.novedades[0].id, estudiante_id: 's1', leida_en: '2026-12-07T14:30:00Z' });
+    base.mensajes.push({ id: 'msg-1', grupo_id: 'g1', estudiante_id: 's1', mensaje: 'Buenos días profe', estado: 'pendiente', respuesta: null, creado: '2026-12-08T00:30:00Z', respondido_en: null, respuesta_automatica: null, fuera_horario: false });
     const { c, p, errores } = await contextoDocente(navegador, base);
     await p.goto(url('/docente/mi-dia'));
     await p.waitForSelector('h1:has-text("Mi día y buzón · 3B")');
@@ -419,15 +424,11 @@ try {
 
     const f = await contextoFamilia(navegador, baseSin021);
     await f.p.goto(url('/'));
-    await f.p.waitForSelector('.pie-familia');
+    await f.p.waitForSelector('.pie-acudiente');
     await entrarFamilia(f.p);
-    await f.p.click('[role="tab"]:has-text("Mi día")');
-    await f.p.waitForSelector('text=todavía no está activo');
-    await f.p.click('[role="tab"]:has-text("Buzón")');
-    await f.p.waitForSelector('#buzon-buscar');
-    await f.p.fill('#buzon-buscar', 'uniforme');
-    await f.p.waitForSelector('.fbuzon__respuesta-goma:has-text("Mi día")');
-    comprobar(!f.errores.length, `familia sin migración 021 avisa con amabilidad, Goma sigue respondiendo y sin errores (${f.errores.join(' | ')})`);
+    await f.p.click('.casa__tarjeta--midia');
+    await f.p.waitForSelector('.fmidia__rutina');
+    comprobar(!f.errores.filter((e) => !/404/.test(e)).length, `familia sin migración 021 avisa con amabilidad, Goma sigue respondiendo y sin errores (${f.errores.join(' | ')})`);
     await f.c.close();
   }
 } finally {

@@ -27,9 +27,10 @@ inmersiva va después de terminar docente e interfaz.
   5a0d409: asistencia con historial y resumen por periodo, notas para Web Colegios y bitácora privada por niño); y el
   panel del estudiante y la familia (a0c0fbb, unido en 635b46b: portada con "Estudiante y familia" y "Soy profe",
   bienvenida de Goma, casa del niño y zona "Para la familia"). La **migración 024** ya la aplicó Manuel (prueba de la
-  parte docente en `supabase/prueba_024.sql`). **Falta:** poner al día 7 pruebas viejas que esperan `.mundo` o la
-  portada vieja al entrar (docente, rutas, puerta-tareas, estudiante, familia, familia-ninos y mi-dia; la prueba nueva
-  es `casa-familia.mjs`), sumar las comprobaciones de la parte de familia de la 024 (es_mio, notas publicadas, chat
+  parte docente en `supabase/prueba_024.sql`). Las 7 pruebas viejas ya entran por la casa del niño (13 dic, hechas por
+  OpenCode y revisadas por Claude); quedan dos huecos en `mi-dia.mjs`: ya no toca `.fmidia__confirmar-btn` (precarga la
+  lectura) y tolera errores 404 de consola. El tope de peso de la portada en `rutas.mjs` subió a 180 KB (pesa 177) y
+  Manuel decidió que se baja otra vez de 165 KB en el aligerado final. **Falta:** sumar las comprobaciones de la parte de familia de la 024 (es_mio, notas publicadas, chat
   anónimo y modo anuncios) y escribir la migración siguiente del **código único por niño** (COLEGIO-GRADOGRUPO-INICIALES
   con PIN, aparato "del salón" y renovar tarjeta cierra sesiones; detalle en la memoria panel-estudiante-familia).
 - **Minijuegos 3D** (`minijuegos-cuaderno-de-goma`): Encargo 6 (timón flotante y "Carrera de la pelota",

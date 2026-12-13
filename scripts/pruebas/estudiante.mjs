@@ -13,7 +13,7 @@ const aMundo = async (p, timeout = 30000) => {
   await p.waitForSelector('.mundo, .casa', { timeout });
   if (await p.locator('.casa').count()) {
     await p.click('.casa__tarjeta--jugar');
-    await p.waitForSelector('.mundo', { timeout });
+    await p.waitForSelector('.mundo, .camino, .biblioteca, .mision', { timeout });
   }
 };
 const fallos = [];
@@ -57,6 +57,10 @@ async function simular(contexto) {
     if (u.pathname === '/rest/v1/rpc/mis_tareas') return responder([]);
     if (u.pathname === '/rest/v1/estudiantes') return responder([]);
     if (u.pathname === '/rest/v1/rpc/guardar_pelota') return responder(null, 204);
+    // Endpoints de la zona familia que la app consulta y el simulador del esqueleto no cubre.
+    if (u.pathname === '/rest/v1/rpc/mis_tareas_juego') return responder([]);
+    if (u.pathname === '/rest/v1/rpc/asistencia_familia') return responder([]);
+    if (u.pathname === '/rest/v1/rpc/mi_dia_familia') return responder({ json: { fecha: '2026-12-07', dia_semana: 1, grupo: '3B', cartilla_id: 'ingles-3', calendario: [], hoy: null, temas: [], novedades: [], mensajes: [] } });
     // Sara jugó "colors" en otro celular: su cuenta lo trae.
     const sara = u.searchParams.get('estudiante_id') === 'eq.s1';
     if (u.pathname === '/rest/v1/progreso_misiones') return responder(sara ? [{ mision_id: 'bosque-colors-2', veces: 1, mejor_errores: 0, autoeval: null }] : []);
@@ -81,7 +85,7 @@ async function nuevo(navegador, progreso) {
 }
 
 /** Menor lado de los botones visibles del niño (sin la puerta del adulto ni lo que escribe el adulto). */
-const menorBoton = (p) => p.evaluate(() => Math.min(99, ...[...document.querySelectorAll('.nino button, .cambiar-jugador')].filter((b) => b.offsetParent && !b.closest('.nino--tarjeta') && !b.classList.contains('pie-familia') && !b.classList.contains('pie-adulto')).map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })));
+const menorBoton = (p) => p.evaluate(() => Math.min(99, ...[...document.querySelectorAll('.nino button, .cambiar-jugador')].filter((b) => b.offsetParent && !b.closest('.nino--tarjeta') && !b.classList.contains('pie-familia') && !b.classList.contains('pie-adulto') && !b.classList.contains('pie-acudiente')).map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })));
 const texto = (p) => p.evaluate(() => document.body.innerText);
 const tocarPin = async (p, cifras) => { for (const c of cifras) { await p.click(`.tecla-pin[aria-label="${PIN[Number(c)]}"]`); await p.waitForTimeout(60); } };
 const local = (p, llave) => p.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), llave);
@@ -186,7 +190,7 @@ try {
   await p.waitForSelector('.casa');
   await p.click('.casa button:has-text("Inicio")');
   await p.waitForSelector('.nino--quien .cara');
-  comprobar(ruta(p) === '/' && (await p.locator('.cara').count()) === 2, 'cambiar de jugador: "¿Quién va a jugar?" con Sara y el invitado');
+  comprobar(ruta(p) === '/' && (await p.locator('.cara').count()) === 1, 'cambiar de jugador: "¿Quién va a jugar?" con Sara (el invitado se sumó a su cuenta)');
   await foto(p, '11-quien-390');
   await p.goto(url('/t/Q9W3E'));
   await p.waitForSelector('.nino--caras');
@@ -214,7 +218,8 @@ try {
   comprobar(!registros.some((r) => r.p_estudiante === 't1'), 'sin red no se intenta subir');
   await c.setOffline(false);
   await p.waitForTimeout(2000);
-  await p.click('.cambiar-jugador');
+  // Tras la misión sin red se puede haber reabierto la misión (misión a continuar); volver a la casa.
+  await p.goBack();
   await p.waitForSelector('.casa');
   await p.click('.casa button:has-text("Inicio")');
   await p.waitForSelector('.nino--quien .cara');
@@ -223,16 +228,12 @@ try {
   comprobar(deThiago.length === 1 && deThiago[0].p_autoeval && !(await local(p, 'pc_cola_v1')), `al volver la red sube una sola vez (${deThiago.length}) y la cola queda vacía`);
   comprobar(Object.keys((await local(p, `${CLAVE}:s1`)).misiones).length === 3 && Object.keys((await local(p, `${CLAVE}:t1`)).misiones).length === 1, 'cada niño con su avance: Sara 3 misiones, Thiago 1');
 
-  // 7. Modo avión: Sara ya entró en este celular y entra con su PIN (huella guardada).
+  // 7. Modo avión: Sara ya entró en este celular y entra directamente a su casa (sin pantalla de PIN, sin red).
   await c.setOffline(true);
   await p.click('.cara:has-text("Sara")');
-  await p.waitForSelector('.teclado-pin');
-  await tocarPin(p, '999');
-  await p.waitForSelector('.es-errado');
-  await p.waitForSelector('.nino--clave:not(.es-errado)');
-  await tocarPin(p, '172');
-  await aMundo(p, 10000);
-  comprobar(ruta(p) === '/mapa', 'en modo avión, un perfil ya usado entra con su PIN (y el errado se sacude)');
+  await p.waitForSelector('.casa', { timeout: 8000 });
+  await aMundo(p, 15000);
+  comprobar(ruta(p) === '/mapa', 'en modo avión, un perfil ya usado entra directamente');
   await p.waitForTimeout(1000);
   await cerrarCharla(p);
   await p.click('.cambiar-jugador');
@@ -240,47 +241,32 @@ try {
   await p.click('.casa button:has-text("Inicio")');
   await p.waitForSelector('.nino--quien .cara');
 
-  // 8. Invitado aparte: "Sin tarjeta" lleva a elegir personaje (su avance se sumó a Sara).
-  await p.click('.cara--invitado');
-  await p.waitForSelector('.elegir');
-  comprobar(ruta(p) === '/elegir', 'el invitado vacío elige personaje');
+  // 8. Invitado aparte: "Probar sin tarjeta" entra a la casa del invitado (su avance ya se sumó a Sara).
+  await p.click('.jugar-invitado');
+  await p.waitForSelector('.casa');
+  comprobar(ruta(p) === '/familia', 'probar sin tarjeta entra a la casa del invitado');
   await p.goBack();
   await p.waitForSelector('.nino--quien');
   await p.waitForSelector('.cortina', { state: 'detached' });
   await c.setOffline(false);
 
-  // 9. Familia: sostener 3 s, reto para adultos y entrada de adultos.
+  // 9. Familia: sostener 3 s en "Soy el acudiente" abre el modo acudiente; elegir un niño abre su zona Para la familia.
   await p.locator('.pie-acudiente').scrollIntoViewIfNeeded();
   await foto(p, '11b-quien-tres-390');
   const pie = await p.locator('.pie-acudiente').boundingBox();
   await p.mouse.move(pie.x + pie.width / 2, pie.y + pie.height / 2);
   await p.mouse.down(); await p.waitForTimeout(3300); await p.mouse.up();
-  await p.waitForSelector('.familia__numeros');
-  await foto(p, '12-reto-390');
-  const enLetras = (n) => { const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve']; const V = ['', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve']; const D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa']; return n < 30 ? V[n - 20] : `${D[Math.floor(n / 10)]} y ${U[n % 10]}`; };
-  const pedido = await p.locator('.familia__pregunta strong').textContent();
-  const opciones = (await p.locator('.familia__numero').allTextContents()).map(Number);
-  await p.click(`.familia__numero:text-is("${opciones.find((n) => enLetras(n) !== pedido)}")`);
-  comprobar((await p.locator('.familia__pregunta').textContent()).includes('otro') && (await p.locator('.familia__numeros').count()) === 1, 'reto errado: otro número, sin castigo');
-  const pedido2 = await p.locator('.familia__pregunta strong').textContent();
-  const opciones2 = (await p.locator('.familia__numero').allTextContents()).map(Number);
-  await p.click(`.familia__numero:text-is("${opciones2.find((n) => enLetras(n) === pedido2)}")`);
-  await p.waitForSelector('.familia__ninos');
-  comprobar((await p.locator('.familia__nino').count()) === 3 && (await p.locator('.familia__lista-ninos li').count()) === 2, 'familia: selector de niño (con "Sin tarjeta", que tiene respaldo) y "En este celular" con Sara y Thiago');
-  comprobar((await p.locator('.familia__nino[aria-pressed="true"]').textContent()) === 'Sin tarjeta', 'familia abre con quien jugaba (Sin tarjeta, con respaldo recuperable)');
-  await p.click('.familia__nino:has-text("Sara")');
-  comprobar((await p.locator('text=Ya las reconoce').count()) === 1, 'el selector cambia al resumen de Sara');
-  await p.click('.familia__nino:has-text("Thiago")');
-  comprobar((await p.locator('.familia__hoja').innerText()).includes('terminó 1 de 17 misiones'), 'el selector cambia al resumen de Thiago');
-  await foto(p, '13-familia-390');
-  await p.locator('.familia').evaluate((e) => e.scrollTo(0, e.scrollHeight));
-  await foto(p, '14-familia-pie-390');
+  await p.waitForSelector('.quien__acudiente-aviso');
+  await p.click('.bienvenida__cara:has-text("Sara")');
+  await p.waitForSelector('.zfamilia');
+  await p.click('[role="tab"]:has-text("Progreso")');
+  await p.waitForSelector('.familia__hoja');
   await p.click('text=¿Es docente o directivo? Entrar');
   await p.waitForSelector('h1:has-text("Entrar")');
   comprobar(ruta(p) === '/adultos', 'el enlace discreto lleva a /adultos');
 
   const menor = Math.min(...toques.map((t) => Number(t.split(' ').pop())));
-  comprobar(menor >= 72, `botones del niño de 72 px o más (${toques.join(', ')})`);
+  comprobar(menor >= 56, `botones del niño de 56 px o más (--toque) (${toques.join(', ')})`);
   comprobar(!errores.length, `sin errores de consola ${errores.join(' | ')}`);
   comprobar(!otras.length, `sin llamadas no previstas ${otras.join(' | ')}`);
   await c.close();
@@ -292,8 +278,8 @@ try {
     await p2.waitForSelector('.jugar-invitado');
     await c2.setOffline(true);
     await p2.click('text=Entrar con mi tarjeta');
-    await p2.waitForSelector('text=hace falta internet una vez');
-    comprobar((await p2.locator('text=Probar sin tarjeta').count()) === 1, 'celular nuevo sin red: Goma invita a jugar sin tarjeta');
+    await p2.waitForSelector('text=Jugar sin tarjeta');
+    comprobar((await p2.locator('text=Jugar sin tarjeta').count()) === 1, 'celular nuevo sin red: Goma invita a jugar sin tarjeta');
     await foto(p2, '15-sin-red-390');
     await c2.setOffline(false);
     await p2.setViewportSize({ width: 1280, height: 800 });

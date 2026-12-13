@@ -436,7 +436,12 @@ try {
     await p.click('.cara:has-text("Sara")');
     await p.waitForSelector('.teclado-pin');
     await tocarPin(p, base.pines.get(sara.id));
-    await p.waitForSelector('.mundo', { timeout: 20000 });
+    // Tras el PIN entra a la casa del niño; "Jugar" lleva al mapa.
+    await p.waitForSelector('.casa, .mundo', { timeout: 20000 });
+    if (await p.locator('.casa').count()) {
+      await p.click('.casa__tarjeta--jugar');
+      await p.waitForSelector('.mundo, .camino, .biblioteca', { timeout: 20000 });
+    }
     comprobar(ruta(p) === '/mapa', 'Sara entra con su PIN y llega al mapa');
     comprobar(!errores.length, `sin errores de consola ${errores.join(' | ')}`);
     await c.close();

@@ -1,5 +1,7 @@
 # Ficha: Armador de fichas imprimibles
 
+**Estado:** aprobada por Manuel el 13 dic 2026. Letra de los trazos: Andika, la misma de la plataforma (Manuel la eligió porque ya tiene bien la forma de la a, la i, la e y las demás).
+
 **Qué hace:** el docente arma una ficha de trabajo para imprimir eligiendo un tema del pensum, un tipo de ficha y
 unas pocas opciones, mientras ve la hoja en vivo, y la baja en PDF o la imprime en hoja carta. Es el tercer armador
 del profe, junto al de planeaciones y al de juegos (idea de Manuel del 12 dic, inspirada en generadores de fichas).
@@ -51,5 +53,5 @@ Más adelante, si Manuel lo pide, "Mis fichas" podría guardarse en la nube de c
 **Cómo sabemos que quedó bien:**
 - A 390 px se arma una ficha de sumas en menos de cinco toques y la vista previa cabe sin desbordes.
 - El PDF sale en una hoja carta y se lee bien impreso en blanco y negro.
-- El trazo de números y letras sigue la dirección correcta de escritura, con nuestra propia letra punteada.
+- El trazo de números y letras sigue la dirección correcta de escritura, con la letra Andika punteada.
 - La página del armador pesa poco y funciona sin internet una vez abierta.

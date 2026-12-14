@@ -14,6 +14,7 @@ import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnida
 import { ElegirPensum } from '../pensum/ElegirPensum';
 import { UnidadVista } from '../pensum/PaginaPensum';
 import { estadoTextoPlan, Faroles, fechas, FechasDelTema, usePlanes } from './FechasPlan';
+import { PlanearMultigrado } from './Multigrado';
 import { CuerpoMaterial, MaterialHueco, MaterialPantalla } from '../materiales/Material';
 
 const rutaTema = (t: string, id = '') => `/docente/temas/${encodeURIComponent(t)}${id ? `/${encodeURIComponent(id)}` : ''}`;
@@ -214,6 +215,7 @@ export function Planear() {
   return (
     <>
       <Encabezado titulo="Planear" meta="Temas por materia, grado y periodo, con el estado de sus clases" ilustracion="cartillas" />
+      <PlanearMultigrado />
       <Panel titulo="Mi planeación">
         <p className="sec">Elija la duración, cuántas actividades y el tema; sale en el formato del colegio, para imprimir o bajar en Word.</p>
         <div className="mat-acciones">

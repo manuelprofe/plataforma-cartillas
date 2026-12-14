@@ -20,6 +20,8 @@ import { PanelMiDia } from './PanelMiDia';
 import { PanelAsistencia } from './PanelAsistencia';
 import { PanelNotas } from './PanelNotas';
 import { BitacoraNino } from './BitacoraNino';
+import { ControlMultigrado } from './Multigrado';
+import { resumenGradosGrupo, useMapaMultigrado } from './gradosGrupo';
 
 const SIN_INTERNET = 'Necesita internet';
 
@@ -57,6 +59,7 @@ function EsqueletoGrupos() {
 export function MisGrupos({ sinRed }: { sinRed: boolean }) {
   useTitulo('Mis grupos');
   const grupos = useCarga(cargarGrupos, 'grupos');
+  const mapaMulti = useMapaMultigrado();
   const [mostrarCrear, setMostrarCrear] = useState(false);
 
   return (
@@ -97,7 +100,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                         icono="grupos"
                         titulo={g.nombre}
                         cifra={<span className="codigo-chico">{g.codigo}</span>}
-                        detalle={`${g.grado === 'Preescolar' ? g.grado : `Grado ${g.grado}`} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`}
+                        detalle={`${resumenGradosGrupo(g, mapaMulti)} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`}
                       />
                     ))}
                   </RejillaTarjetas>
@@ -393,6 +396,7 @@ function Grupo({
   const [busquedaNino, setBusquedaNino] = useState('');
   const [soloSinAut, setSoloSinAut] = useState(false);
   const [ajustesAbiertos, setAjustesAbiertos] = useState(false);
+  const mapaMulti = useMapaMultigrado();
   const campo = useRef<HTMLTextAreaElement>(null);
   const respaldoRef = useRef<HTMLTextAreaElement>(null);
   const sinAutorizar = ninos.filter((n) => !n.autorizacion).length;
@@ -444,7 +448,7 @@ function Grupo({
     <>
       <Encabezado
         titulo={`Grupo ${grupo.nombre}`}
-        meta={`${grupo.grado === 'Preescolar' ? grupo.grado : `Grado ${grupo.grado}`} · ${ninos.length} ${ninos.length === 1 ? 'niño' : 'niños'}`}
+        meta={`${resumenGradosGrupo(grupo, mapaMulti)} · ${ninos.length} ${ninos.length === 1 ? 'niño' : 'niños'}`}
         volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }}
       />
 
@@ -637,7 +641,7 @@ function Grupo({
               <span className="grupo-ajustes__texto">
                 <span className="grupo-ajustes__titulo">Ajustes del grupo</span>
                 <span className="meta">
-                  Agregar niños{archivados.length > 0 ? `, ${archivados.length} ${archivados.length === 1 ? 'archivado' : 'archivados'}` : ''} o archivar el grupo
+                  Agregar niños, aula multigrado{archivados.length > 0 ? `, ${archivados.length} ${archivados.length === 1 ? 'archivado' : 'archivados'}` : ''} o archivar el grupo
                 </span>
               </span>
               <span className="grupo-ajustes__flecha" aria-hidden="true">
@@ -648,6 +652,8 @@ function Grupo({
               <Panel titulo="Agregar niños">
                 <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
               </Panel>
+
+              <ControlMultigrado grupo={grupo} />
 
               {archivados.length > 0 && (
                 <Panel titulo="Niños archivados" filas>

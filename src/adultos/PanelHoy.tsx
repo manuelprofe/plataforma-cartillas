@@ -62,6 +62,8 @@ import {
   type EstadoAsistencia,
   type MarcaAsistencia,
 } from './registro';
+import { useGradosGrupo } from './gradosGrupo';
+import { ClaseMultigradoHoy } from './Multigrado';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
 const LLAVE_TURNO = 'cuaderno.tu_turno.v1';
@@ -268,6 +270,7 @@ function HoyContenido({
   const cola = useCola();
   const timer = useTemporizador(180);
   const cuadriculaRef = useRef<HTMLDivElement>(null);
+  const { grados: gradosGrupo, esMulti } = useGradosGrupo(grupoActivo);
 
   const [hoja, setHoja] = useState<HojaActiva>(null);
   const [proyectorTab, setProyectorTab] = useState<TabProyectorHoy | null>(null);
@@ -786,14 +789,29 @@ function HoyContenido({
                           {esClaseHoy ? `Clase de hoy · ${grupoActivo.nombre}` : `Próxima clase · ${grupoActivo.nombre}`}
                         </h2>
                         <div className="fila__fin">
-                          <span className="faroles" aria-label="Estado de clase">
-                            <Farol estado={farolClase(clase?.fila, 1)} de="Estado de clase 1" />
-                            <Farol estado={farolClase(clase?.fila, 2)} de="Estado de clase 2" />
-                          </span>
+                          {esMulti ? (
+                            <span className="hoy-etiqueta">Multigrado · {gradosGrupo.length} grados</span>
+                          ) : (
+                            <span className="faroles" aria-label="Estado de clase">
+                              <Farol estado={farolClase(clase?.fila, 1)} de="Estado de clase 1" />
+                              <Farol estado={farolClase(clase?.fila, 2)} de="Estado de clase 2" />
+                            </span>
+                          )}
                         </div>
                       </div>
                       <div className="panel__cuerpo">
-                        {clase ? (
+                        {esMulti ? (
+                          <ClaseMultigradoHoy
+                            grupo={grupoActivo}
+                            grados={gradosGrupo}
+                            onProyectarBase={() => abrirProyector('clase')}
+                            onMarcarClaseDada={clase ? () => void marcarClaseDada() : undefined}
+                            marcandoClase={marcandoClase}
+                            sinRed={sinRed}
+                            avisoClase={avisoClase}
+                            onDeshacerClase={(anterior) => void deshacerClaseDada(anterior)}
+                          />
+                        ) : clase ? (
                           <>
                             {clase.proxima ? (
                               <p className="proxima-clase">

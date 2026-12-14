@@ -1,0 +1,347 @@
+/*
+ * Estilos de aula multigrado (Escuela Nueva) en Hoy, Planear y Grupo.
+ * Celular primero (sin desbordes a 390 px) y botones táctiles de al menos 56 px (--toque).
+ */
+
+.multi-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  min-width: 0;
+}
+
+.multi-insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--a-tinta-suave);
+  color: var(--a-tinta);
+  font: 700 12.5px / 1.2 var(--f-texto);
+  white-space: nowrap;
+}
+
+/* ---------- Control discreto (<details>) ---------- */
+
+.multi-control {
+  border-radius: var(--r-control);
+  border: 1px solid var(--a-linea);
+  background: var(--a-fondo);
+  min-width: 0;
+}
+
+.multi-control--compacto {
+  margin-top: var(--e-1);
+}
+
+.multi-control__resumen {
+  min-height: var(--toque);
+  padding: 10px var(--e-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  cursor: pointer;
+  list-style: none;
+  font: 600 14.5px / 1.25 var(--f-texto);
+  color: var(--a-texto-2);
+  touch-action: manipulation;
+}
+
+.multi-control__resumen::-webkit-details-marker {
+  display: none;
+}
+
+.multi-control__resumen:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+  border-radius: var(--r-control);
+}
+
+.multi-control__titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.multi-control__titulo .icono {
+  transition: transform var(--m-rapido) var(--m-curva);
+}
+
+.multi-control[open] .multi-control__titulo .icono {
+  transform: rotate(90deg);
+}
+
+.multi-control__cuerpo {
+  padding: var(--e-3);
+  border-top: 1px solid var(--a-linea);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.multi-grados-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .multi-grados-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.multi-grado-btn {
+  min-height: var(--toque);
+  padding: 8px 10px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  color: var(--a-texto);
+  font: 600 14px / 1.2 var(--f-texto);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  min-width: 0;
+}
+
+.multi-grado-btn[aria-pressed='true'] {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+
+.multi-grado-btn--base:disabled {
+  opacity: 0.92;
+  cursor: default;
+}
+
+.multi-grado-btn:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Secciones plegables por grado ---------- */
+
+.multi-secciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  min-width: 0;
+}
+
+.multi-seccion {
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.multi-seccion[open] {
+  border-color: var(--a-tinta-borde, var(--a-linea-fuerte));
+}
+
+.multi-seccion__cabeza {
+  min-height: var(--toque);
+  padding: 12px var(--e-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  cursor: pointer;
+  list-style: none;
+  background: var(--a-fondo);
+  touch-action: manipulation;
+}
+
+.multi-seccion__cabeza::-webkit-details-marker {
+  display: none;
+}
+
+.multi-seccion__cabeza:hover {
+  background: var(--a-hundido);
+}
+
+.multi-seccion__cabeza:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: -3px;
+}
+
+.multi-seccion__izq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.multi-seccion__izq > .icono {
+  color: var(--a-tinta);
+  flex: none;
+  transition: transform var(--m-rapido) var(--m-curva);
+}
+
+.multi-seccion[open] .multi-seccion__izq > .icono {
+  transform: rotate(90deg);
+}
+
+.multi-seccion__titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.multi-seccion__titulos strong {
+  font: 700 16px / 1.25 var(--f-marca);
+  color: var(--a-tinta);
+  overflow-wrap: anywhere;
+}
+
+.multi-seccion__titulos .meta {
+  overflow-wrap: anywhere;
+}
+
+.multi-seccion__cuerpo {
+  padding: var(--e-3);
+  border-top: 1px solid var(--a-linea);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  min-width: 0;
+}
+
+.multi-tema-destacado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  background: var(--a-fondo);
+  border: 1px solid var(--a-linea);
+}
+
+.multi-tema-destacado__nombre {
+  font: 700 17.5px / 1.25 var(--f-marca);
+  color: var(--a-texto);
+  overflow-wrap: anywhere;
+}
+
+.multi-unidades {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.multi-unidades__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.multi-tema-fila {
+  width: 100%;
+  min-height: var(--toque);
+  padding: 10px var(--e-3);
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea);
+  background: var(--a-superficie);
+  color: var(--a-texto);
+  font: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.multi-tema-fila:hover {
+  border-color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+}
+
+.multi-tema-fila:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+
+.multi-tema-fila__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.multi-tema-fila__texto strong {
+  font: 700 15px / 1.25 var(--f-marca);
+  color: var(--a-tinta);
+  overflow-wrap: anywhere;
+}
+
+.multi-tema-fila__texto .meta {
+  overflow-wrap: anywhere;
+}
+
+.multi-tema-fila__fin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--a-tinta);
+}
+
+/* ---------- Chips de grupo y periodo en PlanearMultigrado ---------- */
+
+.multi-barra-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.multi-chip {
+  min-height: var(--toque);
+  min-width: var(--toque);
+  padding: 0 var(--e-3);
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  color: var(--a-tinta);
+  font: 600 var(--t-meta) / 1.2 var(--f-texto);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.multi-chip[aria-pressed='true'],
+.multi-chip--activo {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+
+.multi-chip:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .multi-control__titulo .icono,
+  .multi-seccion__izq > .icono {
+    transition: none;
+  }
+}

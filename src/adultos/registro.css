@@ -562,6 +562,143 @@
   gap: 8px;
 }
 
+.nota-desempeno {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: 700 13px / 1.2 var(--f-texto);
+  white-space: nowrap;
+}
+
+.nota-desempeno--superior {
+  background: var(--ok-suave, #e7f5ee);
+  color: var(--ok, #1f6b4a);
+  border-color: var(--z-grupo-borde, #b8dfcb);
+}
+
+.nota-desempeno--alto {
+  background: var(--z-profe-suave, #e9f0fb);
+  color: var(--z-profe, #1f3866);
+  border-color: var(--z-profe-borde, #c2d5f2);
+}
+
+.nota-desempeno--basico {
+  background: var(--aviso-suave, #fff4db);
+  color: var(--aviso, #8a5400);
+  border-color: var(--z-cartillas-borde, #efd5a3);
+}
+
+.nota-desempeno--bajo {
+  background: var(--goma-suave, #fdebf0);
+  color: var(--goma-tinta, #8c2443);
+  border-color: var(--goma-borde, #efc4d2);
+}
+
+.notas-escala {
+  border-radius: var(--r-control);
+  border: 1px solid var(--a-linea);
+  background: var(--a-fondo);
+}
+
+.notas-escala__resumen {
+  min-height: var(--toque);
+  padding: 10px var(--e-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  cursor: pointer;
+  list-style: none;
+  font: 600 14.5px / 1.25 var(--f-texto);
+  color: var(--a-texto-2);
+  touch-action: manipulation;
+}
+
+.notas-escala__resumen::-webkit-details-marker {
+  display: none;
+}
+
+.notas-escala__resumen:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+  border-radius: var(--r-control);
+}
+
+.notas-escala__titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.notas-escala__titulo .icono {
+  transition: transform var(--m-rapido) var(--m-curva);
+}
+
+.notas-escala[open] .notas-escala__titulo .icono {
+  transform: rotate(90deg);
+}
+
+.notas-escala__cuerpo {
+  padding: 0 var(--e-3) var(--e-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  border-top: 1px solid var(--a-linea);
+  padding-top: var(--e-3);
+}
+
+.notas-escala__rangos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notas-escala__rango {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  background: var(--a-superficie);
+  border: 1px solid var(--a-linea);
+}
+
+.notas-escala__intervalo {
+  font: 600 13px / 1.2 var(--f-texto);
+  font-variant-numeric: tabular-nums;
+  color: var(--a-texto-2);
+}
+
+.notas-escala__controles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-2);
+}
+
+@media (min-width: 560px) {
+  .notas-escala__controles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.notas-escala__controles .campo {
+  margin: 0;
+  min-width: 0;
+}
+
+.notas-escala__controles select {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .nota-fila__sug {
   min-height: 44px;
   padding: 4px 10px;
@@ -660,6 +797,17 @@
     text-align: center;
     width: 18mm;
     font-weight: 700;
+  }
+
+  .notas-planilla-imprimir .desempeno {
+    width: 26mm;
+    font-weight: 600;
+  }
+
+  .notas-planilla-imprimir__escala {
+    margin-top: 10px;
+    font-size: 9pt;
+    color: #333;
   }
 
   .notas-planilla-imprimir__firma {

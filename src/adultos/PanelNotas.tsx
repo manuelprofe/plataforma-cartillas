@@ -18,6 +18,16 @@ import {
 import { Cara, fechaCorta } from './docenteComun';
 import { Icono } from './Icono';
 import {
+  ajustarUmbralEscala,
+  desempenoDe,
+  ESCALA_DECRETO_1290,
+  esEscalaDecreto,
+  limitesUmbral,
+  opcionesDecimas,
+  rangosDeEscala,
+  type EscalaDesempeno,
+} from './escala';
+import {
   cargarNotasPeriodo,
   cargarSugerenciasNotas,
   formatearNota,
@@ -76,6 +86,13 @@ export function PanelNotas({
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [respaldoCopiar, setRespaldoCopiar] = useState<string | null>(null);
+  const [escala, setEscala] = useState<EscalaDesempeno>(() => ({ ...ESCALA_DECRETO_1290 }));
+
+  const rangosEscala = useMemo(() => rangosDeEscala(escala), [escala]);
+  const escalaEsDecreto = useMemo(() => esEscalaDecreto(escala), [escala]);
+  const limBasico = useMemo(() => limitesUmbral(escala, 'minBasico'), [escala]);
+  const limAlto = useMemo(() => limitesUmbral(escala, 'minAlto'), [escala]);
+  const limSuperior = useMemo(() => limitesUmbral(escala, 'minSuperior'), [escala]);
 
   const inputsNotaRef = useRef<Record<string, HTMLInputElement | null>>({});
   const colaReg = useColaRegistro();
@@ -540,6 +557,92 @@ export function PanelNotas({
           </div>
         )}
 
+        <details className="notas-escala">
+          <summary className="notas-escala__resumen">
+            <span className="notas-escala__titulo">
+              <Icono nombre="siguiente" tam={18} />
+              <span>Escala nacional (Decreto 1290)</span>
+            </span>
+            {!escalaEsDecreto && (
+              <span className="reg-insignia reg-insignia--aviso">Ajustada en pantalla</span>
+            )}
+          </summary>
+          <div className="notas-escala__cuerpo">
+            <p className="meta">
+              Estos rangos muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios, y al ajustar los mínimos se actualizan los máximos para evitar huecos o traslapes.
+            </p>
+            <ul className="notas-escala__rangos" aria-label="Rangos vigentes de la escala nacional">
+              {rangosEscala.map((r) => (
+                <li key={r.nivel} className="notas-escala__rango">
+                  <span className={`nota-desempeno nota-desempeno--${r.nivel}`}>{r.etiqueta}</span>
+                  <span className="notas-escala__intervalo">
+                    {formatearNota(r.min, ',')} a {formatearNota(r.max, ',')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="notas-escala__controles">
+              <div className="campo">
+                <label htmlFor="escala-min-basico">Mínimo de Básico</label>
+                <select
+                  id="escala-min-basico"
+                  value={escala.minBasico.toFixed(1)}
+                  onChange={(e) =>
+                    setEscala((prev) => ajustarUmbralEscala(prev, 'minBasico', Number(e.target.value)))
+                  }
+                >
+                  {opcionesDecimas(limBasico.min, limBasico.max).map((v) => (
+                    <option key={v} value={v.toFixed(1)}>
+                      {formatearNota(v, ',')}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="campo">
+                <label htmlFor="escala-min-alto">Mínimo de Alto</label>
+                <select
+                  id="escala-min-alto"
+                  value={escala.minAlto.toFixed(1)}
+                  onChange={(e) =>
+                    setEscala((prev) => ajustarUmbralEscala(prev, 'minAlto', Number(e.target.value)))
+                  }
+                >
+                  {opcionesDecimas(limAlto.min, limAlto.max).map((v) => (
+                    <option key={v} value={v.toFixed(1)}>
+                      {formatearNota(v, ',')}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="campo">
+                <label htmlFor="escala-min-superior">Mínimo de Superior</label>
+                <select
+                  id="escala-min-superior"
+                  value={escala.minSuperior.toFixed(1)}
+                  onChange={(e) =>
+                    setEscala((prev) => ajustarUmbralEscala(prev, 'minSuperior', Number(e.target.value)))
+                  }
+                >
+                  {opcionesDecimas(limSuperior.min, limSuperior.max).map((v) => (
+                    <option key={v} value={v.toFixed(1)}>
+                      {formatearNota(v, ',')}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div>
+              <Boton
+                variante="secundario"
+                disabled={escalaEsDecreto}
+                onClick={() => setEscala({ ...ESCALA_DECRETO_1290 })}
+              >
+                Volver a los rangos del Decreto
+              </Boton>
+            </div>
+          </div>
+        </details>
+
         {aviso && (
           <p
             className={`mensaje ${aviso.ok ? 'mensaje--ok' : 'mensaje--error'}`}
@@ -607,6 +710,7 @@ export function PanelNotas({
                   {ninosVisibles.map((n, idx) => {
                     const f = filaDe(n.id);
                     const sug = sugerencias[n.id];
+                    const des = desempenoDe(f.valorTexto, escala);
                     const invalida = f.valorTexto.trim() !== '' && parsearNota(f.valorTexto) === null;
                     const seleccionado = elegidos.includes(n.id);
                     return (
@@ -661,6 +765,11 @@ export function PanelNotas({
                               }
                             }}
                           />
+                          {des && (
+                            <span className={`nota-desempeno nota-desempeno--${des.nivel}`}>
+                              {des.etiqueta}
+                            </span>
+                          )}
                           {sug && !soloLectura && (
                             <button
                               type="button"
@@ -790,6 +899,7 @@ export function PanelNotas({
                       <th scope="col">#</th>
                       <th scope="col">Estudiante</th>
                       <th scope="col" className="num">Nota</th>
+                      <th scope="col" className="desempeno">Desempeño</th>
                       <th scope="col">Observación</th>
                     </tr>
                   </thead>
@@ -797,17 +907,25 @@ export function PanelNotas({
                     {ninos.map((n, i) => {
                       const f = filaDe(n.id);
                       const num = parsearNota(f.valorTexto);
+                      const des = num === null ? null : desempenoDe(num, escala);
                       return (
                         <tr key={n.id}>
                           <td className="num">{i + 1}</td>
                           <td>{n.apodo}</td>
                           <td className="num">{num === null ? '—' : formatearNota(num, separadorCopia)}</td>
+                          <td className="desempeno">{des ? des.etiqueta : ''}</td>
                           <td>{f.observacion || ''}</td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
+                <p className="notas-planilla-imprimir__escala">
+                  <strong>Escala nacional:</strong>{' '}
+                  {rangosEscala
+                    .map((r) => `${r.etiqueta} ${formatearNota(r.min, ',')} a ${formatearNota(r.max, ',')}`)
+                    .join(' · ')}
+                </p>
                 <p className="notas-planilla-imprimir__firma">
                   Firma del docente: ______________________________________ · Fecha de impresión: {fechaCorta(hoy)}
                 </p>

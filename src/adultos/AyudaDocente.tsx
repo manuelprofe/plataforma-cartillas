@@ -157,9 +157,9 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
     {
       id: 'proyector',
       titulo: 'No conecta el proyector',
-      solucion: 'Use la variante sin proyector del planeador o una actividad corta de tablero. En la Biblioteca puede filtrar al instante por «Sin proyector».',
+      solucion: 'Use la variante sin proyector del planeador o una estrategia corta de tablero. En la Biblioteca puede filtrar al instante por «Sin proyector».',
       icono: 'proyectar',
-      ruta: '/docente/biblioteca/actividades',
+      ruta: '/docente/biblioteca/estrategias',
       boton: 'Abrir Biblioteca',
     },
   ];
@@ -316,7 +316,37 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
         </div>
       </section>
 
-      {/* Bloque c) Preguntas frecuentes de Goma */}
+      {/* Bloque d) Calcomanías: qué reconocen */}
+      <Panel titulo="Calcomanías: qué reconocen">
+        <p className="sec">
+          Las calcomanías reconocen conductas concretas en clase y, una vez entregadas, nunca se quitan. En el juego del niño las estelas son otra cosa: recompensas que desbloquea al practicar por su cuenta.
+        </p>
+        <div className="ayuda-calcomanias">
+          <div className="ayuda-calcomania">
+            <strong>Participar</strong>
+            <p className="meta">Cuando el niño levanta la mano, opina o intenta responder aunque se equivoque.</p>
+          </div>
+          <div className="ayuda-calcomania">
+            <strong>Colaborar</strong>
+            <p className="meta">Cuando trabaja bien en parejas o equipo y ayuda a sacar adelante la actividad.</p>
+          </div>
+          <div className="ayuda-calcomania">
+            <strong>Buen compañero</strong>
+            <p className="meta">Cuando escucha con respeto, comparte o acompaña a quien lo necesita.</p>
+          </div>
+          <div className="ayuda-calcomania">
+            <strong>Superación</strong>
+            <p className="meta">Cuando insiste en un reto difícil y da un paso más respecto a sí mismo.</p>
+          </div>
+        </div>
+        <div className="acciones">
+          <Boton variante="secundario" icono="estrella" ruta="/docente/biblioteca/doc/calcomanias">
+            Leer la guía completa de calcomanías
+          </Boton>
+        </div>
+      </Panel>
+
+      {/* Bloque e) Preguntas frecuentes de Goma */}
       <Panel titulo="Preguntas frecuentes de Goma" fin={<span className="meta">Funciona sin internet</span>} filas>
         <div className="panel__relleno ayuda-faq__controles">
           <div className="ayuda-buscar">
@@ -426,7 +456,7 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
       </Panel>
 
       <Panel titulo="Otros accesos útiles" filas>
-        <Fila ruta="/docente/biblioteca" icono="documento" titulo="Biblioteca" detalle="Historia de la cartilla, recursos por tema y fundamentos" />
+        <Fila ruta="/docente/biblioteca" icono="documento" titulo="Biblioteca" detalle="Pensum del año, recursos por tema, estrategias y fundamentación" />
         <Fila ruta="/docente/grupos" icono="grupos" titulo="Mis grupos" detalle="Administrar niños, autorizaciones, tarjetas y grupos archivados" />
       </Panel>
     </>

@@ -430,3 +430,68 @@ li:first-child > .estrella-fila { border-top: 0; }
   font-weight: 600;
   color: var(--a-tinta);
 }
+
+/* ---------- Ajustes del grupo plegables ---------- */
+.grupo-ajustes {
+  border: 1.5px solid var(--a-linea);
+  border-radius: var(--r-panel);
+  background: var(--a-superficie);
+  overflow: hidden;
+}
+.grupo-ajustes__resumen {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--toque);
+  padding: var(--e-3) var(--e-4);
+  cursor: pointer;
+  color: var(--a-tinta);
+  user-select: none;
+}
+.grupo-ajustes__resumen::-webkit-details-marker {
+  display: none;
+}
+.grupo-ajustes__resumen:hover {
+  background: var(--a-fondo);
+}
+.grupo-ajustes__resumen:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: -3px;
+}
+.grupo-ajustes__texto {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.grupo-ajustes__titulo {
+  font: 600 var(--t-cuerpo) / 1.25 var(--f-marca);
+  color: var(--a-tinta);
+}
+.grupo-ajustes__flecha {
+  flex: none;
+  color: var(--a-texto-2);
+  transition: transform var(--m-rapido) var(--m-curva);
+}
+.grupo-ajustes[open] > .grupo-ajustes__resumen .grupo-ajustes__flecha {
+  transform: rotate(90deg);
+}
+.grupo-ajustes__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  padding: var(--e-4);
+  border-top: 1px solid var(--a-linea);
+  background: var(--a-fondo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .grupo-ajustes__flecha {
+    transition: none;
+  }
+}
+html.gama-baja .grupo-ajustes__flecha {
+  transition: none;
+}
+

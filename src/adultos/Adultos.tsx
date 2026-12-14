@@ -6,7 +6,7 @@ import { dibujo, NOMBRE } from '../marca';
 import { StrictMode, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, Panel, SeccionTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
+import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, Panel, RejillaTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
 import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
@@ -16,11 +16,12 @@ import { PaginaDueno } from './Plataforma';
 import { MisGrupos, PaginaGrupo } from './PanelDocente';
 import { PanelHoy } from './PanelHoy';
 import { AyudaDocente } from './AyudaDocente';
+import { AyudaColegio } from './AyudaColegio';
 import { PaginaMiDiaDocente } from './PanelMiDia';
 import { InformePeriodo } from './tablero/Informe';
 import { ConCortina } from './docenteComun';
 import { MiMes } from './calendario/MiMes';
-import { GomaGuia } from './goma/Goma';
+import { BotonGomaBarra, GomaGuia } from './goma/Goma';
 import { fuenteJuegos, Sala } from '../sala/Sala';
 import { PlaneacionesColegio } from './PanelEntregas';
 import { sincronizarCreaciones } from './nubeCreaciones';
@@ -601,11 +602,15 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const [seccion = '', ...mas] = resto;
   const activa = seccion === '' ? '/docente' : seccion === 'temas' ? '/docente/planear' : `/docente/${seccion}`;
   const zona = zonaDocente(seccion);
+  const [gomaAbierta, setGomaAbierta] = useState(false);
   const cola = useCola();
   const colaReg = useColaRegistro();
   const cartilla = useCartillaMateriales();
   useEffect(iniciarCola, []);
   useEffect(iniciarColaRegistro, []);
+  useEffect(() => {
+    if (seccion === 'ayuda') setGomaAbierta(false);
+  }, [seccion]);
   // Las planeaciones y juegos que armó en otro aparato bajan; lo de aquí sube (migración 014).
   useEffect(() => {
     void sincronizarCreaciones(fuentePlanes).then(() => sincronizarCreaciones(fuenteJuegos));
@@ -614,19 +619,35 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const estado = totalPorSubir > 0 ? (
     <>
       <Icono nombre="subir" />
-      {totalPorSubir} por subir
+      <span>
+        {totalPorSubir}
+        <span className="barra__estado-texto"> por subir</span>
+      </span>
     </>
   ) : (
     <>
       <Icono nombre="guardado" />
-      Todo guardado
+      <span className="barra__estado-texto">Todo guardado</span>
     </>
   );
   return (
-    <Cascaron inicio="/docente" zona={zona} estado={estado} aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />} secciones={DOCENTE} activa={activa} nombre="Secciones del docente">
+    <Cascaron
+      inicio="/docente"
+      zona={zona}
+      antesEstado={
+        seccion !== 'ayuda' ? (
+          <BotonGomaBarra abierta={gomaAbierta} alAlternar={() => setGomaAbierta((v) => !v)} />
+        ) : undefined
+      }
+      estado={estado}
+      aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />}
+      secciones={DOCENTE}
+      activa={activa}
+      nombre="Secciones del docente"
+    >
       {/* Al cambiar de cartilla, Planear y Biblioteca se vuelven a cargar con la nueva. */}
       <PaginaDocente key={cartilla} seccion={seccion} mas={mas} cuenta={cuenta} sinRed={sinRed} />
-      {seccion !== 'ayuda' && <GomaGuia />}
+      {seccion !== 'ayuda' && <GomaGuia abierta={gomaAbierta} alCambiarAbierta={setGomaAbierta} />}
     </Cascaron>
   );
 }
@@ -721,26 +742,18 @@ function DocenteMas() {
   const catalogo = useCarga(cargarCatalogo, 'catalogo-mas');
   const actual = catalogo.datos?.find((c) => c.id === cartilla);
   const meta = actual
-    ? `Cartilla activa: ${nombreCartilla(actual)} · Mi día y buzón, Biblioteca, Informe y Cuenta`
-    : 'Mi día y buzón, Biblioteca, Informe, Cuenta y demás secciones';
+    ? `Cartilla activa: ${nombreCartilla(actual)}`
+    : 'Mi día y buzón, Biblioteca, Juegos, Ayuda y Cuenta';
   return (
     <>
       <Encabezado titulo="Más" meta={meta} />
-      <SeccionTarjetas titulo="Clase y familias">
+      <RejillaTarjetas>
         <TarjetaNav ruta="/docente/mi-dia" ilustracion="mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes y mensajes" />
-        <TarjetaNav ruta="/docente/calendario" ilustracion="mi-mes" icono="calendario" titulo="Mi mes" detalle="Clases y planeaciones" />
-        <TarjetaNav ruta="/proyectar" ilustracion="proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos y láminas en el salón" />
-      </SeccionTarjetas>
-      <SeccionTarjetas titulo="Recursos y seguimiento">
-        <TarjetaNav ruta="/docente/biblioteca" ilustracion="biblioteca" icono="documento" titulo="Biblioteca" detalle="Historia, recursos y actividades" />
+        <TarjetaNav ruta="/docente/biblioteca" ilustracion="biblioteca" icono="documento" titulo="Biblioteca" detalle="Pensum, recursos y estrategias" />
         <TarjetaNav ruta="/docente/juegos" ilustracion="juegos" icono="juegos" titulo="Juegos" detalle="Sala de juegos y juegos armados" />
-        <TarjetaNav ruta="/docente/informe" ilustracion="informe" icono="uso" titulo="Informe de periodo" detalle="Resumen del grupo y familias" />
-      </SeccionTarjetas>
-      <SeccionTarjetas titulo="Cuenta y ayuda">
-        <TarjetaNav ruta="/docente/ayuda" ilustracion="ayuda" icono="ayuda" titulo="Ayuda" detalle="Guía de uso de la plataforma" />
-        <TarjetaNav ruta="/docente/cuenta" ilustracion="cuenta" icono="cuenta" titulo="Cuenta" detalle="Correo y sesión en este aparato" />
-        <TarjetaNav alTocar={cerrarSesion} icono="salir" titulo="Salir" detalle="Cerrar sesión" />
-      </SeccionTarjetas>
+        <TarjetaNav ruta="/docente/ayuda" ilustracion="ayuda" icono="ayuda" titulo="Ayuda" detalle="Guía de uso y calcomanías" />
+        <TarjetaNav ruta="/docente/cuenta" ilustracion="cuenta" icono="cuenta" titulo="Cuenta" detalle="Correo, sesión y salir" />
+      </RejillaTarjetas>
     </>
   );
 }
@@ -763,16 +776,41 @@ const COLEGIO: Seccion[] = [
   { ruta: '/colegio/avance', etiqueta: 'Avance', icono: 'uso' },
   { ruta: '/colegio/docentes', etiqueta: 'Docentes', icono: 'grupos' },
   { ruta: '/colegio/planeaciones', etiqueta: 'Planeaciones', icono: 'planear' },
-  { ruta: '/colegio/cierre', etiqueta: 'Cierre', icono: 'cierre', solo: 'computador' },
-  { ruta: '/colegio/cuenta', etiqueta: 'Cuenta', icono: 'cuenta' },
+  { ruta: '/colegio/ayuda', etiqueta: 'Ayuda', icono: 'ayuda', solo: 'computador' },
+  { ruta: '/colegio/cuenta', etiqueta: 'Cuenta', icono: 'cuenta', activaEn: ['/colegio/ayuda'] },
 ];
 
-/** Salir, a la derecha de la barra (coordinador y dueño no tienen pestaña "Más"). */
+/** Salir, a la derecha de la barra (en colegio solo se muestra en computador; en celular vive en Cuenta). */
 const BOTON_SALIR = (
   <Boton variante="texto" icono="salir" onClick={cerrarSesion}>
     Salir
   </Boton>
 );
+
+const BOTON_SALIR_PC = <span className="barra__solo-pc">{BOTON_SALIR}</span>;
+
+/** Pantalla informativa de /colegio/cierre mientras llega el cierre del año escolar. */
+function CierreColegio() {
+  useTitulo('Cierre del año');
+  return (
+    <>
+      <Encabezado titulo="Cierre del año" meta="Disponible antes de terminar el año escolar" ilustracion="mi-mes" />
+      <Panel titulo="Cierre sin perder información">
+        <p className="sec">
+          El cierre del año archivará los grupos del año escolar sin borrar nada: el avance de los niños, los historiales y las cifras nunca se eliminan y quedarán disponibles para consulta e informes.
+        </p>
+        <p className="sec">
+          Esta herramienta se habilitará antes del final del año escolar. Mientras tanto, puede seguir trabajando normalmente en sus grupos y revisar el avance del colegio.
+        </p>
+        <div className="acciones">
+          <Boton variante="primario" icono="inicio" ruta="/colegio">
+            Volver al inicio
+          </Boton>
+        </div>
+      </Panel>
+    </>
+  );
+}
 
 function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
   const [seccion = '', ...mas] = resto;
@@ -793,15 +831,26 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
       pagina = <PlaneacionesColegio resto={mas} />;
       break;
     case 'materiales':
-      pagina = <SeccionVacia titulo="Materiales" hueco="Aquí irán los materiales de la cartilla" texto="Solo para leer e imprimir." />;
+      pagina = <AlInicio ruta="/colegio" />;
       break;
     case 'cierre':
-      pagina = <SeccionVacia titulo="Cierre del año" hueco="Aquí irá el cierre del año escolar" texto="Explicará qué se borra al cerrar el año y pedirá escribir el año para confirmar." />;
+      pagina = <CierreColegio />;
+      break;
+    case 'ayuda':
+      pagina = <AyudaColegio />;
       break;
     case 'cuenta':
       pagina = (
         <>
           <MiCuenta cuenta={cuenta} />
+          <Panel titulo="Ayuda" filas>
+            <Fila
+              ruta="/colegio/ayuda"
+              icono="ayuda"
+              titulo="Ayuda para coordinación"
+              detalle="Invitaciones, cifras, planeaciones y avisos"
+            />
+          </Panel>
           {cuenta.perfil.colegio_id && <IdentidadColegio colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />}
         </>
       );
@@ -810,7 +859,7 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
       pagina = <AlInicio ruta="/colegio" />;
   }
   return (
-    <Cascaron inicio="/colegio" zona="colegio" fin={BOTON_SALIR} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={COLEGIO} activa={activa} nombre="Secciones del colegio">
+    <Cascaron inicio="/colegio" zona="colegio" fin={BOTON_SALIR_PC} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={COLEGIO} activa={activa} nombre="Secciones del colegio">
       <EncabezadoColegio colegioId={cuenta.perfil.colegio_id} />
       {pagina}
     </Cascaron>

@@ -1,7 +1,7 @@
 /*
  * Inicio del coordinador o rector (/colegio): "Hoy en el colegio".
- * Usa exclusivamente las variables de src/tokens.css y las bases de src/adultos/base.css
- * y src/adultos/tablero/tablero.css. Celular primero (390 px) y ancho completo en computador.
+ * Usa exclusivamente las variables de src/tokens.css y las bases de src/adultos/base.css.
+ * Celular primero (390 px) y ancho completo en computador.
  */
 
 .inicio-colegio {
@@ -24,56 +24,14 @@
   flex-wrap: wrap;
 }
 
-.inicio-colegio__cabeza--semana {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-}
-
-@media (min-width: 640px) {
-  .inicio-colegio__cabeza--semana {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--e-3);
-  }
-  .inicio-colegio__enlace {
-    min-height: 0;
-    padding: 8px 2px;
-    line-height: var(--l-h2);
-  }
-}
-
-.inicio-colegio__cabeza h2 {
+.inicio-colegio__cabeza h2,
+.inicio-colegio__subtitulo {
   font-size: var(--t-h2);
   line-height: var(--l-h2);
   color: var(--a-tinta);
 }
 
-.inicio-colegio__enlace {
-  min-height: var(--toque);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--a-tinta);
-  text-decoration: none;
-  white-space: nowrap;
-  border-radius: 8px;
-}
-
-.inicio-colegio__enlace:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.inicio-colegio__enlace:focus-visible {
-  outline: 3px solid var(--a-foco, var(--foco));
-  outline-offset: 3px;
-}
-
-/* ---------- Tarjetas de "Para atender hoy" ---------- */
+/* ---------- Tarjetas de "Para atender hoy" (una sola pieza tocable >= 56 px) ---------- */
 
 .inicio-atencion {
   display: flex;
@@ -86,22 +44,32 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--e-4);
-    align-items: start;
+    align-items: stretch;
   }
-  /* Si hay número impar de avisos visibles (p. ej. el tope de 3), el primero ocupa todo el ancho para evitar hueco huérfano. */
+  /* Si hay número impar de avisos visibles (p. ej. 3), el primero ocupa todo el ancho para evitar hueco huérfano. */
   .inicio-atencion > .inicio-accion:first-child:nth-last-child(odd) {
     grid-column: 1 / -1;
   }
 }
 
 .inicio-accion {
+  min-height: var(--toque);
+  padding: 14px 16px;
   border-radius: var(--r-tarjeta);
   border: 1.5px solid var(--a-linea);
   background: var(--a-superficie);
   box-shadow: var(--capa-1);
-  overflow: hidden;
+  color: var(--a-texto);
+  text-decoration: none;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: var(--e-3);
+  touch-action: manipulation;
+  transition:
+    background-color var(--m-rapido) var(--m-curva),
+    border-color var(--m-medio) var(--m-curva),
+    box-shadow var(--m-medio) var(--m-curva),
+    transform var(--m-rapido) var(--m-curva);
 }
 
 .inicio-accion--prioritaria {
@@ -110,41 +78,24 @@
   box-shadow: var(--capa-2);
 }
 
-.inicio-accion__arriba {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.inicio-accion__info {
-  display: flex;
-  align-items: center;
-  gap: var(--e-3);
-  min-width: 0;
-  flex: 1;
-}
-
-.inicio-accion__fila-enlace {
-  min-height: var(--toque);
-  padding: 10px 14px;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color var(--m-rapido) var(--m-curva);
-}
-
-.inicio-accion__fila-enlace:hover {
+.inicio-accion:hover {
+  border-color: var(--a-tinta);
   background: var(--a-hundido);
+  box-shadow: var(--capa-2);
 }
 
-.inicio-accion__fila-enlace:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: -3px;
+.inicio-accion:active {
+  transform: scale(0.99);
+}
+
+.inicio-accion:focus-visible {
+  outline: 3px solid var(--a-foco, var(--foco));
+  outline-offset: 2px;
 }
 
 .inicio-accion__ico {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   background: var(--a-tinta-suave);
   color: var(--a-tinta);
@@ -161,7 +112,7 @@
 .inicio-accion__texto {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 }
@@ -171,81 +122,28 @@
   color: var(--a-texto);
 }
 
-.inicio-accion__texto .meta {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.inicio-accion__detalle {
+  font-size: 14px;
+  line-height: 1.38;
+  color: var(--a-texto-2);
+  text-wrap: pretty;
 }
 
 .inicio-accion__flecha {
   display: grid;
   place-items: center;
-  color: var(--a-texto-3);
+  color: var(--a-tinta);
   flex: none;
+  transition: transform var(--m-medio) var(--m-curva);
 }
 
-.inicio-accion__botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-2);
-  flex: none;
-}
-
-.inicio-accion__botones .boton {
-  white-space: nowrap;
-}
-
-.inicio-accion__botones--solo-pc,
-.inicio-accion__solo-pc {
-  display: none;
-}
-
-.inicio-accion__botones--con-reenvio {
-  padding: 0 14px 12px 66px;
-}
-
-.inicio-accion__botones--con-reenvio .boton {
-  min-height: var(--toque);
+.inicio-accion:hover .inicio-accion__flecha {
+  transform: translateX(2px);
 }
 
 @media (min-width: 640px) {
-  .inicio-accion__arriba {
-    padding: var(--e-4);
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--e-3) var(--e-4);
-  }
-  .inicio-accion__arriba > .inicio-accion__botones {
-    margin-left: auto;
-  }
-  .inicio-accion--botones-abajo .inicio-accion__arriba {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: var(--e-3);
-  }
-  .inicio-accion--botones-abajo .inicio-accion__botones {
-    justify-content: flex-end;
-    margin-left: 0;
-    padding: 0;
-  }
-  .inicio-accion__info {
-    align-items: flex-start;
-    min-width: 260px;
-  }
-  .inicio-accion__fila-enlace {
-    padding: 0;
-    min-height: 0;
-    border-radius: 10px;
-  }
-  .inicio-accion__fila-enlace:hover {
-    background: transparent;
-  }
-  .inicio-accion__fila-enlace:hover .inicio-accion__titulo {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .inicio-accion {
+    padding: 16px 18px;
   }
   .inicio-accion__ico {
     width: 44px;
@@ -254,27 +152,6 @@
   .inicio-accion__titulo {
     font-size: 17px;
   }
-  .inicio-accion__texto .meta {
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-  }
-  .inicio-accion__flecha {
-    display: none;
-  }
-  .inicio-accion__botones--solo-pc {
-    display: flex;
-  }
-  .inicio-accion__solo-pc {
-    display: inline-flex;
-  }
-  .inicio-accion__botones--con-reenvio {
-    padding: 0;
-  }
-}
-
-.inicio-accion__aviso {
-  padding: 0 var(--e-4) var(--e-3);
 }
 
 .inicio-atencion__mas {
@@ -313,97 +190,6 @@
 
 .inicio-atencion__flecha--abierta {
   transform: rotate(-90deg);
-}
-
-/* Desplegable de grupos o invitaciones dentro de una tarjeta de acción */
-
-.inicio-desplegable {
-  border-top: 1px solid var(--a-linea);
-  background: transparent;
-}
-
-.inicio-desplegable__resumen {
-  list-style: none;
-  min-height: var(--toque);
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e-2);
-  cursor: pointer;
-  touch-action: manipulation;
-  font: 600 14px / 1.2 var(--f-texto);
-  color: var(--a-tinta);
-  transition: background-color var(--m-rapido) var(--m-curva);
-}
-
-@media (min-width: 640px) {
-  .inicio-desplegable {
-    background: var(--a-fondo);
-  }
-  .inicio-desplegable__resumen {
-    padding: 0 var(--e-4);
-    font-size: 15px;
-  }
-}
-
-.inicio-desplegable__resumen::-webkit-details-marker {
-  display: none;
-}
-
-.inicio-desplegable__resumen:hover {
-  background: var(--a-hundido);
-}
-
-.inicio-desplegable__resumen:focus-visible {
-  outline: 3px solid var(--a-foco, var(--foco));
-  outline-offset: -3px;
-}
-
-.inicio-desplegable__flecha {
-  display: grid;
-  place-items: center;
-  color: var(--a-tinta);
-  transition: transform var(--m-medio) var(--m-curva);
-}
-
-.inicio-desplegable[open] .inicio-desplegable__flecha {
-  transform: rotate(90deg);
-}
-
-.inicio-desplegable__lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--a-linea);
-  background: var(--a-superficie);
-}
-
-.inicio-desplegable__item {
-  min-height: var(--fila-tabla);
-  padding: var(--e-2) var(--e-4);
-  border-top: 1px solid var(--a-linea);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e-2) var(--e-3);
-}
-
-.inicio-desplegable__item:first-child {
-  border-top: 0;
-}
-
-.inicio-desplegable__item-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.inicio-desplegable__item-texto strong {
-  font-weight: 600;
-  color: var(--a-texto);
 }
 
 /* Tarjeta tranquila cuando todo está al día */
@@ -446,21 +232,86 @@
   color: var(--a-texto-2);
 }
 
-/* ---------- Cifras semanales: 2 por fila en celular, 1 sola fila en PC ---------- */
+/* ---------- Tarjeta única de resumen semanal que lleva a Avance ---------- */
 
-.inicio-cifras {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.inicio-resumen {
+  min-height: var(--toque);
+  padding: 14px 16px;
+  border-radius: var(--r-tarjeta);
+  border: 1.5px solid var(--a-tinta-borde);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-1);
+  color: var(--a-texto);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
   gap: var(--e-3);
+  touch-action: manipulation;
+  transition:
+    background-color var(--m-rapido) var(--m-curva),
+    border-color var(--m-medio) var(--m-curva),
+    box-shadow var(--m-medio) var(--m-curva),
+    transform var(--m-rapido) var(--m-curva);
 }
 
-@media (min-width: 900px) {
-  .inicio-cifras {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--e-4);
+.inicio-resumen:hover {
+  border-color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+  box-shadow: var(--capa-2);
+}
+
+.inicio-resumen:active {
+  transform: scale(0.99);
+}
+
+.inicio-resumen:focus-visible {
+  outline: 3px solid var(--a-foco, var(--foco));
+  outline-offset: 2px;
+}
+
+.inicio-resumen__ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--a-tinta-suave);
+  color: var(--a-tinta);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.inicio-resumen__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.inicio-resumen__cifras {
+  font: 700 15.5px / 1.35 var(--f-titulo);
+  color: var(--a-tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.inicio-resumen__flecha {
+  display: grid;
+  place-items: center;
+  color: var(--a-tinta);
+  flex: none;
+  transition: transform var(--m-medio) var(--m-curva);
+}
+
+.inicio-resumen:hover .inicio-resumen__flecha {
+  transform: translateX(2px);
+}
+
+@media (min-width: 640px) {
+  .inicio-resumen {
+    padding: 16px 20px;
   }
-  .inicio-cifras--tres {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .inicio-resumen__cifras {
+    font-size: 16.5px;
   }
 }
 
@@ -566,8 +417,8 @@
 }
 
 .inicio-esqueleto__tarjeta {
-  min-height: 104px;
-  padding: var(--e-4);
+  min-height: 82px;
+  padding: 14px 16px;
   border-radius: var(--r-tarjeta);
   border: 1.5px solid var(--a-linea);
   background: var(--a-superficie);
@@ -577,42 +428,32 @@
   gap: 10px;
 }
 
-.inicio-esqueleto__cifra {
-  min-height: 136px;
-  padding: var(--e-3) var(--e-4);
+.inicio-esqueleto__resumen {
+  min-height: 74px;
+  padding: 14px 16px;
   border-radius: var(--r-tarjeta);
   border: 1.5px solid var(--a-linea);
   background: var(--a-superficie);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.inicio-esqueleto__nav {
-  min-height: 152px;
-  padding: 14px 12px;
-  border-radius: var(--r-tarjeta);
-  border: 1.5px solid var(--a-linea);
-  background: var(--a-superficie);
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  gap: var(--e-3);
+}
+
+.inicio-esqueleto__resumen-lineas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
 }
 
 .inicio-esqueleto__cuadro {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   background: var(--a-hundido);
+  flex: none;
   animation: inicio-pulso 1.4s ease-in-out infinite alternate;
-}
-
-.inicio-esqueleto__cuadro--grande {
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
 }
 
 .inicio-esqueleto__linea {
@@ -630,50 +471,12 @@
   width: 72%;
 }
 
-.inicio-esqueleto__linea--alta {
-  height: 26px;
-  width: 42%;
-}
-
 @keyframes inicio-pulso {
   from { opacity: 0.55; }
   to { opacity: 1; }
 }
 
-/* Cuadrícula "Ir a" sin tarjeta huérfana: 2 por fila en celular con la 5.ª a lo ancho, 5 en fila en PC */
-.inicio-ir-a .tarjetas-rejilla {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (max-width: 719px) {
-  .inicio-ir-a .tarjetas-rejilla > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    justify-content: center;
-    min-height: 92px;
-    padding: 14px 18px;
-    gap: 14px;
-    text-align: left;
-  }
-  .inicio-ir-a .tarjetas-rejilla > :last-child:nth-child(odd) .tarjeta-nav__cuerpo {
-    align-items: flex-start;
-    width: auto;
-  }
-}
-
-@media (min-width: 720px) and (max-width: 1099px) {
-  .inicio-ir-a .tarjetas-rejilla {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .inicio-ir-a .tarjetas-rejilla {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-/* Con cinco pestañas en celular (Cierre solo en computador), la barra inferior respira a 390 px */
+/* Con cinco pestañas en celular (Inicio, Avance, Docentes, Planeaciones, Cuenta), la barra inferior respira a 390 px */
 @media (max-width: 1023px) {
   .cascaron[data-zona='colegio'] .pestanas__item {
     padding: 0 4px;
@@ -684,9 +487,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inicio-desplegable__flecha,
+  .inicio-accion,
+  .inicio-accion__flecha,
+  .inicio-resumen,
+  .inicio-resumen__flecha,
   .inicio-atencion__flecha {
     transition: none;
+  }
+  .inicio-accion:active,
+  .inicio-resumen:active,
+  .inicio-accion:hover .inicio-accion__flecha,
+  .inicio-resumen:hover .inicio-resumen__flecha {
+    transform: none;
   }
   .inicio-esqueleto__titulo,
   .inicio-esqueleto__cuadro,
@@ -695,9 +507,11 @@
   }
 }
 
-html.gama-baja .inicio-desplegable__flecha,
-html.gama-baja .inicio-atencion__flecha,
-html.gama-baja .inicio-accion__fila-enlace {
+html.gama-baja .inicio-accion,
+html.gama-baja .inicio-accion__flecha,
+html.gama-baja .inicio-resumen,
+html.gama-baja .inicio-resumen__flecha,
+html.gama-baja .inicio-atencion__flecha {
   transition: none;
 }
 

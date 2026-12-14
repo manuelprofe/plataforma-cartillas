@@ -6,8 +6,9 @@ import { useState, type FormEvent } from 'react';
 import { leer } from './cuenta';
 import { Boton, Encabezado, Panel, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, FormInvitar, ListaInvitaciones, ListaPersonas, textoAccion, useCarga, useTitulo } from './comun';
-import { asignables, asignarDocente, cambiarCartillaGrupo, cifrasGrupos, crearGrupo, listarCartillas, listarGrupos, listarHabilitadas, listarInvitaciones, listarPersonas, nombreCartilla, renovarCodigo, type CartillaCat, type Cifra, type Grupo, type Habilitada, type Invitacion, type Persona } from './datos';
+import { asignables, asignarDocente, cambiarCartillaGrupo, cifrasGrupos, crearGrupo, listarCartillas, listarGrupos, listarHabilitadas, listarInvitaciones, listarPersonas, renovarCodigo, type CartillaCat, type Cifra, type Grupo, type Habilitada, type Invitacion, type Persona } from './datos';
 import { CARTILLA_PREDETERMINADA } from '../cartillas';
+import { cargarCatalogo, nombreCartilla as nombreCartillaCatalogo, type EntradaCatalogo } from '../pensum/datos';
 import { entregasColegio } from './entregas';
 import { ResumenColegio } from './tablero/ResumenColegio';
 import { useEnVivo } from './tablero/vivo';
@@ -133,15 +134,53 @@ function FilaCifras({ g }: { g: Cifra }) {
   );
 }
 
-type Datos = [Persona[], Invitacion[], Grupo[], Habilitada[], CartillaCat[]];
+type Datos = [Persona[], Invitacion[], Grupo[], Habilitada[], CartillaCat[], EntradaCatalogo[]];
 type Opcion = { valor: string; etiqueta: string };
 
-/** Cartillas que el colegio puede usar en sus grupos (las habilitadas), con su nombre. */
-const opcionesCartilla = (habilitadas: Habilitada[], catalogo: CartillaCat[]): Opcion[] =>
-  habilitadas.map((h) => {
-    const c = catalogo.find((k) => k.id === h.cartilla_id);
-    return { valor: h.cartilla_id, etiqueta: c ? nombreCartilla(c) : h.cartilla_id };
-  });
+const MATERIA_POR_CLAVE: Record<string, string> = {
+  ingles: 'Inglés',
+  matematicas: 'Matemáticas',
+  espanol: 'Español',
+  lenguaje: 'Español',
+  ciencias: 'Ciencias',
+  sociales: 'Sociales',
+};
+
+function formatearGradoCartilla(grado: string): string {
+  const limpio = grado.trim().replace(/[°º.]/g, '');
+  if (limpio === '0' || /^preescolar$/i.test(limpio) || /^transici[oó]n$/i.test(limpio)) return 'Transición';
+  if (/^[1-5]$/.test(limpio)) return `${limpio}.°`;
+  return grado.trim();
+}
+
+/** Convierte un identificador interno (p. ej. "ingles-3") a un nombre legible ("Inglés · 3.°"). */
+function etiquetaCartilla(id: string, pensumCat: EntradaCatalogo[], bdCat: CartillaCat[]): string {
+  const delCatalogo = pensumCat.find((c) => c.id === id);
+  if (delCatalogo) return nombreCartillaCatalogo(delCatalogo);
+
+  const deBd = bdCat.find((k) => k.id === id);
+  if (deBd?.materia) {
+    const grado = deBd.grado ? formatearGradoCartilla(deBd.grado) : '';
+    return grado ? `${deBd.materia} · ${grado}` : deBd.materia;
+  }
+
+  const coinc = /^([a-z]+)-(\d+|preescolar|transicion)$/i.exec(id.trim());
+  if (coinc) {
+    const clave = coinc[1].toLowerCase();
+    const materia = MATERIA_POR_CLAVE[clave] ?? clave.charAt(0).toUpperCase() + clave.slice(1);
+    return `${materia} · ${formatearGradoCartilla(coinc[2])}`;
+  }
+
+  if (deBd?.titulo && deBd.titulo !== id) return deBd.titulo;
+  return id;
+}
+
+/** Cartillas que el colegio puede usar en sus grupos (las habilitadas), con su nombre legible. */
+const opcionesCartilla = (habilitadas: Habilitada[], catalogo: CartillaCat[], pensumCat: EntradaCatalogo[]): Opcion[] =>
+  habilitadas.map((h) => ({
+    valor: h.cartilla_id,
+    etiqueta: etiquetaCartilla(h.cartilla_id, pensumCat, catalogo),
+  }));
 const cartillaDe = (g: Grupo) => g.cartilla_id ?? CARTILLA_PREDETERMINADA;
 /** Grados en el orden de la escuela; un grado escrito distinto va al final. */
 const ordenGrado = (g: string) => {
@@ -152,17 +191,29 @@ const ordenGrado = (g: string) => {
 /** Docentes y grupos. */
 export function DocentesYGrupos({ sinRed }: { sinRed: boolean }) {
   useTitulo('Docentes y grupos');
-  const carga = useCarga<Datos>(() => Promise.all([listarPersonas(), listarInvitaciones(), listarGrupos(), listarHabilitadas(), listarCartillas()]), 'docentes');
+  const carga = useCarga<Datos>(
+    () =>
+      Promise.all([
+        listarPersonas(),
+        listarInvitaciones(),
+        listarGrupos(),
+        listarHabilitadas(),
+        listarCartillas(),
+        cargarCatalogo().catch(() => [] as EntradaCatalogo[]),
+      ]),
+    'docentes',
+  );
   return (
     <>
       <Encabezado titulo="Docentes y grupos" />
       <Cargado carga={carga}>
-        {([personas, invitaciones, grupos, habilitadas, catalogo]) => {
+        {([personas, invitaciones, grupos, habilitadas, catalogo, pensumCat]) => {
           const docentes = personas.filter((p) => p.rol === 'docente');
           const lista = asignables(docentes, invitaciones);
-          const cartillas = opcionesCartilla(habilitadas, catalogo);
+          const cartillas = opcionesCartilla(habilitadas, catalogo, pensumCat);
           const grados = [...new Set(grupos.map((g) => g.grado))].sort((a, b) => ordenGrado(a) - ordenGrado(b));
-          const nombreDe = (id: string) => cartillas.find((c) => c.valor === id)?.etiqueta ?? catalogo.find((k) => k.id === id)?.titulo ?? id;
+          const nombreDe = (id: string) =>
+            cartillas.find((c) => c.valor === id)?.etiqueta ?? etiquetaCartilla(id, pensumCat, catalogo);
           return (
             <>
               <div className="adultos-par">

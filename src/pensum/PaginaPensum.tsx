@@ -54,7 +54,7 @@ function Documento({ p }: { p: Pensum }) {
             {per.titulo ? ` · ${per.titulo}` : ''}
           </h3>
           {per.unidades.map((u) => (
-            <UnidadVista key={u.id} u={u} dba={dba} />
+            <UnidadVista key={u.id} u={u} dba={dba} cartilla={p.cartilla} />
           ))}
         </section>
       ))}
@@ -72,11 +72,34 @@ function Documento({ p }: { p: Pensum }) {
   );
 }
 
-export function UnidadVista({ u, dba }: { u: Unidad; dba: (id: string) => string | undefined }) {
+export function UnidadVista({
+  u,
+  dba,
+  cartilla,
+}: {
+  u: Unidad;
+  dba: (id: string) => string | undefined;
+  cartilla?: string;
+}) {
   return (
     <div className="pensum__unidad">
-      <h4>{u.eje ? u.titulo : nombreUnidad(u)}</h4>
-      {u.eje && <p className="meta">Eje: {u.eje}</p>}
+      <div className="pensum__unidad-cabeza">
+        <div>
+          <h4>{u.eje ? u.titulo : nombreUnidad(u)}</h4>
+          {u.eje && <p className="meta">Eje: {u.eje}</p>}
+        </div>
+        {cartilla && (
+          <div className="no-imprimir">
+            <Boton
+              variante="secundario"
+              icono="materiales"
+              ruta={`/docente/planear/tema/${encodeURIComponent(cartilla)}/${encodeURIComponent(u.id)}`}
+            >
+              Abrir materiales del tema
+            </Boton>
+          </div>
+        )}
+      </div>
       <dl>
         {u.meta && (<><dt>Meta</dt><dd>{u.meta}</dd></>)}
         {u.funciones?.length ? (<><dt>Qué hace con la lengua</dt><dd>{u.funciones.join('; ')}.</dd></>) : null}

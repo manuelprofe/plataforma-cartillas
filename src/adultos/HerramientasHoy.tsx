@@ -807,7 +807,7 @@ export function ProyectorHoy({
             <div className="proyector-hoy__tarjeta" data-proyector-pelotas="si">
               <h2>{grupo ? `Pelotas de ${grupo.nombre}` : 'Pelotas del salón'}</h2>
               <p className="meta">
-                En el proyector se ven únicamente las pelotas, los apodos y las estelas del día, nunca caritas de ánimo ni alertas individuales.
+                En el proyector se ven únicamente las pelotas, los apodos y las calcomanías del día, nunca caritas de ánimo ni alertas individuales.
               </p>
               {ninos.length === 0 ? (
                 <p className="sec">Todavía no hay niños registrados en este grupo.</p>
@@ -818,7 +818,7 @@ export function ProyectorHoy({
                     return (
                       <div key={n.id} className="proyector-hoy__pelota-item">
                         {est > 0 && (
-                          <span className="nino-pelota-card__estela" title={`${est} ${est === 1 ? 'estela hoy' : 'estelas hoy'}`}>
+                          <span className="nino-pelota-card__estela" title={`${est} ${est === 1 ? 'calcomanía hoy' : 'calcomanías hoy'}`}>
                             +{est}
                           </span>
                         )}

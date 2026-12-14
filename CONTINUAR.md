@@ -48,6 +48,8 @@ inmersiva va después de terminar docente e interfaz.
   cambios porque buscan el diseño anterior a e92de9e: **falta ponerlas al día**.
 - **Niño:** ronda 10 del juego 3D probada a 390 px y corregida en `Documentos/juegos-cuaderno-de-goma` (commit local
   sin subir). Queda el Encargo 10 de minijuegos en plan y la migración del código único por niño.
+- **Android real:** Manuel confirmó el 14 dic que ha probado en su Android de gama baja y todo funciona bien (lo publicado,
+  no los commits locales de hoy), así que la medición en Android barato ya no está pendiente.
 - **Cómo delegar:** Antigravity (`agy --mode accept-edits --add-dir <repo>`) funcionó bien; Gemini Neon por OpenCode se colgó.
 
 ## Cierre del 13 dic (noche)

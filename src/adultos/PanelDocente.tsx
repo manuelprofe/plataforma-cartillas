@@ -20,6 +20,9 @@ import { PanelMiDia } from './PanelMiDia';
 import { PanelAsistencia } from './PanelAsistencia';
 import { PanelNotas } from './PanelNotas';
 import { BitacoraNino } from './BitacoraNino';
+import { RefuerzoNino, RefuerzosGrupo } from './RefuerzoNino';
+import { PiarNino } from './PiarNino';
+import { materiaPorCartilla } from './registro';
 import { ControlMultigrado } from './Multigrado';
 import { resumenGradosGrupo, useMapaMultigrado } from './gradosGrupo';
 
@@ -630,6 +633,10 @@ function Grupo({
             )}
           </Panel>
 
+        {(!soloLectura || ninos.length > 0) && (
+          <RefuerzosGrupo grupo={grupo} ninos={ninos} paquete={paquete} soloLectura={soloLectura} />
+        )}
+
         {!soloLectura && (
           <details
             className="grupo-ajustes"
@@ -752,6 +759,13 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
             ))}
           </fieldset>
           <BitacoraNino estudianteId={n.id} apodo={n.apodo} />
+          <RefuerzoNino
+            estudianteId={n.id}
+            grupoId={grupo.id}
+            apodo={n.apodo}
+            materiaInicial={materiaPorCartilla(cartillaDeGrupo(grupo))}
+          />
+          <PiarNino estudianteId={n.id} apodo={n.apodo} />
           <div className="item__acciones">
             <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado, que solo se ve en la tarjeta impresa.', imprimir: true })}>
               Cambiar PIN

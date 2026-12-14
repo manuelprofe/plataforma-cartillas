@@ -1,0 +1,253 @@
+/*
+ * Estilos para refuerzo y recuperación por niño, lista de refuerzos abiertos en el grupo
+ * y ajustes razonables (PIAR). Todos los controles táctiles miden al menos 56 px (--toque)
+ * y se ajustan sin desbordes a 390 px de ancho.
+ */
+
+.apoyo-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea);
+  background: var(--a-superficie);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.apoyo-bloque__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.apoyo-bloque__titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 15px / 1.25 var(--f-marca);
+  color: var(--a-tinta);
+  min-width: 0;
+}
+
+.apoyo-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: var(--e-3);
+  border-radius: 12px;
+  background: var(--a-fondo);
+  border: 1px solid var(--a-linea);
+  min-width: 0;
+}
+
+.apoyo-form .campo {
+  margin: 0;
+  min-width: 0;
+}
+
+.apoyo-form input,
+.apoyo-form select,
+.apoyo-textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.apoyo-textarea {
+  min-height: 76px;
+  padding: 12px var(--e-3);
+  border: 1px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+}
+
+.apoyo-textarea:focus {
+  border-color: var(--a-tinta);
+}
+
+.apoyo-fila-doble {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-3);
+}
+
+@media (min-width: 520px) {
+  .apoyo-fila-doble {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.apoyo-etiqueta-campo {
+  font-weight: 500;
+  color: var(--a-texto);
+}
+
+.apoyo-contador {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.apoyo-estados {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.apoyo-estado-btn {
+  min-height: var(--toque);
+  padding: 0 6px;
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  color: var(--a-texto);
+  font: 600 13.5px / 1.15 var(--f-texto);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+}
+
+.apoyo-estado-btn[aria-pressed='true'] {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+
+.apoyo-estado-btn:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+
+.apoyo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.apoyo-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.apoyo-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--a-fondo);
+  border: 1px solid var(--a-linea);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.apoyo-item__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.apoyo-item__texto {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--a-texto);
+  overflow-wrap: anywhere;
+}
+
+.apoyo-item__fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.apoyo-insignia--curso {
+  background: var(--z-profe-suave, #e9f0fb);
+  color: var(--z-profe, #1f3866);
+}
+
+/* ---------- Lista de refuerzos abiertos en el grupo ---------- */
+
+.apoyo-grupo-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.apoyo-grupo-nino {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--a-linea);
+  min-width: 0;
+}
+
+.apoyo-grupo-nino:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.apoyo-grupo-nino__cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-width: 0;
+}
+
+/* ---------- Ajustes razonables (PIAR): privacidad y proyección ---------- */
+
+.piar-bloque {
+  border-color: var(--a-tinta-borde, var(--a-linea-fuerte));
+}
+
+.piar-bloque--oculto {
+  background: var(--a-fondo);
+  border-style: dashed;
+}
+
+.piar-bloque__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  min-width: 0;
+}
+
+.piar-ayuda {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--a-tinta-suave);
+  color: var(--a-tinta);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+html.proyectando .piar-bloque__contenido {
+  display: none !important;
+}
+
+@media print {
+  .piar-bloque {
+    display: none !important;
+  }
+}

@@ -17,6 +17,7 @@ import {
 } from './docente';
 import { Cara, fechaCorta } from './docenteComun';
 import { Icono } from './Icono';
+import { AvisoColaRegistro } from './AvisoColaRegistro';
 import {
   ajustarUmbralEscala,
   desempenoDe,
@@ -329,10 +330,7 @@ export function PanelNotas({
           texto: `Se guardaron ${validado.notas.length} ${validado.notas.length === 1 ? 'nota' : 'notas'} de ${materia} (Periodo ${periodo}).`,
         });
       } else {
-        setAviso({
-          ok: true,
-          texto: 'Sin señal: las notas quedaron guardadas en este aparato y suben solas cuando vuelva internet.',
-        });
+        setAviso(null);
       }
       return true;
     } catch (e) {
@@ -431,12 +429,12 @@ export function PanelNotas({
         </p>
       )}
 
-      {colaReg.notasPorSubir > 0 && !falta024 && (
-        <p className="nota no-imprimir" role="status">
-          Tiene {colaReg.notasPorSubir}{' '}
-          {colaReg.notasPorSubir === 1 ? 'planilla de notas' : 'planillas de notas'} por subir; se guardarán en la nube apenas vuelva la señal.
-        </p>
-      )}
+      <AvisoColaRegistro
+        tipo="notas"
+        cantidad={colaReg.notasPorSubir}
+        ocultar={falta024}
+        alSubir={notasCarga.recargar}
+      />
 
       <div className="no-imprimir">
       <Panel titulo="Periodo y materia">
@@ -812,6 +810,13 @@ export function PanelNotas({
                 </ul>
               </Panel>
               </div>
+
+              <AvisoColaRegistro
+                tipo="notas"
+                cantidad={colaReg.notasPorSubir}
+                ocultar={falta024}
+                alSubir={notasCarga.recargar}
+              />
 
               {/* Barra fija con guardar, copiar para Web Colegios, imprimir y publicar */}
               <div className="notas-barra-acciones no-imprimir" role="region" aria-label="Acciones de la planilla">

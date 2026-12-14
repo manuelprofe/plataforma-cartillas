@@ -293,6 +293,7 @@ function programarReintento() {
 export async function subirRegistro(): Promise<void> {
   sincronizarUid();
   if (subiendo || !uidActual || falta024Global) return;
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return;
   subiendo = true;
   const uid = uidActual;
   try {
@@ -485,6 +486,23 @@ export async function guardarAsistenciaDia(
     return { enNube: false, falta024: true, guardadas: marcas.length };
   }
 
+  const encolarAsistencia = () => {
+    // Reemplaza cualquier pendiente previa del mismo grupo+fecha para subir siempre el estado más reciente.
+    const sinAnterior = colaAsist.filter((x) => !(x.grupoId === grupoId && x.fecha === fecha));
+    colaAsist = [
+      ...sinAnterior,
+      { id: `${grupoId}|${fecha}`, grupoId, fecha, marcas, creado: Date.now() },
+    ];
+    guardarPorUid(LLAVE_COLA_ASIST, uidActual, colaAsist);
+    emitir();
+    programarReintento();
+    return { enNube: false, falta024: false, guardadas: marcas.length };
+  };
+
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return encolarAsistencia();
+  }
+
   try {
     const guardadas = await rpc<number>('guardar_asistencia', {
       p_grupo: grupoId,
@@ -506,16 +524,7 @@ export async function guardarAsistenciaDia(
       return { enNube: false, falta024: true, guardadas: marcas.length };
     }
     if (esFallaRed(e)) {
-      // Reemplaza cualquier pendiente previa del mismo grupo+fecha para subir siempre el estado más reciente.
-      const sinAnterior = colaAsist.filter((x) => !(x.grupoId === grupoId && x.fecha === fecha));
-      colaAsist = [
-        ...sinAnterior,
-        { id: `${grupoId}|${fecha}`, grupoId, fecha, marcas, creado: Date.now() },
-      ];
-      guardarPorUid(LLAVE_COLA_ASIST, uidActual, colaAsist);
-      emitir();
-      programarReintento();
-      return { enNube: false, falta024: false, guardadas: marcas.length };
+      return encolarAsistencia();
     }
     throw e;
   }
@@ -728,6 +737,24 @@ export async function guardarNotasPeriodo(
     return { enNube: false, falta024: true, guardadas: notas.length };
   }
 
+  const encolarNotas = () => {
+    const sinAnterior = colaNotas.filter(
+      (x) => !(x.grupoId === grupoId && x.periodo === periodo && x.materia === materia),
+    );
+    colaNotas = [
+      ...sinAnterior,
+      { id: clave, grupoId, periodo, materia, notas, creado: Date.now() },
+    ];
+    guardarPorUid(LLAVE_COLA_NOTAS, uidActual, colaNotas);
+    emitir();
+    programarReintento();
+    return { enNube: false, falta024: false, guardadas: notas.length };
+  };
+
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return encolarNotas();
+  }
+
   try {
     const res = await rpc<number>('guardar_notas', {
       p_grupo: grupoId,
@@ -751,17 +778,7 @@ export async function guardarNotasPeriodo(
       return { enNube: false, falta024: true, guardadas: notas.length };
     }
     if (esFallaRed(e)) {
-      const sinAnterior = colaNotas.filter(
-        (x) => !(x.grupoId === grupoId && x.periodo === periodo && x.materia === materia),
-      );
-      colaNotas = [
-        ...sinAnterior,
-        { id: clave, grupoId, periodo, materia, notas, creado: Date.now() },
-      ];
-      guardarPorUid(LLAVE_COLA_NOTAS, uidActual, colaNotas);
-      emitir();
-      programarReintento();
-      return { enNube: false, falta024: false, guardadas: notas.length };
+      return encolarNotas();
     }
     throw e;
   }

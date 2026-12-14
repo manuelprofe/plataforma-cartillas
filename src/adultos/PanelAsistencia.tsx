@@ -8,6 +8,7 @@ import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
 import { hoyCo, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, fechaCorta } from './docenteComun';
 import { Icono } from './Icono';
+import { AvisoColaRegistro } from './AvisoColaRegistro';
 import {
   cargarAsistencia,
   guardarAsistenciaDia,
@@ -92,10 +93,7 @@ export function PanelAsistencia({
       } else if (res.enNube) {
         setAviso({ ok: true, texto: `Asistencia del ${fechaCorta(fechaObjetivo)} guardada.` });
       } else {
-        setAviso({
-          ok: true,
-          texto: 'Sin señal: la asistencia quedó guardada en este aparato y sube sola al volver internet.',
-        });
+        setAviso(null);
       }
       carga.recargar();
     } catch (e) {
@@ -192,12 +190,12 @@ export function PanelAsistencia({
         </p>
       )}
 
-      {colaReg.asistenciaPorSubir > 0 && !falta024 && (
-        <p className="nota no-imprimir" role="status">
-          Tiene {colaReg.asistenciaPorSubir}{' '}
-          {colaReg.asistenciaPorSubir === 1 ? 'registro de asistencia' : 'registros de asistencia'} por subir; se enviarán solos al volver la señal.
-        </p>
-      )}
+      <AvisoColaRegistro
+        tipo="asistencia"
+        cantidad={colaReg.asistenciaPorSubir}
+        ocultar={falta024}
+        alSubir={carga.recargar}
+      />
 
       <div className="reg-tabs no-imprimir" role="tablist" aria-label="Vistas de asistencia">
         <button
@@ -351,6 +349,13 @@ export function PanelAsistencia({
                       })}
                     </ul>
                   </Panel>
+
+                  <AvisoColaRegistro
+                    tipo="asistencia"
+                    cantidad={colaReg.asistenciaPorSubir}
+                    ocultar={falta024}
+                    alSubir={carga.recargar}
+                  />
                 </>
               )}
 

@@ -41,13 +41,14 @@ export interface Seccion {
 }
 
 /** Barra superior de 56 px: nombre de la plataforma y, a la derecha, el estado de guardado y acciones. */
-export function Barra({ inicio, estado, fin }: { inicio: string; estado?: ReactNode; fin?: ReactNode }) {
+export function Barra({ inicio, antesEstado, estado, fin }: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; fin?: ReactNode }) {
   return (
     <header className="barra">
       <Enlace ruta={inicio} className="barra__marca">
         <img src={dibujo('goma-saludar')} alt="" width="26" height="33" />
         {NOMBRE}
       </Enlace>
+      {antesEstado && <div className="barra__antes-estado">{antesEstado}</div>}
       {estado && (
         <p className="barra__estado" role="status">
           {estado}
@@ -73,10 +74,10 @@ export function Pestanas({ secciones, activa, nombre }: { secciones: Seccion[]; 
 }
 
 /** Cascarón de una pantalla de adultos: barra, pestañas, un aviso opcional y el contenido. */
-export function Cascaron(props: { inicio: string; estado?: ReactNode; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; zona?: string; children: ReactNode }) {
+export function Cascaron(props: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; zona?: string; children: ReactNode }) {
   return (
     <div className="cascaron" data-zona={props.zona}>
-      <Barra inicio={props.inicio} estado={props.estado} fin={props.fin} />
+      <Barra inicio={props.inicio} antesEstado={props.antesEstado} estado={props.estado} fin={props.fin} />
       <Pestanas secciones={props.secciones} activa={props.activa} nombre={props.nombre} />
       <main className="contenido">
         {props.aviso}

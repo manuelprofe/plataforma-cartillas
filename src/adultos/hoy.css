@@ -23,36 +23,62 @@
   flex-direction: column;
   gap: var(--e-4);
 }
-.hoy-principal,
-.hoy-brujula {
+.hoy-principal {
   display: flex;
   flex-direction: column;
   gap: var(--e-4);
   min-width: 0;
 }
+.hoy-brujula {
+  display: none;
+  flex-direction: column;
+  gap: var(--e-4);
+  min-width: 0;
+}
 
-/* Tarjeta táctil de Brújula del profe visible en celular (1 toque sin desplazarse al final) */
-.hoy-brujula-movil {
-  width: 100%;
-  min-height: 68px;
-  padding: 12px 14px;
+/* Brújula plegable en celular, justo debajo de la próxima clase */
+.hoy-brujula-desplegable {
   border-radius: var(--r-tarjeta);
   border: 1.5px solid var(--z-profe-borde);
   border-left: 4px solid var(--z-hoy);
   background: var(--a-superficie);
   box-shadow: var(--capa-1);
+  overflow: hidden;
+}
+.hoy-brujula-desplegable__resumen {
+  list-style: none;
+  min-height: 64px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
   gap: 12px;
-  text-align: left;
   cursor: pointer;
   touch-action: manipulation;
   color: var(--a-texto);
-  font: inherit;
 }
-.hoy-brujula-movil:hover {
-  border-color: var(--z-hoy);
+.hoy-brujula-desplegable__resumen::-webkit-details-marker {
+  display: none;
+}
+.hoy-brujula-desplegable__resumen:hover {
   background: var(--z-hoy-suave);
+}
+.hoy-brujula-desplegable__flecha {
+  color: var(--z-hoy);
+  flex: none;
+  display: grid;
+  place-items: center;
+  transition: transform var(--m-medio) var(--m-curva);
+}
+.hoy-brujula-desplegable[open] .hoy-brujula-desplegable__flecha {
+  transform: rotate(90deg);
+}
+.hoy-brujula-desplegable__cuerpo {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--a-linea);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
 }
 .hoy-brujula-movil__ico {
   width: 44px;
@@ -80,27 +106,31 @@
   line-height: 1.3;
   color: var(--a-texto-2);
 }
-.hoy-brujula-movil__fin {
-  color: var(--z-hoy);
-  flex: none;
-  display: grid;
-  place-items: center;
-}
 
-.hoy-brujula-hoja {
+.hoy-brujula__tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  background: var(--goma-suave);
+  border: 1px solid var(--goma-borde);
+}
+.hoy-brujula__tip img {
+  flex: none;
+}
+.hoy-brujula__tip p {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--e-4);
-}
-.hoy-brujula-hoja .enlace,
-.hoy-brujula-hoja .dia-item__titulo {
-  min-height: var(--toque);
-  display: inline-flex;
-  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--a-texto);
 }
 
 @media (min-width: 1024px) {
-  .hoy-brujula-movil {
+  .hoy-brujula-desplegable {
     display: none;
   }
   .hoy-layout {
@@ -397,13 +427,31 @@
   font: 700 19px/1.25 var(--f-marca);
   color: var(--a-texto);
 }
+.hoy-clase__tema-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--z-hoy);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.hoy-clase__tema-enlace:hover {
+  color: var(--a-tinta-activa);
+}
 .hoy-botones-par {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: 1fr;
   gap: 10px;
+}
+@media (min-width: 480px) {
+  .hoy-botones-par {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .hoy-botones-par .boton {
   min-height: var(--toque);
+  width: 100%;
 }
 
 /* Tarjetas KPI de alertas (dibujo + palabra + número) */

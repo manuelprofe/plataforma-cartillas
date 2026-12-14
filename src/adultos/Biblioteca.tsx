@@ -1,7 +1,8 @@
-// Biblioteca del docente: la historia del cuaderno, los recursos por tema y periodo, el banco de
-// actividades y los fundamentos (pensum, calcomanías, referencias), leídos del paquete de la
-// cartilla (`biblioteca/*.json`, que se editan a mano). Nada de contenido escrito aquí.
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+// Biblioteca del docente: estante en cinco partes (Qué enseñar, Con qué, Cómo, Por qué y Guardados).
+// Las estrategias transversales viven en public/biblioteca/estrategias.json y el resto en el paquete
+// de la cartilla elegida. Se mantienen las rutas anteriores (/historia, /actividades, /doc/*) para
+// no romper enlaces ni marcadores.
+import { useEffect, useState, type ReactNode } from 'react';
 import { Boton, Encabezado, Panel, SeccionTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
@@ -11,7 +12,7 @@ import { navegar } from '../navegacion';
 import { PaginaPensum } from '../pensum/PaginaPensum';
 import './biblioteca.css';
 
-const URL_GUIA = `${import.meta.env.BASE_URL}guias/guia-docentes.pdf`;
+const URL_ESTRATEGIAS = `${import.meta.env.BASE_URL}biblioteca/estrategias.json`;
 const CLAVE_GUARDADOS = 'cuaderno.docente.biblioteca_guardados.v1';
 
 function normalizarTexto(texto: string): string {
@@ -32,7 +33,7 @@ interface GuardadoBib {
 
 const TIPO_GUARDADO_ETIQUETA: Record<GuardadoBib['tipo'], string> = {
   recurso: 'Recurso',
-  actividad: 'Actividad',
+  actividad: 'Estrategia',
   documento: 'Documento',
 };
 
@@ -97,24 +98,6 @@ function alternarFiltro(actual: FiltroAula[], id: FiltroAula): FiltroAula[] {
   return actual.includes(id) ? actual.filter((x) => x !== id) : [...actual, id];
 }
 
-function slugActividad(a: Actividad): string {
-  return normalizarTexto(`${a.nivel}-${a.nombre}`).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-function cumpleFiltroActividad(a: Actividad, filtro: FiltroAula, guardado: boolean): boolean {
-  if (filtro === 'guardados') return guardado;
-  const todo = `${a.recurso} ${a.fases.enactiva ?? ''} ${a.fases.iconica ?? ''} ${a.fases.simbolica ?? ''}`;
-  if (filtro === 'corto') {
-    return !/plantilla|worksheet|hoja de trabajo|tablero|mapa|carta|cartulina|cesta|bingo/i.test(
-      `${a.recurso} ${a.fases.simbolica ?? ''}`,
-    );
-  }
-  if (filtro === 'sin_proyector') {
-    return !/audio|proyector|video|pantalla|computador/i.test(todo);
-  }
-  return /cart[oó]n|bingo|plantilla|worksheet|hoja de trabajo|gu[ií]a|tablero|mapa|tarjetas de/i.test(todo);
-}
-
 function cumpleFiltroRecurso(r: Recurso, filtro: FiltroAula, guardado: boolean): boolean {
   if (filtro === 'guardados') return guardado;
   if (filtro === 'corto') {
@@ -156,13 +139,59 @@ function FiltrosAulaBarra({
 }
 
 type Idioma = 'es' | 'en';
-interface Escena { n: number; imagen?: string | null; es: { titulo: string; parrafos: string[] }; en?: { titulo: string; parrafos: string[] }; palabras: string[] }
-interface Historia { titulo: string; en_titulo: string; intro: string; escenas: Escena[]; personajes: { nombre: string; funcion: string; imagen?: string }[] }
-interface BloqueDoc { t: 'titulo' | 'parrafo' | 'item'; n?: number; texto: string }
-interface Documentos { documentos: { id: string; titulo: string; bloques: BloqueDoc[] }[] }
-interface Actividad { nombre: string; nivel: string; nivel_nombre: string; tema: string; estilo: string; recurso: string; adaptacion: string; dba: string; estandar: string; fases: { enactiva?: string; iconica?: string; simbolica?: string } }
-interface Recurso { id: string; tema: string; nivel: string | null; nota?: string; imagen?: string | null; descargables: string[]; videos: string[]; juego_en_linea?: string | null }
-interface Recursos { niveles: Record<string, { titulo: string; territorio: string; importancia?: string; pensum?: string; evidencia?: string }>; recursos: Recurso[] }
+interface Escena {
+  n: number;
+  imagen?: string | null;
+  es: { titulo: string; parrafos: string[] };
+  en?: { titulo: string; parrafos: string[] };
+  palabras: string[];
+}
+interface Historia {
+  titulo: string;
+  en_titulo: string;
+  intro: string;
+  escenas: Escena[];
+  personajes: { nombre: string; funcion: string; imagen?: string }[];
+}
+interface BloqueDoc {
+  t: 'titulo' | 'parrafo' | 'item';
+  n?: number;
+  texto: string;
+}
+interface Documentos {
+  documentos: { id: string; titulo: string; bloques: BloqueDoc[] }[];
+}
+interface Recurso {
+  id: string;
+  tema: string;
+  nivel: string | null;
+  nota?: string;
+  imagen?: string | null;
+  descargables: string[];
+  videos: string[];
+  juego_en_linea?: string | null;
+}
+interface Recursos {
+  niveles: Record<string, { titulo: string; territorio: string; importancia?: string; pensum?: string; evidencia?: string }>;
+  recursos: Recurso[];
+}
+interface EstrategiaAula {
+  id: string;
+  nombre: string;
+  materias?: string[];
+  grados?: string;
+  duracion?: string;
+  sin_proyector?: boolean;
+  para_imprimir?: boolean;
+  proposito?: string;
+  recurso?: string;
+  adaptacion?: string;
+  fases?: { enactiva?: string; iconica?: string; simbolica?: string };
+}
+interface PaqueteEstrategias {
+  actualizado?: string;
+  estrategias: EstrategiaAula[];
+}
 
 const cache = new Map<string, Promise<unknown>>();
 function pedir<T>(archivo: string): Promise<T> {
@@ -179,6 +208,17 @@ function pedir<T>(archivo: string): Promise<T> {
   return p as Promise<T>;
 }
 
+let cacheEstrategias: Promise<PaqueteEstrategias> | null = null;
+function pedirEstrategias(): Promise<PaqueteEstrategias> {
+  cacheEstrategias ??= fetch(URL_ESTRATEGIAS)
+    .then((r) => (r.ok ? (r.json() as Promise<PaqueteEstrategias>) : { estrategias: [] }))
+    .catch(() => {
+      cacheEstrategias = null;
+      return { estrategias: [] };
+    });
+  return cacheEstrategias;
+}
+
 const VOLVER = { ruta: '/docente/biblioteca', etiqueta: 'Biblioteca' };
 
 /** Rutas /docente/biblioteca[/…]. */
@@ -187,24 +227,21 @@ export function Biblioteca({ resto }: { resto: string[] }) {
   if (parte === 'pensum') return <PaginaPensum />;
   if (parte === 'historia') return <PaginaHistoria />;
   if (parte === 'recursos') return <PaginaRecursos destacar={id} />;
-  if (parte === 'actividades') return <PaginaActividades destacar={id} />;
+  if (parte === 'estrategias' || parte === 'actividades') return <PaginaEstrategias destacar={id} />;
   if (parte === 'doc' && id) return <PaginaDocumento id={id} />;
   return <Inicio />;
 }
-
-// Iconos de los documentos de fundamentos que se conocen; los demás llevan el de documento.
-const ICONO_DOC: Record<string, 'cartillas' | 'estrella'> = { pensum: 'cartillas', calcomanias: 'estrella' };
 
 function SeccionGuardados() {
   const { guardados, quitar } = useGuardados();
   return (
     <Panel
-      titulo="Guardados"
+      titulo="5. Guardados"
       fin={guardados.length > 0 ? <span className="meta">{guardados.length}</span> : undefined}
     >
       {guardados.length === 0 ? (
         <p className="sec">
-          Toque «Guardar» en cualquier recurso, actividad o documento para tenerlo aquí a la mano, incluso sin internet.
+          Toque «Guardar» en cualquier recurso, estrategia o documento para tenerlo aquí a la mano, incluso sin internet.
         </p>
       ) : (
         <ul className="bib-guardados">
@@ -237,122 +274,67 @@ function SeccionGuardados() {
 
 function Inicio() {
   useTitulo('Biblioteca');
-  const [estadoPdf, setEstadoPdf] = useState<'verificando' | 'disponible' | 'error'>('verificando');
-  const { guardados } = useGuardados();
-  // Títulos y cantidades salen del paquete de la cartilla elegida, no de aquí.
-  const carga = useCarga(
-    () => Promise.all([pedir<Historia>('historia.json'), pedir<{ actividades: Actividad[] }>('actividades.json'), pedir<Documentos>('documentos.json')]),
-    base(),
-  );
-
-  useEffect(() => {
-    let vivo = true;
-    const verificar = async () => {
-      try {
-        const r = await fetch(URL_GUIA, { method: 'HEAD' });
-        const tipo = r.headers.get('content-type') ?? '';
-        if (r.ok && !tipo.includes('text/html')) {
-          if (vivo) setEstadoPdf('disponible');
-          return;
-        }
-      } catch {
-        // Sin red el HEAD puede fallar aunque el PDF esté guardado en caché.
-      }
-      try {
-        const enCache = typeof caches !== 'undefined' ? await caches.match(URL_GUIA) : undefined;
-        if (enCache?.ok && !(enCache.headers.get('content-type') ?? '').includes('text/html')) {
-          if (vivo) setEstadoPdf('disponible');
-          return;
-        }
-      } catch {
-        // Sin acceso a Cache API en este navegador.
-      }
-      if (vivo) setEstadoPdf('error');
-    };
-    void verificar();
-    return () => {
-      vivo = false;
-    };
-  }, []);
+  const estrategiasCarga = useCarga(pedirEstrategias, 'bib-estrategias-resumen');
+  const totalEstrategias = estrategiasCarga.datos?.estrategias.length ?? 0;
 
   return (
     <>
-      <Encabezado titulo="Biblioteca" meta="Historia, recursos, actividades y fundamentos de la cartilla" ilustracion="biblioteca" />
+      <Encabezado
+        titulo="Biblioteca"
+        meta="Qué enseñar, con qué, cómo, por qué y sus materiales guardados"
+        ilustracion="biblioteca"
+      />
       <ElegirCartilla />
-      {guardados.length > 0 && <SeccionGuardados />}
-      <Cargado carga={carga}>
-        {([historia, actividades, docs]) => (
-          <>
-            <SeccionTarjetas titulo="De la cartilla">
-              <TarjetaNav
-                ruta="/docente/biblioteca/pensum"
-                ilustracion="pensum"
-                icono="cartillas"
-                titulo="Pensum del año"
-                cifra="Transición a 5.°"
-                detalle="Temas por periodo, DBA y desempeños"
-              />
-              <TarjetaNav
-                ruta="/docente/biblioteca/historia"
-                ilustracion="historia"
-                icono="documento"
-                titulo="La historia"
-                cifra={`${historia.escenas.length} escenas`}
-                detalle={historia.titulo}
-              />
-              <TarjetaNav
-                ruta="/docente/biblioteca/recursos"
-                ilustracion="recursos"
-                icono="descargar"
-                titulo="Recursos por tema"
-                cifra="Por periodo"
-                detalle="Fichas, videos y juegos en línea"
-              />
-              <TarjetaNav
-                ruta="/docente/biblioteca/actividades"
-                ilustracion="actividades"
-                icono="lista"
-                titulo="Banco de actividades"
-                cifra={`${actividades.actividades.length} actividades`}
-                detalle="Fases enactiva, icónica y simbólica"
-              />
-            </SeccionTarjetas>
-            <SeccionTarjetas titulo="Fundamentos">
-              {docs.documentos.map((d) => (
-                <TarjetaNav
-                  key={d.id}
-                  ruta={`/docente/biblioteca/doc/${d.id}`}
-                  ilustracion={d.id === 'fundamentacion' ? 'fundamentos' : undefined}
-                  icono={ICONO_DOC[d.id] ?? 'documento'}
-                  titulo={d.titulo}
-                />
-              ))}
-            </SeccionTarjetas>
-          </>
-        )}
-      </Cargado>
-      {guardados.length === 0 && <SeccionGuardados />}
-      <SeccionTarjetas titulo="Guía rápida para docentes">
-        {estadoPdf === 'error' ? (
-          <Panel>
-            <p className="meta">La guía en PDF no se pudo abrir en este momento. Intente de nuevo cuando vuelva la conexión o consúltela en Ayuda.</p>
-          </Panel>
-        ) : (
-          <TarjetaNav
-            href={URL_GUIA}
-            ilustracion="ayuda"
-            icono="descargar"
-            titulo="Abrir la guía (PDF)"
-            cifra="2 páginas"
-            detalle="Cuenta, grupos, tarjetas y materiales"
-          />
-        )}
+
+      <SeccionTarjetas titulo="1. Qué enseñar" meta="El pensum completo del año; cada tema abre sus materiales">
+        <TarjetaNav
+          ruta="/docente/biblioteca/pensum"
+          ilustracion="pensum"
+          icono="cartillas"
+          titulo="Pensum del año"
+          cifra="Transición a 5.°"
+          detalle="Temas por periodo, DBA, desempeños y materiales"
+        />
       </SeccionTarjetas>
+
+      <SeccionTarjetas titulo="2. Con qué" meta="El corazón de la biblioteca: materiales listos por tema">
+        <TarjetaNav
+          ruta="/docente/biblioteca/recursos"
+          ilustracion="recursos"
+          icono="descargar"
+          titulo="Recursos por tema"
+          cifra="Por periodo"
+          detalle="Fichas, videos y canciones de Goma, minijuegos y cuentos"
+        />
+      </SeccionTarjetas>
+
+      <SeccionTarjetas titulo="3. Cómo" meta="Estrategias para cualquier materia en tres fases">
+        <TarjetaNav
+          ruta="/docente/biblioteca/estrategias"
+          ilustracion="actividades"
+          icono="lista"
+          titulo="Estrategias para el aula"
+          cifra={totalEstrategias > 0 ? `${totalEstrategias} ${totalEstrategias === 1 ? 'estrategia' : 'estrategias'}` : 'En carga'}
+          detalle="Ruta enactiva, icónica y simbólica"
+        />
+      </SeccionTarjetas>
+
+      <SeccionTarjetas titulo="4. Por qué" meta="Enfoque pedagógico y referencias bibliográficas">
+        <TarjetaNav
+          ruta="/docente/biblioteca/doc/fundamentacion"
+          ilustracion="fundamentos"
+          icono="documento"
+          titulo="Fundamentación y referencias"
+          detalle="Propuesta pedagógica y fuentes"
+        />
+      </SeccionTarjetas>
+
+      <SeccionGuardados />
     </>
   );
 }
 
-// ---------------------------------------------------------------- La historia
+// ---------------------------------------------------------------- La historia (ruta directa conservada)
 
 function PaginaHistoria() {
   useTitulo('La historia');
@@ -458,16 +440,10 @@ function Telon({ h, idioma, n, ir }: { h: Historia; idioma: Idioma; n: number; i
   );
 }
 
-// ---------------------------------------------------------------- Recursos por tema
+// ---------------------------------------------------------------- 2. Con qué: Recursos por tema
 
-// Acepta youtube.com/watch?v=, youtu.be/, /shorts/ y /embed/.
 const idVideo = (url: string) => /[?&]v=([\w-]{6,})/.exec(url)?.[1] ?? /(?:youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{6,})/.exec(url)?.[1];
-/**
- * Video de YouTube dentro de la página, en un cuadrito 16:9. Al principio es solo la miniatura
- * (liviana); el reproductor se carga al tocarla, desde youtube-nocookie.com (sin cookies hasta
- * que se reproduce). Se reproduce en YouTube, así que suma vistas al canal. Para cambiar un
- * video basta con cambiar su enlace en `biblioteca/recursos.json`.
- */
+
 function VideoYoutube({ url, id }: { url: string; id: string }) {
   const [abierto, setAbierto] = useState(false);
   if (abierto) {
@@ -512,15 +488,15 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
 
   return (
     <>
-      <Encabezado titulo="Recursos por tema" volver={VOLVER} />
-      <p className="sec">Recursos seleccionados: fichas descargables (British Council), videos de YouTube que se ven aquí mismo y juegos en línea, así que revíselos antes de proyectarlos.</p>
+      <Encabezado titulo="Recursos por tema" meta="Fichas, videos y canciones de Goma, minijuegos para proyectar y cuentos" volver={VOLVER} />
+      <p className="sec">Recursos seleccionados por tema y periodo para llevar al salón, así que revíselos antes de proyectarlos.</p>
       <div className="bib-buscar no-imprimir">
         <Icono nombre="buscar" tam={18} />
         <input
           type="search"
           value={consulta}
           onChange={(e) => setConsulta(e.target.value)}
-          placeholder="Buscar tema, ficha o video…"
+          placeholder="Buscar tema, ficha, canción o video…"
           aria-label="Buscar recursos por tema"
         />
         {consulta && (
@@ -611,7 +587,7 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
                         {r.descargables.map((f) => (
                           <li key={f}><a href={f} target="_blank" rel="noopener">Ficha: {nombreArchivo(f)}</a></li>
                         ))}
-                        {r.juego_en_linea && <li><a href={r.juego_en_linea} target="_blank" rel="noopener">Juego en línea (Kahoot)</a></li>}
+                        {r.juego_en_linea && <li><a href={r.juego_en_linea} target="_blank" rel="noopener">Juego en línea</a></li>}
                       </ul>
                       <div className="bib-guardar-fila no-imprimir">
                         <button
@@ -644,184 +620,179 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
   );
 }
 
-// ---------------------------------------------------------------- Banco de actividades
+// ---------------------------------------------------------------- 3. Cómo: Estrategias para el aula
 
-/** Solo las etiquetas de formato simples del contenido original; nada más pasa. */
-function saneado(html: string): string {
-  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
-  const permitidas = new Set(['OL', 'UL', 'LI', 'STRONG', 'EM', 'B', 'I', 'P', 'BR']);
-  const limpiar = (n: Element) => {
-    for (const hijo of [...n.children]) {
-      limpiar(hijo);
-      if (!permitidas.has(hijo.tagName)) hijo.replaceWith(...hijo.childNodes);
-      else for (const a of [...hijo.attributes]) hijo.removeAttribute(a.name);
-    }
-  };
-  const raiz = doc.body.firstElementChild!;
-  limpiar(raiz);
-  return raiz.innerHTML;
+function cumpleFiltroEstrategia(e: EstrategiaAula, filtro: FiltroAula, guardado: boolean): boolean {
+  if (filtro === 'guardados') return guardado;
+  if (filtro === 'sin_proyector') return Boolean(e.sin_proyector);
+  if (filtro === 'imprimir') return Boolean(e.para_imprimir);
+  if (filtro === 'corto') return /\b([5-9]|10)\b/.test(e.duracion ?? '');
+  return true;
 }
 
-function PaginaActividades({ destacar }: { destacar?: string }) {
-  useTitulo('Banco de actividades');
-  const carga = useCarga(() => pedir<{ actividades: Actividad[] }>('actividades.json'), 'bib-actividades');
-  const [nivel, setNivel] = useState('');
-  const [tema, setTema] = useState('');
-  return (
-    <>
-      <Encabezado titulo="Banco de actividades" volver={VOLVER} />
-      <Cargado carga={carga}>
-        {(d) => <Actividades lista={d.actividades} nivel={nivel} setNivel={setNivel} tema={tema} setTema={setTema} destacar={destacar} />}
-      </Cargado>
-    </>
-  );
-}
-
-function Actividades({
-  lista,
-  nivel,
-  setNivel,
-  tema,
-  setTema,
-  destacar,
-}: {
-  lista: Actividad[];
-  nivel: string;
-  setNivel: (v: string) => void;
-  tema: string;
-  setTema: (v: string) => void;
-  destacar?: string;
-}) {
+function PaginaEstrategias({ destacar }: { destacar?: string }) {
+  useTitulo('Estrategias para el aula');
+  const carga = useCarga(pedirEstrategias, 'bib-estrategias');
   const [consulta, setConsulta] = useState('');
   const [filtros, setFiltros] = useState<FiltroAula[]>([]);
   const { guardados, tiene, alternar } = useGuardados();
 
   useEffect(() => {
-    if (destacar) setTimeout(() => document.getElementById(`act-${destacar}`)?.scrollIntoView({ block: 'start' }), 200);
+    if (destacar) setTimeout(() => document.getElementById(`est-${destacar}`)?.scrollIntoView({ block: 'start' }), 200);
   }, [destacar]);
 
-  const niveles = useMemo(() => [...new Map(lista.map((a) => [a.nivel, a.nivel_nombre])).entries()], [lista]);
-  const temas = useMemo(() => [...new Set(lista.filter((a) => !nivel || a.nivel === nivel).map((a) => a.tema))], [lista, nivel]);
   const q = normalizarTexto(consulta);
-  const guardadosAct = guardados.filter((g) => g.tipo === 'actividad').length;
+  const guardadosEst = guardados.filter((g) => g.tipo === 'actividad').length;
 
-  const vista = lista.filter((a) => {
-    if (nivel && a.nivel !== nivel) return false;
-    if (tema && a.tema !== tema) return false;
-    const gid = `actividad:${slugActividad(a)}`;
-    if (filtros.some((f) => !cumpleFiltroActividad(a, f, tiene(gid)))) return false;
-    if (!q) return true;
-    const texto = normalizarTexto([a.nombre, a.tema, a.recurso, a.dba, a.estandar, a.estilo, a.adaptacion].join(' '));
-    return texto.includes(q);
-  });
   return (
     <>
-      <div className="bib-buscar no-imprimir">
-        <Icono nombre="buscar" tam={18} />
-        <input
-          type="search"
-          value={consulta}
-          onChange={(e) => setConsulta(e.target.value)}
-          placeholder="Buscar actividad, recurso o DBA…"
-          aria-label="Buscar en el banco de actividades"
-        />
-        {consulta && (
-          <button type="button" className="bib-buscar__limpiar" onClick={() => setConsulta('')} aria-label="Borrar búsqueda">
-            <Icono nombre="cerrar" tam={16} />
-          </button>
-        )}
-      </div>
-      <FiltrosAulaBarra
-        activos={filtros}
-        alAlternar={(id) => setFiltros((prev) => alternarFiltro(prev, id))}
-        totalGuardados={guardadosAct}
+      <Encabezado
+        titulo="Estrategias para el aula"
+        meta="Ruta enactiva, icónica y simbólica adaptable a cualquier materia"
+        volver={VOLVER}
       />
-      <div className="bib-filtros no-imprimir">
-        <label className="campo">
-          <span className="campo__etiqueta">Nivel</span>
-          <select className="campo__control" value={nivel} onChange={(e) => (setNivel(e.target.value), setTema(''))}>
-            <option value="">Todos</option>
-            {niveles.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
-          </select>
-        </label>
-        <label className="campo">
-          <span className="campo__etiqueta">Tema</span>
-          <select className="campo__control" value={tema} onChange={(e) => setTema(e.target.value)}>
-            <option value="">Todos</option>
-            {temas.map((t) => <option key={t} value={t}>{t}</option>)}
-          </select>
-        </label>
-        <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
-      </div>
-      {vista.length === 0 && (
-        <Panel>
-          <Vacio
-            titulo="No hay actividades con ese filtro"
-            texto="Pruebe con otro nivel, tema o palabra, o limpie los filtros para ver todas las actividades disponibles."
-          >
-            <Boton variante="primario" onClick={() => (setNivel(''), setTema(''), setConsulta(''), setFiltros([]))}>
-              Ver todas las actividades
-            </Boton>
-          </Vacio>
-        </Panel>
-      )}
-      {vista.map((a) => {
-        const slug = slugActividad(a);
-        const gid = `actividad:${slug}`;
-        const guardado = tiene(gid);
-        return (
-          <article
-            key={`${a.nivel}-${a.nombre}`}
-            id={`act-${slug}`}
-            className={`bib-actividad${destacar === slug ? ' bib-tema--destacado' : ''}`}
-          >
-            <div className="bib-actividad__cabeza">
-              <div>
-                <p className="meta">{a.nivel_nombre} · {a.tema} · {a.estilo}</p>
-                <h2>{a.nombre}</h2>
+      <Cargado carga={carga}>
+        {(paquete) => {
+          const lista = paquete.estrategias ?? [];
+          if (lista.length === 0) {
+            return (
+              <Panel titulo="Contenido en carga">
+                <Vacio
+                  titulo="Pronto encontrará aquí las estrategias para el aula"
+                  texto="Estamos cargando las estrategias transversales con las tres fases (enactiva, icónica y simbólica) para usar en cualquier materia. Mientras tanto, puede consultar los recursos por tema o armar su clase desde el pensum."
+                >
+                  <div className="acciones">
+                    <Boton variante="primario" icono="descargar" ruta="/docente/biblioteca/recursos">
+                      Ver recursos por tema
+                    </Boton>
+                    <Boton variante="secundario" icono="planear" ruta="/docente/planear">
+                      Ir a Planear
+                    </Boton>
+                  </div>
+                </Vacio>
+              </Panel>
+            );
+          }
+
+          const visibles = lista.filter((e) => {
+            const gid = `estrategia:${e.id}`;
+            if (filtros.some((f) => !cumpleFiltroEstrategia(e, f, tiene(gid)))) return false;
+            if (!q) return true;
+            const texto = normalizarTexto(
+              [
+                e.nombre,
+                ...(e.materias ?? []),
+                e.grados ?? '',
+                e.proposito ?? '',
+                e.recurso ?? '',
+                e.adaptacion ?? '',
+                e.fases?.enactiva ?? '',
+                e.fases?.iconica ?? '',
+                e.fases?.simbolica ?? '',
+              ].join(' '),
+            );
+            return texto.includes(q);
+          });
+
+          return (
+            <>
+              <div className="bib-buscar no-imprimir">
+                <Icono nombre="buscar" tam={18} />
+                <input
+                  type="search"
+                  value={consulta}
+                  onChange={(e) => setConsulta(e.target.value)}
+                  placeholder="Buscar estrategia, materia o fase…"
+                  aria-label="Buscar estrategias para el aula"
+                />
+                {consulta && (
+                  <button type="button" className="bib-buscar__limpiar" onClick={() => setConsulta('')} aria-label="Borrar búsqueda">
+                    <Icono nombre="cerrar" tam={16} />
+                  </button>
+                )}
               </div>
-              <button
-                type="button"
-                className={`bib-guardar-btn no-imprimir${guardado ? ' bib-guardar-btn--activo' : ''}`}
-                aria-pressed={guardado}
-                onClick={() =>
-                  alternar({
-                    id: gid,
-                    tipo: 'actividad',
-                    titulo: a.nombre,
-                    detalle: `${a.nivel_nombre} · ${a.tema}`,
-                    ruta: `/docente/biblioteca/actividades/${encodeURIComponent(slug)}`,
-                  })
-                }
-              >
-                <Icono nombre="marcador" tam={18} />
-                <span>{guardado ? 'Guardado' : 'Guardar'}</span>
-              </button>
-            </div>
-            <dl className="bib-ficha">
-              <dt>Recurso</dt><dd>{a.recurso}</dd>
-              <dt>DBA</dt><dd>{a.dba}</dd>
-              <dt>Estándar</dt><dd>{a.estandar}</dd>
-              {a.adaptacion && (<><dt>Adaptación sugerida</dt><dd>{a.adaptacion}</dd></>)}
-            </dl>
-            <div className="bib-fases">
-              {(['enactiva', 'iconica', 'simbolica'] as const).map((f) =>
-                a.fases[f] ? (
-                  <section key={f}>
-                    <h3>Fase {f === 'iconica' ? 'icónica' : f === 'simbolica' ? 'simbólica' : 'enactiva'}</h3>
-                    <div dangerouslySetInnerHTML={{ __html: saneado(a.fases[f]!) }} />
-                  </section>
-                ) : null,
+              <FiltrosAulaBarra
+                activos={filtros}
+                alAlternar={(id) => setFiltros((prev) => alternarFiltro(prev, id))}
+                totalGuardados={guardadosEst}
+              />
+              {visibles.length === 0 ? (
+                <Panel>
+                  <Vacio
+                    titulo="No hay estrategias con ese filtro"
+                    texto="Pruebe con otra palabra o limpie los filtros para ver todas las estrategias disponibles."
+                  >
+                    <Boton variante="primario" onClick={() => (setConsulta(''), setFiltros([]))}>
+                      Ver todas las estrategias
+                    </Boton>
+                  </Vacio>
+                </Panel>
+              ) : (
+                visibles.map((e) => {
+                  const gid = `estrategia:${e.id}`;
+                  const guardado = tiene(gid);
+                  const meta = [e.materias?.join(', '), e.grados, e.duracion].filter(Boolean).join(' · ');
+                  return (
+                    <article
+                      key={e.id}
+                      id={`est-${e.id}`}
+                      className={`bib-actividad${destacar === e.id ? ' bib-tema--destacado' : ''}`}
+                    >
+                      <div className="bib-actividad__cabeza">
+                        <div>
+                          {meta && <p className="meta">{meta}</p>}
+                          <h2>{e.nombre}</h2>
+                        </div>
+                        <button
+                          type="button"
+                          className={`bib-guardar-btn no-imprimir${guardado ? ' bib-guardar-btn--activo' : ''}`}
+                          aria-pressed={guardado}
+                          onClick={() =>
+                            alternar({
+                              id: gid,
+                              tipo: 'actividad',
+                              titulo: e.nombre,
+                              detalle: meta || 'Estrategias para el aula',
+                              ruta: `/docente/biblioteca/estrategias/${encodeURIComponent(e.id)}`,
+                            })
+                          }
+                        >
+                          <Icono nombre="marcador" tam={18} />
+                          <span>{guardado ? 'Guardado' : 'Guardar'}</span>
+                        </button>
+                      </div>
+                      {(e.proposito || e.recurso || e.adaptacion) && (
+                        <dl className="bib-ficha">
+                          {e.proposito && (<><dt>Propósito</dt><dd>{e.proposito}</dd></>)}
+                          {e.recurso && (<><dt>Recurso</dt><dd>{e.recurso}</dd></>)}
+                          {e.adaptacion && (<><dt>Adaptación</dt><dd>{e.adaptacion}</dd></>)}
+                        </dl>
+                      )}
+                      {e.fases && (
+                        <div className="bib-fases">
+                          {(['enactiva', 'iconica', 'simbolica'] as const).map((f) =>
+                            e.fases?.[f] ? (
+                              <section key={f}>
+                                <h3>Fase {f === 'iconica' ? 'icónica' : f === 'simbolica' ? 'simbólica' : 'enactiva'}</h3>
+                                <p>{e.fases[f]}</p>
+                              </section>
+                            ) : null,
+                          )}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })
               )}
-            </div>
-          </article>
-        );
-      })}
+            </>
+          );
+        }}
+      </Cargado>
     </>
   );
 }
 
-// ---------------------------------------------------------------- Documentos
+// ---------------------------------------------------------------- 4. Por qué: Documentos
 
 function PaginaDocumento({ id }: { id: string }) {
   const carga = useCarga(() => pedir<Documentos>('documentos.json'), 'bib-documentos');
@@ -842,7 +813,13 @@ function PaginaDocumento({ id }: { id: string }) {
               </Vacio>
             </Panel>
           );
-        return <Documento id={doc.id} titulo={doc.titulo} bloques={doc.bloques} />;
+        // Fundamentación incluye las Referencias al final en una sola lectura.
+        const referencias = id === 'fundamentacion' ? d.documentos.find((x) => x.id === 'referencias') : undefined;
+        const titulo = referencias ? 'Fundamentación y referencias' : doc.titulo;
+        const bloques: BloqueDoc[] = referencias
+          ? [...doc.bloques, { t: 'titulo', n: 2, texto: referencias.titulo }, ...referencias.bloques]
+          : doc.bloques;
+        return <Documento id={doc.id} titulo={titulo} bloques={bloques} />;
       }}
     </Cargado>
   );
@@ -873,7 +850,7 @@ function Documento({ id, titulo, bloques }: { id: string; titulo: string; bloque
               id: gid,
               tipo: 'documento',
               titulo,
-              detalle: 'Fundamentos',
+              detalle: 'Por qué',
               ruta: `/docente/biblioteca/doc/${encodeURIComponent(id)}`,
             })
           }

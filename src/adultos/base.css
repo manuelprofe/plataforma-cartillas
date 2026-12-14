@@ -190,7 +190,7 @@ a {
   align-items: center;
   gap: var(--e-3);
   padding: 0 var(--borde-pagina);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid var(--a-linea);
 }
 .barra__marca {
@@ -202,8 +202,15 @@ a {
   align-items: center;
   gap: var(--e-2);
   white-space: nowrap;
+  min-width: 0;
 }
 .barra__marca img { width: 26px; height: auto; flex: none; transform: rotate(-6deg); }
+.barra__antes-estado {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
 .barra__estado {
   margin-left: auto;
   display: flex;
@@ -211,10 +218,31 @@ a {
   gap: 6px;
   font-size: var(--t-meta);
   color: var(--a-texto-3);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.barra__estado .icono { width: 18px; height: 18px; color: var(--a-ok); }
+.barra__antes-estado + .barra__estado { margin-left: 0; }
+.barra__estado .icono { width: 18px; height: 18px; color: var(--a-ok); flex: none; }
 .barra__estado + .barra__fin { margin-left: 0; }
-.barra__fin { margin-left: auto; display: flex; align-items: center; }
+.barra__fin { margin-left: auto; display: flex; align-items: center; gap: var(--e-2); flex-shrink: 0; }
+.barra__solo-pc { display: none; }
+@media (min-width: 1024px) {
+  .barra__antes-estado:has(> .goma-barra-btn) { display: none; }
+  .barra__antes-estado:has(> .goma-barra-btn) + .barra__estado { margin-left: auto; }
+}
+@media (max-width: 460px) {
+  .barra__estado-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
 
 .pestanas {
   position: fixed;
@@ -227,7 +255,7 @@ a {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.97);
   border-top: 1px solid var(--a-linea);
   box-shadow: 0 -8px 24px -20px rgb(31 56 102 / 0.4);
 }
@@ -309,7 +337,8 @@ a {
     white-space: nowrap;
     color: var(--a-texto-2);
   }
-  .pestanas { background: rgba(255, 255, 255, 0.88); box-shadow: none; }
+  .barra__solo-pc { display: inline-flex; align-items: center; }
+  .pestanas { background: rgba(255, 255, 255, 0.96); box-shadow: none; }
   .pestanas__item:hover { background: var(--a-hundido); }
   .pestanas__item[aria-current='page'] { background: var(--a-superficie); color: var(--a-tinta); box-shadow: var(--capa-1); }
   .pestanas__item::before { top: 12px; bottom: 12px; left: 0; right: auto; width: 3px; height: auto; border-radius: 0 3px 3px 0; transform: scaleY(0); }
@@ -342,7 +371,7 @@ a {
 }
 
 /* Efecto cristal SOLO en elementos flotantes (nunca en tarjetas de contenido ni bloques de texto).
-   Respaldo primero: rgba >= 85 %. El desenfoque se aplica solo con @supports y fuera de gama baja. */
+   Respaldo casi opaco (rgba >= 96 %) y desenfoque alto para que no se lea nada detrás al desplazar. */
 @supports (backdrop-filter: blur(0px)) {
   html:not(.gama-baja) .barra,
   html:not(.gama-baja) .pestanas,
@@ -350,8 +379,8 @@ a {
   html:not(.gama-baja) .hoy-buscador__resultados,
   html:not(.gama-baja) .goma-boton,
   html:not(.gama-baja) .goma-guia {
-    backdrop-filter: saturate(1.3) blur(10px);
-    -webkit-backdrop-filter: saturate(1.3) blur(10px);
+    backdrop-filter: saturate(1.25) blur(18px);
+    -webkit-backdrop-filter: saturate(1.25) blur(18px);
   }
 }
 /* Al proyectar: borde sólido de 2 px en elementos flotantes para que no se pierdan con la luz. */

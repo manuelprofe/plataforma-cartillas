@@ -10,7 +10,7 @@ import { cambiarPin, pinDe, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete 
 import { Cara } from './docenteComun';
 import { crearQr, trazoQr } from './qr';
 
-const rutaGrupo = (id: string) => `/docente/grupos/${encodeURIComponent(id)}`;
+const rutaGrupo = (id: string, sub = '') => `/docente/grupos/${encodeURIComponent(id)}${sub}`;
 
 function Qr({ texto }: { texto: string }) {
   const { trazo, lado } = trazoQr(crearQr(texto));
@@ -126,13 +126,18 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
               <p className="mensaje mensaje--error" role="alert">
                 {error}
               </p>
-              {listos.length > 0 && (
-                <div>
+              <div className="acciones">
+                {listos.length > 0 && (
                   <Boton variante="primario" icono="imprimir" onClick={() => window.print()}>
                     Imprimir {listos.length === 1 ? 'la tarjeta' : `${listos.length} tarjetas`}
                   </Boton>
-                </div>
-              )}
+                )}
+                {!solo && (
+                  <Boton variante="secundario" icono="imprimir" ruta={rutaGrupo(grupo.id, '/lista')}>
+                    Imprimir lista en papel
+                  </Boton>
+                )}
+              </div>
             </Panel>
           </div>
           <div className="tarjetas imprimible">

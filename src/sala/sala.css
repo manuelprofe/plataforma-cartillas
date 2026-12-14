@@ -92,5 +92,123 @@
 .palabra-chip[aria-pressed='true'] { background: var(--a-hundido); border-color: var(--a-tinta); box-shadow: inset 0 0 0 1px var(--a-tinta); }
 .palabra-chip[aria-pressed='true']:active, .palabra-chip:active { transform: scale(0.97); }
 .palabra-chip:disabled { opacity: 0.45; cursor: not-allowed; }
-@media (prefers-reduced-motion: reduce) { .sala-juego, .sala-chip, .palabra-chip { transition: none; } .sala-listo { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sala-juego, .sala-chip, .palabra-chip, .sala-grupo__flecha { transition: none; } .sala-listo { animation: none; } }
+html.gama-baja .sala-grupo__flecha { transition: none; }
 .sala-tarea__pregunta { align-self: center; }
+
+/* Barra compacta para armar un juego cuando todavía no hay juegos propios */
+.sala-armar-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border: 1.5px solid var(--a-linea);
+  border-radius: var(--r-panel);
+  background: var(--a-superficie);
+}
+.sala-armar-barra > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+/* Grupos por tema plegables */
+.sala-temas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+.sala-grupo {
+  border: 1.5px solid var(--a-linea);
+  border-radius: var(--r-panel);
+  background: var(--a-superficie);
+  overflow: hidden;
+}
+.sala-grupo__resumen {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--toque);
+  padding: var(--e-2) var(--e-4);
+  cursor: pointer;
+  user-select: none;
+}
+.sala-grupo__resumen::-webkit-details-marker { display: none; }
+.sala-grupo__resumen:hover { background: var(--a-fondo); }
+.sala-grupo__resumen:focus-visible { outline: 3px solid var(--a-foco); outline-offset: -3px; }
+.sala-grupo__nombre {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: 700 16px / 1.25 var(--f-titulo);
+  color: var(--a-tinta);
+}
+.sala-grupo__cuenta {
+  flex: none;
+  font: 600 var(--t-meta) / 1 var(--f-texto);
+  color: var(--a-texto-2);
+  font-variant-numeric: tabular-nums;
+}
+.sala-grupo__flecha {
+  flex: none;
+  color: var(--a-texto-2);
+  display: grid;
+  place-items: center;
+  transition: transform var(--m-rapido) var(--m-curva);
+}
+.sala-grupo[open] > .sala-grupo__resumen .sala-grupo__flecha {
+  transform: rotate(90deg);
+}
+.sala-grupo__lista {
+  padding: var(--e-3);
+  border-top: 1px solid var(--a-linea);
+  background: var(--a-fondo);
+}
+.sala-juego--boton {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Hoja modal al tocar un juego */
+.sala-hoja {
+  gap: var(--e-4);
+}
+.sala-hoja__cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+}
+.sala-hoja__icono {
+  width: 64px;
+  height: 64px;
+}
+.sala-hoja__icono img {
+  width: 48px;
+  height: 48px;
+}
+.sala-hoja__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sala-hoja__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+.sala-hoja__grupos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+

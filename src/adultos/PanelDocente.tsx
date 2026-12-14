@@ -303,6 +303,8 @@ export function PaginaGrupo({
     );
   };
 
+  const tienePedidoTarea = !esArchivado && sub === '' && new URLSearchParams(location.search).has('tarea');
+
   return (
     <ConCortina>
       <AvisoEncabezado.Provider value={esArchivado && (
@@ -334,6 +336,8 @@ export function PaginaGrupo({
         <Estrellas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} />
       ) : !esArchivado && sub === 'tarjetas' ? (
         <Tarjetas grupo={grupo} ninos={ninos.datos} paquete={paquete.datos} solo={resto[2]} sinRed={sinRed} />
+      ) : !esArchivado && (sub === 'tareas' || tienePedidoTarea) ? (
+        <VistaTareasGrupo grupo={grupo} ninos={ninos.datos} sinRed={sinRed} />
       ) : !esArchivado && sub === 'mi-dia' ? (
         <PanelMiDia grupo={grupo} ninos={ninos.datos} sinRed={sinRed} volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }} />
       ) : (
@@ -349,6 +353,20 @@ export function PaginaGrupo({
       )}
       </AvisoEncabezado.Provider>
     </ConCortina>
+  );
+}
+
+function VistaTareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: Nino[]; sinRed: boolean }) {
+  useTitulo(`Tareas · ${grupo.nombre}`);
+  return (
+    <>
+      <Encabezado
+        titulo="Tareas"
+        meta={`Juegos para casa · Grupo ${grupo.nombre}`}
+        volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }}
+      />
+      <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
+    </>
   );
 }
 
@@ -374,8 +392,8 @@ function Grupo({
   const [respaldoCopiar, setRespaldoCopiar] = useState<{ etiqueta: string; texto: string } | null>(null);
   const [busquedaNino, setBusquedaNino] = useState('');
   const [soloSinAut, setSoloSinAut] = useState(false);
+  const [ajustesAbiertos, setAjustesAbiertos] = useState(false);
   const campo = useRef<HTMLTextAreaElement>(null);
-  const tareasRef = useRef<HTMLDivElement>(null);
   const respaldoRef = useRef<HTMLTextAreaElement>(null);
   const sinAutorizar = ninos.filter((n) => !n.autorizacion).length;
 
@@ -415,12 +433,11 @@ function Grupo({
   }, [ninos, busquedaNino, soloSinAut]);
 
   const irAAgregar = () => {
-    campo.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    campo.current?.focus();
-  };
-
-  const irATareas = () => {
-    tareasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setAjustesAbiertos(true);
+    window.setTimeout(() => {
+      campo.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      campo.current?.focus();
+    }, 60);
   };
 
   return (
@@ -431,23 +448,23 @@ function Grupo({
         volver={{ ruta: '/docente/grupos', etiqueta: 'Mis grupos' }}
       />
 
-      {/* Accesos directos en un solo toque: 2 columnas en celular y 4x2 en computador */}
+      {/* Accesos directos en un solo toque: 8 tarjetas parejas con íconos duotone */}
       <RejillaTarjetas className={soloLectura ? 'grupo-atajos grupo-atajos--archivo' : 'grupo-atajos'}>
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/asistencia')} icono="asistencia" titulo="Asistencia" detalle="Historial y periodo" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/notas')} icono="registro" titulo="Notas" detalle="Planilla Web Colegios" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/avance')} icono="uso" titulo="Avance" detalle="Progreso y Excel" />
-        <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} ilustracion="informe" icono="documento" titulo="Informe" detalle="Periodo y familias" />
+        <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} icono="documento" titulo="Informe" detalle="Periodo y familias" />
         {!soloLectura && (
           <TarjetaNav ruta={rutaGrupo(grupo.id, '/tarjetas')} icono="imprimir" titulo="Tarjetas" detalle="Imprimir QR y PIN" />
         )}
         {!soloLectura && (
-          <TarjetaNav alTocar={irATareas} ilustracion="tareas" icono="mochila" titulo="Tareas" detalle="Juegos para casa" />
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/tareas')} icono="mochila" titulo="Tareas" detalle="Juegos para casa" />
         )}
         {!soloLectura && (
-          <TarjetaNav ruta="/proyectar" ilustracion="proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos en el salón" />
+          <TarjetaNav ruta="/proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos en el salón" />
         )}
         {!soloLectura && (
-          <TarjetaNav ruta={rutaGrupo(grupo.id, '/mi-dia')} ilustracion="mi-dia" icono="buzon" titulo="Mi día" detalle="Horario y buzón" />
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/mi-dia')} icono="buzon" titulo="Mi día" detalle="Horario y buzón" />
         )}
         {soloLectura && (
           <TarjetaNav ruta={rutaGrupo(grupo.id, '/lista')} icono="imprimir" titulo="Imprimir lista" detalle="Lista en papel" />
@@ -495,23 +512,11 @@ function Grupo({
             </div>
           )}
           <p className="meta">Va en la tarjeta de cada niño y en su QR, aunque solo muestra a los niños con autorización y para entrar hace falta además su PIN.</p>
-          <div className="acciones">
-            <Boton variante="primario" icono="estrella" ruta={rutaGrupo(grupo.id, '/estrellas')}>
-              Dar calcomanías
-            </Boton>
-            <Boton icono="buzon" ruta={rutaGrupo(grupo.id, '/mi-dia')}>
-              Mi día y buzón
-            </Boton>
-            <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, '/lista')}>
-              Imprimir lista
-            </Boton>
-          </div>
         </Panel>
       )}
 
-      <div className={soloLectura ? 'adultos-col' : 'adultos-par'}>
-        <div className="adultos-col">
-          <Panel titulo="Niños" filas>
+      <div className="adultos-col">
+        <Panel titulo="Niños" filas>
             {ninos.length === 0 ? (
               <div className="panel__relleno">
                 <Vacio
@@ -621,49 +626,62 @@ function Grupo({
             )}
           </Panel>
 
-          {!soloLectura && archivados.length > 0 && (
-            <Panel titulo="Niños archivados" filas>
-              <ul className="lista">
-                {archivados.map((n) => (
-                  <li key={n.id} className="item archivado">
-                    <span className="nino__fila">
-                      <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
-                      <span className="nino__apodo">{n.apodo}</span>
-                    </span>
-                    <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
-                      Devolver al grupo
-                    </Boton>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          )}
-        </div>
-
         {!soloLectura && (
-          <div className="adultos-col">
-            <div ref={tareasRef}>
-              <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
+          <details
+            className="grupo-ajustes"
+            open={ajustesAbiertos}
+            onToggle={(e) => setAjustesAbiertos(e.currentTarget.open)}
+          >
+            <summary className="grupo-ajustes__resumen">
+              <Icono nombre="mas" tam={22} />
+              <span className="grupo-ajustes__texto">
+                <span className="grupo-ajustes__titulo">Ajustes del grupo</span>
+                <span className="meta">
+                  Agregar niños{archivados.length > 0 ? `, ${archivados.length} ${archivados.length === 1 ? 'archivado' : 'archivados'}` : ''} o archivar el grupo
+                </span>
+              </span>
+              <span className="grupo-ajustes__flecha" aria-hidden="true">
+                <Icono nombre="siguiente" tam={18} />
+              </span>
+            </summary>
+            <div className="grupo-ajustes__cuerpo">
+              <Panel titulo="Agregar niños">
+                <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
+              </Panel>
+
+              {archivados.length > 0 && (
+                <Panel titulo="Niños archivados" filas>
+                  <ul className="lista">
+                    {archivados.map((n) => (
+                      <li key={n.id} className="item archivado">
+                        <span className="nino__fila">
+                          <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                          <span className="nino__apodo">{n.apodo}</span>
+                        </span>
+                        <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
+                          Devolver al grupo
+                        </Boton>
+                      </li>
+                    ))}
+                  </ul>
+                </Panel>
+              )}
+
+              <Panel titulo="Archivar el grupo">
+                <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
+                <Confirmar
+                  etiqueta="Archivar el grupo"
+                  pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
+                  si="Sí, archivar"
+                  disabled={sinRed}
+                  alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
+                />
+                <p className="mensaje mensaje--error" role="alert">
+                  {errorArchivo}
+                </p>
+              </Panel>
             </div>
-
-            <Panel titulo="Agregar niños">
-              <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
-            </Panel>
-
-            <Panel titulo="Archivar el grupo">
-              <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
-              <Confirmar
-                etiqueta="Archivar el grupo"
-                pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
-                si="Sí, archivar"
-                disabled={sinRed}
-                alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
-              />
-              <p className="mensaje mensaje--error" role="alert">
-                {errorArchivo}
-              </p>
-            </Panel>
-          </div>
+          </details>
         )}
       </div>
     </>

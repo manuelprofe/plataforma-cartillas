@@ -11,7 +11,7 @@ import { useCartillaMateriales, type Indice } from '../materiales/datos';
 const rutaPlan = (t: string) => `/docente/planear/${encodeURIComponent(t)}`;
 
 /** Los grupos del docente que usan la cartilla que está viendo, cada uno con su plan. */
-function usePlanes(cartilla: string) {
+export function usePlanes(cartilla: string) {
   return useCarga(async () => {
     const grupos = (await cargarGrupos()).filter((g) => cartillaDeGrupo(g) === cartilla);
     const planes = await Promise.all(grupos.map((g) => cargarPlan(g.id, cartilla)));
@@ -19,10 +19,16 @@ function usePlanes(cartilla: string) {
   }, `planes-${cartilla}`);
 }
 
-const fechas = (p: PlanTema | undefined) =>
-  p?.clase1 || p?.clase2 ? [p.clase1 && `Clase 1: ${fechaCorta(p.clase1)}`, p.clase2 && `Clase 2: ${fechaCorta(p.clase2)}`].filter(Boolean).join(' · ') : 'Sin fechas';
+export const fechas = (p: PlanTema | undefined) =>
+  p?.clase1 || p?.clase2 ? [p.clase1 && `Clase 1: ${fechaCorta(p.clase1)}`, p.clase2 && `Clase 2: ${fechaCorta(p.clase2)}`].filter(Boolean).join(' · ') : 'Sin fecha';
 
-function Faroles({ p }: { p: PlanTema | undefined }) {
+export function estadoTextoPlan(p: PlanTema | undefined): 'Dado' | 'En curso' | 'Sin fecha' {
+  if (p?.estado === 'hecho') return 'Dado';
+  if (p?.clase1 || p?.clase2) return 'En curso';
+  return 'Sin fecha';
+}
+
+export function Faroles({ p }: { p: PlanTema | undefined }) {
   return (
     <span className="faroles">
       <Farol estado={farolClase(p, 1)} de="Clase 1" />
@@ -55,7 +61,7 @@ export function PlanDeGrupos({ indice }: { indice: Indice }) {
                 {plan.length === 0 && <p className="sec plan-grupo__nota">Elija el primer tema de {grupo.nombre} y las fechas de sus dos clases.</p>}
                 {temas.map((t) => {
                   const p = plan.find((x) => x.tema_id === t.id);
-                  return <Fila key={t.id} ruta={rutaPlan(t.id)} icono="planear" titulo={t.nombre} detalle={p?.estado === 'hecho' ? `Hecho · ${fechas(p)}` : fechas(p)} fin={<Faroles p={p} />} />;
+                  return <Fila key={t.id} ruta={rutaPlan(t.id)} icono="planear" titulo={t.nombre} detalle={p?.estado === 'hecho' ? `Dado · ${fechas(p)}` : fechas(p)} fin={<Faroles p={p} />} />;
                 })}
               </Panel>
             ))}

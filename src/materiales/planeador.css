@@ -128,7 +128,7 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
 }
 @media (min-width: 560px) {
   .plan-periodos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   }
 }
 .plan-periodo-tab {
@@ -145,6 +145,33 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
   background: var(--a-tinta);
   border-color: var(--a-tinta);
   color: #fff;
+}
+.plan-grupos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+.plan-grupo-chip {
+  min-height: var(--toque);
+  padding: 0 var(--e-4);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: 999px;
+  background: var(--a-superficie);
+  color: var(--a-tinta);
+  font: 600 var(--t-meta) / 1 var(--f-texto);
+  cursor: pointer;
+}
+.plan-grupo-chip--activo {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+.plan-grupo-chip:focus-visible,
+.plan-periodo-tab:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
 }
 
 /* ---------- Guion de bolsillo ---------- */

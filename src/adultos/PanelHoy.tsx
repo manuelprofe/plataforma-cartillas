@@ -12,7 +12,7 @@ import { iconoPelota, pelotaDe } from '../pelotas';
 import { marcarProyectando, minutosDesdeProyeccion, terminarClase } from '../proyectando';
 import { normalizarTexto } from '../horarioEscolar';
 import { cargarIndice, cargarTema, type EntradaTema } from '../materiales/datos';
-import { Boton, Cortina, Encabezado, Farol, Fila, Panel, Vacio } from './base';
+import { Boton, Cortina, Encabezado, Enlace, Farol, Fila, Panel, Vacio } from './base';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
 import {
   cargarGrupos,
@@ -34,13 +34,10 @@ import {
 } from './estrellas';
 import { cargarPlan, diaDeClase, estadoPorFechas, farolClase, guardarPlan, proximaClase, type PlanTema } from './planGrupo';
 import { cargarSala } from '../sala/Sala';
-import { HoyEnMiMes } from './calendario/MiMes';
 import { buscar as buscarGuia, cargarGuia, type Guia, type NodoGuia } from './goma/Goma';
 import { responderMensaje } from './miDia';
 import {
-  avisoGomaOcultoHoy,
   cargarResumenHoy,
-  fijarAvisoGomaOcultoHoy,
   NOMBRE_ANIMO,
   registrarAnimoHoy,
   type ResumenHoyGrupo,
@@ -196,7 +193,6 @@ type HojaActiva =
   | { tipo: 'turno' }
   | { tipo: 'tareas' }
   | { tipo: 'buzon' }
-  | { tipo: 'brujula' }
   | { tipo: 'goma'; nodo: NodoGuia };
 
 export function PanelHoy({ colegioId, sinRed }: { colegioId: string | null; sinRed: boolean }) {
@@ -278,7 +274,6 @@ function HoyContenido({
   const [filtro, setFiltro] = useState<'todos' | 'sin-animo' | 'apoyo'>('todos');
   const [animarNino, setAnimarNino] = useState<string | null>(null);
   const [avisoAnimo, setAvisoAnimo] = useState<string>();
-  const [gomaOculta, setGomaOculta] = useState<boolean>(() => avisoGomaOcultoHoy());
   const [busqueda, setBusqueda] = useState('');
   const [animoLocal, setAnimoLocal] = useState<Record<string, TipoAnimo>>({});
   const [modoCuadricula, setModoCuadricula] = useState<'normal' | 'varios' | 'ausentes'>('normal');
@@ -655,12 +650,11 @@ function HoyContenido({
     <>
       <div className="hoy-cabeza">
         <Encabezado titulo="Hoy" meta={colegio ? `${hoyEscrito()} · ${colegio}` : hoyEscrito()} />
-        <div className="hoy-cabeza__fin">
-          {grupoActivo && <span className="hoy-etiqueta">{grupoActivo.nombre}</span>}
-          <Boton variante="primario" icono="proyectar" onClick={() => abrirProyector('clase')}>
-            Proyectar
-          </Boton>
-        </div>
+        {grupoActivo && (
+          <div className="hoy-cabeza__fin">
+            <span className="hoy-etiqueta">{grupoActivo.nombre}</span>
+          </div>
+        )}
       </div>
 
       {listaGrupos.length > 1 && (
@@ -679,136 +673,58 @@ function HoyContenido({
         </div>
       )}
 
-      {/* Buscador único sin internet + atajo rápido a la lista de estudiantes */}
-      <div className="hoy-buscador-fila">
-        <div className="hoy-buscador">
-          <div className="hoy-buscador__caja">
-            <Icono nombre="buscar" />
-            <input
-              type="search"
-              className="hoy-buscador__input"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar niño, tema, herramienta o duda…"
-              aria-label="Buscador único de niños, temas, herramientas o guía de Goma"
-            />
-            {busqueda && (
-              <button
-                type="button"
-                className="hoy-buscador__limpiar"
-                aria-label="Borrar búsqueda"
-                onClick={() => setBusqueda('')}
-              >
-                <Icono nombre="cerrar" tam={18} />
-              </button>
-            )}
-          </div>
-          {busqueda.trim() && (
-            <div className="hoy-buscador__resultados" role="listbox" aria-label="Resultados de búsqueda">
-              {resultadosBusqueda.length === 0 ? (
-                <p className="hoy-buscador__vacio">
-                  No encontramos resultados para «{busqueda.trim()}», así que pruebe con el primer nombre de un niño, un tema o la palabra «equipos».
-                </p>
-              ) : (
-                resultadosBusqueda.map((it) => (
-                  <button
-                    key={`${it.tipo}-${it.id}`}
-                    type="button"
-                    className="hoy-buscador__item"
-                    onClick={() => {
-                      setBusqueda('');
-                      if (it.tipo === 'nino') setHoja({ tipo: 'nino', id: it.id });
-                      else if (it.tipo === 'herr') setHoja({ tipo: it.id });
-                      else if (it.tipo === 'tema') navegar(`/docente/planear/${encodeURIComponent(it.id)}`);
-                      else setHoja({ tipo: 'goma', nodo: it.nodo });
-                    }}
-                  >
-                    {it.tipo === 'nino' && <img src={it.pelota} alt="" width="30" height="30" />}
-                    <span>{it.titulo}</span>
-                    <span className="hoy-buscador__tag">{it.tag}</span>
-                  </button>
-                ))
-              )}
-            </div>
+      {/* Buscador único compacto sin internet */}
+      <div className="hoy-buscador">
+        <div className="hoy-buscador__caja">
+          <Icono nombre="buscar" />
+          <input
+            type="search"
+            className="hoy-buscador__input"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            placeholder="Buscar niño, tema, herramienta o duda…"
+            aria-label="Buscador único de niños, temas, herramientas o guía de Goma"
+          />
+          {busqueda && (
+            <button
+              type="button"
+              className="hoy-buscador__limpiar"
+              aria-label="Borrar búsqueda"
+              onClick={() => setBusqueda('')}
+            >
+              <Icono nombre="cerrar" tam={18} />
+            </button>
           )}
         </div>
-        {!sinGrupos && ninos.length > 0 && (
-          <button
-            type="button"
-            className="hoy-ir-estudiantes"
-            onClick={() => cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          >
-            <Icono nombre="abajo" tam={18} />
-            <span>Ir a mis estudiantes</span>
-          </button>
+        {busqueda.trim() && (
+          <div className="hoy-buscador__resultados" role="listbox" aria-label="Resultados de búsqueda">
+            {resultadosBusqueda.length === 0 ? (
+              <p className="hoy-buscador__vacio">
+                No encontramos resultados para «{busqueda.trim()}», así que pruebe con el primer nombre de un niño, un tema o la palabra «equipos».
+              </p>
+            ) : (
+              resultadosBusqueda.map((it) => (
+                <button
+                  key={`${it.tipo}-${it.id}`}
+                  type="button"
+                  className="hoy-buscador__item"
+                  onClick={() => {
+                    setBusqueda('');
+                    if (it.tipo === 'nino') setHoja({ tipo: 'nino', id: it.id });
+                    else if (it.tipo === 'herr') setHoja({ tipo: it.id });
+                    else if (it.tipo === 'tema') navegar(`/docente/planear/${encodeURIComponent(it.id)}`);
+                    else setHoja({ tipo: 'goma', nodo: it.nodo });
+                  }}
+                >
+                  {it.tipo === 'nino' && <img src={it.pelota} alt="" width="30" height="30" />}
+                  <span>{it.titulo}</span>
+                  <span className="hoy-buscador__tag">{it.tag}</span>
+                </button>
+              ))
+            )}
+          </div>
         )}
       </div>
-
-      {/* Un solo aviso de Goma por día */}
-      {fraseDelDia &&
-        (!gomaOculta ? (
-          <aside className="frase-goma hoy-aviso-goma" aria-label={fraseDelDia.tipo === 'tip' ? 'Aviso de Goma: Tip de hoy' : 'Aviso de Goma: Frase de hoy'}>
-            <img src={dibujo('goma-saludar')} alt="" width="44" height="56" />
-            <div className="hoy-aviso-goma__cuerpo">
-              <p>
-                <span className="frase-goma__tipo">
-                  {fraseDelDia.tipo === 'tip' ? 'Tip de hoy' : 'Frase de hoy'} · Aviso de Goma
-                </span>
-                {fraseDelDia.texto}
-                {totalBuzonPendiente > 0
-                  ? ` Además, tiene ${totalBuzonPendiente} ${totalBuzonPendiente === 1 ? 'mensaje pendiente' : 'mensajes pendientes'} en el buzón para revisar cuando pueda.`
-                  : ''}
-              </p>
-              <button
-                type="button"
-                className="hoy-aviso-goma__cerrar"
-                onClick={() => {
-                  fijarAvisoGomaOcultoHoy(true);
-                  setGomaOculta(true);
-                }}
-              >
-                Entendido por hoy
-              </button>
-            </div>
-          </aside>
-        ) : (
-          <button
-            type="button"
-            className="hoy-aviso-reabrir"
-            onClick={() => {
-              fijarAvisoGomaOcultoHoy(false);
-              setGomaOculta(false);
-            }}
-          >
-            Volver a ver el aviso de Goma de hoy
-          </button>
-        ))}
-
-      {/* Tarjeta de Brújula del profe en celular: abre en 1 toque la misma guía que en computador */}
-      {!sinGrupos && (
-        <button
-          type="button"
-          className="hoy-brujula-movil"
-          data-abrir-brujula="si"
-          aria-haspopup="dialog"
-          onClick={() => setHoja({ tipo: 'brujula' })}
-        >
-          <span className="hoy-brujula-movil__ico" aria-hidden="true">
-            <Icono nombre="brujula" />
-          </span>
-          <span className="hoy-brujula-movil__texto">
-            <strong>Brújula del profe</strong>
-            <span>
-              {clase
-                ? `Ritmo de «${clase.nombre}», atajos y agenda de hoy`
-                : 'Ritmo de clase, atajos del grupo y agenda de hoy'}
-            </span>
-          </span>
-          <span className="hoy-brujula-movil__fin" aria-hidden="true">
-            <Icono nombre="siguiente" />
-          </span>
-        </button>
-      )}
 
       <div className={sinGrupos ? 'hoy-layout hoy-layout--unico' : 'hoy-layout'}>
         <div className="hoy-principal">
@@ -894,7 +810,11 @@ function HoyContenido({
                             <div className="hoy-clase__fila">
                               <img className="hoy-clase__dibujo" src={dibujo(clase.personaje)} alt="" width="54" height="54" />
                               <div>
-                                <p className="hoy-clase__tema">{clase.nombre}</p>
+                                <p className="hoy-clase__tema">
+                                  <Enlace ruta={`/docente/planear/${clase.id}`} className="hoy-clase__tema-enlace">
+                                    {clase.nombre}
+                                  </Enlace>
+                                </p>
                                 <p className="meta">
                                   {clase.materia} · {clase.titulo}
                                 </p>
@@ -909,13 +829,7 @@ function HoyContenido({
                             )}
                             <div className="hoy-botones-par">
                               <Boton variante="primario" icono="proyectar" onClick={() => abrirProyector('clase')}>
-                                Proyectar clase
-                              </Boton>
-                              <Boton icono="proyectar" ruta={`/proyectar/${clase.id}`}>
-                                Proyectar {clase.nombre.toLowerCase()}
-                              </Boton>
-                              <Boton icono="planear" ruta={`/docente/planear/${clase.id}`}>
-                                {clase.proxima ? 'Ver el planeador' : 'Planear el primer tema'}
+                                Proyectar
                               </Boton>
                               {clase.fila?.estado !== 'hecho' && (
                                 <Boton
@@ -957,6 +871,33 @@ function HoyContenido({
                         )}
                       </div>
                     </section>
+
+                    {/* Brújula del profe plegable en celular (en computador vive en la columna derecha) */}
+                    <details className="hoy-brujula-desplegable">
+                      <summary className="hoy-brujula-desplegable__resumen">
+                        <span className="hoy-brujula-movil__ico" aria-hidden="true">
+                          <Icono nombre="brujula" />
+                        </span>
+                        <span className="hoy-brujula-movil__texto">
+                          <strong>Brújula del profe</strong>
+                          <span>
+                            {clase
+                              ? `Ritmo de «${clase.nombre}» y consejo de Goma`
+                              : 'Ritmo de la clase y consejo de Goma para hoy'}
+                          </span>
+                        </span>
+                        <span className="hoy-brujula-desplegable__flecha" aria-hidden="true">
+                          <Icono nombre="siguiente" tam={18} />
+                        </span>
+                      </summary>
+                      <div className="hoy-brujula-desplegable__cuerpo">
+                        <ContenidoBrujula
+                          clase={clase}
+                          fraseDelDia={fraseDelDia}
+                          totalBuzonPendiente={totalBuzonPendiente}
+                        />
+                      </div>
+                    </details>
 
                     {/* Alertas del día: tarjetas con dibujo, palabra y número */}
                     <section aria-label="Alertas y resumen del día">
@@ -1014,7 +955,7 @@ function HoyContenido({
                           <span className="hoy-kpi__datos">
                             <span className="hoy-kpi__num">{totalEstelasHoy}</span>
                             <span className="hoy-kpi__palabra">
-                              {cola.porSubir > 0 ? `Estelas (${cola.porSubir} por subir)` : 'Estelas hoy'}
+                              {cola.porSubir > 0 ? `Calcomanías (${cola.porSubir} por subir)` : 'Calcomanías hoy'}
                             </span>
                           </span>
                         </button>
@@ -1078,7 +1019,7 @@ function HoyContenido({
                       >
                         {sin022Animo && (
                           <p className="nota" role="status">
-                            El guardado en la nube del ánimo diario y las estelas nuevas se activa con la migración 022, pero mientras tanto puede registrar el ánimo de hoy en este aparato sin perder el resto del panel.
+                            El guardado en la nube del ánimo diario y las calcomanías nuevas se activa con la migración 022, pero mientras tanto puede registrar el ánimo de hoy en este aparato sin perder el resto del panel.
                           </p>
                         )}
                         {avisoAnimo && !sin022Animo && (
@@ -1089,7 +1030,7 @@ function HoyContenido({
                         {ninos.length === 0 ? (
                           <Vacio
                             titulo={`Todavía no hay niños en ${grupoActivo.nombre}`}
-                            texto="Agregue los nombres o apodos en Grupo para ver aquí sus pelotas, marcar su ánimo y entregar estelas en un toque."
+                            texto="Agregue los nombres o apodos en Grupo para ver aquí sus pelotas, marcar su ánimo y entregar calcomanías en un toque."
                           >
                             <Boton variante="primario" icono="crear" ruta={rutaGrupo(grupoActivo.id)}>
                               Agregar niños
@@ -1244,7 +1185,7 @@ function HoyContenido({
                                           ? `${n.apodo}, ${ausente ? 'marcado como ausente hoy' : 'presente hoy'}`
                                           : modoCuadricula === 'varios'
                                             ? `${n.apodo}, ${marcado ? 'seleccionado' : 'sin seleccionar'}`
-                                            : `${n.apodo}, tocar para marcar ánimo o dar una estela`
+                                            : `${n.apodo}, tocar para marcar ánimo o dar una calcomanía`
                                       }
                                       onClick={alTocar}
                                     >
@@ -1254,7 +1195,7 @@ function HoyContenido({
                                         </span>
                                       )}
                                       {!marcado && est > 0 && (
-                                        <span className="nino-pelota-card__estela" title={`${est} ${est === 1 ? 'estela hoy' : 'estelas hoy'}`}>
+                                        <span className="nino-pelota-card__estela" title={`${est} ${est === 1 ? 'calcomanía hoy' : 'calcomanías hoy'}`}>
                                           +{est}
                                         </span>
                                       )}
@@ -1322,18 +1263,16 @@ function HoyContenido({
           </Cargado>
         </div>
 
-        {/* Columna derecha en PC: Brújula del profe + Hoy en Mi mes */}
+        {/* Columna derecha en PC: Brújula del profe */}
         {!sinGrupos && (
           <aside className="hoy-brujula" aria-label="Brújula del profe">
             <Panel titulo="Brújula del profe" fin={<span className="meta">Guía rápida</span>}>
               <ContenidoBrujula
                 clase={clase}
-                grupoActivo={grupoActivo}
-                alProyectar={() => abrirProyector('clase')}
+                fraseDelDia={fraseDelDia}
+                totalBuzonPendiente={totalBuzonPendiente}
               />
             </Panel>
-
-            <HoyEnMiMes />
           </aside>
         )}
       </div>
@@ -1362,7 +1301,6 @@ function HoyContenido({
       {hoja && (
         <HojaModalHoy
           hoja={hoja}
-          clase={clase}
           grupo={grupoActivo}
           ninos={ninos}
           ninosPresentes={ninosPresentes}
@@ -1408,21 +1346,33 @@ function HoyContenido({
 
 function ContenidoBrujula({
   clase,
-  grupoActivo,
-  alProyectar,
-  alNavegar,
+  fraseDelDia,
+  totalBuzonPendiente,
 }: {
   clase: InfoClaseHoy | null;
-  grupoActivo: GrupoDoc | null;
-  alProyectar: () => void;
-  alNavegar?: () => void;
+  fraseDelDia: { tipo: 'frase' | 'tip'; texto: string } | null;
+  totalBuzonPendiente: number;
 }) {
   return (
     <>
+      {fraseDelDia && (
+        <div className="hoy-brujula__tip">
+          <img src={dibujo('goma-saludar')} alt="" width="38" height="48" />
+          <p>
+            <span className="frase-goma__tipo">
+              {fraseDelDia.tipo === 'tip' ? 'Tip de hoy' : 'Frase de hoy'} · Goma
+            </span>
+            {fraseDelDia.texto}
+            {totalBuzonPendiente > 0
+              ? ` Tiene ${totalBuzonPendiente} ${totalBuzonPendiente === 1 ? 'mensaje pendiente' : 'mensajes pendientes'} en el buzón.`
+              : ''}
+          </p>
+        </div>
+      )}
       <p className="sec">
         {clase
-          ? `Para trabajar «${clase.nombre}» conviene abrir con una exploración corta, proyectar el material del tema y cerrar con equipos y estelas usando el temporizador de Goma.`
-          : 'Use esta brújula para tener a la mano el ritmo de la clase, los atajos del grupo y su agenda del día.'}
+          ? `Para trabajar «${clase.nombre}» conviene abrir con una exploración corta, proyectar el material del tema y cerrar con equipos y calcomanías usando el temporizador de Goma.`
+          : 'Use esta brújula para tener a la mano el ritmo de la clase y el consejo diario de Goma.'}
       </p>
       <ul className="hoy-brujula__lista">
         <li>
@@ -1435,37 +1385,9 @@ function ContenidoBrujula({
         </li>
         <li>
           <strong>3. Cierre (10 min)</strong>
-          <span className="meta">Reconozca conductas con estelas de Buen compañero, Superación, Participar o Colaborar.</span>
+          <span className="meta">Reconozca conductas con calcomanías de Buen compañero, Superación, Participar o Colaborar.</span>
         </li>
       </ul>
-      {grupoActivo && (
-        <div className="hoy-brujula__atajos">
-          <Boton variante="primario" icono="proyectar" onClick={alProyectar}>
-            Proyectar el salón
-          </Boton>
-          <Boton icono="estrella" ruta={rutaGrupo(grupoActivo.id, '/estrellas')} onClick={alNavegar}>
-            Dar calcomanías
-          </Boton>
-          <Boton icono="asistencia" ruta={rutaGrupo(grupoActivo.id, '/asistencia')} onClick={alNavegar}>
-            Asistencia del grupo
-          </Boton>
-          <Boton icono="registro" ruta={rutaGrupo(grupoActivo.id, '/notas')} onClick={alNavegar}>
-            Notas del periodo
-          </Boton>
-          <Boton icono="lista" ruta={rutaGrupo(grupoActivo.id)} onClick={alNavegar}>
-            Lista de {grupoActivo.nombre}
-          </Boton>
-          <Boton icono="imprimir" ruta={rutaGrupo(grupoActivo.id, '/lista')} onClick={alNavegar}>
-            Imprimir lista
-          </Boton>
-          <Boton icono="uso" ruta={rutaGrupo(grupoActivo.id, '/avance')} onClick={alNavegar}>
-            Avance de {grupoActivo.nombre} en los juegos
-          </Boton>
-          <Boton icono="buzon" ruta={rutaGrupo(grupoActivo.id, '/mi-dia')} onClick={alNavegar}>
-            Mi día y buzón
-          </Boton>
-        </div>
-      )}
     </>
   );
 }
@@ -1474,7 +1396,6 @@ function ContenidoBrujula({
 
 function HojaModalHoy({
   hoja,
-  clase,
   grupo,
   ninos,
   ninosPresentes,
@@ -1496,7 +1417,6 @@ function HojaModalHoy({
   alCerrar,
 }: {
   hoja: Exclude<HojaActiva, null>;
-  clase: InfoClaseHoy | null;
   grupo: GrupoDoc | null;
   ninos: Nino[];
   ninosPresentes: Nino[];
@@ -1539,9 +1459,7 @@ function HojaModalHoy({
                 ? 'Tareas sin hacer'
                 : hoja.tipo === 'buzon'
                   ? 'Buzón de familias'
-                  : hoja.tipo === 'brujula'
-                    ? 'Brújula del profe'
-                    : 'Guía de Goma';
+                  : 'Guía de Goma';
 
   const enviarRespuesta = async (msgId: string) => {
     const texto = (respuestas[msgId] ?? '').trim();
@@ -1599,7 +1517,7 @@ function HojaModalHoy({
 
             <div>
               <p className="meta hoy-hoja__subtitulo">
-                <strong>2. Entregar una estela</strong> (un toque, con 5 segundos para deshacer)
+                <strong>2. Entregar una calcomanía</strong> (un toque, con 5 segundos para deshacer)
               </p>
               <div className="hoy-estelas-lista">
                 <button type="button" className="hoy-estela-btn" onClick={() => alDarEstela(ninoHoja, 'buen_companero')}>
@@ -1649,7 +1567,7 @@ function HojaModalHoy({
             </div>
 
             <p className="meta">
-              Hoy lleva {estelasPorNino[ninoHoja.id] ?? 0} {(estelasPorNino[ninoHoja.id] ?? 0) === 1 ? 'estela' : 'estelas'}, y recuerde que las estelas confirmadas nunca se quitan y se guardan incluso sin internet.
+              Hoy lleva {estelasPorNino[ninoHoja.id] ?? 0} {(estelasPorNino[ninoHoja.id] ?? 0) === 1 ? 'calcomanía' : 'calcomanías'}, y recuerde que las calcomanías confirmadas nunca se quitan y se guardan incluso sin internet.
             </p>
 
             <div>
@@ -1708,7 +1626,7 @@ function HojaModalHoy({
             )}
             <p className="meta">Esta información es privada para usted y nunca aparece cuando proyecta en el salón.</p>
             {grupo && (
-              <Boton variante="primario" ancho ruta={rutaGrupo(grupo.id)} onClick={alCerrar}>
+              <Boton variante="primario" ancho ruta={rutaGrupo(grupo.id, '/tareas')} onClick={alCerrar}>
                 Gestionar tareas en Grupo
               </Boton>
             )}
@@ -1762,18 +1680,6 @@ function HojaModalHoy({
               </Boton>
             )}
           </>
-        )}
-
-        {hoja.tipo === 'brujula' && (
-          <div className="hoy-brujula-hoja" data-hoja-brujula="si">
-            <ContenidoBrujula
-              clase={clase}
-              grupoActivo={grupo}
-              alProyectar={() => alProyectar('clase')}
-              alNavegar={alCerrar}
-            />
-            <HoyEnMiMes />
-          </div>
         )}
 
         {hoja.tipo === 'goma' && (

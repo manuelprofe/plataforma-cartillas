@@ -382,3 +382,53 @@
     animation: none;
   }
 }
+
+.ayuda-calcomanias {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-3);
+}
+@media (min-width: 640px) {
+  .ayuda-calcomanias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ayuda-calcomania {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  border: 1px solid var(--a-linea);
+  background: var(--a-fondo);
+}
+.ayuda-calcomania strong {
+  font: 700 15.5px / 1.25 var(--f-titulo);
+  color: var(--a-tinta);
+}
+
+
+.ayuda-calcomanias {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-3);
+}
+@media (min-width: 640px) {
+  .ayuda-calcomanias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ayuda-calcomania {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  border: 1px solid var(--a-linea);
+  background: var(--a-fondo);
+}
+.ayuda-calcomania strong {
+  font: 700 15.5px / 1.25 var(--f-titulo);
+  color: var(--a-tinta);
+}
+

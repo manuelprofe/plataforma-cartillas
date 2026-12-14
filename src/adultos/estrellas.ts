@@ -169,7 +169,7 @@ export async function subir(): Promise<void> {
         poner(
           estado.acciones.filter((x) => x.accion !== a.accion),
           falta022
-            ? 'Las estelas Buen compañero y Superación necesitan activar la migración 022 en la base, así que mientras tanto puede usar Participar y Colaborar.'
+            ? 'Las calcomanías Buen compañero y Superación necesitan activar la migración 022 en la base, así que mientras tanto puede usar Participar y Colaborar.'
             : 'No se pudo guardar una calcomanía, así que si le pasa de nuevo, avise a su coordinador.',
         );
       }

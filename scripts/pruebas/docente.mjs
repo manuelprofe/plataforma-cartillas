@@ -118,7 +118,7 @@ const medir = (p) => p.evaluate(() => ({
   toque: Math.min(99, ...[...document.querySelectorAll('main a, main button, main input, main select, main textarea, nav a, header a, header button')].filter((b) => b.offsetParent && getComputedStyle(b).visibility !== 'hidden').map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })),
 }));
 const texto = (p) => p.evaluate(() => document.body.innerText);
-const estado = (p) => p.locator('.barra__estado').innerText().then((t) => t.trim());
+const estado = (p) => p.locator('.barra__estado').innerText().then((t) => t.replace(/\s+/g, ' ').trim());
 /** Acciones guardadas en el aparato (la cola se guarda por docente: { uid: [acciones] }). */
 const colas = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('pc_cola_estrellas_v1') ?? '{}'));
 const cola = (p) => colas(p).then((t) => Object.values(t).flat());
@@ -141,12 +141,14 @@ try {
     const t = await texto(p);
     comprobar(t.includes('Jorge Barco Mora') && t.includes('3B'), 'Hoy muestra el colegio y el grupo');
     comprobar(['Sara', 'Leo', 'Juan M', 'Ana'].every((a) => t.includes(a)), 'Hoy muestra las pelotas del grupo con sus apodos');
-    const enlaces = await p.$$eval('.hoy-brujula__atajos a, .hoy-clase-panel a', (as) => as.map((a) => a.getAttribute('href')));
-    comprobar(enlaces.some((h) => h?.startsWith('/proyectar')) && enlaces.includes('/docente/grupos/g1/estrellas') && enlaces.includes('/docente/grupos/g1') && enlaces.includes('/docente/grupos/g1/lista'), `a un toque: proyectar, dar calcomanías, lista (${enlaces.join(' ')})`);
+    // Desde la ronda 6, en Hoy se proyecta con un botón y las calcomanías se dan sobre las pelotas.
+    comprobar((await p.locator('.hoy-clase-panel button:has-text("Proyectar")').count()) === 1, 'a un toque: proyectar');
+    comprobar((await p.locator('.hoy-cuadricula .nino-pelota-card').count()) === 4 && (await p.locator('button.hoy-chip:has-text("Calcomanía a varios")').count()) === 1, 'a un toque: dar calcomanías');
+    comprobar((await p.locator('a[href="/docente/grupos/g1/lista"]').count()) === 1, 'a un toque: lista para imprimir');
     const m = await medir(p);
     comprobar(!m.desborde && m.toque >= 48, `Hoy a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
     await foto(p, '01-inicio-390');
-    await p.click('.hoy-brujula__atajos >> text=Dar calcomanías');
+    await p.goto(url('/docente/grupos/g1/estrellas'));
     await p.waitForSelector('.estrella-fila');
     comprobar(ruta(p) === '/docente/grupos/g1/estrellas', 'Dar estrellas abre la lista de estrellas');
     const orden = await p.$$eval('.estrella-fila .nino__apodo', (e) => e.map((x) => x.textContent));
@@ -261,6 +263,7 @@ try {
     await foto(p, '08-grupo-vacio-390');
 
     // Lista pegada con numeración, un repetido y un apodo largo aparte.
+    await p.click('button:has-text("Agregar niños")');
     await p.fill('#nuevos-apodos', '1. Sara\n2. Leo\n3) Juan M\n- Ana\nsara\nMarcos; Lucía, Pedro\nÁngela\nBruno Z\n');
     await p.click('button[type=submit]:has-text("Agregar")');
     await p.waitForSelector('.mensaje--ok, .mensaje--error:not(:empty)');
@@ -340,6 +343,8 @@ try {
     comprobar(!base.ninos.find((n) => n.apodo === 'Marcos').archivado_en, 'responder No no archiva');
     await p.click('.nino:has-text("Marcos") button:text-is("Archivar")');
     await p.click('.nino:has-text("Marcos") button:has-text("Sí, archivar")');
+    // Los archivados viven dentro de «Ajustes del grupo», que empieza plegado.
+    if (!(await p.locator('details.grupo-ajustes[open]').count())) await p.click('summary.grupo-ajustes__resumen');
     await p.waitForSelector('.panel:has-text("Niños archivados") :text("Marcos")');
     comprobar(base.ninos.some((n) => n.apodo === 'Marcos' && n.archivado_en) && !(await p.locator('.nino:has-text("Marcos") button[aria-label="Opciones de Marcos"]').count()), 'archivar lo saca del grupo sin borrarlo');
     await foto(p, '12-archivado-390');
@@ -397,7 +402,9 @@ try {
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
     await p.click('nav >> text=Más');
-    await p.click('main button:has-text("Salir"), main a:has-text("Salir"), main >> text=Salir');
+    // Desde la ronda 6, «Salir» vive dentro de Cuenta.
+    await p.click('main a:has-text("Cuenta")');
+    await p.click('main button:has-text("Salir")');
     await p.waitForSelector('h1:has-text("Entrar")');
     comprobar((await texto(p)).includes('Tiene 2 calcomanías sin subir; entre de nuevo con su cuenta para subirlas'), 'al salir con estrellas pendientes la entrada avisa');
     comprobar((await p.evaluate(() => localStorage.getItem('pc_docente_lectura_v1'))) === null, 'al salir se borra la copia de grupos y apodos');
@@ -410,7 +417,8 @@ try {
     comprobar(!b.llamadas.some((l) => l.startsWith('dar_estrellas')) && (await estado(p)) === 'Todo guardado', 'el docente B no sube las estrellas de A y no las ve');
     comprobar((await cola(p)).length === 2, 'la cola de A sigue guardada en el aparato');
     await p.click('nav >> text=Más');
-    await p.click('main >> text=Salir');
+    await p.click('main a:has-text("Cuenta")');
+    await p.click('main button:has-text("Salir")');
     await p.waitForSelector('h1:has-text("Entrar")');
     comprobar((await cola(p)).length === 2 && !b.llamadas.some((l) => l.startsWith('dar_estrellas')), 'al salir B la cola de A sigue intacta');
     await p.fill('#correo', 'docente@prueba.co');

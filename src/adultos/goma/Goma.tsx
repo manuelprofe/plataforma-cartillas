@@ -148,8 +148,41 @@ function coordsDe(p: PosGuardada) {
   };
 }
 
-export function GomaGuia() {
-  const [abierta, setAbierta] = useState(false);
+/** Botón compacto de Goma en la barra superior en celular (< 1024 px), para no tapar contenido. */
+export function BotonGomaBarra({ abierta, alAlternar }: { abierta: boolean; alAlternar: () => void }) {
+  return (
+    <button
+      type="button"
+      className="goma-barra-btn no-imprimir"
+      aria-label="Pregúntale a Goma"
+      title="Pregúntale a Goma"
+      aria-expanded={abierta}
+      aria-controls="goma-guia"
+      onClick={alAlternar}
+    >
+      <span className="goma-barra-btn__cara" aria-hidden="true">
+        <img src={dibujo('goma-pensar')} alt="" width="40" height="40" draggable={false} />
+      </span>
+    </button>
+  );
+}
+
+export function GomaGuia({
+  abierta: abiertaProp,
+  alCambiarAbierta,
+}: {
+  abierta?: boolean;
+  alCambiarAbierta?: (v: boolean) => void;
+} = {}) {
+  const [abiertaInterna, setAbiertaInterna] = useState(false);
+  const controlada = abiertaProp !== undefined && alCambiarAbierta !== undefined;
+  const abierta = controlada ? abiertaProp : abiertaInterna;
+  const setAbierta = (valor: boolean | ((prev: boolean) => boolean)) => {
+    const siguiente = typeof valor === 'function' ? valor(abierta) : valor;
+    if (controlada) alCambiarAbierta(siguiente);
+    else setAbiertaInterna(siguiente);
+  };
+
   const [guardada, setGuardada] = useState<PosGuardada>(leerPosGuardada);
   const [coords, setCoords] = useState<{ x: number; y: number }>(() => coordsDe(leerPosGuardada()));
   const [arrastrando, setArrastrando] = useState(false);
@@ -250,7 +283,15 @@ export function GomaGuia() {
           <img src={dibujo('goma-pensar')} alt="" width="56" height="56" draggable={false} />
         </span>
       </button>
-      {abierta && <Ventana lado={guardada.lado} cerrar={() => { setAbierta(false); boton.current?.focus(); }} />}
+      {abierta && (
+        <Ventana
+          lado={guardada.lado}
+          cerrar={() => {
+            setAbierta(false);
+            boton.current?.focus();
+          }}
+        />
+      )}
     </>
   );
 }

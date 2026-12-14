@@ -39,6 +39,17 @@ inmersiva va después de terminar docente e interfaz.
   y dice "lee ENCARGO.md y hazlo". Después 2.° a 5.° y medir en Android barato.
 - **Pendiente de Manuel:** lanzar la ronda 10, probar en Android real y la revisión jurídica de la privacidad.
 
+## Cierre del 14 dic (docente, coordinador y niño, en el PC)
+
+- **Docente y coordinador:** cinco commits sobre 447ee57, **sin subir** hasta que Manuel lo autorice (subir publica): escala
+  del Decreto 1290 en Notas, informe de transición por dimensiones, aviso «falta subir», aula multigrado, refuerzo y PIAR.
+  Se guardan solo en el celular hasta la migración 025 (`docs/fichas/migracion-025-propuesta.md`). Las pruebas docente,
+  panel-hoy, adultos, materiales, plan-grupo, docente-cartillas, inicio-colegio y tareas-docente fallan igual sin estos
+  cambios porque buscan el diseño anterior a e92de9e: **falta ponerlas al día**.
+- **Niño:** ronda 10 del juego 3D probada a 390 px y corregida en `Documentos/juegos-cuaderno-de-goma` (commit local
+  sin subir). Queda el Encargo 10 de minijuegos en plan y la migración del código único por niño.
+- **Cómo delegar:** Antigravity (`agy --mode accept-edits --add-dir <repo>`) funcionó bien; Gemini Neon por OpenCode se colgó.
+
 ## Cierre del 13 dic (noche)
 
 - **Videos:** fórmula de Manuel en prueba (intro muy animada que plantea el problema y desarrollo en 2D). En el PC, `fabrica-videos/fabrica/boca.py` sincroniza la boca con Rhubarb (`fabrica-videos/herramientas/rhubarb`) y `motor3d.py` ya lo usa; la muestra del cap 2 está en la Mesa `/muestras` sin aprobar. La intro en Blender espera las 5 imágenes de Manuel en el escritorio, "Cuaderno de Goma - Imagenes/6 Video capítulo 2".

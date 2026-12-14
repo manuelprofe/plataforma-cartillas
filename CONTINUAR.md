@@ -41,15 +41,18 @@ inmersiva va después de terminar docente e interfaz.
 
 ## Cierre del 14 dic (docente, coordinador y niño, en el PC)
 
-- **Docente y coordinador:** cinco commits sobre 447ee57, **sin subir** hasta que Manuel lo autorice (subir publica): escala
-  del Decreto 1290 en Notas, informe de transición por dimensiones, aviso «falta subir», aula multigrado, refuerzo y PIAR.
-  Se guardan solo en el celular hasta la migración 025 (`docs/fichas/migracion-025-propuesta.md`). Las pruebas docente,
-  panel-hoy, adultos, materiales, plan-grupo, docente-cartillas, inicio-colegio y tareas-docente fallan igual sin estos
-  cambios porque buscan el diseño anterior a e92de9e: **falta ponerlas al día**.
-- **Niño:** ronda 10 del juego 3D probada a 390 px y corregida en `Documentos/juegos-cuaderno-de-goma` (commit local
-  sin subir). Queda el Encargo 10 de minijuegos en plan y la migración del código único por niño.
-- **Android real:** Manuel confirmó el 14 dic que ha probado en su Android de gama baja y todo funciona bien (lo publicado,
-  no los commits locales de hoy), así que la medición en Android barato ya no está pendiente.
+- **Docente y coordinador, ya publicados:** escala del Decreto 1290, informe de transición, aviso «falta subir», aula
+  multigrado, refuerzo y PIAR, conectados a las tablas de la migración 025 (commit 115687a), que Manuel ya aplicó. Falta
+  que Manuel lo compruebe con una cuenta real registrando un PIAR de ensayo y abriéndolo desde otro aparato.
+- **Pruebas por poner al día:** docente, panel-hoy, adultos, materiales, plan-grupo, docente-cartillas, inicio-colegio y
+  tareas-docente fallaban ya antes de estos cambios porque buscan el diseño anterior a e92de9e.
+- **Código único por niño:** borrador de la migración 026 con su prueba (82 comprobaciones en verde) en la rama **local**
+  `borrador-codigo-unico` del PC, sin subir ni aplicar. Antes de seguir, Manuel debe decidir quién asigna la sigla del
+  colegio, si renovar la tarjeta cambia el código impreso, cuánto dura la sesión en el aparato del salón (quedó en 2 horas)
+  y si coordinación puede ver las tarjetas al promover de grado. Después falta la pantalla de ingreso y las tarjetas.
+- **Juego 3D:** el arreglo de la ronda 10 está en main de juegos-cuaderno-de-goma (d18a110); falta probar la ronda 11 (los
+  9 minijuegos dentro de la ciudad).
+- **Android real:** Manuel confirmó el 14 dic que lo publicado hasta entonces funciona bien en su Android de gama baja.
 - **Cómo delegar:** Antigravity (`agy --mode accept-edits --add-dir <repo>`) funcionó bien; Gemini Neon por OpenCode se colgó.
 
 ## Cierre del 13 dic (noche)

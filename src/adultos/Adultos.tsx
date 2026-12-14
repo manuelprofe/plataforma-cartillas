@@ -35,6 +35,10 @@ import { cargarCatalogo, nombreCartilla } from '../pensum/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 import { iniciarColaRegistro, useColaRegistro } from './registro';
+import { iniciarColaApoyo, useEstadoApoyo } from './apoyoEscolar';
+import { iniciarColaEscala, useColaEscala } from './escala';
+import { iniciarColaDimensiones, useColaDimensiones } from './tablero/dimensiones';
+import { iniciarColaGrados, useEstadoGrados } from './gradosGrupo';
 import { minutosDesdeProyeccion } from '../proyectando';
 
 /** Resultado de leer la sesión que traen los enlaces de los correos (se lee antes de pintar). */
@@ -605,9 +609,17 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const [gomaAbierta, setGomaAbierta] = useState(false);
   const cola = useCola();
   const colaReg = useColaRegistro();
+  const estadoApoyo = useEstadoApoyo();
+  const colaEscala = useColaEscala();
+  const colaDim = useColaDimensiones();
+  const estadoGrados = useEstadoGrados();
   const cartilla = useCartillaMateriales();
   useEffect(iniciarCola, []);
   useEffect(iniciarColaRegistro, []);
+  useEffect(iniciarColaApoyo, []);
+  useEffect(iniciarColaEscala, []);
+  useEffect(iniciarColaDimensiones, []);
+  useEffect(iniciarColaGrados, []);
   useEffect(() => {
     if (seccion === 'ayuda') setGomaAbierta(false);
   }, [seccion]);
@@ -615,7 +627,13 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   useEffect(() => {
     void sincronizarCreaciones(fuentePlanes).then(() => sincronizarCreaciones(fuenteJuegos));
   }, []);
-  const totalPorSubir = cola.porSubir + colaReg.totalPorSubir;
+  const totalPorSubir =
+    cola.porSubir +
+    colaReg.totalPorSubir +
+    estadoApoyo.totalPorSubir +
+    colaEscala.porSubir +
+    colaDim.porSubir +
+    estadoGrados.porSubir;
   const estado = totalPorSubir > 0 ? (
     <>
       <Icono nombre="subir" />
@@ -813,6 +831,8 @@ function CierreColegio() {
 }
 
 function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
+  useEffect(iniciarColaEscala, []);
+  useEffect(iniciarColaGrados, []);
   const [seccion = '', ...mas] = resto;
   const activa = seccion === '' ? '/colegio' : `/colegio/${seccion === 'grupos' ? 'docentes' : seccion}`;
   let pagina;
@@ -883,6 +903,7 @@ const PAGINAS_PLATAFORMA: Record<string, { titulo: string; hueco: string; texto?
 };
 
 function Plataforma({ resto, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
+  useEffect(iniciarColaEscala, []);
   const [seccion = '', id] = resto;
   const datos = PAGINAS_PLATAFORMA[seccion];
   const activa = seccion === '' || seccion === 'colegios' ? '/plataforma' : `/plataforma/${seccion}`;

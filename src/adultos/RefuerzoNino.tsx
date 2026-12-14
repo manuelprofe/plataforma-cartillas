@@ -1,6 +1,6 @@
 // Refuerzo y recuperación por niño y lista de refuerzos abiertos en el grupo.
-// Se guarda de forma local por cuenta docente a través de `apoyoEscolar.ts` mientras se activa
-// la tabla en Supabase. Nunca muestra puestos, puntajes ni comparaciones entre niños.
+// Se sincroniza con la nube a través de `apoyoEscolar.ts` y funciona también sin conexión.
+// Nunca muestra puestos, puntajes ni comparaciones entre niños.
 import { useMemo, useState, type FormEvent } from 'react';
 import './registro.css';
 import './apoyoEscolar.css';
@@ -21,6 +21,7 @@ import {
   ETIQUETA_ESTADO_REFUERZO,
   MAX_ACTIVIDAD_APOYO,
   MAX_QUE_REFORZAR,
+  useEstadoApoyo,
   useRefuerzosAbiertosGrupo,
   useRefuerzosNino,
   type EstadoRefuerzo,
@@ -49,6 +50,7 @@ export function RefuerzoNino({
   materiaInicial: string;
 }) {
   const refuerzos = useRefuerzosNino(estudianteId);
+  const estadoSync = useEstadoApoyo();
   const abiertos = refuerzos.filter((r) => r.estado !== 'superado').length;
 
   const materiaSugerida = useMemo(
@@ -92,7 +94,12 @@ export function RefuerzoNino({
       setMostrarForm(false);
       setAviso({
         ok: true,
-        texto: `Refuerzo guardado para ${apodo} en este aparato.`,
+        texto:
+          estadoSync.modoRefuerzos === 'local'
+            ? `Refuerzo guardado para ${apodo} en este aparato porque el respaldo en la nube no responde en este momento.`
+            : estadoSync.modoRefuerzos === 'sin-red'
+              ? `Refuerzo guardado para ${apodo} en este aparato, y subirá solo a la nube cuando vuelva la señal.`
+              : `Refuerzo guardado para ${apodo}, y se está respaldando en su cuenta docente.`,
       });
     } catch (err) {
       setAviso({
@@ -107,7 +114,10 @@ export function RefuerzoNino({
     actualizarEstadoRefuerzo(item.id, nuevo);
     setAviso({
       ok: true,
-      texto: `El refuerzo de ${item.materia} quedó marcado como ${ETIQUETA_ESTADO_REFUERZO[nuevo].toLowerCase()}.`,
+      texto:
+        estadoSync.modoRefuerzos === 'sin-red'
+          ? `El refuerzo de ${item.materia} quedó marcado como ${ETIQUETA_ESTADO_REFUERZO[nuevo].toLowerCase()} en este aparato y subirá solo al volver la señal.`
+          : `El refuerzo de ${item.materia} quedó marcado como ${ETIQUETA_ESTADO_REFUERZO[nuevo].toLowerCase()}.`,
     });
   };
 
@@ -128,7 +138,11 @@ export function RefuerzoNino({
       </div>
 
       <p className="meta">
-        Mientras se habilita la tabla en la nube, estos registros se guardan únicamente en este aparato bajo su cuenta docente.
+        {estadoSync.modoRefuerzos === 'local'
+          ? 'La tabla de refuerzos en la nube no responde en este momento, así que sus registros siguen guardándose en este aparato bajo su cuenta docente sin interrumpir su trabajo.'
+          : estadoSync.modoRefuerzos === 'sin-red' || estadoSync.refuerzosPorSubir > 0
+            ? 'Estos registros se sincronizan con la nube bajo su cuenta docente, y lo que anote sin señal queda guardado aquí para subir solo cuando regrese internet.'
+            : 'Estos registros se guardan en la nube bajo su cuenta docente para consultarlos desde cualquier aparato, y también funcionan sin señal.'}
       </p>
 
       <div>
@@ -345,6 +359,7 @@ export function RefuerzosGrupo({
 }) {
   const ids = useMemo(() => ninos.map((n) => n.id), [ninos]);
   const abiertos = useRefuerzosAbiertosGrupo(grupo.id, ids);
+  const estadoSync = useEstadoApoyo();
 
   // Agrupa por niño conservando el orden alfabético de la lista del grupo, sin puestos ni comparaciones.
   const porNino = useMemo(() => {
@@ -376,7 +391,11 @@ export function RefuerzosGrupo({
       }
     >
       <p className="meta">
-        Aquí ve quiénes tienen un refuerzo abierto en {grupo.nombre} para acompañar su proceso sin comparaciones, y mientras se activa la tabla en la nube esta información se guarda únicamente en este aparato bajo su cuenta docente.
+        {estadoSync.modoRefuerzos === 'local'
+          ? `Aquí ve quiénes tienen un refuerzo abierto en ${grupo.nombre} para acompañar su proceso sin comparaciones, respaldados temporalmente en este aparato mientras vuelve la nube.`
+          : estadoSync.modoRefuerzos === 'sin-red' || estadoSync.refuerzosPorSubir > 0
+            ? `Aquí ve quiénes tienen un refuerzo abierto en ${grupo.nombre} para acompañar su proceso sin comparaciones, con cambios pendientes que subirán solos en cuanto regrese la señal.`
+            : `Aquí ve quiénes tienen un refuerzo abierto en ${grupo.nombre} para acompañar su proceso sin comparaciones, sincronizados en la nube bajo su cuenta docente.`}
       </p>
 
       {porNino.length === 0 ? (

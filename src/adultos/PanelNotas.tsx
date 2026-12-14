@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import './registro.css';
 import { Boton, Encabezado, Panel, Vacio } from './base';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
+import { useCuenta } from './cuenta';
 import {
   cartillaDeGrupo,
   hoyCo,
@@ -20,11 +21,14 @@ import { Icono } from './Icono';
 import { AvisoColaRegistro } from './AvisoColaRegistro';
 import {
   ajustarUmbralEscala,
+  cargarEscalaColegio,
   desempenoDe,
   ESCALA_DECRETO_1290,
   esEscalaDecreto,
+  guardarEscalaColegio,
   limitesUmbral,
   opcionesDecimas,
+  puedeEditarEscala,
   rangosDeEscala,
   type EscalaDesempeno,
 } from './escala';
@@ -88,6 +92,15 @@ export function PanelNotas({
   const [copiado, setCopiado] = useState(false);
   const [respaldoCopiar, setRespaldoCopiar] = useState<string | null>(null);
   const [escala, setEscala] = useState<EscalaDesempeno>(() => ({ ...ESCALA_DECRETO_1290 }));
+  const [guardandoEscala, setGuardandoEscala] = useState(false);
+  const [avisoEscala, setAvisoEscala] = useState<{ ok: boolean; texto: string } | null>(null);
+
+  const cuenta = useCuenta();
+  const puedeEditarRangos =
+    cuenta.tipo === 'dentro' &&
+    puedeEditarEscala(cuenta.perfil.rol) &&
+    !soloLectura &&
+    Boolean(grupo.colegio_id);
 
   const rangosEscala = useMemo(() => rangosDeEscala(escala), [escala]);
   const escalaEsDecreto = useMemo(() => esEscalaDecreto(escala), [escala]);
@@ -113,6 +126,46 @@ export function PanelNotas({
     () => identidadColegio(grupo.colegio_id).catch(() => null),
     `identidad-notas-${grupo.colegio_id}`,
   );
+  const escalaCarga = useCarga(
+    () => cargarEscalaColegio(grupo.colegio_id),
+    `escala-colegio-${grupo.colegio_id}`,
+  );
+
+  useEffect(() => {
+    if (!escalaCarga.datos) return;
+    setEscala(escalaCarga.datos.escala);
+  }, [escalaCarga.datos]);
+
+  const aplicarCambioEscala = async (siguiente: EscalaDesempeno) => {
+    setEscala(siguiente);
+    if (!puedeEditarRangos || !grupo.colegio_id) return;
+    setGuardandoEscala(true);
+    setAvisoEscala(null);
+    try {
+      const res = await guardarEscalaColegio(grupo.colegio_id, siguiente);
+      setEscala(res.escala);
+      if (res.enNube) {
+        setAvisoEscala({
+          ok: true,
+          texto: 'Los rangos del colegio quedaron guardados en la nube para todos los docentes.',
+        });
+      } else if (res.pendiente) {
+        setAvisoEscala({
+          ok: true,
+          texto: 'Sin señal: los rangos quedaron guardados en este aparato y subirán solos al volver internet.',
+        });
+      } else {
+        setAvisoEscala({
+          ok: true,
+          texto: 'La tabla de escalas en la nube no responde en este momento, así que el ajuste se conserva solo en este aparato.',
+        });
+      }
+    } catch (e) {
+      setAvisoEscala({ ok: false, texto: textoAccion(e) });
+    } finally {
+      setGuardandoEscala(false);
+    }
+  };
 
   // Al cargar notas de la materia/periodo, inicializa el estado editable de la planilla.
   useEffect(() => {
@@ -562,12 +615,18 @@ export function PanelNotas({
               <span>Escala nacional (Decreto 1290)</span>
             </span>
             {!escalaEsDecreto && (
-              <span className="reg-insignia reg-insignia--aviso">Ajustada en pantalla</span>
+              <span className="reg-insignia reg-insignia--aviso">Escala del colegio</span>
             )}
           </summary>
           <div className="notas-escala__cuerpo">
             <p className="meta">
-              Estos rangos muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios, y al ajustar los mínimos se actualizan los máximos para evitar huecos o traslapes.
+              {puedeEditarRangos
+                ? 'Estos rangos muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios, y al ajustar los mínimos se guardan para todo el colegio evitando huecos o traslapes.'
+                : escalaCarga.datos?.activoEnNube === false
+                  ? 'Estos rangos muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios; por ahora se usan los cortes guardados en este aparato, y los rangos institucionales del SIEE los ajusta coordinación.'
+                  : escalaEsDecreto
+                    ? 'Estos rangos corresponden al Decreto 1290 y muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios; si el colegio define cortes distintos en su SIEE, los ajusta coordinación.'
+                    : 'Estos son los rangos institucionales vigentes de su colegio para mostrar el desempeño junto a cada nota sin cambiar lo que usted copia para Web Colegios, y cualquier cambio los ajusta coordinación.'}
             </p>
             <ul className="notas-escala__rangos" aria-label="Rangos vigentes de la escala nacional">
               {rangosEscala.map((r) => (
@@ -579,65 +638,86 @@ export function PanelNotas({
                 </li>
               ))}
             </ul>
-            <div className="notas-escala__controles">
-              <div className="campo">
-                <label htmlFor="escala-min-basico">Mínimo de Básico</label>
-                <select
-                  id="escala-min-basico"
-                  value={escala.minBasico.toFixed(1)}
-                  onChange={(e) =>
-                    setEscala((prev) => ajustarUmbralEscala(prev, 'minBasico', Number(e.target.value)))
-                  }
-                >
-                  {opcionesDecimas(limBasico.min, limBasico.max).map((v) => (
-                    <option key={v} value={v.toFixed(1)}>
-                      {formatearNota(v, ',')}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="campo">
-                <label htmlFor="escala-min-alto">Mínimo de Alto</label>
-                <select
-                  id="escala-min-alto"
-                  value={escala.minAlto.toFixed(1)}
-                  onChange={(e) =>
-                    setEscala((prev) => ajustarUmbralEscala(prev, 'minAlto', Number(e.target.value)))
-                  }
-                >
-                  {opcionesDecimas(limAlto.min, limAlto.max).map((v) => (
-                    <option key={v} value={v.toFixed(1)}>
-                      {formatearNota(v, ',')}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="campo">
-                <label htmlFor="escala-min-superior">Mínimo de Superior</label>
-                <select
-                  id="escala-min-superior"
-                  value={escala.minSuperior.toFixed(1)}
-                  onChange={(e) =>
-                    setEscala((prev) => ajustarUmbralEscala(prev, 'minSuperior', Number(e.target.value)))
-                  }
-                >
-                  {opcionesDecimas(limSuperior.min, limSuperior.max).map((v) => (
-                    <option key={v} value={v.toFixed(1)}>
-                      {formatearNota(v, ',')}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div>
-              <Boton
-                variante="secundario"
-                disabled={escalaEsDecreto}
-                onClick={() => setEscala({ ...ESCALA_DECRETO_1290 })}
-              >
-                Volver a los rangos del Decreto
-              </Boton>
-            </div>
+            {puedeEditarRangos && (
+              <>
+                <div className="notas-escala__controles">
+                  <div className="campo">
+                    <label htmlFor="escala-min-basico">Mínimo de Básico</label>
+                    <select
+                      id="escala-min-basico"
+                      disabled={guardandoEscala}
+                      value={escala.minBasico.toFixed(1)}
+                      onChange={(e) =>
+                        void aplicarCambioEscala(
+                          ajustarUmbralEscala(escala, 'minBasico', Number(e.target.value)),
+                        )
+                      }
+                    >
+                      {opcionesDecimas(limBasico.min, limBasico.max).map((v) => (
+                        <option key={v} value={v.toFixed(1)}>
+                          {formatearNota(v, ',')}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="campo">
+                    <label htmlFor="escala-min-alto">Mínimo de Alto</label>
+                    <select
+                      id="escala-min-alto"
+                      disabled={guardandoEscala}
+                      value={escala.minAlto.toFixed(1)}
+                      onChange={(e) =>
+                        void aplicarCambioEscala(
+                          ajustarUmbralEscala(escala, 'minAlto', Number(e.target.value)),
+                        )
+                      }
+                    >
+                      {opcionesDecimas(limAlto.min, limAlto.max).map((v) => (
+                        <option key={v} value={v.toFixed(1)}>
+                          {formatearNota(v, ',')}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="campo">
+                    <label htmlFor="escala-min-superior">Mínimo de Superior</label>
+                    <select
+                      id="escala-min-superior"
+                      disabled={guardandoEscala}
+                      value={escala.minSuperior.toFixed(1)}
+                      onChange={(e) =>
+                        void aplicarCambioEscala(
+                          ajustarUmbralEscala(escala, 'minSuperior', Number(e.target.value)),
+                        )
+                      }
+                    >
+                      {opcionesDecimas(limSuperior.min, limSuperior.max).map((v) => (
+                        <option key={v} value={v.toFixed(1)}>
+                          {formatearNota(v, ',')}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <Boton
+                    variante="secundario"
+                    disabled={escalaEsDecreto || guardandoEscala}
+                    onClick={() => void aplicarCambioEscala({ ...ESCALA_DECRETO_1290 })}
+                  >
+                    Volver a los rangos del Decreto
+                  </Boton>
+                </div>
+                {avisoEscala && (
+                  <p
+                    className={`mensaje ${avisoEscala.ok ? 'mensaje--ok' : 'mensaje--error'}`}
+                    role={avisoEscala.ok ? 'status' : 'alert'}
+                  >
+                    {avisoEscala.texto}
+                  </p>
+                )}
+              </>
+            )}
           </div>
         </details>
 

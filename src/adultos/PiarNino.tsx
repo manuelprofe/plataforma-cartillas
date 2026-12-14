@@ -14,6 +14,7 @@ import {
   actualizarAjustePiar,
   guardarAjustePiar,
   MAX_TEXTO_PIAR,
+  useEstadoApoyo,
   usePiarNino,
   type AjustePiar,
 } from './apoyoEscolar';
@@ -51,6 +52,7 @@ export function PiarNino({
 }) {
   const enProyeccion = useEnProyeccion();
   const ajustes = usePiarNino(estudianteId);
+  const estadoSync = useEstadoApoyo();
 
   const [mostrarForm, setMostrarForm] = useState(false);
   const [editandoId, setEditandoId] = useState<string | null>(null);
@@ -110,13 +112,23 @@ export function PiarNino({
         actualizarAjustePiar(editandoId, { barrera, apoyo });
         setAviso({
           ok: true,
-          texto: `Ajuste razonable actualizado para ${apodo} en este aparato.`,
+          texto:
+            estadoSync.modoPiar === 'local'
+              ? `Ajuste razonable actualizado para ${apodo} en este aparato porque el respaldo en la nube no responde en este momento.`
+              : estadoSync.modoPiar === 'sin-red'
+                ? `Ajuste razonable actualizado para ${apodo} en este aparato, y subirá solo a la nube cuando vuelva la señal.`
+                : `Ajuste razonable actualizado para ${apodo}, y se está respaldando en su cuenta docente.`,
         });
       } else {
         guardarAjustePiar({ estudiante_id: estudianteId, barrera, apoyo });
         setAviso({
           ok: true,
-          texto: `Ajuste razonable guardado para ${apodo} en este aparato.`,
+          texto:
+            estadoSync.modoPiar === 'local'
+              ? `Ajuste razonable guardado para ${apodo} en este aparato porque el respaldo en la nube no responde en este momento.`
+              : estadoSync.modoPiar === 'sin-red'
+                ? `Ajuste razonable guardado para ${apodo} en este aparato, y subirá solo a la nube cuando vuelva la señal.`
+                : `Ajuste razonable guardado para ${apodo}, y se está respaldando en su cuenta docente.`,
         });
       }
       cancelar();
@@ -146,7 +158,11 @@ export function PiarNino({
 
       <div className="piar-bloque__contenido">
         <p className="meta">
-          Mientras se habilita la tabla en la nube, estos ajustes se guardan únicamente en este aparato bajo su cuenta docente, además se ocultan al proyectar y nunca salen en el informe de familia ni en hojas imprimibles.
+          {estadoSync.modoPiar === 'local'
+            ? 'La tabla en la nube no responde en este momento, así que estos ajustes quedan respaldados únicamente en este aparato bajo su cuenta docente; además se ocultan al proyectar y nunca salen en el informe de familia ni en hojas imprimibles.'
+            : estadoSync.modoPiar === 'sin-red' || estadoSync.piarPorSubir > 0
+              ? 'Estos ajustes son estrictamente privados de su cuenta docente en la nube y lo que anote sin señal subirá solo al volver internet; además se ocultan al proyectar y nunca salen en el informe de familia ni en hojas imprimibles.'
+              : 'Estos ajustes son estrictamente privados de su cuenta docente en la nube, funcionan también sin señal, se ocultan al proyectar y nunca salen en el informe de familia ni en hojas imprimibles.'}
         </p>
 
         {!mostrarForm && (

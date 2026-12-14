@@ -1,5 +1,5 @@
 // Componentes de aula multigrado (Escuela Nueva):
-// - ControlMultigrado: control discreto (<details>) para activar y elegir grados adicionales en este aparato.
+// - ControlMultigrado: control discreto (<details>) para activar y elegir grados adicionales del grupo.
 // - ClaseMultigradoHoy: secciones plegables por grado dentro de la misma clase en Hoy.
 // - PlanearMultigrado: secciones plegables por grado dentro de la misma clase en Planear.
 import { useMemo, useState } from 'react';
@@ -23,6 +23,7 @@ import {
   gradosDelGrupo,
   guardarGradosAdicionales,
   normalizarGrado,
+  useEstadoGrados,
   useGradosGrupo,
   useMapaMultigrado,
   type GradoMultigrado,
@@ -63,6 +64,7 @@ export function ControlMultigrado({
   compacto?: boolean;
 }) {
   const { gradoBase, adicionales, grados, esMulti } = useGradosGrupo(grupo);
+  const estadoSync = useEstadoGrados();
 
   return (
     <details className={compacto ? 'multi-control multi-control--compacto' : 'multi-control'}>
@@ -74,13 +76,17 @@ export function ControlMultigrado({
         {esMulti ? (
           <span className="multi-insignia">{grados.length} grados activos</span>
         ) : (
-          <span className="meta">Agregar grados en este aparato</span>
+          <span className="meta">Agregar grados adicionales</span>
         )}
       </summary>
 
       <div className="multi-control__cuerpo">
         <p className="meta">
-          Si usted atiende dos o más grados en el mismo salón (aula multigrado o Escuela Nueva), marque aquí los grados adicionales para ver los temas de cada grado en Hoy y en Planear mientras la asistencia y las notas siguen por niño; esta selección se guarda únicamente en este aparato.
+          {estadoSync.modo === 'local'
+            ? 'Si usted atiende dos o más grados en el mismo salón (aula multigrado o Escuela Nueva), marque aquí los grados adicionales para ver los temas de cada grado en Hoy y en Planear mientras la asistencia y las notas siguen por niño; mientras la nube no responde, esta selección queda respaldada en este aparato.'
+            : estadoSync.modo === 'sin-red' || estadoSync.porSubir > 0
+              ? 'Si usted atiende dos o más grados en el mismo salón (aula multigrado o Escuela Nueva), marque aquí los grados adicionales para ver los temas de cada grado en Hoy y en Planear mientras la asistencia y las notas siguen por niño; los cambios hechos sin señal subirán solos al volver internet.'
+              : 'Si usted atiende dos o más grados en el mismo salón (aula multigrado o Escuela Nueva), marque aquí los grados adicionales para ver los temas de cada grado en Hoy y en Planear mientras la asistencia y las notas siguen por niño; esta configuración se guarda en la nube para el grupo y también funciona sin señal.'}
         </p>
         <div
           className="multi-grados-grid"

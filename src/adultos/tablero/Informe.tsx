@@ -1,7 +1,7 @@
 // Informe de periodo (/docente/grupos/:g/informe), ficha docs/fichas/informe-periodo.md. Dos
 // partes para imprimir: el informe del grupo (sin nombres, para la comisión de evaluación) y una
 // hoja por niño (media carta, solo lo suyo, para la familia). Sin migración: lee lo que ya existe.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Boton, Encabezado, Panel, Vacio } from '../base';
 import { Icono } from '../Icono';
 import { Cargado, useCarga, useTitulo } from '../comun';
@@ -10,10 +10,14 @@ import {
   MAX_LIBRE_DIMENSION,
   armarParrafoDimension,
   capitalizar,
+  cargarDimensionesGrupo,
   contarDimensionesConContenido,
   esGradoTransicion,
+  guardarDimensionNino,
   leerRegistroDimensiones,
   textoDescriptivoParaFamilia,
+  useColaDimensiones,
+  type EntradaDimension,
   type IdDimension,
   type RegistroDimensiones,
 } from './dimensiones';
@@ -261,7 +265,11 @@ export function InformePeriodo({ grupo, ninos, docente, soloLectura = false }: {
             <Boton variante="primario" icono="imprimir" onClick={() => imprimir('grupo')}>Imprimir el grupo</Boton>
             <Boton icono="imprimir" disabled={!conCuenta.length} onClick={() => imprimir('ninos')}>Imprimir hojas de los niños</Boton>
           </div>
-          <p className="meta">Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las observaciones se guardan solo en este aparato y se borran al cerrar sesión.</p>
+          <p className="meta">
+            {esGradoTransicion(grupo.grado)
+              ? 'Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las dimensiones de transición se guardan en la nube bajo su cuenta mientras las observaciones generales permanecen solo en este aparato.'
+              : 'Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las observaciones se guardan solo en este aparato y se borran al cerrar sesión.'}
+          </p>
         </Panel>
       </div>
       <Cargado carga={carga} esqueleto={<EsqueletoInforme />}>
@@ -309,8 +317,28 @@ function temasDeSala(sala: CartillaJuegos | null): TemaJuegos[] {
 
 function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo: GrupoDoc; ninos: Nino[]; numero: string; p: Periodo; docente?: string }) {
   const esTransicion = esGradoTransicion(grupo.grado);
+  const anoEscolar = Number(p.desde.slice(0, 4)) || Number(hoyCo().slice(0, 4));
+  const numPeriodo = Number(numero) || 1;
   const llaveObs = `${grupo.id}|${p.desde}`;
   const [obs, setObs] = useState<Record<string, string>>(() => leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {})[llaveObs] ?? {});
+  const [dimensionesPorNino, setDimensionesPorNino] = useState<Record<string, RegistroDimensiones>>(() => {
+    if (!esTransicion) return {};
+    const inicial = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {})[llaveObs] ?? {};
+    const mapa: Record<string, RegistroDimensiones> = {};
+    for (const [k, v] of Object.entries(inicial)) {
+      if (!k.startsWith('dim:')) continue;
+      const reg = leerRegistroDimensiones(v);
+      if (Object.keys(reg).length > 0) mapa[k.slice(4)] = reg;
+    }
+    return mapa;
+  });
+  const [dimEnNube, setDimEnNube] = useState(true);
+  const [dimSinRed, setDimSinRed] = useState(false);
+  const [estadoGuardadoDim, setEstadoGuardadoDim] = useState<
+    Record<string, 'guardando' | 'nube' | 'pendiente' | 'local'>
+  >({});
+  const timersDimRef = useRef<Map<string, number>>(new Map());
+  const colaDim = useColaDimensiones();
   const [vista, setVista] = useState<'grupo' | 'ninos'>('grupo');
   const [formatoNino, setFormatoNino] = useState<'dimensiones' | 'practica'>(() => (esTransicion ? 'dimensiones' : 'practica'));
   const [dimensionActiva, setDimensionActiva] = useState<Record<string, IdDimension>>({});
@@ -334,6 +362,51 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
     return mapa;
   }, [bitacoraCarga.datos]);
   const falta024Bitacora = bitacoraCarga.datos?.activoEnNube === false;
+
+  useEffect(() => {
+    if (!esTransicion) return;
+    let cancelado = false;
+    const iniciales = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {})[llaveObs] ?? {};
+    const locales: Record<string, RegistroDimensiones> = {};
+    for (const [k, v] of Object.entries(iniciales)) {
+      if (!k.startsWith('dim:')) continue;
+      const reg = leerRegistroDimensiones(v);
+      if (Object.keys(reg).length > 0) locales[k.slice(4)] = reg;
+    }
+
+    void cargarDimensionesGrupo(grupo.id, anoEscolar, numPeriodo, locales, (confirmados) => {
+      if (cancelado || confirmados.length === 0) return;
+      setObs((prev) => {
+        const next = { ...prev };
+        let cambio = false;
+        for (const id of confirmados) {
+          const clave = `dim:${id}`;
+          if (clave in next) {
+            delete next[clave];
+            cambio = true;
+          }
+        }
+        return cambio ? next : prev;
+      });
+    }).then((res) => {
+      if (cancelado) return;
+      setDimensionesPorNino(res.porNino);
+      setDimEnNube(res.activoEnNube);
+      setDimSinRed(res.sinRed);
+    });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [esTransicion, grupo.id, anoEscolar, numPeriodo, llaveObs]);
+
+  useEffect(() => {
+    const mapaTimers = timersDimRef.current;
+    return () => {
+      mapaTimers.forEach((t) => window.clearTimeout(t));
+      mapaTimers.clear();
+    };
+  }, []);
 
   useEffect(() => {
     const todas = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {});
@@ -360,15 +433,47 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
 
   const escribir = (k: string, v: string) => setObs((o) => ({ ...o, [k]: v }));
   const llaveDim = (ninoId: string) => `dim:${ninoId}`;
-  const registroDe = (ninoId: string): RegistroDimensiones => leerRegistroDimensiones(obs[llaveDim(ninoId)]);
+  const registroDe = (ninoId: string): RegistroDimensiones => dimensionesPorNino[ninoId] ?? {};
+
+  const persistirDimension = (
+    ninoId: string,
+    dimId: IdDimension,
+    entrada: EntradaDimension,
+    registroCompleto: RegistroDimensiones,
+  ) => {
+    setEstadoGuardadoDim((prev) => ({ ...prev, [ninoId]: 'guardando' }));
+    void guardarDimensionNino({
+      estudianteId: ninoId,
+      grupoId: grupo.id,
+      anoEscolar,
+      periodo: numPeriodo,
+      dimension: dimId,
+      entrada,
+    }).then((res) => {
+      if (res.degradado) {
+        setDimEnNube(false);
+        setEstadoGuardadoDim((prev) => ({ ...prev, [ninoId]: 'local' }));
+        // Conserva copia en almacenamiento local mientras la tabla en la nube no responde.
+        setObs((prev) => ({ ...prev, [llaveDim(ninoId)]: JSON.stringify(registroCompleto) }));
+      } else if (res.pendiente) {
+        setDimSinRed(true);
+        setEstadoGuardadoDim((prev) => ({ ...prev, [ninoId]: 'pendiente' }));
+      } else {
+        setDimEnNube(true);
+        setDimSinRed(false);
+        setEstadoGuardadoDim((prev) => ({ ...prev, [ninoId]: 'nube' }));
+      }
+    });
+  };
+
   const actualizarDimension = (
     ninoId: string,
     dimId: IdDimension,
-    cambio: (actual: { frases: string[]; libre: string }) => { frases: string[]; libre: string },
+    cambio: (actual: EntradaDimension) => EntradaDimension,
+    demorar = false,
   ) => {
-    setObs((prev) => {
-      const llave = llaveDim(ninoId);
-      const reg = leerRegistroDimensiones(prev[llave]);
+    setDimensionesPorNino((prev) => {
+      const reg = prev[ninoId] ?? {};
       const actual = reg[dimId] ?? { frases: [], libre: '' };
       const nueva = cambio(actual);
       const siguiente: RegistroDimensiones = { ...reg };
@@ -377,21 +482,56 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
       } else {
         delete siguiente[dimId];
       }
-      return { ...prev, [llave]: JSON.stringify(siguiente) };
+      const claveTimer = `${ninoId}|${dimId}`;
+      const previo = timersDimRef.current.get(claveTimer);
+      if (previo !== undefined) {
+        window.clearTimeout(previo);
+        timersDimRef.current.delete(claveTimer);
+      }
+      if (demorar) {
+        const t = window.setTimeout(() => {
+          timersDimRef.current.delete(claveTimer);
+          persistirDimension(ninoId, dimId, nueva, siguiente);
+        }, 450);
+        timersDimRef.current.set(claveTimer, t);
+      } else {
+        persistirDimension(ninoId, dimId, nueva, siguiente);
+      }
+      return { ...prev, [ninoId]: siguiente };
     });
   };
   const alternarFrase = (ninoId: string, dimId: IdDimension, fraseId: string) => {
-    actualizarDimension(ninoId, dimId, (actual) => {
-      const yaEsta = actual.frases.includes(fraseId);
-      const frases = yaEsta ? actual.frases.filter((x) => x !== fraseId) : [...actual.frases, fraseId];
-      return { ...actual, frases };
-    });
+    actualizarDimension(
+      ninoId,
+      dimId,
+      (actual) => {
+        const yaEsta = actual.frases.includes(fraseId);
+        const frases = yaEsta ? actual.frases.filter((x) => x !== fraseId) : [...actual.frases, fraseId];
+        return { ...actual, frases };
+      },
+      false,
+    );
   };
   const escribirLibreDimension = (ninoId: string, dimId: IdDimension, valor: string) => {
-    actualizarDimension(ninoId, dimId, (actual) => ({
-      ...actual,
-      libre: valor.slice(0, MAX_LIBRE_DIMENSION),
-    }));
+    actualizarDimension(
+      ninoId,
+      dimId,
+      (actual) => ({
+        ...actual,
+        libre: valor.slice(0, MAX_LIBRE_DIMENSION),
+      }),
+      true,
+    );
+  };
+  const confirmarLibreDimension = (ninoId: string, dimId: IdDimension) => {
+    const claveTimer = `${ninoId}|${dimId}`;
+    const previo = timersDimRef.current.get(claveTimer);
+    if (previo === undefined) return;
+    window.clearTimeout(previo);
+    timersDimRef.current.delete(claveTimer);
+    const reg = registroDe(ninoId);
+    const entrada = reg[dimId] ?? { frases: [], libre: '' };
+    persistirDimension(ninoId, dimId, entrada, reg);
   };
   const aplicarSugerencia = (id: string, frase: string) => {
     setObs((prev) => {
@@ -610,7 +750,11 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
 
                 <div className="hoja-transicion__editor no-imprimir">
                   <p className="meta">
-                    Elija una dimensión, toque una o varias frases base que describan el avance de {n.apodo} y agregue una nota corta si lo desea; lo escrito se guarda solo en este aparato.
+                    {!dimEnNube || colaDim.degradado
+                      ? `Elija una dimensión, toque una o varias frases base que describan el avance de ${n.apodo} y agregue una nota corta si lo desea; mientras la nube no responde, lo escrito queda respaldado en este aparato.`
+                      : dimSinRed || colaDim.sinRed || colaDim.porSubir > 0
+                        ? `Elija una dimensión, toque una o varias frases base que describan el avance de ${n.apodo} y agregue una nota corta si lo desea; lo que escriba sin señal queda guardado aquí y subirá solo al volver internet.`
+                        : `Elija una dimensión, toque una o varias frases base que describan el avance de ${n.apodo} y agregue una nota corta si lo desea; lo escrito se guarda en la nube bajo su cuenta y funciona también sin señal.`}
                   </p>
                   <div className="dim-selector" role="tablist" aria-label={`Dimensiones de ${n.apodo}`}>
                     {DIMENSIONES_TRANSICION.map((dim) => {
@@ -681,9 +825,20 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
                         placeholder="Ej.: disfruta compartir sus dibujos y explicar cómo los hizo"
                         value={entradaActiva.libre}
                         onChange={(e) => escribirLibreDimension(n.id, activaDim.id, e.target.value)}
+                        onBlur={() => confirmarLibreDimension(n.id, activaDim.id)}
                       />
                     </div>
-                    {dimsListas > 0 && <span className="informe__guardado">Guardado en este aparato</span>}
+                    {dimsListas > 0 && (
+                      <span className="informe__guardado">
+                        {estadoGuardadoDim[n.id] === 'guardando'
+                          ? 'Guardando…'
+                          : estadoGuardadoDim[n.id] === 'local' || !dimEnNube || colaDim.degradado
+                            ? 'Guardado en este aparato (sin respaldo en la nube por ahora)'
+                            : estadoGuardadoDim[n.id] === 'pendiente' || dimSinRed || colaDim.sinRed
+                              ? 'Guardado en este aparato, subirá solo al volver la señal'
+                              : 'Guardado en la nube'}
+                      </span>
+                    )}
                   </div>
                 </div>
 

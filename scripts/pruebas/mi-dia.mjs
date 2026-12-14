@@ -309,8 +309,9 @@ try {
     const { c: cDia, p: pDia, errores: erroresDia } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
     await pDia.goto(url('/'));
     await pDia.waitForSelector('.pie-acudiente');
-    await entrarFamilia(pDia);
-    await pDia.click('.casa__tarjeta--midia');
+    await sostener(pDia, '.pie-acudiente', 3300);
+    await pDia.waitForSelector('.zfamilia');
+    await pDia.click('[role="tab"]:has-text("Mi día")');
     await pDia.waitForSelector('.fmidia__rutina');
 
     const uniformeLunes = await pDia.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
@@ -339,6 +340,11 @@ try {
     const medFam = await medir(pDia, '.familia__pestana, .fmidia button');
     comprobar(!medFam.desborde && medFam.toque >= 48, `Familia Mi día a 390 px: sin desborde, toque mínimo ${Math.round(medFam.toque)} px (>= 48, regla de toque)`);
     await foto(pDia, 'familia-midia-390');
+
+    // La familia toca "Confirmar lectura" en la novedad de cambio (no se mete a mano en la base).
+    await pDia.click('.fmidia__novedad--cambio .fmidia__confirmar-btn');
+    await pDia.waitForSelector('.fmidia__novedad--cambio .fmidia__leida');
+    comprobar(await pDia.locator('.fmidia__novedad--cambio .fmidia__leida').count() === 1, 'aparece "Lectura confirmada" tras tocar Confirmar lectura');
 
     // Buzón: entrar por el modo acudiente (sostener el pie del acudiente hasta la zona de adultos).
     const { c: cBuzon, p: pBuzon, errores: erroresBuzon, pedidos, externos } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
@@ -382,15 +388,13 @@ try {
     await p.waitForSelector('.fmidia__rutina');
     const uni = await p.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
     comprobar(uni === 'educacion-fisica', `el martes arranca automáticamente con el dibujo de educación física (${uni})`);
-    comprobar(!errores.filter((e) => !/404/.test(e)).length, `martes familia sin errores de consola ${errores.join(' | ')}`);
+    comprobar(!errores.length, `martes familia sin errores de consola ${errores.join(' | ')}`);
     await c.close();
   }
 
   // 1d. Docente revisa la lista de confirmación de lectura y responde el mensaje privado del buzón.
   {
-    // La familia confirmó la lectura de la novedad de cambio y envió un mensaje al buzón.
-    base.lecturas.push({ novedad_id: base.novedades[0].id, estudiante_id: 's1', leida_en: '2026-12-07T14:30:00Z' });
-    base.mensajes.push({ id: 'msg-1', grupo_id: 'g1', estudiante_id: 's1', mensaje: 'Buenos días profe', estado: 'pendiente', respuesta: null, creado: '2026-12-08T00:30:00Z', respondido_en: null, respuesta_automatica: null, fuera_horario: false });
+    // La familia confirmó la lectura (clic en 1b) y envió un mensaje al buzón (en 1b); la base ya las tiene.
     const { c, p, errores } = await contextoDocente(navegador, base);
     await p.goto(url('/docente/mi-dia'));
     await p.waitForSelector('h1:has-text("Mi día y buzón · 3B")');
@@ -428,7 +432,7 @@ try {
     await entrarFamilia(f.p);
     await f.p.click('.casa__tarjeta--midia');
     await f.p.waitForSelector('.fmidia__rutina');
-    comprobar(!f.errores.filter((e) => !/404/.test(e)).length, `familia sin migración 021 avisa con amabilidad, Goma sigue respondiendo y sin errores (${f.errores.join(' | ')})`);
+    comprobar(!f.errores.length, `familia sin migración 021 avisa con amabilidad, Goma sigue respondiendo y sin errores (${f.errores.join(' | ')})`);
     await f.c.close();
   }
 } finally {

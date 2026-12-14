@@ -2219,8 +2219,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .zfamilia__pestanas--cinco {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  .zfamilia__pestanas--seis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .zfamilia__pestana--destacada {

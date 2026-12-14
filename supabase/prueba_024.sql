@@ -1,4 +1,4 @@
--- Prueba local de la migración 024 (parte del docente) (psql -v ON_ERROR_STOP=1 -f supabase/prueba_019.sql sobre una base vacía).
+-- Prueba local de la migración 024 (partes del docente y de la familia) (psql -v ON_ERROR_STOP=1 -f supabase/prueba_024.sql sobre una base vacía).
 -- Prueba del esquema y sus migraciones en un Postgres local, imitando lo mínimo de Supabase.
 -- Uso (sobre una base vacía, desde la raíz del repositorio):
 --   psql -v ON_ERROR_STOP=1 -f supabase/prueba_local.sql
@@ -172,4 +172,101 @@ set role anon;
 select pg_temp.debe_fallar('select * from bitacora_docente', 'sin sesión no se lee la bitácora');
 select pg_temp.debe_fallar('select * from notas_periodo', 'sin sesión no se leen las notas');
 reset role;
-\echo 'PRUEBA 024 (docente): TODAS PASARON'
+
+-- ------------------------------------------------ Familia (024): es_mio, notas publicadas, chat anónimo y modo anuncios
+
+-- El docente deja lista una nota publicada de Ana y otra sin publicar de Luis, y abre el chat.
+set role authenticated;
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select pg_temp.verificar(guardar_notas(pg_temp.v('grupo1')::uuid, 1::smallint, 'Español',
+  jsonb_build_array(jsonb_build_object('estudiante', pg_temp.v('luis'), 'valor', 3.5, 'observacion', 'Sigue practicando'))) = 1,
+  'el docente prepara una nota de Español para Luis');
+select pg_temp.verificar(publicar_notas(pg_temp.v('grupo1')::uuid, 1::smallint, 'Matemáticas') = 1, 'el docente publica solo la nota de Matemáticas');
+select chat_enviar_docente(pg_temp.v('grupo1')::uuid, 'Bienvenidas las familias al chat del grupo');
+
+-- La autorización la dio el colegio, y cada aparato entra por la puerta del niño con código y PIN.
+reset role;
+update estudiantes set autorizacion = hoy_co() where grupo_id = pg_temp.v('grupo1')::uuid;
+set role authenticated;
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b1');
+select pg_temp.verificar(entrar_estudiante(pg_temp.v('codigo1'), pg_temp.v('ana')::uuid, '123') = 'ok', 'Ana entra en el aparato uno');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b2');
+select pg_temp.verificar(entrar_estudiante(pg_temp.v('codigo1'), pg_temp.v('luis')::uuid, '456') = 'ok', 'Luis entra en el aparato dos');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b3');
+
+-- es_mio: cada aparato solo ve al niño que entró en él.
+select pg_temp.verificar(pg_temp.mensaje(format('select * from notas_familia(%L)', pg_temp.v('ana'))) like '%no entró en este aparato%',
+  'un aparato sin niños no ve notas de nadie');
+select pg_temp.debe_fallar(format('select * from chat_familia(%L)', pg_temp.v('ana')), 'un aparato sin niños no lee el chat');
+select pg_temp.debe_fallar(format('select * from asistencia_familia(%L, hoy_co() - 30)', pg_temp.v('ana')), 'un aparato sin niños no ve la asistencia');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b1');
+select pg_temp.verificar(pg_temp.mensaje(format('select * from notas_familia(%L)', pg_temp.v('luis'))) like '%no entró en este aparato%',
+  'el aparato de Ana no ve las notas de Luis');
+select pg_temp.debe_fallar(format('select * from chat_familia(%L)', pg_temp.v('luis')), 'el aparato de Ana no lee el chat de Luis');
+select pg_temp.debe_fallar(format('select * from asistencia_familia(%L, hoy_co() - 30)', pg_temp.v('luis')), 'el aparato de Ana no ve la asistencia de Luis');
+select pg_temp.verificar((select estado from asistencia_familia(pg_temp.v('ana')::uuid, hoy_co() - 30)) = 'presente', 'la familia de Ana ve su asistencia de hoy');
+
+-- Solo las notas publicadas llegan a la familia; publicar y retirar se nota en el acto.
+select pg_temp.verificar((select count(*) from notas_familia(pg_temp.v('ana')::uuid)) = 1
+  and (select materia || ' ' || valor from notas_familia(pg_temp.v('ana')::uuid)) = 'Matemáticas 4.8', 'la familia de Ana ve su nota publicada');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b2');
+select pg_temp.verificar((select count(*) from notas_familia(pg_temp.v('luis')::uuid)) = 0, 'la nota sin publicar no llega a la familia');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select publicar_notas(pg_temp.v('grupo1')::uuid, 1::smallint, 'Español');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b2');
+select pg_temp.verificar((select count(*) from notas_familia(pg_temp.v('luis')::uuid)) = 1, 'al publicarla, la familia de Luis la ve');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select publicar_notas(pg_temp.v('grupo1')::uuid, 1::smallint, 'Español', false);
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b2');
+select pg_temp.verificar((select count(*) from notas_familia(pg_temp.v('luis')::uuid)) = 0, 'al retirarla, la familia deja de verla');
+select pg_temp.verificar((select count(*) from notas_periodo) = 0, 'la familia no lee notas_periodo directo');
+select pg_temp.debe_fallar($$update notas_periodo set publicada = true$$, 'la familia no publica notas por su cuenta');
+
+-- Chat anónimo y modo anuncios: por defecto solo escribe el docente.
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b1');
+select pg_temp.verificar((select bool_and(not familias_escriben) from chat_familia(pg_temp.v('ana')::uuid)), 'el chat arranca en modo anuncios');
+select pg_temp.verificar(pg_temp.mensaje(format('select chat_enviar_familia(%L, ''Hola'')', pg_temp.v('ana'))) like '%solo el docente escribe%',
+  'en modo anuncios la familia no escribe');
+select pg_temp.verificar((select autor from chat_familia(pg_temp.v('ana')::uuid)) = 'El docente', 'la familia lee el anuncio del docente');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select chat_ajustar(pg_temp.v('grupo1')::uuid, true);
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b1');
+select pg_temp.verificar((select bool_and(familias_escriben) from chat_familia(pg_temp.v('ana')::uuid)), 'la familia ve que el docente abrió el chat');
+select pg_temp.verificar(pg_temp.mensaje(format('select chat_enviar_familia(%L, ''Hola'')', pg_temp.v('ana'))) like '%acepte las normas%',
+  'sin aceptar las normas la familia no escribe');
+select chat_aceptar_normas(pg_temp.v('ana')::uuid);
+select pg_temp.verificar(chat_enviar_familia(pg_temp.v('ana')::uuid, 'Gracias por el aviso de la cita') is not null, 'con las normas aceptadas la familia escribe');
+select pg_temp.verificar((select count(*) from chat_familia(pg_temp.v('ana')::uuid) where mio and autor = 'Ustedes') = 1, 'la familia ve su mensaje como "Ustedes"');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b2');
+select pg_temp.verificar((select autor from chat_familia(pg_temp.v('luis')::uuid) where mensaje = 'Gracias por el aviso de la cita') = 'Una familia',
+  'otra familia ve el mensaje sin el apodo del niño');
+select pg_temp.verificar((select not mio from chat_familia(pg_temp.v('luis')::uuid) where mensaje = 'Gracias por el aviso de la cita'), 'el mensaje ajeno no sale como propio');
+
+-- El docente oculta un mensaje (queda archivado) y otro docente no puede ocultarlo.
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+insert into t select 'msg_ana', id::text from chat_grupo where autor = 'familia' and not oculto;
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a5');
+select pg_temp.debe_fallar(format('select chat_ocultar(%L)', pg_temp.v('msg_ana')), 'otro docente no oculta un mensaje ajeno');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select chat_ocultar(pg_temp.v('msg_ana')::uuid);
+select pg_temp.verificar((select count(*) from chat_grupo where oculto) = 1, 'ocultar archiva el mensaje y no lo borra');
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b2');
+select pg_temp.verificar((select count(*) from chat_familia(pg_temp.v('luis')::uuid)) = 1
+  and not exists (select 1 from chat_familia(pg_temp.v('luis')::uuid) where mensaje = 'Gracias por el aviso de la cita'),
+  'el mensaje oculto ya no llega a la familia');
+
+-- De vuelta al modo anuncios, la familia deja de escribir y tampoco escribe en la tabla.
+select pg_temp.soy('00000000-0000-0000-0000-0000000000a1');
+select chat_ajustar(pg_temp.v('grupo1')::uuid, false);
+select pg_temp.soy('00000000-0000-0000-0000-0000000000b1');
+select pg_temp.debe_fallar(format('select chat_enviar_familia(%L, ''Otra vez'')', pg_temp.v('ana')), 'al volver al modo anuncios la familia ya no escribe');
+select pg_temp.debe_fallar(format($$insert into chat_grupo (grupo_id, autor, estudiante_id, mensaje) values (%L, 'familia', %L, 'x')$$,
+  pg_temp.v('grupo1'), pg_temp.v('ana')), 'la familia no escribe en la tabla del chat directo');
+select pg_temp.verificar((select count(*) from bitacora_docente) = 0, 'la familia no lee la bitácora del docente');
+
+reset role;
+set role anon;
+select pg_temp.debe_fallar(format('select * from notas_familia(%L)', pg_temp.v('ana')), 'sin sesión no se ejecutan las funciones de la familia');
+select pg_temp.debe_fallar(format('select * from chat_familia(%L)', pg_temp.v('ana')), 'sin sesión no se lee el chat de la familia');
+reset role;
+\echo 'PRUEBA 024 (docente y familia): TODAS PASARON'

@@ -28,10 +28,8 @@ inmersiva va después de terminar docente e interfaz.
   panel del estudiante y la familia (a0c0fbb, unido en 635b46b: portada con "Estudiante y familia" y "Soy profe",
   bienvenida de Goma, casa del niño y zona "Para la familia"). La **migración 024** ya la aplicó Manuel (prueba de la
   parte docente en `supabase/prueba_024.sql`). Las 7 pruebas viejas ya entran por la casa del niño (13 dic, hechas por
-  OpenCode y revisadas por Claude); quedan dos huecos en `mi-dia.mjs`: ya no toca `.fmidia__confirmar-btn` (precarga la
-  lectura) y tolera errores 404 de consola. El tope de peso de la portada en `rutas.mjs` subió a 180 KB (pesa 177) y
-  Manuel decidió que se baja otra vez de 165 KB en el aligerado final. **Falta:** sumar las comprobaciones de la parte de familia de la 024 (es_mio, notas publicadas, chat
-  anónimo y modo anuncios) y escribir la migración siguiente del **código único por niño** (COLEGIO-GRADOGRUPO-INICIALES
+  OpenCode y revisadas por Claude); los dos huecos de `mi-dia.mjs` quedaron cerrados (vuelve a tocar "Confirmar lectura" y ya no tolera 404), y al hacerlo se vio que la familia no llegaba a ese botón, por lo que "Para la familia" ganó la pestaña "Mi día". El tope de peso de la portada en `rutas.mjs` subió a 180 KB (pesa 177) y
+  Manuel decidió que se baja otra vez de 165 KB en el aligerado final. La parte de familia de la 024 ya está en `supabase/prueba_024.sql` (58 comprobaciones en verde). **Falta:** escribir la migración siguiente del **código único por niño** (COLEGIO-GRADOGRUPO-INICIALES
   con PIN, aparato "del salón" y renovar tarjeta cierra sesiones; detalle en la memoria panel-estudiante-familia).
 - **Minijuegos 3D** (`minijuegos-cuaderno-de-goma`): Encargo 6 (timón flotante y "Carrera de la pelota",
   `carrera_carriles`) y Encargo 7 (pautas de Manuel y páramo con frailejones, 7422611) hechos y probados a 390 px a
@@ -45,6 +43,12 @@ inmersiva va después de terminar docente e interfaz.
   barato.
 - **Pendiente de Manuel:** lanzar el Encargo 8 de minijuegos y la ronda 7 del 3D, probar en Android real y la revisión
   jurídica de la privacidad.
+
+## Cierre del 13 dic (noche)
+
+- **Videos:** fórmula de Manuel en prueba (intro muy animada que plantea el problema y desarrollo en 2D). En el PC, `fabrica-videos/fabrica/boca.py` sincroniza la boca con Rhubarb (`fabrica-videos/herramientas/rhubarb`) y `motor3d.py` ya lo usa; la muestra del cap 2 está en la Mesa `/muestras` sin aprobar. La intro en Blender espera las 5 imágenes de Manuel en el escritorio, "Cuaderno de Goma - Imagenes/6 Video capítulo 2".
+- **Juegos:** AI Studio programa y OpenCode solo revisa (`fabrica-videos/revision-juegos/REVISION.md`, solo lectura, aportó poco). La ronda 10 del juego 3D está aprobada y sin programar, así que Manuel debe decirle a AI Studio "lee ENCARGO.md y hazlo"; el Encargo 10 de minijuegos (Taller de Cuadrito) está en plan.
+- **Gemini gratuito:** `gemini-3.8-flash` solo permite 20 peticiones al día, de modo que para encargos largos se usa Nemotron.
 
 ## Datos de trabajo
 

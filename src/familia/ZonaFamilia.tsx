@@ -25,6 +25,7 @@ import {
   SignOut,
   SpeakerHigh,
   Stop,
+  Sun,
   Users,
   WifiSlash,
 } from '@phosphor-icons/react';
@@ -64,7 +65,7 @@ const VistaMiDiaBuzon = lazy(() =>
   import('./VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
 );
 
-export type PestanaAdulto = 'semana' | 'progreso' | 'asistencia' | 'notas' | 'buzon';
+export type PestanaAdulto = 'semana' | 'progreso' | 'asistencia' | 'notas' | 'buzon' | 'mi-dia';
 
 const PERIODOS = [1, 2, 3, 4] as const;
 /** La zona de adultos se cierra sola tras 5 minutos sin tocarla para proteger notas, asistencia y buzón. */
@@ -314,7 +315,7 @@ export function ZonaFamilia({
           </div>
         )}
 
-        <div className="zfamilia__pestanas zfamilia__pestanas--cinco" role="tablist" aria-label="Secciones para la familia">
+        <div className="zfamilia__pestanas zfamilia__pestanas--seis" role="tablist" aria-label="Secciones para la familia">
           <button
             type="button"
             role="tab"
@@ -354,6 +355,16 @@ export function ZonaFamilia({
           >
             <GraduationCap size={22} weight="duotone" aria-hidden="true" />
             <span>Notas</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="zfamilia__pestana"
+            aria-selected={pestana === 'mi-dia'}
+            onClick={() => seleccionarPestana('mi-dia')}
+          >
+            <Sun size={22} weight="duotone" aria-hidden="true" />
+            <span>Mi día</span>
           </button>
           <button
             type="button"
@@ -448,6 +459,17 @@ export function ZonaFamilia({
             cartillaId={cartillaId}
             idioma={idioma}
           />
+        )}
+        {pestana === 'mi-dia' && (
+          <Suspense fallback={<p>Cargando Mi día…</p>}>
+            <VistaMiDiaBuzon
+              vista="mi-dia"
+              estudianteId={estudianteId}
+              apodo={apodo}
+              cartillaId={cartillaId}
+              idiomaVoz={idioma}
+            />
+          </Suspense>
         )}
 
         <p className="zfamilia__proteccion">

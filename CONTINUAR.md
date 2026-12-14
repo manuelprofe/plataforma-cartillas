@@ -31,18 +31,13 @@ inmersiva va después de terminar docente e interfaz.
   OpenCode y revisadas por Claude); los dos huecos de `mi-dia.mjs` quedaron cerrados (vuelve a tocar "Confirmar lectura" y ya no tolera 404), y al hacerlo se vio que la familia no llegaba a ese botón, por lo que "Para la familia" ganó la pestaña "Mi día". El tope de peso de la portada en `rutas.mjs` subió a 180 KB (pesa 177) y
   Manuel decidió que se baja otra vez de 165 KB en el aligerado final. La parte de familia de la 024 ya está en `supabase/prueba_024.sql` (58 comprobaciones en verde). **Falta:** escribir la migración siguiente del **código único por niño** (COLEGIO-GRADOGRUPO-INICIALES
   con PIN, aparato "del salón" y renovar tarjeta cierra sesiones; detalle en la memoria panel-estudiante-familia).
-- **Minijuegos 3D** (`minijuegos-cuaderno-de-goma`): Encargo 6 (timón flotante y "Carrera de la pelota",
-  `carrera_carriles`) y Encargo 7 (pautas de Manuel y páramo con frailejones, 7422611) hechos y probados a 390 px a
-  60 cuadros. **Falta:** que Manuel diga "lee ENCARGO.md y hazlo" para el **Encargo 8, "Bolos del recreo"**
-  (`bolos_recreo`, 0d1f9f8, solo plan), revisar el plan antes del "aprobado", probar y avisar al hilo del 3D.
-- **Juego 3D principal** (`juegos-cuaderno-de-goma`): ronda 5 (832d56c, 20 misiones con su motor) y ronda 6 (19d1b6f:
-  Atrapa la sílaba, Avioncito y Carrera integrados con 18 misiones extra en carga perezosa, pautas aplicadas, fuentes
-  locales, 275 KB comprimida la primera carga) probadas a 390 px. Transición queda completa. **Falta:** la **ronda 7**
-  (32 misiones de 1.°, subida como `ENCARGO.md` en e56dee2): Manuel sincroniza AI Studio y dice "lee ENCARGO.md y
-  hazlo"; en la ronda siguiente se re-copian los minijuegos desde 7422611. Después 2.° a 5.° igual y medir en Android
-  barato.
-- **Pendiente de Manuel:** lanzar el Encargo 8 de minijuegos y la ronda 7 del 3D, probar en Android real y la revisión
-  jurídica de la privacidad.
+- **Minijuegos 3D** (`minijuegos-cuaderno-de-goma`): hechos y probados hasta el Encargo 9 (de8aafb: Bolos, Rally, Surf y
+  Pesca, sin timón fijo ni podio); el Encargo 10 (Taller de Cuadrito, becea6f) está solo en plan, y siguen los borradores
+  11 y 12 en `ai-studio/juegos/`. **Falta:** medir Rally, Pesca y Linterna en Android real.
+- **Juego 3D principal** (`juegos-cuaderno-de-goma`): rondas 5 a 9 hechas (1.° cargado, ciudad abierta, Entrega 1);
+  la **ronda 10** (67fc20d: arreglos de la ciudad y Entrega 2) está aprobada y sin programar: Manuel sincroniza AI Studio
+  y dice "lee ENCARGO.md y hazlo". Después 2.° a 5.° y medir en Android barato.
+- **Pendiente de Manuel:** lanzar la ronda 10, probar en Android real y la revisión jurídica de la privacidad.
 
 ## Cierre del 13 dic (noche)
 

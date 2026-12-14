@@ -428,6 +428,9 @@
   color: var(--a-texto);
 }
 .hoy-clase__tema-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   color: var(--z-hoy);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;

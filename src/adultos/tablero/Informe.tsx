@@ -3,7 +3,20 @@
 // hoja por niño (media carta, solo lo suyo, para la familia). Sin migración: lee lo que ya existe.
 import { useEffect, useMemo, useState } from 'react';
 import { Boton, Encabezado, Panel, Vacio } from '../base';
+import { Icono } from '../Icono';
 import { Cargado, useCarga, useTitulo } from '../comun';
+import {
+  DIMENSIONES_TRANSICION,
+  MAX_LIBRE_DIMENSION,
+  armarParrafoDimension,
+  capitalizar,
+  contarDimensionesConContenido,
+  esGradoTransicion,
+  leerRegistroDimensiones,
+  textoDescriptivoParaFamilia,
+  type IdDimension,
+  type RegistroDimensiones,
+} from './dimensiones';
 import { leer } from '../cuenta';
 import { cargarSala, type CartillaJuegos } from '../../sala/Sala';
 import { Calcomania, CALCOMANIAS } from '../../Calcomania';
@@ -295,12 +308,16 @@ function temasDeSala(sala: CartillaJuegos | null): TemaJuegos[] {
 }
 
 function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo: GrupoDoc; ninos: Nino[]; numero: string; p: Periodo; docente?: string }) {
+  const esTransicion = esGradoTransicion(grupo.grado);
   const llaveObs = `${grupo.id}|${p.desde}`;
   const [obs, setObs] = useState<Record<string, string>>(() => leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {})[llaveObs] ?? {});
   const [vista, setVista] = useState<'grupo' | 'ninos'>('grupo');
+  const [formatoNino, setFormatoNino] = useState<'dimensiones' | 'practica'>(() => (esTransicion ? 'dimensiones' : 'practica'));
+  const [dimensionActiva, setDimensionActiva] = useState<Record<string, IdDimension>>({});
   const [soloPendientes, setSoloPendientes] = useState(false);
   const [copiadoId, setCopiadoId] = useState<string | null>(null);
   const [respaldoCopiar, setRespaldoCopiar] = useState<{ id: string; texto: string } | null>(null);
+  const usarDimensiones = esTransicion && formatoNino === 'dimensiones';
 
   const idsNinos = useMemo(() => ninos.map((n) => n.id), [ninos]);
   const bitacoraCarga = useCarga(
@@ -342,6 +359,40 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
   };
 
   const escribir = (k: string, v: string) => setObs((o) => ({ ...o, [k]: v }));
+  const llaveDim = (ninoId: string) => `dim:${ninoId}`;
+  const registroDe = (ninoId: string): RegistroDimensiones => leerRegistroDimensiones(obs[llaveDim(ninoId)]);
+  const actualizarDimension = (
+    ninoId: string,
+    dimId: IdDimension,
+    cambio: (actual: { frases: string[]; libre: string }) => { frases: string[]; libre: string },
+  ) => {
+    setObs((prev) => {
+      const llave = llaveDim(ninoId);
+      const reg = leerRegistroDimensiones(prev[llave]);
+      const actual = reg[dimId] ?? { frases: [], libre: '' };
+      const nueva = cambio(actual);
+      const siguiente: RegistroDimensiones = { ...reg };
+      if (nueva.frases.length > 0 || nueva.libre) {
+        siguiente[dimId] = nueva;
+      } else {
+        delete siguiente[dimId];
+      }
+      return { ...prev, [llave]: JSON.stringify(siguiente) };
+    });
+  };
+  const alternarFrase = (ninoId: string, dimId: IdDimension, fraseId: string) => {
+    actualizarDimension(ninoId, dimId, (actual) => {
+      const yaEsta = actual.frases.includes(fraseId);
+      const frases = yaEsta ? actual.frases.filter((x) => x !== fraseId) : [...actual.frases, fraseId];
+      return { ...actual, frases };
+    });
+  };
+  const escribirLibreDimension = (ninoId: string, dimId: IdDimension, valor: string) => {
+    actualizarDimension(ninoId, dimId, (actual) => ({
+      ...actual,
+      libre: valor.slice(0, MAX_LIBRE_DIMENSION),
+    }));
+  };
   const aplicarSugerencia = (id: string, frase: string) => {
     setObs((prev) => {
       const actual = (prev[id] ?? '').trim();
@@ -377,7 +428,9 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
   const caritas = ([3, 2, 1] as const).map((v) => l.progreso.filter((x) => x.autoeval === v).length);
   const refuerzo = ninos.filter((n) => !activos.has(n.id) || l.progreso.filter((x) => x.estudiante_id === n.id && x.mejor_errores >= COSTO).length >= 2).length;
   const materia = [l.pensum?.materia, l.pensum?.gradoNombre].filter(Boolean).join(' · ');
-  const conObs = ninos.filter((n) => Boolean(obs[n.id]?.trim())).length;
+  const conObs = ninos.filter((n) =>
+    usarDimensiones ? contarDimensionesConContenido(registroDe(n.id)) > 0 : Boolean(obs[n.id]?.trim()),
+  ).length;
   const sinObs = ninos.length - conObs;
 
   const membrete = (titulo: string) => (
@@ -461,27 +514,55 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
         <p className="informe__pie">Datos de El Cuaderno de Goma: cuenta lo que los niños juegan con su tarjeta y complementa la evaluación institucional, pero no es una nota.</p>
       </section>
 
-      <section className="hojas-ninos" aria-label="Hojas de los niños">
+      <section className={`hojas-ninos${usarDimensiones ? ' hojas-ninos--transicion' : ''}`} aria-label="Hojas de los niños">
         <div className="hojas-ninos__barra no-imprimir">
           <div>
-            <h2>Hojas para las familias</h2>
+            <h2>{usarDimensiones ? 'Informe descriptivo de transición' : 'Hojas para las familias'}</h2>
             <p className="meta">
-              Observaciones listas: {conObs} de {ninos.length}
+              {usarDimensiones
+                ? `Hojas con dimensiones diligenciadas: ${conObs} de ${ninos.length}`
+                : `Observaciones listas: ${conObs} de ${ninos.length}`}
             </p>
           </div>
-          <button
-            type="button"
-            className={`informe__filtro-chip${soloPendientes ? ' informe__filtro-chip--activo' : ''}`}
-            aria-pressed={soloPendientes}
-            onClick={() => setSoloPendientes((v) => !v)}
-          >
-            Solo pendientes ({sinObs})
-          </button>
+          <div className="hojas-ninos__controles">
+            {esTransicion && (
+              <div className="informe__formato" role="group" aria-label="Formato de la hoja del niño">
+                <button
+                  type="button"
+                  className={`informe__filtro-chip${formatoNino === 'dimensiones' ? ' informe__filtro-chip--activo' : ''}`}
+                  aria-pressed={formatoNino === 'dimensiones'}
+                  onClick={() => setFormatoNino('dimensiones')}
+                >
+                  Por dimensiones
+                </button>
+                <button
+                  type="button"
+                  className={`informe__filtro-chip${formatoNino === 'practica' ? ' informe__filtro-chip--activo' : ''}`}
+                  aria-pressed={formatoNino === 'practica'}
+                  onClick={() => setFormatoNino('practica')}
+                >
+                  Resumen de práctica
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              className={`informe__filtro-chip${soloPendientes ? ' informe__filtro-chip--activo' : ''}`}
+              aria-pressed={soloPendientes}
+              onClick={() => setSoloPendientes((v) => !v)}
+            >
+              Solo pendientes ({sinObs})
+            </button>
+          </div>
         </div>
 
         {soloPendientes && sinObs === 0 && (
           <div className="hojas-ninos__completo no-imprimir">
-            <p>Todas las observaciones de los niños están listas.</p>
+            <p>
+              {usarDimensiones
+                ? 'Todas las hojas descriptivas de los niños tienen al menos una dimensión lista.'
+                : 'Todas las observaciones de los niños están listas.'}
+            </p>
             <Boton variante="secundario" onClick={() => setSoloPendientes(false)}>
               Ver todas las hojas
             </Boton>
@@ -489,6 +570,224 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
         )}
 
         {ninos.map((n) => {
+          if (usarDimensiones) {
+            const registro = registroDe(n.id);
+            const dimsListas = contarDimensionesConContenido(registro);
+            const ocultoEnPantalla = soloPendientes && dimsListas > 0;
+            const activaId = dimensionActiva[n.id] ?? 'cognitiva';
+            const activaDim = DIMENSIONES_TRANSICION.find((d) => d.id === activaId) ?? DIMENSIONES_TRANSICION[0];
+            const entradaActiva = registro[activaDim.id] ?? { frases: [], libre: '' };
+            const parrafos = DIMENSIONES_TRANSICION.map((dim) => ({
+              dim,
+              texto: armarParrafoDimension(n.apodo, dim, registro[dim.id]),
+            }));
+            const conParrafo = parrafos.filter((x) => x.texto);
+            const totalChars = conParrafo.reduce((acc, x) => acc + x.texto.length, 0);
+            const claseDensidad =
+              totalChars > 850
+                ? ' hoja-nino--transicion-densa'
+                : totalChars > 520
+                  ? ' hoja-nino--transicion-compacta'
+                  : '';
+            const notasPrivadas = bitacoraPorNino.get(n.id) ?? [];
+            const mostrarPanelLado = notasPrivadas.length > 0 || falta024Bitacora;
+
+            return (
+              <article
+                key={n.id}
+                className={`hoja-nino hoja-nino--transicion${claseDensidad}${ocultoEnPantalla ? ' hoja-nino--oculta-pantalla' : ''}`}
+              >
+                {membrete(`Informe descriptivo de transición · Periodo ${numero} · ${grupo.nombre}`)}
+                <div className="hoja-transicion__encabezado">
+                  <h3 className="hoja-nino__nombre">{n.apodo}</h3>
+                  <span className="hoja-transicion__periodo">
+                    {fechaCorta(p.desde)} a {fechaCorta(p.hasta)}
+                  </span>
+                  <span className="hoja-transicion__progreso no-imprimir">
+                    {dimsListas} de {DIMENSIONES_TRANSICION.length} dimensiones listas
+                  </span>
+                </div>
+
+                <div className="hoja-transicion__editor no-imprimir">
+                  <p className="meta">
+                    Elija una dimensión, toque una o varias frases base que describan el avance de {n.apodo} y agregue una nota corta si lo desea; lo escrito se guarda solo en este aparato.
+                  </p>
+                  <div className="dim-selector" role="tablist" aria-label={`Dimensiones de ${n.apodo}`}>
+                    {DIMENSIONES_TRANSICION.map((dim) => {
+                      const e = registro[dim.id];
+                      const lista = Boolean(e && (e.frases.length > 0 || e.libre.trim().length > 0));
+                      const activa = dim.id === activaDim.id;
+                      return (
+                        <button
+                          key={dim.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={activa}
+                          className={`dim-selector__btn${activa ? ' dim-selector__btn--activa' : ''}${lista ? ' dim-selector__btn--lista' : ''}`}
+                          onClick={() => setDimensionActiva((prev) => ({ ...prev, [n.id]: dim.id }))}
+                        >
+                          <Icono nombre={dim.icono} tam={20} />
+                          <span className="dim-selector__nombre">{dim.nombre.replace('Dimensión ', '')}</span>
+                          {lista && (
+                            <span className="dim-selector__marca" aria-label="Con contenido">
+                              <Icono nombre="marca" tam={16} />
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="dim-panel" role="tabpanel" aria-label={`${activaDim.nombre} de ${n.apodo}`}>
+                    <div className="dim-panel__cabeza">
+                      <Icono nombre={activaDim.icono} tam={22} />
+                      <div>
+                        <h4>{activaDim.nombre}</h4>
+                        <p className="meta">{activaDim.descripcion}</p>
+                      </div>
+                    </div>
+                    <div className="dim-frases" role="group" aria-label={`Frases base de ${activaDim.nombre}`}>
+                      {activaDim.frases.map((f) => {
+                        const elegida = entradaActiva.frases.includes(f.id);
+                        return (
+                          <button
+                            key={f.id}
+                            type="button"
+                            className={`dim-frase${elegida ? ' dim-frase--elegida' : ''}`}
+                            aria-pressed={elegida}
+                            onClick={() => alternarFrase(n.id, activaDim.id, f.id)}
+                          >
+                            <span className="dim-frase__icono" aria-hidden="true">
+                              <Icono nombre={elegida ? 'marca' : 'crear'} tam={18} />
+                            </span>
+                            <span className="dim-frase__texto">{capitalizar(f.texto)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="campo dim-libre">
+                      <div className="dim-libre__cabeza">
+                        <label htmlFor={`dim-libre-${n.id}-${activaDim.id}`}>
+                          Nota corta opcional para {activaDim.nombre.toLowerCase()}
+                        </label>
+                        <span className="meta" aria-live="polite">
+                          {entradaActiva.libre.length}/{MAX_LIBRE_DIMENSION}
+                        </span>
+                      </div>
+                      <input
+                        id={`dim-libre-${n.id}-${activaDim.id}`}
+                        type="text"
+                        maxLength={MAX_LIBRE_DIMENSION}
+                        placeholder="Ej.: disfruta compartir sus dibujos y explicar cómo los hizo"
+                        value={entradaActiva.libre}
+                        onChange={(e) => escribirLibreDimension(n.id, activaDim.id, e.target.value)}
+                      />
+                    </div>
+                    {dimsListas > 0 && <span className="informe__guardado">Guardado en este aparato</span>}
+                  </div>
+                </div>
+
+                {mostrarPanelLado && (
+                  <aside className="informe-bitacora-lado no-imprimir" aria-label={`Bitácora privada de ${n.apodo}`}>
+                    <div className="informe-bitacora-lado__cabeza">
+                      <span>Bitácora privada</span>
+                      <span className="meta">No se imprime</span>
+                    </div>
+                    {falta024Bitacora && notasPrivadas.length === 0 ? (
+                      <p className="meta">La bitácora en la nube se activa con la migración 024.</p>
+                    ) : (
+                      <ul className="bitacora__lista">
+                        {notasPrivadas.slice(0, 5).map((nota, idx) => (
+                          <li key={`${nota.creado_en}-${idx}`} className="bitacora__item">
+                            <div className="bitacora__item-meta">
+                              <span>{fechaCorta(nota.creado_en.slice(0, 10))}</span>
+                              {nota.etiqueta && <span className="bitacora__tag">{nota.etiqueta}</span>}
+                            </div>
+                            <p>{nota.texto}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </aside>
+                )}
+
+                <div className="hoja-transicion__vista" aria-label={`Vista previa del informe descriptivo de ${n.apodo}`}>
+                  <div className="hoja-transicion__vista-titulo no-imprimir">
+                    <Icono nombre="documento" tam={18} />
+                    <span>Vista previa para imprimir (media carta)</span>
+                  </div>
+                  {conParrafo.length === 0 ? (
+                    <p className="meta no-imprimir">
+                      A medida que elija frases base arriba, aquí se armará un párrafo fluido por cada dimensión.
+                    </p>
+                  ) : null}
+                  <div className={`hoja-transicion__grid${conParrafo.length === 0 ? ' hoja-transicion__grid--vacia' : ''}`}>
+                    {parrafos.map(({ dim, texto }) => (
+                      <div
+                        key={dim.id}
+                        className={`hoja-transicion__item${!texto ? ' hoja-transicion__item--vacio' : ''}`}
+                      >
+                        <p className="hoja-transicion__dim-titulo">{dim.nombre}</p>
+                        {texto ? (
+                          <p className="hoja-transicion__parrafo">{texto}</p>
+                        ) : (
+                          <p className="hoja-transicion__pendiente no-imprimir">Sin frases elegidas todavía.</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="hoja-nino__copiar no-imprimir">
+                  <Boton
+                    variante="secundario"
+                    icono={copiadoId === n.id ? 'marca' : 'copiar'}
+                    onClick={() =>
+                      void copiarParaFamilia(
+                        n.id,
+                        textoDescriptivoParaFamilia({
+                          apodo: n.apodo,
+                          grupo: grupo.nombre,
+                          numero,
+                          desde: fechaCorta(p.desde),
+                          hasta: fechaCorta(p.hasta),
+                          registro,
+                        }),
+                      )
+                    }
+                  >
+                    {copiadoId === n.id ? 'Informe copiado' : 'Copiar para la familia'}
+                  </Boton>
+                  {copiadoId === n.id && (
+                    <span className="meta" role="status">
+                      Listo para pegar en WhatsApp o correo usando solo el apodo y el avance descriptivo.
+                    </span>
+                  )}
+                  {respaldoCopiar?.id === n.id && (
+                    <div className="hoja-nino__respaldo">
+                      <p className="meta">Mantenga presionado para copiar.</p>
+                      <textarea
+                        readOnly
+                        rows={6}
+                        value={respaldoCopiar.texto}
+                        aria-label={`Informe descriptivo para la familia de ${n.apodo}`}
+                        onFocus={(e) => e.currentTarget.select()}
+                      />
+                      <Boton onClick={() => setRespaldoCopiar(null)}>Cerrar</Boton>
+                    </div>
+                  )}
+                </div>
+
+                <div className="hoja-transicion__pie">
+                  <p className="hoja-transicion__nota">
+                    Evaluación descriptiva del desarrollo en transición, sin calificación numérica.
+                  </p>
+                  <p className="hoja-nino__firma">Firma del acudiente: ______________________________</p>
+                </div>
+              </article>
+            );
+          }
+
           const prog = l.progreso.filter((x) => x.estudiante_id === n.id);
           const dias = l.dias.filter((d) => d.estudiante_id === n.id).length;
           const suyas = motivos.map((m) => ({ m, c: l.estrellas.filter((e) => e.estudiante_id === n.id && e.motivo === m).reduce((a, e) => a + e.cantidad, 0) })).filter((x) => x.c > 0);

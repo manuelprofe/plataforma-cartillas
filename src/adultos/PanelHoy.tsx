@@ -11,7 +11,7 @@ import { navegar } from '../navegacion';
 import { iconoPelota, pelotaDe } from '../pelotas';
 import { marcarProyectando, minutosDesdeProyeccion, terminarClase } from '../proyectando';
 import { normalizarTexto } from '../horarioEscolar';
-import { cargarIndice, cargarTema, type EntradaTema } from '../materiales/datos';
+import { cargarIndice, cargarTema, elegirCartillaMateriales, type EntradaTema } from '../materiales/datos';
 import { Boton, Cortina, Encabezado, Enlace, Farol, Fila, Panel, Vacio } from './base';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
 import {
@@ -62,7 +62,7 @@ import {
   type EstadoAsistencia,
   type MarcaAsistencia,
 } from './registro';
-import { useGradosGrupo } from './gradosGrupo';
+import { etiquetaGradoCorta, gradoANumero, useGradosGrupo } from './gradosGrupo';
 import { ClaseMultigradoHoy } from './Multigrado';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
@@ -116,8 +116,24 @@ const hoyEscrito = () => {
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 
+const MATERIAS_PROYECTAR = [
+  { prefijo: 'matematicas', nombre: 'Matemáticas' },
+  { prefijo: 'espanol', nombre: 'Español' },
+  { prefijo: 'ingles', nombre: 'Inglés' },
+] as const;
+
+function otrasMateriasDelGrado(grupo: GrupoDoc): { id: string; nombre: string }[] {
+  const num = gradoANumero(grupo.grado);
+  if (num === null) return [];
+  const propia = cartillaDeGrupo(grupo);
+  return MATERIAS_PROYECTAR.map((m) => ({ id: `${m.prefijo}-${num}`, nombre: m.nombre })).filter(
+    (m) => m.id !== propia,
+  );
+}
+
 interface InfoClaseHoy {
   id: string;
+  cartilla: string;
   nombre: string;
   titulo: string;
   materia: string;
@@ -128,14 +144,15 @@ interface InfoClaseHoy {
 }
 
 async function proximaDelGrupo(g: GrupoDoc): Promise<InfoClaseHoy | null> {
+  const cartilla = cartillaDeGrupo(g);
   const [indice, plan] = await Promise.all([
-    cargarIndice(),
-    cargarPlan(g.id, cartillaDeGrupo(g)).catch(() => [] as PlanTema[]),
+    cargarIndice(cartilla),
+    cargarPlan(g.id, cartilla).catch(() => [] as PlanTema[]),
   ]);
   const proxima = proximaClase(plan);
   const e = (proxima && indice.temas.find((t) => t.id === proxima.tema)) || indice.temas.find((t) => t.estado === 'listo');
   if (!e) return null;
-  const doc = e.estado === 'listo' ? await cargarTema(e).catch(() => undefined) : undefined;
+  const doc = e.estado === 'listo' ? await cargarTema(e, cartilla).catch(() => undefined) : undefined;
   const clases = doc?.materiales.filter((m) => m.tipo === 'planeador').map((m) => m.titulo) ?? [];
   const materia = indice.cartilla.startsWith('matematicas')
     ? 'Matemáticas'
@@ -144,6 +161,7 @@ async function proximaDelGrupo(g: GrupoDoc): Promise<InfoClaseHoy | null> {
       : 'Inglés';
   return {
     id: e.id,
+    cartilla,
     nombre: e.nombre,
     titulo: e.titulo,
     materia,
@@ -635,9 +653,21 @@ function HoyContenido({
     }
   };
 
+  const otrasMaterias = useMemo(
+    () => (grupoActivo ? otrasMateriasDelGrado(grupoActivo) : []),
+    [grupoActivo],
+  );
+
+  const proyectarOtraMateria = (cartillaId: string) => {
+    elegirCartillaMateriales(cartillaId);
+    marcarProyectando();
+    navegar(`/proyectar?cartilla=${encodeURIComponent(cartillaId)}`);
+  };
+
   const datosProyector: DatosClaseProyector | null = clase
     ? {
         id: clase.id,
+        cartilla: clase.cartilla,
         nombre: clase.nombre,
         titulo: clase.titulo,
         subtitulo: clase.proxima ? `${diaDeClase(clase.proxima.fecha)} · Clase ${clase.proxima.clase}` : clase.materia,
@@ -859,6 +889,27 @@ function HoyContenido({
                                 </Boton>
                               )}
                             </div>
+                            {otrasMaterias.length > 0 && (
+                              <div
+                                className="hoy-otras-materias"
+                                role="group"
+                                aria-label={`Proyectar otra materia de ${etiquetaGradoCorta(grupoActivo.grado)}`}
+                              >
+                                <span className="meta">
+                                  Otra materia de {etiquetaGradoCorta(grupoActivo.grado)}:
+                                </span>
+                                {otrasMaterias.map((m) => (
+                                  <button
+                                    key={m.id}
+                                    type="button"
+                                    className="hoy-chip"
+                                    onClick={() => proyectarOtraMateria(m.id)}
+                                  >
+                                    {m.nombre}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
                             {sinRed && !avisoClase && clase.fila?.estado !== 'hecho' && (
                               <p className="meta">Sin conexión: podrá marcar esta clase como dada cuando vuelva la señal.</p>
                             )}
@@ -879,11 +930,11 @@ function HoyContenido({
                         ) : (
                           <Vacio
                             titulo="Todavía no hay una clase programada"
-                            texto="Elija un tema en Cartillas o póngale fecha en Mi mes para verlo aquí listo para proyectar."
+                            texto="Elija un tema en Planear o póngale fecha en Mi mes para verlo aquí listo para proyectar."
                             personaje={null}
                           >
                             <Boton variante="primario" icono="planear" ruta="/docente/planear">
-                              Ir a Cartillas
+                              Ir a Planear
                             </Boton>
                           </Vacio>
                         )}
@@ -1350,6 +1401,9 @@ function HoyContenido({
           pasaronTurno={pasaronTurno}
           estelasPorNino={estelasPorNino}
           clase={datosProyector}
+          otrasMaterias={otrasMaterias}
+          gradoEtiqueta={grupoActivo ? etiquetaGradoCorta(grupoActivo.grado) : undefined}
+          alProyectarMateria={proyectarOtraMateria}
           timer={timer}
           alRegistrarPasoTurno={registrarPasoTurno}
           alReiniciarTurno={reiniciarRondaTurno}

@@ -3,6 +3,7 @@
 // Supabase decide qué ve y qué cambia. Nunca se guarda un PIN legible: se genera aquí, se manda
 // a la base (que guarda solo su huella) y se conserva en memoria hasta imprimir la tarjeta.
 import { CARTILLA_PREDETERMINADA, esIdCartilla, rutaCartilla } from '../cartillas';
+import { guardarCartillasGrupos, olvidarCartillasGrupos } from '../materiales/datos';
 import type { DisenoPelota } from '../pelotas';
 import { alCerrarSesion, ErrorCuenta, escribir, leer, miId, rpc } from './cuenta';
 import type { Motivo } from './estrellas';
@@ -123,6 +124,7 @@ export function olvidarLecturas() {
 }
 alCerrarSesion(() => {
   olvidarLecturas();
+  olvidarCartillasGrupos();
   pines.clear();
   // Observaciones del informe de periodo (texto sobre niños): no quedan en un computador compartido.
   try {
@@ -143,9 +145,12 @@ export async function cargarGrupos(): Promise<GrupoDoc[]> {
   try {
     const grupos = await leerGrupos();
     guardarLectura((l) => (l.grupos = grupos));
+    guardarCartillasGrupos(grupos.map(cartillaDeGrupo));
     return grupos;
   } catch (e) {
-    return conCopia(e, leerLectura().grupos);
+    const copia = conCopia(e, leerLectura().grupos);
+    guardarCartillasGrupos(copia.map(cartillaDeGrupo));
+    return copia;
   }
 }
 

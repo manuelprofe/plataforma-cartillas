@@ -453,6 +453,19 @@
   min-height: var(--toque);
   width: 100%;
 }
+.hoy-otras-materias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--a-linea);
+}
+.hoy-otras-materias--proyector {
+  justify-content: center;
+  width: 100%;
+  max-width: 460px;
+}
 
 /* Tarjetas KPI de alertas (dibujo + palabra + número) */
 .hoy-kpis {

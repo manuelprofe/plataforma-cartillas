@@ -4,6 +4,8 @@
 // Al proyectar nunca aparecen caritas de ánimo ni alertas individuales de tareas o buzón.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { dibujo, type Personaje } from '../marca';
+import { elegirCartillaMateriales } from '../materiales/datos';
+import { navegar } from '../navegacion';
 import { iconoPelota, pelotaDe } from '../pelotas';
 import { Boton } from './base';
 import { Icono } from './Icono';
@@ -665,6 +667,7 @@ export function TuTurno({
 
 export interface DatosClaseProyector {
   id?: string;
+  cartilla?: string;
   nombre: string;
   titulo: string;
   subtitulo?: string;
@@ -678,6 +681,9 @@ export function ProyectorHoy({
   pasaronTurno,
   estelasPorNino,
   clase,
+  otrasMaterias,
+  gradoEtiqueta,
+  alProyectarMateria,
   timer,
   alRegistrarPasoTurno,
   alReiniciarTurno,
@@ -689,6 +695,9 @@ export function ProyectorHoy({
   pasaronTurno: string[];
   estelasPorNino: Record<string, number>;
   clase: DatosClaseProyector | null;
+  otrasMaterias?: { id: string; nombre: string }[];
+  gradoEtiqueta?: string;
+  alProyectarMateria?: (cartillaId: string) => void;
   timer: EstadoTimer;
   alRegistrarPasoTurno: (id: string) => void;
   alReiniciarTurno: () => void;
@@ -757,7 +766,14 @@ export function ProyectorHoy({
               </p>
               <div className="hoy-botones-par" style={{ width: '100%', maxWidth: 460 }}>
                 {clase?.id && (
-                  <Boton variante="primario" icono="proyectar" ruta={`/proyectar/${clase.id}`}>
+                  <Boton
+                    variante="primario"
+                    icono="proyectar"
+                    onClick={() => {
+                      if (clase.cartilla) elegirCartillaMateriales(clase.cartilla);
+                      navegar(`/proyectar/${encodeURIComponent(clase.id!)}`);
+                    }}
+                  >
                     Abrir láminas y juegos
                   </Boton>
                 )}
@@ -766,6 +782,27 @@ export function ProyectorHoy({
                 </Boton>
                 <Boton onClick={() => setTab('pelotas')}>Ver pelotas del salón</Boton>
               </div>
+              {otrasMaterias && otrasMaterias.length > 0 && alProyectarMateria && (
+                <div
+                  className="hoy-otras-materias hoy-otras-materias--proyector"
+                  role="group"
+                  aria-label={gradoEtiqueta ? `Proyectar otra materia de ${gradoEtiqueta}` : 'Proyectar otra materia'}
+                >
+                  <span className="meta">
+                    {gradoEtiqueta ? `Proyectar otra materia de ${gradoEtiqueta}:` : 'Proyectar otra materia:'}
+                  </span>
+                  {otrasMaterias.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className="hoy-chip"
+                      onClick={() => alProyectarMateria(m.id)}
+                    >
+                      {m.nombre}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

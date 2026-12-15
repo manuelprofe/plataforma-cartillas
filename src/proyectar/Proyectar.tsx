@@ -4,12 +4,14 @@
 // Solo se proyectan materiales públicos: un material con datos de niños no tiene ruta aquí.
 import { StrictMode, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { esIdCartilla } from '../cartillas';
 import { navegar, useRuta } from '../navegacion';
 import { marcarProyectando } from '../proyectando';
 import { NOMBRE } from '../marca';
 import { Boton, Enlace, Hueco } from '../adultos/base';
 import { Icono, type NombreIcono } from '../adultos/Icono';
-import { base, cargarIndice, cargarMaterial, type EntradaTema, type Indice, type Material, type Opcion, type Palabra } from '../materiales/datos';
+import { base, cargarIndice, cargarMaterial, cartillasGruposDocente, elegirCartillaMateriales, indiceDe, useCartillaMateriales, type EntradaTema, type Indice, type Material, type Opcion, type Palabra } from '../materiales/datos';
+import { cargarCatalogo, MATERIAS, nombreCartilla, type EntradaCatalogo } from '../pensum/datos';
 import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
 import { detener, sonar } from '../materiales/sonido';
@@ -27,31 +29,87 @@ export function montar(raiz: HTMLElement) {
   );
 }
 
-function Proyectar() {
-  const ruta = useRuta().replace(/\/+$/, '') || '/proyectar';
-  const [, , tema, material] = ruta.split('/');
-  useEffect(() => {
-    document.title = `Proyectar · ${NOMBRE}`;
-  }, []);
-  if (tema === 'fin') return <Fin />;
-  if (!tema) return <Temas />;
-  if (!material) return <MenuTema tema={decodeURIComponent(tema)} />;
-  return <Pieza tema={decodeURIComponent(tema)} id={decodeURIComponent(material)} />;
+/** Etiqueta legible de materia y grado a partir del identificador, mientras carga el catálogo. */
+function etiquetaCartillaId(id: string): string {
+  const [mat, gradoStr] = id.split('-');
+  const materia =
+    mat === 'matematicas' ? 'Matemáticas' : mat === 'espanol' ? 'Español' : mat === 'ingles' ? 'Inglés' : mat;
+  const grado = gradoStr === '0' ? 'Transición' : gradoStr ? `${gradoStr}.°` : '';
+  return grado ? `${materia} · ${grado}` : materia;
 }
 
-function useIndice() {
-  const [estado, setEstado] = useState<{ indice?: Indice; error?: boolean }>({});
+let promesaCartillas: Promise<EntradaCatalogo[]> | null = null;
+function cargarCartillasConMateriales(): Promise<EntradaCatalogo[]> {
+  promesaCartillas ??= cargarCatalogo()
+    .then(async (catalogo) => {
+      const checks = await Promise.all(
+        catalogo.map(async (c) => {
+          const idx = await indiceDe(c.id);
+          return idx && idx.temas.length > 0 ? c : null;
+        }),
+      );
+      const conMateriales = checks.filter((c): c is EntradaCatalogo => c !== null);
+      return conMateriales.length > 0 ? conMateriales : catalogo;
+    })
+    .catch(() => {
+      promesaCartillas = null;
+      return [] as EntradaCatalogo[];
+    });
+  return promesaCartillas;
+}
+
+function useCartillasProyectar() {
+  const [catalogo, setCatalogo] = useState<EntradaCatalogo[]>([]);
   useEffect(() => {
     let vivo = true;
-    cargarIndice().then(
-      (indice) => vivo && setEstado({ indice }),
-      () => vivo && setEstado({ error: true }),
-    );
+    void cargarCartillasConMateriales().then((lista) => {
+      if (vivo) setCatalogo(lista);
+    });
     return () => {
       vivo = false;
     };
   }, []);
-  return estado;
+  return catalogo;
+}
+
+function Proyectar() {
+  const ruta = useRuta().replace(/\/+$/, '') || '/proyectar';
+  const [, , tema, material] = ruta.split('/');
+  const cartilla = useCartillaMateriales();
+  const catalogo = useCartillasProyectar();
+
+  // Permite abrir /proyectar?cartilla=<id> directamente desde Hoy u otro enlace.
+  useEffect(() => {
+    const pedida = new URLSearchParams(location.search).get('cartilla');
+    if (esIdCartilla(pedida)) elegirCartillaMateriales(pedida);
+  }, [ruta]);
+
+  const actualCat = catalogo.find((c) => c.id === cartilla);
+  const etiqueta = actualCat ? nombreCartilla(actualCat) : etiquetaCartillaId(cartilla);
+
+  useEffect(() => {
+    document.title = `${etiqueta} · Proyectar · ${NOMBRE}`;
+  }, [etiqueta]);
+
+  if (tema === 'fin') return <Fin />;
+  if (!tema) return <Temas cartilla={cartilla} etiqueta={etiqueta} catalogo={catalogo} />;
+  if (!material) return <MenuTema cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} />;
+  return <Pieza cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} id={decodeURIComponent(material)} />;
+}
+
+function useIndice(cartilla: string) {
+  const [estado, setEstado] = useState<{ cartilla?: string; indice?: Indice; error?: boolean }>({});
+  useEffect(() => {
+    let vivo = true;
+    cargarIndice(cartilla).then(
+      (indice) => vivo && setEstado({ cartilla, indice }),
+      () => vivo && setEstado({ cartilla, error: true }),
+    );
+    return () => {
+      vivo = false;
+    };
+  }, [cartilla]);
+  return estado.cartilla === cartilla ? estado : {};
 }
 
 // ---------------------------------------------------------------- Telón
@@ -81,7 +139,7 @@ function Telon({ titulo, sub, atras, ayuda, alTecla, children }: TelonProps) {
     const f = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return setConfirmar((c) => !c);
       if (abierto.current) return;
-      if (e.key === ' ') {
+      if (e.key === ' ' && tecla.current) {
         // Espacio es del telón (otra vez, cantar o pausar). Si el foco está en un botón, el navegador
         // también lo "tocaría" al soltar la tecla y la acción se haría dos veces: se suelta el foco
         // antes. Dejar la tecla pulsada no repite la acción.
@@ -161,52 +219,159 @@ function SinRed({ alReintentar }: { alReintentar?: () => void }) {
   );
 }
 
+// ---------------------------------------------------------------- Selector de materia y grado
+
+function SelectorCartilla({
+  catalogo,
+  valor,
+  elegir,
+}: {
+  catalogo: EntradaCatalogo[];
+  valor: string;
+  elegir: (id: string) => void;
+}) {
+  const deGrupos = useMemo(() => cartillasGruposDocente(), []);
+  if (catalogo.length === 0) return null;
+
+  const actual = catalogo.find((c) => c.id === valor) ?? catalogo[0];
+  const prioritarias = deGrupos
+    .map((id) => catalogo.find((c) => c.id === id))
+    .filter((c): c is EntradaCatalogo => c !== undefined);
+
+  const materiasGrupo = [...new Set(prioritarias.map((c) => c.materia))];
+  const materiasCatalogo = MATERIAS.filter((m) => catalogo.some((c) => c.materia === m));
+  const materias = [
+    ...materiasGrupo.filter((m) => materiasCatalogo.includes(m as (typeof MATERIAS)[number])),
+    ...materiasCatalogo.filter((m) => !materiasGrupo.includes(m)),
+  ];
+  const grados = catalogo.filter((c) => c.materia === actual.materia).sort((a, b) => a.grado - b.grado);
+
+  const ir = (materia: string, grado: number) => {
+    const exacta = catalogo.find((x) => x.materia === materia && x.grado === grado);
+    const delDocente = prioritarias.find((x) => x.materia === materia);
+    const primera = catalogo.find((x) => x.materia === materia);
+    const destino = exacta ?? delDocente ?? primera;
+    if (destino) elegir(destino.id);
+  };
+
+  return (
+    <section className="telon__selector" aria-label="Elegir materia y grado">
+      {prioritarias.length > 0 && (
+        <div className="telon__selector-fila">
+          <span className="telon__selector-etiqueta">Acceso rápido</span>
+          <div className="telon__selector-grupo" role="group" aria-label="Cartillas frecuentes">
+            {prioritarias.map((c) => (
+              <button
+                key={`p-${c.id}`}
+                type="button"
+                className="telon__opcion"
+                aria-pressed={actual.id === c.id}
+                onClick={() => elegir(c.id)}
+              >
+                {nombreCartilla(c)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="telon__selector-fila">
+        <span className="telon__selector-etiqueta">Materia</span>
+        <div className="telon__selector-grupo" role="group" aria-label="Materia">
+          {materias.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className="telon__opcion"
+              aria-pressed={actual.materia === m}
+              onClick={() => ir(m, actual.grado)}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="telon__selector-fila">
+        <span className="telon__selector-etiqueta">Grado</span>
+        <div className="telon__selector-grupo" role="group" aria-label="Grado">
+          {grados.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className="telon__opcion"
+              aria-pressed={actual.id === c.id}
+              onClick={() => elegir(c.id)}
+            >
+              {c.gradoNombre}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ---------------------------------------------------------------- Temas y menú del tema
 
-function Temas() {
-  const { indice, error } = useIndice();
+function Temas({
+  cartilla,
+  etiqueta,
+  catalogo,
+}: {
+  cartilla: string;
+  etiqueta: string;
+  catalogo: EntradaCatalogo[];
+}) {
+  const { indice, error } = useIndice(cartilla);
   return (
-    <Telon titulo="Elegir tema" sub={NOMBRE}>
-      {error ? (
-        <SinRed />
-      ) : !indice ? (
-        <Cargando />
-      ) : (
-        <main className="telon__cuerpo">
-          {indice.temas[0]?.territorio && <p className="telon__lead">{indice.temas[0].territorio.split(",")[0]}</p>}
-          <div className="tarjetas">
-            {indice.temas.map((t) => {
-              const abre = t.estado === 'listo' || t.materiales.length > 0;
-              const contenido = (
-                <>
-                  <span className="tarjeta-t__titulo">{t.nombre}</span>
-                  <span className="tarjeta-t__sub">{t.estado === 'listo' ? t.titulo : abre ? tx('porAhoraCancion') : tx('aquiIra')}</span>
-                </>
-              );
-              return abre ? (
-                <Enlace key={t.id} ruta={`/proyectar/${t.id}`} className="tarjeta-t">
-                  {contenido}
-                </Enlace>
-              ) : (
-                <div key={t.id} className="tarjeta-t tarjeta-t--hueco">
-                  {contenido}
-                </div>
-              );
-            })}
-          </div>
-        </main>
-      )}
+    <Telon titulo={etiqueta} sub="Elegir tema">
+      <main className="telon__cuerpo">
+        <SelectorCartilla catalogo={catalogo} valor={cartilla} elegir={elegirCartillaMateriales} />
+        {error ? (
+          <Hueco titulo="No se pudo abrir el tema" texto="Hace falta señal la primera vez, pero las láminas impresas sostienen la clase.">
+            <div>
+              <Boton onClick={() => location.reload()}>Reintentar</Boton>
+            </div>
+          </Hueco>
+        ) : !indice ? (
+          <p role="status" aria-busy="true">Cargando…</p>
+        ) : (
+          <>
+            {indice.temas[0]?.territorio && <p className="telon__lead">{indice.temas[0].territorio.split(',')[0]}</p>}
+            <div className="tarjetas">
+              {indice.temas.map((t) => {
+                const abre = t.estado === 'listo' || t.materiales.length > 0;
+                const contenido = (
+                  <>
+                    <span className="tarjeta-t__titulo">{t.nombre}</span>
+                    <span className="tarjeta-t__sub">{t.estado === 'listo' ? t.titulo : abre ? tx('porAhoraCancion') : tx('aquiIra')}</span>
+                  </>
+                );
+                return abre ? (
+                  <Enlace key={t.id} ruta={`/proyectar/${t.id}`} className="tarjeta-t">
+                    {contenido}
+                  </Enlace>
+                ) : (
+                  <div key={t.id} className="tarjeta-t tarjeta-t--hueco">
+                    {contenido}
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </main>
     </Telon>
   );
 }
 
 const ICONO_TIPO: Record<string, NombreIcono> = { laminas: 'materiales', cancion: 'sonido', prueba: 'lista', ficha: 'documento', decir: 'grupos', caritas: 'estrella' };
 
-function MenuTema({ tema }: { tema: string }) {
-  const { indice, error } = useIndice();
+function MenuTema({ cartilla, etiqueta, tema }: { cartilla: string; etiqueta: string; tema: string }) {
+  const { indice, error } = useIndice(cartilla);
   const e = indice?.temas.find((t) => t.id === tema);
+  const sub = [etiqueta, e?.territorio].filter(Boolean).join(' · ');
   return (
-    <Telon titulo={e?.nombre ?? 'Tema'} sub={e?.territorio} atras={{ ruta: '/proyectar', etiqueta: 'Elegir tema' }}>
+    <Telon titulo={e?.nombre ?? 'Tema'} sub={sub} atras={{ ruta: '/proyectar', etiqueta: 'Elegir tema' }}>
       {error ? (
         <SinRed />
       ) : !indice ? (
@@ -270,10 +435,11 @@ function tarjetas(e: EntradaTema, _indice: Indice) {
 
 // ---------------------------------------------------------------- Una pieza: pantallas o canción
 
-function Pieza({ tema, id }: { tema: string; id: string }) {
+function Pieza({ cartilla, etiqueta, tema, id }: { cartilla: string; etiqueta: string; tema: string; id: string }) {
   const [estado, setEstado] = useState<{ material?: Material; nombre?: string; listo: boolean; error?: boolean }>({ listo: false });
   useEffect(() => {
     let vivo = true;
+    setEstado({ listo: false });
     cargarMaterial(tema, id).then(
       (r) => vivo && setEstado({ material: r.material, nombre: r.entrada?.nombre, listo: true }),
       () => vivo && setEstado({ listo: true, error: true }),
@@ -281,26 +447,26 @@ function Pieza({ tema, id }: { tema: string; id: string }) {
     return () => {
       vivo = false;
     };
-  }, [tema, id]);
+  }, [cartilla, tema, id]);
   const menu = `/proyectar/${encodeURIComponent(tema)}`;
   const { material } = estado;
   // Un material con datos de niños, o que no se proyecta, no tiene pantalla aquí.
   const sirve = material && material.privacidad === 'publico' && material.formatos.proyectar !== 'no';
   if (!estado.listo)
     return (
-      <Telon titulo="Proyectar" atras={{ ruta: menu, etiqueta: 'Menú del tema' }}>
+      <Telon titulo={etiqueta} atras={{ ruta: menu, etiqueta: 'Menú del tema' }}>
         <Cargando />
       </Telon>
     );
   if (estado.error)
     return (
-      <Telon titulo="Proyectar" atras={{ ruta: menu, etiqueta: 'Menú del tema' }}>
+      <Telon titulo={etiqueta} atras={{ ruta: menu, etiqueta: 'Menú del tema' }}>
         <SinRed />
       </Telon>
     );
   if (!sirve)
     return (
-      <Telon titulo="Proyectar" atras={{ ruta: menu, etiqueta: 'Menú del tema' }}>
+      <Telon titulo={etiqueta} atras={{ ruta: menu, etiqueta: 'Menú del tema' }}>
         <main className="telon__cuerpo">
           <Hueco titulo="Aquí irá esta pantalla" texto="Todavía no tiene contenido para proyectar.">
             <div>
@@ -310,7 +476,7 @@ function Pieza({ tema, id }: { tema: string; id: string }) {
         </main>
       </Telon>
     );
-  const sub = `${estado.nombre ?? ''}`;
+  const sub = [etiqueta, estado.nombre].filter(Boolean).join(' · ');
   const titulo = material.tipo === 'laminas' ? tx('laminas') : material.titulo;
   const cancion = material.bloques.find((b) => b.tipo === 'cancion');
   return cancion && cancion.tipo === 'cancion' ? (

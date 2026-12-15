@@ -573,7 +573,7 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
 const DOCENTE: Seccion[] = [
   { ruta: '/docente', etiqueta: 'Hoy', icono: 'inicio', zona: 'hoy' },
   { ruta: '/docente/grupos', etiqueta: 'Grupo', icono: 'grupos', zona: 'grupo' },
-  { ruta: '/docente/planear', etiqueta: 'Cartillas', icono: 'materiales', zona: 'cartillas', activaEn: ['/docente/temas'] },
+  { ruta: '/docente/planear', etiqueta: 'Planear', icono: 'materiales', zona: 'cartillas', activaEn: ['/docente/temas'] },
   { ruta: '/docente/mi-dia', etiqueta: 'Mi día y buzón', icono: 'buzon', solo: 'computador' },
   { ruta: '/docente/calendario', etiqueta: 'Mi mes', icono: 'calendario', solo: 'computador' },
   { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos', solo: 'computador' },

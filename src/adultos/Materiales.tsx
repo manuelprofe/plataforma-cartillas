@@ -216,11 +216,11 @@ export function Planear() {
     <>
       <Encabezado titulo="Planear" meta="Temas por materia, grado y periodo, con el estado de sus clases" ilustracion="cartillas" />
       <PlanearMultigrado />
-      <Panel titulo="Mi planeación">
-        <p className="sec">Elija la duración, cuántas actividades y el tema; sale en el formato del colegio, para imprimir o bajar en Word.</p>
+      <Panel titulo="Armar fichas y planeaciones">
+        <p className="sec">Elija la duración, cuántas actividades y el tema para armar su ficha de clase en el formato del colegio, lista para imprimir o descargar en Word.</p>
         <div className="mat-acciones">
           <Boton variante="primario" icono="planear" ruta={RUTA_ARMAR}>
-            Armar mi planeación
+            Armar una ficha
           </Boton>
           <Boton variante="secundario" icono="calendario" ruta="/docente/calendario">
             Mi mes

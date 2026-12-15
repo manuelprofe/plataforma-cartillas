@@ -11,21 +11,90 @@ import ranurasJson from './ranuras.json';
 
 // El docente ve los materiales de una cartilla a la vez: la de su grupo, o la que elija si tiene
 // grupos de cartillas distintas. Se recuerda en el aparato para que Proyectar (otra pestaña) abra
-// la misma.
+// la misma, y si aún no hay elección guardada se parte de la cartilla del grupo del docente.
 const LLAVE_CARTILLA = 'pc_docente_cartilla_v1';
+const LLAVE_GRUPOS_CARTILLAS = 'pc_docente_cartillas_grupo_v1';
+const LLAVE_LECTURA_DOCENTE = 'pc_docente_lectura_v1';
+
+function leerCartillasGrupos(): string[] {
+  try {
+    const crudo = localStorage.getItem(LLAVE_GRUPOS_CARTILLAS);
+    if (crudo) {
+      const lista = JSON.parse(crudo) as unknown;
+      if (Array.isArray(lista)) {
+        const unicas = [...new Set(lista.filter(esIdCartilla))];
+        if (unicas.length > 0) return unicas;
+      }
+    }
+    // Respaldo: si aún no se guardó la lista aparte, lee solo el id de cartilla de los grupos en caché.
+    const lectura = JSON.parse(localStorage.getItem(LLAVE_LECTURA_DOCENTE) ?? '{}') as {
+      grupos?: { cartilla_id?: unknown }[];
+    };
+    if (Array.isArray(lectura.grupos)) {
+      return [...new Set(lectura.grupos.map((g) => g?.cartilla_id).filter(esIdCartilla))];
+    }
+  } catch {
+    // Sin almacenamiento o formato distinto.
+  }
+  return [];
+}
+
 let actual = (() => {
   try {
     const v = localStorage.getItem(LLAVE_CARTILLA);
-    return esIdCartilla(v) ? v : CARTILLA_PREDETERMINADA;
+    if (esIdCartilla(v)) return v;
+    const delGrupo = leerCartillasGrupos()[0];
+    if (delGrupo) return delGrupo;
   } catch {
-    return CARTILLA_PREDETERMINADA;
+    // Sin almacenamiento.
   }
+  return CARTILLA_PREDETERMINADA;
 })();
 const oyentes = new Set<() => void>();
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (ev) => {
+    if (ev.key !== LLAVE_CARTILLA) return;
+    const siguiente = esIdCartilla(ev.newValue)
+      ? ev.newValue
+      : (leerCartillasGrupos()[0] ?? CARTILLA_PREDETERMINADA);
+    if (siguiente !== actual) {
+      actual = siguiente;
+      oyentes.forEach((f) => f());
+    }
+  });
+}
 
 export const cartillaMateriales = () => actual;
 /** Ruta (con barra final) del paquete de la cartilla que se está viendo. */
 export const base = () => rutaCartilla(actual);
+
+/** Cartillas de los grupos del docente (solo ids, sin datos personales ni del colegio). */
+export const cartillasGruposDocente = (): string[] => leerCartillasGrupos();
+
+/** Guarda los ids de cartilla de los grupos del docente para priorizarlos sin exponer datos en el telón. */
+export function guardarCartillasGrupos(ids: string[]) {
+  const unicas = [...new Set(ids.filter(esIdCartilla))];
+  try {
+    if (unicas.length > 0) localStorage.setItem(LLAVE_GRUPOS_CARTILLAS, JSON.stringify(unicas));
+    else localStorage.removeItem(LLAVE_GRUPOS_CARTILLAS);
+    const guardada = localStorage.getItem(LLAVE_CARTILLA);
+    if (!esIdCartilla(guardada) && unicas[0] && unicas[0] !== actual) {
+      actual = unicas[0];
+      oyentes.forEach((f) => f());
+    }
+  } catch {
+    // Sin almacenamiento: dura lo que dure la pestaña.
+  }
+}
+
+export function olvidarCartillasGrupos() {
+  try {
+    localStorage.removeItem(LLAVE_GRUPOS_CARTILLAS);
+  } catch {
+    // Nada que borrar.
+  }
+}
 
 export function elegirCartillaMateriales(id: string) {
   if (!esIdCartilla(id) || id === actual) return;
@@ -206,17 +275,17 @@ export const RANURAS: readonly { ranura: string; aqui: string; tipo: string; nom
 const cacheTemas = new Map<string, Promise<TemaDoc>>();
 const cacheIndice = new Map<string, Promise<Indice>>();
 
-async function pedir<T>(ruta: string): Promise<T> {
-  const r = await fetch(base() + ruta);
+async function pedir<T>(ruta: string, cartilla: string = actual): Promise<T> {
+  const r = await fetch(rutaCartilla(cartilla) + ruta);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return (await r.json()) as T;
 }
 
-export function cargarIndice(): Promise<Indice> {
-  const clave = actual;
+export function cargarIndice(cartilla: string = actual): Promise<Indice> {
+  const clave = esIdCartilla(cartilla) ? cartilla : actual;
   let p = cacheIndice.get(clave);
   if (!p) {
-    p = pedir<Indice>('materiales/indice.json').catch((e) => {
+    p = pedir<Indice>('materiales/indice.json', clave).catch((e) => {
       cacheIndice.delete(clave);
       throw e;
     });
@@ -227,18 +296,16 @@ export function cargarIndice(): Promise<Indice> {
 
 /** Índice de materiales de otra cartilla (sin cambiar la que se está viendo); null si no trae. */
 export function indiceDe(cartilla: string): Promise<Indice | null> {
-  if (cartilla === actual) return cargarIndice().catch(() => null);
-  return fetch(`${rutaCartilla(cartilla)}materiales/indice.json`)
-    .then((r) => (r.ok ? (r.json() as Promise<Indice>) : null))
-    .catch(() => null);
+  return cargarIndice(cartilla).catch(() => null);
 }
 
-export function cargarTema(entrada: EntradaTema): Promise<TemaDoc> {
+export function cargarTema(entrada: EntradaTema, cartilla: string = actual): Promise<TemaDoc> {
   if (!entrada.archivo) return Promise.reject(new Error('Tema sin materiales'));
-  const clave = `${actual}/${entrada.id}`;
+  const idCartilla = esIdCartilla(cartilla) ? cartilla : actual;
+  const clave = `${idCartilla}/${entrada.id}`;
   let p = cacheTemas.get(clave);
   if (!p) {
-    p = pedir<TemaDoc>(entrada.archivo).catch((e) => {
+    p = pedir<TemaDoc>(entrada.archivo, idCartilla).catch((e) => {
       cacheTemas.delete(clave);
       throw e;
     });

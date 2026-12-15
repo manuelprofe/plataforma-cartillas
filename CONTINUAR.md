@@ -39,6 +39,18 @@ inmersiva va después de terminar docente e interfaz.
   y dice "lee ENCARGO.md y hazlo". Después 2.° a 5.° y medir en Android barato.
 - **Pendiente de Manuel:** lanzar la ronda 10, probar en Android real y la revisión jurídica de la privacidad.
 
+## Cierre del 14 dic, noche (lo más reciente)
+
+- **Commits locales sin publicar** en `ccr-c31d414e-rt7zgq`, a la espera de que Manuel diga «publica»: selector de materia y
+  grado en «Proyectar» y en «Hoy», «Cartillas» pasa a «Planear» con el armador a la vista, y hojas imprimibles y
+  proyectables para las 14 actividades del armador. Compila, informe y accesibilidad pasan, y docente falla como antes.
+- **Contenido por redactar** (detalle en `docs/revision/2026-12-14-actividades-sin-material.md`): Artística no tiene nada,
+  el periodo 1 de inglés 3.° no coincide con el pensum, 14 cartillas no tienen juegos interactivos, faltan plantillas
+  concretas y `public/biblioteca/estrategias.json` está vacío.
+- **Código único:** la rama local `borrador-codigo-unico` ya incorpora las decisiones de Manuel (sigla solo del dueño,
+  renovar cambia código e imágenes, salón de 1 o 2 horas, coordinación ve tarjetas), con 111 comprobaciones en verde.
+  Falta saber si coordinación debe leer además la bitácora y el PIAR (su mensaje llegó cortado).
+
 ## Cierre del 14 dic (docente, coordinador y niño, en el PC)
 
 - **Docente y coordinador, ya publicados:** escala del Decreto 1290, informe de transición, aviso «falta subir», aula

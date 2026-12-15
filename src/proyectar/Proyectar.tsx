@@ -10,7 +10,7 @@ import { marcarProyectando } from '../proyectando';
 import { NOMBRE } from '../marca';
 import { Boton, Enlace, Hueco } from '../adultos/base';
 import { Icono, type NombreIcono } from '../adultos/Icono';
-import { base, cargarIndice, cargarMaterial, cartillasGruposDocente, elegirCartillaMateriales, indiceDe, useCartillaMateriales, type EntradaTema, type Indice, type Material, type Opcion, type Palabra } from '../materiales/datos';
+import { base, cargarIndice, cargarMaterial, cartillasGruposDocente, elegirCartillaMateriales, indiceDe, useCartillaMateriales, type EntradaTema, type Indice, type ItemImagen, type Material, type Opcion, type Palabra } from '../materiales/datos';
 import { cargarCatalogo, MATERIAS, nombreCartilla, type EntradaCatalogo } from '../pensum/datos';
 import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
@@ -492,6 +492,8 @@ type Diapositiva =
   | { k: 'palabra'; p: Palabra }
   | { k: 'consigna'; iconos: string[]; texto: string; audio?: string }
   | { k: 'item'; fila: string; objetivo: string; audio: string; opciones: Opcion[]; respuesta: number }
+  | { k: 'imagenes'; titulo?: string; columnas: number; items: ItemImagen[]; etiquetas: boolean }
+  | { k: 'tabla'; columnas: string[]; filas: string[][] }
   | { k: 'titulo'; texto: string };
 
 /** Solo lo proyectable: el guion, la clave, las casillas y lo del docente nunca llegan aquí. */
@@ -503,6 +505,8 @@ function diapositivas(m: Material): Diapositiva[] {
     if (b.tipo === 'consigna') res.push({ k: 'consigna', iconos: b.iconos, texto: b.texto, audio: b.audio });
     else if (todo && b.tipo === 'palabra') res.push({ k: 'palabra', p: b });
     else if (todo && b.tipo === 'item-prueba') res.push({ k: 'item', fila: b.fila, objetivo: b.objetivo, audio: b.audio, opciones: b.opciones, respuesta: b.respuesta });
+    else if (todo && b.tipo === 'imagenes') res.push({ k: 'imagenes', titulo: b.titulo, columnas: b.columnas, items: b.items, etiquetas: b.etiquetas });
+    else if (todo && b.tipo === 'tabla') res.push({ k: 'tabla', columnas: b.columnas, filas: b.filas });
     else if (todo && b.tipo === 'titulo' && m.tipo === 'prueba') res.push({ k: 'titulo', texto: b.texto });
   }
   return res;
@@ -556,7 +560,7 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
             <Visual p={d.p} tam={400} />
             <span className="deck__texto">
               <span className="deck__palabra">{d.p.palabra}</span>
-              <span className="deck__suena">{tx('suena', { suena: d.p.suena })}</span>
+              {d.p.suena && <span className="deck__suena">{tx('suena', { suena: d.p.suena })}</span>}
             </span>
           </button>
         )}
@@ -573,6 +577,41 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
           </div>
         )}
         {d.k === 'titulo' && <h2 className="deck__titulo">{d.texto}</h2>}
+        {d.k === 'imagenes' && (
+          <div className="deck__imagenes">
+            {d.titulo && <h2 className="deck__imagenes-tit">{d.titulo}</h2>}
+            <ul className="deck__rejilla" style={{ ['--cols' as string]: Math.min(d.columnas, 4) }}>
+              {d.items.map((it, k) => (
+                <li key={k} className="deck__celda">
+                  <Visual p={it} tam={120} />
+                  {d.etiquetas && it.palabra && <span className="deck__celda-txt">{it.palabra}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {d.k === 'tabla' && (
+          <div className="deck__tabla-wrap">
+            <table className="deck__tabla">
+              <thead>
+                <tr>
+                  {d.columnas.map((c) => (
+                    <th key={c} scope="col">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {d.filas.map((f, k) => (
+                  <tr key={k}>
+                    {f.map((cel, j) => (
+                      <td key={j}>{cel}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
         {d.k === 'item' && (
           <div className="deck__item">
             <p className="deck__escucha">

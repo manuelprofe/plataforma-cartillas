@@ -5,8 +5,9 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { conDueno, esMia, quitarCreacion, subirCreacion, type Creacion, type FuenteCreaciones } from '../adultos/nubeCreaciones';
 import { repartir, type Duracion } from '../materiales/duracion';
-import type { Bloque, Material, Referentes, TemaDoc } from '../materiales/datos';
+import type { Bloque, Enlace, Material, Referentes, TemaDoc } from '../materiales/datos';
 import datos from './actividades.json';
+import { idHojaActividad, palabraVisible } from './hojaActividad';
 
 export interface Actividad {
   id: string;
@@ -59,10 +60,10 @@ type Momento = Extract<Bloque, { tipo: 'momento' }>;
 
 /** Las primeras palabras del tema, en el idioma de la cartilla. */
 function palabrasDe(tema: TemaDoc, cartilla: string, n = 5) {
-  const ingles = cartilla.startsWith('ingles');
   return tema.palabras
     .slice(0, n)
-    .map((p) => (ingles ? p.en : p.es))
+    .map((p) => palabraVisible(p, cartilla))
+    .filter(Boolean)
     .join(', ');
 }
 
@@ -75,6 +76,14 @@ export function armarMaterial(plan: Plan, tema: TemaDoc, pensum?: DelPensum): Ma
   const palabras = pensum?.palabras ?? palabrasDe(tema, plan.cartilla);
   const existe = (id: string) => tema.materiales.some((m) => m.id === id);
   const laminas = existe(`${tema.id}-laminas`) ? [{ id: `${tema.id}-laminas`, texto: 'Láminas' }] : undefined;
+  const caritas = existe(`${tema.id}-caritas`) ? [{ id: `${tema.id}-caritas`, texto: 'Hoja de caritas' }] : undefined;
+  const conHoja = tema.palabras.length > 0 || Boolean(laminas);
+  const enlacesDe = (a: Actividad): Enlace[] | undefined => {
+    const lista: Enlace[] = [];
+    if (conHoja) lista.push({ id: idHojaActividad(tema.id, a.id), texto: `Hoja: ${a.nombre}` });
+    if ((a.usa || a.id === 'simon' || a.id === 'veoveo') && laminas) lista.push(...laminas);
+    return lista.length > 0 ? lista : undefined;
+  };
   const elegidas = plan.actividades.map((id) => ACTIVIDADES.find((a) => a.id === id)).filter((a): a is Actividad => !!a);
   const orden = { inicio: 0, desarrollo: 1, cierre: 2 };
   elegidas.sort((a, b) => orden[a.fase] - orden[b.fase]);
@@ -112,7 +121,7 @@ export function armarMaterial(plan: Plan, tema: TemaDoc, pensum?: DelPensum): Ma
         material: `${llenar(a.necesita, tema, palabras)}. Con proyector: ${a.conProyector}`,
         observar: a.observar,
         sinProyector: a.sinProyector,
-        enlaces: a.usa ? laminas : undefined,
+        enlaces: enlacesDe(a),
       }),
     ),
     {
@@ -121,9 +130,10 @@ export function armarMaterial(plan: Plan, tema: TemaDoc, pensum?: DelPensum): Ma
       minutos: cierre,
       momento: `**Cierre.** Repasen en coro ${pensum ? 'lo que aprendieron hoy' : 'tres palabras de hoy'}, y después cada niño muestra con la mano cómo se sintió (arriba, en medio, abajo) y dice qué le gustó.`,
       ritmo: 'autoevaluar',
-      material: pensum ? 'Nada' : 'Láminas del tema',
+      material: caritas ? 'Hoja de caritas' : pensum ? 'Nada' : 'Láminas del tema',
       observar: pensum ? 'Cómo se sienten; qué recuerdan del tema' : 'Cómo se sienten; qué palabra recuerdan',
       sinProyector: 'Igual: no usa proyector',
+      enlaces: caritas ?? laminas,
     },
   ];
   if (transiciones) momentos.splice(momentos.length - 1, 0, { tipo: 'momento', minutos: transiciones, momento: '**Transiciones.**', ritmo: '', material: '', observar: '', sinProyector: '' });

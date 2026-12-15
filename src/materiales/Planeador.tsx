@@ -11,7 +11,8 @@ import { cartillaMateriales } from './datos';
 import { identidadColegio, type IdentidadColegio } from '../adultos/docente';
 import { COLOR_1, COLOR_2, tintaSobre } from '../adultos/Identidad';
 import { Boton } from '../adultos/base';
-import type { Bloque, EntradaTema, Fase, Material } from './datos';
+import type { Bloque, Enlace as EnlaceMaterial, EntradaTema, Fase, Material } from './datos';
+import { esHojaActividad, idHojaActividad } from '../armador/hojaActividad';
 import { Texto } from './Material';
 import { ajustarDuracion, DURACIONES, elegirDuracion, useDuracion } from './duracion';
 import './planeador.css';
@@ -118,13 +119,38 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
   const observaciones = material.bloques.filter((b) => b.tipo === 'parrafo') as Extract<Bloque, { tipo: 'parrafo' }>[];
   const notas = material.bloques.find((b) => b.tipo === 'nota') as Extract<Bloque, { tipo: 'nota' }> | undefined;
 
+  // Enlaces efectivos de un momento: conserva los del contenido y completa recursos del tema que
+  // el momento nombra (lista de cotejo del reto, juego proyectado o tarjetas) sin inventar texto.
+  const enlacesDe = (m: Momento): EnlaceMaterial[] => {
+    const lista = m.enlaces ? [...m.enlaces] : [];
+    if (!otros || !temaId) return lista;
+    const tiene = (id: string) => lista.some((x) => x.id === id);
+    const t = `${m.momento} ${m.material} ${m.sinProyector}`.toLowerCase();
+    const prueba = otros.find((x) => x.tipo === 'prueba');
+    const laminas = otros.find((x) => x.tipo === 'laminas');
+    if (/lista de cotejo/.test(t) && prueba && !tiene(prueba.id)) {
+      lista.push({ id: prueba.id, texto: 'Lista de cotejo' });
+    }
+    if (/juego (de la sala|proyectado|memory)/.test(t) && laminas) {
+      const idAct = idHojaActividad(temaId, 'proyectado');
+      if (!tiene(idAct) && !lista.some((x) => x.id === laminas.id)) {
+        lista.push({ id: idAct, texto: 'Hoja: Juego proyectado' });
+      }
+    }
+    if (lista.length === 0 && /tarjetas|lámina/.test(t) && laminas) {
+      lista.push({ id: laminas.id, texto: 'Láminas' });
+    }
+    return lista;
+  };
+
   // Cada paso abre su recurso sin salir a buscarlo: lo que se proyecta, al telón; lo demás, a su hoja.
   const enlaces = (m: Momento) => {
-    if (!m.enlaces?.length) return null;
+    const lista = enlacesDe(m);
+    if (!lista.length) return null;
     if (impreso)
       return (
         <span className="mat-chips">
-          {m.enlaces.map((e) => (
+          {lista.map((e) => (
             <span key={e.id} className="mat-chip">
               {e.texto}
             </span>
@@ -133,19 +159,21 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
       );
     return (
       <span className="plan-recursos">
-        {m.enlaces.flatMap((e) => {
+        {lista.flatMap((e) => {
+          const esActividad = esHojaActividad(e.id);
           const otro = otros?.find((x) => x.id === e.id);
           const nombre = e.texto.toLowerCase();
-          const proyectar = otro && otro.proyectar !== 'no' && temaId ? `/proyectar/${temaId}/${e.id}` : undefined;
+          const proyectar =
+            temaId && (esActividad || (otro && otro.proyectar !== 'no')) ? `/proyectar/${temaId}/${e.id}` : undefined;
           const hoja = rutaMaterial ? rutaMaterial(e.id) : undefined;
-          if (otros && !otro)
+          if (!esActividad && otros && !otro)
             return [
               <span key={e.id} className="plan-recurso plan-recurso--falta">
                 {e.texto}: aquí irá
               </span>,
             ];
-          // Lo que se reparte en papel: primero imprimir; su consigna también se puede proyectar.
-          if (otro?.tipo === 'ficha' || otro?.tipo === 'casa')
+          // Hoja generada de actividad o material de papel: primero imprimir y también proyectar.
+          if (esActividad || otro?.tipo === 'ficha' || otro?.tipo === 'casa')
             return [
               hoja && (
                 <Enlace key={e.id} ruta={hoja} className="plan-recurso">
@@ -154,9 +182,9 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                 </Enlace>
               ),
               proyectar && (
-                <Enlace key={`${e.id}-p`} ruta={proyectar} className="plan-recurso">
+                <Enlace key={`${e.id}-p`} ruta={proyectar} className="plan-recurso plan-recurso--proyectar">
                   <Icono nombre="proyectar" />
-                  Proyectar consigna
+                  {esActividad ? `Proyectar ${nombre}` : 'Proyectar consigna'}
                 </Enlace>
               ),
             ];

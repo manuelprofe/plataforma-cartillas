@@ -10,6 +10,7 @@ import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, elegirCar
 import { useDuracion } from '../materiales/duracion';
 import { navegar } from '../navegacion';
 import { armarConTema, MisPlaneaciones, RUTA_ARMAR } from '../armador/Armador';
+import { idHojaActividad, PLANTILLAS_ACTIVIDAD } from '../armador/hojaActividad';
 import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido } from '../pensum/datos';
 import { ElegirPensum } from '../pensum/ElegirPensum';
 import { UnidadVista } from '../pensum/PaginaPensum';
@@ -556,6 +557,19 @@ export function TemaMateriales({ tema }: { tema: string }) {
               tiposMaterial={e.materiales.map((m) => m.tipo)}
             />
             <Panel filas>{RANURAS.filter((r) => !e.ranuras || e.ranuras.includes(r.ranura)).map((r) => fila(e, r, indice))}</Panel>
+            {e.estado === 'listo' && (
+              <Panel titulo="Hojas listas para juegos de aula" filas>
+                {PLANTILLAS_ACTIVIDAD.filter((a) => (a.desdeGrado ?? 0) <= (Number(indice.cartilla.split('-').pop()) || 0)).map((a) => (
+                  <Fila
+                    key={a.id}
+                    ruta={rutaTema(e.id, idHojaActividad(e.id, a.id))}
+                    icono="documento"
+                    titulo={a.nombre}
+                    detalle={`${a.paraQue} · Se proyecta y se imprime`}
+                  />
+                ))}
+              </Panel>
+            )}
           </>
         );
       }}

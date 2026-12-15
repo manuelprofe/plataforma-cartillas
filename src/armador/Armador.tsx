@@ -7,7 +7,7 @@ import { Cargado, textoAccion, useCarga, useTitulo } from '../adultos/comun';
 import { cargarGrupos } from '../adultos/docente';
 import { entregarPlan, miEntrega, NOMBRE_ESTADO, retirarEntrega } from '../adultos/entregas';
 import { DocenteDelPlan } from '../materiales/Planeador';
-import { cargarIndice, cargarTema, cartillaMateriales, elegirCartillaMateriales, type EntradaTema, type TemaDoc } from '../materiales/datos';
+import { cargarIndice, cargarTema, cartillaMateriales, elegirCartillaMateriales, indiceDe, type EntradaTema, type TemaDoc } from '../materiales/datos';
 import { DURACIONES, elegirDuracion, type Duracion } from '../materiales/duracion';
 import { MaterialPantalla } from '../materiales/Material';
 import { navegar } from '../navegacion';
@@ -64,10 +64,10 @@ function Opciones<T extends string | number>({ etiqueta, valores, valor, elegir,
   );
 }
 
-/** Lo que el armador necesita de la cartilla elegida: su pensum y, si es la de los materiales, sus temas con láminas. */
+/** Lo que el armador necesita de la cartilla elegida: su pensum y sus temas con láminas. */
 async function cargarArmador(id: string) {
-  const [catalogo, pensum] = await Promise.all([cargarCatalogo(), cargarPensum(id)]);
-  const listos = id === cartillaMateriales() ? await cargarIndice().then((i) => i.temas.filter((t) => t.estado === 'listo')).catch(() => [] as EntradaTema[]) : [];
+  const [catalogo, pensum, indice] = await Promise.all([cargarCatalogo(), cargarPensum(id), indiceDe(id)]);
+  const listos = indice ? indice.temas.filter((t) => t.estado === 'listo') : ([] as EntradaTema[]);
   return { catalogo, pensum, listos };
 }
 
@@ -219,16 +219,26 @@ function temaDeUnidad(p: Pensum, u: Unidad): { entrada: { id: string; nombre: st
 
 /** Lo que hace falta para pintar una planeación: su tema (con láminas o del pensum). */
 async function cargarFormato(plan: Plan) {
-  if (plan.fuente === 'pensum') {
-    const p = await cargarPensum(plan.cartilla);
-    const u = p.unidades.find((x) => x.id === plan.tema);
-    return u ? temaDeUnidad(p, u) : null;
-  }
-  // Los temas con láminas se leen de la cartilla de la planeación (el coordinador puede no tenerla elegida).
   elegirCartillaMateriales(plan.cartilla);
-  const indice = await cargarIndice();
+  if (plan.fuente === 'pensum') {
+    const [p, indice] = await Promise.all([cargarPensum(plan.cartilla), indiceDe(plan.cartilla)]);
+    const u = p.unidades.find((x) => x.id === plan.tema);
+    if (!u) return null;
+    // Si la unidad ya tiene un tema con láminas en la cartilla, se usa para que las hojas traigan imágenes y vocabulario.
+    const entrada = indice?.temas.find((t) => t.unidad === u.id && t.estado === 'listo');
+    if (entrada) {
+      const tema = await cargarTema(entrada, plan.cartilla).catch(() => null);
+      if (tema) {
+        const tieneRefs = tema.materiales.some((m) => m.tipo === 'planeador' && m.referentes);
+        const delPensum = tieneRefs ? undefined : { palabras: u.temas.slice(0, 2).join('; '), referentes: referentesDe(p, u) };
+        return { entrada, tema, ...(delPensum ? { delPensum } : {}) };
+      }
+    }
+    return temaDeUnidad(p, u);
+  }
+  const indice = await cargarIndice(plan.cartilla);
   const entrada = indice.temas.find((t) => t.id === plan.tema);
-  return entrada ? { entrada, tema: await cargarTema(entrada) } : null;
+  return entrada ? { entrada, tema: await cargarTema(entrada, plan.cartilla) } : null;
 }
 
 /** Una planeación guardada, en el formato único. */

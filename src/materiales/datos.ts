@@ -5,6 +5,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { CARTILLA_PREDETERMINADA, esIdCartilla, rutaCartilla } from '../cartillas';
+import { actividadPorId, armarHojaActividad, parsearIdHojaActividad } from '../armador/hojaActividad';
 import ranurasJson from './ranuras.json';
 
 // ---------------------------------------------------------------- Cartilla que se está viendo
@@ -321,7 +322,12 @@ export async function cargarMaterial(temaId: string, materialId: string) {
   if (!entrada) return { indice, entrada: undefined, tema: undefined, material: undefined, ranura: undefined };
   const tema = entrada.estado === 'listo' ? await cargarTema(entrada) : undefined;
   const propio = entrada.materiales.find((m) => m.id === materialId)?.archivo;
-  const material = propio ? await pedir<Material>(propio) : tema?.materiales.find((m) => m.id === materialId);
+  let material = propio ? await pedir<Material>(propio) : tema?.materiales.find((m) => m.id === materialId);
+  if (!material && tema) {
+    const actId = parsearIdHojaActividad(temaId, materialId);
+    const act = actId ? actividadPorId(actId) : undefined;
+    if (act) material = armarHojaActividad(act, tema, actual);
+  }
   const ranura = RANURAS.find((r) => `${temaId}-${r.ranura}` === materialId);
   return { indice, entrada, tema, material, ranura };
 }

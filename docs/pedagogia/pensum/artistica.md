@@ -85,7 +85,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 - **Propósito:** identificar y agrupar colores primarios y secundarios presentes en la naturaleza y en los objetos cotidianos dentro del entorno digital.
 - **Competencias:** apreciación estética y sensibilidad visual.
 - **Temas:** colores primarios, mezclas sencillas y elementos del entorno natural de Norte de Santander, como flores, frutas y hojas de café.
-- **Desempeños:** nombra y selecciona colores para rellenar figuras sencillas en pantalla, agrupa elementos visuales por su tonalidad y expresa agrado al explorar combinaciones de color en su lienzo interactivo.
+- **Desempeños:** nombra y selecciona colores para rellenar figuras sencillas en pantalla, agrupa elementos visuales por su tonalidad y verbaliza sus preferencias al explorar combinaciones de color en su lienzo interactivo.
 - **Refuerza matemáticas:** clasificación y aglomeración por atributos visuales como color y forma.
 - **En la plataforma:** paleta interactiva de balde de pintura digital para colorear mariposas y frutas regionales.
 - **Alternativa análoga:** ficha imprimible opcional para colorear con crayolas o agrupar elementos recolectados en el entorno.
@@ -105,7 +105,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 - **Propósito:** explorar la representación del cuerpo y la gestualidad a través del teatro digital de sombras y la simulación de personajes imaginarios.
 - **Competencias:** comunicación dramática y expresión simbólica.
 - **Temas:** juego de sombras proyectadas en pantalla, gestos faciales, imitación de animales del monte colombiano, así como variaciones entre voces agudas y graves.
-- **Desempeños:** representa personajes sencillos mediante gestos e interacción táctil, participa con entusiasmo en dinámicas colectivas de sombras digitales y modula el tono de su voz según el personaje asignado.
+- **Desempeños:** representa personajes sencillos mediante gestos e interacción táctil, se integra en las dinámicas colectivas de sombras digitales y modula el tono de su voz según el personaje asignado.
 - **Refuerza matemáticas:** reconocimiento de siluetas geométricas y comparación de tamaños entre grande y pequeño.
 - **En la plataforma:** teatro digital de sombras interactivo con figuras de la fauna del Catatumbo.
 - **Alternativa análoga:** ficha imprimible opcional con siluetas para recortar y proyectar manualmente.
@@ -319,7 +319,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 - **Propósito:** explorar la transformación de figuras bidimensionales en estructuras tridimensionales siguiendo en pantalla los pasos ilustrados de un plegado sencillo de papel.
 - **Competencias:** apreciación de la forma tridimensional y coordinación motriz.
 - **Temas:** el origami guiado paso a paso, representación de fauna regional, así como el reconocimiento de caras, aristas y vértices en superficies plegadas.
-- **Desempeños:** sigue las secuencias de plegado indicadas en la pantalla, comprende la transición entre una superficie plana y una figura con volumen, y describe las características del cuerpo geométrico resultante.
+- **Desempeños:** sigue las secuencias de plegado indicadas en la pantalla, explica oralmente o muestra con un plegado la transición entre una superficie plana y una figura con volumen, y describe las características del cuerpo geométrico resultante.
 - **Refuerza matemáticas:** geometrización bidimensional y tridimensional mediante el análisis de caras, aristas y vértices.
 - **En la plataforma:** secuencia de pasos ilustrados en imágenes planas, con la voz del aparato que lee cada paso, y la ficha imprimible con las líneas de plegado.
 - **Alternativa análoga:** ficha imprimible opcional con líneas de trazado para realizar ejercicios sencillos de plegado en papel.
@@ -493,7 +493,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 - **Propósito:** explorar composiciones de origami modular siguiendo en pantalla los pasos ilustrados del ensamble simétrico de varias piezas.
 - **Competencias:** apreciación de la forma matemática y destreza técnica.
 - **Temas:** origami modular guiado, simetría helicoidal y de múltiples ejes, y la construcción de figuras geométricas estrelladas.
-- **Desempeños:** comprende el ensamble de módulos idénticos a través de las guías digitales, reconoce la simetría repetida en las figuras armadas e identifica los poliedros resultantes.
+- **Desempeños:** ensambla con precisión módulos idénticos a través de las guías digitales, reconoce la simetría repetida en las figuras armadas e identifica los poliedros resultantes.
 - **Refuerza matemáticas:** ángulos de plegado, simetría rotacional y construcción de poliedros modulares.
 - **En la plataforma:** pasos ilustrados en imágenes planas, leídos por la voz del aparato, para doblar y ensamblar módulos con la ficha imprimible.
 - **Alternativa análoga:** ficha imprimible opcional con instrucciones ilustradas para el plegado modular en papel.

@@ -3,28 +3,45 @@
 // No guarda datos nuevos del niño ni crea migraciones: el apodo sale del grupo solo para imprimir.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Boton, Encabezado, Panel } from '../../adultos/base';
+
+/** Clave de color de la materia (para data-materia). */
+const claveMateria = (m: string) => ({ Matemáticas: 'matematicas', Español: 'espanol', Inglés: 'ingles', Artística: 'artistica' })[m];
 import { Cargado, useCarga, useTitulo } from '../../adultos/comun';
 import { cargarGrupos, cargarNinos, type GrupoDoc, type Nino } from '../../adultos/docente';
-import { Icono } from '../../adultos/Icono';
+import { Icono, type NombreIcono } from '../../adultos/Icono';
 import { cartillaMateriales } from '../../materiales/datos';
 import { elegirPensum, nombreUnidad, porPeriodo, usePensumElegido } from '../../pensum/datos';
 import { ElegirPensum } from '../../pensum/ElegirPensum';
+import {
+  cargarEncabezadoInstitucional,
+  guardarEncabezadoInstitucional,
+  parsearListaNombres,
+  procesarLogoArchivo,
+} from './encabezado';
 import { cargarPaqueteFichas, resolverContextoTema, type PaqueteCartillaFichas } from './fuentes';
-import { generarFicha, LAMINAS_COLOREAR, sugerirOpciones, tiposDeMateria } from './generador';
-import { HojaFicha } from './HojaFicha';
+import { generarFicha, LAMINAS_COLOREAR, SILUETAS_PUNTOS, sugerirOpciones, tiposDeMateria } from './generador';
+import { HojaImprimible } from './HojaFicha';
 import { descargarPdfFicha } from './pdf';
 import { tomarTemaPendienteFichas } from './ruta';
 import type {
   ContextoTema,
   Dificultad,
+  EncabezadoInstitucional,
+  EstiloPunteado,
   FormatoOperacion,
+  HojasPorPagina,
   MateriaFicha,
+  ModoClave,
   ModoColorear,
   ModoGuia,
   ModoIngles,
   ModoLetras,
+  ModoNombreNino,
+  ModoRelacionar,
+  ModoSecuencia,
   OpcionesFicha,
   OperacionMate,
+  SiluetaPuntosId,
   TipoFichaId,
 } from './tipos';
 import './fichas.css';
@@ -94,12 +111,24 @@ function defaultTipoParaMateria(materia: MateriaFicha): TipoFichaId {
   return tiposDeMateria(materia)[0]?.id ?? 'sumas-restas';
 }
 
+function iconoTipoFicha(id: string): NombreIcono {
+  if (id.includes('colorear') || id.includes('simetria') || id.includes('mandala') || id.includes('dibuj')) return 'estrella';
+  if (id.includes('sopa') || id.includes('crucigrama') || id.includes('laberinto')) return 'juegos';
+  if (id.includes('trazar') || id.includes('letra') || id.includes('lectura') || id.includes('escritura')) return 'planear';
+  if (id.includes('ingles') || id.includes('vocab')) return 'sonido';
+  if (id.includes('relacionar') || id.includes('puntos') || id.includes('unir')) return 'brujula';
+  if (id.includes('suma') || id.includes('resta') || id.includes('contar') || id.includes('secuencia') || id.includes('multi')) return 'uso';
+  return 'documento';
+}
+
 export function ArmadorFichas() {
   useTitulo('Armar una ficha');
   const cartilla = usePensumElegido(cartillaMateriales());
   const carga = useCarga<PaqueteCartillaFichas>(() => cargarPaqueteFichas(cartilla), `fichas-paquete-${cartilla}`);
 
   const [pestanaMovil, setPestanaMovil] = useState<'opciones' | 'previa'>('opciones');
+  const [pasoActivo, setPasoActivo] = useState<1 | 2 | 3>(1);
+  const [tipoEnFoco, setTipoEnFoco] = useState<TipoFichaId | null>(null);
   const [claveTema, setClaveTema] = useState<string>(() => tomarTemaPendienteFichas() ?? '');
   const [contexto, setContexto] = useState<ContextoTema | null>(null);
   const [tipo, setTipo] = useState<TipoFichaId>('sumas-restas');
@@ -120,8 +149,23 @@ export function ArmadorFichas() {
     ),
   );
 
-  // "Una por niño": solo lee los apodos del grupo del docente, sin guardar ninguna hoja.
-  const [unaPorNino, setUnaPorNino] = useState(false);
+  // Encabezado institucional guardado solo en el navegador del docente (localStorage).
+  const [encabezado, setEncabezado] = useState<EncabezadoInstitucional>(() => cargarEncabezadoInstitucional());
+  const actualizarEncabezado = <K extends keyof EncabezadoInstitucional>(
+    clave: K,
+    valor: EncabezadoInstitucional[K],
+  ) => {
+    setEncabezado((prev) => {
+      const siguiente = { ...prev, [clave]: valor };
+      guardarEncabezadoInstitucional(siguiente);
+      return siguiente;
+    });
+  };
+
+  // Nombre del niño: línea en blanco, un nombre, lista pegada (solo en memoria) o grupo del docente.
+  const [modoNombre, setModoNombre] = useState<ModoNombreNino>('blanco');
+  const [nombreUnico, setNombreUnico] = useState('');
+  const [textoListaNombres, setTextoListaNombres] = useState('');
   const [grupos, setGrupos] = useState<GrupoDoc[] | null>(null);
   const [grupoId, setGrupoId] = useState('');
   const [ninos, setNinos] = useState<Nino[]>([]);
@@ -176,6 +220,7 @@ export function ArmadorFichas() {
         const sug = sugerirOpciones(ctx, tipo, 1);
         return {
           ...sug,
+          hojasPorPagina: prev.hojasPorPagina,
           ahorrarTinta: prev.ahorrarTinta,
           conRespuestas: prev.conRespuestas,
         };
@@ -196,6 +241,7 @@ export function ArmadorFichas() {
         const sug = sugerirOpciones(contexto, nuevoTipo, 1);
         return {
           ...sug,
+          hojasPorPagina: prev.hojasPorPagina,
           ahorrarTinta: prev.ahorrarTinta,
           conRespuestas: prev.conRespuestas,
         };
@@ -203,9 +249,9 @@ export function ArmadorFichas() {
     }
   };
 
-  // Carga los grupos del docente solo si activa "Una por niño".
+  // Carga los grupos del docente solo si elige nombres "De mi grupo".
   useEffect(() => {
-    if (!unaPorNino || grupos !== null) return;
+    if (modoNombre !== 'grupo' || grupos !== null) return;
     let vivo = true;
     void cargarGrupos()
       .then((lista) => {
@@ -219,11 +265,11 @@ export function ArmadorFichas() {
     return () => {
       vivo = false;
     };
-  }, [unaPorNino, grupos]);
+  }, [modoNombre, grupos]);
 
   // Carga los apodos activos del grupo elegido.
   useEffect(() => {
-    if (!unaPorNino || !grupoId) {
+    if (modoNombre !== 'grupo' || !grupoId) {
       setNinos([]);
       return;
     }
@@ -244,19 +290,57 @@ export function ArmadorFichas() {
     return () => {
       vivo = false;
     };
-  }, [unaPorNino, grupoId]);
+  }, [modoNombre, grupoId]);
 
   const ficha = useMemo(() => {
     if (!contexto) return null;
     return generarFicha(contexto, tipo, opciones);
   }, [contexto, tipo, opciones]);
 
+  const listaNombresPegada = useMemo(() => parsearListaNombres(textoListaNombres), [textoListaNombres]);
+
   const apodosParaImprimir = useMemo<(string | undefined)[]>(() => {
-    if (unaPorNino && ninos.length > 0 && !opciones.conRespuestas) {
+    if (opciones.conRespuestas) return [undefined];
+    if (modoNombre === 'unico') {
+      const n = nombreUnico.trim();
+      return [n || undefined];
+    }
+    if (modoNombre === 'lista') {
+      return listaNombresPegada.length > 0 ? listaNombresPegada : [undefined];
+    }
+    if (modoNombre === 'grupo' && ninos.length > 0) {
       return ninos.map((n) => n.apodo);
     }
     return [undefined];
-  }, [unaPorNino, ninos, opciones.conRespuestas]);
+  }, [modoNombre, nombreUnico, listaNombresPegada, ninos, opciones.conRespuestas]);
+
+  const paginasImpresion = useMemo<{ izq?: string; der?: string }[]>(() => {
+    if (opciones.hojasPorPagina === 2) {
+      if (apodosParaImprimir.length === 1) {
+        return [{ izq: apodosParaImprimir[0], der: apodosParaImprimir[0] }];
+      }
+      const pares: { izq?: string; der?: string }[] = [];
+      for (let i = 0; i < apodosParaImprimir.length; i += 2) {
+        pares.push({
+          izq: apodosParaImprimir[i],
+          der: i + 1 < apodosParaImprimir.length ? apodosParaImprimir[i + 1] : apodosParaImprimir[i],
+        });
+      }
+      return pares;
+    }
+    return apodosParaImprimir.map((a) => ({ izq: a }));
+  }, [apodosParaImprimir, opciones.hojasPorPagina]);
+
+  const subirLogo = async (archivo: File | undefined) => {
+    if (!archivo) return;
+    try {
+      const dataUrl = await procesarLogoArchivo(archivo);
+      actualizarEncabezado('logoDataUrl', dataUrl);
+      setAviso('Logo institucional cargado solo en este navegador.');
+    } catch {
+      setAviso('No pudimos leer esa imagen; intente con un archivo PNG o JPG.');
+    }
+  };
 
   const cambiarOpcion = <K extends keyof OpcionesFicha>(clave: K, valor: OpcionesFicha[K]) => {
     setOpciones((prev) => ({ ...prev, [clave]: valor }));
@@ -278,11 +362,13 @@ export function ArmadorFichas() {
     setDescargandoPdf(true);
     setAviso('');
     try {
-      await descargarPdfFicha(ficha, apodosParaImprimir);
+      await descargarPdfFicha(ficha, apodosParaImprimir, opciones.hojasPorPagina, encabezado);
       setAviso(
-        apodosParaImprimir.length > 1
-          ? `PDF carta descargado con ${apodosParaImprimir.length} hojas, una por niño.`
-          : 'PDF carta descargado y listo para imprimir en blanco y negro.',
+        opciones.hojasPorPagina === 2
+          ? `PDF carta horizontal descargado con ${paginasImpresion.length} ${paginasImpresion.length === 1 ? 'hoja' : 'hojas'} (2 fichas por hoja).`
+          : apodosParaImprimir.length > 1
+            ? `PDF carta descargado con ${apodosParaImprimir.length} hojas, una por niño.`
+            : 'PDF carta descargado y listo para imprimir en blanco y negro.',
       );
     } catch {
       setAviso('No pudimos armar el PDF directo en este navegador, así que puede usar el botón Imprimir y elegir Guardar como PDF.');
@@ -294,20 +380,44 @@ export function ArmadorFichas() {
   const etiquetaOtraIgual =
     contexto?.materia === 'Matemáticas' ? 'Otra igual con números nuevos' : 'Otra igual con ejercicios nuevos';
 
-  const apodoPrevia =
-    unaPorNino && ninos.length > 0 && !opciones.conRespuestas
-      ? ninos[Math.min(indicePreviaNino, ninos.length - 1)]?.apodo
-      : undefined;
+  const nombresMultiples = !opciones.conRespuestas && apodosParaImprimir.length > 1;
+  const apodoPrevia = nombresMultiples
+    ? apodosParaImprimir[Math.min(indicePreviaNino, apodosParaImprimir.length - 1)]
+    : apodosParaImprimir[0];
 
   return (
     <div className="fichas-pantalla">
       <div className="no-imprimir">
         <Encabezado
-          titulo="Armar una ficha"
-          meta="Elija el tema del pensum, el tipo de ficha y sus opciones para imprimir o descargar en hoja carta"
+          titulo="Armar ficha"
           volver={VOLVER}
           ilustracion="planear"
         />
+
+        <nav className="fichas-pasos" aria-label="Pasos para armar una ficha">
+          {(
+            [
+              { n: 1, label: 'Tema', id: 'ficha-paso-1' },
+              { n: 2, label: 'Tipo', id: 'ficha-paso-2' },
+              { n: 3, label: 'Opciones', id: 'ficha-paso-3' },
+            ] as const
+          ).map((p) => (
+            <button
+              key={p.n}
+              type="button"
+              className={`fichas-paso${pasoActivo === p.n ? ' fichas-paso--activo' : ''}`}
+              aria-current={pasoActivo === p.n ? 'step' : undefined}
+              onClick={() => {
+                setPasoActivo(p.n);
+                setPestanaMovil('opciones');
+                document.getElementById(p.id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }}
+            >
+              <span className="fichas-paso__num">{p.n}</span>
+              <span>{p.label}</span>
+            </button>
+          ))}
+        </nav>
 
         {/* En celular (< 1024 px): pestañas táctiles entre Opciones y Vista previa para evitar desbordes */}
         <div className="fichas-tabs-movil" role="tablist" aria-label="Vista del armador de fichas">
@@ -318,7 +428,7 @@ export function ArmadorFichas() {
             className={`fichas-tab${pestanaMovil === 'opciones' ? ' fichas-tab--activa' : ''}`}
             onClick={() => setPestanaMovil('opciones')}
           >
-            1. Opciones
+            Opciones
           </button>
           <button
             type="button"
@@ -327,7 +437,7 @@ export function ArmadorFichas() {
             className={`fichas-tab${pestanaMovil === 'previa' ? ' fichas-tab--activa' : ''}`}
             onClick={() => setPestanaMovil('previa')}
           >
-            2. Vista previa
+            Vista previa
           </button>
         </div>
 
@@ -336,17 +446,20 @@ export function ArmadorFichas() {
             const materiaActual = (['Matemáticas', 'Español', 'Inglés', 'Artística'].includes(pensum.materia)
               ? pensum.materia
               : 'Matemáticas') as MateriaFicha;
+            const matClave = claveMateria(materiaActual);
             const tiposDisponibles = tiposDeMateria(materiaActual);
             const periodos = porPeriodo(pensum);
+            const tipoMostrado = tiposDisponibles.find((t) => t.id === (tipoEnFoco ?? tipo)) ?? tiposDisponibles[0];
 
             return (
               <div className="fichas-rejilla">
                 {/* Columna de controles */}
                 <div className={`fichas-controles${pestanaMovil === 'previa' ? ' fichas-oculto-movil' : ''}`}>
-                  <Panel titulo="1. Materia, grado y tema">
+                  <div id="ficha-paso-1" onFocus={() => setPasoActivo(1)} onClick={() => setPasoActivo(1)}>
+                  <Panel titulo="1 · Tema">
                     <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={elegirPensum} />
                     <div className="campo">
-                      <label htmlFor="ficha-tema">Tema del pensum</label>
+                      <label htmlFor="ficha-tema">Tema</label>
                       <select
                         id="ficha-tema"
                         className="fichas-select"
@@ -377,25 +490,45 @@ export function ArmadorFichas() {
                       </select>
                     </div>
                   </Panel>
+                  </div>
 
-                  <Panel titulo="2. Tipo de ficha">
+                  <div id="ficha-paso-2" onFocus={() => setPasoActivo(2)} onClick={() => setPasoActivo(2)}>
+                  <Panel titulo="2 · Tipo de ficha">
                     <div className="fichas-tipos" role="group" aria-label="Tipo de ficha">
                       {tiposDisponibles.map((t) => (
                         <button
                           key={t.id}
                           type="button"
                           className="fichas-tipo-btn"
+                          data-materia={matClave}
                           aria-pressed={tipo === t.id}
-                          onClick={() => elegirTipo(t.id)}
+                          title={t.descripcion}
+                          onMouseEnter={() => setTipoEnFoco(t.id)}
+                          onMouseLeave={() => setTipoEnFoco(null)}
+                          onFocus={() => setTipoEnFoco(t.id)}
+                          onBlur={() => setTipoEnFoco(null)}
+                          onClick={() => {
+                            elegirTipo(t.id);
+                            setPasoActivo(2);
+                          }}
                         >
+                          <span className="fichas-tipo-btn__icono" aria-hidden="true">
+                            <Icono nombre={iconoTipoFicha(t.id)} tam={22} />
+                          </span>
                           <strong>{t.nombre}</strong>
-                          <span>{t.descripcion}</span>
                         </button>
                       ))}
                     </div>
+                    {tipoMostrado && (
+                      <p className="fichas-tipo-nota" role="status">
+                        {tipoMostrado.descripcion}
+                      </p>
+                    )}
                   </Panel>
+                  </div>
 
-                  <Panel titulo="3. Opciones de la ficha">
+                  <div id="ficha-paso-3" onFocus={() => setPasoActivo(3)} onClick={() => setPasoActivo(3)}>
+                  <Panel titulo="3 · Opciones">
                     {tipo === 'trazar-numeros' && (
                       <>
                         <div className="fichas-grupo">
@@ -693,9 +826,360 @@ export function ArmadorFichas() {
                         />
                       </>
                     )}
+
+                    {tipo === 'relacionar' && (
+                      <>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Modo de relación</span>
+                          <GrupoBotones<ModoRelacionar>
+                            etiqueta="Modo de relación"
+                            valores={['imagen-palabra', 'numero-cantidad', 'operacion-resultado', 'palabra-definicion']}
+                            valor={opciones.modoRelacionar}
+                            elegir={(v) => cambiarOpcion('modoRelacionar', v)}
+                            texto={(v) =>
+                              v === 'imagen-palabra'
+                                ? 'Imagen y palabra'
+                                : v === 'numero-cantidad'
+                                  ? 'Número y cantidad'
+                                  : v === 'operacion-resultado'
+                                    ? 'Operación y resultado'
+                                    : 'Palabra y definición'
+                            }
+                          />
+                        </div>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Cantidad de pares</span>
+                          <GrupoBotones
+                            etiqueta="Cantidad de pares"
+                            valores={[4, 6, 8] as const}
+                            valor={opciones.cantidad <= 4 ? 4 : opciones.cantidad <= 6 ? 6 : 8}
+                            elegir={(v) => cambiarOpcion('cantidad', v)}
+                            texto={(v) => `${v} pares`}
+                          />
+                        </div>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Dificultad</span>
+                          <GrupoBotones<Dificultad>
+                            etiqueta="Dificultad"
+                            valores={['basica', 'media', 'alta']}
+                            valor={opciones.dificultad}
+                            elegir={(v) => cambiarOpcion('dificultad', v)}
+                            texto={(v) => (v === 'basica' ? 'Básica' : v === 'media' ? 'Media' : 'Alta')}
+                          />
+                        </div>
+                      </>
+                    )}
+
+                    {tipo === 'secuencia-numerica' && (
+                      <>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Presentación</span>
+                          <GrupoBotones<ModoSecuencia>
+                            etiqueta="Presentación de la secuencia"
+                            valores={['fila', 'tren', 'camino', 'anterior-siguiente']}
+                            valor={opciones.modoSecuencia}
+                            elegir={(v) => cambiarOpcion('modoSecuencia', v)}
+                            texto={(v) =>
+                              v === 'fila'
+                                ? 'Fila'
+                                : v === 'tren'
+                                  ? 'Tren'
+                                  : v === 'camino'
+                                    ? 'Camino'
+                                    : 'Anterior y siguiente'
+                            }
+                          />
+                        </div>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Dificultad</span>
+                          <GrupoBotones<Dificultad>
+                            etiqueta="Dificultad de la secuencia"
+                            valores={['basica', 'media', 'alta']}
+                            valor={opciones.dificultad}
+                            elegir={(v) => cambiarOpcion('dificultad', v)}
+                            texto={(v) => (v === 'basica' ? 'Básica' : v === 'media' ? 'Media' : 'Alta')}
+                          />
+                        </div>
+                      </>
+                    )}
+
+                    {tipo === 'unir-puntos' && (
+                      <>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Silueta</span>
+                          <GrupoBotones<SiluetaPuntosId>
+                            etiqueta="Elegir silueta"
+                            valores={SILUETAS_PUNTOS.map((s) => s.id)}
+                            valor={opciones.siluetaPuntosId}
+                            elegir={(v) => cambiarOpcion('siluetaPuntosId', v)}
+                            texto={(id) => SILUETAS_PUNTOS.find((s) => s.id === id)?.nombre ?? id}
+                          />
+                        </div>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Dificultad</span>
+                          <GrupoBotones<Dificultad>
+                            etiqueta="Dificultad de puntos"
+                            valores={['basica', 'media', 'alta']}
+                            valor={opciones.dificultad}
+                            elegir={(v) => cambiarOpcion('dificultad', v)}
+                            texto={(v) => (v === 'basica' ? 'Básica' : v === 'media' ? 'Media' : 'Alta')}
+                          />
+                        </div>
+                        <CasillaFicha
+                          id="opt-renglon-puntos"
+                          etiqueta="Agregar renglón para nombrar la figura"
+                          marcado={opciones.renglonLibre}
+                          alCambiar={(v) => cambiarOpcion('renglonLibre', v)}
+                        />
+                      </>
+                    )}
+
+                    {tipo === 'completar-palabra' && (
+                      <div className="fichas-grupo">
+                        <span className="fichas-etiqueta">Dificultad</span>
+                        <GrupoBotones<Dificultad>
+                          etiqueta="Dificultad para completar"
+                          valores={['basica', 'media', 'alta']}
+                          valor={opciones.dificultad}
+                          elegir={(v) => cambiarOpcion('dificultad', v)}
+                          texto={(v) => (v === 'basica' ? 'Básica (4 palabras)' : v === 'media' ? 'Media (6 palabras)' : 'Alta (con distractores)')}
+                        />
+                      </div>
+                    )}
+
+                    {tipo === 'colorear-clave' && (
+                      <>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Etiquetas del mosaico</span>
+                          <GrupoBotones<ModoClave>
+                            etiqueta="Etiquetas del mosaico"
+                            valores={['figuras', 'silabas', 'numeros', 'palabras']}
+                            valor={opciones.modoClave}
+                            elegir={(v) => cambiarOpcion('modoClave', v)}
+                            texto={(v) =>
+                              v === 'figuras'
+                                ? 'Figuras'
+                                : v === 'silabas'
+                                  ? 'Sílabas'
+                                  : v === 'numeros'
+                                    ? 'Números'
+                                    : 'Palabras'
+                            }
+                          />
+                        </div>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Tamaño y dificultad</span>
+                          <GrupoBotones<Dificultad>
+                            etiqueta="Tamaño del mosaico"
+                            valores={['basica', 'media', 'alta']}
+                            valor={opciones.dificultad}
+                            elegir={(v) => cambiarOpcion('dificultad', v)}
+                            texto={(v) => (v === 'basica' ? '4×4 (3 colores)' : v === 'media' ? '5×5 (4 colores)' : '6×6 (5 colores)')}
+                          />
+                        </div>
+                      </>
+                    )}
+
+                    {tipo === 'texto-punteado' && (
+                      <>
+                        <div className="fichas-grupo">
+                          <label className="fichas-etiqueta" htmlFor="opt-texto-punteado">
+                            Texto para repasar (hasta 12 caracteres)
+                          </label>
+                          <input
+                            id="opt-texto-punteado"
+                            type="text"
+                            maxLength={12}
+                            className="fichas-input"
+                            value={opciones.textoPunteado}
+                            placeholder="Ej. a e i o u"
+                            onChange={(e) => cambiarOpcion('textoPunteado', e.target.value.slice(0, 12))}
+                          />
+                        </div>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Estilo del trazo</span>
+                          <GrupoBotones<EstiloPunteado>
+                            etiqueta="Estilo del texto punteado"
+                            valores={['puntos', 'fantasma']}
+                            valor={opciones.estiloPunteado}
+                            elegir={(v) => cambiarOpcion('estiloPunteado', v)}
+                            texto={(v) => (v === 'puntos' ? 'Puntillismo' : 'Trazo fantasma')}
+                          />
+                        </div>
+                        <div className="fichas-grupo">
+                          <span className="fichas-etiqueta">Tamaños y renglones</span>
+                          <GrupoBotones<Dificultad>
+                            etiqueta="Dificultad de texto punteado"
+                            valores={['basica', 'media', 'alta']}
+                            valor={opciones.dificultad}
+                            elegir={(v) => cambiarOpcion('dificultad', v)}
+                            texto={(v) => (v === 'basica' ? 'Grande' : v === 'media' ? 'Varios tamaños' : 'Más renglones libres')}
+                          />
+                        </div>
+                        <CasillaFicha
+                          id="opt-punteado-nombre"
+                          etiqueta="Usar el nombre del niño como texto punteado"
+                          detalle="Cuando escriba o pegue nombres abajo, cada hoja saldrá con ese nombre sin guardarlo."
+                          marcado={opciones.usarNombreEnPunteado}
+                          alCambiar={(v) => cambiarOpcion('usarNombreEnPunteado', v)}
+                        />
+                      </>
+                    )}
                   </Panel>
 
-                  <Panel titulo="4. Tinta y copias">
+                  <Panel titulo="4. Formato, encabezado y copias">
+                    <div className="fichas-grupo">
+                      <span className="fichas-etiqueta">Hojas por página</span>
+                      <GrupoBotones<HojasPorPagina>
+                        etiqueta="Hojas por página"
+                        valores={[1, 2]}
+                        valor={opciones.hojasPorPagina}
+                        elegir={(v) => cambiarOpcion('hojasPorPagina', v)}
+                        texto={(v) => (v === 1 ? '1 por hoja (vertical)' : '2 iguales por hoja (para cortar)')}
+                      />
+                    </div>
+
+                    <div className="fichas-grupo">
+                      <label className="fichas-etiqueta" htmlFor="enc-institucion">
+                        Encabezado institucional (solo en este navegador)
+                      </label>
+                      <input
+                        id="enc-institucion"
+                        type="text"
+                        className="fichas-input"
+                        placeholder="Nombre de la institución"
+                        value={encabezado.institucion}
+                        onChange={(e) => actualizarEncabezado('institucion', e.target.value)}
+                      />
+                      <div className="fichas-grid-2">
+                        <input
+                          type="text"
+                          className="fichas-input"
+                          aria-label="Grado o grupo"
+                          placeholder="Grado / grupo"
+                          value={encabezado.gradoGrupo}
+                          onChange={(e) => actualizarEncabezado('gradoGrupo', e.target.value)}
+                        />
+                        <input
+                          type="text"
+                          className="fichas-input"
+                          aria-label="Periodo"
+                          placeholder="Periodo (ej. Periodo 1)"
+                          value={encabezado.periodo}
+                          onChange={(e) => actualizarEncabezado('periodo', e.target.value)}
+                        />
+                      </div>
+                      <div className="fichas-logo-fila">
+                        {encabezado.logoDataUrl && (
+                          <img className="fichas-logo-previa" src={encabezado.logoDataUrl} alt="Logo institucional" />
+                        )}
+                        <label className="fichas-archivo-label">
+                          {encabezado.logoDataUrl ? 'Cambiar logo' : 'Subir logo opcional'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => {
+                              void subirLogo(e.target.files?.[0]);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                        {encabezado.logoDataUrl && (
+                          <Boton
+                            variante="texto"
+                            onClick={() => actualizarEncabezado('logoDataUrl', undefined)}
+                          >
+                            Quitar logo
+                          </Boton>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="fichas-grupo">
+                      <span className="fichas-etiqueta">Nombre del niño (no se guarda en servidores)</span>
+                      <GrupoBotones<ModoNombreNino>
+                        etiqueta="Cómo mostrar el nombre del niño"
+                        valores={['blanco', 'unico', 'lista', 'grupo']}
+                        valor={modoNombre}
+                        elegir={(v) => {
+                          setModoNombre(v);
+                          setIndicePreviaNino(0);
+                        }}
+                        texto={(v) =>
+                          v === 'blanco'
+                            ? 'Línea en blanco'
+                            : v === 'unico'
+                              ? 'Un nombre'
+                              : v === 'lista'
+                                ? 'Pegar lista'
+                                : 'De mi grupo'
+                        }
+                      />
+                      {modoNombre === 'unico' && (
+                        <input
+                          type="text"
+                          className="fichas-input"
+                          aria-label="Nombre del niño para la hoja"
+                          placeholder="Escriba el nombre solo para esta impresión"
+                          value={nombreUnico}
+                          onChange={(e) => setNombreUnico(e.target.value)}
+                        />
+                      )}
+                      {modoNombre === 'lista' && (
+                        <div className="fichas-ninos-caja">
+                          <textarea
+                            className="fichas-textarea"
+                            aria-label="Lista de nombres (uno por línea)"
+                            placeholder="Pegue aquí un nombre por línea; solo vive en este navegador mientras imprime."
+                            value={textoListaNombres}
+                            onChange={(e) => {
+                              setTextoListaNombres(e.target.value);
+                              setIndicePreviaNino(0);
+                            }}
+                          />
+                          <p className="meta">
+                            {listaNombresPegada.length > 0
+                              ? `Saldrán ${paginasImpresion.length} ${paginasImpresion.length === 1 ? 'hoja' : 'hojas'} para ${listaNombresPegada.length} ${listaNombresPegada.length === 1 ? 'nombre' : 'nombres'}.`
+                              : 'Mientras la lista esté vacía, la hoja saldrá con la línea de nombre en blanco.'}
+                          </p>
+                        </div>
+                      )}
+                      {modoNombre === 'grupo' && (
+                        <div className="fichas-ninos-caja">
+                          {grupos === null ? (
+                            <p className="meta">Cargando sus grupos…</p>
+                          ) : grupos.length === 0 ? (
+                            <p className="meta">
+                              Todavía no tiene grupos con niños cargados en este aparato, así que la hoja saldrá con el renglón de nombre en blanco.
+                            </p>
+                          ) : (
+                            <>
+                              <div className="armar-opciones" role="group" aria-label="Elegir grupo">
+                                {grupos.map((g) => (
+                                  <button
+                                    key={g.id}
+                                    type="button"
+                                    className="boton boton--secundario"
+                                    aria-pressed={grupoId === g.id}
+                                    onClick={() => setGrupoId(g.id)}
+                                  >
+                                    {g.nombre}
+                                  </button>
+                                ))}
+                              </div>
+                              <p className="meta">
+                                {cargandoNinos
+                                  ? 'Leyendo los apodos del grupo…'
+                                  : ninos.length > 0
+                                    ? `Saldrán ${paginasImpresion.length} ${paginasImpresion.length === 1 ? 'hoja' : 'hojas'} para ${ninos.length} niños.`
+                                    : 'Este grupo todavía no tiene niños activos.'}
+                              </p>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
                     <CasillaFicha
                       id="opt-tinta"
                       etiqueta="Ahorrar tinta (blanco y negro)"
@@ -712,48 +1196,8 @@ export function ArmadorFichas() {
                         alCambiar={(v) => cambiarOpcion('conRespuestas', v)}
                       />
                     )}
-                    <CasillaFicha
-                      id="opt-una-por-nino"
-                      etiqueta="Una por niño"
-                      detalle="Saca una hoja con el apodo de cada niño de su grupo; las hojas no se guardan."
-                      marcado={unaPorNino}
-                      alCambiar={setUnaPorNino}
-                    />
-                    {unaPorNino && (
-                      <div className="fichas-ninos-caja">
-                        {grupos === null ? (
-                          <p className="meta">Cargando sus grupos…</p>
-                        ) : grupos.length === 0 ? (
-                          <p className="meta">
-                            Todavía no tiene grupos con niños cargados en este aparato, así que la hoja saldrá con el renglón de nombre en blanco.
-                          </p>
-                        ) : (
-                          <>
-                            <div className="armar-opciones" role="group" aria-label="Elegir grupo">
-                              {grupos.map((g) => (
-                                <button
-                                  key={g.id}
-                                  type="button"
-                                  className="boton boton--secundario"
-                                  aria-pressed={grupoId === g.id}
-                                  onClick={() => setGrupoId(g.id)}
-                                >
-                                  {g.nombre}
-                                </button>
-                              ))}
-                            </div>
-                            <p className="meta">
-                              {cargandoNinos
-                                ? 'Leyendo los apodos del grupo…'
-                                : ninos.length > 0
-                                  ? `Saldrán ${ninos.length} hojas carta, una con el apodo de cada niño.`
-                                  : 'Este grupo todavía no tiene niños activos.'}
-                            </p>
-                          </>
-                        )}
-                      </div>
-                    )}
                   </Panel>
+                  </div>
 
                   {/* Acciones rápidas también al final de opciones en celular */}
                   <div className="fichas-acciones-movil">
@@ -769,8 +1213,12 @@ export function ArmadorFichas() {
                   </div>
                 </div>
 
-                {/* Columna de vista previa en vivo */}
-                <div className={`fichas-previa${pestanaMovil === 'opciones' ? ' fichas-oculto-movil' : ''}`}>
+                {/* Columna de vista previa en vivo (widget principal) */}
+                <section
+                  className={`widget fichas-previa fichas-previa-widget${pestanaMovil === 'opciones' ? ' fichas-oculto-movil' : ''}`}
+                  data-materia={matClave}
+                  aria-label="Vista previa de la ficha"
+                >
                   <div className="fichas-barra-acciones">
                     <Boton variante="primario" icono="imprimir" onClick={imprimir} disabled={!ficha}>
                       Imprimir
@@ -789,7 +1237,7 @@ export function ArmadorFichas() {
                     </p>
                   )}
 
-                  {unaPorNino && ninos.length > 1 && !opciones.conRespuestas && (
+                  {nombresMultiples && (
                     <div className="fichas-navegar-ninos">
                       <Boton
                         variante="texto"
@@ -800,13 +1248,13 @@ export function ArmadorFichas() {
                         Anterior
                       </Boton>
                       <span className="meta">
-                        Hoja {indicePreviaNino + 1} de {ninos.length} · {apodoPrevia}
+                        Hoja {indicePreviaNino + 1} de {apodosParaImprimir.length} · {apodoPrevia}
                       </span>
                       <Boton
                         variante="texto"
                         icono="siguiente"
-                        disabled={indicePreviaNino >= ninos.length - 1}
-                        onClick={() => setIndicePreviaNino((i) => Math.min(ninos.length - 1, i + 1))}
+                        disabled={indicePreviaNino >= apodosParaImprimir.length - 1}
+                        onClick={() => setIndicePreviaNino((i) => Math.min(apodosParaImprimir.length - 1, i + 1))}
                       >
                         Siguiente
                       </Boton>
@@ -814,25 +1262,39 @@ export function ArmadorFichas() {
                   )}
 
                   {ficha ? (
-                    <div className="ficha-marco">
-                      <HojaFicha ficha={ficha} apodoNino={apodoPrevia} />
+                    <div className={`ficha-marco${opciones.hojasPorPagina === 2 ? ' ficha-marco--doble' : ''}`}>
+                      <HojaImprimible
+                        ficha={ficha}
+                        hojasPorPagina={opciones.hojasPorPagina}
+                        apodoIzq={apodoPrevia}
+                        encabezado={encabezado}
+                      />
                     </div>
                   ) : (
                     <p className="sec">Preparando la vista previa de la hoja…</p>
                   )}
-                </div>
+                </section>
               </div>
             );
           }}
         </Cargado>
       </div>
 
-      {/* Área dedicada solo a impresión: una hoja carta exacta (o una por niño del grupo) */}
+      {/* Área dedicada solo a impresión: 1 por hoja vertical o 2 iguales por hoja horizontal */}
       {ficha && (
         <div className="ficha-impresion" aria-hidden="true">
-          {apodosParaImprimir.map((apodo, idx) => (
-            <div key={idx} className="ficha-impresion__pagina">
-              <HojaFicha ficha={ficha} apodoNino={apodo} />
+          {paginasImpresion.map((pag, idx) => (
+            <div
+              key={idx}
+              className={`ficha-impresion__pagina${opciones.hojasPorPagina === 2 ? ' ficha-impresion__pagina--dos' : ''}`}
+            >
+              <HojaImprimible
+                ficha={ficha}
+                hojasPorPagina={opciones.hojasPorPagina}
+                apodoIzq={pag.izq}
+                apodoDer={pag.der}
+                encabezado={encabezado}
+              />
             </div>
           ))}
         </div>

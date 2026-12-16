@@ -110,13 +110,13 @@ TEMAS = [
         ],
         "frases": [
             "\"A mayor cantidad de agua en la botella, menor es la columna de aire y el tono resulta más agudo al soplar.\"",
-            "\"Al golpear suavemente el cristal con una baqueta de madera, la botella con más agua suena más grave.\"",
+            "\"Al golpear suavemente una botella plástica rígida o un vaso de plástico grueso con una baqueta de madera, el recipiente con más agua suena más grave, como se comprueba también cuando el docente hace la demostración con vidrio.\"",
             "\"Ajustamos el nivel de líquido en cada vaso midiendo con una regla hasta obtener la escala notas Do, Re, Mi.\"",
             "\"La acústica nos demuestra que la altura del tono depende de las dimensiones del cuerpo que vibra.\"",
         ],
         "errores": [
-            ("Cree que más agua siempre produce un sonido más agudo sin distinguir entre soplar y percutir", "Confusión entre la vibración de la columna de aire y la vibración del cristal con agua", "Demuestre la diferencia: al soplar vibra el aire; al percutir vibra la masa de cristal y agua."),
-            ("Golpea los recipientes de cristal con fuerza excesiva arriesgando el material", "Falta de control motriz en la percusión acustica", "Use cucharitas de plástico o palillos de madera suave y enseñe el toque rebotado."),
+            ("Cree que más agua siempre produce un sonido más agudo sin distinguir entre soplar y percutir", "Confusión entre la vibración de la columna de aire y la vibración del recipiente con agua", "Demuestre la diferencia con un vaso de vidrio manipulado solo por el docente y luego repitan con vasos de plástico grueso: al soplar vibra el aire, mientras que al percutir vibra la masa del recipiente y el agua."),
+            ("Golpea las botellas plásticas rígidas o los vasos de plástico grueso con fuerza excesiva deformando el sonido", "Falta de control motriz en la percusión acústica", "Use botellas plásticas rígidas o vasos de plástico grueso con cucharitas de plástico o palillos de madera suave, reserve el vidrio solo para demostración del docente y enseñe el toque rebotado."),
             ("No percibe la diferencia entre dos tonos cercanos en la afinación", "Discriminación auditiva en desarrollo", "Guíe el oído cantando el tono grave con voz profunda y el agudo con voz de cabeza."),
         ],
         "entorno": [
@@ -155,7 +155,7 @@ TEMAS = [
         "fichas": [
             {"titulo": "Midiendo el tono", "consigna": "Une con una línea el recipiente con su tono correspondiente (grave o agudo) según el volumen de agua", "iconos": ["iconos/1f508.svg", "iconos/1f4a7.svg"],
              "imagenes": [{"columnas": 2, "items": [("iconos/1f4a7.svg", "vaso lleno (tono grave al percutir)"), ("iconos/1f3b5.svg", "vaso casi vacío (tono agudo)")]}],
-             "guion": "\"Recuerden: al percutir el cristal, a mayor volumen de líquido el sonido es más grave.\"",
+             "guion": "\"Recuerden: al percutir las botellas plásticas rígidas o los vasos de plástico grueso, a mayor volumen de líquido el sonido es más grave.\"",
              "clave": "Asociación exacta entre volumen de líquido y cualidad del tono."},
             {"titulo": "La escala de cristal", "consigna": "Ordena de 1 a 4 los recipientes para formar una escala ascendente del tono más grave al más agudo", "iconos": ["iconos/1f3bc.svg", "iconos/270f.svg"],
              "imagenes": [{"columnas": 4, "items": [("iconos/1f4a7.svg", "vaso 100%"), ("iconos/1f4a7.svg", "vaso 75%"), ("iconos/1f4a7.svg", "vaso 50%"), ("iconos/1f4a7.svg", "vaso 25%")]}],
@@ -163,7 +163,7 @@ TEMAS = [
              "clave": "Secuencia correcta de numeración para la escala musical."},
         ],
         "decir": {"titulo": "Mi escala acústica", "consigna": "Interpreta una secuencia de tres notas con tus vasos afinados y explica el tono a tu compañero.", "iconos": ["iconos/1f508.svg", "iconos/1f91d.svg"],
-                  "frases": ["\"Construí una escala melódica afinando el volumen de agua en cada vaso.\"", "\"El sonido se produce por la vibración del líquido y el cristal al recibir el impacto.\"", "\"El tono es más agudo en el recipiente que tiene menos agua porque la vibración es más rápida.\""],
+                  "frases": ["\"Construí una escala melódica afinando el volumen de agua en cada vaso.\"", "\"El sonido se produce por la vibración del líquido y del recipiente de plástico grueso al recibir el impacto.\"", "\"El tono es más agudo en el recipiente que tiene menos agua porque la vibración es más rápida.\""],
                   "turnos": "Un estudiante percute dos tonos en su botellófono mientras su compañero adivina cuál es más agudo y explica la razón física, y luego cambian.",
                   "docente": "Evalúe el vocabulario científico y musical: acústica, tono agudo/grave, escala diatónica, volumen y vibración sonora."},
         "prueba": {"intro": "Goma nos invita a descubrir la física del sonido y la acústica, así que escucha cada consigna que el docente leerá dos veces.",

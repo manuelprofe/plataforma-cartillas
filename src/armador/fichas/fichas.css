@@ -6,6 +6,49 @@
   min-width: 0;
 }
 
+/* Indicador de pasos (1 Tema · 2 Tipo · 3 Opciones) */
+.fichas-pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-2);
+  margin-bottom: var(--e-4);
+}
+.fichas-paso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 48px;
+  padding: 0 var(--e-3);
+  border-radius: var(--r-widget, 12px);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  color: var(--a-texto-2);
+  font: 700 14.5px / 1.2 var(--f-titulo);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fichas-paso__num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--a-hundido);
+  color: var(--a-tinta);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex: none;
+}
+.fichas-paso--activo {
+  border-color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+  color: var(--a-tinta);
+}
+.fichas-paso--activo .fichas-paso__num {
+  background: var(--a-tinta);
+  color: #fff;
+}
+
 /* Pestañas en celular para alternar entre Opciones y Vista previa sin desbordes */
 .fichas-tabs-movil {
   display: grid;
@@ -72,12 +115,16 @@
     display: flex;
   }
   .fichas-rejilla {
-    grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+    grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
   }
   .fichas-previa {
     position: sticky;
     top: calc(var(--alto-barra) + var(--e-4));
   }
+}
+
+.fichas-previa-widget {
+  padding: var(--e-4);
 }
 
 .fichas-select {
@@ -92,39 +139,57 @@
 }
 
 .fichas-tipos {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e-2);
 }
 
 .fichas-tipo-btn {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  gap: var(--e-2);
   width: 100%;
-  min-height: var(--toque);
+  min-height: 84px;
   padding: var(--e-3);
   text-align: left;
   border: 1.5px solid var(--a-linea-fuerte);
-  border-radius: var(--r-control);
+  border-radius: var(--r-widget, 12px);
   background: var(--a-superficie);
   color: var(--a-texto);
   font: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--m-rapido) var(--m-curva), background-color var(--m-rapido) var(--m-curva), transform var(--m-rapido) var(--m-curva);
+}
+.fichas-tipo-btn__icono {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--mat-suave, var(--a-tinta-suave));
+  color: var(--mat-color, var(--a-tinta));
+  display: grid;
+  place-items: center;
+  flex: none;
 }
 .fichas-tipo-btn strong {
   color: var(--a-tinta);
-  font-weight: 700;
-}
-.fichas-tipo-btn span {
-  font-size: var(--t-meta);
-  line-height: var(--l-meta);
-  color: var(--a-texto-2);
+  font: 700 14px / 1.25 var(--f-titulo);
+  overflow-wrap: anywhere;
 }
 .fichas-tipo-btn[aria-pressed='true'] {
+  background: var(--mat-suave, var(--a-hundido));
+  border-color: var(--mat-color, var(--a-tinta));
+  box-shadow: inset 0 0 0 1px var(--mat-color, var(--a-tinta));
+}
+.fichas-tipo-nota {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--a-texto-2);
+  padding: var(--e-2) var(--e-3);
+  border-radius: 10px;
   background: var(--a-hundido);
-  border-color: var(--a-tinta);
-  box-shadow: inset 0 0 0 1px var(--a-tinta);
 }
 
 .fichas-grupo {
@@ -186,7 +251,7 @@
 
 .ficha-marco {
   width: 100%;
-  max-width: 720px;
+  max-width: 820px;
   margin: 0 auto;
   container-type: inline-size;
   background: #fff;
@@ -225,13 +290,53 @@
   gap: 2cqw;
   min-width: 0;
 }
+.ficha-hoja__cab-texto {
+  min-width: 0;
+}
+.ficha-hoja__logo {
+  width: 7cqw;
+  height: 7cqw;
+  object-fit: contain;
+  flex: none;
+}
+.ficha-hoja--tinta .ficha-hoja__logo {
+  filter: grayscale(100%) contrast(115%);
+}
+.ficha-hoja__institucion {
+  font-family: var(--f-ui);
+  font-size: 1.9cqw;
+  font-weight: 800;
+  color: #111;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
 .ficha-hoja__personaje {
   width: 6.5cqw;
   height: 6.5cqw;
   object-fit: contain;
   flex: none;
 }
-.ficha-hoja--tinta .ficha-hoja__personaje {
+.ficha-hoja--tinta .ficha-hoja__cab-texto {
+  min-width: 0;
+}
+.ficha-hoja__logo {
+  width: 7cqw;
+  height: 7cqw;
+  object-fit: contain;
+  flex: none;
+}
+.ficha-hoja--tinta .ficha-hoja__logo {
+  filter: grayscale(100%) contrast(115%);
+}
+.ficha-hoja__institucion {
+  font-family: var(--f-ui);
+  font-size: 1.9cqw;
+  font-weight: 800;
+  color: #111;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.ficha-hoja__personaje {
   filter: grayscale(100%) contrast(115%);
 }
 .ficha-hoja__marca {
@@ -803,7 +908,470 @@
   padding-left: 1cqw;
 }
 
-/* ---------- Impresión: una hoja carta exacta por ficha, sin desbordes ---------- */
+/* ---------- Controles tanda 2a (encabezado institucional, nombres y texto punteado) ---------- */
+
+.fichas-input,
+.fichas-textarea {
+  width: 100%;
+  min-height: var(--toque);
+  padding: var(--e-2) var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  color: var(--a-texto);
+  font: inherit;
+  box-sizing: border-box;
+}
+.fichas-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.4;
+}
+.fichas-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--e-2);
+}
+.fichas-logo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+.fichas-logo-previa {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border: 1px solid var(--a-linea);
+  border-radius: 8px;
+  background: #fff;
+  padding: 2px;
+}
+.fichas-archivo-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  color: var(--a-tinta);
+  font-weight: 600;
+  cursor: pointer;
+}
+.fichas-archivo-label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- 2 iguales por hoja (carta horizontal 11 / 8.5 con línea de corte al centro) ---------- */
+
+.ficha-marco--doble {
+  max-width: 920px;
+}
+.ficha-hoja-doble {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: 1.8cqw;
+  width: 100%;
+  aspect-ratio: 11 / 8.5;
+  padding: 1.4cqw;
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.ficha-hoja-doble__mitad {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ficha-hoja-doble__mitad .ficha-hoja {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  padding: 3.4cqw 4cqw 2.8cqw;
+  gap: 1.8cqw;
+}
+.ficha-hoja-doble__corte {
+  width: 0;
+  height: 100%;
+  border-left: 1.5px dashed #aaa;
+  justify-self: center;
+}
+
+/* ---------- Tanda 2a: Relacionar con líneas ---------- */
+
+.ficha-unir--rel {
+  grid-template-columns: minmax(0, 1.15fr) 14cqw minmax(0, 1.15fr);
+}
+.ficha-unir--denso .ficha-unir__izq,
+.ficha-unir--denso .ficha-unir__der {
+  min-height: 8.2cqw;
+}
+.ficha-unir--denso .ficha-unir__izq img {
+  width: 8cqw;
+  height: 8cqw;
+}
+.ficha-rel-cantidad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6cqw;
+  max-width: 26cqw;
+}
+.ficha-rel-cantidad img {
+  width: 4.2cqw !important;
+  height: 4.2cqw !important;
+}
+.ficha-rel-punto {
+  display: inline-block;
+  width: 2.3cqw;
+  height: 2.3cqw;
+  border-radius: 50%;
+  border: 0.28cqw solid #111;
+  background: #111;
+}
+.ficha-rel-caja {
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 1cqw 1.8cqw;
+  border: 0.22cqw solid #222;
+  border-radius: 1cqw;
+  font-size: 2.4cqw;
+  font-weight: 700;
+  text-align: center;
+}
+.ficha-rel-mini {
+  width: 5cqw !important;
+  height: 5cqw !important;
+}
+.ficha-rel-der {
+  display: inline-flex;
+  align-items: center;
+  padding: 1cqw 1.8cqw;
+  border: 0.22cqw solid #222;
+  border-radius: 1cqw;
+  font-size: 2.5cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ficha-rel-der--def {
+  font-size: 1.85cqw;
+  font-weight: 600;
+  padding: 0.9cqw 1.3cqw;
+}
+
+/* ---------- Tanda 2a: Secuencia numérica ---------- */
+
+.ficha-sec-lista {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 2.2cqw;
+  height: 100%;
+}
+.ficha-sec-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+}
+.ficha-sec-etiqueta {
+  font-family: var(--f-ui);
+  font-size: 1.7cqw;
+  font-weight: 700;
+  color: #444;
+}
+.ficha-sec-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6cqw;
+}
+.ficha-sec-celda-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  flex: 1;
+}
+.ficha-sec-casilla {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-width: 7cqw;
+  height: 8.5cqw;
+  border: 0.25cqw solid #111;
+  border-radius: 1cqw;
+  font-size: 2.7cqw;
+  font-weight: 700;
+  background: #f3f3f3;
+}
+.ficha-sec-casilla--hueco {
+  background: #fff;
+  border-style: dashed;
+}
+.ficha-sec-casilla--centro {
+  background: #eaeaea;
+}
+.ficha-sec-casilla--redonda {
+  border-radius: 50%;
+  width: 9.5cqw;
+  height: 9.5cqw;
+  flex: none;
+}
+.ficha-sec-flecha {
+  font-size: 2.2cqw;
+  font-weight: 700;
+  color: #555;
+  flex: none;
+}
+.ficha-tren {
+  display: flex;
+  align-items: flex-end;
+  gap: 1cqw;
+}
+.ficha-tren__loco {
+  width: 11cqw;
+  flex: none;
+}
+.ficha-tren__loco svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ficha-tren__vagon {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4cqw;
+}
+.ficha-tren__vagon .ficha-sec-casilla {
+  width: 100%;
+  height: 8.2cqw;
+}
+.ficha-tren__ruedas {
+  display: flex;
+  justify-content: space-around;
+  width: 75%;
+}
+.ficha-tren__ruedas span {
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  border: 0.24cqw solid #111;
+}
+.ficha-camino {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2cqw;
+  height: 100%;
+}
+.ficha-camino__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8cqw;
+}
+.ficha-camino__paso {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+}
+.ficha-camino__giro {
+  text-align: right;
+  padding-right: 4cqw;
+  font-size: 3cqw;
+  font-weight: 700;
+  color: #444;
+}
+.ficha-antsig-rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4cqw 3cqw;
+  align-content: center;
+  height: 100%;
+}
+.ficha-antsig-item {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1cqw;
+  align-items: center;
+}
+
+/* ---------- Tanda 2a: Completar palabra ---------- */
+
+.ficha-completar {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  height: 100%;
+}
+.ficha-banco-silabas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2cqw;
+  padding: 1.4cqw;
+  border: 0.22cqw solid #333;
+  border-radius: 1.2cqw;
+}
+.ficha-banco-chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 8cqw;
+  padding: 0.8cqw 1.8cqw;
+  border: 0.24cqw solid #111;
+  border-radius: 1cqw;
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+.ficha-banco-chip--c0 { background: #fee2e2; }
+.ficha-banco-chip--c1 { background: #dbeafe; }
+.ficha-banco-chip--c2 { background: #fef9c3; }
+.ficha-banco-chip--c3 { background: #dcfce7; }
+.ficha-banco-chip--c4 { background: #ffedd5; }
+.ficha-banco-chip--c5 { background: #f3e8ff; }
+.ficha-hoja--tinta .ficha-banco-chip {
+  background: #fff;
+}
+.ficha-completar-rejilla {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2cqw;
+  align-content: center;
+}
+.ficha-completar-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  padding: 1.6cqw;
+  border: 0.22cqw solid #222;
+  border-radius: 1.2cqw;
+}
+.ficha-completar-img img {
+  width: 13cqw;
+  height: 13cqw;
+  object-fit: contain;
+}
+.ficha-completar-palabra {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3cqw;
+  font-size: 3cqw;
+  font-weight: 700;
+}
+
+/* ---------- Tanda 2a: Colorear con clave ---------- */
+
+.ficha-clave-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.2cqw;
+  height: 100%;
+}
+.ficha-clave-barra {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2cqw;
+  padding: 1.2cqw;
+  border: 0.22cqw solid #222;
+  border-radius: 1.2cqw;
+}
+.ficha-clave-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0.6cqw 1.2cqw;
+  border: 0.18cqw solid #555;
+  border-radius: 0.8cqw;
+  font-size: 2cqw;
+}
+.ficha-clave-muestra {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 0.4cqw;
+  border: 0.22cqw solid #111;
+  flex: none;
+}
+.ficha-clave-color {
+  font-family: var(--f-ui);
+  font-weight: 700;
+}
+.ficha-forma-svg {
+  width: 4.5cqw;
+  height: 4.5cqw;
+  display: block;
+}
+.ficha-clave-item .ficha-forma-svg {
+  width: 3.2cqw;
+  height: 3.2cqw;
+}
+.ficha-mosaico {
+  width: 100%;
+  max-width: 68cqw;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  border: 0.28cqw solid #111;
+}
+.ficha-mosaico-celda {
+  display: grid;
+  place-items: center;
+  border: 0.16cqw solid #333;
+  font-size: 2.3cqw;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.4cqw;
+}
+
+/* ---------- Tanda 2a: Texto punteado (puntillismo / trazo fantasma) ---------- */
+
+.ficha-punteado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1.4cqw;
+  height: 100%;
+}
+.ficha-punteado-fila {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.ficha-punteado-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ficha-punteado-fila--grande .ficha-punteado-svg {
+  max-height: 18cqw;
+}
+.ficha-punteado-fila--mediano .ficha-punteado-svg {
+  max-height: 14.5cqw;
+}
+.ficha-punteado-fila--pequeno .ficha-punteado-svg {
+  max-height: 11.5cqw;
+}
+
+/* ---------- Impresión: 1 por hoja (carta vertical) o 2 iguales por hoja (carta horizontal) ---------- */
 
 .ficha-impresion {
   display: none;
@@ -812,6 +1380,11 @@
 @page {
   size: letter portrait;
   margin: 10mm;
+}
+
+@page horizontal {
+  size: letter landscape;
+  margin: 8mm;
 }
 
 @media print {
@@ -839,5 +1412,27 @@
     padding: 4mm 5mm 3mm;
     border: 0;
     box-shadow: none;
+  }
+  .ficha-impresion__pagina--dos {
+    page: horizontal;
+    width: 263.4mm;
+    height: 199.9mm;
+    overflow: hidden;
+  }
+  .ficha-impresion__pagina--dos .ficha-hoja-doble {
+    width: 263.4mm;
+    height: 199.9mm;
+    aspect-ratio: auto;
+    padding: 0;
+    gap: 5mm;
+  }
+  .ficha-impresion__pagina--dos .ficha-hoja-doble__mitad {
+    width: 128.7mm;
+    height: 199.9mm;
+  }
+  .ficha-impresion__pagina--dos .ficha-hoja-doble__mitad .ficha-hoja {
+    width: 128.7mm;
+    height: 199.9mm;
+    padding: 3.5mm 4mm 2.5mm;
   }
 }

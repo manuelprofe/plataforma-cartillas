@@ -1,0 +1,16 @@
+# E16 · Correcciones reales de Artística tras la revisión de NotebookLM
+
+Ya verifiqué cada punto contra el texto. Edita SOLO los archivos `docs/pedagogia/materiales/artistica-N.py` y `artistica-N-b.py` (y `docs/pedagogia/pensum/artistica.md` donde se indica). No corras comandos ni toques otros archivos. Redacta con conectores, sin frases cortas con punto seguido. Haz el cambio mínimo en cada punto y no reescribas lo demás.
+
+1. `artistica-3.py` (≈ líneas 116 y 176): la errata «rpidas» debe decir «rápidas».
+2. `artistica-3.py` (≈ líneas 108 y 109), palabras clave: la blanca dice «Medio tiempo entero (1/2) que dura 2 pulsos» y la negra «Un cuarto del tiempo entero (1/4) que dura 1 pulso». Corrígelas a: blanca, «mitad de la redonda (1/2), que dura 2 pulsos»; negra, «cuarta parte de la redonda (1/4), que dura 1 pulso».
+3. `artistica-1-b.py` (≈ línea 286): «Pega primero la hoja grande al fondo (primer plano)…». El fondo es el plano de atrás y el primer plano es lo que queda adelante. Corrige la frase para que diga «fondo» donde corresponde, sin cambiar el resto de la actividad.
+4. `artistica-0.py` (≈ línea 116): «Agrupa los botones de la caja por su color». A los 5 años, los botones sueltos son un riesgo de atragantamiento. Cámbialos por «tapas plásticas grandes de botella». Haz lo mismo en cualquier otra mención de botones sueltos de Transición.
+5. `artistica-0.py` (≈ líneas 214, 236 y 266): las maracas con semillas deben indicar que el docente deja las botellas selladas antes de entregarlas.
+6. `artistica-0.py` (≈ línea 131), campo `prepara`: dice «las combinaciones cromáticas de artes de primero», un tema que no existe. Cámbialo por «el tema "Puntos, líneas y huellas" de primero» (comprueba en `artistica-1.py` y `artistica-1-b.py` el nombre exacto del tema de primero que mejor continúe esta unidad).
+7. `artistica-0.py` (≈ líneas 114, 158 y 160): la frase y la ficha dicen que las uvas son azules y mandan colorearlas así. Cambia la fruta azul por una que sí tenga ese color (por ejemplo, «los arándanos» o «la flor de la jacaranda») y deja libre la elección del color en una parte de la lámina.
+8. `artistica-5-b.py` (≈ líneas 113, 118 y 119): se golpean recipientes de «cristal» con baqueta. Cámbialo por botellas plásticas rígidas o vasos de plástico grueso, y deja el vidrio solo como demostración que hace el docente.
+9. Tijeras: en `artistica-1-b.py`, `artistica-2-b.py` (≈ línea 228), `artistica-3-b.py` (≈ línea 57) y `artistica-4-b.py` (≈ líneas 65, 237 y 238) donde diga «tijeras» sin más, escribe «tijeras de punta roma».
+10. `docs/pedagogia/pensum/artistica.md` (≈ líneas 88, 108, 322 y 496): los desempeños «expresa agrado…», «participa con entusiasmo…», «comprende la transición entre una superficie plana…» y «comprende el ensamble de módulos…» miden estados internos. Reescríbelos como conductas observables («verbaliza sus preferencias…», «se integra en las dinámicas del grupo…», «explica oralmente o muestra con un plegado…», «ensambla con precisión módulos idénticos…»). Los desempeños también están en `public/cartillas/artistica-N/pensum.json`: NO los toques, yo regenero.
+
+Al terminar, repórtame en una lista qué punto tocaste, en qué archivo y línea, y cuál no pudiste hacer.

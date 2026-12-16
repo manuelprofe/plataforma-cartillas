@@ -54,7 +54,7 @@ TEMAS = [
         "clases": {
             1: {"titulo": "Clase 1: descubriendo los tres planos", "momentos": [
                 (5, "**Saludo de la montaña.** Extender los brazos hacia arriba imitando picos lejanos y bajarlos al frente como árboles cercanos", "hacer", "Cuerpo y espacio", "Reconocimiento kinestésico de la distancia", "Igual"),
-                (10, "**Superposición de planos.** Organizar piezas de papel sobre una mesa en tres capas (fondo, medio y frente)", "hacer", "Papeles de colores, tijeras", "Comprensión de la profundidad por capas", "Igual: taller plástico", ["guia"]),
+                (10, "**Superposición de planos.** Organizar piezas de papel sobre una mesa en tres capas (fondo, medio y frente)", "hacer", "Papeles de colores, tijeras de punta roma", "Comprensión de la profundidad por capas", "Igual: taller plástico", ["guia"]),
                 (10, "**Láminas de paisajes regional.** Observación guiada de vistas del páramo de Santurbán y valles de Cúcuta", "mirar", "Láminas de paisajes", "Identificación de la línea de horizonte y tamaños", "Láminas impresas", ["laminas"]),
                 (10, "**Ficha 1 \"Profundidad en el paisaje\"** en parejas", "hacer", "Ficha 1, colores", "Ubicación correcta de elementos en los tres planos", "Igual", ["ficha-1"]),
                 (5, "**Decir.** \"En mi paisaje ubiqué en el primer plano un... y al fondo las...\"", "decir", "Ficha terminada", "Expresión verbal de planos y línea de horizonte", "Igual", ["decir"]),

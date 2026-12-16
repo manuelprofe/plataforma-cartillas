@@ -283,7 +283,7 @@ TEMAS = [
             ("orden de planos", "iconos/circulo.svg", "Lo que está adelante tapas parcialmente lo que está atrás"),
         ],
         "frases": [
-            "\"Pega primero la hoja grande al fondo (primer plano) y encima el triángulo pequeño para crear relieve.\"",
+            "\"Pega primero la hoja grande al fondo y encima el triángulo pequeño en primer plano para crear relieve.\"",
             "\"Observa cómo al superponer tres piezas de cartulina el dibujo parece salir de la hoja con volumen.\"",
             "\"Compara los tamaños: el marco grande sostiene a las figuras medianas y pequeñas.\"",
             "\"Organiza las piezas del collage en la galería antes de aplicar el pegamento definitivo.\"",

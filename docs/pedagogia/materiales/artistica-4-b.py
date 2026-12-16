@@ -62,7 +62,7 @@ TEMAS = [
             ]},
             2: {"titulo": "Clase 2: ensamble de jardines y el reto", "momentos": [
                 (5, "**Juego del perímetro visual.** Trazar en el tablero dos baldosas de igual área pero distinto perímetro", "hacer", "Tiza y tablero reticulado", "Diferenciación clara entre área y perímetro", "Igual"),
-                (10, "**Ensamble de jardines modulares.** Unir 4 baldosas individuales en parejas para formar un gran jardín continuo", "hacer", "Baldozas de papel, tijeras, pegante", "Coincidencia de los bordes y continuidad visual", "Igual: taller de composición"),
+                (10, "**Ensamble de jardines modulares.** Unir 4 baldosas individuales en parejas para formar un gran jardín continuo", "hacer", "Baldozas de papel, tijeras de punta roma, pegante", "Coincidencia de los bordes y continuidad visual", "Igual: taller de composición"),
                 (10, "**Ficha 2 \"El gran jardín reticulado\"** en parejas", "hacer", "Ficha 2, crayolas", "Composición colectiva de patrón modular", "Igual", ["ficha-2"]),
                 (10, "**El reto de Goma** (6 ítems sobre baldosas, área y perímetro)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura del docente y figuras en el tablero", ["prueba"]),
                 (5, "**Observación de hacer.** Pedir al estudiante que calcule el área de una figura de 6 cuadritos y marque su perímetro exterior", "decir", "Hoja cuadriculada, lista de cotejo", "Cálculo correcto de superficie y contorno", "Igual"),
@@ -234,8 +234,8 @@ TEMAS = [
             ]},
             2: {"titulo": "Clase 2: el desarrollo plano y el reto", "momentos": [
                 (5, "**Demostración 2D a 3D.** Plegar un desarrollo plano de cartulina frente al grupo para formar un prisma rectangular", "hacer", "Plantilla de papel", "Comprensión del paso del dibujo al cuerpo geométrico", "Igual"),
-                (10, "**Construcción de maquetas.** Recortar y armar el desarrollo plano de una casa de bahareque calculando su área superficial", "hacer", "Ficha imprimible, tijeras, pegante", "Destreza fina al doblar aristas y unir pestañas", "Igual: taller tridimensional"),
-                (10, "**Ficha 2 \"El desarrollo de la vivienda\"** en parejas", "hacer", "Ficha 2, pegante, tijeras", "Ensamble de la maqueta tridimensional", "Igual", ["ficha-2"]),
+                (10, "**Construcción de maquetas.** Recortar y armar el desarrollo plano de una casa de bahareque calculando su área superficial", "hacer", "Ficha imprimible, tijeras de punta roma, pegante", "Destreza fina al doblar aristas y unir pestañas", "Igual: taller tridimensional"),
+                (10, "**Ficha 2 \"El desarrollo de la vivienda\"** en parejas", "hacer", "Ficha 2, pegante, tijeras de punta roma", "Ensamble de la maqueta tridimensional", "Igual", ["ficha-2"]),
                 (10, "**El reto de Goma** (6 ítems sobre fachadas, desarrollos planos y prismas)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura del docente y exhibición de maquetas", ["prueba"]),
                 (5, "**Observación de hacer.** Pedir al estudiante que señale las 6 caras rectangulares en el desarrollo plano de su maqueta", "decir", "Maqueta de papel, lista de cotejo", "Identificación precisa de las caras y aristas", "Igual"),
                 (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota a la familia", "", "Igual", ["caritas", "casa"]),
@@ -261,7 +261,7 @@ TEMAS = [
                        ("Encierra la caja o desarrollo plano desplegado en dos dimensiones", [("iconos/1f4e6.svg", "desarrollo plano"), ("iconos/1f5fa.svg", "mapa"), ("iconos/triangulo.svg", "triángulo")], 1),
                        ("Encierra la ventana de bahareque dibujada a escala dentro de la fachada", [("iconos/1fa9f.svg", "ventana escala"), ("iconos/1f3b6.svg", "nota"), ("iconos/rectangulo.svg", "rectángulo")], 1),
                        ("Encierra la figura de un prisma rectangular formado por seis caras planas", [("iconos/cuadrado.svg", "prisma caras"), ("iconos/1f941.svg", "tambor"), ("iconos/1f4d6.svg", "libro")], 1),
-                       ("Encierra las tijeras utilizadas para recortar las pestañas del desarrollo plano", [("iconos/2702.svg", "tijeras recorte"), ("iconos/1f33b.svg", "girasol"), ("iconos/1f3db.svg", "edificio")], 1),
+                       ("Encierra las tijeras de punta roma utilizadas para recortar las pestañas del desarrollo plano", [("iconos/2702.svg", "tijeras de punta roma"), ("iconos/1f33b.svg", "girasol"), ("iconos/1f3db.svg", "edificio")], 1),
                        ("Encierra el rectángulo que representa la pared frontal en el plano bidimensional", [("iconos/rectangulo.svg", "pared rectangular"), ("iconos/1f574.svg", "baile"), ("iconos/1f483.svg", "baile")], 1),
                    ],
                    "hacer": "Pida al estudiante que despliegue una plantilla en papel, señale sus 6 caras (desarrollo plano) y las doble para formar una caja.",
@@ -343,7 +343,7 @@ TEMAS = [
                   "docente": "Evalúe el dominio del lenguaje técnico-artístico: origami modular, solapas, bolsillos, simetría rotacional y poliedro estrellado."},
         "prueba": {"intro": "Goma nos invita a crear arte tridimensional con papel y geometría, así que escucha con atención cada consigna que el docente leerá dos veces.",
                    "items": [
-                       ("Encierra las tijeras empleadas para preparar el papel cuadrado de origami modular", [("iconos/2702.svg", "tijeras origami"), ("iconos/1f58d.svg", "puntos"), ("iconos/circulo.svg", "círculo")], 1),
+                       ("Encierra las tijeras de punta roma empleadas para preparar el papel cuadrado de origami modular", [("iconos/2702.svg", "tijeras de punta roma"), ("iconos/1f58d.svg", "puntos"), ("iconos/circulo.svg", "círculo")], 1),
                        ("Encierra el módulo cuadrado de papel que sirve de base para los pliegues idénticos", [("iconos/cuadrado.svg", "módulo base"), ("iconos/1f5fa.svg", "mapa"), ("iconos/triangulo.svg", "triángulo")], 1),
                        ("Encierra el círculo que representa la simetría rotacional de la figura al girar", [("iconos/circulo.svg", "simetría rotacional"), ("iconos/1f3b6.svg", "nota"), ("iconos/rectangulo.svg", "rectángulo")], 1),
                        ("Encierra el poliedro o triángulo estrellado formado al ensamblar las piezas dobladas", [("iconos/triangulo.svg", "poliedro estrellado"), ("iconos/1f941.svg", "tambor"), ("iconos/1f4d6.svg", "libro")], 1),

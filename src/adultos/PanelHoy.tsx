@@ -6,13 +6,42 @@
 // Brújula del profe a la derecha.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './hoy.css';
-import { dibujo, personajeDeMateria, type Personaje } from '../marca';
+import { personajeDeMateria, type Personaje } from '../marca';
 import { navegar } from '../navegacion';
 import { iconoPelota, pelotaDe } from '../pelotas';
 import { marcarProyectando, minutosDesdeProyeccion, terminarClase } from '../proyectando';
-import { normalizarTexto } from '../horarioEscolar';
+import { ahoraColombia, normalizarTexto } from '../horarioEscolar';
 import { cargarIndice, cargarTema, elegirCartillaMateriales, type EntradaTema } from '../materiales/datos';
-import { Boton, Cortina, Encabezado, Enlace, Farol, Fila, Panel, Vacio } from './base';
+import {
+  Boton,
+  claveMateria,
+  Cortina,
+  Encabezado,
+  EtiquetaMateria,
+  Fila,
+  MATERIAS_INFO,
+  Panel,
+  TableroWidgets,
+  Vacio,
+  Widget,
+  type ClaveMateria,
+} from './base';
+import {
+  bloqueSiguiente,
+  cargarHorarioClases,
+  clasesDelDia,
+  estadoBloque,
+  type BloqueClase,
+} from './horarioClases';
+import { existePlaneacionDia, type PlaneacionDia } from './planeacionHoy';
+import {
+  DetalleClaseSheet,
+  EditorHorarioSheet,
+  FaltaPorHacerSheet,
+  rangoHoraCorto,
+  VistaPlaneacionSheet,
+  type DatosDetalleClase,
+} from './HojasHoy';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
 import {
   cargarGrupos,
@@ -32,7 +61,7 @@ import {
   useCola,
   type Motivo,
 } from './estrellas';
-import { cargarPlan, diaDeClase, estadoPorFechas, farolClase, guardarPlan, proximaClase, type PlanTema } from './planGrupo';
+import { cargarPlan, diaDeClase, estadoPorFechas, guardarPlan, proximaClase, type PlanTema } from './planGrupo';
 import { cargarSala } from '../sala/Sala';
 import { buscar as buscarGuia, cargarGuia, type Guia, type NodoGuia } from './goma/Goma';
 import { responderMensaje } from './miDia';
@@ -134,12 +163,16 @@ function otrasMateriasDelGrado(grupo: GrupoDoc): { id: string; nombre: string }[
 interface InfoClaseHoy {
   id: string;
   cartilla: string;
+  unidad?: string;
   nombre: string;
   titulo: string;
   materia: string;
+  materiaClave: ClaveMateria;
   proxima: ReturnType<typeof proximaClase>;
   fila: PlanTema | undefined;
   clases: string[];
+  juego: { id: string; titulo: string } | null;
+  ficha: { id: string; titulo: string } | null;
   personaje: Personaje;
 }
 
@@ -159,17 +192,36 @@ async function proximaDelGrupo(g: GrupoDoc): Promise<InfoClaseHoy | null> {
     : indice.cartilla.startsWith('espanol')
       ? 'Español'
       : 'Inglés';
+  const materiaClave = claveMateria(materia) ?? 'matematicas';
+  const juego = e.misiones?.[0]
+    ? { id: e.misiones[0].id, titulo: e.misiones[0].titulo }
+    : doc?.juegos?.[0]
+      ? { id: doc.juegos[0], titulo: doc.juegos[0].replace(/[-_]+/g, ' ') }
+      : null;
+  const fichaMat = doc?.materiales.find((m) => m.tipo === 'ficha');
+  const ficha = fichaMat ? { id: fichaMat.id, titulo: fichaMat.titulo } : null;
   return {
     id: e.id,
     cartilla,
+    unidad: e.unidad,
     nombre: e.nombre,
     titulo: e.titulo,
     materia,
+    materiaClave,
     proxima: proxima && proxima.tema === e.id ? proxima : null,
     fila: plan.find((p) => p.tema_id === e.id),
     clases,
+    juego,
+    ficha,
     personaje: personajeDeMateria(materia),
   };
+}
+
+function inicialesApodo(apodo: string): string {
+  const partes = apodo.trim().split(/\s+/).filter(Boolean);
+  if (partes.length === 0) return 'N';
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return `${partes[0][0]}${partes[1][0]}`.toUpperCase();
 }
 
 /** Ilustración SVG propia de cada carita de ánimo (sin emojis ni archivos externos). */
@@ -213,7 +265,11 @@ type HojaActiva =
   | { tipo: 'turno' }
   | { tipo: 'tareas' }
   | { tipo: 'buzon' }
-  | { tipo: 'goma'; nodo: NodoGuia };
+  | { tipo: 'goma'; nodo: NodoGuia }
+  | { tipo: 'horario' }
+  | { tipo: 'falta' }
+  | { tipo: 'clase'; datos: DatosDetalleClase }
+  | { tipo: 'planeacion'; plan: PlaneacionDia };
 
 export function PanelHoy({ colegioId, sinRed }: { colegioId: string | null; sinRed: boolean }) {
   useTitulo('Hoy');
@@ -307,6 +363,8 @@ function HoyContenido({
   const [equiposRecientes, setEquiposRecientes] = useState<Nino[][]>([]);
   const [marcandoClase, setMarcandoClase] = useState(false);
   const [avisoClase, setAvisoClase] = useState<{ texto: string; anterior?: PlanTema; error?: boolean } | null>(null);
+  const [horarioBloques, setHorarioBloques] = useState<BloqueClase[]>(() => cargarHorarioClases());
+  const [versionPlan, setVersionPlan] = useState(0);
 
   // Guía de Goma, índice de temas y catálogo de juegos (sin internet si está en caché)
   const [guia, setGuia] = useState<Guia | null>(null);
@@ -602,7 +660,81 @@ function HoyContenido({
   }, [ninos, filtro, animoPorNino, ausentesSet, modoCuadricula]);
 
   const clase = claseCarga.datos ?? null;
-  const esClaseHoy = clase?.proxima?.fecha === hoyCo();
+
+  const ahoraCo = ahoraColombia();
+  const hoyIso = hoyCo();
+  const bloquesHoy = useMemo(
+    () => clasesDelDia(horarioBloques, ahoraCo.diaSemana),
+    [horarioBloques, ahoraCo.diaSemana],
+  );
+  const bloqueActual = useMemo(
+    () => bloqueSiguiente(bloquesHoy, ahoraCo),
+    [bloquesHoy, ahoraCo.diaSemana, ahoraCo.minutos],
+  );
+
+  const abrirDetalleDeBloque = (bloque: BloqueClase) => {
+    const grp = listaGrupos.find((g) => g.id === bloque.grupoId) ?? grupoActivo;
+    if (!grp) return;
+    const mismaMateria = clase && grp.id === grupoActivo?.id && clase.materiaClave === bloque.materia;
+    const datos: DatosDetalleClase = {
+      grupo: grp,
+      materia: bloque.materia,
+      fecha: hoyIso,
+      horaTexto: rangoHoraCorto(bloque.inicio, bloque.fin),
+      temaId: mismaMateria ? clase.id : null,
+      temaNombre: mismaMateria ? clase.nombre : `${MATERIAS_INFO[bloque.materia].nombre} · Clase de hoy`,
+      temaTitulo: mismaMateria ? clase.titulo : grp.nombre,
+      cartillaId: mismaMateria ? clase.cartilla : cartillaDeGrupo(grp),
+      unidad: mismaMateria ? clase.unidad : undefined,
+      actividades: mismaMateria ? clase.clases : [],
+      juego: mismaMateria ? clase.juego : null,
+      ficha: mismaMateria ? clase.ficha : null,
+      puedeMarcarDada: Boolean(mismaMateria && clase.fila?.estado !== 'hecho'),
+    };
+    setHoja({ tipo: 'clase', datos });
+  };
+
+  const abrirDetalleSiguiente = () => {
+    if (bloqueActual) {
+      abrirDetalleDeBloque(bloqueActual);
+      return;
+    }
+    if (!grupoActivo) return;
+    const materiaClave: ClaveMateria = clase?.materiaClave ?? claveMateria(cartillaDeGrupo(grupoActivo)) ?? 'matematicas';
+    const horaTexto = clase?.proxima
+      ? `${diaDeClase(clase.proxima.fecha)} · Clase ${clase.proxima.clase}`
+      : 'Jornada de hoy';
+    setHoja({
+      tipo: 'clase',
+      datos: {
+        grupo: grupoActivo,
+        materia: materiaClave,
+        fecha: hoyIso,
+        horaTexto,
+        temaId: clase?.id ?? null,
+        temaNombre: clase?.nombre ?? `${MATERIAS_INFO[materiaClave].nombre} · Clase de hoy`,
+        temaTitulo: clase?.titulo ?? grupoActivo.nombre,
+        cartillaId: clase?.cartilla ?? cartillaDeGrupo(grupoActivo),
+        unidad: clase?.unidad,
+        actividades: clase?.clases ?? [],
+        juego: clase?.juego ?? null,
+        ficha: clase?.ficha ?? null,
+        puedeMarcarDada: Boolean(clase && clase.fila?.estado !== 'hecho'),
+      },
+    });
+  };
+
+  const totalFaltaPorHacer = sinAnimoCount + totalBuzonPendiente + totalTareasSinHacer;
+  const materiaHero: ClaveMateria =
+    bloqueActual?.materia ?? clase?.materiaClave ?? (grupoActivo ? claveMateria(cartillaDeGrupo(grupoActivo)) : undefined) ?? 'matematicas';
+  const grupoHeroNombre = bloqueActual?.grupoNombre ?? grupoActivo?.nombre ?? 'Mi grupo';
+  const horaHeroTexto = bloqueActual
+    ? rangoHoraCorto(bloqueActual.inicio, bloqueActual.fin)
+    : clase?.proxima
+      ? `${diaDeClase(clase.proxima.fecha)} · Clase ${clase.proxima.clase}`
+      : 'Hoy';
+  // Referencia silenciosa a versionPlan para refrescar badges de "planeación lista" al guardar.
+  void versionPlan;
 
   const marcarClaseDada = async () => {
     if (!grupoActivo || !clase) return;
@@ -759,277 +891,196 @@ function HoyContenido({
         )}
       </div>
 
-      <div className={sinGrupos ? 'hoy-layout hoy-layout--unico' : 'hoy-layout'}>
+      <div className={sinGrupos ? 'hoy-tablero hoy-tablero--sin-grupos' : 'hoy-tablero'}>
+        {!sinGrupos && (
+          <aside className="hoy-dia" aria-label="Tu día">
+            <div className="hoy-dia__cabeza">
+              <div>
+                <h2 className="h3">Tu día</h2>
+                <p className="meta">{bloquesHoy.length > 0 ? `${bloquesHoy.length} ${bloquesHoy.length === 1 ? 'clase hoy' : 'clases hoy'}` : 'Sin horario aún'}</p>
+              </div>
+              <button
+                type="button"
+                className="hoy-dia__editar"
+                onClick={() => setHoja({ tipo: 'horario' })}
+              >
+                {horarioBloques.length > 0 ? 'Editar horario' : 'Crear horario'}
+              </button>
+            </div>
+
+            {bloquesHoy.length === 0 ? (
+              <div className="hoy-dia__vacio">
+                <p className="meta">
+                  {horarioBloques.length === 0
+                    ? 'Escriba su horario semanal una vez para ver aquí sus clases del día en orden.'
+                    : 'No tiene clases programadas para hoy en su horario.'}
+                </p>
+                <Boton variante="secundario" icono="calendario" ancho onClick={() => setHoja({ tipo: 'horario' })}>
+                  {horarioBloques.length === 0 ? 'Crear horario' : 'Editar horario'}
+                </Boton>
+              </div>
+            ) : (
+              <ol className="hoy-dia__linea">
+                {bloquesHoy.map((b) => {
+                  const est = estadoBloque(b, ahoraCo);
+                  const grpId = b.grupoId || grupoActivo?.id || '';
+                  const lista = grpId ? existePlaneacionDia(grpId, hoyIso, b.materia) : false;
+                  return (
+                    <li key={b.id}>
+                      <button
+                        type="button"
+                        className={`hoy-dia__item hoy-dia__item--${est}`}
+                        data-materia={b.materia}
+                        onClick={() => abrirDetalleDeBloque(b)}
+                      >
+                        <span className="hoy-dia__punto" aria-hidden="true" />
+                        <span className="hoy-dia__info">
+                          <span className="hoy-dia__hora">{rangoHoraCorto(b.inicio, b.fin)}</span>
+                          <strong className="hoy-dia__grupo">{b.grupoNombre}</strong>
+                          <span className="hoy-dia__materia">{MATERIAS_INFO[b.materia].nombre}</span>
+                          <span className={lista ? 'hoy-dia__plan hoy-dia__plan--lista' : 'hoy-dia__plan'}>
+                            {lista ? 'Planeación lista' : 'Falta planear'}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </aside>
+        )}
+
         <div className="hoy-principal">
           <Cargado carga={grupos} esqueleto={<EsqueletoHoy />}>
             {(lista) =>
               lista.length === 0 ? (
-                <div className="hoy-bienvenida">
-                  <section className="panel hoy-primer-grupo" aria-labelledby="hoy-primer-grupo-titulo">
-                    <div className="hoy-primer-grupo__cuerpo">
-                      <span className="hoy-primer-grupo__arte" aria-hidden="true">
-                        {ilustracionTarjeta('grupo') ? (
-                          <img src={ilustracionTarjeta('grupo')!} alt="" width={72} height={72} decoding="async" />
-                        ) : (
-                          <Icono nombre="grupos" />
-                        )}
-                      </span>
-                      <div className="hoy-primer-grupo__texto">
-                        <h2 id="hoy-primer-grupo-titulo" className="h2">
-                          Crear mi primer grupo
-                        </h2>
-                        <p className="sec">
-                          Cree su primer salón para recibir el código del grupo, agregar a los niños con sus nombres o apodos e imprimir sus tarjetas de acceso.
-                        </p>
-                      </div>
+                <TableroWidgets label="Primeros pasos">
+                  <Widget
+                    cols={3}
+                    ilustracion="grupo"
+                    icono="grupos"
+                    arteGrande
+                    titulo="Crea tu primer grupo"
+                    linea="Reciba el código del salón, agregue a los niños con su primer nombre o apodo e imprima sus tarjetas."
+                    pie={
                       <Boton variante="primario" icono="crear" ruta="/docente/grupos" ancho>
-                        Crear mi primer grupo
+                        Crea tu primer grupo
+                      </Boton>
+                    }
+                  />
+                  <Widget cols={3} icono="ayuda" titulo="Cómo empezar en 4 pasos" linea="Todo queda listo en menos de cinco minutos.">
+                    <ol className="hoy-pasos-lista">
+                      <li><strong>1.</strong> Cree el grupo y elija su grado.</li>
+                      <li><strong>2.</strong> Agregue los nombres o apodos de los niños.</li>
+                      <li><strong>3.</strong> Organice su horario semanal en «Tu día».</li>
+                      <li><strong>4.</strong> Proyecte la clase o imprima una ficha desde Biblioteca.</li>
+                    </ol>
+                    <div className="widget__pie">
+                      <Boton variante="secundario" icono="ayuda" ruta="/docente/ayuda">
+                        Abrir guía completa
                       </Boton>
                     </div>
-                  </section>
-
-                  <a
-                    className="hoy-ayuda-pasos"
-                    href="/docente/ayuda"
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                      e.preventDefault();
-                      navegar('/docente/ayuda');
-                    }}
-                  >
-                    <span className="hoy-ayuda-pasos__ico" aria-hidden="true">
-                      <Icono nombre="ayuda" />
-                    </span>
-                    <span className="hoy-ayuda-pasos__texto">
-                      <strong>Cómo empezar en 4 pasos</strong>
-                      <span>Abra la guía rápida y la guía para imprimir en la página de Ayuda.</span>
-                    </span>
-                    <span className="hoy-ayuda-pasos__fin" aria-hidden="true">
-                      <Icono nombre="siguiente" />
-                    </span>
-                  </a>
-                </div>
+                  </Widget>
+                </TableroWidgets>
               ) : (
                 grupoActivo && (
                   <>
-                    {/* Clase del día */}
-                    <section className="panel hoy-clase-panel">
-                      <div className="panel__cabeza">
-                        <h2 className="h3">
-                          {esClaseHoy ? `Clase de hoy · ${grupoActivo.nombre}` : `Próxima clase · ${grupoActivo.nombre}`}
-                        </h2>
-                        <div className="fila__fin">
-                          {esMulti ? (
-                            <span className="hoy-etiqueta">Multigrado · {gradosGrupo.length} grados</span>
-                          ) : (
-                            <span className="faroles" aria-label="Estado de clase">
-                              <Farol estado={farolClase(clase?.fila, 1)} de="Estado de clase 1" />
-                              <Farol estado={farolClase(clase?.fila, 2)} de="Estado de clase 2" />
-                            </span>
-                          )}
+                    {/* 1. Sigue ahora (muy poca información; el detalle se abre al tocar) */}
+                    <section
+                      className="hoy-sigue"
+                      data-materia={materiaHero}
+                      aria-label="Sigue ahora"
+                    >
+                      <button
+                        type="button"
+                        className="hoy-sigue__tarjeta"
+                        onClick={abrirDetalleSiguiente}
+                      >
+                        <div className="hoy-sigue__izq">
+                          <span className="hoy-sigue__etiqueta">Sigue ahora</span>
+                          <div className="hoy-sigue__meta">
+                            <strong className="hoy-sigue__grupo">{grupoHeroNombre}</strong>
+                            <EtiquetaMateria materia={materiaHero} />
+                          </div>
+                          <p className="hoy-sigue__hora">{horaHeroTexto}</p>
                         </div>
-                      </div>
-                      <div className="panel__cuerpo">
-                        {esMulti ? (
-                          <ClaseMultigradoHoy
-                            grupo={grupoActivo}
-                            grados={gradosGrupo}
-                            onProyectarBase={() => abrirProyector('clase')}
-                            onMarcarClaseDada={clase ? () => void marcarClaseDada() : undefined}
-                            marcandoClase={marcandoClase}
-                            sinRed={sinRed}
-                            avisoClase={avisoClase}
-                            onDeshacerClase={(anterior) => void deshacerClaseDada(anterior)}
-                          />
-                        ) : clase ? (
-                          <>
-                            {clase.proxima ? (
-                              <p className="proxima-clase">
-                                <strong>
-                                  {diaDeClase(clase.proxima.fecha)} · Clase {clase.proxima.clase}
-                                </strong>
-                                {clase.proxima.atrasada && <span className="meta"> · aún sin marcar como dada</span>}
-                              </p>
-                            ) : (
-                              <p className="sec">
-                                Su grupo {grupoActivo.nombre} no tiene tema planeado, así que puede empezar por el primero:
-                              </p>
-                            )}
-                            <div className="hoy-clase__fila">
-                              <img className="hoy-clase__dibujo" src={dibujo(clase.personaje)} alt="" width="54" height="54" />
-                              <div>
-                                <p className="hoy-clase__tema">
-                                  <Enlace ruta={`/docente/planear/${clase.id}`} className="hoy-clase__tema-enlace">
-                                    {clase.nombre}
-                                  </Enlace>
-                                </p>
-                                <p className="meta">
-                                  {clase.materia} · {clase.titulo}
-                                </p>
-                              </div>
-                            </div>
-                            {clase.clases.length > 0 && (
-                              <p className="sec">
-                                {clase.proxima
-                                  ? (clase.clases[clase.proxima.clase - 1] ?? clase.clases.join('. '))
-                                  : clase.clases.join('. ')}
-                              </p>
-                            )}
-                            <div className="hoy-botones-par">
-                              <Boton variante="primario" icono="proyectar" onClick={() => abrirProyector('clase')}>
-                                Proyectar
-                              </Boton>
-                              {clase.fila?.estado !== 'hecho' && (
-                                <Boton
-                                  icono="marca"
-                                  disabled={marcandoClase}
-                                  onClick={() => void marcarClaseDada()}
-                                >
-                                  {marcandoClase ? 'Guardando…' : 'Marcar clase dada'}
-                                </Boton>
-                              )}
-                            </div>
-                            {otrasMaterias.length > 0 && (
-                              <div
-                                className="hoy-otras-materias"
-                                role="group"
-                                aria-label={`Proyectar otra materia de ${etiquetaGradoCorta(grupoActivo.grado)}`}
-                              >
-                                <span className="meta">
-                                  Otra materia de {etiquetaGradoCorta(grupoActivo.grado)}:
-                                </span>
-                                {otrasMaterias.map((m) => (
-                                  <button
-                                    key={m.id}
-                                    type="button"
-                                    className="hoy-chip"
-                                    onClick={() => proyectarOtraMateria(m.id)}
-                                  >
-                                    {m.nombre}
-                                  </button>
-                                ))}
-                              </div>
-                            )}
-                            {sinRed && !avisoClase && clase.fila?.estado !== 'hecho' && (
-                              <p className="meta">Sin conexión: podrá marcar esta clase como dada cuando vuelva la señal.</p>
-                            )}
-                            {avisoClase && (
-                              <p
-                                className={`mensaje ${avisoClase.error ? 'mensaje--error' : 'mensaje--ok'}`}
-                                role={avisoClase.error ? 'alert' : 'status'}
-                              >
-                                {avisoClase.texto}{' '}
-                                {avisoClase.anterior && !sinRed && (
-                                  <Boton variante="texto" onClick={() => void deshacerClaseDada(avisoClase.anterior!)}>
-                                    Deshacer
-                                  </Boton>
-                                )}
-                              </p>
-                            )}
-                          </>
-                        ) : (
-                          <Vacio
-                            titulo="Todavía no hay una clase programada"
-                            texto="Elija un tema en Planear o póngale fecha en Mi mes para verlo aquí listo para proyectar."
-                            personaje={null}
-                          >
-                            <Boton variante="primario" icono="planear" ruta="/docente/planear">
-                              Ir a Planear
+                        <span className="hoy-sigue__cta">
+                          <span className="boton boton--primario hoy-sigue__btn">
+                            <Icono nombre="proyectar" />
+                            Abrir clase
+                          </span>
+                        </span>
+                      </button>
+                      {avisoClase && (
+                        <p
+                          className={`mensaje ${avisoClase.error ? 'mensaje--error' : 'mensaje--ok'}`}
+                          role={avisoClase.error ? 'alert' : 'status'}
+                        >
+                          {avisoClase.texto}{' '}
+                          {avisoClase.anterior && !sinRed && (
+                            <Boton variante="texto" onClick={() => void deshacerClaseDada(avisoClase.anterior!)}>
+                              Deshacer
                             </Boton>
-                          </Vacio>
-                        )}
-                      </div>
+                          )}
+                        </p>
+                      )}
                     </section>
 
-                    {/* Brújula del profe plegable en celular (en computador vive en la columna derecha) */}
-                    <details className="hoy-brujula-desplegable">
-                      <summary className="hoy-brujula-desplegable__resumen">
-                        <span className="hoy-brujula-movil__ico" aria-hidden="true">
-                          <Icono nombre="brujula" />
-                        </span>
-                        <span className="hoy-brujula-movil__texto">
-                          <strong>Brújula del profe</strong>
-                          <span>
-                            {clase
-                              ? `Ritmo de «${clase.nombre}» y consejo de Goma`
-                              : 'Ritmo de la clase y consejo de Goma para hoy'}
-                          </span>
-                        </span>
-                        <span className="hoy-brujula-desplegable__flecha" aria-hidden="true">
-                          <Icono nombre="siguiente" tam={18} />
-                        </span>
-                      </summary>
-                      <div className="hoy-brujula-desplegable__cuerpo">
-                        <ContenidoBrujula
-                          clase={clase}
-                          fraseDelDia={fraseDelDia}
-                          totalBuzonPendiente={totalBuzonPendiente}
+                    {esMulti && (
+                      <Panel titulo={`Multigrado · ${gradosGrupo.length} grados`}>
+                        <ClaseMultigradoHoy
+                          grupo={grupoActivo}
+                          grados={gradosGrupo}
+                          onProyectarBase={() => abrirProyector('clase')}
+                          onMarcarClaseDada={clase ? () => void marcarClaseDada() : undefined}
+                          marcandoClase={marcandoClase}
+                          sinRed={sinRed}
+                          avisoClase={avisoClase}
+                          onDeshacerClase={(anterior) => void deshacerClaseDada(anterior)}
                         />
-                      </div>
-                    </details>
+                      </Panel>
+                    )}
 
-                    {/* Alertas del día: tarjetas con dibujo, palabra y número */}
-                    <section aria-label="Alertas y resumen del día">
-                      <div className="hoy-kpis">
-                        <button type="button" className="hoy-kpi" onClick={() => setHoja({ tipo: 'tareas' })}>
-                          <span className="hoy-kpi__ico hoy-kpi__ico--tareas" aria-hidden="true">
-                            {ilustracionTarjeta('tareas') ? <img src={ilustracionTarjeta('tareas')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="mochila" />}
-                          </span>
-                          <span className="hoy-kpi__datos">
-                            <span className="hoy-kpi__num">{resumen?.tareasAbiertas === null ? '—' : totalTareasSinHacer}</span>
-                            <span className="hoy-kpi__palabra">Tareas sin hacer</span>
-                          </span>
-                        </button>
+                    {/* 2. Dos widgets cuadrados lado a lado: Falta por hacer y Mi grupo */}
+                    <TableroWidgets label="Resumen del grupo">
+                      <Widget
+                        cols={3}
+                        icono="registro"
+                        ilustracion="tareas"
+                        titulo="Falta por hacer"
+                        dato={totalFaltaPorHacer}
+                        linea={
+                          totalFaltaPorHacer === 0
+                            ? 'Todo al día en este grupo'
+                            : 'Toque para ver ánimo, buzón, tareas y fichas'
+                        }
+                        alTocar={() => setHoja({ tipo: 'falta' })}
+                      />
 
-                        <button type="button" className="hoy-kpi" onClick={() => setHoja({ tipo: 'buzon' })}>
-                          <span className="hoy-kpi__ico hoy-kpi__ico--buzon" aria-hidden="true">
-                            {ilustracionTarjeta('buzon') ? <img src={ilustracionTarjeta('buzon')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="buzon" />}
-                          </span>
-                          <span className="hoy-kpi__datos">
-                            <span className="hoy-kpi__num">{resumen?.buzonPendiente === null ? '—' : totalBuzonPendiente}</span>
-                            <span className="hoy-kpi__palabra">Buzón pendiente</span>
-                          </span>
-                        </button>
-
-                        <button
-                          type="button"
-                          className="hoy-kpi"
-                          onClick={() => {
-                            setFiltro('sin-animo');
-                            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
-                          }}
-                        >
-                          <span className="hoy-kpi__ico hoy-kpi__ico--animo" aria-hidden="true">
-                            <Icono nombre="animo" />
-                          </span>
-                          <span className="hoy-kpi__datos">
-                            <span className="hoy-kpi__num">
-                              {marcadosAnimo}/{ninosPresentes.length}
-                            </span>
-                            <span className="hoy-kpi__palabra">Ánimo marcado</span>
-                          </span>
-                        </button>
-
-                        <button
-                          type="button"
-                          className="hoy-kpi"
-                          onClick={() => {
-                            setFiltro('todos');
-                            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
-                          }}
-                        >
-                          <span className="hoy-kpi__ico hoy-kpi__ico--estelas" aria-hidden="true">
-                            <Icono nombre="estrella" />
-                          </span>
-                          <span className="hoy-kpi__datos">
-                            <span className="hoy-kpi__num">{totalEstelasHoy}</span>
-                            <span className="hoy-kpi__palabra">
-                              {cola.porSubir > 0 ? `Calcomanías (${cola.porSubir} por subir)` : 'Calcomanías hoy'}
-                            </span>
-                          </span>
-                        </button>
-                      </div>
-                    </section>
+                      <Widget
+                        cols={3}
+                        icono="grupos"
+                        ilustracion="grupo"
+                        titulo="Mi grupo"
+                        dato={`${ninos.length} ${ninos.length === 1 ? 'niño' : 'niños'}`}
+                        linea={`${ninosPresentes.length} presentes hoy en ${grupoActivo.nombre}`}
+                        alTocar={() => cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' })}
+                      >
+                        {ninos.length > 0 && (
+                          <div className="hoy-avatares" aria-hidden="true">
+                            {ninos.slice(0, 6).map((n) => (
+                              <span key={n.id} className="hoy-avatar" title={n.apodo}>
+                                {inicialesApodo(n.apodo)}
+                              </span>
+                            ))}
+                            {ninos.length > 6 && (
+                              <span className="hoy-avatar hoy-avatar--mas">+{ninos.length - 6}</span>
+                            )}
+                          </div>
+                        )}
+                      </Widget>
+                    </TableroWidgets>
 
                     {cola.porSubir > 0 && (
                       <Panel filas>
@@ -1050,41 +1101,114 @@ function HoyContenido({
                       </p>
                     )}
 
-                    {/* Herramientas de aula sin internet */}
-                    <Panel titulo="Herramientas de aula" fin={<span className="hoy-etiqueta">Sin internet</span>}>
-                      <div className="hoy-herramientas">
+                    {/* 3. Herramientas de aula como fila de íconos grandes */}
+                    <section className="hoy-seccion" aria-label="Herramientas de aula">
+                      <div className="hoy-seccion__cabeza">
+                        <h2 className="h3">Herramientas de aula</h2>
+                        <span className="hoy-etiqueta">Sin internet</span>
+                      </div>
+                      <div className="hoy-herramientas-fila">
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'timer' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            {ilustracionTarjeta('temporizador') ? <img src={ilustracionTarjeta('temporizador')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="reloj" />}
+                            {ilustracionTarjeta('temporizador') ? <img src={ilustracionTarjeta('temporizador')!} alt="" width={52} height={52} loading="lazy" decoding="async" /> : <Icono nombre="reloj" tam={28} />}
                           </span>
                           <span>Temporizador</span>
                         </button>
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'equipos' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            {ilustracionTarjeta('equipos') ? <img src={ilustracionTarjeta('equipos')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="grupos" />}
+                            {ilustracionTarjeta('equipos') ? <img src={ilustracionTarjeta('equipos')!} alt="" width={52} height={52} loading="lazy" decoding="async" /> : <Icono nombre="grupos" tam={28} />}
                           </span>
                           <span>Equipos</span>
                         </button>
-                        <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
-                          <span className="hoy-herramienta__ico" aria-hidden="true">
-                            {ilustracionTarjeta('ruido') ? <img src={ilustracionTarjeta('ruido')!} alt="" width={48} height={48} loading="lazy" decoding="async" /> : <Icono nombre="microfono" />}
-                          </span>
-                          <span>Ruido</span>
-                        </button>
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'turno' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            <Icono nombre="azar" tam={26} />
+                            <Icono nombre="azar" tam={28} />
                           </span>
-                          <span>Tu turno</span>
+                          <span>Sorteo</span>
+                        </button>
+                        <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
+                          <span className="hoy-herramienta__ico" aria-hidden="true">
+                            {ilustracionTarjeta('ruido') ? <img src={ilustracionTarjeta('ruido')!} alt="" width={52} height={52} loading="lazy" decoding="async" /> : <Icono nombre="microfono" tam={28} />}
+                          </span>
+                          <span>Semáforo de ruido</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="hoy-herramienta"
+                          onClick={() => {
+                            setModoCuadricula('varios');
+                            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                        >
+                          <span className="hoy-herramienta__ico" aria-hidden="true">
+                            <Icono nombre="estrella" tam={28} />
+                          </span>
+                          <span>Calcomanías</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="hoy-herramienta"
+                          onClick={() => {
+                            setModoCuadricula('normal');
+                            setFiltro('sin-animo');
+                            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                        >
+                          <span className="hoy-herramienta__ico" aria-hidden="true">
+                            <Icono nombre="animo" tam={28} />
+                          </span>
+                          <span>Ánimo</span>
                         </button>
                       </div>
-                    </Panel>
+                    </section>
 
-                    {/* Cuadrícula de pelotas del grupo */}
+                    {/* 4. Tres tiempos de la clase (inicio, desarrollo y cierre) */}
+                    <section className="hoy-seccion" aria-label="Tres tiempos de la clase">
+                      <div className="hoy-seccion__cabeza">
+                        <h2 className="h3">Tres tiempos de la clase</h2>
+                        {fraseDelDia && <span className="meta">{fraseDelDia.texto}</span>}
+                      </div>
+                      <TableroWidgets>
+                        <Widget
+                          cols={2}
+                          materia={materiaHero}
+                          icono="reproducir"
+                          titulo="1. Inicio"
+                          dato="10 min"
+                          linea="Saludo con Goma y exploración con ejemplos cercanos."
+                          alTocar={abrirDetalleSiguiente}
+                        />
+                        <Widget
+                          cols={2}
+                          materia={materiaHero}
+                          icono="proyectar"
+                          titulo="2. Desarrollo"
+                          dato="25 min"
+                          linea="Actividad en el proyector y práctica en equipos."
+                          alTocar={abrirDetalleSiguiente}
+                        />
+                        <Widget
+                          cols={2}
+                          materia={materiaHero}
+                          icono="estrella"
+                          titulo="3. Cierre"
+                          dato="10 min"
+                          linea="Puesta en común y calcomanías del grupo."
+                          alTocar={abrirDetalleSiguiente}
+                        />
+                      </TableroWidgets>
+                    </section>
+
+                    {/* 5. Calcomanías de hoy y cuadrícula del grupo */}
                     <div ref={cuadriculaRef}>
                       <Panel
-                        titulo={`${grupoActivo.nombre} · ${ninosPresentes.length} ${ninosPresentes.length === 1 ? 'presente' : 'presentes'}${ausentes.length ? ` (${ausentes.length} ${ausentes.length === 1 ? 'ausente' : 'ausentes'})` : ''}`}
-                        fin={<span className="meta">{modoCuadricula === 'varios' ? 'Elija niños' : modoCuadricula === 'ausentes' ? 'Marque faltas' : 'Toque una pelota'}</span>}
+                        titulo={`Calcomanías de hoy · ${totalEstelasHoy}`}
+                        fin={
+                          <span className="meta">
+                            {ninosPresentes.length} {ninosPresentes.length === 1 ? 'presente' : 'presentes'}
+                            {ausentes.length ? ` · ${ausentes.length} ${ausentes.length === 1 ? 'ausente' : 'ausentes'}` : ''}
+                          </span>
+                        }
                       >
                         {sin022Animo && (
                           <p className="nota" role="status">
@@ -1331,19 +1455,6 @@ function HoyContenido({
             }
           </Cargado>
         </div>
-
-        {/* Columna derecha en PC: Brújula del profe */}
-        {!sinGrupos && (
-          <aside className="hoy-brujula" aria-label="Brújula del profe">
-            <Panel titulo="Brújula del profe" fin={<span className="meta">Guía rápida</span>}>
-              <ContenidoBrujula
-                clase={clase}
-                fraseDelDia={fraseDelDia}
-                totalBuzonPendiente={totalBuzonPendiente}
-              />
-            </Panel>
-          </aside>
-        )}
       </div>
 
       {/* Avisos flotantes de Deshacer (5 segundos) */}
@@ -1366,31 +1477,92 @@ function HoyContenido({
         </div>
       )}
 
-      {/* Hojas modales */}
-      {hoja && (
-        <HojaModalHoy
-          hoja={hoja}
-          grupo={grupoActivo}
-          ninos={ninos}
-          ninosPresentes={ninosPresentes}
-          pasaronTurno={pasaronTurno}
-          animoPorNino={animoPorNino}
-          estelasPorNino={estelasPorNino}
-          mapaJuegos={mapaJuegos}
-          resumen={resumen}
-          timer={timer}
-          sinRed={sinRed}
-          alMarcarAnimo={marcarAnimo}
-          alDarEstela={entregarEstela}
-          alDarVarios={entregarVarios}
-          alCambiarEquipos={setEquiposRecientes}
-          alRegistrarPasoTurno={registrarPasoTurno}
-          alReiniciarTurno={reiniciarRondaTurno}
-          alProyectar={abrirProyector}
-          alRecargar={resumenCarga.recargar}
+      {/* Hojas laterales nuevas: Horario, Falta por hacer, Detalle de clase y Planeación */}
+      {hoja?.tipo === 'horario' && (
+        <EditorHorarioSheet
+          bloquesIniciales={horarioBloques}
+          grupos={listaGrupos}
+          alGuardar={(nuevos) => setHorarioBloques(nuevos)}
           alCerrar={() => setHoja(null)}
         />
       )}
+
+      {hoja?.tipo === 'falta' && (
+        <FaltaPorHacerSheet
+          sinAnimoCount={sinAnimoCount}
+          buzonCount={totalBuzonPendiente}
+          tareasCount={totalTareasSinHacer}
+          alIrAnimo={() => {
+            setHoja(null);
+            setModoCuadricula('normal');
+            setFiltro('sin-animo');
+            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          alAbrirBuzon={() => setHoja({ tipo: 'buzon' })}
+          alAbrirTareas={() => setHoja({ tipo: 'tareas' })}
+          alCerrar={() => setHoja(null)}
+        />
+      )}
+
+      {hoja?.tipo === 'clase' && (
+        <DetalleClaseSheet
+          datos={hoja.datos}
+          marcandoClase={marcandoClase}
+          alMarcarClaseDada={
+            hoja.datos.puedeMarcarDada
+              ? () => {
+                  void marcarClaseDada();
+                  setHoja(null);
+                }
+              : undefined
+          }
+          alAbrirPlaneacion={(plan) => {
+            setVersionPlan((v) => v + 1);
+            setHoja({ tipo: 'planeacion', plan });
+          }}
+          alProyectar={() => abrirProyector('clase')}
+          alCerrar={() => setHoja(null)}
+        />
+      )}
+
+      {hoja?.tipo === 'planeacion' && (
+        <VistaPlaneacionSheet
+          inicial={hoja.plan}
+          alGuardar={() => setVersionPlan((v) => v + 1)}
+          alProyectar={() => abrirProyector('clase')}
+          alCerrar={() => setHoja(null)}
+        />
+      )}
+
+      {/* Hojas modales existentes (niño, herramientas, tareas, buzón, goma) */}
+      {hoja &&
+        hoja.tipo !== 'horario' &&
+        hoja.tipo !== 'falta' &&
+        hoja.tipo !== 'clase' &&
+        hoja.tipo !== 'planeacion' && (
+          <HojaModalHoy
+            hoja={hoja}
+            grupo={grupoActivo}
+            ninos={ninos}
+            ninosPresentes={ninosPresentes}
+            pasaronTurno={pasaronTurno}
+            animoPorNino={animoPorNino}
+            estelasPorNino={estelasPorNino}
+            mapaJuegos={mapaJuegos}
+            resumen={resumen}
+            timer={timer}
+            sinRed={sinRed}
+            alMarcarAnimo={marcarAnimo}
+            alDarEstela={entregarEstela}
+            alDarVarios={entregarVarios}
+            alCambiarEquipos={setEquiposRecientes}
+            alRegistrarPasoTurno={registrarPasoTurno}
+            alReiniciarTurno={reiniciarRondaTurno}
+            alProyectar={abrirProyector}
+            alRecargar={resumenCarga.recargar}
+            alCerrar={() => setHoja(null)}
+          />
+        )}
 
       {/* Vista al proyectar (modo telón seguro) */}
       {proyectorTab && (
@@ -1414,55 +1586,10 @@ function HoyContenido({
   );
 }
 
-// ---------------------------------------------------------------- Contenido compartido de la Brújula
-
-function ContenidoBrujula({
-  clase,
-  fraseDelDia,
-  totalBuzonPendiente,
-}: {
-  clase: InfoClaseHoy | null;
-  fraseDelDia: { tipo: 'frase' | 'tip'; texto: string } | null;
-  totalBuzonPendiente: number;
-}) {
-  return (
-    <>
-      {fraseDelDia && (
-        <div className="hoy-brujula__tip">
-          <img src={dibujo('goma-saludar')} alt="" width="38" height="48" />
-          <p>
-            <span className="frase-goma__tipo">
-              {fraseDelDia.tipo === 'tip' ? 'Tip de hoy' : 'Frase de hoy'} · Goma
-            </span>
-            {fraseDelDia.texto}
-            {totalBuzonPendiente > 0
-              ? ` Tiene ${totalBuzonPendiente} ${totalBuzonPendiente === 1 ? 'mensaje pendiente' : 'mensajes pendientes'} en el buzón.`
-              : ''}
-          </p>
-        </div>
-      )}
-      <p className="sec">
-        {clase
-          ? `Para trabajar «${clase.nombre}» conviene abrir con una exploración corta, proyectar el material del tema y cerrar con equipos y calcomanías usando el temporizador de Goma.`
-          : 'Use esta brújula para tener a la mano el ritmo de la clase y el consejo diario de Goma.'}
-      </p>
-      <ul className="hoy-brujula__lista">
-        <li>
-          <strong>1. Inicio (10 min)</strong>
-          <span className="meta">Saludo con Goma y exploración con ejemplos cercanos de la región.</span>
-        </li>
-        <li>
-          <strong>2. Desarrollo (25 min)</strong>
-          <span className="meta">Actividad en el proyector y trabajo en equipos con el temporizador sin internet.</span>
-        </li>
-        <li>
-          <strong>3. Cierre (10 min)</strong>
-          <span className="meta">Reconozca conductas con calcomanías de Buen compañero, Superación, Participar o Colaborar.</span>
-        </li>
-      </ul>
-    </>
-  );
-}
+type HojaModalSimple = Exclude<
+  Exclude<HojaActiva, null>,
+  { tipo: 'horario' } | { tipo: 'falta' } | { tipo: 'clase' } | { tipo: 'planeacion' }
+>;
 
 // ---------------------------------------------------------------- Hoja modal unificada
 
@@ -1488,7 +1615,7 @@ function HojaModalHoy({
   alRecargar,
   alCerrar,
 }: {
-  hoja: Exclude<HojaActiva, null>;
+  hoja: HojaModalSimple;
   grupo: GrupoDoc | null;
   ninos: Nino[];
   ninosPresentes: Nino[];

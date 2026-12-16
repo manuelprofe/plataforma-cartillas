@@ -225,7 +225,7 @@ TEMAS = [
         "clases": {
             1: {"titulo": "Clase 1: construyendo la fachada por capas", "momentos": [
                 (5, "**Saludo de estatuas escénicas.** Adoptar posturas de puertas, tejados o montañas según la voz del docente", "hacer", "Cuerpo", "Expresión corporal y noción de estructura", "Igual"),
-                (10, "**Armado de capas.** En parejas, superponer tres recortes de papel (montaña de fondo, casa media y campesino al frente)", "hacer", "Papel silueta, tijeras, pegante", "Comprensión de la profundidad y orden visual", "Igual: taller escenográfico", ["guia"]),
+                (10, "**Armado de capas.** En parejas, superponer tres recortes de papel (montaña de fondo, casa media y campesino al frente)", "hacer", "Papel silueta, tijeras de punta roma, pegante", "Comprensión de la profundidad y orden visual", "Igual: taller escenográfico", ["guia"]),
                 (10, "**Láminas de arquitectura tradicional.** Observación de fachadas de bahareque y proporciones de puertas y tejas", "mirar", "Láminas de bahareque", "Discriminación visual de elementos arquitectónicos", "Láminas impresas", ["laminas"]),
                 (10, "**Ficha 1 \"Mi casa de bahareque\"** en parejas", "hacer", "Ficha 1, colores", "Recorte y ensamblado de fachadas proporcionales", "Igual", ["ficha-1"]),
                 (5, "**Decir.** \"En mi escenario la capa de fondo tiene... y al frente está...\"", "decir", "Escenario armado", "Explicación verbal de la superposición de planos", "Igual", ["decir"]),

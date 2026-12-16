@@ -1,0 +1,13 @@
+# E19a · Migración 028 (solo SQL): tareas con juegos 3D
+
+Es la parte B del E19, adelantada por pedido de Manuel. **Escribe únicamente `supabase/migraciones/028-tareas-juegos-3d.sql`** y un documento corto `docs/fichas/migracion-028-tareas-3d.md` (qué hace, qué ve cada rol, cómo probarla). No la apliques, no toques `src/`, no ejecutes comandos.
+
+Contexto: la 024 creó `tareas_grupo` (con `contenido jsonb` validado por `contenido_tarea_valido`, que hoy solo admite las llaves `motor`, `enunciado` e `items`), `tareas_resultados` (aciertos, total, veces por niño) y la función `asignar_tarea_juego`. Lee la 024 completa, la 025 y la 026 en rama local si existe (`borrador-codigo-unico`: el código único por estudiante), para respetar cómo se identifica a un niño.
+
+## Qué debe permitir
+1. Una tarea 3D es `contenido = { "motor": "juego3d", "juegoId": "mision:<id>" | "minijuego:<id>", "parametros": { ... }, "mensaje": "..." }`. Amplía `contenido_tarea_valido` (sin romper las tareas existentes, que usan `items`): para `motor = 'juego3d'` exige `juegoId` con forma `^(mision|minijuego):[a-z0-9._-]{2,80}$`, `parametros` objeto opcional con solo valores número, texto corto (≤ 40) o booleano y como mucho 10 llaves, `mensaje` opcional de ≤ 120 caracteres, y sin `items`. Mantén el tope de 6000 bytes y la regla de no llevar datos de niños.
+2. Función **`asignar_tarea_juego3d(p_grupo uuid, p_titulo text, p_contenido jsonb, p_hasta date)`** (security definer, mismas comprobaciones que `asignar_tarea_juego`: el grupo es suyo, fecha no pasada) que devuelve el id.
+3. Función de lectura para el niño **`tareas_3d_pendientes(...)`**: recibe lo que el sistema ya use para identificar al estudiante (su código y el del grupo, según la 026 o lo que haya hoy), y devuelve solo sus tareas 3D no vencidas y no hechas: id, título, juegoId, parametros, mensaje y fecha límite. Nada de otros niños ni datos personales.
+4. Función **`registrar_resultado_tarea3d(p_tarea uuid, ..., p_aciertos int, p_total int)`** que escribe en `tareas_resultados` (sumando `veces`) con el mínimo de datos y con las mismas comprobaciones de identidad que la anterior.
+5. Seguridad: activa RLS donde corresponda, otorga `execute` solo al rol adecuado (anon solo si el niño entra sin cuenta, y entonces la identidad debe comprobarse dentro de la función) y documenta en comentarios SQL qué ve cada rol (docente, coordinador, niño, anon). Todo idempotente (`create or replace`, `if not exists`), en una transacción cuando sea posible, y con un bloque al final que explique cómo deshacerla.
+6. Si algo de la identificación del niño es ambiguo, **no inventes**: déjalo documentado en el .md como pregunta abierta y haz la opción más restrictiva.

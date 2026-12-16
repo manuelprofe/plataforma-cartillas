@@ -1,0 +1,23 @@
+bien  /adultos sin desborde, toque mínimo 56
+bien  vacío: un mensaje bajo cada campo
+bien  contraseña errada: "no coinciden" bajo la contraseña
+bien  "Ver" muestra la contraseña
+bien  docente entra y cae en /docente
+bien  la sesión guarda el rol y nunca la contraseña
+bien  docente que abre /colegio vuelve a /docente
+bien  docente que abre /plataforma/cartillas vuelve a /docente
+bien  docente que abre /adultos vuelve a /docente
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('main button:has-text("Salir")')[22m
+
+    at C:\Users\Admin\Documents\plataforma-cartillas\scripts\pruebas\adultos.mjs:74:13 {
+  log: [ `  - waiting for locator('main button:has-text("Salir")')` ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

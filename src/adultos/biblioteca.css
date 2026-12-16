@@ -1,5 +1,15 @@
-/* Biblioteca del docente: lectura cómoda, sobria, imprimible. */
-.bib-historia, .bib-doc { max-width: 760px; }
+/* Biblioteca del docente: tablero de widgets + lectura cómoda, sobria, imprimible. */
+.bib-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  width: 100%;
+  min-width: 0;
+}
+.bib-tablero {
+  align-items: stretch;
+}
+.bib-historia, .bib-doc { max-width: 920px; width: 100%; margin-inline: auto; }
 .bib-intro { margin-top: var(--e-3); }
 .bib-idioma { display: inline-flex; gap: var(--e-2); }
 .bib-escena { display: grid; grid-template-columns: 1fr; gap: var(--e-4); padding: var(--e-5) 0; border-bottom: 1px solid var(--a-linea, #e3e4e8); }
@@ -195,9 +205,20 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--e-2);
+}
+@media (min-width: 720px) {
+  .bib-guardados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+}
+@media (min-width: 1100px) {
+  .bib-guardados {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .bib-guardados__item {
   display: flex;

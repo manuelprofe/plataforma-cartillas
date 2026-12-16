@@ -1,36 +1,62 @@
-// Generador puro de fichas imprimibles (tanda 1: 8 tipos en las cuatro materias).
+// Generador puro de fichas imprimibles (tanda 1 y tanda 2a: 14 tipos en las cuatro materias).
 // Todo es determinista según opciones.semilla, así "Otra igual con números nuevos" cambia los
 // ejercicios y "Hoja de respuestas" corresponde siempre exactamente a la misma ficha.
 import dibujosJson from './dibujos.json';
+import siluetasPuntosJson from './siluetas-puntos.json';
 import type {
   ContextoTema,
   DefinicionTipoFicha,
   DibujoObjeto,
   DibujoVocal,
+  EntradaClaveColor,
   FichaColorear,
+  FichaColorearClave,
+  FichaCompletarPalabra,
   FichaContarEscribir,
   FichaDibujarGuia,
   FichaGenerada,
+  FichaRelacionar,
+  FichaSecuenciaNumerica,
   FichaSilabaInicial,
   FichaSumasRestas,
+  FichaTextoPunteado,
   FichaTrazarLetras,
   FichaTrazarNumeros,
+  FichaUnirPuntos,
   FichaVocabularioIngles,
+  FilaTextoPunteado,
+  FormaClave,
+  ItemAnteriorSiguiente,
+  ItemCompletarPalabra,
   ItemContar,
   ItemOperacion,
   ItemVocabularioIngles,
   LaminaColorear,
   MateriaFicha,
+  ModoClave,
+  ModoRelacionar,
+  ModoSecuencia,
   OpcionesFicha,
+  ParRelacionar,
   ParSilaba,
   PuntoGuia,
+  SerieSecuencia,
+  SiluetaPuntosId,
   TipoFichaId,
 } from './tipos';
+
+export interface SiluetaPuntosDef {
+  id: SiluetaPuntosId;
+  nombre: string;
+  cerrada: boolean;
+  puntos: [number, number][];
+}
 
 export const DIBUJOS_OBJETOS = dibujosJson.objetos as DibujoObjeto[];
 export const DIBUJOS_VOCALES = dibujosJson.vocales as DibujoVocal[];
 export const LAMINAS_COLOREAR = dibujosJson.laminas as LaminaColorear[];
 export const PERSONAJES_ENCABEZADO = dibujosJson.personajes as Record<MateriaFicha | 'grupo', string>;
+export const SILUETAS_PUNTOS = siluetasPuntosJson.siluetas as SiluetaPuntosDef[];
 
 export const TIPOS_FICHA: readonly DefinicionTipoFicha[] = [
   {
@@ -81,10 +107,52 @@ export const TIPOS_FICHA: readonly DefinicionTipoFicha[] = [
     nombre: 'Colorear',
     descripcion: 'Láminas de paisajes de Norte de Santander o dibujos del entorno para colorear',
   },
+  // Tanda 2a
+  {
+    id: 'relacionar',
+    materia: 'Español',
+    materias: ['Matemáticas', 'Español', 'Inglés'],
+    nombre: 'Relacionar con líneas',
+    descripcion: 'Dos columnas para unir dibujos con palabras, cantidades, operaciones o definiciones',
+  },
+  {
+    id: 'secuencia-numerica',
+    materia: 'Matemáticas',
+    nombre: 'Secuencia numérica',
+    descripcion: 'Casillas en fila, tren, camino o número anterior y siguiente según el grado',
+  },
+  {
+    id: 'unir-puntos',
+    materia: 'Artística',
+    materias: ['Matemáticas', 'Artística'],
+    nombre: 'Unir puntos',
+    descripcion: 'Siluetas numeradas para unir en orden según el grado y luego colorear',
+  },
+  {
+    id: 'completar-palabra',
+    materia: 'Español',
+    materias: ['Español', 'Inglés'],
+    nombre: 'Completar la palabra',
+    descripcion: 'Dibujo con palabra incompleta y banco de sílabas o letras con colores',
+  },
+  {
+    id: 'colorear-clave',
+    materia: 'Artística',
+    materias: ['Artística', 'Matemáticas', 'Español', 'Inglés'],
+    nombre: 'Colorear con clave',
+    descripcion: 'Mosaico en cuadrícula con clave de colores por figura, sílaba, número o palabra',
+  },
+  {
+    id: 'texto-punteado',
+    materia: 'Español',
+    materias: ['Español', 'Matemáticas', 'Inglés'],
+    nombre: 'Texto punteado',
+    descripcion: 'Letras, números o palabras en puntos o trazo fantasma para repasar',
+  },
 ];
 
 export function tiposDeMateria(materia: MateriaFicha): DefinicionTipoFicha[] {
-  return TIPOS_FICHA.filter((t) => t.materia === materia);
+  return TIPOS_FICHA.filter((t) => (t.materias ? t.materias.includes(materia) : t.materia === materia));
 }
 
 /** Generador determinista Mulberry32 para que la ficha y su hoja de respuestas coincidan siempre. */
@@ -167,9 +235,66 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
       ? grado <= 1 ? 8 : 12
       : tipo === 'contar-escribir'
         ? 6
-        : tipo === 'silaba-inicial' || tipo === 'vocabulario-ingles'
-          ? 5
-          : 5;
+        : tipo === 'relacionar'
+          ? grado === 0 ? 4 : grado <= 2 ? 6 : 8
+          : tipo === 'completar-palabra'
+            ? grado === 0 ? 4 : 6
+            : tipo === 'silaba-inicial' || tipo === 'vocabulario-ingles'
+              ? 5
+              : 5;
+
+  const modoRelacionar: ModoRelacionar =
+    contexto.materia === 'Matemáticas'
+      ? grado <= 1
+        ? 'numero-cantidad'
+        : 'operacion-resultado'
+      : contexto.materia === 'Inglés'
+        ? 'imagen-palabra'
+        : grado >= 3
+          ? 'palabra-definicion'
+          : 'imagen-palabra';
+
+  const modoSecuencia: ModoSecuencia = /anterior|siguiente/.test(texto)
+    ? 'anterior-siguiente'
+    : grado === 0
+      ? 'tren'
+      : grado === 1
+        ? 'camino'
+        : 'fila';
+
+  const siluetaPuntosId: SiluetaPuntosId = /arbol|bosque/.test(texto)
+    ? 'arbol'
+    : /pez|rio|agua/.test(texto)
+      ? 'pez'
+      : /barco/.test(texto)
+        ? 'barco'
+        : /mariposa|insecto/.test(texto)
+          ? 'mariposa'
+          : /cohete|espacio/.test(texto)
+            ? 'cohete'
+            : 'casa';
+
+  const modoClave: ModoClave =
+    contexto.materia === 'Matemáticas'
+      ? 'numeros'
+      : contexto.materia === 'Español'
+        ? 'silabas'
+        : contexto.materia === 'Inglés'
+          ? 'palabras'
+          : 'figuras';
+
+  const palabraInicialPunteado =
+    contexto.materia === 'Matemáticas'
+      ? grado === 0
+        ? '1 2 3 4 5'
+        : '10 20 30'
+      : contexto.palabras[0]?.en && contexto.materia === 'Inglés'
+        ? contexto.palabras[0].en.slice(0, 12)
+        : contexto.palabras[0]?.es
+          ? contexto.palabras[0].es.slice(0, 12)
+          : grado === 0
+            ? 'a e i o u'
+            : 'mi escuela';
 
   return {
     rangoMin: tipo === 'trazar-numeros' ? 1 : 1,
@@ -185,6 +310,14 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
     modoGuia: /simetri/.test(texto) ? 'simetria' : /punto/.test(texto) ? 'puntos' : 'cuadricula',
     modoColorear: 'lamina',
     laminaId: laminaSugerida,
+    hojasPorPagina: 1,
+    modoRelacionar,
+    modoSecuencia,
+    siluetaPuntosId,
+    modoClave,
+    textoPunteado: palabraInicialPunteado,
+    estiloPunteado: 'puntos',
+    usarNombreEnPunteado: false,
     ahorrarTinta: true,
     conRespuestas: false,
     semilla,
@@ -792,6 +925,704 @@ function generarColorear(contexto: ContextoTema, op: OpcionesFicha): FichaColore
   };
 }
 
+// ---------------------------------------------------------------- Generadores tanda 2a
+
+const DEFINICIONES_CORTAS: Record<string, string> = {
+  arbol: 'Planta grande con tronco, ramas y hojas',
+  arepa: 'Alimento redondo de maíz muy típico',
+  avion: 'Medio de transporte que vuela por el cielo',
+  banano: 'Fruta alargada y dulce de cáscara amarilla',
+  barco: 'Vehículo que navega sobre el agua',
+  bicicleta: 'Vehículo de dos ruedas que anda con pedales',
+  borrador: 'Útil escolar que quita los trazos de lápiz',
+  bus: 'Vehículo grande que lleva muchos pasajeros',
+  caballo: 'Animal fuerte de cuatro patas que trota',
+  carro: 'Vehículo de cuatro ruedas que va por la carretera',
+  casa: 'Lugar donde vive y descansa una familia',
+  conejo: 'Animal pequeño de orejas largas que salta',
+  cuaderno: 'Hojas reunidas para escribir y dibujar',
+  flor: 'Parte colorida y aromática de una planta',
+  fresa: 'Fruta pequeña, roja y dulce con semillitas',
+  gallina: 'Ave de granja que pone huevos',
+  gato: 'Mascota suave que maúlla y persigue ratones',
+  lapiz: 'Útil de madera con mina para escribir',
+  libro: 'Conjunto de páginas impresas para leer',
+  luna: 'Cuerpo del cielo que ilumina las noches',
+  manzana: 'Fruta redonda y jugosa que crece en árboles',
+  mariposa: 'Insecto con alas grandes y coloridas',
+  morral: 'Bolso que se lleva en la espalda para ir a clase',
+  nube: 'Masa blanca de vapor que flota en el cielo',
+  oveja: 'Animal de granja cubierto de lana suave',
+  pato: 'Ave acuática con pico ancho que sabe nadar',
+  pelota: 'Objeto redondo para jugar y rebotar',
+  perro: 'Mascota fiel que ladra y cuida la casa',
+  pez: 'Animal con aletas y escamas que vive en el agua',
+  rana: 'Animal verde que salta y vive cerca del agua',
+  regla: 'Instrumento recto para medir y trazar líneas',
+  sol: 'Cuerpo brillante del cielo que nos da luz y calor de día',
+  tijeras: 'Herramienta de dos hojas para recortar papel',
+  tortuga: 'Animal tranquilo que lleva un caparazón duro',
+  vaca: 'Animal de granja que nos da leche',
+};
+
+function desordenarSinFijos<T extends { id: string }>(lista: readonly T[], azar: () => number): string[] {
+  let ids = barajar(lista.map((x) => x.id), azar);
+  if (ids.length > 1 && ids.every((id, i) => id === lista[i].id)) {
+    ids = [...ids.slice(1), ids[0]];
+  }
+  return ids;
+}
+
+function generarRelacionar(contexto: ContextoTema, op: OpcionesFicha): FichaRelacionar {
+  const azar = crearAzar(op.semilla + 131);
+  const cantidadDef = op.dificultad === 'basica' ? 4 : op.dificultad === 'media' ? 6 : 8;
+  const cantidad = Math.max(4, Math.min(8, op.cantidad || cantidadDef));
+  const modo = op.modoRelacionar;
+  const pares: ParRelacionar[] = [];
+
+  if (modo === 'imagen-palabra') {
+    if (contexto.materia === 'Inglés' && contexto.palabras.length > 0) {
+      const candidatas = barajar(contexto.palabras, azar);
+      for (let i = 0; i < candidatas.length && pares.length < cantidad; i++) {
+        const p = candidatas[i];
+        const dibujo = buscarDibujoParaPalabra(p.en, p.es);
+        pares.push({
+          id: `rel-${pares.length}`,
+          izqDibujoRuta: dibujo?.ruta,
+          izqTexto: dibujo ? undefined : p.es || p.en,
+          derTexto: p.en,
+        });
+      }
+    } else {
+      const letrasTema = new Set(extraerLetrasDelTema(contexto));
+      const pool = [
+        ...barajar(DIBUJOS_OBJETOS.filter((o) => letrasTema.has(o.letra)), azar),
+        ...barajar(DIBUJOS_OBJETOS.filter((o) => !letrasTema.has(o.letra)), azar),
+      ];
+      for (const obj of pool) {
+        if (pares.length >= cantidad) break;
+        pares.push({
+          id: `rel-${obj.id}`,
+          izqDibujoRuta: obj.ruta,
+          derTexto: obj.es,
+        });
+      }
+    }
+  } else if (modo === 'numero-cantidad') {
+    const maxN = op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 10 : 12;
+    const minN = op.dificultad === 'alta' ? 3 : 1;
+    const todos: number[] = [];
+    for (let n = minN; n <= maxN; n++) todos.push(n);
+    const elegidos = barajar(todos, azar).slice(0, Math.min(cantidad, todos.length));
+    const objetos = barajar(DIBUJOS_OBJETOS, azar);
+    elegidos.forEach((n, idx) => {
+      pares.push({
+        id: `rel-n-${n}`,
+        izqCantidad: n,
+        izqDibujoRuta: op.conDibujos && n <= 8 ? objetos[idx % objetos.length].ruta : undefined,
+        derTexto: String(n),
+      });
+    });
+  } else if (modo === 'operacion-resultado') {
+    const resultadosUsados = new Set<number>();
+    const grado = contexto.grado;
+    for (let intento = 0; intento < 160 && pares.length < cantidad; intento++) {
+      let expr = '';
+      let res = 0;
+      if (op.dificultad === 'basica' || grado === 0) {
+        const a = entero(azar, 1, 5);
+        const b = entero(azar, 1, 5);
+        expr = `${a} + ${b}`;
+        res = a + b;
+      } else if (op.dificultad === 'media' || grado <= 2) {
+        if (pares.length % 2 === 0) {
+          const a = entero(azar, 4, 12);
+          const b = entero(azar, 2, 8);
+          expr = `${a} + ${b}`;
+          res = a + b;
+        } else {
+          const a = entero(azar, 8, 19);
+          const b = entero(azar, 2, a - 1);
+          expr = `${a} - ${b}`;
+          res = a - b;
+        }
+      } else {
+        if (pares.length % 2 === 0) {
+          const a = entero(azar, 2, 9);
+          const b = entero(azar, 2, 9);
+          expr = `${a} × ${b}`;
+          res = a * b;
+        } else {
+          const a = entero(azar, 12, 35);
+          const b = entero(azar, 5, 19);
+          expr = `${a} + ${b}`;
+          res = a + b;
+        }
+      }
+      if (resultadosUsados.has(res)) continue;
+      resultadosUsados.add(res);
+      pares.push({
+        id: `rel-op-${pares.length}`,
+        izqTexto: expr,
+        derTexto: String(res),
+      });
+    }
+  } else {
+    // palabra-definicion
+    const conDef = barajar(
+      DIBUJOS_OBJETOS.filter((o) => Boolean(DEFINICIONES_CORTAS[o.id])),
+      azar,
+    );
+    for (const obj of conDef) {
+      if (pares.length >= cantidad) break;
+      pares.push({
+        id: `rel-def-${obj.id}`,
+        izqTexto: obj.es,
+        izqDibujoRuta: op.dificultad === 'basica' ? obj.ruta : undefined,
+        derTexto: DEFINICIONES_CORTAS[obj.id],
+      });
+    }
+  }
+
+  const titulosPorModo: Record<ModoRelacionar, string> = {
+    'imagen-palabra': 'Relaciona cada imagen con su palabra',
+    'numero-cantidad': 'Relaciona cada cantidad con su número',
+    'operacion-resultado': 'Relaciona cada operación con su resultado',
+    'palabra-definicion': 'Relaciona cada palabra con su significado',
+  };
+  const consignasPorModo: Record<ModoRelacionar, string> = {
+    'imagen-palabra': 'Observa la columna izquierda y traza una línea hasta la palabra que le corresponde.',
+    'numero-cantidad': 'Cuenta los elementos de cada grupo y únelo con una línea al número correcto.',
+    'operacion-resultado': 'Resuelve cada operación y traza una línea hasta el resultado correcto.',
+    'palabra-definicion': 'Lee con atención cada palabra y únela con una línea a su definición corta.',
+  };
+
+  return {
+    tipo: 'relacionar',
+    titulo: titulosPorModo[modo],
+    consigna: consignasPorModo[modo],
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: false,
+    modo,
+    pares,
+    ordenDerecha: desordenarSinFijos(pares, azar),
+  };
+}
+
+function construirSerie(
+  valores: string[],
+  etiqueta: string,
+  dificultad: OpcionesFicha['dificultad'],
+  azar: () => number,
+): SerieSecuencia {
+  const n = valores.length;
+  const proporcion = dificultad === 'basica' ? 0.35 : dificultad === 'media' ? 0.5 : 0.62;
+  const maxHuecos = Math.max(2, Math.min(n - 2, Math.round(n * proporcion)));
+  // Dejamos el primer y al menos un valor intermedio visibles para deducir el paso.
+  const indicesCandidatos: number[] = [];
+  for (let i = 1; i < n; i++) indicesCandidatos.push(i);
+  const ocultos = new Set(barajar(indicesCandidatos, azar).slice(0, maxHuecos));
+  // Asegura que al menos 2 casillas queden visibles
+  if (n - ocultos.size < 2 && ocultos.size > 0) {
+    const lista = [...ocultos];
+    const ultimo = lista[lista.length - 1];
+    ocultos.delete(ultimo);
+  }
+  return {
+    etiqueta,
+    casillas: valores.map((valor, i) => ({ valor, oculto: ocultos.has(i) })),
+  };
+}
+
+function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): FichaSecuenciaNumerica {
+  const azar = crearAzar(op.semilla + 151);
+  const grado = contexto.grado;
+  const modo = op.modoSecuencia;
+
+  if (modo === 'anterior-siguiente') {
+    const cuantos = op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 8 : 10;
+    const min = grado === 0 ? 2 : grado === 1 ? 10 : grado === 2 ? 20 : 100;
+    const max = grado === 0 ? 19 : grado === 1 ? 98 : grado === 2 ? 98 : 998;
+    const usados = new Set<number>();
+    const anteriorSiguiente: ItemAnteriorSiguiente[] = [];
+    for (let intento = 0; intento < 100 && anteriorSiguiente.length < cuantos; intento++) {
+      const c = entero(azar, min, max);
+      if (usados.has(c)) continue;
+      usados.add(c);
+      anteriorSiguiente.push({
+        anterior: String(c - 1),
+        centro: String(c),
+        siguiente: String(c + 1),
+      });
+    }
+    return {
+      tipo: 'secuencia-numerica',
+      titulo: 'Número anterior y siguiente',
+      consigna: 'Observa el número del centro y escribe en las casillas el número que va antes y el que va después.',
+      materia: contexto.materia,
+      gradoNombre: contexto.gradoNombre,
+      tituloTema: contexto.tituloTema,
+      personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+      ahorrarTinta: op.ahorrarTinta,
+      conRespuestas: op.conRespuestas,
+      renglonLibre: false,
+      modo,
+      series: [],
+      anteriorSiguiente,
+    };
+  }
+
+  const longitud = modo === 'camino' ? 12 : modo === 'tren' ? 6 : 7;
+  const numSeries = modo === 'camino' ? 1 : modo === 'tren' ? 3 : 4;
+  const series: SerieSecuencia[] = [];
+
+  for (let s = 0; s < numSeries; s++) {
+    let valores: string[] = [];
+    let etiqueta = '';
+
+    if (grado === 0) {
+      // Transición: 1 al 20 de 1 en 1
+      const inicioMax = Math.max(1, 20 - longitud + 1);
+      const inicio = s === 0 ? 1 : entero(azar, 1, inicioMax);
+      valores = Array.from({ length: longitud }, (_, i) => String(inicio + i));
+      etiqueta = 'De 1 en 1';
+    } else if (grado === 1) {
+      // 1.°: hasta 100 (de 1 en 1, o de 2 en 2 / 10 en 10 en dificultad alta)
+      const paso = op.dificultad === 'alta' && s % 2 === 1 ? (s === 1 ? 2 : 10) : 1;
+      const maxInicio = Math.max(1, 100 - paso * (longitud - 1));
+      const inicio = paso === 10 ? 10 : entero(azar, 1, maxInicio);
+      valores = Array.from({ length: longitud }, (_, i) => String(inicio + i * paso));
+      etiqueta = paso === 1 ? `Familia del ${Math.floor(inicio / 10) * 10 || 1}` : `De ${paso} en ${paso}`;
+    } else if (grado === 2) {
+      // 2.°: de 2 en 2, de 5 en 5, de 10 en 10
+      const pasos = [2, 5, 10];
+      const paso = pasos[(s + op.semilla) % pasos.length];
+      const maxInicio = Math.max(paso, 100 - paso * (longitud - 1));
+      const inicio = paso === 10 ? 10 : Math.floor(entero(azar, paso, maxInicio) / paso) * paso;
+      valores = Array.from({ length: longitud }, (_, i) => String(inicio + i * paso));
+      etiqueta = `De ${paso} en ${paso}`;
+    } else {
+      // 3.° a 5.°: múltiplos, decimales sencillos y fracciones sencillas
+      const variante = (s + (op.dificultad === 'alta' ? 1 : 0)) % 3;
+      if (variante === 0) {
+        const mult = [3, 4, 6, 7, 8, 9][(s + op.semilla) % 6];
+        const base = entero(azar, 1, 4);
+        valores = Array.from({ length: longitud }, (_, i) => String((base + i) * mult));
+        etiqueta = `Múltiplos de ${mult}`;
+      } else if (variante === 1) {
+        const pasoDec = op.dificultad === 'alta' ? 0.25 : 0.5;
+        const inicio = entero(azar, 1, 4) * 0.5;
+        valores = Array.from({ length: longitud }, (_, i) =>
+          (inicio + i * pasoDec).toFixed(pasoDec === 0.25 ? 2 : 1).replace('.', ','),
+        );
+        etiqueta = `Decimales (+${String(pasoDec).replace('.', ',')})`;
+      } else {
+        const denom = op.dificultad === 'basica' ? 2 : op.dificultad === 'media' ? 4 : 5;
+        const inicio = entero(azar, 1, 3);
+        valores = Array.from({ length: longitud }, (_, i) => `${inicio + i}/${denom}`);
+        etiqueta = `Fracciones (+1/${denom})`;
+      }
+    }
+
+    series.push(construirSerie(valores, etiqueta, op.dificultad, azar));
+  }
+
+  const tituloModo =
+    modo === 'tren'
+      ? 'Completa los vagones del tren'
+      : modo === 'camino'
+        ? 'Completa el camino de números'
+        : 'Completa las secuencias numéricas';
+
+  return {
+    tipo: 'secuencia-numerica',
+    titulo: tituloModo,
+    consigna: 'Descubre de cuánto en cuánto avanza cada secuencia y escribe los números que faltan en las casillas vacías.',
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: false,
+    modo,
+    series,
+    anteriorSiguiente: [],
+  };
+}
+
+function muestrearPolilinea(base: [number, number][], cantidad: number, cerrada: boolean): [number, number][] {
+  if (cantidad <= base.length) {
+    const salida: [number, number][] = [];
+    for (let i = 0; i < cantidad; i++) {
+      const idx = Math.floor((i * base.length) / cantidad);
+      salida.push(base[idx]);
+    }
+    return salida;
+  }
+  const puntos = base.map((p) => [...p] as [number, number]);
+  while (puntos.length < cantidad) {
+    // Subdivide el segmento más largo para mantener limpia la silueta
+    let mejorIdx = 0;
+    let mejorDist = -1;
+    const limite = cerrada ? puntos.length : puntos.length - 1;
+    for (let i = 0; i < limite; i++) {
+      const a = puntos[i];
+      const b = puntos[(i + 1) % puntos.length];
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (d > mejorDist) {
+        mejorDist = d;
+        mejorIdx = i;
+      }
+    }
+    const a = puntos[mejorIdx];
+    const b = puntos[(mejorIdx + 1) % puntos.length];
+    const medio: [number, number] = [Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)];
+    puntos.splice(mejorIdx + 1, 0, medio);
+  }
+  return puntos;
+}
+
+function generarUnirPuntos(contexto: ContextoTema, op: OpcionesFicha): FichaUnirPuntos {
+  const grado = contexto.grado;
+  const silueta =
+    SILUETAS_PUNTOS.find((s) => s.id === op.siluetaPuntosId) ??
+    SILUETAS_PUNTOS[Math.abs(op.semilla - 1) % SILUETAS_PUNTOS.length];
+
+  let totalPuntos = 14;
+  let paso = 1;
+  if (grado === 0) {
+    totalPuntos = op.dificultad === 'basica' ? 10 : op.dificultad === 'media' ? 14 : 18;
+    paso = 1;
+  } else if (grado === 1) {
+    totalPuntos = op.dificultad === 'basica' ? 12 : op.dificultad === 'media' ? 16 : 20;
+    paso = 1;
+  } else if (grado === 2) {
+    totalPuntos = op.dificultad === 'basica' ? 14 : op.dificultad === 'media' ? 16 : 20;
+    paso = op.dificultad === 'basica' ? 1 : op.dificultad === 'media' ? 2 : 5;
+  } else {
+    totalPuntos = op.dificultad === 'basica' ? 16 : op.dificultad === 'media' ? 18 : 20;
+    paso = op.dificultad === 'basica' ? 2 : op.dificultad === 'media' ? 3 : 5;
+  }
+
+  const coords = muestrearPolilinea(silueta.puntos, totalPuntos, silueta.cerrada);
+  const puntos: PuntoGuia[] = coords.map(([x, y], i) => ({
+    n: (i + 1) * paso,
+    x,
+    y,
+  }));
+
+  const ultimo = puntos[puntos.length - 1]?.n ?? totalPuntos;
+  const descripcionRango = paso === 1 ? `del 1 al ${ultimo}` : `de ${paso} en ${paso} hasta el ${ultimo}`;
+
+  return {
+    tipo: 'unir-puntos',
+    titulo: `Une los puntos ${descripcionRango}`,
+    consigna: `Empieza en el número ${paso}, une los puntos en orden ${descripcionRango} para descubrir la figura y luego coloréala.`,
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: op.renglonLibre,
+    siluetaId: silueta.id,
+    nombreFigura: silueta.nombre,
+    cerrada: silueta.cerrada,
+    paso,
+    puntos,
+  };
+}
+
+function partirPalabraIngles(palabra: string, dificultad: OpcionesFicha['dificultad']): {
+  antes: string;
+  faltante: string;
+  despues: string;
+} {
+  const limpia = palabra.trim();
+  if (limpia.length <= 2) {
+    return { antes: '', faltante: limpia.charAt(0), despues: limpia.slice(1) };
+  }
+  if (dificultad === 'basica') {
+    return { antes: '', faltante: limpia.charAt(0), despues: limpia.slice(1) };
+  }
+  // Busca una vocal interna (media) o letra interna (alta)
+  const idxVocal = limpia.slice(1, -1).search(/[aeiou]/i);
+  const idx =
+    dificultad === 'media' && idxVocal >= 0
+      ? idxVocal + 1
+      : Math.max(1, Math.min(limpia.length - 2, Math.floor(limpia.length / 2)));
+  return {
+    antes: limpia.slice(0, idx),
+    faltante: limpia.charAt(idx),
+    despues: limpia.slice(idx + 1),
+  };
+}
+
+function partirPalabraEspanol(
+  obj: DibujoObjeto,
+  dificultad: OpcionesFicha['dificultad'],
+): { antes: string; faltante: string; despues: string } {
+  const palabra = obj.es;
+  if (dificultad === 'basica' || palabra.length <= 3) {
+    const sil = obj.silaba;
+    if (palabra.toLowerCase().startsWith(sil.toLowerCase())) {
+      return { antes: '', faltante: palabra.slice(0, sil.length), despues: palabra.slice(sil.length) };
+    }
+    return { antes: '', faltante: palabra.slice(0, 2), despues: palabra.slice(2) };
+  }
+  if (dificultad === 'media') {
+    // Última sílaba aproximada (últimas 2 letras)
+    const corte = Math.max(2, palabra.length - 2);
+    return { antes: palabra.slice(0, corte), faltante: palabra.slice(corte), despues: '' };
+  }
+  // Alta: falta una sílaba o letra intermedia
+  const inicio = Math.max(1, Math.floor(palabra.length / 2) - 1);
+  const largo = palabra.length >= 6 ? 2 : 1;
+  return {
+    antes: palabra.slice(0, inicio),
+    faltante: palabra.slice(inicio, inicio + largo),
+    despues: palabra.slice(inicio + largo),
+  };
+}
+
+function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): FichaCompletarPalabra {
+  const azar = crearAzar(op.semilla + 173);
+  const esIngles = contexto.materia === 'Inglés';
+  const cantidad = op.dificultad === 'basica' ? 4 : 6;
+  const items: ItemCompletarPalabra[] = [];
+
+  if (esIngles) {
+    const candidatas = contexto.palabras.filter((p) => /^[a-z]+$/i.test(p.en.trim()) && p.en.trim().length >= 3);
+    const respaldo = DIBUJOS_OBJETOS.map((o) => ({
+      en: o.clavesEn[0] ?? o.id,
+      es: o.es,
+      imagenCartilla: o.ruta,
+    }));
+    const pool = barajar(candidatas.length >= 4 ? candidatas : respaldo, azar);
+    for (const p of pool) {
+      if (items.length >= cantidad) break;
+      const dibujo = buscarDibujoParaPalabra(p.en, p.es);
+      const partes = partirPalabraIngles(p.en, op.dificultad);
+      items.push({
+        id: `cp-en-${items.length}`,
+        dibujoRuta: dibujo?.ruta ?? p.imagenCartilla,
+        palabraCompleta: p.en.trim(),
+        ...partes,
+        pista: p.es,
+      });
+    }
+  } else {
+    const letrasTema = new Set(extraerLetrasDelTema(contexto));
+    const pool = [
+      ...barajar(DIBUJOS_OBJETOS.filter((o) => letrasTema.has(o.letra) && o.es.length >= 4), azar),
+      ...barajar(DIBUJOS_OBJETOS.filter((o) => !letrasTema.has(o.letra) && o.es.length >= 4), azar),
+    ];
+    for (const obj of pool) {
+      if (items.length >= cantidad) break;
+      const partes = partirPalabraEspanol(obj, op.dificultad);
+      items.push({
+        id: `cp-es-${obj.id}`,
+        dibujoRuta: obj.ruta,
+        palabraCompleta: obj.es,
+        ...partes,
+      });
+    }
+  }
+
+  const piezasBanco = items.map((it) => it.faltante);
+  if (op.dificultad === 'alta') {
+    const distractores = esIngles ? ['e', 'o', 'r', 's'] : ['ma', 'pa', 'lo', 'su', 'ta'];
+    for (const d of barajar(distractores, azar)) {
+      if (!piezasBanco.includes(d)) {
+        piezasBanco.push(d);
+        if (piezasBanco.length >= items.length + 2) break;
+      }
+    }
+  }
+  const banco = barajar(piezasBanco, azar).map((texto, idx) => ({
+    texto,
+    colorIdx: idx % 6,
+  }));
+
+  return {
+    tipo: 'completar-palabra',
+    titulo: esIngles ? `Complete the word · ${contexto.tituloTema}` : 'Completa cada palabra',
+    consigna: esIngles
+      ? 'Observa cada dibujo, busca la letra que falta en el banco de arriba y escríbela sobre la línea.'
+      : 'Observa cada dibujo, elige la sílaba o letra que falta en el banco de colores y completa la palabra.',
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: false,
+    esIngles,
+    items,
+    banco,
+  };
+}
+
+const PALETA_CLAVE: { nombre: string; hex: string }[] = [
+  { nombre: 'Rojo', hex: '#ef4444' },
+  { nombre: 'Azul', hex: '#3b82f6' },
+  { nombre: 'Amarillo', hex: '#facc15' },
+  { nombre: 'Verde', hex: '#22c55e' },
+  { nombre: 'Naranja', hex: '#f97316' },
+];
+
+const FORMAS_CLAVE: { forma: FormaClave; etiqueta: string }[] = [
+  { forma: 'circulo', etiqueta: 'Círculo' },
+  { forma: 'cuadrado', etiqueta: 'Cuadrado' },
+  { forma: 'triangulo', etiqueta: 'Triángulo' },
+  { forma: 'rombo', etiqueta: 'Rombo' },
+  { forma: 'hexagono', etiqueta: 'Hexágono' },
+];
+
+function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaColorearClave {
+  const azar = crearAzar(op.semilla + 199);
+  const modo = op.modoClave;
+  const tam = op.dificultad === 'basica' ? 4 : op.dificultad === 'media' ? 5 : 6;
+  const numColores = op.dificultad === 'basica' ? 3 : op.dificultad === 'media' ? 4 : 5;
+  const grado = contexto.grado;
+
+  let clave: EntradaClaveColor[] = [];
+
+  if (modo === 'figuras') {
+    clave = FORMAS_CLAVE.slice(0, numColores).map((f, i) => ({
+      etiqueta: f.etiqueta,
+      colorNombre: PALETA_CLAVE[i].nombre,
+      colorHex: PALETA_CLAVE[i].hex,
+      forma: f.forma,
+    }));
+  } else if (modo === 'silabas') {
+    const letrasTema = extraerLetrasDelTema(contexto).filter((l) => !['a', 'e', 'i', 'o', 'u'].includes(l));
+    const cons = letrasTema[0] ?? ['m', 'p', 's', 'l', 't'][op.semilla % 5];
+    const sils = ['a', 'e', 'i', 'o', 'u'].map((v) => `${cons}${v}`);
+    clave = sils.slice(0, numColores).map((sil, i) => ({
+      etiqueta: sil,
+      colorNombre: PALETA_CLAVE[i].nombre,
+      colorHex: PALETA_CLAVE[i].hex,
+    }));
+  } else if (modo === 'numeros') {
+    const base = grado === 0 ? [1, 2, 3, 4, 5] : grado === 1 ? [10, 20, 30, 40, 50] : [2, 4, 6, 8, 10];
+    const mult = grado >= 3 ? [3, 6, 9, 12, 15] : base;
+    clave = mult.slice(0, numColores).map((num, i) => ({
+      etiqueta: String(num),
+      colorNombre: PALETA_CLAVE[i].nombre,
+      colorHex: PALETA_CLAVE[i].hex,
+    }));
+  } else {
+    const palabrasTema = contexto.palabras
+      .map((p) => (contexto.materia === 'Inglés' ? p.en : p.es || p.en).trim())
+      .filter((w) => w.length >= 2 && w.length <= 10);
+    const respaldo = barajar(DIBUJOS_OBJETOS, azar)
+      .map((o) => o.es)
+      .filter((w) => w.length <= 8);
+    const fuente = [...new Set([...palabrasTema, ...respaldo])].slice(0, numColores);
+    clave = fuente.map((pal, i) => ({
+      etiqueta: pal,
+      colorNombre: PALETA_CLAVE[i].nombre,
+      colorHex: PALETA_CLAVE[i].hex,
+    }));
+  }
+
+  // Genera un mosaico simétrico (espejo horizontal) para que al colorear aparezca un patrón bonito.
+  const celdas: number[] = [];
+  const mitad = Math.ceil(tam / 2);
+  for (let f = 0; f < tam; f++) {
+    const filaIzq: number[] = [];
+    for (let c = 0; c < mitad; c++) {
+      filaIzq.push(entero(azar, 0, clave.length - 1));
+    }
+    for (let c = 0; c < tam; c++) {
+      const idxEspejo = c < mitad ? c : tam - 1 - c;
+      celdas.push(filaIzq[idxEspejo]);
+    }
+  }
+
+  return {
+    tipo: 'colorear-clave',
+    titulo: `Colorea el mosaico según la clave`,
+    consigna: 'Observa la clave de colores de arriba y colorea cada casilla del mosaico con el color que le corresponde.',
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: false,
+    modo,
+    columnas: tam,
+    filas: tam,
+    clave,
+    celdas,
+  };
+}
+
+function generarTextoPunteado(contexto: ContextoTema, op: OpcionesFicha): FichaTextoPunteado {
+  const limpio = (op.textoPunteado || '').trim().slice(0, 12);
+  const respaldo =
+    contexto.materia === 'Matemáticas'
+      ? '1 2 3 4 5'
+      : contexto.palabras[0]?.en && contexto.materia === 'Inglés'
+        ? contexto.palabras[0].en.trim().slice(0, 12)
+        : contexto.palabras[0]?.es
+          ? contexto.palabras[0].es.trim().slice(0, 12)
+          : 'mi escuela';
+  const textoBase = limpio || respaldo;
+
+  const filas: FilaTextoPunteado[] =
+    op.dificultad === 'basica'
+      ? [
+          { texto: textoBase, tamano: 'grande', tipo: 'modelo' },
+          { texto: textoBase, tamano: 'grande', tipo: 'repaso' },
+          { texto: textoBase, tamano: 'mediano', tipo: 'repaso' },
+          { texto: '', tamano: 'mediano', tipo: 'libre' },
+        ]
+      : op.dificultad === 'media'
+        ? [
+            { texto: textoBase, tamano: 'grande', tipo: 'modelo' },
+            { texto: textoBase, tamano: 'mediano', tipo: 'repaso' },
+            { texto: textoBase, tamano: 'pequeno', tipo: 'repaso' },
+            { texto: '', tamano: 'mediano', tipo: 'libre' },
+            { texto: '', tamano: 'pequeno', tipo: 'libre' },
+          ]
+        : [
+            { texto: textoBase, tamano: 'mediano', tipo: 'modelo' },
+            { texto: textoBase, tamano: 'pequeno', tipo: 'repaso' },
+            { texto: '', tamano: 'pequeno', tipo: 'libre' },
+            { texto: '', tamano: 'pequeno', tipo: 'libre' },
+            { texto: '', tamano: 'pequeno', tipo: 'libre' },
+          ];
+
+  return {
+    tipo: 'texto-punteado',
+    titulo: op.estiloPunteado === 'puntos' ? 'Repasa el texto punteado' : 'Repasa el texto en trazo fantasma',
+    consigna:
+      op.estiloPunteado === 'puntos'
+        ? 'Une con cuidado los puntos de cada letra o número con tu lápiz y luego escríbelo en los renglones libres.'
+        : 'Repasa con lápiz sobre el trazo gris suave y luego escribe el mismo texto en los renglones libres.',
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: true,
+    textoBase,
+    estilo: op.estiloPunteado,
+    usarNombreNino: op.usarNombreEnPunteado,
+    filas,
+  };
+}
+
 /** Genera la ficha completa lista para previsualizar, imprimir o descargar en PDF carta. */
 export function generarFicha(contexto: ContextoTema, tipo: TipoFichaId, opciones: OpcionesFicha): FichaGenerada {
   switch (tipo) {
@@ -811,5 +1642,17 @@ export function generarFicha(contexto: ContextoTema, tipo: TipoFichaId, opciones
       return generarDibujarGuia(contexto, opciones);
     case 'colorear':
       return generarColorear(contexto, opciones);
+    case 'relacionar':
+      return generarRelacionar(contexto, opciones);
+    case 'secuencia-numerica':
+      return generarSecuenciaNumerica(contexto, opciones);
+    case 'unir-puntos':
+      return generarUnirPuntos(contexto, opciones);
+    case 'completar-palabra':
+      return generarCompletarPalabra(contexto, opciones);
+    case 'colorear-clave':
+      return generarColorearClave(contexto, opciones);
+    case 'texto-punteado':
+      return generarTextoPunteado(contexto, opciones);
   }
 }

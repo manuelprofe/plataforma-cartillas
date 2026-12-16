@@ -2,7 +2,7 @@
 // y preguntas frecuentes de Goma con buscador que funciona sin conexión.
 import { useEffect, useMemo, useState } from 'react';
 import './ayuda.css';
-import { Boton, Encabezado, Fila, Panel, Vacio } from './base';
+import { Boton, Encabezado, HojaLateral, TableroWidgets, Vacio, Widget } from './base';
 import { useCarga, useTitulo } from './comun';
 import { cargarGrupos } from './docente';
 import { buscar, cargarGuia, type Guia } from './goma/Goma';
@@ -40,6 +40,8 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
   const [intentoGuia, setIntentoGuia] = useState(0);
   const [consulta, setConsulta] = useState('');
   const [temaActivo, setTemaActivo] = useState<string>('todos');
+  const [hoja, setHoja] = useState<'pasos' | 'faq' | 'contacto' | null>(null);
+  const [casoActivo, setCasoActivo] = useState<CasoSalon | null>(null);
 
   useEffect(() => {
     let vivo = true;
@@ -187,278 +189,250 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
     return lista;
   }, [guia, consulta, temaActivo]);
 
-  const arteGuia = ilustracionTarjeta('ayuda');
-
   return (
     <>
-      <Encabezado
-        titulo="Ayuda"
-        meta="Guía rápida para imprimir, primeros pasos y preguntas frecuentes de Goma"
-        ilustracion="ayuda"
-      />
+      <Encabezado titulo="Ayuda" ilustracion="ayuda" />
 
-      {/* Bloque a) Guía para imprimir */}
-      <Panel titulo="Guía para imprimir">
-        {estadoPdf === 'error' ? (
-          <div className="ayuda-guia ayuda-guia--desactivada" aria-disabled="true">
-            <div className="ayuda-guia__principal">
-              <span className="ayuda-guia__arte" aria-hidden="true">
-                <Icono nombre="documento" tam={30} />
-              </span>
-              <span className="ayuda-guia__texto">
-                <span className="ayuda-guia__titulo">Guía rápida para docentes (PDF)</span>
-                <span className="meta">La guía no se pudo abrir en este momento.</span>
-              </span>
-            </div>
-            <div className="ayuda-guia__acciones">
+      <TableroWidgets label="Centro de ayuda">
+        <Widget
+          cols={3}
+          ilustracion="ayuda"
+          icono="documento"
+          arteGrande
+          titulo="Guía rápida (PDF)"
+          linea={estadoPdf === 'error' ? 'No disponible en este momento' : 'Resumen de dos páginas para imprimir'}
+          pie={
+            estadoPdf === 'error' ? (
               <Boton variante="secundario" icono="descargar" disabled>
-                Guía no disponible
+                No disponible
               </Boton>
-            </div>
-          </div>
-        ) : (
-          <div className="ayuda-guia">
-            <a className="ayuda-guia__principal" href={URL_GUIA} target="_blank" rel="noopener">
-              <span className="ayuda-guia__arte" aria-hidden="true">
-                {arteGuia ? (
-                  <img src={arteGuia} alt="" width={60} height={60} loading="lazy" decoding="async" />
-                ) : (
-                  <Icono nombre="documento" tam={30} />
-                )}
-              </span>
-              <span className="ayuda-guia__texto">
-                <span className="ayuda-guia__titulo">Guía rápida para docentes (PDF)</span>
-                <span className="meta">Resumen imprimible de dos páginas sobre grupos, tarjetas, clase e informes</span>
-              </span>
-              <span className="ayuda-guia__flecha" aria-hidden="true">
-                <Icono nombre="siguiente" />
-              </span>
-            </a>
-            <div className="ayuda-guia__acciones">
-              <a className="boton boton--primario" href={URL_GUIA} target="_blank" rel="noopener">
-                <Icono nombre="documento" />
-                Abrir guía
-              </a>
-              <a className="boton boton--secundario" href={URL_GUIA} download="guia-docentes.pdf">
-                <Icono nombre="descargar" />
-                Descargar PDF
-              </a>
-            </div>
-          </div>
-        )}
-      </Panel>
-
-      {/* Bloque b) Si pasa esto en el salón */}
-      <section className="seccion-tarjetas" id="si-pasa-en-el-salon" aria-labelledby="ayuda-salon-titulo">
-        <div className="seccion-tarjetas__cabeza">
-          <div>
-            <h2 id="ayuda-salon-titulo">Si pasa esto en el salón</h2>
-            <p className="meta">Soluciones rápidas para resolver imprevistos durante la clase</p>
-          </div>
-        </div>
-        <div className="ayuda-salon">
-          {casosSalon.map((c) => (
-            <article key={c.id} className="ayuda-salon__tarjeta">
-              <div className="ayuda-salon__cabeza">
-                <span className="ayuda-salon__icono" aria-hidden="true">
-                  <Icono nombre={c.icono} tam={24} />
-                </span>
-                <h3 className="ayuda-salon__titulo">{c.titulo}</h3>
+            ) : (
+              <div className="acciones">
+                <a className="boton boton--primario" href={URL_GUIA} target="_blank" rel="noopener">
+                  <Icono nombre="documento" />
+                  Abrir
+                </a>
+                <a className="boton boton--secundario" href={URL_GUIA} download="guia-docentes.pdf">
+                  <Icono nombre="descargar" />
+                  PDF
+                </a>
               </div>
-              <p className="ayuda-salon__solucion">{c.solucion}</p>
-              <div className="ayuda-salon__acciones">
-                <Boton variante="secundario" ruta={c.ruta}>
-                  {c.boton}
-                </Boton>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+            )
+          }
+        />
 
-      {/* Bloque c) Cómo empezar en 4 pasos */}
-      <section className="seccion-tarjetas" id="primeros-pasos" aria-labelledby="ayuda-pasos-titulo">
-        <div className="seccion-tarjetas__cabeza">
-          <div>
-            <h2 id="ayuda-pasos-titulo">Cómo empezar en 4 pasos</h2>
-            <p className="meta">Siga este orden para poner en marcha su grupo desde el primer día</p>
-          </div>
-        </div>
-        <div className="ayuda-pasos">
-          {pasos.map((p) => {
-            const arte = ilustracionTarjeta(p.ilustracion);
-            return (
-              <article key={p.numero} className="ayuda-paso">
-                <div className="ayuda-paso__cabeza">
-                  <span className="ayuda-paso__num" aria-label={`Paso ${p.numero}`}>
-                    {p.numero}
-                  </span>
-                  <span className={arte ? 'ayuda-paso__arte' : 'ayuda-paso__arte ayuda-paso__arte--icono'} aria-hidden="true">
-                    {arte ? (
-                      <img src={arte} alt="" width={52} height={52} loading="lazy" decoding="async" />
-                    ) : (
-                      <Icono nombre={p.icono} tam={26} />
-                    )}
-                  </span>
-                </div>
-                <h3 className="ayuda-paso__titulo">{p.titulo}</h3>
-                <p className="ayuda-paso__detalle">{p.detalle}</p>
-                <div className="ayuda-paso__acciones">
-                  {p.enlaces.map((e) => (
-                    <Boton key={e.ruta} variante={e.primario ? 'primario' : 'secundario'} ruta={e.ruta}>
-                      {e.etiqueta}
-                    </Boton>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+        <Widget
+          cols={3}
+          icono="brujula"
+          arteGrande
+          titulo="Empezar en 4 pasos"
+          linea="Grupo, tarjetas, clase e informe"
+          alTocar={() => setHoja('pasos')}
+        />
 
-      {/* Bloque d) Calcomanías: qué reconocen */}
-      <Panel titulo="Calcomanías: qué reconocen">
-        <p className="sec">
-          Las calcomanías reconocen conductas concretas en clase y, una vez entregadas, nunca se quitan. En el juego del niño las estelas son otra cosa: recompensas que desbloquea al practicar por su cuenta.
-        </p>
-        <div className="ayuda-calcomanias">
-          <div className="ayuda-calcomania">
-            <strong>Participar</strong>
-            <p className="meta">Cuando el niño levanta la mano, opina o intenta responder aunque se equivoque.</p>
-          </div>
-          <div className="ayuda-calcomania">
-            <strong>Colaborar</strong>
-            <p className="meta">Cuando trabaja bien en parejas o equipo y ayuda a sacar adelante la actividad.</p>
-          </div>
-          <div className="ayuda-calcomania">
-            <strong>Buen compañero</strong>
-            <p className="meta">Cuando escucha con respeto, comparte o acompaña a quien lo necesita.</p>
-          </div>
-          <div className="ayuda-calcomania">
-            <strong>Superación</strong>
-            <p className="meta">Cuando insiste en un reto difícil y da un paso más respecto a sí mismo.</p>
-          </div>
-        </div>
-        <div className="acciones">
-          <Boton variante="secundario" icono="estrella" ruta="/docente/biblioteca/doc/calcomanias">
-            Leer la guía completa de calcomanías
-          </Boton>
-        </div>
-      </Panel>
-
-      {/* Bloque e) Preguntas frecuentes de Goma */}
-      <Panel titulo="Preguntas frecuentes de Goma" fin={<span className="meta">Funciona sin internet</span>} filas>
-        <div className="panel__relleno ayuda-faq__controles">
-          <div className="ayuda-buscar">
-            <Icono nombre="buscar" />
-            <input
-              type="search"
-              className="ayuda-buscar__input"
-              value={consulta}
-              onChange={(e) => setConsulta(e.target.value)}
-              placeholder="Buscar una duda: tarjetas, autorización, planear, nota…"
-              aria-label="Buscar en las preguntas frecuentes de Goma"
-            />
-            {consulta && (
+        <Widget cols={6} icono="escudo" titulo="Si pasa esto en el salón" linea="Toca un caso para ver la solución">
+          <div className="ayuda-salon-grid">
+            {casosSalon.map((c) => (
               <button
+                key={c.id}
                 type="button"
-                className="ayuda-buscar__limpiar"
-                aria-label="Borrar búsqueda"
-                onClick={() => setConsulta('')}
+                className="ayuda-caso-btn"
+                onClick={() => setCasoActivo(c)}
               >
-                <Icono nombre="cerrar" />
+                <span className="ayuda-caso-btn__icono" aria-hidden="true">
+                  <Icono nombre={c.icono} tam={28} />
+                </span>
+                <span className="ayuda-caso-btn__titulo">{c.titulo}</span>
               </button>
+            ))}
+          </div>
+        </Widget>
+
+        <Widget
+          cols={3}
+          icono="ayuda"
+          arteGrande
+          titulo="Preguntas frecuentes"
+          linea="Buscador rápido sin internet"
+          alTocar={() => setHoja('faq')}
+        />
+
+        <Widget
+          cols={3}
+          icono="buzon"
+          arteGrande
+          titulo="Contacto"
+          linea="Soporte con coordinación o equipo"
+          alTocar={() => setHoja('contacto')}
+        />
+      </TableroWidgets>
+
+      {casoActivo && (
+        <HojaLateral titulo={casoActivo.titulo} alCerrar={() => setCasoActivo(null)}>
+          <p className="ayuda-salon__solucion">{casoActivo.solucion}</p>
+          <div className="acciones">
+            <Boton variante="primario" ruta={casoActivo.ruta}>
+              {casoActivo.boton}
+            </Boton>
+          </div>
+        </HojaLateral>
+      )}
+
+      {hoja === 'pasos' && (
+        <HojaLateral titulo="Empezar en 4 pasos" ancha alCerrar={() => setHoja(null)}>
+          <div className="ayuda-pasos-hoja">
+            {pasos.map((p) => {
+              const arte = ilustracionTarjeta(p.ilustracion);
+              return (
+                <article key={p.numero} className="ayuda-paso">
+                  <div className="ayuda-paso__cabeza">
+                    <span className="ayuda-paso__num" aria-label={`Paso ${p.numero}`}>
+                      {p.numero}
+                    </span>
+                    <span className={arte ? 'ayuda-paso__arte' : 'ayuda-paso__arte ayuda-paso__arte--icono'} aria-hidden="true">
+                      {arte ? (
+                        <img src={arte} alt="" width={52} height={52} loading="lazy" decoding="async" />
+                      ) : (
+                        <Icono nombre={p.icono} tam={26} />
+                      )}
+                    </span>
+                  </div>
+                  <h3 className="ayuda-paso__titulo">{p.titulo}</h3>
+                  <p className="ayuda-paso__detalle">{p.detalle}</p>
+                  <div className="ayuda-paso__acciones">
+                    {p.enlaces.map((e) => (
+                      <Boton key={e.ruta} variante={e.primario ? 'primario' : 'secundario'} ruta={e.ruta}>
+                        {e.etiqueta}
+                      </Boton>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </HojaLateral>
+      )}
+
+      {hoja === 'faq' && (
+        <HojaLateral titulo="Preguntas frecuentes" subtitulo="Funciona sin internet" ancha alCerrar={() => setHoja(null)}>
+          <div className="ayuda-faq__controles">
+            <div className="ayuda-buscar">
+              <Icono nombre="buscar" />
+              <input
+                type="search"
+                className="ayuda-buscar__input"
+                value={consulta}
+                onChange={(e) => setConsulta(e.target.value)}
+                placeholder="Buscar: tarjetas, autorización, planear…"
+                aria-label="Buscar en las preguntas frecuentes"
+              />
+              {consulta && (
+                <button
+                  type="button"
+                  className="ayuda-buscar__limpiar"
+                  aria-label="Borrar búsqueda"
+                  onClick={() => setConsulta('')}
+                >
+                  <Icono nombre="cerrar" />
+                </button>
+              )}
+            </div>
+
+            {guia && !consulta.trim() && (
+              <div className="ayuda-temas" role="group" aria-label="Filtrar preguntas por tema">
+                <button
+                  type="button"
+                  className="ayuda-tema"
+                  aria-pressed={temaActivo === 'todos'}
+                  onClick={() => setTemaActivo('todos')}
+                >
+                  Todas
+                </button>
+                {guia.temas.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className="ayuda-tema"
+                    aria-pressed={temaActivo === t.id}
+                    onClick={() => setTemaActivo(t.id)}
+                  >
+                    {t.nombre}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
 
-          {guia && !consulta.trim() && (
-            <div className="ayuda-temas" role="group" aria-label="Filtrar preguntas por tema">
-              <button
-                type="button"
-                className="ayuda-tema"
-                aria-pressed={temaActivo === 'todos'}
-                onClick={() => setTemaActivo('todos')}
-              >
-                Todas
-              </button>
-              {guia.temas.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className="ayuda-tema"
-                  aria-pressed={temaActivo === t.id}
-                  onClick={() => setTemaActivo(t.id)}
-                >
-                  {t.nombre}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {errorGuia ? (
-          <div className="panel__relleno">
+          {errorGuia ? (
             <Vacio
-              titulo="No se cargaron las preguntas frecuentes"
-              texto={
-                sinRed
-                  ? 'No hay conexión en este momento y las preguntas todavía no están guardadas en este aparato, así que intente de nuevo cuando vuelva la señal.'
-                  : 'No pudimos abrir las preguntas frecuentes de Goma en este momento, así que intente cargarlas de nuevo.'
-              }
+              titulo="No se cargaron las preguntas"
+              texto={sinRed ? 'Sin conexión y sin copia guardada.' : 'Intenta cargar de nuevo.'}
             >
               <Boton variante="primario" onClick={() => setIntentoGuia((v) => v + 1)}>
                 Reintentar
               </Boton>
             </Vacio>
-          </div>
-        ) : !guia ? (
-          <div className="panel__relleno esqueleto-pila" aria-busy="true" aria-label="Cargando preguntas frecuentes">
-            <div className="esqueleto esqueleto--linea" />
-            <div className="esqueleto esqueleto--linea" />
-            <div className="esqueleto esqueleto--linea" />
-          </div>
-        ) : preguntas.length === 0 ? (
-          <div className="panel__relleno">
-            <Vacio
-              titulo="No encontramos esa pregunta"
-              texto={`No hay coincidencias con «${consulta.trim()}», así que pruebe con otra palabra como tarjetas, planear, proyectar o informe.`}
-              personaje={null}
-            >
+          ) : !guia ? (
+            <div className="esqueleto-pila" aria-busy="true" aria-label="Cargando preguntas frecuentes">
+              <div className="esqueleto esqueleto--linea" />
+              <div className="esqueleto esqueleto--linea" />
+            </div>
+          ) : preguntas.length === 0 ? (
+            <Vacio titulo="Sin coincidencias" texto={`No encontramos resultados para «${consulta.trim()}».`} personaje={null}>
               <Boton variante="secundario" onClick={() => setConsulta('')}>
-                Ver todas las preguntas
+                Ver todas
               </Boton>
             </Vacio>
-          </div>
-        ) : (
-          <div className="ayuda-faq">
-            {preguntas.map(({ id, nodo }) => (
-              <details key={id} className="ayuda-faq__item">
-                <summary className="ayuda-faq__pregunta">
-                  <span>{nodo.pregunta}</span>
-                  <span className="ayuda-faq__flecha" aria-hidden="true">
-                    <Icono nombre="siguiente" />
-                  </span>
-                </summary>
-                <div className="ayuda-faq__cuerpo">
-                  {nodo.respuesta.map((parrafo, idx) => (
-                    <p key={idx}>{parrafo}</p>
-                  ))}
-                  {nodo.ir && (
-                    <Boton variante="secundario" ruta={nodo.ir.ruta}>
-                      {nodo.ir.etiqueta}
-                    </Boton>
-                  )}
-                </div>
-              </details>
-            ))}
-          </div>
-        )}
-      </Panel>
+          ) : (
+            <div className="ayuda-faq">
+              {preguntas.map(({ id, nodo }) => (
+                <details key={id} className="ayuda-faq__item">
+                  <summary className="ayuda-faq__pregunta">
+                    <span>{nodo.pregunta}</span>
+                    <span className="ayuda-faq__flecha" aria-hidden="true">
+                      <Icono nombre="siguiente" />
+                    </span>
+                  </summary>
+                  <div className="ayuda-faq__cuerpo">
+                    {nodo.respuesta.map((parrafo, idx) => (
+                      <p key={idx}>{parrafo}</p>
+                    ))}
+                    {nodo.ir && (
+                      <Boton variante="secundario" ruta={nodo.ir.ruta}>
+                        {nodo.ir.etiqueta}
+                      </Boton>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          )}
+        </HojaLateral>
+      )}
 
-      <Panel titulo="Otros accesos útiles" filas>
-        <Fila ruta="/docente/biblioteca" icono="documento" titulo="Biblioteca" detalle="Pensum del año, recursos por tema, estrategias y fundamentación" />
-        <Fila ruta="/docente/grupos" icono="grupos" titulo="Mis grupos" detalle="Administrar niños, autorizaciones, tarjetas y grupos archivados" />
-      </Panel>
+      {hoja === 'contacto' && (
+        <HojaLateral titulo="Contacto" alCerrar={() => setHoja(null)}>
+          <div className="ayuda-contacto-lista">
+            <Widget
+              icono="colegio"
+              titulo="Coordinación del colegio"
+              linea="Accesos, grupos archivados y cuentas"
+            />
+            <Widget
+              icono="estrella"
+              titulo="Guía de calcomanías"
+              linea="Qué reconoce cada calcomanía en clase"
+              ruta="/docente/biblioteca/doc/calcomanias"
+            />
+            <Widget
+              icono="documento"
+              titulo="Biblioteca docente"
+              linea="Pensum, estrategias y recursos"
+              ruta="/docente/biblioteca"
+            />
+          </div>
+        </HojaLateral>
+      )}
     </>
   );
 }

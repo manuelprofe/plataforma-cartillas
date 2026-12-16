@@ -1,0 +1,28 @@
+FALLA 390: máximo 3 avisos a la vista
+bien  390: saluda según la hora
+bien  390: planeaciones por revisar
+bien  390: invitaciones vencida y pendiente
+bien  390: grupos sin práctica agrupados
+bien  390: grupo sin autorizaciones
+bien  390: sin nombres de niños
+FALLA 390: tarjeta Avance
+FALLA 390: tarjeta Docentes
+FALLA 390: tarjeta Planeaciones
+FALLA 390: tarjeta Cierre
+FALLA 390: tarjeta Cuenta
+bien  390: sin desborde en el inicio
+bien  390: toques de 44 px o más ()
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('summary:has-text("Ver los 2 grupos")')[22m
+
+    at C:\Users\Admin\Documents\plataforma-cartillas\scripts\pruebas\inicio-colegio.mjs:72:61 {
+  log: [ `  - waiting for locator('summary:has-text("Ver los 2 grupos")')` ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

@@ -5,6 +5,9 @@ import { cargarTema, indiceDe, type EntradaTema } from '../../materiales/datos';
 import { cargarCatalogo, cargarPensum, type EntradaCatalogo, type Pensum, type Unidad } from '../../pensum/datos';
 import type { ContextoTema, MateriaFicha, PalabraFuente } from './tipos';
 
+/** Fuente escolar de trazo claro usada en las fichas imprimibles y en texto punteado. */
+export const FUENTE_ESCOLAR = "'Andika', sans-serif";
+
 interface CartillaLigera {
   territorios?: {
     misiones?: {

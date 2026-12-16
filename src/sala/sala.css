@@ -1,83 +1,470 @@
 /* Sala de juegos y armador de juegos del docente. Tokens de adultos (adultos/base.css). */
-.sala-filtros { display: flex; flex-direction: column; gap: var(--e-3); }
-.sala-buscar {
-  display: flex; align-items: center; gap: var(--e-2);
-  min-height: var(--toque); padding: 0 var(--e-3);
-  border: 1.5px solid var(--a-linea-fuerte); border-radius: var(--r-control);
-  background: var(--a-superficie); color: var(--a-texto-2);
+
+@media (min-width: 1024px) {
+  .contenido:has(> .sala-pagina) {
+    max-width: 1640px;
+  }
 }
-.sala-buscar:focus-within { border-color: var(--a-tinta); }
-.sala-buscar input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--a-tinta); align-self: stretch; min-height: 46px; }
-.sala-buscar__limpiar { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--a-texto-2); cursor: pointer; }
-.sala-filtros__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); }
-.sala-chips { display: flex; gap: var(--e-2); overflow-x: auto; padding: 2px 2px var(--e-1); margin: 0 -2px; scrollbar-width: none; }
-.sala-chips::-webkit-scrollbar { display: none; }
-@media (min-width: 720px) { .sala-chips { flex-wrap: wrap; overflow: visible; } }
+
+.sala-pagina {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+}
+
+/* Encabezado con acciones (Mundo 3D + Armar juego) */
+.sala-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+.sala-cabeza .encabezado {
+  flex: 1 1 280px;
+}
+.sala-cabeza__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+.sala-mundo3d {
+  border-color: var(--a-tinta-borde);
+  background: var(--a-tinta-suave);
+  color: var(--a-tinta);
+}
+.sala-mundo3d:hover {
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  color: #fff;
+}
+
+/* Filtros visibles y grandes arriba */
+.sala-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border-radius: var(--r-panel);
+  border: 1.5px solid var(--a-linea);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-1);
+}
+.sala-filtros__arriba {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+@media (min-width: 900px) {
+  .sala-filtros__arriba {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.sala-filtros__controles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding-top: var(--e-2);
+  border-top: 1px solid var(--a-linea);
+}
+@media (min-width: 1024px) {
+  .sala-filtros__controles {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(240px, 1fr);
+    align-items: end;
+    gap: var(--e-4);
+  }
+}
+.sala-filtro-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sala-filtro-grupo__etiqueta {
+  font: 700 13px / 1.2 var(--f-titulo);
+  color: var(--a-texto-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sala-select {
+  width: 100%;
+  min-height: var(--toque);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  font: 600 15.5px / 1.2 var(--f-texto);
+  color: var(--a-texto);
+  cursor: pointer;
+}
+.sala-select:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+  border-color: var(--a-tinta);
+}
+
+.sala-buscar {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  width: 100%;
+  height: var(--toque);
+  min-height: var(--toque);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-fondo);
+  color: var(--a-texto-2);
+  flex: 0 0 auto;
+  max-width: none;
+}
+@media (min-width: 900px) {
+  .sala-buscar {
+    width: auto;
+    flex: 1 1 260px;
+    max-width: 440px;
+  }
+}
+.sala-buscar:focus-within {
+  border-color: var(--a-tinta);
+  background: var(--a-superficie);
+}
+.sala-buscar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--a-tinta);
+}
+.sala-buscar__limpiar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-right: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--a-texto-2);
+  cursor: pointer;
+}
+.sala-filtros__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  padding-top: var(--e-2);
+  border-top: 1px solid var(--a-linea);
+}
+
+.sala-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
 .sala-chip {
-  flex: none; min-height: var(--toque); padding: 0 var(--e-4); border-radius: 999px; font: 600 15px/1 var(--f-texto);
-  color: var(--a-texto-2); background: var(--a-superficie); border: 1.5px solid var(--a-linea-fuerte); cursor: pointer;
+  position: relative;
+  flex: none;
+  min-height: var(--toque);
+  padding: 0 var(--e-4);
+  border-radius: 999px;
+  font: 600 15px / 1 var(--f-texto);
+  color: var(--a-texto-2);
+  background: var(--a-superficie);
+  border: 1.5px solid var(--a-linea-fuerte);
+  cursor: pointer;
+  touch-action: manipulation;
   transition: background var(--m-rapido) var(--m-curva), color var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva);
 }
-/* El chip mide 40 px a la vista y 48 de toque. */
-.sala-chip { position: relative; }
-.sala-chip::after { content: ''; position: absolute; inset: -4px 0; }
-.sala-chip[aria-pressed="true"] { color: #fff; background: var(--a-tinta); border-color: var(--a-tinta); box-shadow: 0 4px 10px -6px rgb(31 56 102 / 0.7); }
-.sala-chip:not([aria-pressed='true']):hover { border-color: var(--a-tinta); color: var(--a-tinta); }
+.sala-chip[aria-pressed='true'] {
+  color: #fff;
+  background: var(--a-tinta);
+  border-color: var(--a-tinta);
+  box-shadow: 0 4px 10px -6px rgb(31 56 102 / 0.7);
+}
+.sala-chip[data-materia='mate'][aria-pressed='true'] {
+  background: var(--m-mate);
+  border-color: var(--m-mate);
+}
+.sala-chip[data-materia='espa'][aria-pressed='true'] {
+  background: var(--m-espa);
+  border-color: var(--m-espa);
+}
+.sala-chip[data-materia='ingl'][aria-pressed='true'] {
+  background: var(--m-ingl);
+  border-color: var(--m-ingl);
+}
+.sala-chip:not([aria-pressed='true']):hover {
+  border-color: var(--a-tinta);
+  color: var(--a-tinta);
+}
 
-.sala-cartilla { display: flex; flex-direction: column; gap: var(--e-3); }
-.sala-cartilla__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--t-h2); line-height: var(--l-h2); color: var(--a-tinta); margin: 0; }
-.sala-rejilla, .sala-mios { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 720px) { .sala-rejilla, .sala-mios { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--e-4); } }
-@media (min-width: 1200px) { .sala-rejilla, .sala-mios { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+/* Secciones por cartilla y periodo (siempre abiertas, sin bloques plegables) */
+.sala-cartilla {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+.sala-cartilla__cabeza {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding-bottom: var(--e-2);
+  border-bottom: 2px solid var(--a-linea);
+}
+.sala-cartilla__personaje {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex: none;
+}
+.sala-cartilla__titulo {
+  margin: 0;
+  font-size: var(--t-h2);
+  line-height: var(--l-h2);
+  color: var(--a-tinta);
+}
+.sala-temas {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+}
+.sala-tema {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+.sala-tema__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+.sala-tema__titulo {
+  margin: 0;
+  font: 700 19px / 1.25 var(--f-titulo);
+  color: var(--a-texto);
+}
+.sala-tema__cuenta {
+  font: 700 13.5px / 1.2 var(--f-texto);
+  color: var(--a-texto-2);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--a-hundido);
+  font-variant-numeric: tabular-nums;
+}
 
-.sala-mio {
-  display: flex; flex-direction: column; min-width: 0;
-  background: var(--a-superficie); border: 1.5px solid var(--a-linea); border-radius: var(--r-tarjeta);
-  box-shadow: var(--capa-1); overflow: hidden;
+/* Cuadrícula adaptable: 1 columna en celular, 2 en tablet, 3 a 4 en computador */
+.sala-rejilla {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--e-4);
+}
+.sala-rejilla > li {
+  min-width: 0;
+  display: flex;
+}
+
+/* Tarjeta visual de cada juego */
+.sala-tarjeta {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--a-superficie);
+  border: 1.5px solid var(--a-linea);
+  border-top: 4px solid var(--a-tinta);
+  border-radius: var(--r-tarjeta);
+  box-shadow: var(--capa-1);
+  overflow: hidden;
   transition: transform var(--m-rapido) var(--m-curva), box-shadow var(--m-medio) var(--m-curva), border-color var(--m-medio) var(--m-curva);
 }
-.sala-mio:hover { transform: translateY(-2px); border-color: var(--a-tinta); box-shadow: var(--capa-2); }
+.sala-tarjeta[data-materia='mate'] { border-top-color: var(--m-mate); }
+.sala-tarjeta[data-materia='espa'] { border-top-color: var(--m-espa); }
+.sala-tarjeta[data-materia='ingl'] { border-top-color: var(--m-ingl); }
+.sala-tarjeta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--capa-2);
+}
 
-.sala-juego {
-  flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
-  min-height: 148px; padding: 14px 10px 10px; text-decoration: none; color: var(--a-texto);
+.sala-tarjeta__cuerpo {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding: var(--e-4);
 }
-.sala-juego:active { transform: scale(0.98); }
-.sala-juego__dibujo {
-  width: 72px; height: 72px; display: grid; place-items: center; flex: none;
-  border-radius: 16px; background: var(--papel); border: 1px solid var(--a-linea); overflow: hidden; color: var(--a-tinta);
+.sala-tarjeta__arte {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--papel);
+  border: 1px solid var(--a-linea);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--a-tinta);
 }
-@media (min-width: 720px) { .sala-juego__dibujo { width: 84px; height: 84px; } }
-.sala-juego__dibujo img { width: 58px; height: 58px; object-fit: contain; display: block; }
-.sala-juego__texto { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; width: 100%; }
-.sala-juego__titulo { font: 700 15.5px/1.2 var(--f-titulo); color: var(--a-tinta); overflow-wrap: anywhere; }
-@media (min-width: 720px) { .sala-juego__titulo { font-size: 16.5px; } }
-.sala-juego__etiquetas {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px;
+.sala-tarjeta__arte img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  display: block;
 }
-.sala-juego__tipo {
-  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
-  background: var(--goma-suave); color: var(--goma-tinta); font-size: 12.5px; line-height: 1.3; font-weight: 700;
+.sala-tarjeta__info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
-.sala-juego__tarea {
-  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
-  background: var(--a-ok-fondo, #e4f3e8); color: var(--a-ok, #1b7f4b); font-size: 12px; line-height: 1.3; font-weight: 700;
+.sala-tarjeta__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
-.sala-juego__detalle { font-size: 13px; color: var(--a-texto-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; max-width: 100%; }
-.sala-mio__acciones {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-  padding: 6px; border-top: 1px solid var(--a-linea); background: var(--papel);
+.sala-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font: 700 12.5px / 1.35 var(--f-texto);
+  white-space: nowrap;
 }
-.sala-mio__acciones .boton { font-size: 13.5px; padding: 0 10px; min-height: var(--toque); flex: 1 1 auto; }
-.sala-mio__acciones .meta { padding: 6px 8px; text-align: center; }
-.sala-chip:focus-visible, .sala-buscar__limpiar:focus-visible, .sala-juego:focus-visible {
-  outline: 3px solid var(--a-foco); outline-offset: 2px;
-}
-.sala-pie { text-align: center; }
-.sala-listo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); padding: var(--e-4); border-radius: var(--r-tarjeta); background: var(--a-goma-suave); animation: sala-entra var(--m-entrada) var(--m-curva) both; }
-.sala-listo p { margin: 0; flex: 1 1 220px; }
-@keyframes sala-entra { from { opacity: 0; transform: translateY(6px); } }
+.sala-badge--mate { background: var(--m-mate-suave); color: var(--m-mate); }
+.sala-badge--espa { background: var(--m-espa-suave); color: var(--m-espa); }
+.sala-badge--ingl { background: var(--m-ingl-suave); color: var(--m-ingl); }
+.sala-badge--otra { background: var(--a-tinta-suave); color: var(--a-tinta); }
+.sala-badge--grado { background: var(--a-hundido); color: var(--a-texto); }
+.sala-badge--tarea { background: var(--ok-suave); color: var(--ok); }
+.sala-badge--repaso { background: var(--goma-suave); color: var(--goma-tinta); }
+.sala-badge--propio { background: var(--z-mas-suave); color: var(--z-mas); }
 
+.sala-tarjeta__titulo {
+  margin: 0;
+  font: 700 17.5px / 1.25 var(--f-titulo);
+  color: var(--a-tinta);
+  overflow-wrap: anywhere;
+}
+.sala-tarjeta__tema {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--a-texto);
+  overflow-wrap: anywhere;
+}
+.sala-tarjeta__tipo {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--a-texto-2);
+}
+
+/* Tres botones grandes en cada tarjeta (toques >= 48 px) */
+.sala-tarjeta__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding: var(--e-3) var(--e-4) var(--e-4);
+  border-top: 1px solid var(--a-linea);
+  background: var(--papel);
+}
+.sala-tarjeta__btn-principal {
+  width: 100%;
+  min-height: 48px;
+}
+.sala-tarjeta__acciones-sec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2);
+}
+.sala-tarjeta__acciones-sec .boton {
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  font-size: 14.5px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+.sala-tarjeta__borrar {
+  display: flex;
+  justify-content: center;
+}
+
+.sala-chip:focus-visible,
+.sala-buscar__limpiar:focus-visible {
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
+}
+
+.sala-listo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border-radius: var(--r-tarjeta);
+  background: var(--a-goma-suave);
+  animation: sala-entra var(--m-entrada) var(--m-curva) both;
+}
+.sala-listo p {
+  margin: 0;
+  flex: 1 1 220px;
+}
+@keyframes sala-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Hoja modal de selección de grupo al dejar de tarea */
+.sala-hoja {
+  gap: var(--e-4);
+}
+.sala-hoja__cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+}
+.sala-hoja__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sala-hoja__grupos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+/* Armador de juegos (ArmarJuego.tsx) */
 .armar-juego { display: flex; flex-direction: column; gap: var(--e-5); }
 .armar-juego__tipos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .armar-juego__grupo + .armar-juego__grupo { margin-top: var(--e-3); }
@@ -92,123 +479,270 @@
 .palabra-chip[aria-pressed='true'] { background: var(--a-hundido); border-color: var(--a-tinta); box-shadow: inset 0 0 0 1px var(--a-tinta); }
 .palabra-chip[aria-pressed='true']:active, .palabra-chip:active { transform: scale(0.97); }
 .palabra-chip:disabled { opacity: 0.45; cursor: not-allowed; }
-@media (prefers-reduced-motion: reduce) { .sala-juego, .sala-chip, .palabra-chip, .sala-grupo__flecha { transition: none; } .sala-listo { animation: none; } }
-html.gama-baja .sala-grupo__flecha { transition: none; }
 .sala-tarea__pregunta { align-self: center; }
 
-/* Barra compacta para armar un juego cuando todavía no hay juegos propios */
-.sala-armar-barra {
+/* ================================================================ E20 · Sala de juegos */
+
+/* Filtros pequeños en una sola fila */
+.sala-filtros-fila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-widget, 12px);
+  border: 1px solid var(--a-linea);
+  background: var(--a-superficie);
+  box-shadow: var(--capa-1);
+}
+@media (min-width: 1024px) {
+  .sala-filtros-fila {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.sala-filtros-fila__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sala-chip-sm {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--mat-borde, var(--a-linea-fuerte));
+  background: var(--a-superficie);
+  color: var(--mat-color, var(--a-texto));
+  font: 700 14px / 1 var(--f-texto);
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  transition: background var(--m-rapido) var(--m-curva), color var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva);
+}
+.sala-chip-sm:hover {
+  background: var(--mat-suave, var(--a-tinta-suave));
+  border-color: var(--mat-color, var(--a-tinta));
+}
+.sala-chip-sm[aria-pressed='true'] {
+  background: var(--mat-color, var(--a-tinta));
+  border-color: var(--mat-color, var(--a-tinta));
+  color: #fff;
+}
+.sala-select-sm {
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-superficie);
+  font: 600 14px / 1.2 var(--f-texto);
+  color: var(--a-texto);
+  cursor: pointer;
+}
+.sala-buscar-sm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-fondo);
+  color: var(--a-texto-2);
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .sala-buscar-sm {
+    width: 240px;
+    flex: none;
+  }
+}
+.sala-buscar-sm input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: 500 14.5px / 1.2 var(--f-texto);
+  color: var(--a-texto);
+}
+
+/* Bloques de la Sala */
+.sala-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  min-width: 0;
+}
+.sala-bloque__cabeza {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--e-3);
-  padding: var(--e-3) var(--e-4);
-  border: 1.5px solid var(--a-linea);
-  border-radius: var(--r-panel);
-  background: var(--a-superficie);
-}
-.sala-armar-barra > div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1 1 220px;
+  gap: var(--e-2);
 }
 
-/* Grupos por tema plegables */
-.sala-temas {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-3);
-}
-.sala-grupo {
-  border: 1.5px solid var(--a-linea);
-  border-radius: var(--r-panel);
-  background: var(--a-superficie);
-  overflow: hidden;
-}
-.sala-grupo__resumen {
+/* Fila deslizable horizontal: "Esta semana en tu clase" */
+.sala-fila-deslizable {
   list-style: none;
+  margin: 0;
+  padding: 2px 0 8px;
   display: flex;
-  align-items: center;
-  gap: var(--e-3);
-  min-height: var(--toque);
-  padding: var(--e-2) var(--e-4);
-  cursor: pointer;
-  user-select: none;
+  gap: var(--e-4);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
 }
-.sala-grupo__resumen::-webkit-details-marker { display: none; }
-.sala-grupo__resumen:hover { background: var(--a-fondo); }
-.sala-grupo__resumen:focus-visible { outline: 3px solid var(--a-foco); outline-offset: -3px; }
-.sala-grupo__nombre {
-  flex: 1 1 auto;
-  min-width: 0;
-  font: 700 16px / 1.25 var(--f-titulo);
-  color: var(--a-tinta);
+.sala-fila-deslizable > li {
+  flex: 0 0 min(300px, 84vw);
+  scroll-snap-align: start;
+  display: flex;
 }
-.sala-grupo__cuenta {
-  flex: none;
-  font: 600 var(--t-meta) / 1 var(--f-texto);
-  color: var(--a-texto-2);
-  font-variant-numeric: tabular-nums;
-}
-.sala-grupo__flecha {
-  flex: none;
-  color: var(--a-texto-2);
-  display: grid;
-  place-items: center;
-  transition: transform var(--m-rapido) var(--m-curva);
-}
-.sala-grupo[open] > .sala-grupo__resumen .sala-grupo__flecha {
-  transform: rotate(90deg);
-}
-.sala-grupo__lista {
-  padding: var(--e-3);
-  border-top: 1px solid var(--a-linea);
-  background: var(--a-fondo);
-}
-.sala-juego--boton {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
+@media (min-width: 1024px) {
+  .sala-fila-deslizable > li {
+    flex: 0 0 320px;
+  }
 }
 
-/* Hoja modal al tocar un juego */
-.sala-hoja {
+/* Rejilla de 3 tarjetas por fila en computador */
+.sala-rejilla-3 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--e-4);
 }
-.sala-hoja__cabeza {
+@media (min-width: 720px) {
+  .sala-rejilla-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .sala-rejilla-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sala-rejilla-3 > li {
+  min-width: 0;
   display: flex;
-  align-items: flex-start;
-  gap: var(--e-3);
 }
-.sala-hoja__icono {
-  width: 64px;
-  height: 64px;
+
+/* Tarjeta limpia: portada grande arriba, nombre, materia/grado y 1 botón grande */
+.sala-tarjeta {
+  border-radius: var(--r-widget, 12px);
+  border: 1px solid var(--mat-borde, var(--a-linea));
+  border-top: 3px solid var(--mat-color, var(--a-tinta));
 }
-.sala-hoja__icono img {
-  width: 48px;
-  height: 48px;
-}
-.sala-hoja__meta {
+.sala-tarjeta__zona-toque {
+  width: 100%;
   flex: 1 1 auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+.sala-tarjeta__zona-toque--estatica {
+  cursor: default;
+}
+.sala-tarjeta__portada {
+  width: 100%;
+  height: 148px;
+  display: grid;
+  place-items: center;
+  background: var(--mat-suave, var(--a-tinta-suave));
+  color: var(--mat-color, var(--a-tinta));
+  border-bottom: 1px solid var(--mat-borde, var(--a-linea));
+  overflow: hidden;
+}
+.sala-tarjeta__portada--grande {
+  height: 180px;
+  border-radius: 12px;
+  border: 1px solid var(--mat-borde, var(--a-linea));
+}
+.sala-tarjeta__portada img {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  display: block;
+}
+.sala-tarjeta__portada--grande img {
+  width: 132px;
+  height: 132px;
+}
+.sala-tarjeta__zona-toque .sala-tarjeta__info {
+  padding: var(--e-4);
+  gap: 8px;
+}
+
+/* Fila del Mundo 3D */
+.sala-mundo3d-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-4);
+  padding: var(--e-4) var(--e-5);
+  border-radius: var(--r-widget, 12px);
+  border: 1.5px solid var(--z-mas-borde);
+  background: linear-gradient(135deg, var(--z-mas-suave) 0%, var(--a-superficie) 65%);
+  box-shadow: var(--capa-1);
+}
+.sala-mundo3d-fila__ico {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: var(--a-superficie);
+  border: 1px solid var(--z-mas-borde);
+  color: var(--z-mas);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.sala-mundo3d-fila__texto {
+  flex: 1 1 220px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.sala-hoja__acciones {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-2);
-}
-.sala-hoja__grupos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-3);
+.sala-mundo3d-fila__texto h2 {
+  color: var(--z-mas);
 }
 
+/* Detalle del juego en hoja lateral */
+.sala-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+.sala-detalle__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--e-4);
+  border-radius: 12px;
+  background: var(--a-fondo);
+  border: 1px solid var(--a-linea);
+}
+.sala-detalle__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sala-tarjeta,
+  .sala-chip,
+  .palabra-chip {
+    transition: none;
+  }
+  .sala-tarjeta:hover {
+    transform: none;
+  }
+  .sala-listo {
+    animation: none;
+  }
+}

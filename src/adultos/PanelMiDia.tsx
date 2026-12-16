@@ -4,7 +4,7 @@
 // los mensajes privados del buzón. Si falta la migración 021, avisa con amabilidad y no falla.
 import { useEffect, useState, type FormEvent } from 'react';
 import './miDia.css';
-import { Boton, Encabezado, Panel, Vacio } from './base';
+import { Boton, Encabezado, HojaLateral, Panel, TableroWidgets, Vacio, Widget } from './base';
 import { Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
 import { cargarGrupos, cargarNinos, hoyCo, type GrupoDoc, type Nino } from './docente';
 import { ConCortina, fechaCorta } from './docenteComun';
@@ -28,6 +28,59 @@ import { infoUniforme, UNIFORMES, UniformeSvg, type TipoUniforme } from '../Unif
 
 type Pestana = 'horario' | 'novedades' | 'buzon';
 
+const LETRA_DIA: Record<number, string> = { 1: 'L', 2: 'M', 3: 'X', 4: 'J', 5: 'V' };
+
+function horaCorta(h: string): string {
+  return h.slice(0, 5);
+}
+
+/** Estado sin grupos: los mismos 4 widgets en ejemplo apagado + botón Crear grupo. */
+function MiDiaSinGrupos() {
+  const ejemplo = calendarioInicial();
+  return (
+    <>
+      <Encabezado titulo="Mi día y buzón" ilustracion="mi-dia" />
+      <TableroWidgets label="Mi día y buzón (ejemplo)">
+        <Widget
+          cols={6}
+          ilustracion="mi-dia"
+          icono="buzon"
+          arteGrande
+          titulo="Activa Mi día y buzón"
+          linea="Crea tu grupo para definir horario, uniformes y mensajes."
+          pie={
+            <Boton variante="primario" icono="crear" ruta="/docente/grupos">
+              Crear grupo
+            </Boton>
+          }
+        />
+        <Widget cols={3} icono="reloj" titulo="Horario" linea="Lunes a viernes" className="midia-widget--apagado">
+          <div className="midia-mini-semana" aria-hidden="true">
+            {ejemplo.map((d) => (
+              <div key={d.dia_semana} className="midia-mini-dia">
+                <strong>{LETRA_DIA[d.dia_semana] ?? d.dia_semana}</strong>
+                <span>{horaCorta(d.hora_entrada)}</span>
+              </div>
+            ))}
+          </div>
+        </Widget>
+        <Widget cols={3} icono="mochila" titulo="Uniforme" linea="Diario y educación física" className="midia-widget--apagado">
+          <div className="midia-mini-semana" aria-hidden="true">
+            {ejemplo.map((d) => (
+              <div key={d.dia_semana} className="midia-mini-dia">
+                <strong>{LETRA_DIA[d.dia_semana] ?? d.dia_semana}</strong>
+                <UniformeSvg tipo={d.uniforme} tamano={28} />
+              </div>
+            ))}
+          </div>
+        </Widget>
+        <Widget cols={3} icono="buzon" titulo="Buzón" dato={0} linea="Mensajes pendientes" className="midia-widget--apagado" />
+        <Widget cols={3} icono="documento" titulo="Novedades" dato={0} linea="Avisos para las familias" className="midia-widget--apagado" />
+      </TableroWidgets>
+    </>
+  );
+}
+
 /** Ruta directa /docente/mi-dia: elige grupo si el docente tiene varios y respeta la cortina de privacidad. */
 export function PaginaMiDiaDocente({ sinRed }: { sinRed: boolean }) {
   useTitulo('Mi día y buzón');
@@ -44,27 +97,13 @@ export function PaginaMiDiaDocente({ sinRed }: { sinRed: boolean }) {
   if (!grupos.datos) {
     return (
       <>
-        <Encabezado titulo="Mi día y buzón" />
+        <Encabezado titulo="Mi día y buzón" ilustracion="mi-dia" />
         <Cargado carga={grupos}>{() => null}</Cargado>
       </>
     );
   }
   if (!grupo) {
-    return (
-      <>
-        <Encabezado titulo="Mi día y buzón" />
-        <Panel>
-          <Vacio
-            titulo="Todavía no tiene grupos"
-            texto="Cree primero su grupo para configurar el horario, los uniformes, las novedades y el buzón privado con las familias."
-          >
-            <Boton variante="primario" icono="crear" ruta="/docente/grupos">
-              Ir a Mis grupos
-            </Boton>
-          </Vacio>
-        </Panel>
-      </>
-    );
+    return <MiDiaSinGrupos />;
   }
 
   return (
@@ -95,15 +134,19 @@ export function PanelMiDia({
 }) {
   useTitulo(`Mi día y buzón · ${grupo.nombre}`);
   const datos = useCarga(() => cargarPanelMiDia(grupo.id), `mi-dia-${grupo.id}`);
-  const [pestana, setPestana] = useState<Pestana>('horario');
+  const [hoja, setHoja] = useState<Pestana | null>(null);
 
   const pendientes = (datos.datos?.mensajes ?? []).filter((m) => m.estado === 'pendiente').length;
+  const novedades = datos.datos?.novedades ?? [];
+  const semana = mezclarSemana(datos.datos?.calendario ?? []);
+  const hoyNum = new Date(`${hoyCo()}T12:00:00`).getDay();
+  const diaHoy = semana.find((d) => d.dia_semana === hoyNum) ?? semana[0];
+  const infoHoy = diaHoy ? infoUniforme(diaHoy.uniforme) : undefined;
 
   return (
     <>
       <Encabezado
-        titulo={`Mi día y buzón · ${grupo.nombre}`}
-        meta="Configure una sola vez el horario y el uniforme de cada día, publique novedades para las familias y responda el buzón privado sin usar WhatsApp."
+        titulo={`Mi día · ${grupo.nombre}`}
         volver={volver}
         ilustracion="mi-dia"
       />
@@ -130,73 +173,128 @@ export function PanelMiDia({
         </Panel>
       ) : datos.datos === undefined ? (
         <Panel>
-          <p className="meta">Cargando Mi día y el buzón…</p>
+          <p className="meta">Cargando Mi día y buzón…</p>
         </Panel>
       ) : datos.datos === null ? (
-        <Panel titulo="Todavía no está activo">
-          <p className="sec">
-            Mi día y el buzón de familias todavía no están activos en este colegio porque falta aplicar la actualización de la base de datos, pero mientras tanto sus grupos, tareas y calcomanías siguen funcionando con normalidad.
-          </p>
-        </Panel>
+        <TableroWidgets label="Mi día y buzón">
+          <Widget
+            cols={6}
+            ilustracion="mi-dia"
+            icono="buzon"
+            arteGrande
+            titulo="Aún no está activo"
+            linea="Esta función se activará pronto en tu colegio."
+          />
+        </TableroWidgets>
       ) : (
         <>
-          <div className="midia-tabs" role="tablist" aria-label="Secciones de Mi día y buzón">
-            <button
-              type="button"
-              role="tab"
-              className="midia-tab"
-              aria-selected={pestana === 'horario'}
-              onClick={() => setPestana('horario')}
+          <TableroWidgets label="Mi día y buzón">
+            <Widget
+              cols={3}
+              icono="reloj"
+              titulo="Horario"
+              linea={diaHoy ? `${formatearHoraCo(diaHoy.hora_entrada)} a ${formatearHoraCo(diaHoy.hora_salida)}` : 'Lunes a viernes'}
+              alTocar={() => setHoja('horario')}
             >
-              Horario y uniformes
-            </button>
-            <button
-              type="button"
-              role="tab"
-              className="midia-tab"
-              aria-selected={pestana === 'novedades'}
-              onClick={() => setPestana('novedades')}
-            >
-              Novedades
-            </button>
-            <button
-              type="button"
-              role="tab"
-              className="midia-tab"
-              aria-selected={pestana === 'buzon'}
-              onClick={() => setPestana('buzon')}
-            >
-              <span>Buzón</span>
-              {pendientes > 0 && <span className="midia-tab__badge">{pendientes}</span>}
-            </button>
-          </div>
+              <div className="midia-mini-semana">
+                {semana.map((d) => (
+                  <div
+                    key={d.dia_semana}
+                    className={`midia-mini-dia${d.dia_semana === hoyNum ? ' midia-mini-dia--hoy' : ''}`}
+                  >
+                    <strong>{LETRA_DIA[d.dia_semana] ?? d.dia_semana}</strong>
+                    <span>{horaCorta(d.hora_entrada)}</span>
+                  </div>
+                ))}
+              </div>
+            </Widget>
 
-          {pestana === 'horario' && (
-            <SeccionHorario
-              grupo={grupo}
-              inicial={datos.datos.calendario}
-              sinRed={sinRed}
-              alGuardar={datos.recargar}
+            <Widget
+              cols={3}
+              icono="mochila"
+              titulo="Uniforme"
+              linea={infoHoy ? `Hoy: ${infoHoy.nombre}` : 'Uniforme semanal'}
+              alTocar={() => setHoja('horario')}
+            >
+              <div className="midia-mini-semana">
+                {semana.map((d) => (
+                  <div
+                    key={d.dia_semana}
+                    className={`midia-mini-dia${d.dia_semana === hoyNum ? ' midia-mini-dia--hoy' : ''}`}
+                  >
+                    <strong>{LETRA_DIA[d.dia_semana] ?? d.dia_semana}</strong>
+                    <UniformeSvg tipo={d.uniforme} tamano={28} />
+                  </div>
+                ))}
+              </div>
+            </Widget>
+
+            <Widget
+              cols={3}
+              icono="buzon"
+              titulo="Buzón"
+              dato={pendientes}
+              linea={pendientes === 0 ? 'Todo al día' : pendientes === 1 ? 'Mensaje pendiente' : 'Mensajes pendientes'}
+              alTocar={() => setHoja('buzon')}
             />
+
+            <Widget
+              cols={3}
+              icono="documento"
+              titulo="Novedades"
+              dato={novedades.length}
+              linea={novedades[0] ? novedades[0].texto.slice(0, 48) : 'Publicar aviso a familias'}
+              alTocar={() => setHoja('novedades')}
+            />
+          </TableroWidgets>
+
+          {hoja === 'horario' && (
+            <HojaLateral
+              titulo="Horario y uniformes"
+              subtitulo={grupo.nombre}
+              ancha
+              alCerrar={() => setHoja(null)}
+            >
+              <SeccionHorario
+                grupo={grupo}
+                inicial={datos.datos.calendario}
+                sinRed={sinRed}
+                alGuardar={datos.recargar}
+              />
+            </HojaLateral>
           )}
 
-          {pestana === 'novedades' && (
-            <SeccionNovedades
-              grupo={grupo}
-              ninos={ninos}
-              novedades={datos.datos.novedades}
-              sinRed={sinRed}
-              alCambiar={datos.recargar}
-            />
+          {hoja === 'novedades' && (
+            <HojaLateral
+              titulo="Novedades"
+              subtitulo={grupo.nombre}
+              ancha
+              alCerrar={() => setHoja(null)}
+            >
+              <SeccionNovedades
+                grupo={grupo}
+                ninos={ninos}
+                novedades={novedades}
+                sinRed={sinRed}
+                alCambiar={datos.recargar}
+              />
+            </HojaLateral>
           )}
 
-          {pestana === 'buzon' && (
-            <SeccionBuzon
-              ninos={ninos}
-              mensajes={datos.datos.mensajes}
-              sinRed={sinRed}
-              alResponder={datos.recargar}
-            />
+          {hoja === 'buzon' && (
+            <HojaLateral
+              titulo="Buzón"
+              subtitulo={grupo.nombre}
+              ancha
+              alCerrar={() => setHoja(null)}
+            >
+              <SeccionBuzon
+                ninos={ninos}
+                mensajes={datos.datos.mensajes}
+                sinRed={sinRed}
+                alResponder={datos.recargar}
+              />
+            </HojaLateral>
           )}
         </>
       )}

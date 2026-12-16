@@ -1,4 +1,4 @@
-// Tipos del armador de fichas imprimibles (tanda 1: 8 tipos en las cuatro materias).
+// Tipos del armador de fichas imprimibles (tanda 1 y tanda 2a: 14 tipos en las cuatro materias).
 // El contenido sale siempre de pensum.json y de los paquetes de cada cartilla.
 
 export type MateriaFicha = 'Matemáticas' | 'Español' | 'Inglés' | 'Artística';
@@ -11,7 +11,14 @@ export type TipoFichaId =
   | 'silaba-inicial'
   | 'vocabulario-ingles'
   | 'dibujar-guia'
-  | 'colorear';
+  | 'colorear'
+  // Tanda 2a
+  | 'relacionar'
+  | 'secuencia-numerica'
+  | 'unir-puntos'
+  | 'completar-palabra'
+  | 'colorear-clave'
+  | 'texto-punteado';
 
 export type Dificultad = 'basica' | 'media' | 'alta';
 export type OperacionMate = 'suma' | 'resta' | 'mixta';
@@ -21,9 +28,35 @@ export type ModoIngles = 'trazar-unir' | 'trazar' | 'unir';
 export type ModoGuia = 'cuadricula' | 'simetria' | 'puntos';
 export type ModoColorear = 'lamina' | 'objetos';
 
+// Opciones de formato de impresión (tanda 2a)
+export type HojasPorPagina = 1 | 2;
+export type ModoNombreNino = 'blanco' | 'unico' | 'lista' | 'grupo';
+
+export interface EncabezadoInstitucional {
+  institucion: string;
+  gradoGrupo: string;
+  periodo: string;
+  /** Data URL opcional del logo subido desde el equipo del docente (solo localStorage). */
+  logoDataUrl?: string;
+}
+
+// Modos de los 6 tipos nuevos (tanda 2a)
+export type ModoRelacionar =
+  | 'imagen-palabra'
+  | 'numero-cantidad'
+  | 'operacion-resultado'
+  | 'palabra-definicion';
+
+export type ModoSecuencia = 'fila' | 'tren' | 'camino' | 'anterior-siguiente';
+export type SiluetaPuntosId = 'casa' | 'arbol' | 'pez' | 'barco' | 'cohete' | 'mariposa';
+export type ModoClave = 'figuras' | 'silabas' | 'numeros' | 'palabras';
+export type EstiloPunteado = 'puntos' | 'fantasma';
+
 export interface DefinicionTipoFicha {
   id: TipoFichaId;
   materia: MateriaFicha;
+  /** Materias donde aparece el tipo; si se omite, aparece solo en `materia`. */
+  materias?: MateriaFicha[];
   nombre: string;
   descripcion: string;
 }
@@ -85,6 +118,16 @@ export interface OpcionesFicha {
   modoGuia: ModoGuia;
   modoColorear: ModoColorear;
   laminaId: string;
+  // Tanda 2a
+  hojasPorPagina: HojasPorPagina;
+  modoRelacionar: ModoRelacionar;
+  modoSecuencia: ModoSecuencia;
+  siluetaPuntosId: SiluetaPuntosId;
+  modoClave: ModoClave;
+  textoPunteado: string;
+  estiloPunteado: EstiloPunteado;
+  usarNombreEnPunteado: boolean;
+  // Comunes
   ahorrarTinta: boolean;
   conRespuestas: boolean;
   semilla: number;
@@ -219,6 +262,104 @@ export interface FichaColorear extends FichaBase {
   objetos: DibujoObjeto[];
 }
 
+// ---------------------------------------------------------------- Modelos tanda 2a
+
+export interface ParRelacionar {
+  id: string;
+  izqTexto?: string;
+  izqDibujoRuta?: string;
+  izqCantidad?: number;
+  derTexto: string;
+}
+
+export interface FichaRelacionar extends FichaBase {
+  tipo: 'relacionar';
+  modo: ModoRelacionar;
+  pares: ParRelacionar[];
+  ordenDerecha: string[];
+}
+
+export interface CasillaSecuencia {
+  valor: string;
+  oculto: boolean;
+}
+
+export interface SerieSecuencia {
+  etiqueta: string;
+  casillas: CasillaSecuencia[];
+}
+
+export interface ItemAnteriorSiguiente {
+  anterior: string;
+  centro: string;
+  siguiente: string;
+}
+
+export interface FichaSecuenciaNumerica extends FichaBase {
+  tipo: 'secuencia-numerica';
+  modo: ModoSecuencia;
+  series: SerieSecuencia[];
+  anteriorSiguiente: ItemAnteriorSiguiente[];
+}
+
+export interface FichaUnirPuntos extends FichaBase {
+  tipo: 'unir-puntos';
+  siluetaId: SiluetaPuntosId;
+  nombreFigura: string;
+  cerrada: boolean;
+  paso: number;
+  puntos: PuntoGuia[];
+}
+
+export interface ItemCompletarPalabra {
+  id: string;
+  dibujoRuta?: string;
+  palabraCompleta: string;
+  antes: string;
+  faltante: string;
+  despues: string;
+  pista?: string;
+}
+
+export interface FichaCompletarPalabra extends FichaBase {
+  tipo: 'completar-palabra';
+  esIngles: boolean;
+  items: ItemCompletarPalabra[];
+  banco: { texto: string; colorIdx: number }[];
+}
+
+export type FormaClave = 'circulo' | 'cuadrado' | 'triangulo' | 'rombo' | 'hexagono';
+
+export interface EntradaClaveColor {
+  etiqueta: string;
+  colorNombre: string;
+  colorHex: string;
+  forma?: FormaClave;
+}
+
+export interface FichaColorearClave extends FichaBase {
+  tipo: 'colorear-clave';
+  modo: ModoClave;
+  columnas: number;
+  filas: number;
+  clave: EntradaClaveColor[];
+  celdas: number[];
+}
+
+export interface FilaTextoPunteado {
+  texto: string;
+  tamano: 'grande' | 'mediano' | 'pequeno';
+  tipo: 'modelo' | 'repaso' | 'libre';
+}
+
+export interface FichaTextoPunteado extends FichaBase {
+  tipo: 'texto-punteado';
+  textoBase: string;
+  estilo: EstiloPunteado;
+  usarNombreNino: boolean;
+  filas: FilaTextoPunteado[];
+}
+
 export type FichaGenerada =
   | FichaTrazarNumeros
   | FichaContarEscribir
@@ -227,4 +368,10 @@ export type FichaGenerada =
   | FichaSilabaInicial
   | FichaVocabularioIngles
   | FichaDibujarGuia
-  | FichaColorear;
+  | FichaColorear
+  | FichaRelacionar
+  | FichaSecuenciaNumerica
+  | FichaUnirPuntos
+  | FichaCompletarPalabra
+  | FichaColorearClave
+  | FichaTextoPunteado;

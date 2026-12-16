@@ -105,15 +105,15 @@ TEMAS = [
         "objetivo": "que el niño asocie las figuras musicales (redonda, blanca, negra, corchea) con el fraccionamiento matemático de la unidad de tiempo en la Banda de Goma, interpretando equivalencias rítmicas.",
         "palabras": [
             ("redonda", "iconos/1f550.svg", "Unidad entera de tiempo que dura 4 pulsos completos"),
-            ("blanca", "iconos/1f3b6.svg", "Medio tiempo entero (1/2) que dura 2 pulsos"),
-            ("negra", "iconos/1f3b5.svg", "Un cuarto del tiempo entero (1/4) que dura 1 pulso"),
+            ("blanca", "iconos/1f3b6.svg", "Mitad de la redonda (1/2), que dura 2 pulsos"),
+            ("negra", "iconos/1f3b5.svg", "Cuarta parte de la redonda (1/4), que dura 1 pulso"),
             ("corcheas", "iconos/1f3b6.svg", "Un octavo del tiempo entero (1/8), entran dos en un pulso"),
             ("fracción sonora", "iconos/1f941.svg", "División matemática de la duración del pulso musical"),
         ],
         "frases": [
             "\"Una figura blanca dura lo mismo que dos negras juntas: la mitad de una redonda.\"",
             "\"Cuatro negras completan la unidad entera de cuatro tiempos en un compás.\"",
-            "\"Las corcheas son rpidas como pasos cortitos: dos corcheas caben en el espacio de una negra.\"",
+            "\"Las corcheas son rápidas como pasos cortitos: dos corcheas caben en el espacio de una negra.\"",
             "\"Relacionamos las fracciones matemáticas con la duración de la música en la Banda de Goma.\"",
         ],
         "errores": [
@@ -173,7 +173,7 @@ TEMAS = [
                        ("Encierra la figura de la blanca que dura la mitad de la unidad (2 tiempos)", [("iconos/1f3b6.svg", "blanca 2 tiempos"), ("iconos/1f58d.svg", "puntos"), ("iconos/circulo.svg", "círculo")], 1),
                        ("Encierra la negra que equivale a un cuarto (1/4) de la unidad entera de cuatro tiempos", [("iconos/1f3b5.svg", "negra 1 tiempo"), ("iconos/1f5fa.svg", "mapa"), ("iconos/cuadrado.svg", "cuadrado")], 1),
                        ("Encierra el reloj que representa la unidad entera de 4 pulsos completos", [("iconos/1f550.svg", "4 pulsos enteros"), ("iconos/1f941.svg", "tambor"), ("iconos/triangulo.svg", "triángulo")], 1),
-                       ("Encierra las corcheas que dividen un pulso en dos partes rpidas", [("iconos/1f3b6.svg", "corcheas"), ("iconos/1f3a8.svg", "paleta"), ("iconos/1f4d6.svg", "libro")], 1),
+                       ("Encierra las corcheas que dividen un pulso en dos partes rápidas", [("iconos/1f3b6.svg", "corcheas"), ("iconos/1f3a8.svg", "paleta"), ("iconos/1f4d6.svg", "libro")], 1),
                        ("Encierra el grupo de 2 negras que duran exactamente lo mismo que 1 blanca", [("iconos/1f3b5.svg", "2 negras equivalentes"), ("iconos/1f550.svg", "reloj"), ("iconos/1f574.svg", "baile")], 1),
                        ("Encierra el instrumento de percusión usado para marcar el pulso constante", [("iconos/1f941.svg", "tambor pulso"), ("iconos/1f33b.svg", "girasol"), ("iconos/270f.svg", "lápiz")], 1),
                    ],

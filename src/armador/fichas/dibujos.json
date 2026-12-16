@@ -1,66 +1,2725 @@
 {
   "objetos": [
-    { "id": "arbol", "ruta": "fichas/dibujos/objetos/arbol.webp", "es": "árbol", "silaba": "ár", "letra": "a", "clavesEn": ["tree"] },
-    { "id": "arepa", "ruta": "fichas/dibujos/objetos/arepa.webp", "es": "arepa", "silaba": "a", "letra": "a", "clavesEn": ["arepa"] },
-    { "id": "avion", "ruta": "fichas/dibujos/objetos/avion.webp", "es": "avión", "silaba": "a", "letra": "a", "clavesEn": ["plane", "airplane"] },
-    { "id": "banano", "ruta": "fichas/dibujos/objetos/banano.webp", "es": "banano", "silaba": "ba", "letra": "b", "clavesEn": ["banana"] },
-    { "id": "barco", "ruta": "fichas/dibujos/objetos/barco.webp", "es": "barco", "silaba": "bar", "letra": "b", "clavesEn": ["boat", "ship"] },
-    { "id": "bicicleta", "ruta": "fichas/dibujos/objetos/bicicleta.webp", "es": "bicicleta", "silaba": "bi", "letra": "b", "clavesEn": ["bicycle", "bike"] },
-    { "id": "borrador", "ruta": "fichas/dibujos/objetos/borrador.webp", "es": "borrador", "silaba": "bo", "letra": "b", "clavesEn": ["eraser", "rubber"] },
-    { "id": "bus", "ruta": "fichas/dibujos/objetos/bus.webp", "es": "bus", "silaba": "bus", "letra": "b", "clavesEn": ["bus"] },
-    { "id": "caballo", "ruta": "fichas/dibujos/objetos/caballo.webp", "es": "caballo", "silaba": "ca", "letra": "c", "clavesEn": ["horse"] },
-    { "id": "carro", "ruta": "fichas/dibujos/objetos/carro.webp", "es": "carro", "silaba": "ca", "letra": "c", "clavesEn": ["car"] },
-    { "id": "casa", "ruta": "fichas/dibujos/objetos/casa.webp", "es": "casa", "silaba": "ca", "letra": "c", "clavesEn": ["house", "home"] },
-    { "id": "cerdo", "ruta": "fichas/dibujos/objetos/cerdo.webp", "es": "cerdo", "silaba": "cer", "letra": "c", "clavesEn": ["pig"] },
-    { "id": "conejo", "ruta": "fichas/dibujos/objetos/conejo.webp", "es": "conejo", "silaba": "co", "letra": "c", "clavesEn": ["rabbit", "bunny"] },
-    { "id": "corazon", "ruta": "fichas/dibujos/objetos/corazon.webp", "es": "corazón", "silaba": "co", "letra": "c", "clavesEn": ["heart"] },
-    { "id": "crayola", "ruta": "fichas/dibujos/objetos/crayola.webp", "es": "crayola", "silaba": "cra", "letra": "c", "clavesEn": ["crayon"] },
-    { "id": "cuaderno", "ruta": "fichas/dibujos/objetos/cuaderno.webp", "es": "cuaderno", "silaba": "cua", "letra": "c", "clavesEn": ["notebook"] },
-    { "id": "estrella", "ruta": "fichas/dibujos/objetos/estrella.webp", "es": "estrella", "silaba": "es", "letra": "e", "clavesEn": ["star"] },
-    { "id": "flor", "ruta": "fichas/dibujos/objetos/flor.webp", "es": "flor", "silaba": "flor", "letra": "f", "clavesEn": ["flower"] },
-    { "id": "fresa", "ruta": "fichas/dibujos/objetos/fresa.webp", "es": "fresa", "silaba": "fre", "letra": "f", "clavesEn": ["strawberry"] },
-    { "id": "gallina", "ruta": "fichas/dibujos/objetos/gallina.webp", "es": "gallina", "silaba": "ga", "letra": "g", "clavesEn": ["hen", "chicken"] },
-    { "id": "garza", "ruta": "fichas/dibujos/objetos/garza.webp", "es": "garza", "silaba": "gar", "letra": "g", "clavesEn": ["heron", "bird"] },
-    { "id": "gato", "ruta": "fichas/dibujos/objetos/gato.webp", "es": "gato", "silaba": "ga", "letra": "g", "clavesEn": ["cat"] },
-    { "id": "huevo", "ruta": "fichas/dibujos/objetos/huevo.webp", "es": "huevo", "silaba": "hue", "letra": "h", "clavesEn": ["egg"] },
-    { "id": "lapiz", "ruta": "fichas/dibujos/objetos/lapiz.webp", "es": "lápiz", "silaba": "lá", "letra": "l", "clavesEn": ["pencil", "pen"] },
-    { "id": "libro", "ruta": "fichas/dibujos/objetos/libro.webp", "es": "libro", "silaba": "li", "letra": "l", "clavesEn": ["book"] },
-    { "id": "luna", "ruta": "fichas/dibujos/objetos/luna.webp", "es": "luna", "silaba": "lu", "letra": "l", "clavesEn": ["moon"] },
-    { "id": "mango", "ruta": "fichas/dibujos/objetos/mango.webp", "es": "mango", "silaba": "man", "letra": "m", "clavesEn": ["mango"] },
-    { "id": "manzana", "ruta": "fichas/dibujos/objetos/manzana.webp", "es": "manzana", "silaba": "man", "letra": "m", "clavesEn": ["apple"] },
-    { "id": "mariposa", "ruta": "fichas/dibujos/objetos/mariposa.webp", "es": "mariposa", "silaba": "ma", "letra": "m", "clavesEn": ["butterfly"] },
-    { "id": "morral", "ruta": "fichas/dibujos/objetos/morral.webp", "es": "morral", "silaba": "mo", "letra": "m", "clavesEn": ["backpack", "schoolbag", "bag"] },
-    { "id": "naranja", "ruta": "fichas/dibujos/objetos/naranja.webp", "es": "naranja", "silaba": "na", "letra": "n", "clavesEn": ["orange"] },
-    { "id": "nube", "ruta": "fichas/dibujos/objetos/nube.webp", "es": "nube", "silaba": "nu", "letra": "n", "clavesEn": ["cloud"] },
-    { "id": "oveja", "ruta": "fichas/dibujos/objetos/oveja.webp", "es": "oveja", "silaba": "o", "letra": "o", "clavesEn": ["sheep"] },
-    { "id": "pan", "ruta": "fichas/dibujos/objetos/pan.webp", "es": "pan", "silaba": "pan", "letra": "p", "clavesEn": ["bread"] },
-    { "id": "pato", "ruta": "fichas/dibujos/objetos/pato.webp", "es": "pato", "silaba": "pa", "letra": "p", "clavesEn": ["duck"] },
-    { "id": "pegante", "ruta": "fichas/dibujos/objetos/pegante.webp", "es": "pegante", "silaba": "pe", "letra": "p", "clavesEn": ["glue"] },
-    { "id": "pelota", "ruta": "fichas/dibujos/objetos/pelota.webp", "es": "pelota", "silaba": "pe", "letra": "p", "clavesEn": ["ball"] },
-    { "id": "perro", "ruta": "fichas/dibujos/objetos/perro.webp", "es": "perro", "silaba": "pe", "letra": "p", "clavesEn": ["dog"] },
-    { "id": "pez", "ruta": "fichas/dibujos/objetos/pez.webp", "es": "pez", "silaba": "pez", "letra": "p", "clavesEn": ["fish"] },
-    { "id": "pina", "ruta": "fichas/dibujos/objetos/pina.webp", "es": "piña", "silaba": "pi", "letra": "p", "clavesEn": ["pineapple"] },
-    { "id": "rana", "ruta": "fichas/dibujos/objetos/rana.webp", "es": "rana", "silaba": "ra", "letra": "r", "clavesEn": ["frog"] },
-    { "id": "regla", "ruta": "fichas/dibujos/objetos/regla.webp", "es": "regla", "silaba": "re", "letra": "r", "clavesEn": ["ruler"] },
-    { "id": "sandia", "ruta": "fichas/dibujos/objetos/sandia.webp", "es": "sandía", "silaba": "san", "letra": "s", "clavesEn": ["watermelon"] },
-    { "id": "sol", "ruta": "fichas/dibujos/objetos/sol.webp", "es": "sol", "silaba": "sol", "letra": "s", "clavesEn": ["sun"] },
-    { "id": "tajalapiz", "ruta": "fichas/dibujos/objetos/tajalapiz.webp", "es": "tajalápiz", "silaba": "ta", "letra": "t", "clavesEn": ["sharpener"] },
-    { "id": "tijeras", "ruta": "fichas/dibujos/objetos/tijeras.webp", "es": "tijeras", "silaba": "ti", "letra": "t", "clavesEn": ["scissors"] },
-    { "id": "tortuga", "ruta": "fichas/dibujos/objetos/tortuga.webp", "es": "tortuga", "silaba": "tor", "letra": "t", "clavesEn": ["turtle"] },
-    { "id": "vaca", "ruta": "fichas/dibujos/objetos/vaca.webp", "es": "vaca", "silaba": "va", "letra": "v", "clavesEn": ["cow"] }
+    {
+      "id": "arbol",
+      "ruta": "fichas/dibujos/objetos/arbol.webp",
+      "es": "árbol",
+      "silaba": "ár",
+      "letra": "a",
+      "clavesEn": [
+        "tree"
+      ]
+    },
+    {
+      "id": "arepa",
+      "ruta": "fichas/dibujos/objetos/arepa.webp",
+      "es": "arepa",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "arepa"
+      ]
+    },
+    {
+      "id": "avion",
+      "ruta": "fichas/dibujos/objetos/avion.webp",
+      "es": "avión",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "plane",
+        "airplane"
+      ]
+    },
+    {
+      "id": "banano",
+      "ruta": "fichas/dibujos/objetos/banano.webp",
+      "es": "banano",
+      "silaba": "ba",
+      "letra": "b",
+      "clavesEn": [
+        "banana"
+      ]
+    },
+    {
+      "id": "barco",
+      "ruta": "fichas/dibujos/objetos/barco.webp",
+      "es": "barco",
+      "silaba": "bar",
+      "letra": "b",
+      "clavesEn": [
+        "boat",
+        "ship"
+      ]
+    },
+    {
+      "id": "bicicleta",
+      "ruta": "fichas/dibujos/objetos/bicicleta.webp",
+      "es": "bicicleta",
+      "silaba": "bi",
+      "letra": "b",
+      "clavesEn": [
+        "bicycle",
+        "bike"
+      ]
+    },
+    {
+      "id": "borrador",
+      "ruta": "fichas/dibujos/objetos/borrador.webp",
+      "es": "borrador",
+      "silaba": "bo",
+      "letra": "b",
+      "clavesEn": [
+        "eraser",
+        "rubber"
+      ]
+    },
+    {
+      "id": "bus",
+      "ruta": "fichas/dibujos/objetos/bus.webp",
+      "es": "bus",
+      "silaba": "bus",
+      "letra": "b",
+      "clavesEn": [
+        "bus"
+      ]
+    },
+    {
+      "id": "caballo",
+      "ruta": "fichas/dibujos/objetos/caballo.webp",
+      "es": "caballo",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "horse"
+      ]
+    },
+    {
+      "id": "carro",
+      "ruta": "fichas/dibujos/objetos/carro.webp",
+      "es": "carro",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "car"
+      ]
+    },
+    {
+      "id": "casa",
+      "ruta": "fichas/dibujos/objetos/casa.webp",
+      "es": "casa",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "house",
+        "home"
+      ]
+    },
+    {
+      "id": "cerdo",
+      "ruta": "fichas/dibujos/objetos/cerdo.webp",
+      "es": "cerdo",
+      "silaba": "cer",
+      "letra": "c",
+      "clavesEn": [
+        "pig"
+      ]
+    },
+    {
+      "id": "conejo",
+      "ruta": "fichas/dibujos/objetos/conejo.webp",
+      "es": "conejo",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "rabbit",
+        "bunny"
+      ]
+    },
+    {
+      "id": "corazon",
+      "ruta": "fichas/dibujos/objetos/corazon.webp",
+      "es": "corazón",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "heart"
+      ]
+    },
+    {
+      "id": "crayola",
+      "ruta": "fichas/dibujos/objetos/crayola.webp",
+      "es": "crayola",
+      "silaba": "cra",
+      "letra": "c",
+      "clavesEn": [
+        "crayon"
+      ]
+    },
+    {
+      "id": "cuaderno",
+      "ruta": "fichas/dibujos/objetos/cuaderno.webp",
+      "es": "cuaderno",
+      "silaba": "cua",
+      "letra": "c",
+      "clavesEn": [
+        "notebook"
+      ]
+    },
+    {
+      "id": "estrella",
+      "ruta": "fichas/dibujos/objetos/estrella.webp",
+      "es": "estrella",
+      "silaba": "es",
+      "letra": "e",
+      "clavesEn": [
+        "star"
+      ]
+    },
+    {
+      "id": "flor",
+      "ruta": "fichas/dibujos/objetos/flor.webp",
+      "es": "flor",
+      "silaba": "flor",
+      "letra": "f",
+      "clavesEn": [
+        "flower"
+      ]
+    },
+    {
+      "id": "fresa",
+      "ruta": "fichas/dibujos/objetos/fresa.webp",
+      "es": "fresa",
+      "silaba": "fre",
+      "letra": "f",
+      "clavesEn": [
+        "strawberry"
+      ]
+    },
+    {
+      "id": "gallina",
+      "ruta": "fichas/dibujos/objetos/gallina.webp",
+      "es": "gallina",
+      "silaba": "ga",
+      "letra": "g",
+      "clavesEn": [
+        "hen",
+        "chicken"
+      ]
+    },
+    {
+      "id": "garza",
+      "ruta": "fichas/dibujos/objetos/garza.webp",
+      "es": "garza",
+      "silaba": "gar",
+      "letra": "g",
+      "clavesEn": [
+        "heron",
+        "bird"
+      ]
+    },
+    {
+      "id": "gato",
+      "ruta": "fichas/dibujos/objetos/gato.webp",
+      "es": "gato",
+      "silaba": "ga",
+      "letra": "g",
+      "clavesEn": [
+        "cat"
+      ]
+    },
+    {
+      "id": "huevo",
+      "ruta": "fichas/dibujos/objetos/huevo.webp",
+      "es": "huevo",
+      "silaba": "hue",
+      "letra": "h",
+      "clavesEn": [
+        "egg"
+      ]
+    },
+    {
+      "id": "lapiz",
+      "ruta": "fichas/dibujos/objetos/lapiz.webp",
+      "es": "lápiz",
+      "silaba": "lá",
+      "letra": "l",
+      "clavesEn": [
+        "pencil",
+        "pen"
+      ]
+    },
+    {
+      "id": "libro",
+      "ruta": "fichas/dibujos/objetos/libro.webp",
+      "es": "libro",
+      "silaba": "li",
+      "letra": "l",
+      "clavesEn": [
+        "book"
+      ]
+    },
+    {
+      "id": "luna",
+      "ruta": "fichas/dibujos/objetos/luna.webp",
+      "es": "luna",
+      "silaba": "lu",
+      "letra": "l",
+      "clavesEn": [
+        "moon"
+      ]
+    },
+    {
+      "id": "mango",
+      "ruta": "fichas/dibujos/objetos/mango.webp",
+      "es": "mango",
+      "silaba": "man",
+      "letra": "m",
+      "clavesEn": [
+        "mango"
+      ]
+    },
+    {
+      "id": "manzana",
+      "ruta": "fichas/dibujos/objetos/manzana.webp",
+      "es": "manzana",
+      "silaba": "man",
+      "letra": "m",
+      "clavesEn": [
+        "apple"
+      ]
+    },
+    {
+      "id": "mariposa",
+      "ruta": "fichas/dibujos/objetos/mariposa.webp",
+      "es": "mariposa",
+      "silaba": "ma",
+      "letra": "m",
+      "clavesEn": [
+        "butterfly"
+      ]
+    },
+    {
+      "id": "morral",
+      "ruta": "fichas/dibujos/objetos/morral.webp",
+      "es": "morral",
+      "silaba": "mo",
+      "letra": "m",
+      "clavesEn": [
+        "backpack",
+        "schoolbag",
+        "bag"
+      ]
+    },
+    {
+      "id": "naranja",
+      "ruta": "fichas/dibujos/objetos/naranja.webp",
+      "es": "naranja",
+      "silaba": "na",
+      "letra": "n",
+      "clavesEn": [
+        "orange"
+      ]
+    },
+    {
+      "id": "nube",
+      "ruta": "fichas/dibujos/objetos/nube.webp",
+      "es": "nube",
+      "silaba": "nu",
+      "letra": "n",
+      "clavesEn": [
+        "cloud"
+      ]
+    },
+    {
+      "id": "oveja",
+      "ruta": "fichas/dibujos/objetos/oveja.webp",
+      "es": "oveja",
+      "silaba": "o",
+      "letra": "o",
+      "clavesEn": [
+        "sheep"
+      ]
+    },
+    {
+      "id": "pan",
+      "ruta": "fichas/dibujos/objetos/pan.webp",
+      "es": "pan",
+      "silaba": "pan",
+      "letra": "p",
+      "clavesEn": [
+        "bread"
+      ]
+    },
+    {
+      "id": "pato",
+      "ruta": "fichas/dibujos/objetos/pato.webp",
+      "es": "pato",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "duck"
+      ]
+    },
+    {
+      "id": "pegante",
+      "ruta": "fichas/dibujos/objetos/pegante.webp",
+      "es": "pegante",
+      "silaba": "pe",
+      "letra": "p",
+      "clavesEn": [
+        "glue"
+      ]
+    },
+    {
+      "id": "pelota",
+      "ruta": "fichas/dibujos/objetos/pelota.webp",
+      "es": "pelota",
+      "silaba": "pe",
+      "letra": "p",
+      "clavesEn": [
+        "ball"
+      ]
+    },
+    {
+      "id": "perro",
+      "ruta": "fichas/dibujos/objetos/perro.webp",
+      "es": "perro",
+      "silaba": "pe",
+      "letra": "p",
+      "clavesEn": [
+        "dog"
+      ]
+    },
+    {
+      "id": "pez",
+      "ruta": "fichas/dibujos/objetos/pez.webp",
+      "es": "pez",
+      "silaba": "pez",
+      "letra": "p",
+      "clavesEn": [
+        "fish"
+      ]
+    },
+    {
+      "id": "pina",
+      "ruta": "fichas/dibujos/objetos/pina.webp",
+      "es": "piña",
+      "silaba": "pi",
+      "letra": "p",
+      "clavesEn": [
+        "pineapple"
+      ]
+    },
+    {
+      "id": "rana",
+      "ruta": "fichas/dibujos/objetos/rana.webp",
+      "es": "rana",
+      "silaba": "ra",
+      "letra": "r",
+      "clavesEn": [
+        "frog"
+      ]
+    },
+    {
+      "id": "regla",
+      "ruta": "fichas/dibujos/objetos/regla.webp",
+      "es": "regla",
+      "silaba": "re",
+      "letra": "r",
+      "clavesEn": [
+        "ruler"
+      ]
+    },
+    {
+      "id": "sandia",
+      "ruta": "fichas/dibujos/objetos/sandia.webp",
+      "es": "sandía",
+      "silaba": "san",
+      "letra": "s",
+      "clavesEn": [
+        "watermelon"
+      ]
+    },
+    {
+      "id": "sol",
+      "ruta": "fichas/dibujos/objetos/sol.webp",
+      "es": "sol",
+      "silaba": "sol",
+      "letra": "s",
+      "clavesEn": [
+        "sun"
+      ]
+    },
+    {
+      "id": "tajalapiz",
+      "ruta": "fichas/dibujos/objetos/tajalapiz.webp",
+      "es": "tajalápiz",
+      "silaba": "ta",
+      "letra": "t",
+      "clavesEn": [
+        "sharpener"
+      ]
+    },
+    {
+      "id": "tijeras",
+      "ruta": "fichas/dibujos/objetos/tijeras.webp",
+      "es": "tijeras",
+      "silaba": "ti",
+      "letra": "t",
+      "clavesEn": [
+        "scissors"
+      ]
+    },
+    {
+      "id": "tortuga",
+      "ruta": "fichas/dibujos/objetos/tortuga.webp",
+      "es": "tortuga",
+      "silaba": "tor",
+      "letra": "t",
+      "clavesEn": [
+        "turtle"
+      ]
+    },
+    {
+      "id": "vaca",
+      "ruta": "fichas/dibujos/objetos/vaca.webp",
+      "es": "vaca",
+      "silaba": "va",
+      "letra": "v",
+      "clavesEn": [
+        "cow"
+      ]
+    },
+    {
+      "id": "delfin",
+      "ruta": "fichas/dibujos/objetos/delfin.webp",
+      "es": "delfín",
+      "silaba": "del",
+      "letra": "d",
+      "clavesEn": [
+        "dolphin"
+      ]
+    },
+    {
+      "id": "ballena",
+      "ruta": "fichas/dibujos/objetos/ballena.webp",
+      "es": "ballena",
+      "silaba": "ba",
+      "letra": "b",
+      "clavesEn": [
+        "whale"
+      ]
+    },
+    {
+      "id": "pulpo",
+      "ruta": "fichas/dibujos/objetos/pulpo.webp",
+      "es": "pulpo",
+      "silaba": "pul",
+      "letra": "p",
+      "clavesEn": [
+        "octopus"
+      ]
+    },
+    {
+      "id": "cangrejo",
+      "ruta": "fichas/dibujos/objetos/cangrejo.webp",
+      "es": "cangrejo",
+      "silaba": "can",
+      "letra": "c",
+      "clavesEn": [
+        "crab"
+      ]
+    },
+    {
+      "id": "abeja",
+      "ruta": "fichas/dibujos/objetos/abeja.webp",
+      "es": "abeja",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "bee"
+      ]
+    },
+    {
+      "id": "hormiga",
+      "ruta": "fichas/dibujos/objetos/hormiga.webp",
+      "es": "hormiga",
+      "silaba": "hor",
+      "letra": "h",
+      "clavesEn": [
+        "ant"
+      ]
+    },
+    {
+      "id": "caracol",
+      "ruta": "fichas/dibujos/objetos/caracol.webp",
+      "es": "caracol",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "snail"
+      ]
+    },
+    {
+      "id": "mariquita",
+      "ruta": "fichas/dibujos/objetos/mariquita.webp",
+      "es": "mariquita",
+      "silaba": "ma",
+      "letra": "m",
+      "clavesEn": [
+        "ladybug"
+      ]
+    },
+    {
+      "id": "estrella-de-mar",
+      "ruta": "fichas/dibujos/objetos/estrella-de-mar.webp",
+      "es": "estrella de mar",
+      "silaba": "es",
+      "letra": "e",
+      "clavesEn": [
+        "starfish"
+      ]
+    },
+    {
+      "id": "caballito-de-mar",
+      "ruta": "fichas/dibujos/objetos/caballito-de-mar.webp",
+      "es": "caballito de mar",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "seahorse"
+      ]
+    },
+    {
+      "id": "medusa",
+      "ruta": "fichas/dibujos/objetos/medusa.webp",
+      "es": "medusa",
+      "silaba": "me",
+      "letra": "m",
+      "clavesEn": [
+        "jellyfish"
+      ]
+    },
+    {
+      "id": "tiburon",
+      "ruta": "fichas/dibujos/objetos/tiburon.webp",
+      "es": "tiburón",
+      "silaba": "ti",
+      "letra": "t",
+      "clavesEn": [
+        "shark"
+      ]
+    },
+    {
+      "id": "colibri",
+      "ruta": "fichas/dibujos/objetos/colibri.webp",
+      "es": "colibrí",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "hummingbird"
+      ]
+    },
+    {
+      "id": "tucan",
+      "ruta": "fichas/dibujos/objetos/tucan.webp",
+      "es": "tucán",
+      "silaba": "tu",
+      "letra": "t",
+      "clavesEn": [
+        "toucan"
+      ]
+    },
+    {
+      "id": "buho",
+      "ruta": "fichas/dibujos/objetos/buho.webp",
+      "es": "búho",
+      "silaba": "bú",
+      "letra": "b",
+      "clavesEn": [
+        "owl"
+      ]
+    },
+    {
+      "id": "pajaro-carpintero",
+      "ruta": "fichas/dibujos/objetos/pajaro-carpintero.webp",
+      "es": "pájaro carpintero",
+      "silaba": "pá",
+      "letra": "p",
+      "clavesEn": [
+        "woodpecker"
+      ]
+    },
+    {
+      "id": "oso-de-anteojos",
+      "ruta": "fichas/dibujos/objetos/oso-de-anteojos.webp",
+      "es": "oso de anteojos",
+      "silaba": "o",
+      "letra": "o",
+      "clavesEn": [
+        "spectacled bear"
+      ]
+    },
+    {
+      "id": "frailejon",
+      "ruta": "fichas/dibujos/objetos/frailejon.webp",
+      "es": "frailejón",
+      "silaba": "frai",
+      "letra": "f",
+      "clavesEn": [
+        "frailejon"
+      ]
+    },
+    {
+      "id": "condor",
+      "ruta": "fichas/dibujos/objetos/condor.webp",
+      "es": "cóndor",
+      "silaba": "cón",
+      "letra": "c",
+      "clavesEn": [
+        "condor"
+      ]
+    },
+    {
+      "id": "venado",
+      "ruta": "fichas/dibujos/objetos/venado.webp",
+      "es": "venado",
+      "silaba": "ve",
+      "letra": "v",
+      "clavesEn": [
+        "deer"
+      ]
+    },
+    {
+      "id": "armadillo",
+      "ruta": "fichas/dibujos/objetos/armadillo.webp",
+      "es": "armadillo",
+      "silaba": "ar",
+      "letra": "a",
+      "clavesEn": [
+        "armadillo"
+      ]
+    },
+    {
+      "id": "ardilla",
+      "ruta": "fichas/dibujos/objetos/ardilla.webp",
+      "es": "ardilla",
+      "silaba": "ar",
+      "letra": "a",
+      "clavesEn": [
+        "squirrel"
+      ]
+    },
+    {
+      "id": "iguana",
+      "ruta": "fichas/dibujos/objetos/iguana.webp",
+      "es": "iguana",
+      "silaba": "i",
+      "letra": "i",
+      "clavesEn": [
+        "iguana"
+      ]
+    },
+    {
+      "id": "loro",
+      "ruta": "fichas/dibujos/objetos/loro.webp",
+      "es": "loro",
+      "silaba": "lo",
+      "letra": "l",
+      "clavesEn": [
+        "parrot"
+      ]
+    },
+    {
+      "id": "leon",
+      "ruta": "fichas/dibujos/objetos/leon.webp",
+      "es": "león",
+      "silaba": "le",
+      "letra": "l",
+      "clavesEn": [
+        "lion"
+      ]
+    },
+    {
+      "id": "elefante",
+      "ruta": "fichas/dibujos/objetos/elefante.webp",
+      "es": "elefante",
+      "silaba": "e",
+      "letra": "e",
+      "clavesEn": [
+        "elephant"
+      ]
+    },
+    {
+      "id": "jirafa",
+      "ruta": "fichas/dibujos/objetos/jirafa.webp",
+      "es": "jirafa",
+      "silaba": "ji",
+      "letra": "j",
+      "clavesEn": [
+        "giraffe"
+      ]
+    },
+    {
+      "id": "cebra",
+      "ruta": "fichas/dibujos/objetos/cebra.webp",
+      "es": "cebra",
+      "silaba": "ce",
+      "letra": "c",
+      "clavesEn": [
+        "zebra"
+      ]
+    },
+    {
+      "id": "tigre",
+      "ruta": "fichas/dibujos/objetos/tigre.webp",
+      "es": "tigre",
+      "silaba": "ti",
+      "letra": "t",
+      "clavesEn": [
+        "tiger"
+      ]
+    },
+    {
+      "id": "oso",
+      "ruta": "fichas/dibujos/objetos/oso.webp",
+      "es": "oso",
+      "silaba": "o",
+      "letra": "o",
+      "clavesEn": [
+        "bear"
+      ]
+    },
+    {
+      "id": "rinoceronte",
+      "ruta": "fichas/dibujos/objetos/rinoceronte.webp",
+      "es": "rinoceronte",
+      "silaba": "ri",
+      "letra": "r",
+      "clavesEn": [
+        "rhinoceros"
+      ]
+    },
+    {
+      "id": "hipopotamo",
+      "ruta": "fichas/dibujos/objetos/hipopotamo.webp",
+      "es": "hipopótamo",
+      "silaba": "hi",
+      "letra": "h",
+      "clavesEn": [
+        "hippopotamus"
+      ]
+    },
+    {
+      "id": "cocodrilo",
+      "ruta": "fichas/dibujos/objetos/cocodrilo.webp",
+      "es": "cocodrilo",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "crocodile"
+      ]
+    },
+    {
+      "id": "mono",
+      "ruta": "fichas/dibujos/objetos/mono.webp",
+      "es": "mono",
+      "silaba": "mo",
+      "letra": "m",
+      "clavesEn": [
+        "monkey"
+      ]
+    },
+    {
+      "id": "lobo",
+      "ruta": "fichas/dibujos/objetos/lobo.webp",
+      "es": "lobo",
+      "silaba": "lo",
+      "letra": "l",
+      "clavesEn": [
+        "wolf"
+      ]
+    },
+    {
+      "id": "zorro",
+      "ruta": "fichas/dibujos/objetos/zorro.webp",
+      "es": "zorro",
+      "silaba": "zo",
+      "letra": "z",
+      "clavesEn": [
+        "fox"
+      ]
+    },
+    {
+      "id": "casa-2",
+      "ruta": "fichas/dibujos/objetos/casa-2.webp",
+      "es": "casa",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "house"
+      ]
+    },
+    {
+      "id": "tren",
+      "ruta": "fichas/dibujos/objetos/tren.webp",
+      "es": "tren",
+      "silaba": "tren",
+      "letra": "t",
+      "clavesEn": [
+        "train"
+      ]
+    },
+    {
+      "id": "robot",
+      "ruta": "fichas/dibujos/objetos/robot.webp",
+      "es": "robot",
+      "silaba": "ro",
+      "letra": "r",
+      "clavesEn": [
+        "robot"
+      ]
+    },
+    {
+      "id": "castillo",
+      "ruta": "fichas/dibujos/objetos/castillo.webp",
+      "es": "castillo",
+      "silaba": "cas",
+      "letra": "c",
+      "clavesEn": [
+        "castle"
+      ]
+    },
+    {
+      "id": "barco-2",
+      "ruta": "fichas/dibujos/objetos/barco-2.webp",
+      "es": "barco",
+      "silaba": "bar",
+      "letra": "b",
+      "clavesEn": [
+        "boat"
+      ]
+    },
+    {
+      "id": "cohete",
+      "ruta": "fichas/dibujos/objetos/cohete.webp",
+      "es": "cohete",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "rocket"
+      ]
+    },
+    {
+      "id": "casa-3",
+      "ruta": "fichas/dibujos/objetos/casa-3.webp",
+      "es": "casa",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "house"
+      ]
+    },
+    {
+      "id": "tren-2",
+      "ruta": "fichas/dibujos/objetos/tren-2.webp",
+      "es": "tren",
+      "silaba": "tren",
+      "letra": "t",
+      "clavesEn": [
+        "train"
+      ]
+    },
+    {
+      "id": "robot-2",
+      "ruta": "fichas/dibujos/objetos/robot-2.webp",
+      "es": "robot",
+      "silaba": "ro",
+      "letra": "r",
+      "clavesEn": [
+        "robot"
+      ]
+    },
+    {
+      "id": "castillo-2",
+      "ruta": "fichas/dibujos/objetos/castillo-2.webp",
+      "es": "castillo",
+      "silaba": "cas",
+      "letra": "c",
+      "clavesEn": [
+        "castle"
+      ]
+    },
+    {
+      "id": "barco-3",
+      "ruta": "fichas/dibujos/objetos/barco-3.webp",
+      "es": "barco",
+      "silaba": "bar",
+      "letra": "b",
+      "clavesEn": [
+        "ship"
+      ]
+    },
+    {
+      "id": "cohete-2",
+      "ruta": "fichas/dibujos/objetos/cohete-2.webp",
+      "es": "cohete",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "rocket"
+      ]
+    },
+    {
+      "id": "pesebre",
+      "ruta": "fichas/dibujos/objetos/pesebre.webp",
+      "es": "pesebre",
+      "silaba": "pe",
+      "letra": "p",
+      "clavesEn": [
+        "nativity scene"
+      ]
+    },
+    {
+      "id": "arbol-de-navidad",
+      "ruta": "fichas/dibujos/objetos/arbol-de-navidad.webp",
+      "es": "árbol de Navidad",
+      "silaba": "ár",
+      "letra": "a",
+      "clavesEn": [
+        "christmas tree"
+      ]
+    },
+    {
+      "id": "bandera-con-escarapela",
+      "ruta": "fichas/dibujos/objetos/bandera-con-escarapela.webp",
+      "es": "bandera con escarapela",
+      "silaba": "ban",
+      "letra": "b",
+      "clavesEn": [
+        "flag"
+      ]
+    },
+    {
+      "id": "batalla-de-boyaca",
+      "ruta": "fichas/dibujos/objetos/batalla-de-boyaca.webp",
+      "es": "Batalla de Boyacá",
+      "silaba": "ba",
+      "letra": "b",
+      "clavesEn": [
+        "battle of boyaca"
+      ]
+    },
+    {
+      "id": "dia-de-la-madre",
+      "ruta": "fichas/dibujos/objetos/dia-de-la-madre.webp",
+      "es": "Día de la madre",
+      "silaba": "dí",
+      "letra": "d",
+      "clavesEn": [
+        "mothers day"
+      ]
+    },
+    {
+      "id": "dia-del-padre",
+      "ruta": "fichas/dibujos/objetos/dia-del-padre.webp",
+      "es": "Día del padre",
+      "silaba": "dí",
+      "letra": "d",
+      "clavesEn": [
+        "fathers day"
+      ]
+    },
+    {
+      "id": "dia-del-nino",
+      "ruta": "fichas/dibujos/objetos/dia-del-nino.webp",
+      "es": "Día del niño",
+      "silaba": "dí",
+      "letra": "d",
+      "clavesEn": [
+        "childrens day"
+      ]
+    },
+    {
+      "id": "semana-santa",
+      "ruta": "fichas/dibujos/objetos/semana-santa.webp",
+      "es": "Semana Santa",
+      "silaba": "se",
+      "letra": "s",
+      "clavesEn": [
+        "holy week"
+      ]
+    },
+    {
+      "id": "halloween",
+      "ruta": "fichas/dibujos/objetos/halloween.webp",
+      "es": "Halloween",
+      "silaba": "ha",
+      "letra": "h",
+      "clavesEn": [
+        "halloween"
+      ]
+    },
+    {
+      "id": "dia-de-la-tierra",
+      "ruta": "fichas/dibujos/objetos/dia-de-la-tierra.webp",
+      "es": "Día de la tierra",
+      "silaba": "dí",
+      "letra": "d",
+      "clavesEn": [
+        "earth day"
+      ]
+    },
+    {
+      "id": "dia-del-idioma",
+      "ruta": "fichas/dibujos/objetos/dia-del-idioma.webp",
+      "es": "Día del idioma",
+      "silaba": "dí",
+      "letra": "d",
+      "clavesEn": [
+        "language day"
+      ]
+    },
+    {
+      "id": "amor-y-amistad",
+      "ruta": "fichas/dibujos/objetos/amor-y-amistad.webp",
+      "es": "Amor y amistad",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "friendship day"
+      ]
+    },
+    {
+      "id": "empanada",
+      "ruta": "fichas/dibujos/objetos/empanada.webp",
+      "es": "empanada",
+      "silaba": "em",
+      "letra": "e",
+      "clavesEn": [
+        "empanada"
+      ]
+    },
+    {
+      "id": "helado",
+      "ruta": "fichas/dibujos/objetos/helado.webp",
+      "es": "helado",
+      "silaba": "he",
+      "letra": "h",
+      "clavesEn": [
+        "ice cream"
+      ]
+    },
+    {
+      "id": "torta-de-cumpleanos",
+      "ruta": "fichas/dibujos/objetos/torta-de-cumpleanos.webp",
+      "es": "torta de cumpleaños",
+      "silaba": "tor",
+      "letra": "t",
+      "clavesEn": [
+        "birthday cake"
+      ]
+    },
+    {
+      "id": "galleta",
+      "ruta": "fichas/dibujos/objetos/galleta.webp",
+      "es": "galleta",
+      "silaba": "ga",
+      "letra": "g",
+      "clavesEn": [
+        "cookie"
+      ]
+    },
+    {
+      "id": "vaso-de-leche",
+      "ruta": "fichas/dibujos/objetos/vaso-de-leche.webp",
+      "es": "vaso de leche",
+      "silaba": "va",
+      "letra": "v",
+      "clavesEn": [
+        "glass of milk"
+      ]
+    },
+    {
+      "id": "jugo",
+      "ruta": "fichas/dibujos/objetos/jugo.webp",
+      "es": "jugo",
+      "silaba": "ju",
+      "letra": "j",
+      "clavesEn": [
+        "juice"
+      ]
+    },
+    {
+      "id": "plato-de-sopa",
+      "ruta": "fichas/dibujos/objetos/plato-de-sopa.webp",
+      "es": "plato de sopa",
+      "silaba": "pla",
+      "letra": "p",
+      "clavesEn": [
+        "soup"
+      ]
+    },
+    {
+      "id": "queso",
+      "ruta": "fichas/dibujos/objetos/queso.webp",
+      "es": "queso",
+      "silaba": "que",
+      "letra": "q",
+      "clavesEn": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "chocolate",
+      "ruta": "fichas/dibujos/objetos/chocolate.webp",
+      "es": "chocolate",
+      "silaba": "cho",
+      "letra": "c",
+      "clavesEn": [
+        "chocolate"
+      ]
+    },
+    {
+      "id": "mazorca",
+      "ruta": "fichas/dibujos/objetos/mazorca.webp",
+      "es": "mazorca",
+      "silaba": "ma",
+      "letra": "m",
+      "clavesEn": [
+        "corn on the cob"
+      ]
+    },
+    {
+      "id": "pizza",
+      "ruta": "fichas/dibujos/objetos/pizza.webp",
+      "es": "pizza",
+      "silaba": "piz",
+      "letra": "p",
+      "clavesEn": [
+        "pizza"
+      ]
+    },
+    {
+      "id": "hamburguesa",
+      "ruta": "fichas/dibujos/objetos/hamburguesa.webp",
+      "es": "hamburguesa",
+      "silaba": "ham",
+      "letra": "h",
+      "clavesEn": [
+        "hamburger"
+      ]
+    },
+    {
+      "id": "tablero",
+      "ruta": "fichas/dibujos/objetos/tablero.webp",
+      "es": "tablero",
+      "silaba": "ta",
+      "letra": "t",
+      "clavesEn": [
+        "board"
+      ]
+    },
+    {
+      "id": "reloj",
+      "ruta": "fichas/dibujos/objetos/reloj.webp",
+      "es": "reloj",
+      "silaba": "re",
+      "letra": "r",
+      "clavesEn": [
+        "clock"
+      ]
+    },
+    {
+      "id": "silla",
+      "ruta": "fichas/dibujos/objetos/silla.webp",
+      "es": "silla",
+      "silaba": "si",
+      "letra": "s",
+      "clavesEn": [
+        "chair"
+      ]
+    },
+    {
+      "id": "mesa",
+      "ruta": "fichas/dibujos/objetos/mesa.webp",
+      "es": "mesa",
+      "silaba": "me",
+      "letra": "m",
+      "clavesEn": [
+        "table"
+      ]
+    },
+    {
+      "id": "lonchera",
+      "ruta": "fichas/dibujos/objetos/lonchera.webp",
+      "es": "lonchera",
+      "silaba": "lon",
+      "letra": "l",
+      "clavesEn": [
+        "lunch box"
+      ]
+    },
+    {
+      "id": "calculadora",
+      "ruta": "fichas/dibujos/objetos/calculadora.webp",
+      "es": "calculadora",
+      "silaba": "cal",
+      "letra": "c",
+      "clavesEn": [
+        "calculator"
+      ]
+    },
+    {
+      "id": "globo-terraqueo",
+      "ruta": "fichas/dibujos/objetos/globo-terraqueo.webp",
+      "es": "globo terráqueo",
+      "silaba": "glo",
+      "letra": "g",
+      "clavesEn": [
+        "globe"
+      ]
+    },
+    {
+      "id": "campana",
+      "ruta": "fichas/dibujos/objetos/campana.webp",
+      "es": "campana",
+      "silaba": "cam",
+      "letra": "c",
+      "clavesEn": [
+        "bell"
+      ]
+    },
+    {
+      "id": "lupa",
+      "ruta": "fichas/dibujos/objetos/lupa.webp",
+      "es": "lupa",
+      "silaba": "lu",
+      "letra": "l",
+      "clavesEn": [
+        "magnifying glass"
+      ]
+    },
+    {
+      "id": "balanza",
+      "ruta": "fichas/dibujos/objetos/balanza.webp",
+      "es": "balanza",
+      "silaba": "ba",
+      "letra": "b",
+      "clavesEn": [
+        "scale"
+      ]
+    },
+    {
+      "id": "computador",
+      "ruta": "fichas/dibujos/objetos/computador.webp",
+      "es": "computador",
+      "silaba": "com",
+      "letra": "c",
+      "clavesEn": [
+        "computer"
+      ]
+    },
+    {
+      "id": "telefono",
+      "ruta": "fichas/dibujos/objetos/telefono.webp",
+      "es": "teléfono",
+      "silaba": "te",
+      "letra": "t",
+      "clavesEn": [
+        "telephone"
+      ]
+    },
+    {
+      "id": "ojo",
+      "ruta": "fichas/dibujos/objetos/ojo.webp",
+      "es": "ojo",
+      "silaba": "o",
+      "letra": "o",
+      "clavesEn": [
+        "eye"
+      ]
+    },
+    {
+      "id": "oreja",
+      "ruta": "fichas/dibujos/objetos/oreja.webp",
+      "es": "oreja",
+      "silaba": "o",
+      "letra": "o",
+      "clavesEn": [
+        "ear"
+      ]
+    },
+    {
+      "id": "nariz",
+      "ruta": "fichas/dibujos/objetos/nariz.webp",
+      "es": "nariz",
+      "silaba": "na",
+      "letra": "n",
+      "clavesEn": [
+        "nose"
+      ]
+    },
+    {
+      "id": "boca",
+      "ruta": "fichas/dibujos/objetos/boca.webp",
+      "es": "boca",
+      "silaba": "bo",
+      "letra": "b",
+      "clavesEn": [
+        "mouth"
+      ]
+    },
+    {
+      "id": "mano",
+      "ruta": "fichas/dibujos/objetos/mano.webp",
+      "es": "mano",
+      "silaba": "ma",
+      "letra": "m",
+      "clavesEn": [
+        "hand"
+      ]
+    },
+    {
+      "id": "pie",
+      "ruta": "fichas/dibujos/objetos/pie.webp",
+      "es": "pie",
+      "silaba": "pie",
+      "letra": "p",
+      "clavesEn": [
+        "foot"
+      ]
+    },
+    {
+      "id": "cabeza",
+      "ruta": "fichas/dibujos/objetos/cabeza.webp",
+      "es": "cabeza",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "head"
+      ]
+    },
+    {
+      "id": "brazo",
+      "ruta": "fichas/dibujos/objetos/brazo.webp",
+      "es": "brazo",
+      "silaba": "bra",
+      "letra": "b",
+      "clavesEn": [
+        "arm"
+      ]
+    },
+    {
+      "id": "pierna",
+      "ruta": "fichas/dibujos/objetos/pierna.webp",
+      "es": "pierna",
+      "silaba": "pier",
+      "letra": "p",
+      "clavesEn": [
+        "leg"
+      ]
+    },
+    {
+      "id": "diente",
+      "ruta": "fichas/dibujos/objetos/diente.webp",
+      "es": "diente",
+      "silaba": "dien",
+      "letra": "d",
+      "clavesEn": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "dedo",
+      "ruta": "fichas/dibujos/objetos/dedo.webp",
+      "es": "dedo",
+      "silaba": "de",
+      "letra": "d",
+      "clavesEn": [
+        "finger"
+      ]
+    },
+    {
+      "id": "cerebro",
+      "ruta": "fichas/dibujos/objetos/cerebro.webp",
+      "es": "cerebro",
+      "silaba": "ce",
+      "letra": "c",
+      "clavesEn": [
+        "brain"
+      ]
+    },
+    {
+      "id": "feliz",
+      "ruta": "fichas/dibujos/objetos/feliz.webp",
+      "es": "feliz",
+      "silaba": "fe",
+      "letra": "f",
+      "clavesEn": [
+        "happy"
+      ]
+    },
+    {
+      "id": "triste",
+      "ruta": "fichas/dibujos/objetos/triste.webp",
+      "es": "triste",
+      "silaba": "tris",
+      "letra": "t",
+      "clavesEn": [
+        "sad"
+      ]
+    },
+    {
+      "id": "enojado",
+      "ruta": "fichas/dibujos/objetos/enojado.webp",
+      "es": "enojado",
+      "silaba": "e",
+      "letra": "e",
+      "clavesEn": [
+        "angry"
+      ]
+    },
+    {
+      "id": "asustado",
+      "ruta": "fichas/dibujos/objetos/asustado.webp",
+      "es": "asustado",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "scared"
+      ]
+    },
+    {
+      "id": "sorprendido",
+      "ruta": "fichas/dibujos/objetos/sorprendido.webp",
+      "es": "sorprendido",
+      "silaba": "sor",
+      "letra": "s",
+      "clavesEn": [
+        "surprised"
+      ]
+    },
+    {
+      "id": "cansado",
+      "ruta": "fichas/dibujos/objetos/cansado.webp",
+      "es": "cansado",
+      "silaba": "can",
+      "letra": "c",
+      "clavesEn": [
+        "tired"
+      ]
+    },
+    {
+      "id": "enfermo",
+      "ruta": "fichas/dibujos/objetos/enfermo.webp",
+      "es": "enfermo",
+      "silaba": "en",
+      "letra": "e",
+      "clavesEn": [
+        "sick"
+      ]
+    },
+    {
+      "id": "tranquilo",
+      "ruta": "fichas/dibujos/objetos/tranquilo.webp",
+      "es": "tranquilo",
+      "silaba": "tran",
+      "letra": "t",
+      "clavesEn": [
+        "calm"
+      ]
+    },
+    {
+      "id": "avergonzado",
+      "ruta": "fichas/dibujos/objetos/avergonzado.webp",
+      "es": "avergonzado",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "embarrassed"
+      ]
+    },
+    {
+      "id": "con-amor",
+      "ruta": "fichas/dibujos/objetos/con-amor.webp",
+      "es": "con amor",
+      "silaba": "con",
+      "letra": "c",
+      "clavesEn": [
+        "in love"
+      ]
+    },
+    {
+      "id": "aburrido",
+      "ruta": "fichas/dibujos/objetos/aburrido.webp",
+      "es": "aburrido",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "bored"
+      ]
+    },
+    {
+      "id": "orgulloso",
+      "ruta": "fichas/dibujos/objetos/orgulloso.webp",
+      "es": "orgulloso",
+      "silaba": "or",
+      "letra": "o",
+      "clavesEn": [
+        "proud"
+      ]
+    },
+    {
+      "id": "uva",
+      "ruta": "fichas/dibujos/objetos/uva.webp",
+      "es": "uva",
+      "silaba": "u",
+      "letra": "u",
+      "clavesEn": [
+        "grapes"
+      ]
+    },
+    {
+      "id": "pera",
+      "ruta": "fichas/dibujos/objetos/pera.webp",
+      "es": "pera",
+      "silaba": "pe",
+      "letra": "p",
+      "clavesEn": [
+        "pear"
+      ]
+    },
+    {
+      "id": "limon",
+      "ruta": "fichas/dibujos/objetos/limon.webp",
+      "es": "limón",
+      "silaba": "li",
+      "letra": "l",
+      "clavesEn": [
+        "lemon"
+      ]
+    },
+    {
+      "id": "cereza",
+      "ruta": "fichas/dibujos/objetos/cereza.webp",
+      "es": "cereza",
+      "silaba": "ce",
+      "letra": "c",
+      "clavesEn": [
+        "cherry"
+      ]
+    },
+    {
+      "id": "durazno",
+      "ruta": "fichas/dibujos/objetos/durazno.webp",
+      "es": "durazno",
+      "silaba": "du",
+      "letra": "d",
+      "clavesEn": [
+        "peach"
+      ]
+    },
+    {
+      "id": "papaya",
+      "ruta": "fichas/dibujos/objetos/papaya.webp",
+      "es": "papaya",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "papaya"
+      ]
+    },
+    {
+      "id": "zanahoria",
+      "ruta": "fichas/dibujos/objetos/zanahoria.webp",
+      "es": "zanahoria",
+      "silaba": "za",
+      "letra": "z",
+      "clavesEn": [
+        "carrot"
+      ]
+    },
+    {
+      "id": "tomate",
+      "ruta": "fichas/dibujos/objetos/tomate.webp",
+      "es": "tomate",
+      "silaba": "to",
+      "letra": "t",
+      "clavesEn": [
+        "tomato"
+      ]
+    },
+    {
+      "id": "cebolla",
+      "ruta": "fichas/dibujos/objetos/cebolla.webp",
+      "es": "cebolla",
+      "silaba": "ce",
+      "letra": "c",
+      "clavesEn": [
+        "onion"
+      ]
+    },
+    {
+      "id": "papa",
+      "ruta": "fichas/dibujos/objetos/papa.webp",
+      "es": "papa",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "potato"
+      ]
+    },
+    {
+      "id": "maiz",
+      "ruta": "fichas/dibujos/objetos/maiz.webp",
+      "es": "maíz",
+      "silaba": "ma",
+      "letra": "m",
+      "clavesEn": [
+        "corn"
+      ]
+    },
+    {
+      "id": "aguacate",
+      "ruta": "fichas/dibujos/objetos/aguacate.webp",
+      "es": "aguacate",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "avocado"
+      ]
+    },
+    {
+      "id": "gallo",
+      "ruta": "fichas/dibujos/objetos/gallo.webp",
+      "es": "gallo",
+      "silaba": "ga",
+      "letra": "g",
+      "clavesEn": [
+        "rooster"
+      ]
+    },
+    {
+      "id": "pollito",
+      "ruta": "fichas/dibujos/objetos/pollito.webp",
+      "es": "pollito",
+      "silaba": "po",
+      "letra": "p",
+      "clavesEn": [
+        "chick"
+      ]
+    },
+    {
+      "id": "burro",
+      "ruta": "fichas/dibujos/objetos/burro.webp",
+      "es": "burro",
+      "silaba": "bu",
+      "letra": "b",
+      "clavesEn": [
+        "donkey"
+      ]
+    },
+    {
+      "id": "cabra",
+      "ruta": "fichas/dibujos/objetos/cabra.webp",
+      "es": "cabra",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "goat"
+      ]
+    },
+    {
+      "id": "pavo",
+      "ruta": "fichas/dibujos/objetos/pavo.webp",
+      "es": "pavo",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "turkey"
+      ]
+    },
+    {
+      "id": "ganso",
+      "ruta": "fichas/dibujos/objetos/ganso.webp",
+      "es": "ganso",
+      "silaba": "gan",
+      "letra": "g",
+      "clavesEn": [
+        "goose"
+      ]
+    },
+    {
+      "id": "hamster",
+      "ruta": "fichas/dibujos/objetos/hamster.webp",
+      "es": "hámster",
+      "silaba": "háms",
+      "letra": "h",
+      "clavesEn": [
+        "hamster"
+      ]
+    },
+    {
+      "id": "canario",
+      "ruta": "fichas/dibujos/objetos/canario.webp",
+      "es": "canario",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "canary"
+      ]
+    },
+    {
+      "id": "cuy",
+      "ruta": "fichas/dibujos/objetos/cuy.webp",
+      "es": "cuy",
+      "silaba": "cuy",
+      "letra": "c",
+      "clavesEn": [
+        "guinea pig"
+      ]
+    },
+    {
+      "id": "periquito",
+      "ruta": "fichas/dibujos/objetos/periquito.webp",
+      "es": "periquito",
+      "silaba": "pe",
+      "letra": "p",
+      "clavesEn": [
+        "parakeet"
+      ]
+    },
+    {
+      "id": "ternero",
+      "ruta": "fichas/dibujos/objetos/ternero.webp",
+      "es": "ternero",
+      "silaba": "ter",
+      "letra": "t",
+      "clavesEn": [
+        "calf"
+      ]
+    },
+    {
+      "id": "potro",
+      "ruta": "fichas/dibujos/objetos/potro.webp",
+      "es": "potro",
+      "silaba": "po",
+      "letra": "p",
+      "clavesEn": [
+        "foal"
+      ]
+    },
+    {
+      "id": "cometa",
+      "ruta": "fichas/dibujos/objetos/cometa.webp",
+      "es": "cometa",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "kite"
+      ]
+    },
+    {
+      "id": "trompo",
+      "ruta": "fichas/dibujos/objetos/trompo.webp",
+      "es": "trompo",
+      "silaba": "trom",
+      "letra": "t",
+      "clavesEn": [
+        "spinning top"
+      ]
+    },
+    {
+      "id": "muneca",
+      "ruta": "fichas/dibujos/objetos/muneca.webp",
+      "es": "muñeca",
+      "silaba": "mu",
+      "letra": "m",
+      "clavesEn": [
+        "doll"
+      ]
+    },
+    {
+      "id": "bloques",
+      "ruta": "fichas/dibujos/objetos/bloques.webp",
+      "es": "bloques",
+      "silaba": "blo",
+      "letra": "b",
+      "clavesEn": [
+        "blocks"
+      ]
+    },
+    {
+      "id": "oso-de-peluche",
+      "ruta": "fichas/dibujos/objetos/oso-de-peluche.webp",
+      "es": "oso de peluche",
+      "silaba": "o",
+      "letra": "o",
+      "clavesEn": [
+        "teddy bear"
+      ]
+    },
+    {
+      "id": "tren-de-juguete",
+      "ruta": "fichas/dibujos/objetos/tren-de-juguete.webp",
+      "es": "tren de juguete",
+      "silaba": "tren",
+      "letra": "t",
+      "clavesEn": [
+        "toy train"
+      ]
+    },
+    {
+      "id": "yoyo",
+      "ruta": "fichas/dibujos/objetos/yoyo.webp",
+      "es": "yoyo",
+      "silaba": "yo",
+      "letra": "y",
+      "clavesEn": [
+        "yo-yo"
+      ]
+    },
+    {
+      "id": "rompecabezas",
+      "ruta": "fichas/dibujos/objetos/rompecabezas.webp",
+      "es": "rompecabezas",
+      "silaba": "rom",
+      "letra": "r",
+      "clavesEn": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "globo",
+      "ruta": "fichas/dibujos/objetos/globo.webp",
+      "es": "globo",
+      "silaba": "glo",
+      "letra": "g",
+      "clavesEn": [
+        "balloon"
+      ]
+    },
+    {
+      "id": "tambor",
+      "ruta": "fichas/dibujos/objetos/tambor.webp",
+      "es": "tambor",
+      "silaba": "tam",
+      "letra": "t",
+      "clavesEn": [
+        "drum"
+      ]
+    },
+    {
+      "id": "regalo",
+      "ruta": "fichas/dibujos/objetos/regalo.webp",
+      "es": "regalo",
+      "silaba": "re",
+      "letra": "r",
+      "clavesEn": [
+        "gift"
+      ]
+    },
+    {
+      "id": "pinata",
+      "ruta": "fichas/dibujos/objetos/pinata.webp",
+      "es": "piñata",
+      "silaba": "pi",
+      "letra": "p",
+      "clavesEn": [
+        "pinata"
+      ]
+    },
+    {
+      "id": "escuela",
+      "ruta": "fichas/dibujos/objetos/escuela.webp",
+      "es": "escuela",
+      "silaba": "es",
+      "letra": "e",
+      "clavesEn": [
+        "school"
+      ]
+    },
+    {
+      "id": "iglesia",
+      "ruta": "fichas/dibujos/objetos/iglesia.webp",
+      "es": "iglesia",
+      "silaba": "i",
+      "letra": "i",
+      "clavesEn": [
+        "church"
+      ]
+    },
+    {
+      "id": "hospital",
+      "ruta": "fichas/dibujos/objetos/hospital.webp",
+      "es": "hospital",
+      "silaba": "hos",
+      "letra": "h",
+      "clavesEn": [
+        "hospital"
+      ]
+    },
+    {
+      "id": "tienda",
+      "ruta": "fichas/dibujos/objetos/tienda.webp",
+      "es": "tienda",
+      "silaba": "tien",
+      "letra": "t",
+      "clavesEn": [
+        "store"
+      ]
+    },
+    {
+      "id": "parque",
+      "ruta": "fichas/dibujos/objetos/parque.webp",
+      "es": "parque",
+      "silaba": "par",
+      "letra": "p",
+      "clavesEn": [
+        "park"
+      ]
+    },
+    {
+      "id": "mama",
+      "ruta": "fichas/dibujos/objetos/mama.webp",
+      "es": "mamá",
+      "silaba": "ma",
+      "letra": "m",
+      "clavesEn": [
+        "mom"
+      ]
+    },
+    {
+      "id": "papa-2",
+      "ruta": "fichas/dibujos/objetos/papa-2.webp",
+      "es": "papá",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "dad"
+      ]
+    },
+    {
+      "id": "hermanos",
+      "ruta": "fichas/dibujos/objetos/hermanos.webp",
+      "es": "hermanos",
+      "silaba": "her",
+      "letra": "h",
+      "clavesEn": [
+        "siblings"
+      ]
+    },
+    {
+      "id": "abuelos",
+      "ruta": "fichas/dibujos/objetos/abuelos.webp",
+      "es": "abuelos",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "grandparents"
+      ]
+    },
+    {
+      "id": "bebe",
+      "ruta": "fichas/dibujos/objetos/bebe.webp",
+      "es": "bebé",
+      "silaba": "be",
+      "letra": "b",
+      "clavesEn": [
+        "baby"
+      ]
+    },
+    {
+      "id": "alcaldia",
+      "ruta": "fichas/dibujos/objetos/alcaldia.webp",
+      "es": "alcaldía",
+      "silaba": "al",
+      "letra": "a",
+      "clavesEn": [
+        "city hall"
+      ]
+    },
+    {
+      "id": "panaderia",
+      "ruta": "fichas/dibujos/objetos/panaderia.webp",
+      "es": "panadería",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "bakery"
+      ]
+    },
+    {
+      "id": "botella-de-plastico",
+      "ruta": "fichas/dibujos/objetos/botella-de-plastico.webp",
+      "es": "botella de plástico",
+      "silaba": "bo",
+      "letra": "b",
+      "clavesEn": [
+        "plastic bottle"
+      ]
+    },
+    {
+      "id": "lata",
+      "ruta": "fichas/dibujos/objetos/lata.webp",
+      "es": "lata",
+      "silaba": "la",
+      "letra": "l",
+      "clavesEn": [
+        "can"
+      ]
+    },
+    {
+      "id": "periodico",
+      "ruta": "fichas/dibujos/objetos/periodico.webp",
+      "es": "periódico",
+      "silaba": "pe",
+      "letra": "p",
+      "clavesEn": [
+        "newspaper"
+      ]
+    },
+    {
+      "id": "cascara-de-banano",
+      "ruta": "fichas/dibujos/objetos/cascara-de-banano.webp",
+      "es": "cáscara de banano",
+      "silaba": "cás",
+      "letra": "c",
+      "clavesEn": [
+        "banana peel"
+      ]
+    },
+    {
+      "id": "caja-de-carton",
+      "ruta": "fichas/dibujos/objetos/caja-de-carton.webp",
+      "es": "caja de cartón",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "cardboard box"
+      ]
+    },
+    {
+      "id": "botella-de-vidrio",
+      "ruta": "fichas/dibujos/objetos/botella-de-vidrio.webp",
+      "es": "botella de vidrio",
+      "silaba": "bo",
+      "letra": "b",
+      "clavesEn": [
+        "glass bottle"
+      ]
+    },
+    {
+      "id": "bolsa",
+      "ruta": "fichas/dibujos/objetos/bolsa.webp",
+      "es": "bolsa",
+      "silaba": "bol",
+      "letra": "b",
+      "clavesEn": [
+        "bag"
+      ]
+    },
+    {
+      "id": "pila",
+      "ruta": "fichas/dibujos/objetos/pila.webp",
+      "es": "pila",
+      "silaba": "pi",
+      "letra": "p",
+      "clavesEn": [
+        "battery"
+      ]
+    },
+    {
+      "id": "hoja-de-papel",
+      "ruta": "fichas/dibujos/objetos/hoja-de-papel.webp",
+      "es": "hoja de papel",
+      "silaba": "ho",
+      "letra": "h",
+      "clavesEn": [
+        "sheet of paper"
+      ]
+    },
+    {
+      "id": "frasco",
+      "ruta": "fichas/dibujos/objetos/frasco.webp",
+      "es": "frasco",
+      "silaba": "fras",
+      "letra": "f",
+      "clavesEn": [
+        "jar"
+      ]
+    },
+    {
+      "id": "tarro-de-yogur",
+      "ruta": "fichas/dibujos/objetos/tarro-de-yogur.webp",
+      "es": "tarro de yogur",
+      "silaba": "ta",
+      "letra": "t",
+      "clavesEn": [
+        "yogurt cup"
+      ]
+    },
+    {
+      "id": "cuaderno-viejo",
+      "ruta": "fichas/dibujos/objetos/cuaderno-viejo.webp",
+      "es": "cuaderno viejo",
+      "silaba": "cua",
+      "letra": "c",
+      "clavesEn": [
+        "old notebook"
+      ]
+    },
+    {
+      "id": "semilla",
+      "ruta": "fichas/dibujos/objetos/semilla.webp",
+      "es": "semilla",
+      "silaba": "se",
+      "letra": "s",
+      "clavesEn": [
+        "seed"
+      ]
+    },
+    {
+      "id": "brote",
+      "ruta": "fichas/dibujos/objetos/brote.webp",
+      "es": "brote",
+      "silaba": "bro",
+      "letra": "b",
+      "clavesEn": [
+        "sprout"
+      ]
+    },
+    {
+      "id": "planta-con-raiz",
+      "ruta": "fichas/dibujos/objetos/planta-con-raiz.webp",
+      "es": "planta con raíz",
+      "silaba": "plan",
+      "letra": "p",
+      "clavesEn": [
+        "plant"
+      ]
+    },
+    {
+      "id": "hoja",
+      "ruta": "fichas/dibujos/objetos/hoja.webp",
+      "es": "hoja",
+      "silaba": "ho",
+      "letra": "h",
+      "clavesEn": [
+        "leaf"
+      ]
+    },
+    {
+      "id": "lluvia",
+      "ruta": "fichas/dibujos/objetos/lluvia.webp",
+      "es": "lluvia",
+      "silaba": "llu",
+      "letra": "l",
+      "clavesEn": [
+        "rain"
+      ]
+    },
+    {
+      "id": "arcoiris",
+      "ruta": "fichas/dibujos/objetos/arcoiris.webp",
+      "es": "arcoíris",
+      "silaba": "ar",
+      "letra": "a",
+      "clavesEn": [
+        "rainbow"
+      ]
+    },
+    {
+      "id": "montana",
+      "ruta": "fichas/dibujos/objetos/montana.webp",
+      "es": "montaña",
+      "silaba": "mon",
+      "letra": "m",
+      "clavesEn": [
+        "mountain"
+      ]
+    },
+    {
+      "id": "rio",
+      "ruta": "fichas/dibujos/objetos/rio.webp",
+      "es": "río",
+      "silaba": "rí",
+      "letra": "r",
+      "clavesEn": [
+        "river"
+      ]
+    },
+    {
+      "id": "cactus",
+      "ruta": "fichas/dibujos/objetos/cactus.webp",
+      "es": "cactus",
+      "silaba": "cac",
+      "letra": "c",
+      "clavesEn": [
+        "cactus"
+      ]
+    },
+    {
+      "id": "hongo",
+      "ruta": "fichas/dibujos/objetos/hongo.webp",
+      "es": "hongo",
+      "silaba": "hon",
+      "letra": "h",
+      "clavesEn": [
+        "mushroom"
+      ]
+    },
+    {
+      "id": "girasol",
+      "ruta": "fichas/dibujos/objetos/girasol.webp",
+      "es": "girasol",
+      "silaba": "gi",
+      "letra": "g",
+      "clavesEn": [
+        "sunflower"
+      ]
+    },
+    {
+      "id": "rosa",
+      "ruta": "fichas/dibujos/objetos/rosa.webp",
+      "es": "rosa",
+      "silaba": "ro",
+      "letra": "r",
+      "clavesEn": [
+        "rose"
+      ]
+    },
+    {
+      "id": "docente-y-tablero",
+      "ruta": "fichas/dibujos/objetos/docente-y-tablero.webp",
+      "es": "docente y tablero",
+      "silaba": "do",
+      "letra": "d",
+      "clavesEn": [
+        "teacher"
+      ]
+    },
+    {
+      "id": "medico-y-estetoscopio",
+      "ruta": "fichas/dibujos/objetos/medico-y-estetoscopio.webp",
+      "es": "médico y estetoscopio",
+      "silaba": "mé",
+      "letra": "m",
+      "clavesEn": [
+        "doctor"
+      ]
+    },
+    {
+      "id": "policia-y-silbato",
+      "ruta": "fichas/dibujos/objetos/policia-y-silbato.webp",
+      "es": "policía y silbato",
+      "silaba": "po",
+      "letra": "p",
+      "clavesEn": [
+        "police officer"
+      ]
+    },
+    {
+      "id": "bombero-y-manguera",
+      "ruta": "fichas/dibujos/objetos/bombero-y-manguera.webp",
+      "es": "bombero y manguera",
+      "silaba": "bom",
+      "letra": "b",
+      "clavesEn": [
+        "firefighter"
+      ]
+    },
+    {
+      "id": "panadero-y-pan",
+      "ruta": "fichas/dibujos/objetos/panadero-y-pan.webp",
+      "es": "panadero y pan",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "baker"
+      ]
+    },
+    {
+      "id": "agricultor-y-azadon",
+      "ruta": "fichas/dibujos/objetos/agricultor-y-azadon.webp",
+      "es": "agricultor y azadón",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "cocinero-y-olla",
+      "ruta": "fichas/dibujos/objetos/cocinero-y-olla.webp",
+      "es": "cocinero y olla",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "cook"
+      ]
+    },
+    {
+      "id": "carpintero-y-martillo",
+      "ruta": "fichas/dibujos/objetos/carpintero-y-martillo.webp",
+      "es": "carpintero y martillo",
+      "silaba": "car",
+      "letra": "c",
+      "clavesEn": [
+        "carpenter"
+      ]
+    },
+    {
+      "id": "pintor-y-brocha",
+      "ruta": "fichas/dibujos/objetos/pintor-y-brocha.webp",
+      "es": "pintor y brocha",
+      "silaba": "pin",
+      "letra": "p",
+      "clavesEn": [
+        "painter"
+      ]
+    },
+    {
+      "id": "cartero-y-carta",
+      "ruta": "fichas/dibujos/objetos/cartero-y-carta.webp",
+      "es": "cartero y carta",
+      "silaba": "car",
+      "letra": "c",
+      "clavesEn": [
+        "mail carrier"
+      ]
+    },
+    {
+      "id": "electricista-y-bombillo",
+      "ruta": "fichas/dibujos/objetos/electricista-y-bombillo.webp",
+      "es": "electricista y bombillo",
+      "silaba": "e",
+      "letra": "e",
+      "clavesEn": [
+        "electrician"
+      ]
+    },
+    {
+      "id": "conductor-y-volante",
+      "ruta": "fichas/dibujos/objetos/conductor-y-volante.webp",
+      "es": "conductor y volante",
+      "silaba": "con",
+      "letra": "c",
+      "clavesEn": [
+        "driver"
+      ]
+    },
+    {
+      "id": "camiseta",
+      "ruta": "fichas/dibujos/objetos/camiseta.webp",
+      "es": "camiseta",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "t-shirt"
+      ]
+    },
+    {
+      "id": "pantalon",
+      "ruta": "fichas/dibujos/objetos/pantalon.webp",
+      "es": "pantalón",
+      "silaba": "pan",
+      "letra": "p",
+      "clavesEn": [
+        "pants"
+      ]
+    },
+    {
+      "id": "zapato",
+      "ruta": "fichas/dibujos/objetos/zapato.webp",
+      "es": "zapato",
+      "silaba": "za",
+      "letra": "z",
+      "clavesEn": [
+        "shoe"
+      ]
+    },
+    {
+      "id": "medias",
+      "ruta": "fichas/dibujos/objetos/medias.webp",
+      "es": "medias",
+      "silaba": "me",
+      "letra": "m",
+      "clavesEn": [
+        "socks"
+      ]
+    },
+    {
+      "id": "gorra",
+      "ruta": "fichas/dibujos/objetos/gorra.webp",
+      "es": "gorra",
+      "silaba": "go",
+      "letra": "g",
+      "clavesEn": [
+        "cap"
+      ]
+    },
+    {
+      "id": "abrigo",
+      "ruta": "fichas/dibujos/objetos/abrigo.webp",
+      "es": "abrigo",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "coat"
+      ]
+    },
+    {
+      "id": "paraguas",
+      "ruta": "fichas/dibujos/objetos/paraguas.webp",
+      "es": "paraguas",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "umbrella"
+      ]
+    },
+    {
+      "id": "botas",
+      "ruta": "fichas/dibujos/objetos/botas.webp",
+      "es": "botas",
+      "silaba": "bo",
+      "letra": "b",
+      "clavesEn": [
+        "boots"
+      ]
+    },
+    {
+      "id": "falda",
+      "ruta": "fichas/dibujos/objetos/falda.webp",
+      "es": "falda",
+      "silaba": "fal",
+      "letra": "f",
+      "clavesEn": [
+        "skirt"
+      ]
+    },
+    {
+      "id": "vestido",
+      "ruta": "fichas/dibujos/objetos/vestido.webp",
+      "es": "vestido",
+      "silaba": "ves",
+      "letra": "v",
+      "clavesEn": [
+        "dress"
+      ]
+    },
+    {
+      "id": "bufanda",
+      "ruta": "fichas/dibujos/objetos/bufanda.webp",
+      "es": "bufanda",
+      "silaba": "bu",
+      "letra": "b",
+      "clavesEn": [
+        "scarf"
+      ]
+    },
+    {
+      "id": "guantes",
+      "ruta": "fichas/dibujos/objetos/guantes.webp",
+      "es": "guantes",
+      "silaba": "guan",
+      "letra": "g",
+      "clavesEn": [
+        "gloves"
+      ]
+    },
+    {
+      "id": "moto",
+      "ruta": "fichas/dibujos/objetos/moto.webp",
+      "es": "moto",
+      "silaba": "mo",
+      "letra": "m",
+      "clavesEn": [
+        "motorcycle"
+      ]
+    },
+    {
+      "id": "tren-3",
+      "ruta": "fichas/dibujos/objetos/tren-3.webp",
+      "es": "tren",
+      "silaba": "tren",
+      "letra": "t",
+      "clavesEn": [
+        "train"
+      ]
+    },
+    {
+      "id": "helicoptero",
+      "ruta": "fichas/dibujos/objetos/helicoptero.webp",
+      "es": "helicóptero",
+      "silaba": "he",
+      "letra": "h",
+      "clavesEn": [
+        "helicopter"
+      ]
+    },
+    {
+      "id": "camion",
+      "ruta": "fichas/dibujos/objetos/camion.webp",
+      "es": "camión",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "truck"
+      ]
+    },
+    {
+      "id": "ambulancia",
+      "ruta": "fichas/dibujos/objetos/ambulancia.webp",
+      "es": "ambulancia",
+      "silaba": "am",
+      "letra": "a",
+      "clavesEn": [
+        "ambulance"
+      ]
+    },
+    {
+      "id": "taxi",
+      "ruta": "fichas/dibujos/objetos/taxi.webp",
+      "es": "taxi",
+      "silaba": "ta",
+      "letra": "t",
+      "clavesEn": [
+        "taxi"
+      ]
+    },
+    {
+      "id": "cohete-3",
+      "ruta": "fichas/dibujos/objetos/cohete-3.webp",
+      "es": "cohete",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "rocket"
+      ]
+    },
+    {
+      "id": "carro-de-bomberos",
+      "ruta": "fichas/dibujos/objetos/carro-de-bomberos.webp",
+      "es": "carro de bomberos",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "fire truck"
+      ]
+    },
+    {
+      "id": "patineta",
+      "ruta": "fichas/dibujos/objetos/patineta.webp",
+      "es": "patineta",
+      "silaba": "pa",
+      "letra": "p",
+      "clavesEn": [
+        "skateboard"
+      ]
+    },
+    {
+      "id": "lancha",
+      "ruta": "fichas/dibujos/objetos/lancha.webp",
+      "es": "lancha",
+      "silaba": "lan",
+      "letra": "l",
+      "clavesEn": [
+        "boat"
+      ]
+    },
+    {
+      "id": "teleferico",
+      "ruta": "fichas/dibujos/objetos/teleferico.webp",
+      "es": "teleférico",
+      "silaba": "te",
+      "letra": "t",
+      "clavesEn": [
+        "cable car"
+      ]
+    },
+    {
+      "id": "tractor",
+      "ruta": "fichas/dibujos/objetos/tractor.webp",
+      "es": "tractor",
+      "silaba": "trac",
+      "letra": "t",
+      "clavesEn": [
+        "tractor"
+      ]
+    }
   ],
   "vocales": [
-    { "id": "abeja", "vocal": "a", "es": "abeja", "ruta": "fichas/dibujos/vocales/abeja.webp", "clavesEn": ["bee"] },
-    { "id": "elefante", "vocal": "e", "es": "elefante", "ruta": "fichas/dibujos/vocales/elefante.webp", "clavesEn": ["elephant"] },
-    { "id": "iguana", "vocal": "i", "es": "iguana", "ruta": "fichas/dibujos/vocales/iguana.webp", "clavesEn": ["iguana"] },
-    { "id": "oso", "vocal": "o", "es": "oso", "ruta": "fichas/dibujos/vocales/oso.webp", "clavesEn": ["bear"] },
-    { "id": "uvas", "vocal": "u", "es": "uvas", "ruta": "fichas/dibujos/vocales/uvas.webp", "clavesEn": ["grapes"] }
+    {
+      "id": "abeja",
+      "vocal": "a",
+      "es": "abeja",
+      "ruta": "fichas/dibujos/vocales/abeja.webp",
+      "clavesEn": [
+        "bee"
+      ]
+    },
+    {
+      "id": "elefante",
+      "vocal": "e",
+      "es": "elefante",
+      "ruta": "fichas/dibujos/vocales/elefante.webp",
+      "clavesEn": [
+        "elephant"
+      ]
+    },
+    {
+      "id": "iguana",
+      "vocal": "i",
+      "es": "iguana",
+      "ruta": "fichas/dibujos/vocales/iguana.webp",
+      "clavesEn": [
+        "iguana"
+      ]
+    },
+    {
+      "id": "oso",
+      "vocal": "o",
+      "es": "oso",
+      "ruta": "fichas/dibujos/vocales/oso.webp",
+      "clavesEn": [
+        "bear"
+      ]
+    },
+    {
+      "id": "uvas",
+      "vocal": "u",
+      "es": "uvas",
+      "ruta": "fichas/dibujos/vocales/uvas.webp",
+      "clavesEn": [
+        "grapes"
+      ]
+    }
   ],
   "laminas": [
-    { "id": "bosque", "titulo": "Bosque de montaña", "ruta": "fichas/dibujos/laminas/bosque.webp" },
-    { "id": "escuela", "titulo": "La escuela", "ruta": "fichas/dibujos/laminas/escuela.webp" },
-    { "id": "paramo", "titulo": "Páramo de Santurbán", "ruta": "fichas/dibujos/laminas/paramo.webp" },
-    { "id": "rio", "titulo": "Valle del río", "ruta": "fichas/dibujos/laminas/rio.webp" }
+    {
+      "id": "bosque",
+      "titulo": "Bosque de montaña",
+      "ruta": "fichas/dibujos/laminas/bosque.webp"
+    },
+    {
+      "id": "escuela",
+      "titulo": "La escuela",
+      "ruta": "fichas/dibujos/laminas/escuela.webp"
+    },
+    {
+      "id": "paramo",
+      "titulo": "Páramo de Santurbán",
+      "ruta": "fichas/dibujos/laminas/paramo.webp"
+    },
+    {
+      "id": "rio",
+      "titulo": "Valle del río",
+      "ruta": "fichas/dibujos/laminas/rio.webp"
+    }
   ],
   "personajes": {
     "Matemáticas": "fichas/dibujos/personajes/cuadrito.webp",

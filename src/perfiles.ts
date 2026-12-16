@@ -248,6 +248,16 @@ function salNueva() {
  * la cuenta de errores y esperas; si responde 'ok', el niño queda guardado en el aparato con la
  * huella para entrar sin red. Sin red, compara con la huella guardada.
  */
+/** Contrato con el mundo 3D (mismo sitio, /mundo/): al entrar un niño se deja aquí solo su id de estudiante. */
+export const LLAVE_NINO_ACTIVO = 'pc_nino_activo_v1';
+function marcarNinoActivo(id: string) {
+  try {
+    localStorage.setItem(LLAVE_NINO_ACTIVO, id);
+  } catch {
+    // Sin almacenamiento, el 3D simplemente no ve tareas.
+  }
+}
+
 export async function entrarConPin(nino: Cara & { codigo: string }, pin: string): Promise<Entrada> {
   const guardado = perfilDe(nino.id);
   if (guardado?.esperaHasta && guardado.esperaHasta > Date.now()) return 'descanso';
@@ -256,6 +266,7 @@ export async function entrarConPin(nino: Cara & { codigo: string }, pin: string)
     const r = await nube.entrar(nino.codigo, nino.id, pin);
     if (r !== 'red') {
       if (r === 'ok') {
+        marcarNinoActivo(nino.id);
         const sal = salNueva();
         const huella = { sal, valor: await huellaDe(sal, nino.id, pin) };
         const datos: PerfilNino = { ...guardado, id: nino.id, apodo: nino.apodo, avatar: nino.avatar, grupo: nino.grupo, cartilla: nino.cartilla ?? guardado?.cartilla, materias: nino.materias ?? guardado?.materias, codigo: nino.codigo, huella, fallos: 0, esperaHasta: undefined };
@@ -270,6 +281,7 @@ export async function entrarConPin(nino: Cara & { codigo: string }, pin: string)
   if (!guardado?.huella) return 'sin-red';
   if ((await huellaDe(guardado.huella.sal, nino.id, pin)) === guardado.huella.valor) {
     actualizar(nino.id, { fallos: 0, esperaHasta: undefined });
+    marcarNinoActivo(nino.id);
     return 'ok';
   }
   const fallos = (guardado.fallos ?? 0) + 1;

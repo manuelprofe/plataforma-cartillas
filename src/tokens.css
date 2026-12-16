@@ -65,13 +65,22 @@
   --z-colegio-suave: #e6f4f0;
   --z-colegio-borde: #bde0d6;
 
-  /* Materias (Cuadrito, Renglón, Postal) */
+  /* Materias (Matemáticas azul, Español verde, Inglés ámbar, Artística rojo) */
   --m-mate: #1d64b8;
   --m-mate-suave: #e8f2fd;
+  --m-mate-borde: #b6d4f7;
   --m-espa: #1e7544;
   --m-espa-suave: #e6f6ec;
+  --m-espa-borde: #b3e0c5;
   --m-ingl: #945800;
   --m-ingl-suave: #fff4db;
+  --m-ingl-borde: #efd08d;
+  --m-arti: #b42318;
+  --m-arti-suave: #fef0ee;
+  --m-arti-borde: #f4beb8;
+
+  /* Radio de widget del tablero docente */
+  --r-widget: 12px;
 
   /* Marca Goma y semántica (contraste WCAG AA verificado) */
   --goma: #b23c5e;

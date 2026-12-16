@@ -1,0 +1,16 @@
+bien  sin plan: "Su grupo 3B no tiene tema planeado" y el primer tema
+FALLA sin plan: botón "Planear el primer tema"
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('text=Plan de 3B') to be visible[22m
+
+    at C:\Users\Admin\Documents\plataforma-cartillas\scripts\pruebas\plan-grupo.mjs:69:11 {
+  log: [ "  - waiting for locator('text=Plan de 3B') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

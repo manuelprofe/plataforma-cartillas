@@ -1,0 +1,77 @@
+bien  Hoy muestra el colegio y el grupo
+bien  Hoy muestra las pelotas del grupo con sus apodos
+bien  a un toque: proyectar
+bien  a un toque: dar calcomanías
+FALLA a un toque: lista para imprimir
+bien  Hoy a 390: sin desborde, toque mínimo 48
+bien  Dar estrellas abre la lista de estrellas
+bien  lista alfabética: Ana,Juan M,Leo,Sara
+bien  Estrellas a 390: sin desborde, toque mínimo 56
+bien  los botones de la hoja miden 72 px (72 o más)
+bien  una estrella en 2 toques; la barra dice "1 por subir"
+bien  aviso: Sara: participar Deshacer
+bien  la fila de Sara muestra +calcomanía de participar
+bien  durante los 5 s todavía no se guardó nada
+bien  pasados 5 s subió una sola estrella
+bien  punto suave "ya reconocido hoy" solo en Sara
+bien  deshacer antes de 5 s quita la estrella de la cola
+bien  lo deshecho nunca se sube y no marca el punto
+bien  equipo: sin marcados el botón está apagado
+bien  colaborar a varios es una sola llamada: dar_estrellas colaborar 2
+bien  el botón Deshacer mide 56 px (48 o más)
+bien  ante un 503 la estrella sigue en la cola
+bien  nunca se ve "HTTP 503" ni texto crudo del servidor
+bien  al reintentar, la estrella sube una sola vez
+bien  un rechazo de la base descarta la acción y avisa con texto fijo
+bien  modo avión: la barra dice "3 por subir"
+bien  sin red siguen las 3 en la cola del aparato
+bien  cada acción tiene su identificador
+bien  recargar sin red conserva "3 por subir" y la lista de niños
+bien  al volver la red subieron 3 estrellas, ninguna doble (3)
+bien  hubo un reintento por la respuesta perdida y la base no lo contó dos veces
+bien  la cola quedó vacía
+bien  sin errores de consola 
+bien  sin grupos explica a quién pedirlo (el coordinador)
+bien  crear sin nombre pide el nombre
+bien  crea su grupo y ve el código K7M2P
+bien  grupo vacío: texto del esqueleto
+bien  pegar una lista agrega 9 niños sin repetir (9)
+bien  personajes alternados: tavi,mika,bruno,tavi
+bien  lista alfabética en el grupo: Ana,Ángela,Bruno Z,Juan M,Leo,Lucía,Marcos,Pedro,Sara
+bien  un apodo repetido no se agrega y avisa que agregue una inicial
+bien  un personaje elegido se respeta
+bien  Grupo a 390: sin desborde, toque mínimo 48
+bien  Asistencia a 390: sin desborde, toque mínimo 56
+bien  Notas a 390: sin desborde, toque mínimo 56
+bien  sin autorización: "Falta la autorización"
+bien  marcar la autorización guarda la fecha de hoy (2026-12-16)
+bien  la fecha de la autorización se puede cambiar
+bien  cambiar el personaje se guarda
+bien  cambiar PIN llama a la base con un PIN de 3 cifras (antes había)
+bien  el PIN no aparece en pantalla
+bien  la tarjeta de un solo niño
+bien  en pantalla las imágenes del PIN no se ven
+bien  responder No no archiva
+bien  archivar lo saca del grupo sin borrarlo
+bien  devolver al grupo lo trae de vuelta
+bien  sin red, Agregar dice "Necesita internet" y está apagado
+bien  sin red, la casilla de autorización se apaga
+bien  tarjetas con PIN de esta sesión: 9, avisa quiénes no tienen autorización
+bien  al imprimir se ven las imágenes del PIN y no la barra
+bien  9 tarjetas salen en 2 hojas carta (8 por hoja)
+bien  lista para estrellas con una fila por niño
+bien  la lista de 9 niños cabe en una hoja
+bien  sin errores de consola 
+bien  docente A sin servidor: "2 por subir"
+bien  al salir con estrellas pendientes la entrada avisa
+bien  al salir se borra la copia de grupos y apodos
+bien  el docente B no sube las estrellas de A y no las ve
+bien  la cola de A sigue guardada en el aparato
+bien  al salir B la cola de A sigue intacta
+bien  A vuelve a entrar y sus 2 estrellas suben
+bien  el niño solo ve a quien tiene autorización (1 cara)
+bien  Sara entra con su PIN y llega al mapa
+bien  sin errores de consola 
+
+1 fallas:
+- a un toque: lista para imprimir

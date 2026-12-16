@@ -327,3 +327,45 @@
   color: inherit;
   resize: vertical;
 }
+
+/* ---------- E20b · Mi día y buzón (4 widgets + mini semana + estado apagado) ---------- */
+
+.midia-mini-semana {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.midia-mini-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: var(--a-hundido);
+  border: 1px solid var(--a-linea);
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--a-texto-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.midia-mini-dia strong {
+  font: 700 13px / 1 var(--f-titulo);
+  color: var(--a-tinta);
+}
+
+.midia-mini-dia--hoy {
+  background: var(--a-tinta-suave);
+  border-color: var(--a-tinta);
+  color: var(--a-tinta);
+}
+
+.midia-widget--apagado {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+  pointer-events: none;
+}
+

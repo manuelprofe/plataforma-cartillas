@@ -3,13 +3,23 @@
 // de la cartilla elegida. Se mantienen las rutas anteriores (/historia, /actividades, /doc/*) para
 // no romper enlaces ni marcadores.
 import { useEffect, useState, type ReactNode } from 'react';
-import { Boton, Encabezado, Panel, SeccionTarjetas, TarjetaNav, Vacio } from './base';
+import {
+  Boton,
+  claveMateria,
+  Encabezado,
+  EtiquetaMateria,
+  Panel,
+  TableroWidgets,
+  Vacio,
+  Widget,
+} from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
 import { Icono } from './Icono';
-import { base } from '../materiales/datos';
+import { base, cargarIndice, useCartillaMateriales } from '../materiales/datos';
 import { navegar } from '../navegacion';
 import { PaginaPensum } from '../pensum/PaginaPensum';
+import { RUTA_FICHAS } from '../armador/fichas/ruta';
 import './biblioteca.css';
 
 const URL_ESTRATEGIAS = `${import.meta.env.BASE_URL}biblioteca/estrategias.json`;
@@ -272,65 +282,145 @@ function SeccionGuardados() {
   );
 }
 
+function periodoActualTexto(): string {
+  const mes = new Date().getMonth() + 1;
+  if (mes <= 3) return 'Periodo 1';
+  if (mes <= 6) return 'Periodo 2';
+  if (mes <= 9) return 'Periodo 3';
+  return 'Periodo 4';
+}
+
+function etiquetaGradoCartilla(cartillaId: string): string {
+  const m = /-(\d+)$/.exec(cartillaId);
+  if (!m) return 'Transición a 5.°';
+  const n = Number(m[1]);
+  return n === 0 ? 'Preescolar' : `Grado ${n}.°`;
+}
+
 function Inicio() {
   useTitulo('Biblioteca');
+  const cartillaActual = useCartillaMateriales();
+  const indiceCarga = useCarga(() => cargarIndice().catch(() => null), `bib-indice-resumen-${cartillaActual}`);
+  const recursosCarga = useCarga(() => pedir<Recursos>('recursos.json').catch(() => null), `bib-recursos-resumen-${cartillaActual}`);
   const estrategiasCarga = useCarga(pedirEstrategias, 'bib-estrategias-resumen');
+  const { guardados } = useGuardados();
+
+  const temasListos = (indiceCarga.datos?.temas ?? []).filter((t) => t.estado === 'listo');
+  const primerTema = temasListos[0] ?? indiceCarga.datos?.temas[0];
+  const totalRecursos = recursosCarga.datos?.recursos.length ?? 0;
   const totalEstrategias = estrategiasCarga.datos?.estrategias.length ?? 0;
+  const materiaClave = claveMateria(cartillaActual);
+  const gradoTxt = etiquetaGradoCartilla(cartillaActual);
+  const periodoTxt = periodoActualTexto();
+
+  const ultimoGuardado = guardados[0];
+  const rutaContinuar = ultimoGuardado
+    ? ultimoGuardado.ruta
+    : primerTema
+      ? `/docente/planear/${encodeURIComponent(primerTema.id)}`
+      : '/docente/biblioteca/pensum';
+  const lineaContinuar = ultimoGuardado
+    ? ultimoGuardado.titulo
+    : primerTema
+      ? primerTema.nombre
+      : 'Abre el pensum para elegir un tema';
 
   return (
-    <>
+    <div className="bib-pagina">
       <Encabezado
         titulo="Biblioteca"
-        meta="Qué enseñar, con qué, cómo, por qué y sus materiales guardados"
+        meta="Pensum, recursos, estrategias, fichas y tus materiales guardados"
         ilustracion="biblioteca"
       />
       <ElegirCartilla />
 
-      <SeccionTarjetas titulo="1. Qué enseñar" meta="El pensum completo del año; cada tema abre sus materiales">
-        <TarjetaNav
-          ruta="/docente/biblioteca/pensum"
+      {/* Tablero de widgets de distinto tamaño (6 columnas en PC, 4 en tablet, 1 en celular) */}
+      <TableroWidgets label="Tablero de Biblioteca" className="bib-tablero">
+        {/* Pensum del año grande (2x2) */}
+        <Widget
+          cols={4}
+          filas={2}
+          materia={materiaClave}
+          suave
           ilustracion="pensum"
           icono="cartillas"
+          arteGrande
+          etiqueta={<EtiquetaMateria materia={materiaClave} texto={`${gradoTxt} · ${periodoTxt}`} />}
           titulo="Pensum del año"
-          cifra="Transición a 5.°"
-          detalle="Temas por periodo, DBA, desempeños y materiales"
+          dato={`${temasListos.length} ${temasListos.length === 1 ? 'tema' : 'temas'} con material`}
+          linea="Temas por periodo, DBA, desempeños y materiales listos para proyectar o imprimir."
+          pie={
+            <Boton variante="primario" icono="cartillas" ruta="/docente/biblioteca/pensum">
+              Abrir pensum
+            </Boton>
+          }
         />
-      </SeccionTarjetas>
 
-      <SeccionTarjetas titulo="2. Con qué" meta="El corazón de la biblioteca: materiales listos por tema">
-        <TarjetaNav
-          ruta="/docente/biblioteca/recursos"
+        {/* Recursos (pequeño con número) */}
+        <Widget
+          cols={2}
           ilustracion="recursos"
           icono="descargar"
-          titulo="Recursos por tema"
-          cifra="Por periodo"
-          detalle="Fichas, videos y canciones de Goma, minijuegos y cuentos"
+          titulo="Recursos"
+          dato={totalRecursos > 0 ? totalRecursos : '—'}
+          linea="Fichas, canciones y videos por tema"
+          ruta="/docente/biblioteca/recursos"
         />
-      </SeccionTarjetas>
 
-      <SeccionTarjetas titulo="3. Cómo" meta="Estrategias para cualquier materia en tres fases">
-        <TarjetaNav
-          ruta="/docente/biblioteca/estrategias"
+        {/* Estrategias (pequeño con número) */}
+        <Widget
+          cols={2}
           ilustracion="actividades"
           icono="lista"
-          titulo="Estrategias para el aula"
-          cifra={totalEstrategias > 0 ? `${totalEstrategias} ${totalEstrategias === 1 ? 'estrategia' : 'estrategias'}` : 'En carga'}
-          detalle="Ruta enactiva, icónica y simbólica"
+          titulo="Estrategias"
+          dato={totalEstrategias > 0 ? totalEstrategias : '—'}
+          linea="Ideas para cualquier materia"
+          ruta="/docente/biblioteca/estrategias"
         />
-      </SeccionTarjetas>
 
-      <SeccionTarjetas titulo="4. Por qué" meta="Enfoque pedagógico y referencias bibliográficas">
-        <TarjetaNav
-          ruta="/docente/biblioteca/doc/fundamentacion"
+        {/* Continúa donde ibas */}
+        <Widget
+          cols={2}
+          icono="reproducir"
+          titulo="Continúa donde ibas"
+          linea={lineaContinuar}
+          ruta={rutaContinuar}
+        />
+
+        {/* Armar ficha */}
+        <Widget
+          cols={2}
+          icono="imprimir"
+          titulo="Armar ficha"
+          linea="Crea una ficha lista para imprimir"
+          ruta={RUTA_FICHAS}
+        />
+
+        {/* Guardados */}
+        <Widget
+          cols={2}
+          icono="marcador"
+          titulo="Guardados"
+          dato={guardados.length}
+          linea={guardados.length === 0 ? 'Guarda recursos para verlos sin red' : 'Materiales guardados en este aparato'}
+          alTocar={() => document.getElementById('bib-seccion-guardados')?.scrollIntoView({ behavior: 'smooth' })}
+        />
+
+        {/* Fundamentación y referencias (conserva el acceso sin dejar vacío) */}
+        <Widget
+          cols={6}
           ilustracion="fundamentos"
           icono="documento"
           titulo="Fundamentación y referencias"
-          detalle="Propuesta pedagógica y fuentes"
+          linea="Enfoque pedagógico, propósitos de la cartilla y fuentes de consulta."
+          ruta="/docente/biblioteca/doc/fundamentacion"
         />
-      </SeccionTarjetas>
+      </TableroWidgets>
 
-      <SeccionGuardados />
-    </>
+      <div id="bib-seccion-guardados">
+        <SeccionGuardados />
+      </div>
+    </div>
   );
 }
 

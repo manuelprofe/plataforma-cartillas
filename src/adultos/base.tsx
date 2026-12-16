@@ -15,14 +15,14 @@ import { dibujo, NOMBRE, type Personaje } from '../marca';
 import { ilustracionTarjeta } from './tarjetas';
 
 /** Enlace real (se puede abrir en otra pestaña) que navega sin recargar dentro del mismo modo. */
-export function Enlace({ ruta, className, children, actual, zona }: { ruta: string; className?: string; children: ReactNode; actual?: boolean; zona?: string }) {
+export function Enlace({ ruta, className, children, actual, zona, materia }: { ruta: string; className?: string; children: ReactNode; actual?: boolean; zona?: string; materia?: ClaveMateria }) {
   const alTocar = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navegar(ruta);
   };
   return (
-    <a href={ruta} className={className} onClick={alTocar} aria-current={actual ? 'page' : undefined} data-zona={zona}>
+    <a href={ruta} className={className} onClick={alTocar} aria-current={actual ? 'page' : undefined} data-zona={zona} data-materia={materia}>
       {children}
     </a>
   );
@@ -117,7 +117,7 @@ export function Encabezado({ titulo, meta, volver, ilustracion }: { titulo: stri
 }
 
 /** Ilustración 3D de public/tarjetas/, miniatura propia o ícono Phosphor dos tonos (sin 404). */
-export function ArteTarjeta({ ilustracion, miniatura, icono = 'documento', tam = 72 }: { ilustracion?: string | null; miniatura?: string | null; icono?: NombreIcono; tam?: number }) {
+export function ArteTarjeta({ ilustracion, miniatura, icono = 'documento', tam = 96 }: { ilustracion?: string | null; miniatura?: string | null; icono?: NombreIcono; tam?: number }) {
   const src = miniatura || ilustracionTarjeta(ilustracion);
   if (src) {
     return (
@@ -128,17 +128,17 @@ export function ArteTarjeta({ ilustracion, miniatura, icono = 'documento', tam =
   }
   return (
     <span className="tarjeta-nav__arte tarjeta-nav__arte--icono" aria-hidden="true">
-      <Icono nombre={icono} tam={34} />
+      <Icono nombre={icono} tam={36} />
     </span>
   );
 }
 
-/** Cuadrícula de tarjetas: 2 columnas en celular y tantas como quepan en computador. */
+/** Cuadrícula de tarjetas: 2 columnas en celular (o 1 si se indica) y 3 a 4 en computador. */
 export function RejillaTarjetas({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={className ? `tarjetas-rejilla ${className}` : 'tarjetas-rejilla'}>{children}</div>;
 }
 
-/** Tarjeta táctil (>= 56 px) con ilustración 3D / ícono grande, título corto, cifra opcional y una línea gris. */
+/** Tarjeta táctil (>= 56 px) con ilustración 3D / ícono grande, título corto, descripción y estado. */
 export function TarjetaNav({
   ruta,
   href,
@@ -146,6 +146,7 @@ export function TarjetaNav({
   ilustracion,
   miniatura,
   icono,
+  etiqueta,
   titulo,
   cifra,
   detalle,
@@ -158,6 +159,7 @@ export function TarjetaNav({
   ilustracion?: string | null;
   miniatura?: string | null;
   icono?: NombreIcono;
+  etiqueta?: ReactNode;
   titulo: ReactNode;
   cifra?: ReactNode;
   detalle?: ReactNode;
@@ -167,11 +169,12 @@ export function TarjetaNav({
   const clase = ['tarjeta-nav', tenue ? 'tarjeta-nav--tenue' : '', className ?? ''].filter(Boolean).join(' ');
   const dentro = (
     <>
+      {etiqueta && <span className="tarjeta-nav__etiqueta">{etiqueta}</span>}
       <ArteTarjeta ilustracion={ilustracion} miniatura={miniatura} icono={icono} />
       <span className="tarjeta-nav__cuerpo">
         <span className="tarjeta-nav__titulo">{titulo}</span>
-        {cifra && <span className="tarjeta-nav__cifra">{cifra}</span>}
         {detalle && <span className="tarjeta-nav__detalle">{detalle}</span>}
+        {cifra && <span className="tarjeta-nav__cifra">{cifra}</span>}
       </span>
     </>
   );
@@ -352,6 +355,188 @@ export function Cortina({ motivo, onMostrar, onInicio, onTermine }: { motivo: st
         <Boton variante="texto" ancho onClick={onTermine}>
           Ya terminé la clase
         </Boton>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Sistema de tablero de widgets y materias
+
+export type ClaveMateria = 'matematicas' | 'espanol' | 'ingles' | 'artistica';
+
+export const MATERIAS_INFO: Record<ClaveMateria, { nombre: string; icono: NombreIcono }> = {
+  matematicas: { nombre: 'Matemáticas', icono: 'uso' },
+  espanol: { nombre: 'Español', icono: 'materiales' },
+  ingles: { nombre: 'Inglés', icono: 'sonido' },
+  artistica: { nombre: 'Artística', icono: 'estrella' },
+};
+
+/** Normaliza un nombre o id de cartilla/materia a una de las 4 claves con color propio. */
+export function claveMateria(texto?: string | null): ClaveMateria | undefined {
+  if (!texto) return undefined;
+  const s = texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (s.includes('mate')) return 'matematicas';
+  if (s.includes('espa') || s.includes('lengua')) return 'espanol';
+  if (s.includes('ingl')) return 'ingles';
+  if (s.includes('arti') || s.includes('arte')) return 'artistica';
+  return undefined;
+}
+
+/** Etiqueta pequeña con el color tokenizado de la materia. */
+export function EtiquetaMateria({ materia, texto }: { materia?: ClaveMateria; texto?: string }) {
+  const clave = materia ?? claveMateria(texto);
+  const nombre = texto ?? (clave ? MATERIAS_INFO[clave].nombre : 'Clase');
+  return (
+    <span className="etiqueta-materia" data-materia={clave}>
+      {nombre}
+    </span>
+  );
+}
+
+/** Tablero en cuadrícula: 6 columnas en PC (>=1280px), 4 en tablet (>=720px) y 1 en celular. */
+export function TableroWidgets({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
+  return (
+    <div className={className ? `tablero-widgets ${className}` : 'tablero-widgets'} aria-label={label}>
+      {children}
+    </div>
+  );
+}
+
+export type ColumnasWidget = 2 | 3 | 4 | 6;
+
+/** Widget del tablero docente: fondo claro, borde fino, radio 12 px, ícono/imagen grande, título corto y un dato o línea. */
+export function Widget({
+  cols = 2,
+  filas,
+  materia,
+  suave,
+  icono,
+  imagen,
+  ilustracion,
+  arteGrande,
+  titulo,
+  dato,
+  linea,
+  etiqueta,
+  pie,
+  alTocar,
+  ruta,
+  className,
+  children,
+}: {
+  cols?: ColumnasWidget;
+  filas?: 2;
+  materia?: ClaveMateria;
+  suave?: boolean;
+  icono?: NombreIcono;
+  imagen?: string | null;
+  ilustracion?: string | null;
+  arteGrande?: boolean;
+  titulo?: ReactNode;
+  dato?: ReactNode;
+  linea?: ReactNode;
+  etiqueta?: ReactNode;
+  pie?: ReactNode;
+  alTocar?: () => void;
+  ruta?: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const src = imagen || ilustracionTarjeta(ilustracion ?? undefined);
+  const interactivo = Boolean(alTocar || ruta);
+  const clase = [
+    'widget',
+    `widget--c${cols}`,
+    filas === 2 ? 'widget--f2' : '',
+    interactivo ? 'widget--interactivo' : '',
+    suave ? 'widget--suave' : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const cuerpo = (
+    <>
+      {(src || icono || titulo || etiqueta) && (
+        <div className="widget__cabeza">
+          {(src || icono) && (
+            <span className={arteGrande ? 'widget__arte widget__arte--grande' : 'widget__arte'} aria-hidden="true">
+              {src ? (
+                <img src={src} alt="" width={arteGrande ? 72 : 56} height={arteGrande ? 72 : 56} loading="lazy" decoding="async" />
+              ) : (
+                icono && <Icono nombre={icono} tam={arteGrande ? 34 : 28} />
+              )}
+            </span>
+          )}
+          <div className="widget__titulos">
+            {etiqueta}
+            {titulo && <h2 className="widget__titulo">{titulo}</h2>}
+          </div>
+        </div>
+      )}
+      {dato !== undefined && <p className="widget__dato">{dato}</p>}
+      {linea && <p className="widget__linea">{linea}</p>}
+      {children}
+      {pie && <div className="widget__pie">{pie}</div>}
+    </>
+  );
+
+  if (alTocar) {
+    return (
+      <button type="button" className={clase} data-materia={materia} onClick={alTocar}>
+        {cuerpo}
+      </button>
+    );
+  }
+  if (ruta) {
+    return (
+      <Enlace ruta={ruta} className={clase} materia={materia}>
+        {cuerpo}
+      </Enlace>
+    );
+  }
+  return (
+    <section className={clase} data-materia={materia}>
+      {cuerpo}
+    </section>
+  );
+}
+
+/** Hoja lateral en computador / modal inferior en celular para abrir el detalle de un widget. */
+export function HojaLateral({
+  titulo,
+  subtitulo,
+  ancha,
+  alCerrar,
+  children,
+}: {
+  titulo: string;
+  subtitulo?: ReactNode;
+  ancha?: boolean;
+  alCerrar: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="hoja-lateral-fondo" onClick={(e) => e.target === e.currentTarget && alCerrar()}>
+      <div
+        className={ancha ? 'hoja-lateral hoja-lateral--ancha' : 'hoja-lateral'}
+        role="dialog"
+        aria-modal="true"
+        aria-label={titulo}
+      >
+        <div className="hoja-lateral__cabeza">
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2 className="h3">{titulo}</h2>
+            {subtitulo && <p className="meta">{subtitulo}</p>}
+          </div>
+          <button type="button" className="hoja-lateral__cerrar" aria-label="Cerrar" onClick={alCerrar}>
+            <Icono nombre="cerrar" tam={20} />
+          </button>
+        </div>
+        {children}
       </div>
     </div>
   );

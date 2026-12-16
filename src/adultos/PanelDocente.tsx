@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import './docente.css';
 import { navegar } from '../navegacion';
-import { AvisoEncabezado, Boton, Encabezado, Enlace, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
+import { AvisoEncabezado, Boton, claveMateria, Encabezado, Enlace, EtiquetaMateria, HojaLateral, Panel, RejillaTarjetas, TableroWidgets, TarjetaNav, Vacio, Widget } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
 import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
@@ -60,7 +60,7 @@ function EsqueletoGrupos() {
 }
 
 export function MisGrupos({ sinRed }: { sinRed: boolean }) {
-  useTitulo('Mis grupos');
+  useTitulo('Grupo');
   const grupos = useCarga(cargarGrupos, 'grupos');
   const mapaMulti = useMapaMultigrado();
   const [mostrarCrear, setMostrarCrear] = useState(false);
@@ -70,74 +70,95 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
       <Encabezado titulo="Mis grupos" ilustracion="grupo" />
       <Cargado carga={grupos} esqueleto={<EsqueletoGrupos />}>
         {(lista) => {
-          const abrirFormulario = lista.length === 0 || mostrarCrear;
+          const colsGrupo = lista.length <= 1 ? 3 : 2;
           return (
-            <div className="adultos-par">
-              <div className="adultos-col">
-                {lista.length === 0 ? (
-                  <Panel>
-                    <Vacio
-                      titulo="Todavía no tiene grupos"
-                      texto="Cree su primer grupo para obtener el código que los niños usan en casa y luego agregue sus apodos, aunque si su coordinador ya debía asignarle uno, pídaselo para que aparezca aquí."
-                    >
+            <>
+              {lista.length === 0 ? (
+                <TableroWidgets label="Crear primer grupo">
+                  <Widget
+                    cols={6}
+                    ilustracion="grupo"
+                    icono="grupos"
+                    arteGrande
+                    titulo="Crea tu primer grupo"
+                    linea="Genera el código de tu salón en un minuto."
+                    pie={
                       <Boton
                         variante="primario"
                         icono="crear"
-                        onClick={() => {
-                          const campo = document.getElementById('grupo-nombre');
-                          campo?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                          campo?.focus();
-                        }}
+                        onClick={() => setMostrarCrear(true)}
                       >
-                        Crear mi primer grupo
+                        Crear grupo
                       </Boton>
-                    </Vacio>
-                  </Panel>
-                ) : (
-                  <RejillaTarjetas>
-                    {lista.map((g) => (
-                      <TarjetaNav
-                        key={g.id}
-                        ruta={rutaGrupo(g.id)}
-                        ilustracion="grupo"
-                        icono="grupos"
-                        titulo={g.nombre}
-                        cifra={<span className="codigo-chico">{g.codigo}</span>}
-                        detalle={`${resumenGradosGrupo(g, mapaMulti)} · ${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`}
-                      />
-                    ))}
-                  </RejillaTarjetas>
-                )}
-                <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
-              </div>
-              <div className="adultos-col">
-                {lista.length > 0 && !abrirFormulario ? (
-                  <div className="grupo-crear-toggle">
-                    <Boton
-                      variante="secundario"
-                      icono="crear"
-                      ancho
-                      onClick={() => setMostrarCrear(true)}
-                    >
-                      Crear otro grupo
-                    </Boton>
-                  </div>
-                ) : (
-                  <Panel
-                    titulo="Crear un grupo"
-                    fin={
-                      lista.length > 0 ? (
-                        <Boton variante="texto" onClick={() => setMostrarCrear(false)}>
-                          Ocultar
-                        </Boton>
-                      ) : undefined
                     }
                   >
-                    <FormGrupo sinRed={sinRed} />
-                  </Panel>
-                )}
-              </div>
-            </div>
+                    <ol className="grupo-pasos" aria-label="Tres pasos para empezar">
+                      <li className="grupo-pasos__item">
+                        <span className="grupo-pasos__icono" aria-hidden="true">
+                          <Icono nombre="crear" tam={26} />
+                        </span>
+                        <strong>Crear</strong>
+                      </li>
+                      <li className="grupo-pasos__item">
+                        <span className="grupo-pasos__icono" aria-hidden="true">
+                          <Icono nombre="companero" tam={26} />
+                        </span>
+                        <strong>Agregar niños</strong>
+                      </li>
+                      <li className="grupo-pasos__item">
+                        <span className="grupo-pasos__icono" aria-hidden="true">
+                          <Icono nombre="imprimir" tam={26} />
+                        </span>
+                        <strong>Imprimir tarjetas</strong>
+                      </li>
+                    </ol>
+                  </Widget>
+                </TableroWidgets>
+              ) : (
+                <TableroWidgets label="Mis grupos">
+                  {lista.map((g) => {
+                    const mat = claveMateria(cartillaDeGrupo(g));
+                    return (
+                      <Widget
+                        key={g.id}
+                        cols={colsGrupo}
+                        materia={mat}
+                        suave
+                        ilustracion="grupo"
+                        icono="grupos"
+                        etiqueta={<EtiquetaMateria materia={mat} texto={resumenGradosGrupo(g, mapaMulti)} />}
+                        titulo={g.nombre}
+                        dato={<span className="grupo-widget__codigo">{g.codigo}</span>}
+                        linea={`${g.ninos} ${g.ninos === 1 ? 'niño' : 'niños'}`}
+                        pie={
+                          <Boton variante="primario" ruta={rutaGrupo(g.id)}>
+                            Abrir
+                          </Boton>
+                        }
+                      />
+                    );
+                  })}
+                  <Widget
+                    cols={colsGrupo}
+                    className="grupo-widget-crear"
+                    icono="crear"
+                    titulo="+ Crear grupo"
+                    linea="Nuevo salón con código propio"
+                    alTocar={() => setMostrarCrear(true)}
+                  />
+                </TableroWidgets>
+              )}
+              <Archivados sinRed={sinRed} alCambiar={grupos.recargar} />
+              {mostrarCrear && (
+                <HojaLateral
+                  titulo="Crear grupo"
+                  subtitulo="Genera el código para tus niños"
+                  alCerrar={() => setMostrarCrear(false)}
+                >
+                  <FormGrupo sinRed={sinRed} />
+                </HojaLateral>
+              )}
+            </>
           );
         }}
       </Cargado>
@@ -478,52 +499,9 @@ function Grupo({
         )}
       </RejillaTarjetas>
 
-      {!soloLectura && (
-        <Panel titulo="Código del grupo">
-          <div className="codigo-fila">
-            <p className="codigo-grande" aria-label={`Código ${grupo.codigo.split('').join(' ')}`}>
-              {grupo.codigo}
-            </p>
-            <div className="codigo-copiar">
-              <Boton
-                icono="copiar"
-                onClick={() => void copiarTexto(grupo.codigo, 'codigo', 'Código del grupo')}
-              >
-                {copiado === 'codigo' ? 'Código copiado' : 'Copiar código'}
-              </Boton>
-              <Boton
-                icono="buzon"
-                onClick={() => void copiarTexto(invitacionFamilias, 'invitacion', 'Invitación para familias')}
-              >
-                {copiado === 'invitacion' ? 'Invitación copiada' : 'Copiar invitación para familias'}
-              </Boton>
-            </div>
-          </div>
-          {respaldoCopiar && (
-            <div className="codigo-respaldo" role="status">
-              <div className="codigo-respaldo__cabeza">
-                <strong>{respaldoCopiar.etiqueta}</strong>
-                <Boton variante="texto" onClick={() => setRespaldoCopiar(null)}>
-                  Cerrar
-                </Boton>
-              </div>
-              <p className="meta">Mantenga presionado para copiar.</p>
-              <textarea
-                ref={respaldoRef}
-                readOnly
-                rows={respaldoCopiar.texto.includes('\n') ? 4 : 1}
-                value={respaldoCopiar.texto}
-                aria-label={respaldoCopiar.etiqueta}
-                onFocus={(e) => e.currentTarget.select()}
-              />
-            </div>
-          )}
-          <p className="meta">Va en la tarjeta de cada niño y en su QR, aunque solo muestra a los niños con autorización y para entrar hace falta además su PIN.</p>
-        </Panel>
-      )}
-
-      <div className="adultos-col">
-        <Panel titulo="Niños" filas>
+      <div className="adultos-par">
+        <div className="adultos-col">
+          <Panel titulo="Niños" filas>
             {ninos.length === 0 ? (
               <div className="panel__relleno">
                 <Vacio
@@ -632,70 +610,117 @@ function Grupo({
               </>
             )}
           </Panel>
+        </div>
 
-        {(!soloLectura || ninos.length > 0) && (
-          <RefuerzosGrupo grupo={grupo} ninos={ninos} paquete={paquete} soloLectura={soloLectura} />
-        )}
-
-        {!soloLectura && (
-          <details
-            className="grupo-ajustes"
-            open={ajustesAbiertos}
-            onToggle={(e) => setAjustesAbiertos(e.currentTarget.open)}
-          >
-            <summary className="grupo-ajustes__resumen">
-              <Icono nombre="mas" tam={22} />
-              <span className="grupo-ajustes__texto">
-                <span className="grupo-ajustes__titulo">Ajustes del grupo</span>
-                <span className="meta">
-                  Agregar niños, aula multigrado{archivados.length > 0 ? `, ${archivados.length} ${archivados.length === 1 ? 'archivado' : 'archivados'}` : ''} o archivar el grupo
-                </span>
-              </span>
-              <span className="grupo-ajustes__flecha" aria-hidden="true">
-                <Icono nombre="siguiente" tam={18} />
-              </span>
-            </summary>
-            <div className="grupo-ajustes__cuerpo">
-              <Panel titulo="Agregar niños">
-                <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
-              </Panel>
-
-              <ControlMultigrado grupo={grupo} />
-
-              {archivados.length > 0 && (
-                <Panel titulo="Niños archivados" filas>
-                  <ul className="lista">
-                    {archivados.map((n) => (
-                      <li key={n.id} className="item archivado">
-                        <span className="nino__fila">
-                          <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
-                          <span className="nino__apodo">{n.apodo}</span>
-                        </span>
-                        <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
-                          Devolver al grupo
-                        </Boton>
-                      </li>
-                    ))}
-                  </ul>
-                </Panel>
-              )}
-
-              <Panel titulo="Archivar el grupo">
-                <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
-                <Confirmar
-                  etiqueta="Archivar el grupo"
-                  pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
-                  si="Sí, archivar"
-                  disabled={sinRed}
-                  alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
-                />
-                <p className="mensaje mensaje--error" role="alert">
-                  {errorArchivo}
+        <div className="adultos-col">
+          {!soloLectura && (
+            <Panel titulo="Código del grupo">
+              <div className="codigo-fila">
+                <p className="codigo-grande" aria-label={`Código ${grupo.codigo.split('').join(' ')}`}>
+                  {grupo.codigo}
                 </p>
-              </Panel>
-            </div>
-          </details>
-        )}
+                <div className="codigo-copiar">
+                  <Boton
+                    icono="copiar"
+                    onClick={() => void copiarTexto(grupo.codigo, 'codigo', 'Código del grupo')}
+                  >
+                    {copiado === 'codigo' ? 'Código copiado' : 'Copiar código'}
+                  </Boton>
+                  <Boton
+                    icono="buzon"
+                    onClick={() => void copiarTexto(invitacionFamilias, 'invitacion', 'Invitación para familias')}
+                  >
+                    {copiado === 'invitacion' ? 'Invitación copiada' : 'Copiar invitación para familias'}
+                  </Boton>
+                </div>
+              </div>
+              {respaldoCopiar && (
+                <div className="codigo-respaldo" role="status">
+                  <div className="codigo-respaldo__cabeza">
+                    <strong>{respaldoCopiar.etiqueta}</strong>
+                    <Boton variante="texto" onClick={() => setRespaldoCopiar(null)}>
+                      Cerrar
+                    </Boton>
+                  </div>
+                  <p className="meta">Mantenga presionado para copiar.</p>
+                  <textarea
+                    ref={respaldoRef}
+                    readOnly
+                    rows={respaldoCopiar.texto.includes('\n') ? 4 : 1}
+                    value={respaldoCopiar.texto}
+                    aria-label={respaldoCopiar.etiqueta}
+                    onFocus={(e) => e.currentTarget.select()}
+                  />
+                </div>
+              )}
+              <p className="meta">Va en la tarjeta de cada niño y en su QR, aunque solo muestra a los niños con autorización y para entrar hace falta además su PIN.</p>
+            </Panel>
+          )}
+
+          {(!soloLectura || ninos.length > 0) && (
+            <RefuerzosGrupo grupo={grupo} ninos={ninos} paquete={paquete} soloLectura={soloLectura} />
+          )}
+
+          {!soloLectura && (
+            <details
+              className="grupo-ajustes"
+              open={ajustesAbiertos}
+              onToggle={(e) => setAjustesAbiertos(e.currentTarget.open)}
+            >
+              <summary className="grupo-ajustes__resumen">
+                <Icono nombre="mas" tam={22} />
+                <span className="grupo-ajustes__texto">
+                  <span className="grupo-ajustes__titulo">Ajustes del grupo</span>
+                  <span className="meta">
+                    Agregar niños, aula multigrado{archivados.length > 0 ? `, ${archivados.length} ${archivados.length === 1 ? 'archivado' : 'archivados'}` : ''} o archivar el grupo
+                  </span>
+                </span>
+                <span className="grupo-ajustes__flecha" aria-hidden="true">
+                  <Icono nombre="siguiente" tam={18} />
+                </span>
+              </summary>
+              <div className="grupo-ajustes__cuerpo">
+                <Panel titulo="Agregar niños">
+                  <AgregarNinos grupo={grupo} ninos={ninos} paquete={paquete} sinRed={sinRed} alListo={recargar} campo={campo} />
+                </Panel>
+
+                <ControlMultigrado grupo={grupo} />
+
+                {archivados.length > 0 && (
+                  <Panel titulo="Niños archivados" filas>
+                    <ul className="lista">
+                      {archivados.map((n) => (
+                        <li key={n.id} className="item archivado">
+                          <span className="nino__fila">
+                            <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
+                            <span className="nino__apodo">{n.apodo}</span>
+                          </span>
+                          <Boton disabled={sinRed} onClick={() => void archivarNino(n.id, false).then(recargar, (e) => setErrorArchivo(textoAccion(e)))}>
+                            Devolver al grupo
+                          </Boton>
+                        </li>
+                      ))}
+                    </ul>
+                  </Panel>
+                )}
+
+                <Panel titulo="Archivar el grupo">
+                  <p className="meta">Sirve al terminar el año o cuando el grupo ya no se usa: el código deja de servir y el grupo sale de su lista, pero nada se borra, porque su avance sigue en los informes y tableros y lo puede sacar del archivo cuando quiera.</p>
+                  <Confirmar
+                    etiqueta="Archivar el grupo"
+                    pregunta={`¿Archivar ${grupo.nombre}? Los niños ya no podrán entrar con este código.`}
+                    si="Sí, archivar"
+                    disabled={sinRed}
+                    alConfirmar={() => void archivarGrupo(grupo.id).then(() => navegar('/docente/grupos'), (e) => setErrorArchivo(textoAccion(e)))}
+                  />
+                  <p className="mensaje mensaje--error" role="alert">
+                    {errorArchivo}
+                  </p>
+                </Panel>
+              </div>
+            </details>
+          )}
+        </div>
       </div>
     </>
   );

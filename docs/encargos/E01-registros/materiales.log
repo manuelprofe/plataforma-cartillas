@@ -1,0 +1,36 @@
+bien  el índice trae los 12 temas del año; cuerpo, familia y hora ya con sus materiales
+bien  escuela: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa
+bien  escuela: toda palabra usa un audio del índice voz de cartilla.json
+bien  escuela: todas las imágenes nombradas existen (15)
+bien  escuela: 6 ítems de prueba y la clave coincide con el .md (2, 1, 4, 3, 1, 2)
+FALLA escuela: el guion de la ficha sale del .md
+bien  colores: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa
+bien  colores: toda palabra usa un audio del índice voz de cartilla.json
+bien  colores: todas las imágenes nombradas existen (22)
+bien  colores: 6 ítems de prueba y la clave coincide con el .md (2, 1, 4, 3, 1, 2)
+bien  colores: el guion de la ficha sale del .md
+bien  numeros: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa
+bien  numeros: toda palabra usa un audio del índice voz de cartilla.json
+bien  numeros: todas las imágenes nombradas existen (17)
+bien  numeros: 6 ítems de prueba y la clave coincide con el .md (2, 1, 4, 3, 1, 2)
+bien  numeros: el guion de la ficha sale del .md
+bien  las 3 canciones (colores, números, cuerpo) tienen letra y audio
+bien  cuerpo trae sus materiales y conserva su canción
+bien  el service worker del niño no instala materiales, canciones ni el código de la plantilla
+bien  cartilla.json (lo que baja el niño) no nombra materiales; sí sus canciones (ficha canciones-nino.md)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('text=Proyectar útiles escolares') to be visible[22m
+
+    at C:\Users\Admin\Documents\plataforma-cartillas\scripts\pruebas\materiales.mjs:76:13 {
+  log: [
+    "  - waiting for locator('text=Proyectar útiles escolares') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

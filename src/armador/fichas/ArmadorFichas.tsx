@@ -2,10 +2,7 @@
 // tipo de ficha y opciones mientras ve la hoja carta en vivo, y la imprime o la descarga en PDF.
 // No guarda datos nuevos del niño ni crea migraciones: el apodo sale del grupo solo para imprimir.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Boton, Encabezado, Panel } from '../../adultos/base';
-
-/** Clave de color de la materia (para data-materia). */
-const claveMateria = (m: string) => ({ Matemáticas: 'matematicas', Español: 'espanol', Inglés: 'ingles', Artística: 'artistica' })[m];
+import { Boton, claveMateria, Encabezado, Panel } from '../../adultos/base';
 import { Cargado, useCarga, useTitulo } from '../../adultos/comun';
 import { cargarGrupos, cargarNinos, type GrupoDoc, type Nino } from '../../adultos/docente';
 import { Icono, type NombreIcono } from '../../adultos/Icono';

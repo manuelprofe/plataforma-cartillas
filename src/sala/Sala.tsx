@@ -1,14 +1,24 @@
-// Sala de juegos del docente (/docente/juegos): abre en "De mi clase actual" (con respaldo al
-// periodo del grupo o al catálogo plegado si no hay grupos), agrupa los juegos por tema en bloques
-// plegables y abre una hoja modal al tocar un juego para proyectarlo, dejarlo de tarea o probarlo.
+// Sala de juegos del docente (/docente/juegos): juegos de práctica 2D de las cartillas
+// (public/cartillas/juegos.json) para proyectar en clase, dejar de tarea o probar, más los juegos
+// armados por el docente. El mundo abierto 3D vive en otro proyecto (ver URL_MUNDO_3D).
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Boton, Encabezado, Panel, Vacio } from '../adultos/base';
+import {
+  Boton,
+  claveMateria as claveMateriaToken,
+  Encabezado,
+  EtiquetaMateria,
+  HojaLateral,
+  MATERIAS_INFO,
+  Panel,
+  TableroWidgets,
+  Vacio,
+  Widget,
+  type ClaveMateria,
+} from '../adultos/base';
 import { Cargado, Confirmar, textoAccion, useCarga, useTitulo } from '../adultos/comun';
 import { Icono } from '../adultos/Icono';
-import { ilustracionTarjeta } from '../adultos/tarjetas';
 import { rutaCartilla } from '../cartillas';
 import { navegar } from '../navegacion';
-import { MATERIAS } from '../pensum/datos';
 import { alCambiarJuegosPropios, borrarJuegoPropio, leerJuegosPropios, ponerJuegosPropios, type JuegoPropio } from './propios';
 import { esMia, quitarCreacion, type FuenteCreaciones } from '../adultos/nubeCreaciones';
 import { cartillaDeGrupo, cargarGrupos, hoyCo, type GrupoDoc } from '../adultos/docente';
@@ -21,6 +31,12 @@ import '../armador/armador.css';
 
 export const RUTA_SALA = '/docente/juegos';
 export const RUTA_ARMAR_JUEGO = '/docente/juegos/armar';
+
+/**
+ * URL externa del Mundo 3D de Goma (proyecto aparte; ver también URL_JUEGO_3D en
+ * src/familia/puenteJuegos.ts). Mientras esté vacía el botón se mantiene oculto.
+ */
+export const URL_MUNDO_3D = '';
 
 export interface JuegoIndice {
   id: string;
@@ -84,7 +100,7 @@ export function useJuegosPropios(): JuegoPropio[] {
 }
 
 const FILTRO = 'cuaderno.sala-filtro';
-type Filtro = { materia: string; grado: string; tipo: string };
+type Filtro = { materia: string; grado: string; tema: string };
 
 function tieneQueryFiltro(): boolean {
   const q = new URLSearchParams(location.search);
@@ -94,31 +110,9 @@ function tieneQueryFiltro(): boolean {
 function filtroInicial(): Filtro {
   const q = new URLSearchParams(location.search);
   if (q.get('materia') || q.get('grado')) {
-    return { materia: q.get('materia') ?? '', grado: q.get('grado') ?? '', tipo: '' };
+    return { materia: q.get('materia') ?? '', grado: q.get('grado') ?? '', tema: '' };
   }
-  return { materia: '', grado: '', tipo: '' };
-}
-
-function Chips({
-  etiqueta,
-  opciones,
-  valor,
-  elegir,
-}: {
-  etiqueta: string;
-  opciones: { valor: string; etiqueta: string }[];
-  valor: string;
-  elegir: (v: string) => void;
-}) {
-  return (
-    <div className="sala-chips" role="group" aria-label={etiqueta}>
-      {opciones.map((o) => (
-        <button key={o.valor || 'todo'} type="button" className="sala-chip" aria-pressed={valor === o.valor} onClick={() => elegir(o.valor)}>
-          {o.etiqueta}
-        </button>
-      ))}
-    </div>
-  );
+  return { materia: '', grado: '', tema: '' };
 }
 
 function normalizarTexto(texto: string): string {
@@ -127,6 +121,25 @@ function normalizarTexto(texto: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
+}
+
+function capitalizar(texto: string): string {
+  const limpio = texto.trim();
+  if (!limpio) return limpio;
+  return limpio.charAt(0).toLocaleUpperCase('es') + limpio.slice(1);
+}
+
+const CUATRO_MATERIAS: { clave: ClaveMateria; nombre: string }[] = [
+  { clave: 'matematicas', nombre: 'Matemáticas' },
+  { clave: 'espanol', nombre: 'Español' },
+  { clave: 'ingles', nombre: 'Inglés' },
+  { clave: 'artistica', nombre: 'Artística' },
+];
+
+function duracionEstimada(plantilla: string): string {
+  if (plantilla === 'cuento' || plantilla === 'plataformas') return '8 – 12 min';
+  if (plantilla === 'memoria' || plantilla === 'ordenar') return '6 – 10 min';
+  return '5 – 8 min';
 }
 
 function periodoActualCo(): number {
@@ -242,15 +255,20 @@ function proyectarJuego(cartilla: string, id: string) {
   navegar(rutaJugar(cartilla, id));
 }
 
-function agruparPorTema(juegos: JuegoIndice[]): { nombre: string; juegos: JuegoIndice[] }[] {
-  const mapa = new Map<string, JuegoIndice[]>();
-  for (const j of juegos) {
-    const clave = j.tema || j.lugar || 'Otros juegos';
-    const lista = mapa.get(clave);
-    if (lista) lista.push(j);
-    else mapa.set(clave, [j]);
-  }
-  return [...mapa.entries()].map(([nombre, items]) => ({ nombre, juegos: items }));
+function temaDeJuego(j: JuegoIndice): string {
+  return capitalizar(j.tema || j.lugar || 'Otros juegos');
+}
+
+interface PedidoTarea {
+  cartilla: CartillaJuegos;
+  juego: JuegoIndice;
+  grupos?: GrupoDoc[];
+  aviso?: string;
+}
+
+interface ItemJuego {
+  cartilla: CartillaJuegos;
+  juego: JuegoIndice;
 }
 
 export function Sala() {
@@ -261,22 +279,44 @@ export function Sala() {
   const [filtro, setFiltro] = useState<Filtro>(filtroInicial);
   const [consulta, setConsulta] = useState('');
   const [soloClaseActual, setSoloClaseActual] = useState<boolean>(() => !tieneQueryFiltro());
-  const [juegoHoja, setJuegoHoja] = useState<{ cartilla: CartillaJuegos; juego: JuegoIndice } | null>(null);
-  const ajustoSinGrupos = useRef(false);
+  const [pedidoTarea, setPedidoTarea] = useState<PedidoTarea | null>(null);
+  const [detalleJuego, setDetalleJuego] = useState<ItemJuego | null>(null);
+  const ajustoInicial = useRef(false);
 
-  // Si el docente no tiene grupos todavía, se abre el catálogo completo plegado.
+  // Si el docente no tiene grupos todavía, se abre acotado a la primera materia y primer grado
+  // en lugar de volcar todo el catálogo de una vez.
   useEffect(() => {
-    if (ctx.cargado && !ctx.tieneGrupos && !ajustoSinGrupos.current) {
-      ajustoSinGrupos.current = true;
+    if (!ctx.cargado || !carga.datos?.length || ajustoInicial.current) return;
+    ajustoInicial.current = true;
+    if (tieneQueryFiltro()) return;
+    if (!ctx.tieneGrupos) {
+      const primeraMateria = carga.datos[0].materia;
+      const dePrimera = carga.datos.filter((c) => c.materia === primeraMateria);
+      const primerGrado = dePrimera.reduce((min, c) => (c.grado < min ? c.grado : min), dePrimera[0].grado);
       setSoloClaseActual(false);
+      setFiltro({ materia: primeraMateria, grado: String(primerGrado), tema: '' });
     }
-  }, [ctx.cargado, ctx.tieneGrupos]);
+  }, [ctx.cargado, ctx.tieneGrupos, carga.datos]);
+
+  // Cierra hoja lateral con Escape.
+  useEffect(() => {
+    if (!detalleJuego) return;
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDetalleJuego(null);
+    };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [detalleJuego]);
 
   const cambiar = (f: Partial<Filtro>) => {
     const nuevo = { ...filtro, ...f };
-    if (f.materia !== undefined && f.materia !== filtro.materia) nuevo.grado = '';
+    if (f.materia !== undefined && f.materia !== filtro.materia) {
+      nuevo.tema = '';
+    }
     setFiltro(nuevo);
-    if (f.materia || f.grado || f.tipo) setSoloClaseActual(false);
+    if (f.materia !== undefined || f.grado !== undefined || f.tema !== undefined) {
+      setSoloClaseActual(false);
+    }
     try {
       localStorage.setItem(FILTRO, JSON.stringify(nuevo));
     } catch {
@@ -284,112 +324,190 @@ export function Sala() {
     }
   };
 
-  const limpiarFiltros = () => {
+  const activarDeMiClase = () => {
     setConsulta('');
-    setSoloClaseActual(false);
-    setFiltro({ materia: '', grado: '', tipo: '' });
+    setFiltro({ materia: '', grado: '', tema: '' });
+    setSoloClaseActual(true);
+  };
+
+  const irATarea = (g: GrupoDoc, cartilla: CartillaJuegos, juego: JuegoIndice) => {
+    setPedidoTarea(null);
+    setDetalleJuego(null);
+    navegar(`/docente/grupos/${encodeURIComponent(g.id)}/tareas?tarea=${encodeURIComponent(`${cartilla.id}/${juego.id}`)}`);
+  };
+
+  const dejarDeTarea = async (cartilla: CartillaJuegos, juego: JuegoIndice) => {
+    try {
+      const todos = ctx.grupos.length > 0 ? ctx.grupos : await cargarGrupos();
+      const delGrado = todos.filter((g) => gradoNumero(g) === cartilla.grado);
+      if (delGrado.length === 1) {
+        irATarea(delGrado[0], cartilla, juego);
+        return;
+      }
+      if (!delGrado.length) {
+        setPedidoTarea({
+          cartilla,
+          juego,
+          aviso: todos.length
+            ? `Ninguno de sus grupos es de ${cartilla.gradoNombre}.`
+            : 'Primero cree un grupo en Grupo para poder dejar tareas.',
+        });
+        return;
+      }
+      setPedidoTarea({ cartilla, juego, grupos: delGrado });
+    } catch (e) {
+      setPedidoTarea({ cartilla, juego, aviso: textoAccion(e) });
+    }
   };
 
   const q = normalizarTexto(consulta);
-  const hayFiltros = Boolean(filtro.materia || filtro.grado || filtro.tipo || q || soloClaseActual);
   const periodoHoy = periodoActualCo();
+  const urlMundo3d = URL_MUNDO_3D.trim();
+  const totalCatalogo2D = useMemo(
+    () => (carga.datos ?? []).reduce((acc, c) => acc + c.juegos.length, 0),
+    [carga.datos],
+  );
 
   return (
-    <>
-      <Encabezado titulo="Sala de juegos" meta="Juegos de las cartillas para proyectar, dejar de tarea o probar" ilustracion="juegos" />
-      <JuegoListo propios={propios} />
-
-      {propios.length > 0 ? (
-        <Panel titulo="Mis juegos" fin={<Boton variante="texto" icono="crear" ruta={RUTA_ARMAR_JUEGO}>Armar un juego</Boton>}>
-          <MisJuegos propios={propios} carga={carga.datos} />
-        </Panel>
-      ) : (
-        <div className="sala-armar-barra">
-          <div>
-            <strong>¿Quiere crear un juego propio?</strong>
-            <span className="meta">Elija palabras e imágenes y quedará listo para proyectar.</span>
-          </div>
-          <Boton variante="secundario" icono="crear" ruta={RUTA_ARMAR_JUEGO}>
+    <div className="sala-pagina">
+      <div className="sala-cabeza">
+        <Encabezado
+          titulo="Sala de juegos"
+          meta="Juegos para proyectar en clase y misiones para practicar en casa."
+          ilustracion="juegos"
+        />
+        <div className="sala-cabeza__acciones">
+          <Boton variante="primario" icono="crear" ruta={RUTA_ARMAR_JUEGO}>
             Armar un juego
           </Boton>
         </div>
-      )}
+      </div>
+
+      {/* Dos widgets grandes arriba que explican el para qué */}
+      <TableroWidgets label="Cómo usar la Sala de juegos">
+        <Widget
+          cols={3}
+          icono="proyectar"
+          arteGrande
+          titulo="Para proyectar en clase"
+          dato={totalCatalogo2D > 0 ? totalCatalogo2D : '—'}
+          linea="Juegos 2D de las cartillas para abrir en el salón sin internet."
+        />
+        <Widget
+          cols={3}
+          icono="mochila"
+          arteGrande
+          titulo="Tareas para casa"
+          dato={ctx.enTareas.size}
+          linea="Misiones 3D y práctica guiada que los niños juegan desde casa."
+        />
+      </TableroWidgets>
+
+      <JuegoListo propios={propios} />
 
       <Cargado carga={carga}>
         {(cartillas) => {
-          const materias = MATERIAS.filter((m) => cartillas.some((c) => c.materia === m));
-          const deMateria = cartillas.filter((c) => !filtro.materia || c.materia === filtro.materia);
-          const grados = [...new Map(deMateria.map((c) => [String(c.grado), c.gradoNombre])).entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
-          const visibles = deMateria.filter((c) => !filtro.grado || String(c.grado) === filtro.grado);
-          const tipos = [...new Set(visibles.flatMap((c) => c.juegos.map((j) => j.plantilla)))];
+          const grados = [...new Map(cartillas.map((c) => [String(c.grado), c.gradoNombre])).entries()].sort(
+            (a, b) => Number(a[0]) - Number(b[0]),
+          );
 
-          // Respaldo automático en "De mi clase actual": primero la clase planeada; si no tiene juegos,
-          // los del periodo actual del grupo; si el periodo no trae juegos, los de las cartillas del grupo.
-          const tieneJuegosClaseDirectos =
-            ctx.misionesActuales.size > 0 &&
-            visibles.some((c) => c.juegos.some((j) => ctx.misionesActuales.has(`${c.id}/${j.id}`)));
-          const tieneJuegosPeriodoGrupo =
-            ctx.tieneGrupos &&
-            visibles.some(
-              (c) =>
-                (ctx.cartillasGrupo.has(c.id) || ctx.gradosGrupo.has(c.grado)) &&
-                c.juegos.some((j) => j.periodo === periodoHoy),
-            );
-
-          let modoClase: 'clase' | 'periodo' | 'grupo' | 'todo' = 'todo';
-          if (soloClaseActual && ctx.tieneGrupos) {
-            if (tieneJuegosClaseDirectos) modoClase = 'clase';
-            else if (tieneJuegosPeriodoGrupo) modoClase = 'periodo';
-            else modoClase = 'grupo';
+          // Juegos "Esta semana en tu clase" (del tema actual, o del periodo actual del grupo, o de su cartilla)
+          const juegosSemana: ItemJuego[] = [];
+          if (ctx.tieneGrupos) {
+            const directos: ItemJuego[] = [];
+            const dePeriodo: ItemJuego[] = [];
+            const deGrupo: ItemJuego[] = [];
+            for (const c of cartillas) {
+              const delGrupo = ctx.cartillasGrupo.has(c.id) || ctx.gradosGrupo.has(c.grado);
+              for (const j of c.juegos) {
+                if (ctx.misionesActuales.has(`${c.id}/${j.id}`)) directos.push({ cartilla: c, juego: j });
+                if (delGrupo && j.periodo === periodoHoy) dePeriodo.push({ cartilla: c, juego: j });
+                if (delGrupo) deGrupo.push({ cartilla: c, juego: j });
+              }
+            }
+            const elegidos = directos.length > 0 ? directos : dePeriodo.length > 0 ? dePeriodo : deGrupo;
+            juegosSemana.push(...elegidos.slice(0, 12));
           }
 
-          const coincideClase = (c: CartillaJuegos, j: JuegoIndice) => {
-            if (modoClase === 'todo') return true;
-            if (modoClase === 'clase') return ctx.misionesActuales.has(`${c.id}/${j.id}`);
-            const delGrupo = ctx.cartillasGrupo.has(c.id) || ctx.gradosGrupo.has(c.grado);
-            if (!delGrupo) return false;
-            return modoClase === 'periodo' ? j.periodo === periodoHoy : true;
-          };
+          const hayFiltroExplorar = !soloClaseActual || Boolean(filtro.materia || filtro.grado || q);
 
-          const coincideJuego = (c: CartillaJuegos, j: JuegoIndice) => {
-            if (!coincideClase(c, j)) return false;
-            if (filtro.tipo && tipos.includes(filtro.tipo) && j.plantilla !== filtro.tipo) return false;
-            if (!q) return true;
-            const texto = normalizarTexto([j.titulo, j.tema ?? '', j.lugar, nombreTipo(j.plantilla), c.materia, c.gradoNombre].join(' '));
-            return texto.includes(q);
-          };
-
-          const porCartilla = visibles
-            .map((c) => {
-              const juegos = c.juegos.filter((j) => coincideJuego(c, j));
-              return { c, juegos, temas: agruparPorTema(juegos) };
-            })
-            .filter((x) => x.juegos.length > 0);
-
-          const total = porCartilla.reduce((n, x) => n + x.juegos.length, 0);
-          const totalTemas = porCartilla.reduce((n, x) => n + x.temas.length, 0);
-          const abrirPorDefecto = Boolean(q) || (soloClaseActual && totalTemas <= 2);
-
-          const notaModo =
-            soloClaseActual && ctx.tieneGrupos
-              ? modoClase === 'clase' && ctx.temasActuales.length > 0
-                ? ` · ${ctx.temasActuales.join(', ')}`
-                : modoClase === 'periodo'
-                  ? ` · Periodo ${periodoHoy} de su grupo`
-                  : ' · Cartilla de su grupo'
-              : '';
+          const juegosFiltrados: ItemJuego[] = [];
+          if (hayFiltroExplorar) {
+            const matFiltroClave = claveMateriaToken(filtro.materia);
+            for (const c of cartillas) {
+              if (filtro.materia) {
+                const matC = claveMateriaToken(c.materia);
+                if (matFiltroClave ? matC !== matFiltroClave : normalizarTexto(c.materia) !== normalizarTexto(filtro.materia)) {
+                  continue;
+                }
+              }
+              if (filtro.grado && String(c.grado) !== filtro.grado) continue;
+              for (const j of c.juegos) {
+                if (q) {
+                  const texto = normalizarTexto(
+                    [j.titulo, j.tema ?? '', j.lugar, nombreTipo(j.plantilla), c.materia, c.gradoNombre].join(' '),
+                  );
+                  if (!texto.includes(q)) continue;
+                }
+                juegosFiltrados.push({ cartilla: c, juego: j });
+              }
+            }
+          }
 
           return (
             <>
-              <section className="sala-filtros" aria-label="Filtrar juegos">
-                <div className="sala-buscar">
+              {/* Filtros pequeños en una sola fila: De mi clase, 4 materias y grado */}
+              <section className="sala-filtros-fila" aria-label="Filtrar juegos">
+                <div className="sala-filtros-fila__chips" role="group" aria-label="Filtros rápidos">
+                  <button
+                    type="button"
+                    className="sala-chip-sm"
+                    aria-pressed={soloClaseActual && !q && !filtro.materia && !filtro.grado}
+                    onClick={activarDeMiClase}
+                  >
+                    De mi clase
+                  </button>
+                  {CUATRO_MATERIAS.map((m) => {
+                    const activo = !soloClaseActual && claveMateriaToken(filtro.materia) === m.clave;
+                    return (
+                      <button
+                        key={m.clave}
+                        type="button"
+                        className="sala-chip-sm"
+                        data-materia={m.clave}
+                        aria-pressed={activo}
+                        onClick={() => cambiar({ materia: activo ? '' : m.nombre })}
+                      >
+                        {m.nombre}
+                      </button>
+                    );
+                  })}
+                  <select
+                    className="sala-select-sm"
+                    aria-label="Filtrar por grado"
+                    value={soloClaseActual ? '' : filtro.grado}
+                    onChange={(e) => cambiar({ grado: e.target.value })}
+                  >
+                    <option value="">Todos los grados</option>
+                    {grados.map(([v, e]) => (
+                      <option key={v} value={v}>
+                        {e}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sala-buscar-sm">
                   <Icono nombre="buscar" tam={18} />
                   <input
                     type="search"
                     value={consulta}
-                    onChange={(e) => setConsulta(e.target.value)}
-                    placeholder="Buscar juego por nombre o tema…"
-                    aria-label="Buscar juego por nombre o tema"
+                    onChange={(e) => {
+                      setConsulta(e.target.value);
+                      if (e.target.value.trim()) setSoloClaseActual(false);
+                    }}
+                    placeholder="Buscar juego…"
+                    aria-label="Buscar juego"
                   />
                   {consulta && (
                     <button
@@ -402,325 +520,376 @@ export function Sala() {
                     </button>
                   )}
                 </div>
-                <div className="sala-chips" role="group" aria-label="Vista rápida">
-                  {ctx.tieneGrupos && (
-                    <button
-                      type="button"
-                      className="sala-chip"
-                      aria-pressed={soloClaseActual}
-                      onClick={() => {
-                        setSoloClaseActual(true);
-                        setFiltro({ materia: '', grado: '', tipo: '' });
-                      }}
-                    >
-                      De mi clase actual
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    className="sala-chip"
-                    aria-pressed={!soloClaseActual && !filtro.materia && !filtro.grado && !filtro.tipo}
-                    onClick={limpiarFiltros}
-                  >
-                    Catálogo completo
-                  </button>
-                </div>
-                {!soloClaseActual && (
-                  <>
-                    <Chips etiqueta="Materia" valor={filtro.materia} elegir={(materia) => cambiar({ materia })} opciones={[{ valor: '', etiqueta: 'Todas' }, ...materias.map((m) => ({ valor: m, etiqueta: m }))]} />
-                    <Chips etiqueta="Grado" valor={filtro.grado} elegir={(grado) => cambiar({ grado })} opciones={[{ valor: '', etiqueta: 'Todos los grados' }, ...grados.map(([v, e]) => ({ valor: v, etiqueta: e }))]} />
-                    <Chips etiqueta="Tipo de juego" valor={tipos.includes(filtro.tipo) ? filtro.tipo : ''} elegir={(tipo) => cambiar({ tipo })} opciones={[{ valor: '', etiqueta: 'Todos los tipos' }, ...tipos.map((t) => ({ valor: t, etiqueta: nombreTipo(t) }))]} />
-                  </>
-                )}
-                <div className="sala-filtros__pie">
-                  <p className="meta" role="status">
-                    {total} {total === 1 ? 'juego' : 'juegos'}
-                    {notaModo}
-                  </p>
-                  {hayFiltros && !soloClaseActual && (
-                    <Boton variante="texto" onClick={limpiarFiltros}>
-                      Limpiar filtros
-                    </Boton>
-                  )}
-                </div>
               </section>
 
-              {total === 0 && cartillas.length > 0 ? (
-                <Panel>
-                  <Vacio
-                    titulo="No hay juegos con ese filtro"
-                    texto="Pruebe con otra palabra o muestre el catálogo completo para explorar todos los juegos disponibles."
-                  >
-                    <Boton variante="primario" onClick={limpiarFiltros}>
-                      Ver catálogo completo
-                    </Boton>
-                  </Vacio>
-                </Panel>
-              ) : (
-                porCartilla.map(({ c, juegos, temas }) => (
-                  <section key={c.id} className="sala-cartilla">
-                    <h2 className="sala-cartilla__titulo">
-                      <span>
-                        {c.materia} · {c.gradoNombre}
-                      </span>
-                      <span className="tarjeta-nav__cifra">
-                        {juegos.length} {juegos.length === 1 ? 'juego' : 'juegos'}
-                      </span>
-                      <span className="meta">con {c.guia}</span>
-                    </h2>
-                    <div className="sala-temas">
-                      {temas.map((grupo) => (
-                        <details
-                          key={`${c.id}-${grupo.nombre}-${abrirPorDefecto ? 'abierto' : 'cerrado'}`}
-                          className="sala-grupo"
-                          open={abrirPorDefecto}
-                        >
-                          <summary className="sala-grupo__resumen">
-                            <span className="sala-grupo__nombre">{grupo.nombre}</span>
-                            <span className="sala-grupo__cuenta">
-                              {grupo.juegos.length} {grupo.juegos.length === 1 ? 'juego' : 'juegos'}
-                            </span>
-                            <span className="sala-grupo__flecha" aria-hidden="true">
-                              <Icono nombre="siguiente" tam={18} />
-                            </span>
-                          </summary>
-                          <ul className="sala-rejilla sala-grupo__lista">
-                            {grupo.juegos.map((j) => (
-                              <li key={j.id} className="sala-mio">
-                                <TarjetaJuego
-                                  cartilla={c.id}
-                                  titulo={j.titulo}
-                                  icono={j.icono}
-                                  tipo={j.plantilla}
-                                  repaso={j.repaso}
-                                  enTarea={ctx.enTareas.has(`${c.id}/${j.id}`)}
-                                  alTocar={() => setJuegoHoja({ cartilla: c, juego: j })}
-                                />
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      ))}
+              {/* Vista por defecto: "Esta semana en tu clase" (fila deslizable) + "Mundo 3D" */}
+              {!hayFiltroExplorar ? (
+                <>
+                  <section className="sala-bloque" aria-label="Esta semana en tu clase">
+                    <div className="sala-bloque__cabeza">
+                      <div>
+                        <h2 className="h2">Esta semana en tu clase</h2>
+                        <p className="meta">
+                          {ctx.temasActuales.length > 0
+                            ? ctx.temasActuales.join(' · ')
+                            : ctx.tieneGrupos
+                              ? `Juegos sugeridos para el Periodo ${periodoHoy} de tu grupo`
+                              : 'Elige una materia o un grado arriba para explorar los juegos.'}
+                        </p>
+                      </div>
                     </div>
+
+                    {juegosSemana.length > 0 ? (
+                      <ul className="sala-fila-deslizable">
+                        {juegosSemana.map(({ cartilla, juego }) => (
+                          <li key={`${cartilla.id}/${juego.id}`}>
+                            <TarjetaJuego
+                              cartilla={cartilla}
+                              juego={juego}
+                              enTarea={ctx.enTareas.has(`${cartilla.id}/${juego.id}`)}
+                              alAbrirDetalle={() => setDetalleJuego({ cartilla, juego })}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <Panel>
+                        <Vacio
+                          titulo="Aún no hay juegos asignados a tu clase"
+                          texto="Usa los filtros de materia o grado arriba para elegir un juego para proyectar."
+                        >
+                          <Boton
+                            variante="primario"
+                            onClick={() => {
+                              setSoloClaseActual(false);
+                              setFiltro({ materia: 'Matemáticas', grado: '', tema: '' });
+                            }}
+                          >
+                            Ver juegos de Matemáticas
+                          </Boton>
+                        </Vacio>
+                      </Panel>
+                    )}
                   </section>
-                ))
+
+                  {/* Fila del Mundo 3D (el botón "Abrir el mapa" se oculta mientras URL_MUNDO_3D esté vacía) */}
+                  <section className="sala-mundo3d-fila" aria-label="Mundo 3D">
+                    <div className="sala-mundo3d-fila__ico" aria-hidden="true">
+                      <Icono nombre="juegos" tam={34} />
+                    </div>
+                    <div className="sala-mundo3d-fila__texto">
+                      <h2 className="h3">Mundo 3D</h2>
+                      <p className="meta">
+                        {urlMundo3d
+                          ? 'Misiones en el mapa 3D de Goma para practicar desde casa.'
+                          : 'Las misiones del Mundo 3D se activarán aquí cuando el mapa esté publicado.'}
+                      </p>
+                    </div>
+                    {urlMundo3d && (
+                      <a
+                        href={urlMundo3d}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="boton boton--primario"
+                      >
+                        Abrir el mapa
+                      </a>
+                    )}
+                  </section>
+                </>
+              ) : (
+                /* Resultados filtrados: 3 tarjetas por fila en computador */
+                <section className="sala-bloque" aria-label="Juegos filtrados">
+                  <div className="sala-bloque__cabeza">
+                    <p className="meta" role="status">
+                      {juegosFiltrados.length} {juegosFiltrados.length === 1 ? 'juego' : 'juegos'}
+                      {filtro.materia ? ` · ${filtro.materia}` : ''}
+                      {filtro.grado ? ` · ${grados.find(([v]) => v === filtro.grado)?.[1] ?? ''}` : ''}
+                    </p>
+                    {ctx.tieneGrupos && (
+                      <Boton variante="texto" onClick={activarDeMiClase}>
+                        Volver a «De mi clase»
+                      </Boton>
+                    )}
+                  </div>
+
+                  {juegosFiltrados.length === 0 ? (
+                    <Panel>
+                      <Vacio
+                        titulo="No hay juegos con ese filtro"
+                        texto="Prueba con otra materia, otro grado o borra la búsqueda."
+                      >
+                        <Boton
+                          variante="primario"
+                          onClick={() => {
+                            setConsulta('');
+                            setFiltro({ materia: '', grado: '', tema: '' });
+                            if (ctx.tieneGrupos) setSoloClaseActual(true);
+                          }}
+                        >
+                          Limpiar filtros
+                        </Boton>
+                      </Vacio>
+                    </Panel>
+                  ) : (
+                    <ul className="sala-rejilla-3">
+                      {juegosFiltrados.map(({ cartilla, juego }) => (
+                        <li key={`${cartilla.id}/${juego.id}`}>
+                          <TarjetaJuego
+                            cartilla={cartilla}
+                            juego={juego}
+                            enTarea={ctx.enTareas.has(`${cartilla.id}/${juego.id}`)}
+                            alAbrirDetalle={() => setDetalleJuego({ cartilla, juego })}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
               )}
-              {cartillas.length > 0 && (
-                <p className="meta sala-pie">Toque cualquier juego para proyectarlo en clase, dejarlo de tarea o probarlo aquí.</p>
+
+              {propios.length > 0 && (
+                <Panel
+                  titulo="Mis juegos armados"
+                  fin={
+                    <Boton variante="texto" icono="crear" ruta={RUTA_ARMAR_JUEGO}>
+                      Armar otro
+                    </Boton>
+                  }
+                >
+                  <MisJuegos propios={propios} carga={carga.datos} />
+                </Panel>
               )}
             </>
           );
         }}
       </Cargado>
 
-      {juegoHoja && (
-        <HojaAccionesJuego
-          cartilla={juegoHoja.cartilla}
-          juego={juegoHoja.juego}
-          gruposDocente={ctx.grupos}
-          enTarea={ctx.enTareas.has(`${juegoHoja.cartilla.id}/${juegoHoja.juego.id}`)}
-          alCerrar={() => setJuegoHoja(null)}
+      {/* Hoja lateral con detalle del juego: Dejar de tarea, Probar, duración y tipo */}
+      {detalleJuego && (
+        <HojaLateral
+          titulo={detalleJuego.juego.titulo}
+          subtitulo={`${detalleJuego.cartilla.materia} · ${detalleJuego.cartilla.gradoNombre}`}
+          alCerrar={() => setDetalleJuego(null)}
+        >
+          <div className="sala-detalle">
+            <div
+              className="sala-detalle__portada"
+              data-materia={claveMateriaToken(detalleJuego.cartilla.materia)}
+            >
+              <ImagenJuego
+                cartillaId={detalleJuego.cartilla.id}
+                materia={detalleJuego.cartilla.materia}
+                icono={detalleJuego.juego.icono}
+                grande
+              />
+            </div>
+
+            <div className="sala-tarjeta__etiquetas">
+              <EtiquetaMateria texto={detalleJuego.cartilla.materia} />
+              <span className="sala-badge sala-badge--grado">{detalleJuego.cartilla.gradoNombre}</span>
+              <span className="sala-badge sala-badge--grado">{duracionEstimada(detalleJuego.juego.plantilla)}</span>
+              {ctx.enTareas.has(`${detalleJuego.cartilla.id}/${detalleJuego.juego.id}`) && (
+                <span className="sala-badge sala-badge--tarea">En tareas</span>
+              )}
+            </div>
+
+            <div className="sala-detalle__datos">
+              <p>
+                <strong>Tipo:</strong> {nombreTipo(detalleJuego.juego.plantilla)}
+              </p>
+              <p className="meta">
+                {TIPOS[detalleJuego.juego.plantilla]?.hace ?? 'Actividad interactiva de práctica para el grupo.'}
+              </p>
+              <p>
+                <strong>Tema:</strong> {temaDeJuego(detalleJuego.juego)}
+              </p>
+              <p>
+                <strong>Duración estimada:</strong> {duracionEstimada(detalleJuego.juego.plantilla)}
+              </p>
+            </div>
+
+            <div className="sala-detalle__acciones">
+              <Boton
+                variante="primario"
+                icono="proyectar"
+                ancho
+                onClick={() => proyectarJuego(detalleJuego.cartilla.id, detalleJuego.juego.id)}
+              >
+                Proyectar en clase
+              </Boton>
+              <Boton
+                variante="secundario"
+                icono="mochila"
+                ancho
+                onClick={() => void dejarDeTarea(detalleJuego.cartilla, detalleJuego.juego)}
+              >
+                Dejar de tarea
+              </Boton>
+              <Boton
+                variante="secundario"
+                icono="reproducir"
+                ancho
+                onClick={() => navegar(rutaJugar(detalleJuego.cartilla.id, detalleJuego.juego.id))}
+              >
+                Probar ahora
+              </Boton>
+            </div>
+          </div>
+        </HojaLateral>
+      )}
+
+      {pedidoTarea && (
+        <DialogoTareaJuego
+          pedido={pedidoTarea}
+          onElegirGrupo={(g) => irATarea(g, pedidoTarea.cartilla, pedidoTarea.juego)}
+          onCerrar={() => setPedidoTarea(null)}
         />
       )}
-    </>
+    </div>
+  );
+}
+
+function ImagenJuego({
+  cartillaId,
+  materia,
+  icono,
+  grande,
+}: {
+  cartillaId: string;
+  materia?: string;
+  icono?: string;
+  grande?: boolean;
+}) {
+  const imgPropia = icono ? rutaCartilla(cartillaId) + icono : null;
+  const [falloPropia, setFalloPropia] = useState(false);
+  const mat = claveMateriaToken(materia);
+  const iconoMat = mat ? MATERIAS_INFO[mat].icono : 'juegos';
+
+  return (
+    <span
+      className={grande ? 'sala-tarjeta__portada sala-tarjeta__portada--grande' : 'sala-tarjeta__portada'}
+      data-materia={mat}
+      aria-hidden="true"
+    >
+      {imgPropia && !falloPropia ? (
+        <img
+          src={imgPropia}
+          alt=""
+          width={grande ? 120 : 96}
+          height={grande ? 120 : 96}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFalloPropia(true)}
+        />
+      ) : (
+        <Icono nombre={iconoMat} tam={grande ? 56 : 48} />
+      )}
+    </span>
   );
 }
 
 function TarjetaJuego({
   cartilla,
-  id,
-  titulo,
-  icono,
-  tipo,
-  detalle,
-  repaso,
-  enTarea,
-  alTocar,
-}: {
-  cartilla: string;
-  id?: string;
-  titulo: string;
-  icono?: string;
-  tipo: string;
-  detalle?: string;
-  repaso?: boolean;
-  enTarea?: boolean;
-  alTocar?: () => void;
-}) {
-  const imgSrc = icono ? rutaCartilla(cartilla) + icono : ilustracionTarjeta('juegos');
-  const [errorSrc, setErrorSrc] = useState<string | null>(null);
-  const mostrarImg = Boolean(imgSrc) && errorSrc !== imgSrc;
-
-  const interior = (
-    <>
-      <span className="sala-juego__dibujo" aria-hidden="true">
-        {mostrarImg && imgSrc ? (
-          <img src={imgSrc} alt="" width="72" height="72" loading="lazy" decoding="async" onError={() => setErrorSrc(imgSrc)} />
-        ) : (
-          <Icono nombre="juegos" tam={34} />
-        )}
-      </span>
-      <span className="sala-juego__texto">
-        <span className="sala-juego__titulo">{titulo}</span>
-        <span className="sala-juego__etiquetas">
-          <span className="sala-juego__tipo">
-            {nombreTipo(tipo)}
-            {repaso ? ' · repaso' : ''}
-          </span>
-          {enTarea && <span className="sala-juego__tarea">En tareas</span>}
-        </span>
-        {detalle && <span className="meta sala-juego__detalle">{detalle}</span>}
-      </span>
-    </>
-  );
-
-  if (alTocar) {
-    return (
-      <button type="button" className="sala-juego sala-juego--boton" onClick={alTocar}>
-        {interior}
-      </button>
-    );
-  }
-
-  const ruta = rutaJugar(cartilla, id ?? '');
-  return (
-    <a
-      className="sala-juego"
-      href={ruta}
-      onClick={(e) => {
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        navegar(ruta);
-      }}
-    >
-      {interior}
-    </a>
-  );
-}
-
-function HojaAccionesJuego({
-  cartilla,
   juego,
-  gruposDocente,
   enTarea,
-  alCerrar,
+  alAbrirDetalle,
 }: {
   cartilla: CartillaJuegos;
   juego: JuegoIndice;
-  gruposDocente: GrupoDoc[];
   enTarea: boolean;
-  alCerrar: () => void;
+  alAbrirDetalle: () => void;
 }) {
-  const [elegirGrupo, setElegirGrupo] = useState<GrupoDoc[] | null>(null);
-  const [errorTarea, setErrorTarea] = useState('');
+  const mat = claveMateriaToken(cartilla.materia);
+  return (
+    <article className="sala-tarjeta" data-materia={mat}>
+      <button type="button" className="sala-tarjeta__zona-toque" onClick={alAbrirDetalle}>
+        <ImagenJuego cartillaId={cartilla.id} materia={cartilla.materia} icono={juego.icono} />
+        <div className="sala-tarjeta__info">
+          <div className="sala-tarjeta__etiquetas">
+            <EtiquetaMateria materia={mat} texto={cartilla.materia} />
+            <span className="sala-badge sala-badge--grado">{cartilla.gradoNombre}</span>
+            {enTarea && <span className="sala-badge sala-badge--tarea">En tareas</span>}
+          </div>
+          <h4 className="sala-tarjeta__titulo">{juego.titulo}</h4>
+        </div>
+      </button>
+
+      <div className="sala-tarjeta__acciones">
+        <button
+          type="button"
+          className="boton boton--primario sala-tarjeta__btn-principal"
+          onClick={() => proyectarJuego(cartilla.id, juego.id)}
+        >
+          <Icono nombre="proyectar" tam={20} />
+          Proyectar
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function DialogoTareaJuego({
+  pedido,
+  onElegirGrupo,
+  onCerrar,
+}: {
+  pedido: PedidoTarea;
+  onElegirGrupo: (g: GrupoDoc) => void;
+  onCerrar: () => void;
+}) {
   const primero = useRef<HTMLButtonElement>(null);
-  const imgSrc = juego.icono ? rutaCartilla(cartilla.id) + juego.icono : ilustracionTarjeta('juegos');
 
   useEffect(() => {
     primero.current?.focus();
-    const tecla = (e: KeyboardEvent) => e.key === 'Escape' && alCerrar();
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCerrar();
+    };
     window.addEventListener('keydown', tecla);
     return () => window.removeEventListener('keydown', tecla);
-  }, [alCerrar]);
-
-  const irATarea = (g: GrupoDoc) => {
-    alCerrar();
-    navegar(`/docente/grupos/${encodeURIComponent(g.id)}/tareas?tarea=${encodeURIComponent(`${cartilla.id}/${juego.id}`)}`);
-  };
-
-  const abrirDejarTarea = async () => {
-    setErrorTarea('');
-    try {
-      const todos = gruposDocente.length > 0 ? gruposDocente : await cargarGrupos();
-      const delGrado = todos.filter((g) => gradoNumero(g) === cartilla.grado);
-      if (delGrado.length === 1) return irATarea(delGrado[0]);
-      if (!delGrado.length) {
-        setErrorTarea(
-          todos.length
-            ? `Ninguno de sus grupos es de ${cartilla.gradoNombre}.`
-            : 'Primero cree un grupo en Grupo para poder dejar tareas.',
-        );
-        return;
-      }
-      setElegirGrupo(delGrado);
-    } catch (e) {
-      setErrorTarea(textoAccion(e));
-    }
-  };
+  }, [onCerrar]);
 
   return (
-    <div className="hoja-fondo" onClick={(e) => e.target === e.currentTarget && alCerrar()}>
-      <div className="hoja sala-hoja" role="dialog" aria-modal="true" aria-labelledby="sala-hoja-titulo">
+    <div className="hoja-fondo" onClick={(e) => e.target === e.currentTarget && onCerrar()}>
+      <div className="hoja sala-hoja" role="dialog" aria-modal="true" aria-labelledby="sala-tarea-titulo">
         <div className="sala-hoja__cabeza">
-          <span className="sala-juego__dibujo sala-hoja__icono" aria-hidden="true">
-            {imgSrc ? <img src={imgSrc} alt="" width="56" height="56" /> : <Icono nombre="juegos" tam={30} />}
-          </span>
+          <ImagenJuego cartillaId={pedido.cartilla.id} materia={pedido.cartilla.materia} icono={pedido.juego.icono} />
           <div className="sala-hoja__meta">
-            <h2 id="sala-hoja-titulo" className="h3">
-              {juego.titulo}
+            <h2 id="sala-tarea-titulo" className="h3">
+              Dejar de tarea: {pedido.juego.titulo}
             </h2>
             <p className="meta">
-              {cartilla.materia} · {cartilla.gradoNombre} · {nombreTipo(juego.plantilla)}
-              {enTarea ? ' · Ya está en tareas' : ''}
+              {pedido.cartilla.materia} · {pedido.cartilla.gradoNombre}
             </p>
-            {TIPOS[juego.plantilla]?.hace && <p className="sec">{TIPOS[juego.plantilla].hace}</p>}
           </div>
         </div>
 
-        {elegirGrupo ? (
+        {pedido.grupos && pedido.grupos.length > 0 ? (
           <div className="sala-hoja__grupos">
-            <p className="meta">¿Para qué grupo quiere dejar este juego de tarea?</p>
+            <p className="sec">Elija para qué grupo quiere dejar este juego de tarea:</p>
             <div className="acciones">
-              {elegirGrupo.map((g) => (
-                <Boton key={g.id} variante="primario" onClick={() => irATarea(g)}>
+              {pedido.grupos.map((g, idx) => (
+                <button
+                  key={g.id}
+                  ref={idx === 0 ? primero : undefined}
+                  type="button"
+                  className="boton boton--primario"
+                  onClick={() => onElegirGrupo(g)}
+                >
                   Grupo {g.nombre}
-                </Boton>
+                </button>
               ))}
-              <Boton variante="texto" onClick={() => setElegirGrupo(null)}>
-                Volver
-              </Boton>
             </div>
           </div>
         ) : (
-          <div className="sala-hoja__acciones">
-            <button
-              ref={primero}
-              type="button"
-              className="boton boton--primario boton--ancho"
-              onClick={() => {
-                alCerrar();
-                proyectarJuego(cartilla.id, juego.id);
-              }}
-            >
-              <Icono nombre="proyectar" />
-              Proyectar en clase
-            </button>
-            <Boton variante="secundario" ancho icono="mochila" onClick={() => void abrirDejarTarea()}>
-              Dejar de tarea
-            </Boton>
-            <Boton
-              variante="secundario"
-              ancho
-              icono="juegos"
-              onClick={() => {
-                alCerrar();
-                navegar(rutaJugar(cartilla.id, juego.id));
-              }}
-            >
-              Probar aquí
-            </Boton>
-          </div>
-        )}
-
-        {errorTarea && (
           <p className="mensaje mensaje--error" role="alert">
-            {errorTarea}
+            {pedido.aviso}
           </p>
         )}
 
-        <Boton variante="texto" ancho onClick={alCerrar}>
+        <button ref={pedido.grupos?.length ? undefined : primero} type="button" className="boton boton--texto boton--ancho" onClick={onCerrar}>
           Cerrar
-        </Boton>
+        </button>
       </div>
     </div>
   );
@@ -728,36 +897,56 @@ function HojaAccionesJuego({
 
 function MisJuegos({ propios, carga }: { propios: JuegoPropio[]; carga?: CartillaJuegos[] }) {
   return (
-    <ul className="sala-mios">
+    <ul className="sala-rejilla-3">
       {propios.map((j) => {
         const c = carga?.find((x) => x.id === j.cartilla);
+        const mat = claveMateriaToken(c?.materia);
         return (
-          <li key={j.id} className="sala-mio">
-            <TarjetaJuego
-              cartilla={j.cartilla}
-              id={j.id}
-              titulo={j.titulo}
-              icono={j.icono}
-              tipo={j.plantilla}
-              detalle={`${c ? `${c.materia} · ${c.gradoNombre} · ` : ''}${j.palabras.length} palabras`}
-            />
-            <div className="sala-mio__acciones">
-              <Boton variante="secundario" icono="proyectar" onClick={() => proyectarJuego(j.cartilla, j.id)}>
-                Proyectar
-              </Boton>
-              <Boton variante="texto" icono="planear" ruta={`${RUTA_ARMAR_JUEGO}/${j.id}`}>
-                Cambiar
-              </Boton>
-              <Confirmar
-                etiqueta="Borrar"
-                pregunta={`¿Borrar «${j.titulo}»? Se quita de su cuenta y de este aparato.`}
-                si="Sí, borrar"
-                alConfirmar={() => {
-                  borrarJuegoPropio(j.id);
-                  void quitarCreacion('juego', j);
-                }}
-              />
-            </div>
+          <li key={j.id}>
+            <article className="sala-tarjeta" data-materia={mat}>
+              <div className="sala-tarjeta__zona-toque sala-tarjeta__zona-toque--estatica">
+                <ImagenJuego cartillaId={j.cartilla} materia={c?.materia} icono={j.icono} />
+                <div className="sala-tarjeta__info">
+                  <div className="sala-tarjeta__etiquetas">
+                    {c && <EtiquetaMateria materia={mat} texto={c.materia} />}
+                    {c && <span className="sala-badge sala-badge--grado">{c.gradoNombre}</span>}
+                    <span className="sala-badge sala-badge--propio">{j.palabras.length} palabras</span>
+                  </div>
+                  <h4 className="sala-tarjeta__titulo">{j.titulo}</h4>
+                  <p className="sala-tarjeta__tipo">{nombreTipo(j.plantilla)}</p>
+                </div>
+              </div>
+
+              <div className="sala-tarjeta__acciones">
+                <button
+                  type="button"
+                  className="boton boton--primario sala-tarjeta__btn-principal"
+                  onClick={() => proyectarJuego(j.cartilla, j.id)}
+                >
+                  <Icono nombre="proyectar" tam={20} />
+                  Proyectar
+                </button>
+                <div className="sala-tarjeta__acciones-sec">
+                  <Boton variante="secundario" icono="reproducir" ruta={rutaJugar(j.cartilla, j.id)}>
+                    Probar
+                  </Boton>
+                  <Boton variante="secundario" icono="planear" ruta={`${RUTA_ARMAR_JUEGO}/${j.id}`}>
+                    Cambiar
+                  </Boton>
+                </div>
+                <div className="sala-tarjeta__borrar">
+                  <Confirmar
+                    etiqueta="Borrar"
+                    pregunta={`¿Borrar «${j.titulo}»? Se quita de su cuenta y de este aparato.`}
+                    si="Sí, borrar"
+                    alConfirmar={() => {
+                      borrarJuegoPropio(j.id);
+                      void quitarCreacion('juego', j);
+                    }}
+                  />
+                </div>
+              </div>
+            </article>
           </li>
         );
       })}

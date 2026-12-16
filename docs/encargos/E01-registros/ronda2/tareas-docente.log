@@ -1,0 +1,27 @@
+bien  la tarea dice juego, materia y 1 de 3 (Dentro y fuera Matemáticas · entrega 5 dic 2099 1 de 3 ya la jugaron)
+bien  la tarea se toca con 48 px o más (89)
+bien  quién sí y quién no (Ya la jugaron: Ana Todavía no: Luis, Sara Cuenta solo lo jugado desde el 20 nov 2026, con la cuenta del niño, así que lo que hagan sin cuenta no aparece. Quitar la tarea)
+bien  sin desplazamiento lateral a 390 px (390)
+bien  ofrece los juegos de las materias del grado (90 opciones)
+bien  sin juego elegido pide elegirlo
+bien  manda grupo, juego y fecha ({"p_grupo":"g1","p_cartilla":"matematicas-0","p_mision":"cuadrito-colores","p_hasta":"2099-12-10"})
+bien  la nueva tarea aparece arriba
+bien  quitar manda la tarea correcta
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.sala-juego') to be visible[22m
+[2m    60 × locator resolved to 34 elements. Proceeding with the first one: <button type="button" class="sala-juego sala-juego--boton">…</button>[22m
+
+    at C:\Users\Admin\Documents\plataforma-cartillas\scripts\pruebas\tareas-docente.mjs:97:11 {
+  log: [
+    "  - waiting for locator('.sala-juego') to be visible",
+    '    60 × locator resolved to 34 elements. Proceeding with the first one: <button type="button" class="sala-juego sala-juego--boton">…</button>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

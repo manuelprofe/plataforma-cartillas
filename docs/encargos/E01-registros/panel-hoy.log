@@ -1,0 +1,17 @@
+FALLA celular 390: 4 botones fijos abajo (Hoy, Grupo, Planear, Más)
+bien  Hoy a 390 px: sin desborde, toque mínimo 56 px (>= 56)
+FALLA celular 390: tarjeta "Brújula del profe" visible en Hoy
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-abrir-brujula="si"]')[22m
+
+    at C:\Users\Admin\Documents\plataforma-cartillas\scripts\pruebas\panel-hoy.mjs:178:22 {
+  log: [ `  - waiting for locator('[data-abrir-brujula="si"]')` ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

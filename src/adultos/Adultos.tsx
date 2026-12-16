@@ -6,7 +6,7 @@ import { dibujo, NOMBRE } from '../marca';
 import { lazy, StrictMode, Suspense, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, Panel, RejillaTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
+import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, MATERIAS_INFO, Panel, TableroWidgets, Widget, type Seccion } from './base';
 import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
@@ -34,7 +34,6 @@ import { Biblioteca } from './Biblioteca';
 
 const ArmadorFichas = lazy(() => import('../armador/fichas/ArmadorFichas').then((m) => ({ default: m.ArmadorFichas })));
 import { useCartillaMateriales } from '../materiales/datos';
-import { cargarCatalogo, nombreCartilla } from '../pensum/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 import { iniciarColaRegistro, useColaRegistro } from './registro';
@@ -521,7 +520,14 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   );
 }
 
-/** Cuenta del adulto: nombre, correo, rol, recordar correo, sesión larga y salir. */
+function inicialesNombre(nombre: string): string {
+  const partes = nombre.trim().split(/\s+/).filter(Boolean);
+  if (partes.length === 0) return 'D';
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return `${partes[0][0]}${partes[partes.length - 1][0]}`.toUpperCase();
+}
+
+/** Cuenta del adulto: Perfil, Entrar más rápido y Sesión en tablero de widgets. */
 function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string; etiqueta: string } }) {
   useTitulo('Cuenta');
   const [recordar, setRecordar] = useState(() => Boolean(correoRecordado()));
@@ -529,44 +535,56 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
     setRecordar(activo);
     guardarCorreoRecordado(activo ? (cuenta.correo ?? '') : null);
   };
+  const mostrarRapido = cuenta.perfil.rol !== 'dueno';
+  const cols = mostrarRapido ? 2 : 3;
   return (
     <>
       <Encabezado titulo="Cuenta" volver={volver} ilustracion="cuenta" />
-      <Panel filas>
-        <Fila icono="cuenta" titulo={cuenta.perfil.nombre} detalle={cuenta.correo} />
-        <Fila titulo={NOMBRE_ROL[cuenta.perfil.rol]} detalle="Rol en la plataforma" />
-        <Fila alTocar={cerrarSesion} icono="salir" titulo="Salir" detalle="Cierra la sesión en este aparato" />
-      </Panel>
-      {cuenta.perfil.rol !== 'dueno' && (
-        <Panel titulo="Menos clics en este aparato">
-          <label className="recordar-correo">
-            <span className="casilla">
+      <TableroWidgets label="Opciones de cuenta">
+        <Widget cols={cols} titulo="Perfil">
+          <div className="cuenta-perfil">
+            <span className="cuenta-avatar" aria-hidden="true">
+              {inicialesNombre(cuenta.perfil.nombre)}
+            </span>
+            <div className="cuenta-perfil__datos">
+              <strong className="cuenta-perfil__nombre">{cuenta.perfil.nombre}</strong>
+              <span className="cuenta-perfil__rol">{NOMBRE_ROL[cuenta.perfil.rol]}</span>
+              {cuenta.correo && <span className="meta cuenta-perfil__correo">{cuenta.correo}</span>}
+            </div>
+          </div>
+        </Widget>
+
+        {mostrarRapido && (
+          <Widget cols={cols} icono="guardado" titulo="Entrar más rápido" linea="Recordar correo en este aparato">
+            <label className="cuenta-switch" htmlFor="cuenta-recordar-correo">
               <input
                 type="checkbox"
+                role="switch"
                 id="cuenta-recordar-correo"
                 checked={recordar}
                 onChange={(e) => alternarRecordar(e.target.checked)}
               />
-              <span className="casilla__caja" aria-hidden="true">
-                <Icono nombre="marca" />
+              <span className="cuenta-switch__pista" aria-hidden="true">
+                <span className="cuenta-switch__punto" />
               </span>
-            </span>
-            <span className="recordar-correo__texto">
-              <strong>Recordar mi correo al entrar</strong>
-              <span className="meta">
-                Solo guarda su correo en este aparato para entrar con menos pasos, nunca la contraseña.
-              </span>
-            </span>
-          </label>
-          <div className="recordar-correo" style={{ cursor: 'default' }}>
-            <span className="recordar-correo__texto">
-              <strong>Sesión larga en su aparato</strong>
-              <span className="meta">Activa en este navegador, así que no le pide clave cada mañana mientras no cierre sesión.</span>
-            </span>
-            <span className="hoy-etiqueta">Activa</span>
-          </div>
-        </Panel>
-      )}
+              <span className="cuenta-switch__estado">{recordar ? 'Activado' : 'Desactivado'}</span>
+            </label>
+          </Widget>
+        )}
+
+        <Widget
+          cols={cols}
+          icono="salir"
+          titulo="Sesión"
+          dato="Activa"
+          linea="Abierta en este navegador"
+          pie={
+            <Boton variante="secundario" icono="salir" onClick={cerrarSesion} ancho>
+              Salir
+            </Boton>
+          }
+        />
+      </TableroWidgets>
     </>
   );
 }
@@ -729,16 +747,43 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
   if (!grupos.datos) return <Cargado carga={grupos}>{() => null}</Cargado>;
   if (!grupo) {
     return (
-      <>
-        <Encabezado titulo="Informe de periodo" ilustracion="informe" />
-        <Panel>
-          <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo en Grupo para consultar e imprimir el informe de periodo cuando los niños jueguen con su tarjeta.">
-            <Boton variante="primario" icono="crear" ruta="/docente/grupos">
-              Ir a Grupo
-            </Boton>
-          </Vacio>
-        </Panel>
-      </>
+      <div className="informe">
+        <Encabezado titulo="Informe" ilustracion="informe" />
+        <TableroWidgets label="Informe sin grupos">
+          <Widget
+            cols={6}
+            ilustracion="informe"
+            icono="uso"
+            arteGrande
+            titulo="Informe de periodo"
+            linea="Crea un grupo para ver el avance e imprimir."
+            pie={
+              <Boton variante="primario" icono="crear" ruta="/docente/grupos">
+                Crear grupo
+              </Boton>
+            }
+          />
+        </TableroWidgets>
+        <div className="informe-kpis informe-apagado" aria-hidden="true">
+          <Widget icono="grupos" titulo="Niños activos" dato={0} linea="En este periodo" />
+          <Widget icono="juegos" titulo="Juegos jugados" dato={0} linea="Misiones completadas" />
+          <Widget icono="estrella" titulo="Estrellas" dato={0} linea="Ganadas en el grupo" />
+          <Widget icono="uso" titulo="Promedio" dato="0%" linea="Participación" />
+        </div>
+        <Widget icono="uso" titulo="Avance por materia" className="informe-apagado">
+          <div className="informe-barras-mat" aria-hidden="true">
+            {(['matematicas', 'espanol', 'ingles', 'artistica'] as const).map((clave) => (
+              <div key={clave} className="informe-barra-fila" data-materia={clave}>
+                <span className="informe-barra-fila__nombre">{MATERIAS_INFO[clave].nombre}</span>
+                <span className="informe-barra-fila__pista">
+                  <span className="informe-barra-fila__relleno" style={{ width: '0%' }} />
+                </span>
+                <span className="informe-barra-fila__valor">0%</span>
+              </div>
+            ))}
+          </div>
+        </Widget>
+      </div>
     );
   }
   return (
@@ -766,23 +811,30 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
 
 function DocenteMas() {
   useTitulo('Más');
-  const cartilla = useCartillaMateriales();
-  const catalogo = useCarga(cargarCatalogo, 'catalogo-mas');
-  const actual = catalogo.datos?.find((c) => c.id === cartilla);
-  const meta = actual
-    ? `Cartilla activa: ${nombreCartilla(actual)}`
-    : 'Mi día y buzón, Biblioteca, Juegos, Ayuda y Cuenta';
+  const accesos: { ruta: string; icono: Seccion['icono']; titulo: string }[] = [
+    { ruta: RUTA_FICHAS, icono: 'imprimir', titulo: 'Armar ficha' },
+    { ruta: '/docente/mi-dia', icono: 'buzon', titulo: 'Mi día' },
+    { ruta: '/docente/calendario', icono: 'calendario', titulo: 'Mi mes' },
+    { ruta: '/docente/juegos', icono: 'juegos', titulo: 'Juegos' },
+    { ruta: '/docente/biblioteca', icono: 'documento', titulo: 'Biblioteca' },
+    { ruta: '/docente/informe', icono: 'uso', titulo: 'Informe' },
+    { ruta: '/proyectar', icono: 'proyectar', titulo: 'Proyectar' },
+    { ruta: '/docente/ayuda', icono: 'ayuda', titulo: 'Ayuda' },
+    { ruta: '/docente/cuenta', icono: 'cuenta', titulo: 'Cuenta' },
+  ];
   return (
     <>
-      <Encabezado titulo="Más" meta={meta} />
-      <RejillaTarjetas>
-        <TarjetaNav ruta={RUTA_FICHAS} ilustracion="planear" icono="imprimir" titulo="Armar una ficha" detalle="Fichas imprimibles en hoja carta" />
-        <TarjetaNav ruta="/docente/mi-dia" ilustracion="mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes y mensajes" />
-        <TarjetaNav ruta="/docente/biblioteca" ilustracion="biblioteca" icono="documento" titulo="Biblioteca" detalle="Pensum, recursos y estrategias" />
-        <TarjetaNav ruta="/docente/juegos" ilustracion="juegos" icono="juegos" titulo="Juegos" detalle="Sala de juegos y juegos armados" />
-        <TarjetaNav ruta="/docente/ayuda" ilustracion="ayuda" icono="ayuda" titulo="Ayuda" detalle="Guía de uso y calcomanías" />
-        <TarjetaNav ruta="/docente/cuenta" ilustracion="cuenta" icono="cuenta" titulo="Cuenta" detalle="Correo, sesión y salir" />
-      </RejillaTarjetas>
+      <Encabezado titulo="Más" />
+      <nav className="mas-rejilla" aria-label="Más secciones">
+        {accesos.map((a) => (
+          <Enlace key={a.ruta} ruta={a.ruta} className="mas-tile">
+            <span className="mas-tile__icono" aria-hidden="true">
+              <Icono nombre={a.icono} tam={34} />
+            </span>
+            <span className="mas-tile__titulo">{a.titulo}</span>
+          </Enlace>
+        ))}
+      </nav>
     </>
   );
 }

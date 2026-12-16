@@ -1,0 +1,44 @@
+bien  390: máximo 3 avisos a la vista
+bien  390: saluda según la hora
+bien  390: planeaciones por revisar
+bien  390: invitaciones vencida y pendiente
+bien  390: grupos sin práctica agrupados
+bien  390: grupo sin autorizaciones
+bien  390: sin nombres de niños
+bien  390: resumen semanal enlaza a Avance
+bien  390: navegación Inicio
+bien  390: navegación Avance
+bien  390: navegación Docentes
+bien  390: navegación Planeaciones
+bien  390: navegación Cuenta
+bien  390: sin desborde en el inicio
+bien  390: toques de 44 px o más ()
+FALLA 390: los avisos detallan grupos y docente sin desplegable
+FALLA 390: el tablero completo vive en /colegio/avance
+bien  390: sin "Para atender" en el tablero
+bien  390: menú marca Avance (Avance)
+bien  390: sin errores ()
+bien  390: colegio sin grupos muestra la tarjeta de primer paso
+bien  1280: máximo 3 avisos a la vista
+bien  1280: saluda según la hora
+bien  1280: planeaciones por revisar
+bien  1280: invitaciones vencida y pendiente
+bien  1280: grupos sin práctica agrupados
+bien  1280: grupo sin autorizaciones
+bien  1280: sin nombres de niños
+bien  1280: resumen semanal enlaza a Avance
+bien  1280: navegación Inicio
+bien  1280: navegación Avance
+bien  1280: navegación Docentes
+bien  1280: navegación Planeaciones
+bien  1280: navegación Cuenta
+bien  1280: sin desborde en el inicio
+bien  1280: toques de 44 px o más ()
+FALLA 1280: los avisos detallan grupos y docente sin desplegable
+FALLA 1280: el tablero completo vive en /colegio/avance
+bien  1280: sin "Para atender" en el tablero
+bien  1280: menú marca Avance (Avance)
+bien  1280: sin errores ()
+bien  1280: colegio sin grupos muestra la tarjeta de primer paso
+
+4 fallas

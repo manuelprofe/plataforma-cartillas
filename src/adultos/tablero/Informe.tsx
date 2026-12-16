@@ -2,7 +2,7 @@
 // partes para imprimir: el informe del grupo (sin nombres, para la comisión de evaluación) y una
 // hoja por niño (media carta, solo lo suyo, para la familia). Sin migración: lee lo que ya existe.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Boton, Encabezado, Panel, Vacio } from '../base';
+import { Boton, claveMateria, Encabezado, MATERIAS_INFO, Panel, Vacio, Widget, type ClaveMateria } from '../base';
 import { Icono } from '../Icono';
 import { Cargado, useCarga, useTitulo } from '../comun';
 import {
@@ -241,36 +241,25 @@ export function InformePeriodo({ grupo, ninos, docente, soloLectura = false }: {
     : { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
   return (
     <div className={`informe informe--${modo}`}>
-      <div className="no-imprimir informe__controles">
-        <Encabezado titulo="Informe de periodo" meta={`Grupo ${grupo.nombre} · para la comisión de evaluación y la reunión de padres`} volver={volver} ilustracion="informe" />
-        <Panel titulo="Periodo">
-          <div className="informe__periodo">
-            <div className="informe__numeros" role="group" aria-label="Periodo">
-              {['1', '2', '3', '4'].map((n) => (
-                <button key={n} type="button" className="mes-chip" aria-pressed={numero === n} onClick={() => setNumero(n)}>
-                  Periodo {n}
-                </button>
-              ))}
-            </div>
-            <div className="campo">
-              <label htmlFor="inf-desde">Desde</label>
-              <input id="inf-desde" type="date" value={p.desde} onChange={(e) => cambiar('desde', e.target.value)} />
-            </div>
-            <div className="campo">
-              <label htmlFor="inf-hasta">Hasta</label>
-              <input id="inf-hasta" type="date" value={p.hasta} min={p.desde} onChange={(e) => cambiar('hasta', e.target.value)} />
-            </div>
+      <div className="no-imprimir informe__controles-barra">
+        <Encabezado titulo="Informe" volver={volver} ilustracion="informe" />
+        <div className="informe__barra-acciones">
+          <div className="informe__numeros" role="group" aria-label="Periodo">
+            {['1', '2', '3', '4'].map((n) => (
+              <button key={n} type="button" className="mes-chip" aria-pressed={numero === n} onClick={() => setNumero(n)}>
+                P{n}
+              </button>
+            ))}
+          </div>
+          <div className="informe__fechas-inline">
+            <input id="inf-desde" type="date" aria-label="Desde" value={p.desde} onChange={(e) => cambiar('desde', e.target.value)} />
+            <input id="inf-hasta" type="date" aria-label="Hasta" value={p.hasta} min={p.desde} onChange={(e) => cambiar('hasta', e.target.value)} />
           </div>
           <div className="acciones">
-            <Boton variante="primario" icono="imprimir" onClick={() => imprimir('grupo')}>Imprimir el grupo</Boton>
-            <Boton icono="imprimir" disabled={!conCuenta.length} onClick={() => imprimir('ninos')}>Imprimir hojas de los niños</Boton>
+            <Boton variante="primario" icono="imprimir" onClick={() => imprimir('grupo')}>Imprimir informe</Boton>
+            <Boton icono="imprimir" disabled={!conCuenta.length} onClick={() => imprimir('ninos')}>Hojas por niño</Boton>
           </div>
-          <p className="meta">
-            {esGradoTransicion(grupo.grado)
-              ? 'Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las dimensiones de transición se guardan en la nube bajo su cuenta mientras las observaciones generales permanecen solo en este aparato.'
-              : 'Sale en hoja carta; para PDF elija "Guardar como PDF" al imprimir, y tenga en cuenta que las observaciones se guardan solo en este aparato y se borran al cerrar sesión.'}
-          </p>
-        </Panel>
+        </div>
       </div>
       <Cargado carga={carga} esqueleto={<EsqueletoInforme />}>
         {(l) =>
@@ -583,8 +572,40 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
     </div>
   );
 
+  const totalEstrellas = l.estrellas.reduce((a, e) => a + e.cantidad, 0);
+  const promedioActivos = N > 0 ? Math.round((activos.size / N) * 100) : 0;
+  const matGrupo = claveMateria(l.pensum?.materia ?? cartillaDeGrupo(grupo)) ?? 'matematicas';
+  const barrasMaterias: { clave: ClaveMateria; nombre: string; pct: number }[] = (
+    ['matematicas', 'espanol', 'ingles', 'artistica'] as const
+  ).map((clave) => ({
+    clave,
+    nombre: MATERIAS_INFO[clave].nombre,
+    pct: clave === matGrupo ? promedioActivos : 0,
+  }));
+
   return (
     <div className={`informe-vista informe-vista--${vista}`}>
+      <div className="informe-kpis no-imprimir" aria-label="Resumen del periodo">
+        <Widget icono="grupos" titulo="Niños activos" dato={activos.size} linea={`de ${N} en el grupo`} />
+        <Widget icono="juegos" titulo="Juegos jugados" dato={l.progreso.length} linea="Misiones completadas" />
+        <Widget icono="estrella" titulo="Estrellas" dato={totalEstrellas} linea="En este periodo" />
+        <Widget icono="uso" titulo="Promedio" dato={`${promedioActivos}%`} linea="Participación del grupo" />
+      </div>
+
+      <Widget icono="uso" titulo="Avance por materia" className="no-imprimir">
+        <div className="informe-barras-mat">
+          {barrasMaterias.map((b) => (
+            <div key={b.clave} className="informe-barra-fila" data-materia={b.clave}>
+              <span className="informe-barra-fila__nombre">{b.nombre}</span>
+              <span className="informe-barra-fila__pista" aria-hidden="true">
+                <span className="informe-barra-fila__relleno" style={{ width: `${Math.max(b.pct, b.pct > 0 ? 8 : 0)}%` }} />
+              </span>
+              <span className="informe-barra-fila__valor">{b.pct}%</span>
+            </div>
+          ))}
+        </div>
+      </Widget>
+
       <div className="informe__tabs no-imprimir" role="tablist" aria-label="Partes del informe">
         <button
           type="button"

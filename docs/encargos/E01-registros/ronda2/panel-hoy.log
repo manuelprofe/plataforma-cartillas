@@ -1,0 +1,42 @@
+bien  celular 390: 4 botones fijos abajo (Hoy, Grupo, Planear, Más)
+bien  Hoy a 390 px: sin desborde, toque mínimo 56 px (>= 56)
+bien  celular 390: tarjeta "Brújula del profe" visible en Hoy
+bien  celular 390: Brújula abre en 1 toque con el mismo contenido que en PC
+bien  celular 390: Brújula sin desborde, toque mínimo 79 px (>= 56)
+bien  aviso diario de Goma visible dentro de la Brújula con el buzón pendiente
+bien  muestra la clase planeada del día con faroles
+bien  alertas KPI con cifras (3 Tareas sin hacer 1 Buzón pendiente 1/4 Ánimo marcado 1 Calcomanías hoy)
+bien  cuadrícula muestra la pelota elegida de cada niño (/pelota/basquet-icono.webp, /pelota/voleibol-icono.webp)
+bien  hoja rápida del niño: sin desborde, toque mínimo 56 px (>= 56)
+bien  ánimo "Necesita apoyo" se registra con registrar_animo
+bien  conviven las 4 estelas: Buen compañero, Superación, Participar y Colaborar
+bien  Deshacer dentro de 5 s cancela la estela
+bien  estela Buen compañero sube tras los 5 s
+bien  buscador único encuentra niños y guía de Goma sin internet
+bien  temporizador con Goma cambia a 01:00 en modo avión
+bien  armador de equipos reparte al grupo en modo avión
+bien  medidor de ruido explica que nunca graba ni envía audio
+bien  al proyectar se ven las pelotas, apodos y estelas del día, nunca caritas de ánimo, alertas, buzón ni Brújula
+bien  Más conserva Mi día y buzón, Biblioteca, Juegos, Ayuda y Cuenta
+bien  celular 390 sin errores de consola ()
+bien  PC 1280: Brújula del profe a la derecha (principal x=244 w=650, brújula x=918)
+bien  PC 1280: menú lateral completo (Hoy, Grupo, Planear, Mi día y buzón, Mi mes, Juegos, Biblioteca, Informe, Proyectar, Ayuda, Cuenta)
+bien  PC 1280 sin errores ()
+bien  Hoy a 1440 px usa 85.3 % del ancho (>= 85 %) sin desborde
+bien  Hoy a 1440 px: las 4 tarjetas de alertas quedan en una sola fila
+bien  Grupo a 1440 px usa 85.3 % del ancho (>= 85 %) sin desborde
+bien  PC 1440 (Hoy y Grupo) sin errores ()
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.boundingBox: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.pie-familia')[22m
+
+    at C:\Users\Admin\Documents\plataforma-cartillas\scripts\pruebas\panel-hoy.mjs:411:62 {
+  log: [ "  - waiting for locator('.pie-familia')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

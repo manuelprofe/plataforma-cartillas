@@ -1,0 +1,139 @@
+bien  el índice trae los 12 temas del año; cuerpo, familia y hora ya con sus materiales
+bien  escuela: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa
+bien  escuela: toda palabra usa un audio del índice voz de cartilla.json
+bien  escuela: todas las imágenes nombradas existen (15)
+bien  escuela: 6 ítems de prueba y la clave coincide con el .md (2, 1, 4, 3, 1, 2)
+FALLA escuela: el guion de la ficha sale del .md
+bien  colores: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa
+bien  colores: toda palabra usa un audio del índice voz de cartilla.json
+bien  colores: todas las imágenes nombradas existen (22)
+bien  colores: 6 ítems de prueba y la clave coincide con el .md (2, 1, 4, 3, 1, 2)
+bien  colores: el guion de la ficha sale del .md
+bien  numeros: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa
+bien  numeros: toda palabra usa un audio del índice voz de cartilla.json
+bien  numeros: todas las imágenes nombradas existen (17)
+bien  numeros: 6 ítems de prueba y la clave coincide con el .md (2, 1, 4, 3, 1, 2)
+bien  numeros: el guion de la ficha sale del .md
+bien  las 3 canciones (colores, números, cuerpo) tienen letra y audio
+bien  cuerpo trae sus materiales y conserva su canción
+bien  el service worker del niño no instala materiales, canciones ni el código de la plantilla
+bien  cartilla.json (lo que baja el niño) no nombra materiales; sí sus canciones (ficha canciones-nino.md)
+bien  Inicio: "Próxima clase" muestra el primer tema con su proyección y su planeador
+bien  Inicio proyecta y enlaza al plan de /docente/planear/escuela
+bien  Planear lista los 12 temas (12)
+bien  en Planear y Materiales la pestaña activa es Planear
+bien  Plan de colores: 5 + 5 pasos en cuadrícula, las transiciones van en la duración (10)
+bien  cada clase separa inicio, desarrollo y cierre (Inicio, Desarrollo, Cierre, Inicio, Desarrollo, Cierre)
+bien  encabezado del formato con tema y duración
+bien  filas de DBA y estándares en cada planeador
+bien  cada paso abre sus recursos (láminas, fichas, prueba, canción)
+bien  la canción se proyecta de una vez desde su paso (/proyectar/colores/colores-cancion)
+bien  las láminas se proyectan de una vez desde su paso
+bien  la ficha abre su hoja para imprimir
+bien  botones de recurso de 48 px o más
+bien  plan de colores sin desborde horizontal a 390
+bien  colores: 11 filas, ninguna "Aquí irá" (11)
+bien  cuerpo: sin "Aquí irá" y con su canción
+bien  guía de cuerpo: con contenido e Imprimir activo
+bien  colores-ficha-2: sin desborde horizontal a 390
+bien  numeros-ficha-2: sin desborde horizontal a 390
+bien  escuela-ficha-1: sin desborde horizontal a 390
+bien  colores-prueba: sin desborde horizontal a 390
+bien  numeros-laminas: sin desborde horizontal a 390
+bien  colores-guia: sin desborde horizontal a 390
+bien  colores-decir: sin desborde horizontal a 390
+bien  colores-casa: sin desborde horizontal a 390
+bien  ficha 1 de colores: los 5 contornos para colorear, sin hueco
+bien  botones de la ficha de 48 px o más
+bien  ficha impresa: 2 copias (media carta) y sin guion ni clave (2, 0)
+bien  al imprimir no se ve la pantalla del docente
+bien  ficha: una hoja carta con dos medias cartas (1 página)
+bien  PDF de la ficha: dos veces el título, con "Nombre:", sin guion ni clave
+bien  hoja del docente de la ficha: trae guion y clave (1 página)
+bien  numeros-ficha-2: la hoja de la pareja cabe en una carta (1)
+bien  escuela-ficha-2: la hoja de la pareja cabe en una carta (1)
+bien  colores-ficha-2: la hoja de la pareja cabe en una carta (1)
+bien  numeros-ficha-1: la hoja de la pareja cabe en una carta (1)
+bien  láminas de números: 10 láminas en 5 hojas carta, dos por hoja (5)
+bien  láminas impresas con numeral, estrellas y mano
+bien  hoja del niño: una carta, sin palabra objetivo, sin clave y sin casilla de nota
+bien  clave del docente: marca la respuesta y trae 2, 1, 4, 3, 1, 2
+bien  colores-guia: impresión en 2 página(s) (máximo 4)
+bien  colores-planeador-1: impresión en 1 página(s) (máximo 1)
+bien  numeros-planeador-2: impresión en 1 página(s) (máximo 1)
+bien  escuela-casa: impresión en 1 página(s) (máximo 1)
+bien  colores-decir: impresión en 1 página(s) (máximo 1)
+bien  canción de colores: 17 líneas visibles con las palabras en inglés destacadas
+bien  antes de cantar ninguna línea está resaltada
+bien  la línea resaltada avanza con el audio (-1,-1,0,0,0,0,0,1,1,1,1,1,1,1)
+bien  tocar una línea salta a ella (9)
+bien  líneas y botones de la canción de 48 px o más
+bien  canción sin desborde horizontal a 390
+bien  letra impresa completa con sus secciones en una carta
+bien  letra impresa con las palabras en inglés en negrita
+bien  proyector: /proyectar sin sesión lista los 12 temas
+bien  proyector: menú del tema con láminas, canción, caritas y juegos, sin "Aquí irá"
+bien  proyector: lámina 1 de 10 (red)
+bien  proyector: lámina sin desbordes
+bien  proyector: "Suena" a 28 px o más (controles 23.04px)
+bien  proyector: la lámina suena al llegar
+bien  proyector: tocar la lámina vuelve a sonar
+bien  proyector: flecha derecha pasa a la 2 (blue)
+bien  proyector: Espacio (otra vez) y D (despacio) suenan
+bien  proyector: flecha izquierda vuelve
+bien  proyector: controles de 72 px o más
+bien  lámina de número: numeral, estrellas y mano
+bien  proyector: Esc pide confirmar
+bien  proyector: la prueba proyecta 2 títulos, 6 filas de escucha y 3 de decir = 11 pantallas (11)
+bien  proyector: la pantalla de la prueba no muestra la clave ni la palabra
+bien  proyector: tocar una opción muestra cuál sonó, sin "perdiste"
+bien  proyector: una guía no tiene pantalla en /proyectar
+bien  proyector: la ficha proyecta solo la instrucción
+bien  proyector: la letra está a la vista antes de cantar (5 líneas)
+bien  proyector: la línea que suena avanza con el audio (2 líneas distintas)
+bien  proyector: palabras en inglés destacadas en la letra grande
+bien  proyector: canción sin desbordes
+bien  proyector-43: /proyectar sin sesión lista los 12 temas
+bien  proyector-43: menú del tema con láminas, canción, caritas y juegos, sin "Aquí irá"
+bien  proyector-43: lámina 1 de 10 (red)
+bien  proyector-43: lámina sin desbordes
+bien  proyector-43: "Suena" a 28 px o más (controles 23.04px)
+bien  proyector-43: la lámina suena al llegar
+bien  proyector-43: tocar la lámina vuelve a sonar
+bien  proyector-43: flecha derecha pasa a la 2 (blue)
+bien  proyector-43: Espacio (otra vez) y D (despacio) suenan
+bien  proyector-43: flecha izquierda vuelve
+bien  proyector-43: controles de 72 px o más
+bien  proyector-43: Esc pide confirmar
+bien  proyector-43: la prueba proyecta 2 títulos, 6 filas de escucha y 3 de decir = 11 pantallas (11)
+bien  proyector-43: la pantalla de la prueba no muestra la clave ni la palabra
+bien  proyector-43: tocar una opción muestra cuál sonó, sin "perdiste"
+bien  proyector-43: una guía no tiene pantalla en /proyectar
+bien  proyector-43: la ficha proyecta solo la instrucción
+bien  proyector-43: la letra está a la vista antes de cantar (5 líneas)
+bien  proyector-43: la línea que suena avanza con el audio (2 líneas distintas)
+bien  proyector-43: palabras en inglés destacadas en la letra grande
+bien  proyector-43: canción sin desbordes
+bien  celular-horizontal: /proyectar sin sesión lista los 12 temas
+bien  celular-horizontal: menú del tema con láminas, canción, caritas y juegos, sin "Aquí irá"
+bien  celular-horizontal: lámina 1 de 10 (red)
+bien  celular-horizontal: lámina sin desbordes
+bien  celular-horizontal: la lámina suena al llegar
+bien  celular-horizontal: tocar la lámina vuelve a sonar
+bien  celular-horizontal: flecha derecha pasa a la 2 (blue)
+bien  celular-horizontal: Espacio (otra vez) y D (despacio) suenan
+bien  celular-horizontal: flecha izquierda vuelve
+bien  celular-horizontal: controles de 56 px o más
+bien  celular-horizontal: Esc pide confirmar
+bien  celular-horizontal: la prueba proyecta 2 títulos, 6 filas de escucha y 3 de decir = 11 pantallas (11)
+bien  celular-horizontal: la pantalla de la prueba no muestra la clave ni la palabra
+bien  celular-horizontal: tocar una opción muestra cuál sonó, sin "perdiste"
+bien  celular-horizontal: una guía no tiene pantalla en /proyectar
+bien  celular-horizontal: la ficha proyecta solo la instrucción
+bien  celular-horizontal: la letra está a la vista antes de cantar (5 líneas)
+bien  celular-horizontal: la línea que suena avanza con el audio (2 líneas distintas)
+bien  celular-horizontal: palabras en inglés destacadas en la letra grande
+bien  celular-horizontal: canción sin desbordes
+bien  sin errores de consola
+
+1 FALLAS

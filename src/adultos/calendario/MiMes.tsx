@@ -4,9 +4,9 @@
 // mes" reparte los temas que siguen del pensum en los días de clase, saltando festivos.
 import { useMemo, useState, type DragEvent } from 'react';
 import './calendario.css';
-import { Boton, Encabezado, Enlace, Panel, Vacio } from '../base';
+import { Boton, claveMateria, Encabezado, Enlace, HojaLateral, Panel, Widget } from '../base';
 import { CampoOpciones, Cargado, textoAccion, useCarga, useTitulo } from '../comun';
-import { hoyCo } from '../docente';
+import { cartillaDeGrupo, hoyCo } from '../docente';
 import { navegar } from '../../navegacion';
 import { ponerFechaPlan, useMisPlanes, type Plan } from '../../armador/armar';
 import { entregarPlan, tituloPlan } from '../entregas';
@@ -21,6 +21,25 @@ const fechaLarga = (iso: string) => {
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 
+const fechaCortaMes = (iso: string) => {
+  const t = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+  return t.replace('.', '');
+};
+
+function festivosDelMes(mes: string): { fecha: string; nombre: string }[] {
+  const vistos = new Set<string>();
+  const out: { fecha: string; nombre: string }[] = [];
+  for (const sem of semanasDelMes(mes)) {
+    for (const f of sem) {
+      if (mesDe(f) !== mes || vistos.has(f)) continue;
+      vistos.add(f);
+      const nom = festivo(f);
+      if (nom) out.push({ fecha: f, nombre: nom });
+    }
+  }
+  return out;
+}
+
 export function MiMes({ mes: pedido }: { mes?: string }) {
   useTitulo('Mi mes');
   const hoy = hoyCo();
@@ -33,10 +52,11 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string }>();
 
   const diaDelMes = mesDe(dia) === mes ? dia : `${mes}-01`;
+  const fechasColegio = useMemo(() => festivosDelMes(mes), [mes]);
   return (
     <div className="mi-mes">
       <div className="cabeza-pagina">
-        <Encabezado titulo={`Mi mes · ${nombreMes(mes)}`} meta="Sus clases por grupo y sus planeaciones con fecha" ilustracion="mi-mes" />
+        <Encabezado titulo={`Mi mes · ${nombreMes(mes)}`} ilustracion="mi-mes" />
         <div className="mi-mes__navegar no-imprimir">
           <button type="button" className="boton boton--secundario mi-mes__flecha" aria-label="Mes anterior" onClick={() => navegar(rutaMes(mesSiguiente(mes, -1)))}>
             ‹
@@ -50,11 +70,61 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
       <Cargado carga={carga}>
         {(d) =>
           d.grupos.length === 0 ? (
-            <Panel>
-              <Vacio titulo="Todavía no tiene grupos" texto="Cree su grupo y aquí verá sus clases del mes.">
-                <Boton variante="primario" icono="crear" ruta="/docente/grupos">Crear un grupo</Boton>
-              </Vacio>
-            </Panel>
+            <div className="mi-mes__cuerpo">
+              <div className="widget mes-widget mes-widget--vacio" role="grid" aria-label={`Calendario vacío de ${nombreMes(mes)}`}>
+                <div className="mes__cabeza" role="row">
+                  {DIAS.map((n, i) => (
+                    <span key={n} role="columnheader" className={i > 4 ? 'mes__finde' : undefined}>
+                      <span className="mes__dia-largo">{i > 4 ? n.slice(0, 3) : n}</span>
+                      <span className="mes__dia-corto" aria-hidden="true">{DIAS_CORTOS[i]}</span>
+                    </span>
+                  ))}
+                </div>
+                {semanasDelMes(mes).map((semana) => (
+                  <div key={semana[0]} className="mes__semana" role="row">
+                    {semana.map((f) => {
+                      const fest = festivo(f);
+                      const fuera = mesDe(f) !== mes;
+                      const clase = ['mes__celda', fuera && 'mes__celda--fuera', diaSemana(f) > 4 && 'mes__celda--finde', fest && 'mes__celda--festivo', f === hoy && 'mes__celda--hoy'].filter(Boolean).join(' ');
+                      return (
+                        <div key={f} role="gridcell" className={clase}>
+                          <span className="mes__numero">{Number(f.slice(8))}</span>
+                          {fest && <span className="mes__festivo">{fest}</span>}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+              <aside className="mi-mes__lado">
+                <Widget
+                  ilustracion="mi-mes"
+                  icono="calendario"
+                  arteGrande
+                  titulo="Calendario sin grupos"
+                  linea="Crea un grupo para programar tus clases del mes."
+                  pie={
+                    <Boton variante="primario" icono="crear" ruta="/docente/grupos" ancho>
+                      Crear grupo
+                    </Boton>
+                  }
+                />
+                <Widget icono="estrella" titulo="Fechas del colegio">
+                  {fechasColegio.length === 0 ? (
+                    <p className="widget__linea">Sin festivos este mes</p>
+                  ) : (
+                    <ul className="mes-mini-lista">
+                      {fechasColegio.slice(0, 4).map((f) => (
+                        <li key={f.fecha} className="mes-mini-lista__item">
+                          <span className="mes-mini-lista__fecha">{fechaCortaMes(f.fecha)}</span>
+                          <span className="mes-mini-lista__texto">{f.nombre}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Widget>
+              </aside>
+            </div>
           ) : (
             <>
               <div className="mi-mes__barra no-imprimir">
@@ -67,7 +137,7 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
                   ))}
                 </div>
                 <div className="acciones">
-                  <Boton variante="primario" icono="planear" onClick={() => setArmando(!armando)}>Armar el mes</Boton>
+                  <Boton variante="primario" icono="planear" onClick={() => setArmando(!armando)}>Armar mes</Boton>
                   <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
                   <EntregarMes mes={mes} planes={planes} avisar={setAviso} />
                 </div>
@@ -78,7 +148,7 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
                 </p>
               )}
               {armando && <ArmarMes d={d} mes={mes} cerrar={() => setArmando(false)} listo={(texto) => { setArmando(false); setAviso({ ok: true, texto }); carga.recargar(); }} />}
-              <Mes d={d} mes={mes} planes={planes} ocultos={ocultos} dia={diaDelMes} elegir={setDia} recargar={carga.recargar} avisar={setAviso} />
+              <Mes d={d} mes={mes} planes={planes} ocultos={ocultos} dia={diaDelMes} elegir={setDia} recargar={carga.recargar} avisar={setAviso} fechasColegio={fechasColegio} />
             </>
           )
         }
@@ -89,14 +159,23 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
 
 // ---------------------------------------------------------------- El mes
 
-interface PropsMes { d: DatosMes; mes: string; planes: Plan[]; ocultos: Set<string>; dia: string; elegir: (d: string) => void; recargar: () => void; avisar: (a: { ok: boolean; texto: string }) => void }
+interface PropsMes { d: DatosMes; mes: string; planes: Plan[]; ocultos: Set<string>; dia: string; elegir: (d: string) => void; recargar: () => void; avisar: (a: { ok: boolean; texto: string }) => void; fechasColegio: { fecha: string; nombre: string }[] }
 
-function Mes({ d, mes, planes, ocultos, dia, elegir, recargar, avisar }: PropsMes) {
+function Mes({ d, mes, planes, ocultos, dia, elegir, recargar, avisar, fechasColegio }: PropsMes) {
   const hoy = hoyCo();
   const clases = useMemo(() => clasesDe(d.grupos.filter((g) => !ocultos.has(g.g.id))), [d, ocultos]);
   const delDia = (f: string) => ({ clases: clases.filter((c) => c.fecha === f).sort((a, b) => a.grupo.g.nombre.localeCompare(b.grupo.g.nombre)), planes: planes.filter((p) => p.fecha === f) });
   const sinFecha = planes.filter((p) => !p.fecha);
+  const proximas = useMemo(
+    () =>
+      clases
+        .filter((c) => c.fecha >= hoy && c.fila.estado !== 'hecho')
+        .sort((a, b) => a.fecha.localeCompare(b.fecha))
+        .slice(0, 3),
+    [clases, hoy],
+  );
   const [sobre, setSobre] = useState<string>();
+  const [verSinFecha, setVerSinFecha] = useState(false);
 
   const mover = async (dato: string, fecha: string) => {
     const [tipo, ...resto] = dato.split('|');
@@ -123,7 +202,7 @@ function Mes({ d, mes, planes, ocultos, dia, elegir, recargar, avisar }: PropsMe
   const elDia = delDia(dia);
   return (
     <div className="mi-mes__cuerpo">
-      <div className="mes" role="grid" aria-label={`Calendario de ${nombreMes(mes)}`}>
+      <div className="widget mes-widget mes" role="grid" aria-label={`Calendario de ${nombreMes(mes)}`}>
         <div className="mes__cabeza" role="row">
           {DIAS.map((n, i) => (
             <span key={n} role="columnheader" className={i > 4 ? 'mes__finde' : undefined}>
@@ -150,20 +229,25 @@ function Mes({ d, mes, planes, ocultos, dia, elegir, recargar, avisar }: PropsMe
                   onDragLeave={() => setSobre((s) => (s === f ? undefined : s))}
                   onDrop={soltar(f)}
                 >
-                  <button type="button" className="mes__numero" aria-label={`${fechaLarga(f)}${cs.length + ps.length ? `, ${cs.length + ps.length} en el calendario` : ''}${fest ? `, festivo: ${fest}` : ''}`} onClick={() => elegir(f)}>
-                    {Number(f.slice(8))}
-                  </button>
+                  <div className="mes__celda-top">
+                    <button type="button" className="mes__numero" aria-label={`${fechaLarga(f)}${cs.length + ps.length ? `, ${cs.length + ps.length} en el calendario` : ''}${fest ? `, festivo: ${fest}` : ''}`} onClick={() => elegir(f)}>
+                      {Number(f.slice(8))}
+                    </button>
+                    {cs.length + ps.length > 0 && (
+                      <span className="mes__puntos" aria-hidden="true">
+                        {cs.slice(0, 4).map((c, i) => {
+                          const mat = claveMateria(cartillaDeGrupo(c.grupo.g));
+                          return <i key={i} data-materia={mat} className="mes__punto-mat" style={mat ? undefined : { background: c.grupo.color }} />;
+                        })}
+                        {ps.length > 0 && <i className="mes__punto-plan" />}
+                      </span>
+                    )}
+                  </div>
                   {fest && <span className="mes__festivo">{fest}</span>}
                   <div className="mes__items">
                     {cs.map((c) => <ItemClase key={`${c.grupo.g.id}-${c.fila.tema_id}-${c.clase}`} c={c} d={d} />)}
                     {ps.map((p) => <ItemPlan key={p.id} p={p} />)}
                   </div>
-                  {cs.length + ps.length > 0 && (
-                    <span className="mes__puntos" aria-hidden="true">
-                      {cs.slice(0, 4).map((c, i) => <i key={i} style={{ background: c.grupo.color }} />)}
-                      {ps.length > 0 && <i className="mes__punto-plan" />}
-                    </span>
-                  )}
                 </div>
               );
             })}
@@ -172,51 +256,94 @@ function Mes({ d, mes, planes, ocultos, dia, elegir, recargar, avisar }: PropsMe
       </div>
 
       <aside className="mi-mes__lado">
-        <Panel titulo={fechaLarga(dia)} fin={festivo(dia) ? <span className="meta">Festivo: {festivo(dia)}</span> : undefined}>
+        <Widget
+          icono="calendario"
+          titulo={dia === hoy ? 'Hoy' : fechaCortaMes(dia)}
+          linea={festivo(dia) ? `Festivo: ${festivo(dia)}` : undefined}
+        >
           {elDia.clases.length + elDia.planes.length === 0 ? (
-            <p className="meta">No hay nada en este día, así que ponga aquí una planeación de la bandeja o arme el mes.</p>
+            <p className="widget__linea">Sin clases este día</p>
           ) : (
             <ul className="dia-lista">
               {elDia.clases.map((c) => {
                 const t = temaDe(c.grupo, d.indice, c.fila.tema_id);
+                const mat = claveMateria(cartillaDeGrupo(c.grupo.g));
                 return (
-                  <li key={`${c.grupo.g.id}-${c.fila.tema_id}-${c.clase}`} className="dia-item" style={{ ['--color' as string]: c.grupo.color }}>
+                  <li key={`${c.grupo.g.id}-${c.fila.tema_id}-${c.clase}`} className="dia-item" data-materia={mat} style={mat ? undefined : { ['--color' as string]: c.grupo.color }}>
                     <Enlace ruta={t.ruta} className="dia-item__titulo">{t.nombre}</Enlace>
-                    <span className="meta">Grupo {c.grupo.g.nombre} · Clase {c.clase}{c.fila.estado === 'hecho' ? ' · dada' : ''}</span>
-                    <CambiarFecha etiqueta="Mover a" valor={c.fecha} alCambiar={(f) => void mover(`clase|${c.grupo.g.id}|${c.fila.tema_id}|${c.clase}`, f)} />
+                    <span className="meta">{c.grupo.g.nombre} · C{c.clase}</span>
+                    <CambiarFecha etiqueta="Mover" valor={c.fecha} alCambiar={(f) => void mover(`clase|${c.grupo.g.id}|${c.fila.tema_id}|${c.clase}`, f)} />
                   </li>
                 );
               })}
               {elDia.planes.map((p) => (
                 <li key={p.id} className="dia-item dia-item--plan">
                   <Enlace ruta={`/docente/planear/armar/${p.id}`} className="dia-item__titulo">{tituloPlan(p)}</Enlace>
-                  <span className="meta">Mi planeación</span>
-                  <CambiarFecha etiqueta="Mover a" valor={p.fecha ?? ''} alCambiar={(f) => ponerFechaPlan(p.id, f)} quitar={() => ponerFechaPlan(p.id, null)} />
+                  <CambiarFecha etiqueta="Mover" valor={p.fecha ?? ''} alCambiar={(f) => ponerFechaPlan(p.id, f)} quitar={() => ponerFechaPlan(p.id, null)} />
                 </li>
               ))}
             </ul>
           )}
-        </Panel>
-        <Panel titulo="Sin fecha" fin={<span className="meta">{sinFecha.length}</span>}>
-          {sinFecha.length === 0 ? (
-            <p className="meta">
-              Todas sus planeaciones tienen fecha. <Enlace ruta="/docente/planear/armar" className="enlace">Armar una planeación</Enlace>
-            </p>
+        </Widget>
+
+        <Widget icono="planear" titulo="Próximas clases">
+          {proximas.length === 0 ? (
+            <p className="widget__linea">Sin clases programadas</p>
           ) : (
-            <>
-              <p className="meta mi-mes__ayuda-arrastrar">Arrastre una planeación a un día, o póngale fecha.</p>
-              <ul className="dia-lista">
-                {sinFecha.map((p) => (
-                  <li key={p.id} className="dia-item dia-item--plan" draggable onDragStart={(e) => e.dataTransfer.setData('text/x-mi-mes', `plan|${p.id}`)}>
-                    <Enlace ruta={`/docente/planear/armar/${p.id}`} className="dia-item__titulo">{tituloPlan(p)}</Enlace>
-                    <CambiarFecha etiqueta="Poner fecha" valor="" sugerida={dia} alCambiar={(f) => ponerFechaPlan(p.id, f)} />
+            <ul className="mes-mini-lista">
+              {proximas.map((c) => {
+                const t = temaDe(c.grupo, d.indice, c.fila.tema_id);
+                const mat = claveMateria(cartillaDeGrupo(c.grupo.g));
+                return (
+                  <li key={`${c.grupo.g.id}-${c.fila.tema_id}-${c.clase}`} className="mes-mini-lista__item">
+                    <span className="mes__punto-mat" data-materia={mat} style={mat ? undefined : { background: c.grupo.color }} aria-hidden="true" />
+                    <Enlace ruta={t.ruta} className="mes-mini-lista__texto">{t.nombre}</Enlace>
+                    <span className="mes-mini-lista__fecha">{fechaCortaMes(c.fecha)}</span>
                   </li>
-                ))}
-              </ul>
-            </>
+                );
+              })}
+            </ul>
           )}
-        </Panel>
+        </Widget>
+
+        <Widget icono="estrella" titulo="Fechas del colegio">
+          {fechasColegio.length === 0 ? (
+            <p className="widget__linea">Sin festivos este mes</p>
+          ) : (
+            <ul className="mes-mini-lista">
+              {fechasColegio.slice(0, 4).map((f) => (
+                <li key={f.fecha} className="mes-mini-lista__item">
+                  <span className="mes-mini-lista__fecha">{fechaCortaMes(f.fecha)}</span>
+                  <span className="mes-mini-lista__texto">{f.nombre}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Widget>
+
+        {sinFecha.length > 0 && (
+          <Widget
+            icono="documento"
+            titulo="Sin fecha"
+            dato={sinFecha.length}
+            linea="Planeaciones pendientes"
+            alTocar={() => setVerSinFecha(true)}
+          />
+        )}
       </aside>
+
+      {verSinFecha && (
+        <HojaLateral titulo="Planeaciones sin fecha" alCerrar={() => setVerSinFecha(false)}>
+          <ul className="dia-lista">
+            {sinFecha.map((p) => (
+              <li key={p.id} className="dia-item dia-item--plan">
+                <Enlace ruta={`/docente/planear/armar/${p.id}`} className="dia-item__titulo">{tituloPlan(p)}</Enlace>
+                <CambiarFecha etiqueta="Poner fecha" valor="" sugerida={dia} alCambiar={(f) => ponerFechaPlan(p.id, f)} />
+              </li>
+            ))}
+          </ul>
+        </HojaLateral>
+      )}
     </div>
   );
 }

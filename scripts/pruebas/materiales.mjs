@@ -22,7 +22,7 @@ const TEMAS = { escuela: 'escuela', colores: 'colores', numeros: 'numeros' };
 const docs = Object.fromEntries(Object.keys(TEMAS).map((t) => [t, json(`materiales/${t}.json`)]));
 const todosLosBloques = (d) => d.materiales.flatMap((m) => m.bloques);
 
-comprobar(indice.temas.length === 12 && ['cuerpo', 'familia', 'hora'].every((t) => indice.temas.find((x) => x.id === t)?.estado === 'listo'), 'el índice trae los 12 temas del año; cuerpo, familia y hora ya con sus materiales');
+comprobar(indice.temas.length === 15 && ['cuerpo', 'familia', 'hora'].every((t) => indice.temas.find((x) => x.id === t)?.estado === 'listo'), 'el índice trae los 15 temas del año; cuerpo, familia y hora ya con sus materiales');
 for (const [t, d] of Object.entries(docs)) {
   const tipos = d.materiales.map((m) => m.id.replace(`${t}-`, ''));
   comprobar(['guia', 'planeador-1', 'planeador-2', 'laminas', 'ficha-1', 'ficha-2', 'decir', 'prueba', 'casa'].every((x) => tipos.includes(x)), `${t}: guía, 2 planeadores, láminas, 2 fichas, decir, prueba y nota para la casa`);
@@ -84,7 +84,7 @@ try {
     await p.waitForSelector('text=Temas de la cartilla');
     await p.click('button[role="tab"]:has-text("Todo el año")');
     const filas = await p.locator('.panel', { hasText: 'Todo el año' }).locator('button.fila').count();
-    comprobar(filas === 12, `Planear lista los 12 temas (${filas})`);
+    comprobar(filas === 15, `Planear lista los 15 temas (${filas})`);
     comprobar((await p.locator('.pestanas [aria-current="page"]').innerText()) === 'Planear', 'en Planear y Materiales la pestaña activa es Planear');
     await foto(p, 'planear-390');
 
@@ -269,7 +269,7 @@ try {
     });
     await p.goto(url('/proyectar'));
     await p.waitForSelector('.tarjeta-t');
-    comprobar((await p.locator('.tarjeta-t').count()) === 12, `${nombre}: /proyectar sin sesión lista los 12 temas`);
+    comprobar((await p.locator('.tarjeta-t').count()) === 15, `${nombre}: /proyectar sin sesión lista los 15 temas`);
     await foto(p, `${nombre}-temas`);
     await p.goto(url('/proyectar/colores'));
     await p.waitForSelector('.tarjeta-t');

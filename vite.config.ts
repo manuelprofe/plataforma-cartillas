@@ -70,7 +70,7 @@ function sinConexion(): Plugin {
           ruta.startsWith('pelota/') ||
           // Del armazón se excluye el código de adultos y del telón: el celular del niño no lo
           // descarga al instalar. assets/ es caché primero, así que se guarda la primera vez que se pide.
-          (/^assets\/.+\.(js|css)$/.test(ruta) && !/^assets\/(Adultos|Proyectar|base|Material|Planeador|word)-/.test(ruta)) ||
+          (/^assets\/.+\.(js|css)$/.test(ruta) && !/^assets\/(Adultos|Proyectar|base|Material|Planeador|word|ArmadorFichas)-/.test(ruta)) ||
           // Solo la fuente latina; devanagari, vietnamese y latin-ext se piden si hacen falta.
           /^assets\/.*-latin-(wght|\d{3})-.*\.woff2$/.test(ruta);
         if (entra) armazon[ruta] = huellaDe(leer(ruta));

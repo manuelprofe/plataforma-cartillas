@@ -161,6 +161,60 @@
    "guia": "Postal",
    "titulo": "El cuaderno de Postal · 5.°",
    "unidades": 4
+  },
+  {
+   "id": "artistica-0",
+   "materia": "Artística",
+   "grado": 0,
+   "gradoNombre": "Transición",
+   "guia": "Goma",
+   "titulo": "El cuaderno de Goma · Transición",
+   "unidades": 8
+  },
+  {
+   "id": "artistica-1",
+   "materia": "Artística",
+   "grado": 1,
+   "gradoNombre": "1.°",
+   "guia": "Goma",
+   "titulo": "El cuaderno de Goma · 1.°",
+   "unidades": 8
+  },
+  {
+   "id": "artistica-2",
+   "materia": "Artística",
+   "grado": 2,
+   "gradoNombre": "2.°",
+   "guia": "Goma",
+   "titulo": "El cuaderno de Goma · 2.°",
+   "unidades": 8
+  },
+  {
+   "id": "artistica-3",
+   "materia": "Artística",
+   "grado": 3,
+   "gradoNombre": "3.°",
+   "guia": "Goma",
+   "titulo": "El cuaderno de Goma · 3.°",
+   "unidades": 8
+  },
+  {
+   "id": "artistica-4",
+   "materia": "Artística",
+   "grado": 4,
+   "gradoNombre": "4.°",
+   "guia": "Goma",
+   "titulo": "El cuaderno de Goma · 4.°",
+   "unidades": 8
+  },
+  {
+   "id": "artistica-5",
+   "materia": "Artística",
+   "grado": 5,
+   "gradoNombre": "5.°",
+   "guia": "Goma",
+   "titulo": "El cuaderno de Goma · 5.°",
+   "unidades": 8
   }
  ]
 }

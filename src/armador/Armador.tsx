@@ -14,6 +14,7 @@ import { navegar } from '../navegacion';
 import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, referentesDe, usePensumElegido, type Pensum, type Unidad } from '../pensum/datos';
 import { ElegirPensum } from '../pensum/ElegirPensum';
 import { ACTIVIDADES, armarMaterial, borrarPlan, duplicarPlan, guardarPlan, sugeridas, SUGERIDAS, useMisPlanes, type DelPensum, type Plan } from './armar';
+import { RUTA_FICHAS } from './fichas/ruta';
 import './armador.css';
 
 export const RUTA_ARMAR = '/docente/planear/armar';
@@ -119,6 +120,11 @@ export function Armador() {
     <>
       <Encabezado titulo="Armar mi planeación" meta="Elija la duración, la materia y el grado, el tema y las actividades" volver={VOLVER} />
       <div className="armar">
+        <div className="acciones">
+          <Boton variante="secundario" icono="imprimir" ruta={RUTA_FICHAS}>
+            Armar una ficha imprimible
+          </Boton>
+        </div>
         <Panel titulo="1. Duración de la clase">
           <Opciones etiqueta="Duración de la clase" valores={DURACIONES} valor={duracion} elegir={cambiarDuracion} texto={(d) => `${d} min`} />
         </Panel>

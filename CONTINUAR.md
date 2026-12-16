@@ -39,7 +39,14 @@ inmersiva va después de terminar docente e interfaz.
   y dice "lee ENCARGO.md y hazlo". Después 2.° a 5.° y medir en Android barato.
 - **Pendiente de Manuel:** lanzar la ronda 10, probar en Android real y la revisión jurídica de la privacidad.
 
-## Cierre del 14 dic, noche (lo más reciente)
+## Coordinación del 16 dic (lo más reciente)
+
+- **Modo de trabajo:** Claude es coordinador (planea, reparte, revisa a 390 px y aprueba, sin programar ni producir contenido). El inventario por rol con su estado está en `docs/plan/coordinacion/2026-12-16-inventario-y-reparto.md` y los encargos en `docs/encargos/` (E01 pruebas al día, E02 inglés 3.° periodo 1, E03 Artística).
+- **Prioridades (corrección de Manuel, 16 dic):** la plataforma va de preescolar a quinto y los juegos están bastante avanzados; lo que se termina ahora es (1) funciones del apartado docente, (2) misiones para los niños, (3) generador de guías y (4) generador de videos. El inventario y el reparto están en el archivo de arriba (versión 2); encargos E01 a E06 en `docs/encargos/` y ficha `docs/fichas/generador-de-videos.md`. El puente con el juego 3D (`docs/fichas/puente-juego-3d.md`, `URL_JUEGO_3D = null`) queda en pausa, y **la serie de videos queda quieta por orden de Manuel (16 dic)**: no se renderiza, no se gastan voces y el capítulo 2 y la fórmula siguen sin decidir.
+- **Código único y privacidad (16 dic, decisión de Manuel):** coordinación no ve directamente la bitácora ni el PIAR, solo puede solicitarlos (función por crear, con ficha y migración); la rama `borrador-codigo-unico` sigue sin subir. La revisión de privacidad está en `docs/revision/2026-12-16-revision-privacidad.md`: la política del 6 dic no menciona asistencia, notas, bitácora, PIAR ni buzón, y faltan los datos del responsable.
+- **Sin permiso de Manuel no se hace:** publicar los 4 commits locales, unir con `main`, aplicar migraciones (026 y 027) ni gastar dinero (ElevenLabs, renders en la nube).
+
+## Cierre del 14 dic, noche
 
 - **Commits locales sin publicar** en `ccr-c31d414e-rt7zgq`, a la espera de que Manuel diga «publica»: selector de materia y
   grado en «Proyectar» y en «Hoy», «Cartillas» pasa a «Planear» con el armador a la vista, y hojas imprimibles y
@@ -297,3 +304,14 @@ piloto; confirmar el estándar MEN citado en `docs/pedagogia/canciones-bosque.md
   reactiva colegios en su ficha; el coordinador elige si incluir grupos archivados; "Descargar en Excel" en los
   tres tableros (`src/adultos/tablero/excel.ts`, .xlsx sin librería). Todo lee con respaldo si la 019 aún no está.
 - Pendiente de la ficha: foto mensual del avance (otra migración) y ver el avance de un grupo archivado sin sacarlo.
+
+## Estado al 16 de diciembre (tarde) — publicación grande en preparación (nada subido)
+
+Manuel pidió una sola publicación grande al final. Lo preparado y SIN commit ni push:
+- **Artística, 6 grados:** `pensum.json` ×6 + catálogo (E11), materiales generados con `materiales_unidad.py` (8 temas y 80 materiales por grado; archivos en `docs/pedagogia/materiales/artistica-N.py` y `-N-b.py`, unidos con `run_path`), íconos Twemoji bajados (Manuel autorizó bajar los que pidan estos grados). Las `misiones` van vacías (no hay juegos de Artística todavía). Cambié un ícono de cerveza inventado por Gemini (3.°, ficha del horizonte).
+- **Migración `supabase/migraciones/027-cartillas-artistica.sql`:** escrita, NO aplicada; la aplica Manuel justo antes del push.
+- **Política de privacidad v2:** completa (servidores EE. UU. este, conservación 3 años, acudiente lo verifica el coordinador del colegio) y ya pasada a `public/privacidad/index.html` (E14).
+- **Falta antes de publicar:** revisar Artística a 390 px dentro de la app (seleccionando la cartilla), E12 (inglés 3.° P1 a la cartilla), E07 (armador de fichas), correr toda la tanda de pruebas, restaurar `public/cartillas/juegos.json` (lo toca el build) y pedir el "publica" de Manuel.
+- **Cuidado:** `pensum_a_json.py` regenera 13 pensum de otras materias con cambios de puntuación; tras correrlo, `git checkout` de esos 13 (solo se conserva Artística).
+- Mundo 3D: Manuel subió las rondas 12–15 (198 misiones); compila, tipos bien, 390 px sin errores.
+- Videos e imágenes: en pausa por decisión de Manuel.

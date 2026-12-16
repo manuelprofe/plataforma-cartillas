@@ -37,6 +37,11 @@ export interface Unidad {
   funciones?: string[];
   gramatica?: string;
   fuente?: string;
+  /** Artística: propósito de la unidad, lenguajes artísticos, competencias y puente con matemáticas. */
+  proposito?: string;
+  lenguajes?: string[];
+  competencias?: string;
+  refuerzaMatematicas?: string;
 }
 
 export interface Pensum {
@@ -74,7 +79,7 @@ export const cargarCatalogo = () =>
 
 export const cargarPensum = (id: string) => pedir<Pensum>(`${rutaCartilla(id)}pensum.json`);
 
-export const MATERIAS = ['Matemáticas', 'Español', 'Inglés'] as const;
+export const MATERIAS = ['Matemáticas', 'Español', 'Inglés', 'Artística'] as const;
 
 /** "Matemáticas · Transición", "Español · 3.°". */
 export const nombreCartilla = (p: Pick<Pensum, 'materia' | 'gradoNombre'>) => `${p.materia} · ${p.gradoNombre}`;
@@ -89,26 +94,32 @@ export function porPeriodo(p: Pensum): { numero: number; titulo?: string; unidad
   return [...grupos.entries()].sort(([a], [b]) => a - b).map(([numero, unidades]) => ({ numero, titulo: p.periodos?.[numero] ?? unidades[0]?.eje, unidades }));
 }
 
-/** Las filas de referentes del planeador para una unidad: DBA con su texto, estándares y desempeños. */
+const esDba = (id: string) => /^(T-|\d)/.test(id);
+
+/** Las filas de referentes del planeador para una unidad: DBA (o referentes del MEN) con su texto, estándares y desempeños. */
 export function referentesDe(p: Pensum, u: Unidad): Referentes {
   const dba = u.dba.map((id) => {
     const d = p.dba.find((x) => x.id === id);
-    return d ? `DBA ${d.id}. ${d.texto}` : `DBA ${id}`;
+    const etiqueta = esDba(id) ? `DBA ${id}` : id;
+    return d ? `${etiqueta}. ${d.texto}` : etiqueta;
   });
   const ebc = u.factores?.length
     ? u.factores.map((f) => `${f.nombre}: ${f.texto}`)
     : u.pensamientos?.length
       ? [`Pensamiento ${u.pensamientos.map((x) => x.toLowerCase()).join(', ')}. ${p.ebc}`]
-      : p.ebc
-        ? [p.ebc]
-        : undefined;
+      : u.lenguajes?.length
+        ? [`Lenguajes: ${u.lenguajes.join(', ')}.${u.competencias ? ` Competencias: ${u.competencias.replace(/\.$/, '')}.` : ''}${p.ebc ? ` ${p.ebc}` : ''}`]
+        : p.ebc
+          ? [p.ebc]
+          : undefined;
+  const tieneDba = p.dba.some((d) => esDba(d.id));
   return {
     area: p.materia,
     grado: p.gradoNombre,
     dba,
     ebc,
     desempenos: u.desempenos,
-    fuente: `${p.fuente}. DBA del MEN (2016).`,
+    fuente: tieneDba ? `${p.fuente}. DBA del MEN (2016).` : `${p.fuente}. Referentes del MEN.`,
   };
 }
 

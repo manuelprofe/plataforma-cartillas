@@ -1,0 +1,229 @@
+{
+ "cartilla": "artistica-2",
+ "materia": "Artística",
+ "grado": 2,
+ "gradoNombre": "2.°",
+ "guia": "Goma",
+ "titulo": "El cuaderno de Goma · 2.°",
+ "fuente": "Contenidos programáticos de Artística · Versión 1 · 8 de diciembre de 2026",
+ "proposito": "profundizar en la estructuración del plano visual mediante el mosaico y el color, comprender la métrica musical como suma repetida, y acercarse a la idea de volumen dibujando en capas sobre el lienzo y siguiendo pliegues paso a paso.",
+ "dba": [
+  {
+   "id": "Doc. 16",
+   "texto": "Documento 16, Orientaciones pedagógicas para la educación artística en básica y media (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado A p. 85 y cuadro resumen pp. 90–92."
+  }
+ ],
+ "ebc": "Orientaciones pedagógicas para la educación artística en básica y media (Documento 16, MEN, 2010): sensibilidad, apreciación estética y comunicación.",
+ "unidades": [
+  {
+   "id": "u1",
+   "numero": 1,
+   "titulo": "Mosaicos de colores",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "el mosaico digital, teselaciones sencillas con cuadrados y triángulos, y la combinación armónica de colores cálidos y fríos"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "organiza figuras geométricas planas en la pantalla recubriendo la superficie sin dejar espacios vacíos, aplica secuencias de color y explica la regla lógica utilizada para construir su mosaico"
+   ],
+   "juegos": "herramienta interactiva en el Taller de Cuadrito para encajar baldosas y teselas digitales.",
+   "analogo": "ficha imprimible opcional con retícula para diseñar mosaicos coloreando casillas geométricas.",
+   "proposito": "diseñar mosaicos bidimensionales utilizando patrones de figuras geométricas planas en el Taller de Cuadrito, respetando secuencias lógicas de color.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "sensibilidad hacia el orden visual y apreciación estética.",
+   "refuerzaMatematicas": "patrones geométricos basados en dos reglas de color y forma, junto con la noción de recubrimiento del plano."
+  },
+  {
+   "id": "u2",
+   "numero": 2,
+   "titulo": "Compases y sumas",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "el compás de 2/4 y 3/4, el acento inicial del compás y la suma repetida aplicada al ritmo en grupos de 2 y 3 tiempos"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "identifica auditivamente el tiempo fuerte de un compás, marca la secuencia 1-2-3 utilizando impulsos táctiles o corporales y comprende la relación entre el ritmo y la suma de grupos iguales"
+   ],
+   "juegos": "metrónomo visual e interactivo en la Banda de Goma que resalta el acento inicial del compás.",
+   "analogo": "ficha imprimible opcional con esquemas visuales de agrupamiento de tiempos por compás.",
+   "proposito": "vivenciar el compás musical de dos y tres tiempos comprendiéndolo como la agrupación matemática de impulsos sonoros marcados en la plataforma.",
+   "lenguajes": [
+    "Música"
+   ],
+   "competencias": "audición analítica y comunicación musical.",
+   "refuerzaMatematicas": "la multiplicación entendida como suma repetida y la estructuración del conteo por grupos."
+  },
+  {
+   "id": "u3",
+   "numero": 3,
+   "titulo": "Danza y secuencias",
+   "periodo": {
+    "4": 2,
+    "3": 2
+   },
+   "temas": [
+    "bailes folclóricos regionales como el torbellino y la guabina, desplazamientos en cuadrícula y secuencias de movimiento en parejas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "reproduce una secuencia de cuatro pasos dancísticos manteniendo el ritmo de la música, se desplaza siguiendo trayectorias visuales y colabora armónicamente con su pareja de baile"
+   ],
+   "juegos": "mapa de trayectorias animadas que orienta al estudiante en la ejecución de las secuencias dancísticas.",
+   "analogo": "ficha imprimible opcional con la plantilla del mapa de desplazamientos para practicar en clase.",
+   "proposito": "memorizar y ejecutar secuencias de pasos dancísticos estructurados sobre trayectorias rectas y curvas guíadas por mapas interactivos.",
+   "lenguajes": [
+    "Danza",
+    "Expresión corporal"
+   ],
+   "competencias": "sensibilidad motriz y comunicación coreográfica.",
+   "refuerzaMatematicas": "desplazamientos en cuadrícula mediante conceptos de avance, giros y cambios de dirección."
+  },
+  {
+   "id": "u4",
+   "numero": 4,
+   "titulo": "Historias representadas",
+   "periodo": {
+    "4": 2,
+    "3": 2
+   },
+   "temas": [
+    "el guion gráfico digital o storyboard, diálogos breves, relaciones de causa y consecuencia en la acción dramática, y caracterización de personajes"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "representa una situación cotidiana siguiendo un orden cronológico claro, improvisa respuestas coherentes en el escenario interactivo y utiliza elementos digitales o sencillos para ambientar su papel"
+   ],
+   "juegos": "creador interactivo de cómics y storyboards mediante el arrastre de personajes y globos de texto.",
+   "analogo": "ficha imprimible opcional con plantillas de historieta para dibujar y escribir secuencias teatrales.",
+   "proposito": "estructurar pequeñas escenas teatrales improvisadas o creadas digitalmente utilizando el esquema de causa y efecto junto con la caracterización verbal.",
+   "lenguajes": [
+    "Teatro"
+   ],
+   "competencias": "comunicación dramática y creación literario-escénica.",
+   "refuerzaMatematicas": "lógica causal, secuencias temporales y resolución de problemas situacionales."
+  },
+  {
+   "id": "u5",
+   "numero": 5,
+   "titulo": "Pintura por números",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "pintura guiada por código numérico, resolución de operaciones matemáticas y exploración de paletas cromáticas ampliadas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "resuelve operaciones aditivas sencillas para determinar el color asignado a cada área, aplica el color respetando los límites visuales de la figura y concluye la obra mostrando precisión"
+   ],
+   "juegos": "plantilla digital de pintura por números con validación instantánea del cálculo realizado.",
+   "analogo": "ficha imprimible opcional para colorear con lápices de madera según los resultados numéricos indicados.",
+   "proposito": "aplicar relaciones aritméticas básicas para la resolución de campos de color dentro de una ilustración estructurada en la pantalla.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación estética y atención a la regla técnica.",
+   "refuerzaMatematicas": "cálculo mental de sumas y restas sencillas para la asignación de color en el plano."
+  },
+  {
+   "id": "u6",
+   "numero": 6,
+   "titulo": "Duraciones del sonido",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "sonidos largos, medios y cortos, introducción intuitiva a la negra y la blanca, y el valor del silencio musical"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "sostiene la duración de un sonido según la indicación visual de la plataforma, representa gráficamente la diferencia entre sonido y silencio, e interpreta esquemas rítmicos sencillos"
+   ],
+   "juegos": "visualizador de ondas de sonido que estira o encoge la figura según la duración emitida.",
+   "analogo": "ficha imprimible opcional con trazos de líneas de diferente longitud para lectura rítmica.",
+   "proposito": "diferenciar la duración temporal de los sonidos asociándolos con representaciones gráficas interactivas y convencionales en la plataforma.",
+   "lenguajes": [
+    "Música"
+   ],
+   "competencias": "sensibilidad auditiva y representación gráfica de la música.",
+   "refuerzaMatematicas": "medición intuitiva del tiempo en segundos y comparación de magnitudes de longitud temporal."
+  },
+  {
+   "id": "u7",
+   "numero": 7,
+   "titulo": "Escenarios de bahareque",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "la arquitectura tradicional en bahareque, nociones de proporción visual y escenografías planas organizadas por capas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "arma la fachada de una casa tradicional con los sellos del lienzo, ubica personajes en proporción adecuada respecto al espacio y presenta una escena respetando el entorno de actuación"
+   ],
+   "juegos": "lienzo con capas y sellos de puertas, ventanas, tejas y personajes para armar y ambientar la escena, que luego se representa como juego dramático.",
+   "analogo": "ficha imprimible opcional con modelos planos de casitas tradicionales para colorear y recortar.",
+   "proposito": "componer escenarios por capas en el lienzo digital, con fondo, plano medio y frente, inspirados en las casas de bahareque de la región, para ambientar pequeñas escenas de juego dramático.",
+   "lenguajes": [
+    "Teatro",
+    "Plástica"
+   ],
+   "competencias": "creación plástica digital y expresión dramática.",
+   "refuerzaMatematicas": "proporciones de alto y ancho entre la casa, las puertas y los personajes, como primera idea intuitiva de escala."
+  },
+  {
+   "id": "u8",
+   "numero": 8,
+   "titulo": "Pliegues y formas geométricas",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "el origami guiado paso a paso, representación de fauna regional, así como el reconocimiento de caras, aristas y vértices en superficies plegadas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "sigue las secuencias de plegado indicadas en la pantalla, comprende la transición entre una superficie plana y una figura con volumen, y describe las características del cuerpo geométrico resultante"
+   ],
+   "juegos": "secuencia de pasos ilustrados en imágenes planas, con la voz del aparato que lee cada paso, y la ficha imprimible con las líneas de plegado.",
+   "analogo": "ficha imprimible opcional con líneas de trazado para realizar ejercicios sencillos de plegado en papel.",
+   "proposito": "explorar la transformación de figuras bidimensionales en estructuras tridimensionales siguiendo en pantalla los pasos ilustrados de un plegado sencillo de papel.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación de la forma tridimensional y coordinación motriz.",
+   "refuerzaMatematicas": "geometrización bidimensional y tridimensional mediante el análisis de caras, aristas y vértices."
+  }
+ ]
+}

@@ -129,7 +129,7 @@ Formato horizontal para proyectar y media carta para imprimir. Cada lámina: ima
 - **Instrucción con ícono:** oreja (`1f442`) y dedo que señala. En la hoja, una sola frase corta: "Escucha y señala con tu compañero".
 - **Imágenes:** 6 cuadros grandes, 2 filas de 3.
   Fila de arriba: pencil, notebook, scissors. Fila de abajo: backpack, book, chair.
-- **Guion del docente:** "Miren su ficha. Voy a decir una palabra en inglés. Entre los dos ponen el dedo sobre el dibujo. Primero uno señala y el otro mira; luego cambian. Listos... **pencil**." Diga cada palabra dos veces y repita si lo piden. Después de cada una: "¿Todos? Muy bien, miremos" (muestre la lámina).
+- **Guion del docente:** "Miren su ficha, porque voy a decir una palabra en inglés para que entre los dos pongan el dedo sobre el dibujo: primero uno señala y el otro mira, y luego cambian; listos... **pencil**." Diga cada palabra dos veces y repita si lo piden. Después de cada una: "¿Todos? Muy bien, miremos" (muestre la lámina).
 - **Clave** (orden de dictado: respuesta): pencil (arriba izquierda) · book (abajo centro) · scissors (arriba derecha) · chair (abajo derecha) · notebook (arriba centro) · backpack (abajo izquierda) · pencil · book.
 - No se califica. Si una pareja duda, el docente dice la palabra con el objeto, no dice la respuesta.
 

@@ -112,7 +112,7 @@ def construir(cart):
         # Guía
         guia = [
             {"tipo": "parrafo", "texto": f"Territorio: {territorio} · Guía: {datos['GUIA']} · Grado: {pensum['gradoNombre']} · Estado: borrador para compartir con docentes, sujeto a su revisión."},
-            {"tipo": "parrafo", "texto": "Cómo se usa: 2 clases, con proyector o sin él. Todo se puede imprimir. Lo que se juega en casa es opcional y no cuenta para la nota."},
+            {"tipo": "parrafo", "texto": "Cómo se usa: 2 clases, con proyector o sin él; además, todo se puede imprimir, y lo que se juega en casa es opcional y no cuenta para la nota."},
             {"tipo": "parrafo", "texto": "Límite: esta secuencia fue diseñada, no medida en aula; el piloto dirá qué ajustar."},
             {"tipo": "parrafo", "texto": f"**Unidad del pensum:** {un['numero']}. {un['titulo']}."},
             {"tipo": "parrafo", "texto": f"**Objetivo (una línea):** {t['objetivo']}"},
@@ -161,7 +161,7 @@ def construir(cart):
                           "opciones": [{"palabra": o[1], "imagen": img(o[0])} for o in it[1]], "respuesta": it[2]})
         clave = ", ".join(str(i[2]) for i in p["items"])
         mats.append(doc(cart, t, "prueba", "prueba", f"El reto de {datos['GUIA']}", f"Prueba del tema · {nombre}", {"proyectar": "todo", "imprimir": "carta", "copias": 1}, [
-            {"tipo": "parrafo", "texto": "La hoja del niño **no tiene casilla de nota ni de puntaje**. La nota la decide el docente en la escala del colegio. La prueba no completa misiones ni abre páginas."},
+            {"tipo": "parrafo", "texto": "La hoja del niño **no tiene casilla de nota ni de puntaje**, porque la nota la decide el docente en la escala del colegio, y la prueba no completa misiones ni abre páginas."},
             {"tipo": "titulo", "texto": f"Mira y encierra: {len(items)} ítems", "nivel": 2},
             {"tipo": "parrafo", "texto": p["intro"]},
             *items,
@@ -169,14 +169,14 @@ def construir(cart):
             {"tipo": "parrafo", "texto": p["hacer"]},
             {"tipo": "casillas", "columnas": ["Lo hizo", "Todavía no"], "filas": p["observar"], "solo": "docente"},
             {"tipo": "titulo", "texto": "Clave del docente", "nivel": 2, "solo": "docente"},
-            {"tipo": "clave", "texto": f"{clave}. Registro opcional por niño: aciertos de {len(items)}. Anote lo que más costó para repasarlo."},
+            {"tipo": "clave", "texto": f"{clave}. Si lo desea, registre por niño los aciertos de {len(items)} y anote lo que más costó, para repasarlo."},
             {"tipo": "titulo", "texto": "Variantes", "nivel": 2, "solo": "docente"},
             {"tipo": "lista", "items": [f"**Sin proyector:** {p['sinProyector']}", "**Quien faltó** la presenta la clase siguiente con la misma hoja, mientras el grupo hace la ficha."], "solo": "docente"},
         ], impresiones=[{"nombre": "Hoja del niño (sin nota ni puntaje)", "incluye": ["item-prueba"], "oculta": ["objetivo"], "copias": 1}, {"nombre": "Clave del docente", "copias": 1}]))
         car = [{"tipo": "consigna", "iconos": [img(c[0]) for c in CARITAS], "texto": "Pinta la carita que muestra cómo te fue", "audio": tts("Pinta la carita que muestra cómo te fue")}]
         for q in t["caritas"]:
             car.append({"tipo": "imagenes", "titulo": q[0], "columnas": 4, "items": [{"imagen": img(q[1]), "palabra": q[0]}] + [{"imagen": c[0], "palabra": c[1]} for c in CARITAS], "etiquetas": False})
-        car.append({"tipo": "guion", "texto": "Lea cada pregunta en voz alta y muestre el dibujo. Cada niño pinta una carita. No hay respuesta buena ni mala; nadie ve la hoja de otro. Da la calcomanía de pensar en lo que aprendí (autoevaluarse)."})
+        car.append({"tipo": "guion", "texto": "Lea cada pregunta en voz alta y muestre el dibujo, para que cada niño pinte una carita; no hay respuesta buena ni mala, y nadie ve la hoja de otro, de modo que al terminar se da la calcomanía de pensar en lo que aprendí (autoevaluarse)."})
         mats.append(doc(cart, t, "caritas", "caritas", f"Hoja de caritas · {nombre}", "Autoevaluación · cada niño la suya", {"proyectar": "solo-consignas", "imprimir": "media-carta", "copias": 2}, car,
                         impresiones=[{"nombre": "Hoja del niño (dos por hoja)", "oculta": ["guion", "docente"], "copias": 2}]))
         c = t["casa"]

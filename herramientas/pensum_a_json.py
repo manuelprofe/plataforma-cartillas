@@ -24,6 +24,7 @@ MATERIAS = {
     'matematicas': {'materia': 'Matemáticas', 'guia': 'Cuadrito', 'cuaderno': 'El cuaderno de Cuadrito'},
     'espanol': {'materia': 'Español', 'guia': 'Renglón', 'cuaderno': 'El cuaderno de Renglón'},
     'ingles': {'materia': 'Inglés', 'guia': 'Postal', 'cuaderno': 'El cuaderno de Postal'},
+    'artistica': {'materia': 'Artística', 'guia': 'Goma', 'cuaderno': 'El cuaderno de Goma'},
 }
 PENSAMIENTOS = {'N': 'Numérico', 'E': 'Espacial', 'M': 'Métrico', 'A': 'Aleatorio', 'V': 'Variacional'}
 JUEGOS_ES = {
@@ -278,16 +279,85 @@ def ingles(texto: str) -> dict[int, dict]:
     return grados
 
 
+# ---------------------------------------------------------------- Artística
+
+def referentes_artistica(cuerpo: str, grado: int) -> list[dict]:
+    """Referentes del MEN por grado (Documento 21 y Bases en transición; Documento 16 en 1.° a 5.°)."""
+    m = re.search(r'\*\*Referentes:\*\*\s*(.+?)(?:\n\n|\n###|$)', cuerpo, re.S)
+    linea = limpiar(m.group(1)) if m else ''
+    if grado == 0:
+        refs = []
+        m21 = re.search(r'Documento 21 \(MEN, 2014\),\s*(pp\.\s*[\d–-]+)', linea)
+        refs.append({
+            'id': 'Doc. 21',
+            'texto': f'El arte en la educación inicial (MEN, 2014), {m21.group(1)}.' if m21 else 'El arte en la educación inicial (MEN, 2014).',
+        })
+        if 'Bases Curriculares' in linea:
+            refs.append({
+                'id': 'Bases 2017',
+                'texto': 'Bases Curriculares para la educación inicial y preescolar (MEN, 2017).',
+            })
+        return refs
+    return [{
+        'id': 'Doc. 16',
+        'texto': linea or 'Documento 16, Orientaciones pedagógicas para la educación artística en básica y media (MEN, 2010).',
+    }]
+
+
+def artistica(texto: str) -> dict[int, dict]:
+    grados: dict[int, dict] = {}
+    for titulo, cuerpo in secciones(texto, '##'):
+        g = grado_de(titulo)
+        if g is None or not re.search(r'### U\d', cuerpo):
+            continue
+        cabecera = cuerpo[:cuerpo.index('### U')]
+        prop = re.search(r'\*\*Propósito:\*\*\s*(.+?)(?:\n\*\*|\n\n|$)', cabecera, re.S)
+        refs = referentes_artistica(cabecera, g)
+        ref_ids = [r['id'] for r in refs]
+        unidades = []
+        for t, c in secciones(cuerpo, '###'):
+            m = re.match(r'U(\d+) · (.+)', t)
+            if not m:
+                continue
+            n = int(m.group(1))
+            meta = re.search(r'^\*4P: P(\d) · 3P: P(\d) · Lenguajes?: ([^*]+)\*', c, re.M)
+            f = campos(c)
+            lenguajes = [limpiar(x) for x in re.split(r'[,/]\s*', meta.group(3)) if limpiar(x)] if meta else []
+            unidades.append({
+                'id': f'u{n}',
+                'numero': n,
+                'titulo': limpiar(m.group(2)),
+                'periodo': {'4': int(meta.group(1)), '3': int(meta.group(2))} if meta else
+                           {'4': periodo_de_unidad(n, 8, 4), '3': periodo_de_unidad(n, 8, 3)},
+                'temas': lista(f.get('Temas', '')),
+                'dba': ref_ids,
+                'desempenos': lista(f.get('Desempeños', '')),
+                'juegos': limpiar(f.get('En la plataforma', '')),
+                'analogo': limpiar(f.get('Alternativa análoga', '')),
+                **({'proposito': limpiar(f['Propósito'])} if 'Propósito' in f else {}),
+                **({'lenguajes': lenguajes} if lenguajes else {}),
+                **({'competencias': limpiar(f['Competencias'])} if 'Competencias' in f else {}),
+                **({'refuerzaMatematicas': limpiar(f['Refuerza matemáticas'])} if 'Refuerza matemáticas' in f else {}),
+            })
+        grados[g] = {
+            'proposito': limpiar(prop.group(1)) if prop else '',
+            'dba': refs,
+            'ebc': 'Orientaciones pedagógicas para la educación artística en básica y media (Documento 16, MEN, 2010): sensibilidad, apreciación estética y comunicación.' if g else '',
+            'unidades': unidades,
+        }
+    return grados
+
+
 # ---------------------------------------------------------------- Salida
 
 def version_de(texto: str) -> str:
-    m = re.search(r'Versión (\d+)[^·,\n]*[·,]\s*(\d+ de \w+ de \d{4})', texto)
+    m = re.search(r'Versión (\d+)[^\n]*?[·,]\s*(\d+ de \w+ de \d{4})', texto)
     return f'Versión {m.group(1)} · {m.group(2)}' if m else 'Versión 1'
 
 
 def main() -> int:
     revisar = '--revisar' in sys.argv
-    lectores = {'matematicas': matematicas, 'espanol': espanol, 'ingles': ingles}
+    lectores = {'matematicas': matematicas, 'espanol': espanol, 'ingles': ingles, 'artistica': artistica}
     catalogo = []
     avisos = []
     for clave, leer in lectores.items():

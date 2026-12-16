@@ -1,0 +1,244 @@
+{
+ "cartilla": "artistica-0",
+ "materia": "Artística",
+ "grado": 0,
+ "gradoNombre": "Transición",
+ "guia": "Goma",
+ "titulo": "El cuaderno de Goma · Transición",
+ "fuente": "Contenidos programáticos de Artística · Versión 1 · 8 de diciembre de 2026",
+ "proposito": "propiciar la exploración libre de los lenguajes artísticos a través del juego y el movimiento, afianzando la motricidad fina, la discriminación sensorial y la expresión de vivencias cotidianas.",
+ "dba": [
+  {
+   "id": "Doc. 21",
+   "texto": "El arte en la educación inicial (MEN, 2014), pp. 11–22."
+  },
+  {
+   "id": "Bases 2017",
+   "texto": "Bases Curriculares para la educación inicial y preescolar (MEN, 2017)."
+  }
+ ],
+ "ebc": "",
+ "unidades": [
+  {
+   "id": "u1",
+   "numero": 1,
+   "titulo": "Trazos libres y mi cuerpo",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "el cuerpo en el espacio, huellas, garabateo libre, líneas gruesas y delgadas, junto con la noción del contorno propio"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "dibuja su cuerpo reconociendo sus partes principales, explora trazos libres en el lienzo digital usando diferentes grosores de pincel y sigue instrucciones de movimiento corporal mediante juegos ritmados"
+   ],
+   "juegos": "lienzo digital con pinceles gruesos y sellos dinámicos.",
+   "analogo": "ficha imprimible opcional para trazar contornos a mano alzada sobre papel.",
+   "proposito": "explorar el movimiento corporal y el trazo libre sobre el lienzo digital para afianzar el esquema corporal y la orientación en la pantalla.",
+   "lenguajes": [
+    "Plástica",
+    "Expresión corporal"
+   ],
+   "competencias": "sensibilidad y expresión corporal.",
+   "refuerzaMatematicas": "nociones espaciales como arriba, abajo, dentro y fuera, al igual que la correspondencia entre el propio cuerpo y el plano visual."
+  },
+  {
+   "id": "u2",
+   "numero": 2,
+   "titulo": "El color de mi entorno",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "colores primarios, mezclas sencillas y elementos del entorno natural de Norte de Santander, como flores, frutas y hojas de café"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "nombra y selecciona colores para rellenar figuras sencillas en pantalla, agrupa elementos visuales por su tonalidad y expresa agrado al explorar combinaciones de color en su lienzo interactivo"
+   ],
+   "juegos": "paleta interactiva de balde de pintura digital para colorear mariposas y frutas regionales.",
+   "analogo": "ficha imprimible opcional para colorear con crayolas o agrupar elementos recolectados en el entorno.",
+   "proposito": "identificar y agrupar colores primarios y secundarios presentes en la naturaleza y en los objetos cotidianos dentro del entorno digital.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación estética y sensibilidad visual.",
+   "refuerzaMatematicas": "clasificación y aglomeración por atributos visuales como color y forma."
+  },
+  {
+   "id": "u3",
+   "numero": 3,
+   "titulo": "Sonidos y ritmos de la tierra",
+   "periodo": {
+    "4": 2,
+    "3": 1
+   },
+   "temas": [
+    "sonidos de la naturaleza como el río, los pájaros y el viento, el pulso natural, instrumentos regionales como tambora y maracas, combinados con ruidos y silencios"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "diferencia sonidos fuertes y suaves, sigue el pulso marcando toques en la pantalla junto con la plataforma y reproduce secuencias rítmicas de dos golpes"
+   ],
+   "juegos": "módulo Banda de Goma con timbres de tambora y maracas.",
+   "analogo": "ficha imprimible opcional con esquemas de marcación rítmica para acompañar sonoridades caseras.",
+   "proposito": "percibir, diferenciar y reproducir sonidos del entorno natural junto a ritmos sencillos mediante herramientas digitales de percusión.",
+   "lenguajes": [
+    "Música"
+   ],
+   "competencias": "sensibilidad auditiva y comunicación sonora.",
+   "refuerzaMatematicas": "conteo oral de golpes del 1 al 5 y seriación rítmica elemental."
+  },
+  {
+   "id": "u4",
+   "numero": 4,
+   "titulo": "Sombras y personajes",
+   "periodo": {
+    "4": 2,
+    "3": 2
+   },
+   "temas": [
+    "juego de sombras proyectadas en pantalla, gestos faciales, imitación de animales del monte colombiano, así como variaciones entre voces agudas y graves"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "representa personajes sencillos mediante gestos e interacción táctil, participa con entusiasmo en dinámicas colectivas de sombras digitales y modula el tono de su voz según el personaje asignado"
+   ],
+   "juegos": "teatro digital de sombras interactivo con figuras de la fauna del Catatumbo.",
+   "analogo": "ficha imprimible opcional con siluetas para recortar y proyectar manualmente.",
+   "proposito": "explorar la representación del cuerpo y la gestualidad a través del teatro digital de sombras y la simulación de personajes imaginarios.",
+   "lenguajes": [
+    "Teatro",
+    "Juego dramático"
+   ],
+   "competencias": "comunicación dramática y expresión simbólica.",
+   "refuerzaMatematicas": "reconocimiento de siluetas geométricas y comparación de tamaños entre grande y pequeño."
+  },
+  {
+   "id": "u5",
+   "numero": 5,
+   "titulo": "Movimientos y rondas",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "rondas infantiles colombianas, lateralidad imitativa, giros y desplazamientos organizados en círculo o en fila"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "se desplaza coordinadamente al ritmo de una ronda tradicional presentada en pantalla, ajusta sus movimientos al ritmo colectivo y sigue secuencias sencillas de movimiento"
+   ],
+   "juegos": "animaciones interactivas con Goma marcando los pasos de la ronda.",
+   "analogo": "guía impresa opcional con el trazado del camino de la ronda para recorrer en el aula.",
+   "proposito": "coordinar desplazamientos e imitaciones motrices guiados por animaciones interactivas al ritmo de rondas tradicionales de la región.",
+   "lenguajes": [
+    "Danza",
+    "Expresión corporal"
+   ],
+   "competencias": "sensibilidad quinestésica y expresión corporal.",
+   "refuerzaMatematicas": "patrones de movimiento repetitivo como adelante-atrás e izquierda-derecha, reforzando la seriación."
+  },
+  {
+   "id": "u6",
+   "numero": 6,
+   "titulo": "Manos a la pintura",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "contrastes visuales entre liso y rugoso, estampado con sellos digitales, mezclas sobre la superficie e integración cromática libre"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "utiliza sellos digitales para crear composiciones visuales, describe las diferencias de textura observadas en pantalla y selecciona herramientas según el efecto que desea lograr"
+   ],
+   "juegos": "lienzo digital dotado con catálogo de sellos de personajes y elementos regionales.",
+   "analogo": "ficha imprimible opcional para estampar huellas o formas simples sobre papel.",
+   "proposito": "experimentar con diversas texturas visuales y estampados digitales para componer creaciones plásticas bidimensionales en la plataforma.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación estética y manipulación de herramientas creativas.",
+   "refuerzaMatematicas": "correspondencia uno a uno mediante el sellado y noción de superficie plana."
+  },
+  {
+   "id": "u7",
+   "numero": 7,
+   "titulo": "Historias teatrales",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "personajes digitales articulados, diálogo entre figuras, escenarios de bahareque y narración oral guiada"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "sostiene un diálogo utilizando su personaje digital en pantalla, participa en la caracterización visual del escenario y escucha con atención las presentaciones de sus compañeros"
+   ],
+   "juegos": "escenario teatral interactivo para mover y animar personajes con toques directos.",
+   "analogo": "ficha imprimible opcional con títeres de dedo en papel para recortar y armar.",
+   "proposito": "manipular personajes digitales e interconectarlos en pantalla para escenificar relatos cortos inspirados en la narrativa oral de la región.",
+   "lenguajes": [
+    "Teatro",
+    "Plástica"
+   ],
+   "competencias": "comunicación dramática y creación plástica digital.",
+   "refuerzaMatematicas": "secuencia temporal narrativa estructurada en inicio, nudo y desenlace, afianzando nociones de antes y después."
+  },
+  {
+   "id": "u8",
+   "numero": 8,
+   "titulo": "El gran lienzo del aula",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "composición digital compartida, integración de formas simples y recopilación del portafolio personal en la galería digital"
+   ],
+   "dba": [
+    "Doc. 21",
+    "Bases 2017"
+   ],
+   "desempenos": [
+    "realiza composiciones en pantalla agregando elementos propios, aporta sus trazos al lienzo digital del grupo y expresa sus ideas sobre las obras creadas durante el año"
+   ],
+   "juegos": "lienzo interactivo amplio asistido por voz y guardado automático en la galería personal.",
+   "analogo": "ficha imprimible opcional en PDF con guía de doblado en papel para integrar a la muestra personal.",
+   "proposito": "consolidar los aprendizajes del año mediante la creación de una gran obra digital colectiva que integre el trazo libre y figuras geométricas ensambladas.",
+   "lenguajes": [
+    "Plástica",
+    "Integración de lenguajes"
+   ],
+   "competencias": "comunicación y apreciación estética colectiva.",
+   "refuerzaMatematicas": "geometrización básica del espacio visual mediante la identificación de triángulos y rectángulos."
+  }
+ ]
+}

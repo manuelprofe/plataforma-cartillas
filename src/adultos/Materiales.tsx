@@ -10,6 +10,7 @@ import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, elegirCar
 import { useDuracion } from '../materiales/duracion';
 import { navegar } from '../navegacion';
 import { armarConTema, MisPlaneaciones, RUTA_ARMAR } from '../armador/Armador';
+import { abrirFichasConTema, RUTA_FICHAS } from '../armador/fichas/ruta';
 import { idHojaActividad, PLANTILLAS_ACTIVIDAD } from '../armador/hojaActividad';
 import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido } from '../pensum/datos';
 import { ElegirPensum } from '../pensum/ElegirPensum';
@@ -221,6 +222,9 @@ export function Planear() {
         <p className="sec">Elija la duración, cuántas actividades y el tema para armar su ficha de clase en el formato del colegio, lista para imprimir o descargar en Word.</p>
         <div className="mat-acciones">
           <Boton variante="primario" icono="planear" ruta={RUTA_ARMAR}>
+            Armar planeación
+          </Boton>
+          <Boton variante="secundario" icono="imprimir" ruta={RUTA_FICHAS}>
             Armar una ficha
           </Boton>
           <Boton variante="secundario" icono="calendario" ruta="/docente/calendario">
@@ -416,6 +420,9 @@ export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: str
             <div className="mat-acciones">
               <Boton variante="primario" icono="planear" onClick={() => armarConTema(p.cartilla, un.id)}>
                 Armar la clase de este tema
+              </Boton>
+              <Boton icono="imprimir" onClick={() => abrirFichasConTema(p.cartilla, un.id)}>
+                Fichas del tema
               </Boton>
               <Boton icono="juegos" ruta={`/docente/juegos?materia=${encodeURIComponent(p.materia)}&grado=${p.grado}`}>
                 Juegos de {p.materia.toLowerCase()} {p.gradoNombre}

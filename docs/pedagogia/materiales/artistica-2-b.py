@@ -1,0 +1,363 @@
+# Materiales del docente de Educación Artística · Grado 2.º · Periodos 3 y 4 (El cuaderno de Goma).
+# Solo datos: herramientas/materiales_unidad.py los vuelve documentos de la plataforma.
+# Momento de clase: (minutos, "**Título.** qué se hace", ritmo, material, qué observar, sin proyector[, materiales que abre]).
+# Ítem del reto: (lo que dice el docente, [(imagen, nombre) x 3 o 4], número de la respuesta).
+# Borrador para revisión de docentes; nada aquí afirma resultados medidos.
+
+GUIA = "Goma"
+IMAGEN_GUIA = "personajes/goma-saludar.webp"
+TERRITORIO = "Goma, página 1"
+HORA_TIPO = ("Clase de 45 minutos para segundo grado: 5 saludo y activación motriz · 10 vivencia corporal o rítmica (hacer) · "
+             "10 observación guiada o láminas (mirar) · 10 trabajo práctico en parejas o ficha en papel · 5 decir (expresión verbal) · "
+             "5 cierre con caritas de autoevaluación. El arte en segundo profundiza en la composición con patrones, la métrica musical como agrupación y el relato dramático secuencial. "
+             "Las calcomanías del docente (participar, crear con entusiasmo y colaborar) se registran en la lista impresa del grupo.")
+
+TEMAS = [
+    # ------------------------------------------------------------------ 5. Pintura por números
+    {
+        "id": "pintura", "unidad": "u5", "territorio": "Goma, periodo 3 · Colores y paisajes de Norte de Santander", "nombre": "Pintura por números", "titulo": "Operaciones aritméticas, campos de color y paleta ampliada",
+        "objetivo": "que el niño aplique relaciones aritméticas sencillas (sumas y restas hasta 20) para resolver los códigos numéricos de un lienzo o ficha, delimitando campos de color con precisión.",
+        "palabras": [
+            ("código numérico", "iconos/1f3a8.svg", "Número que asigna un color específico a cada zona del dibujo"),
+            ("campo de color", "iconos/1f5bc.svg", "Área delimitada por bordes que se pinta de un solo tono"),
+            ("cálculo mental", "iconos/1f4a1.svg", "Resolver operaciones sencillas para descubrir el color exacto"),
+            ("paleta ampliada", "iconos/1f3a8.svg", "Variedad de tonos primarios, secundarios y matices de la naturaleza"),
+            ("delimitación", "iconos/270f.svg", "Respetar los bordes y contornos de cada superficie pintada"),
+        ],
+        "frases": [
+            "\"Si 5 + 3 es igual a 8, buscamos en la paleta el número 8 que corresponde al color verde del frailejón.\"",
+            "\"Pinta con cuidado cada campo de color sin salirte de los bordes marcados.\"",
+            "\"Resuelve primero las sumas en tu mente antes de elegir la crayola o pincel.\"",
+            "\"Observa cómo la combinación de áreas de color revela el paisaje del páramo de Santurbán.\"",
+        ],
+        "errores": [
+            ("Colorea una zona sin resolver primero la operación matemática", "Impulsividad al pintar sin consultar la clave numérica", "Muestre la regla: 'primero sumo en voz alta, luego busco el color asignado'."),
+            ("Se sale repetidamente de los contornos al aplicar la crayola", "Falta de control visomotriz en espacios reducidos", "Enseñe a pintar bordeando primero el contorno interno y rellenando el centro después."),
+            ("Confunde los resultados numéricos con los códigos de color", "Pérdida de concentración en la tabla de equivalencias", "Utilice una paleta impresa visible con el número y una mancha del color correspondiente."),
+        ],
+        "entorno": [
+            "Los tonos verdes del páramo de Santurbán y los cultivos de café en Arboledas y Salazar.",
+            "Los murales coloridos y obras de arte público en las calles de Los Patios y Cúcuta.",
+            "Las actividades de pintura e ilustraciones por claves numéricas en los cuadernos escolares.",
+            "Los colores de las frutas y flores del mercado de Pamplona.",
+        ],
+        "viene": "el tema \"Mosaicos de colores\" del periodo 1 (patrones de color y delimitación en cuadrícula).",
+        "prepara": "el tema \"Paisaje y perspectiva\" de tercero (planos de horizonte, profundidad y mezclas de color).",
+        "misiones": {},
+        "juegosAula": [
+            "**El cálculo del color:** el docente muestra una suma en el tablero (ej: 4+2); los niños gritan '¡6!' y levantan el color asignado.",
+            "**Pintores en relevos:** en parejas, un niño calcula la suma y el otro busca y pinta el campo de color correspondiente en la lámina.",
+            "**Cazadores de códigos:** buscan en el salón objetos numerados y dicen de qué color debería pintarse cada uno según la clave."
+        ],
+        "laminas": "Una lámina ilustrada con un paisaje por áreas numeradas, una paleta con códigos (1=azul, 2=verde, 3=amarillo, 4=rojo) y ejemplos de cálculo aditivo.",
+        "clases": {
+            1: {"titulo": "Clase 1: resolviendo la clave numérico-cromática", "momentos": [
+                (5, "**Saludo matemático.** Resolver sumas rápidas con los dedos y nombrar el color del objeto del salón que tenga ese número", "hacer", "Voz del docente", "Agilidad en el cálculo mental", "Igual"),
+                (10, "**Taller de pintura con claves.** En parejas, resolver 4 sumas en una plantilla y seleccionar la crayola correspondiente", "hacer", "Plantillas numeradas, crayolas", "Asociación directa entre el resultado matemático y el color", "Igual: taller plástico", ["guia"]),
+                (10, "**Láminas de pintura por números.** Observación de ilustraciones del páramo delimitadas en campos numerados", "mirar", "Láminas de pintura", "Discriminación visual de bordes y códigos", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"Calcula y colorea el páramo\"** en parejas", "hacer", "Ficha 1, colores", "Precisión al calcular sumas y aplicar el color", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"Para pintar el árbol sumé 6 + 4 = 10 y elegí el color...\"", "decir", "Ficha terminada", "Explicación verbal de la resolución del código", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Evaluación de la precisión en el cálculo y el pintar", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: completando la obra y el reto", "momentos": [
+                (5, "**Juego de paleta activa.** Levantarse al oír el número del color que diga el docente tras una adición verbal", "hacer", "Cuerpo y voz", "Atención auditiva y respuesta motriz", "Igual"),
+                (10, "**Composición de obra completa.** Pintar en parejas el dibujo del frailejón resolviendo restas y sumas combinadas hasta 20", "hacer", "Crayolas, hojas de diseño", "Rellenado uniforme de campos sin salirse de los contornos", "Igual: laboratorio visual"),
+                (10, "**Ficha 2 \"El código del paisaje\"** en parejas", "hacer", "Ficha 2, crayolas", "Resolución de operaciones y delimitación visual", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de pintura por números)", "mirar", "Tarjetas o proyector", "Registro en hoja de respuesta", "Lectura del docente y gráficos en tablero", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al niño que resuelva la suma 7+5 e indique qué zona de la imagen debe pintarse", "decir", "Ficha de evaluación, crayolas", "Precisión en el cálculo aditivo y selección cromática", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota familiar", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "Calcula y colorea el páramo", "consigna": "Resuelve las sumas en cada zona y pinta según la clave: 5=azul, 8=verde, 10=amarillo, 12=rojo", "iconos": ["iconos/1f3a8.svg", "iconos/270f.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f3a8.svg", "clave: 5=azul, 8=verde"), ("iconos/1f5bc.svg", "paisaje del páramo")]}],
+             "guion": "\"Sumen los números de cada campo para pintar de verde frailejón si la suma da 8, y comprueben los resultados con su compañero antes de usar el color.\"",
+             "clave": "Cálculo mental exacto y aplicación del color respetando los campos delimitados."},
+            {"titulo": "El código del paisaje", "consigna": "Resuelve las restas sencillas para descubrir el color de los animales y flores de Norte de Santander", "iconos": ["iconos/1f5bc.svg", "iconos/1f4a1.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f4a1.svg", "cálculo de restas"), ("iconos/1f5bc.svg", "fauna y flora regional")]}],
+             "guion": "\"Resten para hallar el código secreto, de modo que si 10 - 4 es 6 busquen el número 6 en la paleta para pintar la flor, ayudándose en parejas.\"",
+             "clave": "Resolución de operaciones aditivas y coloreado sin rebasar las líneas divisorias."},
+        ],
+        "decir": {"titulo": "El secreto de los colores", "consigna": "Muestra tu obra a tu compañero y explícale cómo descubriste el color de una zona haciendo una suma.", "iconos": ["iconos/1f3a8.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"Sumé 4 más 4 y me dio 8, que es el verde del paisaje.\"", "\"Respeté todos los bordes de la figura al aplicar la crayola.\"", "\"Mi obra del páramo tiene cuatro colores distintos segun la clave.\""],
+                  "turnos": "Un niño señala un campo de color y explica la operación realizada mientras su compañero verifica en la clave si es correcto, y luego intercambian.",
+                  "docente": "Evalúe la integración entre el cálculo mental y el control visomotriz en la delimitación plástica."},
+        "prueba": {"intro": "Goma nos invita a pintar con números y sumas en esta prueba que evalúa lo aprendido sobre claves cromáticas y cálculo visual, mientras el docente lee cada pregunta dos veces.",
+                   "items": [
+                       ("Encierra la imagen que representa un campo de color delimitado por bordes", [("iconos/1f5bc.svg", "campo delimitado"), ("iconos/1f58d.svg", "puntos sueltos"), ("iconos/circulo.svg", "círculo")], 1),
+                       ("Encierra la paleta con la clave numérica que asigna colores a los números", [("iconos/1f3a8.svg", "paleta numerada"), ("iconos/1f5fa.svg", "mapa"), ("iconos/1f941.svg", "tambor")], 1),
+                       ("Si 6 + 4 = 10 (amarillo), encierra el lápiz que pinta el campo correcto", [("iconos/270f.svg", "lápiz amarillo"), ("iconos/1f443.svg", "huella"), ("iconos/rectangulo.svg", "recta")], 1),
+                       ("Encierra la bombilla que representa el cálculo mental para resolver el código", [("iconos/1f4a1.svg", "cálculo mental"), ("iconos/1f3b6.svg", "notas"), ("iconos/cuadrado.svg", "cuadrado")], 1),
+                       ("Encierra la obra pintada respetando los contornos sin salirse de las líneas", [("iconos/1f5bc.svg", "obra precisa"), ("iconos/1f58d.svg", "rayón fuera"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra la paleta ampliada con diversos tonos de la naturaleza nortesantandereana", [("iconos/1f3a8.svg", "paleta ampliada"), ("iconos/1f550.svg", "reloj"), ("iconos/1f483.svg", "danza")], 1),
+                   ],
+                   "hacer": "Pida al niño que resuelva en voz alta 5+5 e indique en una ficha qué color corresponde según una tabla donde 10 es azul.",
+                   "observar": ["1 · Resuelve correctamente la adición mental", "2 · Asocia el resultado con la clave de color", "3 · Colorea respetando el límite geométrico"],
+                   "sinProyector": "Utilice láminas impresas con áreas numeradas y crayolas de colores primarios y secundarios."},
+        "caritas": [("¿Resolví las sumas y restas para encontrar los colores?", "iconos/1f4a1.svg"), ("¿Pinté dentro de los bordes sin salirme de las líneas?", "iconos/1f5bc.svg"), ("¿Ayudé a mi compañero a verificar las claves?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Aplicamos el cálculo mental para resolver códigos numéricos en la pintura por números, delimitando paisajes regionales.",
+                 "palabras": [("código", "iconos/1f3a8.svg"), ("cálculo", "iconos/1f4a1.svg"), ("campo de color", "iconos/1f5bc.svg")],
+                 "invitacion": "Creen un dibujo en casa dividiéndolo en 3 zonas numeradas y jueguen a adivinar el color resolviendo sumas sencillas."},
+    },
+    # ------------------------------------------------------------------ 6. Duraciones del sonido
+    {
+        "id": "duraciones", "unidad": "u6", "territorio": "Goma, periodo 3 · Sonidos y paisajes de Norte de Santander", "nombre": "Duraciones del sonido", "titulo": "Sonidos largos, cortos, la negra, la blanca y el silencio",
+        "objetivo": "que el niño diferencie auditiva y gráficamente la duración temporal de los sonidos (largos, medios, cortos), reconociendo intuitivamente la negra, la blanca y el silencio musical.",
+        "palabras": [
+            ("sonido largo", "iconos/1f3b6.svg", "Sonido que se sostiene prolongadamente en el tiempo"),
+            ("sonido corto", "iconos/1f3b6.svg", "Impulso sonoro breve y rápido"),
+            ("blanca", "iconos/1f3b6.svg", "Figura musical que dura dos tiempos de sostenido"),
+            ("negra", "iconos/1f3b6.svg", "Figura musical que dura un tiempo de pulso"),
+            ("silencio musical", "iconos/1f550.svg", "Pausa o ausencia de sonido durante el tiempo musical"),
+        ],
+        "frases": [
+            "\"El silbato de la locomotora de Cúcuta emite un sonido largo que sostenemos contando uno, dos.\"",
+            "\"El chocar de dos piedras del río Pamplonita produce un sonido corto e instantáneo.\"",
+            "\"La blanca dura dos tiempos continuos; la negra dura solo un impulso de pulso.\"",
+            "\"Guardamos silencio completo haciendo un gesto de pausa cuando aparece el símbolo del silencio.\"",
+        ],
+        "errores": [
+            ("Confunde la duración (largo/corto) con la intensidad (fuerte/suave)", "Asociación incorrecta entre volumen y tiempo", "Demuestre con una flauta o silbato: un sonido suave pero muy largo, y uno muy fuerte pero cortito."),
+            ("Corta el sonido de la figura blanca antes de cumplir los dos tiempos completos", "Impaciencia motriz al sostener el tono", "Haga trazar con el dedo en el aire una línea continua contando 'uuu-nooo, dooos' sin despegar la mano."),
+            ("No respeta el silencio y sigue percutiendo fuera del tiempo", "Dificultad para inhibir la respuesta motriz", "Enseñe el juego de la estatua musical: al mostrar el icono de silencio, las manos van quietas sobre los muslos."),
+        ],
+        "entorno": [
+            "El sonido largo del viento en los cerros de Pamplonita y las lomas de Los Patios.",
+            "Los cantos y gorjeos cortos de los pájaros en los árboles del parque Santander en Cúcuta.",
+            "El sonido prolongado de la campana de la iglesia colonial de Pamplona.",
+            "Las pausas y silencios en las canciones y rondas tradicionales de la escuela.",
+        ],
+        "viene": "el tema \"Compases y sumas\" del periodo 1 (agrupación de impulsos en compases de 2 y 3 tiempos).",
+        "prepara": "el tema \"Fracciones sonoras\" de tercero (redonda, blanca, negra, corcheas y fraccionamiento del tiempo).",
+        "misiones": {},
+        "juegosAula": [
+            "**El resorte sonoro:** los niños estiran sus brazos al oír un tono largo (blanca) y dan un aplauso seco al oír uno corto (negra).",
+            "**Caminantes del tiempo:** caminan lento dando pasos de dos tiempos para la blanca y pasos rápidos de un tiempo para la negra.",
+            "**El semáforo del silencio:** la luz verde indica cantar, la luz roja indica silencio absoluto sin mover ningún instrumento."
+        ],
+        "laminas": "Una lámina ilustrada con trazos de líneas de diferente longitud (largas y cortas), figuras de negra, blanca y símbolo de silencio.",
+        "clases": {
+            1: {"titulo": "Clase 1: midiendo sonidos largos y cortos", "momentos": [
+                (5, "**Saludo sonoro.** Sostener el sonido de la vocal 'A' mientras el docente mantenga la mano arriba", "hacer", "Voz", "Control del aliento y percepción de duración", "Igual"),
+                (10, "**Vivencia gráfica del tiempo.** Trazar líneas largas sostenidas y puntos cortos en una hoja según el sonido del triángulo o flauta", "hacer", "Hojas, crayolas, triángulo musical", "Representación gráfica de la magnitud temporal", "Igual: taller auditivo", ["guia"]),
+                (10, "**Láminas de duraciones.** Observación de trazos largos (blanca), cortos (negra) y pausas (silencio)", "mirar", "Láminas de duraciones", "Discriminación visual de figuras de duración", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"Líneas de sonido\"** en parejas", "hacer", "Ficha 1, colores", "Lectura gráfica de duraciones continuas y cortas", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"El sonido de la campana es largo porque dura... tiempos\"", "decir", "Trazos de la ficha", "Verbalización de la duración temporal", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Evaluación de la discriminación auditiva", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: la blanca, la negra y el reto", "momentos": [
+                (5, "**Ronda de la blanca y la negra.** Dar un paso largo de 2 tiempos y dos pasos cortos de 1 tiempo al ritmo del tambor", "hacer", "Tambor y cuerpo", "Coordinación motriz con las figuras musicales", "Igual"),
+                (10, "**Ejecución de partitura gráfica.** En parejas, tocar con claves una secuencia: blanca (2t), negra (1t), negra (1t), silencio (1t)", "hacer", "Claves, panderos, hojas de ritmo", "Interpretación precisa de sonidos y pausas", "Igual: laboratorio rítmico"),
+                (10, "**Ficha 2 \"Pistas musicales y silencios\"** en parejas", "hacer", "Ficha 2, crayolas", "Asociación entre figuras musicales y tiempos de duración", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de duraciones y silencios)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura del docente y demostración sonora", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al estudiante que percuta una blanca (sostenida 2 tiempos) y una negra (1 tiempo) respetando la pausa", "decir", "Claves, lista de cotejo", "Diferenciación exacta entre blanca, negra y silencio", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota familiar", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "Líneas de sonido", "consigna": "Traza una línea larga con azul para los sonidos prolongados y puntos rojos para los sonidos cortos", "iconos": ["iconos/1f3b6.svg", "iconos/270f.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f3b6.svg", "sonido largo (azul)"), ("iconos/1f3b6.svg", "sonidos cortos (rojo)")]}],
+             "guion": "\"Escuchen los sonidos del docente para trazar una línea azul si el sonido es largo como la campana, o hacer puntos rojos junto a su compañero si es corto como la palmada.\"",
+             "clave": "Representación gráfica correcta según la longitud temporal del estímulo auditivo."},
+            {"titulo": "Pistas musicales y silencios", "consigna": "Une la figura de la blanca con 2 tiempos, la negra con 1 tiempo y el silencio con la pausa", "iconos": ["iconos/1f3b6.svg", "iconos/1f550.svg"],
+             "imagenes": [{"columnas": 3, "items": [("iconos/1f3b6.svg", "blanca (2 tiempos)"), ("iconos/1f3b6.svg", "negra (1 tiempo)"), ("iconos/1f550.svg", "silencio (pausa)")]}],
+             "guion": "\"Unan cada figura con su duración recordando que la blanca se sostiene dos tiempos y el silencio significa quedarse quietecitos, y luego revisen en parejas.\"",
+             "clave": "Asociación precisa entre la convención gráfica y el valor temporal de la figura."},
+        ],
+        "decir": {"titulo": "Lectura de duraciones", "consigna": "Lee con tu voz la secuencia de tu ficha usando 'uuu-no' para sonidos largos y 'ta' para cortos frente a tu compañero.", "iconos": ["iconos/1f3b6.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"La blanca dura dos tiempos continuos de sonido.\"", "\"La negra es un sonido corto de un solo pulso.\"", "\"En el silencio guardamos pausa sin tocar los instrumentos.\""],
+                  "turnos": "Un niño interpreta la secuencia gráfica vocalmente mientras su compañero señala qué figura corresponde a cada sonido, y luego intercambian.",
+                  "docente": "Observe la capacidad de mantener la continuidad del sonido largo y el respeto estricto del silencio."},
+        "prueba": {"intro": "Goma nos invita a escuchar y medir las duraciones en esta prueba que evalúa el reconocimiento de sonidos largos, cortos y silencios, mientras el docente lee cada ítem dos veces.",
+                   "items": [
+                       ("Encierra la imagen que representa un sonido largo y continuado", [("iconos/1f3b6.svg", "sonido largo"), ("iconos/1f58d.svg", "puntos cortos"), ("iconos/circulo.svg", "círculo")], 1),
+                       ("Encierra el reloj que representa el valor del silencio musical o pausa", [("iconos/1f550.svg", "silencio pausa"), ("iconos/1f941.svg", "tambor"), ("iconos/1f3a8.svg", "paleta")], 1),
+                       ("Encierra la figura de la blanca que se sostiene durante dos tiempos", [("iconos/1f3b6.svg", "figura blanca"), ("iconos/1f4a1.svg", "bombilla"), ("iconos/rectangulo.svg", "recta")], 1),
+                       ("Encierra la figura de la negra que equivale a un solo impulso de pulso", [("iconos/1f3b6.svg", "figura negra"), ("iconos/1f5fa.svg", "mapa"), ("iconos/cuadrado.svg", "cuadrado")], 1),
+                       ("Encierra los puntos que representan una serie de sonidos cortos y rápidos", [("iconos/1f3b6.svg", "sonidos cortos"), ("iconos/1f483.svg", "danza"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra la traza gráfica que muestra la diferencia entre sonido y silencio", [("iconos/1f3b6.svg", "trazo y pausa"), ("iconos/1f3e0.svg", "casa"), ("iconos/270f.svg", "lápiz")], 1),
+                   ],
+                   "hacer": "Pida al estudiante que emita con la voz un sonido de 2 tiempos sostenidos y luego dé una palmada corta de 1 tiempo.",
+                   "observar": ["1 · Sostiene la vocal continuamente durante el conteo de 2 tiempos", "2 · Ejecuta la palmada de forma breve e instantánea", "3 · Demuestra control en el paso al silencio"],
+                   "sinProyector": "Utilice instrumentos de percusión de la escuela como claves, panderetas o silbatos."},
+        "caritas": [("¿Diferencio sonidos largos de sonidos cortos?", "iconos/1f3b6.svg"), ("¿Reconozco el valor de la blanca, la negra y el silencio?", "iconos/1f550.svg"), ("¿Respeté los silencios en los ejercicios grupales?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Diferenciamos la duración temporal de los sonidos (largos, cortos), reconocimos la blanca, la negra y la importancia del silencio musical.",
+                 "palabras": [("duración", "iconos/1f3b6.svg"), ("blanca", "iconos/1f3b6.svg"), ("silencio", "iconos/1f550.svg")],
+                 "invitacion": "Escuchen los ruidos de la casa o la calle y jueguen a clasificar cuál es largo (viento, pitido) y cuál es corto (gota, golpeteo)."},
+    },
+    # ------------------------------------------------------------------ 7. Escenarios de bahareque
+    {
+        "id": "escenarios", "unidad": "u7", "territorio": "Goma, periodo 4 · Arquitectura y teatro de Norte de Santander", "nombre": "Escenarios de bahareque", "titulo": "Composición por capas: fondo, plano medio, frente y proporción",
+        "objetivo": "que el niño componga escenarios planos en 3 capas (fondo, plano medio, frente) inspirados en las casas de bahareque de Pamplona y Salazar, manteniendo proporciones de escala entre la casa y los personajes para dramatizar historias.",
+        "palabras": [
+            ("bahareque", "iconos/1f3e0.svg", "Técnica tradicional de construcción con barro, caña y madera"),
+            ("capa de fondo", "iconos/1f5bc.svg", "Superficie posterior que muestra las montañas o el cielo"),
+            ("plano medio", "iconos/1f3e0.svg", "Espacio donde se ubica la estructura de la casa y puertas"),
+            ("primer plano", "iconos/1f3ad.svg", "Zona del frente donde se mueven los personajes de la escena"),
+            ("proporción", "iconos/rectangulo.svg", "Relación adecuada de tamaño entre la casa, las ventanas y las figuras humanas"),
+        ],
+        "frases": [
+            "\"Colocamos las montañas del Catatumbo en la capa de fondo y la fachada de bahareque en el plano medio.\"",
+            "\"Las puertas y ventanas de la casona deben guardar proporción con el tamaño de los personajes.\"",
+            "\"En el primer plano ubicamos a los campesinos y personajes que van a dialogar en nuestra escena.\"",
+            "\"Observa los detalles del bahareque: el entramado de madera y los tejados de arcilla roja tradicional.\"",
+        ],
+        "errores": [
+            ("Superpone los personajes detrás de la casa ocultándolos por completo", "Falta de comprensión del orden jerárquico de las capas visuales", "Muestre la regla de superposición: 'el fondo va atrás, la casa al centro y los personajes al frente'."),
+            ("Dibuja o coloca un personaje más grande que la puerta de la casa de bahareque", "Dificultad en la percepción intuitiva de proporciones de escala", "Pida comparar en la realidad: '¿Tú eres más alto que la puerta de entrada de tu casa?'."),
+            ("Descuida la ambientación del plano medio dejando la fachada flotando en el aire", "Pérdida de la línea de tierra o suelo en la composición", "Haga trazar una línea horizontal de base sobre la cual se apoyan las paredes de bahareque."),
+        ],
+        "entorno": [
+            "Las casonas históricas de bahareque y tapia pisada en Pamplona, Salazar de Las Palmas y Chinácota.",
+            "El paisaje de montañas y colinas al fondo de los municipios de Norte de Santander.",
+            "La escenografía de los teatros escolares y actos culturales en Los Patios y Cúcuta.",
+            "Las maquetas y manualidades elaboradas con materiales del entorno como palitos y cartón.",
+        ],
+        "viene": "el tema \"Historias representadas\" del periodo 2 (storyboard de 3 viñetas y caracterización de personajes).",
+        "prepara": "el tema \"Teatro de papel\" de tercero (Kamishibai, encuadre de imágenes y leyendas regionales).",
+        "misiones": {},
+        "juegosAula": [
+            "**Escenógrafos por capas:** en grupos de tres, uno dibuja las montañas (fondo), otro la casa de bahareque (medio) y otro el personaje (frente).",
+            "**La prueba de la escala:** el docente muestra figuras de distinto tamaño y el grupo indica cuál guarda la proporción correcta con la puerta.",
+            "**Teatrino en caja:** arman con una caja de zapatos un escenario tridimensional pegando las capas en diferentes profundidades."
+        ],
+        "laminas": "Una lámina ilustrada con el desglose de un escenario en 3 capas (fondo, plano medio, frente), modelos de casas de bahareque y escalas de personajes.",
+        "clases": {
+            1: {"titulo": "Clase 1: construyendo la fachada por capas", "momentos": [
+                (5, "**Saludo de estatuas escénicas.** Adoptar posturas de puertas, tejados o montañas según la voz del docente", "hacer", "Cuerpo", "Expresión corporal y noción de estructura", "Igual"),
+                (10, "**Armado de capas.** En parejas, superponer tres recortes de papel (montaña de fondo, casa media y campesino al frente)", "hacer", "Papel silueta, tijeras, pegante", "Comprensión de la profundidad y orden visual", "Igual: taller escenográfico", ["guia"]),
+                (10, "**Láminas de arquitectura tradicional.** Observación de fachadas de bahareque y proporciones de puertas y tejas", "mirar", "Láminas de bahareque", "Discriminación visual de elementos arquitectónicos", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"Mi casa de bahareque\"** en parejas", "hacer", "Ficha 1, colores", "Recorte y ensamblado de fachadas proporcionales", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"En mi escenario la capa de fondo tiene... y al frente está...\"", "decir", "Escenario armado", "Explicación verbal de la superposición de planos", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Valoración del orden y limpieza en la composición", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: dramatizando en el escenario y el reto", "momentos": [
+                (5, "**Calentamiento de voces escénicas.** Presentar al personaje saludando desde la puerta del escenario de bahareque", "hacer", "Voz e interpretación", "Caracterización dentro del entorno visual", "Igual"),
+                (10, "**Juego dramático en el teatrino.** Presentar en parejas un diálogo breve usando los personajes sobre el escenario de 3 capas", "hacer", "Teatrinos de papel, títeres", "Integración de expresión plástica y actuación teatral", "Igual: laboratorio de teatro"),
+                (10, "**Ficha 2 \"Proporciones en la escena\"** en parejas", "hacer", "Ficha 2, crayolas", "Identificación gráfica de tamaños proporcionales y capas", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de escenarios y bahareque)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura del docente y demostración gráfica", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al niño que organice las 3 capas en el orden correcto y ubique el personaje en el primer plano", "decir", "Lista de cotejo escenográfica", "Comprensión de fondo, plano medio, frente y proporción", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota familiar", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "Mi casa de bahareque", "consigna": "Recorta y pega la fachada de bahareque en el plano medio y el campesino en el primer plano respetando la proporción", "iconos": ["iconos/1f3e0.svg", "iconos/2702.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f3e0.svg", "fachada de bahareque"), ("iconos/1f3ad.svg", "personaje proporcional")]}],
+             "guion": "\"Peguen el paisaje al fondo, la casona en la mitad y el personaje adelante trabajando en equipo y asegurándose de que el personaje quepa por la puerta.\"",
+             "clave": "Organización correcta por capas de profundidad y mantenimiento de la relación de escala."},
+            {"titulo": "Proporciones en la escena", "consigna": "Encierra el personaje que tiene el tamaño proporcional correcto respecto a la puerta de la casa de bahareque", "iconos": ["iconos/rectangulo.svg", "iconos/1f3ad.svg"],
+             "imagenes": [{"columnas": 3, "items": [("iconos/1f3ad.svg", "personaje gigante (incorrecto)"), ("iconos/1f3ad.svg", "personaje proporcional (correcto)"), ("iconos/1f3ad.svg", "personaje diminuto (incorrecto)")]}],
+             "guion": "\"Miren los tres personajes, donde uno es gigantesco y no entra en la casa, otro es diminuto como una hormiga y otro tiene el tamaño justo, y encierren el correcto.\"",
+             "clave": "Reconocimiento intuitivo de la proporción visual de tamaño entre objetos y personajes."},
+        ],
+        "decir": {"titulo": "Mi maqueta escénica", "consigna": "Muestra tu escenario de capas a tu compañero y explícale qué pusiste en el fondo, en el centro y adelante.", "iconos": ["iconos/1f3e0.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"Construí la casona con la técnica tradicional del bahareque.\"", "\"En el fondo dibujé las montañas del páramo y el cielo.\"", "\"Uliqué el personaje al frente para que se pueda mover en la escena.\""],
+                  "turnos": "Un niño describe la composición por capas de su escenario mientras su compañero evalúa si los tamaños son proporcionales, y luego cambian el rol.",
+                  "docente": "Promueva el uso del vocabulario específico: bahareque, capa de fondo, plano medio, primer plano y proporción."},
+        "prueba": {"intro": "Goma nos invita a construir escenarios de bahareque en esta prueba que evalúa el dominio de capas profundas y proporciones escénicas, mientras el docente lee cada ítem dos veces.",
+                   "items": [
+                       ("Encierra la fachada de la casona tradicional construida en bahareque", [("iconos/1f3e0.svg", "casa bahareque"), ("iconos/1f58d.svg", "puntos"), ("iconos/circulo.svg", "círculo")], 1),
+                       ("Encierra la imagen que muestra la capa de fondo con las montañas del paisaje", [("iconos/1f5bc.svg", "capa de fondo"), ("iconos/1f941.svg", "tambor"), ("iconos/1f3a8.svg", "paleta")], 1),
+                       ("Encierra la máscara que representa el personaje ubicado en el primer plano", [("iconos/1f3ad.svg", "personaje primer plano"), ("iconos/1f4a1.svg", "bombilla"), ("iconos/rectangulo.svg", "recta")], 1),
+                       ("Encierra el dibujo donde el personaje guarda la proporción correcta con la puerta", [("iconos/1f3ad.svg", "proporción correcta"), ("iconos/1f5fa.svg", "mapa"), ("iconos/cuadrado.svg", "cuadrado")], 1),
+                       ("Encierra el rectángulo que sirve de guía para trazar el plano de la estructura", [("iconos/rectangulo.svg", "guía estructura"), ("iconos/1f483.svg", "danza"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra el teatrino completo organizado en tres capas de profundidad", [("iconos/1f3e0.svg", "teatrino por capas"), ("iconos/1f550.svg", "reloj"), ("iconos/270f.svg", "lápiz")], 1),
+                   ],
+                   "hacer": "Pida al estudiante que coloque sobre una hoja de base tres tarjetas recortadas en el orden correcto de fondo, plano medio y frente.",
+                   "observar": ["1 · Ubica el paisaje en la parte posterior (fondo)", "2 · Sitúa la casa en la posición central (plano medio)", "3 · Posiciona el personaje adelante en el primer plano"],
+                   "sinProyector": "Utilice maquetas sencillas recortadas en papel o cartulinas de colores."},
+        "caritas": [("¿Identifiqué la técnica del bahareque y las capas escénicas?", "iconos/1f3e0.svg"), ("¿Mantuve proporciones adecuadas entre la casa y los personajes?", "iconos/rectangulo.svg"), ("¿Presenté mi escena teatral con entusiasmo junto a mi pareja?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Compusimos escenarios planos por capas (fondo, plano medio, frente) inspirados en casas de bahareque y aplicamos proporciones de tamaño.",
+                 "palabras": [("bahareque", "iconos/1f3e0.svg"), ("capas", "iconos/1f5bc.svg"), ("proporción", "iconos/rectangulo.svg")],
+                 "invitacion": "Observen las casas antiguas del barrio o pueblo y conversen sobre de qué material están hechas las paredes y tejados."},
+    },
+    # ------------------------------------------------------------------ 8. Pliegues y formas geométricas
+    {
+        "id": "pliegues", "unidad": "u8", "territorio": "Goma, periodo 4 · Formas tridimensionales de Norte de Santander", "nombre": "Pliegues y formas geométricas", "titulo": "Origami, caras, aristas, vértices y transformación del plano",
+        "objetivo": "que el niño explore la transformación de una hoja plana de papel en una figura tridimensional de la fauna regional mediante origami sencillo paso a paso, identificando caras, aristas y vértices.",
+        "palabras": [
+            ("origami", "iconos/1f4c4.svg", "Arte de plegar papel sin cortar para crear figuras con volumen"),
+            ("pliegue", "iconos/1f4c4.svg", "Doblezo doblez hecho en el papel para dar forma"),
+            ("cara", "iconos/cuadrado.svg", "Superficie plana de un cuerpo geométrico"),
+            ("arista", "iconos/rectangulo.svg", "Línea donde se unen dos caras del papel doblado"),
+            ("vértice", "iconos/triangulo.svg", "Punta o esquina donde se cruzan las aristas"),
+        ],
+        "frases": [
+            "\"Doblamos el papel por la mitad uniendo punta con punta para formar la primera arista doblada.\"",
+            "\"Al plegar la hoja plana descubrimos cómo nacen las caras y aristas de nuestra figura con volumen.\"",
+            "\"Cuenta los vértices o esquinas en la cabeza de nuestro conejo o garza de origami.\"",
+            "\"Presiona con firmeza los pliegues para que la figura de papel mantenga su estructura tridimensional.\"",
+        ],
+        "errores": [
+            ("Dobla el papel sin alinear las esquinas provocando figuras deformes", "Falta de precisión en el trazado de pliegues paralelos", "Enseñe a 'juntar primero los vértices con los dedos, sostener fuerte y luego marcar el pliegue del centro hacia afuera'."),
+            ("Confunde las caras planas con las aristas marcadas por el doblez", "Incomprensión de los elementos del cuerpo geométrico", "Haga pasar el dedo plano por la superficie (cara) y el filo del dedo por la línea doblada (arista)."),
+            ("Se frustra si se salta un paso de la secuencia de plegado", "Pérdida del seguimiento algorítmico paso a paso", "Muestre la hoja desplegada y repita únicamente el paso anterior hasta retomar la secuencia."),
+        ],
+        "entorno": [
+            "La fauna representativa de Norte de Santander: las garzas del río Catatumbo, las mariposas y conejos de monte.",
+            "Las manualidades con papel y plegados elaboradas en la escuela y en el hogar en Los Patios.",
+            "Las formas geométricas presentes en los empaques y cajas de cartón de las tiendas en Cúcuta.",
+            "Los juegos de doblar barquitos y aviones de papel en los recreos en el patio escolar.",
+        ],
+        "viene": "el tema \"Formas y volumen digital\" de primero (collage, capas superpuestas y sensación de relieve).",
+        "prepara": "el tema \"Volumen digital y portafolio\" de tercero (luz, sombra, volumen en el plano y galería).",
+        "misiones": {},
+        "juegosAula": [
+            "**Toca la arista:** los niños sostienen su figura de papel; el docente dice '¡Tocamos un vértice!' y ponen el dedo en la esquina señalada.",
+            "**Cazadores de caras:** cuentan en parejas cuántas caras planas tiene la figura doblada y las marcan suavemente con un punto de crayola.",
+            "**El avión geométrico:** doblan un avión de papel sencillo siguiendo 4 pasos estricto y analizan sus aristas antes de probar su vuelo."
+        ],
+        "laminas": "Una lámina ilustrada con la secuencia paso a paso de un plegado de origami (conejo/garza), diagramas señalando cara, arista y vértice.",
+        "clases": {
+            1: {"titulo": "Clase 1: doblando del plano al volumen", "momentos": [
+                (5, "**Saludo de manos de papel.** Abrir las manos completamente planas y doblar los dedos formando aristas y vértices", "hacer", "Manos", "Sensibilización con la flexibilidad y el plegado", "Igual"),
+                (10, "**Primeros pliegues guiados.** En parejas, realizar pliegues básicos en un cuadrado de papel para formar un triángulo y un rectángulo", "hacer", "Hojas de papel cuadradas de colores", "Precisión al alinear esquinas y marcar bordes", "Igual: taller de plegado", ["guia"]),
+                (10, "**Láminas de origami.** Observación de la guía paso a paso y reconocimiento visual de caras y aristas", "mirar", "Láminas de origami", "Seguimiento algorítmico visual", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"Pasos para mi origami\"** en parejas", "hacer", "Ficha 1, colores", "Secuenciación gráfica de los dobleces", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"Al doblar el papel formé una arista entre dos...\"", "decir", "Plegado sencillo", "Uso correcto del vocabulario geométrico (cara, arista, vértice)", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Valoración de la paciencia y precisión motriz", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: mi animal de origami y el reto", "momentos": [
+                (5, "**Calentamiento kinestésico.** Pasar el dedo rápidamente por las aristas y vértices de una caja o libro del salón", "hacer", "Objetos del aula", "Discriminación táctil de elementos geométricos", "Igual"),
+                (10, "**Elaboración de la figura regional.** Seguir los pasos para doblar un animalito de la fauna local (garza o conejo) y marcar sus partes", "hacer", "Papel de origami, marcadores", "Transformación completa de la hoja plana en figura tridimensional", "Igual: laboratorio de formas"),
+                (10, "**Ficha 2 \"Caras, aristas y vértices\"** en parejas", "hacer", "Ficha 2, crayolas", "Conteo y señalamiento de elementos en la figura tridimensional", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de origami y geometría)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura del docente y demostración gráfica", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al niño que señale en su figura de origami una cara plana, una arista doblada y un vértice", "decir", "Figura de origami, lista de cotejo", "Identificación precisa de los componentes tridimensionales", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota a la familia", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "Pasos para mi origami", "consigna": "Enumera de 1 a 4 las secuencias de plegado para transformar el papel plano en una cara de animal", "iconos": ["iconos/1f4c4.svg", "iconos/270f.svg"],
+             "imagenes": [{"columnas": 4, "items": [("iconos/1f4c4.svg", "1 cuadrado plano"), ("iconos/triangulo.svg", "2 pliegue diagonal"), ("iconos/1f4c4.svg", "3 orejas dobladas"), ("iconos/1f5bc.svg", "4 cara terminada")]}],
+             "guion": "\"Miren los pasos de plegado y escriban los números del 1 al 4 en las casillas según el orden en que debemos doblar el papel junto a su pareja.\"",
+             "clave": "Ordenamiento secuencial correcto de los pasos de plegado del origami."},
+            {"titulo": "Caras, aristas y vértices", "consigna": "Pinta con azul una cara plana, repasa con rojo una arista doblada y encierra con verde un vértice o esquina", "iconos": ["iconos/cuadrado.svg", "iconos/triangulo.svg"],
+             "imagenes": [{"columnas": 3, "items": [("iconos/cuadrado.svg", "cara (superficie)"), ("iconos/rectangulo.svg", "arista (línea)"), ("iconos/triangulo.svg", "vértice (esquina)")]}],
+             "guion": "\"En la figura doblada, pinten una cara plana con azul, marquen la arista de rojo, encierren el vértice verde y verifiquen con su compañero de mesa.\"",
+             "clave": "Identificación y distinción clara entre caras, aristas y vértices en el cuerpo tridimensional."},
+        ],
+        "decir": {"titulo": "Mi figura de papel", "consigna": "Muestra tu figura de origami a tu compañero y señala dónde tiene una cara, una arista y un vértice.", "iconos": ["iconos/1f4c4.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"Transformé esta hoja plana de papel en una figura con volumen.\"", "\"Esta línea doblada es una arista y aquí en la punta está el vértice.\"", "\"Mi figura de origami representa un animal de Norte de Santander.\""],
+                  "turnos": "Un niño presenta su origami señalando los elementos geométricos mientras su compañero cuenta el número total de vértices que encuentra, y luego cambian el rol.",
+                  "docente": "Evalúe el lenguaje técnico: origami, pliegue, cara, arista, vértice y figura tridimensional."},
+        "prueba": {"intro": "Goma nos invita a crear con origami y pliegues en esta prueba que evalúa la transformación espacial y el reconocimiento geométrico, mientras el docente lee cada ítem dos veces.",
+                   "items": [
+                       ("Encierra la hoja plana de papel utilizada para iniciar el plegado de origami", [("iconos/1f4c4.svg", "hoja de papel"), ("iconos/1f58d.svg", "puntos"), ("iconos/circulo.svg", "círculo")], 1),
+                       ("Encierra el dibujo del cuadrado que representa una cara plana de la figura", [("iconos/cuadrado.svg", "cara plana"), ("iconos/1f941.svg", "tambor"), ("iconos/1f3a8.svg", "paleta")], 1),
+                       ("Encierra el rectángulo que señala la arista formada por el pliegue del papel", [("iconos/rectangulo.svg", "arista pliegue"), ("iconos/1f4a1.svg", "bombilla"), ("iconos/1f3b6.svg", "notas")], 1),
+                       ("Encierra el triángulo que marca el vértice o esquina de la figura tridimensional", [("iconos/triangulo.svg", "vértice esquina"), ("iconos/1f5fa.svg", "mapa"), ("iconos/1f483.svg", "danza")], 1),
+                       ("Encierra la figura terminada en origami de la fauna regional con volumen", [("iconos/1f4c4.svg", "figura origami"), ("iconos/1f3e0.svg", "casa"), ("iconos/1f550.svg", "reloj")], 1),
+                       ("Encierra el lápiz que marca la secuencia ordenada de los dobleces", [("iconos/270f.svg", "secuencia pasos"), ("iconos/1f3ad.svg", "máscara"), ("iconos/1f443.svg", "huella")], 1),
+                   ],
+                   "hacer": "Pida al estudiante que doble una hoja cuadrada por la mitad y muestre con el dedo dónde quedó la arista doblada y un vértice.",
+                   "observar": ["1 · Ejecuta el pliegue alinenado adecuadamente los bordes", "2 · Señala con precisión la arista (línea del doblez)", "3 · Identifica el vértice (esquina o punta del papel)"],
+                   "sinProyector": "Utilice cuadrados de papel de colores de 15x15 cm para cada estudiante."},
+        "caritas": [("¿Logré transformar la hoja plana en una figura de origami?", "iconos/1f4c4.svg"), ("¿Reconozco las caras, aristas y vértices en mi figura doblada?", "iconos/cuadrado.svg"), ("¿Ayudé a mi compañero a realizar los pasos del plegado?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Exploramos la transformación del plano al volumen creando figuras de origami e identificando caras, aristas y vértices.",
+                 "palabras": [("origami", "iconos/1f4c4.svg"), ("arista", "iconos/rectangulo.svg"), ("vértice", "iconos/triangulo.svg")],
+                 "invitacion": "Enseñen en casa a doblar un barquito o avión de papel y cuenten juntos cuántas esquinas o vértices tiene la figura."},
+    },
+]
+
+# Temas: u5: pintura, u6: duraciones, u7: escenarios, u8: pliegues
+# Codepoints: 1f3a8, 1f5bc, 1f4a1, 270f, 1f3b6, 1f550, 1f3e0, 1f3ad, 1f4c4, 2702, 1f58d, 1f5fa, 1f941, 1f443, 1f483, 1f91d, circulo, cuadrado, triangulo, rectangulo

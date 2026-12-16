@@ -1,0 +1,363 @@
+# Materiales del docente de Educación Artística · Grado 1.º · Periodos 3 y 4 (El cuaderno de Goma).
+# Solo datos: herramientas/materiales_unidad.py los vuelve documentos de la plataforma.
+# Momento de clase: (minutos, "**Título.** qué se hace", ritmo, material, qué observar, sin proyector[, materiales que abre]).
+# Ítem del reto: (lo que dice el docente, [(imagen, nombre) x 3 o 4], número de la respuesta).
+# Borrador para revisión de docentes; nada aquí afirma resultados medidos.
+
+GUIA = "Goma"
+IMAGEN_GUIA = "personajes/goma-saludar.webp"
+TERRITORIO = "Goma, página 2"
+HORA_TIPO = ("Clase de 45 minutos para primer grado: 5 saludo y activación motriz · 10 vivencia corporal o rítmica (hacer) · "
+             "10 observación guiada o láminas (mirar) · 10 trabajo práctico en parejas o ficha en papel · 5 decir (expresión verbal) · "
+             "5 cierre con caritas de autoevaluación. El arte en primero consolida el paso de la exploración sensorial al dominio del trazo, el pulso y la forma. "
+             "Las calcomanías del docente (participar, crear con entusiasmo y colaborar) se registran en la lista impresa del grupo.")
+
+TEMAS = [
+    # ------------------------------------------------------------------ 5. Dibujo guiado por pasos
+    {
+        "id": "pasos", "unidad": "u5", "territorio": "Goma, periodo 3 · La fauna y flora del páramo de Santurbán", "nombre": "Dibujo guiado por pasos", "titulo": "Geometría en la fauna y flora de Santurbán",
+        "objetivo": "que el niño descomponga elementos de la naturaleza (como el cóndor, el frailejón y las montañas del páramo) en figuras geométricas simples para dibujarlos paso a paso, desarrollando precisión en el trazo y secuenciación algorítmica.",
+        "palabras": [
+            ("secuencia de pasos", "iconos/1f58d.svg", "Orden claro para dibujar una figura paso a paso"),
+            ("descomposición geométrica", "iconos/triangulo.svg", "Encontrar círculos, triángulos y rectángulos en la naturaleza"),
+            ("cóndor de los Andes", "iconos/1f985.svg", "Ave majestuosa que se dibuja combinando ovalos y triángulos"),
+            ("frailejón del páramo", "iconos/1f333.svg", "Planta con tronco cilindrico y hojas de punta suave"),
+            ("proporción del trazo", "iconos/rectangulo.svg", "Tamaño adecuado de las partes respecto al conjunto"),
+        ],
+        "frases": [
+            "\"Paso 1: dibuja un triángulo grande para el cuerpo del cóndor, y en el paso 2 agrega un círculo para su cabeza.\"",
+            "\"Mira el frailejón de Santurbán: su tronco es un rectángulo y sus hojas son muchos triángulos pequeños.\"",
+            "\"No borres si te equivocas: ajusta la figura geométrica agregando el siguiente paso con calma.\"",
+            "\"Observa cómo al unir formas sencillas aparece la silueta completa del animal del páramo.\"",
+        ],
+        "errores": [
+            ("Quiere dibujar todo el detalle de un solo trazo", "Ansiedad visual ante el dibujo complejo", "Muestre cómo desarmar la figura en partes simples: 'primero el círculo de la cabeza, luego el cuerpo'."),
+            ("Hace las partes muy pequeñas respecto a la hoja", "Dificultad en la estimación de la proporción", "Pida al niño que marque con cuatro puntos los límites antes de trazar la primera figura geométrica."),
+            ("Confunde el orden de la secuencia de pasos", "Falta de seguimiento algorítmico", "Señale con el dedo la guía numerada (paso 1, paso 2) en la ficha antes de aplicar el lápiz."),
+        ],
+        "entorno": [
+            "El páramo de Santurbán: las siluetas de los cóndores sobrevolando las cumbres y los frailejones erguidos.",
+            "La flora de Norte de Santander: los arbustos de café y las flores silvestres del camino a Pamplona.",
+            "El salón de clases: carteles con animales de Colombia y esquemas de dibujo guiado en el tablero.",
+            "La casa: los animales domésticos (gato, perro, gallina) descompuestos en formas básicas.",
+        ],
+        "viene": "el tema \"Máscaras e historias\" de primer grado (periodo 2: combinar figuras geométricas básicas para armar caras).",
+        "prepara": "el tema \"Pintura por números\" de segundo grado (periodo 3: relaciones aditivas para colorear campos delimitados).",
+        "misiones": {},
+        "juegosAula": [
+            "**El escultor de formas:** en parejas, un niño dice una figura geométrica y el otro la dibuja en el aire con el brazo extendido.",
+            "**Dibujo en cadena:** el primer niño dibuja un círculo en la hoja, el segundo le agrega un triángulo y descubren qué animal crearon.",
+            "**Cacería de figuras ocultas:** buscar en láminas de la naturaleza qué objetos tienen forma de triángulo, círculo o rectángulo."
+        ],
+        "laminas": "Una lámina ilustrada con la secuencia paso a paso (3 pasos) para dibujar un cóndor y un frailejón a partir de formas geométricas.",
+        "clases": {
+            1: {"titulo": "Clase 1: descubriendo la forma en la naturaleza", "momentos": [
+                (5, "**Saludo de las formas.** Trazar en el aire círculos y triángulos con ambas manos simultáneamente", "hacer", "Manos y voz", "Coordinación visomotriz", "Igual"),
+                (10, "**Dibujo guiado en tablero.** El docente dibuja un frailejón en 3 pasos en el tablero mientras los niños lo replican en papel borrador", "hacer", "Papel borrador, lápiz", "Seguimiento estricto del orden de trazado", "Igual: guiado directo", ["guia"]),
+                (10, "**Láminas de fauna de Santurbán.** Observación del cóndor y descomposición visual de sus alas y pico", "mirar", "Láminas de dibujo", "Identificación de formas ocultas", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"El frailejón por pasos\"** en parejas", "hacer", "Ficha 1, colores", "Secuencia ordenada de trazos", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"Para hacer mi frailejón primero dibujé un... y luego...\"", "decir", "Expresión oral", "Explicación de la secuencia realizada", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Verificación de la confianza al dibujar", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: el vuelo del cóndor paso a paso", "momentos": [
+                (5, "**Juego motriz del cóndor.** Abrir los brazos como alas anchas (triángulos) y mover los dedos suavemente", "hacer", "Cuerpo y espacio", "Expresividad corporal de las partes del ave", "Igual"),
+                (10, "**Trazado del ave majestuosa.** Dibujar paso a paso el cóndor de los Andes combinando círculo, triángulo y curvas", "hacer", "Hojas blancas, crayolas", "Ajuste de proporciones entre cabeza y cuerpo", "Igual: trabajo manual"),
+                (10, "**Ficha 2 \"El cóndor de Santurbán\"** en parejas", "hacer", "Ficha 2, crayolas", "Completar la secuencia del ave", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de dibujo por pasos)", "mirar", "Tarjetas o proyector", "Registro en clave de respuestas", "Lectura de ítems por el docente", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al estudiante que dibuje en el tablero un árbol simple en dos pasos geométricos", "decir", "Tiza y tablero", "Pauta de cotejo de secuenciación y forma", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota familiar", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "El frailejón por pasos", "consigna": "Sigue los tres pasos: 1. Traza el tronco rectangular, 2. Agrega las hojas triangulares, 3. Colorea tu frailejón", "iconos": ["iconos/1f333.svg", "iconos/rectangulo.svg"],
+             "imagenes": [{"columnas": 3, "items": [("iconos/rectangulo.svg", "paso 1 tronco"), ("iconos/triangulo.svg", "paso 2 hojas"), ("iconos/1f333.svg", "paso 3 completo")]}],
+             "guion": "\"Miren los cuadros de la secuencia para hacer el rectángulo del tronco en el primero, agregar las hojas picuditas en el segundo y colorear su frailejón verde y amarillo en el tercero.\"",
+             "clave": "Seguimiento correcto de los tres pasos en el orden establecido."},
+            {"titulo": "El cóndor de Santurbán", "consigna": "Dibuja el cóndor completando el paso 2 con el triángulo de las alas", "iconos": ["iconos/1f985.svg", "iconos/triangulo.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/circulo.svg", "cabeza y cuerpo"), ("iconos/1f985.svg", "cóndor volando")]}],
+             "guion": "\"Como en el paso 1 ya está la cabeza redonda, dibujen en el paso 2 dos triángulos grandes a los lados para formar las alas desplegadas del cóndor mientras su compañero revisa.\"",
+             "clave": "Inclusión de las formas geométricas correspondientes al paso faltante."},
+        ],
+        "decir": {"titulo": "Mi dibujo por pasos", "consigna": "Muestra tu dibujo a tu compañero y dile qué figuras geométricas usaste en el primer paso.", "iconos": ["iconos/1f58d.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"Empecé con un rectángulo para el tronco.\"", "\"Las alas son dos triángulos grandes.\"", "\"Si sigo los pasos, el dibujo me sale más fácil.\""],
+                  "turnos": "Un niño explica cómo construyó su obra paso a paso mientras su compañero identifica las figuras geométricas usadas en cada etapa, y luego intercambian.",
+                  "docente": "Observe el uso del vocabulario de secuenciación (primero, después, al final) y el reconocimiento de formas."},
+        "prueba": {"intro": "Goma nos invita a repasar el dibujo paso a paso en esta prueba que evalúa cómo descompones figuras en formas sencillas; el docente lee cada ítem dos veces y el niño encierra la opción.",
+                   "items": [
+                       ("Encierra el primer paso para dibujar una casa: un cuadrado simple", [("iconos/cuadrado.svg", "cuadrado"), ("iconos/triangulo.svg", "triángulo"), ("iconos/circulo.svg", "círculo")], 1),
+                       ("Encierra el cóndor completado tras seguir la secuencia de tres pasos", [("iconos/1f985.svg", "cóndor completo"), ("iconos/circulo.svg", "círculo solo"), ("iconos/rectangulo.svg", "rectángulo")], 1),
+                       ("Encierra la forma geométrica usada para las hojas picuditas del frailejón", [("iconos/triangulo.svg", "triángulo"), ("iconos/circulo.svg", "círculo"), ("iconos/rectangulo.svg", "rectángulo")], 1),
+                       ("Encierra la figura de un árbol del páramo terminado", [("iconos/1f333.svg", "frailejón"), ("iconos/1f58d.svg", "lápiz"), ("iconos/1f443.svg", "huella")], 1),
+                       ("Encierra el rectángulo usado para dibujar el tronco erguido", [("iconos/rectangulo.svg", "rectángulo"), ("iconos/circulo.svg", "círculo"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra la herramienta utilizada para hacer trazos finos y precisos", [("iconos/1f58d.svg", "lápiz trazo"), ("iconos/1f985.svg", "ave"), ("iconos/1f333.svg", "planta")], 1),
+                   ],
+                   "hacer": "Pida al niño que dibuje en una hoja un sol en dos pasos: primero un círculo, luego líneas de rayos alrededor.",
+                   "observar": ["1 · Inicia con la figura geométrica base de forma clara", "2 · Agrega los elementos secundarios en el paso dos", "3 · Muestra control motriz en el trazo"],
+                   "sinProyector": "Dibuje los pasos en el tablero con tiza o muestre láminas en papel."},
+        "caritas": [("¿Puedo dibujar animales y plantas siguiendo pasos?", "iconos/1f985.svg"), ("¿Reconozco figuras geométricas en la naturaleza?", "iconos/triangulo.svg"), ("¿Ayudé a mi compañero en la secuencia?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Aprendimos a descomponer animales y plantas de Santurbán en formas geométricas simples para dibujarlos paso a paso.",
+                 "palabras": [("secuencia", "iconos/1f58d.svg"), ("cóndor", "iconos/1f985.svg"), ("frailejón", "iconos/1f333.svg")],
+                 "invitacion": "Inviten al niño a enseñarle a la familia cómo dibujar un gato o un pájaro en tres sencillos pasos usando círculos y triángulos."},
+    },
+    # ------------------------------------------------------------------ 6. Ecos y sumas rítmicas
+    {
+        "id": "ecos", "unidad": "u6", "territorio": "Goma, periodo 3 · Los sonidos del Catatumbo y el páramo", "nombre": "Ecos y sumas rítmicas", "titulo": "Ecos sonoros y adición de golpes musicales",
+        "objetivo": "que el niño reproduzca esquemas rítmicos mediante la dinámica del eco sonoro, asociando la acumulación de golpes (por ejemplo 2 golpes más 3 golpes = 5 golpes) con el concepto matemático de la adición.",
+        "palabras": [
+            ("eco rítmico", "iconos/1f442.svg", "Repetir exactamente el mismo patrón de golpes que se escucha"),
+            ("suma rítmica", "iconos/1f3b6.svg", "Juntar dos grupos de golpes para contar el total"),
+            ("palmada sonara", "iconos/1f44f.svg", "Golpe claro de palmas para marcar la pulsación"),
+            ("tambora del Catatumbo", "iconos/1f941.svg", "Instrumento de percusión con sonido grave y profundo"),
+            ("frase melódica", "iconos/1f3a4.svg", "Grupo de sonidos musicales que forman una idea completa"),
+        ],
+        "frases": [
+            "\"Escucha el eco de la montaña: si yo doy dos palmadas, tú me respondes con dos palmadas exactamente iguales.\"",
+            "\"Sumemos rítmicamente: dos golpes de tambora MÁS tres golpes de maraca son CINCO golpes en total.\"",
+            "\"Escucha la frase musical sin hablar y responde inmediatamente como un espejo de sonido.\"",
+            "\"Cuenta con la mente los toques que escuchas para saber cuántos golpes debemos dar en grupo.\"",
+        ],
+        "errores": [
+            ("Empieza a aplaudir antes de que el docente termine la frase", "Ansiedad por responder sin escuchar el patrón completo", "Establezca la regla: 'primero mis manos hablan (escuchar), luego las tuyas responden (eco)'."),
+            ("Pierde la cuenta total de golpes al sumar dos patrones", "Dificultad en la adición auditiva abstracta", "Acompañe los golpes con conteo digital en los dedos o puntos en el tablero para apoyar la adición visual."),
+            ("Varía la velocidad al repetir el eco", "Falta de estabilidad en la retención del tempo", "Utilice un péndulo o movimiento de brazos constante para marcar la velocidad del eco."),
+        ],
+        "entorno": [
+            "La cuenca del Catatumbo: los ecos del viento y los retumbos de la tambora en las festividades del campo.",
+            "Las quebradas del páramo de Santurbán: el sonido de las gotas de agua cayendo de dos en dos o de tres en tres.",
+            "La banda escolar en Cúcuta: respuestas rítmicas entre los tambores y los platillos.",
+            "El salón de clases en Los Patios: juegos de eco rítmico percutiendo sobre los pupitres de madera.",
+        ],
+        "viene": "el tema \"Golpe y pulso musical\" de primer grado (periodo 1: pulso binario 1-2 y diferencia entre sonido largo y corto).",
+        "prepara": "el tema \"Compases y sumas\" de segundo grado (periodo 1: compás de 2/4 y 3/4 y multiplicaciones rítmicas).",
+        "misiones": {},
+        "juegosAula": [
+            "**El eco de la cueva:** el docente da 3 golpes con las palmas y el grupo responde inmediatamente imitando la intensidad y velocidad.",
+            "**Suma de palmas:** un lado del salón da 2 palmadas, el otro lado da 3 palmadas y entre todos gritan el resultado: '¡CINCO!'.",
+            "**El teléfono rítmico:** en filas, el último niño transmite un patrón de toques en el hombro del compañero hasta llegar al frente."
+        ],
+        "laminas": "Una lámina ilustrada con esquemas gráficos de adición rítmica (2 notas + 3 notas = 5 notas) y tamboras tradicionales del Catatumbo.",
+        "clases": {
+            1: {"titulo": "Clase 1: el juego del eco perfecto", "momentos": [
+                (5, "**Calentamiento de escucha.** Permanecer en silencio absoluto durante 10 segundos escuchando los sonidos del entorno", "hacer", "Silencio y voz", "Concentración auditiva inicial", "Igual"),
+                (10, "**Eco rítmico grupal.** El docente ejecuta patrones de 2 y 3 golpes en el pandereto y el grupo responde imitando con palmas", "hacer", "Pandereto y palmas", "Precisión y sincronía en la repetición del patrón", "Igual: juego sonoro", ["guia"]),
+                (10, "**Láminas de instrumentos de percusión.** Presentación de la tambora del Catatumbo y notas de eco", "mirar", "Láminas rítmicas", "Reconocimiento gráfico de impulsos sonoros", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"Responde al eco\"** en parejas", "hacer", "Ficha 1, colores", "Correspondencia gráfica de patrones rítmicos", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"Si tú das tres golpes, mi eco suena...\"", "decir", "Expresión verbal", "Comprensión del concepto de imitación rítmica", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Evaluación de la atención auditiva", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: sumando golpes con música", "momentos": [
+                (5, "**Ronda de conteo rítmico.** Contar hasta diez dando una palmada en los números pares", "hacer", "Voz y palmas", "Asociación del conteo con la percusión", "Igual"),
+                (10, "**Laboratorio de suma rítmica.** Persecución combinada: 2 golpes de pie + 3 golpes de palma = 5 golpes totales", "hacer", "Cuerpo y pupitres", "Cálculo mental de la suma de estímulos sonoros", "Igual: laboratorio rítmico"),
+                (10, "**Ficha 2 \"Suma de toques de tambora\"** en parejas", "hacer", "Ficha 2, crayolas", "Resolución gráfica de adiciones rítmicas", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de eco y suma rítmica)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura de los patrones sonoros por el docente", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al niño que escuche 2 golpes + 2 golpes y responda percutiendo el total (4)", "decir", "Pauta de cotejo auditivo-aditivo", "Precisión en la respuesta aditiva rítmica", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota impresa", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "Responde al eco", "consigna": "Dibuja la misma cantidad de notas que da la tambora para completar el eco", "iconos": ["iconos/1f442.svg", "iconos/1f941.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f941.svg", "3 toques tambora"), ("iconos/1f3b6.svg", "eco del niño")]}],
+             "guion": "\"Miren la tambora del primer cuadro con tres toques y dibujen en el segundo cuadro las tres notas del eco exacto mientras su compañero revisa la cantidad.\"",
+             "clave": "Dibujo de la cantidad idéntica de elementos que representan el eco exacto."},
+            {"titulo": "Suma de toques de tambora", "consigna": "Cuenta los golpes de la primera tambora y de la segunda, y escribe o dibuja el total", "iconos": ["iconos/1f3b6.svg", "iconos/1f44f.svg"],
+             "imagenes": [{"columnas": 3, "items": [("iconos/1f3b6.svg", "2 golpes"), ("iconos/1f3b6.svg", "3 golpes"), ("iconos/1f44f.svg", "total 5")]}],
+             "guion": "\"Sumemos: como en la primera tambora hay 2 toques y en la segunda hay 3 toques, 2 más 3 son 5, así que dibujen cinco palmadas en la respuesta.\"",
+             "clave": "Representación correcta del resultado de la adición rítmica (5)."},
+        ],
+        "decir": {"titulo": "Mi suma sonora", "consigna": "Da dos golpes en la mesa, tu compañero da dos más y juntos dicen cuántos sonaron.", "iconos": ["iconos/1f3b6.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"Mis dos golpes más tus dos golpes son cuatro.\"", "\"El eco repite exactamente lo que escucha.\"", "\"La tambora del Catatumbo retumba fuerte.\""],
+                  "turnos": "Un niño propone un patrón rítmico corto; su compañero hace el eco exacto y luego suman los golpes entre ambos.",
+                  "docente": "Promueva el cálculo mental intuitivo respaldado por el estímulo auditivo y el conteo de pulsaciones."},
+        "prueba": {"intro": "Goma nos invita a escuchar ecos y hacer sumas de ritmos; el docente percute o lee la consigna dos veces y el niño encierra la opción.",
+                   "items": [
+                       ("Encierra el eco correcto de 2 palmadas", [("iconos/1f44f.svg", "2 palmadas eco"), ("iconos/1f3b6.svg", "1 nota"), ("iconos/1f941.svg", "4 toques")], 1),
+                       ("Encierra el resultado de sumar 2 golpes más 3 golpes (5 en total)", [("iconos/1f3b6.svg", "5 notas"), ("iconos/1f44f.svg", "2 palmadas"), ("iconos/1f941.svg", "1 tambor")], 1),
+                       ("Encierra la tambora tradicional que emite el sonido grave", [("iconos/1f941.svg", "tambora"), ("iconos/1f3a4.svg", "micrófono"), ("iconos/1f442.svg", "oreja")], 1),
+                       ("Encierra el símbolo que representa escuchar con atención para hacer el eco", [("iconos/1f442.svg", "oreja/escucha"), ("iconos/1f58d.svg", "lápiz"), ("iconos/1f333.svg", "árbol")], 1),
+                       ("Encierra las palmadas que marcan cuatro impulsos sonoros", [("iconos/1f44f.svg", "4 palmadas"), ("iconos/1f3b6.svg", "1 nota"), ("iconos/1f985.svg", "ave")], 1),
+                       ("Encierra la frase musical representada por notas unidas", [("iconos/1f3a4.svg", "frase musical"), ("iconos/1f941.svg", "tambor"), ("iconos/1f442.svg", "escucha")], 1),
+                   ],
+                   "hacer": "El docente da 3 toques secos en el pupitre; el niño ejecuta el eco exacto y dice cuántos golpes dio.",
+                   "observar": ["1 · Retiene la memoria auditiva del patrón de 3 toques", "2 · Reproduce la pulsación con velocidad idéntica", "3 · Identifica verbalmente la cantidad total"],
+                   "sinProyector": "Utilice percusión en el escritorio o instrumentos de madera sencillos."},
+        "caritas": [("¿Puedo hacer el eco exacto de lo que escucho?", "iconos/1f442.svg"), ("¿Sé sumar los golpes musicales con mi compañero?", "iconos/1f3b6.svg"), ("¿Mantuve el silencio cuando me tocó escuchar?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Jugamos al eco rítmico imitando patrones sonoros y sumamos grupos de golpes musicales usando palmas y percusión.",
+                 "palabras": [("eco rítmico", "iconos/1f442.svg"), ("suma rítmica", "iconos/1f3b6.svg"), ("tambora", "iconos/1f941.svg")],
+                 "invitacion": "Jueguen en casa al eco de la cocina: dé 2 toques con una cuchara de palo y pida al niño que los repita e indique cuántos fueron."},
+    },
+    # ------------------------------------------------------------------ 7. Mímica y gestos
+    {
+        "id": "mimica", "unidad": "u7", "territorio": "Goma, periodo 4 · Los oficios y costumbres del campo en Los Patios", "nombre": "Mímica y gestos", "titulo": "El lenguaje del cuerpo, emociones y oficios",
+        "objetivo": "que el niño comunique emociones, acciones e historias cortas usando exclusivamente el lenguaje gestual, la expresión facial y la mímica silenciosa de oficios tradicionales de Norte de Santander.",
+        "palabras": [
+            ("mímica silenciosa", "iconos/1f917.svg", "Expresar mensajes con el cuerpo sin hablar"),
+            ("gesto facial", "iconos/1f642.svg", "Movimiento de la cara que muestra alegría, rabia o sorpresa"),
+            ("oficio tradicional", "iconos/1f58d.svg", "Trabajo del campo como el agricultor, el alfarero o la barrendera"),
+            ("emoción contenida", "iconos/1f621.svg", "Sentimiento que se reconoce al mirar la cara de una persona"),
+            ("secuencia de acciones", "iconos/1f440.svg", "Orden de pasos en una mímica: sembrar, regar y cosechar"),
+        ],
+        "frases": [
+            "\"Boca cerrada y cuerpo despierto: transmite con tu cara la alegría de cosechar en el campo.\"",
+            "\"Adivina el oficio: tu compañero amasa la arcilla sin hablar, ¿qué trabajo está representando?\"",
+            "\"Cambia tu rostro de sorprendido a enojado usando solo las cejas, los ojos y la boca.\"",
+            "\"Ordena las tres acciones de la mímica: primero buscar la semilla, luego sembrar y al final regar agua.\"",
+        ],
+        "errores": [
+            ("Habla o hace sonidos al intentar hacer la mímica", "Hábito arraigado de apoyar el mensaje con palabras", "Utilice la dinámica del 'candado en la boca': girar la llave imaginaria antes de salir al escenario."),
+            ("Hace gestos muy pequeños difíciles de ver a distancia", "Timidez o falta de proyección corporal", "Enseñe a agrandar el gesto: 'imagina que tu cara es un espejo gigante que se ve desde el fondo'."),
+            ("Confunde la secuencia temporal de la acción", "Desorganización en la seriación del relato silencioso", "Muestre tarjetas visuales con el orden antes de iniciar: paso 1, paso 2 y paso 3."),
+        ],
+        "entorno": [
+            "Los campos de Los Patios: el agricultor sembrando, la mujer recogiendo hortalizas y el zapatero.",
+            "Las ventas tradicionales de Cúcuta: el vendedor de arepas o el arriero moviendo sus herramientas.",
+            "El teatro del colegio: juegos de estatuas expresivas y mímica de emociones.",
+            "La casa: imitar las tareas cotidianas (barrer, lavar platos, cocinar) en adivinanzas familiares.",
+        ],
+        "viene": "el tema \"El cuerpo se expresa\" de primer grado (periodo 2: niveles espaciales alto, medio, bajo y estatuas de piedra).",
+        "prepara": "el tema \"Historias representadas\" de segundo grado (periodo 2: causa y consecuencia en la acción dramática y cómics).",
+        "misiones": {},
+        "juegosAula": [
+            "**El espejo de las emociones:** en parejas, un niño pone cara de rabia, alegría o susto y el compañero imita la misma emoción.",
+            "**Dígalo con mímica de oficios:** un niño saca una tarjeta con un oficio campesino y lo actúa en silencio para que el grupo adivine.",
+            "**La película muda:** en grupos de tres, actúan una breve escena de 30 segundos sobre sembrar una planta sin emitir ningún sonido."
+        ],
+        "laminas": "Una lámina ilustrada con caritas expresivas (alegría, susto, tristeza) y figuras infantiles representando oficios del campo mediante gestos.",
+        "clases": {
+            1: {"titulo": "Clase 1: el rostro y las emociones", "momentos": [
+                (5, "**Saludo silencioso.** Saludarse usando únicamente miradas, sonrisas y gestos de las manos", "hacer", "Cuerpo y rostro", "Desinhibición y control de la expresión no verbal", "Igual"),
+                (10, "**Gimnasia facial de emociones.** Mover cejas, abrir ojos y sonreír exageradamente según la emoción nombrada", "hacer", "Rostro", "Conciencia del tono muscular facial", "Igual: laboratorio gestual", ["guia"]),
+                (10, "**Láminas de caritas y gestos.** Identificación de expresiones faciales emocionales en la lámina", "mirar", "Láminas de mímica", "Reconocimiento de pistas no verbales", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"¿Qué emoción expresa?\"** en parejas", "hacer", "Ficha 1, colores", "Asociación de rostros con situaciones", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"Mi rostro expresa alegría cuando...\"", "decir", "Expresión oral posterior a la mímica", "Traducción de gestos a palabras", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Valoración de la expresividad alcanzada", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: adivinando oficios campesinos", "momentos": [
+                (5, "**Calentamiento corporal.** Caminar en el espacio imitando el paso pesado de un trabajador fatigado o ligero de un bailarín", "hacer", "Espacio del aula", "Expresión kinestésica del cuerpo completo", "Igual"),
+                (10, "**Mímica de oficios en parejas.** Representar en silencio el trabajo del agricultor, el alfarero o el panadero", "hacer", "Cuerpo", "Seriación clara de acciones sin palabras", "Igual: juego dramático"),
+                (10, "**Ficha 2 \"Los oficios del campo en mímica\"** en parejas", "hacer", "Ficha 2, crayolas", "Orden temporal de las acciones del oficio", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de mímica y gestos)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura de ítems dramáticos por el docente", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al niño que haga la mímica de sembrar una semilla en 3 pasos silenciosos", "decir", "Pauta de cotejo de mímica", "Claridad gestual y respeto del silencio", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota a la familia", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "¿Qué emoción expresa?", "consigna": "Une con una línea el rostro del niño con la emoción que transmite", "iconos": ["iconos/1f642.svg", "iconos/1f440.svg"],
+             "imagenes": [{"columnas": 3, "items": [("iconos/1f642.svg", "alegría"), ("iconos/1f621.svg", "rabia"), ("iconos/1f628.svg", "susto")]}],
+             "guion": "\"Miren los tres rostros de la ficha y unan la carita sonriente con la palabra ALEGRÍA, la de cejas fruncidas con RABIA y los ojos abiertos con SUSTO mientras su compañero revisa.\"",
+             "clave": "Adecuada correspondencia entre la imagen del gesto facial y el estado emocional."},
+            {"titulo": "Los oficios del campo en mímica", "consigna": "Ordena de 1 a 3 la secuencia de mímica del agricultor: 1. Arar, 2. Sembrar, 3. Cosechar", "iconos": ["iconos/1f917.svg", "iconos/1f58d.svg"],
+             "imagenes": [{"columnas": 3, "items": [("iconos/1f58d.svg", "paso 1 arar"), ("iconos/1f917.svg", "paso 2 sembrar"), ("iconos/1f642.svg", "paso 3 cosechar")]}],
+             "guion": "\"Observen las tres acciones silenciosas y escriban el número 1 en la tierra lista, el 2 en el niño poniendo la semilla y el 3 en la recolección de las frutas.\"",
+             "clave": "Secuenciación temporal lógica de la mímica del trabajo de campo."},
+        ],
+        "decir": {"titulo": "Mi gesto dice...", "consigna": "Haz un gesto de emoción frente a tu compañero sin hablar y pregúntale qué sentías.", "iconos": ["iconos/1f917.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"Mi cara mostró alegría porque abrí bien los ojos y sonreí.\"", "\"En la mímica no usamos la voz, solo el cuerpo.\"", "\"El agricultor trabaja la tierra con esfuerzo.\""],
+                  "turnos": "Un niño actúa un oficio o emoción en silencio durante 15 segundos mientras el compañero adivina el mensaje y explica qué pistas del rostro vio, y luego intercambian.",
+                  "docente": "Valore la capacidad de descifrar lenguajes no verbales y la precisión en la gesticulación facial."},
+        "prueba": {"intro": "Goma nos invita al juego de la mímica silenciosa; el docente lee cada consigna dos veces y el niño encierra el dibujo.",
+                   "items": [
+                       ("Encierra el rostro que muestra la emoción de alegría clara", [("iconos/1f642.svg", "alegría"), ("iconos/1f621.svg", "rabia"), ("iconos/1f628.svg", "susto")], 1),
+                       ("Encierra la imagen de la mímica del cuerpo en silencio", [("iconos/1f917.svg", "mímica gestos"), ("iconos/1f3a4.svg", "cantar"), ("iconos/1f941.svg", "tambor")], 1),
+                       ("Encierra el rostro que expresa la emoción de rabia con cejas fruncidas", [("iconos/1f621.svg", "rabia"), ("iconos/1f642.svg", "alegría"), ("iconos/1f628.svg", "susto")], 1),
+                       ("Encierra la mirada atenta usada para descifrar el gesto del compañero", [("iconos/1f440.svg", "ojos atentos"), ("iconos/1f442.svg", "oreja"), ("iconos/1f58d.svg", "lápiz")], 1),
+                       ("Encierra la carita que expresa la emoción de susto o sorpresa", [("iconos/1f628.svg", "susto"), ("iconos/1f642.svg", "alegría"), ("iconos/1f621.svg", "rabia")], 1),
+                       ("Encierra el oficio del campo representado con herramientas", [("iconos/1f58d.svg", "herramientas/oficio"), ("iconos/1f985.svg", "ave"), ("iconos/1f333.svg", "planta")], 1),
+                   ],
+                   "hacer": "Pida al niño que haga la mímica de tener mucho frío durante tres segundos sin emitir ningún sonido.",
+                   "observar": ["1 · Mantiene el silencio absoluto durante la actuación", "2 · Utiliza brazos, cara y postura para transmitir el frío", "3 · Demuestra expresividad no verbal clara"],
+                   "sinProyector": "Realice el ejercicio en el centro del aula con rondas de actuación."},
+        "caritas": [("¿Puedo transmitir emociones usando solo mi rostro?", "iconos/1f642.svg"), ("¿Adiviné la mímica del oficio de mi compañero?", "iconos/1f917.svg"), ("¿Respeté la regla de no hablar durante el juego?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Exploramos la mímica silenciosa, los gestos faciales para transmitir emociones y la representación de oficios campesinos.",
+                 "palabras": [("mímica", "iconos/1f917.svg"), ("gesto", "iconos/1f642.svg"), ("emoción", "iconos/1f621.svg")],
+                 "invitacion": "Jueguen en familia a 'adivina el personaje en silencio': cada uno actúa una tarea de la casa sin hablar y los demás adivinan."},
+    },
+    # ------------------------------------------------------------------ 8. Formas y volumen digital
+    {
+        "id": "volumen", "unidad": "u8", "territorio": "Goma, periodo 4 · El taller de arte y la galería del aula", "nombre": "Formas y volumen digital", "titulo": "Collage, capas y sensación de relieve",
+        "objetivo": "que el niño explore la superposición de planos y formas recortadas para generar relieve visual en composiciones plásticas de capas superpuestas, comparando tamaños y conservando la forma.",
+        "palabras": [
+            ("collage de papel", "iconos/1f5bc.svg", "Técnica de pegar piezas recortadas para armar una obra"),
+            ("capas superpuestas", "iconos/1f4c7.svg", "Poner una forma encima de otra para dar idea de relieve"),
+            ("sensación de volumen", "iconos/1f4e6.svg", "Efecto visual que hace parecer que la figura sobresale"),
+            ("conservación de la forma", "iconos/cuadrado.svg", "La figura sigue siendo la misma aunque se mueva de lugar"),
+            ("orden de planos", "iconos/circulo.svg", "Lo que está adelante tapas parcialmente lo que está atrás"),
+        ],
+        "frases": [
+            "\"Pega primero la hoja grande al fondo (primer plano) y encima el triángulo pequeño para crear relieve.\"",
+            "\"Observa cómo al superponer tres piezas de cartulina el dibujo parece salir de la hoja con volumen.\"",
+            "\"Compara los tamaños: el marco grande sostiene a las figuras medianas y pequeñas.\"",
+            "\"Organiza las piezas del collage en la galería antes de aplicar el pegamento definitivo.\"",
+        ],
+        "errores": [
+            ("Pega las piezas pequeñas debajo de las grandes ocultándolas", "Dificultad en la comprensión de la jerarquía de capas", "Enseñe la regla del relieve: 'lo grande va al fondo, lo pequeño se pega encima para que resalte'."),
+            ("Deforma el papel al aplicar exceso de pegamento", "Falta de regulación motriz fina del pegamento", "Utilice la técnica del 'puntico de colbón': colocar cuatro pequeños toques en las esquinas de la figura."),
+            ("Confunde la forma original al girar la figura recortada", "Dificultad en la conservación de la forma geométrica", "Gire la pieza frente al niño para demostrar que un cuadrado sigue siendo cuadrado independientemente de la posición."),
+        ],
+        "entorno": [
+            "El taller de artesanías de Pamplona y Cúcuta: relieves de madera, tapices de tela y retablos.",
+            "La naturaleza regional: capas de hojas en el suelo del bosque, pétalos superpuestos en las flores.",
+            "La galería de arte del salón: exposición de collages y trabajos tridimensionales en papel.",
+            "La casa: cajas de cartón, empaques superpuestos y cuadros con marcos en relieve.",
+        ],
+        "viene": "el tema \"Puntos, líneas y huellas\" de primer grado (periodo 1: estructuración de la línea y el plano bidimensional).",
+        "prepara": "el tema \"Escenarios de bahareque\" de segundo grado (periodo 4: profundidad por capas, plano medio y frente en la arquitectura colonial).",
+        "misiones": {},
+        "juegosAula": [
+            "**Cazadores de capas:** los niños apilan tres figuras geométricas de mayor a menor y comprueban cómo la más pequeña queda arriba.",
+            "**El plano flotante:** recortar una figura en cartón grueso y pegarla con un pedacito de borrador debajo para que proyecte sombra real.",
+            "**Galería viva:** los niños sostienen sus obras en capas a distintas alturas construyendo una gran exposición colectiva."
+        ],
+        "laminas": "Una lámina ilustrada con composiciones de collage en tres capas superpuestas (fondo de montaña, plano medio de casa y frente de árbol) mostrando el efecto de volumen.",
+        "clases": {
+            1: {"titulo": "Clase 1: mi primer collage en capas", "momentos": [
+                (5, "**Saludo de capas.** Poner una mano sobre la otra alternadamente construyendo una torre de manos", "hacer", "Manos y grupo", "Noción de superposición corporal", "Igual"),
+                (10, "**Construcción del fondo y capas.** Pegar una cartulina base y superponer dos figuras recortadas de diferente tamaño", "hacer", "Cartulinas, papel silueta, pegamento", "Respeto del orden de superposición", "Igual: taller de collage", ["guia"]),
+                (10, "**Láminas de volumen y capas.** Análisis visual de cómo lo que está adelante tapa parcialmente lo de atrás", "mirar", "Láminas de collage", "Reconocimiento de la sensación de profundidad", "Láminas impresas", ["laminas"]),
+                (10, "**Ficha 1 \"Superpone las capas\"** en parejas", "hacer", "Ficha 1, pegamento y papel", "Secuencia de capas de grande a pequeño", "Igual", ["ficha-1"]),
+                (5, "**Decir.** \"Pegué la figura pequeña encima de... para que se viera adelante\"", "decir", "Expresión oral", "Uso del vocabulario de planos y capas", "Igual", ["decir"]),
+                (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Orgullo por el relieve logrado", "Igual", ["caritas"]),
+            ]},
+            2: {"titulo": "Clase 2: la sensación de relieve y la galería", "momentos": [
+                (5, "**Exploración táctil.** Pasar los dedos por un trabajo en collage para sentir los bordes y el relieve del papel", "hacer", "Tacto y materiales", "Discriminación háptica de superficies", "Igual"),
+                (10, "**Montaje de la obra final.** Ensamblar el cuadro completo combinando recortables de casas, árboles y soles superpuestos", "hacer", "Fichas, tijeras sin punta, colores", "Composición equilibrada en el plano", "Igual: taller plástico"),
+                (10, "**Ficha 2 \"El cuadro con relieve\"** en parejas", "hacer", "Ficha 2, crayolas", "Ilustración de sombras y profundidades", "Igual", ["ficha-2"]),
+                (10, "**El reto de Goma** (6 ítems de collage y volumen)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura del docente y registro", ["prueba"]),
+                (5, "**Observación de hacer.** Pedir al estudiante que ubique una pieza pequeña encima de una grande y explique cuál está adelante", "decir", "Pauta de cotejo de capas", "Comprensión de la superposición espacial", "Igual"),
+                (5, "**Cierre.** Caritas y nota para la casa", "autoevaluar", "Hoja de caritas; nota familiar", "", "Igual", ["caritas", "casa"]),
+            ]},
+        },
+        "fichas": [
+            {"titulo": "Superpone las capas", "consigna": "Recorta las dos figuras y pega el triángulo pequeño encima del cuadrado grande", "iconos": ["iconos/1f4c7.svg", "iconos/cuadrado.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/cuadrado.svg", "1 cuadrado fondo"), ("iconos/triangulo.svg", "2 triángulo encima")]}],
+             "guion": "\"Recorten las dos figuras con cuidado, peguen primero el cuadrado azul de fondo y encima peguen el triángulo rojo para formar el techo en relieve.\"",
+             "clave": "Superposición correcta colocando la figura pequeña sobre la base grande."},
+            {"titulo": "El cuadro con relieve", "consigna": "Colorea el fondo del paisaje y pega al frente los dos árboles recortados", "iconos": ["iconos/1f5bc.svg", "iconos/1f4e6.svg"],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f5bc.svg", "paisaje de fondo"), ("iconos/1f4e6.svg", "árboles en relieve")]}],
+             "guion": "\"Pinten el cielo y las montañas del fondo y luego peguen los dos árboles en primer plano para darle volumen al cuadro de la galería.\"",
+             "clave": "Integración del fondo pintado con piezas pegadas al frente."},
+        ],
+        "decir": {"titulo": "Mi obra en relieve", "consigna": "Muestra tu collage a tu compañero y dile qué pieza está al fondo y cuál está al frente.", "iconos": ["iconos/1f5bc.svg", "iconos/1f91d.svg"],
+                  "frases": ["\"La montaña está al fondo y el árbol adelante.\"", "\"Al pegar una capa sobre otra logré relieve.\"", "\"El cuadrado no cambia de forma aunque lo gire.\""],
+                  "turnos": "Un niño señala las distintas capas de su collage mientras su compañero toca los bordes y dice cuál figura está más cerca, y luego cambian.",
+                  "docente": "Observe el dominio de los conceptos de superposición, relieve, fondo y primer plano."},
+        "prueba": {"intro": "Goma nos invita a repasar el collage y el volumen; el docente lee la consigna dos veces y el niño encierra el dibujo.",
+                   "items": [
+                       ("Encierra la obra realizada con la técnica del collage de capas", [("iconos/1f5bc.svg", "collage de capas"), ("iconos/1f58d.svg", "lápiz"), ("iconos/1f442.svg", "oreja")], 1),
+                       ("Encierra el objeto que representa la sensación de volumen tridimensional", [("iconos/1f4e6.svg", "caja/volumen"), ("iconos/cuadrado.svg", "plano"), ("iconos/circulo.svg", "círculo")], 1),
+                       ("Encierra la imagen que muestra capas superpuestas (una sobre otra)", [("iconos/1f4c7.svg", "capas"), ("iconos/1f58d.svg", "trazo"), ("iconos/1f985.svg", "ave")], 1),
+                       ("Encierra el cuadrado que mantiene su forma al estar pegado en el fondo", [("iconos/cuadrado.svg", "cuadrado"), ("iconos/circulo.svg", "círculo"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra el círculo recortado listo para pegar en el primer plano", [("iconos/circulo.svg", "círculo"), ("iconos/rectangulo.svg", "rectángulo"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra la galería de arte donde se exhiben los cuadros del aula", [("iconos/1f5bc.svg", "galería de obras"), ("iconos/1f941.svg", "tambor"), ("iconos/1f917.svg", "mímica")], 1),
+                   ],
+                   "hacer": "Pida al niño que tome dos tarjetas de papel (una grande y una pequeña) y las organice en la mesa mostrando superposición.",
+                   "observar": ["1 · Coloca la pieza grande de base y la pequeña encima", "2 · Explica que la pieza pequeña está al frente", "3 · Demuestra cuidado y precisión en la manipulación"],
+                   "sinProyector": "Utilice retazos de papel cartulina y figuras recortadas en el aula."},
+        "caritas": [("¿Logré dar sensación de volumen en mi collage?", "iconos/1f5bc.svg"), ("¿Comprendí cómo superponer capas de papel?", "iconos/1f4c7.svg"), ("¿Compartí los materiales con mi compañero?", "iconos/1f91d.svg")],
+        "casa": {"vimos": "Creamos obras en collage superponiendo capas de formas recortadas para lograr sensación de relieve y volumen visual.",
+                 "palabras": [("collage", "iconos/1f5bc.svg"), ("capas", "iconos/1f4c7.svg"), ("volumen", "iconos/1f4e6.svg")],
+                 "invitacion": "Inviten al niño a armar un collage en casa usando recortes de revistas o periódicos viejos pegando piezas de fondo y de frente."},
+    },
+]
+
+# Temas: u5: pasos, u6: ecos, u7: mimica, u8: volumen
+# Codepoints: 1f58d, 1f985, 1f333, 1f442, 1f3b6, 1f44f, 1f941, 1f3a4, 1f917, 1f642, 1f621, 1f628, 1f440, 1f5bc, 1f4c7, 1f4e6, 1f91d, circulo, cuadrado, triangulo, rectangulo

@@ -68,7 +68,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 ## 5. Transición (preescolar)
 
 **Propósito:** propiciar la exploración libre de los lenguajes artísticos a través del juego y el movimiento, afianzando la motricidad fina, la discriminación sensorial y la expresión de vivencias cotidianas.  
-**Referentes:** Documento 21 (MEN, 2014) `[verificar página]` y Bases Curriculares para la educación inicial y preescolar (MEN, 2017).
+**Referentes:** Documento 21 (MEN, 2014), pp. 11–22, y Bases Curriculares para la educación inicial y preescolar (MEN, 2017).
 
 ### U1 · Trazos libres y mi cuerpo
 *4P: P1 · 3P: P1 · Lenguajes: Plástica, Expresión corporal*
@@ -155,7 +155,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 ## 6. Grado 1.°
 
 **Propósito:** canalizar la expresión artística mediante el descubrimiento de la línea, la forma geométrica básica, el ritmo acentuado y la exploración de narraciones sencillas expresadas con el cuerpo y los módulos interactivos.  
-**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010) `[verificar página]`.
+**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado A p. 85 y cuadro resumen pp. 90–92.
 
 ### U1 · Puntos, líneas y huellas
 *4P: P1 · 3P: P1 · Lenguaje: Plástica*
@@ -242,7 +242,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 ## 7. Grado 2.°
 
 **Propósito:** profundizar en la estructuración del plano visual mediante el mosaico y el color, comprender la métrica musical como suma repetida, y acercarse a la idea de volumen dibujando en capas sobre el lienzo y siguiendo pliegues paso a paso.  
-**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010) `[verificar página]`.
+**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado A p. 85 y cuadro resumen pp. 90–92.
 
 ### U1 · Mosaicos de colores
 *4P: P1 · 3P: P1 · Lenguaje: Plástica*
@@ -329,7 +329,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 ## 8. Grado 3.°
 
 **Propósito:** integrar la simetría y las fracciones al diseño plástico y musical, estudiar el paisaje regional mediante la perspectiva inicial y desarrollar la apreciación reflexiva sobre la producción artística propia y colectiva.  
-**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010) `[verificar página]`.
+**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado A p. 85 y cuadro resumen pp. 90–92.
 
 ### U1 · Mandalas simétricos
 *4P: P1 · 3P: P1 · Lenguaje: Plástica*
@@ -416,7 +416,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 ## 9. Grado 4.°
 
 **Propósito:** perfeccionar el manejo de la perspectiva visual, estructurar esquemas musicales polirrítmicos, representar mitos mediante el teatro foro digital y utilizar la escala y las baldosas geométricas en composiciones plásticas.  
-**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010) `[verificar página]`.
+**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado B p. 86 y cuadro resumen pp. 90–92.
 
 ### U1 · Dibujo en perspectiva
 *4P: P1 · 3P: P1 · Lenguaje: Plástica*
@@ -503,7 +503,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 ## 10. Grado 5.°
 
 **Propósito:** dominar la representación a escala y la producción plástica por capas digitales, componer piezas musicales según reglas de métrica, crear libretos teatrales completos y organizar la muestra interactiva del portafolio artístico digital de cierre de primaria.  
-**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010) `[verificar página]`.
+**Referentes:** Documento 16, *Orientaciones pedagógicas para la educación artística en básica y media* (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado B p. 86 y cuadro resumen pp. 90–92.
 
 ### U1 · Dibujo a escala
 *4P: P1 · 3P: P1 · Lenguaje: Plástica*
@@ -591,7 +591,7 @@ Todas las actividades interactivas funcionan mediante interacción gestual direc
 
 1. **Aprobación de la estructura propia:** validar en los colegios piloto que la presencia de Artística como materia independiente en la plataforma responde a los requerimientos de sus PEI y planes de estudio.
 2. **Revisión pedagógica especializada:** someter la presente malla a la lectura de un docente licenciado en educación artística para ratificar la pertinencia de las competencias y desempeños en cada grado.
-3. **Citas de referentes del MEN:** verificar en la revisión final los números exactos de página del Documento 16 (MEN, 2010) y del Documento 21 (MEN, 2014) marcados preventivamente como `[verificar]`.
+3. **Citas de referentes del MEN:** verificar en la revisión final los números exactos de página del Documento 16 (MEN, 2010) y del Documento 21 (MEN, 2014) marcados preventivamente como `[verificar]`. Páginas indicadas por NotebookLM el 16 dic 2026; falta contrastarlas con los PDF.
 4. **Desarrollo de módulos interactivos:** coordinar con el equipo de tecnología la implementación de las herramientas clave para los grados 2.° a 5.°, en especial el lienzo con capas, la cuadrícula de escala y la simetría especular magnética.
 
 ---

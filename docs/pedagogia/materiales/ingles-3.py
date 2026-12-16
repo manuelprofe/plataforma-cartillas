@@ -45,6 +45,18 @@ APPLE = ("iconos/1f34e.svg", "apple"); SOCCER = ("iconos/26bd.svg", "soccer"); W
 NAME = ("iconos/1f4db.svg", "My name is"); TEACHER = ("iconos/1f9d1-200d-1f3eb.svg", "teacher")
 CALENDAR = ("iconos/1f4c5.svg", "calendar"); GIFT = ("iconos/1f381.svg", "gift"); BALLOON = ("iconos/1f388.svg", "balloon")
 FOREST = ("iconos/1f333.svg", "forest"); HOUSE = ("iconos/1f3e0.svg", "house"); LOVE = ("iconos/2764.svg", "love"); PLAY = ("iconos/1f9f8.svg", "play")
+# Periodo 1 · Cuido mi salud y la de mi familia (síntomas, consejos y centenas)
+SICK = ("iconos/1f912.svg", "sick"); TIRED = ("iconos/1f62a.svg", "tired"); FEVER = ("iconos/1f321.svg", "fever"); COLD = ("iconos/1f927.svg", "cold")
+COUGH = ("iconos/1f637.svg", "cough"); HEADACHE = ("iconos/1f915.svg", "headache"); STOMACHACHE = ("iconos/1f922.svg", "stomachache")
+SORE_THROAT = ("iconos/1f637.svg", "sore throat"); MOSQUITO = ("iconos/1f99f.svg", "mosquito / dengue / zika")
+DENGUE = ("iconos/1f99f.svg", "dengue"); ZIKA = ("iconos/1f99f.svg", "zika")
+SHOULD = ("iconos/1f44d.svg", "you should"); SHOULDNT = ("iconos/1f44e.svg", "you shouldn't")
+WASH_HANDS = ("iconos/1f9fc.svg", "wash your hands"); DRINK_WATER = ("iconos/1f4a7.svg", "drink water")
+REST = ("iconos/1f634.svg", "rest"); DOCTOR = ("iconos/1f3e5.svg", "go to the doctor"); DIRTY_HANDS = ("iconos/1f9f4.svg", "eat with dirty hands")
+NUM_100 = ("iconos/1f4af.svg", "one hundred (100)"); NUM_200 = ("iconos/1f522.svg", "two hundred (200)"); NUM_300 = ("iconos/1f522.svg", "three hundred (300)")
+NUM_400 = ("iconos/1f522.svg", "four hundred (400)"); NUM_500 = ("iconos/1f522.svg", "five hundred (500)"); NUM_600 = ("iconos/1f522.svg", "six hundred (600)")
+NUM_700 = ("iconos/1f522.svg", "seven hundred (700)"); NUM_800 = ("iconos/1f522.svg", "eight hundred (800)"); NUM_900 = ("iconos/1f522.svg", "nine hundred (900)")
+NUM_1000 = ("iconos/1f522.svg", "one thousand (1.000)"); PERCENT = ("iconos/1f4ca.svg", "100 % / 50 % (per cent)")
 
 
 # ---------------------------------------------------------------- ayudas para no repetir estructura
@@ -316,6 +328,348 @@ TEMAS = [
         "casa": {"vimos": "Aprendimos las horas en punto en inglés (three o'clock, seven o'clock, twelve o'clock...), y las palabras morning y night. Usamos un reloj de cartón para mover la manecilla.",
                  "palabras": [("clock", "iconos/1f570.svg", "reloj", "clok"), ("seven o'clock", "iconos/1f556.svg", "las siete en punto", "séven oclók"), ("morning", "iconos/1f305.svg", "mañana", "mórnin"), ("night", "iconos/1f319.svg", "noche", "nait")],
                  "invitacion": "cuando mire el reloj de la casa, diga la hora en inglés (\"It's seven o'clock\"). Si el niño responde en español, repita la hora en inglés y siga."},
+    },
+    # ================================================================== Periodo 1 · Cuido mi salud y la de mi familia
+    {
+        "id": "sintomas", "unidad": "p1", "territorio": "Postales, periodo 1 · Centro de Salud de Los Patios",
+        "nombre": "Symptoms and illnesses", "titulo": "Cold, flu, fever, cough, headache, stomachache, sore throat, dengue, zika, sick, tired",
+        "objetivo": "que el niño reconozca de oído once palabras sobre síntomas y enfermedades en inglés, exprese cómo se siente con I have a… o I am…, y comprenda la importancia de prevenir el dengue e informar a un adulto si se siente enfermo.",
+        "palabras": [
+            ("sick", "iconos/1f912.svg", "Una persona enferma con termómetro", "enfermo", "sik"),
+            ("tired", "iconos/1f62a.svg", "Una persona cansada con sueño", "cansado", "táierd"),
+            ("cold", "iconos/1f927.svg", "Una persona estornudando", "resfriado", "kould"),
+            ("flu", "iconos/1f912.svg", "Una persona en cama con gripa", "gripa", "flu"),
+            ("fever", "iconos/1f321.svg", "Una persona con fiebre y paño en la frente", "fiebre", "fíver"),
+            ("cough", "iconos/1f637.svg", "Una persona tosiendo", "tos", "kof"),
+            ("headache", "iconos/1f915.svg", "Una persona tocándose la cabeza", "dolor de cabeza", "jédeik"),
+            ("stomachache", "iconos/1f922.svg", "Una persona tocándose la barriga", "dolor de estómago", "stómakeik"),
+            ("sore throat", "iconos/1f637.svg", "Una persona tocándose la garganta", "dolor de garganta", "audio · th: lengua entre los dientes"),
+            ("dengue", "iconos/1f99f.svg", "Un zancudo al lado de agua estancada", "dengue", ""),
+            ("zika", "iconos/1f99f.svg", "Un zancudo volando", "zika", "síka"),
+        ],
+        "frases": [
+            "\"I feel **sick**. I have a **fever**.\" El docente pone la mano en la frente y el niño la imita.",
+            "\"I have a **headache** and a **cough**.\" Con la mano en la cabeza y señalando la garganta.",
+            "\"Mosquitoes bring **dengue** and **zika**.\" Mostrando la lámina del zancudo.",
+            "\"Tell an adult if you are **sick**.\" Con la mano levantada llamando al adulto.",
+        ],
+        "errores": [
+            ("Dice \"tengo dolor\" en español en lugar de I have a headache", "Entiende el síntoma pero recurre a su lengua materna", "Acepte la respuesta y complete: \"Sí, dolor de cabeza: **headache**. I have a headache\"."),
+            ("Pronuncia \"stomachache\" como \"estomachach\"", "Confusión por la grafía ch/che en español", "No corrija abruptamente; repita despacio \"stómakeik\" señalando el dibujo."),
+            ("Confunde flu y cold", "Ambas son afecciones respiratorias similares", "Muestre en láminas que cold es estornudo ligero, mientras flu es estar en cama."),
+            ("Dice \"I am headache\" en vez de I have a headache", "Confunde el verbo to be con to have", "Repita amablemente \"I **have** a headache\", exagerando el gesto de tener."),
+        ],
+        "entorno": [
+            "El Centro de Salud de Los Patios o la droguería del barrio.",
+            "La prevención del dengue en los patios de las casas en Norte de Santander, eliminando agua estancada de albercas y floreros.",
+            "El filtro de salud a la entrada de la escuela cuando los niños tienen gripa.",
+        ],
+        "viene": "el tema \"My face, my body\" de 3.° (p1) y los hábitos de aseo de 1.° y 2.°.",
+        "prepara": "el periodo 1 de 4.° (\"Cuido mi alimentación\": headache, obesity, diabetes, sugar is bad for your health).",
+        "misiones": {},  # Pendientes en juegos.json: bosque-sintomas, bosque-sintomas-2, bosque-sintomas-3
+        "juegosAula": [
+            "**Dramatizado de síntomas:** un niño hace el gesto (tocarse la cabeza o toser) y la pareja señala la lámina correspondiente diciendo la palabra en inglés.",
+            "**El zancudo fuera:** juego con pelotas de papel para derribar tarjetas de agua estancada y prevenir dengue y zika.",
+            "**El doctor Postal:** en parejas, uno es el médico que pregunta \"How do you feel?\" y el otro señala su síntoma.",
+        ],
+        "laminas": "Una lámina por síntoma y una lámina informativa del zancudo Aedes aegypti (dengue y zika), y antes de mostrar cada una, el docente representa el síntoma con gestos.",
+        "clases": clases(
+            "Clase 1: mis síntomas",
+            "\"Hello! How do you feel today?\" con gestos de cansancio y salud.",
+            "**Dramatizado de síntomas.** \"Show me a headache / a cough\" mientras los niños hacen el gesto y señalan la lámina.",
+            "Láminas de síntomas",
+            "Quién reconoce el síntoma por el gesto y la palabra",
+            "Muestre fever, cold, flu, cough, headache, stomachache, sore throat y tired mientras los niños tocan la zona afectada.",
+            "Symptoms",
+            "Solo quien desea: decir \"I have a cough\" o \"I feel sick\".",
+            "Láminas; tarjetas",
+            "Clase 2: prevención del dengue y reto",
+            "Repaso de síntomas con la rima \"I have a fever, I have a cold\".",
+            "\"Health bingo\" proyectado o en tablero para señalar los síntomas al escucharlos.",
+            "Tarjetas de síntomas en el tablero",
+            "My health sheet",
+            "Ficha 2, lápices y colores",
+            "Quién identifica acciones para prevenir el dengue en su dibujo y completa una oración simple con el banco de palabras",
+            "Pida a algunos niños que señalen tres síntomas que escuchen y repitan una frase con I have a…",
+        ),
+        "fichas": [
+            ficha_a(
+                "Symptoms",
+                "Escucha y señala el síntoma con tu compañero",
+                [FEVER, COUGH, HEADACHE, STOMACHACHE, SICK, TIRED, COLD, SORE_THROAT],
+                4,
+                [0, 2, 3, 4, 6, 7],
+                "Si la imagen muestra a alguien en cama, se enfoca en flu.",
+            ),
+            ficha_b(
+                "Prevent Dengue and Zika",
+                "Dibuja tu casa limpia sin agua estancada, señala el zancudo y completa una sola oración con el banco de palabras: «I have a ____.» (Banco: fever, cough, headache, cold)",
+                [MOSQUITO, FEVER, COUGH, HEADACHE],
+                "\"Miren el dibujo del zancudo (mosquito) y dibujen la alberca tapada en casa para evitar el dengue y el zika; luego, con apoyo de los dibujos, copien o completen una sola oración eligiendo una palabra del banco (fever, cough, headache, cold): I have a ____, y al final muestren su hoja a la pareja.\"",
+                "Vale cualquier dibujo donde se prevenga el agua estancada junto con una sola oración simple completada o copiada del banco (por ejemplo, «I have a fever» o «I have a headache»), sin exigir ortografía perfecta ni pedir más de una oración; si el niño dice «No dengue» o lee su frase, marque pronunciar.",
+            ),
+        ],
+        "decir": decir(
+            "I have a…",
+            "Señala lo que te duele y dile a tu compañero cómo te sientes, o solo señala la lámina.",
+            "iconos/1f912.svg",
+            ["\"I have a headache.\"", "\"I have a fever.\"", "\"I feel sick.\""],
+            "A representa un síntoma y dice (o susurra) \"I have a…\", mientras B señala la lámina correcta; luego cambian de turno, y si A no quiere hablar, solo hace el gesto.",
+            "Si el niño dice \"me duele la cabeza\", responda \"Yes, you have a headache\" y continúe.",
+        ),
+        "prueba": prueba(
+            [
+                item([FEVER, HEADACHE, STOMACHACHE], 2),
+                item([COLD, COUGH, SORE_THROAT], 1),
+                item([SICK, TIRED, FEVER], 1),
+                item([MOSQUITO, COUGH, STOMACHACHE], 1, "Encierra: Mosquito brings dengue"),
+                item([SORE_THROAT, HEADACHE, FEVER], 3, "Encierra: I have a fever"),
+                item([FOOT, HAND, EYES], 1, "Encierra: foot"),  # Diagnóstico de 2.° / 3.° p1 cuerpo
+            ],
+            "Con las láminas, el niño señala tres síntomas que el docente menciona (headache, fever, cough).",
+            ["1 · headache", "2 · fever", "3 · cough"],
+            SIN_PROY,
+            diag("las partes del cuerpo de 3.° p1 (\"foot\", de \"My face, my body\")"),
+        ),
+        "caritas": [
+            ("¿Reconozco los síntomas en inglés?", "iconos/1f912.svg"),
+            ("¿Sé cómo prevenir el dengue en mi casa?", "iconos/1f99f.svg"),
+            ("¿Ayudé a mi compañero?", "iconos/1f91d.svg"),
+        ],
+        "casa": {
+            "vimos": "Aprendimos palabras para decir cómo nos sentimos (sick, tired, fever, cough, headache, stomachache, sore throat) y cómo prevenir el dengue y el zika en el hogar evitando el agua estancada.",
+            "palabras": [
+                ("headache", "iconos/1f915.svg", "dolor de cabeza", "jédeik"),
+                ("fever", "iconos/1f321.svg", "fiebre", "fíver"),
+                ("dengue", "iconos/1f99f.svg", "dengue", ""),
+            ],
+            "invitacion": "si el niño se siente cansado o mal, pregúntele en inglés \"How do you feel?\", y aprovechen para revisar juntos que no haya floreros ni albercas destapadas con agua estancada en la casa.",
+        },
+    },
+    {
+        "id": "consejos", "unidad": "p1", "territorio": "Postales, periodo 1 · Hábitos saludables en Los Patios",
+        "nombre": "Health advice: Should and Shouldn't", "titulo": "Should, shouldn't; wash your hands, drink water, rest, go to the doctor, eat with dirty hands",
+        "objetivo": "que el niño reconozca de oído la estructura You should / You shouldn't para dar recomendaciones básicas de higiene y salud, expresando acciones para cuidar su cuerpo.",
+        "palabras": [
+            ("you should", "iconos/1f44d.svg", "Una mano con el pulgar arriba", "deberías", "yú shuld"),
+            ("you shouldn't", "iconos/1f44e.svg", "Una mano con el pulgar abajo", "no deberías", "yú shúdlnt"),
+            ("wash your hands", "iconos/1f9fc.svg", "Manos lavándose con agua y jabón", "lavarte las manos", "uósh yor jands"),
+            ("drink water", "iconos/1f4a7.svg", "Un vaso de agua", "tomar agua", "drink uóter"),
+            ("rest", "iconos/1f634.svg", "Una persona durmiendo en cama", "descansar", "rest"),
+            ("go to the doctor", "iconos/1f3e5.svg", "Un médico o centro médico", "ir al médico", "góu tu de dóktor"),
+            ("eat with dirty hands", "iconos/1f9f4.svg", "Manos sucias tocando la comida", "comer con manos sucias", "audio · th en with: lengua entre los dientes"),
+        ],
+        "frases": [
+            "\"You **should wash your hands** before eating.\" Con el gesto de lavarse las manos.",
+            "\"You **should drink water** when you have a fever.\" Mostrando el vaso de agua.",
+            "\"You **shouldn't eat with dirty hands**.\" Con el pulgar abajo y cara de desaprobación.",
+            "\"You **should rest** if you feel sick.\" Con la cabeza recostada sobre las manos.",
+        ],
+        "errores": [
+            ("Pronuncia \"should\" como \"shuld-ed\" o remarca la L", "La L en should es muda en inglés", "No enfatice el error; repita suavemente \"shuld\"."),
+            ("Dice \"you should to wash\"", "Aplica la estructura del español \"deberías de lavarte\"", "Modele la frase limpia \"You should wash your hands\", sin incluir \"to\"."),
+            ("Confunde should con anhelo u obligación fuerte", "Aún procesa el matiz entre consejo y norma", "Use los pulgares: pulgar arriba amable para should y pulgar abajo para shouldn't."),
+        ],
+        "entorno": [
+            "El lavamanos del patio escolar del colegio en Los Patios.",
+            "Hervir el agua o tomar agua limpia en casa.",
+            "La recomendación de avisar a la profesora o a los papás e ir al puesto de salud si la fiebre persiste.",
+        ],
+        "viene": "el tema \"Cuerpo y familia\" de 3.° p1 y los hábitos saludables de 2.° p1.",
+        "prepara": "el periodo 1 de 4.° (\"Cuido mi alimentación\": \"You should eat more fruit\", \"You must not drink too many sodas\").",
+        "misiones": {},  # Pendientes en juegos.json: bosque-consejos, bosque-consejos-2
+        "juegosAula": [
+            "**Pulgar arriba, pulgar abajo:** el docente dice una frase (como \"eat with dirty hands\") y los niños responden levantando el pulgar abajo y diciendo \"Shouldn't!\".",
+            "**El semáforo de la salud:** tarjetas verdes para acciones con Should y rojas para acciones con Shouldn't.",
+            "**Cadena de consejos:** en parejas, uno muestra un síntoma (cough) y el otro propone un consejo con la lámina (\"You should drink water\").",
+        ],
+        "laminas": "Láminas con acciones de salud e higiene acompañadas de íconos de pulgar arriba o abajo, donde el docente demuestra primero la mímica de lavarse las manos y tomar agua.",
+        "clases": clases(
+            "Clase 1: mis consejos de salud",
+            "\"Hello! Wash your hands!\" mientras el docente simula lavarse las manos.",
+            "**Pulgar arriba o abajo.** El docente nombra acciones y los niños reaccionan con gestos.",
+            "Tarjetas de acciones de higiene",
+            "Quién relaciona el consejo con la acción adecuada",
+            "Muestre wash your hands, drink water, rest, go to the doctor y eat with dirty hands, y a la par introduzca should y shouldn't.",
+            "Healthy advice",
+            "Solo quien desea: decir \"You should wash your hands\".",
+            "Láminas",
+            "Clase 2: cartel de consejos y reto",
+            "Juego del semáforo de la salud con tarjetas verdes y rojas.",
+            "\"Advice matching\" en el tablero para unir el síntoma con su consejo.",
+            "Tablero y láminas",
+            "My advice poster",
+            "Ficha 2, colores",
+            "Quién dibuja un buen hábito y completa una oración simple con You should y el banco de palabras",
+            "Pida a algunos niños dar un consejo básico con should usando una lámina.",
+        ),
+        "fichas": [
+            ficha_a(
+                "Health advice",
+                "Escucha y señala si la acción es Should o Shouldn't con tu compañero",
+                [WASH_HANDS, DRINK_WATER, REST, DOCTOR, DIRTY_HANDS, SHOULD, SHOULDNT],
+                4,
+                [0, 1, 2, 4],
+                "Dicte también en frase completa: You should wash your hands y You shouldn't eat with dirty hands.",
+            ),
+            ficha_b(
+                "My health advice",
+                "Dibuja un consejo para un amigo enfermo y completa una sola oración con el banco de palabras: «You should ____.» (Banco: wash your hands, drink water, rest, go to the doctor)",
+                [WASH_HANDS, DRINK_WATER, REST, DOCTOR],
+                "\"Miren los dibujos de buenos hábitos y dibujen un consejo para un amigo enfermo; después, copien o completen una sola oración eligiendo una opción del banco de palabras (wash your hands, drink water, rest, go to the doctor): You should ____, y muéstrenlo a su pareja diciendo su consejo.\"",
+                "Vale cualquier dibujo claro acompañado de una sola oración simple completada o copiada con apoyo del banco de palabras (por ejemplo, «You should rest» o «You should drink water»), sin exigir ortografía perfecta ni más de una oración; marque participación si el niño señala la acción o dice «should».",
+            ),
+        ],
+        "decir": decir(
+            "You should…",
+            "Muestra una lámina de hábito de salud y dale un consejo a tu pareja.",
+            "iconos/1f44d.svg",
+            ["\"You should wash your hands.\"", "\"You should drink water.\"", "\"You shouldn't eat with dirty hands.\""],
+            "A muestra la lámina de un síntoma (como fever) y B responde señalando el consejo (\"You should drink water\"); luego cambian de turno, y si alguno no quiere hablar, solo señala la lámina.",
+            "Si el niño dice \"debes tomar agua\", valide diciendo \"Yes! You should drink water\" y continúe.",
+        ),
+        "prueba": prueba(
+            [
+                item([WASH_HANDS, DIRTY_HANDS, REST], 1, "Encierra: You should wash your hands"),
+                item([DRINK_WATER, DIRTY_HANDS, DOCTOR], 2, "Encierra: You shouldn't eat with dirty hands"),
+                item([REST, DOCTOR, WASH_HANDS], 1, "Encierra: You should rest"),
+                item([SHOULD, SHOULDNT, REST], 1, "Encierra: should"),
+                item([DOCTOR, DRINK_WATER, WASH_HANDS], 1, "Encierra: You should go to the doctor"),
+                item([SICK, FEVER, COUGH], 2, "Encierra: fever"),  # Diagnóstico ítem 6 (tema 1 síntoma)
+            ],
+            "Con las tarjetas de hábitos, el niño identifica dos acciones saludables al oír \"You should…\".",
+            ["1 · wash your hands", "2 · drink water"],
+            SIN_PROY,
+            diag("el síntoma \"fever\" del tema 1 de este mismo periodo"),
+        ),
+        "caritas": [
+            ("¿Sé cuándo usar Should y Shouldn't?", "iconos/1f44d.svg"),
+            ("¿Reconozco hábitos para no enfermarme?", "iconos/1f9fc.svg"),
+            ("¿Trabajé bien con mi pareja?", "iconos/1f91d.svg"),
+        ],
+        "casa": {
+            "vimos": "Aprendimos a dar consejos sencillos de salud en inglés usando You should (deberías) y You shouldn't (no deberías), como lavarse las manos y tomar agua.",
+            "palabras": [
+                ("wash your hands", "iconos/1f9fc.svg", "lavarse las manos", "uósh yor jands"),
+                ("drink water", "iconos/1f4a7.svg", "tomar agua", "drink uóter"),
+                ("should", "iconos/1f44d.svg", "deberías", "shuld"),
+            ],
+            "invitacion": "antes de comer en casa, diga en juego \"You should wash your hands!\" e invítelo a responder con un gesto de aprobación.",
+        },
+    },
+    {
+        "id": "numeros1000", "unidad": "p1", "territorio": "Postales, periodo 1 · Contando en Los Patios",
+        "nombre": "Numbers 100 to 1,000", "titulo": "One hundred, two hundred, three hundred, four hundred, five hundred, six hundred, seven hundred, eight hundred, nine hundred, one thousand (y reconocimiento de per cent)",
+        "objetivo": "que el niño reconozca de oído y lea las diez centenas en inglés (100 a 1.000), las asocie con monedas y billetes colombianos en contexto de conteo y reconozca visual y oralmente la tarjeta de porcentaje (100 % y 50 %, one hundred per cent) sin realizar cálculos.",
+        "palabras": [
+            ("one hundred", "iconos/1f4af.svg", "El número 100", "cien", "uán jándred"),
+            ("two hundred", "iconos/1f522.svg", "El número 200", "doscientos", "tú jándred"),
+            ("three hundred", "iconos/1f522.svg", "El número 300", "trescientos", "audio · th en three: lengua entre los dientes"),
+            ("four hundred", "iconos/1f522.svg", "El número 400", "cuatrocientos", "for jándred"),
+            ("five hundred", "iconos/1f522.svg", "El número 500", "quinientos", "fáiv jándred"),
+            ("six hundred", "iconos/1f522.svg", "El número 600", "seiscientos", "siks jándred"),
+            ("seven hundred", "iconos/1f522.svg", "El número 700", "setecientos", "séven jándred"),
+            ("eight hundred", "iconos/1f522.svg", "El número 800", "ochocientos", "eit jándred"),
+            ("nine hundred", "iconos/1f522.svg", "El número 900", "novecientos", "nain jándred"),
+            ("one thousand", "iconos/1f522.svg", "El número 1.000", "mil", "audio · th en thousand: lengua entre los dientes"),
+            ("one hundred per cent", "iconos/1f4ca.svg", "Tarjeta de reconocimiento de porcentaje: 100 % y 50 %", "cien por ciento (reconocimiento visual de 100 % y 50 %, sin cálculos)", "uán jándred per sent"),
+        ],
+        "frases": [
+            "\"**One hundred** points!\" Mostrando la tarjeta del 100.",
+            "\"How much is it? It is **five hundred** pesos.\" Señalando un número en la tienda escolar.",
+            "\"Count by hundreds: **one hundred, two hundred, three hundred…**\"",
+            "\"**One thousand** is a big number!\" Con los brazos abiertos.",
+        ],
+        "errores": [
+            ("Pronuncia \"hundred\" como \"jundred\" u \"jondred\"", "Dificultad con la vocal corta u en inglés", "Modele con calma la pronunciación clara \"jándred\"."),
+            ("Dice \"two hundreds\" con S final", "Aplica el plural del español (dosciento-s)", "Explique suavemente que hundred no lleva S al contar: two hundred, three hundred."),
+            ("Confunde thousand con hundred", "Ambas son unidades grandes de conteo", "Asocie hundred con dos ceros (100) y thousand con tres ceros (1.000)."),
+        ],
+        "entorno": [
+            "Los precios de dulces o útiles en la tienda escolar con monedas de 100, 200 y 500 y el billete de 1.000 pesos colombianos.",
+            "Las distancias en metros indicadas en las señales de tránsito de Los Patios o la carretera a Pamplona.",
+        ],
+        "viene": "los números del 1 al 10 de 3.° (p1 entrada) y del 1 al 100 de 2.° p1 (71-100).",
+        "prepara": "el manejo de cantidades y precios en 4.° p1 y los conteos de tiempo en 5.°.",
+        "misiones": {},  # Pendientes en juegos.json: bosque-numeros1000, bosque-numeros1000-2
+        "juegosAula": [
+            "**La tienda de las centenas:** tarjetas de productos con valores ficticios de $100, $200, $500 y $1.000 pesos para que los niños señalen el valor que escuchan.",
+            "**Bingo de centenas:** cuadrícula en papel con números (100, 200, 300… 1.000) que el docente dicta al azar.",
+            "**Saltos de 100 en 100:** la fila de niños cuenta en coro \"One hundred, two hundred, three hundred…\" dando un paso adelante por cada centena.",
+        ],
+        "laminas": "Tarjetas grandes imprimibles con las diez centenas completas (100, 200, 300, 400, 500, 600, 700, 800, 900 y 1.000) y una tarjeta de reconocimiento de porcentaje (100 % y 50 %, «one hundred per cent», sin cálculos), mientras el docente muestra primero monedas colombianas reales o de juguete ($100, $200, $500) y el billete de $1.000 para contextualizar.",
+        "clases": clases(
+            "Clase 1: las centenas",
+            "\"Hello! Let's count: 100, 200, 300!\" levantando las tarjetas.",
+            "**Conteo en coro.** Los niños dan palmadas contando de 100 en 100 hasta 1.000.",
+            "Tarjetas de números",
+            "Quién asocia el nombre en inglés con la cifra escrita",
+            "Presente las diez centenas completas (de one hundred a one thousand) con apoyo de monedas y billetes colombianos, y muestre al cierre la tarjeta de reconocimiento 100 % y 50 % («one hundred per cent») sin hacer cálculos.",
+            "Big numbers",
+            "Solo quien desea: decir \"Five hundred!\" al ver la tarjeta.",
+            "Láminas de cifras",
+            "Clase 2: precios y reto",
+            "Juego de la tienda con valores en pesos ($100 a $1.000).",
+            "\"Bingo de centenas\" en la hoja o en el tablero.",
+            "Fichas impresas de bingo",
+            "My store prices",
+            "Ficha 2, lápiz",
+            "Quién escribe la cifra correcta que escucha",
+            "Pida a algunos niños dictar una centena a su compañero o señalarla.",
+        ),
+        "fichas": [
+            ficha_a(
+                "Big numbers 100-1000",
+                "Escucha la centena y señálala con tu compañero",
+                [NUM_100, NUM_200, NUM_300, NUM_400, NUM_500, NUM_600, NUM_700, NUM_800, NUM_900, NUM_1000],
+                5,
+                [0, 1, 3, 4, 6, 9],
+                "Dicte: one hundred, two hundred, four hundred, five hundred, seven hundred, one thousand.",
+            ),
+            ficha_b(
+                "School store",
+                "Escribe el número en inglés o la cifra ($100, $500, $1.000) al lado del producto",
+                [NUM_100, NUM_500, NUM_1000],
+                "\"Miren los productos y pongan el precio que dicta el docente, como $500 (five hundred) o $1.000 (one thousand), y al terminar muestren la ficha a su pareja.\"",
+                "Se acepta tanto la cifra numérica ($500) como la palabra en inglés, y se marca avance cuando el niño reconoce el valor de oído.",
+            ),
+        ],
+        "decir": decir(
+            "How much is it?",
+            "Muestra una cifra de centena y dile a tu compañero cuánto es.",
+            "iconos/1f522.svg",
+            ["\"One hundred.\"", "\"Five hundred pesos.\"", "\"One thousand!\""],
+            "A saca una tarjeta numérica (por ejemplo, 500) y dice (o susurra) \"Five hundred\", mientras B confirma repitiendo o señalando la cifra; luego cambian de turno.",
+            "Si el niño dice \"quinientos\", responda \"Yes! Five hundred\" y continúe.",
+        ),
+        "prueba": prueba(
+            [
+                item([NUM_100, NUM_200, NUM_300], 1, "Encierra: one hundred"),
+                item([NUM_300, NUM_500, NUM_700], 2, "Encierra: five hundred"),
+                item([NUM_500, NUM_700, NUM_1000], 3, "Encierra: one thousand"),
+                item([NUM_200, NUM_300, NUM_500], 1, "Encierra: two hundred"),
+                item([NUM_700, NUM_100, NUM_1000], 1, "Encierra: seven hundred"),
+                item([NUM_100, NUM_200, NUM_300], 3, "Encierra: three hundred"),  # Repaso de centenas
+            ],
+            "Con las tarjetas de cifras, el niño señala tres números que el docente dicta (100, 500, 1.000).",
+            ["1 · 100", "2 · 500", "3 · 1.000"],
+            SIN_PROY,
+            "Revisa la lectura de cifras de tres dígitos.",
+        ),
+        "caritas": [
+            ("¿Reconozco los números de 100 a 1.000 en inglés?", "iconos/1f522.svg"),
+            ("¿Pude contar de 100 en 100?", "iconos/1f4af.svg"),
+            ("¿Colaboré con mi pareja en la clase?", "iconos/1f91d.svg"),
+        ],
+        "casa": {
+            "vimos": "Aprendimos las diez centenas en inglés del 100 al 1.000 (de one hundred a one thousand) relacionándolas con monedas y billetes colombianos, y vimos de reconocimiento la expresión one hundred per cent (100 % y 50 %).",
+            "palabras": [
+                ("one hundred", "iconos/1f4af.svg", "cien", "uán jándred"),
+                ("five hundred", "iconos/1f522.svg", "quinientos", "fáiv jándred"),
+                ("one thousand", "iconos/1f522.svg", "mil", "audio · th en thousand: lengua entre los dientes"),
+            ],
+            "invitacion": "con monedas reales de $100, $200 o $500 y el billete de $1.000 en casa, pídale al niño que diga el valor en inglés al mostrarle cada denominación.",
+        },
     },
     # ================================================================== Periodo 2 · El salón de clase
     {

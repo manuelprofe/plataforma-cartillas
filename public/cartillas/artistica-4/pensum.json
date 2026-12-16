@@ -1,0 +1,229 @@
+{
+ "cartilla": "artistica-4",
+ "materia": "Artística",
+ "grado": 4,
+ "gradoNombre": "4.°",
+ "guia": "Goma",
+ "titulo": "El cuaderno de Goma · 4.°",
+ "fuente": "Contenidos programáticos de Artística · Versión 1 · 8 de diciembre de 2026",
+ "proposito": "perfeccionar el manejo de la perspectiva visual, estructurar esquemas musicales polirrítmicos, representar mitos mediante el teatro foro digital y utilizar la escala y las baldosas geométricas en composiciones plásticas.",
+ "dba": [
+  {
+   "id": "Doc. 16",
+   "texto": "Documento 16, Orientaciones pedagógicas para la educación artística en básica y media (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado B p. 86 y cuadro resumen pp. 90–92."
+  }
+ ],
+ "ebc": "Orientaciones pedagógicas para la educación artística en básica y media (Documento 16, MEN, 2010): sensibilidad, apreciación estética y comunicación.",
+ "unidades": [
+  {
+   "id": "u1",
+   "numero": 1,
+   "titulo": "Dibujo en perspectiva",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "punto de fuga, líneas de fuga, perspectiva lineal y elementos arquitectónicos de Pamplona y Cúcuta"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "traza líneas de fuga hacia un punto central utilizando las guías del lienzo digital, representa construcciones que disminuyen de tamaño en forma proporcional y demuestra precisión técnica"
+   ],
+   "juegos": "plantilla con punto de fuga magnético en el Lienzo Digital para apoyar el trazado guiado.",
+   "analogo": "ficha imprimible opcional con retícula de perspectiva lineal para dibujar a lápiz.",
+   "proposito": "aplicar la perspectiva con un punto de fuga central en la representación digital de calles, caminos y paisajes arquitectónicos coloniales.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "dominio de la técnica visual y apreciación de la profundidad.",
+   "refuerzaMatematicas": "rectas convergentes, paralelas, perpendiculares y ángulos de inclinación."
+  },
+  {
+   "id": "u2",
+   "numero": 2,
+   "titulo": "Patrones rítmicos",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "secuencias rítmicas progresivas, patrones numéricos aplicados a la percusión, acelerando y ritardando"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "ejecuta y programa secuencias rítmicas que modifican el número de golpes según una regla matemática, lee esquemas de percusión y mantiene la estabilidad del pulso"
+   ],
+   "juegos": "secuenciador rítmico por bloques en la Banda de Goma para programar ritmos progresivos.",
+   "analogo": "ficha imprimible opcional con partituras gráficas de patrones numéricos para percusión corporal.",
+   "proposito": "interpretar y programar en la Banda de Goma secuencias rítmicas complejas que incorporen patrones numéricos crecientes y decrecientes.",
+   "lenguajes": [
+    "Música"
+   ],
+   "competencias": "comunicación y razonamiento musical.",
+   "refuerzaMatematicas": "secuencias numéricas aditivas y multiplicativas traducidas a pulsaciones por minuto."
+  },
+  {
+   "id": "u3",
+   "numero": 3,
+   "titulo": "Expresión y simetría",
+   "periodo": {
+    "4": 2,
+    "3": 1
+   },
+   "temas": [
+    "el espejo corporal, la simetría axial en parejas, las traslaciones y las rotaciones dentro del espacio dancístico"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "imita y refleja con precisión los movimientos proyectados en pantalla o realizados por su compañero, ejecuta giros manteniendo la simetría y crea secuencias coreográficas dobles"
+   ],
+   "juegos": "juego visual de simetría especular donde la silueta en movimiento debe encajar con la figura reflejada.",
+   "analogo": "ficha imprimible opcional con diagramas de figuras simétricas para recrear en parejas.",
+   "proposito": "explorar el movimiento corporal reflejado proponiendo secuencias dancísticas que incorporen ejes de simetría axial en la plataforma.",
+   "lenguajes": [
+    "Expresión corporal",
+    "Danza"
+   ],
+   "competencias": "sensibilidad quinestésica y precisión en el movimiento.",
+   "refuerzaMatematicas": "transformaciones geométricas en el plano como traslación, rotación y simetría axial."
+  },
+  {
+   "id": "u4",
+   "numero": 4,
+   "titulo": "Mitos en el escenario",
+   "periodo": {
+    "4": 2,
+    "3": 2
+   },
+   "temas": [
+    "mitos y leyendas regionales como el Duende o la Mancarita, teatro foro digital e improvisación basada en dilemas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "representa una leyenda regional caracterizando su personaje en la plataforma, interrumpe la escena para plantear dilemas a sus compañeros y propone soluciones creativas a los conflictos escénicos"
+   ],
+   "juegos": "simulador teatral interactivo que permite bifurcar la historia según la elección realizada.",
+   "analogo": "ficha imprimible opcional con guiones breves y dilemas de mitos regionales para trabajar en grupo.",
+   "proposito": "dramatizar mitos y leyendas de Norte de Santander aplicando la estructura del teatro foro interactivo para proponer resoluciones alternativas.",
+   "lenguajes": [
+    "Teatro"
+   ],
+   "competencias": "comunicación dramática y juicio reflexivo.",
+   "refuerzaMatematicas": "análisis de variables, árboles de decisión y secuencias lógicas de causa y consecuencia."
+  },
+  {
+   "id": "u5",
+   "numero": 5,
+   "titulo": "Baldosas y jardines",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "diseño de baldosas geométricas, cálculo de áreas por cuadrícula, patrones modulares y diseño de jardines en vista superior"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "diseña un patrón visual equilibrado en una baldosa cuadrada, calcula el área cubierta por determinado color sobre la cuadrícula y ensambla composiciones colectivas a gran escala"
+   ],
+   "juegos": "módulo en el Taller de Cuadrito para diseñar y ensamblar jardines y baldosas modulares en cuadrícula.",
+   "analogo": "ficha imprimible opcional con plantilla cuadriculada para diseñar baldosas pintadas a mano.",
+   "proposito": "calcular y diseñar patrones decorativos para baldosas considerando la medición de áreas y perímetros sobre cuadrículas en el Taller de Cuadrito.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación estética y estructuración espacial.",
+   "refuerzaMatematicas": "cálculo de área y perímetro en unidades cuadradas sobre el plano reticulado."
+  },
+  {
+   "id": "u6",
+   "numero": 6,
+   "titulo": "Polirritmia y lectura",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "la polirritmia de 2 contra 3, la superposición de capas sonoras y la lectura de partituras no convencionales por capas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "ejecuta una línea rítmica mientras escucha una capa diferente producida por la plataforma o sus compañeros, lee partituras de dos niveles y reconoce la riqueza sonora de la polirritmia"
+   ],
+   "juegos": "mezclador de pistas en la Banda de Goma con dos canales rítmicos simultáneos y diferenciados.",
+   "analogo": "ficha imprimible opcional con partituras no convencionales de dos capas sonoras.",
+   "proposito": "interpretar esquemas polirrítmicos sencillos superponiendo dos capas de percusión con timbres diferenciados en la Banda de Goma.",
+   "lenguajes": [
+    "Música"
+   ],
+   "competencias": "sensibilidad auditiva y coordinación instrumental.",
+   "refuerzaMatematicas": "mínimos comunes múltiplos aplicados a la coincidencia de pulsos y tiempos musicales."
+  },
+  {
+   "id": "u7",
+   "numero": 7,
+   "titulo": "Arquitectura espacial",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "el desarrollo plano de prismas y pirámides, el dibujo de fachadas sobre la cuadrícula del lienzo y los elementos tradicionales como tejas de barro y corredores"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "reconoce la relación entre el desarrollo plano y el cuerpo geométrico, dibuja fachadas y planos respetando proporciones sobre la cuadrícula del lienzo y los decora con sellos de tejas y corredores"
+   ],
+   "juegos": "lienzo con cuadrícula y sellos de tejas, puertas y corredores, junto con una secuencia de imágenes planas que muestra cómo un desarrollo plano se dobla hasta formar el cuerpo.",
+   "analogo": "ficha imprimible opcional con plantillas desplegables de casas de bahareque para armar en papel.",
+   "proposito": "dibujar en el lienzo los planos y las fachadas a escala de viviendas tradicionales de la región y reconocer los desarrollos planos de sus cuerpos geométricos.",
+   "lenguajes": [
+    "Plástica",
+    "Teatro"
+   ],
+   "competencias": "producción plástica digital y pensamiento espacial.",
+   "refuerzaMatematicas": "desarrollos planos de poliedros como cubos y prismas rectangulares, afianzando la noción de área superficial."
+  },
+  {
+   "id": "u8",
+   "numero": 8,
+   "titulo": "Ejes y pliegues modulares",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "origami modular guiado, simetría helicoidal y de múltiples ejes, y la construcción de figuras geométricas estrelladas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "comprende el ensamble de módulos idénticos a través de las guías digitales, reconoce la simetría repetida en las figuras armadas e identifica los poliedros resultantes"
+   ],
+   "juegos": "pasos ilustrados en imágenes planas, leídos por la voz del aparato, para doblar y ensamblar módulos con la ficha imprimible.",
+   "analogo": "ficha imprimible opcional con instrucciones ilustradas para el plegado modular en papel.",
+   "proposito": "explorar composiciones de origami modular siguiendo en pantalla los pasos ilustrados del ensamble simétrico de varias piezas.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación de la forma matemática y destreza técnica.",
+   "refuerzaMatematicas": "ángulos de plegado, simetría rotacional y construcción de poliedros modulares."
+  }
+ ]
+}

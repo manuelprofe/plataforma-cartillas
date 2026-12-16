@@ -32,8 +32,11 @@ export function PaginaPensum() {
   );
 }
 
+const esDba = (id: string) => /^(T-|\d)/.test(id);
+
 function Documento({ p }: { p: Pensum }) {
   const dba = (id: string) => p.dba.find((d) => d.id === id)?.texto;
+  const sinDba = p.dba.length > 0 && p.dba.every((d) => !esDba(d.id));
   return (
     <article className="pensum__doc">
       <header className="pensum__cabeza">
@@ -59,11 +62,11 @@ function Documento({ p }: { p: Pensum }) {
         </section>
       ))}
       <section className="pensum__periodo">
-        <h3>DBA del grado</h3>
+        <h3>{sinDba ? 'Referentes del MEN' : 'DBA del grado'}</h3>
         <ol className="pensum__dba">
           {p.dba.map((d) => (
             <li key={d.id}>
-              <strong>DBA {d.id}.</strong> {d.texto}
+              <strong>{sinDba ? d.id : `DBA ${d.id}`}.</strong> {d.texto}
             </li>
           ))}
         </ol>
@@ -101,20 +104,27 @@ export function UnidadVista({
         )}
       </div>
       <dl>
+        {u.proposito && (<><dt>Propósito</dt><dd>{u.proposito}</dd></>)}
+        {u.lenguajes?.length ? (<><dt>Lenguajes</dt><dd>{u.lenguajes.join(', ')}</dd></>) : null}
+        {u.competencias && (<><dt>Competencias</dt><dd>{u.competencias}</dd></>)}
         {u.meta && (<><dt>Meta</dt><dd>{u.meta}</dd></>)}
         {u.funciones?.length ? (<><dt>Qué hace con la lengua</dt><dd>{u.funciones.join('; ')}.</dd></>) : null}
         {u.temas.length > 0 && (<><dt>{u.eje ? 'Vocabulario' : 'Temas'}</dt><dd>{u.temas.join('; ')}</dd></>)}
         {u.gramatica && (<><dt>Frases en uso</dt><dd>{u.gramatica}</dd></>)}
-        <dt>DBA</dt>
-        <dd>
-          <ul>
-            {u.dba.map((id) => (
-              <li key={id}>
-                <strong>DBA {id}.</strong> {dba(id) ?? ''}
-              </li>
-            ))}
-          </ul>
-        </dd>
+        {u.dba.length > 0 && (
+          <>
+            <dt>{u.dba.every(esDba) ? 'DBA' : 'Referentes del MEN'}</dt>
+            <dd>
+              <ul>
+                {u.dba.map((id) => (
+                  <li key={id}>
+                    <strong>{esDba(id) ? `DBA ${id}` : id}.</strong> {dba(id) ?? ''}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        )}
         {u.pensamientos?.length ? (<><dt>Pensamiento</dt><dd>{u.pensamientos.join(', ')}</dd></>) : null}
         {u.factores?.length ? (<><dt>Estándares</dt><dd>{u.factores.map((f) => f.nombre).join(', ')}</dd></>) : null}
         <dt>Desempeños</dt>
@@ -125,7 +135,8 @@ export function UnidadVista({
             ))}
           </ul>
         </dd>
-        {u.juegos && (<><dt>Juegos</dt><dd>{u.juegos}</dd></>)}
+        {u.refuerzaMatematicas && (<><dt>Refuerza matemáticas</dt><dd>{u.refuerzaMatematicas}</dd></>)}
+        {u.juegos && (<><dt>{u.lenguajes?.length ? 'En la plataforma' : 'Juegos'}</dt><dd>{u.juegos}</dd></>)}
         {u.analogo && (<><dt>Para imprimir y en el aula</dt><dd>{u.analogo}</dd></>)}
         {u.nota && (<><dt>Nota</dt><dd>{u.nota}</dd></>)}
       </dl>

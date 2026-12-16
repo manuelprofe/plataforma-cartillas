@@ -1,0 +1,230 @@
+{
+ "cartilla": "artistica-1",
+ "materia": "Artística",
+ "grado": 1,
+ "gradoNombre": "1.°",
+ "guia": "Goma",
+ "titulo": "El cuaderno de Goma · 1.°",
+ "fuente": "Contenidos programáticos de Artística · Versión 1 · 8 de diciembre de 2026",
+ "proposito": "canalizar la expresión artística mediante el descubrimiento de la línea, la forma geométrica básica, el ritmo acentuado y la exploración de narraciones sencillas expresadas con el cuerpo y los módulos interactivos.",
+ "dba": [
+  {
+   "id": "Doc. 16",
+   "texto": "Documento 16, Orientaciones pedagógicas para la educación artística en básica y media (MEN, 2010), Capítulo I pp. 25–46, Capítulo III apartado A p. 85 y cuadro resumen pp. 90–92."
+  }
+ ],
+ "ebc": "Orientaciones pedagógicas para la educación artística en básica y media (Documento 16, MEN, 2010): sensibilidad, apreciación estética y comunicación.",
+ "unidades": [
+  {
+   "id": "u1",
+   "numero": 1,
+   "titulo": "Puntos, líneas y huellas",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "la línea recta, curva, en zigzag y punteada, la textura visual y la representación digital de la arquitectura colonial de Pamplona"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "traza diferentes tipos de líneas con precisión en el lienzo digital, utiliza tramas de puntos para dar textura visual a las formas y diferencia claramente entre líneas rectas y curvas"
+   ],
+   "juegos": "ejercicios de trazado guiado en el lienzo digital utilizando el pincel delgado y herramientas de precisión.",
+   "analogo": "ficha imprimible opcional para practicar el trazado de líneas y puntos con lápiz o crayola.",
+   "proposito": "reconocer el punto y la línea como elementos constitutivos del lenguaje visual aplicándolos sobre el lienzo digital para representar paisajes del entorno local.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "sensibilidad visual y dominio técnico.",
+   "refuerzaMatematicas": "concepto de líneas curvas y rectas, y límites del espacio bidimensional."
+  },
+  {
+   "id": "u2",
+   "numero": 2,
+   "titulo": "Golpe y pulso musical",
+   "periodo": {
+    "4": 1,
+    "3": 1
+   },
+   "temas": [
+    "pulso y acento, ritmos binarios (1-2), percusión corporal e instrumentos tradicionales de la región como el tiple y la guacharaca"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "marca el pulso de una melodía utilizando el toque táctil o percusión corporal, distingue auditivamente entre sonidos largos y cortos, e interpreta patrones rítmicos de dos tiempos en la plataforma"
+   ],
+   "juegos": "módulo Banda de Goma con tiple y guacharaca digital para marcar acentos rítmicos.",
+   "analogo": "ficha imprimible opcional con esquemas gráficos de conteo rítmico.",
+   "proposito": "experimentar con la acentuación y la duración de los sonidos reconociendo el pulso constante mediante patrones interactivos en la Banda de Goma.",
+   "lenguajes": [
+    "Música"
+   ],
+   "competencias": "sensibilidad auditiva y apreciación rítmica.",
+   "refuerzaMatematicas": "conteo hasta 20 y agrupamiento de elementos sonoros en pares."
+  },
+  {
+   "id": "u3",
+   "numero": 3,
+   "titulo": "El cuerpo se expresa",
+   "periodo": {
+    "4": 2,
+    "3": 2
+   },
+   "temas": [
+    "niveles del espacio corporal, dinámicas de estatuas visuales, posturas de equilibrio y desplazamientos en trayectoria recta"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "ejecuta movimientos corporales adaptándose a diferentes niveles espaciales, sostiene posturas estáticas frente a los retos de la pantalla y sigue secuencias motrices simples"
+   ],
+   "juegos": "secuencias interactivas de posturas y desplazamientos animados que el estudiante reproduce en el aula.",
+   "analogo": "ficha imprimible opcional con gráficos de posiciones y secuencias para seguir en clase.",
+   "proposito": "explorar el movimiento corporal consciente identificando los niveles espaciales alto, medio y bajo, apoyándose en guías visuales e interactivas.",
+   "lenguajes": [
+    "Expresión corporal",
+    "Danza"
+   ],
+   "competencias": "sensibilidad corporal y dominio del espacio.",
+   "refuerzaMatematicas": "nociones de trayectoria, dirección izquierda-derecha y posiciones espaciales."
+  },
+  {
+   "id": "u4",
+   "numero": 4,
+   "titulo": "Máscaras e historias",
+   "periodo": {
+    "4": 2,
+    "3": 2
+   },
+   "temas": [
+    "la máscara plana digital, figuras geométricas en el rostro como círculo, triángulo y cuadrado, y la dramatización de cuentos breves"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "elabora una máscara en la plataforma superponiendo formas geométricas básicas, interpreta un personaje breve adaptando su voz y movimiento corporal, y colabora activamente en dinámicas teatrales"
+   ],
+   "juegos": "taller digital de diseño de máscaras mediante la composición de formas planas superpuestas.",
+   "analogo": "ficha imprimible opcional con figuras geométricas recortables para armar máscaras en papel.",
+   "proposito": "diseñar máscaras digitales combinando formas geométricas básicas para caracterizar personajes dentro de dramatizaciones virtuales o presenciales.",
+   "lenguajes": [
+    "Teatro",
+    "Plástica"
+   ],
+   "competencias": "comunicación dramática y producción plástica digital.",
+   "refuerzaMatematicas": "identificación y conteo de lados y vértices en las figuras geométricas que integran la máscara."
+  },
+  {
+   "id": "u5",
+   "numero": 5,
+   "titulo": "Dibujo guiado por pasos",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "estructuración del dibujo por pasos, representación de la fauna del páramo de Santurbán como frailejones y cóndores, junto con proporciones básicas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "sigue instrucciones secuenciales en la plataforma para construir un dibujo completo, reconoce las figuras geométricas simples ocultas en objetos reales y muestra precisión en el trazo digital"
+   ],
+   "juegos": "módulo interactivo de dibujo guiado paso a paso con opción de corregir trazos al instante.",
+   "analogo": "ficha imprimible opcional en blanco y negro con la guía de trazado paso a paso para completar a mano.",
+   "proposito": "descomponer elementos de la naturaleza en figuras geométricas elementales para dibujarlos paso a paso sobre la pantalla.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación estética y capacidad de análisis visual.",
+   "refuerzaMatematicas": "descomposición de figuras compuestas y seguimiento de secuencias algorítmicas de pasos."
+  },
+  {
+   "id": "u6",
+   "numero": 6,
+   "titulo": "Ecos y sumas rítmicas",
+   "periodo": {
+    "4": 3,
+    "3": 2
+   },
+   "temas": [
+    "el eco rítmico, la suma de estímulos sonoros como 2 golpes más 3 golpes, y la repetición de frases melódicas breves"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "imita con precisión los esquemas rítmicos presentados por la plataforma, calcula auditivamente el total de golpes en dos frases consecutivas y participa en cantos grupales"
+   ],
+   "juegos": "juego rítmico interactivo de repetición en la Banda de Goma sumando secuencias de toques.",
+   "analogo": "ficha imprimible opcional con ejercicios visuales de adición rítmica.",
+   "proposito": "reproducir esquemas rítmicos mediante la dinámica del eco sonoro relacionando la acumulación de golpes con el concepto de adición.",
+   "lenguajes": [
+    "Música"
+   ],
+   "competencias": "comunicación musical y audición analítica.",
+   "refuerzaMatematicas": "adición de cantidades pequeñas y representación del concepto de suma a través del ritmo."
+  },
+  {
+   "id": "u7",
+   "numero": 7,
+   "titulo": "Mímica y gestos",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "el arte de la mímica, la expresión facial de emociones y la representación silenciosa de oficios tradicionales del campo colombiano"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "transmite una idea o mensaje sin emplear la palabra hablada, interpreta correctamente los gestos de sus compañeros y demuestra expresividad en su corporalidad"
+   ],
+   "juegos": "tarjetas digitales dinámicas con situaciones cotidianas y emociones para representar en el aula.",
+   "analogo": "ficha imprimible opcional con ilustraciones de gestos y situaciones para juegos de mímica en grupo.",
+   "proposito": "comunicar emociones, acciones e historias cortas utilizando de forma exclusiva el lenguaje gestual y la mímica guiada por tarjetas interactivas.",
+   "lenguajes": [
+    "Teatro",
+    "Expresión corporal"
+   ],
+   "competencias": "sensibilidad expresiva y comunicación no verbal.",
+   "refuerzaMatematicas": "interpretación de códigos no verbales y seriación temporal de acciones."
+  },
+  {
+   "id": "u8",
+   "numero": 8,
+   "titulo": "Formas y volumen digital",
+   "periodo": {
+    "4": 4,
+    "3": 3
+   },
+   "temas": [
+    "el collage digital, la composición por capas superpuestas, la profundización del plano y tarjetas ilustradas"
+   ],
+   "dba": [
+    "Doc. 16"
+   ],
+   "desempenos": [
+    "organiza elementos digitales respetando bordes y capas en pantalla, ensambla piezas visuales para generar volumen y mantiene el equilibrio compositivo en sus creaciones"
+   ],
+   "juegos": "simulador de collage y volumen digital en el lienzo, arrastrando y ordenando capas flotantes.",
+   "analogo": "ficha imprimible opcional con piezas en PDF para recortar, pegar y armar una composición con relieve en papel.",
+   "proposito": "explorar la superposición de planos y la generación de sensación de relieve visual mediante capas y piezas recortables en el lienzo digital.",
+   "lenguajes": [
+    "Plástica"
+   ],
+   "competencias": "apreciación estética y estructuración espacial en pantalla.",
+   "refuerzaMatematicas": "relaciones de tamaño entre grande, mediano y pequeño, así como la conservación de la forma geométrica al trasladar objetos."
+  }
+ ]
+}

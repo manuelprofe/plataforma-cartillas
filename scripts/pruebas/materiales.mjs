@@ -73,17 +73,19 @@ try {
     const { c, p } = await docente(390, 844);
     await p.goto(url('/docente'));
     await p.waitForSelector('text=Próxima clase');
-    await p.waitForSelector('text=Proyectar útiles escolares');
+    await p.waitForSelector('.hoy-clase-panel button:has-text("Proyectar")');
+    await p.waitForSelector('.hoy-clase-panel a[href="/docente/planear/escuela"]');
     comprobar(true, 'Inicio: "Próxima clase" muestra el primer tema con su proyección y su planeador');
     await foto(p, 'inicio-390');
     const hrefs = await p.$$eval('a', (a) => a.map((x) => x.getAttribute('href')));
-    comprobar(hrefs.includes('/proyectar/escuela') && hrefs.includes('/docente/planear/escuela'), 'Inicio enlaza a /proyectar/escuela y al plan');
+    comprobar((await p.locator('.hoy-clase-panel button:has-text("Proyectar")').count()) === 1 && hrefs.includes('/docente/planear/escuela'), 'Inicio proyecta y enlaza al plan de /docente/planear/escuela');
 
     await p.goto(url('/docente/planear'));
-    await p.waitForSelector('text=Temas con láminas de la cartilla');
-    const filas = await p.locator('.panel', { hasText: 'Temas con láminas de la cartilla' }).locator('.tarjeta-nav, .fila').count();
+    await p.waitForSelector('text=Temas de la cartilla');
+    await p.click('button[role="tab"]:has-text("Todo el año")');
+    const filas = await p.locator('.panel', { hasText: 'Todo el año' }).locator('button.fila').count();
     comprobar(filas === 12, `Planear lista los 12 temas (${filas})`);
-    comprobar((await p.locator('.pestanas [aria-current="page"]').innerText()) === 'Cartillas', 'en Planear y Materiales la pestaña activa es Cartillas');
+    comprobar((await p.locator('.pestanas [aria-current="page"]').innerText()) === 'Planear', 'en Planear y Materiales la pestaña activa es Planear');
     await foto(p, 'planear-390');
 
     await p.goto(url('/docente/planear/colores'));
@@ -109,7 +111,7 @@ try {
     // Materiales por tema
     await p.goto(url('/docente/temas/colores'));
     await p.waitForSelector('.fila');
-    const lista = await p.$$eval('.panel .fila', (f) => f.map((x) => x.innerText.replace(/\n/g, ' | ')));
+    const lista = await p.locator('.panel:has(.fila)').first().locator('.fila').evaluateAll((f) => f.map((x) => x.innerText.replace(/\n/g, ' | ')));
     comprobar(lista.length === 11 && lista.every((t) => !t.includes('Aquí irá')), `colores: 11 filas, ninguna "Aquí irá" (${lista.length})`);
     await foto(p, 'colores-materiales-390');
     await p.goto(url('/docente/temas/cuerpo'));

@@ -61,14 +61,16 @@ try {
   await p.waitForSelector('text=no tiene tema planeado');
   const sinPlan = await textoProxima(p);
   comprobar(/no tiene tema planeado/.test(sinPlan) && /Útiles escolares/.test(sinPlan), 'sin plan: "Su grupo 3B no tiene tema planeado" y el primer tema');
-  comprobar((await p.locator('a', { hasText: 'Planear el primer tema' }).count()) === 1, 'sin plan: botón "Planear el primer tema"');
+  comprobar((await p.locator('.hoy-clase-panel a[href="/docente/planear/escuela"]').count()) === 1, 'sin plan: enlace al plan del primer tema');
   await foto(p, '01-inicio-sin-plan-390');
 
   // 2. Planear muestra el plan de 3B, sin fechas.
   await p.goto(url('/docente/planear'));
-  await p.waitForSelector('text=Plan de 3B');
-  const plan = await p.locator('.panel', { hasText: 'Plan de 3B' }).innerText();
-  comprobar(/Útiles escolares[\s\S]*Sin fechas/.test(plan) && /Colores/.test(plan) && /Números/.test(plan), 'Planear: plan de 3B con los temas listos, sin fechas');
+  await p.waitForSelector('button[role="tab"]:has-text("Todo el año")');
+  await p.click('button[role="tab"]:has-text("Todo el año")');
+  await p.waitForSelector('.panel:has-text("Grupo 3B")');
+  const plan = await p.locator('.panel', { hasText: 'Grupo 3B' }).innerText();
+  comprobar(/Útiles escolares[\s\S]*Sin fecha/.test(plan) && /Colores/.test(plan) && /Números/.test(plan), 'Planear: plan de 3B con los temas listos, sin fecha');
   comprobar(await sinDesborde(p), 'Planear sin desborde a 390');
 
   // 3. Fechas de colores: la clase 2 antes de la 1 no se guarda.
@@ -104,7 +106,7 @@ try {
   let txt = await textoProxima(p);
   comprobar(/Clase 2/.test(txt) && /Útiles escolares/.test(txt) && !/no tiene tema planeado/.test(txt), `Inicio: próxima clase = clase 2 de útiles escolares (${txt.replace(/\s+/g, ' ')})`);
   comprobar((await p.locator('.panel', { hasText: 'Próxima clase' }).locator('.farol--encendido').count()) === 1, 'Inicio: el farol de la clase 1 (ya dada) está encendido');
-  comprobar((await p.locator('a', { hasText: 'Proyectar útiles escolares' }).count()) === 1, 'Inicio: proyectar el tema de la próxima clase');
+  comprobar((await p.locator('.hoy-clase-panel button:has-text("Proyectar")').count()) === 1, 'Inicio: proyectar el tema de la próxima clase');
   await foto(p, '03-inicio-proxima-390');
 
   // 5. Marcar útiles escolares como dado: la próxima pasa a la clase 1 de colores.
@@ -120,9 +122,11 @@ try {
 
   // 6. Planear lista las fechas de cada tema.
   await p.goto(url('/docente/planear'));
-  await p.waitForSelector('text=Plan de 3B');
-  const conFechas = await p.locator('.panel', { hasText: 'Plan de 3B' }).innerText();
-  comprobar(/Hecho · Clase 1/.test(conFechas) && /Colores[\s\S]*Clase 1: /.test(conFechas), 'Planear: útiles escolares hecho y colores con sus fechas');
+  await p.waitForSelector('button[role="tab"]:has-text("Todo el año")');
+  await p.click('button[role="tab"]:has-text("Todo el año")');
+  await p.waitForSelector('.panel:has-text("Grupo 3B")');
+  const conFechas = await p.locator('.panel', { hasText: 'Grupo 3B' }).innerText();
+  comprobar(/Dado · Clase 1/.test(conFechas) && /Colores[\s\S]*Clase 1: /.test(conFechas), 'Planear: útiles escolares dado y colores con sus fechas');
   await foto(p, '04-planear-plan-390');
 
   // 7. Sin red: Inicio sigue mostrando la próxima clase con la última lectura.

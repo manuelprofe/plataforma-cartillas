@@ -71,6 +71,7 @@ try {
       comprobar(ruta(p) === '/docente', `docente que abre ${ajena} vuelve a /docente`);
     }
     await p.click('nav >> text=Más');
+    await p.click('main a:has-text("Cuenta")');
     await p.click('main button:has-text("Salir")');
     await p.waitForSelector('h1:has-text("Entrar")');
     const sinSesion = await p.evaluate((k) => localStorage.getItem(k), LLAVE_ADULTO);
@@ -103,7 +104,12 @@ try {
       await p.waitForSelector(`h1:has-text("${titulo}")`);
       comprobar(ruta(p) === inicio, `${rol} que abre /docente vuelve a ${inicio}`);
       await p.screenshot({ path: `${CAPTURAS}/adultos-${rol}-390.png` });
-      await p.click('header button:has-text("Salir")');
+      if (rol === 'coordinador') {
+        await p.click('nav >> text=Cuenta');
+        await p.click('main button:has-text("Salir")');
+      } else {
+        await p.click('header button:has-text("Salir")');
+      }
       await p.waitForSelector('#correo');
       comprobar(ruta(p) === puerta, `${rol} sale y vuelve a ${puerta}`);
     }

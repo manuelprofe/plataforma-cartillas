@@ -54,8 +54,10 @@ const navegador = await chromium.launch();
 try {
   const { c, p, errores, estado } = await docente(navegador);
 
-  // 1. El panel del grupo: la tarea con su avance (Luis jugó antes de la tarea: no cuenta).
+  // 1. El panel del grupo enlaza a Tareas, que muestra el avance (Luis jugó antes de la tarea: no cuenta).
   await p.goto(url('/docente/grupos/g1'));
+  await p.waitForSelector('main a[href="/docente/grupos/g1/tareas"]');
+  await p.click('main a[href="/docente/grupos/g1/tareas"]');
   await p.waitForSelector('.tarea__fila');
   const fila = await p.locator('.tarea__fila').first().innerText();
   comprobar(fila.includes('Dentro y fuera') && fila.includes('Matemáticas') && /1 de 3/.test(fila), `la tarea dice juego, materia y 1 de 3 (${fila.replace(/\s+/g, ' ')})`);
@@ -92,9 +94,13 @@ try {
 
   // 4. Desde la Sala de juegos: "Dejar de tarea" lleva al grupo con el juego elegido.
   await p.goto(url('/docente/juegos?materia=Español&grado=0'));
-  await p.waitForSelector('.sala-juego');
-  await p.locator('button:has-text("Dejar de tarea")').first().click();
-  await p.waitForURL(/\/docente\/grupos\/g1\?tarea=/);
+  await p.waitForSelector('.sala-grupo__resumen');
+  await p.locator('.sala-grupo__resumen').first().click();
+  await p.waitForSelector('.sala-juego:visible');
+  await p.locator('.sala-juego:visible').first().click();
+  await p.waitForSelector('.sala-hoja');
+  await p.locator('.sala-hoja button:has-text("Dejar de tarea")').click();
+  await p.waitForURL(/\/docente\/grupos\/g1\/tareas\?tarea=/);
   await p.waitForSelector('#tarea-juego');
   const elegido = await p.locator('#tarea-juego').inputValue();
   comprobar(elegido.startsWith('espanol-0/'), `el juego llega ya elegido (${elegido})`);
@@ -102,11 +108,14 @@ try {
   comprobar(!errores.length, `sin errores en la consola${errores.length ? ': ' + errores.join(' | ') : ''}`);
   await c.close();
 
-  // 5. Sin la migración 016: el panel solo avisa y la página sigue bien.
+  // 5. Sin la migración 016: el grupo sigue bien y la vista de Tareas solo avisa.
   const sin = await docente(navegador, { sinMigracion: true });
   await sin.p.goto(url('/docente/grupos/g1'));
+  await sin.p.waitForSelector('.codigo-grande');
+  const grupoOk = (await sin.p.locator('.codigo-grande').count()) === 1;
+  await sin.p.click('main a[href="/docente/grupos/g1/tareas"]');
   await sin.p.waitForSelector('text=Las tareas se activan');
-  comprobar((await sin.p.locator('#tarea-juego').count()) === 0 && (await sin.p.locator('.codigo-grande').count()) === 1, 'sin la migración: aviso de una línea y el grupo funciona');
+  comprobar((await sin.p.locator('#tarea-juego').count()) === 0 && grupoOk, 'sin la migración: aviso de una línea y el grupo funciona');
   comprobar(!sin.errores.length, `sin errores sin la migración${sin.errores.length ? ': ' + sin.errores.join(' | ') : ''}`);
   await sin.c.close();
 } finally {

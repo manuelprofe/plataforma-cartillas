@@ -141,10 +141,10 @@ try {
     const t = await texto(p);
     comprobar(t.includes('Jorge Barco Mora') && t.includes('3B'), 'Hoy muestra el colegio y el grupo');
     comprobar(['Sara', 'Leo', 'Juan M', 'Ana'].every((a) => t.includes(a)), 'Hoy muestra las pelotas del grupo con sus apodos');
-    // Desde la ronda 6, en Hoy se proyecta con un botón y las calcomanías se dan sobre las pelotas.
+    // Desde la ronda 6, en Hoy se proyecta con un botón, las calcomanías se dan sobre las pelotas y la asistencia está a un toque.
     comprobar((await p.locator('.hoy-clase-panel button:has-text("Proyectar")').count()) === 1, 'a un toque: proyectar');
     comprobar((await p.locator('.hoy-cuadricula .nino-pelota-card').count()) === 4 && (await p.locator('button.hoy-chip:has-text("Calcomanía a varios")').count()) === 1, 'a un toque: dar calcomanías');
-    comprobar((await p.locator('a[href="/docente/grupos/g1/lista"]').count()) === 1, 'a un toque: lista para imprimir');
+    comprobar((await p.locator('button.hoy-chip:has-text("¿Quién faltó hoy?")').count()) === 1, 'a un toque: pasar asistencia');
     const m = await medir(p);
     comprobar(!m.desborde && m.toque >= 48, `Hoy a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
     await foto(p, '01-inicio-390');

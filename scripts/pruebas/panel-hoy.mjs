@@ -163,44 +163,39 @@ try {
     await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForSelector('[data-cuadricula-hoy="si"] .nino-pelota-card');
 
-    // Decisión 1: 4 botones fijos abajo (Hoy, Grupo, Cartillas, Más).
+    // Decisión 1: 4 botones fijos abajo (Hoy, Grupo, Planear, Más).
     const tabs = await p.locator('nav.pestanas a:visible').allInnerTexts();
-    comprobar(tabs.join(',') === 'Hoy,Grupo,Cartillas,Más', `celular 390: 4 botones fijos abajo (${tabs.join(', ')})`);
+    comprobar(tabs.join(',') === 'Hoy,Grupo,Planear,Más', `celular 390: 4 botones fijos abajo (${tabs.join(', ')})`);
 
     // Toques >= 56 px y sin desborde en 390 px.
-    const med = await medir(p, '.hoy-chip, .hoy-kpi, .hoy-herramienta, .hoy-brujula-movil, .nino-pelota-card, .hoy-aviso-goma__cerrar, .hoy-clase-panel .boton, nav.pestanas a');
+    const med = await medir(p, '.hoy-chip, .hoy-kpi, .hoy-herramienta, .hoy-brujula-desplegable__resumen, .nino-pelota-card, .hoy-clase-panel .boton, nav.pestanas a');
     comprobar(!med.desborde && med.toque >= 56, `Hoy a 390 px: sin desborde, toque mínimo ${Math.round(med.toque)} px (>= 56)`);
     await foto(p, '01-hoy-390');
 
-    // Brújula del profe en celular: tarjeta visible en Hoy, abre en 1 toque con el mismo contenido que en PC.
-    const brujulaBtn = p.locator('[data-abrir-brujula="si"]');
+    // Brújula del profe en celular: desplegable visible en Hoy, abre en 1 toque con el mismo contenido que en PC (y consejo diario de Goma).
+    const brujulaBtn = p.locator('summary.hoy-brujula-desplegable__resumen');
     comprobar(await brujulaBtn.isVisible(), 'celular 390: tarjeta "Brújula del profe" visible en Hoy');
     await brujulaBtn.click();
-    await p.waitForSelector('[data-hoja-brujula="si"]');
-    const brujulaTxt = await p.locator('.hoy-hoja').innerText();
-    const medBrujula = await medir(p, '.hoy-hoja button, .hoy-hoja a');
+    await p.waitForSelector('details.hoy-brujula-desplegable[open] .hoy-brujula-desplegable__cuerpo');
+    const brujulaTxt = await p.locator('.hoy-brujula-desplegable').innerText();
+    const medBrujula = await medir(p, '.hoy-brujula-desplegable__resumen');
     comprobar(
       brujulaTxt.includes('Brújula del profe') &&
       brujulaTxt.includes('1. Inicio (10 min)') &&
       brujulaTxt.includes('2. Desarrollo (25 min)') &&
       brujulaTxt.includes('3. Cierre (10 min)') &&
-      brujulaTxt.includes('Proyectar el salón') &&
-      brujulaTxt.includes('Lista de Transición A') &&
-      brujulaTxt.includes('Hoy ·'),
+      brujulaTxt.includes('Útiles escolares') &&
+      brujulaTxt.includes('Goma'),
       'celular 390: Brújula abre en 1 toque con el mismo contenido que en PC',
     );
     comprobar(!medBrujula.desborde && medBrujula.toque >= 56, `celular 390: Brújula sin desborde, toque mínimo ${Math.round(medBrujula.toque)} px (>= 56)`);
     await p.screenshot({ path: `${CAPTURAS_REPO}/hoy-brujula-390.png` });
-    await p.click('.hoy-hoja__cerrar');
-    await p.waitForSelector('[data-hoja-brujula="si"]', { state: 'detached' });
 
-    // Aviso único de Goma del día: se oculta y se vuelve a abrir.
-    await p.waitForSelector('.hoy-aviso-goma');
-    await p.click('.hoy-aviso-goma__cerrar');
-    await p.waitForSelector('.hoy-aviso-reabrir');
-    comprobar((await p.locator('.hoy-aviso-goma').count()) === 0, 'aviso de Goma: Entendido por hoy lo oculta');
-    await p.click('.hoy-aviso-reabrir');
-    await p.waitForSelector('.hoy-aviso-goma');
+    // Consejo diario de Goma dentro de la Brújula (incluye aviso del buzón pendiente) y cierre al tocar de nuevo.
+    const tipGoma = await p.locator('.hoy-brujula-desplegable .hoy-brujula__tip').innerText();
+    comprobar(/de hoy · Goma/.test(tipGoma) && tipGoma.includes('1 mensaje pendiente'), 'aviso diario de Goma visible dentro de la Brújula con el buzón pendiente');
+    await brujulaBtn.click();
+    await p.waitForSelector('details.hoy-brujula-desplegable[open]', { state: 'detached' });
 
     // Clase de hoy con faroles y botón proyectar.
     const claseTxt = await p.locator('.hoy-clase-panel').innerText();
@@ -298,7 +293,7 @@ try {
     await c.setOffline(false);
 
     // Decisión 5: Vista al proyectar (pelotas del salón con apodos y estelas, NUNCA caritas ni alertas) + cortina.
-    await p.click('.hoy-cabeza button:has-text("Proyectar")');
+    await p.click('.hoy-clase-panel button:has-text("Proyectar")');
     await p.waitForSelector('[data-proyector-hoy="si"]');
     await p.click('.proyector-hoy__tab:has-text("Pelotas del salón")');
     await p.waitForSelector('[data-proyector-pelotas="si"]');
@@ -329,16 +324,17 @@ try {
     await p.waitForSelector('[data-proyector-hoy="si"]', { state: 'detached' });
     await p.waitForSelector('h1:has-text("Hoy")');
 
-    // Más conserva Mi día y buzón, Biblioteca, Informe, Cuenta y demás.
+    // Más conserva Mi día y buzón, Biblioteca, Juegos, Ayuda y Cuenta.
     await p.click('nav.pestanas a:has-text("Más")');
     await p.waitForSelector('h1:has-text("Más")');
     const masTxt = await p.locator('main').innerText();
     comprobar(
       masTxt.includes('Mi día y buzón') &&
       masTxt.includes('Biblioteca') &&
-      masTxt.includes('Informe de periodo') &&
+      masTxt.includes('Juegos') &&
+      masTxt.includes('Ayuda') &&
       masTxt.includes('Cuenta'),
-      'Más conserva Mi día y buzón, Biblioteca, Informe de periodo y Cuenta',
+      'Más conserva Mi día y buzón, Biblioteca, Juegos, Ayuda y Cuenta',
     );
     comprobar(!errores.length, `celular 390 sin errores de consola (${errores.join(' | ')})`);
     await c.close();
@@ -412,32 +408,26 @@ try {
       ],
     });
     const fam = await abrir(navegador, { progreso: progFam, ancho: 1440, alto: 900 });
-    const cajaPie = await fam.pagina.locator('.pie-familia').boundingBox();
+    const botonAcudiente = fam.pagina.locator('.pie-acudiente');
+    await botonAcudiente.scrollIntoViewIfNeeded();
+    const cajaPie = await botonAcudiente.boundingBox();
     await fam.pagina.mouse.move(cajaPie.x + cajaPie.width / 2, cajaPie.y + cajaPie.height / 2);
     await fam.pagina.mouse.down();
-    await fam.pagina.waitForTimeout(3300);
+    await fam.pagina.waitForTimeout(2300);
     await fam.pagina.mouse.up();
-    await fam.pagina.waitForSelector('.familia__numeros');
-    const enLetras = (n) => {
-      const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
-      const V = ['', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
-      const D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
-      return n < 30 ? V[n - 20] : `${D[Math.floor(n / 10)]} y ${U[n % 10]}`;
-    };
-    const pedido = await fam.pagina.locator('.familia__pregunta strong').textContent();
-    const opciones = (await fam.pagina.locator('.familia__numero').allTextContents()).map(Number);
-    await fam.pagina.click(`.familia__numero:text-is("${opciones.find((n) => enLetras(n) === pedido)}")`);
-    await fam.pagina.waitForSelector('.familia__hoja:not(.familia__reto)');
+    await fam.pagina.waitForSelector('.zfamilia__cuerpo');
+    await fam.pagina.click('button[role="tab"]:has-text("Progreso")');
+    await fam.pagina.waitForSelector('.familia__hoja');
     await fam.pagina.waitForTimeout(400);
     const anchoFam = await fam.pagina.evaluate(() => {
-      const hoja = document.querySelector('.familia__hoja');
-      const rect = hoja ? hoja.getBoundingClientRect() : null;
+      const cuerpo = document.querySelector('.zfamilia__cuerpo');
+      const rect = cuerpo ? cuerpo.getBoundingClientRect() : null;
       return {
         pct: rect ? (rect.width / window.innerWidth) * 100 : 0,
         desborde: document.documentElement.scrollWidth > window.innerWidth,
       };
     });
-    comprobar(!anchoFam.desborde && anchoFam.pct >= 85, `Familia a 1440 px usa ${anchoFam.pct.toFixed(1)} % del ancho (>= 85 %) sin desborde`);
+    comprobar(!anchoFam.desborde && anchoFam.pct >= 80, `Familia a 1440 px usa ${anchoFam.pct.toFixed(1)} % del ancho (>= 80 %, tope 1200 px) sin desborde`);
     await fam.pagina.screenshot({ path: `${CAPTURAS_REPO}/familia-1440.png` });
     comprobar(!fam.errores.length, `Familia a 1440 px sin errores (${fam.errores.join(' | ')})`);
     await fam.pagina.context().close();
@@ -459,6 +449,7 @@ try {
     comprobar(recordado === 'profe.laura@jorgebarcomora.edu.co' && !todoStorage.includes('clave-secreta-123'), 'recordar correo guarda únicamente el correo y nunca la contraseña');
 
     await p.click('nav.pestanas a:has-text("Más")');
+    await p.click('main a:has-text("Cuenta")');
     await p.click('main button:has-text("Salir")');
     await p.waitForSelector('h1:has-text("Entrar")');
     comprobar((await p.locator('#correo').inputValue()) === 'profe.laura@jorgebarcomora.edu.co' && (await p.locator('#clave').inputValue()) === '', 'al volver a entrar el correo queda recordado y la contraseña vacía');

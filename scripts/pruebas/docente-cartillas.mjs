@@ -50,13 +50,12 @@ async function docente(navegador, ids) {
 const servidor = await servir();
 const navegador = await chromium.launch();
 try {
-  // 1. Dos grupos, dos cartillas: Planear muestra el selector y empieza con la del primer grupo.
+  // 1. Dos grupos, dos cartillas: Biblioteca muestra el selector de cartillas del docente y empieza con la del primer grupo.
   const { c, p, errores, pedidos } = await docente(navegador, ['g1', 'g2']);
-  await p.goto(url('/docente/planear'));
+  await p.goto(url('/docente/biblioteca'));
   await p.waitForSelector('.elegir-cartilla');
-  await p.waitForSelector('text=Útiles escolares');
   const botones = await p.locator('.elegir-cartilla .fila').allTextContents();
-  comprobar(botones.length === 2 && botones[0].includes('Inglés') && botones[1].includes('Matemáticas'), `Planear ofrece las dos cartillas (${botones.join(' | ')})`);
+  comprobar(botones.length === 2 && botones[0].includes('Inglés') && botones[1].includes('Matemáticas'), `Biblioteca ofrece las dos cartillas (${botones.join(' | ')})`);
   comprobar((await p.locator('.elegir-cartilla .fila:has(.elegir-cartilla__actual)').textContent()).includes('Inglés'), 'empieza con la cartilla del primer grupo');
   const alto = await p.evaluate(() => Math.min(...[...document.querySelectorAll('.elegir-cartilla button.fila')].map((b) => b.getBoundingClientRect().height)));
   comprobar(alto >= 48, `la otra cartilla se toca con 48 px o más (${Math.round(alto)})`);
@@ -64,8 +63,18 @@ try {
   comprobar(ancho <= 390, `sin desplazamiento lateral a 390 px (${ancho})`);
   await foto(p, '01-planear-ingles-390');
 
-  // 2. Cambia a la otra cartilla: los temas son los suyos.
+  // 2. Cambia a la otra cartilla: Biblioteca lee sus archivos y Planear muestra sus temas.
   await p.click('.elegir-cartilla button.fila:has-text("Matemáticas")');
+  await p.waitForSelector('.elegir-cartilla .fila:has(.elegir-cartilla__actual):has-text("Matemáticas")');
+  comprobar((await p.locator('.elegir-cartilla .fila:has(.elegir-cartilla__actual)').textContent()).includes('Matemáticas'), 'Biblioteca marca la cartilla elegida');
+  await p.click('text=Recursos por tema');
+  await p.waitForTimeout(800);
+  comprobar(pedidos.some((r) => r.startsWith('/cartillas/prueba-2/biblioteca/')), 'Biblioteca lee la cartilla elegida');
+  await foto(p, '03-biblioteca-390');
+
+  await p.goto(url('/docente/planear'));
+  await p.waitForSelector('button[role="tab"]:has-text("Todo el año")');
+  await p.click('button[role="tab"]:has-text("Todo el año")');
   await p.waitForSelector('text=Tema de prueba 1');
   comprobar(pedidos.includes('/cartillas/prueba-2/materiales/indice.json'), 'Planear pide el índice de la otra cartilla');
   comprobar((await p.locator('text=Útiles escolares').count()) === 0, 'no quedan temas de la cartilla anterior');
@@ -78,16 +87,7 @@ try {
   comprobar(pedidos.some((r) => r.startsWith('/cartillas/prueba-2/materiales/escuela')), 'el material se lee del paquete de la cartilla elegida');
   comprobar(!pedidos.some((r) => r.startsWith('/cartillas/ingles-3/materiales/escuela')), 'nada del material sale de la otra cartilla');
 
-  // 4. Biblioteca: el mismo selector y sus archivos de la cartilla elegida.
-  await p.goto(url('/docente/biblioteca'));
-  await p.waitForSelector('.elegir-cartilla');
-  comprobar((await p.locator('.elegir-cartilla .fila:has(.elegir-cartilla__actual)').textContent()).includes('Matemáticas'), 'Biblioteca recuerda la cartilla elegida');
-  await p.click('text=Recursos por tema');
-  await p.waitForTimeout(800);
-  comprobar(pedidos.some((r) => r.startsWith('/cartillas/prueba-2/biblioteca/')), 'Biblioteca lee la cartilla elegida');
-  await foto(p, '03-biblioteca-390');
-
-  // 5. Proyectar abre la misma cartilla.
+  // 4. Proyectar abre la misma cartilla.
   const antes = pedidos.length;
   await p.goto(url('/proyectar'));
   await p.waitForSelector('text=Tema de prueba 1', { timeout: 10000 });
@@ -102,9 +102,14 @@ try {
 
   // 7. Un docente con un solo grupo (de la cartilla de prueba): sin selector y con su cartilla.
   const solo = await docente(navegador, ['g2']);
-  await solo.p.goto(url('/docente/planear'));
-  await solo.p.waitForSelector('text=Tema de prueba 1', { timeout: 10000 });
+  await solo.p.goto(url('/docente/biblioteca'));
+  await solo.p.waitForSelector('h1:has-text("Biblioteca")');
+  await solo.p.waitForTimeout(500);
   comprobar((await solo.p.locator('.elegir-cartilla').count()) === 0, 'con una sola cartilla no aparece el selector');
+  await solo.p.goto(url('/docente/planear'));
+  await solo.p.waitForSelector('button[role="tab"]:has-text("Todo el año")');
+  await solo.p.click('button[role="tab"]:has-text("Todo el año")');
+  await solo.p.waitForSelector('text=Tema de prueba 1', { timeout: 10000 });
   await foto(solo.p, '04-planear-un-grupo-390');
   await solo.c.close();
 } finally {

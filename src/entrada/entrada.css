@@ -1196,3 +1196,10 @@ html.gama-baja .bienvenida__goma {
     transition: none;
   }
 }
+
+/* Bienvenida del niño: paisaje de papel recortado hecho en Canva (cielo crema, colina menta, lápices, bloques ABC). */
+.nino.bienvenida {
+  background: url('/marca/ui/nino-fondo.webp') center bottom / cover no-repeat, #fff3b8;
+}
+.bienvenida::before { opacity: 0.35; }
+.nino.bienvenida .bienvenida__marco { filter: drop-shadow(0 8px 18px rgb(31 36 51 / 0.12)); }

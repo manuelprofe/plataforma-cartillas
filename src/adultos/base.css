@@ -1616,3 +1616,32 @@ button.widget {
 }
 
 
+
+/* ---------- Encabezado con banda (arte hecho en Canva): sobrio, azul para docente y verde para coordinación ---------- */
+.encabezado__margen {
+  position: relative;
+  overflow: hidden;
+  border-left: 0;
+  border-radius: var(--r-panel, 20px);
+  padding: var(--e-4) var(--e-5);
+  background: #1f3866 url('/marca/ui/banda-docente.webp') right center / cover no-repeat;
+  box-shadow: var(--capa-1);
+  min-height: 84px;
+  justify-content: center;
+}
+.cascaron[data-zona='colegio'] .encabezado__margen { background-color: #1b5e50; background-image: url('/marca/ui/banda-colegio.webp'); }
+.encabezado__margen::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--a-goma);
+}
+.encabezado__margen h1 { color: #fff; }
+.encabezado__margen .meta { color: rgb(255 255 255 / 0.82); }
+.encabezado__margen .encabezado__arte { background: rgb(255 255 255 / 0.95); border-color: rgb(255 255 255 / 0.6); }
+.encabezado h1 { color: #fff; }
+.hoy-cabeza .encabezado__margen h1 { color: #fff; }
+@media print { .encabezado__margen { background: none; color: inherit; box-shadow: none; } .encabezado__margen h1, .encabezado__margen .meta { color: #000; } }
+.encabezado__margen--con-arte { justify-content: flex-start; }
+.encabezado__margen { background-position: right center; background-size: auto 100%; }

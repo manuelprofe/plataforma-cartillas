@@ -97,7 +97,7 @@ export function EditorHorarioSheet({
   return (
     <HojaLateral
       titulo="Horario semanal"
-      subtitulo="Escríbalo una vez; se guarda en este aparato para armar «Tu día»."
+      subtitulo="Escríbalo una vez; se guarda en este aparato para armar «Mi día»."
       ancha
       alCerrar={alCerrar}
     >

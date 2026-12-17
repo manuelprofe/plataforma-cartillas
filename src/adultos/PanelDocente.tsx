@@ -81,7 +81,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                     icono="grupos"
                     arteGrande
                     titulo="Crea tu primer grupo"
-                    linea="Genera el código de tu salón en un minuto."
+                    linea="Cree el código del salón en un minuto."
                     pie={
                       <Boton
                         variante="primario"
@@ -112,7 +112,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                         <strong>Imprimir tarjetas</strong>
                       </li>
                     </ol>
-                    <p className="grupo-nota-coordinador">Si tu coordinador ya te asignó un grupo, pídaselo para que aparezca aquí.</p>
+                    <p className="grupo-nota-coordinador">Si su coordinación ya le asignó un grupo, solicítelo para que aparezca aquí, y si no, puede crearlo usted mismo en un minuto.</p>
                   </Widget>
                 </TableroWidgets>
               ) : (

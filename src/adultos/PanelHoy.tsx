@@ -973,8 +973,8 @@ function HoyContenido({
                     <ol className="hoy-pasos-lista">
                       <li><strong>1.</strong> Cree el grupo y elija su grado.</li>
                       <li><strong>2.</strong> Agregue los nombres o apodos de los niños.</li>
-                      <li><strong>3.</strong> Organice su horario semanal en «Tu día».</li>
-                      <li><strong>4.</strong> Proyecte la clase o imprima una ficha desde Biblioteca.</li>
+                      <li><strong>3.</strong> Organice su horario semanal en «Mi día».</li>
+                      <li><strong>4.</strong> Proyecte la clase o arme una ficha desde «Más», en «Armar ficha».</li>
                     </ol>
                     <div className="widget__pie">
                       <Boton variante="secundario" icono="ayuda" ruta="/docente/ayuda">

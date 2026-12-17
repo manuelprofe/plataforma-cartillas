@@ -12,7 +12,7 @@ export interface DatosPortada {
 }
 
 /** Cada grado tiene su color, igual en todas las materias: así se reconoce el grado de un vistazo. */
-const COLOR_GRADO = ['#e0457b', '#ef7d1a', '#e2b100', '#2fa84f', '#1a8fd1', '#7c4dd6'];
+const COLOR_GRADO = ['#e0457b', '#12a594', '#e2b100', '#2fa84f', '#1a8fd1', '#7c4dd6'];
 const gradoDe = (d: DatosPortada) => Math.max(0, Math.min(5, Number(/-(\d)$/.exec(d.id)?.[1] ?? 0)));
 
 export function PortadaCartilla({ datos, activa, alTocar }: { datos: DatosPortada; activa?: boolean; alTocar?: () => void }) {

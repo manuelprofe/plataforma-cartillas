@@ -29,7 +29,7 @@
 .portada:hover .portada__libro { transform: translateY(-4px) rotate(-1deg); }
 .portada--activa .portada__libro {
   transform: translateY(-6px);
-  box-shadow: 0 0 0 3px var(--a-fondo, #fff), 0 0 0 6px var(--mat-color, #5b3fa6), 0 14px 22px -8px rgba(30, 20, 60, 0.5);
+  box-shadow: 0 0 0 3px var(--a-fondo, #fff), 0 0 0 6px var(--grado-color, #5b3fa6), 0 14px 22px -8px rgba(30, 20, 60, 0.5);
 }
 .portada__lomo {
   position: absolute;

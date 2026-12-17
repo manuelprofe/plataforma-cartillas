@@ -1,0 +1,829 @@
+{
+ "artistica-0/trazos": [
+  "https://www.youtube.com/watch?v=nLmx9Gpfxow",
+  "https://www.youtube.com/watch?v=f1wQ-z8qQA0"
+ ],
+ "artistica-0/colores": [
+  "https://www.youtube.com/watch?v=_3KurAFSfM0",
+  "https://www.youtube.com/watch?v=Ws2zVXQCcJo"
+ ],
+ "artistica-0/sonidos": [
+  "https://www.youtube.com/watch?v=to73mH1MTwc",
+  "https://www.youtube.com/watch?v=OGF87PBslLo"
+ ],
+ "artistica-0/sombras": [
+  "https://www.youtube.com/watch?v=x1OBBT7GjFU"
+ ],
+ "artistica-0/rondas": [
+  "https://www.youtube.com/watch?v=ct5Q5EbzZl0"
+ ],
+ "artistica-0/texturas": [
+  "https://www.youtube.com/watch?v=nk4at4aG93c",
+  "https://www.youtube.com/watch?v=gb4gxiWDLmg"
+ ],
+ "artistica-0/lienzo": [
+  "https://www.youtube.com/watch?v=SXONzObzFk0",
+  "https://www.youtube.com/watch?v=CC_SXuBXu_U"
+ ],
+ "artistica-1/lineas": [
+  "https://www.youtube.com/watch?v=oXD4u7wIBMk",
+  "https://www.youtube.com/watch?v=i2mLKXVh4sc"
+ ],
+ "artistica-1/pulso": [
+  "https://www.youtube.com/watch?v=j_FSowB9umw",
+  "https://www.youtube.com/watch?v=-itkCKCl_Yg"
+ ],
+ "artistica-1/cuerpo": [
+  "https://www.youtube.com/watch?v=ppUnmAvLhwE",
+  "https://www.youtube.com/watch?v=bqygff9eGY8"
+ ],
+ "artistica-1/mascaras": [
+  "https://www.youtube.com/watch?v=_p220SPwgi0",
+  "https://www.youtube.com/watch?v=Jh_qTsaDmTU"
+ ],
+ "artistica-1/ecos": [
+  "https://www.youtube.com/watch?v=Y3mJ_A1c7us",
+  "https://www.youtube.com/watch?v=o4yvE3s7DCM"
+ ],
+ "artistica-1/mimica": [
+  "https://www.youtube.com/watch?v=PK9XuwoJcKA",
+  "https://www.youtube.com/watch?v=lHH_s-erTIU"
+ ],
+ "artistica-1/volumen": [
+  "https://www.youtube.com/watch?v=76ra0QK0-Dk",
+  "https://www.youtube.com/watch?v=n7saInzFOYs"
+ ],
+ "artistica-2/mosaicos": [
+  "https://www.youtube.com/watch?v=TGHD_o_Bmto",
+  "https://www.youtube.com/watch?v=agjBv-34tGg"
+ ],
+ "artistica-2/compases": [
+  "https://www.youtube.com/watch?v=6bSHm6fzPmM",
+  "https://www.youtube.com/watch?v=uWcSCm99MrU"
+ ],
+ "artistica-2/danza": [
+  "https://www.youtube.com/watch?v=1GVbvwSCalY"
+ ],
+ "artistica-2/historias": [
+  "https://www.youtube.com/watch?v=1FAH7sHoWhw",
+  "https://www.youtube.com/watch?v=JevsqoXQVcM"
+ ],
+ "artistica-2/duraciones": [
+  "https://www.youtube.com/watch?v=fNGOTeaseAk",
+  "https://www.youtube.com/watch?v=MsPL2JZCnqA"
+ ],
+ "artistica-2/pliegues": [
+  "https://www.youtube.com/watch?v=kESdCbIz9Wc",
+  "https://www.youtube.com/watch?v=JkeMR4W7-f4"
+ ],
+ "artistica-3/mandalas": [
+  "https://www.youtube.com/watch?v=NWTRTwPErhk",
+  "https://www.youtube.com/watch?v=VedHzLKEsSE"
+ ],
+ "artistica-3/fracciones": [
+  "https://www.youtube.com/watch?v=y46FuaUMtBw",
+  "https://www.youtube.com/watch?v=aWAEaBDSjOs"
+ ],
+ "artistica-3/bailes": [
+  "https://www.youtube.com/watch?v=qRLHa63WBTo",
+  "https://www.youtube.com/watch?v=uu8P2J4Z7Ho"
+ ],
+ "artistica-3/papel": [
+  "https://www.youtube.com/watch?v=z2Lmd8ZjPr4",
+  "https://www.youtube.com/watch?v=w0wlhwTdMeY"
+ ],
+ "artistica-3/paisaje": [
+  "https://www.youtube.com/watch?v=XPpI3UaJtVA",
+  "https://www.youtube.com/watch?v=Xon96Rj9UWQ"
+ ],
+ "artistica-3/cualidades": [
+  "https://www.youtube.com/watch?v=n9O6IBVkBMM",
+  "https://www.youtube.com/watch?v=SNCRSaMgPIs"
+ ],
+ "artistica-3/volumen": [
+  "https://www.youtube.com/watch?v=0H4VQ7Sebh8",
+  "https://www.youtube.com/watch?v=bAZfWEjZr5s"
+ ],
+ "artistica-4/perspectiva": [
+  "https://www.youtube.com/watch?v=j_nKCdz8EW8",
+  "https://www.youtube.com/watch?v=H0b3webHjzc"
+ ],
+ "artistica-4/ritmos": [
+  "https://www.youtube.com/watch?v=rLV7GJlpVbs",
+  "https://www.youtube.com/watch?v=q4VAb5IFxvg"
+ ],
+ "artistica-4/simetria": [
+  "https://www.youtube.com/watch?v=ARJhJLmFu58",
+  "https://www.youtube.com/watch?v=Z8FWFvfNcsY"
+ ],
+ "artistica-4/mitos": [
+  "https://www.youtube.com/watch?v=wSewx9p-Lrc",
+  "https://www.youtube.com/watch?v=hxIHv68XMaE"
+ ],
+ "artistica-4/polirritmia": [
+  "https://www.youtube.com/watch?v=xtyAyiN5ygw",
+  "https://www.youtube.com/watch?v=s2jRf7FaTpQ"
+ ],
+ "artistica-4/arquitectura": [
+  "https://www.youtube.com/watch?v=arzPL2tg6pA",
+  "https://www.youtube.com/watch?v=ZfSdbMnkmrg"
+ ],
+ "artistica-4/origami": [
+  "https://www.youtube.com/watch?v=6MWV2v_E1-A",
+  "https://www.youtube.com/watch?v=uBGF4IVxEHc"
+ ],
+ "artistica-5/escala": [
+  "https://www.youtube.com/watch?v=56TkkVrqSrA",
+  "https://www.youtube.com/watch?v=qZps_TDv8ME"
+ ],
+ "artistica-5/composicion": [
+  "https://www.youtube.com/watch?v=dOqCe-sl3eM",
+  "https://www.youtube.com/watch?v=Z3KNTbsXxMo"
+ ],
+ "artistica-5/montaje": [
+  "https://www.youtube.com/watch?v=Kdk0n1r_hjk"
+ ],
+ "artistica-5/libretos": [
+  "https://www.youtube.com/watch?v=xXqjFZEaj3U",
+  "https://www.youtube.com/watch?v=29_gqMar7AM"
+ ],
+ "artistica-5/capas": [
+  "https://www.youtube.com/watch?v=Sk-0X9E4LQY",
+  "https://www.youtube.com/watch?v=DeP-8TZmkjw"
+ ],
+ "artistica-5/acustica": [
+  "https://www.youtube.com/watch?v=9QSwD73ujPI",
+  "https://www.youtube.com/watch?v=xQBeSWXFVd8"
+ ],
+ "artistica-5/escenografia": [
+  "https://www.youtube.com/watch?v=od-fDDLPcas",
+  "https://www.youtube.com/watch?v=rBOm476Od0w"
+ ],
+ "artistica-5/muestra": [
+  "https://www.youtube.com/watch?v=MaH95Ov-Eeo",
+  "https://www.youtube.com/watch?v=9JLhd3JgGnA"
+ ],
+ "espanol-0/nombre": [
+  "https://www.youtube.com/watch?v=zmi8cFMsqAM",
+  "https://www.youtube.com/watch?v=lNxI0LMx8I0"
+ ],
+ "espanol-0/sonidos": [
+  "https://www.youtube.com/watch?v=mK8WaoqHES4",
+  "https://www.youtube.com/watch?v=3mn-K5aD1Do"
+ ],
+ "espanol-0/rondas": [
+  "https://www.youtube.com/watch?v=hGRXPld579Q",
+  "https://www.youtube.com/watch?v=5aZolKqm4f8"
+ ],
+ "espanol-0/rimas": [
+  "https://www.youtube.com/watch?v=laxFuJARkMo",
+  "https://www.youtube.com/watch?v=90mgc7N6gv0"
+ ],
+ "espanol-0/silabas": [
+  "https://www.youtube.com/watch?v=2zOnO3Ksm-Y",
+  "https://www.youtube.com/watch?v=0mPkXjf2KoI"
+ ],
+ "espanol-0/inicio": [
+  "https://www.youtube.com/watch?v=ZRkKPgA1QPw",
+  "https://www.youtube.com/watch?v=jOYdoP9LH4w"
+ ],
+ "espanol-0/album": [
+  "https://www.youtube.com/watch?v=g_AcKGPFjhs",
+  "https://www.youtube.com/watch?v=sPvaQd6i9BA"
+ ],
+ "espanol-0/personajes": [
+  "https://www.youtube.com/watch?v=UrlRVfNXVMQ",
+  "https://www.youtube.com/watch?v=gQjK9f_CxOE"
+ ],
+ "espanol-0/emociones": [
+  "https://www.youtube.com/watch?v=qBZSlGo4N1k",
+  "https://www.youtube.com/watch?v=4xfyB_6tQos"
+ ],
+ "espanol-0/letras": [
+  "https://www.youtube.com/watch?v=yxI-Ek7PIDk",
+  "https://www.youtube.com/watch?v=4RA8ua2A68k"
+ ],
+ "espanol-0/textos": [
+  "https://www.youtube.com/watch?v=yxI-Ek7PIDk"
+ ],
+ "espanol-0/escribo": [
+  "https://www.youtube.com/watch?v=vPeE3mFU2N0",
+  "https://www.youtube.com/watch?v=V88B_vgW9fs"
+ ],
+ "espanol-1/vocales": [
+  "https://www.youtube.com/watch?v=7gbezgsO62U",
+  "https://www.youtube.com/watch?v=n6_SSEJHadQ"
+ ],
+ "espanol-1/rimas": [
+  "https://www.youtube.com/watch?v=5MWONwYh8oQ",
+  "https://www.youtube.com/watch?v=HpvZ_6ksxKw"
+ ],
+ "espanol-1/mpsl": [
+  "https://www.youtube.com/watch?v=0m1P0Khn6mo",
+  "https://www.youtube.com/watch?v=caktkFx-O_8"
+ ],
+ "espanol-1/tnd": [
+  "https://www.youtube.com/watch?v=ONTN2fh8Lik",
+  "https://www.youtube.com/watch?v=1t_noLWJlv8"
+ ],
+ "espanol-1/cuentos": [
+  "https://www.youtube.com/watch?v=enMeD8D12uk",
+  "https://www.youtube.com/watch?v=STGGFtIkyDE"
+ ],
+ "espanol-1/rcbvf": [
+  "https://www.youtube.com/watch?v=OkubhzDsaKA",
+  "https://www.youtube.com/watch?v=i0rjphVbtxU"
+ ],
+ "espanol-1/oracion": [
+  "https://www.youtube.com/watch?v=DguJPdzYZQY",
+  "https://www.youtube.com/watch?v=39Uth-0OSpM"
+ ],
+ "espanol-1/ultimas": [
+  "https://www.youtube.com/watch?v=9J0_aU1d5kg",
+  "https://www.youtube.com/watch?v=7gbXrkiSpZ8"
+ ],
+ "espanol-1/medios": [
+  "https://www.youtube.com/watch?v=nRTSD0-KNkU",
+  "https://www.youtube.com/watch?v=gfuFCXSzt74"
+ ],
+ "espanol-1/invitacion": [
+  "https://www.youtube.com/watch?v=KIPm79Y18Po",
+  "https://www.youtube.com/watch?v=7gbXrkiSpZ8"
+ ],
+ "espanol-2/repaso": [
+  "https://www.youtube.com/watch?v=HDFUjyQcjDU",
+  "https://www.youtube.com/watch?v=rMtF4C7mW9M"
+ ],
+ "espanol-2/trabadas": [
+  "https://www.youtube.com/watch?v=0p7O6Rhgmjo",
+  "https://www.youtube.com/watch?v=xGf-3-JBdkI"
+ ],
+ "espanol-2/cuento": [
+  "https://www.youtube.com/watch?v=B-Gt430Y-GY",
+  "https://www.youtube.com/watch?v=aA-O5WW6dRQ"
+ ],
+ "espanol-2/acento": [
+  "https://www.youtube.com/watch?v=vrdd6VA3hoE",
+  "https://www.youtube.com/watch?v=7gbXrkiSpZ8"
+ ],
+ "espanol-2/fluidez": [
+  "https://www.youtube.com/watch?v=TByrYjnBRus",
+  "https://www.youtube.com/watch?v=V59Hy_Dg7Ew"
+ ],
+ "espanol-2/fabula": [
+  "https://www.youtube.com/watch?v=t8B7jPwJqA8",
+  "https://www.youtube.com/watch?v=LvRgOAiYxzo"
+ ],
+ "espanol-2/nombres": [
+  "https://www.youtube.com/watch?v=otKjqb5MVj4",
+  "https://www.youtube.com/watch?v=XbPH_VDxmcc"
+ ],
+ "espanol-2/concordancia": [
+  "https://www.youtube.com/watch?v=_4nrB3SegJA",
+  "https://www.youtube.com/watch?v=y4-QInn6ROY"
+ ],
+ "espanol-2/ortografia": [
+  "https://www.youtube.com/watch?v=mOB0T6_ayo8",
+  "https://www.youtube.com/watch?v=VSIOhQjZ0eI"
+ ],
+ "espanol-2/senales": [
+  "https://www.youtube.com/watch?v=q9-kJnYWoJ4",
+  "https://www.youtube.com/watch?v=mqr0pVrLPNY"
+ ],
+ "espanol-2/medios": [
+  "https://www.youtube.com/watch?v=nRTSD0-KNkU",
+  "https://www.youtube.com/watch?v=gfuFCXSzt74"
+ ],
+ "espanol-2/textos": [
+  "https://www.youtube.com/watch?v=3xRLyxyfPCw",
+  "https://www.youtube.com/watch?v=rhbXw28iHGg"
+ ],
+ "espanol-3/comunicacion": [
+  "https://www.youtube.com/watch?v=mDMD5mP807Q",
+  "https://www.youtube.com/watch?v=PB7pu_h76pQ"
+ ],
+ "espanol-3/narrador": [
+  "https://www.youtube.com/watch?v=dsV7_Z8Nzok",
+  "https://www.youtube.com/watch?v=B-Gt430Y-GY"
+ ],
+ "espanol-3/escribo": [
+  "https://www.youtube.com/watch?v=YmEgjUOLGOI",
+  "https://www.youtube.com/watch?v=UrlRVfNXVMQ"
+ ],
+ "espanol-3/inferencial": [
+  "https://www.youtube.com/watch?v=iR0-03DZJGI",
+  "https://www.youtube.com/watch?v=rtebCaANaik"
+ ],
+ "espanol-3/oracion": [
+  "https://www.youtube.com/watch?v=ZxuByK6WiSo",
+  "https://www.youtube.com/watch?v=7ft-nSTHCEA"
+ ],
+ "espanol-3/mitos": [
+  "https://www.youtube.com/watch?v=VNRaYIjUaTQ",
+  "https://www.youtube.com/watch?v=KhW7nVVJy8A"
+ ],
+ "espanol-3/silabas3": [
+  "https://www.youtube.com/watch?v=tKDeISjw328",
+  "https://www.youtube.com/watch?v=uLfiTVvdrW4"
+ ],
+ "espanol-3/ortografia3": [
+  "https://www.youtube.com/watch?v=3WUcX_Mk_w0",
+  "https://www.youtube.com/watch?v=_7dbUPJojg4"
+ ],
+ "espanol-3/poesia": [
+  "https://www.youtube.com/watch?v=6OWSWSrKFss",
+  "https://www.youtube.com/watch?v=QUiN_e_y9KY"
+ ],
+ "espanol-3/historieta": [
+  "https://www.youtube.com/watch?v=cm2FZUZ6ofc"
+ ],
+ "espanol-3/medios3": [
+  "https://www.youtube.com/watch?v=DIE6S7sOu7M"
+ ],
+ "espanol-3/publico": [
+  "https://www.youtube.com/watch?v=gWuMHEJaRRc",
+  "https://www.youtube.com/watch?v=IjmO4T4UjWU"
+ ],
+ "espanol-4/tipos": [
+  "https://www.youtube.com/watch?v=tMP1lds7pLM",
+  "https://www.youtube.com/watch?v=1fZ6sduBRQU"
+ ],
+ "espanol-4/organizo": [
+  "https://www.youtube.com/watch?v=UmGa5EVHrr4",
+  "https://www.youtube.com/watch?v=TZTQIDi0Ai0"
+ ],
+ "espanol-4/parrafo": [
+  "https://www.youtube.com/watch?v=_g7Wjnm4PEE",
+  "https://www.youtube.com/watch?v=RjmHDVBFxQ0"
+ ],
+ "espanol-4/narrador": [
+  "https://www.youtube.com/watch?v=MSIj8qd8qLk",
+  "https://www.youtube.com/watch?v=Sbz_Fl5Luyg"
+ ],
+ "espanol-4/clases": [
+  "https://www.youtube.com/watch?v=NaBU5Ws3FxI",
+  "https://www.youtube.com/watch?v=glWjs6pcwlo"
+ ],
+ "espanol-4/tilde": [
+  "https://www.youtube.com/watch?v=rb1CstDxKpE",
+  "https://www.youtube.com/watch?v=E1lbuCtuvew"
+ ],
+ "espanol-4/figuras": [
+  "https://www.youtube.com/watch?v=vunzhUk5hsg",
+  "https://www.youtube.com/watch?v=h29tgI_zDOY"
+ ],
+ "espanol-4/poemas": [
+  "https://www.youtube.com/watch?v=aCHBJ88JLx0",
+  "https://www.youtube.com/watch?v=a6RbtF_QQgw"
+ ],
+ "espanol-4/tono": [
+  "https://www.youtube.com/watch?v=ob5uDIsnfvc",
+  "https://www.youtube.com/watch?v=2Bs6tknaLJQ"
+ ],
+ "espanol-4/noticia": [
+  "https://www.youtube.com/watch?v=YJ8MHPtPq-0",
+  "https://www.youtube.com/watch?v=wnfmY8sgE_M"
+ ],
+ "espanol-4/imagen": [
+  "https://www.youtube.com/watch?v=Dd2lRFwHY1s"
+ ],
+ "espanol-4/tertulia": [
+  "https://www.youtube.com/watch?v=Q2NZKeNQoS0"
+ ],
+ "espanol-5/generos": [
+  "https://www.youtube.com/watch?v=JGkgUjFMeaM",
+  "https://www.youtube.com/watch?v=KYB_lHRnIFc"
+ ],
+ "espanol-5/narrador": [
+  "https://www.youtube.com/watch?v=MSIj8qd8qLk",
+  "https://www.youtube.com/watch?v=ZOpP6gmfNn0"
+ ],
+ "espanol-5/teatro": [
+  "https://www.youtube.com/watch?v=9z48KFnd7UY",
+  "https://www.youtube.com/watch?v=Gc-QA_2ZtOE"
+ ],
+ "espanol-5/implicito": [
+  "https://www.youtube.com/watch?v=T2oxbtEk3vc",
+  "https://www.youtube.com/watch?v=OcNdQV1XjUE"
+ ],
+ "espanol-5/esquemas": [
+  "https://www.youtube.com/watch?v=m3eGN1kXdPk",
+  "https://www.youtube.com/watch?v=qgpau8Sz90g"
+ ],
+ "espanol-5/gramatica": [
+  "https://www.youtube.com/watch?v=SzJ3SE86ALU",
+  "https://www.youtube.com/watch?v=RJrzzkDGQYo"
+ ],
+ "espanol-5/opinion": [
+  "https://www.youtube.com/watch?v=x-oOPz3EHeY",
+  "https://www.youtube.com/watch?v=BPeF4art-00"
+ ],
+ "espanol-5/debate": [
+  "https://www.youtube.com/watch?v=NWjik3N03I8",
+  "https://www.youtube.com/watch?v=fh3ZUHrT99w"
+ ],
+ "espanol-5/puntuacion": [
+  "https://www.youtube.com/watch?v=NCSnt4nQN_k",
+  "https://www.youtube.com/watch?v=xCN7lNFqnCY"
+ ],
+ "espanol-5/medios": [
+  "https://www.youtube.com/watch?v=xU_Nn_ArxDw",
+  "https://www.youtube.com/watch?v=eg3HsDFVJmA"
+ ],
+ "espanol-5/noticiero": [
+  "https://www.youtube.com/watch?v=YJ8MHPtPq-0",
+  "https://www.youtube.com/watch?v=VYxR5j98h0E"
+ ],
+ "ingles-0/saludo": [
+  "https://www.youtube.com/watch?v=Fw0rdSHzWFY",
+  "https://www.youtube.com/watch?v=tVlcKp3bWH8"
+ ],
+ "ingles-0/cara": [
+  "https://www.youtube.com/watch?v=ReDdaMOZ5YY",
+  "https://www.youtube.com/watch?v=gz1-N4NO7wc"
+ ],
+ "ingles-0/colores": [
+  "https://www.youtube.com/watch?v=3mFOuEm7Vqw"
+ ],
+ "ingles-0/numeros": [
+  "https://www.youtube.com/watch?v=jlC2l0kqocE",
+  "https://www.youtube.com/watch?v=iVNJ33ePw40"
+ ],
+ "ingles-0/juguetes": [
+  "https://www.youtube.com/watch?v=RjRbX4UTOG8"
+ ],
+ "ingles-0/formas": [
+  "https://www.youtube.com/watch?v=jbxXG6hwcRk",
+  "https://www.youtube.com/watch?v=jlzX8jt0Now"
+ ],
+ "ingles-0/emociones": [
+  "https://www.youtube.com/watch?v=BXWNhq-lPD8"
+ ],
+ "ingles-0/colores2": [
+  "https://www.youtube.com/watch?v=PyvQAWrVuGY"
+ ],
+ "ingles-0/animales": [
+  "https://www.youtube.com/watch?v=bg4MmhlolnA",
+  "https://www.youtube.com/watch?v=_O0SSnd2-pY"
+ ],
+ "ingles-0/cuidar": [
+  "https://www.youtube.com/watch?v=belXC_IoW4o",
+  "https://www.youtube.com/watch?v=Px7tMlOck2k"
+ ],
+ "ingles-0/familia": [
+  "https://www.youtube.com/watch?v=yDua9ms9_eg",
+  "https://www.youtube.com/watch?v=FHaObkHEkHQ"
+ ],
+ "ingles-0/oficios": [
+  "https://www.youtube.com/watch?v=wlBC2ljoGAk",
+  "https://www.youtube.com/watch?v=oWZuPDZO8YY"
+ ],
+ "ingles-1/rutina": [
+  "https://www.youtube.com/watch?v=qD1pnquN_DM",
+  "https://www.youtube.com/watch?v=b_8G7yFJS5g"
+ ],
+ "ingles-1/secuencia": [
+  "https://www.youtube.com/watch?v=sFrHK7cHzkA",
+  "https://www.youtube.com/watch?v=GHspjqQPPkk"
+ ],
+ "ingles-1/amigos": [
+  "https://www.youtube.com/watch?v=vTPdzitBo8o",
+  "https://www.youtube.com/watch?v=AT8qLCmseuE"
+ ],
+ "ingles-1/salon": [
+  "https://www.youtube.com/watch?v=AKnUdOnsMWs",
+  "https://www.youtube.com/watch?v=2i4CbCINjWA"
+ ],
+ "ingles-1/cuidado": [
+  "https://www.youtube.com/watch?v=wauu4rboQiw",
+  "https://www.youtube.com/watch?v=mII5_N_NsTQ"
+ ],
+ "ingles-1/hogar": [
+  "https://www.youtube.com/watch?v=uGw2aFLry0s",
+  "https://www.youtube.com/watch?v=mTSUSkSgvE4"
+ ],
+ "ingles-1/ahorro": [
+  "https://www.youtube.com/watch?v=nTcFXJT0Fsc",
+  "https://www.youtube.com/watch?v=ehGjJrjPIrI"
+ ],
+ "ingles-2/frutas": [
+  "https://www.youtube.com/watch?v=m4f3MoGBU98",
+  "https://www.youtube.com/watch?v=pkNm_XLOJdM"
+ ],
+ "ingles-2/deportes": [
+  "https://www.youtube.com/watch?v=lcB0LYNp0oI",
+  "https://www.youtube.com/watch?v=dhpCdqOtuj0"
+ ],
+ "ingles-2/presento": [
+  "https://www.youtube.com/watch?v=X-JJqWAIGhc",
+  "https://www.youtube.com/watch?v=6HCUoMgviwU"
+ ],
+ "ingles-2/derechos": [
+  "https://www.youtube.com/watch?v=TafvHxXFzUM"
+ ],
+ "ingles-2/animales": [
+  "https://www.youtube.com/watch?v=hewioIU4a64",
+  "https://www.youtube.com/watch?v=CA6Mofzh7jo"
+ ],
+ "ingles-2/habitats": [
+  "https://www.youtube.com/watch?v=xsEPzQvMnzc",
+  "https://www.youtube.com/watch?v=ukXrP5pPY8M"
+ ],
+ "ingles-2/cumple": [
+  "https://www.youtube.com/watch?v=myuRAnSkcUo",
+  "https://www.youtube.com/watch?v=7TZb5h3hz-8"
+ ],
+ "ingles-3/escuela": [
+  "https://www.youtube.com/watch?v=4ZeBdCGGvWA",
+  "https://www.youtube.com/watch?v=xD8HeziCU9g"
+ ],
+ "ingles-3/colores": [
+  "https://www.youtube.com/watch?v=s6dBkgYFcBU",
+  "https://www.youtube.com/watch?v=xDa22ECW7GY"
+ ],
+ "ingles-3/numeros": [
+  "https://www.youtube.com/watch?v=jlC2l0kqocE",
+  "https://www.youtube.com/watch?v=Pn1dJRGiVxU"
+ ],
+ "ingles-3/cuerpo": [
+  "https://www.youtube.com/watch?v=ReDdaMOZ5YY",
+  "https://www.youtube.com/watch?v=xtF5f1pZcOw"
+ ],
+ "ingles-3/familia": [
+  "https://www.youtube.com/watch?v=yDua9ms9_eg"
+ ],
+ "ingles-3/hora": [
+  "https://www.youtube.com/watch?v=xQ4vtGKEaro",
+  "https://www.youtube.com/watch?v=cd_eyEJKa_A"
+ ],
+ "ingles-3/normas": [
+  "https://www.youtube.com/watch?v=vZxByqDwNMQ"
+ ],
+ "ingles-3/cuidar": [
+  "https://www.youtube.com/watch?v=X2YgM1Zw4_E",
+  "https://www.youtube.com/watch?v=belXC_IoW4o"
+ ],
+ "ingles-3/pantallas": [
+  "https://www.youtube.com/watch?v=I9AdXhryeI0",
+  "https://www.youtube.com/watch?v=5MZ4CgTK2CY"
+ ],
+ "ingles-3/sintomas": [
+  "https://www.youtube.com/watch?v=5xZYFPJ0fps",
+  "https://www.youtube.com/watch?v=jlb56NCMTFQ"
+ ],
+ "ingles-3/consejos": [
+  "https://www.youtube.com/watch?v=lUyn-A-yQLQ",
+  "https://www.youtube.com/watch?v=zrJTxuq679g"
+ ],
+ "ingles-4/chatarra": [
+  "https://www.youtube.com/watch?v=j_wumXHSnIg"
+ ],
+ "ingles-4/salud": [
+  "https://www.youtube.com/watch?v=5xZYFPJ0fps"
+ ],
+ "ingles-4/comoes": [
+  "https://www.youtube.com/watch?v=GMlZAqXMkT0",
+  "https://www.youtube.com/watch?v=7zCNjzTEOeI"
+ ],
+ "ingles-4/cortesia": [
+  "https://www.youtube.com/watch?v=ZbSZCBYKfHk",
+  "https://www.youtube.com/watch?v=sPH2XYccIL0"
+ ],
+ "ingles-4/ecosistema": [
+  "https://www.youtube.com/watch?v=IJoAcD0oUww"
+ ],
+ "ingles-4/soluciones": [
+  "https://www.youtube.com/watch?v=X2YgM1Zw4_E",
+  "https://www.youtube.com/watch?v=o4xbiuseZ9U"
+ ],
+ "ingles-4/quehaces": [
+  "https://www.youtube.com/watch?v=feai5JCEzqs"
+ ],
+ "ingles-4/aldea": [
+  "https://www.youtube.com/watch?v=wDVM-5s0n3M",
+  "https://www.youtube.com/watch?v=oG0evg6w5VI"
+ ],
+ "ingles-5/limites": [
+  "https://www.youtube.com/watch?v=yDua9ms9_eg"
+ ],
+ "ingles-5/describo": [
+  "https://www.youtube.com/watch?v=w9wI5ZvZn6g",
+  "https://www.youtube.com/watch?v=VQRuQeX_rBM"
+ ],
+ "ingles-5/disculpas": [
+  "https://www.youtube.com/watch?v=heFDap5MmR0",
+  "https://www.youtube.com/watch?v=fQYhKjIuL-Q"
+ ],
+ "ingles-5/comparo": [
+  "https://www.youtube.com/watch?v=zKrF5SSQUlU",
+  "https://www.youtube.com/watch?v=UdDXlL9u0vI"
+ ],
+ "ingles-5/iguales": [
+  "https://www.youtube.com/watch?v=Mteklgqq7yU"
+ ],
+ "ingles-5/medios": [
+  "https://www.youtube.com/watch?v=qRsLwL9lJQg",
+  "https://www.youtube.com/watch?v=wpZ_Q2ntCzY"
+ ],
+ "ingles-5/narro": [
+  "https://www.youtube.com/watch?v=YvcTZ_hNSPU",
+  "https://www.youtube.com/watch?v=wy398w9QcB4"
+ ],
+ "matematicas-0/espacio": [
+  "https://www.youtube.com/watch?v=jF_-2qCXzYg",
+  "https://www.youtube.com/watch?v=kiHA4OeGdtw"
+ ],
+ "matematicas-0/agrupar": [
+  "https://www.youtube.com/watch?v=IGl6KwzQIDA",
+  "https://www.youtube.com/watch?v=0INNOi1b0n8"
+ ],
+ "matematicas-0/numeros": [
+  "https://www.youtube.com/watch?v=xptJydxwG00",
+  "https://www.youtube.com/watch?v=daoPS-jWMeo"
+ ],
+ "matematicas-0/formas": [
+  "https://www.youtube.com/watch?v=1hegdtTiosA",
+  "https://www.youtube.com/watch?v=0261OxWZ4H0"
+ ],
+ "matematicas-0/familias": [
+  "https://www.youtube.com/watch?v=2eb1O32HfV4",
+  "https://www.youtube.com/watch?v=cd_cTyNLHLw"
+ ],
+ "matematicas-0/juntar": [
+  "https://www.youtube.com/watch?v=fGbTbHfGlVY",
+  "https://www.youtube.com/watch?v=KCyfo_VE-Q8"
+ ],
+ "matematicas-0/repartir": [
+  "https://www.youtube.com/watch?v=vouO553NkMk",
+  "https://www.youtube.com/watch?v=vXUBnUOCgko"
+ ],
+ "matematicas-0/medir": [
+  "https://www.youtube.com/watch?v=XZ0LRl7_T7Q",
+  "https://www.youtube.com/watch?v=Gn6CDOj0_cY"
+ ],
+ "matematicas-0/ordenar": [
+  "https://www.youtube.com/watch?v=z99asvxDDLU",
+  "https://www.youtube.com/watch?v=laQfRPK2Fx8"
+ ],
+ "matematicas-0/tiempo": [
+  "https://www.youtube.com/watch?v=q1sEORXCGIo",
+  "https://www.youtube.com/watch?v=9KUzZGNTc7c"
+ ],
+ "matematicas-0/patrones": [
+  "https://www.youtube.com/watch?v=CqK9wD5Aydc"
+ ],
+ "matematicas-1/hasta20": [
+  "https://www.youtube.com/watch?v=vrE03PpyVY0",
+  "https://www.youtube.com/watch?v=nCX0bLfGunE"
+ ],
+ "matematicas-1/decenas": [
+  "https://www.youtube.com/watch?v=eC6-OOfx1tQ",
+  "https://www.youtube.com/watch?v=SNc3t51KUJc"
+ ],
+ "matematicas-1/cuerpos": [
+  "https://www.youtube.com/watch?v=zblBZbPdzIc",
+  "https://www.youtube.com/watch?v=Enm7M8v2CQ8"
+ ],
+ "matematicas-1/tienda": [
+  "https://www.youtube.com/watch?v=NexxgFn2UXs",
+  "https://www.youtube.com/watch?v=8QzxY5Ow6No"
+ ],
+ "matematicas-1/igual": [
+  "https://www.youtube.com/watch?v=fgNnr-1-XGQ"
+ ],
+ "matematicas-1/medir": [
+  "https://www.youtube.com/watch?v=1pkniJIP7ak",
+  "https://www.youtube.com/watch?v=VIKnShZHmbk"
+ ],
+ "matematicas-1/datos": [
+  "https://www.youtube.com/watch?v=ny7EqkrEmzQ",
+  "https://www.youtube.com/watch?v=e9XL1vvJaYw"
+ ],
+ "matematicas-2/centenas": [
+  "https://www.youtube.com/watch?v=tVfkZNHnx1A",
+  "https://www.youtube.com/watch?v=ABG5oiex-K8"
+ ],
+ "matematicas-2/llevando": [
+  "https://www.youtube.com/watch?v=xh6cwG3gVUY",
+  "https://www.youtube.com/watch?v=3ZBuqS8qKiQ"
+ ],
+ "matematicas-2/multiplicar": [
+  "https://www.youtube.com/watch?v=SPQcnDkNkeM",
+  "https://www.youtube.com/watch?v=-OnA5cX6_SA"
+ ],
+ "matematicas-2/lineas": [
+  "https://www.youtube.com/watch?v=BUw18HANu-U",
+  "https://www.youtube.com/watch?v=kQJwKbHpvHA"
+ ],
+ "matematicas-2/medir": [
+  "https://www.youtube.com/watch?v=zfhQUYzDkvY",
+  "https://www.youtube.com/watch?v=iVnlpqxHVMM"
+ ],
+ "matematicas-2/figuras": [
+  "https://www.youtube.com/watch?v=kESdCbIz9Wc",
+  "https://www.youtube.com/watch?v=FGD-SaMLAnQ"
+ ],
+ "matematicas-2/repartos": [
+  "https://www.youtube.com/watch?v=vouO553NkMk",
+  "https://www.youtube.com/watch?v=WSKSmBwbGAk"
+ ],
+ "matematicas-2/datos": [
+  "https://www.youtube.com/watch?v=JPkO2nPJcKU",
+  "https://www.youtube.com/watch?v=yfQlqljHT5s"
+ ],
+ "matematicas-3/miles": [
+  "https://www.youtube.com/watch?v=eC6-OOfx1tQ",
+  "https://www.youtube.com/watch?v=4DJkOFiJvxQ"
+ ],
+ "matematicas-3/aditivos": [
+  "https://www.youtube.com/watch?v=sjMZflT7F0E",
+  "https://www.youtube.com/watch?v=Uw-ORkg7jvM"
+ ],
+ "matematicas-3/multiplicacion": [
+  "https://www.youtube.com/watch?v=WSKSmBwbGAk",
+  "https://www.youtube.com/watch?v=WES-u3UPDRA"
+ ],
+ "matematicas-3/division": [
+  "https://www.youtube.com/watch?v=vouO553NkMk",
+  "https://www.youtube.com/watch?v=xNCGGEKh14s"
+ ],
+ "matematicas-3/fracciones": [
+  "https://www.youtube.com/watch?v=sZVKArZEMtI",
+  "https://www.youtube.com/watch?v=q1ZbbZAnpMc"
+ ],
+ "matematicas-3/medir": [
+  "https://www.youtube.com/watch?v=K2m3PDNCVOg",
+  "https://www.youtube.com/watch?v=05Tfe9nHcjo"
+ ],
+ "matematicas-3/area": [
+  "https://www.youtube.com/watch?v=cZozsc6-yAM",
+  "https://www.youtube.com/watch?v=wpdVVY9UwPM"
+ ],
+ "matematicas-3/datos": [
+  "https://www.youtube.com/watch?v=MuV0ZX9oVeE"
+ ],
+ "matematicas-4/naturales": [
+  "https://www.youtube.com/watch?v=QdUFC-b1zMM",
+  "https://www.youtube.com/watch?v=WBqXpj1_96g"
+ ],
+ "matematicas-4/multiplos": [
+  "https://www.youtube.com/watch?v=o8ZioVKZfO4",
+  "https://www.youtube.com/watch?v=lYsgJU2Dr9I"
+ ],
+ "matematicas-4/fracciones": [
+  "https://www.youtube.com/watch?v=1hfMRT5Ai-4",
+  "https://www.youtube.com/watch?v=wl7SmFPxaJ0"
+ ],
+ "matematicas-4/equivalentes": [
+  "https://www.youtube.com/watch?v=PyeRNH0dcz4",
+  "https://www.youtube.com/watch?v=4L9IdXSc2dE"
+ ],
+ "matematicas-4/decimales": [
+  "https://www.youtube.com/watch?v=qSmrXbqvo3Y",
+  "https://www.youtube.com/watch?v=zRyZ_XPo_SE"
+ ],
+ "matematicas-4/medidas": [
+  "https://www.youtube.com/watch?v=-5y59bvjDAg",
+  "https://www.youtube.com/watch?v=c9yZrONwIaA"
+ ],
+ "matematicas-4/geometria": [
+  "https://www.youtube.com/watch?v=u6zlsoLZPeE",
+  "https://www.youtube.com/watch?v=2cjRDgfGfRM"
+ ],
+ "matematicas-4/datos": [
+  "https://www.youtube.com/watch?v=xrcwzG-Vsf0",
+  "https://www.youtube.com/watch?v=_JXiw242_t4"
+ ],
+ "matematicas-5/potencias": [
+  "https://www.youtube.com/watch?v=cWjv8JcdBck",
+  "https://www.youtube.com/watch?v=_9SYCAbh5oA"
+ ],
+ "matematicas-5/orden": [
+  "https://www.youtube.com/watch?v=-n93oi0VJKA",
+  "https://www.youtube.com/watch?v=UbqjPCAjUfg"
+ ],
+ "matematicas-5/fracciones": [
+  "https://www.youtube.com/watch?v=i5dEajOdaZY",
+  "https://www.youtube.com/watch?v=nyBjdIqlC2c"
+ ],
+ "matematicas-5/proporcion": [
+  "https://www.youtube.com/watch?v=TyLl03BXNps",
+  "https://www.youtube.com/watch?v=pM2zZlSGTWI"
+ ],
+ "matematicas-5/volumen": [
+  "https://www.youtube.com/watch?v=np7lvxEF_08",
+  "https://www.youtube.com/watch?v=i0bHMCIiRbU"
+ ],
+ "matematicas-5/plano": [
+  "https://www.youtube.com/watch?v=od-fDDLPcas",
+  "https://www.youtube.com/watch?v=sUwvON0q9aY"
+ ],
+ "matematicas-5/variacion": [
+  "https://www.youtube.com/watch?v=a0M6DQz5Ums",
+  "https://www.youtube.com/watch?v=zLRBDKrFas0"
+ ],
+ "matematicas-5/datos": [
+  "https://www.youtube.com/watch?v=BWLIh4Pp2Ks",
+  "https://www.youtube.com/watch?v=dfxCsCZ1c3A"
+ ]
+}

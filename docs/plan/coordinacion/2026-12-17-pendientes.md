@@ -16,6 +16,7 @@ prueba con docentes («Testeadores») va del 17 al 27 de diciembre de 2026.
 | Tiempo para pensar en los demás juegos | subagente | `phva-organico` | en curso |
 | Practicar los 3 ítems difíciles, refuerzo desde Grupo y cruce multigrado | subagente | `phva-organico` | en curso |
 | Abecedario y rimas de Canva | subagente | `tarea-laminas` | revisado y unido; el barquito de origami espera corrección del dibujo en Canva |
+| Firma de marca en todos los recursos | subagente | `tarea-marca` y cada rama | en curso |
 | «Lo que aprendo» del niño y la familia: temas y repaso | subagente | `tarea-aprendo` | en curso |
 | Pruebas viejas del panel (`PENDIENTES-rediseno.md`), `escoger`, `contar-ordenar`, `familia-ninos` | subagente | por crear | cuando se unan las pantallas |
 | Juego 3D: ronda 22 (Goma guía, calles, carros y tareas) | AI Studio | `main` del repo 3D | espera que Manuel sincronice |

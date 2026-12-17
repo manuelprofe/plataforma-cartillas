@@ -15,7 +15,6 @@ import {
   LockSimple,
   Medal,
   Play,
-  PlayCircle,
   SealCheck,
   SpeakerHigh,
   SpeakerSlash,
@@ -34,7 +33,6 @@ import { hayRespaldoInvitado, INVITADO, perfilActivo, useActivo, useProgreso, us
 import type { Cartilla, Territorio } from '../tipos';
 import {
   CALCOMANIAS_EJEMPLO,
-  CAPITULOS_VIDEO_EJEMPLO,
   combinarTareasEstudiante,
   crearMiDiaEjemplo,
   detectarCalcomaniasNuevas,
@@ -59,6 +57,7 @@ import {
 } from './puenteJuegos';
 
 const VistaTareas = lazy(() => import('./VistaTareas').then((m) => ({ default: m.VistaTareas })));
+const VistaVideos = lazy(() => import('./VistaVideos').then((m) => ({ default: m.VistaVideos })));
 const VistaLogros = lazy(() => import('./VistaLogros').then((m) => ({ default: m.VistaLogros })));
 const VistaLoQueAprendo = lazy(() =>
   import('./VistaLoQueAprendo').then((m) => ({ default: m.VistaLoQueAprendo })),
@@ -422,7 +421,7 @@ export function CasaEstudiante({
             ? 'Mi día'
             : seccion === 'aprendo'
               ? 'Lo que aprendo'
-              : 'Videos';
+              : 'Videos para repasar';
 
   return (
     <div className="casa">
@@ -838,12 +837,11 @@ export function CasaEstudiante({
                 onClick={() =>
                   manejarTarjeta(
                     'videos',
-                    'Videos. Muy pronto podrás ver aquí los capítulos de Goma y sus amigos.',
+                    'Videos. Aquí puedes repasar cada tema.',
                     () => setSeccion('videos'),
                   )
                 }
               >
-                <span className="casa__tarjeta-sello">Muy pronto</span>
                 {seleccionada === 'videos' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <FilmStrip size={48} weight="duotone" />
@@ -935,59 +933,9 @@ export function CasaEstudiante({
         )}
 
         {seccion === 'videos' && (
-          <section aria-label="Videos muy pronto" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div className="subvista__encabezado">
-              <div>
-                <h2 className="subvista__titulo">Videos · Muy pronto</h2>
-                <p className="subvista__intro">
-                  Toca cualquier capítulo para escucharlo. Muy pronto podrás verlos aquí.
-                </p>
-              </div>
-              <button
-                type="button"
-                className="casa__btn-icono casa__btn-icono--voz"
-                aria-label="Escuchar aviso de videos"
-                onClick={() => {
-                  activarAudio();
-                  sonar('toque');
-                  decir(
-                    'Muy pronto llegarán los capítulos de Goma, Cuadrito, Renglón y Postal para acompañarte en cada tema.',
-                    idioma,
-                  );
-                }}
-              >
-                <SpeakerHigh size={26} weight="duotone" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="subvista__lista">
-              {CAPITULOS_VIDEO_EJEMPLO.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  className="videos__tarjeta"
-                  onClick={() => {
-                    activarAudio();
-                    sonar('toque');
-                    decir(`Capítulo ${v.numero}: ${v.titulo}, de ${v.materia}. Muy pronto disponible.`, idioma);
-                  }}
-                >
-                  <span className="videos__num" aria-hidden="true">
-                    <PlayCircle size={28} weight="duotone" />
-                  </span>
-                  <span className="videos__cuerpo">
-                    <span className="tarea-card__motor" style={{ alignSelf: 'flex-start' }}>
-                      Cap. {v.numero} · {v.materia}
-                    </span>
-                    <strong className="videos__titulo">{v.titulo}</strong>
-                  </span>
-                  <span className="videos__voz" aria-hidden="true">
-                    <SpeakerHigh size={22} weight="duotone" />
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
+          <Suspense fallback={<p>Cargando videos…</p>}>
+            <VistaVideos idioma={idioma} />
+          </Suspense>
         )}
       </main>
     </div>

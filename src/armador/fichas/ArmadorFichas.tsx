@@ -18,7 +18,7 @@ import {
 import { cargarPaqueteFichas, resolverContextoTema, type PaqueteCartillaFichas } from './fuentes';
 import { generarFicha, LAMINAS_COLOREAR, SILUETAS_PUNTOS, sugerirOpciones, tiposDeMateria } from './generador';
 import { capacidadDeHoja, cuerpoDeCelda, geometriaHoja, nombreFormato, PAPELES } from './hoja';
-import { descargarPdfFicha, renderizarHojas } from './pdf';
+import { descargarKitSemana, descargarPdfFicha, renderizarHojas } from './pdf';
 import { VistaHoja } from './VistaHoja';
 import { tomarTemaPendienteFichas } from './ruta';
 import type {
@@ -521,6 +521,37 @@ export function ArmadorFichas() {
       setAviso('No pudimos armar el PDF directo en este navegador, así que puede usar el botón Imprimir y elegir Guardar como PDF.');
     } finally {
       setDescargandoPdf(false);
+    }
+  };
+
+  const [armandoKit, setArmandoKit] = useState(false);
+  const bajarKit = async () => {
+    if (!ficha || !contexto) return;
+    setArmandoKit(true);
+    setAviso('');
+    try {
+      const casa = generarFicha(contexto, tipo, { ...opciones, conRespuestas: false, semilla: opciones.semilla + 7 });
+      let video: { titulo: string; url: string; guia?: string } | null = null;
+      try {
+        const r = await fetch('/biblioteca/videos-ninos.json');
+        const j = (await r.json()) as { materia: string; tema: string; videos: { id: string; titulo: string }[] }[];
+        const clave = contexto.tituloTema.trim().toLowerCase();
+        const hallado = j.find((e) => e.materia === contexto.materia && e.tema.toLowerCase() === clave);
+        const v0 = hallado?.videos[0];
+        video = v0 ? { titulo: v0.titulo || 'Video del tema', url: `https://www.youtube.com/watch?v=${v0.id}` } : null;
+      } catch { /* sin video, el kit sale igual */ }
+      await descargarKitSemana(
+        { ...ficha, conRespuestas: false },
+        casa,
+        { materia: contexto.materia, gradoNombre: contexto.gradoNombre, tituloTema: contexto.tituloTema, temasPensum: contexto.temasPensum, video },
+        formato,
+        encabezado,
+      );
+      setAviso('Kit descargado: guía del docente, ficha de clase y ficha de la casa en un solo PDF.');
+    } catch {
+      setAviso('No pudimos armar el kit en este navegador. Descargue la ficha por separado.');
+    } finally {
+      setArmandoKit(false);
     }
   };
 
@@ -1410,6 +1441,9 @@ export function ArmadorFichas() {
                     <Boton variante="secundario" icono="azar" ancho onClick={otraIgual} disabled={!ficha}>
                       {etiquetaOtraIgual}
                     </Boton>
+                    <Boton variante="secundario" icono="descargar" ancho onClick={() => void bajarKit()} disabled={!ficha || !contexto || armandoKit}>
+                      {armandoKit ? 'Armando kit…' : 'Kit de la semana (PDF)'}
+                    </Boton>
                   </div>
                 </div>
 
@@ -1428,6 +1462,9 @@ export function ArmadorFichas() {
                     </Boton>
                     <Boton variante="secundario" icono="azar" onClick={otraIgual} disabled={!ficha}>
                       {etiquetaOtraIgual}
+                    </Boton>
+                    <Boton variante="secundario" icono="descargar" onClick={() => void bajarKit()} disabled={!ficha || !contexto || armandoKit}>
+                      {armandoKit ? 'Armando kit…' : 'Kit de la semana (PDF)'}
                     </Boton>
                   </div>
 

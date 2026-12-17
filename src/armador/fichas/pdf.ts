@@ -1873,3 +1873,154 @@ export async function descargarPdfFicha(
   enlace.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
+
+
+// ---------------------------------------------------------------------------------------------
+// Kit de la semana: una guía para el docente, la ficha de clase y la ficha de la casa en un solo PDF.
+// ---------------------------------------------------------------------------------------------
+
+export interface DatosKit {
+  materia: string;
+  gradoNombre: string;
+  tituloTema: string;
+  temasPensum: string[];
+  video?: { titulo: string; url: string; guia?: string } | null;
+}
+
+const PASOS_POR_MATERIA: Record<string, string[]> = {
+  Matemáticas: [
+    'Inicio (5 min): muestre un objeto real o la lámina del tema y pregunte cuántos, cuáles o cómo son; deje que los niños respondan con material en la mano.',
+    'Desarrollo (20 min): resuelva el primer ejercicio de la ficha en el tablero, pensando en voz alta, y luego deje que trabajen solos o en parejas.',
+    'Cierre (10 min): pida a dos niños que expliquen cómo lo resolvieron; corrija con calma el error más común.',
+  ],
+  Español: [
+    'Inicio (5 min): lea en voz alta una palabra, una rima o una frase del tema y pida que la repitan con palmas o gestos.',
+    'Desarrollo (20 min): modele con un ejemplo en el tablero y deje que los niños completen la ficha a su ritmo, con apoyo cercano.',
+    'Cierre (10 min): comparta dos o tres respuestas en voz alta y celebre el esfuerzo de quienes terminaron.',
+  ],
+  Inglés: [
+    'Inicio (5 min): diga las palabras del tema con gestos o imágenes y pida que las repitan en coro, sin presionar a nadie.',
+    'Desarrollo (20 min): modele un ejemplo y deje que los niños completen la ficha; apoye con la lámina o el audio del tema.',
+    'Cierre (10 min): juegue a decir las palabras en voz alta, por turnos, sin corregir la pronunciación de forma pública.',
+  ],
+  Artística: [
+    'Inicio (5 min): muestre un ejemplo terminado y converse sobre colores, formas o sensaciones.',
+    'Desarrollo (20 min): deje que los niños creen con libertad; circule animando y preguntando por lo que hicieron, sin corregir el trazo.',
+    'Cierre (10 min): organice una pequeña galería en el salón y deje que cada niño cuente su obra.',
+  ],
+};
+
+function envolverLineasKit(ctx: CanvasRenderingContext2D, texto: string, ancho: number): string[] {
+  const lineas: string[] = [];
+  let actual = '';
+  for (const palabra of texto.split(/\s+/)) {
+    const prueba = actual ? `${actual} ${palabra}` : palabra;
+    if (ctx.measureText(prueba).width > ancho && actual) {
+      lineas.push(actual);
+      actual = palabra;
+    } else actual = prueba;
+  }
+  if (actual) lineas.push(actual);
+  return lineas;
+}
+
+function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabezado?: EncabezadoInstitucional): HTMLCanvasElement {
+  const g = geometriaHoja({ ...formato, hojasPorPagina: 1 });
+  const c = document.createElement('canvas');
+  c.width = g.ancho;
+  c.height = g.alto;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  const m = Math.round(c.width * 0.07);
+  const util = c.width - m * 2;
+  let y = m;
+  const nombreInst = (encabezado as { nombre?: string; colegio?: string } | undefined);
+  const inst = nombreInst?.nombre ?? nombreInst?.colegio ?? '';
+  const tam = Math.round(c.width / 38);
+  ctx.fillStyle = '#1f3866';
+  ctx.fillRect(0, 0, c.width, Math.round(tam * 3.2));
+  ctx.fillStyle = '#fff';
+  ctx.font = `700 ${Math.round(tam * 1.1)}px Outfit, sans-serif`;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(`Kit de la semana · ${datos.materia} · ${datos.gradoNombre}`, m, Math.round(tam * 1.6));
+  if (inst) {
+    ctx.font = `600 ${Math.round(tam * 0.8)}px Andika, sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.fillText(inst, c.width - m, Math.round(tam * 1.6));
+    ctx.textAlign = 'left';
+  }
+  ctx.textBaseline = 'top';
+  y = Math.round(tam * 4.4);
+  const titulo = (t: string) => {
+    ctx.fillStyle = '#1b5e50';
+    ctx.font = `700 ${Math.round(tam * 1.0)}px Outfit, sans-serif`;
+    ctx.fillText(t, m, y);
+    y += Math.round(tam * 1.5);
+  };
+  const parrafo = (t: string, sangria = 0) => {
+    ctx.fillStyle = '#222';
+    ctx.font = `400 ${Math.round(tam * 0.85)}px Andika, sans-serif`;
+    for (const l of envolverLineasKit(ctx, t, util - sangria)) {
+      ctx.fillText(l, m + sangria, y);
+      y += Math.round(tam * 1.25);
+    }
+    y += Math.round(tam * 0.45);
+  };
+  ctx.fillStyle = '#111';
+  ctx.font = `700 ${Math.round(tam * 1.7)}px Outfit, sans-serif`;
+  for (const l of envolverLineasKit(ctx, datos.tituloTema, util)) {
+    ctx.fillText(l, m, y);
+    y += Math.round(tam * 2);
+  }
+  y += Math.round(tam * 0.3);
+  if (datos.temasPensum.length) {
+    titulo('Qué trabaja este tema');
+    parrafo(datos.temasPensum.slice(0, 6).join(' · '));
+  }
+  titulo('Cómo usar el kit en la clase (unos 35 minutos)');
+  for (const paso of PASOS_POR_MATERIA[datos.materia] ?? PASOS_POR_MATERIA['Español']) parrafo(`• ${paso}`, 0);
+  if (datos.video) {
+    titulo('Para abrir la clase (opcional)');
+    parrafo(`${datos.video.titulo}`);
+    if (datos.video.guia) parrafo(datos.video.guia);
+    ctx.fillStyle = '#1f3866';
+    ctx.font = `600 ${Math.round(tam * 0.7)}px Andika, sans-serif`;
+    ctx.fillText(datos.video.url, m, y);
+    y += Math.round(tam * 1.6);
+  }
+  titulo('Qué trae este kit');
+  parrafo('1. Esta guía.  2. La ficha de clase, para trabajar en el salón.  3. La ficha de la casa, con ejercicios distintos del mismo tema, para que el niño practique con su familia.');
+  titulo('Para la familia');
+  parrafo('Envíe la ficha de la casa con esta nota: «Esta semana trabajamos ' + datos.tituloTema.toLowerCase() + '. Acompañe a su hijo o hija unos minutos, déjelo intentar solo primero y felicítelo por el esfuerzo. No importa si hay errores: lo importante es que lo intente.»');
+  ctx.fillStyle = '#777';
+  ctx.font = `400 ${Math.round(tam * 0.6)}px Andika, sans-serif`;
+  ctx.fillText('El Cuaderno de Goma · material de apoyo para el docente', m, c.height - m);
+  return c;
+}
+
+/** Descarga un solo PDF con la guía del docente, la ficha de clase y la ficha de la casa. */
+export async function descargarKitSemana(
+  fichaClase: FichaGenerada,
+  fichaCasa: FichaGenerada,
+  datos: DatosKit,
+  formato: FormatoHoja,
+  encabezado?: EncabezadoInstitucional,
+): Promise<void> {
+  await prepararFuentes();
+  const f1: FormatoHoja = { ...formato, hojasPorPagina: 1 };
+  const hojas: HTMLCanvasElement[] = [pintarGuiaDocente(datos, f1, encabezado)];
+  hojas.push(...(await renderizarHojas(fichaClase, [undefined], f1, encabezado, true)));
+  hojas.push(...(await renderizarHojas(fichaCasa, [undefined], f1, encabezado, true)));
+  const paginas: Uint8Array<ArrayBuffer>[] = [];
+  for (const h of hojas) paginas.push(await canvasAJpegBytes(h));
+  const blob = empaquetarPdf(paginas, geometriaHoja(f1));
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `kit-semana-${datos.tituloTema.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+}

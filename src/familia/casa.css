@@ -3062,3 +3062,36 @@ section[aria-label='Lo que aprendo'] .subvista__encabezado::before { background-
   section[aria-label='Mis logros'] .subvista__encabezado::before,
   section[aria-label='Lo que aprendo'] .subvista__encabezado::before { width: 108px; height: 108px; left: 14px; }
 }
+
+/* Videos para repasar (por tema, con buscador) */
+.vv { display: flex; flex-direction: column; gap: 14px; }
+.vv__encabezado { padding-left: 96px; min-height: 92px; }
+.vv__encabezado::before { content: ''; position: absolute; left: 8px; top: 50%; width: 84px; height: 84px; transform: translateY(-50%) rotate(-6deg);
+  background: url('/marca/ui/casa-videos.webp') center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(40,30,10,.25)); pointer-events: none; }
+.vv__buscar { display: flex; align-items: center; gap: 10px; background: #fff; border: 3px solid var(--goma-borde, #c9b8a6); border-radius: 22px; padding: 6px 14px; }
+.vv__buscar input { flex: 1; min-width: 0; border: 0; outline: 0; font: 700 22px/1.3 var(--f-nino); padding: 10px 4px; background: transparent; color: var(--z-nino-tinta); }
+.vv__buscar:focus-within { border-color: #1b5e50; box-shadow: 0 0 0 4px rgba(27,94,80,.18); }
+.vv__borrar, .vv__oir, .vv__cerrar { width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--goma-suave, #fde8ec); color: var(--goma-tinta, #7a2540); display: grid; place-items: center; cursor: pointer; flex: none; }
+.vv__sugerencias, .vv__primeras div, .vv__otros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vv__sugerencias span { font: 700 16px var(--f-nino); color: var(--z-nino-tinta); }
+.vv__chip { font: 700 18px var(--f-nino); padding: 10px 16px; min-height: 48px; border-radius: 999px; border: 2px solid #1b5e50; background: #fff; color: #1b5e50; cursor: pointer; }
+.vv__chip--activo { background: #1b5e50; color: #fff; }
+.vv__primeras { background: rgba(255,255,255,.85); border-radius: 22px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; font: 700 18px var(--f-nino); color: var(--z-nino-tinta); }
+.vv__palabra { display: inline-flex; align-items: center; gap: 8px; font: 800 22px var(--f-nino); padding: 12px 18px; min-height: 56px; border-radius: 18px; border: 0; background: #ffd23f; color: #3a2a00; cursor: pointer; box-shadow: 0 4px 0 #c9a100; }
+.vv__palabra:active { transform: translateY(2px); box-shadow: 0 2px 0 #c9a100; }
+.vv__materias { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.vv__materia { font: 700 18px var(--f-nino); padding: 10px 18px; min-height: 48px; border-radius: 16px; border: 2px solid #1b5e50; background: #fff; color: #1b5e50; cursor: pointer; white-space: nowrap; }
+.vv__materia--activa { background: #1b5e50; color: #fff; }
+.vv__materia-titulo { font: 800 24px var(--f-nino); color: var(--z-nino-tinta); margin: 6px 0 8px; }
+.vv__rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.vv__tarjeta { display: flex; gap: 6px; align-items: stretch; background: #fff; border: 2px solid var(--goma-borde, #c9b8a6); border-radius: 20px; padding: 8px; }
+.vv__ver { flex: 1; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: transparent; font: 700 18px/1.25 var(--f-nino); color: var(--z-nino-tinta); cursor: pointer; min-height: 56px; }
+.vv__ver svg { color: #1b5e50; flex: none; }
+.vv__vacio { font: 700 20px/1.4 var(--f-nino); background: #fff; padding: 16px; border-radius: 18px; }
+.vv__modal { position: fixed; inset: 0; background: rgba(20,20,30,.7); z-index: 50; display: grid; place-items: center; padding: 12px; }
+.vv__caja { background: #fff; border-radius: 24px; padding: 14px; width: min(960px, 100%); display: flex; flex-direction: column; gap: 10px; max-height: 96vh; }
+.vv__caja-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 800 22px var(--f-nino); }
+.vv__video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 16px; overflow: hidden; }
+.vv__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vv__externo { font: 700 16px var(--f-nino); color: #1b5e50; }
+@media (min-width: 900px) { .vv__encabezado { padding-left: 130px; min-height: 112px; } .vv__encabezado::before { width: 108px; height: 108px; left: 14px; } }

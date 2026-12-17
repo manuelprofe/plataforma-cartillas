@@ -16,6 +16,7 @@ export function VistaHoja({
   encabezado?: EncabezadoInstitucional;
 }) {
   const contenedor = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState<'ancho' | 'ajustar'>('ancho');
   const [estado, setEstado] = useState<'dibujando' | 'lista' | 'error'>('dibujando');
 
   useEffect(() => {
@@ -45,7 +46,11 @@ export function VistaHoja({
   }, [ficha, apodo, formato.papel, formato.orientacion, formato.hojasPorPagina, encabezado?.institucion, encabezado?.gradoGrupo, encabezado?.periodo, encabezado?.logoDataUrl]);
 
   return (
-    <figure className="ficha-vista" data-orientacion={formato.orientacion}>
+    <figure className="ficha-vista" data-orientacion={formato.orientacion} data-zoom={zoom}>
+      <div className="ficha-vista__zoom no-imprimir" role="group" aria-label="Tamaño de la vista previa">
+        <button type="button" className="boton boton--secundario" aria-pressed={zoom === 'ancho'} onClick={() => setZoom('ancho')}>Grande</button>
+        <button type="button" className="boton boton--secundario" aria-pressed={zoom === 'ajustar'} onClick={() => setZoom('ajustar')}>Ver toda la hoja</button>
+      </div>
       <div className="ficha-vista__hoja" ref={contenedor} aria-busy={estado === 'dibujando'} />
       {estado === 'dibujando' && <p className="sec" role="status">Dibujando la hoja…</p>}
       {estado === 'error' && <p className="mensaje mensaje--error" role="alert">No se pudo dibujar la vista previa. Intente de nuevo.</p>}

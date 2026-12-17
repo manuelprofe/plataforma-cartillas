@@ -1,829 +1,1858 @@
 {
  "artistica-0/trazos": [
-  "https://www.youtube.com/watch?v=nLmx9Gpfxow",
-  "https://www.youtube.com/watch?v=f1wQ-z8qQA0"
+  {
+   "url": "https://www.youtube.com/watch?v=f1wQ-z8qQA0",
+   "titulo": "LÍNEA: ¿Cómo representarla a través del CUERPO / EduCaixa",
+   "canal": "EduCaixaTV",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'trazos libres y mi cuerpo' y guíe la exploración sensorial o corporal paso a paso."
+  }
  ],
  "artistica-0/colores": [
-  "https://www.youtube.com/watch?v=_3KurAFSfM0",
-  "https://www.youtube.com/watch?v=Ws2zVXQCcJo"
+  {
+   "url": "https://www.youtube.com/watch?v=_3KurAFSfM0",
+   "titulo": "Amarillo, azul y rojo 🎨 / Aprende los colores cantando / La Tía Botas",
+   "canal": "Tia Botas - Oficial",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'el color de mi entorno' y guíe la exploración sensorial o corporal paso a paso."
+  }
  ],
  "artistica-0/sonidos": [
-  "https://www.youtube.com/watch?v=to73mH1MTwc",
-  "https://www.youtube.com/watch?v=OGF87PBslLo"
+  {
+   "url": "https://www.youtube.com/watch?v=OGF87PBslLo",
+   "titulo": "Ritmos con el cuerpo con el Juego del Sonido y el Silencio│El Pequeño ",
+   "canal": "El Pequeño Caracolito",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'sonidos y ritmos de la tierra' y guíe la exploración sensorial o corporal paso a paso."
+  }
  ],
  "artistica-0/sombras": [
-  "https://www.youtube.com/watch?v=x1OBBT7GjFU"
+  {
+   "url": "https://www.youtube.com/watch?v=x1OBBT7GjFU",
+   "titulo": "Jugando con sombras. Preescolar",
+   "canal": "ARTES CON DULCE",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'sombras y personajes' y guíe la exploración sensorial o corporal paso a paso."
+  }
  ],
  "artistica-0/rondas": [
-  "https://www.youtube.com/watch?v=ct5Q5EbzZl0"
+  {
+   "url": "https://www.youtube.com/watch?v=ct5Q5EbzZl0",
+   "titulo": "A La Rueda Rueda – Canti Rondas / Canciones Infantiles / Rondas Tradic",
+   "canal": "Canti Rondas",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'movimientos y rondas' y guíe la exploración sensorial o corporal paso a paso."
+  }
  ],
  "artistica-0/texturas": [
-  "https://www.youtube.com/watch?v=nk4at4aG93c",
-  "https://www.youtube.com/watch?v=gb4gxiWDLmg"
+  {
+   "url": "https://www.youtube.com/watch?v=nk4at4aG93c",
+   "titulo": "ARTE PARA NIÑOS TEXTURAS VISUALES - TÉCNICA DE FROTTAGE",
+   "canal": "Mai en papel",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'manos a la pintura' y guíe la exploración sensorial o corporal paso a paso."
+  }
  ],
  "artistica-0/lienzo": [
-  "https://www.youtube.com/watch?v=SXONzObzFk0",
-  "https://www.youtube.com/watch?v=CC_SXuBXu_U"
+  {
+   "url": "https://www.youtube.com/watch?v=CC_SXuBXu_U",
+   "titulo": "Figuras geométricas para niños en Preescolar (Mundo Kuku)",
+   "canal": "Mundo Kuku",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'el gran lienzo del aula' y guíe la exploración sensorial o corporal paso a paso."
+  }
+ ],
+ "artistica-0/historias": [
+  {
+   "url": "https://www.youtube.com/watch?v=XHwqYU6cM04",
+   "titulo": "El león y el ratón - Cuentos cortos en teatro de títeres",
+   "canal": "Colorín Cuentacuentos",
+   "guia": "Sirve como disparador lúdico para que el docente modele 'historias teatrales' y guíe la exploración sensorial o corporal paso a paso."
+  }
  ],
  "artistica-1/lineas": [
-  "https://www.youtube.com/watch?v=oXD4u7wIBMk",
-  "https://www.youtube.com/watch?v=i2mLKXVh4sc"
+  {
+   "url": "https://www.youtube.com/watch?v=oXD4u7wIBMk",
+   "titulo": "Arte: Puntos y Líneas y por qué son tan importantes",
+   "canal": "TICMAS Educación",
+   "guia": "Permite demostrar visualmente la técnica de 'puntos, líneas y huellas' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-1/pulso": [
-  "https://www.youtube.com/watch?v=j_FSowB9umw",
-  "https://www.youtube.com/watch?v=-itkCKCl_Yg"
+  {
+   "url": "https://www.youtube.com/watch?v=j_FSowB9umw",
+   "titulo": "EDUCACIÓN MUSICAL: PULSO, RITMO Y ACENTO",
+   "canal": "Sofi Multiarte",
+   "guia": "Permite demostrar visualmente la técnica de 'golpe y pulso musical' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-1/cuerpo": [
-  "https://www.youtube.com/watch?v=ppUnmAvLhwE",
-  "https://www.youtube.com/watch?v=bqygff9eGY8"
+  {
+   "url": "https://www.youtube.com/watch?v=ppUnmAvLhwE",
+   "titulo": "Las partes del cuerpo humano para niños / Vídeos educativos para niños",
+   "canal": "Smile and Learn - Español",
+   "guia": "Permite demostrar visualmente la técnica de 'el cuerpo se expresa' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-1/mascaras": [
-  "https://www.youtube.com/watch?v=_p220SPwgi0",
-  "https://www.youtube.com/watch?v=Jh_qTsaDmTU"
+  {
+   "url": "https://www.youtube.com/watch?v=_p220SPwgi0",
+   "titulo": "Dramatización con máscaras",
+   "canal": "María Lucrecia Urizar Granados",
+   "guia": "Permite demostrar visualmente la técnica de 'máscaras e historias' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-1/ecos": [
-  "https://www.youtube.com/watch?v=Y3mJ_A1c7us",
-  "https://www.youtube.com/watch?v=o4yvE3s7DCM"
+  {
+   "url": "https://www.youtube.com/watch?v=o4yvE3s7DCM",
+   "titulo": "CELULAS RITMICAS PRIMARIA",
+   "canal": "Recursos Educativos Multimedia educabol",
+   "guia": "Permite demostrar visualmente la técnica de 'ecos y sumas rítmicas' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-1/mimica": [
-  "https://www.youtube.com/watch?v=PK9XuwoJcKA",
-  "https://www.youtube.com/watch?v=lHH_s-erTIU"
+  {
+   "url": "https://www.youtube.com/watch?v=lHH_s-erTIU",
+   "titulo": "Juego MIMÍTAME. Mímica, expresión corporal y atención",
+   "canal": "ACENTO Escuela de Animadores",
+   "guia": "Permite demostrar visualmente la técnica de 'mímica y gestos' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-1/volumen": [
-  "https://www.youtube.com/watch?v=76ra0QK0-Dk",
-  "https://www.youtube.com/watch?v=n7saInzFOYs"
+  {
+   "url": "https://www.youtube.com/watch?v=76ra0QK0-Dk",
+   "titulo": "Collage con relieve- texturas táctiles, ciclo I, 1er y 2do grado.",
+   "canal": "ArteBásico",
+   "guia": "Permite demostrar visualmente la técnica de 'formas y volumen digital' antes de pasar a la práctica guiada con materiales en el aula."
+  }
+ ],
+ "artistica-1/pasos": [
+  {
+   "url": "https://www.youtube.com/watch?v=cYReLrpkTRk",
+   "titulo": "Cómo dibujar un Pájaro paso a paso para niños",
+   "canal": "DibuClases",
+   "guia": "Permite demostrar visualmente la técnica de 'dibujo guiado por pasos' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-2/mosaicos": [
-  "https://www.youtube.com/watch?v=TGHD_o_Bmto",
-  "https://www.youtube.com/watch?v=agjBv-34tGg"
+  {
+   "url": "https://www.youtube.com/watch?v=TGHD_o_Bmto",
+   "titulo": "Actividad   Mosaicos de colores / Vitamina en tu casa",
+   "canal": "Vitamina - Salas Cuna y Jardines Infantiles",
+   "guia": "Permite demostrar visualmente la técnica de 'mosaicos de colores' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-2/compases": [
-  "https://www.youtube.com/watch?v=6bSHm6fzPmM",
-  "https://www.youtube.com/watch?v=uWcSCm99MrU"
+  {
+   "url": "https://www.youtube.com/watch?v=uWcSCm99MrU",
+   "titulo": "El marcaje de los compases de 2/4, 3/4 y 4/4. REMAKE Lección musical 6",
+   "canal": "Mike Bland - Profe de música",
+   "guia": "Permite demostrar visualmente la técnica de 'compases y sumas' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-2/danza": [
-  "https://www.youtube.com/watch?v=1GVbvwSCalY"
+  {
+   "url": "https://www.youtube.com/watch?v=1GVbvwSCalY",
+   "titulo": "DESPLAZAMIENTO  EN LA CUADRÍCULA 2",
+   "canal": "EDUCAR JUGANDO",
+   "guia": "Permite demostrar visualmente la técnica de 'danza y secuencias' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-2/historias": [
-  "https://www.youtube.com/watch?v=1FAH7sHoWhw",
-  "https://www.youtube.com/watch?v=JevsqoXQVcM"
+  {
+   "url": "https://www.youtube.com/watch?v=1FAH7sHoWhw",
+   "titulo": "#EXPLICAMOS™ / STORYBOARD (Guion Gráfico)  / #videoexplicativo",
+   "canal": "explicamos",
+   "guia": "Permite demostrar visualmente la técnica de 'historias representadas' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-2/duraciones": [
-  "https://www.youtube.com/watch?v=fNGOTeaseAk",
-  "https://www.youtube.com/watch?v=MsPL2JZCnqA"
+  {
+   "url": "https://www.youtube.com/watch?v=fNGOTeaseAk",
+   "titulo": "Duración del sonido - Atrapá al mosquito - Sonidos largos y cortos",
+   "canal": "Antonela Guevara",
+   "guia": "Permite demostrar visualmente la técnica de 'duraciones del sonido' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-2/pliegues": [
-  "https://www.youtube.com/watch?v=kESdCbIz9Wc",
-  "https://www.youtube.com/watch?v=JkeMR4W7-f4"
+  {
+   "url": "https://www.youtube.com/watch?v=JkeMR4W7-f4",
+   "titulo": "Aristas, caras y vértices",
+   "canal": "Ricardo L. Martínez Reséndiz",
+   "guia": "Permite demostrar visualmente la técnica de 'pliegues y formas geométricas' antes de pasar a la práctica guiada con materiales en el aula."
+  }
+ ],
+ "artistica-2/pintura": [
+  {
+   "url": "https://www.youtube.com/watch?v=LFFV64aHFpo",
+   "titulo": "Colorea por números: Camión de frutas divertido",
+   "canal": "Dibujos para niños",
+   "guia": "Permite demostrar visualmente la técnica de 'pintura por números' antes de pasar a la práctica guiada con materiales en el aula."
+  }
+ ],
+ "artistica-2/escenarios": [
+  {
+   "url": "https://www.youtube.com/watch?v=qitnbTOvhxQ",
+   "titulo": "#ElOrigenDeLoQueSomos - Capítulo 2: Casas de bahareque",
+   "canal": "EDEQ",
+   "guia": "Permite demostrar visualmente la técnica de 'escenarios de bahareque' antes de pasar a la práctica guiada con materiales en el aula."
+  }
  ],
  "artistica-3/mandalas": [
-  "https://www.youtube.com/watch?v=NWTRTwPErhk",
-  "https://www.youtube.com/watch?v=VedHzLKEsSE"
+  {
+   "url": "https://www.youtube.com/watch?v=VedHzLKEsSE",
+   "titulo": "SIMETRIA RADIAL  MANDALAS",
+   "canal": "Documentos MamaYPapa",
+   "guia": "Introduce los conceptos clave de 'mandalas simétricos' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-3/fracciones": [
-  "https://www.youtube.com/watch?v=y46FuaUMtBw",
-  "https://www.youtube.com/watch?v=aWAEaBDSjOs"
+  {
+   "url": "https://www.youtube.com/watch?v=aWAEaBDSjOs",
+   "titulo": "La negra, la blanca y la redonda - Figuras musicales - Aprende los rit",
+   "canal": "Smile and Learn - Español",
+   "guia": "Introduce los conceptos clave de 'fracciones sonoras' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-3/bailes": [
-  "https://www.youtube.com/watch?v=qRLHa63WBTo",
-  "https://www.youtube.com/watch?v=uu8P2J4Z7Ho"
+  {
+   "url": "https://www.youtube.com/watch?v=qRLHa63WBTo",
+   "titulo": "💃 Bailes Típicos de Norte de Santander, Colombia / Cultura y Tradición",
+   "canal": "Sergio Rojas",
+   "guia": "Introduce los conceptos clave de 'bailes de norte de santander' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-3/papel": [
-  "https://www.youtube.com/watch?v=z2Lmd8ZjPr4",
-  "https://www.youtube.com/watch?v=w0wlhwTdMeY"
+  {
+   "url": "https://www.youtube.com/watch?v=w0wlhwTdMeY",
+   "titulo": "👧 Conocé la historia del kamishibai o teatro de papel 📚",
+   "canal": "Parque Del Conocimiento",
+   "guia": "Introduce los conceptos clave de 'teatro de papel' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-3/paisaje": [
-  "https://www.youtube.com/watch?v=XPpI3UaJtVA",
-  "https://www.youtube.com/watch?v=Xon96Rj9UWQ"
+  {
+   "url": "https://www.youtube.com/watch?v=Xon96Rj9UWQ",
+   "titulo": "COMO PINTAR PAISAJE a TEMPERAS FÁCIL   YouTube",
+   "canal": "ARTESOSCAR 2",
+   "guia": "Introduce los conceptos clave de 'paisaje y perspectiva' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-3/cualidades": [
-  "https://www.youtube.com/watch?v=n9O6IBVkBMM",
-  "https://www.youtube.com/watch?v=SNCRSaMgPIs"
+  {
+   "url": "https://www.youtube.com/watch?v=n9O6IBVkBMM",
+   "titulo": "Cualidades del Sonido: Altura, Intensidad, Timbre y Duración",
+   "canal": "SOLFEANDO",
+   "guia": "Introduce los conceptos clave de 'cualidades del sonido' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-3/volumen": [
-  "https://www.youtube.com/watch?v=0H4VQ7Sebh8",
-  "https://www.youtube.com/watch?v=bAZfWEjZr5s"
+  {
+   "url": "https://www.youtube.com/watch?v=0H4VQ7Sebh8",
+   "titulo": "LA PRIMERA CLASE DE DIBUJO: LUZ, SOMBRA Y VOLUMEN",
+   "canal": "Fabio Romero",
+   "guia": "Introduce los conceptos clave de 'volumen digital y portafolio' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
+ ],
+ "artistica-3/geometriacorporal": [
+  {
+   "url": "https://www.youtube.com/watch?v=IdBhQ7UXgPE",
+   "titulo": "Figuras que bailan y enseñan | Aprende jugando con Pipo",
+   "canal": "Juega con Pipo",
+   "guia": "Introduce los conceptos clave de 'geometría corporal' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-4/perspectiva": [
-  "https://www.youtube.com/watch?v=j_nKCdz8EW8",
-  "https://www.youtube.com/watch?v=H0b3webHjzc"
+  {
+   "url": "https://www.youtube.com/watch?v=j_nKCdz8EW8",
+   "titulo": "🔵 𝗖𝗼́𝗺𝗼 hacer un dibujo fácil con perspectiva y 1 punto de fuga",
+   "canal": "Adriana Arunima",
+   "guia": "Introduce los conceptos clave de 'dibujo en perspectiva' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-4/ritmos": [
-  "https://www.youtube.com/watch?v=rLV7GJlpVbs",
-  "https://www.youtube.com/watch?v=q4VAb5IFxvg"
+  {
+   "url": "https://www.youtube.com/watch?v=rLV7GJlpVbs",
+   "titulo": "Patrones Rítmicos  / Musilandia",
+   "canal": "MusiLandia",
+   "guia": "Introduce los conceptos clave de 'patrones rítmicos' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-4/simetria": [
-  "https://www.youtube.com/watch?v=ARJhJLmFu58",
-  "https://www.youtube.com/watch?v=Z8FWFvfNcsY"
+  {
+   "url": "https://www.youtube.com/watch?v=Z8FWFvfNcsY",
+   "titulo": "SIMETRIA AXIAL Super facil",
+   "canal": "Daniel Carreón",
+   "guia": "Introduce los conceptos clave de 'expresión y simetría' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-4/mitos": [
-  "https://www.youtube.com/watch?v=wSewx9p-Lrc",
-  "https://www.youtube.com/watch?v=hxIHv68XMaE"
+  {
+   "url": "https://www.youtube.com/watch?v=wSewx9p-Lrc",
+   "titulo": "Obra de Teatro \"Leyendas de Caldero\" (Show de Mitos y Leyendas)",
+   "canal": "CALDERO RADIO Donde se cocina el terror",
+   "guia": "Introduce los conceptos clave de 'mitos en el escenario' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-4/polirritmia": [
-  "https://www.youtube.com/watch?v=xtyAyiN5ygw",
-  "https://www.youtube.com/watch?v=s2jRf7FaTpQ"
+  {
+   "url": "https://www.youtube.com/watch?v=xtyAyiN5ygw",
+   "titulo": "Polirritmia: Tres contra dos FÁCIL al piano.",
+   "canal": "Piano Ideas",
+   "guia": "Introduce los conceptos clave de 'polirritmia y lectura' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-4/arquitectura": [
-  "https://www.youtube.com/watch?v=arzPL2tg6pA",
-  "https://www.youtube.com/watch?v=ZfSdbMnkmrg"
+  {
+   "url": "https://www.youtube.com/watch?v=arzPL2tg6pA",
+   "titulo": "🏴‍☠️ La ESCALA MAPAS y PLANOS 🏴‍☠️ [ para NIÑOS de PRIMARIA ]",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Introduce los conceptos clave de 'arquitectura espacial' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-4/origami": [
-  "https://www.youtube.com/watch?v=6MWV2v_E1-A",
-  "https://www.youtube.com/watch?v=uBGF4IVxEHc"
+  {
+   "url": "https://www.youtube.com/watch?v=uBGF4IVxEHc",
+   "titulo": "Icosaedro estrellado de 3 colores - poliedros en origami",
+   "canal": "Wadek",
+   "guia": "Introduce los conceptos clave de 'ejes y pliegues modulares' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
+ ],
+ "artistica-4/baldosas": [
+  {
+   "url": "https://www.youtube.com/watch?v=6rfcIeSXgQ0",
+   "titulo": "TESELADOS Super Facil",
+   "canal": "Daniel Carreón",
+   "guia": "Introduce los conceptos clave de 'baldosas y jardines' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/escala": [
-  "https://www.youtube.com/watch?v=56TkkVrqSrA",
-  "https://www.youtube.com/watch?v=qZps_TDv8ME"
+  {
+   "url": "https://www.youtube.com/watch?v=qZps_TDv8ME",
+   "titulo": "Tipos de Escalas: Natural, Reducción y Ampliación",
+   "canal": "Matemáticas Profe Andres",
+   "guia": "Introduce los conceptos clave de 'dibujo a escala' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/composicion": [
-  "https://www.youtube.com/watch?v=dOqCe-sl3eM",
-  "https://www.youtube.com/watch?v=Z3KNTbsXxMo"
+  {
+   "url": "https://www.youtube.com/watch?v=dOqCe-sl3eM",
+   "titulo": "🎵 COMPÁS MUSICAL explicado FÁCIL 🧠  Tipos, tiempos y notas para PRINCI",
+   "canal": "Aprende sin parar",
+   "guia": "Introduce los conceptos clave de 'composición rítmica' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/montaje": [
-  "https://www.youtube.com/watch?v=Kdk0n1r_hjk"
+  {
+   "url": "https://www.youtube.com/watch?v=Kdk0n1r_hjk",
+   "titulo": "Cumbia isometriCumbia Isométrica 🎵 / Traslación, Reflexión y Rotación ",
+   "canal": "Profesor Pablo Ruiz Carrasco",
+   "guia": "Introduce los conceptos clave de 'montaje dancístico' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/libretos": [
-  "https://www.youtube.com/watch?v=xXqjFZEaj3U",
-  "https://www.youtube.com/watch?v=29_gqMar7AM"
+  {
+   "url": "https://www.youtube.com/watch?v=xXqjFZEaj3U",
+   "titulo": "GÉNERO DRAMÁTICO / Descubre su estructura y subgéneros: Tragedia, Come",
+   "canal": "Natalia López EducaDif",
+   "guia": "Introduce los conceptos clave de 'libretos y comedia' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/capas": [
-  "https://www.youtube.com/watch?v=Sk-0X9E4LQY",
-  "https://www.youtube.com/watch?v=DeP-8TZmkjw"
+  {
+   "url": "https://www.youtube.com/watch?v=Sk-0X9E4LQY",
+   "titulo": "¿COMO USAR CAPAS EN DIGITAL? I Tutorial (PRINCIPIANTES)",
+   "canal": "Nare Bouè",
+   "guia": "Introduce los conceptos clave de 'lienzo por capas' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/acustica": [
-  "https://www.youtube.com/watch?v=9QSwD73ujPI",
-  "https://www.youtube.com/watch?v=xQBeSWXFVd8"
+  {
+   "url": "https://www.youtube.com/watch?v=xQBeSWXFVd8",
+   "titulo": "EL SONIDO para niños 🔊📣 Intensidad, tono y timbre 🎵🎧 Ciencias para niñ",
+   "canal": "Smile and Learn - Español",
+   "guia": "Introduce los conceptos clave de 'acústica y tono' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/escenografia": [
-  "https://www.youtube.com/watch?v=od-fDDLPcas",
-  "https://www.youtube.com/watch?v=rBOm476Od0w"
+  {
+   "url": "https://www.youtube.com/watch?v=rBOm476Od0w",
+   "titulo": "Figuras geometricas en el PLANO CARTESIANO",
+   "canal": "FORTIZ EL PROFE",
+   "guia": "Introduce los conceptos clave de 'plano y escenografía' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "artistica-5/muestra": [
-  "https://www.youtube.com/watch?v=MaH95Ov-Eeo",
-  "https://www.youtube.com/watch?v=9JLhd3JgGnA"
+  {
+   "url": "https://www.youtube.com/watch?v=uWRyJpjg_kc",
+   "titulo": "Exposición de arte infantil",
+   "canal": "Notichicos",
+   "guia": "Introduce los conceptos clave de 'muestra interactiva' con ejemplos visuales para orientar el proyecto creativo de los estudiantes."
+  }
  ],
  "espanol-0/nombre": [
-  "https://www.youtube.com/watch?v=zmi8cFMsqAM",
-  "https://www.youtube.com/watch?v=lNxI0LMx8I0"
+  {
+   "url": "https://www.youtube.com/watch?v=lNxI0LMx8I0",
+   "titulo": "El  nombre  para niños ¿y cuál es tu nombre?",
+   "canal": "Ticeducadmvr",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'mi nombre y yo' mediante juegos."
+  }
  ],
  "espanol-0/sonidos": [
-  "https://www.youtube.com/watch?v=mK8WaoqHES4",
-  "https://www.youtube.com/watch?v=3mn-K5aD1Do"
+  {
+   "url": "https://www.youtube.com/watch?v=mK8WaoqHES4",
+   "titulo": "Los SONIDOS DE LA NATURALEZA para niños - Episodio 3",
+   "canal": "Smile and Learn - Español",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'sonidos de mi mundo' mediante juegos."
+  }
  ],
  "espanol-0/rondas": [
-  "https://www.youtube.com/watch?v=hGRXPld579Q",
-  "https://www.youtube.com/watch?v=5aZolKqm4f8"
+  {
+   "url": "https://www.youtube.com/watch?v=hGRXPld579Q",
+   "titulo": "Canciones de Colección Canti Rondas - Canciones Infantiles para Cantar",
+   "canal": "Canti Rondas",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'rondas y canciones' mediante juegos."
+  }
  ],
  "espanol-0/rimas": [
-  "https://www.youtube.com/watch?v=laxFuJARkMo",
-  "https://www.youtube.com/watch?v=90mgc7N6gv0"
+  {
+   "url": "https://www.youtube.com/watch?v=90mgc7N6gv0",
+   "titulo": "Las rimas, palabras que riman / Miss Lucero",
+   "canal": "Miss Lucero",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'palabras que riman' mediante juegos."
+  }
  ],
  "espanol-0/silabas": [
-  "https://www.youtube.com/watch?v=2zOnO3Ksm-Y",
-  "https://www.youtube.com/watch?v=0mPkXjf2KoI"
+  {
+   "url": "https://www.youtube.com/watch?v=2zOnO3Ksm-Y",
+   "titulo": "Palmas para las palabras / Aprende las sílabas jugando con Lía y Beto",
+   "canal": "Carnet de Padres",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'palmas y sílabas' mediante juegos."
+  }
  ],
  "espanol-0/inicio": [
-  "https://www.youtube.com/watch?v=ZRkKPgA1QPw",
-  "https://www.youtube.com/watch?v=jOYdoP9LH4w"
+  {
+   "url": "https://www.youtube.com/watch?v=jOYdoP9LH4w",
+   "titulo": "Cajón de las vocales 3D - Cantando Aprendo a Hablar",
+   "canal": "Cantando Aprendo a Hablar",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar '¿con qué empieza?' mediante juegos."
+  }
  ],
  "espanol-0/album": [
-  "https://www.youtube.com/watch?v=g_AcKGPFjhs",
-  "https://www.youtube.com/watch?v=sPvaQd6i9BA"
+  {
+   "url": "https://www.youtube.com/watch?v=g_AcKGPFjhs",
+   "titulo": "\"No\" de Marta Altés - Libro álbum",
+   "canal": "El profe Fran",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'el libro álbum' mediante juegos."
+  }
  ],
  "espanol-0/personajes": [
-  "https://www.youtube.com/watch?v=UrlRVfNXVMQ",
-  "https://www.youtube.com/watch?v=gQjK9f_CxOE"
+  {
+   "url": "https://www.youtube.com/watch?v=gQjK9f_CxOE",
+   "titulo": "PERSONAJES DE CUENTOS",
+   "canal": "Aprende a Distancia",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'personajes y lugares de los cuentos' mediante juegos."
+  }
  ],
  "espanol-0/emociones": [
-  "https://www.youtube.com/watch?v=qBZSlGo4N1k",
-  "https://www.youtube.com/watch?v=4xfyB_6tQos"
+  {
+   "url": "https://www.youtube.com/watch?v=4xfyB_6tQos",
+   "titulo": "Las Emociones para Niños 😊 / Alegría, Tristeza, Enojo y Miedo",
+   "canal": "El Mundo de Sebitas",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'mis emociones en los cuentos' mediante juegos."
+  }
  ],
  "espanol-0/letras": [
-  "https://www.youtube.com/watch?v=yxI-Ek7PIDk",
-  "https://www.youtube.com/watch?v=4RA8ua2A68k"
+  {
+   "url": "https://www.youtube.com/watch?v=4RA8ua2A68k",
+   "titulo": "Mi Barrio, para niños",
+   "canal": "Profe Janeth",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'letras a mi alrededor' mediante juegos."
+  }
  ],
  "espanol-0/textos": [
-  "https://www.youtube.com/watch?v=yxI-Ek7PIDk"
+  {
+   "url": "https://www.youtube.com/watch?v=MvQbU1VAd70",
+   "titulo": "Los portadores de texto",
+   "canal": "Aprende con La Maestra Miel",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'para qué sirve lo escrito' mediante juegos."
+  }
  ],
  "espanol-0/escribo": [
-  "https://www.youtube.com/watch?v=vPeE3mFU2N0",
-  "https://www.youtube.com/watch?v=V88B_vgW9fs"
+  {
+   "url": "https://www.youtube.com/watch?v=vPeE3mFU2N0",
+   "titulo": "Escribo mi nombre. Nombre propio. #AprendeEnCasa_III #preescolar",
+   "canal": "Preescolar Maestra Lucy",
+   "guia": "Apoya la rutina de oralidad y escucha activa, dando al docente un modelo claro para trabajar 'yo escribo a mi manera' mediante juegos."
+  }
  ],
  "espanol-1/vocales": [
-  "https://www.youtube.com/watch?v=7gbezgsO62U",
-  "https://www.youtube.com/watch?v=n6_SSEJHadQ"
+  {
+   "url": "https://www.youtube.com/watch?v=7gbezgsO62U",
+   "titulo": "Palabras que inician con las vocales A, E, I, O, y U - Videos Aprende",
+   "canal": "Videos Aprende",
+   "guia": "Facilita la enseñanza explícita de 'las vocales' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/rimas": [
-  "https://www.youtube.com/watch?v=5MWONwYh8oQ",
-  "https://www.youtube.com/watch?v=HpvZ_6ksxKw"
+  {
+   "url": "https://www.youtube.com/watch?v=5MWONwYh8oQ",
+   "titulo": "Jugando con las Palabras  - ¿Qué son las rimas, trabalenguas, retahíla",
+   "canal": "Apples and Bananas by Familia Ariza",
+   "guia": "Facilita la enseñanza explícita de 'rimas, retahílas y adivinanzas' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/mpsl": [
-  "https://www.youtube.com/watch?v=0m1P0Khn6mo",
-  "https://www.youtube.com/watch?v=caktkFx-O_8"
+  {
+   "url": "https://www.youtube.com/watch?v=0m1P0Khn6mo",
+   "titulo": "Primeras Palabras para Niños / Aprendé a leer jugando 📖 MA + NO = MANO",
+   "canal": "Para Niños",
+   "guia": "Facilita la enseñanza explícita de 'm, p, s, l' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/tnd": [
-  "https://www.youtube.com/watch?v=ONTN2fh8Lik",
-  "https://www.youtube.com/watch?v=1t_noLWJlv8"
+  {
+   "url": "https://www.youtube.com/watch?v=1t_noLWJlv8",
+   "titulo": "Sílabas ta te ti to tu - Aprende a leer - Palabras con t",
+   "canal": "Patico De Hule",
+   "guia": "Facilita la enseñanza explícita de 't, n, d' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/cuentos": [
-  "https://www.youtube.com/watch?v=enMeD8D12uk",
-  "https://www.youtube.com/watch?v=STGGFtIkyDE"
+  {
+   "url": "https://www.youtube.com/watch?v=STGGFtIkyDE",
+   "titulo": "📚 El CUENTO y sus PARTES para NIÑOS de PRIMARIA",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Facilita la enseñanza explícita de 'cuentos para leer juntos' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/rcbvf": [
-  "https://www.youtube.com/watch?v=OkubhzDsaKA",
-  "https://www.youtube.com/watch?v=i0rjphVbtxU"
+  {
+   "url": "https://www.youtube.com/watch?v=OkubhzDsaKA",
+   "titulo": "Trisílabas y 10 ejemplos de palabras separadas en tres sílabas",
+   "canal": "César Espacio Digital",
+   "guia": "Facilita la enseñanza explícita de 'r, c, b, v, f' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/oracion": [
-  "https://www.youtube.com/watch?v=DguJPdzYZQY",
-  "https://www.youtube.com/watch?v=39Uth-0OSpM"
+  {
+   "url": "https://www.youtube.com/watch?v=DguJPdzYZQY",
+   "titulo": "📌 ¿QUÉ ES LA ORACIÓN? Y ¿CÓMO PODEMOS ESCRIBIR ORACIONES?📌 EXPLICACIÓN",
+   "canal": "Educativo Yuri",
+   "guia": "Facilita la enseñanza explícita de 'la oración' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/ultimas": [
-  "https://www.youtube.com/watch?v=9J0_aU1d5kg",
-  "https://www.youtube.com/watch?v=7gbXrkiSpZ8"
+  {
+   "url": "https://www.youtube.com/watch?v=7gbXrkiSpZ8",
+   "titulo": "Las sílabas para niños / Aprende a leer y escribir",
+   "canal": "Escuela de Aprendices",
+   "guia": "Facilita la enseñanza explícita de 'g, j, ñ, ll, y, ch, h, qu' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/medios": [
-  "https://www.youtube.com/watch?v=nRTSD0-KNkU",
-  "https://www.youtube.com/watch?v=gfuFCXSzt74"
+  {
+   "url": "https://www.youtube.com/watch?v=gfuFCXSzt74",
+   "titulo": "La radio y la televisión / Los medios de comunicación / Miss Lucero",
+   "canal": "Miss Lucero",
+   "guia": "Facilita la enseñanza explícita de 'medios de comunicación' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-1/invitacion": [
-  "https://www.youtube.com/watch?v=KIPm79Y18Po",
-  "https://www.youtube.com/watch?v=7gbXrkiSpZ8"
+  {
+   "url": "https://www.youtube.com/watch?v=Or3VX-9TYLg",
+   "titulo": "La INVITACIÓN para niños de primaria",
+   "canal": "123 aprende más",
+   "guia": "Facilita la enseñanza explícita de 'escribo para otros' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
+ ],
+ "espanol-1/conversamos": [
+  {
+   "url": "https://www.youtube.com/watch?v=_jySPmeNaH4",
+   "titulo": "Clase de la Conversación para niños de primer grado de primaria",
+   "canal": "Miss Mirelis",
+   "guia": "Facilita la enseñanza explícita de 'conversamos' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
+ ],
+ "espanol-1/gestos": [
+  {
+   "url": "https://www.youtube.com/watch?v=POAjdvyzgms",
+   "titulo": "Lenguaje no verbal, breve explicación para niños",
+   "canal": "Educación Primaria",
+   "guia": "Facilita la enseñanza explícita de 'gestos, señales e imágenes' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/repaso": [
-  "https://www.youtube.com/watch?v=HDFUjyQcjDU",
-  "https://www.youtube.com/watch?v=rMtF4C7mW9M"
+  {
+   "url": "https://www.youtube.com/watch?v=rMtF4C7mW9M",
+   "titulo": "Sílabas Directas y Formación de Palabras",
+   "canal": "Prof. Clemente Gutiérrez - Nimapá",
+   "guia": "Facilita la enseñanza explícita de 'repaso de letras y sílabas' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/trabadas": [
-  "https://www.youtube.com/watch?v=0p7O6Rhgmjo",
-  "https://www.youtube.com/watch?v=xGf-3-JBdkI"
+  {
+   "url": "https://www.youtube.com/watch?v=0p7O6Rhgmjo",
+   "titulo": "\"Aprende a Leer y Conoce todas las Silabas Compuestas o TRABADAS \" / \"",
+   "canal": "ABC A Diario Aprendo",
+   "guia": "Facilita la enseñanza explícita de 'sílabas trabadas' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/cuento": [
-  "https://www.youtube.com/watch?v=B-Gt430Y-GY",
-  "https://www.youtube.com/watch?v=aA-O5WW6dRQ"
+  {
+   "url": "https://www.youtube.com/watch?v=B-Gt430Y-GY",
+   "titulo": "El cuento y sus partes 📚 explicado fácil (inicio, nudo y desenlace)",
+   "canal": "Te Lo Explico",
+   "guia": "Facilita la enseñanza explícita de 'el cuento' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/acento": [
-  "https://www.youtube.com/watch?v=vrdd6VA3hoE",
-  "https://www.youtube.com/watch?v=7gbXrkiSpZ8"
+  {
+   "url": "https://www.youtube.com/watch?v=vrdd6VA3hoE",
+   "titulo": "ACENTO ORTOGRÁFICO Y PROSÓDICO.",
+   "canal": "Hola hola clase",
+   "guia": "Facilita la enseñanza explícita de 'sílabas y acento' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/fluidez": [
-  "https://www.youtube.com/watch?v=TByrYjnBRus",
-  "https://www.youtube.com/watch?v=V59Hy_Dg7Ew"
+  {
+   "url": "https://www.youtube.com/watch?v=V59Hy_Dg7Ew",
+   "titulo": "Consejos para leer en voz alta / Aprende a leer y comprender textos",
+   "canal": "Escuela de Aprendices",
+   "guia": "Facilita la enseñanza explícita de 'leer con fluidez' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/fabula": [
-  "https://www.youtube.com/watch?v=t8B7jPwJqA8",
-  "https://www.youtube.com/watch?v=LvRgOAiYxzo"
+  {
+   "url": "https://www.youtube.com/watch?v=LvRgOAiYxzo",
+   "titulo": "La fábula y sus características",
+   "canal": "Escuela de Aprendices",
+   "guia": "Facilita la enseñanza explícita de 'la fábula' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/nombres": [
-  "https://www.youtube.com/watch?v=otKjqb5MVj4",
-  "https://www.youtube.com/watch?v=XbPH_VDxmcc"
+  {
+   "url": "https://www.youtube.com/watch?v=otKjqb5MVj4",
+   "titulo": "SUSTANTIVOS, ADJETIVOS y VERBOS 📝 / Aprende Fácil con Ejemplos para Ni",
+   "canal": "E-ducativo",
+   "guia": "Facilita la enseñanza explícita de 'nombres y cómo son' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/concordancia": [
-  "https://www.youtube.com/watch?v=_4nrB3SegJA",
-  "https://www.youtube.com/watch?v=y4-QInn6ROY"
+  {
+   "url": "https://www.youtube.com/watch?v=_4nrB3SegJA",
+   "titulo": "Singular y Plural EJEMPLOS / Reglas",
+   "canal": "Escuela de Aprendices",
+   "guia": "Facilita la enseñanza explícita de 'uno, varios, él y ella' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/ortografia": [
-  "https://www.youtube.com/watch?v=mOB0T6_ayo8",
-  "https://www.youtube.com/watch?v=VSIOhQjZ0eI"
+  {
+   "url": "https://www.youtube.com/watch?v=VSIOhQjZ0eI",
+   "titulo": "👉 SINONIMOS y ANTONIMOS para niños de primaria",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Facilita la enseñanza explícita de 'escribo bien' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/senales": [
-  "https://www.youtube.com/watch?v=q9-kJnYWoJ4",
-  "https://www.youtube.com/watch?v=mqr0pVrLPNY"
+  {
+   "url": "https://www.youtube.com/watch?v=q9-kJnYWoJ4",
+   "titulo": "Signos, señales y símbolos (Reforzamiento #7).",
+   "canal": "Aprende con Ventanas Abiertas",
+   "guia": "Facilita la enseñanza explícita de 'señales y símbolos' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/medios": [
-  "https://www.youtube.com/watch?v=nRTSD0-KNkU",
-  "https://www.youtube.com/watch?v=gfuFCXSzt74"
+  {
+   "url": "https://www.youtube.com/watch?v=nRTSD0-KNkU",
+   "titulo": "LOS 6 MEDIOS DE COMUNICACIÓN /Televisión /Radio /Periódico /Revista /T",
+   "canal": "Un Mundo Para Niños",
+   "guia": "Facilita la enseñanza explícita de 'los medios cuentan' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-2/textos": [
-  "https://www.youtube.com/watch?v=3xRLyxyfPCw",
-  "https://www.youtube.com/watch?v=rhbXw28iHGg"
+  {
+   "url": "https://www.youtube.com/watch?v=rhbXw28iHGg",
+   "titulo": "LA CARTA para niños ✉️ Características y elementos 📮​​ Lengua para niñ",
+   "canal": "Smile and Learn - Español",
+   "guia": "Facilita la enseñanza explícita de 'escribo para comunicar' con apoyos visuales y fonéticos para practicar lectura y escritura en grupo."
+  }
  ],
  "espanol-3/comunicacion": [
-  "https://www.youtube.com/watch?v=mDMD5mP807Q",
-  "https://www.youtube.com/watch?v=PB7pu_h76pQ"
+  {
+   "url": "https://www.youtube.com/watch?v=mDMD5mP807Q",
+   "titulo": "La COMUNICACIÓN para niños ​💬 Elementos y tipos 🗣️ Emisor, receptor, m",
+   "canal": "Smile and Learn - Español",
+   "guia": "Contextualiza la estructura y reglas de 'la comunicación', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/narrador": [
-  "https://www.youtube.com/watch?v=dsV7_Z8Nzok",
-  "https://www.youtube.com/watch?v=B-Gt430Y-GY"
+  {
+   "url": "https://www.youtube.com/watch?v=dsV7_Z8Nzok",
+   "titulo": "😃 Inicio, Nudo y Desenlace: estructura de los textos académicos - Inve",
+   "canal": "Investigar es fácil 😎",
+   "guia": "Contextualiza la estructura y reglas de 'el narrador y la estructura del cuento', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/escribo": [
-  "https://www.youtube.com/watch?v=YmEgjUOLGOI",
-  "https://www.youtube.com/watch?v=UrlRVfNXVMQ"
+  {
+   "url": "https://www.youtube.com/watch?v=YmEgjUOLGOI",
+   "titulo": "📖 ¿Cuáles son las partes de un cuento? ¡Explícalo fácil y rápido!Copia",
+   "canal": "Clase Virtual",
+   "guia": "Contextualiza la estructura y reglas de 'escribo cuentos', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/inferencial": [
-  "https://www.youtube.com/watch?v=iR0-03DZJGI",
-  "https://www.youtube.com/watch?v=rtebCaANaik"
+  {
+   "url": "https://www.youtube.com/watch?v=iR0-03DZJGI",
+   "titulo": "IDENTIFICA EL TEMA, LA IDEA PRINCIPAL Y SECUNDARIAS DE UN TEXTO PASO A",
+   "canal": "Profesor Paolo Astorga",
+   "guia": "Contextualiza la estructura y reglas de 'comprensión inferencial', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/oracion": [
-  "https://www.youtube.com/watch?v=ZxuByK6WiSo",
-  "https://www.youtube.com/watch?v=7ft-nSTHCEA"
+  {
+   "url": "https://www.youtube.com/watch?v=7ft-nSTHCEA",
+   "titulo": "Partes de la oración (Sujeto, verbo y predicado) / Curso de Gramática ",
+   "canal": "LearnFree en Español",
+   "guia": "Contextualiza la estructura y reglas de 'la oración y sus partes', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/mitos": [
-  "https://www.youtube.com/watch?v=VNRaYIjUaTQ",
-  "https://www.youtube.com/watch?v=KhW7nVVJy8A"
+  {
+   "url": "https://www.youtube.com/watch?v=VNRaYIjUaTQ",
+   "titulo": "Mitos y Leyendas De Colombia Para NIÑOS / Parte #1 / La Patasola y La ",
+   "canal": "Geografía y cancionario Mágico Infantil",
+   "guia": "Contextualiza la estructura y reglas de 'mitos y leyendas de colombia', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/silabas3": [
-  "https://www.youtube.com/watch?v=tKDeISjw328",
-  "https://www.youtube.com/watch?v=uLfiTVvdrW4"
+  {
+   "url": "https://www.youtube.com/watch?v=tKDeISjw328",
+   "titulo": "📚 DIPTONGO, TRIPTONGO, e HIATO 📚 para NIÑOS de PRIMARIA",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Contextualiza la estructura y reglas de 'golpes de voz', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/ortografia3": [
-  "https://www.youtube.com/watch?v=3WUcX_Mk_w0",
-  "https://www.youtube.com/watch?v=_7dbUPJojg4"
+  {
+   "url": "https://www.youtube.com/watch?v=_7dbUPJojg4",
+   "titulo": "Los signos de puntuación para niños: punto, coma, interrogación y excl",
+   "canal": "Aula Cometa · Primaria",
+   "guia": "Contextualiza la estructura y reglas de 'escribo mejor', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/poesia": [
-  "https://www.youtube.com/watch?v=6OWSWSrKFss",
-  "https://www.youtube.com/watch?v=QUiN_e_y9KY"
+  {
+   "url": "https://www.youtube.com/watch?v=QUiN_e_y9KY",
+   "titulo": "Verso, rima y estrofa en la canción.",
+   "canal": "MaJo Glez.",
+   "guia": "Contextualiza la estructura y reglas de 'versos que riman', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/historieta": [
-  "https://www.youtube.com/watch?v=cm2FZUZ6ofc"
+  {
+   "url": "https://www.youtube.com/watch?v=cm2FZUZ6ofc",
+   "titulo": "La historieta y sus características",
+   "canal": "El profe Víctor Castañeda",
+   "guia": "Contextualiza la estructura y reglas de 'dibujo y palabra juntos', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/medios3": [
-  "https://www.youtube.com/watch?v=DIE6S7sOu7M"
+  {
+   "url": "https://www.youtube.com/watch?v=DIE6S7sOu7M",
+   "titulo": "El periódico / Partes y estructura de un periódico",
+   "canal": "Escuela de Aprendices",
+   "guia": "Contextualiza la estructura y reglas de 'medios de mi entorno', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-3/publico": [
-  "https://www.youtube.com/watch?v=gWuMHEJaRRc",
-  "https://www.youtube.com/watch?v=IjmO4T4UjWU"
+  {
+   "url": "https://www.youtube.com/watch?v=IjmO4T4UjWU",
+   "titulo": "Español \"Carta de opinión\"",
+   "canal": "Aula virtual Miss Vale",
+   "guia": "Contextualiza la estructura y reglas de 'hablo en público', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/tipos": [
-  "https://www.youtube.com/watch?v=tMP1lds7pLM",
-  "https://www.youtube.com/watch?v=1fZ6sduBRQU"
+  {
+   "url": "https://www.youtube.com/watch?v=1fZ6sduBRQU",
+   "titulo": "El texto / Tipos de textos / Narrativo, Descriptivo, Argumentativo, Ex",
+   "canal": "Escuela de Aprendices",
+   "guia": "Contextualiza la estructura y reglas de 'tipos de texto y su intención', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/organizo": [
-  "https://www.youtube.com/watch?v=UmGa5EVHrr4",
-  "https://www.youtube.com/watch?v=TZTQIDi0Ai0"
+  {
+   "url": "https://www.youtube.com/watch?v=UmGa5EVHrr4",
+   "titulo": "El tema, la idea principal, las ideas secundarias e inferencia con EJE",
+   "canal": "Profesor Paolo Astorga",
+   "guia": "Contextualiza la estructura y reglas de 'organizo la información', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/parrafo": [
-  "https://www.youtube.com/watch?v=_g7Wjnm4PEE",
-  "https://www.youtube.com/watch?v=RjmHDVBFxQ0"
+  {
+   "url": "https://www.youtube.com/watch?v=RjmHDVBFxQ0",
+   "titulo": "🧩 Los CONECTORES TEXTUALES",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Contextualiza la estructura y reglas de 'el párrafo y los conectores', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/narrador": [
-  "https://www.youtube.com/watch?v=MSIj8qd8qLk",
-  "https://www.youtube.com/watch?v=Sbz_Fl5Luyg"
+  {
+   "url": "https://www.youtube.com/watch?v=Sbz_Fl5Luyg",
+   "titulo": "¿Qué es el NARRADOR y cuáles son sus TIPOS? (Ejemplos fáciles) 😱",
+   "canal": "Educación Libre",
+   "guia": "Contextualiza la estructura y reglas de 'narrador y personajes', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/clases": [
-  "https://www.youtube.com/watch?v=NaBU5Ws3FxI",
-  "https://www.youtube.com/watch?v=glWjs6pcwlo"
+  {
+   "url": "https://www.youtube.com/watch?v=NaBU5Ws3FxI",
+   "titulo": "SUSTANTIVOS, ADJETIVOS Y VERBOS ✏️ / Tipos de palabras (Primaria)",
+   "canal": "Coco Aula",
+   "guia": "Contextualiza la estructura y reglas de 'clases de palabras', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/tilde": [
-  "https://www.youtube.com/watch?v=rb1CstDxKpE",
-  "https://www.youtube.com/watch?v=E1lbuCtuvew"
+  {
+   "url": "https://www.youtube.com/watch?v=E1lbuCtuvew",
+   "titulo": "Palabras agudas, graves, esdrújulas y sobreesdrújulas",
+   "canal": "El aula de la Profe Silvina",
+   "guia": "Contextualiza la estructura y reglas de 'la tilde', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/figuras": [
-  "https://www.youtube.com/watch?v=vunzhUk5hsg",
-  "https://www.youtube.com/watch?v=h29tgI_zDOY"
+  {
+   "url": "https://www.youtube.com/watch?v=h29tgI_zDOY",
+   "titulo": "📚 Los RECURSOS LITERARIOS 📚 PERSONIFICACIÓN, COMPARACIÓN y METÁFORA pa",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Contextualiza la estructura y reglas de 'el lenguaje que pinta', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/poemas": [
-  "https://www.youtube.com/watch?v=aCHBJ88JLx0",
-  "https://www.youtube.com/watch?v=a6RbtF_QQgw"
+  {
+   "url": "https://www.youtube.com/watch?v=a6RbtF_QQgw",
+   "titulo": "📚 CALIGRAMAS para niños🌻🦋✏️📌Video educativo",
+   "canal": "PROFE ARANTXA",
+   "guia": "Contextualiza la estructura y reglas de 'poemas para decir', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/tono": [
-  "https://www.youtube.com/watch?v=ob5uDIsnfvc",
-  "https://www.youtube.com/watch?v=2Bs6tknaLJQ"
+  {
+   "url": "https://www.youtube.com/watch?v=ob5uDIsnfvc",
+   "titulo": "Los signos de entonación",
+   "canal": "Escuela 62 Leandro N Alem - Misiones",
+   "guia": "Contextualiza la estructura y reglas de '¿cómo lo dijo?', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/noticia": [
-  "https://www.youtube.com/watch?v=YJ8MHPtPq-0",
-  "https://www.youtube.com/watch?v=wnfmY8sgE_M"
+  {
+   "url": "https://www.youtube.com/watch?v=wnfmY8sgE_M",
+   "titulo": "La televisión 📺🌍🎥como medio de comunicación",
+   "canal": "𝓐𝓷𝓭𝓻𝓮𝓪 𝓒𝓱𝓲𝓬𝓪 🏫",
+   "guia": "Contextualiza la estructura y reglas de 'la noticia', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/imagen": [
-  "https://www.youtube.com/watch?v=Dd2lRFwHY1s"
+  {
+   "url": "https://www.youtube.com/watch?v=Dd2lRFwHY1s",
+   "titulo": "CÓMO ANALIZAR UNA IMAGEN",
+   "canal": "Profesor Paolo Astorga",
+   "guia": "Contextualiza la estructura y reglas de 'cuando la imagen habla', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-4/tertulia": [
-  "https://www.youtube.com/watch?v=Q2NZKeNQoS0"
+  {
+   "url": "https://www.youtube.com/watch?v=Q2NZKeNQoS0",
+   "titulo": "✅LA TERTULIA / Estructura, Reglas, Características, Roles de los parti",
+   "canal": "Profesora·com",
+   "guia": "Contextualiza la estructura y reglas de 'conversamos y mostramos', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/generos": [
-  "https://www.youtube.com/watch?v=JGkgUjFMeaM",
-  "https://www.youtube.com/watch?v=KYB_lHRnIFc"
+  {
+   "url": "https://www.youtube.com/watch?v=KYB_lHRnIFc",
+   "titulo": "Narrativo, Lírico y Dramático: Los tres géneros literarios / Lenguaje ",
+   "canal": "Editorial Ecoandes",
+   "guia": "Contextualiza la estructura y reglas de 'narrativo, lírico y dramático', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/narrador": [
-  "https://www.youtube.com/watch?v=MSIj8qd8qLk",
-  "https://www.youtube.com/watch?v=ZOpP6gmfNn0"
+  {
+   "url": "https://www.youtube.com/watch?v=ZOpP6gmfNn0",
+   "titulo": "El Narrador y los Personajes / Lenguaje 5.° para niños",
+   "canal": "Editorial Ecoandes",
+   "guia": "Contextualiza la estructura y reglas de 'autor, narrador y personajes', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/teatro": [
-  "https://www.youtube.com/watch?v=9z48KFnd7UY",
-  "https://www.youtube.com/watch?v=Gc-QA_2ZtOE"
+  {
+   "url": "https://www.youtube.com/watch?v=9z48KFnd7UY",
+   "titulo": "El Guion de Teatro: Personajes, diálogos y acotaciones / Lenguaje 3.° ",
+   "canal": "Editorial Ecoandes",
+   "guia": "Contextualiza la estructura y reglas de 'el teatro', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/implicito": [
-  "https://www.youtube.com/watch?v=T2oxbtEk3vc",
-  "https://www.youtube.com/watch?v=OcNdQV1XjUE"
+  {
+   "url": "https://www.youtube.com/watch?v=T2oxbtEk3vc",
+   "titulo": "Implícito Explicito",
+   "canal": "Escuela Manuel Rodriguez",
+   "guia": "Contextualiza la estructura y reglas de 'lo explícito y lo implícito', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/esquemas": [
-  "https://www.youtube.com/watch?v=m3eGN1kXdPk",
-  "https://www.youtube.com/watch?v=qgpau8Sz90g"
+  {
+   "url": "https://www.youtube.com/watch?v=m3eGN1kXdPk",
+   "titulo": "GUÍA DEFINITIVA PARA DIFERENCIAR MAPAS MENTALES MAPAS CONCEPTUALES Y E",
+   "canal": "Soy docente, maestro y profesor.",
+   "guia": "Contextualiza la estructura y reglas de 'esquemas y mapas mentales', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/gramatica": [
-  "https://www.youtube.com/watch?v=SzJ3SE86ALU",
-  "https://www.youtube.com/watch?v=RJrzzkDGQYo"
+  {
+   "url": "https://www.youtube.com/watch?v=RJrzzkDGQYo",
+   "titulo": "MAYÚSCULAS y MINÚSCULAS 🔠 GRAMÁTICA y ORTOGRAFÍA para niños ​​🔡​ Super",
+   "canal": "Smile and Learn - Español",
+   "guia": "Contextualiza la estructura y reglas de 'gramática para escribir mejor', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/opinion": [
-  "https://www.youtube.com/watch?v=x-oOPz3EHeY",
-  "https://www.youtube.com/watch?v=BPeF4art-00"
+  {
+   "url": "https://www.youtube.com/watch?v=x-oOPz3EHeY",
+   "titulo": "¿Que es un hecho y una opinión?, ¿Cómo diferenciar el hecho de una opi",
+   "canal": "Profe Pame",
+   "guia": "Contextualiza la estructura y reglas de 'opino con razones', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/debate": [
-  "https://www.youtube.com/watch?v=NWjik3N03I8",
-  "https://www.youtube.com/watch?v=fh3ZUHrT99w"
+  {
+   "url": "https://www.youtube.com/watch?v=fh3ZUHrT99w",
+   "titulo": "Diferencias entre mesa redonda, foro y debate",
+   "canal": "COBACAM",
+   "guia": "Contextualiza la estructura y reglas de 'hablamos y escuchamos', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/puntuacion": [
-  "https://www.youtube.com/watch?v=NCSnt4nQN_k",
-  "https://www.youtube.com/watch?v=xCN7lNFqnCY"
+  {
+   "url": "https://www.youtube.com/watch?v=NCSnt4nQN_k",
+   "titulo": "Punto y coma, dos puntos y puntos suspensivos / Vídeo Educativo para N",
+   "canal": "Happy Learning Español",
+   "guia": "Contextualiza la estructura y reglas de 'puntúo y tildo bien', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/medios": [
-  "https://www.youtube.com/watch?v=xU_Nn_ArxDw",
-  "https://www.youtube.com/watch?v=eg3HsDFVJmA"
+  {
+   "url": "https://www.youtube.com/watch?v=xU_Nn_ArxDw",
+   "titulo": "🎤 La NOTICIA y sus PARTES para NIÑOS de PRIMARIA",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Contextualiza la estructura y reglas de 'leo los medios y los anuncios', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "espanol-5/noticiero": [
-  "https://www.youtube.com/watch?v=YJ8MHPtPq-0",
-  "https://www.youtube.com/watch?v=VYxR5j98h0E"
+  {
+   "url": "https://www.youtube.com/watch?v=YJ8MHPtPq-0",
+   "titulo": "📰 Cómo ESCRIBIR una NOTICIA para NIÑOS",
+   "canal": "Clases Particulares en Ávila",
+   "guia": "Contextualiza la estructura y reglas de 'nuestro noticiero', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
+ ],
+ "espanol-5/proyecto": [
+  {
+   "url": "https://www.youtube.com/watch?v=GHPTbTE-W7k",
+   "titulo": "Proceso de escritura: planificación y textualización",
+   "canal": "Nicaragua Educa",
+   "guia": "Contextualiza la estructura y reglas de 'mi proyecto de escritura', sirviendo como base para analizar ejemplos y redactar en clase."
+  }
  ],
  "ingles-0/saludo": [
-  "https://www.youtube.com/watch?v=Fw0rdSHzWFY",
-  "https://www.youtube.com/watch?v=tVlcKp3bWH8"
+  {
+   "url": "https://www.youtube.com/watch?v=tVlcKp3bWH8",
+   "titulo": "Hello! / Kids Greeting Song and Feelings Song / Super Simple Songs",
+   "canal": "Super Simple Songs - Kids Songs",
+   "guia": "Introduce el vocabulario de 'hello!' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/cara": [
-  "https://www.youtube.com/watch?v=ReDdaMOZ5YY",
-  "https://www.youtube.com/watch?v=gz1-N4NO7wc"
+  {
+   "url": "https://www.youtube.com/watch?v=gz1-N4NO7wc",
+   "titulo": "Eyes, Nose, Ears, Mouth 🎵 My Face Song for Kids",
+   "canal": "Learn English With Jamie",
+   "guia": "Introduce el vocabulario de 'my face' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/colores": [
-  "https://www.youtube.com/watch?v=3mFOuEm7Vqw"
+  {
+   "url": "https://www.youtube.com/watch?v=3mFOuEm7Vqw",
+   "titulo": "Learn Colors for Kids / Simple and Catchy Color Song / Red, Blue, Yell",
+   "canal": "RiRi Kids - Toddler Learning Videos For Kids",
+   "guia": "Introduce el vocabulario de 'colors' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/numeros": [
-  "https://www.youtube.com/watch?v=jlC2l0kqocE",
-  "https://www.youtube.com/watch?v=iVNJ33ePw40"
+  {
+   "url": "https://www.youtube.com/watch?v=soktG3CEV0E",
+   "titulo": "Learn Colors & Numbers 1–10 | Fun Counting Song for Kids",
+   "canal": "RiRi Kids",
+   "guia": "Introduce el vocabulario de 'one, two, three' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/juguetes": [
-  "https://www.youtube.com/watch?v=RjRbX4UTOG8"
+  {
+   "url": "https://www.youtube.com/watch?v=RjRbX4UTOG8",
+   "titulo": "Toy [Kids Vocab] My Favorite Toys 🧸 Doll, Robot & Puzzles Words for Ki",
+   "canal": "English Singsing",
+   "guia": "Introduce el vocabulario de 'my toys' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/formas": [
-  "https://www.youtube.com/watch?v=jbxXG6hwcRk",
-  "https://www.youtube.com/watch?v=jlzX8jt0Now"
+  {
+   "url": "https://www.youtube.com/watch?v=jbxXG6hwcRk",
+   "titulo": "Shape  [Kids Vocab] Circle, Square, Triangle 🔲 Basic Shapes for Kids F",
+   "canal": "English Singsing",
+   "guia": "Introduce el vocabulario de 'shapes' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/emociones": [
-  "https://www.youtube.com/watch?v=BXWNhq-lPD8"
+  {
+   "url": "https://www.youtube.com/watch?v=BXWNhq-lPD8",
+   "titulo": "Feel (v2) [Kids Vocab] How Do You Feel? 😊 Happy, Sad & Angry Feelings",
+   "canal": "English Singsing",
+   "guia": "Introduce el vocabulario de 'how do i feel?' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/colores2": [
-  "https://www.youtube.com/watch?v=PyvQAWrVuGY"
+  {
+   "url": "https://www.youtube.com/watch?v=mvp88znIX90",
+   "titulo": "Learn Colors & Numbers 1 to 5 | Fun Nursery Rhymes for Kids",
+   "canal": "PAPPU TV",
+   "guia": "Introduce el vocabulario de 'more colors and 4, 5' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/animales": [
-  "https://www.youtube.com/watch?v=bg4MmhlolnA",
-  "https://www.youtube.com/watch?v=_O0SSnd2-pY"
+  {
+   "url": "https://www.youtube.com/watch?v=bg4MmhlolnA",
+   "titulo": "Animals Around Us - Rhymes for Kids / Junior KG Rhymes / Periwinkle",
+   "canal": "Periwinkle",
+   "guia": "Introduce el vocabulario de 'animals around me' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/cuidar": [
-  "https://www.youtube.com/watch?v=belXC_IoW4o",
-  "https://www.youtube.com/watch?v=Px7tMlOck2k"
+  {
+   "url": "https://www.youtube.com/watch?v=Px7tMlOck2k",
+   "titulo": "Take Special Care of your belongings! / Healthy Habits for Kids / Good",
+   "canal": "Baby Shark - Pinkfong Kids’ Songs & Stories",
+   "guia": "Introduce el vocabulario de 'take care of my world' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/familia": [
-  "https://www.youtube.com/watch?v=yDua9ms9_eg",
-  "https://www.youtube.com/watch?v=FHaObkHEkHQ"
+  {
+   "url": "https://www.youtube.com/watch?v=yDua9ms9_eg",
+   "titulo": "The People In My Family / Mother Father Sister Brother and more! / Sup",
+   "canal": "Super Simple Songs - Kids Songs",
+   "guia": "Introduce el vocabulario de 'my family' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-0/oficios": [
-  "https://www.youtube.com/watch?v=wlBC2ljoGAk",
-  "https://www.youtube.com/watch?v=oWZuPDZO8YY"
+  {
+   "url": "https://www.youtube.com/watch?v=oWZuPDZO8YY",
+   "titulo": "Community Helpers for Kids / Learn About People Who Help Us",
+   "canal": "Amazesphere Kids",
+   "guia": "Introduce el vocabulario de 'people in my community' mediante repetición y ritmo, ayudando al docente a dirigir respuestas físicas y corales."
+  }
  ],
  "ingles-1/rutina": [
-  "https://www.youtube.com/watch?v=qD1pnquN_DM",
-  "https://www.youtube.com/watch?v=b_8G7yFJS5g"
+  {
+   "url": "https://www.youtube.com/watch?v=b_8G7yFJS5g",
+   "titulo": "Morning Routine Song / Fun Kids English",
+   "canal": "Fun Kids English",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'my morning routine' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-1/secuencia": [
-  "https://www.youtube.com/watch?v=sFrHK7cHzkA",
-  "https://www.youtube.com/watch?v=GHspjqQPPkk"
+  {
+   "url": "https://www.youtube.com/watch?v=GHspjqQPPkk",
+   "titulo": "Leo's Day Planner: First, Next, Last / Preschool Math",
+   "canal": "Leo the Little Lion – Stories & Learning",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'first, then, next, last' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-1/amigos": [
-  "https://www.youtube.com/watch?v=vTPdzitBo8o",
-  "https://www.youtube.com/watch?v=AT8qLCmseuE"
+  {
+   "url": "https://www.youtube.com/watch?v=AT8qLCmseuE",
+   "titulo": "This Is The Way We Make Friends / Kids Songs / Super Simple Songs",
+   "canal": "Super Simple Songs - Kids Songs",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'my friends' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-1/salon": [
-  "https://www.youtube.com/watch?v=AKnUdOnsMWs",
-  "https://www.youtube.com/watch?v=2i4CbCINjWA"
+  {
+   "url": "https://www.youtube.com/watch?v=AKnUdOnsMWs",
+   "titulo": "My Classroom /  🍎 Back to School Anthem for Preschool / Super Simple S",
+   "canal": "Super Simple Songs - Kids Songs",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'my classroom' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-1/cuidado": [
-  "https://www.youtube.com/watch?v=wauu4rboQiw",
-  "https://www.youtube.com/watch?v=mII5_N_NsTQ"
+  {
+   "url": "https://www.youtube.com/watch?v=mII5_N_NsTQ",
+   "titulo": "Keep It Clean, Keep It Green! 🌿♻️ Fun 3D Kids Story About Cleanliness ",
+   "canal": "KIDO",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'keep it clean' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-1/hogar": [
-  "https://www.youtube.com/watch?v=uGw2aFLry0s",
-  "https://www.youtube.com/watch?v=mTSUSkSgvE4"
+  {
+   "url": "https://www.youtube.com/watch?v=mTSUSkSgvE4",
+   "titulo": "My House / Talking Flashcards",
+   "canal": "Maple Leaf Learning",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'my house' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-1/ahorro": [
-  "https://www.youtube.com/watch?v=nTcFXJT0Fsc",
-  "https://www.youtube.com/watch?v=ehGjJrjPIrI"
+  {
+   "url": "https://www.youtube.com/watch?v=nTcFXJT0Fsc",
+   "titulo": "Water Saving Tips and Tricks - Let's Save the Planet - The Environment",
+   "canal": "Smile and Learn - English",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'save water, save energy' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
+ ],
+ "ingles-1/respeto": [
+  {
+   "url": "https://www.youtube.com/watch?v=z0hNnQoe8T8",
+   "titulo": "Be Kind, Help Friends Song | Baby Berry Educational Song",
+   "canal": "Baby Berry",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'be kind' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-2/frutas": [
-  "https://www.youtube.com/watch?v=m4f3MoGBU98",
-  "https://www.youtube.com/watch?v=pkNm_XLOJdM"
+  {
+   "url": "https://www.youtube.com/watch?v=pkNm_XLOJdM",
+   "titulo": "Greedy Monkey + Is It a Vegetable? / Apple, Banana, Strawberry🍎🍌 / Lea",
+   "canal": "Little Fox - Kids Stories and Songs",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'fruits and food' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-2/deportes": [
-  "https://www.youtube.com/watch?v=lcB0LYNp0oI",
-  "https://www.youtube.com/watch?v=dhpCdqOtuj0"
+  {
+   "url": "https://www.youtube.com/watch?v=lcB0LYNp0oI",
+   "titulo": "Sports Make Healthy Life / Sports Benefits Animation Explainer Video (",
+   "canal": "Mango Animate",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'sports and healthy habits' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-2/presento": [
-  "https://www.youtube.com/watch?v=X-JJqWAIGhc",
-  "https://www.youtube.com/watch?v=6HCUoMgviwU"
+  {
+   "url": "https://www.youtube.com/watch?v=UIU0zrNTgHI",
+   "titulo": "This Is Me! | Self Introduction Song for Kids | Name, Age, Color, Food",
+   "canal": "Superkids Learning Center",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'this is me' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-2/derechos": [
-  "https://www.youtube.com/watch?v=TafvHxXFzUM"
+  {
+   "url": "https://www.youtube.com/watch?v=TafvHxXFzUM",
+   "titulo": "RIGHTS and RESPONSIBILITIES of Children 👧🏻👦🏻📖 Smile and Learn",
+   "canal": "Smile and Learn - English",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'my rights' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-2/animales": [
-  "https://www.youtube.com/watch?v=hewioIU4a64",
-  "https://www.youtube.com/watch?v=CA6Mofzh7jo"
+  {
+   "url": "https://www.youtube.com/watch?v=hewioIU4a64",
+   "titulo": "Farm animals for kids - Vocabulary fo kids",
+   "canal": "Smile and Learn - English",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'animals' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-2/habitats": [
-  "https://www.youtube.com/watch?v=xsEPzQvMnzc",
-  "https://www.youtube.com/watch?v=ukXrP5pPY8M"
+  {
+   "url": "https://www.youtube.com/watch?v=xsEPzQvMnzc",
+   "titulo": "Animals and Their Homes / Where Do Animals Live? / English for Kids",
+   "canal": "SES",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'where animals live' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-2/cumple": [
-  "https://www.youtube.com/watch?v=myuRAnSkcUo",
-  "https://www.youtube.com/watch?v=7TZb5h3hz-8"
+  {
+   "url": "https://www.youtube.com/watch?v=myuRAnSkcUo",
+   "titulo": "My Birthday party / English Fairy Tales / Kids Audio Story / BIGBOX",
+   "canal": "BIGBOX",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'my birthday' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
+ ],
+ "ingles-2/fiestas": [
+  {
+   "url": "https://www.youtube.com/watch?v=fHsaHqk8D_c",
+   "titulo": "Holidays & Celebrations English Vocabulary for Beginners",
+   "canal": "CodeLucky",
+   "guia": "Brinda pronunciación nativa y apoyo visual de 'celebrations' para modelar frases cortas y juegos de vocabulario en el aula."
+  }
  ],
  "ingles-3/escuela": [
-  "https://www.youtube.com/watch?v=4ZeBdCGGvWA",
-  "https://www.youtube.com/watch?v=xD8HeziCU9g"
+  {
+   "url": "https://www.youtube.com/watch?v=xD8HeziCU9g",
+   "titulo": "Útiles ESCOLARES en INGLÉS para NIÑOS /SCHOOL SUPPLIES IN ENGLISH/ Tin",
+   "canal": "KURO IMPACT",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'útiles escolares' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/colores": [
-  "https://www.youtube.com/watch?v=s6dBkgYFcBU",
-  "https://www.youtube.com/watch?v=xDa22ECW7GY"
+  {
+   "url": "https://www.youtube.com/watch?v=s6dBkgYFcBU",
+   "titulo": "Los Colores en Inglés / Examen De Inglés / Inglés Para Niños",
+   "canal": "Amigo Mumu Español",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'colores' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/numeros": [
-  "https://www.youtube.com/watch?v=jlC2l0kqocE",
-  "https://www.youtube.com/watch?v=Pn1dJRGiVxU"
+  {
+   "url": "https://www.youtube.com/watch?v=Pn1dJRGiVxU",
+   "titulo": "NÚMEROS EN INGLÉS CON ANIMALES DE GRANJA / AMIGO MUMU",
+   "canal": "Amigo Mumu Español y Mumu Toys",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'números' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/cuerpo": [
-  "https://www.youtube.com/watch?v=ReDdaMOZ5YY",
-  "https://www.youtube.com/watch?v=xtF5f1pZcOw"
+  {
+   "url": "https://www.youtube.com/watch?v=xtF5f1pZcOw",
+   "titulo": "My Face Song with Matt / Body Parts / Dream English Kids",
+   "canal": "Dream English Kids",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'my face, my body' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/familia": [
-  "https://www.youtube.com/watch?v=yDua9ms9_eg"
+  {
+   "url": "https://www.youtube.com/watch?v=tPcZ3VRb9t8",
+   "titulo": "Learn English About Family & Friends | ESL Songs for Kids | Planet Pop",
+   "canal": "Planet Pop - ELT Songs",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'hello, my family' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/hora": [
-  "https://www.youtube.com/watch?v=xQ4vtGKEaro",
-  "https://www.youtube.com/watch?v=cd_eyEJKa_A"
+  {
+   "url": "https://www.youtube.com/watch?v=cd_eyEJKa_A",
+   "titulo": "Telling Time Chant for Kids - What Time Is It?",
+   "canal": "ELF Kids Videos",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'what time is it?' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/normas": [
-  "https://www.youtube.com/watch?v=vZxByqDwNMQ"
+  {
+   "url": "https://www.youtube.com/watch?v=vZxByqDwNMQ",
+   "titulo": "Classroom rules / Raise your hand, wait your turn!",
+   "canal": "Little Songs",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'class rules' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/cuidar": [
-  "https://www.youtube.com/watch?v=X2YgM1Zw4_E",
-  "https://www.youtube.com/watch?v=belXC_IoW4o"
+  {
+   "url": "https://www.youtube.com/watch?v=X2YgM1Zw4_E",
+   "titulo": "How to Take Care of the Environment - 10 Ways to Take Care of the Envi",
+   "canal": "Smile and Learn - English",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'take care of the city' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/pantallas": [
-  "https://www.youtube.com/watch?v=I9AdXhryeI0",
-  "https://www.youtube.com/watch?v=5MZ4CgTK2CY"
+  {
+   "url": "https://www.youtube.com/watch?v=I9AdXhryeI0",
+   "titulo": "Adverbs of Frequency in English / Always, Usually, Often, Sometimes, N",
+   "canal": "English Together",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'how often?' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/sintomas": [
-  "https://www.youtube.com/watch?v=5xZYFPJ0fps",
-  "https://www.youtube.com/watch?v=jlb56NCMTFQ"
+  {
+   "url": "https://www.youtube.com/watch?v=jlb56NCMTFQ",
+   "titulo": "Illnesses - Symptoms - Health Problems / Educational Videos For Kids /",
+   "canal": "OnlineClass4Kids",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'symptoms and illnesses' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-3/consejos": [
-  "https://www.youtube.com/watch?v=lUyn-A-yQLQ",
-  "https://www.youtube.com/watch?v=zrJTxuq679g"
+  {
+   "url": "https://www.youtube.com/watch?v=lUyn-A-yQLQ",
+   "titulo": "HEALTH ADVICE 🩺 / SHOULD or SHOULDN'T? / 20 Questions / English Quiz f",
+   "canal": "Esartsprimary",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'health advice: should and shouldn't' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
+ ],
+ "ingles-3/deberes": [
+  {
+   "url": "https://www.youtube.com/watch?v=p1WG8VdZuKo",
+   "titulo": "Exploring Household Chores | Daily Chores Activities for Kids",
+   "canal": "Maci - English for Kids",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'my duties' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
+ ],
+ "ingles-3/barrio": [
+  {
+   "url": "https://www.youtube.com/watch?v=EfD2k9beP-4",
+   "titulo": "Town [Kids Vocab] Around My Town Bank, Hospital & School Words",
+   "canal": "English Singsing",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'my neighborhood' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
+ ],
+ "ingles-3/aparatos": [
+  {
+   "url": "https://www.youtube.com/watch?v=difvQyWFmxw",
+   "titulo": "Technology I - Vocabulary for Kids - Laptop, monitor, mouse...",
+   "canal": "Smile and Learn - English",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'devices' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
+ ],
+ "ingles-3/numeros1000": [
+  {
+   "url": "https://www.youtube.com/watch?v=dt8sBz-uUcc",
+   "titulo": "Numbers 100 to 1000 | ESL Vocabulary Games for Kids",
+   "canal": "Explore Planet English",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'numbers 100 to 1,000' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/chatarra": [
-  "https://www.youtube.com/watch?v=j_wumXHSnIg"
+  {
+   "url": "https://www.youtube.com/watch?v=j_wumXHSnIg",
+   "titulo": "Healthy Food vs. Junk Food 🍔🥗 / Good Habits Songs for Kids / JunyTony",
+   "canal": "JunyTony - Kids Songs & Stories",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'food that is not good for you' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/salud": [
-  "https://www.youtube.com/watch?v=5xZYFPJ0fps"
+  {
+   "url": "https://www.youtube.com/watch?v=5xZYFPJ0fps",
+   "titulo": "Health Problems [Kids Vocab] Ouch, I'm Sick! 🤒 Health & Symptoms Words",
+   "canal": "English Singsing",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'health and spelling' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/comoes": [
-  "https://www.youtube.com/watch?v=GMlZAqXMkT0",
-  "https://www.youtube.com/watch?v=7zCNjzTEOeI"
+  {
+   "url": "https://www.youtube.com/watch?v=7zCNjzTEOeI",
+   "titulo": "What Does He Look Like? Song / Describing People",
+   "canal": "English Tree",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'what is he like?' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/cortesia": [
-  "https://www.youtube.com/watch?v=ZbSZCBYKfHk",
-  "https://www.youtube.com/watch?v=sPH2XYccIL0"
+  {
+   "url": "https://www.youtube.com/watch?v=sPH2XYccIL0",
+   "titulo": "The Magic Words 🎩/ Thank you, I’m sorry and please / HiDino Kids Songs",
+   "canal": "HiDino Kids Songs With Fun Stories",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'please, sorry and i think…' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/ecosistema": [
-  "https://www.youtube.com/watch?v=IJoAcD0oUww"
+  {
+   "url": "https://www.youtube.com/watch?v=IJoAcD0oUww",
+   "titulo": "Climate Change - The environment for Kids (Updated Version)",
+   "canal": "Smile and Learn - English",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'our environment' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/soluciones": [
-  "https://www.youtube.com/watch?v=X2YgM1Zw4_E",
-  "https://www.youtube.com/watch?v=o4xbiuseZ9U"
+  {
+   "url": "https://www.youtube.com/watch?v=o4xbiuseZ9U",
+   "titulo": "Let's take Care of Planet Earth 🌏🌱🤗 EPISODES  🌼 GARDEN ACADEMY 🌷 VIDEO",
+   "canal": "Garden Academy English",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'let's take care of it' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/quehaces": [
-  "https://www.youtube.com/watch?v=feai5JCEzqs"
+  {
+   "url": "https://www.youtube.com/watch?v=feai5JCEzqs",
+   "titulo": "[Present progressive] What are you doing? - Easy Dialogue - Role Play",
+   "canal": "English Singsing",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'what are you doing?' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-4/aldea": [
-  "https://www.youtube.com/watch?v=wDVM-5s0n3M",
-  "https://www.youtube.com/watch?v=oG0evg6w5VI"
+  {
+   "url": "https://www.youtube.com/watch?v=oG0evg6w5VI",
+   "titulo": "Jenny's vist to a Global Village - Kids English story and book",
+   "canal": "Kids Tiny Tales",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'the global village' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-5/limites": [
-  "https://www.youtube.com/watch?v=yDua9ms9_eg"
+  {
+   "url": "https://www.youtube.com/watch?v=mikw1f7K3pI",
+   "titulo": "Personal Space | Respect Boundaries | Social Skills for Kids",
+   "canal": "Social Skills for Kids",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'my family, my limits' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-5/describo": [
-  "https://www.youtube.com/watch?v=w9wI5ZvZn6g",
-  "https://www.youtube.com/watch?v=VQRuQeX_rBM"
+  {
+   "url": "https://www.youtube.com/watch?v=VQRuQeX_rBM",
+   "titulo": "Describing People- Easy English Dialogue for Kids",
+   "canal": "Julieth Cruz",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'describing people with respect' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-5/disculpas": [
-  "https://www.youtube.com/watch?v=heFDap5MmR0",
-  "https://www.youtube.com/watch?v=fQYhKjIuL-Q"
+  {
+   "url": "https://www.youtube.com/watch?v=fQYhKjIuL-Q",
+   "titulo": "Bullying for Kids / What Is Bullying & How to Stop It",
+   "canal": "Big Ideas for Little Humans",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'stop bullying' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-5/comparo": [
-  "https://www.youtube.com/watch?v=zKrF5SSQUlU",
-  "https://www.youtube.com/watch?v=UdDXlL9u0vI"
+  {
+   "url": "https://www.youtube.com/watch?v=UdDXlL9u0vI",
+   "titulo": "Places in a city - English Educational Videos / Little Smart Planet",
+   "canal": "Little Smart Planet",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'comparing places' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-5/iguales": [
-  "https://www.youtube.com/watch?v=Mteklgqq7yU"
+  {
+   "url": "https://www.youtube.com/watch?v=Mteklgqq7yU",
+   "titulo": "We Are All Different, We Are All Equal ❤️ #toddlers #kidslearning",
+   "canal": "HAHA Squad by Hlty Beings - Healthy Habits Stories",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'we are different, we are equal' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-5/medios": [
-  "https://www.youtube.com/watch?v=qRsLwL9lJQg",
-  "https://www.youtube.com/watch?v=wpZ_Q2ntCzY"
+  {
+   "url": "https://www.youtube.com/watch?v=wpZ_Q2ntCzY",
+   "titulo": "The NEWS for Kids 🎙️📰 Characteristics 📺 Types of Texts for Kids",
+   "canal": "Smile and Learn - English",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'media and news' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "ingles-5/narro": [
-  "https://www.youtube.com/watch?v=YvcTZ_hNSPU",
-  "https://www.youtube.com/watch?v=wy398w9QcB4"
+  {
+   "url": "https://www.youtube.com/watch?v=YvcTZ_hNSPU",
+   "titulo": "Past Tense with Used to / Talking about the Past with 'Used to' / Past",
+   "canal": "Learn English by Pocket Passport",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'telling the past' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
+ ],
+ "ingles-5/rutinahora": [
+  {
+   "url": "https://www.youtube.com/watch?v=mQCcl7zjDUs",
+   "titulo": "Daily Routine Activities for Kids | Learn Time with Fun English Sentences",
+   "canal": "Kids English Learning",
+   "guia": "Presenta vocabulario y estructuras en contexto sobre 'my day, my time' para activar la comprensión auditiva y guiar diálogos en parejas."
+  }
  ],
  "matematicas-0/espacio": [
-  "https://www.youtube.com/watch?v=jF_-2qCXzYg",
-  "https://www.youtube.com/watch?v=kiHA4OeGdtw"
+  {
+   "url": "https://www.youtube.com/watch?v=kiHA4OeGdtw",
+   "titulo": "Educación Inicial / Nociones Espaciales: Arriba, Abajo, Dentro, Fuera",
+   "canal": "Nicaragua Educa Teleclases",
+   "guia": "Introduce de forma concreta y visual 'dónde está', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/agrupar": [
-  "https://www.youtube.com/watch?v=IGl6KwzQIDA",
-  "https://www.youtube.com/watch?v=0INNOi1b0n8"
+  {
+   "url": "https://www.youtube.com/watch?v=IGl6KwzQIDA",
+   "titulo": "clasificación de objetos por :color, tamaño y forma .",
+   "canal": "DETODOCURIOSO",
+   "guia": "Introduce de forma concreta y visual 'comparar y agrupar', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/numeros": [
-  "https://www.youtube.com/watch?v=xptJydxwG00",
-  "https://www.youtube.com/watch?v=daoPS-jWMeo"
+  {
+   "url": "https://www.youtube.com/watch?v=xptJydxwG00",
+   "titulo": "El número 1 - Aprende a contar - Los números del 1 al 10 - La canción ",
+   "canal": "Smile and Learn - Español",
+   "guia": "Introduce de forma concreta y visual 'los números del 1 al 10', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/formas": [
-  "https://www.youtube.com/watch?v=1hegdtTiosA",
-  "https://www.youtube.com/watch?v=0261OxWZ4H0"
+  {
+   "url": "https://www.youtube.com/watch?v=0261OxWZ4H0",
+   "titulo": "🎵 ¡Las Figuras Mágicas! 🔵🔺🟨🟥  Círculo, Cuadrado, Triángulo y Rectángul",
+   "canal": "EDUCA-ARTE",
+   "guia": "Introduce de forma concreta y visual 'formas que me rodean', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/familias": [
-  "https://www.youtube.com/watch?v=2eb1O32HfV4",
-  "https://www.youtube.com/watch?v=cd_cTyNLHLw"
+  {
+   "url": "https://www.youtube.com/watch?v=cd_cTyNLHLw",
+   "titulo": "Números para niños / Aprender a contar de 10 en 10 hasta 100 / Cancion",
+   "canal": "Little Baby Bum en Español",
+   "guia": "Introduce de forma concreta y visual 'las familias del 10 al 100', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/juntar": [
-  "https://www.youtube.com/watch?v=fGbTbHfGlVY",
-  "https://www.youtube.com/watch?v=KCyfo_VE-Q8"
+  {
+   "url": "https://www.youtube.com/watch?v=fGbTbHfGlVY",
+   "titulo": "🔴Agregar y quitar / para niños",
+   "canal": "Math2me Kids",
+   "guia": "Introduce de forma concreta y visual 'llegan y se van', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/repartir": [
-  "https://www.youtube.com/watch?v=vouO553NkMk",
-  "https://www.youtube.com/watch?v=vXUBnUOCgko"
+  {
+   "url": "https://www.youtube.com/watch?v=vXUBnUOCgko",
+   "titulo": "Aprende a Dividir — Repartir en Partes Iguales / PractiMates",
+   "canal": "PractiMates",
+   "guia": "Introduce de forma concreta y visual 'repartir en partes iguales', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/medir": [
-  "https://www.youtube.com/watch?v=XZ0LRl7_T7Q",
-  "https://www.youtube.com/watch?v=Gn6CDOj0_cY"
+  {
+   "url": "https://www.youtube.com/watch?v=XZ0LRl7_T7Q",
+   "titulo": "¡Más opuestos! ⚖️ / Lleno y vacío, pesado y liviano, suave y duro, lim",
+   "canal": "Cantando Aprendo Kids",
+   "guia": "Introduce de forma concreta y visual 'largo, alto, pesado y lleno', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/ordenar": [
-  "https://www.youtube.com/watch?v=z99asvxDDLU",
-  "https://www.youtube.com/watch?v=laQfRPK2Fx8"
+  {
+   "url": "https://www.youtube.com/watch?v=laQfRPK2Fx8",
+   "titulo": "INICIAL 3 AÑOS: MATEMÁTICA: MEDIR CON PARTES DEL CUERPO Y OBJETOS",
+   "canal": "DIVINO ENSEÑA",
+   "guia": "Introduce de forma concreta y visual 'medir con el cuerpo y ordenar', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/tiempo": [
-  "https://www.youtube.com/watch?v=q1sEORXCGIo",
-  "https://www.youtube.com/watch?v=9KUzZGNTc7c"
+  {
+   "url": "https://www.youtube.com/watch?v=9KUzZGNTc7c",
+   "titulo": "Nociones Temporales : Antes, ahora y después #cancioneseducativas #can",
+   "canal": "Canta y aprende por Meri",
+   "guia": "Introduce de forma concreta y visual 'antes, ahora y después', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-0/patrones": [
-  "https://www.youtube.com/watch?v=CqK9wD5Aydc"
+  {
+   "url": "https://www.youtube.com/watch?v=CqK9wD5Aydc",
+   "titulo": "Pensamiento matemático/Jugando con los patrones/Pre Kinder/ Tía Fabi",
+   "canal": "Escuela Sandeli",
+   "guia": "Introduce de forma concreta y visual 'patrones y datos', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
+ ],
+ "matematicas-0/cuantos": [
+  {
+   "url": "https://www.youtube.com/watch?v=VGrXPh2Qggs",
+   "titulo": "Resuelve problemas a través del conteo - Vamos a contar preescolar",
+   "canal": "Aprende en Casa / Educatoon",
+   "guia": "Introduce de forma concreta y visual 'cuántos hay', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
+ ],
+ "matematicas-0/comparar": [
+  {
+   "url": "https://www.youtube.com/watch?v=M1BL_Nb_suw",
+   "titulo": "Cuantificadores: más que - menos que",
+   "canal": "Aprende con Tía Viviana",
+   "guia": "Introduce de forma concreta y visual 'más, menos y en fila', permitiendo al docente pausar el video y contar o comparar con objetos del salón."
+  }
  ],
  "matematicas-1/hasta20": [
-  "https://www.youtube.com/watch?v=vrE03PpyVY0",
-  "https://www.youtube.com/watch?v=nCX0bLfGunE"
+  {
+   "url": "https://www.youtube.com/watch?v=nCX0bLfGunE",
+   "titulo": "1° Básico: Comparar y ordenar números hasta 20",
+   "canal": "Mategenios Molokai",
+   "guia": "Modela paso a paso el procedimiento de 'números hasta 20' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-1/decenas": [
-  "https://www.youtube.com/watch?v=eC6-OOfx1tQ",
-  "https://www.youtube.com/watch?v=SNc3t51KUJc"
+  {
+   "url": "https://www.youtube.com/watch?v=SNc3t51KUJc",
+   "titulo": "Contar hasta 99: decenas y unidades para niños / Matemáticas 1º Primar",
+   "canal": "Aula Cometa · Primaria",
+   "guia": "Modela paso a paso el procedimiento de 'decenas y unidades hasta 99' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-1/cuerpos": [
-  "https://www.youtube.com/watch?v=zblBZbPdzIc",
-  "https://www.youtube.com/watch?v=Enm7M8v2CQ8"
+  {
+   "url": "https://www.youtube.com/watch?v=Enm7M8v2CQ8",
+   "titulo": "Las Figuras Planas Para Niños (Videos Educativos para Niños)",
+   "canal": "Mundo Divertido de Niños",
+   "guia": "Modela paso a paso el procedimiento de 'formas y cuerpos' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-1/tienda": [
-  "https://www.youtube.com/watch?v=NexxgFn2UXs",
-  "https://www.youtube.com/watch?v=8QzxY5Ow6No"
+  {
+   "url": "https://www.youtube.com/watch?v=NexxgFn2UXs",
+   "titulo": "ECUACIONES para niños ​​🚀 Ecuaciones con sumas y restas 🪐 Matemáticas ",
+   "canal": "Smile and Learn - Español",
+   "guia": "Modela paso a paso el procedimiento de 'sumas y restas con dos cifras' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-1/igual": [
-  "https://www.youtube.com/watch?v=fgNnr-1-XGQ"
+  {
+   "url": "https://www.youtube.com/watch?v=fgNnr-1-XGQ",
+   "titulo": "COMPARACIÓN de números NATURALES para niños/ MAYOR, MENOR, IGUAL/mater",
+   "canal": "Profe Erikiu",
+   "guia": "Modela paso a paso el procedimiento de 'el signo igual' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-1/medir": [
-  "https://www.youtube.com/watch?v=1pkniJIP7ak",
-  "https://www.youtube.com/watch?v=VIKnShZHmbk"
+  {
+   "url": "https://www.youtube.com/watch?v=1pkniJIP7ak",
+   "titulo": "Unidades de tiempo para niños ¿Cómo medir el tiempo?  Video de Peques ",
+   "canal": "Peques Aprenden Jugando",
+   "guia": "Modela paso a paso el procedimiento de 'medir y el tiempo' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-1/datos": [
-  "https://www.youtube.com/watch?v=ny7EqkrEmzQ",
-  "https://www.youtube.com/watch?v=e9XL1vvJaYw"
+  {
+   "url": "https://www.youtube.com/watch?v=e9XL1vvJaYw",
+   "titulo": "LOS PICTOGRAMAS, TABLAS Y CUADROS DE REGISTRO",
+   "canal": "Educa LB",
+   "guia": "Modela paso a paso el procedimiento de 'datos y cambios' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
+ ],
+ "matematicas-1/juntar": [
+  {
+   "url": "https://www.youtube.com/watch?v=bDg0gEzbGI0",
+   "titulo": "Suma y resta para niños de primer grado. Sumas y restas fáciles",
+   "canal": "Aprendiendo con Dalia",
+   "guia": "Modela paso a paso el procedimiento de 'juntar, quitar y completar' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/centenas": [
-  "https://www.youtube.com/watch?v=tVfkZNHnx1A",
-  "https://www.youtube.com/watch?v=ABG5oiex-K8"
+  {
+   "url": "https://www.youtube.com/watch?v=tVfkZNHnx1A",
+   "titulo": "Centenas, decenas y unidades: números hasta 999 / Primaria 2 / MateCla",
+   "canal": "ElShowDelNerd",
+   "guia": "Modela paso a paso el procedimiento de 'números hasta 999' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/llevando": [
-  "https://www.youtube.com/watch?v=xh6cwG3gVUY",
-  "https://www.youtube.com/watch?v=3ZBuqS8qKiQ"
+  {
+   "url": "https://www.youtube.com/watch?v=xh6cwG3gVUY",
+   "titulo": "SUMAS Y RESTAS LLEVANDO",
+   "canal": "podemos aprobar matemáticas",
+   "guia": "Modela paso a paso el procedimiento de 'sumas y restas llevando' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/multiplicar": [
-  "https://www.youtube.com/watch?v=SPQcnDkNkeM",
-  "https://www.youtube.com/watch?v=-OnA5cX6_SA"
+  {
+   "url": "https://www.youtube.com/watch?v=-OnA5cX6_SA",
+   "titulo": "Tabla del 2 - Canción Infantil para Aprender las Tablas de Multiplicar",
+   "canal": "Canti Rondas",
+   "guia": "Modela paso a paso el procedimiento de 'multiplicar como sumar repetido' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/lineas": [
-  "https://www.youtube.com/watch?v=BUw18HANu-U",
-  "https://www.youtube.com/watch?v=kQJwKbHpvHA"
+  {
+   "url": "https://www.youtube.com/watch?v=BUw18HANu-U",
+   "titulo": "Tipos de líneas para niños de primaria, lineas rectas, curvas, horizon",
+   "canal": "La guía de Tutti",
+   "guia": "Modela paso a paso el procedimiento de 'líneas y desplazamientos' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/medir": [
-  "https://www.youtube.com/watch?v=zfhQUYzDkvY",
-  "https://www.youtube.com/watch?v=iVnlpqxHVMM"
+  {
+   "url": "https://www.youtube.com/watch?v=zfhQUYzDkvY",
+   "titulo": "Medidas de Peso y Capacidad: Kilogramo y Litro / Videos Educativos Aul",
+   "canal": "FlexFlix Kids en Español",
+   "guia": "Modela paso a paso el procedimiento de 'medir y el dinero' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/figuras": [
-  "https://www.youtube.com/watch?v=kESdCbIz9Wc",
-  "https://www.youtube.com/watch?v=FGD-SaMLAnQ"
+  {
+   "url": "https://www.youtube.com/watch?v=FGD-SaMLAnQ",
+   "titulo": "📌 LAS FIGURAS GEOMÉTRICAS Y SUS ELEMENTOS (LADOS/VÉRTICES) PARA NIÑOS ",
+   "canal": "Educativo Yuri",
+   "guia": "Modela paso a paso el procedimiento de 'figuras y cuerpos' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/repartos": [
-  "https://www.youtube.com/watch?v=vouO553NkMk",
-  "https://www.youtube.com/watch?v=WSKSmBwbGAk"
+  {
+   "url": "https://www.youtube.com/watch?v=vouO553NkMk",
+   "titulo": "Repartir en partes iguales / División para niños / 2do Grado",
+   "canal": "ElShowDelNerd",
+   "guia": "Modela paso a paso el procedimiento de 'más tablas y repartos' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-2/datos": [
-  "https://www.youtube.com/watch?v=JPkO2nPJcKU",
-  "https://www.youtube.com/watch?v=yfQlqljHT5s"
+  {
+   "url": "https://www.youtube.com/watch?v=JPkO2nPJcKU",
+   "titulo": "¿Seguro, posible o imposible? La probabilidad para niños 🎲",
+   "canal": "Matemitas",
+   "guia": "Modela paso a paso el procedimiento de 'datos y posibilidad' con representaciones gráficas antes de resolver ejercicios en el cuaderno."
+  }
  ],
  "matematicas-3/miles": [
-  "https://www.youtube.com/watch?v=eC6-OOfx1tQ",
-  "https://www.youtube.com/watch?v=4DJkOFiJvxQ"
+  {
+   "url": "https://www.youtube.com/watch?v=4DJkOFiJvxQ",
+   "titulo": "REDONDEO DE NÚMEROS NATURALES - APROXIMACIÓN A LAS  DECENAS, CENTENAS,",
+   "canal": "EL PROFE FRANK",
+   "guia": "Explica el algoritmo o concepto de 'números hasta 9.999' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-3/aditivos": [
-  "https://www.youtube.com/watch?v=sjMZflT7F0E",
-  "https://www.youtube.com/watch?v=Uw-ORkg7jvM"
+  {
+   "url": "https://www.youtube.com/watch?v=Uw-ORkg7jvM",
+   "titulo": "Problemas aditivos de dos etapas",
+   "canal": "VIKTOR Medrano Bernabé",
+   "guia": "Explica el algoritmo o concepto de 'problemas aditivos' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-3/multiplicacion": [
-  "https://www.youtube.com/watch?v=WSKSmBwbGAk",
-  "https://www.youtube.com/watch?v=WES-u3UPDRA"
+  {
+   "url": "https://www.youtube.com/watch?v=WES-u3UPDRA",
+   "titulo": "La multiplicación - Aprende a multiplicar con el aprendiz de brujo",
+   "canal": "Smile and Learn - Español",
+   "guia": "Explica el algoritmo o concepto de 'multiplicación' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-3/division": [
-  "https://www.youtube.com/watch?v=vouO553NkMk",
-  "https://www.youtube.com/watch?v=xNCGGEKh14s"
+  {
+   "url": "https://www.youtube.com/watch?v=xNCGGEKh14s",
+   "titulo": "que es la división y como dividir para niños",
+   "canal": "física quimica Matemáticas Edgar Navia Coarite",
+   "guia": "Explica el algoritmo o concepto de 'división' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-3/fracciones": [
-  "https://www.youtube.com/watch?v=sZVKArZEMtI",
-  "https://www.youtube.com/watch?v=q1ZbbZAnpMc"
+  {
+   "url": "https://www.youtube.com/watch?v=q1ZbbZAnpMc",
+   "titulo": "Las Fracciones. Medios, cuartos y octavos.",
+   "canal": "¡Aprendamos juntos!",
+   "guia": "Explica el algoritmo o concepto de 'fracciones comunes' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-3/medir": [
-  "https://www.youtube.com/watch?v=K2m3PDNCVOg",
-  "https://www.youtube.com/watch?v=05Tfe9nHcjo"
+  {
+   "url": "https://www.youtube.com/watch?v=K2m3PDNCVOg",
+   "titulo": "Unidades de medida (longitud, peso, volumen, capacidad, tiempo)",
+   "canal": "Escuelita de mama ARG",
+   "guia": "Explica el algoritmo o concepto de 'medir y estimar' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-3/area": [
-  "https://www.youtube.com/watch?v=cZozsc6-yAM",
-  "https://www.youtube.com/watch?v=wpdVVY9UwPM"
+  {
+   "url": "https://www.youtube.com/watch?v=wpdVVY9UwPM",
+   "titulo": "El área del rectángulo - Matemáticas para niños",
+   "canal": "Smile and Learn - Español",
+   "guia": "Explica el algoritmo o concepto de 'área y perímetro' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-3/datos": [
-  "https://www.youtube.com/watch?v=MuV0ZX9oVeE"
+  {
+   "url": "https://www.youtube.com/watch?v=MuV0ZX9oVeE",
+   "titulo": "Los gráficos de barras 1º",
+   "canal": "Mundo Primaria",
+   "guia": "Explica el algoritmo o concepto de 'formas, movimiento, datos y azar' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/naturales": [
-  "https://www.youtube.com/watch?v=QdUFC-b1zMM",
-  "https://www.youtube.com/watch?v=WBqXpj1_96g"
+  {
+   "url": "https://www.youtube.com/watch?v=WBqXpj1_96g",
+   "titulo": "Operaciones básicas con números naturales. Suma, Resta, Multiplicación",
+   "canal": "WhyPoint",
+   "guia": "Explica el algoritmo o concepto de 'naturales y operaciones' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/multiplos": [
-  "https://www.youtube.com/watch?v=o8ZioVKZfO4",
-  "https://www.youtube.com/watch?v=lYsgJU2Dr9I"
+  {
+   "url": "https://www.youtube.com/watch?v=lYsgJU2Dr9I",
+   "titulo": "Múltiplos y Divisores. Súper Fácil.",
+   "canal": "Una clase Súper Fácil Profe Adriana",
+   "guia": "Explica el algoritmo o concepto de 'múltiplos, divisores y secuencias' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/fracciones": [
-  "https://www.youtube.com/watch?v=1hfMRT5Ai-4",
-  "https://www.youtube.com/watch?v=wl7SmFPxaJ0"
+  {
+   "url": "https://www.youtube.com/watch?v=wl7SmFPxaJ0",
+   "titulo": "Tipos de fracciones - Fracciones propias, impropias y mixtas.",
+   "canal": "MATEANIMADA",
+   "guia": "Explica el algoritmo o concepto de 'fracciones en cuatro sentidos' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/equivalentes": [
-  "https://www.youtube.com/watch?v=PyeRNH0dcz4",
-  "https://www.youtube.com/watch?v=4L9IdXSc2dE"
+  {
+   "url": "https://www.youtube.com/watch?v=4L9IdXSc2dE",
+   "titulo": "SUMA y RESTA de FRACCIONES con DIFERENTE DENOMINADOR / Método 1 (Fracc",
+   "canal": "Aprendiendo Matemática",
+   "guia": "Explica el algoritmo o concepto de 'comparar y operar fracciones' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/decimales": [
-  "https://www.youtube.com/watch?v=qSmrXbqvo3Y",
-  "https://www.youtube.com/watch?v=zRyZ_XPo_SE"
+  {
+   "url": "https://www.youtube.com/watch?v=qSmrXbqvo3Y",
+   "titulo": "Números decimales para niños: décimas, centésimas y cómo compararlos",
+   "canal": "Fichas Educativas",
+   "guia": "Explica el algoritmo o concepto de 'decimales' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/medidas": [
-  "https://www.youtube.com/watch?v=-5y59bvjDAg",
-  "https://www.youtube.com/watch?v=c9yZrONwIaA"
+  {
+   "url": "https://www.youtube.com/watch?v=-5y59bvjDAg",
+   "titulo": "Masa, volumen y temperatura - Ciencias naturales/ 4ºBásico",
+   "canal": "CANALEDUCA CHILE",
+   "guia": "Explica el algoritmo o concepto de 'magnitudes y medición' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/geometria": [
-  "https://www.youtube.com/watch?v=u6zlsoLZPeE",
-  "https://www.youtube.com/watch?v=2cjRDgfGfRM"
+  {
+   "url": "https://www.youtube.com/watch?v=u6zlsoLZPeE",
+   "titulo": "Rotación - Movimientos en el plano",
+   "canal": "Profe Laura Buitrago - Matemáticas",
+   "guia": "Explica el algoritmo o concepto de 'geometría y movimientos' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-4/datos": [
-  "https://www.youtube.com/watch?v=xrcwzG-Vsf0",
-  "https://www.youtube.com/watch?v=_JXiw242_t4"
+  {
+   "url": "https://www.youtube.com/watch?v=_JXiw242_t4",
+   "titulo": "COMO CALCULAR LA MODA DE UN CONJUNTO DE DATOS Super facil - Para princ",
+   "canal": "Daniel Carreón",
+   "guia": "Explica el algoritmo o concepto de 'variación, datos y azar' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/potencias": [
-  "https://www.youtube.com/watch?v=cWjv8JcdBck",
-  "https://www.youtube.com/watch?v=_9SYCAbh5oA"
+  {
+   "url": "https://www.youtube.com/watch?v=cWjv8JcdBck",
+   "titulo": "POTENCIAS, CUADRADOS Y CUBOS",
+   "canal": "Marcos Otero",
+   "guia": "Explica el algoritmo o concepto de 'potencias y números primos' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/orden": [
-  "https://www.youtube.com/watch?v=-n93oi0VJKA",
-  "https://www.youtube.com/watch?v=UbqjPCAjUfg"
+  {
+   "url": "https://www.youtube.com/watch?v=-n93oi0VJKA",
+   "titulo": "Operaciones combinadas para niños: el orden de las operaciones y los p",
+   "canal": "Fichas Educativas",
+   "guia": "Explica el algoritmo o concepto de 'orden de las operaciones' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/fracciones": [
-  "https://www.youtube.com/watch?v=i5dEajOdaZY",
-  "https://www.youtube.com/watch?v=nyBjdIqlC2c"
+  {
+   "url": "https://www.youtube.com/watch?v=i5dEajOdaZY",
+   "titulo": "SUMAR FRACCIONES Y DECIMALES Super facil",
+   "canal": "Daniel Carreón",
+   "guia": "Explica el algoritmo o concepto de 'sumar fracciones y pasar a decimal' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/proporcion": [
-  "https://www.youtube.com/watch?v=TyLl03BXNps",
-  "https://www.youtube.com/watch?v=pM2zZlSGTWI"
+  {
+   "url": "https://www.youtube.com/watch?v=pM2zZlSGTWI",
+   "titulo": "Porcentajes para niños % - ¿Qué es un porcentaje? - Matemáticas para n",
+   "canal": "Smile and Learn - Español",
+   "guia": "Explica el algoritmo o concepto de 'razones y proporcionalidad' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/volumen": [
-  "https://www.youtube.com/watch?v=np7lvxEF_08",
-  "https://www.youtube.com/watch?v=i0bHMCIiRbU"
+  {
+   "url": "https://www.youtube.com/watch?v=np7lvxEF_08",
+   "titulo": "Perímetro, Área y Volumen de figuras geométricas",
+   "canal": "Matemáticas con Juan",
+   "guia": "Explica el algoritmo o concepto de 'perímetro, área y volumen' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/plano": [
-  "https://www.youtube.com/watch?v=od-fDDLPcas",
-  "https://www.youtube.com/watch?v=sUwvON0q9aY"
+  {
+   "url": "https://www.youtube.com/watch?v=od-fDDLPcas",
+   "titulo": "COORDENADAS CARTESIANAS para niños ❌ El plano cartesiano 🏴‍☠️",
+   "canal": "Smile and Learn - Español",
+   "guia": "Explica el algoritmo o concepto de 'plano cartesiano y cuerpos' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/variacion": [
-  "https://www.youtube.com/watch?v=a0M6DQz5Ums",
-  "https://www.youtube.com/watch?v=zLRBDKrFas0"
+  {
+   "url": "https://www.youtube.com/watch?v=zLRBDKrFas0",
+   "titulo": "Tablas de Entrada y Salida / Multiplicación y Sumas",
+   "canal": "STEAMspirations",
+   "guia": "Explica el algoritmo o concepto de 'patrones, operaciones nuevas y ecuaciones' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ],
  "matematicas-5/datos": [
-  "https://www.youtube.com/watch?v=BWLIh4Pp2Ks",
-  "https://www.youtube.com/watch?v=dfxCsCZ1c3A"
+  {
+   "url": "https://www.youtube.com/watch?v=BWLIh4Pp2Ks",
+   "titulo": "🔴  MEDIA Aritmética, MODA y MEDIANA de Datos",
+   "canal": "Math2me Kids",
+   "guia": "Explica el algoritmo o concepto de 'media, mediana y probabilidad' con ejemplos resueltos, facilitando la práctica guiada y la corrección de dudas."
+  }
  ]
 }

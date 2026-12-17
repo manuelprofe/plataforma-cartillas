@@ -19,6 +19,7 @@ import { Icono } from './Icono';
 import { base, cargarIndice, cartillaMateriales, useCartillaMateriales } from '../materiales/datos';
 import { navegar } from '../navegacion';
 import { PaginaPensum } from '../pensum/PaginaPensum';
+import { PaginaLaminas } from './BibliotecaLaminas';
 import { RUTA_FICHAS } from '../armador/fichas/ruta';
 import './biblioteca.css';
 
@@ -179,6 +180,9 @@ interface Recurso {
   imagen?: string | null;
   descargables: string[];
   videos: string[];
+  guiaVideo?: string;
+  tituloVideo?: string;
+  canalVideo?: string;
   juego_en_linea?: string | null;
   /** Materiales propios de la plataforma para este tema (plan, láminas, fichas…). */
   internos?: { texto: string; ruta: string }[];
@@ -239,6 +243,7 @@ export function Biblioteca({ resto }: { resto: string[] }) {
   if (parte === 'pensum') return <PaginaPensum />;
   if (parte === 'historia') return <PaginaHistoria />;
   if (parte === 'recursos') return <PaginaRecursos destacar={id} />;
+  if (parte === 'laminas') return <PaginaLaminas />;
   if (parte === 'estrategias' || parte === 'actividades') return <PaginaEstrategias destacar={id} />;
   if (parte === 'doc' && id) return <PaginaDocumento id={id} />;
   return <Inicio />;
@@ -367,6 +372,16 @@ function Inicio() {
           dato={totalRecursos > 0 ? totalRecursos : '—'}
           linea="Fichas, canciones y videos por tema"
           ruta="/docente/biblioteca/recursos"
+        />
+
+        {/* Láminas y fichas listas (Canva) */}
+        <Widget
+          cols={2}
+          ilustracion="recursos"
+          icono="imprimir"
+          titulo="Láminas y fichas"
+          linea="Listas para imprimir, por materia"
+          ruta="/docente/biblioteca/laminas"
         />
 
         {/* Estrategias (pequeño con número) */}
@@ -569,7 +584,7 @@ async function recursosDesdeIndice(): Promise<Recursos> {
   const indice = await cargarIndice();
   const cartilla = cartillaMateriales();
   // Videos por tema (public/biblioteca/videos.json): clave "cartilla/tema" y lista de enlaces de YouTube.
-  const videos: Record<string, string[]> = await fetch(`${import.meta.env.BASE_URL}biblioteca/videos.json`)
+  const videos: Record<string, Array<string | { url: string; guia?: string; titulo?: string; canal?: string }>> = await fetch(`${import.meta.env.BASE_URL}biblioteca/videos.json`)
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}));
   const niveles: Recursos['niveles'] = {};
@@ -582,7 +597,7 @@ async function recursosDesdeIndice(): Promise<Recursos> {
     }
     const internos = [
       { texto: 'Plan de la clase', ruta: `/docente/planear/${encodeURIComponent(t.id)}` },
-      ...t.materiales.map((m) => ({ texto: m.titulo, ruta: `/docente/temas/${encodeURIComponent(t.id)}/${encodeURIComponent(m.id)}` })),
+      ...t.materiales.map((m) => ({ texto: m.titulo.split(' · ')[0], ruta: `/docente/temas/${encodeURIComponent(t.id)}/${encodeURIComponent(m.id)}` })),
       { texto: 'Proyectar el tema', ruta: `/proyectar/${encodeURIComponent(t.id)}` },
       { texto: 'Armar fichas de este tema', ruta: RUTA_FICHAS },
     ];
@@ -593,7 +608,10 @@ async function recursosDesdeIndice(): Promise<Recursos> {
       nota: t.titulo,
       imagen: null,
       descargables: [],
-      videos: videos[`${cartilla}/${t.id}`] ?? [],
+      videos: (videos[`${cartilla}/${t.id}`] ?? []).map((v) => (typeof v === 'string' ? v : v.url)),
+      tituloVideo: (() => { const v = videos[`${cartilla}/${t.id}`]?.[0]; return typeof v === 'object' ? v.titulo : undefined; })(),
+      canalVideo: (() => { const v = videos[`${cartilla}/${t.id}`]?.[0]; return typeof v === 'object' ? v.canal : undefined; })(),
+      guiaVideo: (() => { const v = videos[`${cartilla}/${t.id}`]?.[0]; return typeof v === 'object' ? v.guia : undefined; })(),
       juego_en_linea: null,
       internos,
     });
@@ -673,10 +691,15 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
             );
           }
 
-          return secciones.map(({ clave, nivel, temas }) => (
+          // Si cada unidad trae uno o dos temas, se juntan en una sola cuadrícula (con la unidad como etiqueta) para no dejar huecos.
+          const aplanar = secciones.length > 2 && secciones.every((x) => x.temas.length <= 2);
+          const grupos = aplanar
+            ? [{ clave: 'todos', nivel: { titulo: 'Temas de la cartilla', territorio: '' } as Recursos['niveles'][string], temas: secciones.flatMap((x) => x.temas) }]
+            : secciones;
+          return grupos.map(({ clave, nivel, temas }) => (
             <section key={clave} className="bib-nivel">
               <h2>{nivel.titulo}</h2>
-              <p className="meta">{nivel.territorio}</p>
+              {nivel.territorio && <p className="meta">{nivel.territorio}</p>}
               {(nivel.importancia || nivel.pensum || nivel.evidencia) && (
                 <dl className="bib-pensum">
                   {nivel.importancia && (<><dt>Meta</dt><dd>{nivel.importancia}</dd></>)}
@@ -690,6 +713,9 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
                   const guardado = tiene(gid);
                   return (
                     <article key={r.id} id={`tema-${r.id}`} className={`bib-tema${destacar === r.id ? ' bib-tema--destacado' : ''}`}>
+                      {aplanar && r.nivel && d.niveles[r.nivel] && (
+                        <p className="meta bib-tema__unidad">{d.niveles[r.nivel!].titulo}{d.niveles[r.nivel!].territorio ? ` · ${d.niveles[r.nivel!].territorio}` : ''}</p>
+                      )}
                       <div className="bib-tema__cabeza">
                         {r.imagen && <img src={base() + r.imagen} alt="" loading="lazy" />}
                         <div>
@@ -712,6 +738,12 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
                             );
                           })}
                         </ul>
+                      )}
+                      {r.videos.length > 0 && (r.tituloVideo || r.guiaVideo) && (
+                        <div className="bib-videonota">
+                          {r.tituloVideo && <strong>{r.tituloVideo.slice(0, 80)}{r.canalVideo ? ` · ${r.canalVideo}` : ''}</strong>}
+                          {r.guiaVideo && <span>{r.guiaVideo}</span>}
+                        </div>
                       )}
                       <ul className="bib-enlaces">
                         {(r.internos ?? []).map((i) => (

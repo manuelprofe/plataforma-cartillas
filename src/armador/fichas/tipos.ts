@@ -18,7 +18,11 @@ export type TipoFichaId =
   | 'unir-puntos'
   | 'completar-palabra'
   | 'colorear-clave'
-  | 'texto-punteado';
+  | 'texto-punteado'
+  // Pasatiempos
+  | 'sopa-letras'
+  | 'laberinto'
+  | 'ordenar-letras';
 
 export type Dificultad = 'basica' | 'media' | 'alta';
 export type OperacionMate = 'suma' | 'resta' | 'mixta';
@@ -357,6 +361,8 @@ export interface FichaColorearClave extends FichaBase {
   filas: number;
   clave: EntradaClaveColor[];
   celdas: number[];
+  /** Qué figura aparece al pintar el mosaico (solo se muestra en la hoja de respuestas). */
+  figura?: string;
 }
 
 export interface FilaTextoPunteado {
@@ -373,7 +379,53 @@ export interface FichaTextoPunteado extends FichaBase {
   filas: FilaTextoPunteado[];
 }
 
+// ---------------------------------------------------------------- Pasatiempos
+
+export interface PalabraSopa {
+  /** Palabra tal como se muestra en la lista. */
+  texto: string;
+  /** Fila y columna de la primera letra y dirección (dr, dc) en la cuadrícula. */
+  r: number;
+  c: number;
+  dr: number;
+  dc: number;
+}
+
+export interface FichaSopaLetras extends FichaBase {
+  tipo: 'sopa-letras';
+  tam: number;
+  /** Letras de la cuadrícula en mayúscula, fila por fila. */
+  grilla: string[][];
+  palabras: PalabraSopa[];
+}
+
+export interface FichaLaberinto extends FichaBase {
+  tipo: 'laberinto';
+  columnas: number;
+  filas: number;
+  /** Muros de cada casilla (N=1, E=2, S=4, O=8), en orden de fila. */
+  muros: number[];
+  /** Casillas del camino correcto, de la entrada a la salida (se ve en la hoja de respuestas). */
+  camino: number[];
+  metaRuta?: string;
+}
+
+export interface ItemOrdenarLetras {
+  id: string;
+  dibujoRuta?: string;
+  palabra: string;
+  revueltas: string[];
+}
+
+export interface FichaOrdenarLetras extends FichaBase {
+  tipo: 'ordenar-letras';
+  items: ItemOrdenarLetras[];
+}
+
 export type FichaGenerada =
+  | FichaSopaLetras
+  | FichaLaberinto
+  | FichaOrdenarLetras
   | FichaTrazarNumeros
   | FichaContarEscribir
   | FichaSumasRestas

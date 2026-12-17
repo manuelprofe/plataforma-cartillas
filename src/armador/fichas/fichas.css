@@ -120,6 +120,16 @@
   .fichas-previa {
     position: sticky;
     top: calc(var(--alto-barra) + var(--e-4));
+    /* Siempre cabe en la pantalla: la hoja se ajusta al alto disponible y, si hace falta, la columna tiene su propio scroll. */
+    max-height: calc(100dvh - var(--alto-barra) - 2 * var(--e-4));
+    overflow-y: auto;
+    align-self: start;
+  }
+  .ficha-vista__lienzo {
+    max-height: calc(100dvh - var(--alto-barra) - 300px);
+    min-height: 240px;
+    width: auto;
+    max-width: 100%;
   }
 }
 
@@ -1382,6 +1392,9 @@
   max-width: 920px;
 }
 .ficha-vista__hoja {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   background: #fff;
   border: 1px solid var(--a-linea-fuerte);
   border-radius: 6px;

@@ -49,6 +49,10 @@ async function precargarImagenes(
     for (const p of ficha.pares) if (p.izqDibujoRuta) rutas.add(p.izqDibujoRuta);
   } else if (ficha.tipo === 'completar-palabra') {
     for (const it of ficha.items) if (it.dibujoRuta) rutas.add(it.dibujoRuta);
+  } else if (ficha.tipo === 'ordenar-letras') {
+    for (const it of ficha.items) if (it.dibujoRuta) rutas.add(it.dibujoRuta);
+  } else if (ficha.tipo === 'laberinto') {
+    if (ficha.metaRuta) rutas.add(ficha.metaRuta);
   }
 
   const entradas = await Promise.all([...rutas].map(async (r) => [r, await cargarImagen(r)] as const));
@@ -209,6 +213,17 @@ function dibujarFormaClave(ctx: CanvasRenderingContext2D, forma: FormaClave, cx:
   }
   ctx.stroke();
   ctx.restore();
+}
+
+/** Mayor tamaño de letra (hasta `tam`) con el que todos los textos caben en `anchoMax`. */
+function tamComun(ctx: CanvasRenderingContext2D, textos: string[], peso: number, familia: string, tam: number, anchoMax: number, minimo: number): number {
+  let t = Math.round(tam);
+  const cabe = () => {
+    ctx.font = `${peso} ${t}px ${familia}`;
+    return textos.every((x) => ctx.measureText(x).width <= anchoMax);
+  };
+  while (t > minimo && !cabe()) t -= 2;
+  return t;
 }
 
 function ajustarFuente(
@@ -1051,6 +1066,15 @@ function pintarPagina(
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
+        if (c.oculto && !ficha.conRespuestas) {
+          ctx.fillStyle = '#c4c4c4';
+          ctx.font = `700 ${Math.round(r * 0.62)}px Andika, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('?', cx, cy + 2);
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+        }
         if (!c.oculto || ficha.conRespuestas) {
           ctx.fillStyle = '#111111';
           ctx.font = `700 ${Math.round(r * (c.valor.length > 3 ? 0.46 : 0.62))}px Andika, sans-serif`;
@@ -1070,9 +1094,11 @@ function pintarPagina(
       ficha.series.forEach((serie, si) => {
         const ocupado = 34 + hBox + (tren ? 34 : 0);
         const by = yIni + si * hBloque + (hBloque - ocupado) / 2;
-        ctx.fillStyle = '#444444';
-        ctx.font = '700 24px Outfit, sans-serif';
-        ctx.fillText(serie.etiqueta, MARGEN, by);
+        ctx.fillStyle = '#222222';
+        ctx.font = '700 28px Outfit, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(serie.etiqueta, MARGEN + anchoUtil, by);
+        ctx.textAlign = 'left';
         const m = serie.casillas.length;
         const gap = tren ? 22 : 16;
         const wBox = (anchoUtil - gap * (m - 1)) / Math.max(1, m);
@@ -1085,6 +1111,14 @@ function pintarPagina(
           ctx.moveTo(MARGEN + wBox * 0.5, cy + hBox * 0.62);
           ctx.lineTo(MARGEN + anchoUtil - wBox * 0.5, cy + hBox * 0.62);
           ctx.stroke();
+        }
+        const paso = Number(String(serie.casillas[1]?.valor).replace(',', '.')) - Number(String(serie.casillas[0]?.valor).replace(',', '.'));
+        if (Number.isFinite(paso) && paso !== 0 && serie.casillas.length > 1) {
+          ctx.fillStyle = '#222222';
+          ctx.font = '700 30px Outfit, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${paso > 0 ? '+' : ''}${paso}`, MARGEN + wBox + gap / 2, cy - 36);
+          ctx.textAlign = 'left';
         }
         serie.casillas.forEach((c, ci) => {
           const bx = MARGEN + ci * (wBox + gap);
@@ -1107,6 +1141,15 @@ function pintarPagina(
               ctx.fill();
               ctx.stroke();
             }
+          }
+          if (c.oculto && !ficha.conRespuestas) {
+            ctx.fillStyle = '#c4c4c4';
+            ctx.font = `700 ${Math.round(Math.min(72, hBox * 0.44, wBox * 0.5))}px Andika, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('?', bx + wBox / 2, cy + hBox / 2 + 2);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
           }
           if (!c.oculto || ficha.conRespuestas) {
             ctx.fillStyle = '#111111';
@@ -1216,6 +1259,9 @@ function pintarPagina(
     ctx.lineWidth = 2;
     ctx.strokeRect(MARGEN, y, anchoUtil, hBarra);
     const wItem = (anchoUtil - 24) / colsClave;
+    // Un solo tamaño de letra para todos los rótulos de la clave y del mosaico.
+    const tamRotulo = tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 700, 'Andika, sans-serif', 32, wItem - 100, 18);
+    const tamCelda = (lado: number) => tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 700, 'Andika, sans-serif', Math.min(46, lado * 0.34), lado - 14, 14);
     ficha.clave.forEach((c, i) => {
       const ix = MARGEN + 12 + (i % colsClave) * wItem;
       const iy = y + 12 + Math.floor(i / colsClave) * hEntrada;
@@ -1231,21 +1277,36 @@ function pintarPagina(
         xTexto = ix + 148;
       }
       ctx.fillStyle = '#111111';
-      const rotulo = c.forma ? c.colorNombre : `${c.etiqueta}: ${c.colorNombre}`;
-      ajustarFuente(ctx, rotulo, 700, 'Andika, sans-serif', 28, ix + wItem - xTexto - 8, 16);
       ctx.textBaseline = 'middle';
-      ctx.fillText(rotulo, xTexto, cyE + 2);
+      if (c.forma) {
+        ajustarFuente(ctx, c.colorNombre, 700, 'Andika, sans-serif', 28, ix + wItem - xTexto - 8, 16);
+        ctx.fillText(c.colorNombre, xTexto, cyE + 2);
+      } else {
+        // Letra de la casilla (igual tamaño en toda la clave) y, debajo, el nombre del color.
+        ctx.font = `700 ${tamRotulo}px Andika, sans-serif`;
+        ctx.fillText(c.etiqueta, xTexto, cyE - 12);
+        ctx.fillStyle = '#444444';
+        ctx.font = '600 24px Outfit, sans-serif';
+        ctx.fillText(c.colorNombre, xTexto, cyE + 24);
+      }
       ctx.textBaseline = 'top';
     });
 
     // Mosaico: ocupa todo el espacio que queda, con casillas cuadradas
     const yMosaico = y + hBarra + 30;
-    const altoMosaico = yFin - yMosaico;
+    const altoMosaico = yFin - yMosaico - (ficha.conRespuestas && ficha.figura ? 46 : 0);
     const lado = Math.min(anchoUtil / ficha.columnas, altoMosaico / ficha.filas);
     const wMosaico = lado * ficha.columnas;
     const hMosaico = lado * ficha.filas;
     const ox = MARGEN + (anchoUtil - wMosaico) / 2;
     const oy = yMosaico + (altoMosaico - hMosaico) / 2;
+    if (ficha.conRespuestas && ficha.figura) {
+      ctx.fillStyle = '#111111';
+      ctx.font = '700 30px Outfit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Figura que aparece: ${ficha.figura}`, MARGEN + anchoUtil / 2, oy + hMosaico + 12);
+      ctx.textAlign = 'left';
+    }
     ficha.celdas.forEach((claveIdx, idx) => {
       const col = idx % ficha.columnas;
       const fil = Math.floor(idx / ficha.columnas);
@@ -1263,10 +1324,157 @@ function pintarPagina(
         dibujarFormaClave(ctx, entrada.forma, cx + lado / 2, cy + lado / 2, lado * 0.3);
       } else {
         ctx.fillStyle = '#111111';
-        ajustarFuente(ctx, entrada.etiqueta, 700, 'Andika, sans-serif', Math.min(46, lado * 0.34), lado - 14, 14);
+        ctx.font = `700 ${tamCelda(lado)}px Andika, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(entrada.etiqueta, cx + lado / 2, cy + lado / 2 + 2);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+      }
+    });
+  } else if (ficha.tipo === 'sopa-letras') {
+    const n = ficha.tam;
+    const nPal = ficha.palabras.length;
+    const colsLista = anchoUtil > 1000 ? 3 : 2;
+    const filasLista = Math.ceil(nPal / colsLista);
+    const hFilaLista = 50;
+    const hLista = filasLista * hFilaLista + 28;
+    const lado = Math.min(anchoUtil / n, (altoCuerpo - hLista - 24) / n);
+    const ox = MARGEN + (anchoUtil - lado * n) / 2;
+    const oy = y;
+    ctx.save();
+    ctx.strokeStyle = '#9a9a9a';
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i <= n; i++) {
+      ctx.beginPath(); ctx.moveTo(ox + i * lado, oy); ctx.lineTo(ox + i * lado, oy + n * lado); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox, oy + i * lado); ctx.lineTo(ox + n * lado, oy + i * lado); ctx.stroke();
+    }
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = 3.2;
+    ctx.strokeRect(ox, oy, n * lado, n * lado);
+    ctx.restore();
+    if (ficha.conRespuestas) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineWidth = lado * 0.7;
+      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+      for (const p of ficha.palabras) {
+        const len = p.texto.length;
+        ctx.beginPath();
+        ctx.moveTo(ox + (p.c + 0.5) * lado, oy + (p.r + 0.5) * lado);
+        ctx.lineTo(ox + (p.c + p.dc * (len - 1) + 0.5) * lado, oy + (p.r + p.dr * (len - 1) + 0.5) * lado);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.fillStyle = '#111111';
+    ctx.font = `700 ${Math.round(lado * 0.58)}px Andika, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) ctx.fillText(ficha.grilla[r][c], ox + (c + 0.5) * lado, oy + (r + 0.5) * lado + 2);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    // Lista de palabras para buscar
+    const yLista = oy + n * lado + 26;
+    const wCol = anchoUtil / colsLista;
+    ficha.palabras.forEach((p, i) => {
+      const col = Math.floor(i / filasLista);
+      const fil = i % filasLista;
+      const lx = MARGEN + col * wCol + 12;
+      const ly = yLista + fil * hFilaLista;
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(lx, ly + 6, 28, 28);
+      ctx.fillStyle = '#111111';
+      ajustarFuente(ctx, p.texto.toUpperCase(), 700, 'Andika, sans-serif', 32, wCol - 70, 18);
+      ctx.fillText(p.texto.toUpperCase(), lx + 44, ly + 4);
+    });
+  } else if (ficha.tipo === 'laberinto') {
+    const { columnas, filas } = ficha;
+    const lado = Math.min(anchoUtil / columnas, (altoCuerpo - 10) / filas);
+    const ox = MARGEN + (anchoUtil - lado * columnas) / 2;
+    const oy = y + (altoCuerpo - 10 - lado * filas) / 2;
+    const centro = (k: number) => ({ x: ox + ((k % columnas) + 0.5) * lado, y: oy + (Math.floor(k / columnas) + 0.5) * lado });
+    if (ficha.conRespuestas) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+      ctx.lineWidth = Math.max(6, lado * 0.22);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ficha.camino.forEach((k, i) => { const p = centro(k); if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = Math.max(4, Math.min(8, lado * 0.09));
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let k = 0; k < columnas * filas; k++) {
+      const x0 = ox + (k % columnas) * lado;
+      const y0 = oy + Math.floor(k / columnas) * lado;
+      const m = ficha.muros[k];
+      // Entrada (arriba a la izquierda) y salida (abajo a la derecha) quedan abiertas hacia afuera.
+      if (m & 1 && k !== 0) { ctx.moveTo(x0, y0); ctx.lineTo(x0 + lado, y0); }
+      if (m & 8) { ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 + lado); }
+      if (m & 2 && k !== columnas * filas - 1) { ctx.moveTo(x0 + lado, y0); ctx.lineTo(x0 + lado, y0 + lado); }
+      if (m & 4) { ctx.moveTo(x0, y0 + lado); ctx.lineTo(x0 + lado, y0 + lado); }
+    }
+    ctx.stroke();
+    ctx.restore();
+    const ini = centro(0);
+    const fin = centro(columnas * filas - 1);
+    const imgIni = imagenes.get(ficha.personajeRuta);
+    if (imgIni) dibujarImagenAjustada(ctx, imgIni, ini.x - lado * 0.45, ini.y - lado * 0.45, lado * 0.9, lado * 0.9, ficha.ahorrarTinta);
+    const imgMeta = ficha.metaRuta ? imagenes.get(ficha.metaRuta) : undefined;
+    if (imgMeta) dibujarImagenAjustada(ctx, imgMeta, fin.x - lado * 0.45, fin.y - lado * 0.45, lado * 0.9, lado * 0.9, true);
+    ctx.fillStyle = '#111111';
+    ctx.font = '700 26px Outfit, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('ENTRADA', ox, oy - 2 < y ? y : oy - 30);
+    ctx.textAlign = 'right';
+    ctx.fillText('META', ox + columnas * lado, oy + filas * lado + 4);
+    ctx.textAlign = 'left';
+  } else if (ficha.tipo === 'ordenar-letras') {
+    const n = Math.max(1, ficha.items.length);
+    const hFila = Math.min(300, altoCuerpo / n);
+    const tamImg = Math.min(hFila - 28, 200);
+    ficha.items.forEach((it, i) => {
+      const fy = y + i * hFila;
+      ctx.strokeStyle = '#888888';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(MARGEN, fy + hFila - 4);
+      ctx.lineTo(MARGEN + anchoUtil, fy + hFila - 4);
+      ctx.stroke();
+      const img = it.dibujoRuta ? imagenes.get(it.dibujoRuta) : undefined;
+      if (img) dibujarImagenAjustada(ctx, img, MARGEN + 8, fy + (hFila - tamImg) / 2, tamImg, tamImg, true);
+      const xIni = MARGEN + tamImg + 40;
+      const wDisp = MARGEN + anchoUtil - xIni;
+      const len = it.palabra.length;
+      const lado = Math.min(92, (wDisp - (len - 1) * 12) / len, (hFila - 50) / 2);
+      const xCentrado = xIni + (wDisp - (len * lado + (len - 1) * 12)) / 2;
+      const yArriba = fy + hFila / 2 - lado - 12;
+      const yAbajo = fy + hFila / 2 + 12;
+      for (let k = 0; k < len; k++) {
+        const bx = xCentrado + k * (lado + 12);
+        // Letras revueltas (con fondo) y casillas vacías para escribir la palabra
+        ctx.fillStyle = ficha.ahorrarTinta ? '#eeeeee' : '#fef9c3';
+        ctx.fillRect(bx, yArriba, lado, lado);
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 2.6;
+        ctx.strokeRect(bx, yArriba, lado, lado);
+        ctx.fillStyle = '#111111';
+        ctx.font = `700 ${Math.round(lado * 0.6)}px Andika, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(it.revueltas[k], bx + lado / 2, yArriba + lado / 2 + 2);
+        ctx.save();
+        ctx.setLineDash([7, 5]);
+        ctx.strokeRect(bx, yAbajo, lado, lado);
+        ctx.restore();
+        if (ficha.conRespuestas) ctx.fillText(it.palabra[k], bx + lado / 2, yAbajo + lado / 2 + 2);
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
       }

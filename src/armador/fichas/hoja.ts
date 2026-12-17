@@ -131,6 +131,12 @@ export function capacidadDeHoja(
       }
       return rango(bruto(ALTO_MIN_EJERCICIO[tipo]!, opciones?.modoSecuencia === 'anterior-siguiente' ? 2 : 1), 1);
     }
+    case 'sopa-letras': {
+      const llena = Math.max(5, Math.min(12, Math.round(alto / 125)));
+      return { min: 3, max: 14, llena };
+    }
+    case 'ordenar-letras':
+      return rango(bruto(210), 2);
     case 'colorear-clave':
       return rango(Math.max(3, Math.min(10, Math.floor(ancho / 120))), 3);
     default:

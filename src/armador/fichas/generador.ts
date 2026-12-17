@@ -43,6 +43,11 @@ import type {
   SerieSecuencia,
   SiluetaPuntosId,
   TipoFichaId,
+  FichaSopaLetras,
+  FichaLaberinto,
+  FichaOrdenarLetras,
+  ItemOrdenarLetras,
+  PalabraSopa,
 } from './tipos';
 
 export interface SiluetaPuntosDef {
@@ -148,6 +153,28 @@ export const TIPOS_FICHA: readonly DefinicionTipoFicha[] = [
     materias: ['Español', 'Matemáticas', 'Inglés'],
     nombre: 'Texto punteado',
     descripcion: 'Letras, números o palabras en puntos o trazo fantasma para repasar',
+  },
+  // Pasatiempos
+  {
+    id: 'sopa-letras',
+    materia: 'Español',
+    materias: ['Español', 'Inglés', 'Matemáticas', 'Artística'],
+    nombre: 'Sopa de letras',
+    descripcion: 'Palabras del tema escondidas en una cuadrícula de letras, con la lista para buscar',
+  },
+  {
+    id: 'laberinto',
+    materia: 'Artística',
+    materias: ['Artística', 'Matemáticas', 'Español', 'Inglés'],
+    nombre: 'Laberinto',
+    descripcion: 'Un camino para llegar a la meta; más sencillo o más enredado según el nivel',
+  },
+  {
+    id: 'ordenar-letras',
+    materia: 'Español',
+    materias: ['Español', 'Inglés'],
+    nombre: 'Ordena las letras',
+    descripcion: 'Letras revueltas con el dibujo de la palabra para ordenarlas y escribirla',
   },
 ];
 
@@ -1131,17 +1158,17 @@ function construirSerie(
   azar: () => number,
 ): SerieSecuencia {
   const n = valores.length;
-  const proporcion = dificultad === 'basica' ? 0.35 : dificultad === 'media' ? 0.5 : 0.62;
-  const maxHuecos = Math.max(2, Math.min(n - 2, Math.round(n * proporcion)));
-  // Dejamos el primer y al menos un valor intermedio visibles para deducir el paso.
-  const indicesCandidatos: number[] = [];
-  for (let i = 1; i < n; i++) indicesCandidatos.push(i);
-  const ocultos = new Set(barajar(indicesCandidatos, azar).slice(0, maxHuecos));
-  // Asegura que al menos 2 casillas queden visibles
-  if (n - ocultos.size < 2 && ocultos.size > 0) {
-    const lista = [...ocultos];
-    const ultimo = lista[lista.length - 1];
-    ocultos.delete(ultimo);
+  // Pocos huecos y claros: los dos primeros números siempre se ven (así se descubre el paso) y,
+  // salvo en dificultad alta, nunca hay dos casillas vacías seguidas.
+  const proporcion = dificultad === 'basica' ? 0.3 : dificultad === 'media' ? 0.4 : 0.5;
+  const maxHuecos = Math.max(1, Math.min(n - 3, Math.round(n * proporcion)));
+  const candidatos: number[] = [];
+  for (let i = 2; i < n; i++) candidatos.push(i);
+  const ocultos = new Set<number>();
+  for (const i of barajar(candidatos, azar)) {
+    if (ocultos.size >= maxHuecos) break;
+    if (dificultad !== 'alta' && (ocultos.has(i - 1) || ocultos.has(i + 1))) continue;
+    ocultos.add(i);
   }
   return {
     etiqueta,
@@ -1198,9 +1225,10 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
     if (grado === 0) {
       // Transición: 1 al 20 de 1 en 1
       const inicioMax = Math.max(1, 20 - longitud + 1);
-      const inicio = s === 0 ? 1 : entero(azar, 1, inicioMax);
+      // Cada tren empieza donde sigue el anterior (1, 7, 13...), sin saltos al azar.
+      const inicio = 1 + ((s * longitud) % inicioMax);
       valores = Array.from({ length: longitud }, (_, i) => String(inicio + i));
-      etiqueta = 'De 1 en 1';
+      etiqueta = 'Va de 1 en 1';
     } else if (grado === 1) {
       // 1.°: hasta 100 (de 1 en 1, o de 2 en 2 / 10 en 10 en dificultad alta)
       const paso = op.dificultad === 'alta' && s % 2 === 1 ? (s === 1 ? 2 : 10) : 1;
@@ -1252,7 +1280,9 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
   return {
     tipo: 'secuencia-numerica',
     titulo: tituloModo,
-    consigna: 'Descubre de cuánto en cuánto avanza cada secuencia y escribe los números que faltan en las casillas vacías.',
+    consigna: modo === 'tren'
+      ? 'Lee los números de cada tren de izquierda a derecha, descubre cómo van cambiando y escribe el número que falta en cada vagón vacío.'
+      : 'Lee los números de izquierda a derecha, descubre cómo van cambiando y escribe el número que falta en cada casilla vacía.',
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,
@@ -1479,13 +1509,17 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
   };
 }
 
-const PALETA_CLAVE: { nombre: string; hex: string }[] = [
-  { nombre: 'Rojo', hex: '#ef4444' },
-  { nombre: 'Azul', hex: '#3b82f6' },
-  { nombre: 'Amarillo', hex: '#facc15' },
-  { nombre: 'Verde', hex: '#22c55e' },
-  { nombre: 'Naranja', hex: '#f97316' },
-];
+const COLORES_CLAVE: Record<string, string> = {
+  Rojo: '#ef4444',
+  Azul: '#3b82f6',
+  Amarillo: '#facc15',
+  Verde: '#22c55e',
+  Naranja: '#f97316',
+  Celeste: '#38bdf8',
+  Morado: '#a855f7',
+  Rosado: '#ec4899',
+  Café: '#92400e',
+};
 
 const FORMAS_CLAVE: { forma: FormaClave; etiqueta: string }[] = [
   { forma: 'circulo', etiqueta: 'Círculo' },
@@ -1495,74 +1529,76 @@ const FORMAS_CLAVE: { forma: FormaClave; etiqueta: string }[] = [
   { forma: 'hexagono', etiqueta: 'Hexágono' },
 ];
 
+/** Mosaico con diseño: cada dígito es el color (posición en `colores`); al pintarlo aparece la figura. */
+interface DisenoMosaico {
+  nombre: string;
+  colores: string[];
+  filas: string[];
+}
+
+const DISENOS_MOSAICO: DisenoMosaico[] = [
+  { nombre: 'una casa', colores: ['Celeste', 'Rojo', 'Amarillo', 'Verde'], filas: ['001100', '011110', '111111', '022220', '023320', '023320'] },
+  { nombre: 'un corazón', colores: ['Azul', 'Rojo', 'Amarillo'], filas: ['011011', '121111', '111111', '011110', '001100', '000000'] },
+  { nombre: 'una flor', colores: ['Celeste', 'Rojo', 'Amarillo', 'Verde'], filas: ['00011000', '01011010', '00122100', '00122100', '01011010', '00033000', '03033000', '00033000'] },
+  { nombre: 'un árbol', colores: ['Celeste', 'Verde', 'Café', 'Rojo'], filas: ['00011000', '00111100', '01131110', '01111310', '11111111', '00022000', '00022000', '11122111'] },
+  { nombre: 'un barco', colores: ['Celeste', 'Rojo', 'Amarillo', 'Azul'], filas: ['00020000', '00022000', '00022200', '00022220', '00010000', '01111110', '33111133', '33333333'] },
+  { nombre: 'una casa grande', colores: ['Celeste', 'Rojo', 'Amarillo', 'Café', 'Azul'], filas: ['0000110000', '0001111000', '0011111100', '0111111110', '1111111111', '0222222220', '0242222420', '0222332220', '0222332220', '0222332220'] },
+  { nombre: 'una mariposa', colores: ['Celeste', 'Morado', 'Rosado', 'Café', 'Amarillo'], filas: ['0003003000', '0000330000', '0111331110', '1141331411', '1111331111', '0111331110', '0022332200', '0222332220', '0222332220', '0022332200'] },
+];
+
 function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaColorearClave {
   const azar = crearAzar(op.semilla + 199);
   const modo = op.modoClave;
-  const maxColumnas = modo === 'palabras' ? 5 : modo === 'silabas' ? 7 : modo === 'numeros' ? 8 : 12;
-  const columnasMosaico = Math.max(3, Math.min(maxColumnas, op.cantidad || (op.dificultad === 'basica' ? 4 : op.dificultad === 'media' ? 5 : 6)));
-  const filasMosaico = Math.max(3, Math.min(14, Math.round(columnasMosaico * Math.max(0.5, Math.min(2.2, op.aspectoCuerpo - 0.18)))));
-  const numColores = op.dificultad === 'basica' ? 3 : op.dificultad === 'media' ? 4 : 5;
+  const columnasPedidas = Math.max(3, Math.min(12, op.cantidad || (op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 8 : 10)));
   const grado = contexto.grado;
 
-  let clave: EntradaClaveColor[] = [];
+  // Elige el diseño de tamaño más cercano al pedido; con «Otra igual» rota entre los del mismo tamaño.
+  const distancia = (d: DisenoMosaico) => Math.abs(d.filas[0].length - columnasPedidas);
+  const mejor = Math.min(...DISENOS_MOSAICO.map(distancia));
+  const candidatos = DISENOS_MOSAICO.filter((d) => distancia(d) === mejor && (op.dificultad !== 'basica' || d.colores.length <= 4));
+  const lista = candidatos.length > 0 ? candidatos : DISENOS_MOSAICO.filter((d) => distancia(d) === mejor);
+  const diseno = lista[Math.abs(op.semilla - 1) % lista.length];
+  const n = diseno.colores.length;
+  const filasMosaico = diseno.filas.length;
+  const columnasMosaico = diseno.filas[0].length;
 
+  // Qué lleva cada color de la clave según el modo de la ficha.
+  let rotulos: { etiqueta: string; forma?: FormaClave }[] = [];
   if (modo === 'figuras') {
-    clave = FORMAS_CLAVE.slice(0, numColores).map((f, i) => ({
-      etiqueta: f.etiqueta,
-      colorNombre: PALETA_CLAVE[i].nombre,
-      colorHex: PALETA_CLAVE[i].hex,
-      forma: f.forma,
-    }));
+    rotulos = FORMAS_CLAVE.slice(0, n).map((f) => ({ etiqueta: f.etiqueta, forma: f.forma }));
   } else if (modo === 'silabas') {
     const letrasTema = extraerLetrasDelTema(contexto).filter((l) => !['a', 'e', 'i', 'o', 'u'].includes(l));
     const cons = letrasTema[0] ?? ['m', 'p', 's', 'l', 't'][op.semilla % 5];
-    const sils = ['a', 'e', 'i', 'o', 'u'].map((v) => `${cons}${v}`);
-    clave = sils.slice(0, numColores).map((sil, i) => ({
-      etiqueta: sil,
-      colorNombre: PALETA_CLAVE[i].nombre,
-      colorHex: PALETA_CLAVE[i].hex,
-    }));
+    rotulos = ['a', 'e', 'i', 'o', 'u'].slice(0, n).map((v) => ({ etiqueta: `${cons}${v}` }));
   } else if (modo === 'numeros') {
     const base = grado === 0 ? [1, 2, 3, 4, 5] : grado === 1 ? [10, 20, 30, 40, 50] : [2, 4, 6, 8, 10];
     const mult = grado >= 3 ? [3, 6, 9, 12, 15] : base;
-    clave = mult.slice(0, numColores).map((num, i) => ({
-      etiqueta: String(num),
-      colorNombre: PALETA_CLAVE[i].nombre,
-      colorHex: PALETA_CLAVE[i].hex,
-    }));
+    rotulos = mult.slice(0, n).map((num) => ({ etiqueta: String(num) }));
   } else {
+    // Palabras sueltas y cortas del tema; si faltan, se completan en el mismo idioma de la materia.
+    const esIng = contexto.materia === 'Inglés';
     const palabrasTema = contexto.palabras
-      .map((p) => (contexto.materia === 'Inglés' ? p.en : p.es || p.en).trim())
-      .filter((w) => w.length >= 2 && w.length <= 10);
+      .map((p) => (esIng ? p.en : p.es || p.en).trim())
+      .filter((w) => w.length >= 2 && w.length <= 8 && !/\s/.test(w) && !/[…\.]/.test(w));
     const respaldo = barajar(DIBUJOS_OBJETOS, azar)
-      .map((o) => o.es)
-      .filter((w) => w.length <= 8);
-    const fuente = [...new Set([...palabrasTema, ...respaldo])].slice(0, numColores);
-    clave = fuente.map((pal, i) => ({
-      etiqueta: pal,
-      colorNombre: PALETA_CLAVE[i].nombre,
-      colorHex: PALETA_CLAVE[i].hex,
-    }));
+      .map((o) => (esIng ? (o.clavesEn[0] ?? '') : o.es))
+      .filter((w) => w.length >= 3 && w.length <= 6 && !/\s|-/.test(w));
+    rotulos = [...new Set([...palabrasTema, ...respaldo])].slice(0, n).map((pal) => ({ etiqueta: pal }));
   }
+  const clave: EntradaClaveColor[] = diseno.colores.map((nombre, i) => ({
+    etiqueta: rotulos[i]?.etiqueta ?? nombre,
+    colorNombre: nombre,
+    colorHex: COLORES_CLAVE[nombre],
+    forma: rotulos[i]?.forma,
+  }));
 
-  // Genera un mosaico simétrico (espejo horizontal) para que al colorear aparezca un patrón bonito.
   const celdas: number[] = [];
-  const mitad = Math.ceil(columnasMosaico / 2);
-  for (let f = 0; f < filasMosaico; f++) {
-    const filaIzq: number[] = [];
-    for (let c = 0; c < mitad; c++) {
-      filaIzq.push(entero(azar, 0, clave.length - 1));
-    }
-    for (let c = 0; c < columnasMosaico; c++) {
-      const idxEspejo = c < mitad ? c : columnasMosaico - 1 - c;
-      celdas.push(filaIzq[idxEspejo]);
-    }
-  }
+  for (const fila of diseno.filas) for (const ch of fila) celdas.push(Number(ch));
 
   return {
     tipo: 'colorear-clave',
-    titulo: `Colorea el mosaico según la clave`,
-    consigna: 'Observa la clave de colores de arriba y colorea cada casilla del mosaico con el color que le corresponde.',
+    titulo: 'Colorea el mosaico según la clave',
+    consigna: 'Mira la clave de arriba y pinta cada casilla del mosaico con el color que le toca. Al terminar descubrirás una figura sorpresa. ¿Qué es?',
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,
@@ -1575,6 +1611,7 @@ function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaC
     filas: filasMosaico,
     clave,
     celdas,
+    figura: diseno.nombre,
   };
 }
 
@@ -1635,6 +1672,205 @@ function generarTextoPunteado(contexto: ContextoTema, op: OpcionesFicha): FichaT
   };
 }
 
+
+// ---------------------------------------------------------------- Pasatiempos
+
+const PALABRAS_RESPALDO: Record<MateriaFicha, string[]> = {
+  Matemáticas: ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'suma', 'resta', 'mitad', 'doble', 'cero', 'decena'],
+  Español: [],
+  Inglés: [],
+  Artística: ['rojo', 'azul', 'verde', 'amarillo', 'color', 'pincel', 'dibujo', 'forma', 'linea', 'punto', 'pintar', 'cuadro', 'figura', 'circulo', 'cuadrado', 'arte'],
+};
+
+function sinTildes(texto: string): string {
+  return texto.normalize('NFD').replace(/[̀-̂̄-ͯ]/g, '').normalize('NFC');
+}
+
+/** Palabras sueltas (3 a 9 letras) del tema para los pasatiempos; si faltan, se completan en el idioma de la materia. */
+function palabrasParaPasatiempo(contexto: ContextoTema, azar: () => number, cuantas: number, maxLetras = 9): { texto: string; dibujoRuta?: string }[] {
+  const esIng = contexto.materia === 'Inglés';
+  const salida: { texto: string; dibujoRuta?: string }[] = [];
+  const vistas = new Set<string>();
+  const agregar = (raw: string, ruta?: string) => {
+    const t = raw.trim().toLowerCase();
+    if (t.length < 3 || t.length > maxLetras || /[^a-záéíóúüñ]/.test(t) || vistas.has(t)) return;
+    vistas.add(t);
+    salida.push({ texto: t, dibujoRuta: ruta });
+  };
+  for (const p of barajar(contexto.palabras, azar)) {
+    const w = esIng ? p.en : p.es || p.en;
+    const d = buscarDibujoParaPalabra(p.en, p.es);
+    agregar(w, d?.ruta);
+  }
+  for (const w of barajar(PALABRAS_RESPALDO[contexto.materia], azar)) agregar(w);
+  if (salida.length < cuantas) {
+    for (const o of barajar(DIBUJOS_OBJETOS, azar)) {
+      agregar(esIng ? (o.clavesEn[0] ?? '') : o.es, o.ruta);
+      if (salida.length >= cuantas + 4) break;
+    }
+  }
+  return salida;
+}
+
+function generarSopaLetras(contexto: ContextoTema, op: OpcionesFicha): FichaSopaLetras {
+  const azar = crearAzar(op.semilla + 211);
+  const cuantas = Math.max(3, Math.min(14, op.cantidad || 8));
+  const grado = contexto.grado;
+  const elegidas = palabrasParaPasatiempo(contexto, azar, cuantas, grado === 0 ? 5 : grado <= 1 ? 6 : 9).slice(0, cuantas);
+  const limpias = elegidas.map((p) => sinTildes(p.texto).toUpperCase());
+  const largo = Math.max(...limpias.map((w) => w.length), 4);
+  const total = limpias.reduce((s, w) => s + w.length, 0);
+  const tam = Math.max(8, Math.min(14, Math.max(largo, Math.ceil(Math.sqrt(total * 2.6)))));
+  const dirs: [number, number][] =
+    op.dificultad === 'basica' ? [[0, 1], [1, 0]] : op.dificultad === 'media' ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [1, -1]];
+
+  const grilla: string[][] = Array.from({ length: tam }, () => Array(tam).fill(''));
+  const colocadas: PalabraSopa[] = [];
+  const orden = elegidas.map((p, i) => ({ p, w: limpias[i] })).sort((a, b) => b.w.length - a.w.length);
+  for (const { p, w } of orden) {
+    let puesta = false;
+    for (let intento = 0; intento < 300 && !puesta; intento++) {
+      const [dr, dc] = dirs[Math.floor(azar() * dirs.length)];
+      const r = Math.floor(azar() * tam);
+      const c = Math.floor(azar() * tam);
+      const rf = r + dr * (w.length - 1);
+      const cf = c + dc * (w.length - 1);
+      if (rf < 0 || rf >= tam || cf < 0 || cf >= tam) continue;
+      let ok = true;
+      for (let k = 0; k < w.length; k++) {
+        const ch = grilla[r + dr * k][c + dc * k];
+        if (ch && ch !== w[k]) { ok = false; break; }
+      }
+      if (!ok) continue;
+      for (let k = 0; k < w.length; k++) grilla[r + dr * k][c + dc * k] = w[k];
+      colocadas.push({ texto: p.texto, r, c, dr, dc });
+      puesta = true;
+    }
+  }
+  const relleno = 'AAAEEEIIOOUBCDFGLMNPRSTV';
+  for (let r = 0; r < tam; r++) for (let c = 0; c < tam; c++) if (!grilla[r][c]) grilla[r][c] = relleno[Math.floor(azar() * relleno.length)];
+
+  return {
+    tipo: 'sopa-letras',
+    titulo: `Sopa de letras · ${contexto.tituloTema}`,
+    consigna:
+      op.dificultad === 'basica'
+        ? 'Busca en la cuadrícula las palabras de la lista. Están escondidas de izquierda a derecha o de arriba hacia abajo. Enciérralas con tu lápiz.'
+        : op.dificultad === 'media'
+          ? 'Busca en la cuadrícula las palabras de la lista. Pueden estar en horizontal, en vertical o en diagonal. Enciérralas con tu lápiz.'
+          : 'Busca en la cuadrícula las palabras de la lista. Pueden estar en cualquier dirección, incluso al revés. Enciérralas con tu lápiz.',
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: false,
+    tam,
+    grilla,
+    palabras: colocadas.sort((a, b) => a.texto.localeCompare(b.texto)),
+  };
+}
+
+function generarLaberinto(contexto: ContextoTema, op: OpcionesFicha): FichaLaberinto {
+  const azar = crearAzar(op.semilla + 223);
+  const columnas = op.dificultad === 'basica' ? 7 : op.dificultad === 'media' ? 10 : 13;
+  const filas = Math.max(5, Math.min(24, Math.floor(columnas * Math.max(0.6, op.aspectoCuerpo || 1.2) * 0.97)));
+  const n = columnas * filas;
+  const muros = Array(n).fill(15);
+  const visitada = Array(n).fill(false);
+  const abrir = (a: number, b: number, bitA: number, bitB: number) => { muros[a] &= ~bitA; muros[b] &= ~bitB; };
+  // Recorrido en profundidad con pila: genera un laberinto con un solo camino entre dos casillas cualesquiera.
+  const pila = [0];
+  visitada[0] = true;
+  while (pila.length) {
+    const a = pila[pila.length - 1];
+    const r = Math.floor(a / columnas);
+    const c = a % columnas;
+    const vecinos: [number, number, number][] = [];
+    if (r > 0 && !visitada[a - columnas]) vecinos.push([a - columnas, 1, 4]);
+    if (c < columnas - 1 && !visitada[a + 1]) vecinos.push([a + 1, 2, 8]);
+    if (r < filas - 1 && !visitada[a + columnas]) vecinos.push([a + columnas, 4, 1]);
+    if (c > 0 && !visitada[a - 1]) vecinos.push([a - 1, 8, 2]);
+    if (!vecinos.length) { pila.pop(); continue; }
+    const [b, bitA, bitB] = vecinos[Math.floor(azar() * vecinos.length)];
+    abrir(a, b, bitA, bitB);
+    visitada[b] = true;
+    pila.push(b);
+  }
+  // Camino de la entrada (arriba a la izquierda) a la salida (abajo a la derecha).
+  const meta = n - 1;
+  const previo = Array(n).fill(-1);
+  const cola = [0];
+  previo[0] = 0;
+  while (cola.length && previo[meta] < 0) {
+    const a = cola.shift()!;
+    const r = Math.floor(a / columnas);
+    const c = a % columnas;
+    const sig: [number, number][] = [[a - columnas, 1], [a + 1, 2], [a + columnas, 4], [a - 1, 8]];
+    for (const [b, bit] of sig) {
+      if (muros[a] & bit) continue;
+      if (b < 0 || b >= n || previo[b] >= 0) continue;
+      if ((bit === 2 && c === columnas - 1) || (bit === 8 && c === 0) || (bit === 1 && r === 0) || (bit === 4 && r === filas - 1)) continue;
+      previo[b] = a;
+      cola.push(b);
+    }
+  }
+  const camino: number[] = [];
+  for (let a = meta; ; a = previo[a]) { camino.unshift(a); if (a === 0) break; }
+  const meta1 = DIBUJOS_OBJETOS.find((o) => o.id === 'cuaderno');
+
+  return {
+    tipo: 'laberinto',
+    titulo: `Laberinto · ${contexto.tituloTema}`,
+    consigna: 'Ayuda a llegar a la meta: empieza en la entrada y traza con tu lápiz un camino sin cruzar las paredes.',
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: false,
+    columnas,
+    filas,
+    muros,
+    camino,
+    metaRuta: meta1?.ruta,
+  };
+}
+
+function generarOrdenarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaOrdenarLetras {
+  const azar = crearAzar(op.semilla + 239);
+  const cuantas = Math.max(2, Math.min(12, op.cantidad || 5));
+  const esIng = contexto.materia === 'Inglés';
+  // Solo palabras que tengan dibujo, para que el niño sepa cuál palabra armar.
+  const candidatas = palabrasParaPasatiempo(contexto, azar, cuantas * 2, 8).filter((p) => p.dibujoRuta);
+  const pool = candidatas.length >= cuantas
+    ? candidatas
+    : [...candidatas, ...barajar(DIBUJOS_OBJETOS, azar)
+        .map((o) => ({ texto: (esIng ? (o.clavesEn[0] ?? '') : o.es).toLowerCase(), dibujoRuta: o.ruta }))
+        .filter((p) => /^[a-záéíóúüñ]{3,8}$/.test(p.texto) && !candidatas.some((c) => c.texto === p.texto))];
+  const items: ItemOrdenarLetras[] = pool.slice(0, cuantas).map((p, i) => {
+    const letras = [...p.texto.toUpperCase()];
+    let rev = barajar(letras, azar);
+    for (let k = 0; k < 6 && rev.join('') === letras.join(''); k++) rev = barajar(letras, azar);
+    return { id: `ol-${i}`, dibujoRuta: p.dibujoRuta, palabra: p.texto.toUpperCase(), revueltas: rev };
+  });
+  return {
+    tipo: 'ordenar-letras',
+    titulo: esIng ? `Unscramble the words · ${contexto.tituloTema}` : 'Ordena las letras y escribe la palabra',
+    consigna: 'Mira el dibujo, ordena las letras revueltas y escribe la palabra en las casillas de abajo, una letra en cada una.',
+    materia: contexto.materia,
+    gradoNombre: contexto.gradoNombre,
+    tituloTema: contexto.tituloTema,
+    personajeRuta: PERSONAJES_ENCABEZADO[contexto.materia],
+    ahorrarTinta: op.ahorrarTinta,
+    conRespuestas: op.conRespuestas,
+    renglonLibre: false,
+    items,
+  };
+}
+
 /** Genera la ficha completa lista para previsualizar, imprimir o descargar en PDF carta. */
 export function generarFicha(contexto: ContextoTema, tipo: TipoFichaId, opciones: OpcionesFicha): FichaGenerada {
   switch (tipo) {
@@ -1666,5 +1902,11 @@ export function generarFicha(contexto: ContextoTema, tipo: TipoFichaId, opciones
       return generarColorearClave(contexto, opciones);
     case 'texto-punteado':
       return generarTextoPunteado(contexto, opciones);
+    case 'sopa-letras':
+      return generarSopaLetras(contexto, opciones);
+    case 'laberinto':
+      return generarLaberinto(contexto, opciones);
+    case 'ordenar-letras':
+      return generarOrdenarLetras(contexto, opciones);
   }
 }

@@ -120,6 +120,8 @@ const ETIQUETA_CANTIDAD: Partial<Record<TipoFichaId, string>> = {
   'completar-palabra': 'Palabras para completar',
   'secuencia-numerica': 'Secuencias en la hoja (o casillas del camino)',
   'colorear-clave': 'Casillas de ancho del mosaico',
+  'sopa-letras': 'Palabras escondidas',
+  'ordenar-letras': 'Palabras para ordenar',
 };
 
 /** Cuántos ejercicios trae realmente la ficha generada (puede ser menos de lo pedido si el tema trae pocos). */
@@ -140,6 +142,10 @@ function contarEjercicios(f: FichaGenerada): number {
       return f.modo === 'anterior-siguiente' ? f.anteriorSiguiente.length : f.modo === 'camino' ? (f.series[0]?.casillas.length ?? 0) : f.series.length;
     case 'colorear-clave':
       return f.columnas;
+    case 'sopa-letras':
+      return f.palabras.length;
+    case 'ordenar-letras':
+      return f.items.length;
     default:
       return 0;
   }
@@ -814,6 +820,23 @@ export function ArmadorFichas() {
                           alCambiar={(v) => cambiarOpcion('renglonLibre', v)}
                         />
                       </>
+                    )}
+
+                    {(tipo === 'sopa-letras' || tipo === 'laberinto') && (
+                      <div className="fichas-grupo">
+                        <span className="fichas-etiqueta">Nivel</span>
+                        <GrupoBotones<Dificultad>
+                          etiqueta="Nivel"
+                          valores={['basica', 'media', 'alta']}
+                          valor={opciones.dificultad}
+                          elegir={(v) => cambiarOpcion('dificultad', v)}
+                          texto={(v) =>
+                            tipo === 'sopa-letras'
+                              ? v === 'basica' ? 'Fácil: → y ↓' : v === 'media' ? 'Medio: con diagonales' : 'Difícil: en todas las direcciones'
+                              : v === 'basica' ? 'Fácil: pasillos anchos' : v === 'media' ? 'Medio' : 'Difícil: muy enredado'
+                          }
+                        />
+                      </div>
                     )}
 
                     {tipo === 'silaba-inicial' && (

@@ -7,7 +7,7 @@ prueba con docentes («Testeadores») va del 17 al 27 de diciembre de 2026.
 |---|---|---|---|
 | Puente del juego 3D con el panel | subagente | `tarea-puente` | en curso |
 | Registro de docentes por enlace (migración 029) | subagente | `tarea-registro` | en curso |
-| Guía rápida, encuesta y correo | subagente | `tarea-guia` | en curso |
+| Guía rápida, encuesta y correo | subagente | `tarea-guia` | revisado y unido; faltan enlaces y datos del correo |
 | Kit de la semana y fichas de unir (unir puntos, secuencias, contar) | subagente | `tarea-kit` | en curso |
 | Fichas nuevas: fracciones, área y comprensión lectora; prueba `armador` | subagente | `tarea-kit` | después del kit |
 | Cierre de un toque y avisos | subagente | `phva-organico` | hecho, falta repetir pruebas y unir |

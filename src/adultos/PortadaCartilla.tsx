@@ -11,19 +11,26 @@ export interface DatosPortada {
   unidades?: number;
 }
 
+/** Cada grado tiene su color, igual en todas las materias: así se reconoce el grado de un vistazo. */
+const COLOR_GRADO = ['#e0457b', '#ef7d1a', '#e2b100', '#2fa84f', '#1a8fd1', '#7c4dd6'];
+const gradoDe = (d: DatosPortada) => Math.max(0, Math.min(5, Number(/-(\d)$/.exec(d.id)?.[1] ?? 0)));
+
 export function PortadaCartilla({ datos, activa, alTocar }: { datos: DatosPortada; activa?: boolean; alTocar?: () => void }) {
   const clave = claveMateria(datos.materia);
+  const colorGrado = COLOR_GRADO[gradoDe(datos)];
   return (
     <button
       type="button"
       className={`portada${activa ? ' portada--activa' : ''}`}
       data-materia={clave}
+      style={{ ['--grado-color' as string]: colorGrado }}
       aria-pressed={Boolean(activa)}
       aria-label={`${datos.materia}, ${datos.gradoNombre}`}
       onClick={alTocar}
     >
       <span className="portada__libro">
         <span className="portada__lomo" aria-hidden="true" />
+        <span className="portada__cinta" aria-hidden="true" />
         <span className="portada__cara" style={{ backgroundImage: `url(${MARCA}portadas/${clave}.webp)` }}>
           <span className={`portada__grado${datos.gradoNombre.length > 4 ? ' portada__grado--largo' : ''}`}>{datos.gradoNombre}</span>
         </span>

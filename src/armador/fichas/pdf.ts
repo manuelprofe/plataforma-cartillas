@@ -667,8 +667,8 @@ function pintarPagina(
     const hFila = Math.min(300, altoCuerpo / n);
     const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
     const tamImg = Math.min(hFila - 26, 220);
-    const xPuntoIzq = MARGEN + anchoUtil * 0.42;
-    const xPuntoDer = MARGEN + anchoUtil * 0.70;
+    const xPuntoIzq = MARGEN + anchoUtil * 0.39;
+    const xPuntoDer = MARGEN + anchoUtil * 0.73;
     const wCaja = Math.min(260, MARGEN + anchoUtil - (xPuntoDer + 32));
     const hCaja = Math.min(hFila * 0.62, 104);
     ficha.pares.forEach((par, i) => {
@@ -722,7 +722,7 @@ function pintarPagina(
       // Las filas crecen para llenar la hoja: dibujo grande a la izquierda y la palabra a la derecha.
       const hFila = Math.min(420, altoCuerpo / n);
       const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
-      const wImg = Math.min(440, anchoUtil * (ficha.modo === 'trazar' ? 0.38 : 0.32));
+      const wImg = Math.min(440, anchoUtil * (ficha.modo === 'trazar' ? 0.38 : 0.28));
       const tam = Math.min(hFila - 30, wImg);
       const finDerecho = MARGEN + anchoUtil;
       const dibujoDe = (it: (typeof ficha.items)[number], cy: number) => {
@@ -769,7 +769,7 @@ function pintarPagina(
           .map((id) => ficha.items.find((x) => x.id === id))
           .filter((x): x is NonNullable<typeof x> => Boolean(x));
         const xPuntoIzq = MARGEN + wImg + 24;
-        const xPuntoDer = MARGEN + anchoUtil * 0.64;
+        const xPuntoDer = MARGEN + anchoUtil * 0.68;
         ficha.items.forEach((it, i) => {
           const cy = yIni + i * hFila + hFila / 2;
           dibujoDe(it, cy);
@@ -955,9 +955,9 @@ function pintarPagina(
       const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
       // Puntos bien separados y cajas pegadas a los márgenes: se aprovecha todo el ancho de la hoja.
       const largo = ficha.modo === 'palabra-definicion';
-      const xIzqFin = MARGEN + anchoUtil * (largo ? 0.36 : 0.32);
+      const xIzqFin = MARGEN + anchoUtil * (largo ? 0.34 : 0.28);
       const xPuntoIzq = xIzqFin + 14;
-      const xPuntoDer = MARGEN + anchoUtil * (largo ? 0.54 : 0.64);
+      const xPuntoDer = MARGEN + anchoUtil * (largo ? 0.56 : 0.68);
       const derecha = ficha.ordenDerecha
         .map((id) => ficha.pares.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p));

@@ -3331,3 +3331,8 @@ img {
 .jugar > .oir .oir__onda { width: 56px; height: 56px; font-size: 1.5rem; }
 .jugar { gap: clamp(22px, 6dvh, 52px); padding-inline: 10px; }
 .jugar .opciones { max-width: 680px; gap: 10px; }
+
+/* Cierre de misión: la fiesta de Goma sin achatarse y más grande; caritas más grandes para tocar */
+.cierre__guia { width: auto; height: auto; max-width: min(80vw, 360px); max-height: 40dvh; object-fit: contain; }
+.carita { width: 96px; height: 96px; font-size: 3.2rem; }
+.caritas { gap: 14px; }

@@ -2,6 +2,7 @@
 // segundos. En Transición son 5 y van bajando con el grado (5, 4, 4, 3, 3, 2). Quien ya sabe, toca "Ya sé".
 import { useEffect, useState } from 'react';
 import { cartillaActual } from '../progreso';
+import './pensar.css';
 
 const SEGUNDOS_POR_GRADO = [5, 4, 4, 3, 3, 2];
 

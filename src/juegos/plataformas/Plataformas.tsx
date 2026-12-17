@@ -4,6 +4,7 @@
 // (mision.plataformas). Si cae al agua, Goma lo saca y vuelve a su último sitio firme: nunca
 // se pierde. El botón ↺ deja el nivel como empezó si una caja quedó atascada.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
+import { CuentaPensar, usePensar } from '../pensar';
 import type { PropsJuego, RetoPuerta } from '../../tipos';
 import { CierreMision } from '../CierreMision';
 import { decirAyuda } from '../ayuda';
@@ -24,6 +25,7 @@ export function Plataformas(props: PropsJuego) {
   const [ocupado, setOcupado] = useState(false);
   const [reto, setReto] = useState<{ puerta: Punto; datos: RetoPuerta } | null>(null);
   const [fallosReto, setFallosReto] = useState(0);
+  const pensar = usePensar(reto ? `${indice}-${reto.puerta.x}-${reto.puerta.y}` : 'sin-reto');
   const [bien, setBien] = useState<number | null>(null);
   const [errores, setErrores] = useState(0);
   const [splash, setSplash] = useState(false);
@@ -228,7 +230,7 @@ export function Plataformas(props: PropsJuego) {
   }, [accion]);
 
   const elegir = (i: number) => {
-    if (!reto || bien !== null) return;
+    if (!reto || bien !== null || pensar.pensando) return;
     if (i === reto.datos.correcta) {
       sonar('acierto');
       setBien(i);
@@ -410,7 +412,8 @@ export function Plataformas(props: PropsJuego) {
                   ))}
                 </div>
               )}
-              <div className="pl-reto__opciones">
+              <div className={`pl-reto__opciones${pensar.pensando ? ' pl-reto__opciones--pensando' : ''}`}>
+                <CuentaPensar p={pensar} />
                 {reto.datos.opciones.map((o, i) => (
                   <button
                     key={i}

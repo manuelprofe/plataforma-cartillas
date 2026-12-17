@@ -672,3 +672,8 @@
   padding-right: 0;
   min-width: 0;
 }
+
+/* Tiempo para pensar en el reto de la puerta */
+.pl-reto__opciones { position: relative; }
+.pl-reto__opciones--pensando .pl-opcion { filter: blur(7px) saturate(.6); opacity: .55; pointer-events: none; }
+.pl-reto__opciones .pensar { position: absolute; inset: 0; z-index: 4; }

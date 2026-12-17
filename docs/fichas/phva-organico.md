@@ -26,3 +26,26 @@
 2. Juegos para proyectar: primero Ruleta, Bingo y Memoria. Semáforo y El Intruso necesitan contenido revisado.
 3. Nivelación entre periodos y cruce multigrado.
 4. Indicadores del administrador, después de confirmar que la política de privacidad aprobada los cubre.
+
+## Estado al 17 de diciembre (por dónde seguir)
+
+Todo vive en la rama local `phva-organico` (carpeta `Documentos\plataforma-phva`), sin subir ni publicar.
+
+**Hecho y probado**
+- Cierre de un toque. Al mover una clase se corren las siguientes hasta el primer día libre (esto reemplaza la regla anterior de no correrlas). Prueba: `cierre-tema.mjs`.
+- Avisos con descansos en Armar ficha, Juegos y Mi mes, y láminas cuando el video no tiene internet. Prueba: `avisos.mjs` (cubre Armar ficha y Mi mes; faltan por probar el de Juegos, el de pocos dibujos y el del video).
+
+**A medias: mejora visual de los juegos (pedido de Manuel, 17 dic)**
+- Listo: 17 portadas hechas en Blender (`herramientas/blender/portadas_juegos.py`) en `public/marca/juegos/portadas/`, con el nombre de cada plantilla. Falta revisarlas a la vista y ninguna pantalla las usa todavía.
+- Falta cambiar los emojis de los botones de `src/juegos` (bocina, micrófono, teclado, flechas, cerrar, reiniciar) por íconos Phosphor, iguales en todos los juegos.
+- Falta una barra en `src/sala/Jugar.tsx`: Salir, Repetir y Pantalla completa. Plataformas ya trae su propio botón de repetir.
+- Falta la botonera de Proyectar: botones con relieve y, en celular, las flechas en una sola fila. Además, a 390 px se cortan las palabras de las láminas (`.deck__palabra`) y los títulos (`.deck__titulo`).
+- Falta Armar un juego: portada en cada tipo y barra fija abajo con Guardar y la cuenta de palabras.
+- Saltar se ve vacío en pantalla ancha (fondo verde plano).
+- Para ver todo de una vez: `scripts/pruebas/capturas-juegos.mjs`.
+
+**Después**
+1. Juegos proyectables: Ruleta, Bingo y Memoria; luego Secuencia y Carrera; El Intruso y Semáforo con contenido revisado.
+2. Palabras que más costaron en un juego, para practicarlas en Armar ficha.
+3. Cruce multigrado y refuerzo desde Grupo.
+4. Indicadores del administrador, solo si la política de privacidad aprobada los cubre.

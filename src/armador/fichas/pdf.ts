@@ -481,7 +481,7 @@ function pintarPagina(
       const areaW = wCaja - 140;
       const porFila = it.cantidad > 6 ? 4 : 3;
       const filasDib = Math.ceil(it.cantidad / porFila);
-      const tamIcono = Math.min(110, Math.floor((areaW - 24) / porFila) - 6, Math.floor((hCaja - 24) / Math.max(1, filasDib)) - 6);
+      const tamIcono = Math.min(150, Math.floor((areaW - 24) / porFila) - 6, Math.floor((hCaja - 24) / Math.max(1, filasDib)) - 6);
       const img = it.dibujoRuta ? imagenes.get(it.dibujoRuta) : undefined;
       for (let k = 0; k < it.cantidad; k++) {
         const dc = k % porFila;
@@ -877,7 +877,10 @@ function pintarPagina(
     };
 
     if (ficha.modo === 'cuadricula') {
-      const apilar = altoCuerpo > anchoUtil * 1.25;
+      // Se elige la disposición que dé la cuadrícula más grande: lado a lado o modelo arriba y copia abajo.
+      const ladoJuntas = Math.min(Math.floor((anchoUtil - 48) / 2), altoCuerpo - 80);
+      const ladoApiladas = Math.min(anchoUtil * 0.85, (altoCuerpo - 130) / 2);
+      const apilar = ladoApiladas > ladoJuntas * 1.15;
       ctx.fillStyle = '#444444';
       ctx.font = '700 24px Outfit, sans-serif';
       if (apilar) {
@@ -925,10 +928,10 @@ function pintarPagina(
         const py = oy + (p.y / 100) * lado;
         ctx.fillStyle = '#000000';
         ctx.beginPath();
-        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.arc(px, py, Math.max(7, lado * 0.009), 0, Math.PI * 2);
         ctx.fill();
-        ctx.font = '700 24px Andika, sans-serif';
-        ctx.fillText(String(p.n), px + 10, py - 24);
+        ctx.font = `700 ${Math.max(26, Math.round(lado * 0.034))}px Andika, sans-serif`;
+        ctx.fillText(String(p.n), px + 12, py - Math.max(26, Math.round(lado * 0.034)) - 4);
       }
     }
   } else if (ficha.tipo === 'colorear') {
@@ -976,7 +979,7 @@ function pintarPagina(
           const areaW = xIzqFin - MARGEN - 16;
           const colsCant = par.izqCantidad > 6 ? 6 : Math.min(4, par.izqCantidad);
           const filasCant = Math.ceil(par.izqCantidad / colsCant);
-          const tam = Math.min(78, areaW / colsCant - 8, (hFila - 24) / filasCant - 8);
+          const tam = Math.min(120, areaW / colsCant - 8, (hFila - 24) / filasCant - 8);
           const x0 = MARGEN - 4;
           xPunto = x0 + colsCant * (tam + 8) - 8 + 26;
           const y0 = cy - (filasCant * (tam + 8) - 8) / 2;
@@ -1272,11 +1275,12 @@ function pintarPagina(
       const py = oy + (p.y / 100) * lado;
       ctx.fillStyle = '#000000';
       ctx.beginPath();
-      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.arc(px, py, Math.max(7, lado * 0.009), 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = `700 22px ${FUENTE_ESCOLAR}`;
+      const fsNum = Math.max(26, Math.round(lado * 0.034));
+      ctx.font = `700 ${fsNum}px ${FUENTE_ESCOLAR}`;
       ctx.textAlign = p.x >= 50 ? 'left' : 'right';
-      ctx.fillText(String(p.n), px + (p.x >= 50 ? 10 : -10), py + (p.y >= 50 ? 6 : -24));
+      ctx.fillText(String(p.n), px + (p.x >= 50 ? 14 : -14), py + (p.y >= 50 ? 8 : -fsNum - 6));
     }
     ctx.textAlign = 'left';
   } else if (ficha.tipo === 'completar-palabra') {
@@ -1736,6 +1740,7 @@ function componerHoja(celdas: HTMLCanvasElement[], formato: FormatoHoja): HTMLCa
 async function prepararFuentes() {
   if (typeof document !== 'undefined' && 'fonts' in document) {
     await Promise.all([
+      document.fonts.load('400 22px Andika'),
       document.fonts.load('700 40px Andika'),
       document.fonts.load('600 22px Andika'),
       document.fonts.load('700 30px Outfit'),
@@ -1898,6 +1903,8 @@ export interface DatosKit {
   gradoNombre: string;
   tituloTema: string;
   temasPensum: string[];
+  /** Palabras del tema (inglés), más útiles para el docente que la lista del pensum. */
+  palabras?: string[];
   video?: { titulo: string; url: string; guia?: string } | null;
 }
 
@@ -1945,6 +1952,14 @@ function cargarImagenKit(ruta: string): Promise<HTMLImageElement | null> {
     img.onerror = () => ok(null);
     img.src = ruta;
   });
+}
+
+/** Los títulos de videos.json vienen cortados a unos 70 caracteres; se quita el trozo final partido para que no quede «/ Tin». */
+function limpiarTituloVideo(original: string): string {
+  const t = original.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s{2,}/g, ' ').trim();
+  if (t.length < 66) return t;
+  const corte = Math.max(t.lastIndexOf(' / '), t.lastIndexOf('/ '), t.lastIndexOf(' | '), t.lastIndexOf(' - '));
+  return corte > 20 ? t.slice(0, corte).replace(/[\s/|-]+$/, '') : t;
 }
 
 function rectRedondo(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -2005,19 +2020,58 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
     ctx.fillText(nombreInst, m, Math.round(hBanda * 0.72));
   }
 
-  // Tarjetas por sección: calcomanía, título y texto.
+  // Tarjetas por sección: calcomanía, título y texto. Se miden primero y la escala se ajusta para que todo quepa
+  // en la hoja sin cortes y, si sobra espacio (oficio, A4), para que no quede un hueco abajo.
+  interface TarjetaKit { icono: HTMLImageElement | null; color: string; titulo: string; parrafos: { t: string; menor?: boolean }[] }
+  const tarjetas: TarjetaKit[] = [];
+  if (datos.palabras?.length) tarjetas.push({ icono: icoAprendo, color: '#1b5e50', titulo: 'Qué trabaja este tema', parrafos: [{ t: `Palabras del tema: ${datos.palabras.slice(0, 8).join(' · ')}` }] });
+  else if (datos.temasPensum.length) tarjetas.push({ icono: icoAprendo, color: '#1b5e50', titulo: 'Qué trabaja este tema', parrafos: [{ t: datos.temasPensum.slice(0, 5).join(' · ') }] });
+  tarjetas.push({ icono: icoTareas, color: '#1f3866', titulo: 'La clase, en unos 35 minutos', parrafos: (PASOS_POR_MATERIA[datos.materia] ?? PASOS_POR_MATERIA['Español']).map((t) => ({ t })) });
+  if (datos.video) {
+    const guia = datos.video.guia && datos.video.guia.length > 190 ? `${datos.video.guia.slice(0, 187).replace(/\s+\S*$/, '')}…` : datos.video.guia;
+    tarjetas.push({ icono: icoVideos, color: '#c2185b', titulo: 'Para abrir la clase (opcional)', parrafos: [{ t: limpiarTituloVideo(datos.video.titulo) }, ...(guia ? [{ t: guia }] : []), { t: datos.video.url, menor: true }] });
+  }
+  tarjetas.push({ icono: icoLogros, color: '#e08a00', titulo: 'Para la familia', parrafos: [{ t: `Envíe la ficha de la casa con esta nota: «Esta semana trabajamos ${datos.tituloTema.toLowerCase()}. Acompañe a su hijo o hija unos minutos, déjelo intentar solo primero y felicítelo por el esfuerzo. No importa si hay errores: lo importante es que lo intente.»` }] });
+
   const util = W - m * 2;
-  let y = hBanda + Math.round(tam * 1.2);
-  const tarjeta = (icono: HTMLImageElement | null, color: string, titulo: string, texto: string[], sangria = 0) => {
-    const px = Math.round(tam * 0.9);
-    const lado = Math.round(tam * 3.4);
-    const anchoTxt = util - lado - px * 3 - sangria;
-    ctx.font = `400 ${Math.round(tam * 0.85)}px Andika, sans-serif`;
-    const lineas: string[] = [];
-    for (const t of texto) lineas.push(...envolverLineasKit(ctx, t, anchoTxt), '');
-    lineas.pop();
-    const paso = Math.round(tam * 1.28);
-    const alto = Math.max(lado + px, Math.round(tam * 2.1) + lineas.length * paso + px * 1.6);
+  const altoPie = Math.round(tam * 1.8);
+  const arriba = hBanda + Math.round(tam * 1.2);
+  const libre = H - altoPie - arriba - Math.round(tam * 1.2);
+  const medir = (esc: number) => {
+    const t = tam * esc;
+    const px = Math.round(t * 0.9);
+    const lado = Math.round(t * 3.4);
+    const anchoTxt = util - lado - px * 3;
+    const paso = Math.round(t * 1.3);
+    const cajas = tarjetas.map((tj) => {
+      const lineas: { l: string; menor: boolean }[] = [];
+      for (const p of tj.parrafos) {
+        ctx.font = `400 ${Math.round(t * (p.menor ? 0.68 : 0.85))}px Andika, sans-serif`;
+        const trozos = p.menor ? [p.t] : envolverLineasKit(ctx, p.t, anchoTxt);
+        for (const l of trozos) lineas.push({ l, menor: !!p.menor });
+        lineas.push({ l: '', menor: false });
+      }
+      lineas.pop();
+      const alto = Math.max(lado + px * 1.6, Math.round(t * 2.5) + lineas.length * paso + px * 1.2);
+      return { lineas, alto };
+    });
+    const sep = Math.round(t * 0.9);
+    return { t, px, lado, paso, sep, cajas, total: cajas.reduce((n, c) => n + c.alto, 0) + sep * (cajas.length - 1) };
+  };
+  let esc = 1.2;
+  let d = medir(esc);
+  while (d.total > libre && esc > 0.5) {
+    esc -= 0.02;
+    d = medir(esc);
+  }
+  // Si aun así sobra espacio, se reparte entre las tarjetas para que la hoja quede pareja.
+  const sobra = Math.max(0, libre - d.total);
+  const extra = Math.min(Math.round(d.t * 2.2), Math.round(sobra / Math.max(1, tarjetas.length)));
+  let y = arriba + Math.round(Math.max(0, sobra - extra * tarjetas.length) / 2);
+  tarjetas.forEach((tj, i) => {
+    const { t, px, lado, paso } = d;
+    const { lineas } = d.cajas[i];
+    const alto = d.cajas[i].alto + extra;
     ctx.save();
     ctx.shadowColor = 'rgba(40,30,10,.14)';
     ctx.shadowBlur = 14;
@@ -2026,35 +2080,28 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
     rectRedondo(ctx, m, y, util, alto, 26);
     ctx.fill();
     ctx.restore();
-    ctx.fillStyle = color;
     ctx.save();
     rectRedondo(ctx, m, y, util, alto, 26);
     ctx.clip();
-    ctx.fillRect(m, y, Math.round(tam * 0.4), alto);
+    ctx.fillStyle = tj.color;
+    ctx.fillRect(m, y, Math.round(t * 0.4), alto);
     ctx.restore();
-    if (icono) ctx.drawImage(icono, m + px * 1.2, y + px * 0.8, lado, lado);
-    const x0 = m + px * 1.2 + lado + px + sangria;
-    ctx.fillStyle = color;
-    ctx.font = `700 ${Math.round(tam * 1.15)}px Outfit, sans-serif`;
-    ctx.fillText(titulo, x0, y + px * 0.9);
+    const dy = Math.round(extra * 0.4);
+    if (tj.icono) ctx.drawImage(tj.icono, m + px * 1.2, y + px * 0.9 + dy, lado, lado);
+    const x0 = m + px * 1.2 + lado + px;
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = tj.color;
+    ctx.font = `700 ${Math.round(t * 1.15)}px Outfit, sans-serif`;
+    ctx.fillText(tj.titulo, x0, y + px * 0.9 + dy);
     ctx.fillStyle = '#26262b';
-    ctx.font = `400 ${Math.round(tam * 0.85)}px Andika, sans-serif`;
-    let yy = y + Math.round(tam * 2.15);
-    for (const l of lineas) {
+    let yy = y + Math.round(t * 2.5) + dy;
+    for (const { l, menor } of lineas) {
+      ctx.font = `400 ${Math.round(t * (menor ? 0.68 : 0.85))}px Andika, sans-serif`;
       ctx.fillText(l, x0, yy);
       yy += paso;
     }
-    y += alto + Math.round(tam * 0.9);
-  };
-
-  if (datos.temasPensum.length) tarjeta(icoAprendo, '#1b5e50', 'Qué trabaja este tema', [datos.temasPensum.slice(0, 6).join(' · ')]);
-  tarjeta(icoTareas, '#1f3866', 'La clase, en unos 35 minutos', PASOS_POR_MATERIA[datos.materia] ?? PASOS_POR_MATERIA['Español']);
-  if (datos.video) {
-    tarjeta(icoVideos, '#c2185b', 'Para abrir la clase (opcional)', [datos.video.titulo, ...(datos.video.guia ? [datos.video.guia] : []), datos.video.url]);
-  }
-  tarjeta(icoLogros, '#e08a00', 'Para la familia', [
-    `Envíe la ficha de la casa con esta nota: «Esta semana trabajamos ${datos.tituloTema.toLowerCase()}. Acompañe a su hijo o hija unos minutos, déjelo intentar solo primero y felicítelo por el esfuerzo. No importa si hay errores: lo importante es que lo intente.»`,
-  ]);
+    y += alto + d.sep;
+  });
 
   ctx.fillStyle = '#1b5e50';
   ctx.fillRect(0, H - Math.round(tam * 1.8), W, Math.round(tam * 1.8));

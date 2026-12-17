@@ -144,6 +144,7 @@ export async function resolverContextoTema(
         unidadId: unidadRel?.id ?? entrada.id,
         temasPensum: unidadRel?.temas ?? [entrada.titulo],
         palabras,
+        idsTema: [entrada.id],
       };
     }
   }
@@ -205,5 +206,6 @@ export async function resolverContextoTema(
     unidadId: unidad?.id ?? 'u1',
     temasPensum: unidad?.temas ?? [],
     palabras,
+    idsTema: unidad ? temasListos.filter((t) => t.unidad === unidad.id).map((t) => t.id) : [],
   };
 }

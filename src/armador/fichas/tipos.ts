@@ -122,6 +122,8 @@ export interface ContextoTema {
   unidadId: string;
   temasPensum: string[];
   palabras: PalabraFuente[];
+  /** Ids de los temas con materiales (clave de public/biblioteca/videos.json: «cartilla/id»). */
+  idsTema?: string[];
 }
 
 export interface OpcionesFicha {

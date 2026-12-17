@@ -530,20 +530,33 @@ export function ArmadorFichas() {
     setArmandoKit(true);
     setAviso('');
     try {
-      const casa = generarFicha(contexto, tipo, { ...opciones, conRespuestas: false, semilla: opciones.semilla + 7 });
+      // La ficha de la casa es otra tanda del mismo tipo: si sale igual a la de clase, se prueban otras semillas para
+      // que no se repita la misma hoja.
+      const huella = (f: FichaGenerada) => JSON.stringify({ ...f, conRespuestas: false });
+      let casa = generarFicha(contexto, tipo, { ...opciones, conRespuestas: false, semilla: opciones.semilla + 7 });
+      for (let k = 1; k <= 6 && huella(casa) === huella(ficha); k++) {
+        casa = generarFicha(contexto, tipo, { ...opciones, conRespuestas: false, semilla: opciones.semilla + 7 + k * 13 });
+      }
+      // El video del tema sale de public/biblioteca/videos.json (la misma fuente de la Biblioteca), con clave
+      // «cartilla/tema». Si el tema no trae video, se busca el de otro tema de la misma unidad; sin ninguno, la guía
+      // se arma completa sin esa tarjeta.
       let video: { titulo: string; url: string; guia?: string } | null = null;
       try {
-        const r = await fetch('/biblioteca/videos-ninos.json');
-        const j = (await r.json()) as { materia: string; tema: string; videos: { id: string; titulo: string }[] }[];
-        const clave = contexto.tituloTema.trim().toLowerCase();
-        const hallado = j.find((e) => e.materia === contexto.materia && e.tema.toLowerCase() === clave);
-        const v0 = hallado?.videos[0];
-        video = v0 ? { titulo: v0.titulo || 'Video del tema', url: `https://www.youtube.com/watch?v=${v0.id}` } : null;
+        const r = await fetch(`${import.meta.env.BASE_URL}biblioteca/videos.json`);
+        const j = (r.ok ? await r.json() : {}) as Record<string, Array<string | { url: string; titulo?: string; guia?: string }>>;
+        for (const id of contexto.idsTema ?? []) {
+          const v0 = j[`${contexto.cartillaId}/${id}`]?.[0];
+          if (!v0) continue;
+          const url = typeof v0 === 'string' ? v0 : v0.url;
+          if (!url) continue;
+          video = { titulo: (typeof v0 === 'object' && v0.titulo) || 'Video del tema', url, guia: typeof v0 === 'object' ? v0.guia : undefined };
+          break;
+        }
       } catch { /* sin video, el kit sale igual */ }
       await descargarKitSemana(
         { ...ficha, conRespuestas: false },
         casa,
-        { materia: contexto.materia, gradoNombre: contexto.gradoNombre, tituloTema: contexto.tituloTema, temasPensum: contexto.temasPensum, video },
+        { materia: contexto.materia, gradoNombre: contexto.gradoNombre, tituloTema: contexto.tituloTema, temasPensum: contexto.temasPensum, palabras: contexto.materia === 'Inglés' ? contexto.palabras.map((w) => w.en) : undefined, video },
         formato,
         encabezado,
       );

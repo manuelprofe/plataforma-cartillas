@@ -1,6 +1,6 @@
 // Portada de una cartilla, como un libro: lomo, esquinas redondeadas, el personaje de la materia y el grado en grande.
 import { claveMateria } from './base';
-import { dibujo, personajeDeMateria } from '../marca';
+import { MARCA } from '../marca';
 import './portada.css';
 
 export interface DatosPortada {
@@ -24,11 +24,8 @@ export function PortadaCartilla({ datos, activa, alTocar }: { datos: DatosPortad
     >
       <span className="portada__libro">
         <span className="portada__lomo" aria-hidden="true" />
-        <span className="portada__cara">
-          <span className="portada__materia">{datos.materia}</span>
-          <img className="portada__personaje" src={dibujo(personajeDeMateria(datos.materia))} alt="" width="84" height="84" loading="lazy" />
+        <span className="portada__cara" style={{ backgroundImage: `url(${MARCA}portadas/${clave}.webp)` }}>
           <span className={`portada__grado${datos.gradoNombre.length > 4 ? ' portada__grado--largo' : ''}`}>{datos.gradoNombre}</span>
-          <span className="portada__marca">El Cuaderno de Goma</span>
         </span>
         <span className="portada__hojas" aria-hidden="true" />
       </span>

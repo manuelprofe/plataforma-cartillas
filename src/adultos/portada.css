@@ -13,7 +13,7 @@
   align-items: center;
   gap: var(--e-2);
   cursor: pointer;
-  width: 124px;
+  width: 152px;
   border-radius: 12px;
 }
 .portada:focus-visible { outline: 3px solid var(--mat-color, var(--a-primario, #5b3fa6)); outline-offset: 4px; }
@@ -42,31 +42,27 @@
 .portada__cara {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12% 8% 9% 19%;
   border-radius: 6px 12px 12px 6px;
-  background:
-    radial-gradient(circle at 80% 12%, rgba(255, 255, 255, 0.55), transparent 42%),
-    linear-gradient(160deg, var(--mat-suave, #efe9ff), var(--mat-color, #5b3fa6) 160%);
-  border: 2px solid var(--mat-color, #5b3fa6);
-  color: #1d1633;
-  text-align: center;
+  background-color: var(--mat-color, #5b3fa6);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
 }
-.portada__materia { font: 700 0.72rem/1.1 'Outfit', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #1d1633; }
-.portada__personaje { width: 64%; height: auto; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2)); }
+/* El grado va en la pastilla que deja libre la portada (parte baja). */
 .portada__grado {
-  font: 800 1.35rem/1 'Outfit', sans-serif;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--mat-color, #5b3fa6);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+  position: absolute;
+  left: 10%;
+  right: 7%;
+  bottom: 4%;
+  height: 16%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 1.7rem/1 'Outfit', sans-serif;
+  color: #2a1f12;
+  letter-spacing: 0.01em;
 }
-.portada__grado--largo { font-size: 0.82rem; padding: 4px 8px; letter-spacing: 0; }
-.portada__marca { font: 600 0.5rem/1 'Outfit', sans-serif; opacity: 0.65; }
+.portada__grado--largo { font-size: 0.95rem; }
 .portada__hojas {
   position: absolute;
   top: 4%;

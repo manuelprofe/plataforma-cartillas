@@ -1645,3 +1645,487 @@ button.widget {
 @media print { .encabezado__margen { background: none; color: inherit; box-shadow: none; } .encabezado__margen h1, .encabezado__margen .meta { color: #000; } }
 .encabezado__margen--con-arte { justify-content: flex-start; }
 .encabezado__margen { background-position: right center; background-size: auto 100%; }
+
+/* Pulido 17 dic: tarjetas y estados vacíos */
+
+/* 1. Tarjetas y widgets: sombra suave, radio 18-20 px, borde fino cálido, jerarquía y espaciado uniforme */
+.cascaron .widget,
+.cascaron .tarjeta,
+.cascaron .tarjeta-nav,
+.cascaron .plan-tema-tarjeta,
+.cascaron .bib-tema,
+.cascaron .bib-actividad,
+.cascaron .informe-grupo,
+.cascaron .hoja-nino,
+.cascaron .inicio-accion,
+.cascaron .inicio-resumen,
+.cascaron .mas-tile {
+  border-radius: 18px;
+  border: 1px solid rgb(166 146 116 / 0.28);
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgb(31 56 102 / 0.05), 0 10px 24px -14px rgb(31 56 102 / 0.14);
+  transition:
+    transform var(--m-rapido) var(--m-curva),
+    border-color var(--m-medio) var(--m-curva),
+    box-shadow var(--m-medio) var(--m-curva),
+    background-color var(--m-rapido) var(--m-curva);
+}
+
+.cascaron .panel,
+.cascaron .inicio-primer-paso,
+.cascaron .hoy-sigue__tarjeta {
+  border-radius: 20px;
+  border-color: rgb(166 146 116 / 0.28);
+  box-shadow: 0 2px 10px rgb(31 56 102 / 0.05), 0 12px 28px -16px rgb(31 56 102 / 0.16);
+}
+
+.cascaron .widget--interactivo:hover,
+.cascaron a.tarjeta-nav:hover,
+.cascaron button.tarjeta-nav:hover,
+.cascaron .plan-tema-tarjeta:hover,
+.cascaron .inicio-accion:hover,
+.cascaron .inicio-resumen:hover,
+.cascaron .mas-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(31 56 102 / 0.07), 0 14px 28px -14px rgb(31 56 102 / 0.2);
+}
+
+.cascaron .widget__titulo,
+.cascaron .tarjeta__titulo,
+.cascaron .tarjeta-nav__titulo,
+.cascaron .plan-tema-tarjeta__nombre,
+.cascaron .inicio-accion__titulo,
+.cascaron .bib-tema h3,
+.cascaron .bib-actividad h2 {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.22;
+}
+
+.cascaron .widget__titulo {
+  font-size: 19px;
+}
+
+.cascaron .widget__linea,
+.cascaron .tarjeta-nav__detalle,
+.cascaron .inicio-accion__detalle,
+.cascaron .plan-tema-tarjeta__meta {
+  font-family: var(--f-nino);
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+/* Acento de color por materia cuando el elemento ya tiene data-materia */
+.cascaron .widget[data-materia='matematicas'],
+.cascaron .tarjeta[data-materia='matematicas'],
+.cascaron .tarjeta-nav[data-materia='matematicas'],
+.cascaron .plan-tema-tarjeta[data-materia='matematicas'],
+.cascaron .hoy-sigue__tarjeta[data-materia='matematicas'],
+.cascaron .hoy-dia__item[data-materia='matematicas'] {
+  --acento-materia: #1f5fbf;
+}
+
+.cascaron .widget[data-materia='espanol'],
+.cascaron .tarjeta[data-materia='espanol'],
+.cascaron .tarjeta-nav[data-materia='espanol'],
+.cascaron .plan-tema-tarjeta[data-materia='espanol'],
+.cascaron .hoy-sigue__tarjeta[data-materia='espanol'],
+.cascaron .hoy-dia__item[data-materia='espanol'] {
+  --acento-materia: #c0392b;
+}
+
+.cascaron .widget[data-materia='ingles'],
+.cascaron .tarjeta[data-materia='ingles'],
+.cascaron .tarjeta-nav[data-materia='ingles'],
+.cascaron .plan-tema-tarjeta[data-materia='ingles'],
+.cascaron .hoy-sigue__tarjeta[data-materia='ingles'],
+.cascaron .hoy-dia__item[data-materia='ingles'] {
+  --acento-materia: #e67e22;
+}
+
+.cascaron .widget[data-materia='artistica'],
+.cascaron .tarjeta[data-materia='artistica'],
+.cascaron .tarjeta-nav[data-materia='artistica'],
+.cascaron .plan-tema-tarjeta[data-materia='artistica'],
+.cascaron .hoy-sigue__tarjeta[data-materia='artistica'],
+.cascaron .hoy-dia__item[data-materia='artistica'] {
+  --acento-materia: #7b3fa0;
+}
+
+.cascaron .widget[data-materia],
+.cascaron .tarjeta[data-materia],
+.cascaron .tarjeta-nav[data-materia],
+.cascaron .plan-tema-tarjeta[data-materia] {
+  border-top: 4px solid var(--acento-materia, var(--mat-color, var(--a-tinta)));
+}
+
+.cascaron .widget[data-materia] .widget__titulo,
+.cascaron .tarjeta[data-materia] .tarjeta__titulo,
+.cascaron .tarjeta-nav[data-materia] .tarjeta-nav__titulo,
+.cascaron .plan-tema-tarjeta[data-materia] .plan-tema-tarjeta__nombre {
+  color: var(--acento-materia, var(--mat-color, var(--a-tinta)));
+}
+
+.cascaron .widget--interactivo[data-materia]:hover,
+.cascaron .tarjeta[data-materia]:hover,
+.cascaron .tarjeta-nav[data-materia]:hover,
+.cascaron .plan-tema-tarjeta[data-materia]:hover {
+  border-color: var(--acento-materia, var(--mat-color, var(--a-tinta)));
+}
+
+.cascaron .hoy-sigue__tarjeta[data-materia] {
+  border-left: 6px solid var(--acento-materia, var(--mat-color, var(--a-tinta)));
+}
+
+.cascaron .hoy-sigue__tarjeta[data-materia] .hoy-sigue__etiqueta,
+.cascaron .hoy-dia__item[data-materia] .hoy-dia__materia {
+  color: var(--acento-materia, var(--mat-color, var(--a-tinta)));
+}
+
+.cascaron .hoy-dia__item[data-materia] {
+  border-left: 4px solid var(--acento-materia, var(--mat-color, var(--a-tinta)));
+}
+
+.cascaron .hoy-dia__item[data-materia] .hoy-dia__punto {
+  background: var(--acento-materia, var(--mat-color, var(--a-tinta)));
+}
+
+/* 2. Estados vacíos: centrados, icono o ilustración arriba, gris cálido y mucho aire */
+.cascaron .vacio,
+.cascaron .vacio--con-dibujo,
+.cascaron .hoy-dia__vacio,
+.cascaron .hoy-buscador__vacio,
+.cascaron [class*='vacio']:not([class*='__texto']):not([class*='__dibujo']),
+.cascaron [class*='sin-datos'],
+.cascaron [class*='estado-vacio'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 36px 24px;
+  border-radius: 18px;
+  background: rgb(250 247 240 / 0.72);
+  border: 1px dashed rgb(166 146 116 / 0.36);
+  color: #6b645c;
+  font-family: var(--f-nino);
+}
+
+.cascaron .hoy-dia__vacio,
+.cascaron .hoy-buscador__vacio {
+  padding: 24px 18px;
+}
+
+.cascaron .vacio__dibujo,
+.cascaron [class*='vacio'] > img,
+.cascaron [class*='vacio'] > .icono,
+.cascaron [class*='sin-datos'] > img,
+.cascaron [class*='sin-datos'] > .icono,
+.cascaron [class*='estado-vacio'] > img,
+.cascaron [class*='estado-vacio'] > .icono {
+  display: block;
+  margin: 0 auto 4px;
+  width: 72px;
+  height: auto;
+  flex: none;
+  color: #8a7f72;
+}
+
+.cascaron [class*='vacio'] > .icono,
+.cascaron [class*='sin-datos'] > .icono,
+.cascaron [class*='estado-vacio'] > .icono {
+  width: 40px;
+  height: 40px;
+}
+
+.cascaron .vacio__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  max-width: 44ch;
+}
+
+.cascaron [class*='vacio'] h2,
+.cascaron [class*='vacio'] h3,
+.cascaron [class*='vacio'] .h3,
+.cascaron [class*='sin-datos'] h2,
+.cascaron [class*='sin-datos'] h3,
+.cascaron [class*='estado-vacio'] h2,
+.cascaron [class*='estado-vacio'] h3 {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  color: var(--a-texto);
+}
+
+.cascaron [class*='vacio'] p,
+.cascaron [class*='vacio'] .sec,
+.cascaron [class*='sin-datos'] p,
+.cascaron [class*='estado-vacio'] p {
+  font-family: var(--f-nino);
+  font-weight: 400;
+  color: #6b645c;
+  max-width: 44ch;
+  line-height: 1.5;
+}
+
+/* 3. Widgets de Hoy: lectura de un vistazo, números grandes (Outfit 700), etiqueta pequeña (Andika 400) */
+.cascaron .hoy-tablero,
+.cascaron .hoy-principal,
+.cascaron .hoy-layout {
+  gap: 20px;
+}
+
+.cascaron .hoy-tablero .tablero-widgets,
+.cascaron .hoy-kpis,
+.cascaron .hoy-herramientas,
+.cascaron .hoy-herramientas-fila {
+  gap: 16px;
+}
+
+.cascaron .hoy-dia {
+  border-radius: 18px;
+  border: 1px solid rgb(166 146 116 / 0.28);
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgb(31 56 102 / 0.05), 0 10px 24px -14px rgb(31 56 102 / 0.14);
+}
+
+.cascaron .hoy-kpi {
+  border-radius: 18px;
+  border: 1px solid rgb(166 146 116 / 0.28);
+  padding: 16px 18px;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgb(31 56 102 / 0.05), 0 10px 24px -14px rgb(31 56 102 / 0.14);
+  transition:
+    transform var(--m-rapido) var(--m-curva),
+    border-color var(--m-medio) var(--m-curva),
+    box-shadow var(--m-medio) var(--m-curva);
+}
+
+.cascaron .hoy-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(31 56 102 / 0.07), 0 14px 28px -14px rgb(31 56 102 / 0.2);
+}
+
+.cascaron .hoy-kpi__datos {
+  gap: 4px;
+}
+
+.cascaron .hoy-kpi__num {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--a-texto);
+}
+
+.cascaron .hoy-kpi__palabra {
+  font-family: var(--f-nino);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: #6b645c;
+}
+
+.cascaron .hoy-tablero .widget__dato {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: clamp(32px, 3.4vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cascaron .hoy-tablero .widget__linea {
+  font-family: var(--f-nino);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.38;
+  color: #6b645c;
+}
+
+.cascaron .hoy-sigue__grupo {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.cascaron .hoy-sigue__hora {
+  font-family: var(--f-nino);
+  font-weight: 400;
+  color: #6b645c;
+}
+
+.cascaron .hoy-herramienta {
+  border-radius: 18px;
+  border: 1px solid rgb(166 146 116 / 0.28);
+  padding: 16px 12px;
+  box-shadow: 0 2px 8px rgb(31 56 102 / 0.05), 0 8px 20px -14px rgb(31 56 102 / 0.14);
+  transition:
+    transform var(--m-rapido) var(--m-curva),
+    border-color var(--m-medio) var(--m-curva),
+    box-shadow var(--m-medio) var(--m-curva),
+    background-color var(--m-rapido) var(--m-curva);
+}
+
+.cascaron .hoy-herramienta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(31 56 102 / 0.07), 0 14px 26px -14px rgb(31 56 102 / 0.18);
+}
+
+/* 4. Botones: radio 14 px, altura mínima 44 px, :focus-visible 3 px #1f3866 y :hover sutil */
+.boton {
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 10px 18px;
+  transition:
+    transform var(--m-rapido) var(--m-curva),
+    background-color var(--m-rapido) var(--m-curva),
+    border-color var(--m-rapido) var(--m-curva),
+    color var(--m-rapido) var(--m-curva),
+    box-shadow var(--m-rapido) var(--m-curva);
+}
+
+.cascaron .hoy-dia__editar,
+.cascaron .plan-grado-btn,
+.cascaron .plan-periodo-ficha,
+.cascaron .bib-chip-aula,
+.cascaron .bib-guardar-btn,
+.cascaron .informe__filtro-chip,
+.cascaron .hoja-lateral__cerrar {
+  border-radius: 14px;
+  min-height: 44px;
+}
+
+.boton:focus-visible,
+.cascaron button:focus-visible,
+.cascaron a.boton:focus-visible {
+  outline: 3px solid #1f3866;
+  outline-offset: 2px;
+}
+
+.boton:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.boton--primario:not(:disabled):hover {
+  background: var(--a-tinta-activa);
+  box-shadow: 0 6px 16px -8px rgb(31 56 102 / 0.45);
+}
+
+.boton--secundario:not(:disabled):hover {
+  background: var(--a-tinta-suave);
+  border-color: var(--a-tinta);
+  color: var(--a-tinta);
+  box-shadow: 0 4px 12px -6px rgb(31 56 102 / 0.18);
+}
+
+.boton--texto:not(:disabled):hover {
+  background: var(--a-hundido);
+  color: var(--a-tinta);
+  transform: none;
+  box-shadow: none;
+}
+
+/* 5. Coordinador (.cascaron[data-zona='colegio']): mismo sistema con acento verde #1b5e50 */
+.cascaron[data-zona='colegio'] .widget,
+.cascaron[data-zona='colegio'] .tarjeta,
+.cascaron[data-zona='colegio'] .tarjeta-nav,
+.cascaron[data-zona='colegio'] .inicio-accion,
+.cascaron[data-zona='colegio'] .inicio-resumen,
+.cascaron[data-zona='colegio'] .panel,
+.cascaron[data-zona='colegio'] .inicio-primer-paso {
+  box-shadow: 0 2px 8px rgb(27 94 80 / 0.05), 0 10px 24px -14px rgb(27 94 80 / 0.16);
+}
+
+.cascaron[data-zona='colegio'] .panel,
+.cascaron[data-zona='colegio'] .inicio-accion--prioritaria,
+.cascaron[data-zona='colegio'] .inicio-primer-paso {
+  border-top: 4px solid #1b5e50;
+}
+
+.cascaron[data-zona='colegio'] .widget:not([data-materia]) .widget__titulo,
+.cascaron[data-zona='colegio'] .tarjeta-nav:not([data-materia]) .tarjeta-nav__titulo,
+.cascaron[data-zona='colegio'] .panel__cabeza h2,
+.cascaron[data-zona='colegio'] .inicio-resumen__cifras,
+.cascaron[data-zona='colegio'] .inicio-primer-paso__texto h2 {
+  color: #1b5e50;
+}
+
+.cascaron[data-zona='colegio'] .widget--interactivo:not([data-materia]):hover,
+.cascaron[data-zona='colegio'] a.tarjeta-nav:not([data-materia]):hover,
+.cascaron[data-zona='colegio'] button.tarjeta-nav:not([data-materia]):hover,
+.cascaron[data-zona='colegio'] .inicio-accion:hover,
+.cascaron[data-zona='colegio'] .inicio-resumen:hover {
+  border-color: #1b5e50;
+  box-shadow: 0 4px 12px rgb(27 94 80 / 0.08), 0 14px 28px -14px rgb(27 94 80 / 0.22);
+}
+
+.cascaron[data-zona='colegio'] .boton--primario {
+  background: #1b5e50;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 6px 14px -8px rgb(27 94 80 / 0.6);
+}
+
+.cascaron[data-zona='colegio'] .boton--primario:not(:disabled):hover {
+  background: var(--z-colegio-act);
+  box-shadow: 0 6px 16px -8px rgb(27 94 80 / 0.48);
+}
+
+.cascaron[data-zona='colegio'] .boton--secundario:not(:disabled):hover {
+  background: var(--z-colegio-suave);
+  border-color: #1b5e50;
+  color: #1b5e50;
+  box-shadow: 0 4px 12px -6px rgb(27 94 80 / 0.2);
+}
+
+.cascaron[data-zona='colegio'] .boton--texto:not(:disabled):hover {
+  color: #1b5e50;
+}
+
+.cascaron[data-zona='colegio'] .boton:focus-visible,
+.cascaron[data-zona='colegio'] button:focus-visible,
+.cascaron[data-zona='colegio'] a.boton:focus-visible,
+.cascaron[data-zona='colegio'] .inicio-accion:focus-visible,
+.cascaron[data-zona='colegio'] .inicio-resumen:focus-visible {
+  outline: 3px solid #1b5e50;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cascaron .widget--interactivo:hover,
+  .cascaron a.tarjeta-nav:hover,
+  .cascaron button.tarjeta-nav:hover,
+  .cascaron .plan-tema-tarjeta:hover,
+  .cascaron .inicio-accion:hover,
+  .cascaron .inicio-resumen:hover,
+  .cascaron .mas-tile:hover,
+  .cascaron .hoy-kpi:hover,
+  .cascaron .hoy-herramienta:hover,
+  .boton:not(:disabled):hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .cascaron .widget,
+  .cascaron .tarjeta,
+  .cascaron .tarjeta-nav,
+  .cascaron .plan-tema-tarjeta,
+  .cascaron .bib-tema,
+  .cascaron .bib-actividad,
+  .cascaron .informe-grupo,
+  .cascaron .hoja-nino,
+  .cascaron .inicio-accion,
+  .cascaron .inicio-resumen,
+  .cascaron .panel,
+  .cascaron .hoy-dia,
+  .cascaron .hoy-kpi,
+  .cascaron .hoy-sigue__tarjeta {
+    box-shadow: none;
+  }
+}

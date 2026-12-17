@@ -58,13 +58,13 @@ export function ElegirHeroe({ heroes, vozEspanol, elegido, pelotaElegida, onEleg
             >
               {activa ? (
                 <div className="elegir__muestra">
-                  <Suspense fallback={<img className="elegir__pelota-icono" src={iconoPelota(p.id)} alt="" width="68" height="68" draggable={false} />}>
-                    <Pelota diseno={p.id} estela="numeros" tam={56} rebotando sonido />
+                  <Suspense fallback={<img className="elegir__pelota-icono" src={iconoPelota(p.id)} alt="" width="112" height="112" draggable={false} />}>
+                    <Pelota diseno={p.id} estela="numeros" tam={92} rebotando sonido />
                   </Suspense>
                 </div>
               ) : (
                 <div className="elegir__muestra">
-                  <img className="elegir__pelota-icono" src={iconoPelota(p.id)} alt="" width="68" height="68" draggable={false} />
+                  <img className="elegir__pelota-icono" src={iconoPelota(p.id)} alt="" width="112" height="112" draggable={false} />
                 </div>
               )}
               <span>{p.nombre}</span>

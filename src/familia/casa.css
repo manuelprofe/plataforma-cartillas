@@ -3037,3 +3037,28 @@
 @media (prefers-reduced-motion: reduce) { .casa__tarjeta-ico { transition: none; } }
 .casa__rejilla { row-gap: 46px; padding-top: 34px; }
 @media (min-width: 900px) { .casa__tarjeta--jugar { justify-content: center; } }
+
+/* Subpantallas del niño: cada encabezado lleva su calcomanía, igual que en la casa */
+.subvista__encabezado { position: relative; overflow: visible; }
+section[aria-label='Mis tareas'] .subvista__encabezado,
+section[aria-label='Mis logros'] .subvista__encabezado,
+section[aria-label='Lo que aprendo'] .subvista__encabezado { padding-left: 96px; min-height: 92px; }
+section[aria-label='Mis tareas'] .subvista__encabezado::before,
+section[aria-label='Mis logros'] .subvista__encabezado::before,
+section[aria-label='Lo que aprendo'] .subvista__encabezado::before {
+  content: ''; position: absolute; left: 8px; top: 50%; width: 84px; height: 84px;
+  transform: translateY(-50%) rotate(-6deg); background: center / contain no-repeat; pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgba(40, 30, 10, .25));
+}
+section[aria-label='Mis tareas'] .subvista__encabezado::before { background-image: url('/marca/ui/casa-tareas.webp'); }
+section[aria-label='Mis logros'] .subvista__encabezado::before { background-image: url('/marca/ui/casa-logros.webp'); }
+section[aria-label='Lo que aprendo'] .subvista__encabezado::before { background-image: url('/marca/ui/casa-aprendo.webp'); }
+.fmidia--nino > :first-child { position: relative; }
+@media (min-width: 900px) {
+  section[aria-label='Mis tareas'] .subvista__encabezado,
+  section[aria-label='Mis logros'] .subvista__encabezado,
+  section[aria-label='Lo que aprendo'] .subvista__encabezado { padding-left: 130px; min-height: 112px; }
+  section[aria-label='Mis tareas'] .subvista__encabezado::before,
+  section[aria-label='Mis logros'] .subvista__encabezado::before,
+  section[aria-label='Lo que aprendo'] .subvista__encabezado::before { width: 108px; height: 108px; left: 14px; }
+}

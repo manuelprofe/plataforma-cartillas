@@ -165,6 +165,17 @@ function iconoTipoFicha(id: string): NombreIcono {
   return 'documento';
 }
 
+/** Agrupa los temas con material por unidad para el selector. */
+function gruposTemas(temas: { id: string; unidad?: string; nombre: string; territorio: string }[]): [string, typeof temas][] {
+  const mapa = new Map<string, typeof temas>();
+  for (const t of temas) {
+    const num = /^u(\d+)$/i.exec(t.unidad ?? '')?.[1];
+    const etiqueta = `${num ? `Unidad ${num}` : 'Temas'}${t.territorio ? ` · ${t.territorio}` : ''}`;
+    mapa.set(etiqueta, [...(mapa.get(etiqueta) ?? []), t]);
+  }
+  return [...mapa.entries()];
+}
+
 export function ArmadorFichas() {
   useTitulo('Armar una ficha');
   const cartilla = usePensumElegido(cartillaMateriales());
@@ -237,7 +248,7 @@ export function ArmadorFichas() {
     if (!claveValida) {
       const primeraUnidad = pensum.unidades[0];
       const nuevaClave =
-        pensum.materia === 'Inglés' && temasListos[0]
+        temasListos[0]
           ? `m:${temasListos[0].id}`
           : primeraUnidad
             ? `p:${primeraUnidad.id}`
@@ -564,19 +575,19 @@ export function ArmadorFichas() {
                         value={claveTema}
                         onChange={(e) => setClaveTema(e.target.value)}
                       >
-                        {temasListos.length > 0 && (
-                          <optgroup label="Temas con vocabulario y láminas listas">
-                            {temasListos.map((t) => (
+                        {gruposTemas(temasListos).map(([unidad, lista]) => (
+                          <optgroup key={`m-${unidad}`} label={unidad}>
+                            {lista.map((t) => (
                               <option key={`m:${t.id}`} value={`m:${t.id}`}>
-                                {t.nombre} ({t.titulo})
+                                {t.nombre}
                               </option>
                             ))}
                           </optgroup>
-                        )}
+                        ))}
                         {periodos.map((per) => (
                           <optgroup
                             key={per.numero}
-                            label={`Periodo ${per.numero}${per.titulo ? ` · ${per.titulo}` : ''}`}
+                            label={`Contenido del pensum · Periodo ${per.numero}${per.titulo ? ` · ${per.titulo}` : ''}`}
                           >
                             {per.unidades.map((u) => (
                               <option key={`p:${u.id}`} value={`p:${u.id}`}>
@@ -735,10 +746,10 @@ export function ArmadorFichas() {
                           <span className="fichas-etiqueta">Operación</span>
                           <GrupoBotones<OperacionMate>
                             etiqueta="Tipo de operación"
-                            valores={['suma', 'resta', 'mixta']}
+                            valores={['suma', 'resta', 'mixta', 'multiplicacion', 'division']}
                             valor={opciones.operacion}
                             elegir={(v) => cambiarOpcion('operacion', v)}
-                            texto={(v) => (v === 'suma' ? 'Sumas' : v === 'resta' ? 'Restas' : 'Sumas y restas')}
+                            texto={(v) => (v === 'suma' ? 'Sumas' : v === 'resta' ? 'Restas' : v === 'multiplicacion' ? 'Multiplicar' : v === 'division' ? 'Dividir' : 'Sumas y restas')}
                           />
                         </div>
                         <div className="fichas-grupo">

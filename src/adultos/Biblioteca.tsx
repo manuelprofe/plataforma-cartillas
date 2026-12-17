@@ -20,7 +20,7 @@ import { base, cargarIndice, cartillaMateriales, useCartillaMateriales } from '.
 import { navegar } from '../navegacion';
 import { PaginaPensum } from '../pensum/PaginaPensum';
 import { PaginaLaminas } from './BibliotecaLaminas';
-import { RUTA_FICHAS } from '../armador/fichas/ruta';
+import { abrirFichasConTemaId, RUTA_FICHAS } from '../armador/fichas/ruta';
 import './biblioteca.css';
 
 const URL_ESTRATEGIAS = `${import.meta.env.BASE_URL}biblioteca/estrategias.json`;
@@ -185,7 +185,7 @@ interface Recurso {
   canalVideo?: string;
   juego_en_linea?: string | null;
   /** Materiales propios de la plataforma para este tema (plan, láminas, fichas…). */
-  internos?: { texto: string; ruta: string }[];
+  internos?: { texto: string; ruta: string; alAbrir?: () => void }[];
 }
 interface Recursos {
   niveles: Record<string, { titulo: string; territorio: string; importancia?: string; pensum?: string; evidencia?: string }>;
@@ -599,7 +599,7 @@ async function recursosDesdeIndice(): Promise<Recursos> {
       { texto: 'Plan de la clase', ruta: `/docente/planear/${encodeURIComponent(t.id)}` },
       ...t.materiales.map((m) => ({ texto: m.titulo.split(' · ')[0], ruta: `/docente/temas/${encodeURIComponent(t.id)}/${encodeURIComponent(m.id)}` })),
       { texto: 'Proyectar el tema', ruta: `/proyectar/${encodeURIComponent(t.id)}` },
-      { texto: 'Armar fichas de este tema', ruta: RUTA_FICHAS },
+      { texto: 'Armar fichas de este tema', ruta: RUTA_FICHAS, alAbrir: () => abrirFichasConTemaId(cartilla, t.id) },
     ];
     recursos.push({
       id: t.id,
@@ -752,7 +752,8 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
                               href={i.ruta}
                               onClick={(e) => {
                                 e.preventDefault();
-                                navegar(i.ruta);
+                                if (i.alAbrir) i.alAbrir();
+                                else navegar(i.ruta);
                               }}
                             >
                               {i.texto}

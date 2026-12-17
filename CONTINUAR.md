@@ -340,3 +340,9 @@ Manuel pidió una sola publicación grande al final. Lo preparado y SIN commit n
 - Pruebas que ya fallaban antes de estos cambios (no son de esta tanda): `panel-hoy` (tarjeta Brújula), `mi-dia`, `plan-grupo` (timeouts) y contraste/Tab de los días vacíos de `/docente/calendario` en `accesibilidad-adultos`.
 - **Pendiente**: no existe aún el registro por enlace del colegio «Testeadores»; hoy el acceso es por invitación (`/adultos/invitacion`, vence en 14 días). Hay en el árbol un `dibujos.json` con una clave «frases» y 4 SVG sin versionar que no son de esta sesión y el código no usa.
 - Puente con el juego 3D: sigue para mañana.
+
+## Cierre 16–17 dic 2026 (sesión «Armador de fichas improvements»)
+- Cada push a `ccr-c31d414e-rt7zgq` se publica solo en cuadernodegoma.pages.dev.
+- Armador: papel/orientación/1-2 por hoja, vista previa grande con zoom, mosaicos con diseño, clave con mancha de acuarela, sopa de letras, laberinto, ordena las letras, multiplicar y dividir. El selector de tema usa los 232 temas con material, agrupados por unidad; «Armar fichas de este tema» en la Biblioteca llega con el tema elegido.
+- Biblioteca: «Recursos por tema» de las 24 cartillas (compacto, con video y descripción: `public/biblioteca/videos.json`, tabla en `docs/revision/2026-12-16-videos-por-tema.md`), estrategias (`estrategias.json`), «Láminas y fichas» (`laminas.json`, hechas en Canva), portadas de cartilla con color por grado.
+- Pendiente: abecedario, rimas y origami de Canva sin exportar; juegos con tiempo por grado (idea de Manuel: pregunta en pantalla y ~5 s en preescolar, menos en grados altos); más tipos de ficha por tema (fracciones, área, comprensión lectora).

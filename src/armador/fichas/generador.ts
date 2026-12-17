@@ -253,7 +253,7 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
   else if (/\bhasta\s+99\b|\bdecenas\b/.test(texto)) rangoMax = 99;
 
   const modoLetras = /vocal/.test(texto) ? 'vocales' : /abecedario|alfabeto/.test(texto) ? 'abecedario' : 'tema';
-  const operacion = /resta|quitar/.test(texto) && !/suma|juntar/.test(texto) ? 'resta' : /juntar|quitar|suma.*resta/.test(texto) ? 'mixta' : 'suma';
+  const operacion = /multiplic|tablas? del|veces/.test(texto) ? 'multiplicacion' : /divis|dividir|repart/.test(texto) ? 'division' : /resta|quitar/.test(texto) && !/suma|juntar/.test(texto) ? 'resta' : /juntar|quitar|suma.*resta/.test(texto) ? 'mixta' : 'suma';
   const laminaSugerida = /paramo|montana|naturaleza/.test(texto)
     ? 'paramo'
     : /rio|agua|valle/.test(texto)
@@ -449,7 +449,8 @@ function generarContarEscribir(contexto: ContextoTema, op: OpcionesFicha): Ficha
 
 function generarSumasRestas(contexto: ContextoTema, op: OpcionesFicha): FichaSumasRestas {
   const azar = crearAzar(op.semilla + 37);
-  const conDibujos = op.conDibujos && op.rangoMax <= 10 && op.formatoOperacion === 'horizontal';
+  const esProducto = op.operacion === 'multiplicacion' || op.operacion === 'division';
+  const conDibujos = !esProducto && op.conDibujos && op.rangoMax <= 10 && op.formatoOperacion === 'horizontal';
   const maxItems = conDibujos ? Math.max(2, Math.min(10, op.cantidad)) : Math.max(4, Math.min(32, op.cantidad));
   const rango = Math.max(5, Math.min(99, op.rangoMax));
   const permitirLlevar = op.dificultad === 'alta';
@@ -459,6 +460,22 @@ function generarSumasRestas(contexto: ContextoTema, op: OpcionesFicha): FichaSum
   const usadas = new Set<string>();
 
   for (let intento = 0; intento < maxItems * 25 && items.length < maxItems; intento++) {
+    if (esProducto) {
+      // Tablas: con "hasta 10" salen las del 2 al 5; con más rango, las del 2 al 9 y factores hasta 10. La división es siempre exacta.
+      const maxA = rango <= 10 ? 5 : 9;
+      const maxB = rango <= 10 ? 5 : 10;
+      const f1 = entero(azar, 2, maxA);
+      const f2 = entero(azar, 1, maxB);
+      const claveP = `${op.operacion}${f1}x${f2}`;
+      if (usadas.has(claveP)) continue;
+      usadas.add(claveP);
+      items.push(
+        op.operacion === 'multiplicacion'
+          ? { a: f1, b: f2, signo: '×', resultado: f1 * f2 }
+          : { a: f1 * f2, b: f1, signo: '÷', resultado: f2 },
+      );
+      continue;
+    }
     const signo: '+' | '-' =
       op.operacion === 'suma' ? '+' : op.operacion === 'resta' ? '-' : items.length % 2 === 0 ? '+' : '-';
 
@@ -518,10 +535,11 @@ function generarSumasRestas(contexto: ContextoTema, op: OpcionesFicha): FichaSum
     });
   }
 
-  const nombreOp = op.operacion === 'suma' ? 'Sumas' : op.operacion === 'resta' ? 'Restas' : 'Sumas y restas';
+  const nombreOp =
+    op.operacion === 'suma' ? 'Sumas' : op.operacion === 'resta' ? 'Restas' : op.operacion === 'multiplicacion' ? 'Multiplicaciones' : op.operacion === 'division' ? 'Divisiones' : 'Sumas y restas';
   return {
     tipo: 'sumas-restas',
-    titulo: `${nombreOp} hasta ${rango}`,
+    titulo: esProducto ? (op.operacion === 'multiplicacion' ? `Multiplicaciones: tablas del 2 al ${rango <= 10 ? 5 : 9}` : `Divisiones exactas: tablas del 2 al ${rango <= 10 ? 5 : 9}`) : `${nombreOp} hasta ${rango}`,
     consigna: conDibujos
       ? 'Observa los dibujos, resuelve cada operación y escribe el resultado en la casilla.'
       : 'Resuelve cada operación con calma y escribe el resultado en el espacio correspondiente.',

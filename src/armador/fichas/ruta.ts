@@ -19,3 +19,10 @@ export function tomarTemaPendienteFichas(): string | null {
   temaPendiente = null;
   return t;
 }
+
+/** Abre el armador con el tema de materiales (los de la Biblioteca y el Plan de la clase) ya elegido. */
+export function abrirFichasConTemaId(cartilla: string, temaId: string) {
+  elegirPensum(cartilla);
+  temaPendiente = `m:${temaId}`;
+  navegar(RUTA_FICHAS);
+}

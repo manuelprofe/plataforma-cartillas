@@ -25,7 +25,7 @@ export type TipoFichaId =
   | 'ordenar-letras';
 
 export type Dificultad = 'basica' | 'media' | 'alta';
-export type OperacionMate = 'suma' | 'resta' | 'mixta';
+export type OperacionMate = 'suma' | 'resta' | 'mixta' | 'multiplicacion' | 'division';
 export type FormatoOperacion = 'horizontal' | 'columna';
 export type ModoLetras = 'vocales' | 'tema' | 'abecedario';
 export type ModoIngles = 'trazar-unir' | 'trazar' | 'unir';
@@ -194,7 +194,7 @@ export interface FichaContarEscribir extends FichaBase {
 export interface ItemOperacion {
   a: number;
   b: number;
-  signo: '+' | '-';
+  signo: '+' | '-' | '×' | '÷';
   resultado: number;
   dibujoRuta?: string;
   dibujoNombre?: string;

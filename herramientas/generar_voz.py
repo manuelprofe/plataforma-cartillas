@@ -23,7 +23,7 @@ el proxy pone la clave). El vocabulario en inglés usa una voz nativa (Emma). Go
 usan ElevenLabs; las demás frases del héroe siguen con Kokoro. Con ElevenLabs no hace falta --voces mientras no
 haya frases nuevas de Kokoro.
 """
-import argparse, hashlib, json, os, subprocess, sys, tempfile, urllib.request
+import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 # idioma -> (voz de Kokoro, código de idioma, velocidad). Un poco más despacio que lo normal:
@@ -57,8 +57,12 @@ VELOCIDAD_EL = {'es': 1.0, 'en': 0.9}
 DEL_NINO = ('¡Hola! Soy ', '¡Sí, vamos!', '¿Cómo me muevo?', 'I can do it!', 'I try again!')
 
 
+IDIOMA_FRASE = ['en']  # idioma de las "frase" de la cartilla que se está reuniendo
+
+
 def reunir(cartilla):
     """Devuelve {'es': set(textos), 'en': set(textos)} con lo que la app dice en voz alta."""
+    IDIOMA_FRASE[0] = 'en' if str(cartilla.get('idiomaVoz', '')).startswith('en') else 'es'
     textos = {'es': set(), 'en': set()}
     quien = {}
 
@@ -72,7 +76,7 @@ def reunir(cartilla):
                     textos['es'].add(es)          # la historia y las ayudas, en español
                     quien.setdefault(es.strip(), o.get('quien'))
             if isinstance(o.get('frase'), str):
-                textos['en'].add(o['frase'])
+                textos[IDIOMA_FRASE[0]].add(o['frase'])
             for k, v in o.items():
                 # El índice de voz no se lee a sí mismo; los nombres de accesorios no se dicen.
                 if k not in ('voz', 'accesorios'):
@@ -109,6 +113,35 @@ POOL_EN = [
 POOL_NINO = ['ihKwLOjVUMG4lgUI6meZ', '2CGcaXd1E04jesxY7nfq']  # Leo y Fruna: voces de niño
 
 
+# ---- Texto que se manda a la voz (la pantalla sigue mostrando el original). Revisión de NotebookLM, 17 dic. ----
+CAMBIOS = {
+    'Todavía no, así que busca el {n}.': 'Todavía no. Mira bien y busca el número que te pedí.',
+    '¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!': '¡La página está llena! La página dos se abre muy pronto, ¡te esperamos!',
+    'Hooola... Soy Caro, voy despacito, despacito... y se me perdió un dibujo de mi cuaderno.': 'Hola, soy Caro. Voy despacito, despacito... y se me perdió un dibujo de mi cuaderno.',
+    '¡Hey, soy Tito! Estoy sembrando matas junto al maizal y quiero pintar el letrero.': '¡Hola, soy Tito! Estoy sembrando matas junto al maizal y quiero pintar el letrero.',
+    '¡Tired!, sí, tired, y ahora la dejo descansar en paz.': '¡Tired! Sí, tired, y ahora la dejo descansar tranquila.',
+    '¡El puente se abrió! Pero la página 3 todavía no está lista: pronto.': '¡El puente se abrió! Pero la página tres todavía no está lista. ¡Espérala pronto!',
+}
+NUMEROS = {'1': 'uno', '2': 'dos', '3': 'tres', '4': 'cuatro', '5': 'cinco', '6': 'seis', '7': 'siete', '8': 'ocho', '9': 'nueve', '10': 'diez'}
+NUMEROS_EN = {'1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten'}
+
+
+def para_voz(texto, idioma):
+    import re
+    t = CAMBIOS.get(texto, texto).strip()
+    t = re.sub(r'^(\.{3}|…)\s*', '', t)                              # sin silencio inicial
+    t = re.sub(r'\bH(o{2,})la\b(\.{3}|…)?', 'Hola,', t)                         # «Hooola» se lee mal
+    t = re.sub(r'(?i)\bp[aá]gina (\d+)\b', lambda m: 'página ' + NUMEROS.get(m.group(1), m.group(1)), t)
+    t = re.sub(r'(?i)\bpage (\d+)\b', lambda m: 'Page ' + NUMEROS_EN.get(m.group(1), m.group(1)), t)
+    t = re.sub(r'\b([Pp])ua\b', lambda m: m.group(1) + 'úa', t)
+    t = t.replace('descansar en paz', 'descansar tranquila')
+    t = re.sub(r'([!?]),', r'\1', t)                                  # «¡...!, y» -> «¡...! y»
+    t = t.replace(', de modo que ', '. ').replace(', el cual está', '. Está')
+    if t and t[-1] not in '.!?…»"':
+        t += '.'                                                      # cierra la entonación
+    return t[:1].upper() + t[1:] if t[:1].islower() else t
+
+
 def elegir(pool, texto):
     return pool[int(hashlib.sha1(texto.encode()).hexdigest(), 16) % len(pool)]
 
@@ -127,11 +160,13 @@ def voz_el(idioma, texto, quien):
     return elegir(POOL_ES, texto)  # ayudas y frases sin personaje
 
 
-def generar_el(voice_id, texto, destino, idioma='es'):
+def generar_el(voice_id, texto, destino, idioma='es', mixto=False):
+    cuerpo = {'text': texto, 'model_id': MODELO_EL, 'voice_settings': {'speed': VELOCIDAD_EL[idioma]}}
+    if not mixto:
+        cuerpo['language_code'] = idioma  # en frases con inglés dentro se deja que el modelo detecte el idioma
     pedido = urllib.request.Request(
         f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128',
-        data=json.dumps({'text': texto, 'model_id': MODELO_EL, 'language_code': idioma,
-                         'voice_settings': {'speed': VELOCIDAD_EL[idioma]}}).encode(),
+        data=json.dumps(cuerpo).encode(),
         headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
     with urllib.request.urlopen(pedido, timeout=120) as r, tempfile.NamedTemporaryFile(suffix='.mp3') as tmp:
         tmp.write(r.read()); tmp.flush()
@@ -143,8 +178,12 @@ def generar_el(voice_id, texto, destino, idioma='es'):
 def nombre(idioma, texto, voice_id=None):
     if voice_id:
         vel = f'@{VELOCIDAD_EL[idioma]}' if idioma == 'en' else ''
-        return f"{idioma}-{hashlib.sha1(f'el:{MODELO_EL}:{voice_id}{vel}|{texto}'.encode()).hexdigest()[:12]}.mp3"
+        return f"{idioma}-{hashlib.sha1(f'el:{MODELO_EL}:{voice_id}{vel}|{para_voz(texto, idioma)}'.encode()).hexdigest()[:12]}.mp3"
     return f"{idioma}-{hashlib.sha1((f'{VOCES[idioma][0]}@{VOCES[idioma][2]}|' + texto).encode()).hexdigest()[:12]}.mp3"
+
+
+CACHE = Path(__file__).parent / 'cache-voz'
+gastados = [0]
 
 
 def main():
@@ -168,8 +207,17 @@ def main():
             if (salida / archivo).exists():
                 continue
             if vid:
-                generar_el(vid, texto, salida / archivo, idioma)
+                CACHE.mkdir(exist_ok=True)
+                if (CACHE / archivo).exists():                       # la misma frase en otra cartilla: no se paga dos veces
+                    shutil.copy(CACHE / archivo, salida / archivo)
+                    continue
+                hablado = para_voz(texto, idioma)
+                mixto = idioma == 'es' and str(cartilla.get('idiomaVoz', '')).startswith('en')
+                generar_el(vid, hablado, salida / archivo, idioma, mixto)
+                shutil.copy(salida / archivo, CACHE / archivo)
                 nuevos += 1
+                gastados[0] += len(hablado)
+                print(f'  [{nuevos}] {hablado[:70]}', flush=True)
                 continue
             if not a.voces:
                 sys.exit(f'Falta --voces (Kokoro) para generar: {texto!r}')
@@ -190,7 +238,7 @@ def main():
     cartilla['voz'] = indice
     (a.carpeta / 'cartilla.json').write_text(json.dumps(cartilla, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     peso = sum(f.stat().st_size for f in salida.glob('*.mp3'))
-    print(f'{len(usados)} frases ({nuevos} nuevas), {peso / 1024:.0f} KB en {salida}')
+    print(f'{len(usados)} frases ({nuevos} nuevas, {gastados[0]} caracteres), {peso / 1024:.0f} KB en {salida}')
 
 
 if __name__ == '__main__':

@@ -664,18 +664,18 @@ function pintarPagina(
     });
   } else if (ficha.tipo === 'silaba-inicial') {
     const n = Math.max(ficha.pares.length, 1);
-    const hFila = Math.min(300, altoCuerpo / n);
+    const hFila = Math.min(380, altoCuerpo / n);
     const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
-    const tamImg = Math.min(hFila - 26, 220);
-    const wLado = anchoUtil * 0.34;
+    const wLado = anchoUtil * 0.36;
+    const tamImg = Math.min(hFila - 18, 340, wLado - 16);
     const xPuntoIzq = MARGEN + wLado + 26;
     const xPuntoDer = MARGEN + anchoUtil - wLado - 26;
     const wCaja = MARGEN + anchoUtil - (xPuntoDer + 26);
-    const hCaja = Math.min(hFila * 0.62, 104);
+    const hCaja = Math.min(hFila * 0.74, 160);
     ficha.pares.forEach((par, i) => {
       const cy = yIni + i * hFila + hFila / 2;
       const img = imagenes.get(par.dibujoRuta);
-      if (img) dibujarImagenAjustada(ctx, img, MARGEN + 8, cy - tamImg / 2, tamImg, tamImg, true);
+      if (img) dibujarImagenAjustada(ctx, img, ficha.conCompletar ? MARGEN + 8 : MARGEN + 8 + (wLado - 16 - tamImg) / 2, cy - tamImg / 2, tamImg, tamImg, true);
       if (ficha.conCompletar) {
         ctx.fillStyle = '#111111';
         const txt = `${ficha.conRespuestas ? par.silaba : '____'}${par.restoPalabra}`;
@@ -698,7 +698,7 @@ function pintarPagina(
       ctx.strokeStyle = '#111111';
       ctx.lineWidth = 2.4;
       ctx.strokeRect(xPuntoDer + 26, cy - hCaja / 2, wCaja, hCaja);
-      ctx.font = `700 ${Math.round(Math.min(56, hCaja * 0.55))}px Andika, sans-serif`;
+      ctx.font = `700 ${Math.round(Math.min(76, hCaja * 0.55))}px Andika, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(sil.silaba, xPuntoDer + 26 + wCaja / 2, cy + 2);
@@ -955,11 +955,11 @@ function pintarPagina(
   } else if (ficha.tipo === 'relacionar') {
     const n = ficha.pares.length;
     if (n > 0) {
-      const hFila = Math.min(300, altoCuerpo / n);
+      const hFila = Math.min(380, altoCuerpo / n);
       const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
       // Puntos bien separados y cajas pegadas a los márgenes: se aprovecha todo el ancho de la hoja.
       const largo = ficha.modo === 'palabra-definicion';
-      const wLado = anchoUtil * (largo ? 0.34 : 0.28); // mismo ancho a izquierda y derecha: la hoja queda simétrica
+      const wLado = anchoUtil * (largo ? 0.34 : 0.31); // mismo ancho a izquierda y derecha: la hoja queda simétrica
       const xIzqFin = MARGEN + wLado;
       const xPuntoIzq = xIzqFin + 26;
       const xPuntoDer = MARGEN + anchoUtil - wLado - 26;
@@ -994,17 +994,17 @@ function pintarPagina(
           }
         } else if (par.izqDibujoRuta && !par.izqTexto) {
           const img = imagenes.get(par.izqDibujoRuta);
-          const tam = Math.min(hFila - 26, 230, xIzqFin - MARGEN - 16);
+          const tam = Math.min(hFila - 18, 360, xIzqFin - MARGEN - 16);
           if (img) dibujarImagenAjustada(ctx, img, MARGEN + 8 + (xIzqFin - MARGEN - 16 - tam) / 2, cy - tam / 2, tam, tam, true);
         } else {
           const wBox = xIzqFin - MARGEN - 16;
-          const hBox = Math.min(hFila * 0.62, 120);
+          const hBox = Math.min(hFila * 0.74, 170);
           ctx.strokeStyle = '#222222';
           ctx.lineWidth = 2.2;
           ctx.strokeRect(MARGEN + 8, cy - hBox / 2, wBox, hBox);
           ctx.fillStyle = '#111111';
           const txt = par.izqTexto ?? '';
-          const fs = ajustarFuente(ctx, txt, 700, 'Andika, sans-serif', Math.min(48, hBox * 0.46), wBox - 28, 20);
+          const fs = ajustarFuente(ctx, txt, 700, 'Andika, sans-serif', Math.min(64, hBox * 0.5), wBox - 28, 20);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
           ctx.fillText(txt, MARGEN + 8 + wBox / 2, cy + fs * 0.35);
@@ -1026,7 +1026,7 @@ function pintarPagina(
         ctx.strokeStyle = '#222222';
         ctx.lineWidth = 2.2;
         const wDer = MARGEN + anchoUtil - (xPuntoDer + 26);
-        const hDer = Math.min(hFila * 0.7, 130);
+        const hDer = Math.min(hFila * 0.78, 180);
         ctx.strokeRect(xPuntoDer + 26, cy - hDer / 2, wDer, hDer);
         ctx.fillStyle = '#111111';
         if (ficha.modo === 'palabra-definicion') {
@@ -1037,7 +1037,7 @@ function pintarPagina(
             ctx.fillText(lin, xPuntoDer + 40, cy - (lineas.slice(0, 3).length * paso) / 2 + 6 + li * paso);
           });
         } else {
-          const fs = ajustarFuente(ctx, par.derTexto, 700, 'Andika, sans-serif', Math.min(56, hDer * 0.5), wDer - 30, 20);
+          const fs = ajustarFuente(ctx, par.derTexto, 700, 'Andika, sans-serif', Math.min(72, hDer * 0.52), wDer - 30, 20);
           ctx.textBaseline = 'alphabetic';
           ctx.textAlign = 'center';
           ctx.fillText(par.derTexto, xPuntoDer + 26 + wDer / 2, cy + fs * 0.35);

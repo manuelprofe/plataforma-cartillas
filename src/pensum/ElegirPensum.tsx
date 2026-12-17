@@ -2,6 +2,7 @@
 // el pensum de la Biblioteca; el docente puede ver cualquier materia y grado, no solo los suyos.
 import type { EntradaCatalogo } from './datos';
 import { MATERIAS } from './datos';
+import { EstantePortadas, PortadaCartilla } from '../adultos/PortadaCartilla';
 import '../armador/armador.css';
 
 export function ElegirPensum({ catalogo, valor, elegir }: { catalogo: EntradaCatalogo[]; valor: string; elegir: (id: string) => void }) {
@@ -22,13 +23,11 @@ export function ElegirPensum({ catalogo, valor, elegir }: { catalogo: EntradaCat
           </button>
         ))}
       </div>
-      <div className="armar-opciones" role="group" aria-label="Grado">
+      <EstantePortadas>
         {grados.map((c) => (
-          <button key={c.id} type="button" className="boton boton--secundario" aria-pressed={actual.id === c.id} onClick={() => elegir(c.id)}>
-            {c.gradoNombre}
-          </button>
+          <PortadaCartilla key={c.id} datos={c} activa={actual.id === c.id} alTocar={() => elegir(c.id)} />
         ))}
-      </div>
+      </EstantePortadas>
     </div>
   );
 }

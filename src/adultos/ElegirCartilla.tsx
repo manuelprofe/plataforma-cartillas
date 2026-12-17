@@ -2,11 +2,12 @@
 // cartillas distintas (por ejemplo inglés en tercero y matemáticas en primero), elige aquí; si
 // todos sus grupos usan la misma, no se muestra nada y se usa esa.
 import { useEffect } from 'react';
-import { Fila, Panel } from './base';
+import { Panel } from './base';
+import { EstantePortadas, PortadaCartilla, type DatosPortada } from './PortadaCartilla';
 import { useCarga } from './comun';
 import { cargarGrupos, cartillaDeGrupo, titulosCartillas } from './docente';
 import { elegirCartillaMateriales, useCartillaMateriales } from '../materiales/datos';
-import { personajeDeMateria } from '../marca';
+import { cargarCatalogo } from '../pensum/datos';
 
 export function ElegirCartilla() {
   const actual = useCartillaMateriales();
@@ -15,7 +16,8 @@ export function ElegirCartilla() {
     const ids = [...new Set(grupos.map(cartillaDeGrupo))];
     // Sin red se elige igual; solo faltan los nombres bonitos.
     const titulos = ids.length > 1 ? await titulosCartillas(ids).catch(() => ({}) as Record<string, string>) : {};
-    return { ids, titulos };
+    const catalogo = ids.length > 1 ? await cargarCatalogo().catch(() => []) : [];
+    return { ids, titulos, catalogo };
   }, 'cartillas-docente');
   const ids = carga.datos?.ids;
 
@@ -27,17 +29,14 @@ export function ElegirCartilla() {
   if (!ids || ids.length < 2) return null;
   return (
     <div className="elegir-cartilla">
-      <Panel titulo="Cartilla que está viendo" filas>
-        {ids.map((id) => (
-          <Fila
-            key={id}
-            icono="cartillas"
-            personaje={carga.datos?.titulos[id] ? personajeDeMateria(carga.datos.titulos[id]) : undefined}
-            titulo={carga.datos?.titulos[id] ?? id}
-            fin={id === actual ? <span className="elegir-cartilla__actual">Viendo</span> : undefined}
-            alTocar={id === actual ? undefined : () => elegirCartillaMateriales(id)}
-          />
-        ))}
+      <Panel titulo="Cartilla que está viendo">
+        <EstantePortadas>
+          {ids.map((id) => {
+            const e = carga.datos?.catalogo.find((c) => c.id === id);
+            const datos: DatosPortada = e ?? { id, materia: carga.datos?.titulos[id] ?? id, gradoNombre: '' };
+            return <PortadaCartilla key={id} datos={datos} activa={id === actual} alTocar={id === actual ? undefined : () => elegirCartillaMateriales(id)} />;
+          })}
+        </EstantePortadas>
       </Panel>
     </div>
   );

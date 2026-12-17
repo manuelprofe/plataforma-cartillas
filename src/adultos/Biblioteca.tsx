@@ -16,7 +16,7 @@ import {
 import { Cargado, useCarga, useTitulo } from './comun';
 import { ElegirCartilla } from './ElegirCartilla';
 import { Icono } from './Icono';
-import { base, cargarIndice, useCartillaMateriales } from '../materiales/datos';
+import { base, cargarIndice, cartillaMateriales, useCartillaMateriales } from '../materiales/datos';
 import { navegar } from '../navegacion';
 import { PaginaPensum } from '../pensum/PaginaPensum';
 import { RUTA_FICHAS } from '../armador/fichas/ruta';
@@ -567,6 +567,11 @@ const nombreArchivo = (url: string) => decodeURIComponent(url.split('/').pop() ?
 /** Cartillas sin catálogo de enlaces externos: el catálogo se arma con los materiales propios de cada tema. */
 async function recursosDesdeIndice(): Promise<Recursos> {
   const indice = await cargarIndice();
+  const cartilla = cartillaMateriales();
+  // Videos por tema (public/biblioteca/videos.json): clave "cartilla/tema" y lista de enlaces de YouTube.
+  const videos: Record<string, string[]> = await fetch(`${import.meta.env.BASE_URL}biblioteca/videos.json`)
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
   const niveles: Recursos['niveles'] = {};
   const recursos: Recurso[] = [];
   for (const t of indice.temas) {
@@ -588,7 +593,7 @@ async function recursosDesdeIndice(): Promise<Recursos> {
       nota: t.titulo,
       imagen: null,
       descargables: [],
-      videos: [],
+      videos: videos[`${cartilla}/${t.id}`] ?? [],
       juego_en_linea: null,
       internos,
     });

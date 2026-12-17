@@ -21,10 +21,12 @@ async function abrir(nav, { ahora, planes, horario = LUN_MIE, ancho = 390, alto 
     if (p === '/rest/v1/planes_tema') {
       if (base.sinRed) return { abortar: true };
       if (q.method() === 'GET') return { json: base.planes };
-      const { actualizado, ...nueva } = JSON.parse(q.postData());
-      base.guardados.push(nueva);
-      base.planes = [...base.planes.filter((x) => x.tema_id !== nueva.tema_id), nueva];
-      return { json: [nueva] };
+      const nuevas = [JSON.parse(q.postData())].flat().map(({ actualizado, ...n }) => n);
+      base.envios = (base.envios ?? 0) + 1;
+      // La fila del tema cerrado va primero: queda de última en guardados para leerla con at(-1).
+      base.guardados.push(...[...nuevas].reverse());
+      base.planes = [...base.planes.filter((x) => !nuevas.some((n) => n.tema_id === x.tema_id)), ...nuevas];
+      return { json: nuevas };
     }
     return null;
   });
@@ -76,11 +78,21 @@ try {
   }
   {
     const otra = { ...fila('2027-02-15', '2027-02-17'), tema_id: 'colores', estado: 'por-hacer' };
-    const { c, p, base } = await abrir(nav, { ahora: '2027-02-10T15:00', planes: [fila('2027-02-10', null), otra] });
+    const lejos = { ...fila('2027-03-01', null), tema_id: 'animales', estado: 'por-hacer' };
+    const { c, p, base } = await abrir(nav, { ahora: '2027-02-10T15:00', planes: [fila('2027-02-10', null), otra, lejos] });
     await boton(p, 'A medias').click();
+    await boton(p, 'Mover').waitFor();
+    comprobar((await cierre(p).innerText()).includes('Se corren 2 clases'), 'mes lleno: avisa cuántas clases se corren');
+    await p.screenshot({ path: `${CAPTURAS}/cierre-corre-390.png` });
+    const envios = base.envios;
     await boton(p, 'Mover').click();
     await boton(p, 'Deshacer').waitFor();
-    comprobar(base.guardados.at(-1).clase2 === '2027-02-22', `no pisa los días que ya tienen clase (${base.guardados.at(-1).clase2})`);
+    const de = (t) => base.planes.find((x) => x.tema_id === t);
+    comprobar(de('escuela').clase2 === '2027-02-15' && de('colores').clase1 === '2027-02-17' && de('colores').clase2 === '2027-02-22' && de('animales').clase1 === '2027-03-01', 'corre las siguientes hasta el primer día libre y no toca las demás');
+    comprobar(base.envios === envios + 1, 'todo el corrimiento va en un solo envío');
+    await boton(p, 'Deshacer').click();
+    await boton(p, 'Listo').waitFor();
+    comprobar(de('escuela').clase2 === null && de('colores').clase1 === '2027-02-15' && de('colores').clase2 === '2027-02-17', 'deshacer devuelve todas las clases');
     await c.close();
   }
   for (const [nombre, o] of [

@@ -42,19 +42,14 @@ export function temaPorCerrar(plan: PlanTema[], horario: BloqueClase[], hoy: str
 }
 
 /**
- * El siguiente día de clase libre después de hoy, sin festivos. Los días salen del horario del
- * docente; si no lo ha escrito, de los días en que ya puso clases, y si no hay, de lunes a viernes.
+ * Los días de clase después de hoy, sin festivos. Salen del horario del docente; si no lo ha
+ * escrito, de los días en que ya puso clases, y si no hay, de lunes a viernes.
  */
-export function siguienteEspacio(plan: PlanTema[], fila: PlanTema, horario: BloqueClase[], hoy: string): string | null {
-  const ocupadas = new Set(plan.flatMap((p) => [p.clase1, p.clase2]).filter((f): f is string => f !== null));
+function diasDeClase(plan: PlanTema[], fila: PlanTema, horario: BloqueClase[], hoy: string): string[] {
   const delHorario = bloquesDe(horario, fila).map((b) => b.dia - 1);
-  const delPlan = [...ocupadas].map(diaSemana).filter((d) => d < 5);
+  const delPlan = plan.flatMap((p) => [p.clase1, p.clase2]).filter((f): f is string => f !== null).map(diaSemana).filter((d) => d < 5);
   const dias = new Set(delHorario.length ? delHorario : delPlan.length ? delPlan : [0, 1, 2, 3, 4]);
-  for (let n = 1; n <= DIAS_ADELANTE; n++) {
-    const d = sumarDias(hoy, n);
-    if (dias.has(diaSemana(d)) && !festivo(d) && !ocupadas.has(d)) return d;
-  }
-  return null;
+  return Array.from({ length: DIAS_ADELANTE }, (_, n) => sumarDias(hoy, n + 1)).filter((d) => dias.has(diaSemana(d)) && !festivo(d));
 }
 
 /** La fila con el cierre anotado. */
@@ -63,7 +58,51 @@ export function cerrar({ fila, fecha }: PorCerrar, como: ComoQuedo): PlanTema {
 }
 
 /** A medias con una sola clase suma la segunda; en los demás casos cambia de día la última. */
-export function mover(fila: PlanTema, como: ComoQuedo, fecha: string): PlanTema {
+function ponerFecha(fila: PlanTema, como: ComoQuedo, fecha: string): PlanTema {
   if (fila.clase2 || (como === 'a-medias' && fila.clase1)) return { ...fila, clase2: fecha };
   return { ...fila, clase1: fecha, estado: 'por-hacer' };
+}
+
+export interface Movida {
+  /** Día en que se retoma el tema. */
+  fecha: string;
+  /** Todas las filas que cambian: la del tema y las que se corren. */
+  cambios: PlanTema[];
+  /** Cuántas clases siguientes se corren. */
+  corridas: number;
+}
+
+/**
+ * Retoma el tema en la próxima clase y corre las que siguen, cada una al día de clase siguiente,
+ * hasta el primer día libre. Si al correr quedara una clase 2 antes de su clase 1 (clases puestas
+ * en días fuera del horario), no corre nada y usa el primer día libre. Sin dónde poner, null.
+ */
+export function moverCorriendo(plan: PlanTema[], fila: PlanTema, como: ComoQuedo, horario: BloqueClase[], hoy: string): Movida | null {
+  const dias = diasDeClase(plan, fila, horario, hoy);
+  const otras = plan.filter((p) => p.tema_id !== fila.tema_id && p.estado !== 'hecho');
+  const ocupadas = new Set(otras.flatMap((p) => [p.clase1, p.clase2]));
+  const libre = dias.findIndex((d) => !ocupadas.has(d));
+  if (libre < 0) return null;
+  const paso = new Map(dias.slice(0, libre).map((d, i) => [d, dias[i + 1]]));
+  const correr = (f: string | null) => (f && paso.get(f)) ?? f;
+  const corridas = otras
+    .map((p) => ({ ...p, clase1: correr(p.clase1), clase2: correr(p.clase2) }))
+    .filter((p, i) => p.clase1 !== otras[i].clase1 || p.clase2 !== otras[i].clase2);
+  if (corridas.some((p) => p.clase1 && p.clase2 && p.clase2 < p.clase1)) {
+    return { fecha: dias[libre], cambios: [ponerFecha(fila, como, dias[libre])], corridas: 0 };
+  }
+  return { fecha: dias[0], cambios: [ponerFecha(fila, como, dias[0]), ...corridas], corridas: libre };
+}
+
+/** En las tres primeras semanas de un periodo, el tema más reciente que quedó sin terminar en el anterior. */
+export function temaRezagado(plan: PlanTema[], periodos: Record<string, { desde: string; hasta: string }>, hoy: string): PlanTema | null {
+  const actual = Object.entries(periodos).find(([, p]) => p.desde <= hoy && hoy < sumarDias(p.desde, DIAS_ATRAS));
+  const previo = actual && periodos[String(Number(actual[0]) - 1)];
+  if (!actual || !previo) return null;
+  const ultima = (f: PlanTema) => f.clase2 ?? f.clase1 ?? '';
+  return (
+    plan
+      .filter((f) => f.estado !== 'hecho' && f.ajustes?.cierre && f.ajustes.cierre.como !== 'listo' && ultima(f) >= previo.desde && ultima(f) < actual[1].desde)
+      .sort((a, b) => ultima(b).localeCompare(ultima(a)))[0] ?? null
+  );
 }

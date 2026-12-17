@@ -75,18 +75,30 @@ export function estadoPorFechas(clase1: string | null, hoy = hoyCo()): EstadoPla
   return clase1 && clase1 <= hoy ? 'en-curso' : 'por-hacer';
 }
 
-/** Guarda las fechas (o el estado) de un tema del grupo. Crea la fila si no existe. */
-export async function guardarPlan(fila: PlanTema): Promise<PlanTema> {
-  if (fila.clase1 && fila.clase2 && fila.clase2 < fila.clase1) throw new ErrorCuenta('otro', 'La clase 2 va después de la clase 1');
-  const [guardada] = await escribir<PlanTema>(
+const mismoTema = (a: PlanTema, b: PlanTema) => a.grupo_id === b.grupo_id && a.cartilla_id === b.cartilla_id && a.tema_id === b.tema_id;
+
+/** Guarda varios temas en un solo envío: o quedan todos o no queda ninguno. */
+async function guardarPlanes(filas: PlanTema[]): Promise<PlanTema[]> {
+  if (filas.some((f) => f.clase1 && f.clase2 && f.clase2 < f.clase1)) throw new ErrorCuenta('otro', 'La clase 2 va después de la clase 1');
+  const actualizado = new Date().toISOString();
+  // PostgREST exige las mismas columnas en todas las filas de un envío.
+  const todasConAjustes = filas.some((f) => f.ajustes);
+  const cuerpo = filas.map((f) => ({ ...f, ...(todasConAjustes ? { ajustes: f.ajustes ?? {} } : {}), actualizado }));
+  const guardadas = await escribir<PlanTema>(
     'planes_tema',
     'POST',
     `on_conflict=grupo_id,cartilla_id,tema_id&select=${COLUMNAS}`,
-    { ...fila, actualizado: new Date().toISOString() },
+    cuerpo.length === 1 ? cuerpo[0] : cuerpo,
     true,
   );
-  // Lo que se acaba de guardar es más nuevo que cualquier cambio en espera del mismo tema.
-  ponerCola(leerCola().filter((p) => !mismoTema(p, fila)));
+  // Lo que se acaba de guardar es más nuevo que cualquier cambio en espera de los mismos temas.
+  ponerCola(leerCola().filter((p) => !filas.some((f) => mismoTema(p, f))));
+  return guardadas;
+}
+
+/** Guarda las fechas (o el estado) de un tema del grupo. Crea la fila si no existe. */
+export async function guardarPlan(fila: PlanTema): Promise<PlanTema> {
+  const [guardada] = await guardarPlanes([fila]);
   return guardada ?? fila;
 }
 
@@ -94,7 +106,6 @@ export async function guardarPlan(fila: PlanTema): Promise<PlanTema> {
 
 const LLAVE_COLA = 'pc_cola_planes_v1';
 const REINTENTO_MS = 15000;
-const mismoTema = (a: PlanTema, b: PlanTema) => a.grupo_id === b.grupo_id && a.cartilla_id === b.cartilla_id && a.tema_id === b.tema_id;
 
 function leerCola(): PlanTema[] {
   const uid = miId();
@@ -131,14 +142,14 @@ function conPendientes(grupo: string, cartilla: string, filas: PlanTema[]): Plan
 let reloj: number | undefined;
 let subiendo = false;
 
-/** Como `guardarPlan`, pero sin señal deja el cambio en el aparato y lo sube cuando vuelva. */
-export async function guardarPlanConCola(fila: PlanTema): Promise<{ enNube: boolean }> {
+/** Guarda los temas; sin señal deja los cambios en el aparato y los sube cuando vuelva. */
+export async function guardarPlanesConCola(filas: PlanTema[]): Promise<{ enNube: boolean }> {
   try {
-    await guardarPlan(fila);
+    await guardarPlanes(filas);
     return { enNube: true };
   } catch (e) {
     if (!(e instanceof ErrorCuenta && e.falla === 'red')) throw e;
-    if (!ponerCola([...leerCola().filter((p) => !mismoTema(p, fila)), fila])) throw e;
+    if (!ponerCola([...leerCola().filter((p) => !filas.some((f) => mismoTema(p, f))), ...filas])) throw e;
     programar();
     return { enNube: false };
   }

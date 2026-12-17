@@ -6,15 +6,15 @@ import { cargarIndice } from '../materiales/datos';
 import { cargarPensum } from '../pensum/datos';
 import { Boton, claveMateria } from './base';
 import { temasDelPensum } from './calendario/datos';
-import { cerrar, mover, siguienteEspacio, temaPorCerrar, type PorCerrar } from './reglasCierre';
+import { cerrar, moverCorriendo, temaPorCerrar, type Movida, type PorCerrar } from './reglasCierre';
 import { textoAccion, useCarga } from './comun';
 import { cartillaDeGrupo, hoyCo, type GrupoDoc } from './docente';
 import type { BloqueClase } from './horarioClases';
-import { cargarPlan, diaDeClase, guardarPlanConCola, type ComoQuedo, type PlanTema } from './planGrupo';
+import { cargarPlan, diaDeClase, guardarPlanesConCola, type ComoQuedo, type PlanTema } from './planGrupo';
 
 type Paso =
-  | { tipo: 'mover'; antes: PlanTema; fila: PlanTema; nombre: string; como: ComoQuedo; fecha: string }
-  | { tipo: 'hecho'; antes: PlanTema; texto: string }
+  | { tipo: 'mover'; antes: PlanTema; nombre: string; como: ComoQuedo; movida: Movida }
+  | { tipo: 'hecho'; antes: PlanTema[]; texto: string }
   | null;
 
 async function cargar(cartilla: string, grupo: string) {
@@ -52,11 +52,11 @@ export function CierreTema({ grupo, horario, version, alCambiar }: { grupo: Grup
   const pendiente = temaPorCerrar(datos.plan, horario, hoy, ahoraColombia());
   if (!paso && !pendiente) return null;
 
-  const guardar = async (fila: PlanTema, siguiente: (enNube: boolean) => Paso) => {
+  const guardar = async (filas: PlanTema[], siguiente: (enNube: boolean) => Paso) => {
     setOcupado(true);
     setError(undefined);
     try {
-      const { enNube } = await guardarPlanConCola(fila);
+      const { enNube } = await guardarPlanesConCola(filas);
       setPaso(siguiente(enNube));
       carga.recargar();
       alCambiar();
@@ -71,11 +71,11 @@ export function CierreTema({ grupo, horario, version, alCambiar }: { grupo: Grup
   const responder = (p: PorCerrar, como: ComoQuedo) => {
     const fila = cerrar(p, como);
     const nombre = datos.nombres.get(p.fila.tema_id) ?? 'este tema';
-    const fecha = como === 'listo' ? null : siguienteEspacio(datos.plan, p.fila, horario, hoy);
-    void guardar(fila, (enNube) =>
-      fecha
-        ? { tipo: 'mover', antes: p.fila, fila, nombre, como, fecha }
-        : { tipo: 'hecho', antes: p.fila, texto: conSenal(como === 'listo' ? `«${nombre}» quedó visto.` : 'Anotado.', enNube) },
+    const movida = como === 'listo' ? null : moverCorriendo(datos.plan, fila, como, horario, hoy);
+    void guardar([fila], (enNube) =>
+      movida
+        ? { tipo: 'mover', antes: p.fila, nombre, como, movida }
+        : { tipo: 'hecho', antes: [p.fila], texto: conSenal(como === 'listo' ? `«${nombre}» quedó visto.` : 'Anotado.', enNube) },
     );
   };
 
@@ -84,25 +84,27 @@ export function CierreTema({ grupo, horario, version, alCambiar }: { grupo: Grup
       {paso?.tipo === 'mover' ? (
         <>
           <p className="hoy-cierre__pregunta" role="status">
-            {paso.como === 'a-medias' ? '¿Lo terminamos' : '¿Lo damos'} {elDia(paso.fecha)}?
+            {paso.como === 'a-medias' ? '¿Lo terminamos' : '¿Lo damos'} {elDia(paso.movida.fecha)}?
           </p>
-          <p className="hoy-cierre__tema">{paso.nombre}</p>
+          <p className="hoy-cierre__tema">
+            {paso.nombre}
+            {paso.movida.corridas > 0 && ` · Se ${paso.movida.corridas === 1 ? 'corre 1 clase' : `corren ${paso.movida.corridas} clases`}`}
+          </p>
           <div className="hoy-cierre__botones hoy-cierre__botones--dos">
             <Boton
               variante="primario"
               icono="calendario"
               disabled={ocupado}
-              onClick={() =>
-                void guardar(mover(paso.fila, paso.como, paso.fecha), (enNube) => ({
-                  tipo: 'hecho',
-                  antes: paso.antes,
-                  texto: conSenal(`«${paso.nombre}» pasó ${alDia(paso.fecha)}.`, enNube),
-                }))
-              }
+              onClick={() => {
+                // Se guardan las filas como estaban para que Deshacer devuelva también las clases corridas.
+                const { cambios, fecha } = paso.movida;
+                const antes = [paso.antes, ...datos.plan.filter((p) => cambios.some((c, i) => i > 0 && c.tema_id === p.tema_id))];
+                void guardar(cambios, (enNube) => ({ tipo: 'hecho', antes, texto: conSenal(`«${paso.nombre}» pasó ${alDia(fecha)}.`, enNube) }));
+              }}
             >
               Mover
             </Boton>
-            <Boton disabled={ocupado} onClick={() => setPaso({ tipo: 'hecho', antes: paso.antes, texto: 'Anotado, sin mover.' })}>
+            <Boton disabled={ocupado} onClick={() => setPaso({ tipo: 'hecho', antes: [paso.antes], texto: 'Anotado, sin mover.' })}>
               Ahora no
             </Boton>
           </div>
@@ -113,7 +115,7 @@ export function CierreTema({ grupo, horario, version, alCambiar }: { grupo: Grup
           <Boton
             variante="texto"
             disabled={ocupado}
-            onClick={() => void guardar({ ...paso.antes, ajustes: paso.antes.ajustes ?? {} }, () => null)}
+            onClick={() => void guardar(paso.antes.map((f) => ({ ...f, ajustes: f.ajustes ?? {} })), () => null)}
           >
             Deshacer
           </Boton>

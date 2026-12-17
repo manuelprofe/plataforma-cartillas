@@ -19,6 +19,7 @@ import { Cargado, Confirmar, textoAccion, useCarga, useTitulo } from '../adultos
 import { Icono } from '../adultos/Icono';
 import { rutaCartilla } from '../cartillas';
 import { navegar } from '../navegacion';
+import { AvisoUtil } from '../adultos/AvisoUtil';
 import { alCambiarJuegosPropios, borrarJuegoPropio, leerJuegosPropios, ponerJuegosPropios, type JuegoPropio } from './propios';
 import { esMia, quitarCreacion, type FuenteCreaciones } from '../adultos/nubeCreaciones';
 import { cartillaDeGrupo, cargarGrupos, hoyCo, type GrupoDoc } from '../adultos/docente';
@@ -402,6 +403,22 @@ export function Sala() {
           linea="Misiones 3D y práctica guiada que los niños juegan desde casa."
         />
       </TableroWidgets>
+
+      {carga.datos && (() => {
+        const sinJuegos = [...ctx.cartillasGrupo].find((id) => !carga.datos!.some((c) => c.id === id && c.juegos.length > 0));
+        return (
+          <AvisoUtil
+            avisos={[
+              sinJuegos !== undefined && {
+                regla: 'sin-juegos',
+                texto: 'Su cartilla tiene juegos para proyectar al salón.',
+                boton: 'Ver juegos',
+                aplicar: () => navegar(`/proyectar?cartilla=${encodeURIComponent(sinJuegos)}`),
+              },
+            ]}
+          />
+        );
+      })()}
 
       <JuegoListo propios={propios} />
 

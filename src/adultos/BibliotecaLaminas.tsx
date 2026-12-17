@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Boton, Encabezado, Panel, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
+import { useCartillaMateriales } from '../materiales/datos';
 import './biblioteca.css';
 
 interface ItemLamina {
@@ -34,7 +35,9 @@ function imprimirImagen(url: string, titulo: string) {
 export function PaginaLaminas() {
   useTitulo('Láminas y fichas listas');
   const carga = useCarga(pedirLaminas, 'bib-laminas');
-  const [materia, setMateria] = useState<string>('Todas');
+  const cartilla = useCartillaMateriales();
+  const deLaCartilla = ({ matematicas: 'Matemáticas', espanol: 'Español', ingles: 'Inglés', artistica: 'Artística' } as Record<string, string>)[cartilla.split('-')[0]] ?? 'Todas';
+  const [materia, setMateria] = useState<string>(deLaCartilla);
   return (
     <>
       <Encabezado titulo="Láminas y fichas listas" meta="Para imprimir o proyectar, diseñadas para el aula" volver={{ ruta: '/docente/biblioteca', etiqueta: 'Biblioteca' }} />

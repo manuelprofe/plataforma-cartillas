@@ -14,11 +14,12 @@ import {
   Widget,
 } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
-import { ElegirCartilla } from './ElegirCartilla';
+import { cargarCatalogo, elegirPensum } from '../pensum/datos';
 import { Icono } from './Icono';
-import { base, cargarIndice, cartillaMateriales, useCartillaMateriales } from '../materiales/datos';
+import { base, cargarIndice, cartillaMateriales, elegirCartillaMateriales, useCartillaMateriales } from '../materiales/datos';
 import { navegar } from '../navegacion';
 import { PaginaPensum } from '../pensum/PaginaPensum';
+import { ElegirPensum } from '../pensum/ElegirPensum';
 import { PaginaLaminas } from './BibliotecaLaminas';
 import { abrirFichasConTemaId, RUTA_FICHAS } from '../armador/fichas/ruta';
 import './biblioteca.css';
@@ -297,11 +298,35 @@ function periodoActualTexto(): string {
   return 'Periodo 4';
 }
 
+function nombreCartilla(id: string): string {
+  const m = /^([a-z]+)-(\d+)$/.exec(id);
+  if (!m) return id;
+  const mat = { matematicas: 'Matemáticas', espanol: 'Español', ingles: 'Inglés', artistica: 'Artística' }[m[1]] ?? m[1];
+  return `${mat} ${m[2] === '0' ? 'Transición' : `${m[2]}.°`}`;
+}
+
 function etiquetaGradoCartilla(cartillaId: string): string {
   const m = /-(\d+)$/.exec(cartillaId);
   if (!m) return 'Transición a 5.°';
   const n = Number(m[1]);
   return n === 0 ? 'Preescolar' : `Grado ${n}.°`;
+}
+
+/** El estante: todas las cartillas (materia y grado). Al abrir una, la Biblioteca muestra sus recursos. */
+function EstanteBiblioteca() {
+  const actual = useCartillaMateriales();
+  const carga = useCarga(() => cargarCatalogo(), 'bib-catalogo-estante');
+  const abrir = (id: string) => {
+    elegirCartillaMateriales(id);
+    elegirPensum(id);
+  };
+  const c = carga.datos?.find((x) => x.id === actual);
+  return (
+    <Panel titulo="Estante de cartillas" fin={c ? <span className="meta">Abierta: {c.materia} · {c.gradoNombre}</span> : undefined}>
+      <p className="sec">Elija la materia y el grado: al abrir una cartilla verá abajo sus recursos, videos, láminas y fichas.</p>
+      <Cargado carga={carga}>{(catalogo) => <ElegirPensum catalogo={catalogo} valor={actual} elegir={abrir} />}</Cargado>
+    </Panel>
+  );
 }
 
 function Inicio() {
@@ -339,7 +364,7 @@ function Inicio() {
         meta="Pensum, recursos, estrategias, fichas y tus materiales guardados"
         ilustracion="biblioteca"
       />
-      <ElegirCartilla />
+      <EstanteBiblioteca />
 
       {/* Tablero de widgets de distinto tamaño (6 columnas en PC, 4 en tablet, 1 en celular) */}
       <TableroWidgets label="Tablero de Biblioteca" className="bib-tablero">
@@ -637,7 +662,10 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
   return (
     <>
       <Encabezado titulo="Recursos por tema" meta="Fichas, videos y canciones de Goma, minijuegos para proyectar y cuentos" volver={VOLVER} />
-      <p className="sec">Recursos seleccionados por tema y periodo para llevar al salón, así que revíselos antes de proyectarlos.</p>
+      <p className="sec">
+        Cartilla abierta: <strong>{nombreCartilla(cartillaActualRec)}</strong> ·{' '}
+        <a href="/docente/biblioteca" onClick={(e) => { e.preventDefault(); navegar('/docente/biblioteca'); }}>Cambiar de cartilla</a>
+      </p>
       <div className="bib-buscar no-imprimir">
         <Icono nombre="buscar" tam={18} />
         <input

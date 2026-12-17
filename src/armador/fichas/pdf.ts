@@ -215,31 +215,73 @@ function dibujarFormaClave(ctx: CanvasRenderingContext2D, forma: FormaClave, cx:
   ctx.restore();
 }
 
-/** Mancha de pintura irregular (con gotitas) centrada en (cx, cy), de radio rx horizontal y ry vertical. */
+/** Mancha de pintura "a mano": chorro de acuarela con borde oscuro, brillo, gotas y doble trazo de crayón. */
 function dibujarMancha(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, color: string, semilla: number) {
-  const pasos = 14;
-  const pts: [number, number][] = [];
-  for (let k = 0; k < pasos; k++) {
-    const ang = (k / pasos) * Math.PI * 2;
-    const f = 1 + 0.045 * Math.sin(3 * ang + semilla * 1.7) + 0.03 * Math.sin(2 * ang + semilla * 0.9 + 1);
-    pts.push([cx + Math.cos(ang) * rx * f, cy + Math.sin(ang) * ry * f]);
-  }
+  const pasos = 18;
+  const contorno = (esc: number, fase: number, amp: number): [number, number][] => {
+    const pts: [number, number][] = [];
+    for (let k = 0; k < pasos; k++) {
+      const ang = (k / pasos) * Math.PI * 2;
+      const f = 1 + amp * Math.sin(3 * ang + semilla * 1.7 + fase) + amp * 0.7 * Math.sin(5 * ang + semilla * 0.9 + fase * 2) + amp * 0.5 * Math.sin(2 * ang + fase);
+      pts.push([cx + Math.cos(ang) * rx * f * esc, cy + Math.sin(ang) * ry * f * esc]);
+    }
+    return pts;
+  };
+  const trazar = (pts: [number, number][]) => {
+    const n = pts.length;
+    const med = (p: [number, number], q: [number, number]): [number, number] => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const m0 = med(pts[n - 1], pts[0]);
+    ctx.beginPath();
+    ctx.moveTo(m0[0], m0[1]);
+    for (let k = 0; k < n; k++) {
+      const m = med(pts[k], pts[(k + 1) % n]);
+      ctx.quadraticCurveTo(pts[k][0], pts[k][1], m[0], m[1]);
+    }
+    ctx.closePath();
+  };
   ctx.save();
-  ctx.fillStyle = color;
-  ctx.strokeStyle = '#111111';
-  ctx.lineWidth = 2;
   ctx.lineJoin = 'round';
-  ctx.beginPath();
-  const med = (a: [number, number], b: [number, number]): [number, number] => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  const m0 = med(pts[pasos - 1], pts[0]);
-  ctx.moveTo(m0[0], m0[1]);
-  for (let k = 0; k < pasos; k++) {
-    const m = med(pts[k], pts[(k + 1) % pasos]);
-    ctx.quadraticCurveTo(pts[k][0], pts[k][1], m[0], m[1]);
-  }
-  ctx.closePath();
+  ctx.lineCap = 'round';
+  // Base de color
+  const base = contorno(1, 0, 0.09);
+  trazar(base);
+  ctx.fillStyle = color;
   ctx.fill();
+  // Borde de pigmento más oscuro (acuarela que se acumula en la orilla)
+  ctx.save();
+  trazar(base);
+  ctx.clip();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+  trazar(base);
   ctx.stroke();
+  // Brillo claro arriba a la izquierda
+  ctx.fillStyle = 'rgba(255,255,255,0.38)';
+  ctx.beginPath();
+  ctx.ellipse(cx - rx * 0.38, cy - ry * 0.42, rx * 0.38, ry * 0.2, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  // Doble trazo de crayón (dos pasadas desplazadas)
+  ctx.strokeStyle = '#1a1a1a';
+  ctx.lineWidth = 2.6;
+  trazar(base);
+  ctx.stroke();
+  ctx.lineWidth = 1.4;
+  ctx.globalAlpha = 0.55;
+  trazar(contorno(1.03, 2.1, 0.09));
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  // Gotas del mismo color, con brillo y sin contorno duro
+  const gotas: [number, number, number][] = [[-1.12, -0.6, 8], [1.14, 0.55, 6.5], [1.0, -0.9, 4]];
+  for (const [gx, gy, gr] of gotas) {
+    ctx.beginPath();
+    ctx.arc(cx + gx * rx, cy + gy * ry, gr, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -1309,7 +1351,7 @@ function pintarPagina(
         ctx.textAlign = 'left';
       }
       // Flecha y nombre del color
-      const xTexto = ix + wMancha + 22;
+      const xTexto = ix + wMancha + 36;
       ctx.fillStyle = '#111111';
       ajustarFuente(ctx, c.colorNombre, 600, 'Outfit, sans-serif', 30, ix + wItem - xTexto - 6, 16);
       ctx.fillText(c.colorNombre, xTexto, cyE + 2);

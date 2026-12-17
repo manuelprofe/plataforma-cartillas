@@ -667,9 +667,10 @@ function pintarPagina(
     const hFila = Math.min(300, altoCuerpo / n);
     const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
     const tamImg = Math.min(hFila - 26, 220);
-    const xPuntoIzq = MARGEN + anchoUtil * 0.39;
-    const xPuntoDer = MARGEN + anchoUtil * 0.73;
-    const wCaja = Math.min(260, MARGEN + anchoUtil - (xPuntoDer + 32));
+    const wLado = anchoUtil * 0.34;
+    const xPuntoIzq = MARGEN + wLado + 26;
+    const xPuntoDer = MARGEN + anchoUtil - wLado - 26;
+    const wCaja = MARGEN + anchoUtil - (xPuntoDer + 26);
     const hCaja = Math.min(hFila * 0.62, 104);
     ficha.pares.forEach((par, i) => {
       const cy = yIni + i * hFila + hFila / 2;
@@ -696,11 +697,11 @@ function pintarPagina(
       ctx.fill();
       ctx.strokeStyle = '#111111';
       ctx.lineWidth = 2.4;
-      ctx.strokeRect(xPuntoDer + 32, cy - hCaja / 2, wCaja, hCaja);
+      ctx.strokeRect(xPuntoDer + 26, cy - hCaja / 2, wCaja, hCaja);
       ctx.font = `700 ${Math.round(Math.min(56, hCaja * 0.55))}px Andika, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(sil.silaba, xPuntoDer + 32 + wCaja / 2, cy + 2);
+      ctx.fillText(sil.silaba, xPuntoDer + 26 + wCaja / 2, cy + 2);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
     });
@@ -768,8 +769,8 @@ function pintarPagina(
         const derecha = ficha.ordenDerecha
           .map((id) => ficha.items.find((x) => x.id === id))
           .filter((x): x is NonNullable<typeof x> => Boolean(x));
-        const xPuntoIzq = MARGEN + wImg + 24;
-        const xPuntoDer = MARGEN + anchoUtil * 0.68;
+        const xPuntoIzq = MARGEN + wImg + 26;
+        const xPuntoDer = MARGEN + anchoUtil - wImg - 26;
         ficha.items.forEach((it, i) => {
           const cy = yIni + i * hFila + hFila / 2;
           dibujoDe(it, cy);
@@ -784,17 +785,19 @@ function pintarPagina(
           ctx.beginPath();
           ctx.arc(xPuntoDer, cy, 10, 0, Math.PI * 2);
           ctx.fill();
-          const x0 = xPuntoDer + 34;
-          const fs = ajustarFuente(ctx, it.en, 700, 'Andika, sans-serif', Math.min(72, hFila * 0.26), finDerecho - x0, 28);
+          const x0 = xPuntoDer + 26; // la palabra ocupa el mismo ancho que el dibujo, en espejo
+          const fs = ajustarFuente(ctx, it.en, 700, 'Andika, sans-serif', Math.min(72, hFila * 0.26), finDerecho - x0 - 8, 28);
+          ctx.textAlign = 'center';
+          const xc = x0 + (finDerecho - x0) / 2;
           ctx.save();
           if (ficha.modo === 'trazar-unir' && !ficha.conRespuestas) {
             ctx.strokeStyle = '#222222';
             ctx.lineWidth = 2.6;
             ctx.setLineDash([5, 4]);
-            ctx.strokeText(it.en, x0, cy + fs * 0.35);
+            ctx.strokeText(it.en, xc, cy + fs * 0.35);
           } else {
             ctx.fillStyle = '#111111';
-            ctx.fillText(it.en, x0, cy + fs * 0.35);
+            ctx.fillText(it.en, xc, cy + fs * 0.35);
           }
           ctx.restore();
         });
@@ -812,6 +815,7 @@ function pintarPagina(
         }
       }
       ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
     }
   } else if (ficha.tipo === 'dibujar-guia') {
     const dibujarCuadricula = (
@@ -955,9 +959,10 @@ function pintarPagina(
       const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
       // Puntos bien separados y cajas pegadas a los márgenes: se aprovecha todo el ancho de la hoja.
       const largo = ficha.modo === 'palabra-definicion';
-      const xIzqFin = MARGEN + anchoUtil * (largo ? 0.34 : 0.28);
-      const xPuntoIzq = xIzqFin + 14;
-      const xPuntoDer = MARGEN + anchoUtil * (largo ? 0.56 : 0.68);
+      const wLado = anchoUtil * (largo ? 0.34 : 0.28); // mismo ancho a izquierda y derecha: la hoja queda simétrica
+      const xIzqFin = MARGEN + wLado;
+      const xPuntoIzq = xIzqFin + 26;
+      const xPuntoDer = MARGEN + anchoUtil - wLado - 26;
       const derecha = ficha.ordenDerecha
         .map((id) => ficha.pares.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -1020,21 +1025,23 @@ function pintarPagina(
         ctx.fill();
         ctx.strokeStyle = '#222222';
         ctx.lineWidth = 2.2;
-        const wDer = MARGEN + anchoUtil - (xPuntoDer + 30);
+        const wDer = MARGEN + anchoUtil - (xPuntoDer + 26);
         const hDer = Math.min(hFila * 0.7, 130);
-        ctx.strokeRect(xPuntoDer + 30, cy - hDer / 2, wDer, hDer);
+        ctx.strokeRect(xPuntoDer + 26, cy - hDer / 2, wDer, hDer);
         ctx.fillStyle = '#111111';
         if (ficha.modo === 'palabra-definicion') {
           ctx.font = `600 ${Math.round(Math.min(30, hDer * 0.24))}px Andika, sans-serif`;
           const lineas = envolverTexto(ctx, par.derTexto, wDer - 28);
           const paso = Math.min(34, (hDer - 16) / Math.max(1, lineas.length));
           lineas.slice(0, 3).forEach((lin, li) => {
-            ctx.fillText(lin, xPuntoDer + 44, cy - (lineas.slice(0, 3).length * paso) / 2 + 6 + li * paso);
+            ctx.fillText(lin, xPuntoDer + 40, cy - (lineas.slice(0, 3).length * paso) / 2 + 6 + li * paso);
           });
         } else {
           const fs = ajustarFuente(ctx, par.derTexto, 700, 'Andika, sans-serif', Math.min(56, hDer * 0.5), wDer - 30, 20);
           ctx.textBaseline = 'alphabetic';
-          ctx.fillText(par.derTexto, xPuntoDer + 46, cy + fs * 0.35);
+          ctx.textAlign = 'center';
+          ctx.fillText(par.derTexto, xPuntoDer + 26 + wDer / 2, cy + fs * 0.35);
+          ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
         }
       });

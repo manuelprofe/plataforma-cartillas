@@ -296,6 +296,20 @@ let sonando: AudioBufferSourceNode | null = null;
 /** Si la grabación no está lista en este tiempo, esa frase la dice la voz del navegador. */
 const MS_ESPERA_GRABACION = 1500;
 
+// Voz de la interfaz (bienvenida, casa, videos...): frases fijas grabadas con ElevenLabs en public/voz-ui
+// (herramientas/generar_voz_interfaz.py). Se consulta cuando la cartilla no trae la frase.
+let vozUi: IndiceVoz | null = null;
+let cargandoVozUi = false;
+function cargarVozUi() {
+  if (vozUi || cargandoVozUi) return;
+  cargandoVozUi = true;
+  fetch(`${import.meta.env.BASE_URL}voz-ui/indice.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { if (j) vozUi = j as IndiceVoz; })
+    .catch(() => undefined);
+}
+cargarVozUi();
+
 /** Le dice al audio dónde está la voz grabada de la cartilla. */
 export function configurarVoz(base: string, indice: IndiceVoz | undefined) {
   voz = indice ? { base, indice } : null;
@@ -348,7 +362,13 @@ export function decir(texto: string, idioma: string, alTerminar?: () => void) {
   }
   // Pantallas a las que se llega sin pasar por "Jugar" (la de la familia): se intenta aquí.
   if (!ctx) activarAudio();
-  const archivo = voz?.indice[idioma.slice(0, 2)]?.[texto.trim()];
+  const clave = texto.trim();
+  let base = voz?.base ?? '';
+  let archivo = voz?.indice[idioma.slice(0, 2)]?.[clave];
+  if (!archivo) {
+    archivo = vozUi?.[idioma.slice(0, 2)]?.[clave];
+    if (archivo) base = `${import.meta.env.BASE_URL}voz-ui/`;
+  }
   const c = ctx;
   let resuelto = false;
   const respaldo = () => {
@@ -356,12 +376,12 @@ export function decir(texto: string, idioma: string, alTerminar?: () => void) {
     resuelto = true;
     decirConNavegador(texto, idioma, turno, alTerminar);
   };
-  if (!archivo || !voz || !c) {
+  if (!archivo || !c) {
     respaldo();
     return;
   }
   const plazo = window.setTimeout(respaldo, MS_ESPERA_GRABACION);
-  Promise.all([grabacion(voz.base + archivo), c.state === 'running' ? null : c.resume()])
+  Promise.all([grabacion(base + archivo), c.state === 'running' ? null : c.resume()])
     // decodeAudioData se queda con los datos que recibe: se le pasa una copia.
     .then(([datos]) => c.decodeAudioData(datos.slice(0)))
     .then((bufer) => {

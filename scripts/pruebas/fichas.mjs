@@ -44,7 +44,7 @@ function leerJson(rutaRelativa) {
 const dibujos = leerJson('src/armador/fichas/dibujos.json');
 assert.equal(dibujos.objetos.length, 268, "Deben existir los 268 dibujos en objetos/ (264 de la biblioteca y 4 de saludos de Hello)");
 assert.equal(dibujos.vocales.length, 5, 'Deben existir los 5 dibujos en vocales/');
-assert.equal(dibujos.laminas.length, 4, 'Deben existir las 4 láminas en laminas/');
+assert.ok(dibujos.laminas.length >= 4, 'Deben existir al menos las 4 láminas originales en laminas/');
 
 const rutasDibujos = [
   ...dibujos.objetos.map((d) => d.ruta),

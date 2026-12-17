@@ -3,6 +3,7 @@
 // ejercicios y "Hoja de respuestas" corresponde siempre exactamente a la misma ficha.
 import dibujosJson from './dibujos.json';
 import siluetasPuntosJson from './siluetas-puntos.json';
+import { generarEjercicios } from './ejercicios';
 import type {
   ContextoTema,
   DefinicionTipoFicha,
@@ -176,6 +177,15 @@ export const TIPOS_FICHA: readonly DefinicionTipoFicha[] = [
     nombre: 'Ordena las letras',
     descripcion: 'Letras revueltas con el dibujo de la palabra para ordenarlas y escribirla',
   },
+  // Ejercicios de texto, por grado y tema
+  { id: 'comparar-numeros', materia: 'Matemáticas', nombre: 'Mayor, menor o igual', descripcion: 'Comparar dos números con <, > o =; el rango sube con el grado' },
+  { id: 'descomponer', materia: 'Matemáticas', nombre: 'Descomponer números', descripcion: 'Decenas y unidades (o centenas, decenas y unidades desde 3.°)' },
+  { id: 'incognita', materia: 'Matemáticas', nombre: 'Número que falta', descripcion: 'Igualdades con un cuadro vacío: sumas, restas o tablas de multiplicar' },
+  { id: 'doble-mitad', materia: 'Matemáticas', nombre: 'Dobles y mitades', descripcion: 'El doble, la mitad y (desde 3.°) el triple de un número' },
+  { id: 'contar-silabas', materia: 'Español', nombre: 'Cuenta las sílabas', descripcion: 'Palabras del tema para dar palmadas y contar sus sílabas' },
+  { id: 'separar-silabas', materia: 'Español', nombre: 'Separa en sílabas', descripcion: 'Escribir cada sílaba de las palabras del tema' },
+  { id: 'mayusculas', materia: 'Español', nombre: 'Mayúsculas y minúsculas', descripcion: 'Cambiar cada palabra del tema de un tipo de letra al otro' },
+  { id: 'traducir', materia: 'Inglés', nombre: 'Escríbelo en inglés', descripcion: 'Palabras del tema para pasar de español a inglés y al revés' },
 ];
 
 export function tiposDeMateria(materia: MateriaFicha): DefinicionTipoFicha[] {
@@ -1562,6 +1572,10 @@ const DISENOS_MOSAICO: DisenoMosaico[] = [
   { nombre: 'un barco', colores: ['Celeste', 'Rojo', 'Amarillo', 'Azul'], filas: ['00020000', '00022000', '00022200', '00022220', '00010000', '01111110', '33111133', '33333333'] },
   { nombre: 'una casa grande', colores: ['Celeste', 'Rojo', 'Amarillo', 'Café', 'Azul'], filas: ['0000110000', '0001111000', '0011111100', '0111111110', '1111111111', '0222222220', '0242222420', '0222332220', '0222332220', '0222332220'] },
   { nombre: 'una mariposa', colores: ['Celeste', 'Morado', 'Rosado', 'Café', 'Amarillo'], filas: ['0003003000', '0000330000', '0111331110', '1141331411', '1111331111', '0111331110', '0022332200', '0222332220', '0222332220', '0022332200'] },
+  { nombre: 'un pez', colores: ['Celeste', 'Rojo', 'Amarillo', 'Azul'], filas: ['0000000000', '0000111100', '0001111110', '1011111310', '1111111110', '1011111110', '0001111110', '0000111100'] },
+  { nombre: 'un cohete', colores: ['Celeste', 'Rojo', 'Amarillo', 'Azul'], filas: ['00011000', '00111100', '00333300', '00323300', '00333300', '01333310', '11333311', '00022000', '00222200', '00022000'] },
+  { nombre: 'un helado', colores: ['Celeste', 'Rosado', 'Café', 'Amarillo'], filas: ['00111100', '01111110', '11113111', '11111111', '01111110', '02222220', '00222200', '00222200', '00022000', '00022000'] },
+  { nombre: 'un sol', colores: ['Celeste', 'Amarillo', 'Rojo'], filas: ['0000220000', '0200110020', '0011111100', '0111111110', '2111111112', '2111111112', '0111111110', '0011111100', '0200110020', '0000220000'] },
 ];
 
 function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaColorearClave {
@@ -1792,7 +1806,9 @@ function generarSopaLetras(contexto: ContextoTema, op: OpcionesFicha): FichaSopa
 
 function generarLaberinto(contexto: ContextoTema, op: OpcionesFicha): FichaLaberinto {
   const azar = crearAzar(op.semilla + 223);
-  const columnas = op.dificultad === 'basica' ? 7 : op.dificultad === 'media' ? 10 : 13;
+  // El tamaño sube con el grado (Transición 5 casillas de ancho … 5.° 15) y el nivel lo ajusta; en los grados bajos se abren atajos para que haya varios caminos.
+  const gradoL = Math.max(0, Math.min(5, contexto.grado));
+  const columnas = Math.max(4, [5, 6, 8, 10, 12, 15][gradoL] + (op.dificultad === 'basica' ? -1 : op.dificultad === 'alta' ? 2 : 0));
   const filas = Math.max(5, Math.min(24, Math.floor(columnas * Math.max(0.6, op.aspectoCuerpo || 1.2) * 0.97)));
   const n = columnas * filas;
   const muros = Array(n).fill(15);
@@ -1816,6 +1832,14 @@ function generarLaberinto(contexto: ContextoTema, op: OpcionesFicha): FichaLaber
     visitada[b] = true;
     pila.push(b);
   }
+  if (gradoL <= 2) {
+    const atajos = Math.round(n * (gradoL === 0 ? 0.16 : gradoL === 1 ? 0.1 : 0.05));
+    for (let k = 0; k < atajos; k++) {
+      const a = Math.floor(azar() * n);
+      if (a % columnas < columnas - 1) abrir(a, a + 1, 2, 8);
+      else if (Math.floor(a / columnas) < filas - 1) abrir(a, a + columnas, 4, 1);
+    }
+  }
   // Camino de la entrada (arriba a la izquierda) a la salida (abajo a la derecha).
   const meta = n - 1;
   const previo = Array(n).fill(-1);
@@ -1836,12 +1860,12 @@ function generarLaberinto(contexto: ContextoTema, op: OpcionesFicha): FichaLaber
   }
   const camino: number[] = [];
   for (let a = meta; ; a = previo[a]) { camino.unshift(a); if (a === 0) break; }
-  const meta1 = DIBUJOS_OBJETOS.find((o) => o.id === 'cuaderno');
+  const meta1 = { ruta: palabrasParaPasatiempo(contexto, azar, 8, 9).find((p) => p.dibujoRuta)?.dibujoRuta ?? DIBUJOS_OBJETOS.find((o) => o.id === 'cuaderno')?.ruta };
 
   return {
     tipo: 'laberinto',
     titulo: `Laberinto · ${contexto.tituloTema}`,
-    consigna: 'Ayuda a llegar a la meta: empieza en la entrada y traza con tu lápiz un camino sin cruzar las paredes.',
+    consigna: gradoL <= 1 ? 'Ayuda a llegar a la meta: pasa con tu lápiz por los caminos abiertos sin cruzar las paredes.' : 'Encuentra el camino de la entrada a la meta sin cruzar las paredes. Cuidado: hay callejones sin salida.',
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,
@@ -1926,5 +1950,14 @@ export function generarFicha(contexto: ContextoTema, tipo: TipoFichaId, opciones
       return generarLaberinto(contexto, opciones);
     case 'ordenar-letras':
       return generarOrdenarLetras(contexto, opciones);
+    case 'comparar-numeros':
+    case 'descomponer':
+    case 'incognita':
+    case 'doble-mitad':
+    case 'contar-silabas':
+    case 'separar-silabas':
+    case 'mayusculas':
+    case 'traducir':
+      return generarEjercicios(tipo, contexto, opciones, crearAzar(opciones.semilla + 307), PERSONAJES_ENCABEZADO[contexto.materia]);
   }
 }

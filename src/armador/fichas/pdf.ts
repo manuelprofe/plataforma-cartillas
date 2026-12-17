@@ -1545,6 +1545,73 @@ function pintarPagina(
         ctx.textBaseline = 'top';
       }
     });
+  } else if ('ejercicios' in ficha) {
+    // Ejercicios de texto: partes de texto y huecos (caja o línea) en una o dos columnas.
+    let yIni = y;
+    if (ficha.pista) {
+      ctx.fillStyle = '#444444';
+      ctx.font = '500 26px Outfit, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Recuerda: ${ficha.pista}`, MARGEN, yIni);
+      yIni += 52;
+    }
+    const cols = ficha.columnas;
+    const filas = Math.max(1, Math.ceil(ficha.ejercicios.length / cols));
+    const hFila = Math.min(150, (altoCuerpo - (yIni - y)) / filas);
+    const wCol = anchoUtil / cols;
+    ficha.ejercicios.forEach((it, idx) => {
+      const col = idx % cols;
+      const fila = Math.floor(idx / cols);
+      const x0 = MARGEN + col * wCol;
+      const cy = yIni + fila * hFila + hFila / 2;
+      const hueco = it.hueco === 'caja' ? Math.min(78, hFila * 0.6) : Math.min(190, wCol * 0.3);
+      const huecos = it.partes.filter((q) => q === null).length;
+      const textos = it.partes.filter((q): q is string => q !== null);
+      let tam = Math.min(46, Math.max(26, hFila * 0.36));
+      const medir = () => {
+        ctx.font = `600 ${tam}px Andika, sans-serif`;
+        return textos.reduce((a, t) => a + ctx.measureText(t).width, 0) + (it.partes.length - 1) * 16 + huecos * hueco + 56;
+      };
+      while (medir() > wCol - 24 && tam > 18) tam -= 2;
+      let x = x0 + 8;
+      ctx.fillStyle = '#777777';
+      ctx.font = '600 22px Outfit, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${idx + 1}.`, x, cy);
+      x += 48;
+      let k = 0;
+      for (const parte of it.partes) {
+        if (parte !== null) {
+          ctx.fillStyle = '#111111';
+          ctx.font = `600 ${tam}px Andika, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText(parte, x, cy);
+          x += ctx.measureText(parte).width + 16;
+        } else {
+          const resp = it.respuestas[k++] ?? '';
+          ctx.strokeStyle = '#111111';
+          ctx.lineWidth = 2.6;
+          if (it.hueco === 'caja') {
+            ctx.strokeRect(x, cy - hueco / 2, hueco, hueco);
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(x, cy + tam * 0.45);
+            ctx.lineTo(x + hueco, cy + tam * 0.45);
+            ctx.stroke();
+          }
+          if (ficha.conRespuestas) {
+            ctx.fillStyle = '#1d4ed8';
+            ctx.font = `700 ${Math.min(tam, it.hueco === 'caja' ? hueco * 0.62 : tam)}px Andika, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText(resp, x + hueco / 2, cy + (it.hueco === 'caja' ? 2 : -2));
+            ctx.textAlign = 'left';
+          }
+          x += hueco + 16;
+        }
+      }
+      ctx.textBaseline = 'top';
+    });
   } else if (ficha.tipo === 'texto-punteado') {
     const textoActivo = (ficha.usarNombreNino && apodoNino?.trim() ? apodoNino.trim() : ficha.textoBase).slice(0, 12);
     const n = ficha.filas.length;

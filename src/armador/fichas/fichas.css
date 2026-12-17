@@ -1463,3 +1463,8 @@
     page-break-after: auto;
   }
 }
+
+.fichas-recomendadas { display: grid; gap: var(--e-2); margin-bottom: var(--e-3); padding: var(--e-3); border-radius: 12px; background: var(--a-hundido, #f4f1fa); }
+.fichas-recomendadas__fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.fichas-chip { min-height: 38px; padding: 4px 14px; border: 1.5px solid var(--a-linea-fuerte, #c9c9d6); border-radius: 999px; background: var(--a-superficie, #fff); font: inherit; font-weight: 600; cursor: pointer; }
+.fichas-chip[aria-pressed='true'] { background: var(--mat-color, #5b3fa6); border-color: var(--mat-color, #5b3fa6); color: #fff; }

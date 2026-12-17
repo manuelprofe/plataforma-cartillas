@@ -137,6 +137,15 @@ export function capacidadDeHoja(
     }
     case 'ordenar-letras':
       return rango(bruto(210), 2);
+    case 'comparar-numeros':
+    case 'descomponer':
+    case 'incognita':
+    case 'doble-mitad':
+    case 'contar-silabas':
+    case 'separar-silabas':
+    case 'mayusculas':
+    case 'traducir':
+      return rango(bruto(115, ancho > 900 ? 2 : 1), 4);
     case 'colorear-clave':
       return rango(Math.max(3, Math.min(10, Math.floor(ancho / 120))), 3);
     default:

@@ -122,6 +122,14 @@ const ETIQUETA_CANTIDAD: Partial<Record<TipoFichaId, string>> = {
   'colorear-clave': 'Casillas de ancho del mosaico',
   'sopa-letras': 'Palabras escondidas',
   'ordenar-letras': 'Palabras para ordenar',
+  'comparar-numeros': 'Comparaciones',
+  descomponer: 'Números para descomponer',
+  incognita: 'Operaciones con incógnita',
+  'doble-mitad': 'Dobles y mitades',
+  'contar-silabas': 'Palabras',
+  'separar-silabas': 'Palabras',
+  mayusculas: 'Palabras',
+  traducir: 'Palabras',
 };
 
 /** Cuántos ejercicios trae realmente la ficha generada (puede ser menos de lo pedido si el tema trae pocos). */
@@ -146,6 +154,15 @@ function contarEjercicios(f: FichaGenerada): number {
       return f.palabras.length;
     case 'ordenar-letras':
       return f.items.length;
+    case 'comparar-numeros':
+    case 'descomponer':
+    case 'incognita':
+    case 'doble-mitad':
+    case 'contar-silabas':
+    case 'separar-silabas':
+    case 'mayusculas':
+    case 'traducir':
+      return f.ejercicios.length;
     default:
       return 0;
   }
@@ -163,6 +180,27 @@ function iconoTipoFicha(id: string): NombreIcono {
   if (id.includes('relacionar') || id.includes('puntos') || id.includes('unir')) return 'brujula';
   if (id.includes('suma') || id.includes('resta') || id.includes('contar') || id.includes('secuencia') || id.includes('multi')) return 'uso';
   return 'documento';
+}
+
+/** Las fichas que mejor van con este tema y grado, para armar sin recorrer todo el catálogo. */
+function recomendadasPara(materia: MateriaFicha, grado: number, tema: string): TipoFichaId[] {
+  const t = tema.toLowerCase();
+  let r: TipoFichaId[];
+  if (materia === 'Matemáticas') {
+    r = /multiplic|tabla|veces|divis/.test(t) ? ['sumas-restas', 'incognita', 'doble-mitad', 'secuencia-numerica']
+      : grado <= 1 ? ['contar-escribir', 'trazar-numeros', 'secuencia-numerica', 'comparar-numeros']
+      : grado === 2 ? ['sumas-restas', 'descomponer', 'comparar-numeros', 'incognita']
+      : ['sumas-restas', 'incognita', 'doble-mitad', 'descomponer'];
+  } else if (materia === 'Español') {
+    r = grado === 0 ? ['trazar-letras', 'silaba-inicial', 'completar-palabra', 'ordenar-letras']
+      : grado <= 2 ? ['completar-palabra', 'contar-silabas', 'separar-silabas', 'sopa-letras']
+      : ['sopa-letras', 'separar-silabas', 'relacionar', 'mayusculas'];
+  } else if (materia === 'Inglés') {
+    r = ['vocabulario-ingles', 'relacionar', 'traducir', 'sopa-letras', 'ordenar-letras'];
+  } else {
+    r = /laberinto|camino/.test(t) ? ['laberinto', 'colorear-clave', 'dibujar-guia'] : ['colorear-clave', 'dibujar-guia', 'laberinto', 'unir-puntos', 'colorear'];
+  }
+  return r;
 }
 
 /** Agrupa los temas con material por unidad para el selector. */
@@ -603,6 +641,21 @@ export function ArmadorFichas() {
 
                   <div id="ficha-paso-2" onFocus={() => setPasoActivo(2)} onClick={() => setPasoActivo(2)}>
                   <Panel titulo="2 · Tipo de ficha">
+                    {contexto && (
+                      <div className="fichas-recomendadas" role="group" aria-label="Recomendadas para este tema">
+                        <span className="fichas-etiqueta">Recomendadas para «{contexto.tituloTema}»</span>
+                        <div className="fichas-recomendadas__fila">
+                          {recomendadasPara(materiaActual, contexto.grado, `${contexto.tituloTema} ${contexto.temasPensum.join(' ')}`)
+                            .map((id) => tiposDisponibles.find((x) => x.id === id))
+                            .filter((x): x is NonNullable<typeof x> => !!x)
+                            .map((x) => (
+                              <button key={x.id} type="button" className="fichas-chip" aria-pressed={tipo === x.id} onClick={() => elegirTipo(x.id)}>
+                                {x.nombre}
+                              </button>
+                            ))}
+                        </div>
+                      </div>
+                    )}
                     <div className="fichas-tipos" role="group" aria-label="Tipo de ficha">
                       {tiposDisponibles.map((t) => (
                         <button

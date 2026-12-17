@@ -22,7 +22,16 @@ export type TipoFichaId =
   // Pasatiempos
   | 'sopa-letras'
   | 'laberinto'
-  | 'ordenar-letras';
+  | 'ordenar-letras'
+  // Ejercicios de texto (un solo dibujo para todos)
+  | 'comparar-numeros'
+  | 'descomponer'
+  | 'incognita'
+  | 'doble-mitad'
+  | 'contar-silabas'
+  | 'separar-silabas'
+  | 'mayusculas'
+  | 'traducir';
 
 export type Dificultad = 'basica' | 'media' | 'alta';
 export type OperacionMate = 'suma' | 'resta' | 'mixta' | 'multiplicacion' | 'division';
@@ -422,7 +431,23 @@ export interface FichaOrdenarLetras extends FichaBase {
   items: ItemOrdenarLetras[];
 }
 
+/** Un ejercicio de texto: partes de texto y huecos (null) para escribir; `respuestas` va en el mismo orden que los huecos. */
+export interface ItemEjercicio {
+  partes: (string | null)[];
+  respuestas: string[];
+  hueco: 'caja' | 'linea';
+}
+
+export interface FichaEjercicios extends FichaBase {
+  tipo: 'comparar-numeros' | 'descomponer' | 'incognita' | 'doble-mitad' | 'contar-silabas' | 'separar-silabas' | 'mayusculas' | 'traducir';
+  ejercicios: ItemEjercicio[];
+  columnas: 1 | 2;
+  /** Recordatorio breve bajo la consigna (por ejemplo, el significado de < y >). */
+  pista?: string;
+}
+
 export type FichaGenerada =
+  | FichaEjercicios
   | FichaSopaLetras
   | FichaLaberinto
   | FichaOrdenarLetras

@@ -2761,6 +2761,376 @@
       "id": "rio",
       "titulo": "Valle del río",
       "ruta": "fichas/dibujos/laminas/rio.webp"
+    },
+    {
+      "id": "abierto-cerrado",
+      "titulo": "Abierto cerrado",
+      "ruta": "fichas/dibujos/laminas/abierto-cerrado.webp"
+    },
+    {
+      "id": "abriendo-la-puerta",
+      "titulo": "Abriendo la puerta",
+      "ruta": "fichas/dibujos/laminas/abriendo-la-puerta.webp"
+    },
+    {
+      "id": "abuela-tejiendo",
+      "titulo": "Abuela tejiendo",
+      "ruta": "fichas/dibujos/laminas/abuela-tejiendo.webp"
+    },
+    {
+      "id": "abuelo",
+      "titulo": "Abuelo",
+      "ruta": "fichas/dibujos/laminas/abuelo.webp"
+    },
+    {
+      "id": "adjetivos-opuestos",
+      "titulo": "Adjetivos opuestos",
+      "ruta": "fichas/dibujos/laminas/adjetivos-opuestos.webp"
+    },
+    {
+      "id": "animales-acuatios-insectos",
+      "titulo": "Animales acuatios-insectos",
+      "ruta": "fichas/dibujos/laminas/animales-acuatios-insectos.webp"
+    },
+    {
+      "id": "animales-del-bosque-y-voladores",
+      "titulo": "Animales del bosque y voladores",
+      "ruta": "fichas/dibujos/laminas/animales-del-bosque-y-voladores.webp"
+    },
+    {
+      "id": "animales-salvajes",
+      "titulo": "Animales salvajes",
+      "ruta": "fichas/dibujos/laminas/animales-salvajes.webp"
+    },
+    {
+      "id": "bebe",
+      "titulo": "Bebé",
+      "ruta": "fichas/dibujos/laminas/bebe.webp"
+    },
+    {
+      "id": "campesino",
+      "titulo": "Campesino",
+      "ruta": "fichas/dibujos/laminas/campesino.webp"
+    },
+    {
+      "id": "casas-naves-robots",
+      "titulo": "Casas, naves, robots",
+      "ruta": "fichas/dibujos/laminas/casas-naves-robots.webp"
+    },
+    {
+      "id": "castillo",
+      "titulo": "Castillo",
+      "ruta": "fichas/dibujos/laminas/castillo.webp"
+    },
+    {
+      "id": "cebolla",
+      "titulo": "Cebolla",
+      "ruta": "fichas/dibujos/laminas/cebolla.webp"
+    },
+    {
+      "id": "celebraciones-festividades",
+      "titulo": "Celebraciones-festividades",
+      "ruta": "fichas/dibujos/laminas/celebraciones-festividades.webp"
+    },
+    {
+      "id": "cerrando-la-puerta",
+      "titulo": "Cerrando la puerta",
+      "ruta": "fichas/dibujos/laminas/cerrando-la-puerta.webp"
+    },
+    {
+      "id": "chef",
+      "titulo": "Chef",
+      "ruta": "fichas/dibujos/laminas/chef.webp"
+    },
+    {
+      "id": "combinar-colores",
+      "titulo": "Combinar colores",
+      "ruta": "fichas/dibujos/laminas/combinar-colores.webp"
+    },
+    {
+      "id": "comidas",
+      "titulo": "Comidas",
+      "ruta": "fichas/dibujos/laminas/comidas.webp"
+    },
+    {
+      "id": "comiendo",
+      "titulo": "Comiendo",
+      "ruta": "fichas/dibujos/laminas/comiendo.webp"
+    },
+    {
+      "id": "condor-2",
+      "titulo": "Condor 2",
+      "ruta": "fichas/dibujos/laminas/condor-2.webp"
+    },
+    {
+      "id": "condor-andino",
+      "titulo": "Condor andino",
+      "ruta": "fichas/dibujos/laminas/condor-andino.webp"
+    },
+    {
+      "id": "conductor",
+      "titulo": "Conductor",
+      "ruta": "fichas/dibujos/laminas/conductor.webp"
+    },
+    {
+      "id": "conjuntos-de-colores",
+      "titulo": "Conjuntos de colores",
+      "ruta": "fichas/dibujos/laminas/conjuntos-de-colores.webp"
+    },
+    {
+      "id": "correr",
+      "titulo": "Correr",
+      "ruta": "fichas/dibujos/laminas/correr.webp"
+    },
+    {
+      "id": "cosas-del-hogar-y-salon",
+      "titulo": "Cosas del hogar y salon",
+      "ruta": "fichas/dibujos/laminas/cosas-del-hogar-y-salon.webp"
+    },
+    {
+      "id": "cuerpo",
+      "titulo": "Cuerpo",
+      "ruta": "fichas/dibujos/laminas/cuerpo.webp"
+    },
+    {
+      "id": "doctor",
+      "titulo": "Doctor",
+      "ruta": "fichas/dibujos/laminas/doctor.webp"
+    },
+    {
+      "id": "durmiendo",
+      "titulo": "Durmiendo",
+      "ruta": "fichas/dibujos/laminas/durmiendo.webp"
+    },
+    {
+      "id": "emociones",
+      "titulo": "Emociones",
+      "ruta": "fichas/dibujos/laminas/emociones.webp"
+    },
+    {
+      "id": "escribiendo",
+      "titulo": "Escribiendo",
+      "ruta": "fichas/dibujos/laminas/escribiendo.webp"
+    },
+    {
+      "id": "frailejon-2",
+      "titulo": "Frailejon 2",
+      "ruta": "fichas/dibujos/laminas/frailejon-2.webp"
+    },
+    {
+      "id": "frailejon",
+      "titulo": "Frailejon",
+      "ruta": "fichas/dibujos/laminas/frailejon.webp"
+    },
+    {
+      "id": "frutas-y-veduras",
+      "titulo": "Frutas y veduras",
+      "ruta": "fichas/dibujos/laminas/frutas-y-veduras.webp"
+    },
+    {
+      "id": "frutas",
+      "titulo": "Frutas",
+      "ruta": "fichas/dibujos/laminas/frutas.webp"
+    },
+    {
+      "id": "granja-mascotas",
+      "titulo": "Granja mascotas",
+      "ruta": "fichas/dibujos/laminas/granja-mascotas.webp"
+    },
+    {
+      "id": "hermanas",
+      "titulo": "Hermanas",
+      "ruta": "fichas/dibujos/laminas/hermanas.webp"
+    },
+    {
+      "id": "hermanos",
+      "titulo": "Hermanos",
+      "ruta": "fichas/dibujos/laminas/hermanos.webp"
+    },
+    {
+      "id": "hojas",
+      "titulo": "Hojas",
+      "ruta": "fichas/dibujos/laminas/hojas.webp"
+    },
+    {
+      "id": "huellas",
+      "titulo": "Huellas",
+      "ruta": "fichas/dibujos/laminas/huellas.webp"
+    },
+    {
+      "id": "juguetes",
+      "titulo": "Juguetes",
+      "ruta": "fichas/dibujos/laminas/juguetes.webp"
+    },
+    {
+      "id": "largo-corto",
+      "titulo": "Largo, corto",
+      "ruta": "fichas/dibujos/laminas/largo-corto.webp"
+    },
+    {
+      "id": "lavarse-las-manos",
+      "titulo": "Lavarse las manos",
+      "ruta": "fichas/dibujos/laminas/lavarse-las-manos.webp"
+    },
+    {
+      "id": "leyendo",
+      "titulo": "Leyendo",
+      "ruta": "fichas/dibujos/laminas/leyendo.webp"
+    },
+    {
+      "id": "lugares-de-la-ciudad-y-familia",
+      "titulo": "Lugares de la ciudad y familia",
+      "ruta": "fichas/dibujos/laminas/lugares-de-la-ciudad-y-familia.webp"
+    },
+    {
+      "id": "mama-e-hijo-abrazo",
+      "titulo": "Mamá e hijo abrazo",
+      "ruta": "fichas/dibujos/laminas/mama-e-hijo-abrazo.webp"
+    },
+    {
+      "id": "mandala-1",
+      "titulo": "Mandala 1",
+      "ruta": "fichas/dibujos/laminas/mandala-1.webp"
+    },
+    {
+      "id": "mandala-2",
+      "titulo": "Mandala 2",
+      "ruta": "fichas/dibujos/laminas/mandala-2.webp"
+    },
+    {
+      "id": "mandala-3",
+      "titulo": "Mandala 3",
+      "ruta": "fichas/dibujos/laminas/mandala-3.webp"
+    },
+    {
+      "id": "manos",
+      "titulo": "Manos",
+      "ruta": "fichas/dibujos/laminas/manos.webp"
+    },
+    {
+      "id": "mariposa-2",
+      "titulo": "Mariposa 2",
+      "ruta": "fichas/dibujos/laminas/mariposa-2.webp"
+    },
+    {
+      "id": "mariposa",
+      "titulo": "Mariposa",
+      "ruta": "fichas/dibujos/laminas/mariposa.webp"
+    },
+    {
+      "id": "mata-de-cafe",
+      "titulo": "Mata de café",
+      "ruta": "fichas/dibujos/laminas/mata-de-cafe.webp"
+    },
+    {
+      "id": "materiales",
+      "titulo": "Materiales",
+      "ruta": "fichas/dibujos/laminas/materiales.webp"
+    },
+    {
+      "id": "mazorca",
+      "titulo": "Mazorca",
+      "ruta": "fichas/dibujos/laminas/mazorca.webp"
+    },
+    {
+      "id": "montana",
+      "titulo": "Montaña",
+      "ruta": "fichas/dibujos/laminas/montana.webp"
+    },
+    {
+      "id": "nina-feliz",
+      "titulo": "Niña feliz",
+      "ruta": "fichas/dibujos/laminas/nina-feliz.webp"
+    },
+    {
+      "id": "nino-asustado",
+      "titulo": "Niño asustado",
+      "ruta": "fichas/dibujos/laminas/nino-asustado.webp"
+    },
+    {
+      "id": "nino-enojado",
+      "titulo": "Niño enojado",
+      "ruta": "fichas/dibujos/laminas/nino-enojado.webp"
+    },
+    {
+      "id": "nino-hambriento",
+      "titulo": "Niño hambriento",
+      "ruta": "fichas/dibujos/laminas/nino-hambriento.webp"
+    },
+    {
+      "id": "nino-triste",
+      "titulo": "Niño triste",
+      "ruta": "fichas/dibujos/laminas/nino-triste.webp"
+    },
+    {
+      "id": "oso-peluche",
+      "titulo": "Oso peluche",
+      "ruta": "fichas/dibujos/laminas/oso-peluche.webp"
+    },
+    {
+      "id": "papa-e-hijo",
+      "titulo": "Papá e hijo",
+      "ruta": "fichas/dibujos/laminas/papa-e-hijo.webp"
+    },
+    {
+      "id": "pies",
+      "titulo": "Pies",
+      "ruta": "fichas/dibujos/laminas/pies.webp"
+    },
+    {
+      "id": "plantas-semillas-montanas-rios",
+      "titulo": "Plantas, semillas, montañas, rios",
+      "ruta": "fichas/dibujos/laminas/plantas-semillas-montanas-rios.webp"
+    },
+    {
+      "id": "policia",
+      "titulo": "Policia",
+      "ruta": "fichas/dibujos/laminas/policia.webp"
+    },
+    {
+      "id": "profesiones",
+      "titulo": "Profesiones",
+      "ruta": "fichas/dibujos/laminas/profesiones.webp"
+    },
+    {
+      "id": "profesora-senala-estrella",
+      "titulo": "Profesora señala estrella",
+      "ruta": "fichas/dibujos/laminas/profesora-senala-estrella.webp"
+    },
+    {
+      "id": "robot",
+      "titulo": "Robot",
+      "ruta": "fichas/dibujos/laminas/robot.webp"
+    },
+    {
+      "id": "ropas",
+      "titulo": "Ropas",
+      "ruta": "fichas/dibujos/laminas/ropas.webp"
+    },
+    {
+      "id": "rostro-nino",
+      "titulo": "Rostro niño",
+      "ruta": "fichas/dibujos/laminas/rostro-nino.webp"
+    },
+    {
+      "id": "saltando",
+      "titulo": "Saltando",
+      "ruta": "fichas/dibujos/laminas/saltando.webp"
+    },
+    {
+      "id": "tortuga",
+      "titulo": "Tortuga",
+      "ruta": "fichas/dibujos/laminas/tortuga.webp"
+    },
+    {
+      "id": "transporte",
+      "titulo": "Transporte",
+      "ruta": "fichas/dibujos/laminas/transporte.webp"
+    },
+    {
+      "id": "tren-a-vapor",
+      "titulo": "Tren a vapor",
+      "ruta": "fichas/dibujos/laminas/tren-a-vapor.webp"
     }
   ],
   "personajes": {

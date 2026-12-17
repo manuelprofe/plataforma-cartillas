@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía rápida para docentes · Semana de pruebas · El Cuaderno de Goma</title>
+<style>
+  @font-face { font-family: 'Outfit'; src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Outfit'; src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+  @font-face { font-family: 'Outfit'; src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Andika'; src: url('../../node_modules/@fontsource/andika/files/andika-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Andika'; src: url('../../node_modules/@fontsource/andika/files/andika-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @page { size: letter; margin: 0; }
+  :root { --tinta: #111827; --suave: #374151; --linea: #111827; --fondo: #ffffff; --tenue: #eceae4; }
+  * { box-sizing: border-box; }
+  html { background: #cfcfcf; }
+  body { margin: 0; font-family: 'Andika', 'Outfit', sans-serif; color: var(--tinta); font-size: 9.4pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hoja { width: 8.5in; height: 11in; margin: 0 auto; background: var(--fondo); padding: 0.38in 0.5in 0.32in; display: flex; flex-direction: column; overflow: hidden; }
+  h1, h2 { font-family: 'Outfit', sans-serif; margin: 0; line-height: 1.1; }
+  .cabecera { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 2.5px solid var(--linea); }
+  .cabecera img { width: 50px; height: 50px; }
+  .marca { font-family: 'Outfit', sans-serif; font-size: 8.6pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--suave); }
+  h1 { font-size: 23pt; font-weight: 700; }
+  .lema { font-size: 9.8pt; color: var(--suave); margin-top: 1px; }
+  .pasos { display: flex; flex-direction: column; flex: 1; justify-content: space-between; padding-top: 7px; }
+  .paso { display: grid; grid-template-columns: 1fr 3.3in; gap: 14px; align-items: center; padding: 3px 0; border-bottom: 1px solid #b9b9b9; flex: 1 1 auto; }
+  .paso:last-child { border-bottom: 0; }
+  .texto { display: grid; grid-template-columns: 28px 1fr; gap: 9px; align-items: start; }
+  .num { width: 28px; height: 28px; border-radius: 50%; background: var(--tinta); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 13pt; display: grid; place-items: center; }
+  h2 { font-size: 12.4pt; font-weight: 700; margin-bottom: 1px; }
+  .texto p { margin: 0; }
+  b { font-weight: 700; }
+  .captura { border: 1.4px solid var(--linea); border-radius: 7px; overflow: hidden; background: var(--tenue); }
+  .captura img { display: block; width: 100%; height: auto; }
+  .sin-captura { display: block; }
+  .direccion { display: inline-block; margin-top: 4px; padding: 3px 10px; border: 1.6px solid var(--linea); border-radius: 6px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 11pt; }
+  .raya { display: inline-block; border-bottom: 1.2px solid var(--tinta); width: 2.1in; }
+  .pie { display: flex; justify-content: space-between; padding-top: 6px; border-top: 2.5px solid var(--linea); font-family: 'Outfit', sans-serif; font-size: 8.6pt; color: var(--suave); }
+</style>
+</head>
+<body>
+<section class="hoja">
+  <header class="cabecera">
+    <img src="../../public/cartillas/ingles-3/personajes/goma-saludar.webp" alt="">
+    <div>
+      <div class="marca">El Cuaderno de Goma · Semana de pruebas</div>
+      <h1>Guía rápida para docentes</h1>
+      <div class="lema">Lo necesario para empezar con su grupo, en una sola página</div>
+    </div>
+  </header>
+
+  <div class="pasos">
+    <div class="paso">
+      <div class="texto"><div class="num">1</div><div>
+        <h2>Entre a su cuenta</h2>
+        <p>Abra el enlace que le enviaron y cree su contraseña. Después, entre siempre desde el computador o el celular por esta dirección, con su correo y su contraseña.</p>
+      </div></div>
+      <div><span class="direccion">cuadernodegoma.pages.dev/adultos</span></div>
+    </div>
+
+    <div class="paso">
+      <div class="texto"><div class="num">2</div><div>
+        <h2>Cree su primer grupo</h2>
+        <p>En <b>Grupo</b> toque <b>Crear grupo</b>, escriba el nombre (por ejemplo 3B) y elija el grado; la plataforma genera el código del salón.</p>
+      </div></div>
+      <div class="captura"><img src="capturas/01-crear-grupo.png" alt="Formulario Crear grupo"></div>
+    </div>
+
+    <div class="paso">
+      <div class="texto"><div class="num">3</div><div>
+        <h2>Agregue a sus estudiantes</h2>
+        <p>En <b>Ajustes del grupo</b>, <b>Agregar niños</b>: escriba solo el apodo o el primer nombre, uno por línea y sin apellidos. Después marque la autorización de cada familia e imprima las tarjetas de entrada.</p>
+      </div></div>
+      <div class="captura"><img src="capturas/02-agregar-ninos.png" alt="Lista de apodos para agregar"></div>
+    </div>
+
+    <div class="paso">
+      <div class="texto"><div class="num">4</div><div>
+        <h2>Abra la clase en Hoy</h2>
+        <p><b>Hoy</b> le muestra la clase que sigue; toque <b>Abrir clase</b> para ver su detalle y empezar.</p>
+      </div></div>
+      <div class="captura"><img src="capturas/03-hoy.png" alt="Pantalla Hoy con el botón Abrir clase"></div>
+    </div>
+
+    <div class="paso">
+      <div class="texto"><div class="num">5</div><div>
+        <h2>Proyecte una actividad</h2>
+        <p>Desde un computador, en <b>Proyectar</b> elija materia, grado y tema: encontrará láminas, canciones y, cuando el tema lo tiene, un juego para todo el grupo. Al terminar, toque <b>Terminar</b>.</p>
+      </div></div>
+      <div class="captura"><img src="capturas/04-proyectar.png" alt="Pantalla Proyectar con materia y grado"></div>
+    </div>
+
+    <div class="paso">
+      <div class="texto"><div class="num">6</div><div>
+        <h2>Arme una ficha e imprímala</h2>
+        <p>En <b>Armar ficha</b> elija materia, grado y tema, escoja el tipo de ficha y toque <b>Imprimir</b> o <b>Descargar PDF</b>.</p>
+      </div></div>
+      <div class="captura"><img src="capturas/05-ficha.png" alt="Armar ficha con los botones Imprimir y Descargar PDF"></div>
+    </div>
+
+    <div class="paso">
+      <div class="texto"><div class="num">7</div><div>
+        <h2>Deje una tarea para casa</h2>
+        <p>En su grupo, abra <b>Tareas</b>, elija el juego, ponga una fecha de entrega si lo desea y toque <b>Dejar la tarea</b>.</p>
+      </div></div>
+      <div class="captura"><img src="capturas/06-tarea.png" alt="Formulario Dejar una tarea"></div>
+    </div>
+
+    <div class="paso">
+      <div class="texto"><div class="num">8</div><div>
+        <h2>Si necesita ayuda</h2>
+        <p>En <b>Ayuda</b> hallará soluciones a lo que pasa en el salón (sin internet, PIN perdido, audio, proyector), las preguntas frecuentes y el contacto con su coordinación.</p>
+        <p style="margin-top:5px">Persona que me acompaña esta semana: <span class="raya"></span></p>
+      </div></div>
+      <div class="captura"><img src="capturas/07-ayuda.png" alt="Pantalla Ayuda"></div>
+    </div>
+  </div>
+
+  <footer class="pie"><span>El Cuaderno de Goma · Colegio Testeadores</span><span>Las capturas usan datos simulados</span></footer>
+</section>
+</body>
+</html>

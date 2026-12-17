@@ -416,3 +416,7 @@
     animation: none;
   }
 }
+
+/* Tiempo para pensar (5 s en Transición, menos con el grado): las piedras esperan */
+.saltar__campo--pensando .saltar__piedra, .saltar__campo--pensando button:not(.pensar__ya) { filter: blur(6px) saturate(.6); opacity: .55; pointer-events: none; }
+.saltar__campo .pensar { position: absolute; inset: 0; z-index: 6; }

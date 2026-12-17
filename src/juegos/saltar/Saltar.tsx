@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PropsJuego } from '../../tipos';
 import { CierreMision } from '../CierreMision';
+import { CuentaPensar, usePensar } from '../pensar';
 import { Pelota } from '../../Pelota';
 import { PISO_PELOTA, PROPORCION_PELOTA, pelotaDe } from '../../pelotas';
 import { useProgreso } from '../../progreso';
@@ -47,6 +48,7 @@ export function Saltar(props: PropsJuego) {
   const misionesHechas = Object.keys(progreso.misiones).length;
 
   const [estado, setEstado] = useState<EstadoSaltar>(() => crearEstado(preguntas));
+  const pensar = usePensar(estado.indice);
   const [enAire, setEnAire] = useState(false);
   const [direccion, setDireccion] = useState<1 | -1>(1);
 
@@ -191,7 +193,7 @@ export function Saltar(props: PropsJuego) {
 
   const tocarPiedra = (indiceOpcion: number) => {
     const actualEstado = estadoRef.current;
-    if (!puedeElegir(actualEstado)) return;
+    if (!puedeElegir(actualEstado) || pensar.pensando) return;
     limpiarAnimacion();
 
     const enSalto = iniciarSalto(actualEstado, indiceOpcion);
@@ -345,7 +347,8 @@ export function Saltar(props: PropsJuego) {
           </section>
 
           {/* Valle con la pelota del niño y las tres piedras flotantes */}
-          <section className="saltar__campo" ref={campoRef} aria-label="Piedras con respuestas">
+          <section className={`saltar__campo${pensar.pensando ? ' saltar__campo--pensando' : ''}`} ref={campoRef} aria-label="Piedras con respuestas">
+            <CuentaPensar p={pensar} />
             <div className="saltar__inicio" ref={inicioRef} aria-hidden="true" />
 
             <div

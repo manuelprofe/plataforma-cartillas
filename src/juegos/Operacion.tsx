@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { NivelOperacion, PropsJuego } from '../tipos';
 import { CierreMision } from './CierreMision';
+import { CuentaPensar, usePensar } from './pensar';
 import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
@@ -85,6 +86,7 @@ export function Operacion(props: PropsJuego) {
   const [errores, setErrores] = useState(0);
   const [resuelta, setResuelta] = useState(false);
   const [cierre, setCierre] = useState(false);
+  const pensar = usePensar(indice);
   const esperas = useRef<number[]>([]);
   const cuenta = cuentas[indice];
 
@@ -193,7 +195,8 @@ export function Operacion(props: PropsJuego) {
             </p>
           </div>
 
-          <div className="operacion__opciones">
+          <div className={`operacion__opciones${pensar.pensando && !resuelta ? ' operacion__opciones--pensando' : ''}`}>
+            {!resuelta && <CuentaPensar p={pensar} />}
             {cuenta.opciones.map((n) => {
               const apagada = apagadas.includes(n);
               const bien = resuelta && n === cuenta.c;

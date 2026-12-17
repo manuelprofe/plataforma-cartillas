@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Encuesta para docentes · semana de pruebas</title>
+<style>
+  @font-face { font-family: 'Outfit'; src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Outfit'; src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+  @font-face { font-family: 'Outfit'; src: url('../../node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Andika'; src: url('../../node_modules/@fontsource/andika/files/andika-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Andika'; src: url('../../node_modules/@fontsource/andika/files/andika-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Andika', sans-serif; color: #111827; font-size: 10.4pt; line-height: 1.34; }
+  .hoja { width: 8.5in; height: 11in; padding: 0.4in 0.5in 0.32in; display: flex; flex-direction: column; overflow: hidden; }
+  h1 { font-family: 'Outfit', sans-serif; font-size: 21pt; margin: 0; }
+  .marca { font-family: 'Outfit', sans-serif; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #374151; }
+  header { border-bottom: 2.2px solid #111827; padding-bottom: 5px; }
+  .intro { margin: 5px 0 6px; font-size: 9.6pt; color: #374151; }
+  .cols { columns: 2; column-gap: 0.32in; flex: 1; column-fill: balance; }
+  .q { break-inside: avoid; margin: 0 0 12px; }
+  .q p { margin: 0 0 2px; font-weight: 700; }
+  .op { display: inline-flex; align-items: center; gap: 3px; margin-right: 10px; white-space: nowrap; }
+  .caja { display: inline-block; width: 11px; height: 11px; border: 1.2px solid #111827; border-radius: 2px; flex: none; }
+  .circ { display: inline-block; width: 11px; height: 11px; border: 1.2px solid #111827; border-radius: 50%; flex: none; }
+  .escala { display: flex; align-items: center; gap: 5px; }
+  .n { display: inline-flex; flex-direction: column; align-items: center; font-size: 9pt; }
+  .ext { font-size: 9pt; color: #374151; }
+  .linea { border-bottom: 1px solid #111827; height: 22px; }
+  .tipo { font-weight: 400; font-size: 8.8pt; color: #374151; }
+  h2 { font-family: 'Outfit', sans-serif; font-size: 11pt; margin: 8px 0 5px; border-bottom: 1px solid #9ca3af; break-after: avoid; }
+  footer { border-top: 2.2px solid #111827; padding-top: 3px; font-family: 'Outfit', sans-serif; font-size: 7.8pt; color: #374151; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<section class="hoja">
+  <header>
+    <div class="marca">El Cuaderno de Goma · Semana de pruebas</div>
+    <h1>Encuesta para docentes</h1>
+  </header>
+  <p class="intro">Toma unos 4 minutos. No hay respuestas buenas o malas: conteste según lo que le ocurrió a usted. No escriba nombres ni datos de sus estudiantes, y dar su nombre al final es opcional. Las respuestas se leen en conjunto, sin identificar a nadie. Entregue la hoja a: ________________________ antes del ____________.</p>
+  <div class="cols">
+    <h2 style="margin-top:0">Su uso esta semana</h2>
+    <div class="q"><p>1. ¿Qué partes usó? <span class="tipo">(marque todas)</span></p>
+      <span class="op"><i class="caja"></i>Crear grupo y estudiantes</span><span class="op"><i class="caja"></i>Hoy</span><span class="op"><i class="caja"></i>Proyectar</span><span class="op"><i class="caja"></i>Armar e imprimir ficha</span><span class="op"><i class="caja"></i>Dejar tarea</span><span class="op"><i class="caja"></i>Ayuda</span><span class="op"><i class="caja"></i>Ninguna</span></div>
+    <div class="q"><p>2. ¿Desde qué aparato la usó más?</p>
+      <span class="op"><i class="circ"></i>Computador</span><span class="op"><i class="circ"></i>Celular</span><span class="op"><i class="circ"></i>Tableta</span><span class="op"><i class="circ"></i>Varios por igual</span></div>
+    <h2>Cómo le fue</h2>
+    <div class="q"><p>3. Crear su grupo y agregar estudiantes le resultó…</p>
+      <div class="escala"><span class="ext">Muy difícil</span><span class="n"><i class="circ"></i>1</span><span class="n"><i class="circ"></i>2</span><span class="n"><i class="circ"></i>3</span><span class="n"><i class="circ"></i>4</span><span class="n"><i class="circ"></i>5</span><span class="ext">Muy fácil</span><span class="op" style="margin-left:6px"><i class="circ"></i>No lo hice</span></div></div>
+    <div class="q"><p>4. Encontrar lo que buscaba le resultó…</p>
+      <div class="escala"><span class="ext">Muy difícil</span><span class="n"><i class="circ"></i>1</span><span class="n"><i class="circ"></i>2</span><span class="n"><i class="circ"></i>3</span><span class="n"><i class="circ"></i>4</span><span class="n"><i class="circ"></i>5</span><span class="ext">Muy fácil</span></div></div>
+    <div class="q"><p>5. Frente a lo habitual, preparar su clase con la plataforma le tomó…</p>
+      <div class="escala"><span class="ext">Mucho más tiempo</span><span class="n"><i class="circ"></i>1</span><span class="n"><i class="circ"></i>2</span><span class="n"><i class="circ"></i>3</span><span class="n"><i class="circ"></i>4</span><span class="n"><i class="circ"></i>5</span><span class="ext">Mucho menos</span></div>
+      <span class="op"><i class="circ"></i>No preparé clases con ella</span></div>
+    <div class="q"><p>6. La guía de una página le pareció…</p>
+      <div class="escala"><span class="ext">Nada clara</span><span class="n"><i class="circ"></i>1</span><span class="n"><i class="circ"></i>2</span><span class="n"><i class="circ"></i>3</span><span class="n"><i class="circ"></i>4</span><span class="n"><i class="circ"></i>5</span><span class="ext">Muy clara</span><span class="op" style="margin-left:6px"><i class="circ"></i>No la leí</span></div></div>
+    <div class="q"><p>7. Las fichas que imprimió se veían…</p>
+      <div class="escala"><span class="ext">Muy mal</span><span class="n"><i class="circ"></i>1</span><span class="n"><i class="circ"></i>2</span><span class="n"><i class="circ"></i>3</span><span class="n"><i class="circ"></i>4</span><span class="n"><i class="circ"></i>5</span><span class="ext">Muy bien</span><span class="op" style="margin-left:6px"><i class="circ"></i>No imprimí</span></div></div>
+    <div class="q"><p>8. Sobre proyectar en su salón…</p>
+      <span class="op"><i class="circ"></i>Pude sin dificultad</span><span class="op"><i class="circ"></i>Pude, con dificultades</span><span class="op"><i class="circ"></i>No pude</span><span class="op"><i class="circ"></i>No lo intenté</span></div>
+    <div class="q"><p>9. ¿Tuvo fallas o errores en la plataforma?</p>
+      <span class="op"><i class="circ"></i>Ninguno</span><span class="op"><i class="circ"></i>Algunos, y pude continuar</span><span class="op"><i class="circ"></i>Algunos, y no pude continuar</span><span class="op"><i class="circ"></i>Muchos</span></div>
+    <div class="q"><p>10. ¿Qué tan probable es que la vuelva a usar en sus clases?</p>
+      <div class="escala"><span class="ext">Nada probable</span><span class="n"><i class="circ"></i>1</span><span class="n"><i class="circ"></i>2</span><span class="n"><i class="circ"></i>3</span><span class="n"><i class="circ"></i>4</span><span class="n"><i class="circ"></i>5</span><span class="ext">Muy probable</span></div></div>
+    <h2>En sus palabras</h2>
+    <div class="q"><p>11. Cuéntenos una situación concreta de esta semana en que la usó, sea que le haya servido o que le haya estorbado.</p>
+      <div class="linea"></div><div class="linea"></div><div class="linea"></div><div class="linea"></div></div>
+    <div class="q"><p>12. Si pudiera cambiar una sola cosa, ¿cuál sería?</p>
+      <div class="linea"></div><div class="linea"></div><div class="linea"></div></div>
+    <h2>Datos opcionales</h2>
+    <div class="q"><p class="tipo">Déjelos solo si desea que podamos escribirle para aclarar una respuesta.</p>
+      <div style="margin-top:6px">Nombre: <span style="display:inline-block;border-bottom:1px solid #111827;width:2.6in"></span></div>
+      <div style="margin-top:7px">Correo o teléfono: <span style="display:inline-block;border-bottom:1px solid #111827;width:2.1in"></span></div>
+      <div style="margin-top:7px">Grado que enseña:
+      <span class="op"><i class="circ"></i>Trans.</span><span class="op"><i class="circ"></i>1.°</span><span class="op"><i class="circ"></i>2.°</span><span class="op"><i class="circ"></i>3.°</span><span class="op"><i class="circ"></i>4.°</span><span class="op"><i class="circ"></i>5.°</span><span class="op"><i class="circ"></i>Varios</span></div></div>
+  </div>
+  <footer><span>Gracias por su tiempo y su franqueza</span><span>El Cuaderno de Goma</span></footer>
+</section>
+</body>
+</html>

@@ -15,7 +15,7 @@ const AVATARES = ['tavi', 'mika', 'bruno'];
 
 function nuevaBase({ conGrupo = true, ninos = 0 } = {}) {
   return {
-    grupo: conGrupo ? { id: 'g1', nombre: '3B', grado: '3°', colegio_id: 'c1', codigo: 'K7M2P', cartilla_id: 'ingles-3' } : null,
+    grupo: conGrupo ? { id: 'g1', nombre: 'Ejemplo 3B', grado: '3°', colegio_id: 'c1', codigo: 'K7M2P', cartilla_id: 'ingles-3' } : null,
     ninos: NOMBRES.slice(0, ninos).map((apodo, i) => ({ id: `s${i + 1}`, grupo_id: 'g1', apodo, avatar: AVATARES[i % 3], autorizacion: i < 5 ? '2026-12-01' : null, archivado_en: null, pelota: ['futbol', 'colores', 'voleibol', 'basquet'][i % 4] })),
     tareas: [], siguiente: 1,
   };
@@ -69,7 +69,7 @@ try {
     await ir(p, '/docente/grupos');
     await p.getByRole('button', { name: 'Crear grupo' }).first().click();
     await p.waitForSelector('#grupo-nombre');
-    await p.fill('#grupo-nombre', '3B');
+    await p.fill('#grupo-nombre', 'Ejemplo 3B');
     await p.waitForTimeout(500);
     const d = await p.locator('[role=dialog]').first().boundingBox();
     await recorte(p, '01-crear-grupo', d.x, 84, d.width, 208);

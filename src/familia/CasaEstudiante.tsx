@@ -304,7 +304,7 @@ export function CasaEstudiante({
     if (dobleToque && seleccionada !== clave) {
       sonar('toque');
       setSeleccionada(clave);
-      decir(`${nombreVoz}. Toca otra vez para entrar.`, idioma);
+      decir(`${nombreVoz.replace(/\.$/, '')}. Toca otra vez para entrar.`, idioma);
       return;
     }
     setSeleccionada(null);

@@ -6,3 +6,7 @@
 .pensar__ya { font: 700 20px var(--f-nino, Outfit, sans-serif); padding: 12px 20px; min-height: 52px; border-radius: 16px; border: 0; background: #1b5e50; color: #fff; cursor: pointer; }
 @keyframes pensar-pulso { 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .pensar__aro { animation: none; } }
+
+.opciones { position: relative; }
+.opciones--pensando .opcion { filter: blur(7px) saturate(.6); opacity: .55; pointer-events: none; }
+.opciones .pensar { position: absolute; inset: 0; z-index: 4; }

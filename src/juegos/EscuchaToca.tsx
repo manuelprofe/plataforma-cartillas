@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Palabra, PropsJuego } from '../tipos';
 import { anotarPractica } from '../progreso';
 import { CierreMision } from './CierreMision';
+import { CuentaPensar, usePensar } from './pensar';
 import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 
@@ -17,6 +18,7 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
   const [orden] = useState(() => mezclar(seleccion));
   const [fase, setFase] = useState<Fase>('mirar');
   const [indice, setIndice] = useState(0);
+  const pensar = usePensar(indice);
   const [opciones, setOpciones] = useState<Palabra[]>([]);
   const [falladas, setFalladas] = useState<string[]>([]);
   const [resuelta, setResuelta] = useState(false);
@@ -68,7 +70,7 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
   };
 
   const elegir = (p: Palabra) => {
-    if (resuelta || falladas.includes(p.en)) return;
+    if (resuelta || pensar.pensando || falladas.includes(p.en)) return;
     if (p.en === objetivo.en) {
       sonar('acierto');
       setResuelta(true);
@@ -127,7 +129,8 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
             <img src={base + imagenGuia} alt="" width="110" height="87" draggable={false} />
             <span className="oir__onda" aria-hidden="true">🔊</span>
           </button>
-          <div className="opciones">
+          <div className={`opciones${pensar.pensando && !resuelta ? ' opciones--pensando' : ''}`}>
+            {!resuelta && <CuentaPensar p={pensar} />}
             {opciones.map((p) => {
               const acertada = resuelta && p.en === objetivo.en;
               const fallada = falladas.includes(p.en);

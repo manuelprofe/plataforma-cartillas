@@ -51,7 +51,7 @@ export const chromium = {
 
 export const CAPTURAS = process.env.CAPTURAS ?? join(tmpdir(), 'capturas-cartillas');
 mkdirSync(CAPTURAS, { recursive: true });
-const PUERTO = 4319;
+const PUERTO = Number(process.env.PUERTO ?? 4319);
 export const URL_APP = `http://localhost:${PUERTO}/`;
 export const CLAVE = 'pc_progreso_v4';
 export const CLAVE_V3 = 'pc_progreso_v3';

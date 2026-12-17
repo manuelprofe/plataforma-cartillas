@@ -17,14 +17,17 @@ import {
 } from './encabezado';
 import { cargarPaqueteFichas, resolverContextoTema, type PaqueteCartillaFichas } from './fuentes';
 import { generarFicha, LAMINAS_COLOREAR, SILUETAS_PUNTOS, sugerirOpciones, tiposDeMateria } from './generador';
-import { HojaImprimible } from './HojaFicha';
-import { descargarPdfFicha } from './pdf';
+import { capacidadDeHoja, cuerpoDeCelda, geometriaHoja, nombreFormato, PAPELES } from './hoja';
+import { descargarPdfFicha, renderizarHojas } from './pdf';
+import { VistaHoja } from './VistaHoja';
 import { tomarTemaPendienteFichas } from './ruta';
 import type {
   ContextoTema,
   Dificultad,
   EncabezadoInstitucional,
   EstiloPunteado,
+  FichaGenerada,
+  FormatoHoja,
   FormatoOperacion,
   HojasPorPagina,
   MateriaFicha,
@@ -38,6 +41,8 @@ import type {
   ModoSecuencia,
   OpcionesFicha,
   OperacionMate,
+  Orientacion,
+  Papel,
   SiluetaPuntosId,
   TipoFichaId,
 } from './tipos';
@@ -102,6 +107,42 @@ function CasillaFicha({
       </span>
     </label>
   );
+}
+
+const ETIQUETA_CANTIDAD: Partial<Record<TipoFichaId, string>> = {
+  'trazar-numeros': 'Números en la hoja',
+  'contar-escribir': 'Recuadros para contar',
+  'sumas-restas': 'Operaciones en la hoja',
+  'trazar-letras': 'Letras en la hoja',
+  'silaba-inicial': 'Dibujos en la hoja',
+  'vocabulario-ingles': 'Palabras en la hoja',
+  relacionar: 'Pares para unir',
+  'completar-palabra': 'Palabras para completar',
+  'secuencia-numerica': 'Secuencias en la hoja (o casillas del camino)',
+  'colorear-clave': 'Casillas de ancho del mosaico',
+};
+
+/** Cuántos ejercicios trae realmente la ficha generada (puede ser menos de lo pedido si el tema trae pocos). */
+function contarEjercicios(f: FichaGenerada): number {
+  switch (f.tipo) {
+    case 'trazar-numeros':
+    case 'trazar-letras':
+      return f.filas.length;
+    case 'contar-escribir':
+    case 'sumas-restas':
+    case 'vocabulario-ingles':
+    case 'completar-palabra':
+      return f.items.length;
+    case 'silaba-inicial':
+    case 'relacionar':
+      return f.pares.length;
+    case 'secuencia-numerica':
+      return f.modo === 'anterior-siguiente' ? f.anteriorSiguiente.length : f.modo === 'camino' ? (f.series[0]?.casillas.length ?? 0) : f.series.length;
+    case 'colorear-clave':
+      return f.columnas;
+    default:
+      return 0;
+  }
 }
 
 function defaultTipoParaMateria(materia: MateriaFicha): TipoFichaId {
@@ -170,6 +211,7 @@ export function ArmadorFichas() {
   const [indicePreviaNino, setIndicePreviaNino] = useState(0);
 
   const [descargandoPdf, setDescargandoPdf] = useState(false);
+  const [preparandoImpresion, setPreparandoImpresion] = useState(false);
   const [aviso, setAviso] = useState('');
 
   // Al cambiar de cartilla, se selecciona automáticamente su primera unidad (o el tema pendiente) y su primer tipo.
@@ -218,6 +260,8 @@ export function ArmadorFichas() {
         return {
           ...sug,
           hojasPorPagina: prev.hojasPorPagina,
+          papel: prev.papel,
+          orientacion: prev.orientacion,
           ahorrarTinta: prev.ahorrarTinta,
           conRespuestas: prev.conRespuestas,
         };
@@ -239,6 +283,8 @@ export function ArmadorFichas() {
         return {
           ...sug,
           hojasPorPagina: prev.hojasPorPagina,
+          papel: prev.papel,
+          orientacion: prev.orientacion,
           ahorrarTinta: prev.ahorrarTinta,
           conRespuestas: prev.conRespuestas,
         };
@@ -288,6 +334,36 @@ export function ArmadorFichas() {
       vivo = false;
     };
   }, [modoNombre, grupoId]);
+
+  const formato = useMemo<FormatoHoja>(
+    () => ({ papel: opciones.papel, orientacion: opciones.orientacion, hojasPorPagina: opciones.hojasPorPagina }),
+    [opciones.papel, opciones.orientacion, opciones.hojasPorPagina],
+  );
+  const celdaHoja = useMemo(() => geometriaHoja(formato).celdas[0], [formato]);
+  const capacidad = useMemo(
+    () =>
+      capacidadDeHoja(tipo, celdaHoja, {
+        // Igual que el generador: los dibujos solo se usan hasta el 10 y con operaciones en horizontal.
+        conDibujos: opciones.conDibujos && opciones.rangoMax <= 10 && opciones.formatoOperacion === 'horizontal',
+        formatoOperacion: opciones.formatoOperacion,
+        modoSecuencia: opciones.modoSecuencia,
+      }),
+    [tipo, celdaHoja, opciones.conDibujos, opciones.rangoMax, opciones.formatoOperacion, opciones.modoSecuencia],
+  );
+  const aspectoHoja = useMemo(() => {
+    const c = cuerpoDeCelda(celdaHoja);
+    return Math.round((c.alto / c.ancho) * 100) / 100;
+  }, [celdaHoja]);
+
+  // Mientras el docente no fije la cantidad, se ajusta sola para llenar la hoja elegida.
+  useEffect(() => {
+    setOpciones((prev) => {
+      const llena = capacidad?.llena;
+      const nuevaCantidad = !prev.cantidadManual && llena ? llena : prev.cantidad;
+      if (prev.aspectoCuerpo === aspectoHoja && prev.cantidad === nuevaCantidad) return prev;
+      return { ...prev, aspectoCuerpo: aspectoHoja, cantidad: nuevaCantidad };
+    });
+  }, [capacidad, aspectoHoja, tipo, claveTema]);
 
   const ficha = useMemo(() => {
     if (!contexto) return null;
@@ -349,9 +425,32 @@ export function ArmadorFichas() {
     setAviso('Listo: se generaron ejercicios nuevos manteniendo sus opciones.');
   };
 
-  const imprimir = () => {
+  const [hojasImpresion, setHojasImpresion] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    const limpiar = () => setHojasImpresion(null);
+    window.addEventListener('afterprint', limpiar);
+    return () => window.removeEventListener('afterprint', limpiar);
+  }, []);
+
+  // Imprime exactamente lo que se ve en la vista previa: cada hoja se dibuja y va como imagen a su papel.
+  const imprimir = async () => {
+    if (!ficha) return;
     setAviso('');
-    window.print();
+    setPreparandoImpresion(true);
+    try {
+      const hojas = await renderizarHojas(ficha, apodosParaImprimir, formato, encabezado);
+      setHojasImpresion(hojas.map((h) => h.toDataURL('image/jpeg', 0.92)));
+      await new Promise<void>((ok) => window.requestAnimationFrame(() => window.requestAnimationFrame(() => ok())));
+      await Promise.all(
+        [...document.querySelectorAll<HTMLImageElement>('.ficha-impresion__hoja')].map((i) => i.decode().catch(() => undefined)),
+      );
+      window.print();
+    } catch {
+      setAviso('No se pudo preparar la impresión. Pruebe con Descargar PDF.');
+    } finally {
+      setPreparandoImpresion(false);
+    }
   };
 
   const bajarPdf = async () => {
@@ -359,13 +458,9 @@ export function ArmadorFichas() {
     setDescargandoPdf(true);
     setAviso('');
     try {
-      await descargarPdfFicha(ficha, apodosParaImprimir, opciones.hojasPorPagina, encabezado);
+      await descargarPdfFicha(ficha, apodosParaImprimir, formato, encabezado);
       setAviso(
-        opciones.hojasPorPagina === 2
-          ? `PDF carta horizontal descargado con ${paginasImpresion.length} ${paginasImpresion.length === 1 ? 'hoja' : 'hojas'} (2 fichas por hoja).`
-          : apodosParaImprimir.length > 1
-            ? `PDF carta descargado con ${apodosParaImprimir.length} hojas, una por niño.`
-            : 'PDF carta descargado y listo para imprimir en blanco y negro.',
+        `PDF descargado: ${nombreFormato(formato)}, ${paginasImpresion.length} ${paginasImpresion.length === 1 ? 'hoja' : 'hojas'}.`,
       );
     } catch {
       setAviso('No pudimos armar el PDF directo en este navegador, así que puede usar el botón Imprimir y elegir Guardar como PDF.');
@@ -526,6 +621,56 @@ export function ArmadorFichas() {
 
                   <div id="ficha-paso-3" onFocus={() => setPasoActivo(3)} onClick={() => setPasoActivo(3)}>
                   <Panel titulo="3 · Opciones">
+                    {capacidad && ficha && (
+                      <div className="fichas-grupo">
+                        <span className="fichas-etiqueta" id="ficha-cantidad-etiqueta">
+                          {ETIQUETA_CANTIDAD[tipo] ?? 'Ejercicios en la hoja'}
+                        </span>
+                        <div className="fichas-cantidad" role="group" aria-labelledby="ficha-cantidad-etiqueta">
+                          <button
+                            type="button"
+                            className="boton boton--secundario fichas-cantidad__mas"
+                            aria-label="Quitar uno"
+                            disabled={contarEjercicios(ficha) <= capacidad.min}
+                            onClick={() => {
+                              setOpciones((prev) => ({ ...prev, cantidadManual: true, cantidad: Math.max(capacidad.min, contarEjercicios(ficha) - 1) }));
+                              setAviso('');
+                            }}
+                          >
+                            −
+                          </button>
+                          <output className="fichas-cantidad__valor" aria-live="polite">{contarEjercicios(ficha)}</output>
+                          <button
+                            type="button"
+                            className="boton boton--secundario fichas-cantidad__mas"
+                            aria-label="Agregar uno"
+                            disabled={contarEjercicios(ficha) >= capacidad.max + 4}
+                            onClick={() => {
+                              setOpciones((prev) => ({ ...prev, cantidadManual: true, cantidad: contarEjercicios(ficha) + 1 }));
+                              setAviso('');
+                            }}
+                          >
+                            +
+                          </button>
+                          <button
+                            type="button"
+                            className="boton boton--secundario"
+                            aria-pressed={!opciones.cantidadManual}
+                            onClick={() => {
+                              setOpciones((prev) => ({ ...prev, cantidadManual: false, cantidad: capacidad.llena }));
+                              setAviso('');
+                            }}
+                          >
+                            Llenar la hoja
+                          </button>
+                        </div>
+                        <p className="meta">
+                          {tipo !== 'colorear-clave' && contarEjercicios(ficha) < Math.min(opciones.cantidad, capacidad.llena)
+                            ? 'Este tema trae pocos ejercicios, así que cada uno sale más grande para llenar la hoja.'
+                            : `Con este papel caben unos ${capacidad.llena}. Con menos, cada ejercicio sale más grande.`}
+                        </p>
+                      </div>
+                    )}
                     {tipo === 'trazar-numeros' && (
                       <>
                         <div className="fichas-grupo">
@@ -539,16 +684,6 @@ export function ArmadorFichas() {
                               cambiarOpcion('rangoMax', v);
                             }}
                             texto={(v) => (v === 9 ? '0 al 9' : v === 10 ? '1 al 10' : '1 al 20')}
-                          />
-                        </div>
-                        <div className="fichas-grupo">
-                          <span className="fichas-etiqueta">Filas en la hoja</span>
-                          <GrupoBotones
-                            etiqueta="Cantidad de filas"
-                            valores={[3, 4, 5] as const}
-                            valor={Math.min(5, Math.max(3, opciones.cantidad))}
-                            elegir={(v) => cambiarOpcion('cantidad', v)}
-                            texto={(v) => `${v} números`}
                           />
                         </div>
                         <CasillaFicha
@@ -576,16 +711,6 @@ export function ArmadorFichas() {
                             valor={opciones.rangoMax <= 5 ? 5 : opciones.rangoMax <= 10 ? 10 : 12}
                             elegir={(v) => cambiarOpcion('rangoMax', v)}
                             texto={(v) => `Hasta ${v}`}
-                          />
-                        </div>
-                        <div className="fichas-grupo">
-                          <span className="fichas-etiqueta">Cantidad de recuadros</span>
-                          <GrupoBotones
-                            etiqueta="Cantidad de ejercicios"
-                            valores={[4, 6, 8] as const}
-                            valor={opciones.cantidad <= 4 ? 4 : opciones.cantidad <= 6 ? 6 : 8}
-                            elegir={(v) => cambiarOpcion('cantidad', v)}
-                            texto={(v) => `${v} recuadros`}
                           />
                         </div>
                         <CasillaFicha
@@ -642,24 +767,6 @@ export function ArmadorFichas() {
                             />
                           </div>
                         )}
-                        <div className="fichas-grupo">
-                          <span className="fichas-etiqueta">Cantidad de ejercicios</span>
-                          <GrupoBotones
-                            etiqueta="Cantidad de ejercicios"
-                            valores={[6, 8, 12, 16] as const}
-                            valor={
-                              opciones.cantidad <= 6
-                                ? 6
-                                : opciones.cantidad <= 8
-                                  ? 8
-                                  : opciones.cantidad <= 12
-                                    ? 12
-                                    : 16
-                            }
-                            elegir={(v) => cambiarOpcion('cantidad', v)}
-                            texto={(v) => String(v)}
-                          />
-                        </div>
                         {opciones.rangoMax <= 10 && opciones.formatoOperacion === 'horizontal' && (
                           <CasillaFicha
                             id="opt-dibujos-op"
@@ -734,16 +841,6 @@ export function ArmadorFichas() {
                             valor={opciones.modoIngles}
                             elegir={(v) => cambiarOpcion('modoIngles', v)}
                             texto={(v) => (v === 'trazar-unir' ? 'Trazar y unir' : v === 'trazar' ? 'Solo trazar' : 'Solo unir')}
-                          />
-                        </div>
-                        <div className="fichas-grupo">
-                          <span className="fichas-etiqueta">Cantidad de palabras</span>
-                          <GrupoBotones
-                            etiqueta="Cantidad de palabras"
-                            valores={[4, 5, 6] as const}
-                            valor={Math.min(6, Math.max(4, opciones.cantidad))}
-                            elegir={(v) => cambiarOpcion('cantidad', v)}
-                            texto={(v) => `${v} palabras`}
                           />
                         </div>
                         {opciones.modoIngles === 'trazar' && (
@@ -842,16 +939,6 @@ export function ArmadorFichas() {
                                     ? 'Operación y resultado'
                                     : 'Palabra y definición'
                             }
-                          />
-                        </div>
-                        <div className="fichas-grupo">
-                          <span className="fichas-etiqueta">Cantidad de pares</span>
-                          <GrupoBotones
-                            etiqueta="Cantidad de pares"
-                            valores={[4, 6, 8] as const}
-                            valor={opciones.cantidad <= 4 ? 4 : opciones.cantidad <= 6 ? 6 : 8}
-                            elegir={(v) => cambiarOpcion('cantidad', v)}
-                            texto={(v) => `${v} pares`}
                           />
                         </div>
                         <div className="fichas-grupo">
@@ -1024,15 +1111,44 @@ export function ArmadorFichas() {
                     )}
                   </Panel>
 
-                  <Panel titulo="4. Formato, encabezado y copias">
+                  <Panel titulo="4. Papel, encabezado y copias">
                     <div className="fichas-grupo">
-                      <span className="fichas-etiqueta">Hojas por página</span>
+                      <span className="fichas-etiqueta">Tamaño del papel</span>
+                      <GrupoBotones<Papel>
+                        etiqueta="Tamaño del papel"
+                        valores={['carta', 'oficio', 'a4']}
+                        valor={opciones.papel}
+                        elegir={(v) => cambiarOpcion('papel', v)}
+                        texto={(v) => `${PAPELES[v].nombre} · ${PAPELES[v].detalle}`}
+                      />
+                    </div>
+
+                    <div className="fichas-grupo">
+                      <span className="fichas-etiqueta">Orientación de la hoja</span>
+                      <GrupoBotones<Orientacion>
+                        etiqueta="Orientación de la hoja"
+                        valores={['vertical', 'horizontal']}
+                        valor={opciones.orientacion}
+                        elegir={(v) => cambiarOpcion('orientacion', v)}
+                        texto={(v) => (v === 'vertical' ? 'Vertical (a lo alto)' : 'Horizontal (a lo ancho)')}
+                      />
+                    </div>
+
+                    <div className="fichas-grupo">
+                      <span className="fichas-etiqueta">Fichas por hoja</span>
                       <GrupoBotones<HojasPorPagina>
-                        etiqueta="Hojas por página"
+                        etiqueta="Fichas por hoja"
                         valores={[1, 2]}
                         valor={opciones.hojasPorPagina}
-                        elegir={(v) => cambiarOpcion('hojasPorPagina', v)}
-                        texto={(v) => (v === 1 ? '1 por hoja (vertical)' : '2 iguales por hoja (para cortar)')}
+                        elegir={(v) =>
+                          setOpciones((prev) => ({
+                            ...prev,
+                            hojasPorPagina: v,
+                            // Dos fichas iguales para cortar caben mejor lado a lado: la hoja pasa a horizontal.
+                            orientacion: v === 2 && prev.hojasPorPagina === 1 ? 'horizontal' : v === 1 && prev.hojasPorPagina === 2 ? 'vertical' : prev.orientacion,
+                          }))
+                        }
+                        texto={(v) => (v === 1 ? '1 ficha por hoja' : '2 iguales por hoja (para cortar)')}
                       />
                     </div>
 
@@ -1198,8 +1314,8 @@ export function ArmadorFichas() {
 
                   {/* Acciones rápidas también al final de opciones en celular */}
                   <div className="fichas-acciones-movil">
-                    <Boton variante="primario" icono="imprimir" ancho onClick={imprimir} disabled={!ficha}>
-                      Imprimir
+                    <Boton variante="primario" icono="imprimir" ancho onClick={() => void imprimir()} disabled={!ficha || preparandoImpresion}>
+                      {preparandoImpresion ? 'Preparando…' : 'Imprimir'}
                     </Boton>
                     <Boton variante="secundario" icono="descargar" ancho onClick={() => void bajarPdf()} disabled={!ficha || descargandoPdf}>
                       {descargandoPdf ? 'Preparando PDF…' : 'Descargar PDF'}
@@ -1217,8 +1333,8 @@ export function ArmadorFichas() {
                   aria-label="Vista previa de la ficha"
                 >
                   <div className="fichas-barra-acciones">
-                    <Boton variante="primario" icono="imprimir" onClick={imprimir} disabled={!ficha}>
-                      Imprimir
+                    <Boton variante="primario" icono="imprimir" onClick={() => void imprimir()} disabled={!ficha || preparandoImpresion}>
+                      {preparandoImpresion ? 'Preparando…' : 'Imprimir'}
                     </Boton>
                     <Boton variante="secundario" icono="descargar" onClick={() => void bajarPdf()} disabled={!ficha || descargandoPdf}>
                       {descargandoPdf ? 'Preparando PDF…' : 'Descargar PDF'}
@@ -1259,14 +1375,7 @@ export function ArmadorFichas() {
                   )}
 
                   {ficha ? (
-                    <div className={`ficha-marco${opciones.hojasPorPagina === 2 ? ' ficha-marco--doble' : ''}`}>
-                      <HojaImprimible
-                        ficha={ficha}
-                        hojasPorPagina={opciones.hojasPorPagina}
-                        apodoIzq={apodoPrevia}
-                        encabezado={encabezado}
-                      />
-                    </div>
+                    <VistaHoja ficha={ficha} apodo={apodoPrevia} formato={formato} encabezado={encabezado} />
                   ) : (
                     <p className="sec">Preparando la vista previa de la hoja…</p>
                   )}
@@ -1277,22 +1386,18 @@ export function ArmadorFichas() {
         </Cargado>
       </div>
 
-      {/* Área dedicada solo a impresión: 1 por hoja vertical o 2 iguales por hoja horizontal */}
-      {ficha && (
+      {/* Área solo para imprimir: cada hoja del papel elegido, tal como se ve en la vista previa */}
+      {hojasImpresion && (
         <div className="ficha-impresion" aria-hidden="true">
-          {paginasImpresion.map((pag, idx) => (
-            <div
+          <style>{`@page { size: ${geometriaHoja(formato).ptAncho}pt ${geometriaHoja(formato).ptAlto}pt; margin: 0; }`}</style>
+          {hojasImpresion.map((url, idx) => (
+            <img
               key={idx}
-              className={`ficha-impresion__pagina${opciones.hojasPorPagina === 2 ? ' ficha-impresion__pagina--dos' : ''}`}
-            >
-              <HojaImprimible
-                ficha={ficha}
-                hojasPorPagina={opciones.hojasPorPagina}
-                apodoIzq={pag.izq}
-                apodoDer={pag.der}
-                encabezado={encabezado}
-              />
-            </div>
+              className="ficha-impresion__hoja"
+              src={url}
+              alt=""
+              style={{ width: `${geometriaHoja(formato).ptAncho}pt`, height: `${geometriaHoja(formato).ptAlto}pt` }}
+            />
           ))}
         </div>
       )}

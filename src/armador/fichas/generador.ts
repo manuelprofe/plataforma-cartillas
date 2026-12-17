@@ -193,11 +193,12 @@ function normalizar(texto: string): string {
 
 /** Busca un dibujo de línea negra en public/fichas/dibujos/ que corresponda a una palabra en inglés o español. */
 export function buscarDibujoParaPalabra(en: string, es: string): { ruta: string; esDibujoNegro: true } | null {
-  const enNorm = normalizar(en).replace(/^(?:a|an|the)\s+/, '');
+  const sinPuntuacion = (t: string) => normalizar(t).replace(/[^a-z0-9ñ' ]+/g, '').trim();
+  const enNorm = sinPuntuacion(en).replace(/^(?:a|an|the)\s+/, '');
   const esNorm = normalizar(es).replace(/^(?:el|la|los|las|un|una)\s+/, '');
 
   for (const obj of DIBUJOS_OBJETOS) {
-    if (obj.clavesEn.some((k) => normalizar(k) === enNorm) || normalizar(obj.es) === esNorm || obj.id === esNorm) {
+    if (obj.clavesEn.some((k) => sinPuntuacion(k) === enNorm) || normalizar(obj.es) === esNorm || obj.id === esNorm) {
       return { ruta: obj.ruta, esDibujoNegro: true };
     }
   }
@@ -311,6 +312,10 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
     modoColorear: 'lamina',
     laminaId: laminaSugerida,
     hojasPorPagina: 1,
+    papel: 'carta',
+    orientacion: 'vertical',
+    cantidadManual: false,
+    aspectoCuerpo: 1.3,
     modoRelacionar,
     modoSecuencia,
     siluetaPuntosId,
@@ -333,8 +338,8 @@ function generarTrazarNumeros(contexto: ContextoTema, op: OpcionesFicha): FichaT
   const todos: number[] = [];
   for (let n = min; n <= max; n++) todos.push(n);
 
-  // Máximo 5 filas para que quepa cómodo en una hoja carta con renglón amplio
-  const maxFilas = Math.min(5, Math.max(3, op.cantidad));
+  // La cantidad de filas la fija el docente o se ajusta sola para llenar la hoja elegida
+  const maxFilas = Math.min(10, Math.max(2, op.cantidad));
   const seleccionados =
     todos.length <= maxFilas
       ? todos
@@ -374,7 +379,7 @@ function generarContarEscribir(contexto: ContextoTema, op: OpcionesFicha): Ficha
   const azar = crearAzar(op.semilla + 23);
   const max = Math.max(3, Math.min(op.rangoMax, 12));
   const min = Math.max(1, Math.min(op.rangoMin, max - 1));
-  const cantidad = Math.max(4, Math.min(8, op.cantidad));
+  const cantidad = Math.max(2, Math.min(16, op.cantidad));
   const objetos = barajar(DIBUJOS_OBJETOS, azar);
 
   const cantidades: number[] = [];
@@ -414,7 +419,7 @@ function generarContarEscribir(contexto: ContextoTema, op: OpcionesFicha): Ficha
 function generarSumasRestas(contexto: ContextoTema, op: OpcionesFicha): FichaSumasRestas {
   const azar = crearAzar(op.semilla + 37);
   const conDibujos = op.conDibujos && op.rangoMax <= 10 && op.formatoOperacion === 'horizontal';
-  const maxItems = conDibujos ? Math.min(6, op.cantidad) : Math.max(6, Math.min(16, op.cantidad));
+  const maxItems = conDibujos ? Math.max(2, Math.min(10, op.cantidad)) : Math.max(4, Math.min(32, op.cantidad));
   const rango = Math.max(5, Math.min(99, op.rangoMax));
   const permitirLlevar = op.dificultad === 'alta';
   const objetos = barajar(DIBUJOS_OBJETOS, azar);
@@ -526,16 +531,17 @@ function generarTrazarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaTr
   const vocales = ['a', 'e', 'i', 'o', 'u'];
   const abecedario = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'l', 'm', 'n', 'o', 'p', 'r', 's', 't', 'u', 'v'];
 
+  const nLetras = Math.max(2, Math.min(10, op.cantidad || 5));
   let letras: string[];
   if (op.modoLetras === 'vocales') {
-    letras = vocales;
+    letras = vocales.slice(0, Math.min(5, nLetras));
   } else if (op.modoLetras === 'abecedario') {
     const inicio = ((op.semilla - 1) * 5) % abecedario.length;
     letras = [];
-    for (let i = 0; i < 5; i++) letras.push(abecedario[(inicio + i) % abecedario.length]);
+    for (let i = 0; i < nLetras; i++) letras.push(abecedario[(inicio + i) % abecedario.length]);
   } else {
     const delTema = extraerLetrasDelTema(contexto);
-    letras = delTema.length >= 3 ? delTema.slice(0, 5) : vocales;
+    letras = delTema.length >= 3 ? delTema.slice(0, nLetras) : vocales.slice(0, Math.min(5, nLetras));
   }
 
   const filas = letras.map((l) => {
@@ -573,7 +579,7 @@ function generarTrazarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaTr
 
 function generarSilabaInicial(contexto: ContextoTema, op: OpcionesFicha): FichaSilabaInicial {
   const azar = crearAzar(op.semilla + 71);
-  const cantidad = op.dificultad === 'basica' ? 5 : 6;
+  const cantidad = Math.max(2, Math.min(10, op.cantidad || (op.dificultad === 'basica' ? 5 : 6)));
   const letrasTema = new Set(extraerLetrasDelTema(contexto));
 
   // Prioriza dibujos cuyas letras iniciales aparezcan en el tema del pensum, evitando sílabas repetidas en la misma hoja.
@@ -630,7 +636,7 @@ function generarSilabaInicial(contexto: ContextoTema, op: OpcionesFicha): FichaS
 
 function generarVocabularioIngles(contexto: ContextoTema, op: OpcionesFicha): FichaVocabularioIngles {
   const azar = crearAzar(op.semilla + 89);
-  const cantidad = Math.max(4, Math.min(6, op.cantidad));
+  const cantidad = Math.max(2, Math.min(12, op.cantidad));
   const sinDibujosFaltantes: string[] = [];
 
   const candidatas: ItemVocabularioIngles[] = contexto.palabras.map((p, idx) => {
@@ -976,7 +982,7 @@ function desordenarSinFijos<T extends { id: string }>(lista: readonly T[], azar:
 function generarRelacionar(contexto: ContextoTema, op: OpcionesFicha): FichaRelacionar {
   const azar = crearAzar(op.semilla + 131);
   const cantidadDef = op.dificultad === 'basica' ? 4 : op.dificultad === 'media' ? 6 : 8;
-  const cantidad = Math.max(4, Math.min(8, op.cantidad || cantidadDef));
+  const cantidad = Math.max(2, Math.min(12, op.cantidad || cantidadDef));
   const modo = op.modoRelacionar;
   const pares: ParRelacionar[] = [];
 
@@ -1145,7 +1151,7 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
   const modo = op.modoSecuencia;
 
   if (modo === 'anterior-siguiente') {
-    const cuantos = op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 8 : 10;
+    const cuantos = Math.max(2, Math.min(24, op.cantidad || (op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 8 : 10)));
     const min = grado === 0 ? 2 : grado === 1 ? 10 : grado === 2 ? 20 : 100;
     const max = grado === 0 ? 19 : grado === 1 ? 98 : grado === 2 ? 98 : 998;
     const usados = new Set<number>();
@@ -1177,8 +1183,8 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
     };
   }
 
-  const longitud = modo === 'camino' ? 12 : modo === 'tren' ? 6 : 7;
-  const numSeries = modo === 'camino' ? 1 : modo === 'tren' ? 3 : 4;
+  const longitud = modo === 'camino' ? Math.max(6, Math.min(28, op.cantidad || 12)) : modo === 'tren' ? 6 : 7;
+  const numSeries = modo === 'camino' ? 1 : Math.max(1, Math.min(12, op.cantidad || (modo === 'tren' ? 3 : 4)));
   const series: SerieSecuencia[] = [];
 
   for (let s = 0; s < numSeries; s++) {
@@ -1394,7 +1400,7 @@ function partirPalabraEspanol(
 function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): FichaCompletarPalabra {
   const azar = crearAzar(op.semilla + 173);
   const esIngles = contexto.materia === 'Inglés';
-  const cantidad = op.dificultad === 'basica' ? 4 : 6;
+  const cantidad = Math.max(2, Math.min(12, op.cantidad || (op.dificultad === 'basica' ? 4 : 6)));
   const items: ItemCompletarPalabra[] = [];
 
   if (esIngles) {
@@ -1488,7 +1494,9 @@ const FORMAS_CLAVE: { forma: FormaClave; etiqueta: string }[] = [
 function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaColorearClave {
   const azar = crearAzar(op.semilla + 199);
   const modo = op.modoClave;
-  const tam = op.dificultad === 'basica' ? 4 : op.dificultad === 'media' ? 5 : 6;
+  const maxColumnas = modo === 'palabras' ? 5 : modo === 'silabas' ? 7 : modo === 'numeros' ? 8 : 12;
+  const columnasMosaico = Math.max(3, Math.min(maxColumnas, op.cantidad || (op.dificultad === 'basica' ? 4 : op.dificultad === 'media' ? 5 : 6)));
+  const filasMosaico = Math.max(3, Math.min(14, Math.round(columnasMosaico * Math.max(0.5, Math.min(2.2, op.aspectoCuerpo - 0.18)))));
   const numColores = op.dificultad === 'basica' ? 3 : op.dificultad === 'media' ? 4 : 5;
   const grado = contexto.grado;
 
@@ -1535,14 +1543,14 @@ function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaC
 
   // Genera un mosaico simétrico (espejo horizontal) para que al colorear aparezca un patrón bonito.
   const celdas: number[] = [];
-  const mitad = Math.ceil(tam / 2);
-  for (let f = 0; f < tam; f++) {
+  const mitad = Math.ceil(columnasMosaico / 2);
+  for (let f = 0; f < filasMosaico; f++) {
     const filaIzq: number[] = [];
     for (let c = 0; c < mitad; c++) {
       filaIzq.push(entero(azar, 0, clave.length - 1));
     }
-    for (let c = 0; c < tam; c++) {
-      const idxEspejo = c < mitad ? c : tam - 1 - c;
+    for (let c = 0; c < columnasMosaico; c++) {
+      const idxEspejo = c < mitad ? c : columnasMosaico - 1 - c;
       celdas.push(filaIzq[idxEspejo]);
     }
   }
@@ -1559,8 +1567,8 @@ function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaC
     conRespuestas: op.conRespuestas,
     renglonLibre: false,
     modo,
-    columnas: tam,
-    filas: tam,
+    columnas: columnasMosaico,
+    filas: filasMosaico,
     clave,
     celdas,
   };

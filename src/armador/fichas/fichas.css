@@ -1371,20 +1371,55 @@
   max-height: 11.5cqw;
 }
 
-/* ---------- Impresión: 1 por hoja (carta vertical) o 2 iguales por hoja (carta horizontal) ---------- */
+/* ---------- Vista previa e impresión: el mismo dibujo de la hoja (papel, orientación y 1 o 2 fichas) ---------- */
+
+.ficha-vista {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 640px;
+}
+.ficha-vista[data-orientacion='horizontal'] {
+  max-width: 920px;
+}
+.ficha-vista__hoja {
+  background: #fff;
+  border: 1px solid var(--a-linea-fuerte);
+  border-radius: 6px;
+  box-shadow: var(--capa-2);
+  overflow: hidden;
+  line-height: 0;
+  min-height: 120px;
+}
+.ficha-vista__lienzo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ficha-vista__pie {
+  margin-top: var(--e-2);
+  text-align: center;
+}
+
+.fichas-cantidad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+.fichas-cantidad__valor {
+  min-width: 3ch;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.fichas-cantidad__mas {
+  min-width: 48px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
 
 .ficha-impresion {
   display: none;
-}
-
-@page {
-  size: letter portrait;
-  margin: 10mm;
-}
-
-@page horizontal {
-  size: letter landscape;
-  margin: 8mm;
 }
 
 @media print {
@@ -1394,45 +1429,13 @@
   .ficha-impresion {
     display: block !important;
   }
-  .ficha-impresion__pagina {
-    width: 195.9mm;
-    height: 259.4mm;
-    container-type: inline-size;
-    overflow: hidden;
-    break-inside: avoid;
+  .ficha-impresion__hoja {
+    display: block;
     break-after: page;
+    page-break-after: always;
   }
-  .ficha-impresion__pagina:last-child {
+  .ficha-impresion__hoja:last-child {
     break-after: auto;
-  }
-  .ficha-impresion__pagina .ficha-hoja {
-    width: 195.9mm;
-    height: 259.4mm;
-    aspect-ratio: auto;
-    padding: 4mm 5mm 3mm;
-    border: 0;
-    box-shadow: none;
-  }
-  .ficha-impresion__pagina--dos {
-    page: horizontal;
-    width: 263.4mm;
-    height: 199.9mm;
-    overflow: hidden;
-  }
-  .ficha-impresion__pagina--dos .ficha-hoja-doble {
-    width: 263.4mm;
-    height: 199.9mm;
-    aspect-ratio: auto;
-    padding: 0;
-    gap: 5mm;
-  }
-  .ficha-impresion__pagina--dos .ficha-hoja-doble__mitad {
-    width: 128.7mm;
-    height: 199.9mm;
-  }
-  .ficha-impresion__pagina--dos .ficha-hoja-doble__mitad .ficha-hoja {
-    width: 128.7mm;
-    height: 199.9mm;
-    padding: 3.5mm 4mm 2.5mm;
+    page-break-after: auto;
   }
 }

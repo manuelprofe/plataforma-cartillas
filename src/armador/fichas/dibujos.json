@@ -2650,6 +2650,48 @@
       "clavesEn": [
         "tractor"
       ]
+    },
+    {
+      "id": "saludo-hola",
+      "ruta": "fichas/dibujos/objetos/saludo-hola.webp",
+      "es": "hola",
+      "silaba": "ho",
+      "letra": "h",
+      "clavesEn": [
+        "hello",
+        "hi"
+      ]
+    },
+    {
+      "id": "saludo-adios",
+      "ruta": "fichas/dibujos/objetos/saludo-adios.webp",
+      "es": "adiós",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "goodbye",
+        "bye"
+      ]
+    },
+    {
+      "id": "saludo-mi-nombre",
+      "ruta": "fichas/dibujos/objetos/saludo-mi-nombre.webp",
+      "es": "nombre",
+      "silaba": "nom",
+      "letra": "n",
+      "clavesEn": [
+        "my name is"
+      ]
+    },
+    {
+      "id": "saludo-buenos-dias",
+      "ruta": "fichas/dibujos/objetos/saludo-buenos-dias.webp",
+      "es": "día",
+      "silaba": "dí",
+      "letra": "d",
+      "clavesEn": [
+        "good morning"
+      ]
     }
   ],
   "vocales": [

@@ -42,7 +42,7 @@ function leerJson(rutaRelativa) {
 
 // 1. Verificar que todos los dibujos declarados en dibujos.json existen en public/fichas/dibujos/
 const dibujos = leerJson('src/armador/fichas/dibujos.json');
-assert.equal(dibujos.objetos.length, 264, 'Deben existir los 264 dibujos en objetos/ (48 originales + 216 de la biblioteca de siluetas)');
+assert.equal(dibujos.objetos.length, 268, "Deben existir los 268 dibujos en objetos/ (264 de la biblioteca y 4 de saludos de Hello)");
 assert.equal(dibujos.vocales.length, 5, 'Deben existir los 5 dibujos en vocales/');
 assert.equal(dibujos.laminas.length, 4, 'Deben existir las 4 láminas en laminas/');
 
@@ -73,19 +73,17 @@ for (const s of siluetasJson.siluetas) {
 }
 console.log('OK · 6 siluetas de unir-puntos verificadas (sin estrellas)');
 
-// 2. Verificar CSS de impresión en hoja carta (1 por hoja y 2 iguales por hoja) y sin desbordes
+// 2. Geometría de hoja: carta, oficio y A4; vertical y horizontal; 1 o 2 por hoja, con margen parejo
+const hojaSrc = readFileSync(join(DIR_FICHAS, 'hoja.ts'), 'utf8');
+for (const [papel, ancho, alto] of [['carta', '8.5', '11'], ['oficio', '8.5', '14'], ['a4', '8.27', '11.69']]) {
+  assert.match(hojaSrc, new RegExp(`${papel}:\\s*\\{[^}]*pulgadasAncho:\\s*${ancho.replace('.', '\\.')}[^}]*pulgadasAlto:\\s*${alto.replace('.', '\\.')}`), `hoja.ts debe definir el papel ${papel}`);
+}
+assert.match(hojaSrc, /MARGEN_FICHA\s*=\s*54/, 'El margen de la ficha debe ser parejo (54 puntos)');
+assert.match(hojaSrc, /corte:\s*\[/, 'Con 2 por hoja debe haber línea de corte');
 const css = readFileSync(join(DIR_FICHAS, 'fichas.css'), 'utf8');
-assert.match(css, /@page\s*\{[^}]*size:\s*letter\s+portrait/i, 'fichas.css debe fijar @page size: letter portrait');
-assert.match(css, /@page\s+horizontal\s*\{[^}]*size:\s*letter\s+landscape/i, 'fichas.css debe fijar @page horizontal size: letter landscape');
-assert.match(css, /width:\s*195\.9mm/, 'La página impresa 1 por hoja debe ajustar al ancho útil carta (195.9mm)');
-assert.match(css, /height:\s*259\.4mm/, 'La página impresa 1 por hoja debe ajustar al alto útil carta (259.4mm)');
-assert.match(css, /width:\s*263\.4mm/, 'La página impresa 2 por hoja debe ajustar al ancho útil carta horizontal (263.4mm)');
-assert.match(css, /height:\s*199\.9mm/, 'La página impresa 2 por hoja debe ajustar al alto útil carta horizontal (199.9mm)');
-assert.match(css, /overflow:\s*hidden/, 'La hoja impresa debe evitar desbordes a una segunda página');
-assert.match(css, /aspect-ratio:\s*8\.5\s*\/\s*11/, 'La vista previa 1 por hoja debe mantener proporción carta 8.5/11');
-assert.match(css, /aspect-ratio:\s*11\s*\/\s*8\.5/, 'La vista previa 2 por hoja debe mantener proporción carta horizontal 11/8.5');
-assert.match(css, /\.ficha-hoja-doble__corte/, 'Debe existir la línea de corte central para 2 por hoja');
-console.log('OK · Reglas CSS de hoja carta (1 por hoja y 2 por hoja) verificadas');
+assert.match(css, /\.ficha-impresion__hoja/, 'fichas.css debe imprimir cada hoja dibujada');
+assert.ok(!/@page\s*\{[^}]*letter/i.test(css), 'El tamaño de @page lo fija el papel elegido, no el CSS');
+console.log('OK · Geometría de hoja (3 papeles, 2 orientaciones, 1 o 2 por hoja) verificada');
 
 // 3. Verificar ausencia de nombres prohibidos y emojis en todo src/armador/fichas/
 for (const nombre of readdirSync(DIR_FICHAS)) {

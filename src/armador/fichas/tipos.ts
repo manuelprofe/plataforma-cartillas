@@ -30,6 +30,13 @@ export type ModoColorear = 'lamina' | 'objetos';
 
 // Opciones de formato de impresión (tanda 2a)
 export type HojasPorPagina = 1 | 2;
+export type Papel = 'carta' | 'oficio' | 'a4';
+export type Orientacion = 'vertical' | 'horizontal';
+export interface FormatoHoja {
+  papel: Papel;
+  orientacion: Orientacion;
+  hojasPorPagina: HojasPorPagina;
+}
 export type ModoNombreNino = 'blanco' | 'unico' | 'lista' | 'grupo';
 
 export interface EncabezadoInstitucional {
@@ -120,6 +127,12 @@ export interface OpcionesFicha {
   laminaId: string;
   // Tanda 2a
   hojasPorPagina: HojasPorPagina;
+  papel: Papel;
+  orientacion: Orientacion;
+  /** true cuando el docente fijó la cantidad con los botones; si no, se ajusta sola para llenar la hoja. */
+  cantidadManual: boolean;
+  /** Alto del cuerpo de la ficha dividido por su ancho (según papel y orientación); lo usan los mosaicos. */
+  aspectoCuerpo: number;
   modoRelacionar: ModoRelacionar;
   modoSecuencia: ModoSecuencia;
   siluetaPuntosId: SiluetaPuntosId;

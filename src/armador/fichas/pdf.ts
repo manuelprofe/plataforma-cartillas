@@ -675,7 +675,7 @@ function pintarPagina(
     ficha.pares.forEach((par, i) => {
       const cy = yIni + i * hFila + hFila / 2;
       const img = imagenes.get(par.dibujoRuta);
-      if (img) dibujarImagenAjustada(ctx, img, ficha.conCompletar ? MARGEN + 8 : MARGEN + 8 + (wLado - 16 - tamImg) / 2, cy - tamImg / 2, tamImg, tamImg, true);
+      if (img) dibujarImagenAjustada(ctx, img, MARGEN - 6, cy - tamImg / 2, tamImg, tamImg, true);
       if (ficha.conCompletar) {
         ctx.fillStyle = '#111111';
         const txt = `${ficha.conRespuestas ? par.silaba : '____'}${par.restoPalabra}`;
@@ -975,8 +975,7 @@ function pintarPagina(
           const colsCant = par.izqCantidad > 6 ? 6 : Math.min(4, par.izqCantidad);
           const filasCant = Math.ceil(par.izqCantidad / colsCant);
           const tam = Math.min(78, areaW / colsCant - 8, (hFila - 24) / filasCant - 8);
-          const wTot = colsCant * (tam + 8) - 8;
-          const x0 = MARGEN + 8 + (areaW - wTot) / 2;
+          const x0 = MARGEN - 4;
           const y0 = cy - (filasCant * (tam + 8) - 8) / 2;
           for (let k = 0; k < par.izqCantidad; k++) {
             const c = k % colsCant;
@@ -995,19 +994,19 @@ function pintarPagina(
         } else if (par.izqDibujoRuta && !par.izqTexto) {
           const img = imagenes.get(par.izqDibujoRuta);
           const tam = Math.min(hFila - 18, 360, xIzqFin - MARGEN - 16);
-          if (img) dibujarImagenAjustada(ctx, img, MARGEN + 8 + (xIzqFin - MARGEN - 16 - tam) / 2, cy - tam / 2, tam, tam, true);
+          if (img) dibujarImagenAjustada(ctx, img, MARGEN - 6, cy - tam / 2, tam, tam, true);
         } else {
           const wBox = xIzqFin - MARGEN - 16;
           const hBox = Math.min(hFila * 0.74, 170);
           ctx.strokeStyle = '#222222';
           ctx.lineWidth = 2.2;
-          ctx.strokeRect(MARGEN + 8, cy - hBox / 2, wBox, hBox);
+          ctx.strokeRect(MARGEN, cy - hBox / 2, wBox + 8, hBox);
           ctx.fillStyle = '#111111';
           const txt = par.izqTexto ?? '';
           const fs = ajustarFuente(ctx, txt, 700, 'Andika, sans-serif', Math.min(64, hBox * 0.5), wBox - 28, 20);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
-          ctx.fillText(txt, MARGEN + 8 + wBox / 2, cy + fs * 0.35);
+          ctx.fillText(txt, MARGEN + 4 + wBox / 2, cy + fs * 0.35);
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
         }

@@ -3324,3 +3324,9 @@ img {
 
 /* El guía dentro del botón de oír conserva su proporción (antes se achataba con los atributos width/height) */
 .oir > img { width: auto; height: auto; max-width: 78%; max-height: 80%; object-fit: contain; }
+
+/* Pantalla de jugar: el guía grande para aprovechar el alto y las opciones casi de borde a borde */
+.jugar > .oir { width: clamp(190px, 29dvh, 290px); height: clamp(190px, 29dvh, 290px); }
+.jugar > .oir .oir__onda { width: 56px; height: 56px; font-size: 1.5rem; }
+.jugar { gap: clamp(22px, 6dvh, 52px); padding-inline: 10px; }
+.jugar .opciones { max-width: 680px; gap: 10px; }

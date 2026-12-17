@@ -4,6 +4,9 @@ Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan
 (`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
+## Actualización del 17 dic (noche): revisión jurídica
+- **Manuel informó que un abogado colombiano (Ley 1581) y los docentes aprobaron la política de privacidad y los tres documentos** (contrato de encargado del tratamiento, aviso a acudientes y política pública). Es lo que dijo Manuel en el chat: **no está en el repositorio** (no hay un archivo del concepto del abogado). Pendiente: guardar aquí los textos aprobados (o su ubicación) y, si cambiaron respecto a `public/privacidad/index.html`, actualizar esa página.
+
 ## Meta y forma de trabajo (9 dic)
 
 Diciembre de 2026: juegos 3D del niño y paneles de adultos con el método de Google. **AI Studio** programa en repos

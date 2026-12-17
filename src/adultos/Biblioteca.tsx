@@ -180,6 +180,8 @@ interface Recurso {
   descargables: string[];
   videos: string[];
   juego_en_linea?: string | null;
+  /** Materiales propios de la plataforma para este tema (plan, láminas, fichas…). */
+  internos?: { texto: string; ruta: string }[];
 }
 interface Recursos {
   niveles: Record<string, { titulo: string; territorio: string; importancia?: string; pensum?: string; evidencia?: string }>;
@@ -301,7 +303,7 @@ function Inicio() {
   useTitulo('Biblioteca');
   const cartillaActual = useCartillaMateriales();
   const indiceCarga = useCarga(() => cargarIndice().catch(() => null), `bib-indice-resumen-${cartillaActual}`);
-  const recursosCarga = useCarga(() => pedir<Recursos>('recursos.json').catch(() => null), `bib-recursos-resumen-${cartillaActual}`);
+  const recursosCarga = useCarga(() => pedir<Recursos>('recursos.json').catch(() => recursosDesdeIndice()).catch(() => null), `bib-recursos-resumen-${cartillaActual}`);
   const estrategiasCarga = useCarga(pedirEstrategias, 'bib-estrategias-resumen');
   const { guardados } = useGuardados();
 
@@ -562,9 +564,42 @@ function VideoYoutube({ url, id }: { url: string; id: string }) {
 
 const nombreArchivo = (url: string) => decodeURIComponent(url.split('/').pop() ?? url).replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ');
 
+/** Cartillas sin catálogo de enlaces externos: el catálogo se arma con los materiales propios de cada tema. */
+async function recursosDesdeIndice(): Promise<Recursos> {
+  const indice = await cargarIndice();
+  const niveles: Recursos['niveles'] = {};
+  const recursos: Recurso[] = [];
+  for (const t of indice.temas) {
+    const clave = t.unidad ?? 'temas';
+    if (!niveles[clave]) {
+      const num = /^u(\d+)$/i.exec(clave)?.[1];
+      niveles[clave] = { titulo: num ? `Unidad ${num}` : 'Temas', territorio: t.territorio };
+    }
+    const internos = [
+      { texto: 'Plan de la clase', ruta: `/docente/planear/${encodeURIComponent(t.id)}` },
+      ...t.materiales.map((m) => ({ texto: m.titulo, ruta: `/docente/temas/${encodeURIComponent(t.id)}/${encodeURIComponent(m.id)}` })),
+      { texto: 'Proyectar el tema', ruta: `/proyectar/${encodeURIComponent(t.id)}` },
+      { texto: 'Armar fichas de este tema', ruta: RUTA_FICHAS },
+    ];
+    recursos.push({
+      id: t.id,
+      tema: t.nombre,
+      nivel: clave,
+      nota: t.titulo,
+      imagen: null,
+      descargables: [],
+      videos: [],
+      juego_en_linea: null,
+      internos,
+    });
+  }
+  return { niveles, recursos };
+}
+
 function PaginaRecursos({ destacar }: { destacar?: string }) {
   useTitulo('Recursos por tema');
-  const carga = useCarga(() => pedir<Recursos>('recursos.json'), 'bib-recursos');
+  const cartillaActualRec = useCartillaMateriales();
+  const carga = useCarga(() => pedir<Recursos>('recursos.json').catch(() => recursosDesdeIndice()), `bib-recursos-${cartillaActualRec}`);
   const [consulta, setConsulta] = useState('');
   const [filtros, setFiltros] = useState<FiltroAula[]>([]);
   const { guardados, tiene, alternar } = useGuardados();
@@ -674,6 +709,19 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
                         </ul>
                       )}
                       <ul className="bib-enlaces">
+                        {(r.internos ?? []).map((i) => (
+                          <li key={i.ruta + i.texto}>
+                            <a
+                              href={i.ruta}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                navegar(i.ruta);
+                              }}
+                            >
+                              {i.texto}
+                            </a>
+                          </li>
+                        ))}
                         {r.descargables.map((f) => (
                           <li key={f}><a href={f} target="_blank" rel="noopener">Ficha: {nombreArchivo(f)}</a></li>
                         ))}

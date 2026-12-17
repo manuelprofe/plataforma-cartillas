@@ -1,4 +1,281 @@
 {
-  "actualizado": "",
-  "estrategias": []
+  "actualizado": "2026-12-16",
+  "estrategias": [
+    {
+      "id": "escalera-de-palabras",
+      "nombre": "La escalera de palabras",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 3.°",
+      "duracion": "15 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Fijar el vocabulario del tema yendo de lo que se toca a lo que se escribe, de manera que cada palabra se vea, se diga y se use antes de pasar a la siguiente.",
+      "recurso": "Las láminas del tema impresas y pegadas en peldaños sobre la pared o el piso.",
+      "adaptacion": "Con niños que aún no leen, la palabra se dice en coro y no se escribe; con quienes ya leen, cada peldaño termina con una frase propia.",
+      "fases": {
+        "enactiva": "Cada niño sube un peldaño con el cuerpo cuando dice la palabra y la señala con el dedo.",
+        "iconica": "Se mira la lámina, se dice la palabra y se compara con otra imagen parecida para notar la diferencia.",
+        "simbolica": "En el último peldaño se escribe la palabra o se arma una frase corta con ella."
+      }
+    },
+    {
+      "id": "bingo-de-laminas",
+      "nombre": "Bingo de láminas",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 5.°",
+      "duracion": "15 a 20 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Repasar el vocabulario del tema con un juego conocido, ya que escuchar la palabra y encontrar su imagen exige atención y memoria.",
+      "recurso": "Cartones de 3 × 3 con láminas distintas (se arman con las fichas del tema) y fichas o piedritas para marcar.",
+      "adaptacion": "Para grupos grandes se juega por equipos con un solo cartón grande; para niños con dificultad auditiva, quien dirige muestra la lámina y dice la palabra.",
+      "fases": {
+        "enactiva": "Se reparten los cartones y se marcan las láminas con objetos reales.",
+        "iconica": "Quien dirige muestra la lámina; los niños la buscan en su cartón.",
+        "simbolica": "Quien completa una fila lee en voz alta las palabras que marcó."
+      }
+    },
+    {
+      "id": "memoria-de-parejas",
+      "nombre": "Memoria de parejas",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 3.°",
+      "duracion": "10 a 15 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Unir cada palabra con su imagen, porque encontrar parejas obliga a recordar dónde estaba cada una y a decirla en voz alta.",
+      "recurso": "Hoja recortable de 6 parejas (imagen con imagen, o imagen con palabra) por cada dos niños.",
+      "adaptacion": "Con niños pequeños se empieza con 3 parejas; con grados mayores una pareja es imagen y la otra, la definición.",
+      "fases": {
+        "enactiva": "Los niños recortan, mezclan y colocan las tarjetas boca abajo en la mesa.",
+        "iconica": "Cada niño voltea dos tarjetas y dice lo que ve.",
+        "simbolica": "Al formar la pareja, escribe la palabra en su cuaderno."
+      }
+    },
+    {
+      "id": "simon-dice",
+      "nombre": "Simón dice con el tema",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 2.°",
+      "duracion": "5 a 8 min",
+      "sin_proyector": true,
+      "para_imprimir": false,
+      "proposito": "Activar el cuerpo y la escucha al inicio de la clase, de modo que el tema se vuelva una orden que se entiende y se cumple.",
+      "recurso": "Una lista de 6 a 10 órdenes con las palabras del tema (por ejemplo: «arriba», «abajo», «dentro»).",
+      "adaptacion": "Quien se equivoca no sale del juego sino que pasa a dar la siguiente orden; así nadie queda esperando.",
+      "fases": {
+        "enactiva": "El grupo hace lo que dice la orden cuando empieza con «Simón dice».",
+        "iconica": "Se muestra la lámina de la orden antes de decirla.",
+        "simbolica": "Un niño dirige y dice la orden sin ayuda de la lámina."
+      }
+    },
+    {
+      "id": "relevos-de-tarjetas",
+      "nombre": "Carrera de relevos con tarjetas",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "1.° a 5.°",
+      "duracion": "10 a 15 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Practicar con rapidez lo aprendido sin que se vuelva una competencia que deje a alguien atrás, pues cada equipo suma los aciertos de todos.",
+      "recurso": "Un juego de tarjetas por equipo (palabras, operaciones o preguntas del tema) y una mesa al otro lado del salón.",
+      "adaptacion": "Si hay niños con movilidad reducida, el recorrido se acorta o se hace por turnos desde la silla.",
+      "fases": {
+        "enactiva": "Cada niño corre, toma una tarjeta boca abajo y regresa.",
+        "iconica": "Entre todos miran la tarjeta y la resuelven en la pizarra.",
+        "simbolica": "Cada equipo anota en su hoja las respuestas correctas."
+      }
+    },
+    {
+      "id": "mimica-del-tema",
+      "nombre": "Mímica del tema",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 5.°",
+      "duracion": "10 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Representar con el cuerpo lo que se aprendió, porque quien lo actúa necesita haberlo entendido y no solo recordado.",
+      "recurso": "Tarjetas con dibujo o palabra dentro de una bolsa.",
+      "adaptacion": "Los niños tímidos pueden actuar en parejas o dibujar en lugar de gesticular.",
+      "fases": {
+        "enactiva": "Un niño saca una tarjeta y actúa sin hablar.",
+        "iconica": "El grupo adivina y quien actúa muestra la tarjeta para comprobar.",
+        "simbolica": "Entre todos dictan la palabra para escribirla en el tablero."
+      }
+    },
+    {
+      "id": "ordena-la-fila",
+      "nombre": "Ordena la fila",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 5.°",
+      "duracion": "10 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Trabajar secuencias (números, sílabas, pasos de una receta, partes de un cuento), pues ordenar exige comparar y justificar.",
+      "recurso": "Tarjetas grandes desordenadas con números, sílabas, palabras o imágenes.",
+      "adaptacion": "Con grupos numerosos se arman filas por equipos; con pocos niños cada uno ordena su propio juego en la mesa.",
+      "fases": {
+        "enactiva": "Los niños se ponen en fila sosteniendo una tarjeta cada uno.",
+        "iconica": "El grupo mira la fila y propone cambios hasta que el orden tenga sentido.",
+        "simbolica": "Se copia la secuencia en el cuaderno y se dice por qué va en ese orden."
+      }
+    },
+    {
+      "id": "juego-proyectado-o-su-reemplazo",
+      "nombre": "Juego proyectado o su reemplazo en el tablero",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 5.°",
+      "duracion": "10 a 15 min",
+      "sin_proyector": false,
+      "para_imprimir": true,
+      "proposito": "Repasar el tema con un juego en pantalla cuando hay proyector y con una versión en el tablero cuando no lo hay.",
+      "recurso": "El juego del tema (si existe) o las mismas palabras escritas en tarjetas para jugar «Adivina cuál falta».",
+      "adaptacion": "Sin proyector se esconde una tarjeta entre las del tablero y los niños dicen cuál falta.",
+      "fases": {
+        "enactiva": "Un niño pasa al frente y toca la respuesta en el tablero.",
+        "iconica": "El grupo comprueba mirando la imagen o el objeto.",
+        "simbolica": "Se anotan en el cuaderno las respuestas que costaron más."
+      }
+    },
+    {
+      "id": "cuaderno-de-evidencias",
+      "nombre": "Cuaderno de evidencias de una página",
+      "materias": [
+        "Matemáticas",
+        "Español",
+        "Inglés",
+        "Artística"
+      ],
+      "grados": "Transición a 5.°",
+      "duracion": "5 min al cierre",
+      "sin_proyector": true,
+      "para_imprimir": false,
+      "proposito": "Dejar registro de lo aprendido en cada clase con una sola página, ya que mirar el cuaderno al final del periodo muestra el avance sin pruebas largas.",
+      "recurso": "Una hoja por tema con el título, un dibujo o una frase y una carita para que el niño valore su trabajo.",
+      "adaptacion": "Para quienes no escriben aún, la evidencia es un dibujo y el docente anota lo que el niño dice.",
+      "fases": {
+        "enactiva": "El niño hace algo con las manos (arma, recorta, mide).",
+        "iconica": "Dibuja lo que hizo.",
+        "simbolica": "Escribe una frase o una operación que lo cuente."
+      }
+    },
+    {
+      "id": "dialogo-en-parejas",
+      "nombre": "Decir en parejas",
+      "materias": [
+        "Español",
+        "Inglés"
+      ],
+      "grados": "Transición a 5.°",
+      "duracion": "8 min",
+      "sin_proyector": true,
+      "para_imprimir": false,
+      "proposito": "Dar a cada niño tiempo de hablar, porque en parejas todos practican a la vez y no solo quienes levantan la mano.",
+      "recurso": "Dos o tres frases modelo escritas en el tablero.",
+      "adaptacion": "A quien le cuesta hablar se le ofrece una frase para completar; a quien ya domina, una pregunta nueva para su compañero.",
+      "fases": {
+        "enactiva": "Se ponen frente a frente y usan gestos para apoyar lo que dicen.",
+        "iconica": "Miran la lámina que acompaña la frase.",
+        "simbolica": "Cambian de pareja y repiten con otra palabra."
+      }
+    },
+    {
+      "id": "lectura-compartida",
+      "nombre": "Lectura compartida con voz de eco",
+      "materias": [
+        "Español",
+        "Inglés"
+      ],
+      "grados": "Transición a 3.°",
+      "duracion": "10 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Acompañar la lectura inicial, pues repetir después del docente enseña el ritmo, la entonación y la pronunciación.",
+      "recurso": "Un texto corto grande (en cartelera o proyectado) con las palabras del tema resaltadas.",
+      "adaptacion": "Los niños que ya leen toman el lugar del docente en el segundo turno.",
+      "fases": {
+        "enactiva": "Se lee con gestos que representan las palabras clave.",
+        "iconica": "Se señala cada palabra con una regla a medida que se lee.",
+        "simbolica": "Se subrayan las palabras del tema y se copian en el cuaderno."
+      }
+    },
+    {
+      "id": "problema-del-dia",
+      "nombre": "Problema del día",
+      "materias": [
+        "Matemáticas"
+      ],
+      "grados": "1.° a 5.°",
+      "duracion": "10 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Habituar al niño a resolver situaciones de su entorno, de modo que las operaciones tengan sentido y no sean solo cuentas.",
+      "recurso": "Una situación cercana (la tienda, el recreo, la cosecha) escrita en una tarjeta con los números del tema.",
+      "adaptacion": "Se ofrece material concreto (fichas, palitos) a quien lo necesite y se acepta cualquier camino correcto.",
+      "fases": {
+        "enactiva": "Se representa el problema con objetos del salón.",
+        "iconica": "Se hace un dibujo o un esquema que muestre qué cambia.",
+        "simbolica": "Se escribe la operación y la respuesta con una frase completa."
+      }
+    },
+    {
+      "id": "taller-de-creacion",
+      "nombre": "Taller de creación en tres pasos",
+      "materias": [
+        "Artística"
+      ],
+      "grados": "Transición a 5.°",
+      "duracion": "30 a 40 min",
+      "sin_proyector": true,
+      "para_imprimir": true,
+      "proposito": "Llevar a los niños de explorar a crear, porque una obra propia requiere probar materiales, decidir y revisar.",
+      "recurso": "Materiales del entorno (papel, hojas, barro, pintura) y una lámina o un modelo como punto de partida.",
+      "adaptacion": "A quien le cuesta decidir se le da un punto de partida (una forma o un color) y se acepta cualquier resultado.",
+      "fases": {
+        "enactiva": "Explorar el material con las manos, sin buscar un resultado.",
+        "iconica": "Mirar un modelo o una lámina y elegir qué tomar de ella.",
+        "simbolica": "Crear la obra, ponerle título y contar al grupo cómo la hizo."
+      }
+    }
+  ]
 }

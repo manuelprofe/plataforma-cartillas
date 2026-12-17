@@ -668,7 +668,7 @@ function pintarPagina(
     const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
     const wLado = anchoUtil * 0.36;
     const tamImg = Math.min(hFila - 18, 340, wLado - 16);
-    const xPuntoIzq = MARGEN + wLado + 26;
+    const xPuntoIzq = MARGEN - 6 + tamImg + 26; // el punto va pegado al dibujo
     const xPuntoDer = MARGEN + anchoUtil - wLado - 26;
     const wCaja = MARGEN + anchoUtil - (xPuntoDer + 26);
     const hCaja = Math.min(hFila * 0.74, 160);
@@ -963,12 +963,14 @@ function pintarPagina(
       const xIzqFin = MARGEN + wLado;
       const xPuntoIzq = xIzqFin + 26;
       const xPuntoDer = MARGEN + anchoUtil - wLado - 26;
+      const xPuntosIzq: number[] = [];
       const derecha = ficha.ordenDerecha
         .map((id) => ficha.pares.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
       ficha.pares.forEach((par, i) => {
         const cy = yIni + i * hFila + hFila / 2;
+        let xPunto = xPuntoIzq; // el punto va pegado a lo que une
         if (par.izqCantidad != null) {
           const img = par.izqDibujoRuta ? imagenes.get(par.izqDibujoRuta) : undefined;
           const areaW = xIzqFin - MARGEN - 16;
@@ -976,6 +978,7 @@ function pintarPagina(
           const filasCant = Math.ceil(par.izqCantidad / colsCant);
           const tam = Math.min(78, areaW / colsCant - 8, (hFila - 24) / filasCant - 8);
           const x0 = MARGEN - 4;
+          xPunto = x0 + colsCant * (tam + 8) - 8 + 26;
           const y0 = cy - (filasCant * (tam + 8) - 8) / 2;
           for (let k = 0; k < par.izqCantidad; k++) {
             const c = k % colsCant;
@@ -995,7 +998,9 @@ function pintarPagina(
           const img = imagenes.get(par.izqDibujoRuta);
           const tam = Math.min(hFila - 18, 360, xIzqFin - MARGEN - 16);
           if (img) dibujarImagenAjustada(ctx, img, MARGEN - 6, cy - tam / 2, tam, tam, true);
+          xPunto = MARGEN - 6 + tam + 26;
         } else {
+          xPunto = MARGEN + (xIzqFin - MARGEN - 16) + 8 + 26;
           const wBox = xIzqFin - MARGEN - 16;
           const hBox = Math.min(hFila * 0.74, 170);
           ctx.strokeStyle = '#222222';
@@ -1012,7 +1017,8 @@ function pintarPagina(
         }
         ctx.fillStyle = '#111111';
         ctx.beginPath();
-        ctx.arc(xPuntoIzq, cy, 10, 0, Math.PI * 2);
+        xPuntosIzq[i] = xPunto;
+        ctx.arc(xPunto, cy, 10, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -1052,7 +1058,7 @@ function pintarPagina(
           const j = derecha.findIndex((d) => d.id === par.id);
           if (j < 0) return;
           ctx.beginPath();
-          ctx.moveTo(xPuntoIzq, yIni + i * hFila + hFila / 2);
+          ctx.moveTo(xPuntosIzq[i] ?? xPuntoIzq, yIni + i * hFila + hFila / 2);
           ctx.lineTo(xPuntoDer, yIni + j * hFila + hFila / 2);
           ctx.stroke();
         });

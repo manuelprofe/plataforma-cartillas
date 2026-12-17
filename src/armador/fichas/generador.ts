@@ -197,6 +197,10 @@ export function buscarDibujoParaPalabra(en: string, es: string): { ruta: string;
   const enNorm = sinPuntuacion(en).replace(/^(?:a|an|the)\s+/, '');
   const esNorm = normalizar(es).replace(/^(?:el|la|los|las|un|una)\s+/, '');
 
+  const frases = ((dibujosJson as { frases?: { ruta: string; clavesEn: string[] }[] }).frases ?? []);
+  for (const fr of frases) {
+    if (fr.clavesEn.some((k) => sinPuntuacion(k) === enNorm)) return { ruta: fr.ruta, esDibujoNegro: true };
+  }
   for (const obj of DIBUJOS_OBJETOS) {
     if (obj.clavesEn.some((k) => sinPuntuacion(k) === enNorm) || normalizar(obj.es) === esNorm || obj.id === esNorm) {
       return { ruta: obj.ruta, esDibujoNegro: true };

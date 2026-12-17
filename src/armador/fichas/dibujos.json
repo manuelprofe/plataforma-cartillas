@@ -2769,5 +2769,45 @@
     "Inglés": "fichas/dibujos/personajes/postal.webp",
     "Artística": "fichas/dibujos/personajes/goma-bata.webp",
     "grupo": "fichas/dibujos/personajes/grupo.webp"
-  }
+  },
+  "frases": [
+    {
+      "id": "hello",
+      "ruta": "fichas/dibujos/objetos/saludo-hello.svg",
+      "es": "hola",
+      "clavesEn": [
+        "hello",
+        "hi"
+      ]
+    },
+    {
+      "id": "good-morning",
+      "ruta": "fichas/dibujos/objetos/buenos-dias-good-morning.svg",
+      "es": "buenos días",
+      "clavesEn": [
+        "good morning",
+        "good-morning"
+      ]
+    },
+    {
+      "id": "goodbye",
+      "ruta": "fichas/dibujos/objetos/adios-goodbye.svg",
+      "es": "adiós",
+      "clavesEn": [
+        "goodbye",
+        "good bye",
+        "bye"
+      ]
+    },
+    {
+      "id": "my-name-is",
+      "ruta": "fichas/dibujos/objetos/me-llamo-my-name-is.svg",
+      "es": "me llamo",
+      "clavesEn": [
+        "my name is",
+        "my name is…",
+        "my name is..."
+      ]
+    }
+  ]
 }

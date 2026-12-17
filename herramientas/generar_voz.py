@@ -170,11 +170,17 @@ def generar_el(voice_id, texto, destino, idioma='es', mixto=False):
         f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128',
         data=json.dumps(cuerpo).encode(),
         headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(pedido, timeout=120) as r, tempfile.NamedTemporaryFile(suffix='.mp3') as tmp:
-        tmp.write(r.read()); tmp.flush()
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp.name, '-af',
+    with urllib.request.urlopen(pedido, timeout=120) as r:
+        datos = r.read()
+    fd, ruta = tempfile.mkstemp(suffix='.mp3')
+    try:
+        with os.fdopen(fd, 'wb') as f:  # se cierra antes de que ffmpeg lo abra (Windows no deja leerlo abierto)
+            f.write(datos)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ruta, '-af',
                         'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-18:TP=-2',
                         '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '32k', str(destino)], check=True)
+    finally:
+        os.unlink(ruta)
 
 
 def nombre(idioma, texto, voice_id=None):

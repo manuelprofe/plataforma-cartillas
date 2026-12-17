@@ -2,10 +2,19 @@
 // de la clase 2 de cada tema de su grupo. Vive en la tabla planes_tema (migración 002): la lee el
 // docente, su coordinador y el dueño; solo el docente del grupo la escribe. Cambiar fechas nunca
 // toca el progreso de los niños. La última lectura queda en el aparato para verla sin red.
-import { ErrorCuenta, escribir, leer, miId } from './cuenta';
+import { alCerrarSesion, ErrorCuenta, escribir, leer, miId } from './cuenta';
 import { hoyCo } from './docente';
 
 export type EstadoPlan = 'por-hacer' | 'en-curso' | 'hecho';
+
+/** Cómo cerró el docente la última clase de un tema (cierre de un toque en Hoy). */
+export type ComoQuedo = 'listo' | 'a-medias' | 'no-se-dio';
+
+export interface AjustesPlan {
+  /** `fecha` es la clase que se cerró: si el tema se mueve, se vuelve a preguntar. */
+  cierre?: { como: ComoQuedo; fecha: string };
+  [otro: string]: unknown;
+}
 
 export interface PlanTema {
   grupo_id: string;
@@ -14,6 +23,7 @@ export interface PlanTema {
   clase1: string | null;
   clase2: string | null;
   estado: EstadoPlan;
+  ajustes?: AjustesPlan;
 }
 
 export interface ProximaClase {
@@ -25,6 +35,7 @@ export interface ProximaClase {
 }
 
 const LLAVE = 'pc_docente_planes_v1';
+const COLUMNAS = 'grupo_id,cartilla_id,tema_id,clase1,clase2,estado,ajustes';
 const llave = (grupo: string, cartilla: string) => `${grupo}|${cartilla}`;
 
 function copia(): Record<string, PlanTema[]> {
@@ -49,12 +60,12 @@ function guardarCopia(grupo: string, cartilla: string, filas: PlanTema[]) {
 /** El plan del grupo para una cartilla (una fila por tema planeado). */
 export async function cargarPlan(grupo: string, cartilla: string): Promise<PlanTema[]> {
   try {
-    const filas = await leer<PlanTema>('planes_tema', `select=grupo_id,cartilla_id,tema_id,clase1,clase2,estado&grupo_id=eq.${encodeURIComponent(grupo)}&cartilla_id=eq.${encodeURIComponent(cartilla)}`);
+    const filas = await leer<PlanTema>('planes_tema', `select=${COLUMNAS}&grupo_id=eq.${encodeURIComponent(grupo)}&cartilla_id=eq.${encodeURIComponent(cartilla)}`);
     guardarCopia(grupo, cartilla, filas);
-    return filas;
+    return conPendientes(grupo, cartilla, filas);
   } catch (e) {
     const c = copia()[llave(grupo, cartilla)];
-    if (e instanceof ErrorCuenta && e.falla === 'red' && c) return c;
+    if (e instanceof ErrorCuenta && e.falla === 'red' && c) return conPendientes(grupo, cartilla, c);
     throw e;
   }
 }
@@ -70,12 +81,106 @@ export async function guardarPlan(fila: PlanTema): Promise<PlanTema> {
   const [guardada] = await escribir<PlanTema>(
     'planes_tema',
     'POST',
-    'on_conflict=grupo_id,cartilla_id,tema_id&select=grupo_id,cartilla_id,tema_id,clase1,clase2,estado',
+    `on_conflict=grupo_id,cartilla_id,tema_id&select=${COLUMNAS}`,
     { ...fila, actualizado: new Date().toISOString() },
     true,
   );
+  // Lo que se acaba de guardar es más nuevo que cualquier cambio en espera del mismo tema.
+  ponerCola(leerCola().filter((p) => !mismoTema(p, fila)));
   return guardada ?? fila;
 }
+
+// ---------------------------------------------------------------- Cola sin señal
+
+const LLAVE_COLA = 'pc_cola_planes_v1';
+const REINTENTO_MS = 15000;
+const mismoTema = (a: PlanTema, b: PlanTema) => a.grupo_id === b.grupo_id && a.cartilla_id === b.cartilla_id && a.tema_id === b.tema_id;
+
+function leerCola(): PlanTema[] {
+  const uid = miId();
+  if (!uid) return [];
+  try {
+    const lista = (JSON.parse(localStorage.getItem(LLAVE_COLA) ?? '{}') as Record<string, PlanTema[]>)[uid];
+    return Array.isArray(lista) ? lista : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Devuelve false si el aparato no dejó guardar (sin espacio o sin almacenamiento). */
+function ponerCola(lista: PlanTema[]): boolean {
+  const uid = miId();
+  if (!uid) return false;
+  try {
+    const todo = JSON.parse(localStorage.getItem(LLAVE_COLA) ?? '{}') as Record<string, PlanTema[]>;
+    if (lista.length) todo[uid] = lista;
+    else delete todo[uid];
+    if (Object.keys(todo).length) localStorage.setItem(LLAVE_COLA, JSON.stringify(todo));
+    else localStorage.removeItem(LLAVE_COLA);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function conPendientes(grupo: string, cartilla: string, filas: PlanTema[]): PlanTema[] {
+  const mias = leerCola().filter((p) => p.grupo_id === grupo && p.cartilla_id === cartilla);
+  return mias.length ? [...filas.filter((f) => !mias.some((p) => mismoTema(p, f))), ...mias] : filas;
+}
+
+let reloj: number | undefined;
+let subiendo = false;
+
+/** Como `guardarPlan`, pero sin señal deja el cambio en el aparato y lo sube cuando vuelva. */
+export async function guardarPlanConCola(fila: PlanTema): Promise<{ enNube: boolean }> {
+  try {
+    await guardarPlan(fila);
+    return { enNube: true };
+  } catch (e) {
+    if (!(e instanceof ErrorCuenta && e.falla === 'red')) throw e;
+    if (!ponerCola([...leerCola().filter((p) => !mismoTema(p, fila)), fila])) throw e;
+    programar();
+    return { enNube: false };
+  }
+}
+
+function programar() {
+  window.clearTimeout(reloj);
+  if (leerCola().length) reloj = window.setTimeout(() => void subirPlanes(), REINTENTO_MS);
+}
+
+export async function subirPlanes(): Promise<void> {
+  if (subiendo || !navigator.onLine) return;
+  subiendo = true;
+  try {
+    for (const fila of leerCola()) {
+      // Pudo cambiar o salir de la cola mientras subía la anterior.
+      if (!leerCola().some((p) => JSON.stringify(p) === JSON.stringify(fila))) continue;
+      try {
+        await guardarPlan(fila);
+      } catch (e) {
+        // Solo un rechazo definitivo de la base (fila inválida o grupo ajeno) saca el cambio de la cola.
+        if (!(e instanceof ErrorCuenta && e.falla === 'otro')) break;
+        ponerCola(leerCola().filter((p) => !mismoTema(p, fila)));
+      }
+    }
+  } finally {
+    subiendo = false;
+    programar();
+  }
+}
+
+let vigilando = false;
+export function iniciarColaPlanes() {
+  if (!vigilando) {
+    vigilando = true;
+    window.addEventListener('online', () => void subirPlanes());
+  }
+  programar();
+  void subirPlanes();
+}
+
+alCerrarSesion(() => window.clearTimeout(reloj));
 
 /**
  * La próxima clase del grupo según su plan: la fecha más cercana desde hoy entre las clases de

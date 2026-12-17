@@ -37,6 +37,7 @@ import { useCartillaMateriales } from '../materiales/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 import { iniciarColaRegistro, useColaRegistro } from './registro';
+import { iniciarColaPlanes } from './planGrupo';
 import { iniciarColaApoyo, useEstadoApoyo } from './apoyoEscolar';
 import { iniciarColaEscala, useColaEscala } from './escala';
 import { iniciarColaDimensiones, useColaDimensiones } from './tablero/dimensiones';
@@ -638,6 +639,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const cartilla = useCartillaMateriales();
   useEffect(iniciarCola, []);
   useEffect(iniciarColaRegistro, []);
+  useEffect(iniciarColaPlanes, []);
   useEffect(iniciarColaApoyo, []);
   useEffect(iniciarColaEscala, []);
   useEffect(iniciarColaDimensiones, []);

@@ -330,3 +330,13 @@ Manuel pidió una sola publicación grande al final. Lo preparado y SIN commit n
 - **Cuidado:** `pensum_a_json.py` regenera 13 pensum de otras materias con cambios de puntuación; tras correrlo, `git checkout` de esos 13 (solo se conserva Artística).
 - Mundo 3D: Manuel subió las rondas 12–15 (198 misiones); compila, tipos bien, 390 px sin errores.
 - Videos e imágenes: en pausa por decisión de Manuel.
+
+## Cierre del 16 dic (noche): armador de fichas y primer día del docente
+
+- **Armador de fichas rehecho**: papel carta/oficio/A4, vertical/horizontal, 1 o 2 fichas por hoja, cantidad que llena la hoja sola (o fija con «Quitar/Agregar»), vista previa y PDF salen del mismo dibujo en canvas (`hoja.ts`, `pdf.ts`, `VistaHoja.tsx`). La clave del mosaico lleva muestra de color. 268 dibujos (4 saludos nuevos para «Hello», «Goodbye», «My name is», «Good morning»). Prueba nueva: `scripts/pruebas/fichas-hoja.mjs`.
+- PDF de ejemplo en `docs/fichas/ejemplos-pdf/` y en el Escritorio, en «2 Fichas imprimibles\ejemplos nuevos».
+- **Privacidad**: el servidor está en la costa oeste de EE. UU. (región West), corregido en el borrador v2 y en `public/privacidad/index.html`.
+- Textos del primer día del docente: «Mi día» (antes «Tu día»), paso 4 apunta a «Más › Armar ficha», aviso de coordinación más claro.
+- Pruebas que ya fallaban antes de estos cambios (no son de esta tanda): `panel-hoy` (tarjeta Brújula), `mi-dia`, `plan-grupo` (timeouts) y contraste/Tab de los días vacíos de `/docente/calendario` en `accesibilidad-adultos`.
+- **Pendiente**: no existe aún el registro por enlace del colegio «Testeadores»; hoy el acceso es por invitación (`/adultos/invitacion`, vence en 14 días). Hay en el árbol un `dibujos.json` con una clave «frases» y 4 SVG sin versionar que no son de esta sesión y el código no usa.
+- Puente con el juego 3D: sigue para mañana.

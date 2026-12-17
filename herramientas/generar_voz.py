@@ -131,6 +131,8 @@ def para_voz(texto, idioma):
     t = CAMBIOS.get(texto, texto).strip()
     t = re.sub(r'^(\.{3}|…)\s*', '', t)                              # sin silencio inicial
     t = re.sub(r'\bH(o{2,})la\b(\.{3}|…)?', 'Hola,', t)                         # «Hooola» se lee mal
+    t = t.replace('Hola,,', 'Hola,')
+    t = re.sub(r'Hola, ([A-ZÁÉÍÓÚ])(?=[a-záéíóú])', lambda m: 'Hola, ' + m.group(1).lower(), t)
     t = re.sub(r'(?i)\bp[aá]gina (\d+)\b', lambda m: 'página ' + NUMEROS.get(m.group(1), m.group(1)), t)
     t = re.sub(r'(?i)\bpage (\d+)\b', lambda m: 'Page ' + NUMEROS_EN.get(m.group(1), m.group(1)), t)
     t = re.sub(r'\b([Pp])ua\b', lambda m: m.group(1) + 'úa', t)

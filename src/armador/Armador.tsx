@@ -149,7 +149,7 @@ export function Armador() {
             return (
               <>
                 <Panel titulo="3. Materia y grado">
-                  <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={elegirPensum} />
+                  <ElegirPensum compacto catalogo={catalogo} valor={cartilla} elegir={elegirPensum} />
                 </Panel>
                 <Panel titulo="4. Tema">
                   <p className="sec">Los DBA, los estándares y los desempeños del tema pasan solos a la planeación.</p>

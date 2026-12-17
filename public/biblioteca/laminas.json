@@ -71,6 +71,110 @@
    "tipo": "ficha",
    "imagen": "biblioteca/laminas/robot-figuras.webp",
    "detalle": "Colorear según la clave de figuras y colores."
+  },
+  {
+   "id": "figuras",
+   "titulo": "Las figuras geométricas",
+   "materia": "Matemáticas",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/figuras.webp",
+   "detalle": "Ocho figuras con un objeto que se les parece."
+  },
+  {
+   "id": "valor-posicional",
+   "titulo": "El valor de las cifras",
+   "materia": "Matemáticas",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/valor-posicional.webp",
+   "detalle": "Centenas, decenas y unidades con bloques (345)."
+  },
+  {
+   "id": "tablas-2-al-5",
+   "titulo": "Tablas del 2 al 5",
+   "materia": "Matemáticas",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/tablas-2-al-5.webp",
+   "detalle": "Las cuatro tablas de ×1 a ×10."
+  },
+  {
+   "id": "linea-numerica",
+   "titulo": "La línea numérica",
+   "materia": "Matemáticas",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/linea-numerica.webp",
+   "detalle": "Del 0 al 20, con saltos y un ejemplo de suma."
+  },
+  {
+   "id": "vocales",
+   "titulo": "Las vocales",
+   "materia": "Español",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/vocales.webp",
+   "detalle": "Cada vocal con dos dibujos."
+  },
+  {
+   "id": "mayusculas",
+   "titulo": "¿Cuándo uso mayúscula?",
+   "materia": "Español",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/mayusculas.webp",
+   "detalle": "Cuatro reglas con ejemplos."
+  },
+  {
+   "id": "puntuacion",
+   "titulo": "Los signos de puntuación",
+   "materia": "Español",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/puntuacion.webp",
+   "detalle": "Punto, coma, interrogación y exclamación."
+  },
+  {
+   "id": "animals",
+   "titulo": "Animals",
+   "materia": "Inglés",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/animals.webp",
+   "detalle": "Doce animales con su nombre."
+  },
+  {
+   "id": "my-family",
+   "titulo": "My family",
+   "materia": "Inglés",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/my-family.webp",
+   "detalle": "La familia en inglés."
+  },
+  {
+   "id": "days-of-the-week",
+   "titulo": "Days of the week",
+   "materia": "Inglés",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/days-of-the-week.webp",
+   "detalle": "Los días, con su traducción y el fin de semana."
+  },
+  {
+   "id": "body-parts",
+   "titulo": "My body",
+   "materia": "Inglés",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/body-parts.webp",
+   "detalle": "Diez partes del cuerpo señaladas."
+  },
+  {
+   "id": "dibuja-un-gato",
+   "titulo": "Dibuja un gato con figuras",
+   "materia": "Artística",
+   "tipo": "ficha",
+   "imagen": "biblioteca/laminas/dibuja-un-gato.webp",
+   "detalle": "Seis pasos y un cuadro para dibujar."
+  },
+  {
+   "id": "origami-avion",
+   "titulo": "Origami: el avión de papel",
+   "materia": "Artística",
+   "tipo": "ficha",
+   "imagen": "biblioteca/laminas/origami-avion.webp",
+   "detalle": "Seis pasos de plegado."
   }
  ]
 }

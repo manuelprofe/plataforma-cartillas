@@ -51,3 +51,19 @@
   background: var(--a-superficie); font: inherit; color: var(--a-tinta);
 }
 .armar-duplicar__caja input:focus-visible { outline: 3px solid var(--a-foco); outline-offset: 2px; border-color: var(--a-tinta); }
+
+/* Selector compacto de materia y grado (columna angosta del armador de fichas) */
+.elegir-pensum--compacto { display: grid; gap: var(--e-2); margin-bottom: var(--e-3); }
+.elegir-compacto__fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.elegir-compacto__materia, .elegir-compacto__grado { min-height: 40px; padding: 4px 12px; border: 1.5px solid var(--a-linea-fuerte, #c9c9d6); border-radius: 999px; background: var(--a-superficie, #fff); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; flex: 1 1 auto; }
+.elegir-compacto__materia[data-materia='matematicas'] { --c: #1d64b8; }
+.elegir-compacto__materia[data-materia='espanol'] { --c: #1e7544; }
+.elegir-compacto__materia[data-materia='ingles'] { --c: #c45f00; }
+.elegir-compacto__materia[data-materia='artistica'] { --c: #b42318; }
+.elegir-compacto__materia { border-color: var(--c); color: var(--c); }
+.elegir-compacto__materia[aria-pressed='true'] { background: var(--c); color: #fff; }
+.elegir-compacto__grado { border-color: var(--grado-color); }
+.elegir-compacto__grado[aria-pressed='true'] { background: var(--grado-color); color: #fff; }
+.elegir-pensum--compacto .elegir-compacto__fila:first-child { display: grid; grid-template-columns: repeat(2, 1fr); }
+.elegir-pensum--compacto .elegir-compacto__fila:last-child { display: grid; grid-template-columns: 2.4fr repeat(5, 1fr); }
+.elegir-pensum--compacto .elegir-compacto__grado { padding: 4px 2px; }

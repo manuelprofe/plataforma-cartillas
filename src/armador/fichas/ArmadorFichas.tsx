@@ -604,7 +604,7 @@ export function ArmadorFichas() {
                 <div className={`fichas-controles${pestanaMovil === 'previa' ? ' fichas-oculto-movil' : ''}`}>
                   <div id="ficha-paso-1" onFocus={() => setPasoActivo(1)} onClick={() => setPasoActivo(1)}>
                   <Panel titulo="1 · Tema">
-                    <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={elegirPensum} />
+                    <ElegirPensum compacto catalogo={catalogo} valor={cartilla} elegir={elegirPensum} />
                     <div className="campo">
                       <label htmlFor="ficha-tema">Tema</label>
                       <select

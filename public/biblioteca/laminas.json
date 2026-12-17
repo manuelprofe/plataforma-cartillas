@@ -1,0 +1,76 @@
+{
+ "items": [
+  {
+   "id": "tabla-100",
+   "titulo": "Tabla del 100",
+   "materia": "Matemáticas",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/tabla-100.webp",
+   "detalle": "Del 1 al 100, una decena por color."
+  },
+  {
+   "id": "fracciones",
+   "titulo": "Las fracciones",
+   "materia": "Matemáticas",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/fracciones.webp",
+   "detalle": "Medios, tercios, cuartos, quintos, sextos y octavos."
+  },
+  {
+   "id": "cuenta-y-une",
+   "titulo": "Cuenta y une",
+   "materia": "Matemáticas",
+   "tipo": "ficha",
+   "imagen": "biblioteca/laminas/cuenta-y-une.webp",
+   "detalle": "Contar grupos de 2 a 10 y unirlos con su número."
+  },
+  {
+   "id": "silabas",
+   "titulo": "Las sílabas",
+   "materia": "Español",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/silabas.webp",
+   "detalle": "Sílabas con m, p, s, l, t, n y d."
+  },
+  {
+   "id": "colors",
+   "titulo": "Colors",
+   "materia": "Inglés",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/colors.webp",
+   "detalle": "Los colores con un objeto de cada uno."
+  },
+  {
+   "id": "numbers",
+   "titulo": "Numbers 1–10",
+   "materia": "Inglés",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/numbers.webp",
+   "detalle": "Cifra, palabra y puntos para contar."
+  },
+  {
+   "id": "match-the-words",
+   "titulo": "Match the words",
+   "materia": "Inglés",
+   "tipo": "ficha",
+   "imagen": "biblioteca/laminas/match-the-words.webp",
+   "detalle": "Unir cada dibujo con su palabra."
+  },
+  {
+   "id": "rueda-colores",
+   "titulo": "La rueda de colores",
+   "materia": "Artística",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/rueda-colores.webp",
+   "detalle": "Primarios, secundarios, terciarios, cálidos y fríos."
+  },
+  {
+   "id": "robot-figuras",
+   "titulo": "Colorea el robot de figuras",
+   "materia": "Artística",
+   "tipo": "ficha",
+   "imagen": "biblioteca/laminas/robot-figuras.webp",
+   "detalle": "Colorear según la clave de figuras y colores."
+  }
+ ]
+}

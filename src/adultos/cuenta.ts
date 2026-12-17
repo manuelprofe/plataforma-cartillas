@@ -247,6 +247,85 @@ export async function invitar(datos: { correo: string; nombre: string; rol: 'coo
   return campo(r.datos, 'estado') === 'ya-registrado' ? 'ya-registrado' : 'enviada';
 }
 
+// ---------------------------------------------------------------- Registro por enlace (migración 029)
+
+/** Resultado de preguntar si el código de un enlace de registro sirve. `sin-migracion`: la 029 aún no está aplicada. */
+export type EstadoEnlaceRegistro = { tipo: 'sirve'; colegio: string } | { tipo: 'no-sirve' } | { tipo: 'sin-migracion' };
+
+/** Quita guiones y espacios y pasa a mayúsculas; null si no tiene la forma de un código (12 letras y números). */
+export function limpiarCodigoRegistro(texto: string): string | null {
+  const limpio = texto.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  return /^[A-HJKMNP-Z2-9]{12}$/.test(limpio) ? limpio : null;
+}
+
+/** El código como se muestra y se comparte: XXXX-XXXX-XXXX. */
+export const verCodigoRegistro = (codigo: string) => codigo.replace(/(.{4})(?=.)/g, '$1-');
+
+/** La base no tiene las funciones de la 029 (PostgREST responde 404 con PGRST202). */
+export const faltaMigracion = (e: unknown) => e instanceof ErrorCuenta && (e.codigo === 'PGRST202' || e.codigo === '42883' || (e.status === 404 && e.codigo !== ''));
+
+/**
+ * Pregunta, sin sesión, si el código de un enlace sirve y de qué colegio es (`consultar_enlace_registro`).
+ * No distingue entre un código que no existe, uno vencido, lleno o desactivado.
+ */
+export async function consultarEnlaceRegistro(codigo: string): Promise<EstadoEnlaceRegistro> {
+  const limpio = limpiarCodigoRegistro(codigo);
+  if (!limpio) return { tipo: 'no-sirve' };
+  const r = await pedir('/rest/v1/rpc/consultar_enlace_registro', { cuerpo: { p_codigo: limpio } });
+  if (!r.ok) {
+    const e = errorDe(r);
+    if (faltaMigracion(e)) return { tipo: 'sin-migracion' };
+    throw e;
+  }
+  const d = r.datos as { sirve?: boolean; colegio?: string } | null;
+  return d?.sirve && typeof d.colegio === 'string' ? { tipo: 'sirve', colegio: d.colegio } : { tipo: 'no-sirve' };
+}
+
+/**
+ * Crea la cuenta de un docente con el código de un enlace de registro. Auth manda el correo de
+ * confirmación (que vuelve a /adultos con type=signup) y el perfil nace al confirmarlo, en el servidor.
+ * El código viaja en `data.codigo_registro`, pero el servidor no confía en él: lo revalida siempre.
+ * Responde igual si el correo ya tenía cuenta: nunca revela si existe.
+ */
+export async function registrarseConEnlace(d: { codigo: string; nombre: string; correo: string; clave: string }): Promise<void> {
+  const codigo = limpiarCodigoRegistro(d.codigo);
+  if (!codigo) throw new ErrorCuenta('enlace');
+  const destino = encodeURIComponent(`${location.origin}/adultos`);
+  const r = await pedir(`/auth/v1/signup?redirect_to=${destino}`, {
+    cuerpo: { email: d.correo.trim(), password: d.clave, data: { codigo_registro: codigo, nombre: d.nombre.trim() } },
+  });
+  if (!r.ok) {
+    const clave = campo(r.datos, 'error_code') || campo(r.datos, 'code');
+    if (r.status === 429) throw new ErrorCuenta('otro', 'demasiados');
+    if (clave === 'weak_password' || (r.status === 422 && /password/i.test(campo(r.datos, 'msg')))) throw new ErrorCuenta('clave-corta', campo(r.datos, 'msg'));
+    // Lo que rechaza el gancho (enlace vencido, lleno o desactivado) llega como 4xx con su mensaje.
+    if (r.status === 400 || r.status === 403 || r.status === 422) throw new ErrorCuenta('enlace', campo(r.datos, 'msg') || campo(r.datos, 'message'));
+    throw new ErrorCuenta('otro', campo(r.datos, 'msg') || `HTTP ${r.status}`);
+  }
+  // Si el proyecto no pide confirmar el correo, Auth devuelve la sesión: se entra de una vez.
+  if (r.datos && typeof r.datos === 'object' && 'access_token' in r.datos && 'refresh_token' in r.datos) {
+    sesion = sesionDe(r.datos);
+    guardarSesion(sesion);
+    await cargarPerfil();
+  }
+}
+
+/** Lo que gestiona el dueño y el coordinador: un enlace de registro con su uso (`lista_enlaces_registro`). */
+export interface EnlaceRegistro {
+  id: string;
+  colegio_id: string;
+  codigo: string;
+  creado: string;
+  vence: string;
+  cupo: number;
+  usados: number;
+  activo: boolean;
+  vigente: boolean;
+}
+
+/** Dirección que se comparte con los docentes para registrarse. */
+export const direccionRegistro = (codigo: string) => `${location.origin}/adultos/registro?codigo=${codigo}`;
+
 /** Sesión del enlace que espera la confirmación de quien ya tenía otra cuenta abierta en este aparato. */
 let enlacePendiente: Sesion | null = null;
 

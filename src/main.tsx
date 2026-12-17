@@ -21,7 +21,9 @@ const raiz = document.getElementById('raiz')!;
   const hash = new URLSearchParams(location.hash.slice(1));
   const llegoDeCorreo = (hash.get('access_token') && hash.get('refresh_token')) || hash.get('error_code');
   if (llegoDeCorreo && !/^\/adultos\/(clave-nueva|invitacion)\/?$/.test(location.pathname) && /^\/(adultos\/?)?$/.test(location.pathname)) {
-    history.replaceState(null, '', (hash.get('type') === 'recovery' ? '/adultos/clave-nueva' : '/adultos/invitacion') + location.hash);
+    // El registro por enlace (type=signup) ya eligió su contraseña: va a la entrada, que crea el perfil y entra.
+    const tipo = hash.get('type');
+    history.replaceState(null, '', (tipo === 'recovery' ? '/adultos/clave-nueva' : tipo === 'signup' ? '/adultos' : '/adultos/invitacion') + location.hash);
   }
 }
 const modo = modoDe(location.pathname);

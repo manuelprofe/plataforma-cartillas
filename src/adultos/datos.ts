@@ -1,7 +1,7 @@
 // Datos del dueño y del coordinador: colegios, personas, invitaciones, cartillas habilitadas y
 // grupos. Todo pasa por cuenta.ts (rpc, leer, escribir); la seguridad por filas de Supabase
 // decide qué ve y qué cambia cada rol. Nunca se piden datos de niños: solo cifras sumadas.
-import { escribir, invitar, leer, rpc } from './cuenta';
+import { escribir, faltaMigracion, invitar, leer, rpc, type EnlaceRegistro } from './cuenta';
 
 export { invitar };
 
@@ -142,3 +142,26 @@ export function asignables(personas: Persona[], invitaciones: Invitacion[], cole
   const aceptados = new Set(invitaciones.filter((i) => i.rol === 'docente' && i.aceptada && (!colegio || i.colegio_id === colegio)).map((i) => i.correo.toLowerCase()));
   return personas.filter((p) => p.rol === 'docente' && p.activo && (!colegio || p.colegio_id === colegio) && p.correo && aceptados.has(p.correo.toLowerCase()));
 }
+
+// ---------------------------------------------------------------- Enlaces de registro (migración 029)
+
+export type { EnlaceRegistro };
+
+/**
+ * Enlaces de registro que ve quien consulta: el dueño los de un colegio (o todos), el coordinador los del suyo.
+ * Devuelve null si la base aún no tiene la migración 029: la pantalla oculta la tarjeta.
+ */
+export async function listarEnlacesRegistro(colegio?: string): Promise<EnlaceRegistro[] | null> {
+  try {
+    return await rpc<EnlaceRegistro[]>('lista_enlaces_registro', colegio ? { p_colegio: colegio } : {});
+  } catch (e) {
+    if (faltaMigracion(e)) return null;
+    throw e;
+  }
+}
+
+/** Crea un enlace de registro (siempre para docentes) y devuelve su código. */
+export const crearEnlaceRegistro = (d: { colegio?: string; dias: number; cupo: number }) =>
+  rpc<{ id: string; codigo: string; vence: string; cupo: number }>('crear_enlace_registro', { p_colegio: d.colegio ?? null, p_dias: d.dias, p_cupo: d.cupo });
+
+export const desactivarEnlaceRegistro = (id: string) => rpc('desactivar_enlace_registro', { p_id: id });

@@ -175,6 +175,22 @@
    "tipo": "ficha",
    "imagen": "biblioteca/laminas/origami-avion.webp",
    "detalle": "Seis pasos de plegado."
+  },
+  {
+   "id": "abecedario",
+   "titulo": "El abecedario",
+   "materia": "Español",
+   "tipo": "lamina",
+   "imagen": "biblioteca/laminas/abecedario.webp",
+   "detalle": "Las 27 letras del español con un dibujo para cada una."
+  },
+  {
+   "id": "une-las-rimas",
+   "titulo": "Une las rimas",
+   "materia": "Español",
+   "tipo": "ficha",
+   "imagen": "biblioteca/laminas/une-las-rimas.webp",
+   "detalle": "Cinco parejas de palabras que riman para unir con una línea."
   }
  ]
 }

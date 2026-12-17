@@ -142,7 +142,11 @@ try {
     comprobar(t.includes('Jorge Barco Mora') && t.includes('3B'), 'Hoy muestra el colegio y el grupo');
     comprobar(['Sara', 'Leo', 'Juan M', 'Ana'].every((a) => t.includes(a)), 'Hoy muestra las pelotas del grupo con sus apodos');
     // Desde la ronda 6, en Hoy se proyecta con un botón, las calcomanías se dan sobre las pelotas y la asistencia está a un toque.
-    comprobar((await p.locator('.hoy-clase-panel button:has-text("Proyectar")').count()) === 1, 'a un toque: proyectar');
+    // Rediseño E20: «Sigue ahora» muestra poco y «Abrir clase» abre la hoja con «Proyectar».
+    await p.click('button:has-text("Abrir clase")');
+    await p.waitForSelector('[role="dialog"] button:has-text("Proyectar"), .hoja button:has-text("Proyectar")');
+    comprobar(true, 'a dos toques: Abrir clase y proyectar');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     comprobar((await p.locator('.hoy-cuadricula .nino-pelota-card').count()) === 4 && (await p.locator('button.hoy-chip:has-text("Calcomanía a varios")').count()) === 1, 'a un toque: dar calcomanías');
     comprobar((await p.locator('button.hoy-chip:has-text("¿Quién faltó hoy?")').count()) === 1, 'a un toque: pasar asistencia');
     const m = await medir(p);
@@ -246,17 +250,19 @@ try {
     const { c, p, errores } = await abrir(navegador, base);
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
-    await p.waitForSelector('h2:has-text("Crear mi primer grupo")');
+    await p.waitForSelector('text="Crea tu primer grupo" >> nth=0');
     await foto(p, '07-sin-grupos-390');
-    await p.click('main >> a:has-text("Crear mi primer grupo")');
+    await p.click('text="Crea tu primer grupo" >> nth=-1');
     await p.waitForSelector('h1:has-text("Mis grupos")');
     // La lista llega después del título: se espera a que cargue antes de leerla.
     await p.waitForSelector('text=Todavía no tiene grupos').catch(() => {});
     comprobar((await texto(p)).includes('pídaselo para que aparezca'), 'sin grupos explica a quién pedirlo (el coordinador)');
-    await p.click('button:has-text("Crear grupo")');
+    await p.click('main button:has-text("Crear grupo")');   // rediseño: el formulario va en una hoja lateral
+    await p.waitForSelector('#grupo-nombre');
+    await p.click('[role="dialog"] button[type=submit], .hoja-lateral button[type=submit], form button:has-text("Crear grupo")');
     comprobar((await p.locator('#grupo-nombre').inputValue()) === '' && (await texto(p)).includes('Escriba el nombre del grupo'), 'crear sin nombre pide el nombre');
     await p.fill('#grupo-nombre', '3B');
-    await p.click('button:has-text("Crear grupo")');
+    await p.click('[role="dialog"] button[type=submit], .hoja-lateral button[type=submit], form button:has-text("Crear grupo")');
     await p.waitForSelector('h1:has-text("Grupo 3B")');
     comprobar(ruta(p) === '/docente/grupos/g1' && (await p.locator('.codigo-grande').innerText()) === 'K7M2P', 'crea su grupo y ve el código K7M2P');
     comprobar((await texto(p)).includes('Todavía no hay niños en 3B'), 'grupo vacío: texto del esqueleto');
@@ -460,12 +466,12 @@ try {
     const b = nuevaBase({ ninos: [['s1', 'Sara', 'mika', '2026-11-10'], ['s2', 'Leo', 'bruno', null], ['s3', 'Ana', 'tavi', '2026-11-10']] });
     const { c, p } = await abrir(navegador, b, { ancho: 1280, alto: 800 });
     await p.goto(url('/docente'));
-    await p.waitForSelector('.hoy-brujula');
+    await p.waitForSelector('text=Tres tiempos de la clase');
     await foto(p, '15-inicio-1280');
     await p.goto(url('/docente/grupos'));
     await p.waitForSelector('text=Grado 3°');
     await foto(p, '16-grupos-1280');
-    await p.click('text=3B');
+    await p.click('main >> text="Abrir" >> nth=0');
     await p.waitForSelector('.nino');
     await p.click('button[aria-label="Opciones de Leo"]');
     await foto(p, '17-grupo-1280');

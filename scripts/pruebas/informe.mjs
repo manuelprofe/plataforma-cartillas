@@ -84,7 +84,7 @@ try {
       await p.setViewportSize({ width: 1280, height: 900 });
     }
     if (ancho === 1280) {
-      await p.click('button:has-text("Imprimir el grupo")');
+      await p.click('button:has-text("Imprimir informe")');
       await p.waitForTimeout(150);
       comprobar(await p.evaluate(() => window.__impreso === 1), 'el botón abre la impresión');
       const pg = await p.pdf({ format: 'Letter', printBackground: true });

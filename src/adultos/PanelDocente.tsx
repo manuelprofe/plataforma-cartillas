@@ -112,6 +112,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                         <strong>Imprimir tarjetas</strong>
                       </li>
                     </ol>
+                    <p className="grupo-nota-coordinador">Si tu coordinador ya te asignó un grupo, pídaselo para que aparezca aquí.</p>
                   </Widget>
                 </TableroWidgets>
               ) : (

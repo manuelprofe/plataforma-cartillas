@@ -1933,78 +1933,130 @@ function envolverLineasKit(ctx: CanvasRenderingContext2D, texto: string, ancho: 
   return lineas;
 }
 
-function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabezado?: EncabezadoInstitucional): HTMLCanvasElement {
+function cargarImagenKit(ruta: string): Promise<HTMLImageElement | null> {
+  return new Promise((ok) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => ok(null);
+    img.src = ruta;
+  });
+}
+
+function rectRedondo(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabezado?: EncabezadoInstitucional): Promise<HTMLCanvasElement> {
   const g = geometriaHoja({ ...formato, hojasPorPagina: 1 });
   const c = document.createElement('canvas');
   c.width = g.ancho;
   c.height = g.alto;
   const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, c.width, c.height);
-  const m = Math.round(c.width * 0.07);
-  const util = c.width - m * 2;
-  let y = m;
-  const nombreInst = (encabezado as { nombre?: string; colegio?: string } | undefined);
-  const inst = nombreInst?.nombre ?? nombreInst?.colegio ?? '';
-  const tam = Math.round(c.width / 38);
+  const W = c.width;
+  const H = c.height;
+  const base = import.meta.env.BASE_URL;
+  const [banda, icoAprendo, icoTareas, icoVideos, icoLogros] = await Promise.all(
+    ['banda-docente', 'casa-aprendo', 'casa-tareas', 'casa-videos', 'casa-logros'].map((n) => cargarImagenKit(`${base}marca/ui/${n}.webp`)),
+  );
+  ctx.fillStyle = '#fffdf7';
+  ctx.fillRect(0, 0, W, H);
+
+  // Franja del docente, la misma de la plataforma, con el título encima.
+  const hBanda = Math.round(W * 0.17);
   ctx.fillStyle = '#1f3866';
-  ctx.fillRect(0, 0, c.width, Math.round(tam * 3.2));
-  ctx.fillStyle = '#fff';
-  ctx.font = `700 ${Math.round(tam * 1.1)}px Outfit, sans-serif`;
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`Kit de la semana · ${datos.materia} · ${datos.gradoNombre}`, m, Math.round(tam * 1.6));
-  if (inst) {
-    ctx.font = `600 ${Math.round(tam * 0.8)}px Andika, sans-serif`;
-    ctx.textAlign = 'right';
-    ctx.fillText(inst, c.width - m, Math.round(tam * 1.6));
-    ctx.textAlign = 'left';
+  ctx.fillRect(0, 0, W, hBanda);
+  if (banda) {
+    const k = hBanda / banda.height;
+    ctx.drawImage(banda, W - banda.width * k, 0, banda.width * k, hBanda);
   }
+  const m = Math.round(W * 0.06);
+  const tam = Math.round(W / 40);
+  ctx.fillStyle = '#ff7aa8';
+  ctx.fillRect(0, 0, Math.round(W * 0.012), hBanda);
   ctx.textBaseline = 'top';
-  y = Math.round(tam * 4.4);
-  const titulo = (t: string) => {
-    ctx.fillStyle = '#1b5e50';
-    ctx.font = `700 ${Math.round(tam * 1.0)}px Outfit, sans-serif`;
-    ctx.fillText(t, m, y);
-    y += Math.round(tam * 1.5);
-  };
-  const parrafo = (t: string, sangria = 0) => {
-    ctx.fillStyle = '#222';
-    ctx.font = `400 ${Math.round(tam * 0.85)}px Andika, sans-serif`;
-    for (const l of envolverLineasKit(ctx, t, util - sangria)) {
-      ctx.fillText(l, m + sangria, y);
-      y += Math.round(tam * 1.25);
-    }
-    y += Math.round(tam * 0.45);
-  };
-  ctx.fillStyle = '#111';
-  ctx.font = `700 ${Math.round(tam * 1.7)}px Outfit, sans-serif`;
-  for (const l of envolverLineasKit(ctx, datos.tituloTema, util)) {
-    ctx.fillText(l, m, y);
-    y += Math.round(tam * 2);
+  ctx.fillStyle = '#ffd23f';
+  ctx.font = `700 ${Math.round(tam * 0.85)}px Outfit, sans-serif`;
+  ctx.fillText(`KIT DE LA SEMANA · ${datos.materia.toUpperCase()} · ${datos.gradoNombre}`, m, Math.round(hBanda * 0.16));
+  ctx.fillStyle = '#ffffff';
+  let fs = Math.round(tam * 2.1);
+  ctx.font = `700 ${fs}px Outfit, sans-serif`;
+  const anchoTitulo = W * 0.58 - m;
+  while (ctx.measureText(datos.tituloTema).width > anchoTitulo && fs > tam) {
+    fs -= 2;
+    ctx.font = `700 ${fs}px Outfit, sans-serif`;
   }
-  y += Math.round(tam * 0.3);
-  if (datos.temasPensum.length) {
-    titulo('Qué trabaja este tema');
-    parrafo(datos.temasPensum.slice(0, 6).join(' · '));
-  }
-  titulo('Cómo usar el kit en la clase (unos 35 minutos)');
-  for (const paso of PASOS_POR_MATERIA[datos.materia] ?? PASOS_POR_MATERIA['Español']) parrafo(`• ${paso}`, 0);
-  if (datos.video) {
-    titulo('Para abrir la clase (opcional)');
-    parrafo(`${datos.video.titulo}`);
-    if (datos.video.guia) parrafo(datos.video.guia);
-    ctx.fillStyle = '#1f3866';
+  ctx.fillText(datos.tituloTema, m, Math.round(hBanda * 0.38));
+  const inst = (encabezado as { nombre?: string; colegio?: string } | undefined);
+  const nombreInst = inst?.nombre ?? inst?.colegio ?? '';
+  if (nombreInst) {
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
     ctx.font = `600 ${Math.round(tam * 0.7)}px Andika, sans-serif`;
-    ctx.fillText(datos.video.url, m, y);
-    y += Math.round(tam * 1.6);
+    ctx.fillText(nombreInst, m, Math.round(hBanda * 0.72));
   }
-  titulo('Qué trae este kit');
-  parrafo('1. Esta guía.  2. La ficha de clase, para trabajar en el salón.  3. La ficha de la casa, con ejercicios distintos del mismo tema, para que el niño practique con su familia.');
-  titulo('Para la familia');
-  parrafo('Envíe la ficha de la casa con esta nota: «Esta semana trabajamos ' + datos.tituloTema.toLowerCase() + '. Acompañe a su hijo o hija unos minutos, déjelo intentar solo primero y felicítelo por el esfuerzo. No importa si hay errores: lo importante es que lo intente.»');
-  ctx.fillStyle = '#777';
-  ctx.font = `400 ${Math.round(tam * 0.6)}px Andika, sans-serif`;
-  ctx.fillText('El Cuaderno de Goma · material de apoyo para el docente', m, c.height - m);
+
+  // Tarjetas por sección: calcomanía, título y texto.
+  const util = W - m * 2;
+  let y = hBanda + Math.round(tam * 1.2);
+  const tarjeta = (icono: HTMLImageElement | null, color: string, titulo: string, texto: string[], sangria = 0) => {
+    const px = Math.round(tam * 0.9);
+    const lado = Math.round(tam * 3.4);
+    const anchoTxt = util - lado - px * 3 - sangria;
+    ctx.font = `400 ${Math.round(tam * 0.85)}px Andika, sans-serif`;
+    const lineas: string[] = [];
+    for (const t of texto) lineas.push(...envolverLineasKit(ctx, t, anchoTxt), '');
+    lineas.pop();
+    const paso = Math.round(tam * 1.28);
+    const alto = Math.max(lado + px, Math.round(tam * 2.1) + lineas.length * paso + px * 1.6);
+    ctx.save();
+    ctx.shadowColor = 'rgba(40,30,10,.14)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#ffffff';
+    rectRedondo(ctx, m, y, util, alto, 26);
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = color;
+    ctx.save();
+    rectRedondo(ctx, m, y, util, alto, 26);
+    ctx.clip();
+    ctx.fillRect(m, y, Math.round(tam * 0.4), alto);
+    ctx.restore();
+    if (icono) ctx.drawImage(icono, m + px * 1.2, y + px * 0.8, lado, lado);
+    const x0 = m + px * 1.2 + lado + px + sangria;
+    ctx.fillStyle = color;
+    ctx.font = `700 ${Math.round(tam * 1.15)}px Outfit, sans-serif`;
+    ctx.fillText(titulo, x0, y + px * 0.9);
+    ctx.fillStyle = '#26262b';
+    ctx.font = `400 ${Math.round(tam * 0.85)}px Andika, sans-serif`;
+    let yy = y + Math.round(tam * 2.15);
+    for (const l of lineas) {
+      ctx.fillText(l, x0, yy);
+      yy += paso;
+    }
+    y += alto + Math.round(tam * 0.9);
+  };
+
+  if (datos.temasPensum.length) tarjeta(icoAprendo, '#1b5e50', 'Qué trabaja este tema', [datos.temasPensum.slice(0, 6).join(' · ')]);
+  tarjeta(icoTareas, '#1f3866', 'La clase, en unos 35 minutos', PASOS_POR_MATERIA[datos.materia] ?? PASOS_POR_MATERIA['Español']);
+  if (datos.video) {
+    tarjeta(icoVideos, '#c2185b', 'Para abrir la clase (opcional)', [datos.video.titulo, ...(datos.video.guia ? [datos.video.guia] : []), datos.video.url]);
+  }
+  tarjeta(icoLogros, '#e08a00', 'Para la familia', [
+    `Envíe la ficha de la casa con esta nota: «Esta semana trabajamos ${datos.tituloTema.toLowerCase()}. Acompañe a su hijo o hija unos minutos, déjelo intentar solo primero y felicítelo por el esfuerzo. No importa si hay errores: lo importante es que lo intente.»`,
+  ]);
+
+  ctx.fillStyle = '#1b5e50';
+  ctx.fillRect(0, H - Math.round(tam * 1.8), W, Math.round(tam * 1.8));
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `600 ${Math.round(tam * 0.7)}px Andika, sans-serif`;
+  ctx.textBaseline = 'middle';
+  ctx.fillText('El Cuaderno de Goma · este kit trae: esta guía, la ficha de clase y la ficha de la casa', m, H - Math.round(tam * 0.9));
   return c;
 }
 
@@ -2018,7 +2070,7 @@ export async function descargarKitSemana(
 ): Promise<void> {
   await prepararFuentes();
   const f1: FormatoHoja = { ...formato, hojasPorPagina: 1 };
-  const hojas: HTMLCanvasElement[] = [pintarGuiaDocente(datos, f1, encabezado)];
+  const hojas: HTMLCanvasElement[] = [await pintarGuiaDocente(datos, f1, encabezado)];
   hojas.push(...(await renderizarHojas(fichaClase, [undefined], f1, encabezado, true)));
   hojas.push(...(await renderizarHojas(fichaCasa, [undefined], f1, encabezado, true)));
   const paginas: Uint8Array<ArrayBuffer>[] = [];

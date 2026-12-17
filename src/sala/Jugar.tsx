@@ -8,6 +8,7 @@ import { rutaCartilla } from '../cartillas';
 import { configurarVoz } from '../audio';
 import { fijarCartilla } from '../progreso';
 import { cargarJuegoPropio } from './propios';
+import './sala-juego.css';
 
 const SALA = '/docente/juegos';
 
@@ -65,7 +66,9 @@ export function Jugar({ ruta }: { ruta: string }) {
   const { territorio, mision } = hallado;
   const Juego = (JUEGOS as Partial<Record<string, ComponentType<PropsJuego>>>)[mision.plantilla];
   if (!Juego) return null;
+  const materia = cartillaId.split('-')[0];
   return (
+    <div className="sala-juego" data-materia={materia} data-plantilla={mision.plantilla}>
     <Suspense fallback={<div className="mision" />}>
       <Juego
         key={`${mision.id}-${vuelta}`}
@@ -82,6 +85,7 @@ export function Jugar({ ruta }: { ruta: string }) {
         onSalir={volverASala}
       />
     </Suspense>
+    </div>
   );
 }
 

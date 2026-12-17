@@ -1,0 +1,14 @@
+/* Juegos proyectados en el salón (/jugar/…): fondo ilustrado por materia (hecho en Canva) y juego ampliado para verse a 6 metros. */
+.sala-juego { display: contents; }
+.sala-juego .mision {
+  background: var(--fondo-sala) center / cover no-repeat, #fff8ec;
+}
+.sala-juego[data-materia='matematicas'] { --fondo-sala: url('/marca/juegos/fondo-matematicas.webp'); }
+.sala-juego[data-materia='espanol'] { --fondo-sala: url('/marca/juegos/fondo-espanol.webp'); }
+.sala-juego[data-materia='ingles'] { --fondo-sala: url('/marca/juegos/fondo-ingles.webp'); }
+.sala-juego[data-materia='artistica'] { --fondo-sala: url('/marca/juegos/fondo-artistica.webp'); }
+
+/* Ampliación para proyector: los juegos de tarjetas se agrandan; los de escenario (canvas) se dejan como están. */
+@media (min-width: 1100px) { .sala-juego:not([data-plantilla='plataformas']):not([data-plantilla='saltar']) .mision { --z: 1.3; zoom: var(--z); height: calc(100dvh / var(--z)); } }
+@media (min-width: 1500px) { .sala-juego:not([data-plantilla='plataformas']):not([data-plantilla='saltar']) .mision { --z: 1.6; } }
+@media (min-width: 1800px) { .sala-juego:not([data-plantilla='plataformas']):not([data-plantilla='saltar']) .mision { --z: 1.9; } }

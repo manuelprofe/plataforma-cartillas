@@ -85,18 +85,46 @@ def reunir(cartilla):
     return {k: {t.strip() for t in v if t.strip()} for k, v in textos.items()}, quien
 
 
+# Variedad para el salón de clase (pedido de Manuel, 17 dic): ninguna voz se repite frase tras frase.
+# La voz de cada frase sale de su propio texto (siempre la misma para la misma frase), repartida entre varias.
+POOL_ES = [
+    'iV6xDQ4wcM3ZcXDx30GB',  # Betty (Goma)
+    'tM3tZzTqto62uc7KyCkB',  # La Profe Karen (colombiana)
+    'fSdfFSsuhxAbMOq35MJx',  # Hellen (colombiana, suave)
+    'cQIBhnciTWugZAxX52uW',  # Charlee (juguetón)
+    'MXbNlTMQcU6GZQlRkXHB',  # Jorge
+    'B3n50MWEiQYRmAiqw6mg',  # Alejandra (colombiana)
+    'EDitztUwd7lban76PAZs',  # Jhenny (cuentos infantiles)
+]
+POOL_EN = [
+    'oClOrzqamOXmtcB8iqTj',  # Emma, Bright Kids Educator
+    'v8k6SLWEkG5MBLwGuscW',  # Zoe
+    'xJRXl2nYduTd7GdX8s7Q',  # Clover
+    'HGlQacnTZ5o2egPASo3I',  # Kyle, a teacher's voice
+    'cdnpdcqt2HW1XtKv2f3V',  # Clamon
+    'rLl4PSDTzX3VHL4wjSFI',  # Jesse
+    'oQLHEm9vpoAmo5ogYfr6',  # Lisa
+    'bw7U2BkuPkNT7YOsif4t',  # Wren
+]
+POOL_NINO = ['ihKwLOjVUMG4lgUI6meZ', '2CGcaXd1E04jesxY7nfq']  # Leo y Fruna: voces de niño
+
+
+def elegir(pool, texto):
+    return pool[int(hashlib.sha1(texto.encode()).hexdigest(), 16) % len(pool)]
+
+
 def voz_el(idioma, texto, quien):
-    """voice_id de ElevenLabs para esta frase, o None si va con Kokoro."""
-    if not os.environ.get('ELEVENLABS_API_KEY'):
-        return None
+    """voice_id de ElevenLabs para esta frase."""
     if idioma == 'en':
-        return VOZ_EL_INGLES
+        return elegir(POOL_EN, texto)
     if texto in SALUDO_HEROE:
         return SALUDO_HEROE[texto]
     q = quien.get(texto)
     if q is None and texto.startswith(DEL_NINO):
-        return None
-    return VOCES_EL.get(q) if q in VOCES_EL else None
+        return elegir(POOL_NINO, texto)
+    if q in VOCES_EL and q is not None:
+        return VOCES_EL[q]
+    return elegir(POOL_ES, texto)  # ayudas y frases sin personaje
 
 
 def generar_el(voice_id, texto, destino, idioma='es'):

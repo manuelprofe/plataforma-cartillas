@@ -215,6 +215,34 @@ function dibujarFormaClave(ctx: CanvasRenderingContext2D, forma: FormaClave, cx:
   ctx.restore();
 }
 
+/** Mancha de pintura irregular (con gotitas) centrada en (cx, cy), de radio rx horizontal y ry vertical. */
+function dibujarMancha(ctx: CanvasRenderingContext2D, cx: number, cy: number, rx: number, ry: number, color: string, semilla: number) {
+  const pasos = 14;
+  const pts: [number, number][] = [];
+  for (let k = 0; k < pasos; k++) {
+    const ang = (k / pasos) * Math.PI * 2;
+    const f = 1 + 0.045 * Math.sin(3 * ang + semilla * 1.7) + 0.03 * Math.sin(2 * ang + semilla * 0.9 + 1);
+    pts.push([cx + Math.cos(ang) * rx * f, cy + Math.sin(ang) * ry * f]);
+  }
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 2;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  const med = (a: [number, number], b: [number, number]): [number, number] => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const m0 = med(pts[pasos - 1], pts[0]);
+  ctx.moveTo(m0[0], m0[1]);
+  for (let k = 0; k < pasos; k++) {
+    const m = med(pts[k], pts[(k + 1) % pasos]);
+    ctx.quadraticCurveTo(pts[k][0], pts[k][1], m[0], m[1]);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
 /** Mayor tamaño de letra (hasta `tam`) con el que todos los textos caben en `anchoMax`. */
 function tamComun(ctx: CanvasRenderingContext2D, textos: string[], peso: number, familia: string, tam: number, anchoMax: number, minimo: number): number {
   let t = Math.round(tam);
@@ -1251,44 +1279,40 @@ function pintarPagina(
   } else if (ficha.tipo === 'colorear-clave') {
     // Clave de colores: cada entrada lleva su muestra de color junto al nombre (siempre en color, es la clave).
     const nClave = Math.max(1, ficha.clave.length);
-    const colsClave = Math.min(nClave, anchoUtil > 1000 ? 5 : 3);
+    const colsClave = Math.min(nClave, anchoUtil > 1000 ? 4 : 3);
     const filasClave = Math.ceil(nClave / colsClave);
-    const hEntrada = 84;
+    const hEntrada = 112;
     const hBarra = filasClave * hEntrada + 24;
     ctx.strokeStyle = '#222222';
     ctx.lineWidth = 2;
     ctx.strokeRect(MARGEN, y, anchoUtil, hBarra);
     const wItem = (anchoUtil - 24) / colsClave;
+    const wMancha = Math.min(150, wItem * 0.5);
     // Un solo tamaño de letra para todos los rótulos de la clave y del mosaico.
-    const tamRotulo = tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 700, 'Andika, sans-serif', 32, wItem - 100, 18);
+    const tamRotulo = tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 700, 'Andika, sans-serif', 40, wMancha - 34, 18);
     const tamCelda = (lado: number) => tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 700, 'Andika, sans-serif', Math.min(46, lado * 0.34), lado - 14, 14);
     ficha.clave.forEach((c, i) => {
       const ix = MARGEN + 12 + (i % colsClave) * wItem;
       const iy = y + 12 + Math.floor(i / colsClave) * hEntrada;
       const cyE = iy + hEntrada / 2;
-      ctx.fillStyle = c.colorHex;
-      ctx.fillRect(ix + 8, cyE - 28, 56, 56);
-      ctx.strokeStyle = '#111111';
-      ctx.lineWidth = 2.4;
-      ctx.strokeRect(ix + 8, cyE - 28, 56, 56);
-      let xTexto = ix + 82;
-      if (c.forma) {
-        dibujarFormaClave(ctx, c.forma, ix + 108, cyE, 22);
-        xTexto = ix + 148;
-      }
+      // Mancha de color (como un chorro de pintura) con el símbolo o la palabra encima: "esto se pinta de este color".
+      const cxM = ix + wMancha / 2 + 6;
+      dibujarMancha(ctx, cxM, cyE, wMancha / 2, 44, c.colorHex, i);
       ctx.fillStyle = '#111111';
       ctx.textBaseline = 'middle';
       if (c.forma) {
-        ajustarFuente(ctx, c.colorNombre, 700, 'Andika, sans-serif', 28, ix + wItem - xTexto - 8, 16);
-        ctx.fillText(c.colorNombre, xTexto, cyE + 2);
+        dibujarFormaClave(ctx, c.forma, cxM, cyE, 26);
       } else {
-        // Letra de la casilla (igual tamaño en toda la clave) y, debajo, el nombre del color.
         ctx.font = `700 ${tamRotulo}px Andika, sans-serif`;
-        ctx.fillText(c.etiqueta, xTexto, cyE - 12);
-        ctx.fillStyle = '#444444';
-        ctx.font = '600 24px Outfit, sans-serif';
-        ctx.fillText(c.colorNombre, xTexto, cyE + 24);
+        ctx.textAlign = 'center';
+        ctx.fillText(c.etiqueta, cxM, cyE + 2);
+        ctx.textAlign = 'left';
       }
+      // Flecha y nombre del color
+      const xTexto = ix + wMancha + 22;
+      ctx.fillStyle = '#111111';
+      ajustarFuente(ctx, c.colorNombre, 600, 'Outfit, sans-serif', 30, ix + wItem - xTexto - 6, 16);
+      ctx.fillText(c.colorNombre, xTexto, cyE + 2);
       ctx.textBaseline = 'top';
     });
 

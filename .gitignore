@@ -8,3 +8,4 @@ dist-artefacto
 !.env.production
 __pycache__/
 scripts/pruebas/capturas/
+herramientas/cache-voz/

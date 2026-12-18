@@ -11,6 +11,11 @@ import { navegar } from '../../navegacion';
 import { ponerFechaPlan, useMisPlanes, type Plan } from '../../armador/armar';
 import { entregarPlan, tituloPlan } from '../entregas';
 import { festivo } from './festivos';
+import { AvisoUtil } from '../AvisoUtil';
+import { cargarHorarioClases } from '../horarioClases';
+import { guardarPlanesConCola } from '../planGrupo';
+import { leerPeriodos } from '../registro';
+import { moverCorriendo, temaRezagado } from '../reglasCierre';
 import { armarMes, cargarMes, clasesDe, diaSemana, guardarPropuesta, mesDe, mesSiguiente, moverClase, nombreMes, semanasDelMes, sumarDias, temaDe, type ClaseDia, type DatosMes, type GrupoMes, type Propuesta } from './datos';
 
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -142,6 +147,7 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
                   <EntregarMes mes={mes} planes={planes} avisar={setAviso} />
                 </div>
               </div>
+              <AvisoNivelacion d={d} hoy={hoy} avisar={setAviso} recargar={carga.recargar} />
               {aviso && (
                 <p className={`mensaje ${aviso.ok ? 'mensaje--ok' : 'mensaje--error'} no-imprimir`} role={aviso.ok ? 'status' : 'alert'}>
                   {aviso.texto}
@@ -155,6 +161,37 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
       </Cargado>
     </div>
   );
+}
+
+/** Al empezar un periodo, ofrece retomar un tema que quedó a medias en el anterior. */
+function AvisoNivelacion({ d, hoy, avisar, recargar }: { d: DatosMes; hoy: string; avisar: PropsMes['avisar']; recargar: () => void }) {
+  const periodos = leerPeriodos(Number(hoy.slice(0, 4)));
+  for (const gm of d.grupos) {
+    const r = temaRezagado(gm.plan, periodos, hoy);
+    const movida = r && moverCorriendo(gm.plan, r, r.ajustes!.cierre!.como, cargarHorarioClases(), hoy);
+    if (!r || !movida) continue;
+    const { nombre } = temaDe(gm, d.indice, r.tema_id);
+    return (
+      <AvisoUtil
+        avisos={[
+          {
+            regla: 'nivelacion',
+            texto: `«${nombre}» quedó pendiente en ${gm.g.nombre}. ¿Lo retomamos?`,
+            boton: 'Retomar',
+            aplicar: () =>
+              void guardarPlanesConCola(movida.cambios).then(
+                () => {
+                  avisar({ ok: true, texto: `«${nombre}» queda para el ${fechaLarga(movida.fecha).toLowerCase()}.` });
+                  recargar();
+                },
+                (e) => avisar({ ok: false, texto: textoAccion(e) }),
+              ),
+          },
+        ]}
+      />
+    );
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------- El mes

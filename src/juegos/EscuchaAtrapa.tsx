@@ -13,6 +13,7 @@ import { CierreMision } from './CierreMision';
 import { EscuchaToca } from './EscuchaToca';
 import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
+import { IcBocina, IcCerrar, IcSiguiente } from './iconos';
 
 /** Solo si el contenido no trae ajustes: los límites del pedagogo (6 s a 4,5 s, nunca más rápido). */
 const AJUSTES_BASE: AjustesAtrapa = { cruceInicio: 6, cruceFinal: 4.5, distractores: [2, 2, 3] };
@@ -350,7 +351,7 @@ function Atrapa(props: PropsJuego) {
     <div className={`mision${fase === 'jugar' ? ' mision--noche' : ''}`}>
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={() => (callar(), onSalir())} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {fase !== 'cierre' && (
           <div className="puntos" aria-hidden="true">
@@ -368,11 +369,11 @@ function Atrapa(props: PropsJuego) {
             <strong lang={idiomaVoz}>{objetivo.en}</strong>
             {objetivo.es !== objetivo.en && <small>{objetivo.es}</small>}
             <span className="carta-grande__oir" aria-hidden="true">
-              🔊
+              <IcBocina />
             </span>
           </button>
           <button type="button" className="boton-seguir" onClick={siguienteCarta} aria-label="Siguiente">
-            ➜
+            <IcSiguiente />
           </button>
         </main>
       )}
@@ -382,7 +383,7 @@ function Atrapa(props: PropsJuego) {
           <button type="button" className="oir oir--chico" onClick={repetir} aria-label="Escuchar otra vez">
             <img src={base + imagenGuia} alt="" width="80" height="63" draggable={false} />
             <span className="oir__onda" aria-hidden="true">
-              🔊
+              <IcBocina />
             </span>
           </button>
           <div className="escucha-atrapa__cielo" ref={cielo}>

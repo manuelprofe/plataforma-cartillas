@@ -13,6 +13,7 @@ import { callar, decir, sonar } from '../audio';
 import { comparaEscrito, escuchar, hayMicrofono, lengua, palabraMeta, seOyo } from '../escuchar';
 import { CierreMision } from './CierreMision';
 import { mezclar } from './mezclar';
+import { IcBocina, IcCerrar, IcHablar, IcListo, IcMicro, IcSiguiente, IcTeclado } from './iconos';
 
 const RONDAS = 5;
 
@@ -161,7 +162,7 @@ export function DiBrilla({ mision, base, idiomaVoz, imagenFiesta, onTerminar, on
     <div className="mision">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={() => { detener(); onSalir(); }} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!fin && (
           <div className="puntos" aria-hidden="true">
@@ -184,7 +185,7 @@ export function DiBrilla({ mision, base, idiomaVoz, imagenFiesta, onTerminar, on
             )}
             {/* En inglés, la traducción como apoyo; en español sería la misma palabra. */}
             {idioma === 'en' && <small>{palabra.es}</small>}
-            <span className="carta-grande__oir" aria-hidden="true">🔊</span>
+            <span className="carta-grande__oir" aria-hidden="true"><IcBocina /></span>
             {estado === 'brilla' && <span className="decir__brillo" aria-hidden="true" />}
           </button>
 
@@ -212,18 +213,18 @@ export function DiBrilla({ mision, base, idiomaVoz, imagenFiesta, onTerminar, on
                 aria-label="Escribe la palabra"
               />
               <button type="submit" className="escribir__listo" aria-label="Listo">
-                ✓
+                <IcListo />
               </button>
             </form>
           ) : (
             <div className="decir__botones">
               {micro ? (
                 <button type="button" className={`microfono${estado === 'escuchando' ? ' es-escuchando' : ''}`} onClick={hablar} aria-label={leer ? 'Toca y lee la palabra' : 'Toca y di la palabra'}>
-                  🎤
+                  <IcMicro />
                 </button>
               ) : (
                 <button type="button" className="microfono microfono--mano" onClick={loDije} aria-label={leer ? 'Ya la leí en voz alta' : 'Ya la dije en voz alta'}>
-                  🗣️
+                  <IcHablar />
                 </button>
               )}
               <button
@@ -236,14 +237,14 @@ export function DiBrilla({ mision, base, idiomaVoz, imagenFiesta, onTerminar, on
                 }}
                 aria-label="Escribir la palabra"
               >
-                ⌨️
+                <IcTeclado />
               </button>
             </div>
           )}
 
           {intento && (
             <button type="button" className="boton-seguir" onClick={seguir} aria-label="Siguiente">
-              ➜
+              <IcSiguiente />
             </button>
           )}
         </main>

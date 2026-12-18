@@ -27,6 +27,7 @@ import {
   type PuntoPlano,
 } from './motor';
 import './saltar.css';
+import { IcBocina, IcCerrar } from '../iconos';
 
 const TAM_PELOTA = 74;
 const ALTO_PELOTA = Math.round(TAM_PELOTA * PROPORCION_PELOTA);
@@ -260,7 +261,7 @@ export function Saltar(props: PropsJuego) {
     <div className="mision saltar">
       <header className="mision__barra saltar__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!cierre && (
           <div className="saltar__progreso" aria-label={`Pregunta ${estado.indice + 1} de ${preguntas.length}`}>
@@ -309,7 +310,7 @@ export function Saltar(props: PropsJuego) {
                 onClick={escucharOtraVez}
                 aria-label="Escuchar otra vez"
               >
-                <span aria-hidden="true">🔊</span>
+                <span aria-hidden="true"><IcBocina /></span>
               </button>
             </div>
 

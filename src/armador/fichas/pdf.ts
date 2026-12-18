@@ -1872,8 +1872,10 @@ export async function descargarPdfFicha(
   apodos: (string | undefined)[],
   formato: FormatoHoja,
   encabezado?: EncabezadoInstitucional,
+  apoyo?: FichaGenerada | null,
 ): Promise<void> {
   const hojas = await renderizarHojas(ficha, apodos, formato, encabezado);
+  if (apoyo) hojas.push(...(await renderizarHojas(apoyo, [undefined], formato, encabezado)));
   const paginas: Uint8Array<ArrayBuffer>[] = [];
   for (const h of hojas) paginas.push(await canvasAJpegBytes(h));
   const blob = empaquetarPdf(paginas, geometriaHoja(formato));
@@ -2072,10 +2074,12 @@ export async function descargarKitSemana(
   datos: DatosKit,
   formato: FormatoHoja,
   encabezado?: EncabezadoInstitucional,
+  repaso?: FichaGenerada | null,
 ): Promise<void> {
   await prepararFuentes();
   const f1: FormatoHoja = { ...formato, hojasPorPagina: 1 };
   const hojas: HTMLCanvasElement[] = [await pintarGuiaDocente(datos, f1, encabezado)];
+  if (repaso) hojas.push(...(await renderizarHojas(repaso, [undefined], f1, encabezado, true)));
   hojas.push(...(await renderizarHojas(fichaClase, [undefined], f1, encabezado, true)));
   hojas.push(...(await renderizarHojas(fichaCasa, [undefined], f1, encabezado, true)));
   const paginas: Uint8Array<ArrayBuffer>[] = [];

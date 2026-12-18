@@ -1,5 +1,17 @@
 /* Juegos proyectados en el salón (/jugar/…): fondo ilustrado por materia (hecho en Canva) y juego ampliado para verse a 6 metros. */
-.sala-juego { display: contents; }
+.sala-juego { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; --barra: 52px; }
+.sala-juego__barra { flex: 0 0 var(--barra); display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #fff8ec; border-bottom: 2px solid #e6d9c2; }
+.sala-juego__relleno { flex: 1; }
+.sala-juego__boton { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 48px; padding: 0 14px; border: 2px solid #cdbd9e; border-radius: 14px; background: #fff; color: #3a3a3a; font-weight: 600; font-size: 0.95rem; font-family: inherit; box-shadow: 0 3px 0 #cdbd9e; cursor: pointer; }
+.sala-juego__boton:active { transform: translateY(2px); box-shadow: 0 1px 0 #cdbd9e; }
+.sala-juego__boton { white-space: nowrap; }
+.sala-juego__boton svg { font-size: 1.25rem; flex: none; }
+.sala-juego__largo { display: none; }
+@media (min-width: 520px) { .sala-juego__largo { display: inline; } }
+@media (min-width: 1100px) { .sala-juego { --barra: 64px; } .sala-juego__boton { min-height: 52px; font-size: 1.15rem; } }
+@media (min-width: 1800px) { .sala-juego[data-plantilla='memoria'] .mision { --z: 1.55; } }
+
+.sala-juego .mision, .sala-juego .saltar { height: auto; min-height: 0; flex: 1; }
 .sala-juego .mision {
   background: var(--fondo-sala) center / cover no-repeat, #fff8ec;
 }
@@ -9,6 +21,6 @@
 .sala-juego[data-materia='artistica'] { --fondo-sala: url('/marca/juegos/fondo-artistica.webp'); }
 
 /* Ampliación para proyector: los juegos de tarjetas se agrandan; los de escenario (canvas) se dejan como están. */
-@media (min-width: 1100px) { .sala-juego:not([data-plantilla='plataformas']):not([data-plantilla='saltar']) .mision { --z: 1.3; zoom: var(--z); height: calc(100dvh / var(--z)); } }
+@media (min-width: 1100px) { .sala-juego:not([data-plantilla='plataformas']):not([data-plantilla='saltar']) .mision { --z: 1.3; zoom: var(--z); height: calc((100dvh - var(--barra)) / var(--z)); } }
 @media (min-width: 1500px) { .sala-juego:not([data-plantilla='plataformas']):not([data-plantilla='saltar']) .mision { --z: 1.6; } }
 @media (min-width: 1800px) { .sala-juego:not([data-plantilla='plataformas']):not([data-plantilla='saltar']) .mision { --z: 1.9; } }

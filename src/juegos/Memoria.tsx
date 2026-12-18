@@ -11,6 +11,7 @@ import { CierreMision } from './CierreMision';
 import { EscuchaToca } from './EscuchaToca';
 import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
+import { IcBocina, IcCerrar, IcManita } from './iconos';
 
 const MS_VER_FALLO = 1100;
 const MS_MEDIO_GIRO = 200;
@@ -278,7 +279,7 @@ function Tableros(props: PropsJuego) {
     <div className="mision memoria">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={() => (callar(), onSalir())} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!fin && (
           <div className="puntos" aria-hidden="true">
@@ -316,20 +317,20 @@ function Tableros(props: PropsJuego) {
                       {c.cara === 'imagen' ? (
                         <img src={base + c.palabra.icono} alt="" width="96" height="96" draggable={false} />
                       ) : forma === 'imagen-sonido' ? (
-                        <span className="carta__sonido">🔊</span>
+                        <span className="carta__sonido"><IcBocina /></span>
                       ) : (
                         <>
                           <strong lang="en" className={c.palabra.en.length > 8 ? 'es-larga' : ''}>
                             {c.palabra.en}
                           </strong>
-                          <small>🔊</small>
+                          <small><IcBocina /></small>
                         </>
                       )}
                     </span>
                   </span>
                   {manita && i === 0 && (
                     <span className="memoria__manita" aria-hidden="true">
-                      👆
+                      <IcManita />
                     </span>
                   )}
                 </button>

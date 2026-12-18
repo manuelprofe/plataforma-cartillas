@@ -2009,3 +2009,43 @@
   background: var(--a-hundido);
   font-size: 14.5px;
 }
+
+/* Cierre de un toque: "¿Cómo quedó este tema?" */
+.hoy-cierre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding: var(--e-4);
+  border-radius: var(--r-widget, 12px);
+  border: 1.5px solid var(--mat-borde, var(--z-profe-borde));
+  background: var(--a-superficie);
+}
+.hoy-cierre__pregunta {
+  margin: 0;
+  font: 800 20px / 1.2 var(--f-titulo);
+  color: var(--a-texto);
+}
+.hoy-cierre__tema {
+  margin: 0;
+  color: var(--a-texto-2);
+}
+.hoy-cierre__botones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+  max-width: 560px;
+}
+.hoy-cierre__botones--dos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.hoy-cierre__botones .boton {
+  min-height: 56px;
+  padding-inline: 8px;
+}
+.hoy-cierre__listo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}

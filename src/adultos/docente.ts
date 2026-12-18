@@ -60,12 +60,21 @@ export function cargarPaquete(cartilla: string = CARTILLA_PREDETERMINADA): Promi
   let p = paquetes.get(cartilla);
   if (!p) {
     const base = rutaCartilla(cartilla);
-    p = fetch(`${base}cartilla.json`)
-      .then((r) => {
-        if (!r.ok) throw new ErrorCuenta('red');
+    // Las cartillas de 1.° a 5.° no traen cartilla.json (sin juegos cortos): usan los personajes de la predeterminada.
+    const traer = (b: string) =>
+      fetch(`${b}cartilla.json`).then((r) => {
+        if (!r.ok) throw r.status;
         return r.json() as Promise<{ id: string; heroes: Heroe[] }>;
-      })
+      });
+    p = traer(base)
       .then((c) => ({ cartilla: c.id, base, heroes: c.heroes }))
+      .catch(async (e) => {
+        // Sin archivo, el servidor responde 404 o devuelve la página de inicio (no es JSON).
+        if (!(e === 404 || e instanceof SyntaxError) || cartilla === CARTILLA_PREDETERMINADA) throw e;
+        const baseP = rutaCartilla(CARTILLA_PREDETERMINADA);
+        const c = await traer(baseP);
+        return { cartilla, base: baseP, heroes: c.heroes };
+      })
       .catch(() => {
         paquetes.delete(cartilla);
         throw new ErrorCuenta('red');

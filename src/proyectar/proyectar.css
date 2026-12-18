@@ -134,13 +134,13 @@ a.tarjeta-t:active { transform: scale(0.98); }
 .deck__lamina .mat-visual img { height: min(34vh, 18vw); width: auto; max-width: 100%; }
 .deck__lamina .mat-estrellas { width: min(22vh, 12vw); }
 .deck__texto { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-.deck__palabra { font: 700 19.5vh / 1.08 var(--f-nino); color: var(--p-texto); }
+.deck__palabra { font: 700 min(19.5vh, 22vw) / 1.08 var(--f-nino); color: var(--p-texto); }
 .deck__suena { font: 400 clamp(28px, 5.2vh, 44px) / 1.3 var(--f-nino); color: var(--texto-2); }
 .deck__consigna { display: flex; flex-direction: column; align-items: center; gap: var(--e-5); text-align: center; max-width: 1100px; }
 .deck__consigna p { font: 700 clamp(32px, 7vh, 64px) / 1.25 var(--f-nino); }
 .deck__iconos { display: flex; gap: var(--e-5); }
 .deck__iconos img { width: 16vh; height: 16vh; }
-.deck__titulo { font: 700 14vh / 1.15 var(--f-nino); text-align: center; }
+.deck__titulo { font: 700 min(14vh, 15vw) / 1.15 var(--f-nino); text-align: center; }
 .deck__item { display: flex; flex-direction: column; align-items: center; gap: var(--e-5); width: 100%; }
 .deck__escucha { display: flex; align-items: center; gap: var(--e-3); font: 700 clamp(28px, 5.2vh, 44px) var(--f-nino); }
 .deck__escucha .icono { width: 1.2em; height: 1.2em; }
@@ -277,4 +277,4 @@ a.tarjeta-t:active { transform: scale(0.98); }
 }
 
 .deck__titulo-caja { margin: 0; width: 100%; text-align: center; }
-.deck__palabra, .deck__titulo { max-width: 100%; }
+.deck__palabra, .deck__titulo { max-width: 100%; overflow-wrap: anywhere; }

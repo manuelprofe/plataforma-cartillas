@@ -8,14 +8,14 @@ import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
 import { cartillaDe, elegirCartillaInvitado, elegirMateria, volverAMateriaDelGrupo, traerAvanceDe, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
 import { navegar, useRuta, volver } from './navegacion';
-import { Quien } from './entrada/Quien';
+import { Quien, juegosAbiertos } from './entrada/Quien';
 import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
 import { Clave } from './entrada/Clave';
 import { Unir } from './entrada/Unir';
 import { Disco, type Paquete } from './entrada/comun';
 import { rutaCartilla } from './cartillas';
 import { fijarCartillasEnUso, fijarMomentoSeguro } from './sinConexion';
-import { guardarMisionEnCurso, limpiarMisionEnCurso, rutaRegresoTareaHecha } from './familia/puenteJuegos';
+import { guardarMisionEnCurso, limpiarMisionEnCurso, rutaRegresoTareaHecha, URL_JUEGO_3D } from './familia/puenteJuegos';
 
 const MS_CORTINA = 420;
 /** Celular quieto este rato con más de un niño: al volver se pregunta otra vez quién juega. */
@@ -126,6 +126,8 @@ export function App() {
   const [cargada, setCargada] = useState<{ id: string; datos: Cartilla } | null>(null);
   const cartilla = cargada?.id === cartillaId ? cargada.datos : null;
   const [fallo, setFallo] = useState(false);
+  /** Cartilla de 1.° a 5.°: no trae juegos cortos (cartilla.json), sus juegos viven en el mundo 3D. */
+  const [sinCortos, setSinCortos] = useState(false);
   // Niño que entró con otra cartilla: se termina su entrada cuando esa cartilla llega.
   const [pendiente, setPendiente] = useState<Cara | null>(null);
   // Entrada con tarjeta: código del QR, caras del grupo y niño que va a escribir su PIN.
@@ -253,6 +255,7 @@ export function App() {
   useEffect(() => {
     let vigente = true;
     setFallo(false);
+    setSinCortos(false);
     const claveCacheCartilla = `cuaderno.familia.cache.cartilla.${cartillaId}`;
     const aplicarCartilla = (c: Cartilla) => {
       // Progreso de antes de la opción B: las misiones de voz ya hechas reciben "pronunciar".
@@ -273,8 +276,12 @@ export function App() {
         }
         aplicarCartilla(c);
       })
-      .catch(() => {
+      .catch((motivo) => {
         if (!vigente) return;
+        if (motivo === 404 || motivo instanceof SyntaxError) {
+          setSinCortos(true);
+          return;
+        }
         try {
           const guardada = localStorage.getItem(claveCacheCartilla);
           if (guardada) {
@@ -395,6 +402,18 @@ export function App() {
     };
   }, [cartilla]);
 
+  if (sinCortos) {
+    return (
+      <div className="inicio sin-cortos">
+        <p>Los juegos de este grado están en el mundo 3D de Goma.</p>
+        {URL_JUEGO_3D && juegosAbiertos() && (
+          <a className="boton-jugar sin-cortos__jugar" href={URL_JUEGO_3D}>
+            Jugar
+          </a>
+        )}
+      </div>
+    );
+  }
   if (fallo) {
     return (
       <div className="inicio">

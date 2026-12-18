@@ -2,6 +2,7 @@
 // Cada hoja (carta, oficio o A4; vertical u horizontal; 1 o 2 fichas) se dibuja a 150 DPI con la fuente Andika ya cargada
 // y se empaqueta en un archivo PDF 1.4 válido sin dependencias externas, que se descarga incluso sin internet.
 import { NOMBRE } from '../../marca';
+import { ANCHO_FIRMA_150PPP, altoFirma, cargarFirma, dibujarFirma } from '../../marca/firma';
 import { FUENTE_ESCOLAR } from './fuentes';
 import { casillasPorFilaCamino, geometriaHoja, escalaDeCelda, MARGEN_FICHA } from './hoja';
 import { guiasDeCaracter } from './trazos';
@@ -320,6 +321,7 @@ function pintarPagina(
   apodoNino: string | undefined,
   encabezado: EncabezadoInstitucional | undefined,
   celda: { w: number; h: number },
+  firma: HTMLImageElement,
 ): HTMLCanvasElement {
   // La ficha se dibuja en unidades de diseño (ancho 1100 a 1275) y se reduce si la celda es angosta.
   const esc = escalaDeCelda(celda.w);
@@ -1702,12 +1704,18 @@ function pintarPagina(
   const pieIzq = institucion || NOMBRE;
   ctx.fillText(pieIzq, MARGEN, ALTO_PX - MARGEN - 22);
   const anchoPieIzq = ctx.measureText(pieIzq).width;
+  // Firma de marca en el pie, a la derecha, con el mismo tamaño físico (30 mm) en cada ficha, también en «2 por hoja».
+  // Va entre la línea del pie y el borde de la hoja, así que no quita espacio a los ejercicios.
+  const anchoFirma = ANCHO_FIRMA_150PPP / esc;
+  const baseFirma = ALTO_PX - MARGEN - 30 + altoFirma(anchoFirma);
+  dibujarFirma(ctx, firma, ANCHO_PX - MARGEN, baseFirma, anchoFirma);
   ctx.textAlign = 'right';
   let pieDer = `Tema: ${ficha.tituloTema}`;
-  while (pieDer.length > 12 && ctx.measureText(pieDer).width > anchoUtil - anchoPieIzq - 40) {
+  const xDerPie = ANCHO_PX - MARGEN - anchoFirma - 24;
+  while (pieDer.length > 12 && ctx.measureText(pieDer).width > xDerPie - MARGEN - anchoPieIzq - 30) {
     pieDer = `${pieDer.slice(0, -2).trimEnd()}…`;
   }
-  ctx.fillText(pieDer, ANCHO_PX - MARGEN, ALTO_PX - MARGEN - 22);
+  ctx.fillText(pieDer, xDerPie, ALTO_PX - MARGEN - 22);
   ctx.textAlign = 'left';
 
   return canvas;
@@ -1763,10 +1771,11 @@ export async function renderizarHojas(
 ): Promise<HTMLCanvasElement[]> {
   await prepararFuentes();
   const imagenes = await precargarImagenes(ficha, encabezado);
+  const firma = await cargarFirma('gris');
   const lista = apodos.length > 0 ? apodos : [undefined];
   const g = geometriaHoja(formato);
   const dibujar = (apodo: string | undefined, i: number) =>
-    pintarPagina(ficha, imagenes, apodo, encabezado, g.celdas[i] ?? g.celdas[0]);
+    pintarPagina(ficha, imagenes, apodo, encabezado, g.celdas[i] ?? g.celdas[0], firma);
   const hojas: HTMLCanvasElement[] = [];
   if (formato.hojasPorPagina === 2) {
     if (lista.length === 1) {
@@ -1983,6 +1992,7 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
   const W = c.width;
   const H = c.height;
   const base = import.meta.env.BASE_URL;
+  const firma = await cargarFirma('gris');
   const [banda, icoAprendo, icoTareas, icoVideos, icoLogros] = await Promise.all(
     ['banda-docente', 'casa-aprendo', 'casa-tareas', 'casa-videos', 'casa-logros'].map((n) => cargarImagenKit(`${base}marca/ui/${n}.webp`)),
   );
@@ -2036,7 +2046,7 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
   tarjetas.push({ icono: icoLogros, color: '#e08a00', titulo: 'Para la familia', parrafos: [{ t: `Envíe la ficha de la casa con esta nota: «Esta semana trabajamos ${datos.tituloTema.toLowerCase()}. Acompañe a su hijo o hija unos minutos, déjelo intentar solo primero y felicítelo por el esfuerzo. No importa si hay errores: lo importante es que lo intente.»` }] });
 
   const util = W - m * 2;
-  const altoPie = Math.round(tam * 1.8);
+  const altoPie = Math.round(tam * 2.2);
   const arriba = hBanda + Math.round(tam * 1.2);
   const libre = H - altoPie - arriba - Math.round(tam * 1.2);
   const medir = (esc: number) => {
@@ -2105,12 +2115,20 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
     y += alto + d.sep;
   });
 
+  // Pie: línea fina, lo que trae el kit a la izquierda y la firma de marca a la derecha (reemplaza la franja con el nombre).
+  const anchoFirmaKit = ANCHO_FIRMA_150PPP;
+  const yPie = H - altoPie;
+  ctx.strokeStyle = '#1b5e50';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(m, yPie);
+  ctx.lineTo(W - m, yPie);
+  ctx.stroke();
+  dibujarFirma(ctx, firma, W - m, H - Math.round((altoPie - altoFirma(anchoFirmaKit)) / 2), anchoFirmaKit);
   ctx.fillStyle = '#1b5e50';
-  ctx.fillRect(0, H - Math.round(tam * 1.8), W, Math.round(tam * 1.8));
-  ctx.fillStyle = '#ffffff';
   ctx.font = `600 ${Math.round(tam * 0.7)}px Andika, sans-serif`;
   ctx.textBaseline = 'middle';
-  ctx.fillText('El Cuaderno de Goma · este kit trae: esta guía, la ficha de clase y la ficha de la casa', m, H - Math.round(tam * 0.9));
+  ctx.fillText('Este kit trae: esta guía, la ficha de clase y la ficha de la casa', m, H - Math.round(altoPie / 2));
   return c;
 }
 

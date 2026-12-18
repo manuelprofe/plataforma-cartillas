@@ -5,7 +5,7 @@
 // a dominios externos, y que ser opcional no cierra el periodo 2 a quien ya lo abrió.
 // Uso: `npm run build`, luego `node scripts/pruebas/saltar.mjs`.
 import { readFileSync } from 'node:fs';
-import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque, jugarInvitado } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => {
@@ -73,7 +73,7 @@ try {
 
     await p.goto(`${URL_APP}?vista-previa=1&cartilla=matematicas-0`);
     await p.waitForSelector('.jugar-invitado', { timeout: 10000 });
-    await p.click('.jugar-invitado');
+    await jugarInvitado(p);
     await p.waitForSelector('.camino', { timeout: 15000 });
     await p.waitForTimeout(900);
     await cerrarCharla(p);
@@ -173,7 +173,7 @@ try {
     );
     const p = await c.newPage();
     await p.goto(`${URL_APP}?vista-previa=1&cartilla=matematicas-0`);
-    await p.click('.jugar-invitado');
+    await jugarInvitado(p);
     await p.waitForSelector('.camino', { timeout: 15000 });
     await p.waitForTimeout(800);
     await cerrarCharla(p);

@@ -6,7 +6,7 @@
 // solo dentro de esta prueba (la cartilla real no cambia). Lo que dice la voz se anota.
 // Uso: `npm run build`, luego `node scripts/pruebas/contar-ordenar.mjs`.
 import { readFileSync } from 'node:fs';
-import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque, jugarInvitado } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -84,7 +84,7 @@ async function abrirJuego(navegador) {
   p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED|Failed to load resource/.test(m.text()) && errores.push(m.text()));
   await p.goto(URL_APP);
   await p.waitForSelector('.jugar-invitado');
-  await p.click('.jugar-invitado');
+  await jugarInvitado(p);
   await p.waitForSelector('.mundo', { timeout: 15000 });
   await p.waitForTimeout(900);
   await cerrarCharla(p);
@@ -103,7 +103,11 @@ async function cerrarMision(p) {
   await p.click('.carita');
   await p.waitForTimeout(400);
   await p.click('.boton-seguir');
-  await p.waitForSelector('.mundo', { timeout: 15000 });
+  await p.waitForSelector('.mundo, .casa', { timeout: 15000 }); // el mapa 2D está en retiro: al cerrar puede volver a la casa
+  if (await p.locator('.casa').count()) {
+    await p.goto(new URL('/mapa', p.url()).href);
+    await p.waitForSelector('.mundo', { timeout: 15000 });
+  }
   await p.waitForTimeout(600);
   await cerrarCharla(p);
 }

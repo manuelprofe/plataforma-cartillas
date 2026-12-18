@@ -24,12 +24,19 @@ try {
     const errores = [];
     p.on('pageerror', (e) => errores.push(String(e)));
     await p.goto(url('/docente'));
-    await p.waitForSelector('.frase-goma');
-    comprobar(/Frase de hoy|Tip de hoy/.test(await p.locator('.frase-goma').innerText()), `${ancho}: frase o tip del día en Inicio`);
+    // Desde el rediseño de Hoy (16 dic) la «frase del día» salió de Inicio; Goma vive solo en su botón flotante.
+    await p.waitForSelector('main');
+    comprobar((await p.locator('.frase-goma').count()) === 0, `${ancho}: Inicio ya no trae la frase del día`);
     await p.goto(url('/docente/grupos'));
     // Botón redondo de 56 px con etiqueta accesible, arrastrable con memoria y sin tapar la barra de abajo.
-    const btn = p.locator('.goma-boton');
+    // Desde el rediseño de Goma (16 dic) en celular (< 1024 px) vive en un botón de la barra superior; el botón flotante y arrastrable
+    // solo queda en pantalla ancha, si el panel aún lo monta.
+    const btn = p.locator('.goma-barra-btn:visible, .goma-boton:visible').first();
     await btn.waitFor({ state: 'visible' });
+    const flotante = (await p.locator('.goma-boton:visible').count()) > 0;
+    const lado = await btn.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), label: el.getAttribute('aria-label') }; });
+    comprobar(lado.w >= 44 && lado.h >= 44 && lado.label === 'Pregúntale a Goma', `${ancho}: botón de Goma de toque grande con etiqueta accesible (${JSON.stringify(lado)})`);
+    if (flotante) {
     const infoBtn = await btn.evaluate((el) => {
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
@@ -59,8 +66,9 @@ try {
       Math.abs(boxRecarga.x - boxTras.x) <= 2 && Math.abs(boxRecarga.y - boxTras.y) <= 4,
       `${ancho}: al recargar recuerda su posición (${Math.round(boxRecarga.x)}, ${Math.round(boxRecarga.y)})`,
     );
+    }
 
-    await p.locator('.goma-boton').click();
+    await btn.click();
     await p.waitForSelector('.goma-guia .goma-temas');
     const aqui = await p.locator('.goma-preguntas button').allInnerTexts();
     comprobar(aqui.some((t) => /grupo|autorización|entran/i.test(t)), `${ancho}: sugiere preguntas de la pantalla de grupos (${aqui.join(' | ')})`);

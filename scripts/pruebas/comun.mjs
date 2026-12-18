@@ -96,6 +96,14 @@ export async function alMapa(pagina) {
   await cerrarCharla(pagina);
 }
 
+/** Toca «Jugar» como invitado y, como desde el 17 dic eso lleva al 3D, abre el mapa 2D (/mapa) conservando ?cartilla= y ?vista-previa=. */
+export async function jugarInvitado(pagina) {
+  const busqueda = new URL(pagina.url()).search;
+  await pagina.click('.jugar-invitado');
+  await pagina.waitForSelector('.casa', { timeout: 8000 });
+  await pagina.goto(new URL('/mapa' + busqueda, pagina.url()).href);
+}
+
 /** Pasa un diálogo hasta que se cierre. */
 export async function cerrarCharla(pagina) {
   for (let i = 0; i < 12; i++) {

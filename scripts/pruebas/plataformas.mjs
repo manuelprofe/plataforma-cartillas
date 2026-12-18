@@ -3,7 +3,7 @@
 // nada y la misión queda completada. Los mandos miden 48 px o más.
 // Uso: `npm run build`, luego `node --experimental-strip-types scripts/pruebas/plataformas.mjs matematicas-0 [--todas]`.
 import { readFileSync } from 'node:fs';
-import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque, jugarInvitado } from './comun.mjs';
 import { resolver } from './plataformas-motor.mjs';
 
 const fallos = [];
@@ -31,7 +31,7 @@ try {
   p.on('pageerror', (e) => errores.push(String(e)));
   p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED|Failed to load resource/.test(m.text()) && errores.push(m.text()));
   await p.goto(`${URL_APP}?cartilla=${ID}`);
-  await p.click('.jugar-invitado');
+  await jugarInvitado(p);
   await p.waitForSelector('.mundo, .camino, .biblioteca', { timeout: 15000 });
   await p.waitForTimeout(900);
   await cerrarCharla(p);

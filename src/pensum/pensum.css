@@ -59,3 +59,4 @@
 .pensum__disco .icono { width: 44px; height: 44px; }
 .pensum__disco--grande .icono { width: 64px; height: 64px; }
 .pensum__tarjeta > .icono:last-child { width: 30px; height: 30px; flex: none; }
+.pensum__volver { align-self: flex-start; min-height: 48px; }

@@ -23,6 +23,7 @@ try {
     }));
     const m1 = await medir();
     comprobar(!m1.desborde && m1.toque >= 48, `${ancho}: unidades sin desborde, toque mínimo ${Math.round(m1.toque)}`);
+    comprobar(await p.locator('.pensum__volver').isVisible() && (await p.locator('.pensum__volver').getAttribute('href'))?.endsWith('/docente/biblioteca'), `${ancho}: se ve el enlace de volver a Biblioteca`);
     comprobar((await p.locator('.pensum__tarjeta:visible').count()) >= 1, `${ancho}: hay tarjetas de unidades`);
     comprobar(!(await p.locator('.pensum__doc').isVisible()), `${ancho}: el documento largo no se ve en pantalla`);
     await p.waitForTimeout(900); await p.screenshot({ path: `${CAPTURAS}/pensum-unidades-${ancho}.png` });

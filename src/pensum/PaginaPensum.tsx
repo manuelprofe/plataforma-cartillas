@@ -53,6 +53,10 @@ function Unidades({ catalogo, p, cartilla, periodo, setPeriodo, abrir }: { catal
   const icono: NombreIcono = clave ? MATERIAS_INFO[clave].icono : 'materiales';
   return (
     <section className="pensum__pantalla">
+      <Enlace ruta="/docente/biblioteca" className="boton boton--texto pensum__volver">
+        <Icono nombre="volver" />
+        Biblioteca
+      </Enlace>
       <h1 className="pensum__titulo">Pensum del año</h1>
       <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={elegirPensum} compacto />
       <div className="pensum__periodos" role="group" aria-label="Periodo">

@@ -4,7 +4,7 @@ Encuesta para el final de la prueba del 17 al 27 de diciembre de 2026 con los do
 
 ## Marcadores por llenar antes de publicarla
 
-- `[fecha límite]`: día hasta el cual se recibe la encuesta.
+- `30 de diciembre`: día hasta el cual se recibe la encuesta.
 - `[WhatsApp de contacto]`: número al que se escribe si surge una duda; no debe quedar escrito en el repositorio.
 - `[uso de las respuestas]`: confirmar que el texto de la introducción («para decidir mejoras de la plataforma, en conjunto y sin identificar a nadie») es lo que se hará de verdad con ellas.
 
@@ -17,7 +17,7 @@ Encuesta para el final de la prueba del 17 al 27 de diciembre de 2026 con los do
 
 ## Texto de introducción (para el formulario y la hoja)
 
-> Gracias por probar El Cuaderno de Goma. Esta encuesta toma unos 4 minutos y nos ayuda a ver qué funcionó y qué no durante la prueba. No hay respuestas buenas o malas, y le pedimos que conteste según lo que le ocurrió a usted. No escriba nombres, apellidos ni datos de niños reales. Dar su nombre al final es opcional. Las respuestas se leen en conjunto, sin identificar a nadie, para decidir mejoras de la plataforma `[uso de las respuestas]`. Puede contestar hasta el `[fecha límite]`. Si tiene dudas: `[WhatsApp de contacto]`.
+> Gracias por probar El Cuaderno de Goma. Esta encuesta toma unos 4 minutos y nos ayuda a ver qué funcionó y qué no durante la prueba. No hay respuestas buenas o malas, y le pedimos que conteste según lo que le ocurrió a usted. No escriba nombres, apellidos ni datos de niños reales. Dar su nombre al final es opcional. Las respuestas se leen en conjunto, sin identificar a nadie, para decidir mejoras de la plataforma `[uso de las respuestas]`. Puede contestar hasta el `30 de diciembre`. Si tiene dudas: `[WhatsApp de contacto]`.
 
 ## Preguntas
 

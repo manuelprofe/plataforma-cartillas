@@ -1642,6 +1642,7 @@ button.widget {
 .encabezado__margen .encabezado__arte { background: rgb(255 255 255 / 0.95); border-color: rgb(255 255 255 / 0.6); }
 .encabezado h1 { color: #fff; }
 .hoy-cabeza .encabezado__margen h1 { color: #fff; }
+.entrada .encabezado h1 { color: var(--a-tinta); } /* el título de las pantallas de entrada (fondo claro) no puede salir blanco */
 @media print { .encabezado__margen { background: none; color: inherit; box-shadow: none; } .encabezado__margen h1, .encabezado__margen .meta { color: #000; } }
 .encabezado__margen--con-arte { justify-content: flex-start; }
 .encabezado__margen { background-position: right center; background-size: auto 100%; }
@@ -2128,4 +2129,9 @@ button.widget {
   .cascaron .hoy-sigue__tarjeta {
     box-shadow: none;
   }
+}
+
+/* Contraste AA: el nombre del tema en inglés (naranja) se oscurece. */
+.cascaron .plan-tema-tarjeta[data-materia='ingles'] .plan-tema-tarjeta__nombre {
+  color: color-mix(in srgb, var(--acento-materia, var(--mat-color, var(--a-tinta))) 55%, #000);
 }

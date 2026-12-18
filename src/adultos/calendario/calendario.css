@@ -29,7 +29,8 @@
 .mes__celda:nth-child(7n) { border-right: 0; }
 .mes__celda--finde, .mes__celda--festivo { background: var(--a-fondo); }
 .mes__celda--fuera { background: var(--a-hundido); }
-.mes__celda--fuera .mes__numero { color: var(--a-texto-3); opacity: 0.6; }
+.mes__numero:not(button) { cursor: default; }
+.mes__celda--fuera .mes__numero { color: var(--a-texto-2); cursor: default; }
 .mes__celda--elegida { box-shadow: inset 0 0 0 2px var(--a-tinta); }
 .mes__celda--sobre { background: #e7eefb; box-shadow: inset 0 0 0 2px var(--a-goma); }
 .mes__numero { align-self: flex-start; min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 16px; background: none; font: 600 15px/32px var(--f-texto); color: var(--a-texto); cursor: pointer; }

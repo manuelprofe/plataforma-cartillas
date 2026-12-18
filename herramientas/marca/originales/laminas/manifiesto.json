@@ -1,0 +1,218 @@
+{
+ "abecedario.webp": {
+  "clave": "a38f829157096081-ff609c4a2262d899-780e3d28",
+  "donde": "sello",
+  "salida": "9f040f0381303ab1",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "animals.webp": {
+  "clave": "f8f881421da531cc-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "6484f4bf44e21f82",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "body-parts.webp": {
+  "clave": "905073e284fd2885-ff609c4a2262d899-780e3d28",
+  "donde": "sello",
+  "salida": "53eb91374c29ffef",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "colors.webp": {
+  "clave": "bc59c06646eb0445-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "470b548b7edf3f90",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "cuenta-y-une.webp": {
+  "clave": "f1a86cf5226736f1-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "2676a1382a05aad8",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "days-of-the-week.webp": {
+  "clave": "0aab7a3ed67b9b9b-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "a5117bae4a477f16",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "dibuja-un-gato.webp": {
+  "clave": "e608687ed87357e9-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "d06d288adef6b0e8",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "figuras.webp": {
+  "clave": "ffdfb929b82d2eb4-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "8eeb6c69ac918daf",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "fracciones.webp": {
+  "clave": "c44d99e37e062ca7-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "0e32551330e88c18",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "linea-numerica.webp": {
+  "clave": "d544894073708832-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "bf0c39344b987923",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "match-the-words.webp": {
+  "clave": "7ba1f40705253543-ff609c4a2262d899-780e3d28",
+  "donde": "sello",
+  "salida": "a3c39632d4fedb5f",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "mayusculas.webp": {
+  "clave": "2b6d7469adb8737a-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "7fef053bf2f70d8d",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "my-family.webp": {
+  "clave": "5d366e2f893d5f4b-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "19261398364af07e",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "numbers.webp": {
+  "clave": "a184676472bb7c96-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "ca31d3ecc5183e64",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "origami-avion.webp": {
+  "clave": "ea190e1a852a7bcf-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "05304deee3b8fe52",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "puntuacion.webp": {
+  "clave": "582a35b8b477a79b-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "c817b5940dc7d031",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "robot-figuras.webp": {
+  "clave": "360011c4d473a89a-ff609c4a2262d899-780e3d28",
+  "donde": "franja",
+  "salida": "09233b0a7a0d0c9c",
+  "tam": [
+   1000,
+   1488
+  ]
+ },
+ "rueda-colores.webp": {
+  "clave": "411da7ba93d27360-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "8275006d55109958",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "silabas.webp": {
+  "clave": "5777fc7dd09a7ed2-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "fb15bc3152f694af",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "tabla-100.webp": {
+  "clave": "d93587a82fe9aa09-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "dce4e19f4aa90b0e",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "tablas-2-al-5.webp": {
+  "clave": "73b031bc3d91a6f3-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "70cefe34542a18f0",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "une-las-rimas.webp": {
+  "clave": "d4b1a1fef2516e62-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "66a9bf76cb0e2105",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "valor-posicional.webp": {
+  "clave": "124e1f52ebf4129a-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "446f4a531dcbcc0b",
+  "tam": [
+   1000,
+   1414
+  ]
+ },
+ "vocales.webp": {
+  "clave": "0fa396394cf57c79-ff609c4a2262d899-780e3d28",
+  "donde": "hueco",
+  "salida": "6feed46709fb935a",
+  "tam": [
+   1000,
+   1414
+  ]
+ }
+}

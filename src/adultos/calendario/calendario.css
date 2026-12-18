@@ -14,7 +14,8 @@
 .mes-chip__punto { width: 12px; height: 12px; border-radius: 50%; background: var(--color); box-shadow: 0 0 0 2px #fff; }
 .mes-chip[aria-pressed='false'] .mes-chip__punto { opacity: 0.35; }
 
-.mi-mes__cuerpo { display: grid; gap: var(--e-4); align-items: start; }
+.mi-mes__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); align-items: start; }
+.mi-mes__cuerpo > * { min-width: 0; }
 @media (min-width: 1100px) { .mi-mes__cuerpo { grid-template-columns: minmax(0, 1fr) 320px; } }
 @media (min-width: 1400px) { .mi-mes__cuerpo { grid-template-columns: minmax(0, 1fr) 380px; } }
 .mi-mes__lado { display: flex; flex-direction: column; gap: var(--e-4); }

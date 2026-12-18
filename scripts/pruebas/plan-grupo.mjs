@@ -1,8 +1,19 @@
-// Plan por grupo (tanda 5 del calendario, 27 nov), a 390 × 844 con Supabase simulado y con estado.
-// Criterio: el docente pone fecha a la clase 1 y la clase 2 de un tema de su grupo, y el Inicio
-// muestra la próxima clase real según ese plan. Además: sin plan, Inicio invita a planear el primer
-// tema; la clase 2 no puede ir antes de la 1; marcar un tema como dado pasa a la clase del siguiente;
-// el plan se ve sin red con la última lectura; nada de esto toca el progreso de los niños.
+// Plan por grupo (tanda 5 del calendario, 27 nov; actualizado al rediseño E20/E20b), a 390 × 844 con Supabase simulado y con estado.
+// Criterio: el docente pone fecha a la clase 1 y la clase 2 de un tema de su grupo, y Hoy
+// («Sigue ahora» + hoja «Abrir clase») muestra la próxima clase real según ese plan. Además:
+// sin plan, Hoy sugiere el primer tema listo en la hoja «Abrir clase»; la clase 2 no puede ir
+// antes de la 1; mover fechas actualiza Hoy; marcar un tema como dado pasa a la clase del siguiente;
+// Planear refleja los faroles por tema junto al armador; el plan se ve sin red con la última lectura;
+// nada de esto toca el progreso de los niños.
+// Cambios del rediseño respecto a la versión anterior:
+//   - En Hoy (/docente), la tarjeta «Próxima clase · 3B» con el aviso «Su grupo 3B no tiene tema planeado»,
+//     el enlace directo a `/docente/planear/escuela`, el farol en la tarjeta y el botón «Proyectar» directo
+//     fueron reemplazados por la tarjeta «Sigue ahora» (`.hoy-sigue__tarjeta`) y la hoja lateral «Abrir clase»
+//     (`.hoja-lateral`, que muestra el tema, la clase y el botón «Proyectar»).
+//   - En Planear (/docente/planear), la pestaña «Todo el año» y el panel «Grupo 3B» con textos «Sin fecha» /
+//     «Dado · Clase 1» fueron reemplazados por las pestañas de periodo (`Periodo 1`..`Periodo 4`) con tarjetas
+//     de temas (`.plan-tema-tarjeta`) y sus faroles (`.faroles`), junto a la columna lateral del armador.
+//   - El plan por grupo no tiene cola de escritura sin señal: solo guarda la última lectura local (`pc_docente_planes_v1`).
 // Uso: `npm run build`, luego `node scripts/pruebas/plan-grupo.mjs`.
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
 
@@ -28,7 +39,11 @@ async function docente(navegador) {
     if (u.pathname === '/rest/v1/colegios') return { json: [{ nombre: 'I.E. de prueba' }] };
     if (/progreso|registro|estrellas/.test(u.pathname) && m !== 'GET') base.tocaProgreso++;
     if (u.pathname === '/rest/v1/planes_tema') {
-      if (m === 'GET') return { json: base.planes.filter((p) => p.grupo_id === u.searchParams.get('grupo_id').replace('eq.', '')) };
+      if (m === 'GET') {
+        const gId = u.searchParams.get('grupo_id')?.replace('eq.', '');
+        const cId = u.searchParams.get('cartilla_id')?.replace('eq.', '');
+        return { json: base.planes.filter((p) => (!gId || p.grupo_id === gId) && (!cId || p.cartilla_id === cId)) };
+      }
       if (m === 'POST') {
         const f = JSON.parse(q.postData());
         base.escrituras.push({ f, prefer: q.headers().prefer, consulta: u.search });
@@ -47,34 +62,63 @@ async function docente(navegador) {
   return { c, p, errores };
 }
 
-const textoProxima = (p) => p.locator('.panel', { hasText: 'Próxima clase' }).first().innerText();
 const sinDesborde = (p) => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+async function abrirHojaClase(p, textoEsperado) {
+  await p.click('.hoy-sigue__tarjeta');
+  await p.waitForSelector(`.hoja-lateral:has-text("${textoEsperado}")`);
+  return p.locator('.hoja-lateral').innerText();
+}
+
+async function cerrarHoja(p) {
+  await p.click('.hoja-lateral__cerrar');
+  await p.waitForSelector('.hoja-lateral', { state: 'detached' });
+}
 
 const servidor = await servir();
 const navegador = await chromium.launch();
 try {
   const { c, p, errores } = await docente(navegador);
 
-  // 1. Sin plan: Inicio invita a planear el primer tema.
+  // 1. Sin plan: Hoy muestra «Sigue ahora» para 3B y la hoja «Abrir clase» sugiere el primer tema listo.
+  const esperaPlanInicial = p.waitForResponse((r) => r.url().includes('/rest/v1/planes_tema'));
   await p.goto(url('/docente'));
-  await p.waitForSelector('text=Próxima clase · 3B');
-  await p.waitForSelector('text=no tiene tema planeado');
-  const sinPlan = await textoProxima(p);
-  comprobar(/no tiene tema planeado/.test(sinPlan) && /Útiles escolares/.test(sinPlan), 'sin plan: "Su grupo 3B no tiene tema planeado" y el primer tema');
-  comprobar((await p.locator('.hoy-clase-panel a[href="/docente/planear/escuela"]').count()) === 1, 'sin plan: enlace al plan del primer tema');
+  await esperaPlanInicial;
+  await p.waitForSelector('h1:has-text("Hoy")');
+  await p.waitForSelector('.hoy-sigue__tarjeta');
+  await p.waitForLoadState('networkidle');
+  const sigueSinPlan = await p.locator('.hoy-sigue').innerText();
+  comprobar(
+    /sigue ahora/i.test(sigueSinPlan) && sigueSinPlan.includes('3B') && sigueSinPlan.includes('Abrir clase') && /\bHoy\b/.test(sigueSinPlan),
+    `sin plan: Hoy muestra "Sigue ahora" para 3B sin clase programada (${sigueSinPlan.replace(/\s+/g, ' ')})`,
+  );
+  comprobar(await sinDesborde(p), 'Hoy sin plan sin desborde a 390');
+  const hojaSinPlan = await abrirHojaClase(p, 'Útiles escolares');
+  comprobar(
+    hojaSinPlan.includes('3B') && hojaSinPlan.includes('Jornada de hoy') && hojaSinPlan.includes('Útiles escolares') && hojaSinPlan.includes('Proyectar'),
+    'sin plan: la hoja "Abrir clase" sugiere el primer tema listo (Útiles escolares) y Proyectar',
+  );
   await foto(p, '01-inicio-sin-plan-390');
+  await cerrarHoja(p);
 
-  // 2. Planear muestra el plan de 3B, sin fechas.
+  // 2. Planear muestra los temas del periodo 1 de 3B con faroles apagados y la columna del armador.
   await p.goto(url('/docente/planear'));
-  await p.waitForSelector('button[role="tab"]:has-text("Todo el año")');
-  await p.click('button[role="tab"]:has-text("Todo el año")');
-  await p.waitForSelector('.panel:has-text("Grupo 3B")');
-  const plan = await p.locator('.panel', { hasText: 'Grupo 3B' }).innerText();
-  comprobar(/Útiles escolares[\s\S]*Sin fecha/.test(plan) && /Colores/.test(plan) && /Números/.test(plan), 'Planear: plan de 3B con los temas listos, sin fecha');
+  await p.waitForSelector('h1:has-text("Planear")');
+  await p.waitForSelector('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
+  await p.click('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
+  await p.waitForSelector('.plan-tema-tarjeta:has-text("Útiles escolares") .faroles');
+  const rejilla = await p.locator('.plan-temas-rejilla').innerText();
+  const lateral = await p.locator('.plan-tablero__lateral').innerText();
+  const farolesEscuela0 = await p.locator('.plan-tema-tarjeta:has-text("Útiles escolares") .farol--apagado').count();
+  comprobar(
+    /Útiles escolares/.test(rejilla) && /Colores/.test(rejilla) && /Números/.test(rejilla) && farolesEscuela0 === 2,
+    'Planear: temas listos del periodo 1 visibles con faroles apagados (sin fecha)',
+  );
+  comprobar(lateral.includes('Armar planeación') && lateral.includes('Armar ficha'), 'Planear: muestra los widgets del armador');
   comprobar(await sinDesborde(p), 'Planear sin desborde a 390');
 
-  // 3. Fechas de colores: la clase 2 antes de la 1 no se guarda.
-  await p.goto(url('/docente/planear/colores'));
+  // 3. Fechas de Colores (abriendo desde Planear): la clase 2 antes de la 1 no se guarda.
+  await p.click('.plan-tema-tarjeta:has-text("Colores")');
   await p.waitForSelector('text=Fechas de 3B');
   await p.fill('#fechas-g1-1', masDias(5));
   await p.fill('#fechas-g1-2', masDias(2));
@@ -99,43 +143,72 @@ try {
   await p.click('button:has-text("Guardar fechas")');
   await p.waitForSelector('text=Fechas guardadas');
   comprobar(base.escrituras.at(-1).f.estado === 'en-curso', 'con la clase 1 ya pasada el tema queda en curso');
+  comprobar((await p.locator('.panel:has-text("Fechas de 3B") .farol--encendido').count()) === 1, 'el farol de la clase 1 (ya dada) queda encendido en Fechas de 3B');
 
-  // 4. Inicio muestra la próxima clase real: clase 2 de útiles escolares (en 3 días), no colores.
+  // 4. Hoy muestra la próxima clase real: clase 2 de Útiles escolares (en 3 días), no Colores.
   await p.goto(url('/docente'));
-  await p.waitForSelector('text=Clase 2');
-  let txt = await textoProxima(p);
-  comprobar(/Clase 2/.test(txt) && /Útiles escolares/.test(txt) && !/no tiene tema planeado/.test(txt), `Inicio: próxima clase = clase 2 de útiles escolares (${txt.replace(/\s+/g, ' ')})`);
-  comprobar((await p.locator('.panel', { hasText: 'Próxima clase' }).locator('.farol--encendido').count()) === 1, 'Inicio: el farol de la clase 1 (ya dada) está encendido');
-  comprobar((await p.locator('.hoy-clase-panel button:has-text("Proyectar")').count()) === 1, 'Inicio: proyectar el tema de la próxima clase');
+  await p.waitForSelector('.hoy-sigue__hora:has-text("Clase 2")');
+  const sigueProxima = await p.locator('.hoy-sigue').innerText();
+  comprobar(/3B/.test(sigueProxima) && /Clase 2/.test(sigueProxima), `Hoy: próxima clase = Clase 2 (${sigueProxima.replace(/\s+/g, ' ')})`);
+  const hojaProxima = await abrirHojaClase(p, 'Útiles escolares');
+  comprobar(
+    /Clase 2/.test(hojaProxima) && /Útiles escolares/.test(hojaProxima),
+    `hoja Abrir clase: muestra Clase 2 de Útiles escolares (${hojaProxima.replace(/\s+/g, ' ')})`,
+  );
+  comprobar((await p.locator('.hoja-lateral button:has-text("Proyectar")').count()) === 1, 'hoja Abrir clase: botón Proyectar disponible');
+  comprobar(await sinDesborde(p), 'hoja Abrir clase sin desborde a 390');
   await foto(p, '03-inicio-proxima-390');
+  await cerrarHoja(p);
 
-  // 5. Marcar útiles escolares como dado: la próxima pasa a la clase 1 de colores.
+  // 5. Marcar Útiles escolares como dado: la próxima pasa a la clase 1 de Colores.
   await p.goto(url('/docente/planear/escuela'));
   await p.waitForSelector('button:has-text("Marcar como dado")');
   await p.click('button:has-text("Marcar como dado")');
   await p.waitForSelector('text=Marcado como dado');
   comprobar(base.escrituras.at(-1).f.estado === 'hecho', 'marcar como dado guarda el estado hecho');
   await p.goto(url('/docente'));
-  await p.waitForSelector('text=Clase 1');
-  txt = await textoProxima(p);
-  comprobar(/Clase 1/.test(txt) && /Colores/.test(txt), `tras darlo, la próxima es la clase 1 de colores (${txt.replace(/\s+/g, ' ')})`);
+  await p.waitForSelector('.hoy-sigue__hora:has-text("Clase 1")');
+  const hojaSiguiente = await abrirHojaClase(p, 'Colores');
+  comprobar(/Clase 1/.test(hojaSiguiente) && /Colores/.test(hojaSiguiente), `tras darlo, la próxima es la clase 1 de Colores (${hojaSiguiente.replace(/\s+/g, ' ')})`);
+  await cerrarHoja(p);
 
-  // 6. Planear lista las fechas de cada tema.
+  // 5b. Mover/ajustar fecha de Colores a hoy: Hoy actualiza a «Hoy · Clase 1» y el estado a en-curso.
+  await p.goto(url('/docente/planear/colores'));
+  await p.waitForSelector('text=Fechas de 3B');
+  await p.fill('#fechas-g1-1', hoy);
+  await p.click('button:has-text("Guardar fechas")');
+  await p.waitForSelector('text=Fechas guardadas');
+  comprobar(base.escrituras.at(-1).f.clase1 === hoy && base.escrituras.at(-1).f.estado === 'en-curso', 'mover clase 1 a hoy actualiza fecha y estado a en-curso');
+  await p.goto(url('/docente'));
+  await p.waitForSelector('.hoy-sigue__hora:has-text("Hoy · Clase 1")');
+  const hojaHoy = await abrirHojaClase(p, 'Colores');
+  comprobar(/Hoy · Clase 1/.test(hojaHoy) && /Colores/.test(hojaHoy), 'al mover la fecha a hoy, Hoy muestra "Hoy · Clase 1" de Colores');
+  await cerrarHoja(p);
+
+  // 6. Planear refleja los faroles actualizados de cada tema.
   await p.goto(url('/docente/planear'));
-  await p.waitForSelector('button[role="tab"]:has-text("Todo el año")');
-  await p.click('button[role="tab"]:has-text("Todo el año")');
-  await p.waitForSelector('.panel:has-text("Grupo 3B")');
-  const conFechas = await p.locator('.panel', { hasText: 'Grupo 3B' }).innerText();
-  comprobar(/Dado · Clase 1/.test(conFechas) && /Colores[\s\S]*Clase 1: /.test(conFechas), 'Planear: útiles escolares dado y colores con sus fechas');
+  await p.waitForSelector('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
+  await p.click('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
+  await p.waitForSelector('.plan-tema-tarjeta:has-text("Útiles escolares") .farol--encendido');
+  const farolesDado = await p.locator('.plan-tema-tarjeta:has-text("Útiles escolares") .farol--encendido').count();
+  const farolMedioColores = await p.locator('.plan-tema-tarjeta:has-text("Colores") .farol--medio').count();
+  const farolApagadoColores = await p.locator('.plan-tema-tarjeta:has-text("Colores") .farol--apagado').count();
+  const farolesSinFecha = await p.locator('.plan-tema-tarjeta:has-text("Números") .farol--apagado').count();
+  comprobar(
+    farolesDado === 2 && farolMedioColores === 1 && farolApagadoColores === 1 && farolesSinFecha === 2,
+    `Planear: faroles actualizados (Útiles ${farolesDado} encendidos; Colores ${farolMedioColores} medio y ${farolApagadoColores} apagado; Números ${farolesSinFecha} apagados)`,
+  );
+  comprobar(await sinDesborde(p), 'Planear con fechas sin desborde a 390');
   await foto(p, '04-planear-plan-390');
 
-  // 7. Sin red: Inicio sigue mostrando la próxima clase con la última lectura.
+  // 7. Sin red: Hoy sigue mostrando la próxima clase con la última lectura guardada.
   base.caida = true;
   await p.goto(url('/docente'));
-  await p.waitForSelector('text=Próxima clase');
+  await p.waitForSelector('.hoy-sigue__hora:has-text("Hoy · Clase 1")');
   await p.waitForTimeout(800);
-  txt = await textoProxima(p);
-  comprobar(/Colores/.test(txt) && /Clase 1/.test(txt), 'sin red, Inicio muestra la próxima clase guardada');
+  const hojaSinRed = await abrirHojaClase(p, 'Colores');
+  comprobar(/Colores/.test(hojaSinRed) && /Hoy · Clase 1/.test(hojaSinRed), 'sin red, Hoy muestra la próxima clase guardada');
+  await cerrarHoja(p);
   base.caida = false;
 
   comprobar(base.tocaProgreso === 0, 'cambiar el plan no escribe progreso, registro ni estrellas de ningún niño');

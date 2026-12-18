@@ -1,0 +1,82 @@
+{
+ "cuenta-3": {
+  "texto": "¡Tres!",
+  "voz": "anunciador"
+ },
+ "cuenta-2": {
+  "texto": "¡Dos!",
+  "voz": "anunciador"
+ },
+ "cuenta-1": {
+  "texto": "¡Uno!",
+  "voz": "anunciador"
+ },
+ "cuenta-ya": {
+  "texto": "¡Yaaa!",
+  "voz": "anunciador"
+ },
+ "anun-listos": {
+  "texto": "¡Preparados, listos!",
+  "voz": "anunciador"
+ },
+ "anun-meta": {
+  "texto": "¡Llegaste a la meta!",
+  "voz": "anunciador"
+ },
+ "anun-bien": {
+  "texto": "¡Muy bien!",
+  "voz": "anunciador"
+ },
+ "anun-nueva-ronda": {
+  "texto": "¡Vamos con otra ronda!",
+  "voz": "anunciador"
+ },
+ "anun-ultimo": {
+  "texto": "¡Último reto!",
+  "voz": "anunciador"
+ },
+ "anun-tarea": {
+  "texto": "¡Tarea hecha!",
+  "voz": "anunciador"
+ },
+ "goma-hola": {
+  "texto": "¡Hola! Soy Goma. Hoy vamos a jugar y a aprender juntos.",
+  "voz": "goma"
+ },
+ "goma-vamos": {
+  "texto": "¡Vamos! Tú puedes.",
+  "voz": "goma"
+ },
+ "goma-acierto": {
+  "texto": "¡Eso es! ¡Qué bien lo hiciste!",
+  "voz": "goma"
+ },
+ "goma-acierto2": {
+  "texto": "¡Excelente! Sigue así.",
+  "voz": "goma"
+ },
+ "goma-intenta": {
+  "texto": "No pasa nada. Si me equivoco, borro y lo intento otra vez.",
+  "voz": "goma"
+ },
+ "goma-intenta2": {
+  "texto": "Casi. Vamos a intentarlo de nuevo.",
+  "voz": "goma"
+ },
+ "goma-mision": {
+  "texto": "¡Misión cumplida! Estoy muy orgullosa de ti.",
+  "voz": "goma"
+ },
+ "goma-tarea": {
+  "texto": "Tu profe dejó un reto para ti. ¿Vamos?",
+  "voz": "goma"
+ },
+ "goma-despedida": {
+  "texto": "¡Hasta pronto! Aquí te espero para seguir jugando.",
+  "voz": "goma"
+ },
+ "goma-descanso": {
+  "texto": "Descansa un ratico, que lo hiciste muy bien.",
+  "voz": "goma"
+ }
+}

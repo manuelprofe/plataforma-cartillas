@@ -22,6 +22,9 @@ export function PaginaPensum() {
   );
 }
 
+/** Regla de Manuel: toda oración o frase empieza en mayúscula, también la que viene de los datos. */
+const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 const COLOR_PERIODO = ['#e0457b', '#12a594', '#c98f00', '#7c4dd6'];
 
 /** Dos pantallas como en los bocetos 4 y 5: las unidades del periodo y, al tocar una, su tema con cuatro tarjetas. */
@@ -93,10 +96,10 @@ function Tema({ p, u, cartilla, volver }: { p: Pensum; u: Unidad; cartilla: stri
   const [parte, setParte] = useState<Parte | null>(null);
   const dba = (id: string) => p.dba.find((d) => d.id === id)?.texto;
   const tarjetas: { id: Parte; icono: NombreIcono; titulo: string; detalle: string }[] = [
-    { id: 'aprenden', icono: 'materiales', titulo: 'Qué aprenden', detalle: u.temas.length ? `${u.temas.length} temas` : 'el propósito' },
+    { id: 'aprenden', icono: 'materiales', titulo: 'Qué aprenden', detalle: u.temas.length ? `${u.temas.length} temas` : 'El propósito' },
     { id: 'metas', icono: 'meta', titulo: 'Metas', detalle: 'DBA y desempeños' },
-    { id: 'juegos', icono: 'juegos', titulo: 'Juegos 3D', detalle: 'dejar de tarea' },
-    { id: 'imprimir', icono: 'imprimir', titulo: 'Para imprimir', detalle: 'fichas y hojas' },
+    { id: 'juegos', icono: 'juegos', titulo: 'Juegos 3D', detalle: 'Dejar de tarea' },
+    { id: 'imprimir', icono: 'imprimir', titulo: 'Para imprimir', detalle: 'Fichas y hojas' },
   ];
   return (
     <section className="pensum__pantalla">
@@ -122,9 +125,9 @@ function Tema({ p, u, cartilla, volver }: { p: Pensum; u: Unidad; cartilla: stri
         <div className="pensum__detalle-caja" aria-live="polite">
           {parte === 'aprenden' && (
             <>
-              {u.proposito && <p>{u.proposito}</p>}
-              {u.temas.length > 0 && <ul>{u.temas.map((t, i) => <li key={i}>{t}</li>)}</ul>}
-              {u.gramatica && <p>{u.gramatica}</p>}
+              {u.proposito && <p>{mayus(u.proposito)}</p>}
+              {u.temas.length > 0 && <ul>{u.temas.map((t, i) => <li key={i}>{mayus(t)}</li>)}</ul>}
+              {u.gramatica && <p>{mayus(u.gramatica)}</p>}
             </>
           )}
           {parte === 'metas' && (
@@ -136,11 +139,11 @@ function Tema({ p, u, cartilla, volver }: { p: Pensum; u: Unidad; cartilla: stri
                   ))}
                 </ul>
               )}
-              <ul>{u.desempenos.map((d, i) => <li key={i}>{d.replace(/\.$/, '')}.</li>)}</ul>
+              <ul>{u.desempenos.map((d, i) => <li key={i}>{mayus(d.replace(/\.$/, ''))}.</li>)}</ul>
             </>
           )}
-          {parte === 'juegos' && <p>{u.juegos || 'Este tema todavía no tiene juegos.'}</p>}
-          {parte === 'imprimir' && <p>{u.analogo || 'Arme una ficha de este tema desde los materiales.'}</p>}
+          {parte === 'juegos' && <p>{mayus(u.juegos || 'Este tema todavía no tiene juegos.')}</p>}
+          {parte === 'imprimir' && <p>{mayus(u.analogo || 'Arme una ficha de este tema desde los materiales.')}</p>}
         </div>
       )}
       <Enlace ruta={`/docente/planear/tema/${encodeURIComponent(cartilla)}/${encodeURIComponent(u.id)}`} className="boton boton--primario boton--ancho pensum__principal">

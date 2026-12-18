@@ -95,7 +95,8 @@ function Pasos({ cartillaId, previo }: { cartillaId: string; previo?: ReturnType
               <ul className="armar-juego__tipos">
                 {tipos.map((t) => (
                   <li key={t}>
-                    <button type="button" className="armar-actividad" aria-pressed={plantilla === t} onClick={() => setPlantilla(t)}>
+                    <button type="button" className="armar-actividad armar-juego__tipo" aria-pressed={plantilla === t} onClick={() => setPlantilla(t)}>
+                      <img className="armar-juego__portada" src={`/marca/juegos/portadas/${t}.webp`} alt="" width="72" height="72" loading="lazy" decoding="async" />
                       <span className="armar-actividad__nombre">{TIPOS[t].nombre}</span>
                       <span className="armar-actividad__para">{TIPOS[t].hace}</span>
                     </button>
@@ -135,7 +136,10 @@ function Pasos({ cartillaId, previo }: { cartillaId: string; previo?: ReturnType
             <p className={`mensaje${error ? ' mensaje--error' : ''}`} role="status">
               {error}
             </p>
-            <div className="mat-acciones">
+            <div className="mat-acciones armar-juego__barra">
+              <span className="armar-juego__cuenta" aria-live="polite">
+                {elegidas.length} de {MAXIMO} palabras{elegidas.length < MINIMO ? ` · faltan ${MINIMO - elegidas.length}` : ''}
+              </span>
               <Boton variante="primario" icono="guardado" onClick={guardar}>
                 Guardar en Mis juegos
               </Boton>

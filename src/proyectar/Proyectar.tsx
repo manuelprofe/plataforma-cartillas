@@ -2,11 +2,10 @@
 // datos del colegio ni de Supabase, y no muestra el nombre del docente ni su colegio.
 // Rutas: /proyectar (temas) · /proyectar/:tema (menú) · /proyectar/:tema/:material (pantallas) · /proyectar/fin.
 // Solo se proyectan materiales públicos: un material con datos de niños no tiene ruta aquí.
-import { StrictMode, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { StrictMode, useCallback, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { esIdCartilla } from '../cartillas';
-import { navegar, useRuta } from '../navegacion';
-import { marcarProyectando } from '../proyectando';
+import { useRuta } from '../navegacion';
 import { NOMBRE } from '../marca';
 import { Boton, Enlace, Hueco } from '../adultos/base';
 import { Icono, type NombreIcono } from '../adultos/Icono';
@@ -16,6 +15,7 @@ import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
 import { detener, sonar } from '../materiales/sonido';
 import TEXTOS from './textos.json';
+import { Cargando, SinRed, TextoQueCabe, Telon } from './Telon';
 import './proyectar.css';
 
 /** Texto fijo del telón (textos.json) con sus huecos `{nombre}` llenos. */
@@ -110,113 +110,6 @@ function useIndice(cartilla: string) {
     };
   }, [cartilla]);
   return estado.cartilla === cartilla ? estado : {};
-}
-
-// ---------------------------------------------------------------- Telón
-
-interface TelonProps {
-  titulo: string;
-  sub?: string;
-  atras?: { ruta: string; etiqueta: string };
-  ayuda?: boolean;
-  alTecla?: (e: KeyboardEvent) => void;
-  children: ReactNode;
-}
-
-function Telon({ titulo, sub, atras, ayuda, alTecla, children }: TelonProps) {
-  const [confirmar, setConfirmar] = useState(false);
-  const tecla = useRef(alTecla);
-  tecla.current = alTecla;
-  const abierto = useRef(false);
-  abierto.current = confirmar;
-  // Mientras haya telón, este aparato cuenta como "proyectando" para la cortina del docente.
-  useEffect(() => {
-    marcarProyectando();
-    const cada = window.setInterval(marcarProyectando, 60000);
-    return () => window.clearInterval(cada);
-  }, []);
-  useEffect(() => {
-    const f = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return setConfirmar((c) => !c);
-      if (abierto.current) return;
-      if (e.key === ' ' && tecla.current) {
-        // Espacio es del telón (otra vez, cantar o pausar). Si el foco está en un botón, el navegador
-        // también lo "tocaría" al soltar la tecla y la acción se haría dos veces: se suelta el foco
-        // antes. Dejar la tecla pulsada no repite la acción.
-        e.preventDefault();
-        if (e.repeat) return;
-        const foco = document.activeElement;
-        if (foco instanceof HTMLButtonElement || foco instanceof HTMLAnchorElement) foco.blur();
-      }
-      tecla.current?.(e);
-    };
-    window.addEventListener('keydown', f);
-    return () => window.removeEventListener('keydown', f);
-  }, []);
-  useEffect(() => detener, []);
-
-  return (
-    <div className="telon">
-      <header className="telon__cabeza">
-        {atras && (
-          <Enlace ruta={atras.ruta} className="telon__atras">
-            <Icono nombre="anterior" />
-            <span className="sr">{atras.etiqueta}</span>
-          </Enlace>
-        )}
-        <div className="telon__titulo">
-          <h1>{titulo}</h1>
-          {sub && <p className="meta">{sub}</p>}
-        </div>
-        {ayuda && (
-          <p className="telon__teclas" aria-hidden="true">
-            <kbd>Espacio</kbd> otra vez <kbd>D</kbd> despacio <kbd>←</kbd>
-            <kbd>→</kbd> pasar <kbd>Esc</kbd> terminar
-          </p>
-        )}
-        <button type="button" className="telon__terminar" onClick={() => setConfirmar(true)}>
-          <Icono nombre="cerrar" />
-          Terminar
-        </button>
-      </header>
-      {children}
-      {confirmar && (
-        <div className="telon__confirmar" role="dialog" aria-modal="true" aria-labelledby="confirmar-titulo">
-          <div>
-            <h2 id="confirmar-titulo">¿Terminar la proyección?</h2>
-            <div className="acciones">
-              <button type="button" autoFocus className="boton boton--secundario" onClick={() => setConfirmar(false)}>
-                Seguir proyectando
-              </button>
-              <Boton variante="primario" onClick={() => navegar('/proyectar/fin', true)}>
-                Terminar
-              </Boton>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function Cargando() {
-  return (
-    <main className="telon__cuerpo" aria-busy="true">
-      <p role="status">Cargando…</p>
-    </main>
-  );
-}
-
-function SinRed({ alReintentar }: { alReintentar?: () => void }) {
-  return (
-    <main className="telon__cuerpo">
-      <Hueco titulo="No se pudo abrir el tema" texto="Hace falta señal la primera vez, pero las láminas impresas sostienen la clase.">
-        <div>
-          <Boton onClick={alReintentar ?? (() => location.reload())}>Reintentar</Boton>
-        </div>
-      </Hueco>
-    </main>
-  );
 }
 
 // ---------------------------------------------------------------- Selector de materia y grado
@@ -559,7 +452,7 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
           <button type="button" className="deck__lamina" onClick={() => oir(false)} aria-label={`Oír ${d.p.palabra}`}>
             <Visual p={d.p} tam={400} />
             <span className="deck__texto">
-              <span className="deck__palabra">{d.p.palabra}</span>
+              <TextoQueCabe className="deck__palabra" texto={d.p.palabra} />
               {d.p.suena && <span className="deck__suena">{tx('suena', { suena: d.p.suena })}</span>}
             </span>
           </button>
@@ -576,7 +469,7 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
             <p>{d.texto}</p>
           </div>
         )}
-        {d.k === 'titulo' && <h2 className="deck__titulo">{d.texto}</h2>}
+        {d.k === 'titulo' && <h2 className="deck__titulo-caja"><TextoQueCabe className="deck__titulo" texto={d.texto} varias /></h2>}
         {d.k === 'imagenes' && (
           <div className="deck__imagenes">
             {d.titulo && <h2 className="deck__imagenes-tit">{d.titulo}</h2>}

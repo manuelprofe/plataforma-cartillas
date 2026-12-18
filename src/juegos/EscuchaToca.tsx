@@ -7,6 +7,7 @@ import { CierreMision } from './CierreMision';
 import { CuentaPensar, usePensar } from './pensar';
 import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
+import { IcBocina, IcCerrar, IcSiguiente } from './iconos';
 
 const RONDAS = 6;
 const OPCIONES = 3;
@@ -96,7 +97,7 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
     <div className="mision">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {fase !== 'cierre' && (
           <div className="puntos" aria-hidden="true">
@@ -115,10 +116,10 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
             <strong lang={idiomaVoz}>{objetivo.en}</strong>
             {/* En una cartilla en español la palabra ya está en su idioma: no se repite. */}
             {objetivo.es !== objetivo.en && <small>{objetivo.es}</small>}
-            <span className="carta-grande__oir" aria-hidden="true">🔊</span>
+            <span className="carta-grande__oir" aria-hidden="true"><IcBocina /></span>
           </button>
           <button type="button" className="boton-seguir" onClick={siguienteCarta} aria-label="Siguiente">
-            ➜
+            <IcSiguiente />
           </button>
         </main>
       )}
@@ -127,7 +128,7 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
         <main className="jugar">
           <button type="button" className="oir" onClick={repetir} aria-label="Escuchar otra vez">
             <img src={base + imagenGuia} alt="" width="110" height="87" draggable={false} />
-            <span className="oir__onda" aria-hidden="true">🔊</span>
+            <span className="oir__onda" aria-hidden="true"><IcBocina /></span>
           </button>
           <div className={`opciones${pensar.pensando && !resuelta ? ' opciones--pensando' : ''}`}>
             {!resuelta && <CuentaPensar p={pensar} />}

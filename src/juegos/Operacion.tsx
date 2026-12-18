@@ -11,6 +11,7 @@ import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 import './operacion.css';
+import { IcBocina, IcCerrar } from './iconos';
 
 interface Cuenta {
   signo: '+' | '-';
@@ -149,7 +150,7 @@ export function Operacion(props: PropsJuego) {
     <div className="mision">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!cierre && (
           <div className="puntos" aria-hidden="true">
@@ -164,7 +165,7 @@ export function Operacion(props: PropsJuego) {
         <main className="operacion">
           <button type="button" className="oir operacion__oir" onClick={() => { sonar('toque'); preguntar(); }} aria-label="Escuchar otra vez">
             <img src={base + imagenGuia} alt="" width="96" height="76" draggable={false} />
-            <span className="oir__onda" aria-hidden="true">🔊</span>
+            <span className="oir__onda" aria-hidden="true"><IcBocina /></span>
           </button>
 
           <div className="operacion__pizarra" key={indice} aria-label={`${cuenta.a} ${cuenta.signo} ${cuenta.b}`}>

@@ -9,6 +9,7 @@ import { CierreMision } from './CierreMision';
 import { decirAyuda } from './ayuda';
 import { callar, decir, sonar } from '../audio';
 import './contar.css';
+import { IcBocina, IcCerrar, IcListo } from './iconos';
 
 // Un leve giro a cada objeto, siempre el mismo, para que no parezcan una tabla.
 const GIROS = [-6, 4, -2, 7, -5, 3, -8, 5, -3, 6, -4, 2];
@@ -107,7 +108,7 @@ export function ContarToca(props: PropsJuego) {
     <div className="mision">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!cierre && (
           <div className="puntos" aria-hidden="true">
@@ -122,7 +123,7 @@ export function ContarToca(props: PropsJuego) {
         <main className="contar">
           <button type="button" className="oir contar__oir" onClick={repetir} aria-label="Escuchar otra vez">
             <img src={base + imagenGuia} alt="" width="96" height="76" draggable={false} />
-            <span className="oir__onda" aria-hidden="true">🔊</span>
+            <span className="oir__onda" aria-hidden="true"><IcBocina /></span>
           </button>
           <div className={`contar__mesa${grande ? ' contar__mesa--grande' : ''}`} key={indice}>
             {Array.from({ length: ronda.total }, (_, i) => {
@@ -149,7 +150,7 @@ export function ContarToca(props: PropsJuego) {
             })}
           </div>
           <button type="button" className={`contar__listo${resuelta ? ' contar__listo--bien' : ''}`} onClick={listo} disabled={!marcados.length || resuelta} aria-label="Listo">
-            ✓
+            <IcListo />
           </button>
         </main>
       )}

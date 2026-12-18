@@ -454,6 +454,9 @@ try {
     await p.waitForSelector('.casa, .mundo', { timeout: 20000 });
     if (await p.locator('.casa').count()) {
       await p.click('.casa__tarjeta--jugar');
+      // Desde el 17 dic «Jugar» lleva al juego 3D (/mundo/); el mapa 2D sigue en /mapa.
+      await p.waitForURL(/\/mundo\//, { timeout: 20000 });
+      await p.goto(url('/mapa'));
       await p.waitForSelector('.mundo, .camino, .biblioteca', { timeout: 20000 });
     }
     comprobar(ruta(p) === '/mapa', 'Sara entra con su PIN y llega al mapa');

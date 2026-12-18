@@ -19,7 +19,7 @@ async function contexto(navegador, { ancho = 390, alto = 844, progreso = BASE_JU
   return c;
 }
 const listo = (p) => p.waitForSelector('h1, .jugar-invitado, .mundo', { timeout: 10000 });
-const errores = (p) => { const e = []; p.on('pageerror', (x) => e.push(String(x))); p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED|ERR_INTERNET/.test(m.text()) && e.push(m.text())); return e; };
+const errores = (p) => { const e = []; p.route('**/rest/v1/rpc/lista_enlaces_registro', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' })); p.on('pageerror', (x) => e.push(String(x))); p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED|ERR_INTERNET/.test(m.text()) && e.push(m.text())); return e; };
 
 const servidor = await servir();
 const navegador = await chromium.launch();
@@ -53,8 +53,13 @@ try {
     await p.click('.jugar-invitado');
     await p.waitForSelector('.casa', { timeout: 8000 });
     await p.click('.casa__tarjeta--jugar');
+    // Desde el 17 dic «Jugar» lleva al juego 3D (/mundo/); el mapa 2D sigue en /mapa para estas pruebas.
+    await p.waitForURL(/\/mundo\//, { timeout: 15000 });
+    comprobar(new URL(p.url()).pathname.startsWith('/mundo/'), 'jugar lleva al juego 3D (/mundo/)');
+    await p.goBack(); await p.waitForSelector('.casa', { timeout: 15000 });
+    await p.goto(url('/mapa'));
     await p.waitForSelector('.mundo, .camino, .biblioteca', { timeout: 8000 });
-    comprobar(new URL(p.url()).pathname === '/mapa', 'jugar lleva a /mapa');
+    comprobar(new URL(p.url()).pathname === '/mapa', 'el mapa 2D sigue en /mapa');
     await p.goBack(); await p.waitForSelector('.casa');
     await p.goBack(); await p.waitForSelector('.jugar-invitado');
     comprobar(new URL(p.url()).pathname === '/', 'atrás desde el mundo, por la casa, vuelve a la portada');

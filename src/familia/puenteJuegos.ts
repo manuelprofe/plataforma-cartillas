@@ -7,8 +7,11 @@ import { juegosAbiertos } from '../entrada/Quien';
 import { cartillaDe } from '../perfiles';
 import { INVITADO } from '../progreso';
 
-/** Dirección del juego 3D. Cuando la plataforma lo publique será '/juego3d/'. */
-export const URL_JUEGO_3D: string | null = null;
+/** El juego 3D principal vive dentro de este sitio, en /mundo/ (herramientas/incluir_mundo.mjs). Activado el 17 dic por Manuel. */
+export const URL_JUEGO_3D: string | null = '/mundo/';
+
+/** Tareas con motor e ítems propios (no del mundo 3D): siguen mostrando «Muy pronto». */
+const URL_TAREAS_CON_ITEMS: string | null = null;
 
 /** El mundo 3D publicado dentro de este sitio. Solo lo abren las tareas con motor 'juego3d'. */
 export const URL_MUNDO_TAREAS = '/mundo/';
@@ -90,21 +93,19 @@ function gradoNino(nino: NinoPuente | string, cartillaFallback?: string | null):
 
 /** Construye la URL del juego 3D principal con solo el id interno del niño y su grado (nunca el apodo). */
 export function urlJuegoPrincipal3D(nino: NinoPuente | string): string | null {
-  if (!URL_JUEGO_3D) return null;
-  const params = new URLSearchParams({ nino: idNino(nino) });
-  const grado = gradoNino(nino);
-  if (grado !== null) params.set('grado', String(grado));
-  return `${URL_JUEGO_3D}?${params.toString()}`;
+  // El 3D lee la sesión compartida (pc_aparato_v1 + pc_nino_activo_v1): no necesita nada en la URL.
+  void nino;
+  return URL_JUEGO_3D;
 }
 
 /** Construye la URL del juego 3D para una tarea (nino, grado y tarea; los ítems nunca viajan en la URL). */
 export function urlTareaJuego3D(tarea: TareaPuente, nino: NinoPuente | string): string | null {
-  if (!URL_JUEGO_3D) return null;
+  if (!URL_TAREAS_CON_ITEMS) return null;
   const params = new URLSearchParams({ nino: idNino(nino) });
   const grado = gradoNino(nino, tarea.cartillaId);
   if (grado !== null) params.set('grado', String(grado));
   params.set('tarea', tarea.id);
-  return `${URL_JUEGO_3D}?${params.toString()}`;
+  return `${URL_TAREAS_CON_ITEMS}?${params.toString()}`;
 }
 
 /**
@@ -120,11 +121,12 @@ export function abrirJuegoPrincipal(
     onCerrado?: () => void;
   },
 ): ResultadoPuente {
-  if (!puedeAbrirJuegos()) {
+  const url = urlJuegoPrincipal3D(nino);
+  // El juego 3D está abierto aunque los juegos cortos sigan cerrados al público.
+  if (!url && !puedeAbrirJuegos()) {
     opciones?.onCerrado?.();
     return { tipo: 'cerrado' };
   }
-  const url = urlJuegoPrincipal3D(nino);
   if (url) {
     location.assign(url);
     return { tipo: 'juego-3d', url };
@@ -223,18 +225,13 @@ export function abrirJuegoOContinuar(
     onCerrado?: () => void;
   },
 ): ResultadoPuente {
+  // Con el 3D activo el niño siempre entra al 3D (sus misiones viven allá, no las locales a medias).
+  if (urlJuegoPrincipal3D(nino)) return abrirJuegoPrincipal(nino, opciones);
   if (!puedeAbrirJuegos()) {
     opciones?.onCerrado?.();
     return { tipo: 'cerrado' };
   }
   if (misionPendiente) {
-    const url = urlJuegoPrincipal3D(nino);
-    if (url) {
-      const separador = url.includes('?') ? '&' : '?';
-      const urlConMision = `${url}${separador}mision=${encodeURIComponent(misionPendiente.id)}`;
-      location.assign(urlConMision);
-      return { tipo: 'juego-3d', url: urlConMision };
-    }
     if (opciones?.onContinuarMision) {
       opciones.onContinuarMision(misionPendiente.id);
       return { tipo: 'mision-local', misionId: misionPendiente.id };
@@ -269,16 +266,12 @@ export function abrirTareaJuego(
 
   // Tarea que dejó el docente con un juego del mundo 3D: se abre /mundo/ y el 3D muestra el reto.
   if (esTarea3DDelDocente(tarea)) {
-    if (!puedeAbrirJuegos()) {
-      opciones?.onCerrado?.();
-      return { tipo: 'cerrado' };
-    }
     location.assign(URL_MUNDO_TAREAS);
     return { tipo: 'juego-3d', url: URL_MUNDO_TAREAS };
   }
 
   const esTarea3D = Boolean(tarea.motor && Array.isArray(tarea.items));
-  if (esTarea3D && URL_JUEGO_3D) {
+  if (esTarea3D && URL_TAREAS_CON_ITEMS) {
     if (!puedeAbrirJuegos()) {
       opciones?.onCerrado?.();
       return { tipo: 'cerrado' };

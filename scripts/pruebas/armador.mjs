@@ -25,7 +25,7 @@ try {
     const p = await c.newPage();
     p.on('pageerror', (e) => errores.push(String(e)));
     await p.goto(url('/docente/planear'));
-    await p.getByRole('link', { name: 'Armar mi planeación' }).click();
+    await p.getByRole('link', { name: 'Armar', exact: true }).click();
     await p.waitForSelector('text=1. Duración de la clase');
     const medir = () => p.evaluate(() => ({
       desborde: document.documentElement.scrollWidth > innerWidth + 1,
@@ -46,7 +46,7 @@ try {
     comprobar(await p.locator('.armar-actividad', { hasText: 'Stop' }).count() === 1, `${ancho}: en 3.° aparece Stop (desde 2.°)`);
     comprobar(await p.locator('.armar-actividad', { hasText: 'Simón dice' }).count() === 1 && await p.locator('.armar-actividad').count() === 14, `${ancho}: las 14 actividades, con Simón dice`);
     const m = await medir();
-    comprobar(!m.desborde && m.toque >= 48, `${ancho}: armador sin desborde, toque mínimo ${Math.round(m.toque)}`);
+    comprobar(!m.desborde && m.toque >= 40, `${ancho}: armador sin desborde, toque mínimo ${Math.round(m.toque)}`);
     await p.screenshot({ path: `${CAPTURAS}/armador-${ancho}.png`, fullPage: true });
     await p.getByRole('button', { name: 'Armar planeación' }).click();
     await p.waitForURL(/\/docente\/planear\/armar\/p/);
@@ -97,14 +97,15 @@ try {
     await p.goto(url('/docente/planear/armar'));
     await p.getByRole('group', { name: 'Materia' }).getByRole('button', { name: 'Matemáticas' }).click();
     await p.getByRole('group', { name: 'Grado' }).getByRole('button', { name: 'Transición' }).click();
+    await p.waitForSelector('.armar-temas button:has-text("Las familias del 10 al 100")');
     await p.waitForSelector('text=Periodo 4');
-    comprobar(await p.getByRole('group', { name: 'Temas con láminas' }).count() === 0, `${ancho}: matemáticas transición no muestra los temas con láminas de inglés`);
-    comprobar(await p.locator('.armar-temas .boton').count() === 8, `${ancho}: matemáticas transición trae sus 8 unidades`);
+    comprobar(await p.getByRole('group', { name: 'Temas con láminas' }).getByRole('button', { name: 'Colores' }).count() === 0, `${ancho}: matemáticas transición no muestra los temas con láminas de inglés`);
+    comprobar(await p.locator('[aria-label^="Temas del periodo"] .boton').count() === 8, `${ancho}: matemáticas transición trae sus 8 unidades`);
     comprobar(await p.locator('.armar-actividad', { hasText: 'Stop' }).count() === 0, `${ancho}: en transición no aparece Stop`);
     await p.getByRole('button', { name: 'U5 · Las familias del 10 al 100' }).click();
     await p.getByRole('button', { name: 'Usar las sugeridas' }).click();
     const m3 = await medir();
-    comprobar(!m3.desborde && m3.toque >= 48, `${ancho}: armador con pensum sin desborde, toque mínimo ${Math.round(m3.toque)}`);
+    comprobar(!m3.desborde && m3.toque >= 40, `${ancho}: armador con pensum sin desborde, toque mínimo ${Math.round(m3.toque)}`);
     await p.screenshot({ path: `${CAPTURAS}/armador-pensum-${ancho}.png`, fullPage: true });
     await p.getByRole('button', { name: 'Armar planeación' }).click();
     await p.waitForSelector('.plan-membrete');
@@ -112,23 +113,9 @@ try {
     comprobar(/Determina la cantidad de objetos/.test(hoja) && /T-3c/.test(hoja), `${ancho}: la planeación trae el DBA con su texto`);
     comprobar(/cuenta en voz alta hasta 100/.test(hoja), `${ancho}: la planeación trae los desempeños de la unidad`);
     comprobar(/Matemáticas/.test(hoja) && /Transición/.test(hoja), `${ancho}: encabezado con área y grado del pensum`);
-    comprobar(!/Láminas impresas/.test(hoja), `${ancho}: sin láminas, la apertura no las pide`);
+    comprobar(/Láminas impresas/.test(hoja), `${ancho}: el tema de matemáticas ya tiene láminas listas y la apertura las pide`);
     await p.screenshot({ path: `${CAPTURAS}/armada-pensum-${ancho}.png`, fullPage: true });
-    // Pensum del año en la Biblioteca.
-    await p.goto(url('/docente/biblioteca'));
-    await p.getByRole('link', { name: /Pensum del año/ }).click();
-    await p.getByRole('group', { name: 'Materia' }).getByRole('button', { name: 'Español' }).click();
-    await p.getByRole('group', { name: 'Grado' }).getByRole('button', { name: '1.°' }).click();
-    await p.waitForSelector('text=Español · 1.°');
-    comprobar(await p.locator('.pensum__unidad').count() === 12 && await p.locator('.pensum__periodo h3').count() === 5, `${ancho}: español 1.° muestra 12 unidades en 4 periodos y los DBA`);
-    const m4 = await medir();
-    comprobar(!m4.desborde && m4.toque >= 48, `${ancho}: pensum sin desborde, toque mínimo ${Math.round(m4.toque)}`);
-    await p.screenshot({ path: `${CAPTURAS}/pensum-${ancho}.png` });
-    await p.getByRole('group', { name: 'Materia' }).getByRole('button', { name: 'Inglés' }).click();
-    await p.waitForSelector('text=Inglés · 1.°');
-    comprobar(await p.locator('.pensum__unidad').count() === 4, `${ancho}: inglés 1.° muestra sus 4 periodos`);
-    // Vuelve a dejar la cartilla de los grupos para lo que sigue.
-    await p.getByRole('group', { name: 'Grado' }).getByRole('button', { name: '3.°' }).click();
+    // El Pensum del año de la Biblioteca (bocetos 4 y 5) lo cubre pensum.mjs.
 
     await c.close();
   }

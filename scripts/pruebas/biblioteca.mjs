@@ -35,9 +35,9 @@ try {
     }
     await p.waitForURL(/\/docente\/biblioteca$/);
     comprobar(true, `${ancho}: acceso a la biblioteca desde ${ancho < 1024 ? 'Más' : 'el menú lateral'}`);
-    await p.waitForSelector('a[href$="/doc/calcomanias"]');
-    const histTexto = await p.locator('a[href$="/docente/biblioteca/historia"]').innerText();
-    comprobar(/La historia/.test(histTexto) && /escenas/.test(histTexto) && histTexto.trim().split('\n').length >= 3 && (await p.locator('a[href*="/docente/biblioteca/doc/"]').count()) === 4, `${ancho}: la portada toma la historia y los fundamentos de la cartilla`);
+    await p.waitForSelector('a[href$="/docente/biblioteca/doc/fundamentacion"]');
+    const enlacesPortada = await p.locator('main a').evaluateAll((l) => l.map((x) => x.getAttribute('href')));
+    comprobar(['/docente/biblioteca/pensum', '/docente/biblioteca/recursos', '/docente/biblioteca/laminas', '/docente/biblioteca/estrategias', '/docente/biblioteca/doc/fundamentacion'].every((h) => enlacesPortada.includes(h)), `${ancho}: la portada es un tablero con Pensum, Recursos, Láminas, Estrategias y Fundamentación`);
     const imgsRotas = await p.evaluate(() => [...document.querySelectorAll('main img')].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
     comprobar(imgsRotas.length === 0, `${ancho}: ilustraciones 3D de biblioteca cargan sin errores (${imgsRotas.join(', ')})`);
     await p.screenshot({ path: `${CAPTURAS}/bib-${ancho}-inicio.png`, fullPage: true });
@@ -85,10 +85,10 @@ try {
 
     await ir('/docente/biblioteca/actividades');
     const todas = await p.locator('.bib-actividad').count();
-    comprobar(todas === 20, `${ancho}: 20 actividades (${todas})`);
-    await p.locator('select').first().selectOption({ index: 1 });
+    comprobar(todas === 13, `${ancho}: 13 estrategias (${todas})`);
+    await p.getByRole('searchbox', { name: 'Buscar estrategias para el aula' }).fill('juego');
     const filtradas = await p.locator('.bib-actividad').count();
-    comprobar(filtradas > 0 && filtradas < todas, `${ancho}: filtro por nivel (${filtradas})`);
+    comprobar(filtradas > 0 && filtradas < todas, `${ancho}: la búsqueda filtra (${filtradas})`);
     comprobar(await p.locator('.bib-fases script, .bib-fases [onclick]').count() === 0, `${ancho}: fases saneadas`);
     comprobar(!(await desborda(p)), `${ancho}: actividades sin desborde`);
     await p.screenshot({ path: `${CAPTURAS}/bib-${ancho}-actividades.png` });
@@ -110,7 +110,7 @@ try {
     await ir('/docente');
     if (ancho < 1024) {
       const tabs = await p.locator('nav.pestanas a:visible').allInnerTexts();
-      comprobar(tabs.join(',') === 'Hoy,Grupo,Cartillas,Más', `${ancho}: 4 botones fijos abajo en celular (${tabs.join(', ')})`);
+      comprobar(tabs.join(',') === 'Hoy,Grupo,Planear,Más', `${ancho}: 4 botones fijos abajo en celular (${tabs.join(', ')})`);
     } else {
       comprobar(await p.locator('nav.pestanas').getByRole('link', { name: /Biblioteca/ }).isVisible(), `${ancho}: Biblioteca está en el menú lateral`);
     }

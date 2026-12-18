@@ -165,3 +165,12 @@ plataforma puede empezar a contar (y aun aplicada, no cuenta nada hasta que se a
     Sin ella la plataforma sigue igual y el tablero de «Uso» del dueño avisa que falta aplicarla.
 34. Para activar el conteo, después de aplicar la 031 y publicar la política: cambiar `ENCENDIDO` a `true`
     en `src/uso/config.ts` y publicar. Para apagarlo en cualquier momento basta ponerlo en `false`.
+
+## Migración 030 (código único por niño; reemplaza al borrador 026)
+
+Va después de la 025. **No la aplique antes de aprobar el párrafo de privacidad sobre iniciales y código** (ver
+`docs/plan/coordinacion/2026-12-17-pendientes.md`); con nombres inventados se puede probar sin problema.
+
+35. **SQL Editor** → New query → pegar todo `supabase/migraciones/030-codigo-unico-por-nino.sql` → Run. Es idempotente y no
+    borra ni reescribe datos. Probada en local con `supabase/prueba_030.sql` (111 comprobaciones). Falta la pantalla de
+    ingreso por código y las tarjetas, que se hacen cuando la 030 esté aplicada y se pueda probar contra datos reales.

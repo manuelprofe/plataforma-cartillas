@@ -63,8 +63,9 @@ try {
     comprobar(menor >= 44, `${ancho}: botones de la casa de 44 px o más (${Math.round(menor)})`);
     await p.screenshot({ path: `${CAPTURAS}/casa-nino-${ancho}.png` });
     await p.click('.casa__tarjeta--jugar');
-    await p.waitForSelector('.mundo, .camino, .biblioteca, .escoger, .nino', { timeout: 15000 });
-    comprobar(!(await p.locator('.casa').count()), `${ancho}: "Jugar" sale de la casa hacia el juego`);
+    // Desde el 17 dic «Jugar» lleva al juego 3D (/mundo/).
+    await p.waitForURL(/\/mundo\//, { timeout: 15000 });
+    comprobar(new URL(p.url()).pathname.startsWith('/mundo/'), `${ancho}: "Jugar" sale de la casa hacia el juego 3D`);
     comprobar(!errores.length, `${ancho}: sin errores (${errores.join(' | ')})`);
     await c.close();
   }

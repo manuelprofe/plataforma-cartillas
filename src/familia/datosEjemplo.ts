@@ -14,7 +14,8 @@ export interface ContenidoTareaJuego {
 export interface TareaJuego {
   id: string;
   titulo: string;
-  materia: 'Matemáticas' | 'Español' | 'Inglés' | 'Artística';
+  /** 'Mundo 3D' en las tareas con juego 3D cuando el id no dice la materia. */
+  materia: 'Matemáticas' | 'Español' | 'Inglés' | 'Artística' | 'Mundo 3D';
   tema: string;
   cartilla_id: string;
   mision_id: string | null;
@@ -93,6 +94,7 @@ export const NOMBRE_MOTOR: Record<string, string> = {
   silabas: 'Armar palabras',
   memoria: 'Parejas y memoria',
   escucha: 'Escuchar y elegir',
+  juego3d: 'Juego en el mundo 3D',
 };
 
 export function etiquetaMotor(motor: string): string {

@@ -89,7 +89,8 @@ export const guardado = (pagina) => pagina.evaluate((k) => JSON.parse(localStora
 export async function alMapa(pagina) {
   await pagina.click('.jugar-invitado');
   await pagina.waitForSelector('.casa', { timeout: 8000 });
-  await pagina.click('.casa__tarjeta--jugar');
+  // Desde el 17 dic «Jugar» lleva al juego 3D (/mundo/), que estas pruebas no cargan: el mapa 2D sigue en /mapa.
+  await pagina.goto(new URL('/mapa', pagina.url()).href);
   await pagina.waitForSelector('.mundo, .camino, .biblioteca', { timeout: 8000 });
   await pagina.waitForTimeout(900);
   await cerrarCharla(pagina);
@@ -111,6 +112,8 @@ export async function entrarAMision(pagina, titulo) {
   await pagina.waitForSelector('.dialogo', { timeout: 60000 });
   await cerrarCharla(pagina);
   await pagina.waitForSelector('.mision', { timeout: 8000 });
+  // Las plantillas se cargan al abrir la misión (carga diferida): se espera a que el juego pinte algo.
+  await pagina.waitForFunction(() => document.querySelector('.mision')?.children.length > 0, null, { timeout: 15000 });
   await pagina.waitForTimeout(1000);
 }
 

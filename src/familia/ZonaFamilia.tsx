@@ -622,8 +622,14 @@ function BloqueTareasImprimir({
                 <div className="tareas-imp__metas">
                   <span className="tareas-imp__chip">{t.materia}</span>
                   <span className="tareas-imp__chip tareas-imp__chip--suave">
-                    {etiquetaMotor(t.contenido.motor)} · {t.contenido.items.length}{' '}
-                    {t.contenido.items.length === 1 ? 'punto' : 'puntos'}
+                    {t.contenido.motor === 'juego3d' ? (
+                      etiquetaMotor(t.contenido.motor)
+                    ) : (
+                      <>
+                        {etiquetaMotor(t.contenido.motor)} · {t.contenido.items.length}{' '}
+                        {t.contenido.items.length === 1 ? 'punto' : 'puntos'}
+                      </>
+                    )}
                   </span>
                   {t.hecha && (
                     <span className="tareas-imp__chip tareas-imp__chip--hecha">

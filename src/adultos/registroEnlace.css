@@ -1,0 +1,13 @@
+/* Registro de docentes por enlace: el código se lee con claridad y se parte en tres grupos. */
+.codigo-registro {
+  font-family: var(--f-titulo, inherit);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Toques de 48 px y el mismo ritmo vertical dentro de la caja de entrada y de la tarjeta del coordinador. */
+.registro-enlace { display: flex; flex-direction: column; gap: var(--e-4); min-width: 0; }
+.registro-enlace .boton { min-height: 48px; }
+.registro-enlace .pregunta .boton { min-height: 48px; }

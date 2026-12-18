@@ -128,3 +128,26 @@ Al terminar, avisar en el chat qué pasos quedaron hechos y si alguno dio error 
 26. **SQL Editor** → New query → pegar todo `supabase/migraciones/020-cortar-aparatos.sql` → Run.
     Probada en local (`supabase/prueba_local.sql`, 193 comprobaciones). Con ella, desactivar un colegio
     o archivar un grupo también corta a los celulares de niños que ya habían entrado; el avance queda.
+
+## Migración 029 (registro de docentes por enlace; la 026 sigue reservada)
+
+27. **SQL Editor** → New query → pegar todo `supabase/migraciones/029-registro-por-enlace.sql` → Run. Debe terminar
+    mostrando `enlaces_registro = 0`. Va después de la 019 y no cambia nada de lo que ya funciona: amplía el gancho del
+    paso 5 y la aceptación de invitaciones. Probada en local con `supabase/prueba_029.sql` (98 comprobaciones). Para
+    deshacerla, al final del archivo están las sentencias que restauran las dos funciones y borran la tabla.
+28. **Authentication → Hooks → Before User Created**: no hay que cambiar nada, porque sigue siendo
+    `public.antes_de_crear_usuario` (la 029 la reemplaza por dentro). Solo comprobar que sigue activado.
+29. **Authentication → URL Configuration**: la Redirect URL `https://cuadernodegoma.pages.dev/adultos/**` del paso 8 ya
+    cubre `/adultos`, que es donde vuelve el correo de confirmación del registro. No hay que agregar otra.
+30. **Authentication → Sign In / Providers → Email**: "Confirm email" debe seguir **activado** (paso 6). Sin eso, el
+    docente entraría con un correo que no es suyo.
+31. **Crear el colegio y su enlace** (con el sitio ya publicado con esta versión): entrar como dueño → Colegios → crear el
+    colegio de prueba (o abrirlo) → tarjeta **Enlace de registro** → elegir duración y cupo → **Crear enlace** → **Copiar
+    enlace** y compartirlo con los profes (por ejemplo por el grupo de WhatsApp). Cada profe abre el enlace, escribe nombre,
+    correo y contraseña, acepta la política y confirma su correo; entra como docente de ese colegio. El coordinador del
+    colegio ve la misma tarjeta y puede crear otro enlace o desactivar el vigente.
+32. **Límite de correos (importante para la semana de pruebas)**: según la documentación de Supabase, el correo incorporado
+    (sin SMTP propio) envía como máximo **2 correos por hora en todo el proyecto**. Cada registro por enlace manda un
+    correo de confirmación, así que con varios profes a la vez el tercero en adelante verá "se pidieron muchos correos
+    seguidos". **Sí afecta**: antes de compartir el enlace hay que configurar el SMTP propio del paso 10 (con SMTP propio el
+    límite lo fija el proyecto y se puede subir en Authentication → Rate Limits). No se propone apagar la confirmación.

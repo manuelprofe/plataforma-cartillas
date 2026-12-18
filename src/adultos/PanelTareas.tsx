@@ -3,6 +3,7 @@
 // Si la base todavía no tiene la migración 016, el panel lo dice en una línea y no hace nada más.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Boton, Panel, Vacio } from './base';
+import { Icono } from './Icono';
 import { CampoOpciones, Confirmar, textoAccion, useCarga } from './comun';
 import { cartillaDeGrupo, cargarGrupos, hoyCo, type GrupoDoc, type Nino } from './docente';
 import { fechaCorta } from './docenteComun';
@@ -75,8 +76,9 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
       ) : (
         <ul className="lista">
           {tareas.datos.map((t) => {
-            const j = juegoDe(t);
-            const c = sala.datos?.find((x) => x.id === t.cartilla_id);
+            const j = t.juego3d ? undefined : juegoDe(t);
+            const c = t.juego3d ? undefined : sala.datos?.find((x) => x.id === t.cartilla_id);
+            const nombre = t.juego3d ? t.juego3d.titulo : (j?.titulo ?? t.mision_id);
             const vigente = abierta(t, hoy);
             const abiertaAqui = abiertaId === t.id;
             const si = ninos.filter((n) => t.hicieron.includes(n.id));
@@ -85,11 +87,13 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
               <li key={t.id} className="tarea">
                 <button type="button" className="tarea__fila" aria-expanded={abiertaAqui} onClick={() => setAbiertaId(abiertaAqui ? '' : t.id)}>
                   <span className="tarea__dibujo" aria-hidden="true">
+                    {t.juego3d && <Icono nombre="juegos" tam={28} />}
                     {j?.icono && <img src={rutaCartilla(t.cartilla_id) + j.icono} alt="" width="32" height="32" loading="lazy" />}
                   </span>
                   <span className="fila__texto">
-                    <span>{j?.titulo ?? t.mision_id}</span>
+                    <span>{nombre}</span>
                     <span className="meta">
+                      {t.juego3d ? 'Juego 3D · ' : ''}
                       {c ? `${c.materia} · ` : ''}
                       {t.hasta ? (vigente ? `entrega ${fechaCorta(t.hasta)}` : `venció el ${fechaCorta(t.hasta)}`) : 'sin fecha de entrega'}
                     </span>
@@ -102,15 +106,20 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
                 {abiertaAqui && (
                   <div className="tarea__detalle">
                     <p>
-                      <strong>Ya la jugaron:</strong> {si.length ? si.map((n) => n.apodo).join(', ') : 'todavía nadie.'}
+                      <strong>Ya la jugaron:</strong>{' '}
+                      {si.length ? si.map((n) => { const r = t.resultados?.[n.id]; return r ? `${n.apodo} (${r.aciertos} de ${r.total})` : n.apodo; }).join(', ') : 'todavía nadie.'}
                     </p>
                     {no.length > 0 && (
                       <p>
                         <strong>Todavía no:</strong> {no.map((n) => n.apodo).join(', ')}
                       </p>
                     )}
-                    <p className="meta">Cuenta solo lo jugado desde el {fechaCorta(t.desde)}, con la cuenta del niño, así que lo que hagan sin cuenta no aparece.</p>
-                    <Quitar id={t.id} titulo={j?.titulo ?? 'esta tarea'} sinRed={sinRed} alListo={tareas.recargar} />
+                    {t.juego3d ? (
+                      <p className="meta">Cuenta lo que los niños hicieron en el juego 3D con su código y su PIN; el resultado muestra los aciertos de su mejor intento.</p>
+                    ) : (
+                      <p className="meta">Cuenta solo lo jugado desde el {fechaCorta(t.desde)}, con la cuenta del niño, así que lo que hagan sin cuenta no aparece.</p>
+                    )}
+                    <Quitar id={t.id} titulo={t.juego3d ? nombre : (j?.titulo ?? 'esta tarea')} sinRed={sinRed} alListo={tareas.recargar} />
                   </div>
                 )}
               </li>

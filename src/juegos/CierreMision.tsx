@@ -7,7 +7,12 @@ import { useEffect, useRef, useState } from 'react';
 import type { Mision } from '../tipos';
 import { fijarAutoevaluacion, registrarMision, type Premio } from '../progreso';
 import { sonar } from '../audio';
-import { IcPulgar, IcSiguiente } from './iconos';
+import { ArrowRight, ThumbsUp } from '@phosphor-icons/react';
+
+// Íconos importados uno a uno (no desde ./iconos) para que el cierre no arrastre al resto del paquete de íconos a la portada.
+const P = { size: '1em', weight: 'bold', 'aria-hidden': true } as const;
+const IcPulgar = () => <ThumbsUp {...P} />;
+const IcSiguiente = () => <ArrowRight {...P} />;
 
 interface Props {
   mision: Mision;

@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boceto 2: Pensum del año</title>
+<style>
+:root{--t:#1f3866;--f:#fdf6e8;--l:#e3e4e8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Outfit,system-ui,sans-serif;background:var(--f);color:#1d2433;padding:14px;max-width:720px;margin-inline:auto}
+h1{font-size:24px;margin:4px 0 10px;color:var(--t)}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sel button{min-height:56px;border-radius:16px;border:2px solid var(--l);background:#fff;font:700 17px Outfit,sans-serif;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--t)}
+.sel small{display:block;font-weight:600;font-size:12px;color:#6a7388}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#eee7d6;border-radius:18px;padding:6px;margin-bottom:14px}
+.tabs button{min-height:52px;border:0;border-radius:14px;background:transparent;font:800 17px Outfit,sans-serif;color:#6a7388}
+.tabs .on{background:var(--t);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.u{background:#fff;border-radius:20px;border:2px solid var(--l);margin-bottom:12px;overflow:hidden}
+.u>header{display:flex;gap:12px;align-items:center;padding:14px}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#e7f7f4;flex:none}
+.u h2{font-size:18px;margin:0;line-height:1.2}.u header p{margin:2px 0 0;font-size:14px;color:#4a5468}
+.grupos{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--l)}
+.grupos button{min-height:72px;border:0;border-right:2px solid var(--l);background:#fff;display:grid;place-items:center;gap:2px;font:700 14px Outfit,sans-serif;color:var(--t);padding:8px 4px}
+.grupos button:last-child{border-right:0}.grupos b{font-size:24px;line-height:1}.grupos small{font-weight:600;color:#6a7388;font-size:12px}
+.go{display:block;margin:0;min-height:52px;width:100%;border:0;background:var(--t);color:#fff;font:800 16px Outfit,sans-serif}
+.nota{margin-top:14px;font-size:14px;color:#4a5468}
+</style>
+<h1>Pensum del año</h1>
+<div class="sel"><button>🔢 <span>Matemáticas<small>Materia</small></span> ▾</button><button>3.° <span>Tercero<small>Grado</small></span> ▾</button></div>
+<div class="tabs"><button class="on">P1</button><button>P2</button><button>P3</button><button>P4</button></div>
+<div class="u"><header><div class="ic">🧮</div><div><h2>Números hasta 10 000</h2><p>Leer, escribir y comparar números grandes.</p></div></header>
+<div class="grupos"><button><b>📚</b>Qué aprenden<small>4 temas</small></button><button><b>🎯</b>Metas<small>DBA y desempeños</small></button><button><b>🎮</b>Para la clase<small>5 juegos · 3 fichas</small></button></div>
+<button class="go">Abrir materiales del tema</button></div>
+<div class="u"><header><div class="ic">➕</div><div><h2>Sumas y restas</h2><p>Resolver problemas con reagrupación.</p></div></header>
+<div class="grupos"><button><b>📚</b>Qué aprenden<small>5 temas</small></button><button><b>🎯</b>Metas<small>DBA y desempeños</small></button><button><b>🎮</b>Para la clase<small>4 juegos · 4 fichas</small></button></div>
+<button class="go">Abrir materiales del tema</button></div>
+<p class="nota">Menos cosas a la vez: dos selectores (materia y grado se eligen en una hoja), pestañas de periodo, y cada unidad muestra solo título y una frase. Los tres cuadros abren su detalle en una hoja lateral; «Para la clase» incluye «Dejar de tarea en 3D». Un solo botón grande por unidad.</p>

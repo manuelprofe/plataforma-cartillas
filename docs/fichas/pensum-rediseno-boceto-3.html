@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boceto 3: Pensum</title>
+<style>
+:root{--t:#1f3866;--f:#fdf6e8;--l:#e3e4e8}*{box-sizing:border-box}
+body{margin:0;font:16px/1.3 Outfit,system-ui,sans-serif;background:var(--f);color:#1d2433;padding:10px 12px 84px;max-width:760px;margin-inline:auto}
+.top{position:sticky;top:0;background:var(--f);padding:6px 0 8px;z-index:3}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sel button{min-height:48px;border-radius:14px;border:2px solid var(--l);background:#fff;font:800 16px Outfit,sans-serif;color:var(--t);display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#eee7d6;border-radius:16px;padding:5px}
+.tabs button{min-height:48px;border:0;border-radius:12px;background:transparent;font:800 16px Outfit,sans-serif;color:#6a7388}.tabs .on{background:var(--t);color:#fff}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;margin-top:6px}
+.u{background:#fff;border-radius:18px;border:2px solid var(--l);overflow:hidden}
+.cab{display:flex;gap:10px;align-items:center;padding:10px 10px 10px 12px}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#e7f7f4;flex:none}
+.tx{flex:1;min-width:0}.u h2{font-size:16px;margin:0}.u p{margin:1px 0 0;font-size:13px;color:#4a5468;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{min-height:48px;border:0;border-radius:14px;background:var(--t);color:#fff;font:800 14px Outfit,sans-serif;padding:0 12px;flex:none}
+.grupos{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--l)}
+.grupos button{min-height:48px;border:0;border-right:2px solid var(--l);background:#fff;display:flex;gap:6px;align-items:center;justify-content:center;font:700 13px Outfit,sans-serif;color:var(--t);padding:4px}.grupos button:last-child{border:0}.grupos b{font-size:18px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--l);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px}
+.barra a{min-height:48px;border-radius:14px;display:grid;place-items:center;font:800 15px Outfit,sans-serif}.b1{background:var(--t);color:#fff}.b2{border:2px solid var(--t);color:var(--t)}
+</style>
+<div class="top"><div class="sel"><button>🔢 Matemáticas ▾</button><button>Tercero ▾</button></div>
+<div class="tabs"><button class="on">P1</button><button>P2</button><button>P3</button><button>P4</button></div></div>
+<div class="rej"><div class="u"><div class="cab"><div class="ic">🧮</div><div class="tx"><h2>Números hasta 10 000</h2><p>Leer, escribir y comparar.</p></div><button class="go" aria-label="Abrir materiales">Materiales ›</button></div>
+<div class="grupos"><button><b>📚</b>4 temas</button><button><b>🎯</b>Metas</button><button><b>🎮</b>5 juegos 3D</button></div></div><div class="u"><div class="cab"><div class="ic">➕</div><div class="tx"><h2>Sumas y restas</h2><p>Problemas con reagrupación.</p></div><button class="go" aria-label="Abrir materiales">Materiales ›</button></div>
+<div class="grupos"><button><b>📚</b>5 temas</button><button><b>🎯</b>Metas</button><button><b>🎮</b>4 juegos 3D</button></div></div><div class="u"><div class="cab"><div class="ic">✖️</div><div class="tx"><h2>Multiplicación</h2><p>Tablas y problemas de grupos.</p></div><button class="go" aria-label="Abrir materiales">Materiales ›</button></div>
+<div class="grupos"><button><b>📚</b>4 temas</button><button><b>🎯</b>Metas</button><button><b>🎮</b>6 juegos 3D</button></div></div><div class="u"><div class="cab"><div class="ic">📏</div><div class="tx"><h2>Medidas de longitud</h2><p>Metro, centímetro y estimar.</p></div><button class="go" aria-label="Abrir materiales">Materiales ›</button></div>
+<div class="grupos"><button><b>📚</b>3 temas</button><button><b>🎯</b>Metas</button><button><b>🎮</b>3 juegos 3D</button></div></div><div class="u"><div class="cab"><div class="ic">🔷</div><div class="tx"><h2>Figuras y simetría</h2><p>Reconocer, dibujar y doblar.</p></div><button class="go" aria-label="Abrir materiales">Materiales ›</button></div>
+<div class="grupos"><button><b>📚</b>3 temas</button><button><b>🎯</b>Metas</button><button><b>🎮</b>4 juegos 3D</button></div></div></div>
+<div class="barra"><a class="b1">Armar planeación</a><a class="b2">Imprimir</a></div></html>

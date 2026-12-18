@@ -256,7 +256,7 @@ try {
     await p.waitForSelector('h1:has-text("Mis grupos")');
     // La lista llega después del título: se espera a que cargue antes de leerla.
     await p.waitForSelector('text=Todavía no tiene grupos').catch(() => {});
-    comprobar((await texto(p)).includes('pídaselo para que aparezca'), 'sin grupos explica a quién pedirlo (el coordinador)');
+    comprobar((await texto(p)).includes('solicítelo para que aparezca'), 'sin grupos explica a quién pedirlo (el coordinador)');
     await p.click('main button:has-text("Crear grupo")');   // rediseño: el formulario va en una hoja lateral
     await p.waitForSelector('#grupo-nombre');
     await p.click('[role="dialog"] button[type=submit], .hoja-lateral button[type=submit], form button:has-text("Crear grupo")');

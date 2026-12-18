@@ -173,7 +173,7 @@ try {
     await p.click('button:has-text("Enviar el enlace")');
     await p.waitForSelector('h1:has-text("Revise su correo")');
     const pedido = pedidos.find((x) => x.ruta.startsWith('/auth/v1/recover'));
-    comprobar(pedido && decodeURIComponent(pedido.ruta).includes('redirect_to=http://localhost:4319/adultos/clave-nueva'), 'el enlace del correo vuelve a /adultos/clave-nueva');
+    comprobar(pedido && decodeURIComponent(pedido.ruta).includes('redirect_to=' + new URL(URL_APP).origin + '/adultos/clave-nueva'), 'el enlace del correo vuelve a /adultos/clave-nueva');
     await p.screenshot({ path: `${CAPTURAS}/adultos-recuperar-390.png` });
     await c.close();
   }

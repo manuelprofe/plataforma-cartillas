@@ -11,6 +11,7 @@ import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 import './silabas.css';
+import { IcBocina, IcCerrar } from './iconos';
 
 interface Ficha {
   texto: string;
@@ -108,7 +109,7 @@ export function Silabas(props: PropsJuego) {
     <div className="mision">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!cierre && (
           <div className="puntos" aria-hidden="true">
@@ -123,7 +124,7 @@ export function Silabas(props: PropsJuego) {
         <main className="silabas">
           <button type="button" className={`silabas__carta${completa ? ' silabas__carta--lista' : ''}`} key={indice} onClick={oirPalabra} aria-label="Escuchar la palabra">
             <img src={base + ronda.icono} alt="" width="140" height="140" draggable={false} />
-            <span className="silabas__oir" aria-hidden="true">🔊</span>
+            <span className="silabas__oir" aria-hidden="true"><IcBocina /></span>
           </button>
 
           <ol className={`silabas__fila${completa ? ' silabas__fila--completa' : ''}`} aria-label="La palabra">

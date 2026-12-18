@@ -93,6 +93,7 @@ import {
 } from './registro';
 import { etiquetaGradoCorta, gradoANumero, useGradosGrupo } from './gradosGrupo';
 import { ClaseMultigradoHoy } from './Multigrado';
+import { CierreTema } from './CierreTema';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
 const LLAVE_TURNO = 'cuaderno.tu_turno.v1';
@@ -986,6 +987,8 @@ function HoyContenido({
               ) : (
                 grupoActivo && (
                   <>
+                    <CierreTema key={grupoActivo.id} grupo={grupoActivo} horario={horarioBloques} version={clase} alCambiar={claseCarga.recargar} />
+
                     {/* 1. Sigue ahora (muy poca información; el detalle se abre al tocar) */}
                     <section
                       className="hoy-sigue"

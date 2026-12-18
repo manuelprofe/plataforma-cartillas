@@ -7,6 +7,12 @@ import { useEffect, useRef, useState } from 'react';
 import type { Mision } from '../tipos';
 import { fijarAutoevaluacion, registrarMision, type Premio } from '../progreso';
 import { sonar } from '../audio';
+import { ArrowRight, ThumbsUp } from '@phosphor-icons/react';
+
+// Íconos importados uno a uno (no desde ./iconos) para que el cierre no arrastre al resto del paquete de íconos a la portada.
+const P = { size: '1em', weight: 'bold', 'aria-hidden': true } as const;
+const IcPulgar = () => <ThumbsUp {...P} />;
+const IcSiguiente = () => <ArrowRight {...P} />;
 
 interface Props {
   mision: Mision;
@@ -77,11 +83,11 @@ export function CierreMision({ mision, errores, base, imagenFiesta, pronuncio = 
                 <Calcomania alto={56} /> +{premios.length}
               </>
             ) : (
-              '👍'
+              <IcPulgar />
             )}
           </div>
           <button type="button" className="boton-seguir" onClick={onTerminar} aria-label="Volver al mapa">
-            ➜
+            <IcSiguiente />
           </button>
         </>
       )}

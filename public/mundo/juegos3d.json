@@ -1,0 +1,6772 @@
+{
+  "version": 1,
+  "base": "/mundo/",
+  "juegos": [
+    {
+      "id": "mision:transicion-n1-mat-cuerpo-espacio",
+      "tipo": "mision",
+      "titulo": "Mi cuerpo en el espacio",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U1 · Mi cuerpo en el espacio",
+      "descripcion": "Parque de Pamplona · Don Gonzalo.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n1-mat-comparar-agrupar",
+      "tipo": "mision",
+      "titulo": "Mirar, comparar y agrupar",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U2 · Mirar, comparar y agrupar",
+      "descripcion": "Mercado de Chinácota · Doña Rosalba.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n2-mat-numeros-1-al-10",
+      "tipo": "mision",
+      "titulo": "Contando en el cafetal",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "U3 · Los números del 1 al 10",
+      "descripcion": "Cafetal de Chinácota · Don Gonzalo.",
+      "icono": "contar_rebotes",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n2-mat-formas-que-me-rodean",
+      "tipo": "mision",
+      "titulo": "Las formas del parque",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "U4 · Formas que me rodean",
+      "descripcion": "Parque principal de Los Patios · Doña Rosita.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-mat-familias-10-100",
+      "tipo": "mision",
+      "titulo": "Los bultos de la plaza",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U5 · Las familias del 10 al 100",
+      "descripcion": "Mercado de Pamplona · Don Gonzalo.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-mat-juntar-quitar",
+      "tipo": "mision",
+      "titulo": "La merienda del parque",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U6 · Juntar y quitar",
+      "descripcion": "Parque Principal de Chinácota · Doña Rosalba.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n4-mat-medir-y-ordenar",
+      "tipo": "mision",
+      "titulo": "Medir y ordenar",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U7 · Medir y ordenar",
+      "descripcion": "Mercado de Pamplona · Doña Carmen.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n4-mat-tiempo-y-patrones",
+      "tipo": "mision",
+      "titulo": "El tiempo, patrones y datos",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U8 · El tiempo, patrones y datos",
+      "descripcion": "Parque Santander de Cúcuta · Don José.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:transicion-n1-esp-mi-nombre",
+      "tipo": "mision",
+      "titulo": "Mi nombre y yo",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U1 · Mi nombre y yo",
+      "descripcion": "Escuela de Salazar de Las Palmas · Profe Diana.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n1-esp-sonidos-mundo",
+      "tipo": "mision",
+      "titulo": "Sonidos de mi mundo",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U2 · Sonidos de mi mundo",
+      "descripcion": "Bosque del Catatumbo · Don Mateo.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n1-esp-rondas-canciones",
+      "tipo": "mision",
+      "titulo": "Rondas, arrullos y canciones",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U3 · Rondas, arrullos y canciones",
+      "descripcion": "Barrio San José de Cúcuta · Abuela Carmen.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n2-esp-palabras-que-riman",
+      "tipo": "mision",
+      "titulo": "El verso del río",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "U4 · Palabras que riman",
+      "descripcion": "Valle del río Zulia · El abuelo Pacho.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n2-esp-palmas-y-silabas",
+      "tipo": "mision",
+      "titulo": "Aplaudiendo en la plaza",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "U5 · Palmas y sílabas",
+      "descripcion": "Plaza de mercado de Ocaña · La señora Carmen.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n2-esp-con-que-empieza",
+      "tipo": "mision",
+      "titulo": "Sonidos en el cafetal",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "U6 · ¿Con qué empieza?",
+      "descripcion": "Cafetal de Bochalema · La profesora Esperanza.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-esp-libro-album",
+      "tipo": "mision",
+      "titulo": "Los secretos de la portada",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U7 · El libro álbum",
+      "descripcion": "Biblioteca Pública de Cúcuta · La bibliotecaria Ligia.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-esp-personajes-lugares",
+      "tipo": "mision",
+      "titulo": "Cuentos de la selva",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U8 · Personajes y lugares de los cuentos",
+      "descripcion": "Bosque del Catatumbo · El abuelo Jacinto.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:transicion-n3-esp-emociones-cuentos",
+      "tipo": "mision",
+      "titulo": "Las caritas del cuento",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U9 · Mis emociones en los cuentos",
+      "descripcion": "Cafetales de Salazar de las Palmas · Camila.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n4-esp-letras-alrededor",
+      "tipo": "mision",
+      "titulo": "Letras a mi alrededor",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U10 · Letras a mi alrededor",
+      "descripcion": "Vías céntricas de Ocaña · Señora Rosita.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n4-esp-para-que-sirve-lo-escrito",
+      "tipo": "mision",
+      "titulo": "Para qué sirve lo escrito",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U11 · Para qué sirve lo escrito",
+      "descripcion": "Biblioteca comunitaria de Salazar de Las Palmas · Don Hernando.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n4-esp-escribo-a-mi-manera",
+      "tipo": "mision",
+      "titulo": "Yo escribo a mi manera",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U12 · Yo escribo a mi manera",
+      "descripcion": "Casa de la Cultura en Tibú · Camilo.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n1-ing-my-body",
+      "tipo": "mision",
+      "titulo": "My body",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "P1 · Juego y aprendo sobre mi cuerpo",
+      "descripcion": "Parque Infantil de Ocaña · Miss Clara.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n1-ing-toys-colors",
+      "tipo": "mision",
+      "titulo": "Toys, colors and numbers",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "P1 · Juego y aprendo sobre mi cuerpo",
+      "descripcion": "Patio de juegos de Tibú · Kevin.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n2-ing-comparto-mis-emociones",
+      "tipo": "mision",
+      "titulo": "Emociones en el parque",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "P2 · Comparto mis emociones",
+      "descripcion": "barrio de Cúcuta · Miss Clara.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-ing-animals-nature",
+      "tipo": "mision",
+      "titulo": "Animals of the forest",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "P3 · ¡Puedo cuidar mi mundo!",
+      "descripcion": "Valle del río Zulia · Don Tiberio.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-ing-caring-environment",
+      "tipo": "mision",
+      "titulo": "I protect my environment",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "P3 · ¡Puedo cuidar mi mundo!",
+      "descripcion": "Ecoparque de Los Patios · Lucía.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:transicion-n4-ing-mi-comunidad-y-familia",
+      "tipo": "mision",
+      "titulo": "Mi comunidad y familia",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "P4 · Me reconozco como miembro de una comunidad",
+      "descripcion": "Casa familiar en Bochalema · Sarah.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n1-art-trazos-cuerpo",
+      "tipo": "mision",
+      "titulo": "Trazos libres y mi cuerpo",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U1 · Trazos libres y mi cuerpo",
+      "descripcion": "Valle de Arboledas · Lucía.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:transicion-n1-art-color-entorno",
+      "tipo": "mision",
+      "titulo": "El color de mi entorno",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U2 · El color de mi entorno",
+      "descripcion": "Cafetal de Bochalema · Don Pedro.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "mision:transicion-n2-art-sonidos-y-ritmos",
+      "tipo": "mision",
+      "titulo": "Los ritmos de la montaña",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "U3 · Sonidos y ritmos de la tierra",
+      "descripcion": "páramo de Santurbán · El sabio Don Jacinto.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n2-art-sombras-y-personajes",
+      "tipo": "mision",
+      "titulo": "Teatro de sombras en el monte",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "U4 · Sombras y personajes",
+      "descripcion": "selva del Catatumbo · La narradora Soraya.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-art-movimientos-rondas",
+      "tipo": "mision",
+      "titulo": "Las rondas del pueblo",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U5 · Movimientos y rondas",
+      "descripcion": "Plaza de Ocaña · La profesora Zulay.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:transicion-n3-art-manos-pintura",
+      "tipo": "mision",
+      "titulo": "Pintando con sellos y texturas",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U6 · Manos a la pintura",
+      "descripcion": "Taller de artesanías en Bochalema · El artesano Tobías.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "mision:transicion-n4-art-historias-teatrales",
+      "tipo": "mision",
+      "titulo": "Historias teatrales",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U7 · Historias teatrales",
+      "descripcion": "Teatro de títeres en Gramalote · Don Jacinto.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:transicion-n4-art-el-gran-lienzo",
+      "tipo": "mision",
+      "titulo": "El gran lienzo del aula",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U8 · El gran lienzo del aula",
+      "descripcion": "Galería de arte mural en El Zulia · Valentina.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "mision:1o-n1-mat-numeros-hasta-20",
+      "tipo": "mision",
+      "titulo": "Contando en el cafetal",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U1 · Números hasta 20",
+      "descripcion": "Números hasta 20 en las canastillas de café.",
+      "icono": "contar_rebotes",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1o-n1-mat-juntar-quitar-completar",
+      "tipo": "mision",
+      "titulo": "La tienda de la plaza",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U2 · Juntar, quitar y completar",
+      "descripcion": "Junta, quita y completa frutas en la balanza.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n2-mat-decenas-y-unidades",
+      "tipo": "mision",
+      "titulo": "Atados de a diez en Ocaña",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U3 · Decenas y unidades hasta 99",
+      "descripcion": "Cuenta decenas y unidades hasta 99.",
+      "icono": "contar_rebotes",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n2-mat-formas-y-cuerpos",
+      "tipo": "mision",
+      "titulo": "Formas del parque de Pamplona",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U4 · Formas y cuerpos",
+      "descripcion": "Une figuras planas y cuerpos geométricos.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1g-n3-mat-sumas-restas-dos-cifras",
+      "tipo": "mision",
+      "titulo": "Las canastas de la tienda",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U5 · Sumas y restas con dos cifras",
+      "descripcion": "Suma y resta decenas en la balanza campesina.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1g-n3-mat-el-signo-igual",
+      "tipo": "mision",
+      "titulo": "La balanza equilibrada",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U6 · El signo igual",
+      "descripcion": "Equilibra ambos platillos con el signo igual.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n4-mat-medir-tiempo",
+      "tipo": "mision",
+      "titulo": "Medidas y horas del mercado",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U7 · Medir y el tiempo",
+      "descripcion": "Ordena longitudes, pesos, días y horas.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:1-n4-mat-datos-cambios",
+      "tipo": "mision",
+      "titulo": "Datos de la cosecha de café",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U8 · Datos y cambios",
+      "descripcion": "Lee tablas, pictogramas y cambios en el cafetal.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:1o-n1-esp-conversamos",
+      "tipo": "mision",
+      "titulo": "El encuentro en el parque",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U1 · Conversamos",
+      "descripcion": "Escuchar con cariño y respetar turnos.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1o-n1-esp-vocales",
+      "tipo": "mision",
+      "titulo": "Las vocales del cafetal",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U2 · Las vocales",
+      "descripcion": "Completa cada palabra con su vocal inicial.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1o-n1-esp-rimas-adivinanzas",
+      "tipo": "mision",
+      "titulo": "Versos en el bosque",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U3 · Rimas, retahílas y adivinanzas",
+      "descripcion": "Escucha rimas y resuelve adivinanzas del páramo.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n2-esp-primeras-letras-m-p-s-l",
+      "tipo": "mision",
+      "titulo": "Palabras con m, p, s y l",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U4 · m, p, s, l",
+      "descripcion": "Arma palabras del bosque juntando sílabas.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n2-esp-letras-t-n-d",
+      "tipo": "mision",
+      "titulo": "Sonidos con t, n y d",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U5 · t, n, d",
+      "descripcion": "Empareja sílabas y dibujos del cafetal.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n2-esp-cuentos-para-leer-juntos",
+      "tipo": "mision",
+      "titulo": "El cuento del osito de anteojos",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U6 · Cuentos para leer juntos",
+      "descripcion": "Ordena el inicio, el nudo y el final de la historia.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:1g-n3-esp-r-c-b-v-f",
+      "tipo": "mision",
+      "titulo": "Palabras del bosque de niebla",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U7 · r, c, b, v, f",
+      "descripcion": "Descubre sonidos con r, c, b, v y f.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1g-n3-esp-la-oracion",
+      "tipo": "mision",
+      "titulo": "Palabras que forman ideas",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U8 · La oración",
+      "descripcion": "Ordena tarjetas para construir oraciones claras.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:1g-n3-esp-gestos-senales-imagenes",
+      "tipo": "mision",
+      "titulo": "Lo que nos dicen las imágenes",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U9 · Gestos, señales e imágenes",
+      "descripcion": "Une gestos y señales de la calle con su mensaje.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n4-esp-letras-finales",
+      "tipo": "mision",
+      "titulo": "Sonidos del bosque de niebla",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U10 · g, j, ñ, ll, y, ch, h, qu",
+      "descripcion": "Reconoce g, j, ñ, ll y qu en la naturaleza.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n4-esp-medios-comunicacion",
+      "tipo": "mision",
+      "titulo": "Las noticias del barrio",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U11 · Medios de comunicación",
+      "descripcion": "Identifica radio, televisor, periódico, afiche e internet.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n4-esp-escribo-otros",
+      "tipo": "mision",
+      "titulo": "Mensajes para mi escuela",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U12 · Escribo para otros",
+      "descripcion": "Ordena invitaciones, listas y tarjetas.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:1o-n1-ing-cuido-mi-cuerpo",
+      "tipo": "mision",
+      "titulo": "Cuido mi cuerpo en el hogar",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "P1 · Cuido mi cuerpo",
+      "descripcion": "Ordena rutinas de salud y palabras en inglés.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:1-n2-ing-valoro-nuestras-diferencias",
+      "tipo": "mision",
+      "titulo": "Valoro nuestras diferencias",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "P2 · Valoro nuestras diferencias",
+      "descripcion": "Escucha frases en inglés sobre respeto y amistad.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1g-n3-ing-cuido-mi-escuela",
+      "tipo": "mision",
+      "titulo": "Clean and Happy School",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "P3 · Cuido mi escuela y el ambiente",
+      "descripcion": "Cuida los útiles y el salón escuchando en inglés.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:1-n4-ing-colaboro-casa",
+      "tipo": "mision",
+      "titulo": "Colaboro en mi casa",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "P4 · Colaboro en mi casa",
+      "descripcion": "Cuida agua y energía con oraciones en inglés.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:1o-n1-art-puntos-lineas-huellas",
+      "tipo": "mision",
+      "titulo": "Trazos de la Pamplona colonial",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U1 · Puntos, líneas y huellas",
+      "descripcion": "Crea líneas, puntos y fachadas simétricas.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:1o-n1-art-golpe-pulso-musical",
+      "tipo": "mision",
+      "titulo": "El ritmo de la guacharaca",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U2 · Golpe y pulso musical",
+      "descripcion": "Sigue el pulso constante del tiple y la guacharaca.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n2-art-el-cuerpo-se-expresa",
+      "tipo": "mision",
+      "titulo": "Danza y niveles del cuerpo",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U3 · El cuerpo se expresa",
+      "descripcion": "Sigue las posturas y trayectorias de Simón dice.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n2-art-mascaras-e-historias",
+      "tipo": "mision",
+      "titulo": "Máscaras del festival",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U4 · Máscaras e historias",
+      "descripcion": "Diseña máscaras simétricas con figuras y color.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:1g-n3-art-dibujo-guiado-pasos",
+      "tipo": "mision",
+      "titulo": "El arte del páramo",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U5 · Dibujo guiado por pasos",
+      "descripcion": "Une cada figura base con su dibujo del páramo.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1g-n3-art-ecos-sumas-ritmicas",
+      "tipo": "mision",
+      "titulo": "Ritmos y ecos musicales",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U6 · Ecos y sumas rítmicas",
+      "descripcion": "Repite ecos y suma golpes de tiple y tambora.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n4-art-mimica-gestos",
+      "tipo": "mision",
+      "titulo": "Historias sin palabras",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U7 · Mímica y gestos",
+      "descripcion": "Imita gestos y secuencias de mímica en la plaza.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:1-n4-art-formas-volumen",
+      "tipo": "mision",
+      "titulo": "Barro, sombras y profundidad",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U8 · Formas y volumen digital",
+      "descripcion": "Construye capas, sombras y volumen en el mural.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:2-n1-mat-numeros-hasta-999",
+      "tipo": "mision",
+      "titulo": "Conociendo las centenas",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U1 · Números hasta 999",
+      "descripcion": "Centenas, decenas y unidades en la bodega.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n1-mat-sumas-restas-llevando",
+      "tipo": "mision",
+      "titulo": "Cuentas en el cafetal",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U2 · Sumas y restas llevando",
+      "descripcion": "Sumas llevando, restas y estimaciones en balanza.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-mat-suma-repetida",
+      "tipo": "mision",
+      "titulo": "Grupos iguales y multiplicaciones en el mercado",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "U3 · Multiplicar como sumar repetido",
+      "descripcion": "Sumas repetidas, dobles y arreglos en la plaza.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-mat-lineas-desplazamientos",
+      "tipo": "mision",
+      "titulo": "Senderos y líneas del barrio",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "U4 · Líneas y desplazamientos",
+      "descripcion": "Líneas paralelas, perpendiculares y trayectos.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n3-mat-medir-dinero",
+      "tipo": "mision",
+      "titulo": "Medidas, reloj y vueltas en la plaza",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U5 · Medir y el dinero",
+      "descripcion": "Centímetros, kilos, litros, reloj y dinero justo.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n3-mat-figuras-cuerpos",
+      "tipo": "mision",
+      "titulo": "Formas y cuerpos en el parque",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U6 · Figuras y cuerpos",
+      "descripcion": "Polígonos, caras, vértices y bases de cuerpos.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:2-n4-mat-tablas-y-repartos",
+      "tipo": "mision",
+      "titulo": "Repartos y multiplicaciones en el campo",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U7 · Más tablas y repartos",
+      "descripcion": "Tablas del 5 al 9 y repartos en partes iguales.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n4-mat-datos-y-posibilidad",
+      "tipo": "mision",
+      "titulo": "Lectura de datos en el mercado",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U8 · Datos y posibilidad",
+      "descripcion": "Pictogramas, gráficos y sucesos seguros o imposibles.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n1-esp-repaso-letras-silabas",
+      "tipo": "mision",
+      "titulo": "El cambio de sonidos",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U1 · Repaso de letras y sílabas",
+      "descripcion": "Cambia letras y separa sílabas en la biblioteca.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n1-esp-silabas-trabadas",
+      "tipo": "mision",
+      "titulo": "Palmeras y bosques",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U2 · Sílabas trabadas",
+      "descripcion": "Palabras con bra, cl, fr, tr y gl en el bosque.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n1-esp-el-cuento",
+      "tipo": "mision",
+      "titulo": "Las historias del río",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U3 · El cuento",
+      "descripcion": "Ordena inicio, nudo y desenlace de los cuentos.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:2-n2-esp-silabas-y-acento",
+      "tipo": "mision",
+      "titulo": "Los sonidos y acentos de nuestra tierra",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "U4 · Sílabas y acento",
+      "descripcion": "Cuenta sílabas y encuentra la sílaba más fuerte.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-esp-lectura-fluidez",
+      "tipo": "mision",
+      "titulo": "Historias junto al río",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "U5 · Leer con fluidez",
+      "descripcion": "Predicciones, pausas y lectura expresiva.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-esp-la-fabula",
+      "tipo": "mision",
+      "titulo": "Las enseñanzas de nuestros animales",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "U6 · La fábula",
+      "descripcion": "Personajes, moralejas y valores en las fábulas.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n3-esp-sustantivos-adjetivos",
+      "tipo": "mision",
+      "titulo": "Tesoros del bosque de niebla",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U7 · Sustantivos y adjetivos",
+      "descripcion": "Une cada sustantivo con su tipo o adjetivo.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n3-esp-concordancia",
+      "tipo": "mision",
+      "titulo": "Letreros que concuerdan junto al río",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U8 · Singular, plural, masculino, femenino",
+      "descripcion": "Arma frases con género y número correctos.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:2-n3-esp-ortografia",
+      "tipo": "mision",
+      "titulo": "Textos impecables en Ocaña",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U9 · Ortografía de 2.°",
+      "descripcion": "Regla mp/mb, doble rr, sinónimos y antónimos.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n4-esp-senales-y-simbolos",
+      "tipo": "mision",
+      "titulo": "Las señales de nuestra comunidad",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U10 · Señales y símbolos",
+      "descripcion": "Señales preventivas, informativas y de prohibición.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n4-esp-medios-de-comunicacion",
+      "tipo": "mision",
+      "titulo": "Comparamos la información",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U11 · Los medios de comunicación masiva",
+      "descripcion": "Une radio, televisión y prensa con sus características.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n4-esp-textos-con-proposito",
+      "tipo": "mision",
+      "titulo": "Escribimos con una intención",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U12 · Textos con propósito",
+      "descripcion": "Ordena tarjetas, cartas, descripciones y diálogos.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:2-n1-ing-alimentos-saludables",
+      "tipo": "mision",
+      "titulo": "Healthy Food Harvest",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "P1 · Tengo hábitos sanos",
+      "descripcion": "Frutas, verduras y bebidas sanas en inglés con apoyo en español.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n1-ing-deportes-y-numeros",
+      "tipo": "mision",
+      "titulo": "Sports and Numbers",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "P1 · Tengo hábitos sanos",
+      "descripcion": "Deportes y puntaje hasta 100 al ritmo de los rebotes.",
+      "icono": "contar_rebotes",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-ing-mis-derechos",
+      "tipo": "mision",
+      "titulo": "Mis datos y mis derechos",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "P2 · Conozco mis derechos",
+      "descripcion": "Presentación personal y derechos en inglés.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-ing-actividades-y-respeto",
+      "tipo": "mision",
+      "titulo": "Lo que puedo hacer en mi escuela",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "P2 · Conozco mis derechos",
+      "descripcion": "Expresiones con can y vocabulario escolar en inglés.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n3-ing-biodiversidad",
+      "tipo": "mision",
+      "titulo": "Guardianes de la biodiversidad",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "P3 · Valoro nuestra biodiversidad",
+      "descripcion": "Animales, hábitats y cuidado del páramo en inglés.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n4-ing-reconozco-otras-culturas",
+      "tipo": "mision",
+      "titulo": "Celebrations around the world",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "P4 · Reconozco otras culturas",
+      "descripcion": "Festividades, fechas y tradiciones en inglés con apoyo en español.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n1-art-mosaicos-de-colores",
+      "tipo": "mision",
+      "titulo": "Diseñando baldosas",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U1 · Mosaicos de colores",
+      "descripcion": "Teselaciones, colores cálidos y fríos en el mural.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:2-n1-art-compases-y-sumas",
+      "tipo": "mision",
+      "titulo": "El ritmo del compás",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U2 · Compases y sumas",
+      "descripcion": "Compases de 2/4 y 3/4 con acentos y sumas de pulsos.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-art-danza-y-secuencias",
+      "tipo": "mision",
+      "titulo": "El ritmo de nuestros bailes",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "U3 · Danza y secuencias",
+      "descripcion": "Trayectorias, giros y secuencias de guabina y torbellino.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n2-art-historias-representadas",
+      "tipo": "mision",
+      "titulo": "Nuestro guion dramático",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "U4 · Historias representadas",
+      "descripcion": "Guiones gráficos, diálogos y personajes en escena.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n3-art-pintura-numeros",
+      "tipo": "mision",
+      "titulo": "Mezclas calculadas en el mural",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U5 · Pintura por números",
+      "descripcion": "Resuelve sumas y restas para mezclar cada color.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "mision:2-n3-art-duracion-sonido",
+      "tipo": "mision",
+      "titulo": "El tiempo que suena en la música",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U6 · Duraciones del sonido",
+      "descripcion": "Sonidos cortos, largos, silencios y figuras.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:2-n4-art-escenarios-de-bahareque",
+      "tipo": "mision",
+      "titulo": "Escenografías por capas",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U7 · Escenarios de bahareque",
+      "descripcion": "Fondo, plano medio, frente y texturas de bahareque.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:2-n4-art-pliegues-y-formas-geometricas",
+      "tipo": "mision",
+      "titulo": "Figuras con papel plegado",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U8 · Pliegues y formas geométricas",
+      "descripcion": "Secuencias de pliegues, aristas y caras de origami.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n1-mat-numeros-hasta-9999",
+      "tipo": "mision",
+      "titulo": "Números hasta 9.999",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U1 · Números hasta 9.999",
+      "descripcion": "Unidades de mil, comparación, redondeo y lectura.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n1-mat-problemas-aditivos",
+      "tipo": "mision",
+      "titulo": "Problemas aditivos de la granja",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U2 · Problemas aditivos",
+      "descripcion": "Sumas, restas, diferencias y estimaciones con miles.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:g3-n2-mat-multiplicacion",
+      "tipo": "mision",
+      "titulo": "Las tablas en el cafetal",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U3 · Multiplicación (tablas hasta el 9, multiplicación por una cifra, por 10 y 100, dobles y triples)",
+      "descripcion": "Tablas hasta el 9, triples y multiplicar por 10 y 100.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:g3-n2-mat-division",
+      "tipo": "mision",
+      "titulo": "Repartos en el mercado ocañero",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U4 · División (reparto y agrupamiento, relación con la multiplicación, división exacta e inexacta con residuo)",
+      "descripcion": "Ordena cocientes, residuos y repartos justos.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:3-n3-mat-fracciones",
+      "tipo": "mision",
+      "titulo": "Partes justas en el mercado",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "U5 · Fracciones comunes",
+      "descripcion": "Medios, cuartos, octavos y comparación de fracciones.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n3-mat-medir-estimar",
+      "tipo": "mision",
+      "titulo": "Relojes y medidas en la estación",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "U6 · Medir y estimar",
+      "descripcion": "Metros, minutos, kilogramos y litros exactos.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n4-mat-area-perimetro",
+      "tipo": "mision",
+      "titulo": "Senderos y medidas del parque",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U7 · Área y perímetro",
+      "descripcion": "Calcula perímetros y áreas con cuadritos y metros.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n4-mat-datos-azar",
+      "tipo": "mision",
+      "titulo": "Datos, giros y rifa en el mercado",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U8 · Formas, movimiento, datos y azar",
+      "descripcion": "Ordena probabilidades, barras, polígonos y giros.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:3-n1-esp-la-comunicacion",
+      "tipo": "mision",
+      "titulo": "Los elementos de la comunicación",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U1 · La comunicación",
+      "descripcion": "Emisor, receptor, mensaje y lenguaje no verbal.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n1-esp-el-narrador",
+      "tipo": "mision",
+      "titulo": "El narrador y la estructura del cuento",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U2 · El narrador y la estructura del cuento",
+      "descripcion": "Ordena las partes del relato y el punto de vista.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:3-n1-esp-escribo-cuentos",
+      "tipo": "mision",
+      "titulo": "Creamos y planificamos historias",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U3 · Escribo cuentos",
+      "descripcion": "Planeación, personajes, escenarios y borrador.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:g3-n2-esp-comprension-oracion",
+      "tipo": "mision",
+      "titulo": "Lecturas del río Zulia",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U4 · Comprensión inferencial",
+      "descripcion": "Inferencias, palabras por contexto e idea principal.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:g3-n2-esp-oracion-y-partes",
+      "tipo": "mision",
+      "titulo": "Armando oraciones claras",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U5 · La oración y sus partes",
+      "descripcion": "Sujeto, predicado y concordancia en el periódico escolar.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:g3-n2-esp-mitos-leyendas",
+      "tipo": "mision",
+      "titulo": "Historias del Catatumbo",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U6 · Mitos y leyendas de Colombia (leyendas regionales, lo real y lo fantástico)",
+      "descripcion": "Mitos, leyendas regionales, lo real y lo fantástico.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n3-esp-diptongo-hiato",
+      "tipo": "mision",
+      "titulo": "Vocales juntas y separadas en Ocaña",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "U7 · Diptongo, hiato y triptongo",
+      "descripcion": "Cuenta sílabas y distingue diptongo, hiato y triptongo.",
+      "icono": "contar_rebotes",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n3-esp-ortografia",
+      "tipo": "mision",
+      "titulo": "Letreros sin errores en la biblioteca",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "U8 · Ortografía de 3.°",
+      "descripcion": "Uso de z, que, g, mayúsculas y punto.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n3-esp-poesia",
+      "tipo": "mision",
+      "titulo": "Versos y rimas en el mirador",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "U9 · La poesía",
+      "descripcion": "Ordena versos, estrofas, rimas y declamación.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:3-n4-esp-historieta-afiche",
+      "tipo": "mision",
+      "titulo": "Historietas y afiches del río",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U10 · La historieta y el afiche",
+      "descripcion": "Viñetas, globos, onomatopeyas y afiches comunitarios.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:3-n4-esp-medios-entorno",
+      "tipo": "mision",
+      "titulo": "Medios de comunicación de la región",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U11 · Medios de mi entorno",
+      "descripcion": "Periódico, televisión, internet, radio y vallas.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n4-esp-hablo-publico",
+      "tipo": "mision",
+      "titulo": "El gran discurso de Cuadrito",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U12 · Hablo en público",
+      "descripcion": "Ordena exposiciones, cartas de opinión y diálogos.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:3-n1-ing-sintomas-salud",
+      "tipo": "mision",
+      "titulo": "Symptoms and Health",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "P1 · Cuido mi salud y la de mi familia",
+      "descripcion": "Síntomas de salud en inglés con apoyo en español en el centro médico.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n1-ing-prevencion-dengue",
+      "tipo": "mision",
+      "titulo": "Health Advice and Numbers",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "P1 · Cuido mi salud y la de mi familia",
+      "descripcion": "Consejos con should, artículos y centenas en inglés.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:g3-n2-ing-duties-and-rules",
+      "tipo": "mision",
+      "titulo": "Normas para convivir en paz",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "P2 · Cumplo mis deberes",
+      "descripcion": "Deberes, normas del salón y valores en inglés.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:g3-n2-ing-telling-time-routines",
+      "tipo": "mision",
+      "titulo": "El reloj del parque pamplonés",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "P2 · La hora y mis rutinas",
+      "descripcion": "Une horas en punto y rutinas diarias en inglés.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n3-ing-cuido-ciudad",
+      "tipo": "mision",
+      "titulo": "Guardianes del Río Pamplonita",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "P3 · Cuido mi ciudad",
+      "descripcion": "Palabras y frases ecológicas en inglés para cuidar el valle.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:3-n4-ing-tecnologia",
+      "tipo": "mision",
+      "titulo": "Tecnología responsable en inglés",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "P4 · Uso apropiadamente la tecnología",
+      "descripcion": "Dispositivos y buenos hábitos digitales en inglés con apoyo en español.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n1-art-mandalas-simetricos",
+      "tipo": "mision",
+      "titulo": "Mandalas y simetría radial",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U1 · Mandalas simétricos",
+      "descripcion": "Simetría en platos de cerámica y tonos cálidos.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:3-n1-art-fracciones-sonoras",
+      "tipo": "mision",
+      "titulo": "Fracciones musicales en la banda",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U2 · Fracciones sonoras",
+      "descripcion": "Redondas, blancas, negras y corcheas en compás de 4/4.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:g3-n2-art-bailes-regional-planimetria",
+      "tipo": "mision",
+      "titulo": "Geometría en la danza",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U3 · Bailes de Norte de Santander (planimetría dancística: círculos, serpentinas, cruces, giros y desplazamientos)",
+      "descripcion": "Ordena recorridos, círculos, serpentinas y cruces.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:g3-n2-art-teatro-kamishibai",
+      "tipo": "mision",
+      "titulo": "El teatro de papel",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U4 · Teatro de papel (Kamishibai, láminas ilustradas, encuadre de la imagen, adaptación de relatos locales)",
+      "descripcion": "Ordena láminas, encuadres y narración del Kamishibai.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:3-n3-art-paisaje-perspectiva",
+      "tipo": "mision",
+      "titulo": "Profundidad y color en el páramo",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "U5 · Paisaje y perspectiva",
+      "descripcion": "Horizonte, perspectiva aérea y planos de color.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "mision:3-n3-art-cualidades-sonido",
+      "tipo": "mision",
+      "titulo": "Altura, intensidad, timbre y duración",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "U6 · Cualidades del sonido",
+      "descripcion": "Escucha y clasifica las cuatro cualidades del sonido.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n4-art-geometria-corporal",
+      "tipo": "mision",
+      "titulo": "El cuerpo dibuja figuras",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U7 · Geometría corporal",
+      "descripcion": "Simón dice con triángulos, líneas, ángulos y simetría.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:3-n4-art-volumen-portafolio",
+      "tipo": "mision",
+      "titulo": "Luz, sombra y volumen en la galería",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U8 · Volumen digital y portafolio",
+      "descripcion": "Mezcla luces y sombras para dar volumen a tu portafolio.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "mision:4-n1-mat-naturales-y-operaciones",
+      "tipo": "mision",
+      "titulo": "El censo del gran cafetal",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U1 · Naturales y operaciones",
+      "descripcion": "Valor posicional, redondeo y cuentas del cafetal.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n1-mat-multiplos-y-secuencias",
+      "tipo": "mision",
+      "titulo": "El sistema de riego del canal",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U2 · Múltiplos, divisores y secuencias",
+      "descripcion": "Múltiplos de 3, divisores y secuencias del canal.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:4-n2-mat-fracciones-sentidos",
+      "tipo": "mision",
+      "titulo": "Fracciones en el mercado",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "U3 · Fracciones en cuatro sentidos",
+      "descripcion": "Parte-todo, reparto, razón, operador e impropias.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n2-mat-operar-fracciones",
+      "tipo": "mision",
+      "titulo": "Comparar y operar fracciones",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "U4 · Comparar y operar fracciones",
+      "descripcion": "Equivalencia, comparación y suma/resta homogénea.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:4-n3-mat-decimales",
+      "tipo": "mision",
+      "titulo": "Las cuentas del mercado",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U5 · Decimales",
+      "descripcion": "Décimas, centésimas, comparación y sumas decimales.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n3-mat-magnitudes-y-medicion",
+      "tipo": "mision",
+      "titulo": "El vivero botánico",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U6 · Magnitudes y medición",
+      "descripcion": "Temperatura, masa, perímetro, área y volumen.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n4-mat-geometria-movimientos",
+      "tipo": "mision",
+      "titulo": "Geometría en las fachadas",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U7 · Geometría y movimientos",
+      "descripcion": "Ángulos, paralelas, rotación, traslación y cubo.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:4-n4-mat-datos-azar",
+      "tipo": "mision",
+      "titulo": "Datos y azar en el mercado",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U8 · Variación, datos y azar",
+      "descripcion": "Moda, gráficas, probabilidad y rango.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:4-n1-esp-tipos-de-texto",
+      "tipo": "mision",
+      "titulo": "La biblioteca flotante del río",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U1 · Tipos de texto y su intención",
+      "descripcion": "Intención de textos narrativos, informativos e instructivos.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n1-esp-organizo-la-informacion",
+      "tipo": "mision",
+      "titulo": "Las memorias de Pamplona",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U2 · Organizo la información",
+      "descripcion": "Ideas principales, esquemas y líneas de tiempo.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:4-n1-esp-parrafo-y-conectores",
+      "tipo": "mision",
+      "titulo": "Historias del Catatumbo",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U3 · El párrafo y los conectores",
+      "descripcion": "Conectores de orden, conectores de causa y párrafos.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n2-esp-narrador-personajes",
+      "tipo": "mision",
+      "titulo": "Narrador y personajes",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "U4 · Narrador y personajes",
+      "descripcion": "Tipos de narrador, protagonistas, tiempo y espacio.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n2-esp-clases-palabras",
+      "tipo": "mision",
+      "titulo": "Clases de palabras en el parque",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "U5 · Clases de palabras",
+      "descripcion": "Sustantivo colectivo, adjetivo, pronombre y tiempos.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n2-esp-la-tilde",
+      "tipo": "mision",
+      "titulo": "La imprenta de las tildes",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "U6 · La tilde",
+      "descripcion": "Agudas, graves, esdrújulas y sílaba tónica.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n3-esp-figuras-literarias",
+      "tipo": "mision",
+      "titulo": "Poesía en el Catatumbo",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U7 · Figuras literarias",
+      "descripcion": "Símil, personificación y metáfora en el bosque.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n3-esp-escribo-y-declamo-poemas",
+      "tipo": "mision",
+      "titulo": "El festival de Pamplona",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U8 · Escribo y declamo poemas",
+      "descripcion": "Caligramas, rima consonante, estrofas y declamación.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:4-n3-esp-el-tono-de-la-voz",
+      "tipo": "mision",
+      "titulo": "Emisora de Bochalema",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U9 · El tono de la voz",
+      "descripcion": "Emociones de la voz y signos de interrogación y exclamación.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n4-esp-la-noticia",
+      "tipo": "mision",
+      "titulo": "Boletín de la emisora",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U10 · La noticia",
+      "descripcion": "Preguntas clave, partes de la noticia y medios.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n4-esp-imagen-y-texto",
+      "tipo": "mision",
+      "titulo": "Imagen y texto con mensaje",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U11 · Imagen y texto",
+      "descripcion": "Historieta, afiche, onomatopeya y pie de foto.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:4-n4-esp-tertulia-exposicion",
+      "tipo": "mision",
+      "titulo": "Tertulia y exposición histórica",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U12 · La tertulia y la exposición",
+      "descripcion": "Diálogo, folleto, exposición, audiencia y respeto.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n1-ing-cuido-mi-alimentacion",
+      "tipo": "mision",
+      "titulo": "Healthy Snacks at School",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "P1 · Cuido mi alimentación",
+      "descripcion": "Healthy food, should, must not y spelling.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n2-ing-dialogar",
+      "tipo": "mision",
+      "titulo": "Me gusta dialogar",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "P2 · Me gusta dialogar",
+      "descripcion": "Opinions, polite phrases and descriptions.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n3-ing-comparar-medio-ambiente",
+      "tipo": "mision",
+      "titulo": "Protecting Santurbán",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "P3 · Cuidemos nuestro mundo",
+      "descripcion": "Comparatives and protecting nature in English.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n3-ing-acciones-verdes",
+      "tipo": "mision",
+      "titulo": "Green Actions",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "P3 · Cuidemos nuestro mundo",
+      "descripcion": "Should, shouldn’t, Let’s and because for nature.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:4-n4-ing-global-village",
+      "tipo": "mision",
+      "titulo": "Global Village Actions",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "P4 · Vivo en una aldea global",
+      "descripcion": "Present continuous and caring for our neighbors.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n1-art-dibujo-en-perspectiva",
+      "tipo": "mision",
+      "titulo": "El horizonte colonial",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U1 · Dibujo en perspectiva",
+      "descripcion": "Punto de fuga, líneas convergentes y escala colonial.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:4-n1-art-patrones-ritmicos",
+      "tipo": "mision",
+      "titulo": "La tambora del Catatumbo",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U2 · Patrones rítmicos",
+      "descripcion": "Progresiones (+2, −3), pulso, acelerando y ritardando.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n2-art-expresion-simetria",
+      "tipo": "mision",
+      "titulo": "Expresión y simetría",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "U3 · Expresión y simetría",
+      "descripcion": "Espejo corporal, traslación, rotación y simetría axial.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:4-n2-art-mitos-escenario",
+      "tipo": "mision",
+      "titulo": "Mitos en el escenario",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "U4 · Mitos en el escenario",
+      "descripcion": "El Duende, teatro foro, voz y finales creativos.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n3-art-baldosas-y-jardines",
+      "tipo": "mision",
+      "titulo": "Geometría en El Zulia",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U5 · Baldosas y jardines",
+      "descripcion": "Área de baldosas, perímetro, fracciones y patrones modulares.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:4-n3-art-polirritmia-y-lectura",
+      "tipo": "mision",
+      "titulo": "Ritmos de Tibú",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U6 · Polirritmia y lectura",
+      "descripcion": "Dos capas rítmicas, timbre, pulso 6 y coordinación.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:4-n4-art-arquitectura-espacial",
+      "tipo": "mision",
+      "titulo": "Arquitectura espacial",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U7 · Arquitectura espacial",
+      "descripcion": "Fachadas simétricas, tejas, escala y zócalos vivos.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "mision:4-n4-art-origami-modular",
+      "tipo": "mision",
+      "titulo": "Origami modular",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U8 · Ejes y pliegues modulares",
+      "descripcion": "Pliegues precisos, módulos iguales y cubo de papel.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n1-mat-naturales-primos",
+      "tipo": "mision",
+      "titulo": "Naturales, potencias y primos",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U1 · Naturales, potencias y primos",
+      "descripcion": "Millones, potencias, números primos, factores y MCM.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n1-mat-operaciones-estrategias",
+      "tipo": "mision",
+      "titulo": "Operaciones y estrategias",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U2 · Operaciones y estrategias",
+      "descripcion": "Orden de operaciones, asociativa, redondeo y división exacta.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n2-mat-fracciones-y-decimales",
+      "tipo": "mision",
+      "titulo": "Repartiendo cosechas y medidas",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U3 · Fracciones y decimales",
+      "descripcion": "Equivalencias, sumas decimales, recta numérica y reparto.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n2-mat-proporcionalidad",
+      "tipo": "mision",
+      "titulo": "Escalando la receta comunitaria",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U4 · Proporcionalidad",
+      "descripcion": "Proporción directa, razón, escala, inversa y porcentaje.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n3-mat-area-volumen",
+      "tipo": "mision",
+      "titulo": "El constructor de parques",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U5 · Perímetro, área y volumen",
+      "descripcion": "Área de triángulos, volumen de cajas y perímetro de canchas.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "mision:5-n3-mat-plano-cartesiano",
+      "tipo": "mision",
+      "titulo": "Mapa del Malecón",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U6 · Cuerpos y plano cartesiano",
+      "descripcion": "Coordenadas (x, y), recorridos, pirámides y desarrollos planos.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n4-mat-variacion",
+      "tipo": "mision",
+      "titulo": "El secreto de las máquinas",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U7 · Variación y operaciones nuevas",
+      "descripcion": "Reglas de entrada-salida, incógnitas y patrones multiplicativos.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:5-n4-mat-estadistica",
+      "tipo": "mision",
+      "titulo": "La feria de los datos",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U8 · Estadística y probabilidad",
+      "descripcion": "Media, mediana, probabilidad, gráficos de líneas y juegos justos.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n1-esp-generos-literarios",
+      "tipo": "mision",
+      "titulo": "Narrativo, lírico y dramático",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U1 · Narrativo, lírico y dramático",
+      "descripcion": "Estructura del relato, poemas, teatro y clasificación de géneros.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:5-n1-esp-autor-narrador",
+      "tipo": "mision",
+      "titulo": "Autor, narrador y personajes",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U2 · Autor, narrador y personajes",
+      "descripcion": "Voz narrativa, primera y tercera persona, protagonista y época.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n1-esp-teatro",
+      "tipo": "mision",
+      "titulo": "El teatro en el Zulima",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U3 · El teatro",
+      "descripcion": "Acotaciones, diálogos, acto-escena, entonación y libreto.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:5-n2-esp-explicito-e-implicito",
+      "tipo": "mision",
+      "titulo": "Descubriendo las pistas del archivo",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U4 · Lo explícito y lo implícito",
+      "descripcion": "Lectura literal, inferencias, intención y preguntas inferenciales.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n2-esp-esquemas-y-mapas-mentales",
+      "tipo": "mision",
+      "titulo": "Organizando la memoria del café",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U5 · Esquemas y mapas mentales",
+      "descripcion": "Jerarquía de ideas, subrayado, ramas y síntesis de fuentes.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:5-n2-esp-gramatica-para-escribir-mejor",
+      "tipo": "mision",
+      "titulo": "Conectores y palabras del entorno",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U6 · Gramática para escribir mejor",
+      "descripcion": "Conectores de contraste y conclusión, prefijos y sufijos.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n3-esp-opinion",
+      "tipo": "mision",
+      "titulo": "La voz del pueblo",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U7 · El texto de opinión",
+      "descripcion": "Hecho vs opinión, tesis, razones, propósito y conclusión.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:5-n3-esp-debate",
+      "tipo": "mision",
+      "titulo": "El gran foro escolar",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U8 · Mesa redonda, panel, foro y debate",
+      "descripcion": "Moderador, escucha respetuosa, mesa redonda y argumentos reales.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n3-esp-ortografia",
+      "tipo": "mision",
+      "titulo": "El editor de la Gaceta",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U9 · Ortografía y puntuación de 5.°",
+      "descripcion": "Dos puntos, tilde diacrítica, hiato, punto y coma y comillas.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n4-esp-publicidad",
+      "tipo": "mision",
+      "titulo": "Mensajes entre líneas",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U10 · Medios y publicidad",
+      "descripcion": "Mensaje implícito, intención ecológica, código no verbal y noticia.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n4-esp-noticiero",
+      "tipo": "mision",
+      "titulo": "Reporteros en acción",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U11 · El noticiero escolar",
+      "descripcion": "Planeación, estructura de noticia, entrevista y presentación oral.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:5-n4-esp-proyecto-final",
+      "tipo": "mision",
+      "titulo": "Mi gran obra escrita",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U12 · Mi proyecto de escritura",
+      "descripcion": "Planear, borrador, revisar, coherencia y artículo final.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n1-ing-respeto-cuerpo",
+      "tipo": "mision",
+      "titulo": "Respeto mi cuerpo",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "P1 · Respeto mi cuerpo",
+      "descripcion": "Rutina diaria, horas, límites respetuosos, posesivos y frecuencia.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n2-ing-cuido-mi-lenguaje",
+      "tipo": "mision",
+      "titulo": "Words for peace and respect",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "P2 · Cuido mi lenguaje",
+      "descripcion": "Límites educados, plural irregular, disculpas, sinónimos y opinión.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n3-ing-comparisons",
+      "tipo": "mision",
+      "titulo": "My beautiful town",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "P3 · Todos somos iguales",
+      "descripcion": "Comparativos (-er than), superlativos (the most) e irregulares.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n4-ing-past-media",
+      "tipo": "mision",
+      "titulo": "News from the past",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "P4 · Estamos bien informados",
+      "descripcion": "Verbos en pasado simple, medios de comunicación y conectores.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n1-art-dibujo-escala",
+      "tipo": "mision",
+      "titulo": "Dibujo a escala",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U1 · Dibujo a escala",
+      "descripcion": "Cuadrícula, reducción 1:2, ampliación 2:1, coordenadas y proporción.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n1-art-composicion-ritmica",
+      "tipo": "mision",
+      "titulo": "Composición rítmica",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U2 · Composición rítmica",
+      "descripcion": "Compás de 4 tiempos, forma A-B, negras, corcheas y redonda.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n2-art-montaje-dancistico",
+      "tipo": "mision",
+      "titulo": "Sincronía y figuras en escena",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U3 · Montaje dancístico",
+      "descripcion": "Transición coreográfica, rotación 90°, compases, plano y simetría.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n2-art-libretos-y-comedia",
+      "tipo": "mision",
+      "titulo": "Magia del teatro y tiempo cómico",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U4 · Libretos y comedia",
+      "descripcion": "Acotaciones, pausa cómica, tiempos en segundos, formato y caracterización.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "mision:5-n3-art-capas",
+      "tipo": "mision",
+      "titulo": "El muralista digital",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U5 · Lienzo por capas",
+      "descripcion": "Capa de fondo, opacidad, separación, orden de capas y modo de fusión.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "mision:5-n3-art-acustica",
+      "tipo": "mision",
+      "titulo": "Melodías del río",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U6 · Acústica y tono",
+      "descripcion": "Grave vs agudo, escala diatónica, altura del sonido y columna de aire.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n4-art-escenografia",
+      "tipo": "mision",
+      "titulo": "El escenario perfecto",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U7 · Plano y escenografía",
+      "descripcion": "Coordenadas en escena, eje vertical, simetría y precisión espacial.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:5-n4-art-portafolio",
+      "tipo": "mision",
+      "titulo": "Mi galería de recuerdos",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U8 · Muestra interactiva",
+      "descripcion": "Lenguajes artísticos, ficha técnica, curaduría y arte con matemáticas.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "mision:tr-es-mp",
+      "tipo": "mision",
+      "titulo": "Brisa de M y P",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Sílabas con M y P",
+      "descripcion": "Atrapa sílabas suaves desde el mirador.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:tr-es-sl",
+      "tipo": "mision",
+      "titulo": "Cantos de S y L",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "Sílabas con S y L",
+      "descripcion": "Palabras alegres con ese y ele.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:tr-es-td",
+      "tipo": "mision",
+      "titulo": "Tarde de T y D",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "Sílabas con T y D",
+      "descripcion": "Objetos cercanos con te y de.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:p1-es-nrc",
+      "tipo": "mision",
+      "titulo": "Sendero de N, R y C",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Sílabas con N, R y C",
+      "descripcion": "Palabras de la montaña y el hogar.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:p1-es-trisilabas",
+      "tipo": "mision",
+      "titulo": "Palabras de tres pasos",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Palabras trisílabas",
+      "descripcion": "Arma palabras largas de tres sílabas.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:p1-es-cuaderno",
+      "tipo": "mision",
+      "titulo": "Rincón de mi cuaderno",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "Vocabulario escolar",
+      "descripcion": "Útiles y tesoros del salón de clase.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:tr-en-colors-numbers",
+      "tipo": "mision",
+      "titulo": "Colors & Numbers",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Colors & Numbers",
+      "descripcion": "Atrapa colores y números en inglés.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:vuelo-mate-p0-transicion",
+      "tipo": "mision",
+      "titulo": "Contemos del 1 al 5 volando",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Conteo visual 1 al 5",
+      "descripcion": "Cuenta los puntitos de cada aro y pasa por la cantidad que pide Cuadrito.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:vuelo-mate-p1-escuela",
+      "tipo": "mision",
+      "titulo": "Sumas sobre la escuela",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Sumas hasta 10",
+      "descripcion": "Vuela tu avioncito de papel por los aros de sumas hasta 10.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:vuelo-mate-p2-valle",
+      "tipo": "mision",
+      "titulo": "Restas y comparar en el valle",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Restas y comparar",
+      "descripcion": "Sobre el río del valle, resta cantidades y descubre el número mayor.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:vuelo-mate-p3-tablas",
+      "tipo": "mision",
+      "titulo": "Tablas del 2, 5 y 10 en el bosque",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Tablas del 2, 5 y 10",
+      "descripcion": "Mira los grupos iguales de manzanas y semillas para multiplicar volando.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:vuelo-en-p3-bosque",
+      "tipo": "mision",
+      "titulo": "Colors and numbers in the forest",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Colors & numbers",
+      "descripcion": "Vuela entre los árboles del bosque encontrando colores y números en inglés.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:vuelo-en-p4-paramo",
+      "tipo": "mision",
+      "titulo": "School objects over Santurbán",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "School objects",
+      "descripcion": "Recoge semillas y gotas en el páramo mientras reconoces útiles escolares.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:vuelo-mate-p4-reparto",
+      "tipo": "mision",
+      "titulo": "Repartir en partes iguales",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "División exacta",
+      "descripcion": "Divide exactamente sobre Santurbán mirando cuántos caben en cada grupo.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:carrera-transicion-silabas-escuela",
+      "tipo": "mision",
+      "titulo": "Camino de sonidos",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Sonidos iniciales con dibujos",
+      "descripcion": "Escucha el sonido inicial y rueda por el dibujo correcto.",
+      "icono": "carrera_carriles",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 50,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:carrera-primero-sumas-rio",
+      "tipo": "mision",
+      "titulo": "Puente de sumas",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Sumas hasta 10 con apoyo visual",
+      "descripcion": "Suma despacio junto al río y cruza por el resultado correcto.",
+      "icono": "carrera_carriles",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 50,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:carrera-tercero-tablas-bosque",
+      "tipo": "mision",
+      "titulo": "Sendero de tablas",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Tablas del 2, 5 y 10",
+      "descripcion": "Rueda por el bosque andino con las tablas del 2, 5 y 10.",
+      "icono": "carrera_carriles",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 50,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:carrera-tercero-ingles-paramo",
+      "tipo": "mision",
+      "titulo": "Ruta de palabras",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "Vocabulario en inglés con dibujos",
+      "descripcion": "Escucha a Postal y cruza la puerta de cada palabra en inglés.",
+      "icono": "carrera_carriles",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 50,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-transicion-bolos-contar-5",
+      "tipo": "mision",
+      "titulo": "Bolos de puntitos",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Conteo hasta 5 con puntitos",
+      "descripcion": "Lanza tu pelota en el patio y cuenta cuántos bolos cayeron.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-primero-bolos-quedan-10",
+      "tipo": "mision",
+      "titulo": "¿Cuántos quedan de pie?",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Resta visual hasta 10",
+      "descripcion": "Lanza contra 10 bolos y descubre cuántos quedaron de pie en el patio.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-segundo-bolos-dos-tiros-20",
+      "tipo": "mision",
+      "titulo": "Dos tiros en el recreo",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Suma de dos tiros hasta 20",
+      "descripcion": "Lanza dos veces seguidas y suma cuántos bolos cayeron en total hasta 20.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:ing-tercero-bolos-numbers-spanglish",
+      "tipo": "mision",
+      "titulo": "Bowling in English!",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Números one a ten en Spanglish",
+      "descripcion": "Derriba bolos en el bosque y elige el número en inglés con Postal.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-transicion-rally-puntitos-5",
+      "tipo": "mision",
+      "titulo": "Rally de puntitos y figuras",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Conteo visual hasta 5 y figuras básicas (banco aleatorio de 21)",
+      "descripcion": "Cruza bajo los puntitos o la figura correcta para ganar Turbo y subir al atajo elevado.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "operacion",
+          "etiqueta": "Operación",
+          "tipo": "opcion",
+          "valorPorDefecto": "sumas",
+          "opciones": [
+            {
+              "valor": "sumas",
+              "etiqueta": "Sumas"
+            },
+            {
+              "valor": "restas",
+              "etiqueta": "Restas"
+            },
+            {
+              "valor": "tablas",
+              "etiqueta": "Multiplicaciones"
+            },
+            {
+              "valor": "mixto",
+              "etiqueta": "Mixto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:ing-transicion-rally-sonidos-colores",
+      "tipo": "mision",
+      "titulo": "English Sound Rally!",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Vocabulario visual por sonido en inglés (colores y naturaleza, 5–6 años)",
+      "descripcion": "Escucha la palabra con Postal y cruza el color o dibujo en inglés para activar Turbo.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "operacion",
+          "etiqueta": "Operación",
+          "tipo": "opcion",
+          "valorPorDefecto": "sumas",
+          "opciones": [
+            {
+              "valor": "sumas",
+              "etiqueta": "Sumas"
+            },
+            {
+              "valor": "restas",
+              "etiqueta": "Restas"
+            },
+            {
+              "valor": "tablas",
+              "etiqueta": "Multiplicaciones"
+            },
+            {
+              "valor": "mixto",
+              "etiqueta": "Mixto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:esp-primero-rally-silabas",
+      "tipo": "mision",
+      "titulo": "Rally de sílabas",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Banco aleatorio de 16 sílabas iniciales (10 por carrera)",
+      "descripcion": "Domina las chicanas del valle del río y elige el dibujo de cada sílaba inicial.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "operacion",
+          "etiqueta": "Operación",
+          "tipo": "opcion",
+          "valorPorDefecto": "sumas",
+          "opciones": [
+            {
+              "valor": "sumas",
+              "etiqueta": "Sumas"
+            },
+            {
+              "valor": "restas",
+              "etiqueta": "Restas"
+            },
+            {
+              "valor": "tablas",
+              "etiqueta": "Multiplicaciones"
+            },
+            {
+              "valor": "mixto",
+              "etiqueta": "Mixto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-segundo-rally-sumas-20",
+      "tipo": "mision",
+      "titulo": "Rally de sumas turbo",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "Banco aleatorio de 20 sumas y restas hasta 20 (10 por carrera)",
+      "descripcion": "Curvas cerradas de montaña, flechas turbo y cálculo mental ágil hasta 20.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "operacion",
+          "etiqueta": "Operación",
+          "tipo": "opcion",
+          "valorPorDefecto": "sumas",
+          "opciones": [
+            {
+              "valor": "sumas",
+              "etiqueta": "Sumas"
+            },
+            {
+              "valor": "restas",
+              "etiqueta": "Restas"
+            },
+            {
+              "valor": "tablas",
+              "etiqueta": "Multiplicaciones"
+            },
+            {
+              "valor": "mixto",
+              "etiqueta": "Mixto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:ing-tercero-rally-spanglish",
+      "tipo": "mision",
+      "titulo": "Nitro Rally in English!",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "Banco aleatorio de 16 palabras en Spanglish (10 por carrera)",
+      "descripcion": "Maneja por el páramo con Postal eligiendo colores, útiles y naturaleza en inglés.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "operacion",
+          "etiqueta": "Operación",
+          "tipo": "opcion",
+          "valorPorDefecto": "sumas",
+          "opciones": [
+            {
+              "valor": "sumas",
+              "etiqueta": "Sumas"
+            },
+            {
+              "valor": "restas",
+              "etiqueta": "Restas"
+            },
+            {
+              "valor": "tablas",
+              "etiqueta": "Multiplicaciones"
+            },
+            {
+              "valor": "mixto",
+              "etiqueta": "Mixto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-cuarto-rally-multiplicaciones",
+      "tipo": "mision",
+      "titulo": "Rally de multiplicaciones",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "Multiplicaciones ágiles del 2 al 9 (banco aleatorio de 16)",
+      "descripcion": "Encadena 3 multiplicaciones seguidas para activar Súper Turbo junto a Goma y Crayón.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "operacion",
+          "etiqueta": "Operación",
+          "tipo": "opcion",
+          "valorPorDefecto": "sumas",
+          "opciones": [
+            {
+              "valor": "sumas",
+              "etiqueta": "Sumas"
+            },
+            {
+              "valor": "restas",
+              "etiqueta": "Restas"
+            },
+            {
+              "valor": "tablas",
+              "etiqueta": "Multiplicaciones"
+            },
+            {
+              "valor": "mixto",
+              "etiqueta": "Mixto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mision:surf-caribe-ingles-inicial",
+      "tipo": "mision",
+      "titulo": "Surf de Colores y Objetos",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Colores, formas y objetos en inglés con pista visual y sonido claro",
+      "descripcion": "Escucha la palabra en inglés, surfea la boya correcta y haz piruetas en las olas.",
+      "icono": "tabla_surf",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:surf-atardecer-mate-medio",
+      "tipo": "mision",
+      "titulo": "Surf de Sumas y Restas",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Cálculo mental de sumas y restas rápidas sobre las olas",
+      "descripcion": "Resuelve sumas y restas ágiles mientras la moto acuática te lleva entre olas, peces y delfines.",
+      "icono": "tabla_surf",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:surf-bahia-mixto-reto",
+      "tipo": "mision",
+      "titulo": "Copa Surf · Tablas e Inglés",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "Multiplicaciones y vocabulario escolar en inglés sobre las olas",
+      "descripcion": "Surfea las olas de Bahía Coral con multiplicaciones y vocabulario en inglés.",
+      "icono": "tabla_surf",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:pesca-valle-conteo-transicion",
+      "tipo": "mision",
+      "titulo": "Pesca de Puntitos y Formas",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Conteo visual del 1 al 5 y figuras geométricas básicas sin lectura obligatoria",
+      "descripcion": "Cuenta los puntitos o reconoce la forma geométrica y lanza tu anzuelo al pez correcto.",
+      "icono": "pez_rio",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:pesca-rio-ingles-palabras",
+      "tipo": "mision",
+      "titulo": "Pesca de Palabras en Inglés",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Vocabulario inicial de colores, naturaleza y útiles escolares en inglés (Spanglish)",
+      "descripcion": "Escucha la palabra en inglés y pesca el dibujo o color correcto.",
+      "icono": "pez_rio",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:pesca-montana-mate-operaciones",
+      "tipo": "mision",
+      "titulo": "Pesca de Retos Matemáticos",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Cálculo mental de sumas, restas y tablas de multiplicar",
+      "descripcion": "Resuelve sumas, restas y multiplicaciones rápidas mientras los peces nadan por la corriente.",
+      "icono": "pez_rio",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:linterna-transicion-sonidos-bosque",
+      "tipo": "mision",
+      "titulo": "Linterna de Sonidos del Bosque",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Conciencia fonológica, sílabas iniciales y reconocimiento visual sin exigir lectura",
+      "descripcion": "Ilumina los escondites entre los árboles y descubre qué dibujo empieza por el sonido que escuchas.",
+      "icono": "linterna_bosque",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Escondites",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:linterna-bosque-ingles-naturaleza",
+      "tipo": "mision",
+      "titulo": "Linterna de Palabras en Inglés",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Vocabulario de naturaleza, útiles y colores en inglés con apoyo Spanglish",
+      "descripcion": "Escucha la palabra en inglés, barre los escondites con tu linterna y elige la correcta.",
+      "icono": "linterna_bosque",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Escondites",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:linterna-paramo-mate-misterios",
+      "tipo": "mision",
+      "titulo": "Linterna de Retos Matemáticos",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Dobles, mitades, cálculo mental y tablas de multiplicar",
+      "descripcion": "Ilumina los escondites del páramo y descubre qué número resuelve cada acertijo matemático.",
+      "icono": "linterna_bosque",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Escondites",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-primero-taller-patrones",
+      "tipo": "mision",
+      "titulo": "Patrones de colores y figuras",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Secuencias y patrones visuales (ABAB, AABB, ABC)",
+      "descripcion": "Empuja el bloque que sigue en la fila de madera mirando bien el orden.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-segundo-taller-patrones-num",
+      "tipo": "mision",
+      "titulo": "Patrones numéricos de madera",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Secuencias numéricas de 2 en 2, 5 en 5 y 10 en 10",
+      "descripcion": "Descubre de cuánto en cuánto saltan los números y empuja el bloque faltante.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-tercero-taller-simetria",
+      "tipo": "mision",
+      "titulo": "Espejo de bloques simétricos",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "Simetría axial y reflexión espacial en cuadrícula",
+      "descripcion": "Empuja bloques al lado derecho de la línea azul para reflejar igual el lado izquierdo.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-tercero-taller-recta-centenas",
+      "tipo": "mision",
+      "titulo": "Recta numérica de decenas y centenas",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Ubicación de decenas y centenas en la recta numérica",
+      "descripcion": "Empuja cada número hasta su puesto exacto sobre la recta pintada en la mesa.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-quinto-taller-recta-decimales",
+      "tipo": "mision",
+      "titulo": "Recta numérica de decimales",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "Decimales sencillos en la recta numérica (0.5, 1.5, décimas)",
+      "descripcion": "Ordena y empuja decimales sencillos hasta su punto exacto en la recta del páramo.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-cuarto-taller-arepas-fracciones",
+      "tipo": "mision",
+      "titulo": "Fracciones con arepas doradas",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "Composición de fracciones propias y la unidad (1/2, 1/3, 1/4)",
+      "descripcion": "Empuja pedazos de arepa (medios, tercios y cuartos) hasta el plato de Cuadrito.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:mat-quinto-taller-arepas-reparto",
+      "tipo": "mision",
+      "titulo": "Reparto de arepas por igual",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "Fracciones equivalentes y reparto equitativo entre platos",
+      "descripcion": "Reparte los pedazos de arepa en partes iguales entre los platos de los amigos.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:ing-taller-spanglish-bloques",
+      "tipo": "mision",
+      "titulo": "Color & Number Blocks!",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "Colores y números en inglés en Spanglish (sin traducciones)",
+      "descripcion": "Escucha a Postal en Spanglish y empuja los bloques de colores y números en inglés.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:piano-transicion-eco-aserrin",
+      "tipo": "mision",
+      "titulo": "Eco musical: Aserrín, aserrán",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Agudo y grave · suave y fuerte · eco de oído",
+      "descripcion": "Escucha a Goma y repite frases cortas probando sonidos suaves y fuertes.",
+      "icono": "piano_goma",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Canciones",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 2
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:piano-primero-pollitos",
+      "tipo": "mision",
+      "titulo": "Los pollitos dicen",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Escala ascendente y descendente · oído musical",
+      "descripcion": "Sube y baja la escalerita de sonidos escuchando a Goma.",
+      "icono": "piano_goma",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Canciones",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 2
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:piano-segundo-arroz-ritmo",
+      "tipo": "mision",
+      "titulo": "Ritmo del río: Arroz con leche",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Nombres de notas · largas y cortas · contar 1-2-3-4",
+      "descripcion": "Lee los nombres de las notas, cuenta 1-2-3-4 y siente las notas largas y cortas.",
+      "icono": "piano_goma",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Canciones",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 2
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:piano-tercero-spanglish-martinillo",
+      "tipo": "mision",
+      "titulo": "Play Music: Martinillo",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "Spanglish musical: Play, high, low, loud y soft",
+      "descripcion": "Toca en Spanglish jugando con play, high, low, loud y soft junto a Postal.",
+      "icono": "piano_goma",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Canciones",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 2
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:piano-cuarto-pentagrama-pajara",
+      "tipo": "mision",
+      "titulo": "Pentagrama en el bosque: La pájara pinta",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "Del color al pentagrama · 13 teclas con sostenidos",
+      "descripcion": "Toca en teclado de 13 teclas pasando poco a poco del color a la lectura en pentagrama.",
+      "icono": "piano_goma",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Canciones",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 2
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:piano-quinto-fracciones-compas",
+      "tipo": "mision",
+      "titulo": "Fracciones que suenan en el páramo",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "Figuras musicales y fracciones (1, 1/2, 1/4, 1/8) · pentagrama",
+      "descripcion": "Conecta matemáticas y música: redonda = 1, blanca = 1/2, negra = 1/4 y corchea = 1/8.",
+      "icono": "piano_goma",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Canciones",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 2
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:rally_cuaderno",
+      "tipo": "minijuego",
+      "titulo": "Rally del Cuaderno 3D",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "tema": "Cálculo y agilidad en pista",
+      "descripcion": "Conduce el kart por la pista eligiendo el portal con la respuesta correcta.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "operacion",
+          "etiqueta": "Operación",
+          "tipo": "opcion",
+          "valorPorDefecto": "sumas",
+          "opciones": [
+            {
+              "valor": "sumas",
+              "etiqueta": "Sumas"
+            },
+            {
+              "valor": "restas",
+              "etiqueta": "Restas"
+            },
+            {
+              "valor": "tablas",
+              "etiqueta": "Multiplicaciones"
+            },
+            {
+              "valor": "mixto",
+              "etiqueta": "Mixto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minijuego:vuelo_aros",
+      "tipo": "minijuego",
+      "titulo": "Vuelo de Aros 3D",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "tema": "Operaciones y vocabulario en vuelo",
+      "descripcion": "Pilota el avioncito de papel atravesando los aros con la respuesta correcta.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "tema",
+          "etiqueta": "Tema",
+          "tipo": "opcion",
+          "valorPorDefecto": "matematicas",
+          "opciones": [
+            {
+              "valor": "matematicas",
+              "etiqueta": "Matemáticas"
+            },
+            {
+              "valor": "ingles",
+              "etiqueta": "Inglés"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minijuego:carrera_carriles",
+      "tipo": "minijuego",
+      "titulo": "Carrera de Carriles 3D",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "tema": "Decisiones rápidas por carriles",
+      "descripcion": "Cambia de carril en la pista para pasar por la puerta con la solución correcta.",
+      "icono": "carrera_carriles",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 50,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "minijuego:bolos_recreo",
+      "tipo": "minijuego",
+      "titulo": "Bolos del Recreo 3D",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "tema": "Conteo y cálculo derribando bolos",
+      "descripcion": "Lanza la pelota de goma para derribar el bolo o cantidad que pide el reto.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:atrapa_silaba",
+      "tipo": "minijuego",
+      "titulo": "Atrapa la Sílaba 3D",
+      "materia": "Español",
+      "grado": 0,
+      "tema": "Lectoescritura y sílabas en 3D",
+      "descripcion": "Atrapa en orden las burbujas de sílabas o palabras en el mirador.",
+      "icono": "atrapa_silaba",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 3,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:surf_cuaderno",
+      "tipo": "minijuego",
+      "titulo": "Surf del Río 3D",
+      "materia": "Español",
+      "grado": 2,
+      "tema": "Comprensión y ortografía sobre olas",
+      "descripcion": "Surfea las olas del río eligiendo la boya que completa correctamente cada reto.",
+      "icono": "tabla_surf",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:pesca_rio",
+      "tipo": "minijuego",
+      "titulo": "Pesca en el Río 3D",
+      "materia": "Inglés",
+      "grado": 1,
+      "tema": "Vocabulario y escucha activa",
+      "descripcion": "Lanza la caña desde el muelle para pescar la palabra o respuesta correcta.",
+      "icono": "pez_rio",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:linterna_bosque",
+      "tipo": "minijuego",
+      "titulo": "Linterna del Bosque 3D",
+      "materia": "Inglés",
+      "grado": 1,
+      "tema": "Descubrimiento de vocabulario en escena",
+      "descripcion": "Alumbra los escondites del bosque para encontrar la palabra o pista indicada.",
+      "icono": "linterna_bosque",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Escondites",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:taller_bloques",
+      "tipo": "minijuego",
+      "titulo": "Taller de Bloques 3D",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "tema": "Construcción, medidas y lógica espacial",
+      "descripcion": "Empuja y acomoda bloques de madera para resolver retos de cantidad y forma.",
+      "icono": "bloque_cuadrito",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 4
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:piano_goma",
+      "tipo": "minijuego",
+      "titulo": "Piano de Goma 3D",
+      "materia": "Artística",
+      "grado": 0,
+      "tema": "Ritmo, melodía y escucha musical",
+      "descripcion": "Toca las teclas de colores siguiendo la cascada musical junto a Goma.",
+      "icono": "piano_goma",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Canciones",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 2
+        },
+        {
+          "clave": "nivel",
+          "etiqueta": "Nivel",
+          "tipo": "numero",
+          "min": 1,
+          "max": 4,
+          "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "minijuego:saltar_respuesta",
+      "tipo": "minijuego",
+      "titulo": "Salto a la Respuesta",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "tema": "Operaciones y selección con la pelota",
+      "descripcion": "Haz saltar la pelota hacia la plataforma que tiene el resultado correcto.",
+      "icono": "salto_respuesta",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 100,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "minijuego:mercado_balanza",
+      "tipo": "minijuego",
+      "titulo": "Mercado de la Balanza",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "tema": "Equivalencias, conteo y peso",
+      "descripcion": "Agrega o quita fichas hasta equilibrar los dos platos de la balanza.",
+      "icono": "mercado_balanza",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 10,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 2,
+          "max": 15,
+          "valorPorDefecto": 8
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "minijuego:armar_palabra_vocal",
+      "tipo": "minijuego",
+      "titulo": "Armar Palabras y Lectura",
+      "materia": "Español",
+      "grado": 0,
+      "tema": "Vocales, sílabas y comprensión corta",
+      "descripcion": "Completa cada palabra o responde la lectura corta tocando la opción correcta.",
+      "icono": "armar_palabra",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Palabras",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "minijuego:bosque_sonidos",
+      "tipo": "minijuego",
+      "titulo": "Bosque de los Sonidos",
+      "materia": "Artística",
+      "grado": 0,
+      "tema": "Memoria auditiva y secuencias rítmicas",
+      "descripcion": "Escucha los sonidos del bosque y repítelos en orden con calma.",
+      "icono": "bosque_sonidos",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "minijuego:guardian_entorno",
+      "tipo": "minijuego",
+      "titulo": "Guardián del Páramo",
+      "materia": "Inglés",
+      "grado": 0,
+      "tema": "Colores y cuidado del paisaje",
+      "descripcion": "Escucha cada palabra en inglés y devuelve el color al paisaje del páramo.",
+      "icono": "guardian_entorno"
+    },
+    {
+      "id": "minijuego:contar_rebotes",
+      "tipo": "minijuego",
+      "titulo": "Contar Rebotes",
+      "materia": "Inglés",
+      "grado": 0,
+      "tema": "Números y conteo auditivo en inglés",
+      "descripcion": "Cuenta cuántos rebotes da la pelota y elige el número correcto.",
+      "icono": "contar_rebotes",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 3,
+          "max": 10,
+          "valorPorDefecto": 6
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "minijuego:mural_simetria",
+      "tipo": "minijuego",
+      "titulo": "Mural de Simetría",
+      "materia": "Artística",
+      "grado": 2,
+      "tema": "Simetría y mosaicos de color",
+      "descripcion": "Completa el mural pintando las casillas que forman el reflejo simétrico.",
+      "icono": "mural_simetria"
+    },
+    {
+      "id": "minijuego:mezcla_colores",
+      "tipo": "minijuego",
+      "titulo": "Taller de Mezcla de Colores",
+      "materia": "Artística",
+      "grado": 1,
+      "tema": "Colores primarios y secundarios",
+      "descripcion": "Combina dos colores primarios para descubrir el color nuevo que pide el reto.",
+      "icono": "mezcla_colores"
+    },
+    {
+      "id": "minijuego:reciclaje_colores",
+      "tipo": "minijuego",
+      "titulo": "Canecas de Colores",
+      "materia": "Artística",
+      "grado": 0,
+      "tema": "Clasificación por color y cuidado ambiental",
+      "descripcion": "Clasifica cada objeto en la caneca del color correcto para cuidar la ciudad.",
+      "icono": "reciclaje_colores"
+    },
+    {
+      "id": "minijuego:escucha_y_toca",
+      "tipo": "minijuego",
+      "titulo": "Escucha y Toca",
+      "materia": "Español",
+      "grado": 1,
+      "tema": "Comprensión oral y asociación visual",
+      "descripcion": "Escucha la pista con atención y toca la tarjeta ilustrada correcta.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 2,
+          "max": 8,
+          "valorPorDefecto": 4
+        }
+      ]
+    },
+    {
+      "id": "minijuego:emparejar",
+      "tipo": "minijuego",
+      "titulo": "Emparejar Tarjetas",
+      "materia": "Inglés",
+      "grado": 1,
+      "tema": "Asociación de conceptos y vocabulario",
+      "descripcion": "Une cada tarjeta con su pareja correspondiente sin apuro.",
+      "icono": "emparejar",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Rondas",
+          "tipo": "numero",
+          "min": 1,
+          "max": 5,
+          "valorPorDefecto": 3
+        }
+      ]
+    },
+    {
+      "id": "minijuego:ordenar",
+      "tipo": "minijuego",
+      "titulo": "Ordenar Secuencias",
+      "materia": "Español",
+      "grado": 1,
+      "tema": "Secuencias lógicas y patrones",
+      "descripcion": "Organiza las tarjetas en el orden correcto paso a paso.",
+      "icono": "ordenar"
+    },
+    {
+      "id": "minijuego:simon_dice",
+      "tipo": "minijuego",
+      "titulo": "Simón Dice en la Ciudad",
+      "materia": "Artística",
+      "grado": 0,
+      "tema": "Atención, ritmo y secuencias de color",
+      "descripcion": "Observa y repite la secuencia de colores y sonidos siguiendo el ritmo.",
+      "icono": "simon_dice",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Secuencias",
+          "tipo": "numero",
+          "min": 2,
+          "max": 6,
+          "valorPorDefecto": 3
+        }
+      ]
+    }
+  ]
+}

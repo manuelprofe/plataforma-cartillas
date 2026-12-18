@@ -1,7 +1,7 @@
 // Sala de juegos del docente (/docente/juegos): juegos de práctica 2D de las cartillas
 // (public/cartillas/juegos.json) para proyectar en clase, dejar de tarea o probar, más los juegos
-// armados por el docente. El mundo abierto 3D vive en otro proyecto (ver URL_MUNDO_3D).
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+// armados por el docente, y los juegos 3D del Mundo de Goma para dejar de tarea (/mundo/).
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   Boton,
   claveMateria as claveMateriaToken,
@@ -19,6 +19,7 @@ import { Cargado, Confirmar, textoAccion, useCarga, useTitulo } from '../adultos
 import { Icono } from '../adultos/Icono';
 import { rutaCartilla } from '../cartillas';
 import { navegar } from '../navegacion';
+import { AvisoUtil } from '../adultos/AvisoUtil';
 import { alCambiarJuegosPropios, borrarJuegoPropio, leerJuegosPropios, ponerJuegosPropios, type JuegoPropio } from './propios';
 import { esMia, quitarCreacion, type FuenteCreaciones } from '../adultos/nubeCreaciones';
 import { cartillaDeGrupo, cargarGrupos, hoyCo, type GrupoDoc } from '../adultos/docente';
@@ -26,17 +27,18 @@ import { abierta, cargarTareas } from '../adultos/tareas';
 import { cargarPlan, proximaClase } from '../adultos/planGrupo';
 import { indiceDe } from '../materiales/datos';
 import { marcarProyectando } from '../proyectando';
+import { URL_MUNDO_3D } from './catalogo3d';
 import './sala.css';
 import '../armador/armador.css';
 
 export const RUTA_SALA = '/docente/juegos';
 export const RUTA_ARMAR_JUEGO = '/docente/juegos/armar';
 
-/**
- * URL externa del Mundo 3D de Goma (proyecto aparte; ver también URL_JUEGO_3D en
- * src/familia/puenteJuegos.ts). Mientras esté vacía el botón se mantiene oculto.
- */
-export const URL_MUNDO_3D = '';
+// El Mundo 3D de Goma vive dentro del mismo sitio, en /mundo/ (ver catalogo3d.ts y herramientas/incluir_mundo.mjs).
+export { URL_MUNDO_3D };
+
+// El catálogo y las tarjetas de los juegos 3D se cargan aparte, solo cuando el docente abre la Sala.
+const TareasCasa3D = lazy(() => import('./TareasCasa3D').then((m) => ({ default: m.TareasCasa3D })));
 
 export interface JuegoIndice {
   id: string;
@@ -206,7 +208,7 @@ function useContextoDocenteSala(): ContextoDocenteSala {
 
             if (tareasRes) {
               for (const t of tareasRes) {
-                if (abierta(t, hoy)) enTareas.add(`${t.cartilla_id}/${t.mision_id}`);
+                if (abierta(t, hoy)) enTareas.add(t.juego3d ? `3d/${t.juego3d.juegoId}` : `${t.cartilla_id}/${t.mision_id}`);
               }
             }
 
@@ -402,6 +404,22 @@ export function Sala() {
           linea="Misiones 3D y práctica guiada que los niños juegan desde casa."
         />
       </TableroWidgets>
+
+      {carga.datos && (() => {
+        const sinJuegos = [...ctx.cartillasGrupo].find((id) => !carga.datos!.some((c) => c.id === id && c.juegos.length > 0));
+        return (
+          <AvisoUtil
+            avisos={[
+              sinJuegos !== undefined && {
+                regla: 'sin-juegos',
+                texto: 'Su cartilla tiene juegos para proyectar al salón.',
+                boton: 'Ver juegos',
+                aplicar: () => navegar(`/proyectar?cartilla=${encodeURIComponent(sinJuegos)}`),
+              },
+            ]}
+          />
+        );
+      })()}
 
       <JuegoListo propios={propios} />
 
@@ -664,6 +682,16 @@ export function Sala() {
           );
         }}
       </Cargado>
+
+      {/* Juegos 3D para dejar de tarea: catálogo publicado por el propio Mundo 3D (/mundo/juegos3d.json) */}
+      <section className="sala-bloque" id="tareas-casa" aria-label="Juegos 3D para dejar de tarea">
+        <div className="sala-bloque__cabeza">
+          <h2 className="h3">Juegos 3D para casa</h2>
+        </div>
+        <Suspense fallback={<p className="meta" role="status">Cargando los juegos 3D…</p>}>
+          <TareasCasa3D grupos={ctx.grupos} gruposListos={ctx.cargado} periodoHoy={periodoHoy} />
+        </Suspense>
+      </section>
 
       {/* Hoja lateral con detalle del juego: Dejar de tarea, Probar, duración y tipo */}
       {detalleJuego && (

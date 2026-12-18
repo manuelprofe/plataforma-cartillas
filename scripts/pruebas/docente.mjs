@@ -256,7 +256,7 @@ try {
     await p.waitForSelector('h1:has-text("Mis grupos")');
     // La lista llega después del título: se espera a que cargue antes de leerla.
     await p.waitForSelector('text=Todavía no tiene grupos').catch(() => {});
-    comprobar((await texto(p)).includes('pídaselo para que aparezca'), 'sin grupos explica a quién pedirlo (el coordinador)');
+    comprobar((await texto(p)).includes('solicítelo para que aparezca'), 'sin grupos explica a quién pedirlo (el coordinador)');
     await p.click('main button:has-text("Crear grupo")');   // rediseño: el formulario va en una hoja lateral
     await p.waitForSelector('#grupo-nombre');
     await p.click('[role="dialog"] button[type=submit], .hoja-lateral button[type=submit], form button:has-text("Crear grupo")');
@@ -454,6 +454,9 @@ try {
     await p.waitForSelector('.casa, .mundo', { timeout: 20000 });
     if (await p.locator('.casa').count()) {
       await p.click('.casa__tarjeta--jugar');
+      // Desde el 17 dic «Jugar» lleva al juego 3D (/mundo/); el mapa 2D sigue en /mapa.
+      await p.waitForURL(/\/mundo\//, { timeout: 20000 });
+      await p.goto(url('/mapa'));
       await p.waitForSelector('.mundo, .camino, .biblioteca', { timeout: 20000 });
     }
     comprobar(ruta(p) === '/mapa', 'Sara entra con su PIN y llega al mapa');

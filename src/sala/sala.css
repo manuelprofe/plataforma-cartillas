@@ -746,3 +746,20 @@
     animation: none;
   }
 }
+
+/* Juegos 3D para casa (TareasCasa3D.tsx): filtros en fila que se parte en el celular y tarjetas con poca letra. */
+.tareas3d { display: flex; flex-direction: column; gap: var(--e-3, 1rem); min-width: 0; }
+.tareas3d__filtros { display: flex; flex-wrap: wrap; gap: var(--e-2, 0.5rem); }
+.tareas3d__filtros .sala-select-sm { min-height: 48px; max-width: 100%; }
+.tareas3d__lista { margin: 0; padding: 0; list-style: none; }
+.tareas3d__desc { margin: 0; overflow-wrap: anywhere; }
+.tareas3d__lista .sala-tarjeta__portada { height: 84px; }
+
+/* Armar un juego: portada en cada tipo y barra fija abajo con la cuenta y Guardar (sin tapar el contenido). */
+.armar-juego { padding-bottom: 96px; }
+.armar-juego__tipo { grid-template-columns: 72px 1fr; align-items: center; }
+.armar-juego__portada { grid-row: 1 / span 2; width: 72px; height: 72px; object-fit: contain; }
+.armar-juego__tipo .armar-actividad__para { grid-column: 2; grid-row: 2; }
+.armar-juego__barra { position: sticky; bottom: calc(var(--alto-pestanas) + env(safe-area-inset-bottom)); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); flex-wrap: wrap; margin: 0 calc(var(--e-4) * -1); padding: var(--e-3) var(--e-4) max(var(--e-3), env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.96); border-top: 1px solid var(--a-linea-fuerte); }
+.armar-juego__cuenta { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) { .armar-juego__barra { bottom: 0; } }

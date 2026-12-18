@@ -576,7 +576,7 @@ function Telon({ h, idioma, n, ir }: { h: Historia; idioma: Idioma; n: number; i
 
 const idVideo = (url: string) => /[?&]v=([\w-]{6,})/.exec(url)?.[1] ?? /(?:youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{6,})/.exec(url)?.[1];
 
-function VideoYoutube({ url, id }: { url: string; id: string }) {
+function VideoYoutube({ url, id, alSinRed }: { url: string; id: string; alSinRed: () => void }) {
   const [abierto, setAbierto] = useState(false);
   if (abierto) {
     return (
@@ -588,6 +588,14 @@ function VideoYoutube({ url, id }: { url: string; id: string }) {
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />
+      </div>
+    );
+  }
+  if (!navigator.onLine) {
+    return (
+      <div className="bib-video">
+        <p className="nota">Sin internet no hay video.</p>
+        <Boton variante="primario" icono="proyectar" onClick={alSinRed}>Usar láminas</Boton>
       </div>
     );
   }
@@ -758,7 +766,7 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
                             return (
                               <li key={v}>
                                 {vid ? (
-                                  <VideoYoutube url={v} id={vid} />
+                                  <VideoYoutube url={v} id={vid} alSinRed={() => navegar(`/proyectar/${encodeURIComponent(r.id)}`)} />
                                 ) : (
                                   <a href={v} target="_blank" rel="noopener">Ver el video</a>
                                 )}

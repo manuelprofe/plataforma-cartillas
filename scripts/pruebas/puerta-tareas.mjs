@@ -35,6 +35,9 @@ try {
   // Entrar lleva a la casa del niño; "Jugar" abre la puerta de materias (tiene 3 en su grupo).
   await p.waitForSelector('.casa', { timeout: 15000 });
   await p.click('.casa__tarjeta--jugar');
+  // Desde el 17 dic «Jugar» lleva al juego 3D (/mundo/); la puerta de materias sigue en /materias.
+  await p.waitForURL(/\/mundo\//, { timeout: 15000 });
+  await p.goto(new URL('/materias', p.url()).href);
   await p.waitForSelector('.nino--puerta .materia', { timeout: 15000 });
   await p.waitForTimeout(600);
   comprobar(await p.locator('.materia').count() === 3, 'la puerta muestra las 3 materias');

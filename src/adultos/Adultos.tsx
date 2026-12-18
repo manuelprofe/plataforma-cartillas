@@ -7,12 +7,13 @@ import { lazy, StrictMode, Suspense, useEffect, useState, useSyncExternalStore, 
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
 import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, MATERIAS_INFO, Panel, TableroWidgets, Widget, type Seccion } from './base';
-import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
+import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, limpiarCodigoRegistro, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
 import { InicioColegio } from './InicioColegio';
 import { Campo, Cargado, correoValido, useCarga, useTitulo } from './comun';
 import { PaginaDueno } from './Plataforma';
+import { FormRegistro, useFaseRegistro } from './RegistroEnlace';
 import { MisGrupos, PaginaGrupo } from './PanelDocente';
 import { PanelHoy } from './PanelHoy';
 import { AyudaDocente } from './AyudaDocente';
@@ -37,6 +38,7 @@ import { useCartillaMateriales } from '../materiales/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 import { iniciarColaRegistro, useColaRegistro } from './registro';
+import { iniciarColaPlanes } from './planGrupo';
 import { iniciarColaApoyo, useEstadoApoyo } from './apoyoEscolar';
 import { iniciarColaEscala, useColaEscala } from './escala';
 import { iniciarColaDimensiones, useColaDimensiones } from './tablero/dimensiones';
@@ -54,6 +56,12 @@ export function montar(raiz: HTMLElement) {
     const destino = tipo === 'recovery' ? '/adultos/clave-nueva' : tipo === 'invite' ? '/adultos/invitacion' : null;
     if (destino && !location.pathname.startsWith(destino)) history.replaceState(null, '', destino + location.hash);
     enlace = tomarEnlace();
+  }
+  // El correo de confirmación del registro por enlace vuelve a /adultos con type=signup (main.tsx no lo manda a /adultos/invitacion).
+  // Si venció, llega como error y cae en la pantalla de enlace vencido de /adultos/invitacion.
+  else if (/^\/adultos\/?$/.test(location.pathname)) {
+    const datos = new URLSearchParams(location.hash.slice(1));
+    if (datos.get('type') === 'signup' && datos.get('access_token')) enlace = tomarEnlace();
   }
   void iniciar();
   createRoot(raiz).render(
@@ -88,7 +96,11 @@ function Adultos() {
   if (modo === 'adultos') {
     switch (resto[0]) {
       case undefined:
+        if (enlace === 'confirmar') return <ConfirmarEntrada alCambiar={() => navegar('/adultos', true)} />;
         return <Entrada cuenta={cuenta} puerta="colegio" />;
+      // Registro de docentes por enlace del colegio (pública; el rol y el colegio los pone el servidor).
+      case 'registro':
+        return <Registro cuenta={cuenta} />;
       // Puerta propia del dueño de la plataforma: no se anuncia en la portada.
       case 'administrador':
         return <Entrada cuenta={cuenta} puerta="administrador" />;
@@ -355,7 +367,7 @@ function ConfirmarEntrada({ alCambiar }: { alCambiar: () => void }) {
 function SinAcceso({ correo }: { correo?: string }) {
   return (
     <CajaEntrada titulo="Su cuenta no tiene acceso" texto={`${correo ? `La cuenta ${correo}` : 'Esta cuenta'} no tiene un colegio asignado o su acceso fue desactivado.`}>
-      <p className="sec">Si recibió una invitación, ábrala desde el enlace del correo, pero si su acceso se desactivó, hable con la coordinación de su colegio.</p>
+      <p className="sec">Si recibió una invitación, ábrala desde el enlace del correo; si se registró con un enlace, es posible que venciera o se llenara antes de confirmar, así que pida uno nuevo; y si su acceso se desactivó, hable con la coordinación de su colegio.</p>
       <Boton variante="primario" ancho icono="salir" onClick={cerrarSesion}>
         Salir
       </Boton>
@@ -498,7 +510,7 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   // Con sesión abierta y sin enlace (se recargó o se llegó a mano): a su inicio.
   if (cuenta.tipo === 'dentro' && enlace === 'nada') return <AlInicio ruta={INICIO[cuenta.perfil.rol]} />;
   if (enlace === 'enlace')
-    return <EnlaceVencido titulo="La invitación ya no sirve" texto="El enlace venció o ya se usó, así que pida a quien lo invitó que se la envíe de nuevo, aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
+    return <EnlaceVencido titulo="La invitación ya no sirve" texto="El enlace venció o ya se usó, así que pida a quien lo invitó que se la envíe de nuevo (o, si se registró con el enlace de su colegio, vuelva a registrarse), aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
   if (cuenta.tipo === 'fuera')
     return <EnlaceVencido titulo="Aceptar la invitación" texto="Abra el enlace de la invitación que le llegó al correo, aunque si ya creó su contraseña, puede entrar con ella." accion={{ ruta: '/adultos', etiqueta: 'Entrar con mi contraseña' }} />;
   if (cuenta.tipo === 'sin-acceso')
@@ -518,6 +530,100 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
       alGuardar={() => navegar(INICIO[cuenta.perfil.rol], true)}
     />
   );
+}
+
+/** /adultos/registro: el docente crea su cuenta con el enlace que le compartió su colegio. */
+function Registro({ cuenta }: { cuenta: Estado }) {
+  const { codigo, setCodigo, fase, setFase, consultar } = useFaseRegistro();
+  const [errorCodigo, setErrorCodigo] = useState<string>();
+  const alCodigo = (e: FormEvent) => {
+    e.preventDefault();
+    if (!limpiarCodigoRegistro(codigo)) return setErrorCodigo('Escriba el código completo: 12 letras y números.');
+    setErrorCodigo(undefined);
+    void consultar(codigo);
+  };
+  if (cuenta.tipo === 'dentro') return <AlInicio ruta={INICIO[cuenta.perfil.rol]} />;
+  if (cuenta.tipo === 'cargando') return <Cargando />;
+  const pie = (
+    <div className="entrada__pie">
+      <Boton variante="texto" ruta="/adultos">
+        Ya tengo cuenta, quiero entrar
+      </Boton>
+      <a className="entrada__privacidad" href="/privacidad/">Política de privacidad</a>
+    </div>
+  );
+  switch (fase.tipo) {
+    case 'consultando':
+      return (
+        <CajaEntrada titulo="Crear mi cuenta" texto="Estamos revisando el enlace…">
+<div className="registro-enlace">
+          <p className="sec" role="status" aria-busy="true">Un momento.</p>
+        </div>
+</CajaEntrada>
+      );
+    case 'pidiendo-codigo':
+      return (
+        <CajaEntrada titulo="Crear mi cuenta" texto="Escriba el código del enlace que le compartió su colegio." alEnviar={alCodigo}>
+<div className="registro-enlace">
+          <Campo id="codigo" etiqueta="Código del enlace" autoComplete="off" valor={codigo} alCambiar={setCodigo} error={errorCodigo} maximo={20} />
+          <Boton variante="primario" ancho tipo="submit">
+            Continuar
+          </Boton>
+          {pie}
+        </div>
+</CajaEntrada>
+      );
+    case 'listo':
+      return (
+        <CajaEntrada titulo="Crear mi cuenta" texto={<>Para docentes de <strong>{fase.colegio}</strong>. Le enviaremos un correo para confirmar que es suyo.</>}>
+          <div className="registro-enlace">
+          <FormRegistro codigo={codigo} colegio={fase.colegio} alEnviar={(correo) => setFase({ tipo: 'enviado', correo })} />
+          {pie}
+        </div>
+</CajaEntrada>
+      );
+    case 'enviado':
+      return (
+        <CajaEntrada titulo="Revise su correo" texto={`Si ${fase.correo} puede registrarse, le llegará un mensaje para confirmar su cuenta; toque el enlace y entrará a la plataforma.`}>
+<div className="registro-enlace">
+          <p className="sec">Puede tardar unos minutos, y si no llega, revise el correo no deseado.</p>
+          <Boton variante="primario" ancho ruta="/adultos">
+            Ir a la entrada
+          </Boton>
+        </div>
+</CajaEntrada>
+      );
+    case 'sin-migracion':
+      return (
+        <CajaEntrada titulo="Registro no disponible" texto="El registro por enlace todavía no está activo en esta plataforma, así que pida a la coordinación de su colegio una invitación por correo.">
+<div className="registro-enlace">
+          {pie}
+        </div>
+</CajaEntrada>
+      );
+    case 'sin-red':
+      return (
+        <CajaEntrada titulo="Sin conexión" texto="Para crear la cuenta hace falta internet, así que intente de nuevo cuando vuelva la señal.">
+<div className="registro-enlace">
+          <Boton variante="primario" ancho onClick={() => void consultar(codigo)}>
+            Reintentar
+          </Boton>
+          {pie}
+        </div>
+</CajaEntrada>
+      );
+    default:
+      return (
+        <CajaEntrada titulo="Este enlace ya no sirve" texto="El enlace venció, se llenó o fue desactivado, así que pida uno nuevo a la coordinación de su colegio.">
+<div className="registro-enlace">
+          <Boton variante="primario" ancho onClick={() => { setCodigo(''); setFase({ tipo: 'pidiendo-codigo' }); }}>
+            Escribir otro código
+          </Boton>
+          {pie}
+        </div>
+</CajaEntrada>
+      );
+  }
 }
 
 function inicialesNombre(nombre: string): string {
@@ -638,6 +744,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const cartilla = useCartillaMateriales();
   useEffect(iniciarCola, []);
   useEffect(iniciarColaRegistro, []);
+  useEffect(iniciarColaPlanes, []);
   useEffect(iniciarColaApoyo, []);
   useEffect(iniciarColaEscala, []);
   useEffect(iniciarColaDimensiones, []);

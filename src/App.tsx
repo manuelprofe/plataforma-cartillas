@@ -3,14 +3,6 @@ import type { Cartilla, Mision, Palabra, PropsJuego, Territorio } from './tipos'
 import { olvidarMundo } from './estadoMundo';
 import { antesDePagina, paginasAbiertas, unirPeriodos } from './periodos';
 import { PestanasPagina } from './PestanasPagina';
-import { EscuchaToca } from './juegos/EscuchaToca';
-import { EscuchaAtrapa } from './juegos/EscuchaAtrapa';
-import { DiBrilla } from './juegos/DiBrilla';
-import { ContarToca } from './juegos/ContarToca';
-import { Ordenar } from './juegos/Ordenar';
-import { Operacion } from './juegos/Operacion';
-import { Silabas } from './juegos/Silabas';
-import { Memoria } from './juegos/Memoria';
 import { ElegirHeroe } from './ElegirHeroe';
 import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
@@ -36,6 +28,15 @@ export const IMAGEN_FIESTA = 'personajes/goma-celebrar.webp';
  */
 // Los de plataformas, cuento y saltar van aparte: el trabajador sin conexión lo guarda al instalar
 // (todo assets/ del niño entra al armazón), así que también abre sin red.
+// Las plantillas de juego se cargan al abrir una misión: la portada del niño no las trae (tope de peso de rutas.mjs).
+const EscuchaToca = lazy(() => import('./juegos/EscuchaToca').then((m) => ({ default: m.EscuchaToca })));
+const EscuchaAtrapa = lazy(() => import('./juegos/EscuchaAtrapa').then((m) => ({ default: m.EscuchaAtrapa })));
+const DiBrilla = lazy(() => import('./juegos/DiBrilla').then((m) => ({ default: m.DiBrilla })));
+const ContarToca = lazy(() => import('./juegos/ContarToca').then((m) => ({ default: m.ContarToca })));
+const Ordenar = lazy(() => import('./juegos/Ordenar').then((m) => ({ default: m.Ordenar })));
+const Operacion = lazy(() => import('./juegos/Operacion').then((m) => ({ default: m.Operacion })));
+const Silabas = lazy(() => import('./juegos/Silabas').then((m) => ({ default: m.Silabas })));
+const Memoria = lazy(() => import('./juegos/Memoria').then((m) => ({ default: m.Memoria })));
 const Plataformas = lazy(() => import('./juegos/plataformas/Plataformas').then((m) => ({ default: m.Plataformas })));
 const Saltar = lazy(() => import('./juegos/saltar/Saltar').then((m) => ({ default: m.Saltar })));
 const Mundo = lazy(() => import('./Mundo').then((m) => ({ default: m.Mundo })));

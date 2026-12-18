@@ -1,14 +1,21 @@
-// Prueba de "Mi día y buzón de familias" (ficha docs/fichas/mi-dia-y-buzon.md, migración 021).
+// Prueba de "Mi día y buzón de familias" (ficha docs/fichas/mi-dia-y-buzon.md, migración 021, rediseño E20b).
 // Comprueba a 390 px, sin salir a la red (Supabase simulado):
-//   1. El docente configura horario y uniformes (SVG) una sola vez y publica novedades (normal y cambio).
+//   1. El docente entra por Grupo -> Abrir -> Mi día, configura horario y uniformes (SVG) una sola vez
+//      y publica novedades (normal y cambio) desde los widgets y hojas laterales.
 //   2. La familia ve en "Mi día" la fecha, las horas, temas de clase, el dibujo del uniforme cambiando
 //      según el día de la semana, el texto en rojo solo cuando el docente marcó cambio, la lectura en
 //      voz alta de Goma y confirma lectura.
-//   3. El docente ve la lista de confirmación de lectura (quién leyó y quién falta).
+//   3. El docente entra por Más -> Mi día y ve la lista de confirmación de lectura (quién leyó y quién falta).
 //   4. En el buzón, Goma responde primero desde buzon-familias.json; si no está, el mensaje llega al
 //      docente y fuera del horario configurado se activa la respuesta automática de Goma.
-//   5. El docente responde en su bandeja privada y la familia ve la respuesta.
+//   5. El docente responde en su bandeja privada (widget Buzón -> hoja lateral).
 //   6. Sin la migración 021 aplicada, docente y familia avisan con amabilidad sin romperse ni dar errores.
+// Cambios del rediseño E20b respecto a la versión anterior:
+//   - El título de la pantalla docente pasó de "Mi día y buzón · 3B" a "Mi día · 3B".
+//   - "Mi día" vive en "Más" (celular) y dentro del grupo (abierto con "Abrir").
+//   - Las pestañas `.midia-tab` fueron reemplazadas por el tablero de 4 widgets (Horario, Uniforme,
+//     Buzón, Novedades) que abren cada sección en `.hoja-lateral`.
+//   - El aviso docente sin migración 021 pasó a "Aún no está activo".
 // Uso: `npm run build`, luego `node scripts/pruebas/mi-dia.mjs`.
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, sesionAdulto, simularSupabase } from './comun.mjs';
 
@@ -263,17 +270,29 @@ try {
   // 1. Flujo completo: Docente configura horario/uniformes y publica novedades -> Familia revisa -> Docente ve lecturas -> Buzón.
   const base = nuevaBase({ fecha: '2026-12-07', diaSemana: 1, fueraHorario: true });
 
-  // 1a. Docente configura horario y uniformes por día y publica novedades.
+  // 1a. Docente abre su grupo con "Abrir" -> "Mi día", configura horario y uniformes por día y publica novedades.
   {
     const { c, p, errores } = await contextoDocente(navegador, base);
-    await p.goto(url('/docente/grupos/g1/mi-dia'));
-    await p.waitForSelector('h1:has-text("Mi día y buzón · 3B")');
+    await p.goto(url('/docente/grupos'));
+    await p.waitForSelector('h1:has-text("Mis grupos")');
+    await p.click('a:has-text("Abrir")');
+    await p.waitForSelector('h1:has-text("Grupo 3B")');
+    await p.click('.tarjeta-nav:has-text("Mi día")');
+    await p.waitForSelector('h1:has-text("Mi día · 3B")');
+    await p.waitForSelector('button.widget:has-text("Horario")');
+
+    const medTablero = await medir(p, '.tablero-widgets .widget, nav.pestanas a');
+    comprobar(!medTablero.desborde && medTablero.toque >= 56, `Docente Mi día (tablero) a 390 px: sin desborde, toque mínimo ${Math.round(medTablero.toque)} px (>= 56)`);
+
+    // Abre la hoja lateral de Horario y uniformes.
+    await p.click('button.widget:has-text("Horario")');
+    await p.waitForSelector('.hoja-lateral:has-text("Horario y uniformes")');
 
     // Lunes: diario (por omisión); Martes: educación física; Miércoles: gala; Jueves: educación física; Viernes: diario.
     await p.click('[data-dia-semana="2"] button:has-text("Ed. física")');
     await p.click('[data-dia-semana="3"] button:has-text("Gala")');
     await p.click('[data-dia-semana="4"] button:has-text("Ed. física")');
-    const medDoc = await medir(p, '.midia-tab, .midia-uniforme-btn, .midia-form button, .midia-form input');
+    const medDoc = await medir(p, '.midia-uniforme-btn, .midia-form button, .midia-form input');
     comprobar(!medDoc.desborde && medDoc.toque >= 56, `Docente horario a 390 px: sin desborde, toque mínimo ${Math.round(medDoc.toque)} px (>= 56)`);
     await foto(p, 'docente-horario-390');
 
@@ -286,9 +305,12 @@ try {
       base.calendario.find((d) => d.dia_semana === 3)?.uniforme === 'gala',
       'el docente guardó los 5 días con uniformes distintos (diario, educación física y gala)',
     );
+    await p.click('.hoja-lateral__cerrar');
+    await p.waitForSelector('.hoja-lateral', { state: 'detached' });
 
-    // Publica una novedad normal y otra marcada como cambio importante.
-    await p.click('[role="tab"]:has-text("Novedades")');
+    // Publica una novedad normal y otra marcada como cambio importante desde el widget Novedades.
+    await p.click('button.widget:has-text("Novedades")');
+    await p.waitForSelector('.hoja-lateral:has-text("Novedades")');
     await p.fill('#novedad-texto', 'Recuerden enviar el cuaderno de inglés firmado.');
     await p.click('button:has-text("Publicar novedad")');
     await p.waitForSelector('.midia-novedad:has-text("cuaderno de inglés")');
@@ -345,6 +367,7 @@ try {
     await pDia.click('.fmidia__novedad--cambio .fmidia__confirmar-btn');
     await pDia.waitForSelector('.fmidia__novedad--cambio .fmidia__leida');
     comprobar(await pDia.locator('.fmidia__novedad--cambio .fmidia__leida').count() === 1, 'aparece "Lectura confirmada" tras tocar Confirmar lectura');
+    comprobar(!erroresDia.length, `familia Mi día sin errores de consola ${erroresDia.join(' | ')}`);
 
     // Buzón: entrar por el modo acudiente (sostener el pie del acudiente hasta la zona de adultos).
     const { c: cBuzon, p: pBuzon, errores: erroresBuzon, pedidos, externos } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
@@ -392,25 +415,37 @@ try {
     await c.close();
   }
 
-  // 1d. Docente revisa la lista de confirmación de lectura y responde el mensaje privado del buzón.
+  // 1d. Docente entra por "Más" -> "Mi día", revisa la lista de confirmación de lectura y responde el mensaje privado del buzón.
   {
     // La familia confirmó la lectura (clic en 1b) y envió un mensaje al buzón (en 1b); la base ya las tiene.
     const { c, p, errores } = await contextoDocente(navegador, base);
-    await p.goto(url('/docente/mi-dia'));
-    await p.waitForSelector('h1:has-text("Mi día y buzón · 3B")');
-    await p.click('[role="tab"]:has-text("Novedades")');
+    await p.goto(url('/docente'));
+    await p.waitForSelector('h1:has-text("Hoy")');
+    await p.click('nav.pestanas a:has-text("Más")');
+    await p.waitForSelector('h1:has-text("Más")');
+    await p.click('.mas-tile:has-text("Mi día")');
+    await p.waitForSelector('h1:has-text("Mi día · 3B")');
+    await p.waitForSelector('button.widget:has-text("Novedades")');
+
+    await p.click('button.widget:has-text("Novedades")');
+    await p.waitForSelector('.hoja-lateral:has-text("Novedades")');
     await p.waitForSelector('.midia-novedad--cambio');
     await p.click('.midia-novedad--cambio .midia-novedad__fila');
     await p.waitForSelector('.midia-lecturas-lista');
     const txtLecturas = await p.locator('.midia-novedad__detalle').innerText();
     comprobar(txtLecturas.includes('Sara') && txtLecturas.includes('Faltan por leer: Leo'), 'el docente ve quién confirmó lectura (Sara) y quién falta (Leo)');
     await foto(p, 'docente-lecturas-390');
+    await p.click('.hoja-lateral__cerrar');
+    await p.waitForSelector('.hoja-lateral', { state: 'detached' });
 
-    await p.click('[role="tab"]:has-text("Buzón")');
+    await p.click('button.widget:has-text("Buzón")');
+    await p.waitForSelector('.hoja-lateral:has-text("Buzón")');
     await p.waitForSelector('.midia-msg:has-text("Familia de Sara")');
     await p.fill('.midia-buzon-resp textarea', 'Recibido, con gusto le entregamos el permiso al llegar.');
     await p.click('button:has-text("Enviar respuesta")');
     await p.waitForSelector('.midia-msg__resp:has-text("permiso al llegar")');
+    const medBuzonDoc = await medir(p, '.midia-msg button');
+    comprobar(!medBuzonDoc.desborde, 'Docente buzón a 390 px: sin desborde');
     await foto(p, 'docente-buzon-390');
     comprobar(base.mensajes[0].estado === 'respondido', 'el docente respondió el mensaje privado en el buzón');
     comprobar(!errores.length, `docente lecturas/buzón sin errores ${errores.join(' | ')}`);
@@ -422,7 +457,7 @@ try {
     const baseSin021 = nuevaBase({ sinMigracion: true });
     const d = await contextoDocente(navegador, baseSin021);
     await d.p.goto(url('/docente/grupos/g1/mi-dia'));
-    await d.p.waitForSelector('text=todavía no están activos');
+    await d.p.waitForSelector('text=Aún no está activo');
     comprobar(!d.errores.length, `docente sin migración 021 avisa con amabilidad y sin errores (${d.errores.join(' | ')})`);
     await d.c.close();
 

@@ -20,6 +20,9 @@ import { generarFicha, LAMINAS_COLOREAR, SILUETAS_PUNTOS, sugerirOpciones, tipos
 import { capacidadDeHoja, cuerpoDeCelda, geometriaHoja, nombreFormato, PAPELES } from './hoja';
 import { descargarKitSemana, descargarPdfFicha, renderizarHojas } from './pdf';
 import { VistaHoja } from './VistaHoja';
+import { AvisoUtil } from '../../adultos/AvisoUtil';
+import { minutosDesdeProyeccion } from '../../proyectando';
+import { anotarFichaHecha, claveFicha, datosGrupoFicha, faltanDibujos, fichasRecientes } from './avisosFicha';
 import { tomarTemaPendienteFichas } from './ruta';
 import type {
   ContextoTema,
@@ -495,12 +498,14 @@ export function ArmadorFichas() {
     setPreparandoImpresion(true);
     try {
       const hojas = await renderizarHojas(ficha, apodosParaImprimir, formato, encabezado);
+      if (fichaApoyo) hojas.push(...(await renderizarHojas(fichaApoyo, [undefined], formato, encabezado)));
       setHojasImpresion(hojas.map((h) => h.toDataURL('image/jpeg', 0.92)));
       await new Promise<void>((ok) => window.requestAnimationFrame(() => window.requestAnimationFrame(() => ok())));
       await Promise.all(
         [...document.querySelectorAll<HTMLImageElement>('.ficha-impresion__hoja')].map((i) => i.decode().catch(() => undefined)),
       );
       window.print();
+      anotarFichaHecha(claveActual);
     } catch {
       setAviso('No se pudo preparar la impresión. Pruebe con Descargar PDF.');
     } finally {
@@ -513,10 +518,10 @@ export function ArmadorFichas() {
     setDescargandoPdf(true);
     setAviso('');
     try {
-      await descargarPdfFicha(ficha, apodosParaImprimir, formato, encabezado);
-      setAviso(
-        `PDF descargado: ${nombreFormato(formato)}, ${paginasImpresion.length} ${paginasImpresion.length === 1 ? 'hoja' : 'hojas'}.`,
-      );
+      await descargarPdfFicha(ficha, apodosParaImprimir, formato, encabezado, fichaApoyo);
+      anotarFichaHecha(claveActual);
+      const total = paginasImpresion.length + (fichaApoyo ? 1 : 0);
+      setAviso(`PDF descargado: ${nombreFormato(formato)}, ${total} ${total === 1 ? 'hoja' : 'hojas'}.`);
     } catch {
       setAviso('No pudimos armar el PDF directo en este navegador, así que puede usar el botón Imprimir y elegir Guardar como PDF.');
     } finally {
@@ -553,20 +558,90 @@ export function ArmadorFichas() {
           break;
         }
       } catch { /* sin video, el kit sale igual */ }
+      let fichaRepaso: FichaGenerada | null = null;
+      if (repaso && carga.datos) {
+        const ctx = await resolverContextoTema(carga.datos, repaso.clave);
+        const t = recomendadasPara(ctx.materia, ctx.grado, ctx.tituloTema).find((x) => tiposDeMateria(ctx.materia).some((y) => y.id === x) && !faltanDibujos(ctx, x)) ?? tipo;
+        fichaRepaso = generarFicha(ctx, t, { ...sugerirOpciones(ctx, t, 1), papel: opciones.papel, orientacion: opciones.orientacion, ahorrarTinta: opciones.ahorrarTinta });
+      }
       await descargarKitSemana(
         { ...ficha, conRespuestas: false },
         casa,
         { materia: contexto.materia, gradoNombre: contexto.gradoNombre, tituloTema: contexto.tituloTema, temasPensum: contexto.temasPensum, palabras: contexto.materia === 'Inglés' ? contexto.palabras.map((w) => w.en) : undefined, video },
         formato,
         encabezado,
+        fichaRepaso,
       );
-      setAviso('Kit descargado: guía del docente, ficha de clase y ficha de la casa en un solo PDF.');
+      setAviso(`Kit descargado: guía del docente, ${fichaRepaso ? 'repaso, ' : ''}ficha de clase y ficha de la casa en un solo PDF.`);
     } catch {
       setAviso('No pudimos armar el kit en este navegador. Descargue la ficha por separado.');
     } finally {
       setArmandoKit(false);
     }
   };
+
+  // ---- Avisos que solo salen si hacen falta (máximo uno)
+  const [hechasAntes] = useState(fichasRecientes);
+  const grupoFicha = useCarga(() => datosGrupoFicha(cartilla), `fichas-grupo-${cartilla}`);
+  const [conApoyo, setConApoyo] = useState(false);
+  const [repaso, setRepaso] = useState<{ clave: string; nombre: string } | null>(null);
+  const claveActual = claveFicha(cartilla, claveTema, tipo, opciones.semilla);
+  const fichaApoyo = useMemo(
+    () =>
+      conApoyo && contexto && capacidad && !opciones.conRespuestas
+        ? generarFicha(contexto, tipo, { ...opciones, cantidadManual: true, cantidad: capacidad.min })
+        : null,
+    [conApoyo, contexto, tipo, opciones, capacidad],
+  );
+  // El repaso es de la cartilla en que se pidió.
+  useEffect(() => {
+    setRepaso(null);
+    setConApoyo(false);
+  }, [cartilla]);
+
+  /** El tema que quedó a medias, como clave del selector ("m:colores" o "p:u3"). */
+  const temaRepaso = useMemo(() => {
+    const id = grupoFicha.datos?.aMedias;
+    if (!id || !carga.datos) return null;
+    const listo = carga.datos.temasListos.find((t) => t.id === id);
+    if (listo) return { clave: `m:${id}`, nombre: listo.nombre };
+    const unidad = carga.datos.pensum.unidades.find((u) => u.id === id || id.startsWith(`${u.id}-`));
+    return unidad ? { clave: `p:${unidad.id}`, nombre: unidad.titulo } : null;
+  }, [grupoFicha.datos, carga.datos]);
+
+  const tipoSinDibujos =
+    contexto && faltanDibujos(contexto, tipo)
+      ? recomendadasPara(contexto.materia, contexto.grado, contexto.tituloTema).find((t) => !faltanDibujos(contexto, t) && tiposDeMateria(contexto.materia).some((x) => x.id === t))
+      : undefined;
+
+  const avisoFicha = ficha && contexto && (
+    <AvisoUtil
+      key={cartilla}
+      avisos={[
+        Boolean(hechasAntes[claveActual]) && { regla: 'ficha-repetida', texto: 'Ya la imprimió esta semana. ¿Ejercicios nuevos?', boton: 'Cambiar', aplicar: otraIgual },
+        tipoSinDibujos && { regla: 'pocos-dibujos', texto: 'Este tema trae pocos dibujos. ¿Probamos otra ficha?', boton: 'Cambiar', aplicar: () => elegirTipo(tipoSinDibujos) },
+        // Mientras se proyecta no sale nada que hable del grupo, aunque no nombre a nadie.
+        Boolean(grupoFicha.datos?.conApoyos) && capacidad !== null && capacidad.min < contarEjercicios(ficha) && minutosDesdeProyeccion() === null && {
+          regla: 'copia-apoyo',
+          texto: '¿Sumamos una copia con ejercicios más grandes?',
+          boton: 'Sumar',
+          aplicar: () => {
+            setConApoyo(true);
+            setAviso('La copia con ejercicios más grandes sale al final.');
+          },
+        },
+        temaRepaso !== null && temaRepaso.clave !== claveTema && {
+          regla: 'kit-repaso',
+          texto: `¿Sumamos al kit un repaso de «${temaRepaso.nombre}»?`,
+          boton: 'Sumar',
+          aplicar: () => {
+            setRepaso(temaRepaso);
+            setAviso('El kit de la semana lleva el repaso.');
+          },
+        },
+      ]}
+    />
+  );
 
   const etiquetaOtraIgual =
     contexto?.materia === 'Matemáticas' ? 'Otra igual con números nuevos' : 'Otra igual con ejercicios nuevos';
@@ -643,6 +718,8 @@ export function ArmadorFichas() {
             const tipoMostrado = tiposDisponibles.find((t) => t.id === (tipoEnFoco ?? tipo)) ?? tiposDisponibles[0];
 
             return (
+              <>
+              {avisoFicha}
               <div className="fichas-rejilla">
                 {/* Columna de controles */}
                 <div className={`fichas-controles${pestanaMovil === 'previa' ? ' fichas-oculto-movil' : ''}`}>
@@ -1518,6 +1595,7 @@ export function ArmadorFichas() {
                   )}
                 </section>
               </div>
+              </>
             );
           }}
         </Cargado>

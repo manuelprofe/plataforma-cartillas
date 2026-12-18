@@ -2,6 +2,7 @@
 // invitaciones (esqueleto §3.2).
 import { IdentidadColegio } from './Identidad';
 import { TableroDueno } from './tablero/TableroDueno';
+import { UsoAnonimo } from './tablero/UsoAnonimo';
 import { personajeDeMateria } from '../marca';
 import { useState, type FormEvent } from 'react';
 import { navegar } from '../navegacion';
@@ -13,6 +14,7 @@ import { cambiarColegioActivo, crearColegio, habilitarCartilla, listarCartillas,
 export function PaginaDueno({ seccion, id, sinRed }: { seccion: string; id?: string; sinRed: boolean }) {
   if (seccion === '') return <Colegios />;
   if (seccion === 'tablero') return <TableroDueno />;
+  if (seccion === 'uso') return <UsoAnonimo />;
   if (seccion === 'colegios' && id === 'nuevo') return <NuevoColegio sinRed={sinRed} />;
   if (seccion === 'colegios' && id) return <ColegioDueno id={id} sinRed={sinRed} />;
   if (seccion === 'cuentas') return <Cuentas sinRed={sinRed} />;

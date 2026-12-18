@@ -1,14 +1,24 @@
-// Prueba del Panel del profe "Hoy" (ficha docs/fichas/panel-hoy.md, migración 022).
-// Comprueba a 390 px y 1280 px sin salir a la red (Supabase simulado):
-//   1. Botones fijos abajo en celular (Hoy, Grupo, Cartillas, Más) y en PC menú lateral + Brújula a la derecha.
-//   2. Buscador único sin internet (niño, herramienta, guía de Goma), aviso único diario de Goma, clase del día y alertas.
+// Prueba del Panel del profe "Hoy" (ficha docs/fichas/panel-hoy.md, migración 022, rediseño E20/E20b).
+// Comprueba a 390 px, 1280 px y 1440 px sin salir a la red (Supabase simulado):
+//   1. Botones fijos abajo en celular (Hoy, Grupo, Planear, Más) y en PC menú lateral + "Tu día" a la izquierda.
+//   2. Buscador único sin internet (niño, herramienta, guía de Goma), tarjeta "Sigue ahora" con hoja de clase,
+//      widgets de resumen ("Falta por hacer" con hoja lateral y "Mi grupo") y "Tres tiempos de la clase".
 //   3. Cuadrícula de pelotas sincronizadas desde estudiantes.pelota; hoja rápida (<= 2 toques) con caritas
 //      de ánimo privadas (Contento, Tranquilo, Necesita apoyo) y las 4 estelas (Buen compañero, Superación,
 //      Participar y Colaborar) con deshacer de 5 segundos.
-//   4. Tres herramientas de aula en modo avión (Temporizador con Goma, Equipos al azar, Medidor de ruido).
-//   5. Vista al proyectar: pelotas con apodos y estelas del día, NUNCA caritas ni alertas, y cortina al terminar.
+//   4. Tres herramientas de aula en modo avión (Temporizador con Goma, Equipos al azar, Semáforo de ruido).
+//   5. Vista al proyectar (desde "Abrir clase" -> "Proyectar"): pelotas con apodos y estelas del día,
+//      NUNCA caritas ni alertas, y cortina al terminar.
 //   6. Recordar correo al entrar (nunca la contraseña) y sincronización de pelota desde el aparato del niño.
 //   7. Sin migración 022: todo sigue funcionando con aviso amable y sin errores en consola.
+// Cambios del rediseño respecto a la versión anterior (funciones retiradas o movidas):
+//   - La tarjeta desplegable/lateral "Brújula del profe" (`summary.hoy-brujula-desplegable__resumen` / `.hoy-brujula`)
+//     y el "consejo diario de Goma con aviso de buzón pendiente" fueron reemplazados por la sección
+//     "Tres tiempos de la clase" (1. Inicio, 2. Desarrollo, 3. Cierre) y el panel lateral izquierdo "Tu día" (`.hoy-dia`).
+//   - Las 4 tarjetas KPI (`.hoy-kpis`) fueron reemplazadas por los 2 widgets de resumen ("Falta por hacer" y "Mi grupo");
+//     las hojas de Tareas sin hacer y Buzón de familias se abren desde la hoja lateral de "Falta por hacer".
+//   - "Proyectar" pasó de `.hoy-clase-panel` a la hoja lateral de "Abrir clase" (`.hoy-sigue__tarjeta` -> "Proyectar").
+//   - En la pantalla "Más" de celular, "Mi día y buzón" pasó a llamarse "Mi día".
 // Uso: `npm run build`, luego `node scripts/pruebas/panel-hoy.mjs`.
 import { mkdirSync } from 'node:fs';
 import { chromium, servir, abrir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, FAROLES, conMisiones, sesionAdulto, simularSupabase } from './comun.mjs';
@@ -168,48 +178,74 @@ try {
     comprobar(tabs.join(',') === 'Hoy,Grupo,Planear,Más', `celular 390: 4 botones fijos abajo (${tabs.join(', ')})`);
 
     // Toques >= 56 px y sin desborde en 390 px.
-    const med = await medir(p, '.hoy-chip, .hoy-kpi, .hoy-herramienta, .hoy-brujula-desplegable__resumen, .nino-pelota-card, .hoy-clase-panel .boton, nav.pestanas a');
+    const med = await medir(p, '.hoy-chip, .hoy-sigue__tarjeta, .hoy-tablero .widget, .hoy-herramienta, .nino-pelota-card, nav.pestanas a');
     comprobar(!med.desborde && med.toque >= 56, `Hoy a 390 px: sin desborde, toque mínimo ${Math.round(med.toque)} px (>= 56)`);
     await foto(p, '01-hoy-390');
 
-    // Brújula del profe en celular: desplegable visible en Hoy, abre en 1 toque con el mismo contenido que en PC (y consejo diario de Goma).
-    const brujulaBtn = p.locator('summary.hoy-brujula-desplegable__resumen');
-    comprobar(await brujulaBtn.isVisible(), 'celular 390: tarjeta "Brújula del profe" visible en Hoy');
-    await brujulaBtn.click();
-    await p.waitForSelector('details.hoy-brujula-desplegable[open] .hoy-brujula-desplegable__cuerpo');
-    const brujulaTxt = await p.locator('.hoy-brujula-desplegable').innerText();
-    const medBrujula = await medir(p, '.hoy-brujula-desplegable__resumen');
+    // Tres tiempos de la clase (reemplaza la antigua Brújula del profe) visible en Hoy.
+    const tiempos = p.locator('section[aria-label="Tres tiempos de la clase"]');
+    comprobar(await tiempos.isVisible(), 'celular 390: sección "Tres tiempos de la clase" visible en Hoy');
+    const tiemposTxt = await tiempos.innerText();
+    const medTiempos = await medir(p, 'section[aria-label="Tres tiempos de la clase"] .widget');
     comprobar(
-      brujulaTxt.includes('Brújula del profe') &&
-      brujulaTxt.includes('1. Inicio (10 min)') &&
-      brujulaTxt.includes('2. Desarrollo (25 min)') &&
-      brujulaTxt.includes('3. Cierre (10 min)') &&
-      brujulaTxt.includes('Útiles escolares') &&
-      brujulaTxt.includes('Goma'),
-      'celular 390: Brújula abre en 1 toque con el mismo contenido que en PC',
+      tiemposTxt.includes('Tres tiempos de la clase') &&
+      tiemposTxt.includes('1. Inicio') &&
+      tiemposTxt.includes('10 min') &&
+      tiemposTxt.includes('2. Desarrollo') &&
+      tiemposTxt.includes('25 min') &&
+      tiemposTxt.includes('3. Cierre') &&
+      tiemposTxt.includes('Goma'),
+      'celular 390: "Tres tiempos de la clase" muestra Inicio, Desarrollo y Cierre con tiempos y Goma',
     );
-    comprobar(!medBrujula.desborde && medBrujula.toque >= 56, `celular 390: Brújula sin desborde, toque mínimo ${Math.round(medBrujula.toque)} px (>= 56)`);
-    await p.screenshot({ path: `${CAPTURAS_REPO}/hoy-brujula-390.png` });
+    comprobar(!medTiempos.desborde && medTiempos.toque >= 56, `celular 390: "Tres tiempos de la clase" sin desborde, toque mínimo ${Math.round(medTiempos.toque)} px (>= 56)`);
+    await p.screenshot({ path: `${CAPTURAS_REPO}/hoy-tiempos-390.png` });
 
-    // Consejo diario de Goma dentro de la Brújula (incluye aviso del buzón pendiente) y cierre al tocar de nuevo.
-    const tipGoma = await p.locator('.hoy-brujula-desplegable .hoy-brujula__tip').innerText();
-    comprobar(/de hoy · Goma/.test(tipGoma) && tipGoma.includes('1 mensaje pendiente'), 'aviso diario de Goma visible dentro de la Brújula con el buzón pendiente');
-    await brujulaBtn.click();
-    await p.waitForSelector('details.hoy-brujula-desplegable[open]', { state: 'detached' });
+    // Tarjeta "Sigue ahora" y hoja lateral de detalle de clase (con tema planeado y botón Proyectar).
+    // Esperamos a que cargue la próxima clase del plan ("Hoy · Clase 1") antes de abrir la hoja.
+    await p.waitForSelector('.hoy-sigue__hora:has-text("Clase 1")');
+    const sigueTxt = await p.locator('.hoy-sigue').innerText();
+    comprobar(
+      /sigue ahora/i.test(sigueTxt) && sigueTxt.includes('Transición A') && sigueTxt.includes('Abrir clase'),
+      'muestra la tarjeta "Sigue ahora" con el grupo y el botón Abrir clase',
+    );
+    await p.click('.hoy-sigue__tarjeta');
+    await p.waitForSelector('.hoja-lateral:has-text("Útiles escolares")');
+    const detalleTxt = await p.locator('.hoja-lateral').innerText();
+    comprobar(
+      detalleTxt.includes('Transición A') && detalleTxt.includes('Útiles escolares') && detalleTxt.includes('Proyectar'),
+      'la hoja de "Abrir clase" muestra el tema planeado del día y el botón Proyectar',
+    );
+    await p.click('.hoja-lateral__cerrar');
+    await p.waitForSelector('.hoja-lateral', { state: 'detached' });
 
-    // Clase de hoy con faroles y botón proyectar.
-    const claseTxt = await p.locator('.hoy-clase-panel').innerText();
-    comprobar(claseTxt.includes('Clase de hoy · Transición A') && claseTxt.includes('Útiles escolares'), 'muestra la clase planeada del día con faroles');
+    // Widgets de resumen: "Falta por hacer" (3 ánimos + 1 buzón + 3 tareas = 7) y "Mi grupo" (4 niños).
+    await p.waitForSelector('[aria-label="Resumen del grupo"]:has-text("7")');
+    const resumenTxt = await p.locator('[aria-label="Resumen del grupo"]').innerText();
+    comprobar(
+      resumenTxt.includes('Falta por hacer') &&
+      resumenTxt.includes('7') &&
+      resumenTxt.includes('Mi grupo') &&
+      resumenTxt.includes('4 niños'),
+      `widgets de resumen con cifras (${resumenTxt.replace(/\s+/g, ' ')})`,
+    );
 
-    // Alertas KPI: Tareas (3 faltan) y Buzón (1 pendiente).
-    const kpiTxt = await p.locator('.hoy-kpis').innerText();
-    comprobar(kpiTxt.includes('Tareas sin hacer') && kpiTxt.includes('Buzón pendiente') && kpiTxt.includes('1/4'), `alertas KPI con cifras (${kpiTxt.replace(/\s+/g, ' ')})`);
-
-    // Abrir hoja de Buzón y de Tareas.
-    await p.click('.hoy-kpi:has-text("Tareas sin hacer")');
+    // Abrir hoja de Tareas sin hacer y de Buzón de familias desde "Falta por hacer".
+    await p.click('button.widget:has-text("Falta por hacer")');
+    await p.waitForSelector('.hoja-lateral:has-text("Falta por hacer")');
+    const faltaTxt = await p.locator('.hoja-lateral').innerText();
+    comprobar(
+      faltaTxt.includes('3 niños pendientes') &&
+      faltaTxt.includes('1 mensaje por responder') &&
+      faltaTxt.includes('3 entregas pendientes'),
+      `hoja "Falta por hacer" detalla ánimo, buzón y tareas (${faltaTxt.replace(/\s+/g, ' ')})`,
+    );
+    await p.click('.hoja-lateral button:has-text("Tareas por revisar")');
     await p.waitForSelector('.hoy-hoja:has-text("Tareas sin hacer")');
     await p.click('.hoy-hoja__cerrar');
-    await p.click('.hoy-kpi:has-text("Buzón pendiente")');
+
+    await p.click('button.widget:has-text("Falta por hacer")');
+    await p.waitForSelector('.hoja-lateral:has-text("Falta por hacer")');
+    await p.click('.hoja-lateral button:has-text("Buzón de familias")');
     await p.waitForSelector('.hoy-hoja:has-text("Familia de Isabela")');
     await p.click('.hoy-hoja__cerrar');
 
@@ -221,7 +257,7 @@ try {
     // Decisión 4 y 2: hoja rápida en <= 2 toques (ánimo privado + 4 estelas + deshacer de 5 s).
     await p.click('.nino-pelota-card:has-text("Isabela")');
     await p.waitForSelector('.hoy-hoja:has-text("Isabela")');
-    const medHoja = await medir(p, '.hoy-hoja button');
+    const medHoja = await medir(p, '.hoy-hoja__cerrar, .hoy-animo-btn, .hoy-estela-btn, .reg-chip');
     comprobar(!medHoja.desborde && medHoja.toque >= 56, `hoja rápida del niño: sin desborde, toque mínimo ${Math.round(medHoja.toque)} px (>= 56)`);
     await foto(p, '02-hoja-nino-390');
 
@@ -282,7 +318,7 @@ try {
     comprobar((await p.locator('.hoy-equipo').count()) === 2 && (await p.locator('.hoy-equipo__pill').count()) === 4, 'armador de equipos reparte al grupo en modo avión');
     await p.click('.hoy-hoja__cerrar');
 
-    await p.click('.hoy-herramienta:has-text("Ruido")');
+    await p.click('.hoy-herramienta:has-text("Semáforo de ruido")');
     await p.waitForSelector('[data-herramienta="ruido"]');
     const notaRuido = await p.locator('.hoy-nota-privacidad').innerText();
     comprobar(notaRuido.includes('nunca graba') && notaRuido.includes('ni envía'), 'medidor de ruido explica que nunca graba ni envía audio');
@@ -292,8 +328,10 @@ try {
     await p.click('.hoy-hoja__cerrar');
     await c.setOffline(false);
 
-    // Decisión 5: Vista al proyectar (pelotas del salón con apodos y estelas, NUNCA caritas ni alertas) + cortina.
-    await p.click('.hoy-clase-panel button:has-text("Proyectar")');
+    // Decisión 5: Vista al proyectar (desde "Abrir clase" -> "Proyectar", pelotas del salón con apodos y estelas, NUNCA caritas ni alertas) + cortina.
+    await p.click('.hoy-sigue__tarjeta');
+    await p.waitForSelector('.hoja-lateral button:has-text("Proyectar")');
+    await p.click('.hoja-lateral button:has-text("Proyectar")');
     await p.waitForSelector('[data-proyector-hoy="si"]');
     await p.click('.proyector-hoy__tab:has-text("Pelotas del salón")');
     await p.waitForSelector('[data-proyector-pelotas="si"]');
@@ -310,10 +348,11 @@ try {
       !proyTxt.includes('Contento') &&
       !proyTxt.includes('Tranquilo') &&
       !proyTxt.includes('Necesita apoyo') &&
+      !proyTxt.includes('Falta por hacer') &&
       !proyTxt.includes('Tareas sin hacer') &&
       !proyTxt.includes('Familia de Isabela') &&
-      !proyTxt.includes('Brújula del profe'),
-      'al proyectar se ven las pelotas, apodos y estelas del día, nunca caritas de ánimo, alertas, buzón ni Brújula',
+      !proyTxt.includes('Tres tiempos de la clase'),
+      'al proyectar se ven las pelotas, apodos y estelas del día, nunca caritas de ánimo, alertas ni buzón',
     );
 
     // Al terminar proyección reaparece la cortina de privacidad antes de mostrar Hoy.
@@ -324,34 +363,35 @@ try {
     await p.waitForSelector('[data-proyector-hoy="si"]', { state: 'detached' });
     await p.waitForSelector('h1:has-text("Hoy")');
 
-    // Más conserva Mi día y buzón, Biblioteca, Juegos, Ayuda y Cuenta.
+    // Más conserva Mi día, Biblioteca, Juegos, Ayuda y Cuenta.
     await p.click('nav.pestanas a:has-text("Más")');
     await p.waitForSelector('h1:has-text("Más")');
     const masTxt = await p.locator('main').innerText();
     comprobar(
-      masTxt.includes('Mi día y buzón') &&
+      masTxt.includes('Mi día') &&
       masTxt.includes('Biblioteca') &&
       masTxt.includes('Juegos') &&
       masTxt.includes('Ayuda') &&
       masTxt.includes('Cuenta'),
-      'Más conserva Mi día y buzón, Biblioteca, Juegos, Ayuda y Cuenta',
+      'Más conserva Mi día, Biblioteca, Juegos, Ayuda y Cuenta',
     );
     comprobar(!errores.length, `celular 390 sin errores de consola (${errores.join(' | ')})`);
     await c.close();
   }
 
-  // 2. PC 1280 px y 1440 px: menú lateral, Brújula a la derecha y contenido usando >= 85 % del ancho.
+  // 2. PC 1280 px y 1440 px: menú lateral, "Tu día" a la izquierda, "Tres tiempos de la clase" y contenido usando >= 85 % del ancho.
   {
     const base = nuevaBase();
     const { c, p, errores } = await abrirDocente(navegador, base, { ancho: 1280, alto: 840 });
     await p.goto(url('/docente'));
-    await p.waitForSelector('.hoy-brujula');
+    await p.waitForSelector('.hoy-dia');
+    await p.waitForSelector('section[aria-label="Tres tiempos de la clase"]');
+    const cajaDia = await p.locator('.hoy-dia').boundingBox();
     const cajaPrinc = await p.locator('.hoy-principal').boundingBox();
-    const cajaBruj = await p.locator('.hoy-brujula').boundingBox();
     const navItems = await p.locator('nav.pestanas a:visible').allInnerTexts();
     comprobar(
-      cajaPrinc && cajaBruj && cajaBruj.x >= cajaPrinc.x + cajaPrinc.width - 10,
-      `PC 1280: Brújula del profe a la derecha (principal x=${Math.round(cajaPrinc?.x ?? 0)} w=${Math.round(cajaPrinc?.width ?? 0)}, brújula x=${Math.round(cajaBruj?.x ?? 0)})`,
+      cajaDia && cajaPrinc && cajaPrinc.x >= cajaDia.x + cajaDia.width - 10,
+      `PC 1280: columna "Tu día" a la izquierda del tablero principal (día x=${Math.round(cajaDia?.x ?? 0)} w=${Math.round(cajaDia?.width ?? 0)}, principal x=${Math.round(cajaPrinc?.x ?? 0)})`,
     );
     comprobar(!navItems.includes('Más') && navItems.includes('Hoy') && navItems.includes('Biblioteca') && navItems.includes('Informe'), `PC 1280: menú lateral completo (${navItems.join(', ')})`);
     await foto(p, '05-hoy-1280');
@@ -364,21 +404,24 @@ try {
     const base = nuevaBase();
     const { c, p, errores } = await abrirDocente(navegador, base, { ancho: 1440, alto: 900 });
     await p.goto(url('/docente'));
-    await p.waitForSelector('.hoy-brujula');
+    await p.waitForSelector('.hoy-dia');
     await p.waitForSelector('[data-cuadricula-hoy="si"] .nino-pelota-card');
     const anchoHoy = await p.evaluate(() => {
       const main = document.querySelector('main.contenido');
-      const kpis = [...document.querySelectorAll('.hoy-kpi')].map((el) => Math.round(el.getBoundingClientRect().top));
-      const unaFilaKpis = kpis.length === 4 && Math.max(...kpis) - Math.min(...kpis) <= 4;
+      const resumen = [...document.querySelectorAll('[aria-label="Resumen del grupo"] .widget')].map((el) => Math.round(el.getBoundingClientRect().top));
+      const unaFilaResumen = resumen.length === 2 && Math.max(...resumen) - Math.min(...resumen) <= 4;
+      const tiempos = [...document.querySelectorAll('section[aria-label="Tres tiempos de la clase"] .widget')].map((el) => Math.round(el.getBoundingClientRect().top));
+      const unaFilaTiempos = tiempos.length === 3 && Math.max(...tiempos) - Math.min(...tiempos) <= 4;
       const rect = main ? main.getBoundingClientRect() : null;
       return {
         pct: rect ? (rect.width / window.innerWidth) * 100 : 0,
         desborde: document.documentElement.scrollWidth > window.innerWidth,
-        unaFilaKpis,
+        unaFilaResumen,
+        unaFilaTiempos,
       };
     });
     comprobar(!anchoHoy.desborde && anchoHoy.pct >= 85, `Hoy a 1440 px usa ${anchoHoy.pct.toFixed(1)} % del ancho (>= 85 %) sin desborde`);
-    comprobar(anchoHoy.unaFilaKpis, 'Hoy a 1440 px: las 4 tarjetas de alertas quedan en una sola fila');
+    comprobar(anchoHoy.unaFilaResumen && anchoHoy.unaFilaTiempos, 'Hoy a 1440 px: los widgets de resumen (2) y de "Tres tiempos de la clase" (3) quedan en una sola fila cada uno');
     await p.screenshot({ path: `${CAPTURAS_REPO}/hoy-1440.png` });
 
     // Grupo a 1440 px

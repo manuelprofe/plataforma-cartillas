@@ -1,6 +1,7 @@
 // Dueño (/plataforma): colegios, cartillas (publicar, ocultar y habilitar por colegio), personas e
 // invitaciones (esqueleto §3.2).
 import { IdentidadColegio } from './Identidad';
+import { TarjetaEnlaceRegistro } from './RegistroEnlace';
 import { TableroDueno } from './tablero/TableroDueno';
 import { personajeDeMateria } from '../marca';
 import { useState, type FormEvent } from 'react';
@@ -225,6 +226,8 @@ function FichaColegio({ c, cartillas, habilitadas, versiones, personas, invitaci
             <p className="sec">La persona recibe un enlace, crea su contraseña y entra a la parte que le corresponde.</p>
             <FormInvitar colegioId={c.id} roles={['coordinador', 'docente']} sinRed={sinRed} alListo={recargar} />
           </Panel>
+
+          <TarjetaEnlaceRegistro colegioId={c.id} sinRed={sinRed} />
 
           <Panel titulo="Estado del colegio">
             {c.activo === false ? (

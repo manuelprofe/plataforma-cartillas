@@ -7,6 +7,7 @@ import { leer } from './cuenta';
 import { Boton, Encabezado, Panel, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, FormInvitar, ListaInvitaciones, ListaPersonas, textoAccion, useCarga, useTitulo } from './comun';
 import { asignables, asignarDocente, cambiarCartillaGrupo, cifrasGrupos, crearGrupo, listarCartillas, listarGrupos, listarHabilitadas, listarInvitaciones, listarPersonas, renovarCodigo, type CartillaCat, type Cifra, type Grupo, type Habilitada, type Invitacion, type Persona } from './datos';
+import { TarjetaEnlaceRegistro } from './RegistroEnlace';
 import { CARTILLA_PREDETERMINADA } from '../cartillas';
 import { cargarCatalogo, nombreCartilla as nombreCartillaCatalogo, type EntradaCatalogo } from '../pensum/datos';
 import { entregasColegio } from './entregas';
@@ -239,6 +240,8 @@ export function DocentesYGrupos({ sinRed }: { sinRed: boolean }) {
                   <Panel titulo="Invitar docente">
                     <FormInvitar roles={['docente']} sinRed={sinRed} alListo={carga.recargar} />
                   </Panel>
+
+                  <TarjetaEnlaceRegistro sinRed={sinRed} />
                 </div>
               </div>
 

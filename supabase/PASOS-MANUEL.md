@@ -140,5 +140,5 @@ plataforma puede empezar a contar (y aun aplicada, no cuenta nada hasta que se a
     Guarda una sola fila por día, evento, cartilla, tema y opción, con un número que se suma: nada de usuario, colegio,
     grupo, niño, aparato, IP, hora ni texto libre. Solo el dueño lee, y las cifras menores de 5 salen como «menos de 5».
     Sin ella la plataforma sigue igual y el tablero de «Uso» del dueño avisa que falta aplicarla.
-32. Para activar el conteo, después de aplicar la 031 y publicar la política: cambiar `USO_ANONIMO_ACTIVO` a `true`
+32. Para activar el conteo, después de aplicar la 031 y publicar la política: cambiar `ENCENDIDO` a `true`
     en `src/uso/config.ts` y publicar. Para apagarlo en cualquier momento basta ponerlo en `false`.

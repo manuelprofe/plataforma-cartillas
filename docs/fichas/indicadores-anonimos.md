@@ -53,7 +53,7 @@ Mientras `USO_ANONIMO_ACTIVO` sea `false`, todas estas líneas no hacen nada, as
 
 1. Manuel y su abogado aprueban el párrafo y se publica en `public/privacidad/index.html`.
 2. Manuel aplica `supabase/migraciones/031-uso-anonimo.sql` (pasos 31 y 32 de `supabase/PASOS-MANUEL.md`).
-3. Se cambia `USO_ANONIMO_ACTIVO` a `true`.
+3. Se cambia `ENCENDIDO` a `true` en `src/uso/config.ts` (de ahí sale `USO_ANONIMO_ACTIVO`).
 El tablero está en `/plataforma/uso` (sección «Uso» de la zona del dueño).
 
 ## Pruebas

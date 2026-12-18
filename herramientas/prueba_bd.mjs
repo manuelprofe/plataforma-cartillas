@@ -17,13 +17,13 @@ const expandir = (rel) => readFileSync(join(raiz, rel), 'utf8').split(/\r?\n/).m
 }).join('\n');
 const sql = expandir(archivo);
 const dir = join(tmpdir(), 'prueba-bd-' + Date.now());
-const bd = new EmbeddedPostgres({ databaseDir: dir, user: 'postgres', password: 'x', port: 54329, persistent: false, initdbFlags: ['--encoding=UTF8', '--locale=C'], onLog: () => {}, onError: () => {} });
+const bd = new EmbeddedPostgres({ databaseDir: dir, user: 'postgres', password: 'x', port: Number(process.env.PUERTO_BD ?? 54329), persistent: false, initdbFlags: ['--encoding=UTF8', '--locale=C'], onLog: () => {}, onError: () => {} });
 await bd.initialise();
 await bd.start();
 let codigo = 0;
 try {
   await bd.createDatabase('prueba');
-  const c = new pg.Client({ host: 'localhost', port: 54329, user: 'postgres', password: 'x', database: 'prueba' });
+  const c = new pg.Client({ host: 'localhost', port: Number(process.env.PUERTO_BD ?? 54329), user: 'postgres', password: 'x', database: 'prueba' });
   let n = 0;
   c.on('notice', (m) => { if (/^ok:/.test(m.message)) n++; else if (/PASARON/.test(m.message)) console.log(m.message); });
   await c.connect();

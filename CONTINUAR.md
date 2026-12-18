@@ -4,6 +4,14 @@ Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan
 (`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
+## Cierre del 18 dic: pendientes terminados (solo en local, sin publicar)
+- **Unidas en local a la rama del sitio:** `tarea-kit` (fichas sin dibujos repetidos), `tarea-indicadores` (031, interruptor `ENCENDIDO`), `tarea-codigo` (migración 030, 111 comprobaciones, sin aplicar) y `tarea-pruebas` (bocetos del Pensum). Falta la pantalla de ingreso por código y las tarjetas.
+- **Pensum rediseñado** (bocetos 4 y 5): `src/pensum/PaginaPensum.tsx`, prueba `pensum.mjs`.
+- **Cartillas de 1.° a 5.° sin juegos cortos:** el niño ve «los juegos están en el mundo 3D» y el docente usa los personajes de la predeterminada (prueba `cartillas-sin-juegos.mjs`). Publicar no exige juegos cortos.
+- **Juegos cortos:** `juegos-solapes.mjs` recorre los 107 a 360 y 1366 px sin hallar respuestas montadas; «Ya sé» sobre las opciones es la cuenta «Piensa», a propósito. El micrófono (di-brilla) tumba el navegador sin cabeza y se prueba a mano.
+- **Pruebas viejas al día:** escoger, mundos, plataformas, contar-ordenar, saltar y goma. El mapa 2D sigue en retiro.
+- **Regla nueva de Manuel:** toda oración o frase empieza en mayúscula.
+
 ## Actualización del 17 dic (noche): revisión jurídica
 - **Manuel informó que un abogado colombiano (Ley 1581) y los docentes aprobaron la política de privacidad y los tres documentos** (contrato de encargado del tratamiento, aviso a acudientes y política pública). Es lo que dijo Manuel en el chat: **no está en el repositorio** (no hay un archivo del concepto del abogado). Pendiente: guardar aquí los textos aprobados (o su ubicación) y, si cambiaron respecto a `public/privacidad/index.html`, actualizar esa página.
 

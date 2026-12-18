@@ -368,8 +368,9 @@ self.addEventListener('fetch', (evento) => {
   // mismo index: el enrutador de la página decide qué mostrar. Una navegación a un archivo
   // (con extensión, p. ej. un PDF del paquete) va a la red.
   // /privacidad es una página aparte (HTML estático): va a la red, no al index de la app.
+  // /mundo/ es el juego 3D (otro proyecto compilado dentro del sitio): también va a la red y no se precarga.
   const esRutaDeLaApp = peticion.mode === 'navigate' && !/\.[a-z0-9]+$/i.test(destino.pathname)
-    && !/\/privacidad\/?$/.test(destino.pathname);
+    && !/\/(privacidad|mundo)(\/|$)/.test(destino.pathname);
   if (href === URL_APP || href === url('index.html') || esRutaDeLaApp) {
     evento.respondWith(cachePrimero(evento, CACHE_ARMAZON, URL_APP));
     return;

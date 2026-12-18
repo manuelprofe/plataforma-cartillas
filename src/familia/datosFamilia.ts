@@ -279,6 +279,16 @@ function normalizarMateria(valor: unknown): TareaJuego['materia'] {
   return 'Matemáticas';
 }
 
+/** Materia de un juego 3D según su id (mision:...-mat-..., -esp-, -ing-, -art-); si no lo dice, 'Mundo 3D'. */
+function materiaDeJuego3d(juegoId: unknown): TareaJuego['materia'] {
+  const t = String(juegoId ?? '').toLowerCase().replace(/^(mision|minijuego):/, '').split(/[-_]/);
+  if (t.includes('mat') || t.includes('mate')) return 'Matemáticas';
+  if (t.includes('esp') || t.includes('espanol')) return 'Español';
+  if (t.includes('ing') || t.includes('ingles')) return 'Inglés';
+  if (t.includes('art') || t.includes('artistica')) return 'Artística';
+  return 'Mundo 3D';
+}
+
 function normalizarEstadoAsistencia(valor: unknown): RegistroAsistencia['estado'] {
   const s = String(valor ?? '').toLowerCase();
   if (s === 'excusa' || s === 'aviso' || s === 'justificada') return 'excusa';
@@ -358,10 +368,11 @@ function normalizarTareas(crudo: unknown): TareaJuego[] {
       : Array.isArray(f.items)
         ? f.items.map(String)
         : [];
+    const es3d = motor === 'juego3d';
     return {
       id: String(f.id ?? `tarea-${idx}`),
       titulo: String(f.titulo ?? f.tema ?? `Tarea ${idx + 1}`),
-      materia: normalizarMateria(f.materia ?? f.cartilla_id),
+      materia: es3d ? materiaDeJuego3d(cont.juegoId) : normalizarMateria(f.materia ?? f.cartilla_id),
       tema: String(f.tema ?? ''),
       cartilla_id: String(f.cartilla_id ?? f.cartilla ?? ''),
       mision_id: f.mision_id ? String(f.mision_id) : null,
@@ -370,7 +381,10 @@ function normalizarTareas(crudo: unknown): TareaJuego[] {
       hecha: Boolean(f.hecha),
       hecha_en: f.hecha_en ? String(f.hecha_en) : null,
       descripcionNino: String(
-        f.descripcion ?? 'Toca el botón verde para abrir esta tarea de tu profe y practicar jugando.',
+        f.descripcion ??
+          (es3d && typeof cont.mensaje === 'string' && cont.mensaje.trim()
+            ? cont.mensaje.trim()
+            : 'Toca el botón verde para abrir esta tarea de tu profe y practicar jugando.'),
       ),
     };
   });

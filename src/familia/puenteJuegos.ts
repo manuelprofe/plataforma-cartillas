@@ -1,13 +1,20 @@
 // Puente único entre la casa del estudiante (/familia), las tareas juego y los juegos.
-// Hoy abre los juegos locales de App.tsx (o muestra "Muy pronto" en tareas 3D);
-// cuando la plataforma publique el juego 3D (repo juegos-cuaderno-de-goma), basta con
-// cambiar URL_JUEGO_3D a '/juego3d/'.
+// Abre los juegos locales de App.tsx; las tareas con juego 3D (motor 'juego3d', migración 028) abren
+// el mundo 3D en /mundo/, donde el propio juego lee las tareas pendientes del niño con la sesión que
+// comparte este sitio (pc_aparato_v1 + pc_nino_activo_v1) y registra el resultado. Las demás tareas
+// con items siguen mostrando "Muy pronto" mientras URL_JUEGO_3D sea null.
 import { juegosAbiertos } from '../entrada/Quien';
 import { cartillaDe } from '../perfiles';
 import { INVITADO } from '../progreso';
 
 /** Dirección del juego 3D. Cuando la plataforma lo publique será '/juego3d/'. */
 export const URL_JUEGO_3D: string | null = null;
+
+/** El mundo 3D publicado dentro de este sitio. Solo lo abren las tareas con motor 'juego3d'. */
+export const URL_MUNDO_TAREAS = '/mundo/';
+
+/** El 3D solo lee `?modo=normal` y `?galeria=1`: no necesita nada en la URL (y nunca el apodo del niño). */
+export const esTarea3DDelDocente = (tarea: Pick<TareaPuente, 'motor'>) => tarea.motor === 'juego3d';
 
 export interface NinoPuente {
   id: string;
@@ -258,6 +265,16 @@ export function abrirTareaJuego(
     }
     opciones?.onMisionLocal?.(tarea.misionId, tarea.id);
     return { tipo: 'mision-local', misionId: tarea.misionId };
+  }
+
+  // Tarea que dejó el docente con un juego del mundo 3D: se abre /mundo/ y el 3D muestra el reto.
+  if (esTarea3DDelDocente(tarea)) {
+    if (!puedeAbrirJuegos()) {
+      opciones?.onCerrado?.();
+      return { tipo: 'cerrado' };
+    }
+    location.assign(URL_MUNDO_TAREAS);
+    return { tipo: 'juego-3d', url: URL_MUNDO_TAREAS };
   }
 
   const esTarea3D = Boolean(tarea.motor && Array.isArray(tarea.items));

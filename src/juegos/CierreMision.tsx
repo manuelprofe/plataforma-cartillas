@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Mision } from '../tipos';
 import { fijarAutoevaluacion, registrarMision, type Premio } from '../progreso';
 import { sonar } from '../audio';
+import { IcPulgar, IcSiguiente } from './iconos';
 
 interface Props {
   mision: Mision;
@@ -77,11 +78,11 @@ export function CierreMision({ mision, errores, base, imagenFiesta, pronuncio = 
                 <Calcomania alto={56} /> +{premios.length}
               </>
             ) : (
-              '👍'
+              <IcPulgar />
             )}
           </div>
           <button type="button" className="boton-seguir" onClick={onTerminar} aria-label="Volver al mapa">
-            ➜
+            <IcSiguiente />
           </button>
         </>
       )}

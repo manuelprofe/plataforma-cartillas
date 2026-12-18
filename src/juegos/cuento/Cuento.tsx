@@ -10,6 +10,7 @@ import { decirAyuda } from '../ayuda';
 import { mezclar } from '../mezclar';
 import { callar, decir, sonar } from '../../audio';
 import './cuento.css';
+import { IcAdelante, IcAtras, IcBocina, IcCerrar, IcLibro } from '../iconos';
 
 type Fase = { tipo: 'leer'; pagina: number; repaso: boolean } | { tipo: 'pregunta'; indice: number };
 
@@ -99,7 +100,7 @@ export function Cuento(props: PropsJuego) {
     <div className="mision cuento">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!cierre && (
           <div className="puntos" aria-hidden="true">
@@ -110,7 +111,7 @@ export function Cuento(props: PropsJuego) {
         )}
         {!cierre && fase.tipo === 'pregunta' && (
           <button type="button" className="cuento__repasar" onClick={repasar} aria-label="Ver el cuento otra vez">
-            📖
+            <IcLibro />
           </button>
         )}
       </header>
@@ -125,10 +126,10 @@ export function Cuento(props: PropsJuego) {
           </p>
           <div className="cuento__pasar">
             <button type="button" className="cuento__boton" onClick={() => pasar(-1)} disabled={fase.pagina === 0} aria-label="Página anterior">
-              ◀
+              <IcAtras />
             </button>
             <button type="button" className={`cuento__boton cuento__boton--seguir${hablando ? '' : ' cuento__boton--listo'}`} onClick={() => pasar(1)} aria-label="Página siguiente">
-              ▶
+              <IcAdelante />
             </button>
           </div>
         </main>
@@ -224,7 +225,7 @@ function Pregunta({ pregunta, props, base, idiomaVoz, imagenGuia, alFallar, alTe
     <main className="cuento__pregunta">
       <button type="button" className="oir oir--chico" onClick={() => decir(pregunta.dice, idiomaVoz)} aria-label="Escuchar la pregunta otra vez">
         <img src={base + imagenGuia} alt="" width="72" height="58" draggable={false} />
-        <span className="oir__onda" aria-hidden="true">🔊</span>
+        <span className="oir__onda" aria-hidden="true"><IcBocina /></span>
       </button>
       <p className="cuento__dice" lang={idiomaVoz}>
         {pregunta.dice}

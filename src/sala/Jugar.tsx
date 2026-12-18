@@ -8,6 +8,7 @@ import { rutaCartilla } from '../cartillas';
 import { configurarVoz } from '../audio';
 import { fijarCartilla } from '../progreso';
 import { cargarJuegoPropio } from './propios';
+import { ArrowCounterClockwise, ArrowLeft, CornersIn, CornersOut } from '@phosphor-icons/react';
 import './sala-juego.css';
 
 const SALA = '/docente/juegos';
@@ -24,6 +25,16 @@ export function Jugar({ ruta }: { ruta: string }) {
   const [cartilla, setCartilla] = useState<Cartilla | null>(null);
   const [fallo, setFallo] = useState(false);
   const [vuelta, setVuelta] = useState(0);
+  const [pantallaCompleta, setPantallaCompleta] = useState(false);
+  useEffect(() => {
+    const f = () => setPantallaCompleta(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', f);
+    return () => document.removeEventListener('fullscreenchange', f);
+  }, []);
+  const alternarPantalla = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen().catch(() => undefined);
+  };
 
   useEffect(() => {
     let vigente = true;
@@ -69,6 +80,26 @@ export function Jugar({ ruta }: { ruta: string }) {
   const materia = cartillaId.split('-')[0];
   return (
     <div className="sala-juego" data-materia={materia} data-plantilla={mision.plantilla}>
+    {/* Barra común de todos los juegos del salón. Plataformas ya trae su propio botón de repetir el nivel. */}
+    <nav className="sala-juego__barra" aria-label="Controles del juego">
+      <button type="button" className="sala-juego__boton" onClick={volverASala}>
+        <ArrowLeft weight="bold" aria-hidden="true" />
+        Salir
+      </button>
+      <span className="sala-juego__relleno" />
+      {mision.plantilla !== 'plataformas' && (
+        <button type="button" className="sala-juego__boton" onClick={() => setVuelta((v) => v + 1)}>
+          <ArrowCounterClockwise weight="bold" aria-hidden="true" />
+          Repetir
+        </button>
+      )}
+      {document.fullscreenEnabled && (
+        <button type="button" className="sala-juego__boton" aria-pressed={pantallaCompleta} onClick={alternarPantalla}>
+          {pantallaCompleta ? <CornersIn weight="bold" aria-hidden="true" /> : <CornersOut weight="bold" aria-hidden="true" />}
+          {pantallaCompleta ? 'Ventana' : <>Pantalla<span className="sala-juego__largo"> completa</span></>}
+        </button>
+      )}
+    </nav>
     <Suspense fallback={<div className="mision" />}>
       <Juego
         key={`${mision.id}-${vuelta}`}

@@ -11,6 +11,7 @@ import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 import './ordenar.css';
+import { IcBocina, IcCerrar } from './iconos';
 
 /** Movimiento (px) desde el que un toque se vuelve arrastre. */
 const UMBRAL_ARRASTRE = 10;
@@ -151,7 +152,7 @@ export function Ordenar(props: PropsJuego) {
     <div className="mision">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!cierre && (
           <div className="puntos" aria-hidden="true">
@@ -166,7 +167,7 @@ export function Ordenar(props: PropsJuego) {
         <main className="ordenar" key={indice} style={{ ['--n' as string]: n }}>
           <button type="button" className="oir ordenar__oir" onClick={repetir} aria-label="Escuchar otra vez">
             <img src={base + imagenGuia} alt="" width="96" height="76" draggable={false} />
-            <span className="oir__onda" aria-hidden="true">🔊</span>
+            <span className="oir__onda" aria-hidden="true"><IcBocina /></span>
           </button>
           <ol className={`ordenar__fila${completa ? ' ordenar__fila--completa' : ''}`} ref={fila}>
             {ronda.tarjetas.map((t, i) => (

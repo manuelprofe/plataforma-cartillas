@@ -11,6 +11,7 @@ import { decirAyuda } from '../ayuda';
 import { callar, decir, sonar } from '../../audio';
 import { abrirPuerta, casilla, leerMapa, mover, palancaCerca, puertas, saltar, usarPalanca, type Estado, type Paso, type Punto } from './motor';
 import './plataformas.css';
+import { IcAdelante, IcAtras, IcBocina, IcCerrar, IcPalanca, IcReiniciar, IcSalto } from '../iconos';
 
 const MS_CUADRO = 110;
 const SOLIDAS = new Set(['#', '=', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
@@ -314,7 +315,7 @@ export function Plataformas(props: PropsJuego) {
     <div className="mision plataformas">
       <header className="mision__barra">
         <button type="button" className="boton-salir" onClick={onSalir} aria-label="Volver al mapa">
-          ✕
+          <IcCerrar />
         </button>
         {!cierre && (
           <div className="puntos" aria-hidden="true">
@@ -331,7 +332,7 @@ export function Plataformas(props: PropsJuego) {
         )}
         {!cierre && (
           <button type="button" className="pl-reiniciar" onClick={reiniciar} aria-label="Empezar el nivel otra vez">
-            ↺
+            <IcReiniciar />
           </button>
         )}
       </header>
@@ -378,7 +379,7 @@ export function Plataformas(props: PropsJuego) {
               onPointerLeave={soltar}
               onPointerCancel={soltar}
             >
-              ◀
+              <IcAtras />
             </button>
             <button
               type="button"
@@ -392,10 +393,10 @@ export function Plataformas(props: PropsJuego) {
               onPointerLeave={soltar}
               onPointerCancel={soltar}
             >
-              ▶
+              <IcAdelante />
             </button>
             <button type="button" className={`pl-mando pl-mando--saltar${palancaCerca(estado) ? ' pl-mando--palanca' : ''}`} aria-label={palancaCerca(estado) ? 'Mover la palanca' : 'Saltar'} onClick={() => accion('saltar')}>
-              {palancaCerca(estado) ? '⇅' : '⤴'}
+              {palancaCerca(estado) ? <IcPalanca /> : <IcSalto />}
             </button>
           </div>
 
@@ -403,7 +404,7 @@ export function Plataformas(props: PropsJuego) {
             <div className="pl-reto" role="dialog" aria-label="Reto de la puerta">
               <button type="button" className="oir oir--chico" onClick={() => decir(reto.datos.dice, idiomaVoz)} aria-label="Escuchar otra vez">
                 <img src={base + imagenGuia} alt="" width="72" height="58" draggable={false} />
-                <span className="oir__onda" aria-hidden="true">🔊</span>
+                <span className="oir__onda" aria-hidden="true"><IcBocina /></span>
               </button>
               {reto.datos.ver && (
                 <div className="pl-reto__ver">

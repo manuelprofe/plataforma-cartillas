@@ -698,29 +698,36 @@ function generarVocabularioIngles(contexto: ContextoTema, op: OpcionesFicha): Fi
   const cantidad = Math.max(2, Math.min(12, op.cantidad));
   const sinDibujosFaltantes: string[] = [];
 
-  const candidatas: ItemVocabularioIngles[] = contexto.palabras.map((p, idx) => {
+  // Regla de Manuel: lo que se nombra se ve. Solo se usa el dibujo de línea negra que corresponde a la palabra; si no
+  // existe, no se le pone el de otra (ni el ícono suelto de la cartilla, que en verbos como «turn on» es un círculo), y
+  // dos palabras nunca comparten el mismo dibujo.
+  const rutasUsadas = new Set<string>();
+  const candidatas: ItemVocabularioIngles[] = [];
+  contexto.palabras.forEach((p, idx) => {
     const dibujoNegro = buscarDibujoParaPalabra(p.en, p.es);
-    if (!dibujoNegro) sinDibujosFaltantes.push(p.en);
-    return {
+    if (dibujoNegro && rutasUsadas.has(dibujoNegro.ruta)) return;
+    if (dibujoNegro) rutasUsadas.add(dibujoNegro.ruta);
+    else sinDibujosFaltantes.push(p.en);
+    candidatas.push({
       id: `v-${idx}-${normalizar(p.en).replace(/\s+/g, '-')}`,
       en: p.en,
       es: p.es,
       suena: p.suena,
-      dibujoRuta: dibujoNegro ? dibujoNegro.ruta : p.imagenCartilla,
+      dibujoRuta: dibujoNegro?.ruta,
       esDibujoNegro: Boolean(dibujoNegro),
-    };
+    });
   });
 
-  // Prioriza las palabras del tema que sí tienen dibujo de línea negra disponible, luego el resto del tema.
+  // Para unir hace falta algo que mostrar a la izquierda: el dibujo o, si no, la palabra en español.
   const conDibujoNegro = candidatas.filter((c) => c.esDibujoNegro);
-  const conImagenCartilla = candidatas.filter((c) => !c.esDibujoNegro && c.dibujoRuta);
-  const soloTexto = candidatas.filter((c) => !c.dibujoRuta);
-
-  const ordenadas = [
-    ...barajar(conDibujoNegro, azar),
-    ...barajar(conImagenCartilla, azar),
-    ...barajar(soloTexto, azar),
-  ];
+  const conTraduccion = candidatas.filter((c) => !c.esDibujoNegro && c.es.trim());
+  const soloTexto = candidatas.filter((c) => !c.esDibujoNegro && !c.es.trim());
+  let modo = op.modoIngles;
+  let ordenadas = [...barajar(conDibujoNegro, azar), ...barajar(conTraduccion, azar)];
+  if (ordenadas.length < 2) {
+    ordenadas = [...ordenadas, ...barajar(soloTexto, azar)];
+    modo = 'trazar';
+  }
 
   const items = ordenadas.slice(0, cantidad);
 
@@ -734,11 +741,12 @@ function generarVocabularioIngles(contexto: ContextoTema, op: OpcionesFicha): Fi
     trazar: 'Observa cada dibujo, repasa la palabra en inglés sobre las líneas punteadas y escríbela otra vez.',
     unir: 'Mira cada dibujo y traza una línea hasta la palabra en inglés que le corresponde.',
   } as const;
+  const sinDibujo = modo !== op.modoIngles || items.every((it) => !it.dibujoRuta);
 
   return {
     tipo: 'vocabulario-ingles',
     titulo: `Vocabulary · ${contexto.tituloTema}`,
-    consigna: consignaPorModo[op.modoIngles],
+    consigna: sinDibujo && modo === 'trazar' ? 'Lee cada palabra en inglés, repásala sobre las líneas punteadas y escríbela otra vez.' : consignaPorModo[modo],
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,
@@ -746,7 +754,7 @@ function generarVocabularioIngles(contexto: ContextoTema, op: OpcionesFicha): Fi
     ahorrarTinta: op.ahorrarTinta,
     conRespuestas: op.conRespuestas,
     renglonLibre: op.renglonLibre,
-    modo: op.modoIngles,
+    modo,
     items,
     ordenDerecha,
     sinDibujosFaltantes: [...new Set(sinDibujosFaltantes)],
@@ -1051,6 +1059,7 @@ function generarRelacionar(contexto: ContextoTema, op: OpcionesFicha): FichaRela
       for (let i = 0; i < candidatas.length && pares.length < cantidad; i++) {
         const p = candidatas[i];
         const dibujo = buscarDibujoParaPalabra(p.en, p.es);
+        if (dibujo && pares.some((x) => x.izqDibujoRuta === dibujo.ruta)) continue;
         pares.push({
           id: `rel-${pares.length}`,
           izqDibujoRuta: dibujo?.ruta,
@@ -1479,7 +1488,7 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
       const partes = partirPalabraIngles(p.en, op.dificultad);
       items.push({
         id: `cp-en-${items.length}`,
-        dibujoRuta: dibujo?.ruta ?? p.imagenCartilla,
+        dibujoRuta: dibujo?.ruta,
         palabraCompleta: p.en.trim(),
         ...partes,
         pista: p.es,

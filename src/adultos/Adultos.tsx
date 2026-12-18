@@ -1061,6 +1061,7 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
 const PLATAFORMA: Seccion[] = [
   { ruta: '/plataforma', etiqueta: 'Colegios', icono: 'colegio' },
   { ruta: '/plataforma/tablero', etiqueta: 'Tablero', icono: 'uso' },
+  { ruta: '/plataforma/uso', etiqueta: 'Uso', icono: 'buscar' },
   { ruta: '/plataforma/cartillas', etiqueta: 'Cartillas', icono: 'cartillas' },
   { ruta: '/plataforma/documentos', etiqueta: 'Documentos', icono: 'documento' },
   { ruta: '/plataforma/cuentas', etiqueta: 'Cuentas', icono: 'cuenta' },
@@ -1078,7 +1079,7 @@ function Plataforma({ resto, sinRed }: { resto: string[]; cuenta: Dentro; sinRed
   const datos = PAGINAS_PLATAFORMA[seccion];
   const activa = seccion === '' || seccion === 'colegios' ? '/plataforma' : `/plataforma/${seccion}`;
   const propia = datos ? null : <PaginaDueno seccion={seccion} id={id} sinRed={sinRed} />;
-  const valida = seccion === '' || seccion === 'tablero' || seccion === 'cuentas' || seccion === 'cartillas' || (seccion === 'colegios' && id);
+  const valida = seccion === '' || seccion === 'tablero' || seccion === 'uso' || seccion === 'cuentas' || seccion === 'cartillas' || (seccion === 'colegios' && id);
   return (
     <Cascaron inicio="/plataforma" fin={BOTON_SALIR} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={PLATAFORMA} activa={activa} nombre="Secciones de la plataforma">
       {datos ? <SeccionVacia {...datos} /> : valida ? propia : <AlInicio ruta="/plataforma" />}

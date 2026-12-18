@@ -151,3 +151,17 @@ Al terminar, avisar en el chat qué pasos quedaron hechos y si alguno dio error 
     correo de confirmación, así que con varios profes a la vez el tercero en adelante verá "se pidieron muchos correos
     seguidos". **Sí afecta**: antes de compartir el enlace hay que configurar el SMTP propio del paso 10 (con SMTP propio el
     límite lo fija el proyecto y se puede subir en Authentication → Rate Limits). No se propone apagar la confirmación.
+
+## Migración 031 (conteos de uso sin identificar a nadie)
+
+Va después de la 019 y no depende de la 029 ni de la 030. **No la aplique antes de que usted y su abogado aprueben el
+párrafo de `docs/legal/propuesta-politica-estadisticas.md` y se publique en la política**, porque desde ese momento la
+plataforma puede empezar a contar (y aun aplicada, no cuenta nada hasta que se active `USO_ANONIMO_ACTIVO` en `src/uso/config.ts`).
+
+33. **SQL Editor** → New query → pegar todo `supabase/migraciones/031-uso-anonimo.sql` → Run.
+    Debe terminar mostrando `uso_anonimo` con `filas = 0`. Probada en local (`supabase/prueba_031.sql`, 44 comprobaciones).
+    Guarda una sola fila por día, evento, cartilla, tema y opción, con un número que se suma: nada de usuario, colegio,
+    grupo, niño, aparato, IP, hora ni texto libre. Solo el dueño lee, y las cifras menores de 5 salen como «menos de 5».
+    Sin ella la plataforma sigue igual y el tablero de «Uso» del dueño avisa que falta aplicarla.
+34. Para activar el conteo, después de aplicar la 031 y publicar la política: cambiar `ENCENDIDO` a `true`
+    en `src/uso/config.ts` y publicar. Para apagarlo en cualquier momento basta ponerlo en `false`.

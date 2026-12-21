@@ -14,7 +14,7 @@
 -- Qué hace: (0) formatos; (1) groserías; (2) sigla del colegio; (3) generador de códigos;
 -- (4) asignar, renovar y cambiar de grupo sin iniciales. No borra datos ni toca los códigos que
 -- ya existan (si alguno quedó con el formato viejo de la 030, sigue entrando).
--- Idempotente. Va después de la 030. NO correr a mano antes de leer supabase/PASOS-MANUEL.md.
+-- Idempotente. Va después de la 030. APLICADA por Manuel el 21 dic 2026 (no volver a correrla).
 
 -- ---------------------------------------------------------------- 0. Formatos
 

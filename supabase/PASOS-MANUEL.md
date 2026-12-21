@@ -179,9 +179,9 @@ Va después de la 025. **No la aplique antes de aprobar el párrafo de privacida
 
 Corrige el diseño de la 030 con lo que decidió Manuel el 21 dic 2026: el código ya no lleva grado, grupo ni iniciales,
 y el docente no escribe nada. Queda `SNJ-7K4P`: la sigla del colegio y 4 símbolos al azar sin vocales (21 símbolos,
-194.481 códigos por colegio), con una lista de bloqueo de groserías y abreviaturas. **No está aplicada: espera tu sí.**
+194.481 códigos por colegio), con una lista de bloqueo de groserías y abreviaturas. **HECHO (Manuel, 21 dic 2026): ya está aplicada, no volver a correrla.** Falta fijar la sigla de cada colegio (paso 37).
 
-36. **Antes de correrla**, decide la sigla de cada colegio (3 letras, sin I, L ni O, única). No hay que borrar nada.
+36. **HECHO (Manuel, 21 dic 2026).** Antes de correrla se decidía la sigla de cada colegio (3 letras, sin I, L ni O, única). No hay que borrar nada.
     **SQL Editor** → New query → pegar todo `supabase/migraciones/032-codigo-del-nino-al-azar.sql` → Run. Es idempotente
     y no toca los códigos que ya existan. Probada en local con `supabase/prueba_032.sql` (41 comprobaciones).
 37. **Fijar la sigla de cada colegio** (una sola vez; después no se cambia porque queda impresa en las tarjetas). Desde la

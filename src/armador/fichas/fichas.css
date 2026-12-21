@@ -135,13 +135,14 @@
 }
 .ficha-vista__zoom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--e-2);
   margin-bottom: var(--e-2);
 }
 .ficha-vista__zoom .boton {
-  min-height: 38px;
-  padding: 4px 14px;
+  min-height: 48px;
+  padding: 6px 16px;
 }
 
 .fichas-previa-widget {
@@ -256,6 +257,21 @@
   flex-wrap: wrap;
   gap: var(--e-2);
 }
+.fichas-barra-acciones .boton,
+.fichas-acciones-movil .boton {
+  min-height: 48px;
+}
+.fichas-barra-acciones .boton--primario,
+.fichas-acciones-movil .boton--primario {
+  min-height: 56px;
+}
+.fichas-calibracion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--a-linea);
+}
 
 .fichas-navegar-ninos {
   display: flex;
@@ -266,667 +282,6 @@
   background: var(--a-superficie);
   border: 1px solid var(--a-linea);
   border-radius: var(--r-control);
-}
-
-/* ---------- Marco de vista previa en vivo (proporción carta exacta, sin desbordes a 390 px) ---------- */
-
-.ficha-marco {
-  width: 100%;
-  max-width: 820px;
-  margin: 0 auto;
-  container-type: inline-size;
-  background: #fff;
-  border: 1px solid var(--a-linea-fuerte);
-  border-radius: 6px;
-  box-shadow: var(--capa-2);
-  overflow: hidden;
-}
-
-/* Hoja carta (8.5 / 11). Todo se dimensiona con cqw para escalar limpio desde 358 px hasta 720 px. */
-.ficha-hoja {
-  width: 100%;
-  aspect-ratio: 8.5 / 11;
-  padding: 4.5cqw 5cqw 3.8cqw;
-  background: #fff;
-  color: #111;
-  font-family: var(--f-nino);
-  display: flex;
-  flex-direction: column;
-  gap: 2.2cqw;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.ficha-hoja__cab {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2cqw;
-  padding-bottom: 1.5cqw;
-  border-bottom: 0.25cqw solid #111;
-}
-.ficha-hoja__cab-izq {
-  display: flex;
-  align-items: center;
-  gap: 2cqw;
-  min-width: 0;
-}
-.ficha-hoja__cab-texto {
-  min-width: 0;
-}
-.ficha-hoja__logo {
-  width: 7cqw;
-  height: 7cqw;
-  object-fit: contain;
-  flex: none;
-}
-.ficha-hoja--tinta .ficha-hoja__logo {
-  filter: grayscale(100%) contrast(115%);
-}
-.ficha-hoja__institucion {
-  font-family: var(--f-ui);
-  font-size: 1.9cqw;
-  font-weight: 800;
-  color: #111;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-.ficha-hoja__personaje {
-  width: 6.5cqw;
-  height: 6.5cqw;
-  object-fit: contain;
-  flex: none;
-}
-.ficha-hoja--tinta .ficha-hoja__cab-texto {
-  min-width: 0;
-}
-.ficha-hoja__logo {
-  width: 7cqw;
-  height: 7cqw;
-  object-fit: contain;
-  flex: none;
-}
-.ficha-hoja--tinta .ficha-hoja__logo {
-  filter: grayscale(100%) contrast(115%);
-}
-.ficha-hoja__institucion {
-  font-family: var(--f-ui);
-  font-size: 1.9cqw;
-  font-weight: 800;
-  color: #111;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-.ficha-hoja__personaje {
-  filter: grayscale(100%) contrast(115%);
-}
-.ficha-hoja__marca {
-  font-family: var(--f-ui);
-  font-size: 1.65cqw;
-  font-weight: 600;
-  color: #444;
-  line-height: 1.2;
-}
-.ficha-hoja__titulo {
-  font-family: var(--f-ui);
-  font-size: 2.8cqw;
-  font-weight: 800;
-  color: #111;
-  line-height: 1.15;
-}
-.ficha-hoja__clave-sello {
-  flex: none;
-  padding: 0.6cqw 1.2cqw;
-  border: 0.25cqw solid #111;
-  border-radius: 0.8cqw;
-  font-family: var(--f-ui);
-  font-size: 1.5cqw;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.ficha-hoja__datos {
-  display: flex;
-  gap: 3cqw;
-  font-family: var(--f-ui);
-  font-size: 1.9cqw;
-  font-weight: 600;
-}
-.ficha-hoja__campo {
-  display: flex;
-  align-items: baseline;
-  gap: 1cqw;
-}
-.ficha-hoja__campo--nombre {
-  flex: 1.8;
-}
-.ficha-hoja__campo--fecha {
-  flex: 1;
-}
-.ficha-hoja__raya {
-  flex: 1;
-  min-height: 2.6cqw;
-  border-bottom: 0.2cqw solid #333;
-  font-family: var(--f-nino);
-  font-size: 2.2cqw;
-  font-weight: 700;
-  padding-left: 0.8cqw;
-}
-
-.ficha-hoja__consigna {
-  padding: 1.3cqw 1.8cqw;
-  border: 0.22cqw solid #222;
-  border-radius: 1.2cqw;
-  font-size: 2cqw;
-  line-height: 1.3;
-  font-weight: 600;
-}
-
-.ficha-hoja__cuerpo {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  overflow: hidden;
-}
-
-.ficha-hoja__pie {
-  display: flex;
-  justify-content: space-between;
-  gap: 2cqw;
-  padding-top: 1cqw;
-  border-top: 0.18cqw solid #666;
-  font-family: var(--f-ui);
-  font-size: 1.45cqw;
-  color: #444;
-}
-
-/* ---------- Trazar números y trazos de letras ---------- */
-
-.ficha-trazos {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.8cqw;
-  height: 100%;
-}
-.ficha-trazo-fila {
-  display: flex;
-  align-items: center;
-  gap: 1.8cqw;
-  min-height: 0;
-}
-.ficha-trazo-apoyo {
-  width: 11cqw;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6cqw;
-}
-.ficha-trazo-apoyo img {
-  width: 7.5cqw;
-  height: 7.5cqw;
-  object-fit: contain;
-}
-.ficha-trazo-puntos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5cqw;
-  max-width: 9cqw;
-}
-.ficha-puntico {
-  width: 1.1cqw;
-  height: 1.1cqw;
-  border-radius: 50%;
-  background: #111;
-}
-.ficha-trazo-palabra {
-  font-size: 1.65cqw;
-  font-weight: 600;
-  line-height: 1.1;
-  text-align: center;
-}
-.ficha-letra-muestra {
-  font-size: 4.5cqw;
-  font-weight: 700;
-  line-height: 1;
-}
-.ficha-trazo-linea {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 1cqw;
-  min-width: 0;
-}
-.ficha-glifo {
-  flex: none;
-  max-height: 13.5cqw;
-  width: auto !important;
-  height: 12cqw !important;
-}
-.ficha-renglon-libre {
-  flex: 1;
-  min-width: 10cqw;
-  height: 12cqw;
-  background:
-    linear-gradient(#bbb, #bbb) 0 16% / 100% 0.14cqw no-repeat,
-    repeating-linear-gradient(90deg, #bbb 0 0.8cqw, transparent 0.8cqw 1.6cqw) 0 44% / 100% 0.14cqw no-repeat,
-    linear-gradient(#666, #666) 0 82% / 100% 0.18cqw no-repeat;
-}
-
-/* ---------- Contar y escribir cuántos ---------- */
-
-.ficha-contar-rejilla {
-  display: grid;
-  gap: 2cqw;
-  height: 100%;
-  align-content: center;
-}
-.ficha-contar-caja {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.6cqw;
-  padding: 1.6cqw;
-  border: 0.22cqw solid #222;
-  border-radius: 1.2cqw;
-  min-height: 18cqw;
-}
-.ficha-contar-dibujos {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.9cqw;
-}
-.ficha-contar-dibujos img {
-  width: 6.4cqw;
-  height: 6.4cqw;
-  object-fit: contain;
-}
-.ficha-contar-dibujos[data-muchos='si'] img {
-  width: 4.8cqw;
-  height: 4.8cqw;
-}
-.ficha-ficha-geo {
-  display: inline-block;
-  width: 4.2cqw;
-  height: 4.2cqw;
-  border-radius: 50%;
-  border: 0.3cqw solid #111;
-}
-.ficha-contar-respuesta {
-  flex: none;
-}
-.ficha-casilla-num {
-  display: grid;
-  place-items: center;
-  width: 7.4cqw;
-  height: 7.4cqw;
-  border: 0.26cqw solid #111;
-  border-radius: 1cqw;
-  font-size: 3.6cqw;
-  font-weight: 700;
-}
-.ficha-casilla-num--chica {
-  width: 6.2cqw;
-  height: 5.4cqw;
-  font-size: 3cqw;
-}
-
-/* ---------- Sumas y restas ---------- */
-
-.ficha-ops-horizontal {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.2cqw 3cqw;
-  align-content: center;
-}
-.ficha-op-horiz {
-  display: flex;
-  align-items: center;
-  gap: 1.2cqw;
-  font-size: 3.2cqw;
-  font-weight: 700;
-}
-.ficha-op-horiz__num {
-  font-family: var(--f-ui);
-  font-size: 1.8cqw;
-  color: #555;
-  min-width: 3cqw;
-}
-.ficha-op-horiz__expr {
-  font-variant-numeric: tabular-nums;
-}
-
-.ficha-ops-columna {
-  display: grid;
-  gap: 3cqw 2cqw;
-  align-content: center;
-}
-.ficha-op-col {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1cqw;
-}
-.ficha-op-col__n {
-  font-family: var(--f-ui);
-  font-size: 1.7cqw;
-  color: #555;
-  padding-top: 0.8cqw;
-}
-.ficha-op-col__cuenta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  min-width: 11cqw;
-  font-size: 3.4cqw;
-  font-weight: 700;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-.ficha-op-col__segunda {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5cqw;
-  padding-bottom: 0.5cqw;
-  border-bottom: 0.3cqw solid #111;
-}
-.ficha-op-col__resultado {
-  min-height: 4.5cqw;
-  padding-top: 0.5cqw;
-}
-
-.ficha-ops-dibujos {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5cqw;
-  height: 100%;
-  justify-content: space-around;
-}
-.ficha-op-dibujo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5cqw;
-  padding: 1.2cqw 1.6cqw;
-  border: 0.2cqw solid #777;
-  border-radius: 1cqw;
-}
-.ficha-op-dibujo__visual {
-  display: flex;
-  align-items: center;
-  gap: 1.2cqw;
-  flex: 1;
-  min-width: 0;
-}
-.ficha-op-grupo {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6cqw;
-  align-items: center;
-}
-.ficha-op-icono {
-  position: relative;
-  display: inline-flex;
-  width: 4.6cqw;
-  height: 4.6cqw;
-}
-.ficha-op-icono img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.ficha-op-icono--tachado::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, transparent 45%, #111 45%, #111 55%, transparent 55%);
-}
-.ficha-op-signo {
-  font-size: 3cqw;
-  font-weight: 700;
-}
-.ficha-op-dibujo__cuenta {
-  display: flex;
-  align-items: center;
-  gap: 1cqw;
-  font-size: 3cqw;
-  font-weight: 700;
-  flex: none;
-}
-
-/* ---------- Unir sílaba inicial y vocabulario en inglés ---------- */
-
-.ficha-unir {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) 16cqw minmax(0, 1fr);
-  align-items: stretch;
-  height: 100%;
-}
-.ficha-unir__col {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-}
-.ficha-unir__izq,
-.ficha-unir__der {
-  display: flex;
-  align-items: center;
-  gap: 1.8cqw;
-  min-height: 12cqw;
-}
-.ficha-unir__izq {
-  justify-content: flex-end;
-}
-.ficha-unir__izq img {
-  width: 11.5cqw;
-  height: 11.5cqw;
-  object-fit: contain;
-}
-.ficha-unir__completar {
-  font-size: 2.7cqw;
-  font-weight: 700;
-}
-.ficha-raya-corta {
-  display: inline-block;
-  min-width: 5cqw;
-  border-bottom: 0.24cqw solid #111;
-  text-align: center;
-}
-.ficha-punto-union {
-  width: 1.5cqw;
-  height: 1.5cqw;
-  border-radius: 50%;
-  background: #111;
-  flex: none;
-}
-.ficha-unir__centro {
-  position: relative;
-}
-.ficha-unir__lineas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.ficha-silaba-caja {
-  display: grid;
-  place-items: center;
-  min-width: 14cqw;
-  height: 7.4cqw;
-  padding: 0 2cqw;
-  border: 0.25cqw solid #111;
-  border-radius: 1.2cqw;
-  font-size: 3.4cqw;
-  font-weight: 700;
-}
-
-.ficha-img-bn {
-  filter: grayscale(100%) contrast(120%);
-}
-.ficha-ingles-sin-dibujo {
-  display: grid;
-  place-items: center;
-  min-width: 13cqw;
-  padding: 1.2cqw 1.8cqw;
-  border: 0.2cqw dashed #555;
-  border-radius: 1cqw;
-  font-size: 2.2cqw;
-  font-weight: 600;
-  text-align: center;
-}
-.ficha-palabra-svg {
-  width: 26cqw;
-  max-width: 100%;
-  height: auto;
-}
-.ficha-palabra-solida {
-  font-size: 3.1cqw;
-  font-weight: 700;
-}
-.ficha-ingles-trazar {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  gap: 1.5cqw;
-  height: 100%;
-}
-.ficha-ingles-fila {
-  display: flex;
-  align-items: center;
-  gap: 3cqw;
-}
-.ficha-ingles-dibujo {
-  width: 14cqw;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.ficha-ingles-dibujo img {
-  width: 11.5cqw;
-  height: 11.5cqw;
-  object-fit: contain;
-}
-.ficha-ingles-escritura {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1cqw;
-}
-.ficha-renglon-palabra {
-  height: 4cqw;
-  border-bottom: 0.2cqw solid #555;
-}
-.ficha-vacio-nota {
-  font-size: 2.2cqw;
-  color: #444;
-  text-align: center;
-  padding: 6cqw;
-}
-
-/* ---------- Artística: dibujar con guía y colorear ---------- */
-
-.ficha-guia-par {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4cqw;
-  align-items: center;
-}
-.ficha-guia-lado {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.2cqw;
-}
-.ficha-guia-rotulo {
-  font-family: var(--f-ui);
-  font-size: 2cqw;
-  font-weight: 700;
-}
-.ficha-cuadricula-svg,
-.ficha-puntos-svg {
-  width: 100%;
-  max-width: 64cqw;
-  height: auto;
-  display: block;
-}
-.ficha-guia-unica {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2.5cqw;
-  height: 100%;
-}
-
-.ficha-colorear-lamina {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.8cqw;
-  height: 100%;
-  min-height: 0;
-}
-.ficha-colorear-lamina img {
-  max-width: 100%;
-  max-height: 100%;
-  flex: 1;
-  min-height: 0;
-  object-fit: contain;
-}
-.ficha-colorear-objetos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3cqw;
-  align-items: center;
-  justify-items: center;
-  height: 100%;
-}
-.ficha-colorear-objetos[data-cuantos='1'] {
-  grid-template-columns: 1fr;
-}
-.ficha-colorear-obj {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.2cqw;
-  width: 100%;
-}
-.ficha-colorear-obj img {
-  width: 34cqw;
-  height: 34cqw;
-  object-fit: contain;
-}
-.ficha-colorear-objetos[data-cuantos='1'] .ficha-colorear-obj img {
-  width: 62cqw;
-  height: 62cqw;
-}
-.ficha-colorear-obj figcaption {
-  font-size: 2.8cqw;
-  font-weight: 700;
-}
-
-.ficha-pie-linea {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 1.5cqw;
-  font-size: 2cqw;
-  font-weight: 600;
-}
-.ficha-linea-escritura {
-  flex: 1;
-  min-height: 2.8cqw;
-  border-bottom: 0.22cqw solid #333;
-  padding-left: 1cqw;
 }
 
 /* ---------- Controles tanda 2a (encabezado institucional, nombres y texto punteado) ---------- */
@@ -987,409 +342,6 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
-}
-
-/* ---------- 2 iguales por hoja (carta horizontal 11 / 8.5 con línea de corte al centro) ---------- */
-
-.ficha-marco--doble {
-  max-width: 920px;
-}
-.ficha-hoja-doble {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-  gap: 1.8cqw;
-  width: 100%;
-  aspect-ratio: 11 / 8.5;
-  padding: 1.4cqw;
-  background: #fff;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-.ficha-hoja-doble__mitad {
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  container-type: inline-size;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.ficha-hoja-doble__mitad .ficha-hoja {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  padding: 3.4cqw 4cqw 2.8cqw;
-  gap: 1.8cqw;
-}
-.ficha-hoja-doble__corte {
-  width: 0;
-  height: 100%;
-  border-left: 1.5px dashed #aaa;
-  justify-self: center;
-}
-
-/* ---------- Tanda 2a: Relacionar con líneas ---------- */
-
-.ficha-unir--rel {
-  grid-template-columns: minmax(0, 1.15fr) 14cqw minmax(0, 1.15fr);
-}
-.ficha-unir--denso .ficha-unir__izq,
-.ficha-unir--denso .ficha-unir__der {
-  min-height: 8.2cqw;
-}
-.ficha-unir--denso .ficha-unir__izq img {
-  width: 8cqw;
-  height: 8cqw;
-}
-.ficha-rel-cantidad {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.6cqw;
-  max-width: 26cqw;
-}
-.ficha-rel-cantidad img {
-  width: 4.2cqw !important;
-  height: 4.2cqw !important;
-}
-.ficha-rel-punto {
-  display: inline-block;
-  width: 2.3cqw;
-  height: 2.3cqw;
-  border-radius: 50%;
-  border: 0.28cqw solid #111;
-  background: #111;
-}
-.ficha-rel-caja {
-  display: inline-flex;
-  align-items: center;
-  gap: 1cqw;
-  padding: 1cqw 1.8cqw;
-  border: 0.22cqw solid #222;
-  border-radius: 1cqw;
-  font-size: 2.4cqw;
-  font-weight: 700;
-  text-align: center;
-}
-.ficha-rel-mini {
-  width: 5cqw !important;
-  height: 5cqw !important;
-}
-.ficha-rel-der {
-  display: inline-flex;
-  align-items: center;
-  padding: 1cqw 1.8cqw;
-  border: 0.22cqw solid #222;
-  border-radius: 1cqw;
-  font-size: 2.5cqw;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.ficha-rel-der--def {
-  font-size: 1.85cqw;
-  font-weight: 600;
-  padding: 0.9cqw 1.3cqw;
-}
-
-/* ---------- Tanda 2a: Secuencia numérica ---------- */
-
-.ficha-sec-lista {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  gap: 2.2cqw;
-  height: 100%;
-}
-.ficha-sec-bloque {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9cqw;
-}
-.ficha-sec-etiqueta {
-  font-family: var(--f-ui);
-  font-size: 1.7cqw;
-  font-weight: 700;
-  color: #444;
-}
-.ficha-sec-fila {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6cqw;
-}
-.ficha-sec-celda-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.6cqw;
-  flex: 1;
-}
-.ficha-sec-casilla {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-width: 7cqw;
-  height: 8.5cqw;
-  border: 0.25cqw solid #111;
-  border-radius: 1cqw;
-  font-size: 2.7cqw;
-  font-weight: 700;
-  background: #f3f3f3;
-}
-.ficha-sec-casilla--hueco {
-  background: #fff;
-  border-style: dashed;
-}
-.ficha-sec-casilla--centro {
-  background: #eaeaea;
-}
-.ficha-sec-casilla--redonda {
-  border-radius: 50%;
-  width: 9.5cqw;
-  height: 9.5cqw;
-  flex: none;
-}
-.ficha-sec-flecha {
-  font-size: 2.2cqw;
-  font-weight: 700;
-  color: #555;
-  flex: none;
-}
-.ficha-tren {
-  display: flex;
-  align-items: flex-end;
-  gap: 1cqw;
-}
-.ficha-tren__loco {
-  width: 11cqw;
-  flex: none;
-}
-.ficha-tren__loco svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.ficha-tren__vagon {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4cqw;
-}
-.ficha-tren__vagon .ficha-sec-casilla {
-  width: 100%;
-  height: 8.2cqw;
-}
-.ficha-tren__ruedas {
-  display: flex;
-  justify-content: space-around;
-  width: 75%;
-}
-.ficha-tren__ruedas span {
-  width: 1.9cqw;
-  height: 1.9cqw;
-  border-radius: 50%;
-  border: 0.24cqw solid #111;
-}
-.ficha-camino {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2cqw;
-  height: 100%;
-}
-.ficha-camino__fila {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8cqw;
-}
-.ficha-camino__paso {
-  display: flex;
-  align-items: center;
-  gap: 0.8cqw;
-}
-.ficha-camino__giro {
-  text-align: right;
-  padding-right: 4cqw;
-  font-size: 3cqw;
-  font-weight: 700;
-  color: #444;
-}
-.ficha-antsig-rejilla {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.4cqw 3cqw;
-  align-content: center;
-  height: 100%;
-}
-.ficha-antsig-item {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1cqw;
-  align-items: center;
-}
-
-/* ---------- Tanda 2a: Completar palabra ---------- */
-
-.ficha-completar {
-  display: flex;
-  flex-direction: column;
-  gap: 2.4cqw;
-  height: 100%;
-}
-.ficha-banco-silabas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.2cqw;
-  padding: 1.4cqw;
-  border: 0.22cqw solid #333;
-  border-radius: 1.2cqw;
-}
-.ficha-banco-chip {
-  display: inline-grid;
-  place-items: center;
-  min-width: 8cqw;
-  padding: 0.8cqw 1.8cqw;
-  border: 0.24cqw solid #111;
-  border-radius: 1cqw;
-  font-size: 2.6cqw;
-  font-weight: 700;
-}
-.ficha-banco-chip--c0 { background: #fee2e2; }
-.ficha-banco-chip--c1 { background: #dbeafe; }
-.ficha-banco-chip--c2 { background: #fef9c3; }
-.ficha-banco-chip--c3 { background: #dcfce7; }
-.ficha-banco-chip--c4 { background: #ffedd5; }
-.ficha-banco-chip--c5 { background: #f3e8ff; }
-.ficha-hoja--tinta .ficha-banco-chip {
-  background: #fff;
-}
-.ficha-completar-rejilla {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2cqw;
-  align-content: center;
-}
-.ficha-completar-caja {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.4cqw;
-  padding: 1.6cqw;
-  border: 0.22cqw solid #222;
-  border-radius: 1.2cqw;
-}
-.ficha-completar-img img {
-  width: 13cqw;
-  height: 13cqw;
-  object-fit: contain;
-}
-.ficha-completar-palabra {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3cqw;
-  font-size: 3cqw;
-  font-weight: 700;
-}
-
-/* ---------- Tanda 2a: Colorear con clave ---------- */
-
-.ficha-clave-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2.2cqw;
-  height: 100%;
-}
-.ficha-clave-barra {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.2cqw;
-  padding: 1.2cqw;
-  border: 0.22cqw solid #222;
-  border-radius: 1.2cqw;
-}
-.ficha-clave-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8cqw;
-  padding: 0.6cqw 1.2cqw;
-  border: 0.18cqw solid #555;
-  border-radius: 0.8cqw;
-  font-size: 2cqw;
-}
-.ficha-clave-muestra {
-  width: 2.4cqw;
-  height: 2.4cqw;
-  border-radius: 0.4cqw;
-  border: 0.22cqw solid #111;
-  flex: none;
-}
-.ficha-clave-color {
-  font-family: var(--f-ui);
-  font-weight: 700;
-}
-.ficha-forma-svg {
-  width: 4.5cqw;
-  height: 4.5cqw;
-  display: block;
-}
-.ficha-clave-item .ficha-forma-svg {
-  width: 3.2cqw;
-  height: 3.2cqw;
-}
-.ficha-mosaico {
-  width: 100%;
-  max-width: 68cqw;
-  aspect-ratio: 1 / 1;
-  display: grid;
-  border: 0.28cqw solid #111;
-}
-.ficha-mosaico-celda {
-  display: grid;
-  place-items: center;
-  border: 0.16cqw solid #333;
-  font-size: 2.3cqw;
-  font-weight: 700;
-  text-align: center;
-  padding: 0.4cqw;
-}
-
-/* ---------- Tanda 2a: Texto punteado (puntillismo / trazo fantasma) ---------- */
-
-.ficha-punteado {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  gap: 1.4cqw;
-  height: 100%;
-}
-.ficha-punteado-fila {
-  width: 100%;
-  display: flex;
-  align-items: center;
-}
-.ficha-punteado-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.ficha-punteado-fila--grande .ficha-punteado-svg {
-  max-height: 18cqw;
-}
-.ficha-punteado-fila--mediano .ficha-punteado-svg {
-  max-height: 14.5cqw;
-}
-.ficha-punteado-fila--pequeno .ficha-punteado-svg {
-  max-height: 11.5cqw;
 }
 
 /* ---------- Vista previa e impresión: el mismo dibujo de la hoja (papel, orientación y 1 o 2 fichas) ---------- */
@@ -1465,6 +417,174 @@
 }
 
 .fichas-recomendadas { display: grid; gap: var(--e-2); margin-bottom: var(--e-3); padding: var(--e-3); border-radius: 12px; background: var(--a-hundido, #f4f1fa); }
-.fichas-recomendadas__fila { display: flex; flex-wrap: wrap; gap: 6px; }
-.fichas-chip { min-height: 38px; padding: 4px 14px; border: 1.5px solid var(--a-linea-fuerte, #c9c9d6); border-radius: 999px; background: var(--a-superficie, #fff); font: inherit; font-weight: 600; cursor: pointer; }
+.fichas-recomendadas__fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.fichas-chip { min-height: 48px; padding: 6px 16px; border: 1.5px solid var(--a-linea-fuerte, #c9c9d6); border-radius: 999px; background: var(--a-superficie, #fff); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
 .fichas-chip[aria-pressed='true'] { background: var(--mat-color, #5b3fa6); border-color: var(--mat-color, #5b3fa6); color: #fff; }
+.fichas-pantalla button:focus-visible,
+.fichas-pantalla input:focus-visible,
+.fichas-pantalla select:focus-visible,
+.fichas-pantalla textarea:focus-visible,
+.fichas-pantalla summary:focus-visible {
+  outline: 3px solid var(--a-tinta, #1b5e50);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .fichas-pantalla {
+    overflow-x: clip;
+  }
+  .fichas-pasos {
+    gap: 6px;
+  }
+  .fichas-paso {
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  .fichas-previa-widget {
+    padding: var(--e-3);
+  }
+}
+
+/* ---------- Parte 3 y 4: Selector de familia (Hoja suelta / Guía del tema / Evaluación) ---------- */
+
+.fichas-familias {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e-2);
+  margin-bottom: var(--e-3);
+}
+@media (min-width: 600px) {
+  .fichas-familias {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.fichas-familia-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--e-2) var(--e-3);
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-widget, 12px);
+  background: var(--a-superficie);
+  color: var(--a-texto);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fichas-familia-tab strong {
+  font: 700 15px / 1.2 var(--f-titulo);
+  color: var(--a-tinta);
+}
+.fichas-familia-tab span {
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--a-texto-2);
+}
+.fichas-familia-tab--activa {
+  border-color: var(--a-tinta);
+  background: var(--a-tinta-suave);
+  box-shadow: inset 0 0 0 1px var(--a-tinta);
+}
+
+.fichas-aviso-papel {
+  margin: 0;
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--r-control);
+  border: 1px solid var(--a-linea-fuerte);
+  background: var(--a-hundido);
+  color: var(--a-texto-2);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.fichas-guia-bloques {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+.fichas-guia-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  background: var(--a-hundido);
+}
+.fichas-guia-nota-r1 {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--a-texto-2);
+}
+
+.fichas-detalles {
+  border: 1.5px solid var(--a-linea-fuerte);
+  border-radius: var(--r-control);
+  background: var(--a-superficie);
+  padding: 0 var(--e-3);
+}
+.fichas-detalles > summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+  color: var(--a-tinta);
+  cursor: pointer;
+  list-style: none;
+}
+.fichas-detalles > summary::-webkit-details-marker {
+  display: none;
+}
+.fichas-detalles > summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.fichas-detalles[open] > summary::after {
+  content: '−';
+}
+.fichas-detalles__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding-bottom: var(--e-3);
+}
+
+.fichas-aviso-memoria {
+  padding: var(--e-3);
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--a-linea-fuerte);
+  background: var(--a-tinta-suave);
+  color: var(--a-texto);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ficha-vista__paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  margin-bottom: var(--e-3);
+}
+.ficha-vista__paginacion .boton {
+  min-height: 48px;
+  padding: 6px 14px;
+}
+.ficha-vista__pag-nums {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.ficha-vista__pag-num {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 6px 10px;
+}
+

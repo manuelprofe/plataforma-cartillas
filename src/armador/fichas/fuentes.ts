@@ -5,8 +5,8 @@ import { cargarTema, indiceDe, type EntradaTema } from '../../materiales/datos';
 import { cargarCatalogo, cargarPensum, type EntradaCatalogo, type Pensum, type Unidad } from '../../pensum/datos';
 import type { ContextoTema, MateriaFicha, PalabraFuente } from './tipos';
 
-/** Fuente escolar de trazo claro usada en las fichas imprimibles y en texto punteado. */
-export const FUENTE_ESCOLAR = "'Didact Gothic', sans-serif";
+/** Fuente escolar redonda (bolita y palito) usada en las fichas imprimibles. */
+export const FUENTE_ESCOLAR = '"Didact Gothic", sans-serif';
 
 interface CartillaLigera {
   territorios?: {
@@ -14,8 +14,39 @@ interface CartillaLigera {
       id: string;
       titulo?: string;
       palabras?: { en?: string; es?: string; icono?: string; pronuncia?: string }[];
+      frases?: string[];
+      oraciones?: string[];
     }[];
   }[];
+}
+
+function limpiarOracionReal(raw: string): string[] {
+  const sinMd = raw
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!sinMd) return [];
+  // Si el ítem docente cita una o más frases entre comillas, toma solo las citas limpias.
+  const citas = [...sinMd.matchAll(/["«“]([^"»”]+)["»”]/g)].map((m) => m[1].trim());
+  const candidatas = citas.length > 0 ? citas : [sinMd];
+  const salida: string[] = [];
+  for (const cand of candidatas) {
+    // Separa si dentro de una cita hay dos oraciones (ej. "I am seven. My sister is eight.")
+    const partes = cand
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const p of partes) {
+      if (/\b(?:docente|no se pide|el niño|los niños|en coro|sin exigir|con el gesto)\b/i.test(p)) continue;
+      if (/[()]/.test(p)) continue;
+      const palabras = p.replace(/^[¿¡]+|[.!?]+$/g, '').trim().split(/\s+/).filter(Boolean);
+      if (palabras.length < 3 || palabras.length > 9) continue;
+      const limpia = /[.!?]$/.test(p) ? p : `${p}.`;
+      salida.push(limpia);
+    }
+  }
+  return salida;
 }
 
 const cacheCartilla = new Map<string, Promise<CartillaLigera | null>>();
@@ -111,11 +142,72 @@ export async function resolverContextoTema(
   const baseCartilla = rutaCartilla(pensum.cartilla);
   const palabras: PalabraFuente[] = [];
   const vistos = new Set<string>();
+  const oraciones: string[] = [];
+  const oracionesVistas = new Set<string>();
+  const sumarOracion = (raw: string) => {
+    for (const o of limpiarOracionReal(raw)) {
+      const clave = o.toLowerCase().replace(/\s+/g, ' ');
+      if (oracionesVistas.has(clave)) continue;
+      oracionesVistas.add(clave);
+      oraciones.push(o);
+    }
+  };
   const sumarPalabra = (p: PalabraFuente) => {
     const k = `${p.en.toLowerCase()}|${p.es.toLowerCase()}`;
     if (!p.en.trim() || vistos.has(k)) return;
     vistos.add(k);
     palabras.push(p);
+  };
+
+  const sumarPalabrasDeDoc = (doc: Awaited<ReturnType<typeof cargarTema>> | null) => {
+    if (!doc) return;
+    // Índice auxiliar desde bloques tipo "palabra" (guía/láminas) para completar traducciones cuando doc.palabras trae es vacío.
+    const extras = new Map<string, { es: string; suena?: string; imagen?: string }>();
+    for (const mat of doc.materiales ?? []) {
+      const bloques = mat.bloques ?? [];
+      for (let i = 0; i < bloques.length; i++) {
+        const b = bloques[i];
+        if (b.tipo === 'palabra') {
+          const clave = b.palabra.trim().toLowerCase();
+          if (!clave) continue;
+          const previo = extras.get(clave);
+          extras.set(clave, {
+            es: b.es?.trim() || previo?.es || '',
+            suena: b.suena?.trim() || previo?.suena,
+            imagen: b.imagen?.trim() || previo?.imagen,
+          });
+        } else if (
+          b.tipo === 'titulo' &&
+          /frases\s+modelo|oraciones\s+modelo/i.test(b.texto) &&
+          (mat.tipo === 'guia' || mat.tipo === 'decir')
+        ) {
+          const sig = bloques[i + 1];
+          if (sig && sig.tipo === 'lista') {
+            for (const it of sig.items) sumarOracion(it);
+          }
+        }
+      }
+    }
+    for (const p of doc.palabras) {
+      const ex = extras.get(p.en.trim().toLowerCase());
+      const img = p.imagen || ex?.imagen;
+      sumarPalabra({
+        en: p.en,
+        es: p.es?.trim() || ex?.es || '',
+        suena: p.suena?.trim() || ex?.suena,
+        imagenCartilla: img ? baseCartilla + img : undefined,
+      });
+    }
+    for (const [clave, ex] of extras) {
+      if (!ex.es) continue;
+      if (palabras.some((p) => p.en.trim().toLowerCase() === clave)) continue;
+      sumarPalabra({
+        en: clave,
+        es: ex.es,
+        suena: ex.suena,
+        imagenCartilla: ex.imagen ? baseCartilla + ex.imagen : undefined,
+      });
+    }
   };
 
   // Caso 1: tema con materiales listos ("m:<id>")
@@ -124,16 +216,7 @@ export async function resolverContextoTema(
     const entrada = temasListos.find((t) => t.id === idTema);
     if (entrada) {
       const doc = await cargarTema(entrada, pensum.cartilla).catch(() => null);
-      if (doc) {
-        for (const p of doc.palabras) {
-          sumarPalabra({
-            en: p.en,
-            es: p.es,
-            suena: p.suena,
-            imagenCartilla: p.imagen ? baseCartilla + p.imagen : undefined,
-          });
-        }
-      }
+      sumarPalabrasDeDoc(doc);
       const unidadRel = entrada.unidad ? pensum.unidades.find((u) => u.id === entrada.unidad) : pensum.unidades[0];
       return {
         cartillaId: pensum.cartilla,
@@ -142,9 +225,10 @@ export async function resolverContextoTema(
         gradoNombre: pensum.gradoNombre,
         tituloTema: entrada.nombre,
         unidadId: unidadRel?.id ?? entrada.id,
+        idsTema: [entrada.id],
         temasPensum: unidadRel?.temas ?? [entrada.titulo],
         palabras,
-        idsTema: [entrada.id],
+        oraciones,
       };
     }
   }
@@ -158,35 +242,30 @@ export async function resolverContextoTema(
     const relacionados = temasListos.filter((t) => t.unidad === unidad.id);
     for (const entrada of relacionados.slice(0, 2)) {
       const doc = await cargarTema(entrada, pensum.cartilla).catch(() => null);
-      if (doc) {
-        for (const p of doc.palabras) {
-          sumarPalabra({
-            en: p.en,
-            es: p.es,
-            suena: p.suena,
-            imagenCartilla: p.imagen ? baseCartilla + p.imagen : undefined,
-          });
-        }
-      }
+      sumarPalabrasDeDoc(doc);
     }
   }
 
-  // Si aún faltan palabras y existe cartilla.json, se leen las misiones del periodo correspondiente.
-  if (palabras.length < 6 && cartillaJson?.territorios?.length && unidad) {
+  // Si aún faltan palabras u oraciones y existe cartilla.json, se leen las misiones del periodo correspondiente.
+  if (cartillaJson?.territorios?.length && unidad) {
+    const faltanPalabras = palabras.length < 6;
     const idxPeriodo = Math.max(0, Math.min(cartillaJson.territorios.length - 1, (unidad.periodo['4'] ?? 1) - 1));
     const territorio = cartillaJson.territorios[idxPeriodo] ?? cartillaJson.territorios[0];
     for (const m of territorio?.misiones ?? []) {
-      for (const p of m.palabras ?? []) {
-        if (p.en) {
-          sumarPalabra({
-            en: p.en,
-            es: p.es ?? '',
-            suena: p.pronuncia,
-            imagenCartilla: p.icono ? baseCartilla + p.icono : undefined,
-          });
+      for (const f of m.frases ?? []) sumarOracion(f);
+      for (const f of m.oraciones ?? []) sumarOracion(f);
+      if (faltanPalabras && palabras.length < 12) {
+        for (const p of m.palabras ?? []) {
+          if (p.en) {
+            sumarPalabra({
+              en: p.en,
+              es: p.es ?? '',
+              suena: p.pronuncia,
+              imagenCartilla: p.icono ? baseCartilla + p.icono : undefined,
+            });
+          }
         }
       }
-      if (palabras.length >= 12) break;
     }
   }
 
@@ -204,8 +283,9 @@ export async function resolverContextoTema(
     gradoNombre: pensum.gradoNombre,
     tituloTema: unidad?.titulo ?? pensum.titulo,
     unidadId: unidad?.id ?? 'u1',
+    idsTema: unidad ? temasListos.filter((t) => t.unidad === unidad.id).map((t) => t.id) : [],
     temasPensum: unidad?.temas ?? [],
     palabras,
-    idsTema: unidad ? temasListos.filter((t) => t.unidad === unidad.id).map((t) => t.id) : [],
+    oraciones,
   };
 }

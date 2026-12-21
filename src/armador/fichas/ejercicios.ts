@@ -1,5 +1,6 @@
 // Ejercicios de texto del armador: comparar, descomponer, incógnitas, dobles y mitades, sílabas, mayúsculas y vocabulario.
 // Se dibujan con un solo pintor (pdf.ts) y salen del tema y del grado: el rango y la dificultad suben con el grado.
+import dibujosJson from './dibujos.json';
 import type { ContextoTema, FichaEjercicios, ItemEjercicio, OpcionesFicha } from './tipos';
 
 type Azar = () => number;
@@ -67,16 +68,142 @@ export function silabas(palabra: string): string[] {
 }
 
 // ---------------------------------------------------------------- Palabras del tema
+function normalizarBasico(t: string): string {
+  return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function buscarTraduccionEnCatalogo(en: string): string {
+  const clave = normalizarBasico(en).replace(/[^a-z0-9' ]+/g, '').replace(/^(?:a|an|the)\s+/, '');
+  if (!clave) return '';
+  const objetos = (dibujosJson.objetos ?? []) as { es: string; clavesEn: string[] }[];
+  for (const obj of objetos) {
+    if (obj.clavesEn.some((k) => normalizarBasico(k) === clave)) return obj.es;
+  }
+  const vocales = (dibujosJson.vocales ?? []) as { es: string; clavesEn: string[] }[];
+  for (const voc of vocales) {
+    if (voc.clavesEn.some((k) => normalizarBasico(k) === clave)) return voc.es;
+  }
+  const frases = ((dibujosJson as { frases?: { es: string; clavesEn: string[] }[] }).frases ?? []);
+  for (const fr of frases) {
+    if (fr.clavesEn.some((k) => normalizarBasico(k) === clave)) return fr.es;
+  }
+  return '';
+}
+
+const RESPALDO_ESPANOL_INICIAL = [
+  'casa', 'mesa', 'luna', 'sol', 'gato', 'perro', 'pato', 'sapo', 'mano', 'nube',
+  'sopa', 'lupa', 'cama', 'dado', 'dedo', 'copa', 'moto', 'pino', 'vela', 'rama',
+  'pera', 'lima', 'rosa', 'pala', 'mapa', 'lago', 'mono', 'oso', 'uva', 'loro',
+];
+
+const RESPALDO_ESPANOL_GENERAL = [
+  ...RESPALDO_ESPANOL_INICIAL,
+  'flor', 'libro', 'pelota', 'mariposa', 'ventana', 'zapato', 'escuela',
+  'camino', 'manzana', 'ratón', 'plátano', 'cuaderno', 'montaña', 'estrella',
+];
+
+const RESPALDO_NOMBRES_COLOMBIA = [
+  'Mateo', 'Sofía', 'Lucía', 'Tomás', 'Camila', 'Samuel', 'Valeria', 'Nicolás',
+  'Bogotá', 'Cúcuta', 'Medellín', 'Cali', 'Pamplona', 'Colombia', 'Magdalena', 'Andes',
+];
+
+/** Filtro infantil aplicado ÚNICAMENTE a palabras de respaldo (nunca saca palabras del tema). */
+function esPalabraRespaldoInfantil(palabra: string, grado: number): boolean {
+  if (grado >= 2) return true;
+  const norm = normalizarBasico(palabra);
+  if (!norm || norm.length > (grado <= 0 ? 7 : 8)) return false;
+  if (/^h/.test(norm)) return false;
+  if (/(?:br|bl|cr|cl|dr|fl|fr|gl|gr|pl|pr|tr)/.test(norm)) return false;
+  return silabas(palabra).length <= 3;
+}
+
 function palabrasDelTema(ctx: ContextoTema, az: Azar, cuantas: number, ing: boolean): { es: string; en: string }[] {
-  const base = ctx.palabras
+  if (ing) {
+    const paresValidos: { es: string; en: string }[] = [];
+    const vistos = new Set<string>();
+    for (const p of ctx.palabras) {
+      const en = (p.en ?? '').trim().toLowerCase();
+      const esRaw = (p.es ?? '').trim().toLowerCase() || buscarTraduccionEnCatalogo(en).toLowerCase();
+      if (!en || !esRaw) continue;
+      if (en.length < 2 || en.length > 20 || esRaw.length < 2 || esRaw.length > 24) continue;
+      if (/\d/.test(en) || /\d/.test(esRaw)) continue;
+      if (normalizarBasico(en) === normalizarBasico(esRaw)) continue;
+      if (vistos.has(en)) continue;
+      vistos.add(en);
+      paresValidos.push({ en, es: esRaw });
+    }
+    // Nunca se agregan filas vacías sin traducción: si el tema trae menos pares, salen solo los reales.
+    return mezclar(paresValidos, az).slice(0, cuantas);
+  }
+
+  // Primero todas las palabras reales del tema (sin filtro infantil: el tema siempre manda).
+  const baseTema = ctx.palabras
     .map((p) => ({ es: (p.es ?? '').trim().toLowerCase(), en: (p.en ?? '').trim().toLowerCase() }))
-    .filter((p) => (ing ? p.es && p.en : p.es) && !/\s/.test(ing ? p.en : p.es) && (ing ? p.en : p.es).length >= 3 && !/[^a-záéíóúüñ]/.test(ing ? p.en : p.es));
-  const unicas = [...new Map(base.map((p) => [ing ? p.en : p.es, p])).values()];
+    .filter((p) => p.es && !/\s/.test(p.es) && p.es.length >= 3 && !/[^a-záéíóúüñ]/.test(p.es));
+  const unicas = [...new Map(baseTema.map((p) => [p.es, p])).values()];
   if (unicas.length >= cuantas) return mezclar(unicas, az).slice(0, cuantas);
-  const respaldo = ['casa', 'mesa', 'luna', 'sol', 'gato', 'perro', 'flor', 'libro', 'pelota', 'mariposa', 'ventana', 'zapato', 'escuela', 'camino', 'manzana', 'ratón', 'plátano', 'cuaderno', 'montaña', 'estrella']
-    .map((es) => ({ es, en: '' }))
-    .filter((p) => !unicas.some((u) => u.es === p.es));
-  return [...unicas, ...mezclar(respaldo, az)].slice(0, cuantas);
+
+  // Solo para el respaldo se aplica el filtro escolar según el grado.
+  const banco = ctx.grado <= 1 ? RESPALDO_ESPANOL_INICIAL : RESPALDO_ESPANOL_GENERAL;
+  const respaldo = banco
+    .filter((es) => esPalabraRespaldoInfantil(es, ctx.grado) && !unicas.some((u) => u.es === es))
+    .map((es) => ({ es, en: '' }));
+  return [...mezclar(unicas, az), ...mezclar(respaldo, az)].slice(0, cuantas);
+}
+
+/** Extrae nombres propios y palabras útiles del tema y del pensum para «Mayúsculas»; usa el banco solo como respaldo. */
+function palabrasParaMayusculas(ctx: ContextoTema, az: Azar, cuantas: number): string[] {
+  const salida: string[] = [];
+  const vistos = new Set<string>();
+  const agregar = (raw: string) => {
+    const t = raw.trim();
+    const norm = normalizarBasico(t);
+    if (t.length < 3 || t.length > 16 || /[^a-záéíóúüñA-ZÁÉÍÓÚÜÑ]/.test(t) || vistos.has(norm)) return;
+    vistos.add(norm);
+    salida.push(t);
+  };
+
+  // 1) Nombres propios mencionados en el tema o en el pensum (palabras capitalizadas en mitad o texto)
+  const conectores = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'en', 'con', 'por', 'para', 'sin', 'sobre', 'entre', 'y', 'o', 'a', 'al', 'su', 'sus', 'mi', 'mis', 'tu', 'tus', 'que', 'como', 'mas', 'más']);
+  const fuentesTexto = [ctx.tituloTema, ...ctx.temasPensum];
+  const nombresTema: string[] = [];
+  const palabrasPensum: string[] = [];
+  for (const linea of fuentesTexto) {
+    const tokens = linea.split(/[^a-záéíóúüñA-ZÁÉÍÓÚÜÑ]+/).filter(Boolean);
+    tokens.forEach((tok, idx) => {
+      const low = tok.toLowerCase();
+      if (tok.length < 3 || conectores.has(low)) return;
+      if (idx > 0 && tok[0] === tok[0].toUpperCase() && tok[0] !== low[0]) {
+        nombresTema.push(tok);
+      } else {
+        palabrasPensum.push(low);
+      }
+    });
+  }
+
+  // 2) Palabras reales del tema (ctx.palabras) primero
+  const delTema = ctx.palabras
+    .map((p) => (p.es ?? '').trim())
+    .filter((w) => w.length >= 3 && !/\s/.test(w) && !/[^a-záéíóúüñA-ZÁÉÍÓÚÜÑ]/.test(w));
+
+  for (const w of mezclar(nombresTema, az)) agregar(w);
+  for (const w of mezclar(delTema, az)) agregar(w);
+  for (const w of mezclar(palabrasPensum, az)) {
+    if (salida.length >= cuantas) break;
+    agregar(w);
+  }
+
+  // 3) Respaldo limpio solo si faltan palabras para completar la ficha
+  if (salida.length < cuantas) {
+    const respaldo = ctx.grado >= 2
+      ? [...RESPALDO_NOMBRES_COLOMBIA, ...RESPALDO_ESPANOL_INICIAL]
+      : RESPALDO_ESPANOL_INICIAL.filter((w) => esPalabraRespaldoInfantil(w, ctx.grado));
+    for (const w of mezclar(respaldo, az)) {
+      agregar(w);
+      if (salida.length >= cuantas) break;
+    }
+  }
+  return salida.slice(0, cuantas);
 }
 
 // ---------------------------------------------------------------- Generadores
@@ -109,6 +236,8 @@ export function generarEjercicios(
   const vistos = new Set<string>();
   const nuevo = (k: string) => (vistos.has(k) ? false : (vistos.add(k), true));
   let pista: string | undefined;
+  let banco: string[] | undefined;
+  let conRecuadroDibujo = false;
   let titulo = '';
   let consigna = '';
   let columnas: 1 | 2 = 2;
@@ -122,7 +251,7 @@ export function generarEjercicios(
       items.push({ partes: [String(a), null, String(b)], respuestas: [a < b ? '<' : a > b ? '>' : '='], hueco: 'caja' });
     }
     titulo = `Comparamos números hasta ${max}`;
-    consigna = 'Escribe en cada cuadro el signo que corresponde: < (menor que), > (mayor que) o = (igual).';
+    consigna = 'Escribe en cada cuadro el signo correcto: <, > o =.';
     pista = 'La boca del signo siempre se abre hacia el número mayor.';
   } else if (tipo === 'descomponer') {
     const tres = g >= 3;
@@ -133,8 +262,8 @@ export function generarEjercicios(
       else items.push({ partes: [`${x} =`, null, 'decenas', null, 'unidades'], respuestas: [String(Math.floor(x / 10)), String(x % 10)], hueco: 'caja' });
     }
     titulo = tres ? 'Descomponemos números de tres cifras' : 'Descomponemos en decenas y unidades';
-    consigna = tres ? 'Escribe cuántas centenas, decenas y unidades tiene cada número.' : 'Escribe cuántas decenas y cuántas unidades tiene cada número.';
-    columnas = tres ? 1 : 2;
+    consigna = tres ? 'Escribe cuántas centenas, decenas y unidades tiene cada número.' : 'Escribe cuántas decenas y unidades tiene cada número.';
+    columnas = tres || items.length <= 6 ? 1 : 2;
   } else if (tipo === 'incognita') {
     const mul = op.operacion === 'multiplicacion' || op.operacion === 'division';
     const max = Math.max(10, Math.min(99, op.rangoMax));
@@ -161,7 +290,7 @@ export function generarEjercicios(
       }
     }
     titulo = mul ? 'Buscamos el factor que falta' : 'Buscamos el número que falta';
-    consigna = 'Escribe en el cuadro el número que hace verdadera cada igualdad.';
+    consigna = 'Escribe en cada cuadro el número que completa la igualdad.';
   } else if (tipo === 'doble-mitad') {
     const max = Math.max(5, Math.min(50, g <= 1 ? 10 : g === 2 ? 30 : 50));
     for (let t = 0; t < n * 30 && items.length < n; t++) {
@@ -171,42 +300,83 @@ export function generarEjercicios(
       else { const x = ent(azar, 1, 12); if (!nuevo(`t${x}`)) continue; items.push({ partes: [`El triple de ${x} es`, null], respuestas: [String(x * 3)], hueco: 'caja' }); }
     }
     titulo = 'Dobles y mitades';
-    consigna = 'Piensa y escribe la respuesta en el cuadro. Puedes dibujar o usar objetos para comprobar.';
+    consigna = g >= 3
+      ? 'Calcula y escribe en cada cuadro el doble, la mitad o el triple.'
+      : 'Calcula y escribe en cada cuadro el doble o la mitad.';
   } else if (tipo === 'contar-silabas') {
     for (const p of palabrasDelTema(ctx, azar, n, false)) {
       items.push({ partes: [p.es, '→', null, 'sílabas'], respuestas: [String(silabas(p.es).length)], hueco: 'caja' });
     }
     titulo = 'Contamos las sílabas';
-    consigna = 'Da una palmada por cada sílaba y escribe cuántas tiene cada palabra.';
+    consigna = 'Da una palmada por cada sílaba y escribe cuántas tiene.';
   } else if (tipo === 'separar-silabas') {
-    for (const p of palabrasDelTema(ctx, azar, n, false)) {
+    const maxSilRespaldo = g <= 2 ? 3 : 4;
+    const candidatas = palabrasDelTema(ctx, azar, Math.max(n + 4, 14), false);
+    const temasNorm = new Set(ctx.palabras.map((p) => normalizarBasico(p.es ?? '')).filter(Boolean));
+    for (const p of candidatas) {
+      if (items.length >= n) break;
       const s = silabas(p.es);
       if (s.length < 2) continue;
+      if (!temasNorm.has(normalizarBasico(p.es)) && s.length > maxSilRespaldo) continue;
       const partes: (string | null)[] = [`${p.es} →`];
       s.forEach((_, i) => { if (i) partes.push('-'); partes.push(null); });
       items.push({ partes, respuestas: s, hueco: 'linea' });
     }
     titulo = 'Separamos en sílabas';
-    consigna = 'Separa cada palabra en sílabas y escribe cada una en su línea.';
+    consigna = 'Separa cada palabra en sílabas y escríbela en las líneas.';
     columnas = 1;
   } else if (tipo === 'mayusculas') {
-    for (const p of palabrasDelTema(ctx, azar, n, false)) {
-      const mayus = azar() < 0.5;
-      items.push(mayus
-        ? { partes: [p.es, '→', null], respuestas: [p.es.toUpperCase()], hueco: 'linea' }
-        : { partes: [p.es.toUpperCase(), '→', null], respuestas: [p.es], hueco: 'linea' });
+    const lista = palabrasParaMayusculas(ctx, azar, n);
+    for (const w of lista) {
+      const esPropio = w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase();
+      if (esPropio && g >= 2) {
+        items.push({ partes: [w.toLowerCase(), '→', null], respuestas: [w], hueco: 'linea' });
+      } else {
+        const aMayus = azar() < 0.5;
+        items.push(aMayus
+          ? { partes: [w.toLowerCase(), '→', null], respuestas: [w.toUpperCase()], hueco: 'linea' }
+          : { partes: [w.toUpperCase(), '→', null], respuestas: [w.toLowerCase()], hueco: 'linea' });
+      }
     }
     titulo = 'Mayúsculas y minúsculas';
-    consigna = 'Escribe cada palabra con el otro tipo de letra: las minúsculas en MAYÚSCULA y las MAYÚSCULAS en minúscula.';
+    consigna = 'Escribe cada palabra en mayúscula o minúscula según corresponda.';
   } else {
-    // traducir (inglés)
-    for (const p of palabrasDelTema(ctx, azar, n, true)) {
-      items.push(azar() < 0.5
-        ? { partes: [p.es, '→', null], respuestas: [p.en], hueco: 'linea' }
-        : { partes: [p.en, '→', null], respuestas: [p.es], hueco: 'linea' });
+    // traducir (inglés): un solo bloque (Español → Inglés) sin regalar respuestas,
+    // con banco de palabras en 1.° y 2.° y recuadro para dibujar cuando sobra hoja.
+    const paresBrutos = palabrasDelTema(ctx, azar, n + 4, true);
+    const vistosEs = new Set<string>();
+    const pares = paresBrutos.filter((p) => {
+      const k = normalizarBasico(p.es);
+      if (!k || vistosEs.has(k)) return false;
+      vistosEs.add(k);
+      return true;
+    }).slice(0, n);
+    for (const p of pares) {
+      items.push({ partes: [p.es, '→', null], respuestas: [p.en], hueco: 'linea' });
     }
-    titulo = 'Write it in English / Escríbelo en español';
-    consigna = 'Escribe cada palabra en el otro idioma. / Write each word in the other language.';
+    const hayLargas = pares.some((p) => p.es.length > 10 || p.en.length > 10);
+    columnas = hayLargas || items.length <= 7 ? 1 : 2;
+    if (g <= 2 && pares.length > 0) {
+      banco = mezclar(pares.map((p) => p.en), azar);
+    }
+    // Si es un solo bloque de pocos ítems en hoja completa (no 2/hoja horizontal apretada), agrega recuadro para dibujar.
+    conRecuadroDibujo = columnas === 1 && items.length > 0 && items.length <= 7;
+    titulo = `Escríbelo en inglés · ${ctx.tituloTema}`;
+    consigna = banco && conRecuadroDibujo
+      ? 'Elige cada palabra en inglés del banco, escríbela y haz su dibujo.'
+      : banco
+        ? 'Busca cada palabra en inglés en el banco y escríbela.'
+        : conRecuadroDibujo
+          ? 'Escribe cada palabra en inglés sobre la línea y haz su dibujo.'
+          : 'Escribe cada palabra en inglés sobre la línea.';
   }
-  return { ...cabeza(titulo, consigna), tipo, ejercicios: items, columnas, pista };
+  return {
+    ...cabeza(titulo, consigna),
+    tipo,
+    ejercicios: items,
+    columnas,
+    pista,
+    banco,
+    conRecuadroDibujo: conRecuadroDibujo || undefined,
+  };
 }

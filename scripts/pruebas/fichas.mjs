@@ -1,4 +1,4 @@
-// Prueba del armador de fichas imprimibles (tanda 1 y tanda 2a: 14 tipos en las 4 materias).
+// Prueba del armador de fichas imprimibles (los 29 tipos de hoja suelta en las 4 materias).
 // Arma una ficha de cada tipo usando los pensum.json y paquetes reales, comprueba que todos los
 // dibujos y siluetas existen, que no hay nombres prohibidos ni emojis, y que cada ficha cabe en
 // una hoja carta (1 por hoja vertical y 2 iguales por hoja horizontal) sin desbordes al imprimir.
@@ -6,21 +6,14 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
 
 const RAIZ = process.cwd();
 const DIR_FICHAS = join(RAIZ, 'src/armador/fichas');
 const DIR_PUBLIC = join(RAIZ, 'public');
-
-const ALTO_UTIL_MM = 259.4; // Hoja carta 279,4 mm - 20 mm de márgenes (10 mm arriba y abajo)
-const ALTO_FIJO_MM = 56;    // Encabezado + Nombre/Fecha + Consigna + Pie
-const ALTO_CUERPO_MAX_MM = ALTO_UTIL_MM - ALTO_FIJO_MM; // 203,4 mm disponibles para el cuerpo
-
-// En 2 iguales por hoja (carta horizontal 279,4 × 215,9 mm, útil 263,4 × 199,9 mm):
-// cada mitad mide 128,7 mm × 199,9 mm; todo el contenido en cqw escala por 128,7 / 195,9 ≈ 0,657.
-const ESCALA_DOS_POR_HOJA = 128.7 / 195.9;
-const ALTO_UTIL_MEDIA_MM = 199.9;
-const ALTO_FIJO_MEDIA_MM = ALTO_FIJO_MM * ESCALA_DOS_POR_HOJA;
-const ALTO_CUERPO_MAX_MEDIA_MM = ALTO_UTIL_MEDIA_MM - ALTO_FIJO_MEDIA_MM; // ~163,1 mm
 
 const NOMBRES_PROHIBIDOS = [
   'English Adventure Quest',
@@ -73,16 +66,15 @@ for (const s of siluetasJson.siluetas) {
 }
 console.log('OK · 6 siluetas de unir-puntos verificadas (sin estrellas)');
 
-// 2. Geometría de hoja: carta, oficio y A4; vertical y horizontal; 1 o 2 por hoja, con margen parejo
+// 2. Geometría de hoja: carta, oficio (Colombia, 33 cm) y A4; el acomodo sale del tamaño físico, no del CSS
 const hojaSrc = readFileSync(join(DIR_FICHAS, 'hoja.ts'), 'utf8');
-for (const [papel, ancho, alto] of [['carta', '8.5', '11'], ['oficio', '8.5', '14'], ['a4', '8.27', '11.69']]) {
+for (const [papel, ancho, alto] of [['carta', '8.5', '11'], ['oficio', '8.5', '13'], ['a4', '8.27', '11.69']]) {
   assert.match(hojaSrc, new RegExp(`${papel}:\\s*\\{[^}]*pulgadasAncho:\\s*${ancho.replace('.', '\\.')}[^}]*pulgadasAlto:\\s*${alto.replace('.', '\\.')}`), `hoja.ts debe definir el papel ${papel}`);
 }
-assert.match(hojaSrc, /MARGEN_FICHA\s*=\s*54/, 'El margen de la ficha debe ser parejo (54 puntos)');
 assert.match(hojaSrc, /corte:\s*\[/, 'Con 2 por hoja debe haber línea de corte');
 const css = readFileSync(join(DIR_FICHAS, 'fichas.css'), 'utf8');
-assert.match(css, /\.ficha-impresion__hoja/, 'fichas.css debe imprimir cada hoja dibujada');
 assert.ok(!/@page\s*\{[^}]*letter/i.test(css), 'El tamaño de @page lo fija el papel elegido, no el CSS');
+assert.ok(!/\.ficha-hoja-doble/.test(css), 'fichas.css ya no lleva el render HTML antiguo');
 console.log('OK · Geometría de hoja (3 papeles, 2 orientaciones, 1 o 2 por hoja) verificada');
 
 // 3. Verificar ausencia de nombres prohibidos y emojis en todo src/armador/fichas/
@@ -156,159 +148,62 @@ const ctxArt = {
   palabras: [],
 };
 
-const casos = [
-  {
-    tipo: 'trazar-numeros',
-    contexto: ctxMate,
-    altoEstimadoMm: (f) => f.filas.length * 32,
-  },
-  {
-    tipo: 'contar-escribir',
-    contexto: ctxMate,
-    altoEstimadoMm: (f) => Math.ceil(f.items.length / 2) * 44,
-  },
-  {
-    tipo: 'sumas-restas',
-    contexto: ctxMateOps,
-    altoEstimadoMm: (f) => (f.conDibujos ? f.items.length * 30 : Math.ceil(f.items.length / 2) * 24),
-  },
-  {
-    tipo: 'trazar-letras',
-    contexto: ctxEspa,
-    altoEstimadoMm: (f) => f.filas.length * 32,
-  },
-  {
-    tipo: 'silaba-inicial',
-    contexto: ctxEspa,
-    altoEstimadoMm: (f) => f.pares.length * 30,
-  },
-  {
-    tipo: 'vocabulario-ingles',
-    contexto: ctxIngles,
-    altoEstimadoMm: (f) => f.items.length * 30,
-  },
-  {
-    tipo: 'dibujar-guia',
-    contexto: ctxArt,
-    altoEstimadoMm: () => 155,
-  },
-  {
-    tipo: 'colorear',
-    contexto: ctxArt,
-    altoEstimadoMm: () => 190,
-  },
-  // Tanda 2a (6 tipos nuevos)
-  {
-    tipo: 'relacionar',
-    contexto: ctxEspa,
-    tanda2: true,
-    altoEstimadoMm: (f) => f.pares.length * (f.pares.length > 6 ? 22 : 28),
-  },
-  {
-    tipo: 'secuencia-numerica',
-    contexto: ctxMate,
-    tanda2: true,
-    altoEstimadoMm: (f) =>
-      f.modo === 'anterior-siguiente'
-        ? Math.ceil(f.anteriorSiguiente.length / 2) * 26
-        : f.modo === 'camino'
-          ? 120
-          : f.series.length * 42,
-  },
-  {
-    tipo: 'unir-puntos',
-    contexto: ctxArt,
-    tanda2: true,
-    altoEstimadoMm: () => 155,
-  },
-  {
-    tipo: 'completar-palabra',
-    contexto: ctxIngles,
-    tanda2: true,
-    altoEstimadoMm: (f) => 28 + Math.ceil(f.items.length / 2) * 52,
-  },
-  {
-    tipo: 'colorear-clave',
-    contexto: ctxArt,
-    tanda2: true,
-    altoEstimadoMm: () => 170,
-  },
-  {
-    tipo: 'texto-punteado',
-    contexto: ctxEspa,
-    tanda2: true,
-    altoEstimadoMm: (f) => f.filas.length * 34,
-  },
-];
+const CONTEXTOS = { 'Matemáticas': ctxMate, 'Español': ctxEspa, 'Inglés': ctxIngles, 'Artística': ctxArt };
 
-// Intenta importar directamente generador.ts (Node >= 22.6 con soporte nativo de TypeScript).
+// generador.ts importa JSON y usa import.meta.env: se empaqueta en una carpeta temporal con rolldown (el mismo de Vite)
+// para poder ejecutarlo de verdad aquí, sin navegador.
 let moduloGenerador = null;
 try {
-  moduloGenerador = await import('../../src/armador/fichas/generador.ts');
-} catch {
-  moduloGenerador = null;
+  const carpeta = mkdtempSync(join(tmpdir(), 'fichas-'));
+  const salida = join(carpeta, 'generador.mjs');
+  const r = spawnSync(process.execPath, [join(RAIZ, 'node_modules/rolldown/bin/cli.mjs'), join(DIR_FICHAS, 'generador.ts'), '--file', salida, '--format', 'esm', '--platform', 'node'], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(r.stderr || r.stdout);
+  writeFileSync(salida, readFileSync(salida, 'utf8').split('import.meta.env.BASE_URL').join('"/"'));
+  moduloGenerador = await import(pathToFileURL(salida).href);
+} catch (e) {
+  console.log('Aviso: no se pudo ejecutar generador.ts, se valida solo el texto:', String(e.message).slice(0, 160));
 }
 
 if (moduloGenerador) {
   const { generarFicha, sugerirOpciones, TIPOS_FICHA } = moduloGenerador;
-  assert.equal(TIPOS_FICHA.length, 14, 'Las tandas 1 y 2a deben tener exactamente 14 tipos de ficha');
+  assert.equal(TIPOS_FICHA.length, 29, 'El armador debe ofrecer los 29 tipos de hoja suelta');
+  const ids = new Set(TIPOS_FICHA.map((d) => d.id));
+  assert.equal(ids.size, 29, 'Los 29 tipos deben tener ids distintos');
+  for (const nuevo of ['monedas-billetes', 'relojes', 'recta-numerica', 'ordenar-oracion']) {
+    assert.ok(ids.has(nuevo), `Falta el tipo nuevo ${nuevo}`);
+  }
 
-  for (const caso of casos) {
-    const op = sugerirOpciones(caso.contexto, caso.tipo, 1);
-    assert.equal(op.ahorrarTinta, true, `"Ahorrar tinta" debe venir marcado por defecto en ${caso.tipo}`);
-
-    const dificultades = caso.tanda2 ? ['basica', 'media', 'alta'] : [op.dificultad];
-    for (const dif of dificultades) {
-      const ficha = generarFicha(caso.contexto, caso.tipo, { ...op, dificultad: dif });
-      assert.equal(ficha.tipo, caso.tipo);
-      assert.ok(ficha.titulo.length > 0, `Título vacío en ${caso.tipo}`);
-      assert.ok(ficha.consigna.length > 0, `Consigna vacía en ${caso.tipo}`);
-
-      // Verificar que ningún personaje se use como dibujo a colorear
-      if (ficha.tipo === 'colorear') {
-        assert.ok(!ficha.lamina?.ruta.includes('personajes/'), 'Nunca usar personajes como lámina a colorear');
-        for (const obj of ficha.objetos) {
-          assert.ok(!obj.ruta.includes('personajes/'), 'Nunca usar personajes como objeto a colorear');
+  let hojas = 0;
+  for (const def of TIPOS_FICHA) {
+    for (const materia of (def.materias ?? [def.materia])) {
+      const contexto = CONTEXTOS[materia];
+      assert.ok(contexto, `Sin contexto de prueba para ${materia}`);
+      const op = sugerirOpciones(contexto, def.id, 1);
+      assert.equal(op.ahorrarTinta, true, `"Ahorrar tinta" debe venir marcado por defecto en ${def.id}`);
+      for (const dificultad of ['basica', 'media', 'alta']) {
+        const ficha = generarFicha(contexto, def.id, { ...op, dificultad });
+        assert.equal(ficha.tipo, def.id);
+        assert.ok(ficha.titulo.length > 0, `Título vacío en ${def.id}`);
+        assert.ok(ficha.consigna.length > 0, `Consigna vacía en ${def.id}`);
+        if (ficha.tipo === 'colorear') {
+          assert.ok(!ficha.lamina?.ruta.includes('personajes/'), 'Nunca usar personajes como lámina a colorear');
+          for (const obj of ficha.objetos) assert.ok(!obj.ruta.includes('personajes/'), 'Nunca usar personajes como objeto a colorear');
         }
+        hojas++;
       }
-
-      // Verificar que cabe en 1 por hoja (carta vertical) sin desborde
-      const altoMm = caso.altoEstimadoMm(ficha);
-      assert.ok(
-        altoMm <= ALTO_CUERPO_MAX_MM,
-        `${caso.tipo} (${dif}) desborda en 1 por hoja (${altoMm} mm > ${ALTO_CUERPO_MAX_MM} mm)`,
-      );
-
-      // Verificar que cabe en 2 por hoja (carta horizontal, media hoja) sin desborde
-      const altoMediaMm = Number((altoMm * ESCALA_DOS_POR_HOJA).toFixed(1));
-      assert.ok(
-        altoMediaMm <= ALTO_CUERPO_MAX_MEDIA_MM,
-        `${caso.tipo} (${dif}) desborda en 2 por hoja (${altoMediaMm} mm > ${ALTO_CUERPO_MAX_MEDIA_MM.toFixed(1)} mm)`,
-      );
+      // «Otra igual con números nuevos» y «Hoja de respuestas» salen del mismo tipo
+      assert.equal(generarFicha(contexto, def.id, { ...op, semilla: 2 }).tipo, def.id);
+      assert.equal(generarFicha(contexto, def.id, { ...op, conRespuestas: true }).tipo, def.id);
     }
-
-    // Verificar "Otra igual con números nuevos" (semilla 2)
-    const otra = generarFicha(caso.contexto, caso.tipo, { ...op, semilla: 2 });
-    assert.equal(otra.tipo, caso.tipo);
-
-    // Verificar "Hoja de respuestas"
-    const respuestas = generarFicha(caso.contexto, caso.tipo, { ...op, conRespuestas: true });
-    assert.equal(respuestas.tipo, caso.tipo);
-
-    const fichaBase = generarFicha(caso.contexto, caso.tipo, op);
-    const altoMm = caso.altoEstimadoMm(fichaBase);
-    const altoMediaMm = (altoMm * ESCALA_DOS_POR_HOJA).toFixed(1);
-    console.log(
-      `OK · ${caso.tipo} (${caso.contexto.materia}) · 1/hoja ${altoMm}/${ALTO_CUERPO_MAX_MM} mm · 2/hoja ${altoMediaMm}/${ALTO_CUERPO_MAX_MEDIA_MM.toFixed(1)} mm`,
-    );
+    console.log(`OK · ${def.id} (${(def.materias ?? [def.materia]).join(', ')})`);
   }
+  console.log(`OK · ${hojas} hojas generadas sin errores; el acomodo y los desbordes los revisa fichas-hoja.mjs sobre el PDF real`);
 } else {
-  // Respaldo para Node < 22.6 sin soporte nativo de .ts: valida los 14 tipos declarados en generador.ts
   const srcGen = readFileSync(join(DIR_FICHAS, 'generador.ts'), 'utf8');
-  for (const caso of casos) {
-    assert.ok(srcGen.includes(`'${caso.tipo}'`), `Falta el generador de ${caso.tipo} en generador.ts`);
+  for (const tipo of ['trazar-numeros', 'contar-escribir', 'sumas-restas', 'relacionar', 'monedas-billetes', 'relojes']) {
+    assert.ok(srcGen.includes(`'${tipo}'`), `Falta el generador de ${tipo} en generador.ts`);
   }
-  console.log('OK · Los 14 tipos de ficha y sus presupuestos de hoja carta (1 y 2 por hoja) fueron validados (modo sin ejecución .ts directa)');
+  console.log('OK · Tipos declarados en generador.ts (modo sin ejecución .ts directa)');
 }
 
-console.log('Todas las comprobaciones de fichas (tandas 1 y 2a) pasaron sin desbordes.');
+console.log('Todas las comprobaciones de fichas pasaron.');

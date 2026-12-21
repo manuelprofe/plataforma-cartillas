@@ -37,11 +37,11 @@ try {
 
   await p.getByRole('button', { name: /^Oficio/ }).click();
   [w, h] = await dim();
-  comprobar(w === 1275 && h === 2100, `oficio vertical: vista previa ${w}×${h}`);
+  comprobar(w === 1275 && h === 1950, `oficio vertical: vista previa ${w}×${h}`);
   const n1 = Number(await p.locator('.fichas-cantidad__valor').textContent());
   comprobar(n1 > n0, `en oficio caben más ejercicios (${n0} → ${n1})`);
   const c1 = await caja();
-  comprobar(c1 && c1[0] === 612 && c1[1] === 1008, `PDF oficio 612×1008 (${c1})`);
+  comprobar(c1 && c1[0] === 612 && c1[1] === 936, `PDF oficio 612×936 (${c1})`);
 
   await p.getByRole('button', { name: /^A4/ }).click();
   await p.getByRole('button', { name: /^Horizontal/ }).click();

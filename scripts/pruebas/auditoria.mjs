@@ -1,7 +1,7 @@
 // Auditoría del modo estudiante (skill .claude/skills/auditoria): peso, red lenta, celular, sin
 // conexión y privacidad. Imprime una tabla con el número medido de cada punto.
 // Uso: `npm run build`, luego `node scripts/pruebas/auditoria.mjs`.
-import { chromium, servir, URL_APP, CAPTURAS, BASE_JUGADO, CLAVE, cerrarCharla } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, BASE_JUGADO, CLAVE, cerrarCharla, jugarInvitado } from './comun.mjs';
 
 const filas = [];
 const anotar = (area, medido, cumple) => {
@@ -44,7 +44,7 @@ try {
       try { total += Number((await r.allHeaders())['content-length'] ?? (await r.body()).length); } catch {}
     });
     await p.goto(URL_APP);
-    await p.click('.jugar-invitado');
+    await jugarInvitado(p);
     await p.waitForSelector('.mundo', { timeout: 15000 });
     await p.waitForLoadState('networkidle');
     await cerrarCharla(p);
@@ -86,7 +86,7 @@ try {
     await c.addInitScript(([k, v]) => { if (!sessionStorage.sembrado) { localStorage.setItem(k, v); sessionStorage.sembrado = '1'; } }, [CLAVE, JSON.stringify(BASE_JUGADO)]);
     const p = await c.newPage();
     await p.goto(URL_APP);
-    await p.click('.jugar-invitado');
+    await jugarInvitado(p);
     await p.waitForSelector('.mundo', { timeout: 15000 });
     // Espera a que el trabajador termine de guardar el paquete.
     await p.evaluate(() => navigator.serviceWorker.ready);

@@ -7,7 +7,7 @@
 // Las misiones de prueba reemplazan las del primer territorio solo dentro de esta prueba.
 // Uso: `npm run build`, luego `node scripts/pruebas/operacion-silabas-leer.mjs`.
 import { readFileSync } from 'node:fs';
-import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque, jugarInvitado } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -92,7 +92,7 @@ async function abrirJuego(navegador) {
   p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED|Failed to load resource/.test(m.text()) && errores.push(m.text()));
   await p.goto(URL_APP);
   await p.waitForSelector('.jugar-invitado');
-  await p.click('.jugar-invitado');
+  await jugarInvitado(p);
   await p.waitForSelector('.mundo', { timeout: 15000 });
   await p.waitForTimeout(900);
   await cerrarCharla(p);

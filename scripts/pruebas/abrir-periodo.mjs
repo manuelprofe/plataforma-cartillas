@@ -1,7 +1,7 @@
 // Abre cada juego de un periodo en el navegador, a 390 × 844, y revisa que cargue sin errores,
 // sin desborde y con sus imágenes. Uso: `npm run build`, luego `node scripts/pruebas/abrir-periodo.mjs <cartilla> <periodo>`.
 import { readFileSync } from 'node:fs';
-import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, jugarInvitado } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -25,7 +25,7 @@ try {
     p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED/.test(m.text()) && errores.push(m.text()));
     p.on('response', (r) => r.status() >= 400 && errores.push(`${r.status()} ${r.url()}`));
     await p.goto(`${URL_APP}?cartilla=${ID}`);
-    await p.click('.jugar-invitado');
+    await jugarInvitado(p);
     await p.waitForSelector('.camino, .biblioteca, .mundo', { timeout: 15000 });
     await p.waitForTimeout(900);
     await cerrarCharla(p);

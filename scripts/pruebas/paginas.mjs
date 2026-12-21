@@ -3,7 +3,7 @@
 // pestañas para volver a la página 1. Sin errores y sin desborde.
 // Uso: `npm run build`, luego `node scripts/pruebas/paginas.mjs [cartilla]`.
 import { readFileSync } from 'node:fs';
-import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, menorToque } from './comun.mjs';
+import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, menorToque, jugarInvitado } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
@@ -23,7 +23,7 @@ try {
   p.on('pageerror', (e) => errores.push(String(e)));
   p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED|Failed to load resource/.test(m.text()) && errores.push(m.text()));
   await p.goto(`${URL_APP}?cartilla=${ID}`);
-  await p.click('.jugar-invitado');
+  await jugarInvitado(p);
   await p.waitForSelector('.mundo', { timeout: 15000 });
   await p.waitForTimeout(1500);
   await cerrarCharla(p);

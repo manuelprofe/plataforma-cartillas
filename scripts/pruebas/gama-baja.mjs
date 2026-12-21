@@ -142,6 +142,9 @@ try {
     const portada = bytes();
     const tPortada = Date.now() - t0;
     await p.tap('.jugar-invitado');
+    await p.waitForSelector('.casa', { timeout: 60000 });
+    // Desde el 17 dic «Jugar» lleva a la casa y al 3D: el mapa 2D sigue en /mapa.
+    await p.goto(new URL('/mapa', p.url()).href);
     await p.waitForSelector('.mundo', { timeout: 60000 });
     await p.waitForLoadState('networkidle');
     const alMapa = bytes();
@@ -157,6 +160,9 @@ try {
   await p.goto(URL_APP);
   await p.waitForSelector('.jugar-invitado', { timeout: 60000 });
   await p.tap('.jugar-invitado');
+  await p.waitForSelector('.casa', { timeout: 60000 });
+  // Desde el 17 dic «Jugar» lleva a la casa y al 3D: el mapa 2D sigue en /mapa.
+  await p.goto(new URL('/mapa', p.url()).href);
   await p.waitForSelector('.mundo', { timeout: 60000 });
   await p.waitForTimeout(1500);
   await cerrarCharla(p);
@@ -199,7 +205,8 @@ try {
     comprobar((m.entrada ?? 99999) <= 1500, `${m.plantilla}: el juego abre en 1,5 s o menos (${m.entrada} ms)`);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     await p.tap('.boton-salir');
-    await p.waitForSelector('.mundo', { timeout: 20000 });
+    await p.waitForSelector('.mundo, .casa', { timeout: 20000 });
+    if (await p.locator('.casa').count()) { await p.goto(new URL('/mapa', p.url()).href); await p.waitForSelector('.mundo', { timeout: 20000 }); }
     await p.waitForTimeout(800);
     await cerrarCharla(p);
   }

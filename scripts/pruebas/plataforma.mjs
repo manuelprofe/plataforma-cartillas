@@ -293,7 +293,7 @@ try {
     await p.click('main button[type=submit]:has-text("Crear grupo")');
     await p.waitForSelector('li:has-text("3B") >> text=Docente: Rosa Pérez');
     const pc = base.llamadas.find((l) => l.t === 'grupos' && l.m === 'PATCH' && l.cuerpo?.cartilla_id);
-    comprobar(pc?.cuerpo.cartilla_id === 'matematicas-1' && (await p.locator('li:has-text("3B")').textContent()).includes('Cartilla: Matemáticas 1°'), 'el grupo se crea con la cartilla elegida');
+    comprobar(pc?.cuerpo.cartilla_id === 'matematicas-1' && (await p.locator('li:has-text("3B")').textContent()).includes('Cartilla: Matemáticas · 1.°'), 'el grupo se crea con la cartilla elegida');
     comprobar((await p.locator('h2:has-text("Grupos de grado 3°")').count()) === 1, 'los grupos se ordenan por grado');
     await c.setOffline(true);
     await p.waitForSelector('.aviso-red');
@@ -307,7 +307,7 @@ try {
     const pa = base.llamadas.find((l) => l.t === 'grupos' && l.m === 'PATCH' && l.cuerpo?.docente_id);
     comprobar(pa?.cuerpo.docente_id === 'u-2' && pa.q.includes('select=id'), 'asignar otro docente cambia docente_id');
     await p.locator('li:has-text("3B") select[id^="car-"]').selectOption('ingles-3');
-    await p.waitForSelector('li:has-text("3B") >> text=Cartilla: Inglés 3°');
+    await p.waitForSelector('li:has-text("3B") >> text=Cartilla: Inglés · 3.°');
     comprobar(base.grupos.find((g) => g.nombre === '3B').cartilla_id === 'ingles-3', 'reasignar la cartilla de un grupo');
     await p.locator('li:has-text("3B") >> button:has-text("Renovar código")').click();
     await p.locator('button:has-text("Sí, renovar")').click();

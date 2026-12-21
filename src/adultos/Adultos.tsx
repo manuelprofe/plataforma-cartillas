@@ -353,6 +353,7 @@ function ConfirmarEntrada({ alCambiar }: { alCambiar: () => void }) {
       <Boton
         ancho
         onClick={() => {
+          enlace = 'nada';
           descartarEnlace();
           navegar('/adultos', true);
         }}

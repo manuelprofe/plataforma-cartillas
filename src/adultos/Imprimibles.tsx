@@ -2,11 +2,11 @@
 // y la lista del grupo para marcar estrellas. En pantalla es una vista previa; la hoja sale con
 // @media print (docente.css). El PIN nunca se pinta en pantalla: sus tres imágenes solo aparecen
 // al imprimir, y solo para los niños cuyo PIN se generó en esta sesión (la base no lo guarda legible).
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DibujoPin } from '../entrada/pin';
 import { Boton, Encabezado, Panel, Vacio } from './base';
 import { Confirmar, textoAccion, useTitulo } from './comun';
-import { cambiarPin, pinDe, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
+import { cambiarPin, codigoDe, darCodigos, pinDe, renovarTarjeta, traerCodigos, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara } from './docenteComun';
 import { crearQr, trazoQr } from './qr';
 
@@ -24,7 +24,7 @@ function Qr({ texto }: { texto: string }) {
 
 const SIN_HTTPS = URL_PUBLICA.replace(/^https?:\/\//, '');
 
-function TarjetaEntrada({ nino, grupo, paquete, pin }: { nino: Nino; grupo: GrupoDoc; paquete: Paquete; pin: string }) {
+function TarjetaEntrada({ nino, grupo, paquete, pin, codigo }: { nino: Nino; grupo: GrupoDoc; paquete: Paquete; pin: string; codigo?: string }) {
   return (
     <article className="tarjeta-caja">
       <div className="tarjeta">
@@ -36,14 +36,22 @@ function TarjetaEntrada({ nino, grupo, paquete, pin }: { nino: Nino; grupo: Grup
           </p>
         </div>
         <div className="tarjeta__qr">
-          <Qr texto={`${URL_PUBLICA}/t/${grupo.codigo}`} />
-          <p className="tarjeta__codigo">{grupo.codigo}</p>
+          {/* Con código propio, el cuadro lleva al niño directo a su clave; sin él, al código del grupo. */}
+          <Qr texto={`${URL_PUBLICA}/t/${codigo ?? grupo.codigo}`} />
+          <p className={`tarjeta__codigo${codigo ? ' tarjeta__codigo--nino' : ''}`}>{codigo ?? grupo.codigo}</p>
         </div>
-        <ol className="tarjeta__pasos">
-          <li>Escanee el cuadro, o escriba el código en {SIN_HTTPS}</li>
-          <li>Toque la cara del niño.</li>
-          <li>Toque sus tres imágenes en orden.</li>
-        </ol>
+        {codigo ? (
+          <ol className="tarjeta__pasos">
+            <li>Escanee el cuadro, o escriba el código en {SIN_HTTPS}</li>
+            <li>Toque sus tres imágenes en orden.</li>
+          </ol>
+        ) : (
+          <ol className="tarjeta__pasos">
+            <li>Escanee el cuadro, o escriba el código en {SIN_HTTPS}</li>
+            <li>Toque la cara del niño.</li>
+            <li>Toque sus tres imágenes en orden.</li>
+          </ol>
+        )}
         <div className="tarjeta__pin">
           <span className="tarjeta__pin-titulo">Su clave</span>
           {/* En pantalla, tres recuadros vacíos; las imágenes solo salen en la hoja impresa. */}
@@ -66,10 +74,48 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
   const [, repintar] = useState(0);
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState<string>();
+  // Códigos propios de los niños (migraciones 030 y 032): si no se pueden leer, la tarjeta sale con el código del grupo.
+  useEffect(() => {
+    if (sinRed) return;
+    let vivo = true;
+    traerCodigos(grupo.id)
+      .catch(() => undefined)
+      .then(() => vivo && repintar((v) => v + 1));
+    return () => {
+      vivo = false;
+    };
+  }, [grupo.id, sinRed]);
   const elegidos = solo ? ninos.filter((n) => n.id === solo) : ninos;
   const listos = elegidos.filter((n) => pinDe(n.id));
   const sinPin = elegidos.filter((n) => !pinDe(n.id));
   const sinAutorizar = listos.filter((n) => !n.autorizacion);
+  const sinCodigo = elegidos.filter((n) => !codigoDe(n.id));
+
+  const darCodigosAlGrupo = async () => {
+    setOcupado(true);
+    setError(undefined);
+    try {
+      await darCodigos(grupo.id);
+    } catch (e) {
+      setError(textoAccion(e));
+    } finally {
+      setOcupado(false);
+      repintar((v) => v + 1);
+    }
+  };
+
+  const renovar = async (id: string) => {
+    setOcupado(true);
+    setError(undefined);
+    try {
+      await renovarTarjeta(id);
+    } catch (e) {
+      setError(textoAccion(e));
+    } finally {
+      setOcupado(false);
+      repintar((v) => v + 1);
+    }
+  };
 
   const generar = async () => {
     setOcupado(true);
@@ -123,6 +169,25 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
                   {sinRed && <span className="meta">Necesita internet</span>}
                 </div>
               )}
+              {sinCodigo.length > 0 && !sinRed && (
+                <div className="item__acciones">
+                  <Boton variante="secundario" icono="crear" disabled={ocupado} onClick={() => void darCodigosAlGrupo()}>
+                    {sinCodigo.length === 1 ? 'Dar su código al niño' : `Dar código a ${sinCodigo.length} niños`}
+                  </Boton>
+                  <span className="meta">Con su código propio, el QR de la tarjeta lleva al niño directo a su clave.</span>
+                </div>
+              )}
+              {solo && elegidos[0] && codigoDe(elegidos[0].id) && (
+                <div className="item__acciones">
+                  <Confirmar
+                    etiqueta="Renovar la tarjeta"
+                    pregunta="¿Renovar la tarjeta? El código y el PIN cambian, la tarjeta anterior deja de servir y el niño sale de los otros celulares donde había entrado."
+                    si="Sí, renovar"
+                    disabled={sinRed || ocupado}
+                    alConfirmar={() => void renovar(elegidos[0].id)}
+                  />
+                </div>
+              )}
               <p className="mensaje mensaje--error" role="alert">
                 {error}
               </p>
@@ -142,7 +207,7 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
           </div>
           <div className="tarjetas imprimible">
             {listos.map((n) => (
-              <TarjetaEntrada key={n.id} nino={n} grupo={grupo} paquete={paquete} pin={pinDe(n.id)!} />
+              <TarjetaEntrada key={n.id} nino={n} grupo={grupo} paquete={paquete} pin={pinDe(n.id)!} codigo={codigoDe(n.id)} />
             ))}
           </div>
         </>

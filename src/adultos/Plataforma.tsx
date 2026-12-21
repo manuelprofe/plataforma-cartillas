@@ -9,7 +9,7 @@ import { useState, type FormEvent } from 'react';
 import { navegar } from '../navegacion';
 import { Boton, Encabezado, Fila, Panel, Vacio } from './base';
 import { Campo, Cargado, Confirmar, FormInvitar, ListaInvitaciones, ListaPersonas, textoAccion, useCarga, useTitulo } from './comun';
-import { cambiarColegioActivo, crearColegio, habilitarCartilla, listarCartillas, listarColegios, listarHabilitadas, listarInvitaciones, listarPersonas, listarVersiones, nombreCartilla, publicarCartilla, ultimaVersion, type CartillaCat, type Colegio, type Habilitada, type Invitacion, type Persona, type Version } from './datos';
+import { cambiarColegioActivo, crearColegio, fijarSigla, problemaSigla, habilitarCartilla, listarCartillas, listarColegios, listarHabilitadas, listarInvitaciones, listarPersonas, listarVersiones, nombreCartilla, publicarCartilla, ultimaVersion, type CartillaCat, type Colegio, type Habilitada, type Invitacion, type Persona, type Version } from './datos';
 
 /** Páginas del dueño que tienen datos. Devuelve null si la sección no es de este archivo. */
 export function PaginaDueno({ seccion, id, sinRed }: { seccion: string; id?: string; sinRed: boolean }) {
@@ -67,6 +67,8 @@ function NuevoColegio({ sinRed }: { sinRed: boolean }) {
   const [nombre, setNombre] = useState('');
   const [municipio, setMunicipio] = useState('');
   const [convenio, setConvenio] = useState('');
+  const [sigla, setSigla] = useState('');
+  const [errorSigla, setErrorSigla] = useState<string>();
   const [error, setError] = useState<string>();
   const [general, setGeneral] = useState<string>();
   const [enviando, setEnviando] = useState(false);
@@ -74,12 +76,21 @@ function NuevoColegio({ sinRed }: { sinRed: boolean }) {
   const alEnviar = async (e: FormEvent) => {
     e.preventDefault();
     const malo = nombre.trim() ? undefined : 'Escriba el nombre del colegio.';
+    const maloSigla = problemaSigla(sigla);
     setError(malo);
+    setErrorSigla(maloSigla);
     setGeneral(undefined);
-    if (malo) return;
+    if (malo || maloSigla) return;
     setEnviando(true);
     try {
-      const c = await crearColegio({ nombre, municipio, convenio });
+      // La sigla es única en toda la plataforma: se avisa antes de crear, con el nombre del colegio que ya la usa.
+      const otro = (await listarColegios()).find((x) => x.sigla && x.sigla === sigla.trim().toUpperCase());
+      if (otro) {
+        setErrorSigla(`La sigla ${sigla.trim().toUpperCase()} ya la usa el colegio «${otro.nombre}». Escoja otra.`);
+        setEnviando(false);
+        return;
+      }
+      const c = await crearColegio({ nombre, municipio, convenio, sigla });
       navegar(`/plataforma/colegios/${c.id}`, true);
     } catch (falla) {
       setGeneral(textoAccion(falla));
@@ -93,6 +104,8 @@ function NuevoColegio({ sinRed }: { sinRed: boolean }) {
       <Panel>
         <form className="formulario" onSubmit={alEnviar} noValidate>
           <Campo id="col-nombre" etiqueta="Nombre del colegio" nombre autoComplete="off" valor={nombre} alCambiar={setNombre} error={error} maximo={120} />
+          <Campo id="col-sigla" etiqueta="Sigla de 3 letras" autoComplete="off" valor={sigla} alCambiar={(v) => setSigla(v.toUpperCase())} error={errorSigla} maximo={3} />
+          <p className="meta">Va al comienzo del código de cada niño (por ejemplo SNJ-7K4P). Es única en la plataforma, no lleva I, L ni O, y una vez puesta no se cambia porque queda impresa en las tarjetas.</p>
           <Campo id="col-municipio" etiqueta="Municipio" nombre autoComplete="off" valor={municipio} alCambiar={setMunicipio} maximo={80} />
           <Campo id="col-convenio" etiqueta="Convenio" nombre autoComplete="off" valor={convenio} alCambiar={setConvenio} maximo={200} />
           <p className="meta">El convenio es opcional: número o nombre del acuerdo con la institución.</p>
@@ -139,6 +152,23 @@ function FichaColegio({ c, cartillas, habilitadas, versiones, personas, invitaci
   const pendientes = invitaciones.filter((i) => !i.aceptada).length;
   // Las publicadas, más las ocultas que este colegio ya usa.
   const visibles = cartillas.filter((k) => k.publicada || habilitadas.some((h) => h.cartilla_id === k.id));
+
+  const [siglaNueva, setSiglaNueva] = useState('');
+  const [errorSigla, setErrorSigla] = useState<string>();
+  const ponerSigla = async () => {
+    const malo = problemaSigla(siglaNueva);
+    setErrorSigla(malo);
+    if (malo) return;
+    setOcupado(true);
+    try {
+      await fijarSigla(c.id, siglaNueva);
+      recargar();
+    } catch (falla) {
+      setErrorSigla(textoAccion(falla));
+    } finally {
+      setOcupado(false);
+    }
+  };
 
   const [errorEstado, setErrorEstado] = useState<string>();
   const cambiarEstado = async (activo: boolean) => {
@@ -227,6 +257,20 @@ function FichaColegio({ c, cartillas, habilitadas, versiones, personas, invitaci
           <Panel titulo="Invitar por correo">
             <p className="sec">La persona recibe un enlace, crea su contraseña y entra a la parte que le corresponde.</p>
             <FormInvitar colegioId={c.id} roles={['coordinador', 'docente']} sinRed={sinRed} alListo={recargar} />
+          </Panel>
+
+          <Panel titulo="Sigla de los códigos">
+            {c.sigla ? (
+              <p className="sec">
+                La sigla de este colegio es <strong>{c.sigla}</strong>: los códigos de sus niños empiezan así (por ejemplo {c.sigla}-7K4P). Ya está impresa en las tarjetas, así que no se cambia.
+              </p>
+            ) : (
+              <>
+                <p className="sec">Este colegio todavía no tiene sigla, y sin ella sus docentes no pueden dar código a los niños. Son 3 letras, sin I, L ni O, y no se repiten entre colegios.</p>
+                <Campo id="col-sigla-nueva" etiqueta="Sigla de 3 letras" autoComplete="off" valor={siglaNueva} alCambiar={(v) => setSiglaNueva(v.toUpperCase())} error={errorSigla} maximo={3} />
+                <Confirmar etiqueta="Fijar la sigla" pregunta={`¿Fijar la sigla ${siglaNueva.trim().toUpperCase() || ''}? Después no se puede cambiar.`} si="Sí, fijarla" disabled={sinRed || ocupado || !siglaNueva.trim()} alConfirmar={() => void ponerSigla()} />
+              </>
+            )}
           </Panel>
 
           <TarjetaEnlaceRegistro colegioId={c.id} sinRed={sinRed} />

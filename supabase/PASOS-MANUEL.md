@@ -184,11 +184,12 @@ y el docente no escribe nada. Queda `SNJ-7K4P`: la sigla del colegio y 4 símbol
 36. **Antes de correrla**, decide la sigla de cada colegio (3 letras, sin I, L ni O, única). No hay que borrar nada.
     **SQL Editor** → New query → pegar todo `supabase/migraciones/032-codigo-del-nino-al-azar.sql` → Run. Es idempotente
     y no toca los códigos que ya existan. Probada en local con `supabase/prueba_032.sql` (41 comprobaciones).
-37. **Fijar la sigla de cada colegio** (una sola vez; después no se cambia porque queda impresa en las tarjetas). Con la
-    sesión del dueño de la plataforma, una por colegio (si otra ya existe, el mensaje lo dice):
-    `select configurar_sigla_colegio('ID-DEL-COLEGIO', 'SNJ');`
-38. **Dar código a los niños**: lo hace el docente desde la plataforma (botón que llama `asignar_codigos_grupo`), o
-    desde el SQL Editor con la sesión del docente: `select asignar_codigos_grupo('ID-DEL-GRUPO');`
+37. **Fijar la sigla de cada colegio** (una sola vez; después no se cambia porque queda impresa en las tarjetas). Desde la
+    plataforma, con tu sesión de dueño: al crear un colegio nuevo ahora se pide la sigla, y en la ficha de cada colegio
+    ya existente aparece «Sigla de los códigos» con el campo para fijarla. Si otro colegio ya la usa, el mensaje lo dice.
+38. **Dar código a los niños**: el docente abre «Imprimir QR y PIN» del grupo y toca «Dar código a N niños» (llama a
+    `asignar_codigos_grupo`). Cada tarjeta sale con el QR del niño (`/t/SNJ-7K4P`) y su código. En la tarjeta de un solo
+    niño hay «Renovar la tarjeta» (código y PIN nuevos; cierra sus sesiones en otros celulares).
 
-Sin probar contra tu Supabase real (solo con Postgres local): el paso 36 y el 37 en tu base, y el ingreso con el QR de
+Sin probar contra tu Supabase real (solo con Postgres local): el paso 36 en tu base, fijar siglas y dar códigos con tu sesión real, y el ingreso con el QR de
 la tarjeta (`/t/SNJ-7K4P`), que necesita tu proyecto y un celular.

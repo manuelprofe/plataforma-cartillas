@@ -10,6 +10,8 @@ export interface Colegio {
   nombre: string;
   municipio: string | null;
   convenio: string | null;
+  /** Sigla de 3 letras de los códigos de los niños (SNJ-7K4P); la fija el dueño una sola vez (migración 030). */
+  sigla?: string | null;
   /** Falso si el administrador lo desactivó (migración 019): nadie entra, sus datos quedan. */
   activo?: boolean;
 }
@@ -88,7 +90,20 @@ export function estadoInvitacion(i: Invitacion, ahora = Date.now()): EstadoInvit
 // ---------------------------------------------------------------- Lecturas
 
 export const listarColegios = () =>
-  leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio,activo&order=nombre.asc').catch(() => leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio&order=nombre.asc'));
+  leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio,activo,sigla&order=nombre.asc')
+    .catch(() => leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio,activo&order=nombre.asc'))
+    .catch(() => leer<Colegio>('colegios', 'select=id,nombre,municipio,convenio&order=nombre.asc'));
+
+/** La sigla escrita como la pide la base: 3 letras sin tildes, y sin I, L ni O (se confunden con 1 y 0). Texto del problema, o undefined si sirve. */
+export function problemaSigla(texto: string): string | undefined {
+  const t = texto.trim().toUpperCase();
+  if (!/^[A-Z]{3}$/.test(t)) return 'La sigla lleva exactamente 3 letras, sin números ni tildes.';
+  if (/[ILO]/.test(t)) return 'La sigla no puede llevar I, L ni O porque se confunden con el 1 y el 0.';
+  return undefined;
+}
+
+/** Fija la sigla del colegio, una sola vez (`configurar_sigla_colegio`, migración 032: dice si otro colegio ya la usa). */
+export const fijarSigla = (colegio: string, sigla: string) => rpc<string>('configurar_sigla_colegio', { p_colegio: colegio, p_sigla: sigla.trim() });
 /** Desactiva o reactiva un colegio (solo el dueño). Nada se borra. */
 export const cambiarColegioActivo = (colegio: string, activo: boolean) => rpc('cambiar_colegio_activo', { p_colegio: colegio, p_activo: activo });
 export const listarHabilitadas = () => leer<Habilitada>('colegio_cartillas', 'select=colegio_id,cartilla_id,version');
@@ -106,9 +121,10 @@ export const cifrasGrupos = (colegio?: string) => rpc<Cifra[]>('cifras_grupos', 
 
 // ---------------------------------------------------------------- Cambios
 
-export async function crearColegio(d: { nombre: string; municipio: string; convenio: string }): Promise<Colegio> {
-  const [fila] = await escribir<Colegio>('colegios', 'POST', 'select=id,nombre,municipio,convenio', {
+export async function crearColegio(d: { nombre: string; municipio: string; convenio: string; sigla: string }): Promise<Colegio> {
+  const [fila] = await escribir<Colegio>('colegios', 'POST', 'select=id,nombre,municipio,convenio,sigla', {
     nombre: d.nombre.trim(),
+    sigla: d.sigla.trim().toUpperCase(),
     municipio: d.municipio.trim() || null,
     convenio: d.convenio.trim() || null,
   });

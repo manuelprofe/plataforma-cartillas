@@ -363,6 +363,36 @@ export async function cambiarPin(id: string): Promise<void> {
   pines.set(id, pin);
 }
 
+/**
+ * Código único de cada niño (SNJ-7K4P, migraciones 030 y 032), por `tarjetas_estudiantes`: lo ve el
+ * docente del grupo o el coordinador. Se guarda en memoria como los PIN y se vuelve a pedir al abrir las tarjetas.
+ */
+const codigos = new Map<string, string>();
+export const codigoDe = (id: string) => codigos.get(id);
+
+export async function traerCodigos(grupo: string): Promise<void> {
+  const filas = await rpc<{ estudiante_id: string; codigo_acceso: string | null }[]>('tarjetas_estudiantes', { p_grupo: grupo });
+  for (const f of Array.isArray(filas) ? filas : []) {
+    if (f.codigo_acceso) codigos.set(f.estudiante_id, f.codigo_acceso);
+    else codigos.delete(f.estudiante_id);
+  }
+}
+
+/** Da código a los niños del grupo que aún no lo tienen (`asignar_codigos_grupo`, migración 032); devuelve cuántos. */
+export async function darCodigos(grupo: string): Promise<number> {
+  const n = await rpc<number>('asignar_codigos_grupo', { p_grupo: grupo });
+  await traerCodigos(grupo);
+  return Number(n) || 0;
+}
+
+/** Renueva la tarjeta: código y PIN nuevos (distintos de los anteriores); cierra las sesiones del niño en otros celulares. */
+export async function renovarTarjeta(id: string): Promise<void> {
+  const pin = pinNuevo();
+  const codigo = await rpc<string>('renovar_tarjeta_estudiante', { p_estudiante: id, p_nuevo_pin: pin });
+  pines.set(id, pin);
+  codigos.set(id, codigo);
+}
+
 /** Archiva al niño (o lo devuelve al grupo): sale del grupo y su avance queda para los informes. */
 export async function archivarNino(id: string, archivar = true) {
   await rpc('archivar_estudiante', { p_estudiante: id, p_archivar: archivar });

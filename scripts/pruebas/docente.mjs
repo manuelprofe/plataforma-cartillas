@@ -68,6 +68,24 @@ function atender(base) {
       base.pines.set(id, cuerpo.p_pin);
       return { json: id };
     }
+    // Código único del niño (migraciones 030 y 032): SIGLA-XXXX al azar, que asigna y renueva la base.
+    if (p === '/rest/v1/rpc/tarjetas_estudiantes') {
+      return { json: base.ninos.filter((n) => !n.archivado_en).map((n) => ({ estudiante_id: n.id, grupo_id: n.grupo_id, codigo_acceso: n.codigo_acceso ?? null })) };
+    }
+    if (p === '/rest/v1/rpc/asignar_codigos_grupo') {
+      let hechos = 0;
+      for (const n of base.ninos.filter((x) => !x.archivado_en && !x.codigo_acceso)) { n.codigo_acceso = `SNJ-${3000 + base.siguiente++}`; hechos++; }
+      base.llamadas.push(`asignar_codigos_grupo ${cuerpo.p_grupo}`);
+      return { json: hechos };
+    }
+    if (p === '/rest/v1/rpc/renovar_tarjeta_estudiante') {
+      const n = base.ninos.find((x) => x.id === cuerpo.p_estudiante);
+      if (!n || !/^[0-9]{3}$/.test(cuerpo.p_nuevo_pin)) return { status: 400, json: { message: 'PIN inválido' } };
+      n.codigo_acceso = `SNJ-${String(8000 + base.siguiente++)}`;
+      base.pines.set(n.id, cuerpo.p_nuevo_pin);
+      base.llamadas.push(`renovar_tarjeta ${n.id}`);
+      return { json: n.codigo_acceso };
+    }
     if (p === '/rest/v1/rpc/cambiar_pin') { base.pines.set(cuerpo.p_estudiante, cuerpo.p_pin); base.llamadas.push(`cambiar_pin ${cuerpo.p_estudiante}`); return { json: null }; }
     if (p === '/rest/v1/estrellas') {
       const ids = (u.searchParams.get('estudiante_id') ?? '').replace(/^in\.\(|\)$/g, '').split(',');
@@ -380,6 +398,33 @@ try {
     const hojas = (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length;
     comprobar(hojas === 2, `9 tarjetas salen en ${hojas} hojas carta (8 por hoja)`);
     await p.emulateMedia({ media: 'screen' });
+
+    // Código propio de cada niño: se da al grupo y el QR de la tarjeta lo lleva directo a su clave.
+    comprobar((await p.locator('.tarjeta__codigo--nino').count()) === 0, 'sin código propio, las tarjetas llevan el código del grupo');
+    await p.click('button:has-text("Dar código a")');
+    await p.waitForSelector('.tarjeta__codigo--nino');
+    comprobar(base.llamadas.some((l) => l === 'asignar_codigos_grupo g1') && (await p.locator('.tarjeta__codigo--nino').count()) === 9, 'dar códigos: las 9 tarjetas muestran el código propio del niño');
+    const codigos = await p.locator('.tarjeta__codigo--nino').allTextContents();
+    comprobar(codigos.every((x) => /^SNJ-[0-9]{4}$/.test(x.trim())) && new Set(codigos).size === 9, 'cada tarjeta lleva un código distinto con la forma SIGLA-XXXX');
+    comprobar((await p.locator('button:has-text("Dar código a")').count()) === 0, 'y el botón de dar códigos desaparece');
+    comprobar(!(await texto(p)).includes('Toque la cara del niño'), 'la tarjeta con código no pide tocar la cara');
+    await foto(p, '13b-tarjetas-con-codigo-390');
+    await p.emulateMedia({ media: 'print' });
+    const pdfCodigo = await p.pdf({ format: 'Letter', preferCSSPageSize: true, printBackground: true });
+    writeFileSync(`${CAPTURAS}/docente-tarjetas-codigo.pdf`, pdfCodigo);
+    comprobar(await p.evaluate(() => [...document.querySelectorAll('.tarjeta__codigo--nino')].every((c) => c.scrollWidth <= c.parentElement.clientWidth + 1 && c.parentElement.scrollWidth <= c.closest('.tarjeta').clientWidth)), 'impreso, el código de 8 símbolos cabe en su tarjeta');
+    comprobar((pdfCodigo.toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length === 2, 'con el código propio siguen saliendo 2 hojas');
+    await p.emulateMedia({ media: 'screen' });
+    // Renovar la tarjeta de un niño: código y PIN nuevos.
+    const unica = base.ninos.find((n) => n.apodo === 'Sara') ?? base.ninos[0];
+    const codigoAntes = unica.codigo_acceso;
+    // Sin recargar: los PIN de esta sesión viven solo en memoria.
+    await p.evaluate((r) => { history.pushState(null, '', r); dispatchEvent(new PopStateEvent('popstate')); }, `/docente/grupos/g1/tarjetas/${unica.id}`);
+    await p.waitForSelector('.tarjeta');
+    await p.click('button:has-text("Renovar la tarjeta")');
+    await p.click('button:has-text("Sí, renovar")');
+    await p.waitForFunction((x) => !document.querySelector('.tarjeta__codigo--nino')?.textContent?.includes(x), codigoAntes);
+    comprobar(base.llamadas.at(-1) === `renovar_tarjeta ${unica.id}` && unica.codigo_acceso !== codigoAntes && (await p.locator('.tarjeta__codigo--nino').textContent()).trim() === unica.codigo_acceso, 'renovar cambia el código y la tarjeta muestra el nuevo');
 
     await p.goto(url('/docente/grupos/g1/lista'));
     await p.waitForSelector('.lista-hoja table');

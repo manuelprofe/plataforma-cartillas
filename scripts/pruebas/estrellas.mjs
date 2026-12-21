@@ -32,7 +32,7 @@ try {
   p = await guardado(pagina);
   console.log('total mostrado:', await pagina.locator('.premio--total').textContent(), '| guardado', p.estrellas, p.registro.map((e) => `${e.conducta}:${e.estrellas}:${e.dia}`).join(' '));
   await pagina.click('.boton-seguir');
-  await pagina.waitForSelector('.mundo'); await pagina.waitForTimeout(2500);
+  await pagina.waitForSelector('.mundo, .casa'); await pagina.goto(new URL('/mapa', pagina.url()).href); await pagina.waitForSelector('.mundo'); await pagina.waitForTimeout(2500);
   await foto(pagina, 'estrellas-mapa-390');
   console.log('marcador:', (await pagina.locator('.marcador').textContent()).trim(), '| errores', errores);
   await pagina.context().close();

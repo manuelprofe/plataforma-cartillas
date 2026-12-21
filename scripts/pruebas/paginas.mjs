@@ -39,7 +39,9 @@ try {
   comprobar(/pagina-2/.test(mapa), 'se ve el mapa del valle');
   // cerrarCharla pasa todas las charlas seguidas: la bienvenida se busca en lo que dijo la voz.
   const bienvenida = (await p.evaluate(() => window.__dicho.join(' | '))) + (await p.locator('.dialogo').textContent().catch(() => ''));
-  comprobar(bienvenida.includes(p2.escenas.bienvenida.lineas[0].es.slice(0, 15)) || bienvenida.includes(p2.escenas.bienvenida.lineas[0].en.slice(0, 15)), `Goma da la bienvenida al valle (${bienvenida.slice(0, 80)})`);
+  // La voz dice algunas de las líneas de la bienvenida (no siempre la primera); basta con reconocer cualquiera.
+  const dichas = p2.escenas.bienvenida.lineas.flatMap((l) => [l.es, l.en]).map((t) => t.slice(0, 15));
+  comprobar(dichas.some((t) => bienvenida.includes(t)), `Goma da la bienvenida al valle (${bienvenida.slice(0, 80)})`);
   await cerrarCharla(p);
   await p.waitForTimeout(600);
   await p.screenshot({ path: `${CAPTURAS}/pagina-2-${ID}.png` });

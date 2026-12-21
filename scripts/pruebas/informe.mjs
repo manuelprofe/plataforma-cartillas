@@ -94,7 +94,7 @@ try {
       comprobar(await p.locator('.informe__obs-impresa', { hasText: 'Buen periodo' }).isVisible(), 'la observación sale impresa');
       await p.screenshot({ path: `${CAPTURAS}/informe-grupo-impreso.png`, fullPage: true });
       await p.emulateMedia({ media: null });
-      await p.click('button:has-text("Imprimir hojas de los niños")');
+      await p.click('button:has-text("Hojas por niño")');
       await p.waitForTimeout(150);
       const pn = await p.pdf({ format: 'Letter', printBackground: true });
       writeFileSync(`${CAPTURAS}/informe-ninos.pdf`, pn);

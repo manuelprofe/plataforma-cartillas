@@ -32,16 +32,16 @@ try {
   p.on('pageerror', (e) => errores.push(String(e)));
   p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|ERR_FAILED/.test(m.text()) && errores.push(m.text()));
 
-  // 1. En celular a 390 px, Más lleva a Juegos y abre la sala con las cartillas jugables.
+  // 1. En celular a 390 px, Más lleva a Juegos y abre la sala (rediseñada: tarjetas, filtros rápidos y bloques).
   await p.goto(url('/docente'));
   await p.click('.pestanas >> text=Más');
   await p.waitForSelector('h1:has-text("Más")');
   await p.locator('main a[href="/docente/juegos"]').click();
-  await p.waitForSelector('.sala-juego');
-  const secciones = await p.locator('.sala-cartilla__titulo').allTextContents();
-  comprobar(secciones.some((s) => s.includes('Matemáticas')) && secciones.some((s) => s.includes('Español')) && secciones.some((s) => s.includes('Inglés')), `la sala trae las tres materias (${secciones.length} cartillas)`);
-  const total = await p.locator('.sala-rejilla .sala-juego').count();
-  comprobar(total > 40, `muestra todos los juegos (${total})`);
+  await p.waitForSelector('.sala-tarjeta');
+  const textoSala = await p.locator('main').innerText();
+  comprobar(textoSala.includes('Sala de juegos') && textoSala.includes('Armar un juego') && textoSala.includes('Para proyectar en clase') && textoSala.includes('Tareas para casa'), 'la sala trae sus dos bloques y «Armar un juego»');
+  const total = await p.locator('.sala-tarjeta').count();
+  comprobar(total >= 6, `muestra juegos sugeridos para el grupo (${total})`);
   await foto(p, '1-sala');
   await p.evaluate(() => window.scrollTo(0, 0));
   await p.screenshot({ path: `${CAPTURAS_REPO}/juegos-390.png`, fullPage: true, clip: { x: 0, y: 0, width: 390, height: 1400 } });
@@ -52,26 +52,25 @@ try {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForTimeout(150);
 
-  // 2. Filtros: materia y tipo de juego.
-  await p.click('.sala-chips[aria-label="Materia"] >> text=Matemáticas');
-  const soloMate = await p.locator('.sala-cartilla__titulo').allTextContents();
-  comprobar(soloMate.length > 0 && soloMate.every((s) => s.includes('Matemáticas')), 'filtra por materia');
-  await p.click('.sala-chips[aria-label="Tipo de juego"] >> text=Plataformas');
-  const tipos = await p.locator('.sala-juego__tipo').allTextContents();
-  comprobar(tipos.length > 0 && tipos.every((t) => t.startsWith('Plataformas')), `filtra por tipo (${tipos.length})`);
+  // 2. Filtro rápido por materia: el bloque «Juegos filtrados» solo trae esa materia.
+  await p.locator('.sala-filtros-fila__chips .sala-chip-sm', { hasText: 'Matemáticas' }).first().click();
+  await p.waitForSelector('.sala-bloque[aria-label="Juegos filtrados"] .sala-tarjeta');
+  const filtradas = await p.locator('.sala-bloque[aria-label="Juegos filtrados"] .sala-tarjeta').allInnerTexts();
+  comprobar(filtradas.length > 0 && filtradas.every((t) => t.includes('Matemáticas')), `filtra por materia (${filtradas.length})`);
   const ancho = await p.evaluate(() => document.documentElement.scrollWidth);
   comprobar(ancho <= 390, `sin desborde a 390 px (${ancho})`);
 
-  // 3. Un juego de la sala abre en pantalla completa y salir vuelve a la sala.
-  await p.locator('.sala-juego').first().click();
-  await p.waitForURL(/\/jugar\/matematicas-0\//);
+  // 3. «Probar ahora» abre el juego en pantalla completa sin guardar progreso y volver regresa a la sala.
+  await p.locator('.sala-bloque[aria-label="Juegos filtrados"] .sala-tarjeta__zona-toque').first().click();
+  await p.locator('button:has-text("Probar ahora")').click();
+  await p.waitForURL(/\/jugar\/matematicas-/);
   await p.waitForSelector('.mision, main', { timeout: 10000 });
   await p.waitForTimeout(800);
   await foto(p, '2-jugar');
   const progreso = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('pc_') && !k.startsWith('pc_cola')));
   comprobar(!progreso.some((k) => k.includes('prueba')), `jugar en la sala no guarda progreso (${progreso.join(',') || 'nada'})`);
   await p.goBack();
-  await p.waitForSelector('.sala-juego');
+  await p.waitForSelector('.sala-tarjeta');
 
   // 4. Armar un juego: inglés 3, memoria, 4 palabras.
   await p.click('text=Armar un juego >> nth=0');
@@ -84,7 +83,7 @@ try {
   await foto(p, '3-armar');
   await p.click('text=Guardar en Mis juegos');
   await p.waitForSelector('.sala-listo');
-  comprobar((await p.locator('.sala-mios .sala-juego__titulo').allTextContents()).includes('Memoria de los útiles'), 'el juego queda en Mis juegos');
+  comprobar((await p.locator('main').innerText()).includes('Memoria de los útiles'), 'el juego queda en Mis juegos armados');
   await p.click('.sala-listo >> text=Jugar ahora');
   await p.waitForURL(/\/jugar\/ingles-3\/propio-/);
   await p.waitForTimeout(1200);
@@ -94,34 +93,7 @@ try {
   const cola = await p.evaluate(() => localStorage.getItem('pc_cola_v1'));
   comprobar(!cola, 'nada sube a la nube desde la sala');
 
-  // 5. Planear: temas del año de cualquier materia y grado; la ficha lleva al armador con el tema puesto.
-  await p.goto(url('/docente/planear'));
-  await p.waitForSelector('text=Temas del año');
-  await p.click('.elegir-pensum >> text=Matemáticas');
-  await p.click('.elegir-pensum >> text=5.°');
-  // Los temas del año van en pestañas por periodo (tanda 1 de AI Studio, 9 dic).
-  await p.waitForSelector('.plan-periodo-tab');
-  const periodos = await p.locator('.plan-periodo-tab').count();
-  comprobar(periodos === 4, `matemáticas 5.° trae sus 4 periodos (${periodos})`);
-  await p.click('.plan-periodo-tab >> text=Periodo 1');
-  await p.waitForSelector('text=Matemáticas · 5.° · Periodo 1');
-  await foto(p, '5-temas');
-  await p.locator('a[href*="/docente/planear/tema/matematicas-5/"]').first().click();
-  await p.waitForSelector('text=Armar la clase de este tema');
-  comprobar(await p.locator('text=Desempeños').count() > 0, 'la ficha del tema trae sus desempeños');
-  const temaFicha = await p.locator('h1').textContent();
-  await p.click('text=Armar la clase de este tema');
-  await p.waitForSelector('text=4. Tema');
-  const puesto = await p.locator('.armar-temas .boton[aria-pressed="true"]').allTextContents();
-  comprobar(puesto.length === 1 && puesto[0].includes(temaFicha.trim()), `el armador llega con el tema puesto (${puesto.join()})`);
-
-  // 6. Español transición también se ve.
-  await p.goto(url('/docente/planear'));
-  await p.click('.elegir-pensum >> text=Español');
-  await p.click('.elegir-pensum >> text=Transición');
-  await p.waitForSelector('.plan-periodo-tab'); await p.click('.plan-periodo-tab >> text=Periodo 1');
-  await p.waitForSelector('text=Español · Transición · Periodo 1');
-  comprobar(true, 'español transición aparece en Planear');
+  // (Los temas del año en Planear ya los cubren pensum.mjs, materiales.mjs y planeacion-colegio.mjs.)
 
   comprobar(errores.length === 0, `sin errores en consola${errores.length ? `: ${errores.join(' | ')}` : ''}`);
 
@@ -152,7 +124,7 @@ try {
   const subido = envios.find((e) => e.metodo === 'POST' && e.cuerpo?.tipo === 'juego');
   comprobar(subido && subido.cuerpo.datos.palabras.length === 3 && !('uid' in subido.cuerpo.datos) && subido.consulta.includes('on_conflict=docente_id,id'), 'el juego nuevo sube a la cuenta, sin datos internos');
   p2.on('dialog', (d) => d.accept());
-  await p2.locator('.sala-mio').first().locator('text=Borrar').click();
+  await p2.locator('.sala-tarjeta', { hasText: 'Borrar' }).first().locator('text=Borrar').click();
   const si = p2.locator('text=Sí, borrar');
   if (await si.count()) await si.click();
   await p2.waitForTimeout(300);

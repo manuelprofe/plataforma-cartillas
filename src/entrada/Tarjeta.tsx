@@ -35,10 +35,12 @@ interface PropsCodigo {
   onCaras: (codigo: string, caras: Cara[]) => void;
   onInvitado: () => void;
   onVolver: () => void;
+  /** La tarjeta del niño trae su propio código (SNJ-7K4P): se escribe aparte del código del grupo. */
+  onCodigoNino?: () => void;
 }
 
 /** Pantalla para el adulto: escribe el código del grupo con un teclado propio de letras grandes. */
-export function TarjetaCodigo({ paquete, inicial, onCaras, onInvitado, onVolver }: PropsCodigo) {
+export function TarjetaCodigo({ paquete, inicial, onCaras, onInvitado, onVolver, onCodigoNino }: PropsCodigo) {
   const limpio = (t: string) => [...t.toUpperCase()].filter((c) => LETRAS_CODIGO.includes(c)).join('').slice(0, LARGO);
   const [codigo, setCodigo] = useState(() => limpio(inicial ?? ''));
   const [estado, setEstado] = useState<'escribiendo' | 'buscando' | 'no-existe' | 'espera' | 'sin-red' | 'fallo'>(() => (navigator.onLine ? 'escribiendo' : 'sin-red'));
@@ -140,6 +142,11 @@ export function TarjetaCodigo({ paquete, inicial, onCaras, onInvitado, onVolver 
       <button type="button" className="tarjeta__seguir" disabled={codigo.length < LARGO || estado === 'buscando'} onClick={() => consultar(codigo)}>
         Seguir
       </button>
+      {onCodigoNino && (
+        <button type="button" className="tarjeta__codigo-nino" onClick={onCodigoNino}>
+          La tarjeta tiene el código del niño
+        </button>
+      )}
     </main>
   );
 }

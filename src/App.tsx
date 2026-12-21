@@ -6,9 +6,10 @@ import { PestanasPagina } from './PestanasPagina';
 import { ElegirHeroe } from './ElegirHeroe';
 import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
-import { cartillaDe, elegirCartillaInvitado, elegirMateria, volverAMateriaDelGrupo, traerAvanceDe, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
+import { cartillaDe, elegirCartillaInvitado, formatoCodigoNino, elegirMateria, volverAMateriaDelGrupo, traerAvanceDe, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
 import { navegar, useRuta, volver } from './navegacion';
 import { Quien, juegosAbiertos } from './entrada/Quien';
+import { CodigoNino } from './entrada/CodigoNino';
 import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
 import { Clave } from './entrada/Clave';
 import { Unir } from './entrada/Unir';
@@ -68,6 +69,7 @@ type Pantalla =
   | { tipo: 'inicio' }
   | { tipo: 'tarjeta' }
   | { tipo: 'caras' }
+  | { tipo: 'codigoNino' }
   | { tipo: 'clave' }
   | { tipo: 'unir' }
   | { tipo: 'materias' }
@@ -87,6 +89,7 @@ const RUTAS: Record<Exclude<Pantalla['tipo'], 'mision'>, string> = {
   inicio: '/',
   tarjeta: '/tarjeta',
   caras: '/tarjeta/quien',
+  codigoNino: '/tarjeta/codigo',
   clave: '/clave',
   unir: '/unir',
   materias: '/materias',
@@ -102,7 +105,7 @@ function pantallaDe(ruta: string, territorio: Territorio | undefined): Pantalla 
   const tipo = (Object.keys(RUTAS) as (keyof typeof RUTAS)[]).find((t) => RUTAS[t] === ruta);
   if (tipo) return { tipo } as Pantalla;
   // El QR de la tarjeta abre /t/CÓDIGO: es la pantalla del código, ya escrito.
-  if (/^\/t\/[A-Za-z0-9]+$/.test(ruta)) return { tipo: 'tarjeta' };
+  if (/^\/t\/[A-Za-z0-9-]+$/.test(ruta)) return { tipo: 'tarjeta' };
   const id = /^\/mision\/([^/]+)$/.exec(ruta)?.[1];
   if (id === undefined) return null;
   const indice = territorio?.misiones.findIndex((m) => m.id === decodeURIComponent(id)) ?? -1;
@@ -134,6 +137,8 @@ export function App() {
   const [codigoQR, setCodigoQR] = useState<string | undefined>();
   const [grupo, setGrupo] = useState<{ codigo: string; caras: Cara[] } | null>(null);
   const [elegido, setElegido] = useState<(Cara & { codigo: string }) | null>(null);
+  // Código único del niño (SNJ-7K4P), del QR de su tarjeta o escrito: abre directo el PIN.
+  const [codigoNino, setCodigoNino] = useState<string | null>(null);
   // Mientras Goma cuenta las estrellas del invitado ya sumado, /unir sigue en pantalla.
   const [uniendo, setUniendo] = useState(false);
   // Eligió otra materia en la puerta: al llegar esa cartilla, sigue a su mapa.
@@ -180,7 +185,16 @@ export function App() {
   const sinHeroe = cartilla && !cartilla.heroes.some((h) => h.id === progreso.heroe);
   useEffect(() => {
     if (!cartilla) return;
-    const qr = /^\/t\/([A-Za-z0-9]+)$/.exec(ruta)?.[1];
+    const qr = /^\/t\/([A-Za-z0-9-]+)$/.exec(ruta)?.[1];
+    // /t/SNJ-7K4P: el código del niño. Va directo al PIN, sin consultar nada antes.
+    const delNino = qr ? formatoCodigoNino(qr) : null;
+    if (delNino) {
+      prepararNube();
+      setElegido(null);
+      setCodigoNino(delNino);
+      navegar(RUTAS.clave, true);
+      return;
+    }
     if (qr) {
       setCodigoQR(qr);
       navegar(RUTAS.tarjeta, true);
@@ -188,7 +202,7 @@ export function App() {
     }
     // Pasos de la entrada que se abren sin lo que necesitan (recarga): a la portada.
     // El niño con perfil/tarjeta ya tiene grado por su grupo: nunca entra a la pantalla de escoger grado.
-    const sinDatos = (pantalla.tipo === 'escoger' && activo !== INVITADO && !hayVistaPrevia) || (pantalla.tipo === 'materias' && materiasDe(activo).length < 2) || (pantalla.tipo === 'caras' && !grupo) || (pantalla.tipo === 'clave' && !elegido) || (pantalla.tipo === 'unir' && !uniendo && (activo === INVITADO || !preguntarSiEsSuyo(activo)));
+    const sinDatos = (pantalla.tipo === 'escoger' && activo !== INVITADO && !hayVistaPrevia) || (pantalla.tipo === 'materias' && materiasDe(activo).length < 2) || (pantalla.tipo === 'caras' && !grupo) || (pantalla.tipo === 'clave' && !elegido && !codigoNino) || (pantalla.tipo === 'unir' && !uniendo && (activo === INVITADO || !preguntarSiEsSuyo(activo)));
     if (!pantallaDe(ruta, territorio) || sinDatos || (sinHeroe && ['mapa', 'mision', 'cine'].includes(pantalla.tipo))) navegar(pantalla.tipo === 'escoger' && activo !== INVITADO ? RUTAS.familia : RUTAS.inicio, true);
   }, [ruta, cartilla, territorio, sinHeroe, pantalla.tipo, grupo, elegido, activo, uniendo]);
 
@@ -564,6 +578,18 @@ export function App() {
           }}
           onInvitado={jugarInvitado}
           onVolver={() => irA({ tipo: 'inicio' }, 'volver')}
+          onCodigoNino={() => irA({ tipo: 'codigoNino' })}
+        />
+      )}
+
+      {pantalla.tipo === 'codigoNino' && (
+        <CodigoNino
+          onCodigo={(c) => {
+            setElegido(null);
+            setCodigoNino(c);
+            irA({ tipo: 'clave' });
+          }}
+          onVolver={() => irA({ tipo: 'tarjeta' }, 'volver')}
         />
       )}
 
@@ -572,6 +598,7 @@ export function App() {
           paquete={paquete}
           caras={grupo.caras}
           onCara={(c) => {
+            setCodigoNino(null);
             setElegido({ ...c, codigo: grupo.codigo });
             irA({ tipo: 'clave' });
           }}
@@ -579,12 +606,16 @@ export function App() {
         />
       )}
 
-      {pantalla.tipo === 'clave' && elegido && (
+      {pantalla.tipo === 'clave' && (elegido || codigoNino) && (
         <Clave
-          key={elegido.id}
+          key={elegido?.id ?? codigoNino}
           paquete={paquete}
-          nino={elegido}
-          onEntrar={() => entrarComo(elegido)}
+          nino={elegido ?? undefined}
+          codigoNino={elegido ? undefined : (codigoNino ?? undefined)}
+          onEntrar={(cara) => {
+            const quien = cara ?? elegido;
+            if (quien) entrarComo(quien);
+          }}
           onInvitado={jugarInvitado}
           onQuien={() => irA({ tipo: 'inicio' }, 'reemplazar')}
           onVolver={() => history.back()}

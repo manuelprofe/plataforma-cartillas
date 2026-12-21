@@ -293,6 +293,43 @@ export async function entrarConPin(nino: Cara & { codigo: string }, pin: string)
   return 'descanso';
 }
 
+// ---------------------------------------------------------------- Código único del niño
+
+/** Sigla del colegio: 3 letras sin I, L ni O (migración 032). */
+export const LETRAS_SIGLA = 'ABCDEFGHJKMNPQRSTUVWXYZ';
+/** Los 4 símbolos al azar del código del niño: sin vocales para que no se formen palabras (migración 032). */
+export const SIMBOLOS_CODIGO_NINO = 'CDFGHJKMNPQRTVWX34679';
+
+/** "snj-7k4p" o "SNJ7K4P" → "SNJ-7K4P"; null si no tiene la forma del código del niño. */
+export function formatoCodigoNino(texto: string): string | null {
+  const t = texto.toUpperCase().replace(/[\s-]/g, '');
+  return /^[A-Z]{3}[A-Z0-9]{4}$/.test(t) ? `${t.slice(0, 3)}-${t.slice(3)}` : null;
+}
+
+/**
+ * Entra con el código único del niño y su PIN. Con red pregunta a Supabase (que lleva la cuenta
+ * de errores y esperas); si acierta, deja al niño guardado en el aparato como en `entrarConPin`.
+ * Sin red no hay forma de saber quién es: 'sin-red'.
+ */
+export async function entrarConCodigo(codigo: string, pin: string): Promise<{ resultado: Entrada; cara?: Cara }> {
+  if (!hayNube || !navigator.onLine) return { resultado: 'sin-red' };
+  const nube = await import('./nube');
+  const r = await nube.entrarPorCodigo(codigo, pin);
+  if (r === 'red') return { resultado: 'sin-red' };
+  if (r.estado !== 'ok' || !r.estudiante_id) return { resultado: r.estado === 'ok' ? 'errado' : r.estado };
+  const id = r.estudiante_id;
+  const cara: Cara = { id, apodo: r.apodo ?? '', avatar: r.avatar ?? '', grupo: r.grupo ?? '', cartilla: r.cartilla, materias: r.materias };
+  marcarNinoActivo(id);
+  const guardado = perfilDe(id);
+  const sal = salNueva();
+  const huella = { sal, valor: await huellaDe(sal, id, pin) };
+  const datos: PerfilNino = { ...guardado, ...cara, cartilla: cara.cartilla ?? guardado?.cartilla, materias: cara.materias ?? guardado?.materias, codigo: guardado?.codigo ?? '', huella, fallos: 0, esperaHasta: undefined };
+  guardar(guardado ? perfiles.map((p) => (p.id === id ? datos : p)) : [...perfiles, datos]);
+  void nube.traer(id, cartillaDe(id)).catch(() => undefined);
+  void traerTareas(true);
+  return { resultado: 'ok', cara };
+}
+
 // ---------------------------------------------------------------- Invitado y cola
 
 /** ¿Hay que preguntarle a este niño si el camino del invitado lo recorrió él? */

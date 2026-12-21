@@ -328,7 +328,8 @@
   gap: 8px;
 }
 
-.tarjeta__recordado {
+.tarjeta__recordado,
+.tarjeta__codigo-nino {
   min-height: 48px;
   padding: 0 16px;
   border-radius: 999px;
@@ -353,6 +354,29 @@
   color: var(--tinta);
   font-size: 2rem;
   font-weight: 800;
+}
+
+/* Código del niño (SNJ-7K4P): siete casillas con el guion fijo después de la sigla. */
+.tarjeta__casillas--nino {
+  gap: 6px;
+}
+
+.tarjeta__par {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tarjeta__casillas--nino .tarjeta__casilla {
+  width: min(42px, 11vw);
+  height: 56px;
+  font-size: 1.6rem;
+}
+
+.tarjeta__guion {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--tinta);
 }
 
 .tarjeta__casilla.es-actual {

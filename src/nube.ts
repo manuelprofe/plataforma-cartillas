@@ -87,6 +87,28 @@ export async function entrar(codigo: string, estudiante: string, pin: string): P
   }
 }
 
+/** Lo que responde `entrar_por_codigo` (migración 030): solo con 'ok' trae al niño. */
+export interface RespuestaCodigo {
+  estado: 'ok' | 'errado' | 'descanso' | 'ayuda';
+  estudiante_id?: string;
+  apodo?: string;
+  avatar?: string;
+  grupo?: string;
+  cartilla?: string;
+  materias?: string[];
+}
+
+/** `entrar_por_codigo`: código único del niño (SNJ-7K4P) + PIN de tres imágenes; 'red' si no se pudo preguntar. */
+export async function entrarPorCodigo(codigo: string, pin: string): Promise<RespuestaCodigo | 'red'> {
+  try {
+    const r = await rpc<RespuestaCodigo>('entrar_por_codigo', { p_codigo: codigo, p_pin: pin });
+    return r && (r.estado === 'ok' || r.estado === 'descanso' || r.estado === 'ayuda') ? r : { estado: 'errado' };
+  } catch (e) {
+    if (esRed(e)) return 'red';
+    throw e;
+  }
+}
+
 /**
  * Sube la cola en orden, una misión por llamada. Cada envío sale de la cola solo cuando el
  * servidor respondió; sin red se detiene y sigue la próxima vez. Las estrellas no se duplican al

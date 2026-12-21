@@ -4,7 +4,7 @@
 // se dice "bloqueado" (regla 6). Ninguna voz nombra la imagen tocada.
 import { useEffect, useRef, useState } from 'react';
 import { sonar } from '../audio';
-import { entrarConPin, type Cara } from '../perfiles';
+import { entrarConCodigo, entrarConPin, type Cara, type Entrada } from '../perfiles';
 import { Accion, Disco, Globo, Icono, type Paquete } from './comun';
 import { DibujoPin, IMAGENES_PIN } from './pin';
 import { SinRed } from './Tarjeta';
@@ -16,8 +16,12 @@ type Estado = 'escribiendo' | 'comprobando' | 'errado' | 'bien' | 'descanso' | '
 
 interface Props {
   paquete: Paquete;
-  nino: Cara & { codigo: string };
-  onEntrar: () => void;
+  /** Niño elegido entre las caras del grupo. Sin él, se entra con `codigoNino`. */
+  nino?: Cara & { codigo: string };
+  /** Código único del niño (SNJ-7K4P): el niño se conoce al acertar el PIN. */
+  codigoNino?: string;
+  /** Con `codigoNino`, trae al niño que entró. */
+  onEntrar: (cara?: Cara) => void;
   onInvitado: () => void;
   onQuien: () => void;
   onVolver: () => void;
@@ -44,8 +48,11 @@ export function Descanso({ paquete, ayuda, onInvitado, onQuien }: { paquete: Paq
   );
 }
 
-export function Clave({ paquete, nino, onEntrar, onInvitado, onQuien, onVolver }: Props) {
+export function Clave({ paquete, nino, codigoNino, onEntrar, onInvitado, onQuien, onVolver }: Props) {
   const [pin, setPin] = useState<number[]>([]);
+  // Con el código del niño, su cara y su apodo llegan recién al acertar el PIN.
+  const [entro, setEntro] = useState<Cara | undefined>();
+  const quien = entro ?? nino;
   const [estado, setEstado] = useState<Estado>('escribiendo');
   const esperas = useRef<number[]>([]);
   useEffect(() => {
@@ -58,15 +65,19 @@ export function Clave({ paquete, nino, onEntrar, onInvitado, onQuien, onVolver }
 
   const comprobar = (completo: number[]) => {
     setEstado('comprobando');
-    entrarConPin(nino, completo.join(''))
-      .catch(() => 'sin-red' as const)
-      .then((r) => {
+    const pedido: Promise<{ resultado: Entrada; cara?: Cara }> = codigoNino
+      ? entrarConCodigo(codigoNino, completo.join(''))
+      : entrarConPin(nino!, completo.join('')).then((resultado) => ({ resultado }));
+    pedido
+      .catch(() => ({ resultado: 'sin-red' as const, cara: undefined }))
+      .then(({ resultado: r, cara }) => {
         if (r === 'ok') {
+          setEntro(cara);
           setEstado('bien');
           sonar('acierto');
           esperas.current.push(window.setTimeout(() => sonar('fiesta'), 300));
           paquete.hablar('entrada-hola');
-          esperas.current.push(window.setTimeout(onEntrar, MS_BIENVENIDA));
+          esperas.current.push(window.setTimeout(() => onEntrar(cara), MS_BIENVENIDA));
         } else if (r === 'errado') {
           setEstado('errado');
           sonar('intenta');
@@ -106,10 +117,14 @@ export function Clave({ paquete, nino, onEntrar, onInvitado, onQuien, onVolver }
             <Icono nombre="atras" />
           </button>
         )}
-        <div className="quien-soy">
-          <Disco paquete={paquete} avatar={nino.avatar} className="disco--borde" />
-          <span>{nino.apodo}</span>
-        </div>
+        {quien ? (
+          <div className="quien-soy">
+            <Disco paquete={paquete} avatar={quien.avatar} className="disco--borde" />
+            <span>{quien.apodo}</span>
+          </div>
+        ) : (
+          <span className="redondo redondo--vacio" />
+        )}
         <span className="redondo redondo--vacio" />
       </div>
       <div className="ranuras" aria-label={`${pin.length} de 3 dibujos`} role="status">
@@ -124,7 +139,7 @@ export function Clave({ paquete, nino, onEntrar, onInvitado, onQuien, onVolver }
       </div>
       {bien ? (
         <div className="nino__centro">
-          <Globo paquete={paquete} texto={`¡Hola, ${nino.apodo}! ${paquete.frase('entrada-hola').replace(/^¡Hola!\s*/, '')}`} clave="entrada-hola" imagen={paquete.presentadorFiesta} grande />
+          <Globo paquete={paquete} texto={`¡Hola, ${quien?.apodo ?? ''}! ${paquete.frase('entrada-hola').replace(/^¡Hola!\s*/, '')}`} clave="entrada-hola" imagen={paquete.presentadorFiesta} grande />
         </div>
       ) : (
         <>

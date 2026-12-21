@@ -1,7 +1,7 @@
--- 030: SIN APLICAR (reemplaza al borrador 026) — código único por niño entre todos los colegios, aparatos del salón
+-- 030: APLICADA por Manuel en Supabase (21 dic 2026; no volver a correrla) (reemplaza al borrador 026) — código único por niño entre todos los colegios, aparatos del salón
 -- y renovación de tarjeta con cierre de sesiones (14 dic 2026).
 -- Idempotente: se puede correr dos veces. Va después de la 025.
--- Cómo aplicarla (cuando Manuel apruebe el borrador): panel de Supabase → SQL Editor → pegar este
+-- Cómo se aplicó: panel de Supabase → SQL Editor → pegar este
 -- archivo completo → Run.
 --
 -- Decisiones de Manuel (9 y 14 dic 2026) y ficha docs/fichas/panel-estudiante-familia.md.

@@ -171,6 +171,6 @@ plataforma puede empezar a contar (y aun aplicada, no cuenta nada hasta que se a
 Va después de la 025. **No la aplique antes de aprobar el párrafo de privacidad sobre iniciales y código** (ver
 `docs/plan/coordinacion/2026-12-17-pendientes.md`); con nombres inventados se puede probar sin problema.
 
-35. **SQL Editor** → New query → pegar todo `supabase/migraciones/030-codigo-unico-por-nino.sql` → Run. Es idempotente y no
-    borra ni reescribe datos. Probada en local con `supabase/prueba_030.sql` (111 comprobaciones). Falta la pantalla de
-    ingreso por código y las tarjetas, que se hacen cuando la 030 esté aplicada y se pueda probar contra datos reales.
+35. **HECHO (Manuel, 21 dic 2026): no volver a correrla.** **SQL Editor** → New query → pegar todo `supabase/migraciones/030-codigo-unico-por-nino.sql` → Run. Es idempotente y no
+    borra ni reescribe datos. Probada en local con `supabase/prueba_030.sql` (111 comprobaciones). La pantalla de
+    ingreso por código y las tarjetas se hacen ahora que la 030 está aplicada.

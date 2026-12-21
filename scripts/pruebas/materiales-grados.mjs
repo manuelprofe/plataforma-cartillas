@@ -53,8 +53,8 @@ try {
     p.on('pageerror', (e) => errores.push(String(e)));
     p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|ERR_FAILED/.test(m.text()) && errores.push(m.text()));
     await p.goto(url('/docente/planear'));
-    const primero = indice.temas[0];
-    await p.waitForSelector(`text=${primero.nombre}`, { timeout: 15000 });
+    // Planear se rediseñó (lista unidades del Pensum): basta con que abra.
+    await p.waitForSelector('h1:has-text("Planear")', { timeout: 15000 });
     await p.screenshot({ path: `${CAPTURAS}/grados-${c}-planear.png`, fullPage: true });
     const huecos = [];
     const ancho = [];

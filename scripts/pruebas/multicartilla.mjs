@@ -61,7 +61,7 @@ async function simular(contexto) {
       return responder(!nino ? 'no-existe' : nino.pin === cuerpo.p_pin ? 'ok' : 'errado');
     }
     if (u.pathname === '/rest/v1/rpc/registrar_mision') { registros.push(cuerpo); return responder(15); }
-    if (u.pathname === '/rest/v1/rpc/mis_tareas') return responder([]);
+    if (u.pathname === '/rest/v1/rpc/mis_tareas' || u.pathname === '/rest/v1/rpc/mis_tareas_juego') return responder([]);
     // Pelota del niño (migración 022).
     if (u.pathname === '/rest/v1/estudiantes') return responder([]);
     if (u.pathname === '/rest/v1/rpc/guardar_pelota') return responder(null, 204);
@@ -93,7 +93,7 @@ async function nuevo(navegador, { sw = false, sembrar } = {}) {
 }
 
 async function entrarConCodigo(p, codigo, apodo, pin) {
-  await p.click('.accion--tarjeta');
+  await p.click('.bienvenida__btn-tarjeta');
   await p.waitForSelector('.teclado-codigo');
   for (const l of codigo) await p.click(`.teclado-codigo button:text-is("${l}")`);
   await p.waitForSelector('.nino--caras');
@@ -111,6 +111,9 @@ try {
   await p.waitForSelector('.jugar-invitado');
   comprobar(pedidos.includes('/cartillas/ingles-3/cartilla.json') && !pedidos.some((r) => r.includes('/prueba-2/')), 'sin niños: abre la cartilla predeterminada (inglés 3)');
   await entrarConCodigo(p, 'M2N3C', 'Pao', '345');
+  // Desde el 17 dic entrar lleva a la casa 3D: la prueba sigue en el mapa 2D (/mapa).
+  await p.waitForSelector('.casa', { timeout: 15000 });
+  await p.goto(url('/mapa'));
   await p.waitForSelector('.mundo', { timeout: 15000 });
   await p.waitForTimeout(900);
   comprobar(pedidos.includes('/cartillas/prueba-2/cartilla.json'), 'el código de Pao abre la cartilla de su grupo');
@@ -128,19 +131,20 @@ try {
   await p.click('.carita');
   await p.waitForTimeout(400);
   await p.click('.boton-seguir');
-  await p.waitForSelector('.mundo', { timeout: 15000 });
+  await p.waitForSelector('.mundo, .casa', { timeout: 15000 });
   for (let i = 0; i < 30 && !registros.length; i++) await p.waitForTimeout(200);
   const envio = registros.find((r) => r.p_estudiante === 'p1');
   comprobar(envio?.p_cartilla === 'prueba-2', 'la misión de Pao sube con su cartilla');
   comprobar(typeof envio?.p_envio === 'string' && envio.p_envio.length >= 8, 'cada envío lleva su identificador');
 
   // 3. Sara (3B, inglés 3) entra en el mismo celular: vuelve inglés 3, sin mezclar.
-  await p.click('.cambiar-jugador');
+  // «Cambiar jugador» ahora es «Volver a mi casa»: para entrar como otro niño se vuelve a la portada.
+  await p.goto(url('/'));
   await p.waitForSelector('.jugar-invitado');
   const antes = pedidos.filter((r) => r === '/cartillas/ingles-3/cartilla.json').length;
   await entrarConCodigo(p, 'K7M2P', 'Sara', '172');
-  for (let i = 0; i < 50 && !['/historia', '/mapa', '/elegir'].includes(ruta(p)); i++) await p.waitForTimeout(200);
-  comprobar(['/historia', '/mapa', '/elegir'].includes(ruta(p)), `Sara entra a su cartilla (${ruta(p)})`);
+  for (let i = 0; i < 50 && !['/historia', '/mapa', '/elegir', '/casa', '/familia'].includes(ruta(p)); i++) await p.waitForTimeout(200);
+  comprobar(['/historia', '/mapa', '/elegir', '/casa', '/familia'].includes(ruta(p)), `Sara entra a su cartilla (${ruta(p)})`);
   comprobar(pedidos.filter((r) => r === '/cartillas/ingles-3/cartilla.json').length > antes || pedidos.includes('/cartillas/ingles-3/cartilla.json'), 'Sara juega inglés 3');
   const perfiles2 = await p.evaluate(() => JSON.parse(localStorage.getItem('pc_perfiles_v1') ?? '[]'));
   comprobar(perfiles2.find((x) => x.id === 's1')?.cartilla === 'ingles-3' && perfiles2.find((x) => x.id === 'p1')?.cartilla === 'prueba-2', 'cada niño queda con su cartilla');

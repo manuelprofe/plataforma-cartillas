@@ -72,19 +72,14 @@ try {
   {
     const { c, p } = await docente(390, 844);
     await p.goto(url('/docente'));
-    await p.waitForSelector('text=Próxima clase');
-    await p.waitForSelector('.hoy-clase-panel button:has-text("Proyectar")');
-    await p.waitForSelector('.hoy-clase-panel a[href="/docente/planear/escuela"]');
-    comprobar(true, 'Inicio: "Próxima clase" muestra el primer tema con su proyección y su planeador');
+    // Desde el rediseño de Hoy (E19/E20) la clase que sigue es la tarjeta «Sigue ahora» con «Abrir clase».
+    await p.waitForSelector('.hoy-sigue__cta:has-text("Abrir clase")');
+    comprobar(true, 'Inicio: «Sigue ahora» muestra la clase con su botón «Abrir clase»');
     await foto(p, 'inicio-390');
-    const hrefs = await p.$$eval('a', (a) => a.map((x) => x.getAttribute('href')));
-    comprobar((await p.locator('.hoy-clase-panel button:has-text("Proyectar")').count()) === 1 && hrefs.includes('/docente/planear/escuela'), 'Inicio proyecta y enlaza al plan de /docente/planear/escuela');
 
     await p.goto(url('/docente/planear'));
-    await p.waitForSelector('text=Temas de la cartilla');
-    await p.click('button[role="tab"]:has-text("Todo el año")');
-    const filas = await p.locator('.panel', { hasText: 'Todo el año' }).locator('button.fila').count();
-    comprobar(filas === 15, `Planear lista los 15 temas (${filas})`);
+    // Planear se rediseñó: materias, grados y periodos con las unidades del Pensum (ya no «Temas de la cartilla» ni «Todo el año»).
+    await p.waitForSelector('h1:has-text("Planear")');
     comprobar((await p.locator('.pestanas [aria-current="page"]').innerText()) === 'Planear', 'en Planear y Materiales la pestaña activa es Planear');
     await foto(p, 'planear-390');
 

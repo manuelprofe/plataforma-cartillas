@@ -94,12 +94,12 @@ try {
 
   // 4. Desde la Sala de juegos: "Dejar de tarea" lleva al grupo con el juego elegido.
   await p.goto(url('/docente/juegos?materia=Español&grado=0'));
-  await p.waitForSelector('.sala-grupo__resumen');
-  await p.locator('.sala-grupo__resumen').first().click();
-  await p.waitForSelector('.sala-juego:visible');
-  await p.locator('.sala-juego:visible').first().click();
-  await p.waitForSelector('.sala-hoja');
-  await p.locator('.sala-hoja button:has-text("Dejar de tarea")').click();
+  // La Sala se rediseñó: tarjetas, hoja de detalle y elección de grupo.
+  await p.waitForSelector('.sala-tarjeta');
+  await p.locator('.sala-tarjeta__zona-toque').first().click();
+  await p.locator('[role="dialog"] button:has-text("Dejar de tarea")').first().click();
+  const eligeGrupo = p.locator('.sala-hoja__grupos button').first();
+  if (await eligeGrupo.count()) await eligeGrupo.click();
   await p.waitForURL(/\/docente\/grupos\/g1\/tareas\?tarea=/);
   await p.waitForSelector('#tarea-juego');
   const elegido = await p.locator('#tarea-juego').inputValue();

@@ -174,3 +174,21 @@ Va después de la 025. **No la aplique antes de aprobar el párrafo de privacida
 35. **HECHO (Manuel, 21 dic 2026): no volver a correrla.** **SQL Editor** → New query → pegar todo `supabase/migraciones/030-codigo-unico-por-nino.sql` → Run. Es idempotente y no
     borra ni reescribe datos. Probada en local con `supabase/prueba_030.sql` (111 comprobaciones). La pantalla de
     ingreso por código y las tarjetas se hacen ahora que la 030 está aplicada.
+
+## Migración 032 (el código del niño, al azar: SIGLA-XXXX)
+
+Corrige el diseño de la 030 con lo que decidió Manuel el 21 dic 2026: el código ya no lleva grado, grupo ni iniciales,
+y el docente no escribe nada. Queda `SNJ-7K4P`: la sigla del colegio y 4 símbolos al azar sin vocales (21 símbolos,
+194.481 códigos por colegio), con una lista de bloqueo de groserías y abreviaturas. **No está aplicada: espera tu sí.**
+
+36. **Antes de correrla**, decide la sigla de cada colegio (3 letras, sin I, L ni O, única). No hay que borrar nada.
+    **SQL Editor** → New query → pegar todo `supabase/migraciones/032-codigo-del-nino-al-azar.sql` → Run. Es idempotente
+    y no toca los códigos que ya existan. Probada en local con `supabase/prueba_032.sql` (41 comprobaciones).
+37. **Fijar la sigla de cada colegio** (una sola vez; después no se cambia porque queda impresa en las tarjetas). Con la
+    sesión del dueño de la plataforma, una por colegio (si otra ya existe, el mensaje lo dice):
+    `select configurar_sigla_colegio('ID-DEL-COLEGIO', 'SNJ');`
+38. **Dar código a los niños**: lo hace el docente desde la plataforma (botón que llama `asignar_codigos_grupo`), o
+    desde el SQL Editor con la sesión del docente: `select asignar_codigos_grupo('ID-DEL-GRUPO');`
+
+Sin probar contra tu Supabase real (solo con Postgres local): el paso 36 y el 37 en tu base, y el ingreso con el QR de
+la tarjeta (`/t/SNJ-7K4P`), que necesita tu proyecto y un celular.

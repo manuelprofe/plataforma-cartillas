@@ -1,7 +1,7 @@
 @import './tokens.css';
 
 :root {
-  /* Cuaderno Vivo: papel crema con renglones, tinta grafito y letra escolar Andika. */
+  /* Cuaderno Vivo: papel crema con renglones, tinta grafito y letra escolar Didact Gothic. */
   --noche: #3d3a44;
   --noche-honda: #2c2a31;
   --tinta: var(--z-nino-tinta);

@@ -1,5 +1,5 @@
 // Guías de dirección de escritura escolar para números (0-9) y letras (vocales y consonantes).
-// Cada guía usa un sistema de coordenadas 0..100 superpuesto a la letra Andika punteada,
+// Cada guía usa un sistema de coordenadas 0..100 superpuesto a la letra Didact Gothic punteada,
 // con el punto de inicio numerado y la flecha direccional en blanco y negro.
 
 export interface PasoTrazo {
@@ -28,7 +28,7 @@ export const GUIAS_TRAZO: Record<string, PasoTrazo[]> = {
   '8': [{ orden: 1, x: 50, y: 16, angulo: 195, curva: 'izq' }],
   '9': [{ orden: 1, x: 64, y: 28, angulo: 200, curva: 'izq' }, { orden: 2, x: 64, y: 26, angulo: 90 }],
 
-  // Vocales minúsculas (forma Andika: 'a' de un solo piso, redonda con palito recto)
+  // Vocales minúsculas (forma Didact Gothic: 'a' de un solo piso, redonda con palito recto)
   a: [{ orden: 1, x: 62, y: 40, angulo: 205, curva: 'izq' }, { orden: 2, x: 66, y: 38, angulo: 90 }],
   e: [{ orden: 1, x: 34, y: 58, angulo: 0 }, { orden: 2, x: 66, y: 54, angulo: 225, curva: 'izq' }],
   i: [{ orden: 1, x: 50, y: 38, angulo: 90 }, { orden: 2, x: 50, y: 22, angulo: 90 }],

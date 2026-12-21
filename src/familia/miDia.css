@@ -422,7 +422,7 @@
   cursor: pointer;
 }
 
-/* Modo infantil de "Mi día" dentro de la Casa del niño: Andika y colores cálidos. */
+/* Modo infantil de "Mi día" dentro de la Casa del niño: Didact Gothic y colores cálidos. */
 .fmidia--nino {
   font-family: var(--f-nino);
 }

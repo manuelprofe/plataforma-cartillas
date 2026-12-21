@@ -4,7 +4,7 @@
  * Sistema visual de adultos y del telón (docs/fichas/identidad-visual.md).
  * Papel crema cálido (#faf7f0) con cuadrícula suave, hojas blancas encima, color propio por zona
  * y raya rosada de Goma en el margen del título. Tipografía: Outfit en adultos y controles;
- * Andika en lo que leen los niños.
+ * Didact Gothic en lo que leen los niños.
  * Este archivo solo se carga en los paquetes de adultos y de proyectar, nunca en el del niño.
  */
 :root {
@@ -1873,7 +1873,7 @@ button.widget {
   line-height: 1.5;
 }
 
-/* 3. Widgets de Hoy: lectura de un vistazo, números grandes (Outfit 700), etiqueta pequeña (Andika 400) */
+/* 3. Widgets de Hoy: lectura de un vistazo, números grandes (Outfit 700), etiqueta pequeña (Didact Gothic 400) */
 .cascaron .hoy-tablero,
 .cascaron .hoy-principal,
 .cascaron .hoy-layout {

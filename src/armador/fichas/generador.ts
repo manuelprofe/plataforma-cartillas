@@ -69,7 +69,7 @@ export const TIPOS_FICHA: readonly DefinicionTipoFicha[] = [
     id: 'trazar-numeros',
     materia: 'Matemáticas',
     nombre: 'Trazar números',
-    descripcion: 'Letra Andika punteada con flechas de dirección y apoyo de conteo',
+    descripcion: 'Letra Didact Gothic punteada con flechas de dirección y apoyo de conteo',
   },
   {
     id: 'contar-escribir',
@@ -87,7 +87,7 @@ export const TIPOS_FICHA: readonly DefinicionTipoFicha[] = [
     id: 'trazar-letras',
     materia: 'Español',
     nombre: 'Trazar letras y vocales',
-    descripcion: 'Vocales y letras del tema en Andika punteada con dirección de escritura',
+    descripcion: 'Vocales y letras del tema en Didact Gothic punteada con dirección de escritura',
   },
   {
     id: 'silaba-inicial',
@@ -99,7 +99,7 @@ export const TIPOS_FICHA: readonly DefinicionTipoFicha[] = [
     id: 'vocabulario-ingles',
     materia: 'Inglés',
     nombre: 'Vocabulario con dibujo',
-    descripcion: 'Palabras del tema en inglés para trazar en Andika y unir con su dibujo',
+    descripcion: 'Palabras del tema en inglés para trazar en Didact Gothic y unir con su dibujo',
   },
   {
     id: 'dibujar-guia',

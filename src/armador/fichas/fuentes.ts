@@ -6,7 +6,7 @@ import { cargarCatalogo, cargarPensum, type EntradaCatalogo, type Pensum, type U
 import type { ContextoTema, MateriaFicha, PalabraFuente } from './tipos';
 
 /** Fuente escolar de trazo claro usada en las fichas imprimibles y en texto punteado. */
-export const FUENTE_ESCOLAR = "'Andika', sans-serif";
+export const FUENTE_ESCOLAR = "'Didact Gothic', sans-serif";
 
 interface CartillaLigera {
   territorios?: {

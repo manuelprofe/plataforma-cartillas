@@ -1,5 +1,5 @@
 // Dibujo de las fichas: vista previa, impresión y PDF salen del mismo lienzo, así que lo que ve el docente es lo que se imprime.
-// Cada hoja (carta, oficio o A4; vertical u horizontal; 1 o 2 fichas) se dibuja a 150 DPI con la fuente Andika ya cargada
+// Cada hoja (carta, oficio o A4; vertical u horizontal; 1 o 2 fichas) se dibuja a 150 DPI con la fuente Didact Gothic ya cargada
 // y se empaqueta en un archivo PDF 1.4 válido sin dependencias externas, que se descarga incluso sin internet.
 import { NOMBRE } from '../../marca';
 import { ANCHO_FIRMA_150PPP, altoFirma, cargarFirma, dibujarFirma } from '../../marca/firma';
@@ -118,7 +118,7 @@ function dibujarGlifoTrazo(
   ctx.stroke();
 
   const fontSize = Math.round(h * (texto.length > 1 ? 0.58 : 0.7));
-  ctx.font = `700 ${fontSize}px Andika, sans-serif`;
+  ctx.font = `400 ${fontSize}px 'Didact Gothic', sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   const cx = x + w / 2;
@@ -362,7 +362,7 @@ function pintarPagina(
     ajustarFuente(ctx, sublinea, 600, 'Outfit, sans-serif', 18, anchoTit);
     ctx.fillText(sublinea, xTit, y + 26);
     ctx.fillStyle = '#111111';
-    ajustarFuente(ctx, ficha.titulo, 700, 'Outfit, sans-serif', 30, anchoTit);
+    ajustarFuente(ctx, ficha.titulo, 400, "'Didact Gothic', sans-serif", 30, anchoTit);
     ctx.fillText(ficha.titulo, xTit, y + 48);
   } else {
     ctx.fillStyle = '#444444';
@@ -370,7 +370,7 @@ function pintarPagina(
     ajustarFuente(ctx, cab, 600, 'Outfit, sans-serif', 19, anchoTit);
     ctx.fillText(cab, xTit, y + 4);
     ctx.fillStyle = '#111111';
-    ajustarFuente(ctx, ficha.titulo, 700, 'Outfit, sans-serif', 32, anchoTit);
+    ajustarFuente(ctx, ficha.titulo, 400, "'Didact Gothic', sans-serif", 32, anchoTit);
     ctx.fillText(ficha.titulo, xTit, y + 32);
   }
 
@@ -395,7 +395,7 @@ function pintarPagina(
 
   // Datos: Nombre y Fecha (proporcionales al ancho de la hoja)
   y += 20;
-  ctx.font = '600 22px Outfit, sans-serif';
+  ctx.font = "400 22px 'Didact Gothic', sans-serif";
   ctx.fillStyle = '#111111';
   ctx.fillText('Nombre:', MARGEN, y);
   const xFinNombre = MARGEN + anchoUtil * 0.62;
@@ -406,11 +406,11 @@ function pintarPagina(
   ctx.lineTo(xFinNombre, y + 28);
   ctx.stroke();
   if (apodoNino) {
-    ctx.font = '700 24px Andika, sans-serif';
+    ctx.font = "400 24px 'Didact Gothic', sans-serif";
     ctx.fillText(apodoNino, MARGEN + 112, y - 4);
   }
 
-  ctx.font = '600 22px Outfit, sans-serif';
+  ctx.font = "400 22px 'Didact Gothic', sans-serif";
   const xFecha = xFinNombre + anchoUtil * 0.03;
   ctx.fillText('Fecha:', xFecha, y);
   ctx.beginPath();
@@ -420,7 +420,7 @@ function pintarPagina(
 
   // Consigna
   y += 50;
-  ctx.font = '600 23px Andika, sans-serif';
+  ctx.font = "400 23px 'Didact Gothic', sans-serif";
   const lineasConsigna = envolverTexto(ctx, ficha.consigna, anchoUtil - 32);
   const altoConsigna = lineasConsigna.length * 32 + 24;
   ctx.strokeStyle = '#222222';
@@ -508,7 +508,7 @@ function pintarPagina(
       ctx.strokeRect(bx, by, 90, 90);
       if (ficha.conRespuestas) {
         ctx.fillStyle = '#111111';
-        ctx.font = '700 40px Andika, sans-serif';
+        ctx.font = "400 40px 'Didact Gothic', sans-serif";
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(it.cantidad), bx + 45, by + 47);
@@ -541,7 +541,7 @@ function pintarPagina(
         }
         if (it.signo === '+') {
           ctx.fillStyle = '#111111';
-          ctx.font = '700 34px Andika, sans-serif';
+          ctx.font = "400 34px 'Didact Gothic', sans-serif";
           ctx.fillText('+', dx + 4, fy + hFila / 2 - 20);
           dx += 38;
           for (let k = 0; k < it.b; k++) {
@@ -550,7 +550,7 @@ function pintarPagina(
           }
         }
         ctx.fillStyle = '#111111';
-        ctx.font = '700 34px Andika, sans-serif';
+        ctx.font = "400 34px 'Didact Gothic', sans-serif";
         ctx.fillText(`${it.a} ${it.signo} ${it.b} =`, ANCHO_PX - MARGEN - 270, fy + hFila / 2 - 20);
         ctx.strokeStyle = '#111111';
         ctx.lineWidth = 2.2;
@@ -572,10 +572,10 @@ function pintarPagina(
         const cx = MARGEN + col * wCelda + wCelda / 2;
         const cy = y + fil * hCelda + 24;
         ctx.fillStyle = '#555555';
-        ctx.font = '600 20px Outfit, sans-serif';
+        ctx.font = "400 20px 'Didact Gothic', sans-serif";
         ctx.fillText(`${idx + 1}.`, cx - 80, cy);
         ctx.fillStyle = '#111111';
-        ctx.font = '700 40px Andika, sans-serif';
+        ctx.font = "400 40px 'Didact Gothic', sans-serif";
         ctx.textAlign = 'right';
         ctx.fillText(String(it.a), cx + 45, cy);
         ctx.fillText(`${it.signo}  ${it.b}`, cx + 45, cy + 48);
@@ -601,10 +601,10 @@ function pintarPagina(
         const cx = MARGEN + col * wCelda + 16;
         const cy = y + fil * hCelda + 28;
         ctx.fillStyle = '#555555';
-        ctx.font = '600 22px Outfit, sans-serif';
+        ctx.font = "400 22px 'Didact Gothic', sans-serif";
         ctx.fillText(`${idx + 1}.`, cx, cy + 8);
         ctx.fillStyle = '#111111';
-        ctx.font = '700 38px Andika, sans-serif';
+        ctx.font = "400 38px 'Didact Gothic', sans-serif";
         ctx.fillText(`${it.a}  ${it.signo}  ${it.b}  =`, cx + 46, cy);
         ctx.strokeStyle = '#111111';
         ctx.lineWidth = 2.2;
@@ -628,7 +628,7 @@ function pintarPagina(
         if (img) dibujarImagenAjustada(ctx, img, gx, fy + 4, lado, lado, true);
         if (fila.palabraApoyo) {
           ctx.fillStyle = '#222222';
-          ctx.font = '600 22px Andika, sans-serif';
+          ctx.font = "400 22px 'Didact Gothic', sans-serif";
           ctx.textAlign = 'center';
           ctx.fillText(fila.palabraApoyo, gx + lado / 2, fy + altoFila - 34);
           ctx.textAlign = 'left';
@@ -681,7 +681,7 @@ function pintarPagina(
       if (ficha.conCompletar) {
         ctx.fillStyle = '#111111';
         const txt = `${ficha.conRespuestas ? par.silaba : '____'}${par.restoPalabra}`;
-        const fs = ajustarFuente(ctx, txt, 700, 'Andika, sans-serif', Math.min(48, hFila * 0.28), xPuntoIzq - (MARGEN + tamImg + 40) - 20, 22);
+        const fs = ajustarFuente(ctx, txt, 400, "'Didact Gothic', sans-serif", Math.min(48, hFila * 0.28), xPuntoIzq - (MARGEN + tamImg + 40) - 20, 22);
         ctx.textBaseline = 'alphabetic';
         ctx.fillText(txt, MARGEN + tamImg + 32, cy + fs * 0.35);
         ctx.textBaseline = 'top';
@@ -700,7 +700,7 @@ function pintarPagina(
       ctx.strokeStyle = '#111111';
       ctx.lineWidth = 2.4;
       ctx.strokeRect(xPuntoDer + 26, cy - hCaja / 2, wCaja, hCaja);
-      ctx.font = `700 ${Math.round(Math.min(76, hCaja * 0.55))}px Andika, sans-serif`;
+      ctx.font = `400 ${Math.round(Math.min(76, hCaja * 0.55))}px 'Didact Gothic', sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(sil.silaba, xPuntoDer + 26 + wCaja / 2, cy + 2);
@@ -734,7 +734,7 @@ function pintarPagina(
           dibujarImagenAjustada(ctx, img, MARGEN + (wImg - tam) / 2, cy - tam / 2, tam, tam, true);
         } else {
           ctx.fillStyle = '#222222';
-          ctx.font = '600 28px Andika, sans-serif';
+          ctx.font = "400 28px 'Didact Gothic', sans-serif";
           ctx.fillText(it.es || it.en, MARGEN + 16, cy - 14);
         }
       };
@@ -744,7 +744,7 @@ function pintarPagina(
           const cy = yIni + i * hFila + hFila / 2;
           dibujoDe(it, cy);
           const x0 = MARGEN + wImg + 40;
-          const fs = ajustarFuente(ctx, it.en, 700, 'Andika, sans-serif', Math.min(96, hFila * 0.3), finDerecho - x0, 30);
+          const fs = ajustarFuente(ctx, it.en, 400, "'Didact Gothic', sans-serif", Math.min(96, hFila * 0.3), finDerecho - x0, 30);
           const b1 = cy - fs * 0.15;
           const b2 = b1 + fs * 1.2;
           ctx.save();
@@ -788,7 +788,7 @@ function pintarPagina(
           ctx.arc(xPuntoDer, cy, 10, 0, Math.PI * 2);
           ctx.fill();
           const x0 = xPuntoDer + 26; // la palabra ocupa el mismo ancho que el dibujo, en espejo
-          const fs = ajustarFuente(ctx, it.en, 700, 'Andika, sans-serif', Math.min(72, hFila * 0.26), finDerecho - x0 - 8, 28);
+          const fs = ajustarFuente(ctx, it.en, 400, "'Didact Gothic', sans-serif", Math.min(72, hFila * 0.26), finDerecho - x0 - 8, 28);
           ctx.textAlign = 'center';
           const xc = x0 + (finDerecho - x0) / 2;
           ctx.save();
@@ -884,7 +884,7 @@ function pintarPagina(
       const ladoApiladas = Math.min(anchoUtil * 0.85, (altoCuerpo - 130) / 2);
       const apilar = ladoApiladas > ladoJuntas * 1.15;
       ctx.fillStyle = '#444444';
-      ctx.font = '700 24px Outfit, sans-serif';
+      ctx.font = "400 24px 'Didact Gothic', sans-serif";
       if (apilar) {
         // Hoja alta: el modelo arriba y la cuadrícula para copiar abajo
         const lado = Math.min(anchoUtil * 0.85, (altoCuerpo - 130) / 2);
@@ -932,7 +932,7 @@ function pintarPagina(
         ctx.beginPath();
         ctx.arc(px, py, Math.max(7, lado * 0.009), 0, Math.PI * 2);
         ctx.fill();
-        ctx.font = `700 ${Math.max(26, Math.round(lado * 0.034))}px Andika, sans-serif`;
+        ctx.font = `400 ${Math.max(26, Math.round(lado * 0.034))}px 'Didact Gothic', sans-serif`;
         ctx.fillText(String(p.n), px + 12, py - Math.max(26, Math.round(lado * 0.034)) - 4);
       }
     }
@@ -951,7 +951,7 @@ function pintarPagina(
         const img = imagenes.get(o.ruta);
         if (img) dibujarImagenAjustada(ctx, img, MARGEN + col * wCelda + 24, y + fil * hCelda + 12, wCelda - 48, hCelda - 64, true);
         ctx.fillStyle = '#111111';
-        ctx.font = '700 28px Andika, sans-serif';
+        ctx.font = "400 28px 'Didact Gothic', sans-serif";
         ctx.textAlign = 'center';
         ctx.fillText(o.es, MARGEN + col * wCelda + wCelda / 2, y + (fil + 1) * hCelda - 42);
         ctx.textAlign = 'left';
@@ -1013,7 +1013,7 @@ function pintarPagina(
           ctx.strokeRect(MARGEN, cy - hBox / 2, wBox + 8, hBox);
           ctx.fillStyle = '#111111';
           const txt = par.izqTexto ?? '';
-          const fs = ajustarFuente(ctx, txt, 700, 'Andika, sans-serif', Math.min(64, hBox * 0.5), wBox - 28, 20);
+          const fs = ajustarFuente(ctx, txt, 400, "'Didact Gothic', sans-serif", Math.min(64, hBox * 0.5), wBox - 28, 20);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
           ctx.fillText(txt, MARGEN + 4 + wBox / 2, cy + fs * 0.35);
@@ -1040,14 +1040,14 @@ function pintarPagina(
         ctx.strokeRect(xPuntoDer + 26, cy - hDer / 2, wDer, hDer);
         ctx.fillStyle = '#111111';
         if (ficha.modo === 'palabra-definicion') {
-          ctx.font = `600 ${Math.round(Math.min(30, hDer * 0.24))}px Andika, sans-serif`;
+          ctx.font = `400 ${Math.round(Math.min(30, hDer * 0.24))}px 'Didact Gothic', sans-serif`;
           const lineas = envolverTexto(ctx, par.derTexto, wDer - 28);
           const paso = Math.min(34, (hDer - 16) / Math.max(1, lineas.length));
           lineas.slice(0, 3).forEach((lin, li) => {
             ctx.fillText(lin, xPuntoDer + 40, cy - (lineas.slice(0, 3).length * paso) / 2 + 6 + li * paso);
           });
         } else {
-          const fs = ajustarFuente(ctx, par.derTexto, 700, 'Andika, sans-serif', Math.min(72, hDer * 0.52), wDer - 30, 20);
+          const fs = ajustarFuente(ctx, par.derTexto, 400, "'Didact Gothic', sans-serif", Math.min(72, hDer * 0.52), wDer - 30, 20);
           ctx.textBaseline = 'alphabetic';
           ctx.textAlign = 'center';
           ctx.fillText(par.derTexto, xPuntoDer + 26 + wDer / 2, cy + fs * 0.35);
@@ -1103,7 +1103,7 @@ function pintarPagina(
           ctx.restore();
           if (b.val) {
             ctx.fillStyle = '#111111';
-            ctx.font = `700 ${Math.round(Math.min(56, hBox * 0.42))}px Andika, sans-serif`;
+            ctx.font = `400 ${Math.round(Math.min(56, hBox * 0.42))}px 'Didact Gothic', sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(b.val, bx + wBox / 2, oy + hBox / 2 + 2);
@@ -1157,7 +1157,7 @@ function pintarPagina(
         ctx.restore();
         if (c.oculto && !ficha.conRespuestas) {
           ctx.fillStyle = '#c4c4c4';
-          ctx.font = `700 ${Math.round(r * 0.62)}px Andika, sans-serif`;
+          ctx.font = `400 ${Math.round(r * 0.62)}px 'Didact Gothic', sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('?', cx, cy + 2);
@@ -1166,7 +1166,7 @@ function pintarPagina(
         }
         if (!c.oculto || ficha.conRespuestas) {
           ctx.fillStyle = '#111111';
-          ctx.font = `700 ${Math.round(r * (c.valor.length > 3 ? 0.46 : 0.62))}px Andika, sans-serif`;
+          ctx.font = `400 ${Math.round(r * (c.valor.length > 3 ? 0.46 : 0.62))}px 'Didact Gothic', sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(c.valor, cx, cy + 2);
@@ -1184,7 +1184,7 @@ function pintarPagina(
         const ocupado = 34 + hBox + (tren ? 34 : 0);
         const by = yIni + si * hBloque + (hBloque - ocupado) / 2;
         ctx.fillStyle = '#222222';
-        ctx.font = '700 28px Outfit, sans-serif';
+        ctx.font = "400 28px 'Didact Gothic', sans-serif";
         ctx.textAlign = 'right';
         ctx.fillText(serie.etiqueta, MARGEN + anchoUtil, by);
         ctx.textAlign = 'left';
@@ -1204,7 +1204,7 @@ function pintarPagina(
         const paso = Number(String(serie.casillas[1]?.valor).replace(',', '.')) - Number(String(serie.casillas[0]?.valor).replace(',', '.'));
         if (Number.isFinite(paso) && paso !== 0 && serie.casillas.length > 1) {
           ctx.fillStyle = '#222222';
-          ctx.font = '700 30px Outfit, sans-serif';
+          ctx.font = "400 30px 'Didact Gothic', sans-serif";
           ctx.textAlign = 'center';
           ctx.fillText(`${paso > 0 ? '+' : ''}${paso}`, MARGEN + wBox + gap / 2, cy - 36);
           ctx.textAlign = 'left';
@@ -1233,7 +1233,7 @@ function pintarPagina(
           }
           if (c.oculto && !ficha.conRespuestas) {
             ctx.fillStyle = '#c4c4c4';
-            ctx.font = `700 ${Math.round(Math.min(72, hBox * 0.44, wBox * 0.5))}px Andika, sans-serif`;
+            ctx.font = `400 ${Math.round(Math.min(72, hBox * 0.44, wBox * 0.5))}px 'Didact Gothic', sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('?', bx + wBox / 2, cy + hBox / 2 + 2);
@@ -1242,7 +1242,7 @@ function pintarPagina(
           }
           if (!c.oculto || ficha.conRespuestas) {
             ctx.fillStyle = '#111111';
-            ctx.font = `700 ${Math.round(Math.min(72, hBox * 0.44, wBox * 0.5))}px Andika, sans-serif`;
+            ctx.font = `400 ${Math.round(Math.min(72, hBox * 0.44, wBox * 0.5))}px 'Didact Gothic', sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(c.valor, bx + wBox / 2, cy + hBox / 2 + 2);
@@ -1280,7 +1280,7 @@ function pintarPagina(
       ctx.arc(px, py, Math.max(7, lado * 0.009), 0, Math.PI * 2);
       ctx.fill();
       const fsNum = Math.max(26, Math.round(lado * 0.034));
-      ctx.font = `700 ${fsNum}px ${FUENTE_ESCOLAR}`;
+      ctx.font = `400 ${fsNum}px ${FUENTE_ESCOLAR}`;
       ctx.textAlign = p.x >= 50 ? 'left' : 'right';
       ctx.fillText(String(p.n), px + (p.x >= 50 ? 14 : -14), py + (p.y >= 50 ? 8 : -fsNum - 6));
     }
@@ -1302,7 +1302,7 @@ function pintarPagina(
       ctx.lineWidth = 2;
       ctx.strokeRect(cx, y + 18, wChip, 52);
       ctx.fillStyle = '#111111';
-      ctx.font = '700 30px Andika, sans-serif';
+      ctx.font = "400 30px 'Didact Gothic', sans-serif";
       ctx.textAlign = 'center';
       ctx.fillText(b.texto, cx + wChip / 2, y + 26);
       ctx.textAlign = 'left';
@@ -1331,7 +1331,7 @@ function pintarPagina(
       ctx.fillStyle = '#111111';
       const huec = ficha.conRespuestas ? it.faltante : '___';
       const txtCompleto = `${it.antes}${huec}${it.despues}`;
-      const fsPal = ajustarFuente(ctx, txtCompleto, 700, 'Andika, sans-serif', Math.min(56, hCaja * 0.22), wCaja - 30, 22);
+      const fsPal = ajustarFuente(ctx, txtCompleto, 400, "'Didact Gothic', sans-serif", Math.min(56, hCaja * 0.22), wCaja - 30, 22);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
       ctx.fillText(txtCompleto, bx + wCaja / 2, by + hCaja - 26 - fsPal * 0.1);
@@ -1351,8 +1351,8 @@ function pintarPagina(
     const wItem = (anchoUtil - 24) / colsClave;
     const wMancha = Math.min(150, wItem * 0.5);
     // Un solo tamaño de letra para todos los rótulos de la clave y del mosaico.
-    const tamRotulo = tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 700, 'Andika, sans-serif', 40, wMancha - 34, 18);
-    const tamCelda = (lado: number) => tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 700, 'Andika, sans-serif', Math.min(46, lado * 0.34), lado - 14, 14);
+    const tamRotulo = tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 400, "'Didact Gothic', sans-serif", 40, wMancha - 34, 18);
+    const tamCelda = (lado: number) => tamComun(ctx, ficha.clave.map((c) => c.etiqueta), 400, "'Didact Gothic', sans-serif", Math.min(46, lado * 0.34), lado - 14, 14);
     ficha.clave.forEach((c, i) => {
       const ix = MARGEN + 12 + (i % colsClave) * wItem;
       const iy = y + 12 + Math.floor(i / colsClave) * hEntrada;
@@ -1365,7 +1365,7 @@ function pintarPagina(
       if (c.forma) {
         dibujarFormaClave(ctx, c.forma, cxM, cyE, 26);
       } else {
-        ctx.font = `700 ${tamRotulo}px Andika, sans-serif`;
+        ctx.font = `400 ${tamRotulo}px 'Didact Gothic', sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(c.etiqueta, cxM, cyE + 2);
         ctx.textAlign = 'left';
@@ -1373,7 +1373,7 @@ function pintarPagina(
       // Flecha y nombre del color
       const xTexto = ix + wMancha + 36;
       ctx.fillStyle = '#111111';
-      ajustarFuente(ctx, c.colorNombre, 600, 'Outfit, sans-serif', 30, ix + wItem - xTexto - 6, 16);
+      ajustarFuente(ctx, c.colorNombre, 400, "'Didact Gothic', sans-serif", 30, ix + wItem - xTexto - 6, 16);
       ctx.fillText(c.colorNombre, xTexto, cyE + 2);
       ctx.textBaseline = 'top';
     });
@@ -1388,7 +1388,7 @@ function pintarPagina(
     const oy = yMosaico + (altoMosaico - hMosaico) / 2;
     if (ficha.conRespuestas && ficha.figura) {
       ctx.fillStyle = '#111111';
-      ctx.font = '700 30px Outfit, sans-serif';
+      ctx.font = "400 30px 'Didact Gothic', sans-serif";
       ctx.textAlign = 'center';
       ctx.fillText(`Figura que aparece: ${ficha.figura}`, MARGEN + anchoUtil / 2, oy + hMosaico + 12);
       ctx.textAlign = 'left';
@@ -1410,7 +1410,7 @@ function pintarPagina(
         dibujarFormaClave(ctx, entrada.forma, cx + lado / 2, cy + lado / 2, lado * 0.3);
       } else {
         ctx.fillStyle = '#111111';
-        ctx.font = `700 ${tamCelda(lado)}px Andika, sans-serif`;
+        ctx.font = `400 ${tamCelda(lado)}px 'Didact Gothic', sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(entrada.etiqueta, cx + lado / 2, cy + lado / 2 + 2);
@@ -1454,7 +1454,7 @@ function pintarPagina(
       ctx.restore();
     }
     ctx.fillStyle = '#111111';
-    ctx.font = `700 ${Math.round(lado * 0.58)}px Andika, sans-serif`;
+    ctx.font = `400 ${Math.round(lado * 0.58)}px 'Didact Gothic', sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) ctx.fillText(ficha.grilla[r][c], ox + (c + 0.5) * lado, oy + (r + 0.5) * lado + 2);
@@ -1472,7 +1472,7 @@ function pintarPagina(
       ctx.lineWidth = 2.4;
       ctx.strokeRect(lx, ly + 6, 28, 28);
       ctx.fillStyle = '#111111';
-      ajustarFuente(ctx, p.texto.toUpperCase(), 700, 'Andika, sans-serif', 32, wCol - 70, 18);
+      ajustarFuente(ctx, p.texto.toUpperCase(), 400, "'Didact Gothic', sans-serif", 32, wCol - 70, 18);
       ctx.fillText(p.texto.toUpperCase(), lx + 44, ly + 4);
     });
   } else if (ficha.tipo === 'laberinto') {
@@ -1516,7 +1516,7 @@ function pintarPagina(
     const imgMeta = ficha.metaRuta ? imagenes.get(ficha.metaRuta) : undefined;
     if (imgMeta) dibujarImagenAjustada(ctx, imgMeta, fin.x - lado * 0.45, fin.y - lado * 0.45, lado * 0.9, lado * 0.9, true);
     ctx.fillStyle = '#111111';
-    ctx.font = '700 26px Outfit, sans-serif';
+    ctx.font = "400 26px 'Didact Gothic', sans-serif";
     ctx.textAlign = 'left';
     ctx.fillText('ENTRADA', ox, oy - 2 < y ? y : oy - 30);
     ctx.textAlign = 'right';
@@ -1552,7 +1552,7 @@ function pintarPagina(
         ctx.lineWidth = 2.6;
         ctx.strokeRect(bx, yArriba, lado, lado);
         ctx.fillStyle = '#111111';
-        ctx.font = `700 ${Math.round(lado * 0.6)}px Andika, sans-serif`;
+        ctx.font = `400 ${Math.round(lado * 0.6)}px 'Didact Gothic', sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(it.revueltas[k], bx + lado / 2, yArriba + lado / 2 + 2);
@@ -1570,7 +1570,7 @@ function pintarPagina(
     let yIni = y;
     if (ficha.pista) {
       ctx.fillStyle = '#444444';
-      ctx.font = '500 26px Outfit, sans-serif';
+      ctx.font = "400 26px 'Didact Gothic', sans-serif";
       ctx.textAlign = 'left';
       ctx.fillText(`Recuerda: ${ficha.pista}`, MARGEN, yIni);
       yIni += 52;
@@ -1589,13 +1589,13 @@ function pintarPagina(
       const textos = it.partes.filter((q): q is string => q !== null);
       let tam = Math.min(46, Math.max(26, hFila * 0.36));
       const medir = () => {
-        ctx.font = `600 ${tam}px Andika, sans-serif`;
+        ctx.font = `400 ${tam}px 'Didact Gothic', sans-serif`;
         return textos.reduce((a, t) => a + ctx.measureText(t).width, 0) + (it.partes.length - 1) * 16 + huecos * hueco + 56;
       };
       while (medir() > wCol - 24 && tam > 18) tam -= 2;
       let x = x0 + 8;
       ctx.fillStyle = '#777777';
-      ctx.font = '600 22px Outfit, sans-serif';
+      ctx.font = "400 22px 'Didact Gothic', sans-serif";
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillText(`${idx + 1}.`, x, cy);
@@ -1604,7 +1604,7 @@ function pintarPagina(
       for (const parte of it.partes) {
         if (parte !== null) {
           ctx.fillStyle = '#111111';
-          ctx.font = `600 ${tam}px Andika, sans-serif`;
+          ctx.font = `400 ${tam}px 'Didact Gothic', sans-serif`;
           ctx.textAlign = 'left';
           ctx.fillText(parte, x, cy);
           x += ctx.measureText(parte).width + 16;
@@ -1622,7 +1622,7 @@ function pintarPagina(
           }
           if (ficha.conRespuestas) {
             ctx.fillStyle = '#1d4ed8';
-            ctx.font = `700 ${Math.min(tam, it.hueco === 'caja' ? hueco * 0.62 : tam)}px Andika, sans-serif`;
+            ctx.font = `400 ${Math.min(tam, it.hueco === 'caja' ? hueco * 0.62 : tam)}px 'Didact Gothic', sans-serif`;
             ctx.textAlign = 'center';
             ctx.fillText(resp, x + hueco / 2, cy + (it.hueco === 'caja' ? 2 : -2));
             ctx.textAlign = 'left';
@@ -1666,7 +1666,7 @@ function pintarPagina(
       const mostrar = fila.tipo !== 'libre' || ficha.conRespuestas;
       if (mostrar) {
         const tamPx = Math.round(hFila * (fila.tamano === 'grande' ? 0.52 : fila.tamano === 'mediano' ? 0.41 : 0.32));
-        ctx.font = `700 ${tamPx}px ${FUENTE_ESCOLAR}`;
+        ctx.font = `400 ${tamPx}px ${FUENTE_ESCOLAR}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
         const esModelo = fila.tipo === 'modelo' || (fila.tipo === 'libre' && ficha.conRespuestas);
@@ -1748,9 +1748,9 @@ function componerHoja(celdas: HTMLCanvasElement[], formato: FormatoHoja): HTMLCa
 async function prepararFuentes() {
   if (typeof document !== 'undefined' && 'fonts' in document) {
     await Promise.all([
-      document.fonts.load('400 22px Andika'),
-      document.fonts.load('700 40px Andika'),
-      document.fonts.load('600 22px Andika'),
+      document.fonts.load('400 22px \'Didact Gothic\''),
+      document.fonts.load('400 40px \'Didact Gothic\''),
+      document.fonts.load('400 22px \'Didact Gothic\''),
       document.fonts.load('700 30px Outfit'),
       document.fonts.load('600 22px Outfit'),
     ]).catch(() => undefined);
@@ -2028,7 +2028,7 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
   const nombreInst = inst?.nombre ?? inst?.colegio ?? '';
   if (nombreInst) {
     ctx.fillStyle = 'rgba(255,255,255,.85)';
-    ctx.font = `600 ${Math.round(tam * 0.7)}px Andika, sans-serif`;
+    ctx.font = `400 ${Math.round(tam * 0.7)}px 'Didact Gothic', sans-serif`;
     ctx.fillText(nombreInst, m, Math.round(hBanda * 0.72));
   }
 
@@ -2058,7 +2058,7 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
     const cajas = tarjetas.map((tj) => {
       const lineas: { l: string; menor: boolean }[] = [];
       for (const p of tj.parrafos) {
-        ctx.font = `400 ${Math.round(t * (p.menor ? 0.68 : 0.85))}px Andika, sans-serif`;
+        ctx.font = `400 ${Math.round(t * (p.menor ? 0.68 : 0.85))}px 'Didact Gothic', sans-serif`;
         const trozos = p.menor ? [p.t] : envolverLineasKit(ctx, p.t, anchoTxt);
         for (const l of trozos) lineas.push({ l, menor: !!p.menor });
         lineas.push({ l: '', menor: false });
@@ -2108,7 +2108,7 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
     ctx.fillStyle = '#26262b';
     let yy = y + Math.round(t * 2.5) + dy;
     for (const { l, menor } of lineas) {
-      ctx.font = `400 ${Math.round(t * (menor ? 0.68 : 0.85))}px Andika, sans-serif`;
+      ctx.font = `400 ${Math.round(t * (menor ? 0.68 : 0.85))}px 'Didact Gothic', sans-serif`;
       ctx.fillText(l, x0, yy);
       yy += paso;
     }
@@ -2126,7 +2126,7 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
   ctx.stroke();
   dibujarFirma(ctx, firma, W - m, H - Math.round((altoPie - altoFirma(anchoFirmaKit)) / 2), anchoFirmaKit);
   ctx.fillStyle = '#1b5e50';
-  ctx.font = `600 ${Math.round(tam * 0.7)}px Andika, sans-serif`;
+  ctx.font = `400 ${Math.round(tam * 0.7)}px 'Didact Gothic', sans-serif`;
   ctx.textBaseline = 'middle';
   ctx.fillText('Este kit trae: esta guía, la ficha de clase y la ficha de la casa', m, H - Math.round(altoPie / 2));
   return c;

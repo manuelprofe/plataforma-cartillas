@@ -1,5 +1,5 @@
 // Entrada unificada del estudiante y la familia: la casa del niño.
-// Aspecto infantil (Andika en títulos y textos, colores alegres sobre crema, tarjetas grandes
+// Aspecto infantil (Didact Gothic en títulos y textos, colores alegres sobre crema, tarjetas grandes
 // tipo miniatura de video que dicen su nombre en voz alta al tocarlas y pelota rebotando sin
 // accesorios). Abajo vive la puerta sostenida "Para la familia" hacia la zona sobria de adultos.
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';

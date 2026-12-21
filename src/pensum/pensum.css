@@ -23,10 +23,10 @@
   .pensum__unidad dl { grid-template-columns: 9rem 1fr; font-size: 10.5pt; }
 }
 
-/* Pantallas del Pensum (bocetos 4 y 5 aprobados): poco texto, tarjetas e íconos grandes, Andika normal y Outfit medio. */
+/* Pantallas del Pensum (bocetos 4 y 5 aprobados): poco texto, tarjetas e íconos grandes, Didact Gothic normal y Outfit medio. */
 .solo-imprimir { display: none; }
 @media print { .solo-imprimir { display: grid; } }
-.pensum__pantalla { display: grid; gap: var(--e-3); max-width: 560px; margin-inline: auto; font-family: 'Andika', system-ui, sans-serif; font-weight: 400; }
+.pensum__pantalla { display: grid; gap: var(--e-3); max-width: 560px; margin-inline: auto; font-family: 'Didact Gothic', system-ui, sans-serif; font-weight: 400; }
 .pensum__biblioteca { justify-self: start; }
 .pensum__titulo { margin: 0; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 1.9rem; color: var(--a-tinta, #1f3866); }
 .pensum__subtitulo { margin: 0; font-size: 1rem; color: #e0457b; font-weight: 400; }

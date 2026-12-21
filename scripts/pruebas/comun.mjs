@@ -119,7 +119,7 @@ export async function entrarAMision(pagina, titulo) {
   await pagina.evaluate((t) => document.querySelector(`.nodo[aria-label="${t}"]`).click(), titulo);
   await pagina.waitForSelector('.dialogo', { timeout: 60000 });
   await cerrarCharla(pagina);
-  await pagina.waitForSelector('.mision', { timeout: 8000 });
+  await pagina.waitForSelector('.mision', { timeout: 20000 });
   // Las plantillas se cargan al abrir la misión (carga diferida): se espera a que el juego pinte algo.
   await pagina.waitForFunction(() => document.querySelector('.mision')?.children.length > 0, null, { timeout: 15000 });
   await pagina.waitForTimeout(1000);

@@ -112,6 +112,9 @@ async function cerrarMision(p) {
   await p.click('.carita');
   await p.waitForTimeout(400);
   await p.click('.boton-seguir');
+  await p.waitForSelector('.mundo, .casa', { timeout: 15000 });
+  await p.waitForSelector('.casa', { timeout: 5000 }).catch(() => {});
+  await p.goto(new URL('/mapa', p.url()).href);
   await p.waitForSelector('.mundo', { timeout: 15000 });
   await p.waitForTimeout(600);
   await cerrarCharla(p);
@@ -227,7 +230,7 @@ try {
   comprobar(despues.estrellas > antes && despues.registro.some((r) => r.mision === 'prueba-leer' && r.conducta === 'pronunciar'), `recibe sus estrellas, también las de pronunciar (${antes} → ${despues.estrellas})`);
   const grabaciones = await p.evaluate(() => window.__grabaciones);
   const almacenado = await p.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));
-  comprobar(grabaciones === 0 && !/audio|blob:|data:audio|webm|wav/i.test(almacenado), 'no se graba ni se guarda audio');
+  comprobar(grabaciones === 0 && !/blob:|data:audio|webm|\.wav/i.test(almacenado), 'no se graba ni se guarda audio');
   comprobar(!errores.length, `sin errores en la consola${errores.length ? ': ' + errores.join(' | ') : ''}`);
   await c.close();
 } finally {

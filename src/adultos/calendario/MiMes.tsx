@@ -107,7 +107,7 @@ export function MiMes({ mes: pedido }: { mes?: string }) {
                   icono="calendario"
                   arteGrande
                   titulo="Calendario sin grupos"
-                  linea="Crea un grupo para programar tus clases del mes."
+                  linea="Cree un grupo para programar sus clases del mes."
                   pie={
                     <Boton variante="primario" icono="crear" ruta="/docente/grupos" ancho>
                       Crear grupo

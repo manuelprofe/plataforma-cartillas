@@ -47,7 +47,7 @@ function MiDiaSinGrupos() {
           icono="buzon"
           arteGrande
           titulo="Activa Mi día y buzón"
-          linea="Crea tu grupo para definir horario, uniformes y mensajes."
+          linea="Cree su grupo para definir horario, uniformes y mensajes."
           pie={
             <Boton variante="primario" icono="crear" ruta="/docente/grupos">
               Crear grupo
@@ -183,7 +183,7 @@ export function PanelMiDia({
             icono="buzon"
             arteGrande
             titulo="Aún no está activo"
-            linea="Esta función se activará pronto en tu colegio."
+            linea="Esta función se activará pronto en su colegio."
           />
         </TableroWidgets>
       ) : (

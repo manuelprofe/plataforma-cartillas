@@ -80,7 +80,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                     ilustracion="grupo"
                     icono="grupos"
                     arteGrande
-                    titulo="Crea tu primer grupo"
+                    titulo="Cree su primer grupo"
                     linea="Cree el código del salón en un minuto."
                     pie={
                       <Boton
@@ -153,7 +153,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
               {mostrarCrear && (
                 <HojaLateral
                   titulo="Crear grupo"
-                  subtitulo="Genera el código para tus niños"
+                  subtitulo="Genera el código para sus niños"
                   alCerrar={() => setMostrarCrear(false)}
                 >
                   <FormGrupo sinRed={sinRed} />

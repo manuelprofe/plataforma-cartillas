@@ -1,6 +1,6 @@
 // Prueba del Panel del profe "Hoy" (ficha docs/fichas/panel-hoy.md, migración 022, rediseño E20/E20b).
 // Comprueba a 390 px, 1280 px y 1440 px sin salir a la red (Supabase simulado):
-//   1. Botones fijos abajo en celular (Hoy, Grupo, Planear, Más) y en PC menú lateral + "Tu día" a la izquierda.
+//   1. Botones fijos abajo en celular (Hoy, Grupo, Planear, Más) y en PC menú lateral + "Su día" a la izquierda.
 //   2. Buscador único sin internet (niño, herramienta, guía de Goma), tarjeta "Sigue ahora" con hoja de clase,
 //      widgets de resumen ("Falta por hacer" con hoja lateral y "Mi grupo") y "Tres tiempos de la clase".
 //   3. Cuadrícula de pelotas sincronizadas desde estudiantes.pelota; hoja rápida (<= 2 toques) con caritas
@@ -14,7 +14,7 @@
 // Cambios del rediseño respecto a la versión anterior (funciones retiradas o movidas):
 //   - La tarjeta desplegable/lateral "Brújula del profe" (`summary.hoy-brujula-desplegable__resumen` / `.hoy-brujula`)
 //     y el "consejo diario de Goma con aviso de buzón pendiente" fueron reemplazados por la sección
-//     "Tres tiempos de la clase" (1. Inicio, 2. Desarrollo, 3. Cierre) y el panel lateral izquierdo "Tu día" (`.hoy-dia`).
+//     "Tres tiempos de la clase" (1. Inicio, 2. Desarrollo, 3. Cierre) y el panel lateral izquierdo "Su día" (`.hoy-dia`).
 //   - Las 4 tarjetas KPI (`.hoy-kpis`) fueron reemplazadas por los 2 widgets de resumen ("Falta por hacer" y "Mi grupo");
 //     las hojas de Tareas sin hacer y Buzón de familias se abren desde la hoja lateral de "Falta por hacer".
 //   - "Proyectar" pasó de `.hoy-clase-panel` a la hoja lateral de "Abrir clase" (`.hoy-sigue__tarjeta` -> "Proyectar").
@@ -379,7 +379,7 @@ try {
     await c.close();
   }
 
-  // 2. PC 1280 px y 1440 px: menú lateral, "Tu día" a la izquierda, "Tres tiempos de la clase" y contenido usando >= 85 % del ancho.
+  // 2. PC 1280 px y 1440 px: menú lateral, "Su día" a la izquierda, "Tres tiempos de la clase" y contenido usando >= 85 % del ancho.
   {
     const base = nuevaBase();
     const { c, p, errores } = await abrirDocente(navegador, base, { ancho: 1280, alto: 840 });
@@ -391,7 +391,7 @@ try {
     const navItems = await p.locator('nav.pestanas a:visible').allInnerTexts();
     comprobar(
       cajaDia && cajaPrinc && cajaPrinc.x >= cajaDia.x + cajaDia.width - 10,
-      `PC 1280: columna "Tu día" a la izquierda del tablero principal (día x=${Math.round(cajaDia?.x ?? 0)} w=${Math.round(cajaDia?.width ?? 0)}, principal x=${Math.round(cajaPrinc?.x ?? 0)})`,
+      `PC 1280: columna "Su día" a la izquierda del tablero principal (día x=${Math.round(cajaDia?.x ?? 0)} w=${Math.round(cajaDia?.width ?? 0)}, principal x=${Math.round(cajaPrinc?.x ?? 0)})`,
     );
     comprobar(!navItems.includes('Más') && navItems.includes('Hoy') && navItems.includes('Biblioteca') && navItems.includes('Informe'), `PC 1280: menú lateral completo (${navItems.join(', ')})`);
     await foto(p, '05-hoy-1280');

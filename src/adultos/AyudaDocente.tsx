@@ -230,7 +230,7 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
           alTocar={() => setHoja('pasos')}
         />
 
-        <Widget cols={6} icono="escudo" titulo="Si pasa esto en el salón" linea="Toca un caso para ver la solución">
+        <Widget cols={6} icono="escudo" titulo="Si pasa esto en el salón" linea="Toque un caso para ver la solución">
           <div className="ayuda-salon-grid">
             {casosSalon.map((c) => (
               <button
@@ -366,7 +366,7 @@ export function AyudaDocente({ sinRed }: { sinRed: boolean }) {
           {errorGuia ? (
             <Vacio
               titulo="No se cargaron las preguntas"
-              texto={sinRed ? 'Sin conexión y sin copia guardada.' : 'Intenta cargar de nuevo.'}
+              texto={sinRed ? 'Sin conexión y sin copia guardada.' : 'Intente cargar de nuevo.'}
             >
               <Boton variante="primario" onClick={() => setIntentoGuia((v) => v + 1)}>
                 Reintentar

@@ -894,10 +894,10 @@ function HoyContenido({
 
       <div className={sinGrupos ? 'hoy-tablero hoy-tablero--sin-grupos' : 'hoy-tablero'}>
         {!sinGrupos && (
-          <aside className="hoy-dia" aria-label="Tu día">
+          <aside className="hoy-dia" aria-label="Su día">
             <div className="hoy-dia__cabeza">
               <div>
-                <h2 className="h3">Tu día</h2>
+                <h2 className="h3">Su día</h2>
                 <p className="meta">{bloquesHoy.length > 0 ? `${bloquesHoy.length} ${bloquesHoy.length === 1 ? 'clase hoy' : 'clases hoy'}` : 'Sin horario aún'}</p>
               </div>
               <button
@@ -962,11 +962,11 @@ function HoyContenido({
                     ilustracion="grupo"
                     icono="grupos"
                     arteGrande
-                    titulo="Crea tu primer grupo"
+                    titulo="Cree su primer grupo"
                     linea="Reciba el código del salón, agregue a los niños con su primer nombre o apodo e imprima sus tarjetas."
                     pie={
                       <Boton variante="primario" icono="crear" ruta="/docente/grupos" ancho>
-                        Crea tu primer grupo
+                        Cree su primer grupo
                       </Boton>
                     }
                   />

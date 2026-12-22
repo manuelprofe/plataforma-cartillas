@@ -355,13 +355,13 @@ function Inicio() {
     ? ultimoGuardado.titulo
     : primerTema
       ? primerTema.nombre
-      : 'Abre el pensum para elegir un tema';
+      : 'Abra el pensum para elegir un tema';
 
   return (
     <div className="bib-pagina">
       <Encabezado
         titulo="Biblioteca"
-        meta="Pensum, recursos, estrategias, fichas y tus materiales guardados"
+        meta="Pensum, recursos, estrategias, fichas y sus materiales guardados"
         ilustracion="biblioteca"
       />
       <EstanteBiblioteca />
@@ -434,7 +434,7 @@ function Inicio() {
           cols={2}
           icono="imprimir"
           titulo="Armar ficha"
-          linea="Crea una ficha lista para imprimir"
+          linea="Cree una ficha lista para imprimir"
           ruta={RUTA_FICHAS}
         />
 
@@ -444,7 +444,7 @@ function Inicio() {
           icono="marcador"
           titulo="Guardados"
           dato={guardados.length}
-          linea={guardados.length === 0 ? 'Guarda recursos para verlos sin red' : 'Materiales guardados en este aparato'}
+          linea={guardados.length === 0 ? 'Guarde recursos para verlos sin red' : 'Materiales guardados en este aparato'}
           alTocar={() => document.getElementById('bib-seccion-guardados')?.scrollIntoView({ behavior: 'smooth' })}
         />
 

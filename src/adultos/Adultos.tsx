@@ -528,7 +528,7 @@ function Invitacion({ cuenta }: { cuenta: Estado }) {
   return (
     <FormClave
       titulo={`Le damos la bienvenida, ${cuenta.perfil.nombre}`}
-      texto={`Entra como ${NOMBRE_ROL[cuenta.perfil.rol].toLowerCase()}${correo ? ` con ${correo}` : ''}, así que cree su contraseña para las próximas veces.`}
+      texto={`Entró como ${NOMBRE_ROL[cuenta.perfil.rol].toLowerCase()}${correo ? ` con ${correo}` : ''}, así que cree su contraseña para las próximas veces.`}
       boton="Guardar y entrar"
       alGuardar={() => navegar(INICIO[cuenta.perfil.rol], true)}
     />
@@ -866,7 +866,7 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
             icono="uso"
             arteGrande
             titulo="Informe de periodo"
-            linea="Crea un grupo para ver el avance e imprimir."
+            linea="Cree un grupo para ver el avance e imprimir."
             pie={
               <Boton variante="primario" icono="crear" ruta="/docente/grupos">
                 Crear grupo

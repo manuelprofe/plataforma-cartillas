@@ -2910,7 +2910,7 @@ export function ArmadorFichas() {
                     <CasillaFicha
                       id="opt-autoeval"
                       etiqueta="Franja de autoevaluación (caritas)"
-                      detalle="Agrega tres caritas al pie para que el niño marque cómo le fue."
+                      detalle="Agregue tres caritas al pie para que el niño marque cómo le fue."
                       marcado={opciones.conAutoevaluacion}
                       alCambiar={(v) => cambiarOpcion('conAutoevaluacion', v)}
                     />

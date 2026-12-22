@@ -268,9 +268,9 @@ try {
     const { c, p, errores } = await abrir(navegador, base);
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
-    await p.waitForSelector('text="Crea tu primer grupo" >> nth=0');
+    await p.waitForSelector('text="Cree su primer grupo" >> nth=0');
     await foto(p, '07-sin-grupos-390');
-    await p.click('text="Crea tu primer grupo" >> nth=-1');
+    await p.click('text="Cree su primer grupo" >> nth=-1');
     await p.waitForSelector('h1:has-text("Mis grupos")');
     // La lista llega después del título: se espera a que cargue antes de leerla.
     await p.waitForSelector('text=Todavía no tiene grupos').catch(() => {});

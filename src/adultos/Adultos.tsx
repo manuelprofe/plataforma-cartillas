@@ -6,7 +6,7 @@ import { dibujo, NOMBRE } from '../marca';
 import { lazy, StrictMode, Suspense, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, MATERIAS_INFO, Panel, TableroWidgets, Widget, type Seccion } from './base';
+import { Boton, Cascaron, Encabezado, Enlace, Fila, MATERIAS_INFO, Panel, TableroWidgets, Widget, type Seccion } from './base';
 import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, limpiarCodigoRegistro, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
@@ -949,17 +949,6 @@ function DocenteMas() {
   );
 }
 
-/** Sección todavía sin contenido: su título y el hueco donde caerá. */
-function SeccionVacia({ titulo, hueco, texto, volver, ilustracion }: { titulo: string; hueco: string; texto?: string; volver?: { ruta: string; etiqueta: string }; ilustracion?: string }) {
-  useTitulo(titulo);
-  return (
-    <>
-      <Encabezado titulo={titulo} volver={volver} ilustracion={ilustracion} />
-      <Hueco titulo={hueco} texto={texto} />
-    </>
-  );
-}
-
 // ---------------------------------------------------------------- Coordinador (/colegio)
 
 const COLEGIO: Seccion[] = [
@@ -1066,26 +1055,18 @@ const PLATAFORMA: Seccion[] = [
   { ruta: '/plataforma/tablero', etiqueta: 'Tablero', icono: 'uso' },
   { ruta: '/plataforma/uso', etiqueta: 'Uso', icono: 'buscar' },
   { ruta: '/plataforma/cartillas', etiqueta: 'Cartillas', icono: 'cartillas' },
-  { ruta: '/plataforma/documentos', etiqueta: 'Documentos', icono: 'documento' },
   { ruta: '/plataforma/cuentas', etiqueta: 'Cuentas', icono: 'cuenta' },
-  { ruta: '/plataforma/piloto', etiqueta: 'Piloto', icono: 'descargar' },
 ];
-
-const PAGINAS_PLATAFORMA: Record<string, { titulo: string; hueco: string; texto?: string }> = {
-  documentos: { titulo: 'Documentos de plataforma', hueco: 'Aquí irán los documentos de la plataforma', texto: 'Autorización base, instrucciones de la tarjeta y ayuda.' },
-  piloto: { titulo: 'Datos del piloto', hueco: 'Aún no hay datos para exportar', texto: 'El resumen se descargará sin apodos.' },
-};
 
 function Plataforma({ resto, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
   useEffect(iniciarColaEscala, []);
   const [seccion = '', id] = resto;
-  const datos = PAGINAS_PLATAFORMA[seccion];
   const activa = seccion === '' || seccion === 'colegios' ? '/plataforma' : `/plataforma/${seccion}`;
-  const propia = datos ? null : <PaginaDueno seccion={seccion} id={id} sinRed={sinRed} />;
+  const propia = <PaginaDueno seccion={seccion} id={id} sinRed={sinRed} />;
   const valida = seccion === '' || seccion === 'tablero' || seccion === 'uso' || seccion === 'cuentas' || seccion === 'cartillas' || (seccion === 'colegios' && id);
   return (
     <Cascaron inicio="/plataforma" fin={BOTON_SALIR} aviso={sinRed && <AvisoSinRed texto={SIN_RED_LECTURA} />} secciones={PLATAFORMA} activa={activa} nombre="Secciones de la plataforma">
-      {datos ? <SeccionVacia {...datos} /> : valida ? propia : <AlInicio ruta="/plataforma" />}
+      {valida ? propia : <AlInicio ruta="/plataforma" />}
     </Cascaron>
   );
 }

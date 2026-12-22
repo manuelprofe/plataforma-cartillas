@@ -35,7 +35,7 @@ function problema(cuerpo) {
   return null;
 }
 
-const servidor = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PUERTO), '--strictPort'], { stdio: 'ignore', env: { ...process.env, VITE_USO_ANONIMO_PRUEBA: '1' } });
+const servidor = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PUERTO), '--strictPort'], { stdio: 'ignore', env: { VITE_SUPABASE_URL: 'https://prueba.invalid', VITE_SUPABASE_CLAVE_PUBLICA: 'clave-de-prueba', ...process.env, VITE_USO_ANONIMO_PRUEBA: '1' } });
 for (let i = 0; i < 80; i++) { try { if ((await fetch(BASE)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 250)); }
 const navegador = await chromium.launch();
 try {

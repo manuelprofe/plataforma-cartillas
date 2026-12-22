@@ -3,7 +3,7 @@
 .pensar__aro { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 6px solid #ffd23f; box-shadow: 0 4px 0 #c9a100; animation: pensar-pulso 1s ease-in-out infinite; }
 .pensar__aro b { font: 800 40px/1 var(--f-nino, Outfit, sans-serif); color: #3a2a00; }
 .pensar__txt { font: 800 30px var(--f-nino, Outfit, sans-serif); color: #1f3866; text-shadow: 0 2px 0 #fff; }
-.pensar__ya { font: 700 20px var(--f-nino, Outfit, sans-serif); padding: 12px 20px; min-height: 52px; border-radius: 16px; border: 0; background: #1b5e50; color: #fff; cursor: pointer; }
+.pensar__ya { font: 700 20px var(--f-nino, Outfit, sans-serif); padding: 12px 20px; min-height: 56px; border-radius: 16px; border: 0; background: #1b5e50; color: #fff; cursor: pointer; }
 @keyframes pensar-pulso { 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .pensar__aro { animation: none; } }
 

@@ -34,8 +34,10 @@ for (const ancho of [360, 1366]) {
   const c = await nav.newContext({ viewport: { width: ancho, height: ancho > 800 ? 768 : 740 }, serviceWorkers: 'block' });
   await simularSupabase(c);
   console.log('ancho', ancho);
-  for (const j of juegos) {
-    if (['plataformas', 'saltar'].includes(j.plantilla)) continue; // juegos de movimiento, sin respuestas en fila
+  // Seis pestañas a la vez: son muchos juegos y ninguno depende de otro.
+  const cola = [...juegos];
+  const probar = async (j) => {
+    if (['plataformas', 'saltar'].includes(j.plantilla)) return; // juegos de movimiento, sin respuestas en fila
     const t0 = Date.now();
     const p = await c.newPage();
     try {
@@ -59,7 +61,8 @@ for (const ancho of [360, 1366]) {
     } catch (e) { fallos.push(`${ancho} ${j.cartilla}/${j.id}: la página se cerró (${String(e).split('\n')[0].slice(0, 60)})`); }
     await p.close().catch(() => {});
     if (process.env.VERBOSO) console.log(`  ${j.plantilla} ${j.id} ${Date.now() - t0} ms`);
-  }
+  };
+  await Promise.all(Array.from({ length: 6 }, async () => { while (cola.length) await probar(cola.shift()); }));
   await c.close();
 }
 await nav.close(); servidor.kill?.();

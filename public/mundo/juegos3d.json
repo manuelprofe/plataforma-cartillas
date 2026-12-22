@@ -4907,15 +4907,15 @@
       ]
     },
     {
-      "id": "mision:carrera-primero-sumas-rio",
+      "id": "mision:golf-primero-sumas",
       "tipo": "mision",
-      "titulo": "Puente de sumas",
+      "titulo": "Minigolf de sumas",
       "materia": "Matemáticas",
       "grado": 1,
       "periodo": 1,
       "tema": "U2 · Juntar, quitar y completar",
-      "descripcion": "Suma despacio junto al río y cruza por el resultado correcto.",
-      "icono": "carrera_carriles",
+      "descripcion": "Suma, elige la bandera y golpea la pelota.",
+      "icono": "golf_cuaderno",
       "parametros": [
         {
           "clave": "desde",
@@ -4935,24 +4935,24 @@
         },
         {
           "clave": "retos",
-          "etiqueta": "Número de retos",
+          "etiqueta": "Número de hoyos",
           "tipo": "numero",
           "min": 3,
-          "max": 12,
-          "valorPorDefecto": 6
+          "max": 9,
+          "valorPorDefecto": 5
         }
       ]
     },
     {
-      "id": "mision:carrera-tercero-tablas-bosque",
+      "id": "mision:golf-segundo-restas",
       "tipo": "mision",
-      "titulo": "Sendero de tablas",
+      "titulo": "Golpes de restas",
       "materia": "Matemáticas",
-      "grado": 3,
-      "periodo": 2,
-      "tema": "U3 · Multiplicación",
-      "descripcion": "Rueda por el bosque andino con las tablas del 2, 5 y 10.",
-      "icono": "carrera_carriles",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U2 · Sumas y restas llevando",
+      "descripcion": "Resta, elige la bandera y esquiva el borrador.",
+      "icono": "golf_cuaderno",
       "parametros": [
         {
           "clave": "desde",
@@ -4972,24 +4972,24 @@
         },
         {
           "clave": "retos",
-          "etiqueta": "Número de retos",
+          "etiqueta": "Número de hoyos",
           "tipo": "numero",
           "min": 3,
-          "max": 12,
-          "valorPorDefecto": 6
+          "max": 9,
+          "valorPorDefecto": 5
         }
       ]
     },
     {
-      "id": "mision:carrera-tercero-ingles-paramo",
+      "id": "mision:golf-tercero-ingles",
       "tipo": "mision",
-      "titulo": "Ruta de palabras",
+      "titulo": "Park Golf in English!",
       "materia": "Inglés",
       "grado": 3,
-      "periodo": 3,
-      "tema": "P3 · Cuido mi ciudad",
-      "descripcion": "Escucha a Postal y cruza la puerta de cada palabra en inglés.",
-      "icono": "carrera_carriles",
+      "periodo": 2,
+      "tema": "P2 · Cumplo mis deberes",
+      "descripcion": "Mira el dibujo y busca su palabra en inglés.",
+      "icono": "golf_cuaderno",
       "parametros": [
         {
           "clave": "desde",
@@ -5009,11 +5009,85 @@
         },
         {
           "clave": "retos",
-          "etiqueta": "Número de retos",
+          "etiqueta": "Número de hoyos",
           "tipo": "numero",
           "min": 3,
-          "max": 12,
-          "valorPorDefecto": 6
+          "max": 9,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:golf-cuarto-tablas-recta",
+      "tipo": "mision",
+      "titulo": "Tablas y recta numérica",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U1 · Naturales y operaciones",
+      "descripcion": "Multiplica y calcula hasta dónde llega la pelota.",
+      "icono": "golf_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 50,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de hoyos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 9,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:golf-quinto-fracciones",
+      "tipo": "mision",
+      "titulo": "Fracciones y distancias",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U3 · Fracciones y decimales",
+      "descripcion": "Lee fracciones y llévalas a la recta.",
+      "icono": "golf_cuaderno",
+      "parametros": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "numero",
+          "min": 0,
+          "max": 50,
+          "valorPorDefecto": 1
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "Hasta",
+          "tipo": "numero",
+          "min": 5,
+          "max": 100,
+          "valorPorDefecto": 20
+        },
+        {
+          "clave": "retos",
+          "etiqueta": "Número de hoyos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 9,
+          "valorPorDefecto": 5
         }
       ]
     },
@@ -8295,14 +8369,14 @@
       ]
     },
     {
-      "id": "minijuego:carrera_carriles",
+      "id": "minijuego:golf_cuaderno",
       "tipo": "minijuego",
-      "titulo": "Carrera de Carriles 3D",
+      "titulo": "Golf del Cuaderno 3D",
       "materia": "Matemáticas",
       "grado": 1,
-      "tema": "Decisiones rápidas por carriles",
-      "descripcion": "Cambia de carril en la pista para pasar por la puerta con la solución correcta.",
-      "icono": "carrera_carriles",
+      "tema": "Operaciones y recta numérica",
+      "descripcion": "Elige la bandera con la respuesta y golpea la pelota.",
+      "icono": "golf_cuaderno",
       "parametros": [
         {
           "clave": "desde",
@@ -8322,11 +8396,11 @@
         },
         {
           "clave": "retos",
-          "etiqueta": "Número de retos",
+          "etiqueta": "Número de hoyos",
           "tipo": "numero",
           "min": 3,
-          "max": 12,
-          "valorPorDefecto": 6
+          "max": 9,
+          "valorPorDefecto": 5
         }
       ]
     },

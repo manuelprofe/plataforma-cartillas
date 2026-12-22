@@ -273,19 +273,19 @@ try {
     await foto(p, `${nombre}-menu`);
 
     await p.goto(url('/proyectar/colores/colores-laminas'));
-    await p.waitForSelector('.deck__palabra');
-    comprobar((await p.locator('.deck__palabra').innerText()) === 'red' && (await p.locator('.deck__cuenta').innerText()) === '1 de 10', `${nombre}: lámina 1 de 10 (red)`);
+    await p.waitForSelector('.lamx__palabra');
+    comprobar((await p.locator('.lamx__palabra').innerText()) === 'Red' && (await p.locator('.deck__cuenta').innerText()) === '1 de 10', `${nombre}: lámina 1 de 10 (red)`);
     await foto(p, `${nombre}-lamina`);
     comprobar(await sinDesborde(p) && (await p.evaluate(() => document.querySelector('.deck').scrollHeight <= document.querySelector('.deck').clientHeight + 1)), `${nombre}: lámina sin desbordes`);
     // texto no menor de 28 px a 768 de alto (en la pantalla, no en la ayuda de teclas)
-    const menorTexto = await p.evaluate(() => Math.min(...[...document.querySelectorAll('.deck__palabra, .deck__suena, .deck__btn')].map((e) => parseFloat(getComputedStyle(e).fontSize))));
+    const menorTexto = await p.evaluate(() => Math.min(...[...document.querySelectorAll('.lamx__palabra, .lamx__que, .lamx__frase, .deck__suena, .deck__btn')].map((e) => parseFloat(getComputedStyle(e).fontSize))));
     if (alto >= 768) comprobar(menorTexto >= 20 && (await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.deck__suena')).fontSize))) >= 28, `${nombre}: "Suena" a 28 px o más (controles ${menorTexto}px)`);
     const antes = await p.evaluate(() => window.__sonidos.length);
     comprobar(antes >= 1, `${nombre}: la lámina suena al llegar`);
-    await p.click('.deck__lamina');
+    await p.click('.lamx');
     comprobar((await p.evaluate(() => window.__sonidos.length)) === antes + 1, `${nombre}: tocar la lámina vuelve a sonar`);
     await p.keyboard.press('ArrowRight');
-    comprobar((await p.locator('.deck__cuenta').innerText()) === '2 de 10' && (await p.locator('.deck__palabra').innerText()) === 'blue', `${nombre}: flecha derecha pasa a la 2 (blue)`);
+    comprobar((await p.locator('.deck__cuenta').innerText()) === '2 de 10' && (await p.locator('.lamx__palabra').innerText()) === 'Blue', `${nombre}: flecha derecha pasa a la 2 (blue)`);
     await p.keyboard.press('Space');
     await p.keyboard.press('d');
     comprobar((await p.evaluate(() => window.__sonidos.length)) >= antes + 4, `${nombre}: Espacio (otra vez) y D (despacio) suenan`);
@@ -294,10 +294,10 @@ try {
     comprobar((await menorToque(p, '.deck__btn')) >= (alto >= 768 ? 72 : 56), `${nombre}: controles de ${alto >= 768 ? 72 : 56} px o más`);
     if (alto >= 768 && ancho === 1366) {
       await p.goto(url('/proyectar/numeros/numeros-laminas'));
-      await p.waitForSelector('.deck__palabra');
+      await p.waitForSelector('.lamx__palabra');
       await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
       await p.waitForTimeout(500); await foto(p, `${nombre}-lamina-numero`);
-      comprobar((await p.locator('.deck__lamina .mat-estrellas').count()) === 1 && (await p.locator('.deck__lamina img').count()) === 2, 'lámina de número: numeral, estrellas y mano');
+      comprobar((await p.locator('.lamx__que').innerText()).length > 8 && (await p.locator('.lamx__frase mark').count()) === 1 && (await p.locator('.lamx__dibujos img').count()) >= 1, 'lámina de número: qué es, ejemplo resaltado y dibujo');
     }
     // Esc pide confirmar; "Seguir" cierra
     await p.keyboard.press('Escape');

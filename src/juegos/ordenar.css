@@ -123,7 +123,7 @@
 
 .ordenar__tarjeta--pista {
   box-shadow: 0 6px 0 var(--oro-hondo), 0 0 0 4px var(--oro);
-  animation: brincar 0.9s ease-in-out infinite;
+  animation: brincar 0.9s ease-in-out 3;
 }
 
 @media (prefers-reduced-motion: reduce) {

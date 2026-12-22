@@ -153,7 +153,7 @@
 
 .operacion__opcion--pista {
   box-shadow: 0 7px 0 var(--oro-hondo), 0 0 0 5px var(--oro);
-  animation: brincar 0.9s ease-in-out infinite;
+  animation: brincar 0.9s ease-in-out 3;
 }
 
 .operacion__opcion--bien {

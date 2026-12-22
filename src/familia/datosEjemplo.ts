@@ -85,6 +85,7 @@ export const NOMBRE_MOTOR: Record<string, string> = {
   memoria: 'Parejas y memoria',
   escucha: 'Escuchar y elegir',
   juego3d: 'Juego en el mundo 3D',
+  repaso: 'Repaso',
 };
 
 export function etiquetaMotor(motor: string): string {

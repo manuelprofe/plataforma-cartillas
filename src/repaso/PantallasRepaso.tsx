@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { esIdCartilla } from '../cartillas';
 import { Boton, Hueco } from '../adultos/base';
 import { Cargando, SinRed, Telon } from '../proyectar/Telon';
-import { marcarVista } from '../progreso';
-import { cargarRepaso, vistaRepaso, type Repaso as Datos } from './datos';
+import { marcarVista, perfilActivo } from '../progreso';
+import { rutaRegresoRepaso } from '../familia/puenteJuegos';
+import { cargarRepaso, vistaRepaso, type Repaso as Datos, type ResultadoRepaso } from './datos';
 import { Repaso, type MarcoProps } from './Repaso';
 
 function useRepaso(cartilla: string, tema: string) {
@@ -61,12 +62,23 @@ const volver = () => {
 export function RepasoNino({ cartilla, tema }: { cartilla: string; tema: string }) {
   const valida = esIdCartilla(cartilla);
   const { datos, error } = useRepaso(valida ? cartilla : '', tema);
+  // De tarea (?tarea=<id>): al terminar guarda cuántas salieron a la primera y vuelve a la casa a celebrar.
+  const [tarea] = useState(() => new URLSearchParams(location.search).get('tarea'));
+  const [hecha, setHecha] = useState(false);
+  // Lo que guarda el resultado se trae al abrir: al terminar puede que ya no haya internet.
+  const [guardado] = useState(() => (tarea ? import('../familia/datosFamilia').catch(() => null) : null));
+  const alTerminar = (r: ResultadoRepaso) => {
+    marcarVista(vistaRepaso(cartilla, tema));
+    if (!tarea) return;
+    setHecha(true);
+    void guardado?.then((m) => m?.guardarRepasoDeTarea(perfilActivo(), tarea, r.aciertos, r.total));
+  };
   const salir = (
-    <a className="rep__btn" href={volver()}>
-      Salir
+    <a className={tarea && hecha ? 'rep__btn rep__btn--si' : 'rep__btn'} href={tarea && hecha ? rutaRegresoRepaso(tarea) : volver()}>
+      {tarea && hecha ? 'Tarea lista' : 'Salir'}
     </a>
   );
-  if (datos) return <Repaso datos={datos} cartilla={cartilla} marco={MarcoNino} alTerminar={() => marcarVista(vistaRepaso(cartilla, tema))} salida={salir} cerrar={volver()} />;
+  if (datos) return <Repaso datos={datos} cartilla={cartilla} marco={MarcoNino} alTerminar={alTerminar} salida={salir} cerrar={volver()} />;
   return (
     <div className="telon rep-nino">
       {error ? (

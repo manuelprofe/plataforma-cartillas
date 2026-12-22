@@ -1,26 +1,49 @@
-// Cartillas de 1.° a 5.° sin juegos cortos (sin cartilla.json): el niño ve que su juego está en el mundo 3D y el
+// Cartillas de 1.° a 5.° sin juegos cortos (sin cartilla.json): el niño llega igual a su casa y el
 // grupo del docente abre sin error, con los personajes de la cartilla predeterminada.
 // Uso: `npm run build`, luego `PUERTO=4356 node scripts/pruebas/cartillas-sin-juegos.mjs`.
-import { chromium, servir, URL_APP, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+import { readFileSync } from 'node:fs';
+import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
 
 const fallos = [];
 const comprobar = (ok, t) => { console.log(ok ? 'bien ' : 'FALLA', t); if (!ok) fallos.push(t); };
 const servidor = await servir();
 const nav = await chromium.launch();
 try {
-  // 1. Niño de una cartilla sin juegos cortos (vista previa abierta por ?cartilla=).
+  // 1. Un niño con tarjeta de cada materia y grado llega a su casa y a lo que aprende.
   {
-    const c = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
-    await simularSupabase(c);
-    const p = await c.newPage();
-    await p.goto(new URL('/?cartilla=matematicas-3', URL_APP).href);
-    await p.waitForSelector('.sin-cortos');
-    const texto = await p.locator('.sin-cortos').innerText();
-    comprobar(/mundo 3D/.test(texto) && !/No se pudo/.test(texto), 'el niño de 3.° ve que su juego está en el mundo 3D, sin error');
-    comprobar((await p.locator('.sin-cortos__jugar').getAttribute('href')) === '/mundo/', 'el botón Jugar lleva a /mundo/');
-    const h = await p.locator('.sin-cortos__jugar').boundingBox();
-    comprobar(h.height >= 56, `botón grande (${Math.round(h.height)} px)`);
-    await c.close();
+    const ids = Object.keys(JSON.parse(readFileSync('public/cartillas/repasos.json', 'utf8')));
+    const uno = async (id) => {
+      const c = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await simularSupabase(c);
+      const n = { id: '00000000-0000-0000-0000-00000000aaaa', apodo: 'Ana', avatar: 'tavi', grupo: 'A', cartilla: id, materias: [id], codigo: 'ABCDE', tareas: [] };
+      await c.addInitScript((x) => { localStorage.setItem('pc_perfiles_v1', JSON.stringify([x])); localStorage.setItem('pc_nino_activo_v1', x.id); }, n);
+      const p = await c.newPage();
+      p.setDefaultTimeout(12000);
+      const errores = [];
+      p.on('pageerror', (e) => errores.push(String(e)));
+      let mal = '';
+      try {
+        await p.goto(new URL('/familia', URL_APP).href);
+        await p.locator('.casa__tarjeta--tareas').waitFor();
+        await p.goto(new URL('/familia?aprendo=1', URL_APP).href);
+        await p.locator('.aprendo__repasar').first().waitFor();
+        const rotas = await p.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src));
+        if (rotas.length) mal = `imágenes rotas ${rotas.join(' ')}`;
+      } catch (e) { mal = e.message.split('\n')[0]; await p.screenshot({ path: `${CAPTURAS}/sin-casa-${id}.png` }); }
+      comprobar(!mal && !errores.length, `${id}: el niño llega a su casa y a lo que aprende ${mal} ${errores.join('|')}`);
+      if (id === 'matematicas-2') {
+        await p.goto(new URL('/canciones', URL_APP).href);
+        await p.locator('.sin-cortos').waitFor();
+        const jugar = p.locator('.sin-cortos__jugar');
+        comprobar((await jugar.getAttribute('href')) === '/mundo/' && (await jugar.boundingBox()).height >= 56, 'las pantallas de los juegos viejos mandan al mundo 3D');
+        await p.screenshot({ path: `${CAPTURAS}/sin-cortos.png` });
+        await p.locator('.sin-cortos__casa').click();
+        await p.locator('.casa__tarjeta--tareas').waitFor();
+        comprobar(true, 'y dejan volver a la casa');
+      }
+      await c.close();
+    };
+    await Promise.all([0, 1, 2, 3].map(async () => { for (let id; (id = ids.shift()); ) await uno(id); }));
   }
   // 2. Grupo de 3.° de matemáticas en el panel docente.
   {

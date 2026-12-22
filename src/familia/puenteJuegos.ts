@@ -6,6 +6,7 @@
 import { juegosAbiertos } from '../entrada/Quien';
 import { cartillaDe } from '../perfiles';
 import { INVITADO } from '../progreso';
+import { temaDeTarea } from '../repaso/datos';
 
 /** El juego 3D principal vive dentro de este sitio, en /mundo/ (herramientas/incluir_mundo.mjs). Activado el 17 dic por Manuel. */
 export const URL_JUEGO_3D: string | null = '/mundo/';
@@ -38,6 +39,7 @@ export interface TareaPuente {
 }
 
 export type ResultadoPuente =
+  | { tipo: 'repaso'; url: string }
   | { tipo: 'juego-3d'; url: string }
   | { tipo: 'juego-local' }
   | { tipo: 'mision-local'; misionId: string }
@@ -270,6 +272,14 @@ export function abrirTareaJuego(
     return { tipo: 'juego-3d', url: URL_MUNDO_TAREAS };
   }
 
+  // Repaso de un tema: se abre aquí mismo y, al terminar, guarda sus aciertos en la tarea.
+  const repaso = tarea.motor === 'repaso' ? temaDeTarea(tarea.items) : null;
+  if (repaso) {
+    const url = `/repasar/${repaso.cartilla}/${repaso.tema}?tarea=${encodeURIComponent(tarea.id)}`;
+    location.assign(url);
+    return { tipo: 'repaso', url };
+  }
+
   const esTarea3D = Boolean(tarea.motor && Array.isArray(tarea.items));
   if (esTarea3D && URL_TAREAS_CON_ITEMS) {
     if (!puedeAbrirJuegos()) {
@@ -293,17 +303,22 @@ export function rutaRegresoTareaHecha(tareaId: string): string {
   return `/familia?${params.toString()}`;
 }
 
+/** Regreso de un repaso de tarea: el resultado ya quedó guardado, así que la casa solo lo celebra. */
+export const rutaRegresoRepaso = (tareaId: string) => `${rutaRegresoTareaHecha(tareaId)}&guardada=1`;
+
 /** Lee `?tarea-hecha=<id>` de la URL actual y limpia el parámetro sin recargar la página. */
-export function leerYLimpiarTareaHecha(): string | null {
+export function leerYLimpiarTareaHecha(): { id: string; guardada: boolean } | null {
   try {
     const params = new URLSearchParams(location.search);
     const id = params.get('tarea-hecha')?.trim();
     if (!id) return null;
+    const guardada = params.get('guardada') === '1';
     params.delete('tarea-hecha');
+    params.delete('guardada');
     const restante = params.toString();
     const nuevaUrl = `${location.pathname}${restante ? `?${restante}` : ''}${location.hash}`;
     history.replaceState(history.state, '', nuevaUrl);
-    return id;
+    return { id, guardada };
   } catch {
     return null;
   }

@@ -80,6 +80,22 @@ export async function temasConRepaso(cartilla: string): Promise<string[]> {
   }
 }
 
+/** Una tarea de repaso guarda solo a qué tema va, «cartilla/tema»: el contenido vive en la página. */
+export function temaDeTarea(items: unknown): { cartilla: string; tema: string } | null {
+  const m = Array.isArray(items) ? /^([a-z]+-[0-5])\/([a-z0-9-]{1,40})$/.exec(String(items[0])) : null;
+  return m ? { cartilla: m[1], tema: m[2] } : null;
+}
+
+/** Temas con repaso de una cartilla, con el nombre que ve el docente y en el orden del año. */
+export async function temasRepaso(cartilla: string): Promise<{ id: string; nombre: string }[]> {
+  const con = await temasConRepaso(cartilla);
+  if (!con.length) return [];
+  const r = await fetch(`${rutaCartilla(cartilla)}materiales/indice.json`);
+  if (!r.ok) throw new Error(String(r.status));
+  const { temas } = (await r.json()) as { temas: { id: string; nombre: string }[] };
+  return temas.filter((t) => con.includes(t.id)).map((t) => ({ id: t.id, nombre: t.nombre }));
+}
+
 /** Trae de una vez los dibujos de un repaso o de unas láminas: al pasar de pantalla ya están, aunque el internet falle. */
 export function traerDibujos(rutas: Iterable<string | undefined>) {
   for (const r of new Set(rutas)) if (r) new Image().src = r;

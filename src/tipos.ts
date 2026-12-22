@@ -441,6 +441,8 @@ export interface Cartilla {
   vista?: { tipo: 'camino' | 'biblioteca'; etapas: string[] };
   /** Canciones para escuchar con la letra (pantalla /canciones del niño). */
   canciones?: CancionCartilla[];
+  /** Solo en memoria: la materia no trae juegos cortos y toma prestados los personajes de otra (cartillas.ts). */
+  prestada?: boolean;
 }
 
 /** Una canción del paquete: el audio y su letra con tiempos (canciones/<id>.letra.json). */

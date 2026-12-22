@@ -72,6 +72,7 @@ try {
   await foto(p, '01-grupo-390');
 
   // 2. Dejar una tarea con fecha.
+  await p.getByRole('button', { name: 'Juego de la cartilla' }).click(); // abre en «Repaso de un tema» (tareas-repaso.mjs)
   const opciones = await p.locator('#tarea-juego option').allTextContents();
   comprobar(opciones.length > 5 && opciones.some((o) => o.includes('Matemáticas ·')) && opciones.some((o) => o.includes('Español ·')), `ofrece los juegos de las materias del grado (${opciones.length} opciones)`);
   await p.click('button:has-text("Dejar la tarea")');

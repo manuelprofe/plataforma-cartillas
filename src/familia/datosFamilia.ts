@@ -2,6 +2,7 @@
 // Llama por RPC a las funciones de la migración 024 con la misma sesión anónima del aparato
 // que usa src/nube.ts. Si no hay nube, si el niño es invitado o si la función aún no existe
 // en Supabase, devuelve los datos de respaldo de datosEjemplo.ts sin romper ninguna vista.
+import { temaDeTarea } from '../repaso/datos';
 import { useEffect, useState } from 'react';
 import { ahoraColombia, DIAS_ESCOLARES, esFaltaMigracion, type DatosMiDiaFamilia, type NovedadFamilia } from '../horarioEscolar';
 import { hayNube, sincronizar, type TareaNino } from '../perfiles';
@@ -365,12 +366,13 @@ function normalizarTareas(crudo: unknown): TareaJuego[] {
         ? f.items.map(String)
         : [];
     const es3d = motor === 'juego3d';
+    const repaso = motor === 'repaso' ? temaDeTarea(items) : null;
     return {
       id: String(f.id ?? `tarea-${idx}`),
       titulo: String(f.titulo ?? f.tema ?? `Tarea ${idx + 1}`),
-      materia: es3d ? materiaDeJuego3d(cont.juegoId) : normalizarMateria(f.materia ?? f.cartilla_id),
+      materia: es3d ? materiaDeJuego3d(cont.juegoId) : normalizarMateria(repaso?.cartilla ?? f.materia ?? f.cartilla_id),
       tema: String(f.tema ?? ''),
-      cartilla_id: String(f.cartilla_id ?? f.cartilla ?? ''),
+      cartilla_id: String(repaso?.cartilla ?? f.cartilla_id ?? f.cartilla ?? ''),
       mision_id: f.mision_id ? String(f.mision_id) : null,
       contenido: { motor, items },
       hasta: f.hasta ? String(f.hasta) : null,
@@ -380,6 +382,8 @@ function normalizarTareas(crudo: unknown): TareaJuego[] {
         f.descripcion ??
           (es3d && typeof cont.mensaje === 'string' && cont.mensaje.trim()
             ? cont.mensaje.trim()
+            : repaso
+              ? 'Responde unas preguntas cortas para repasar este tema.'
             : 'Toca el botón verde para abrir esta tarea de tu profe y practicar jugando.'),
       ),
     };
@@ -891,6 +895,13 @@ export async function tareasJuego(
     }
     throw e;
   }
+}
+
+/** Repaso de tarea terminado: primero queda en la cola del aparato y luego sube, así no se pierde si el niño sale enseguida. */
+export function guardarRepasoDeTarea(estudianteId: string, tareaId: string, aciertos: number, total: number): void {
+  marcarTareaHechaEnCache(estudianteId, tareaId);
+  encolarResultadoTarea({ estudianteId, tareaId, aciertos, total });
+  void sincronizarPendientesFamilia().catch(() => undefined);
 }
 
 export async function guardarResultadoTarea(

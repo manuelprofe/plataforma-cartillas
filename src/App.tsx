@@ -14,7 +14,7 @@ import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
 import { Clave } from './entrada/Clave';
 import { Unir } from './entrada/Unir';
 import { Disco, type Paquete } from './entrada/comun';
-import { rutaCartilla } from './cartillas';
+import { rutaCartilla, CARTILLA_PREDETERMINADA, prestarCartilla } from './cartillas';
 import { fijarCartillasEnUso, fijarMomentoSeguro } from './sinConexion';
 import { guardarMisionEnCurso, limpiarMisionEnCurso, rutaRegresoTareaHecha, URL_JUEGO_3D } from './familia/puenteJuegos';
 
@@ -125,12 +125,14 @@ export function App() {
   // Cada niño juega la cartilla de su grupo; el invitado, la predeterminada. Mientras llega la
   // cartilla de quien entra, no se muestra la anterior.
   const cartillaId = cartillaDe(activo);
-  const BASE = rutaCartilla(cartillaId);
   const [cargada, setCargada] = useState<{ id: string; datos: Cartilla } | null>(null);
   const cartilla = cargada?.id === cartillaId ? cargada.datos : null;
+  /** Cartilla sin juegos cortos (sin cartilla.json): sus juegos viven en el mundo 3D. Todo lo demás del niño (su casa,
+   *  tareas, lo que aprende) funciona igual, con los personajes y las frases de la cartilla predeterminada. */
+  const sinCortos = Boolean(cartilla?.prestada);
+  const RUTA = rutaCartilla(cartillaId);
+  const BASE = sinCortos ? rutaCartilla() : RUTA;
   const [fallo, setFallo] = useState(false);
-  /** Cartilla de 1.° a 5.°: no trae juegos cortos (cartilla.json), sus juegos viven en el mundo 3D. */
-  const [sinCortos, setSinCortos] = useState(false);
   // Niño que entró con otra cartilla: se termina su entrada cuando esa cartilla llega.
   const [pendiente, setPendiente] = useState<Cara | null>(null);
   // Entrada con tarjeta: código del QR, caras del grupo y niño que va a escribir su PIN.
@@ -269,19 +271,23 @@ export function App() {
   useEffect(() => {
     let vigente = true;
     setFallo(false);
-    setSinCortos(false);
     const claveCacheCartilla = `cuaderno.familia.cache.cartilla.${cartillaId}`;
     const aplicarCartilla = (c: Cartilla) => {
       // Progreso de antes de la opción B: las misiones de voz ya hechas reciben "pronunciar".
       fijarCartilla(c.id);
       reconocerVoz(c.territorios.flatMap((t) => t.misiones.filter((m) => m.plantilla === 'di-brilla').map((m) => m.id)));
-      configurarVoz(BASE, c.voz);
+      configurarVoz(c.prestada ? rutaCartilla() : RUTA, c.voz);
       setCargada({ id: cartillaId, datos: c });
       traerAvanceDe(activo, c.id);
     };
-    fetch(`${BASE}cartilla.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((c: Cartilla) => {
+    const traer = (base: string): Promise<Cartilla> => fetch(`${base}cartilla.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+    traer(RUTA)
+      .catch((motivo) => {
+        // Sin archivo, el servidor responde 404 o devuelve la página de inicio (no es JSON).
+        if ((motivo === 404 || motivo instanceof SyntaxError) && cartillaId !== CARTILLA_PREDETERMINADA) return traer(rutaCartilla()).then((c) => prestarCartilla(c, cartillaId));
+        throw motivo;
+      })
+      .then((c) => {
         if (!vigente) return;
         try {
           localStorage.setItem(claveCacheCartilla, JSON.stringify(c));
@@ -290,12 +296,8 @@ export function App() {
         }
         aplicarCartilla(c);
       })
-      .catch((motivo) => {
+      .catch(() => {
         if (!vigente) return;
-        if (motivo === 404 || motivo instanceof SyntaxError) {
-          setSinCortos(true);
-          return;
-        }
         try {
           const guardada = localStorage.getItem(claveCacheCartilla);
           if (guardada) {
@@ -315,11 +317,11 @@ export function App() {
     return () => {
       vigente = false;
     };
-  }, [cartillaId, BASE]);
+  }, [cartillaId, RUTA]);
 
   // El service worker guarda para jugar sin red solo las cartillas de los niños de este aparato.
   // Con varias materias en el grupo se guardan todas: en la puerta puede elegir cualquiera sin red.
-  const enUso = [cartillaId, ...perfiles.flatMap((p) => [cartillaDe(p.id), ...materiasDe(p.id)])].join();
+  const enUso = [cartillaId, ...(sinCortos ? [CARTILLA_PREDETERMINADA] : []), ...perfiles.flatMap((p) => [cartillaDe(p.id), ...materiasDe(p.id)])].join();
   useEffect(() => fijarCartillasEnUso(enUso.split(',')), [enUso]);
 
   // Llegó la materia que eligió en la puerta: a su mapa (o a elegir personaje).
@@ -416,7 +418,7 @@ export function App() {
     };
   }, [cartilla]);
 
-  if (sinCortos) {
+  if (sinCortos && ['elegir', 'cine', 'mapa', 'mision', 'canciones'].includes(pantalla.tipo)) {
     return (
       <div className="inicio sin-cortos">
         <p>Los juegos de este grado están en el mundo 3D de Goma.</p>
@@ -425,6 +427,9 @@ export function App() {
             Jugar
           </a>
         )}
+        <button type="button" className="sin-cortos__casa" onClick={() => navegar(RUTAS.familia, true)}>
+          Volver a mi casa
+        </button>
       </div>
     );
   }

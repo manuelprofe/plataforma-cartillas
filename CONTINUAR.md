@@ -4,6 +4,16 @@ Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan
 (`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
+## 22 dic: trabajo autónomo en la rama local `repaso-proyectar` (sin publicar, espera el visto bueno de Manuel)
+- **Urgente de publicar:** desde el 18 dic, un niño con tarjeta de una materia sin juegos cortos (20 de las 24) no llegaba a su casa y solo veía «Los juegos están en el mundo 3D». Ya llega, con personajes prestados de la predeterminada (`prestarCartilla` en `src/cartillas.ts`; prueba `cartillas-sin-juegos.mjs`, que recorre las 24).
+- **Repasos:** 232 temas y 1.858 ejercicios, para proyectar, repasar y **dejar de tarea** (ficha `repaso-tipo-cuaderno.md`, prueba `tareas-repaso.mjs`). Sin migración nueva.
+- **Una sola pantalla de inicio** con Estudiante, Familia, Docente y Coordinación.
+- **Interfaces:** plan de clase con una clase a la vez y guion corto en celular, trato de usted, Armar ficha abre con la recomendada, sin botones repetidos ni notas internas. `album.mjs` recorre las pantallas de adultos.
+- **Fracciones** con dibujo propio (`herramientas/dibujos_fracciones.py`).
+- **Cuidado:** `herramientas/materiales_unidad.py` solo regenera artística; las demás materias se pulieron en el JSON y se perderían.
+- **Dudas para un docente:** tambora del Catatumbo sin fuente, Brisas del Pamplonita como bambuco o himno, «medio peso» en fracciones de 3.°, trozos que no son sílabas en Inglés 4.°, danza de Artística 1.° muy fácil.
+- **Falta:** probar en celular y proyector reales y con niños; después siguen el repaso dentro del mundo 3D y la tienda de Goma.
+
 ## Cierre del 18 dic: pendientes terminados (solo en local, sin publicar)
 - **Unidas en local a la rama del sitio:** `tarea-kit` (fichas sin dibujos repetidos), `tarea-indicadores` (031, interruptor `ENCENDIDO`), `tarea-codigo` (migración 030, 111 comprobaciones, sin aplicar) y `tarea-pruebas` (bocetos del Pensum). Falta la pantalla de ingreso por código y las tarjetas.
 - **Pensum rediseñado** (bocetos 4 y 5): `src/pensum/PaginaPensum.tsx`, prueba `pensum.mjs`.

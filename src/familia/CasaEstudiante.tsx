@@ -192,11 +192,12 @@ export function CasaEstudiante({
 
   // Regreso del juego con ?tarea-hecha=<id>: suena fiesta, Goma celebra, muestra sello y limpia la URL.
   useEffect(() => {
-    const idHecha = leerYLimpiarTareaHecha();
-    if (!idHecha) return;
+    const vuelta = leerYLimpiarTareaHecha();
+    if (!vuelta) return;
+    const idHecha = vuelta.id;
     celebracionAlEntrarRef.current = true;
     let vivo = true;
-    void guardarResultadoTarea(activo, idHecha, 1, 1)
+    void (vuelta.guardada ? Promise.resolve() : guardarResultadoTarea(activo, idHecha, 1, 1).then(() => undefined))
       .catch(() => undefined)
       .then(() => tareasJuego(activo))
       .then((res) => {

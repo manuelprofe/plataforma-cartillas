@@ -1,5 +1,6 @@
 // Dónde vive cada cartilla. Una cartilla es un paquete de datos en public/cartillas/<id>/; el
 // código nunca escribe la ruta a mano: la pide aquí por el id de la cartilla.
+import type { Cartilla } from './tipos';
 
 /** La cartilla que se usa cuando todavía no se sabe la del grupo (la primera de la plataforma). */
 export const CARTILLA_PREDETERMINADA = 'ingles-3';
@@ -12,6 +13,14 @@ export const esIdCartilla = (id: unknown): id is string => typeof id === 'string
 /** Ruta (con barra final) del paquete de una cartilla. Un id raro cae en la predeterminada. */
 export function rutaCartilla(id: string = CARTILLA_PREDETERMINADA): string {
   return `${import.meta.env.BASE_URL}cartillas/${esIdCartilla(id) ? id : CARTILLA_PREDETERMINADA}/`;
+}
+
+const MATERIA_DE: Record<string, string> = { matematicas: 'Matemáticas', espanol: 'Español', ingles: 'Inglés', artistica: 'Artística' };
+
+/** Para una materia sin juegos cortos: personajes y frases de `c`, sin sus juegos, historia ni canciones. */
+export function prestarCartilla(c: Cartilla, id: string): Cartilla {
+  const [materia, grado = ''] = id.split('-');
+  return { ...c, id, materia: MATERIA_DE[materia] ?? c.materia, grado, idiomaVoz: materia === 'ingles' ? c.idiomaVoz : 'es-CO', territorios: c.territorios.slice(0, 1).map((t) => ({ ...t, misiones: [] })), canciones: undefined, cinematicas: undefined, vista: undefined, prestada: true };
 }
 
 /** Lo que la puerta de materias del niño necesita de cada cartilla (sale de juegos.json). */

@@ -7,7 +7,10 @@ import { Icono } from './Icono';
 import { CampoOpciones, Confirmar, textoAccion, useCarga } from './comun';
 import { cartillaDeGrupo, cargarGrupos, hoyCo, type GrupoDoc, type Nino } from './docente';
 import { fechaCorta } from './docenteComun';
-import { abierta, asignarTarea, cargarTareas, quitarTarea, type TareaConAvance } from './tareas';
+import { gradoANumero } from './gradosGrupo';
+import { MATERIAS } from '../pensum/datos';
+import { temasRepaso } from '../repaso/datos';
+import { abierta, asignarRepaso, asignarTarea, cargarTareas, quitarTarea, type TareaConAvance } from './tareas';
 import { rutaCartilla } from '../cartillas';
 import { cargarSala, type CartillaJuegos } from '../sala/Sala';
 
@@ -55,20 +58,20 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
         <div className="panel__relleno">
           <Vacio
             titulo="Todavía no ha dejado tareas"
-            texto="Elija un juego en el formulario de abajo para enviarlo a casa, y aquí verá quién ya lo jugó."
+            texto="Elija un repaso o un juego en el formulario de abajo para enviarlo a casa, y aquí verá quién ya lo hizo."
             personaje={null}
           >
-            {materias.length > 0 && (
+            {(
               <Boton
                 variante="primario"
                 icono="lista"
                 onClick={() => {
-                  const sel = document.getElementById('tarea-juego');
+                  const sel = document.getElementById('tarea-tema') ?? document.getElementById('tarea-juego');
                   sel?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   sel?.focus();
                 }}
               >
-                Elegir un juego
+                Elegir la tarea
               </Boton>
             )}
           </Vacio>
@@ -76,9 +79,9 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
       ) : (
         <ul className="lista">
           {tareas.datos.map((t) => {
-            const j = t.juego3d ? undefined : juegoDe(t);
+            const j = t.juego3d || t.repaso ? undefined : juegoDe(t);
             const c = t.juego3d ? undefined : sala.datos?.find((x) => x.id === t.cartilla_id);
-            const nombre = t.juego3d ? t.juego3d.titulo : (j?.titulo ?? t.mision_id);
+            const nombre = t.juego3d ? t.juego3d.titulo : t.repaso ? t.repaso.titulo : (j?.titulo ?? t.mision_id);
             const vigente = abierta(t, hoy);
             const abiertaAqui = abiertaId === t.id;
             const si = ninos.filter((n) => t.hicieron.includes(n.id));
@@ -87,26 +90,26 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
               <li key={t.id} className="tarea">
                 <button type="button" className="tarea__fila" aria-expanded={abiertaAqui} onClick={() => setAbiertaId(abiertaAqui ? '' : t.id)}>
                   <span className="tarea__dibujo" aria-hidden="true">
-                    {t.juego3d && <Icono nombre="juegos" tam={28} />}
+                    {(t.juego3d || t.repaso) && <Icono nombre={t.repaso ? 'lista' : 'juegos'} tam={28} />}
                     {j?.icono && <img src={rutaCartilla(t.cartilla_id) + j.icono} alt="" width="32" height="32" loading="lazy" />}
                   </span>
                   <span className="fila__texto">
                     <span>{nombre}</span>
                     <span className="meta">
-                      {t.juego3d ? 'Juego 3D · ' : ''}
-                      {c ? `${c.materia} · ` : ''}
+                      {t.juego3d ? 'Juego 3D · ' : t.repaso ? `Repaso · ${materiaDe(t.repaso.cartilla)} · ` : ''}
+                      {c && !t.repaso ? `${c.materia} · ` : ''}
                       {t.hasta ? (vigente ? `entrega ${fechaCorta(t.hasta)}` : `venció el ${fechaCorta(t.hasta)}`) : 'sin fecha de entrega'}
                     </span>
                   </span>
                   <span className={si.length === ninos.length && ninos.length ? 'tarea__cuenta tarea__cuenta--todos' : 'tarea__cuenta'}>
                     {si.length} de {ninos.length}
-                    <span className="meta"> ya la jugaron</span>
+                    <span className="meta"> ya la {t.repaso ? 'hicieron' : 'jugaron'}</span>
                   </span>
                 </button>
                 {abiertaAqui && (
                   <div className="tarea__detalle">
                     <p>
-                      <strong>Ya la jugaron:</strong>{' '}
+                      <strong>Ya la {t.repaso ? 'hicieron' : 'jugaron'}:</strong>{' '}
                       {si.length ? si.map((n) => { const r = t.resultados?.[n.id]; return r ? `${n.apodo} (${r.aciertos} de ${r.total})` : n.apodo; }).join(', ') : 'todavía nadie.'}
                     </p>
                     {no.length > 0 && (
@@ -114,12 +117,19 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
                         <strong>Todavía no:</strong> {no.map((n) => n.apodo).join(', ')}
                       </p>
                     )}
-                    {t.juego3d ? (
+                    {t.repaso ? (
+                      <>
+                        <p className="meta">Muestra cuántas preguntas acertó cada niño a la primera en su mejor intento, entre los que entraron con su código y su PIN.</p>
+                        <Boton icono="proyectar" ruta={`/proyectar/${encodeURIComponent(t.repaso.tema)}/repaso?cartilla=${t.repaso.cartilla}`}>
+                          Repasarlo en clase
+                        </Boton>
+                      </>
+                    ) : t.juego3d ? (
                       <p className="meta">Cuenta lo que los niños hicieron en el juego 3D con su código y su PIN; el resultado muestra los aciertos de su mejor intento.</p>
                     ) : (
                       <p className="meta">Cuenta solo lo jugado desde el {fechaCorta(t.desde)}, con la cuenta del niño, así que lo que hagan sin cuenta no aparece.</p>
                     )}
-                    <Quitar id={t.id} titulo={t.juego3d ? nombre : (j?.titulo ?? 'esta tarea')} sinRed={sinRed} alListo={tareas.recargar} />
+                    <Quitar id={t.id} titulo={t.juego3d || t.repaso ? nombre : (j?.titulo ?? 'esta tarea')} sinRed={sinRed} alListo={tareas.recargar} />
                   </div>
                 )}
               </li>
@@ -127,7 +137,7 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
           })}
         </ul>
       )}
-      {tareas.datos && materias.length > 0 && <DejarTarea grupo={grupo} materias={materias} sinRed={sinRed} alListo={tareas.recargar} />}
+      {tareas.datos && sala.datos && <DejarTarea grupo={grupo} materias={materias} sinRed={sinRed} alListo={tareas.recargar} />}
     </Panel>
   );
 }
@@ -138,7 +148,7 @@ function Quitar({ id, titulo, sinRed, alListo }: { id: string; titulo: string; s
     <>
       <Confirmar
         etiqueta="Quitar la tarea"
-        pregunta={`¿Quitar «${titulo}» de las tareas? Lo que ya jugaron los niños no se borra.`}
+        pregunta={`¿Quitar «${titulo}» de las tareas? Lo que ya hicieron los niños no se borra.`}
         si="Sí, quitar"
         disabled={sinRed}
         alConfirmar={() => {
@@ -151,10 +161,22 @@ function Quitar({ id, titulo, sinRed, alListo }: { id: string; titulo: string; s
   );
 }
 
+const PREFIJO: Record<string, string> = { Matemáticas: 'matematicas', Español: 'espanol', Inglés: 'ingles', Artística: 'artistica' };
+const materiaDe = (cartilla: string) => MATERIAS.find((m) => cartilla.startsWith(`${PREFIJO[m]}-`)) ?? '';
+
 function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; materias: CartillaJuegos[]; sinRed: boolean; alListo: () => void }) {
   const opciones = materias.flatMap((c) => c.juegos.map((j) => ({ valor: `${c.id}/${j.id}`, etiqueta: materias.length > 1 ? `${c.materia} · ${j.titulo}` : j.titulo })));
   const cargaGrupos = useCarga(cargarGrupos, 'grupos');
   const otrosMismoGrado = (cargaGrupos.datos ?? []).filter((g) => g.id !== grupo.id && g.grado === grupo.grado);
+
+  // Repaso: cualquier materia del grado del grupo. Juego: solo si ese grado ya tiene juegos.
+  const propiaId = grupo.cartilla_id ?? '';
+  const grado = /-([0-5])$/.exec(propiaId)?.[1] ?? gradoANumero(grupo.grado ?? '')?.toString();
+  const [clase, setClase] = useState<'repaso' | 'juego'>(pedidoDeSala() || !grado ? 'juego' : 'repaso');
+  const [materia, setMateria] = useState<string>(materiaDe(propiaId) || MATERIAS[0]);
+  const cartillaRepaso = `${PREFIJO[materia]}-${grado}`;
+  const temas = useCarga(async () => (grado ? temasRepaso(cartillaRepaso) : []), `repasos-${cartillaRepaso}`);
+  const [tema, setTema] = useState('');
 
   const [juego, setJuego] = useState(() => (opciones.some((o) => o.valor === pedidoDeSala()) ? pedidoDeSala() : ''));
   const [hasta, setHasta] = useState('');
@@ -193,12 +215,13 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
-    if (!juego) return setEstado({ sinJuego: 'Elija el juego que van a jugar en casa.' });
+    if (clase === 'juego' ? !juego : !tema) return setEstado({ sinJuego: clase === 'juego' ? 'Elija el juego que van a jugar en casa.' : 'Elija el tema que van a repasar en casa.' });
     const [cartilla, mision] = juego.split('/');
-    const etiquetaJuego = opciones.find((o) => o.valor === juego)?.etiqueta ?? mision;
+    const nombreTema = temas.datos?.find((t) => t.id === tema)?.nombre ?? 'Repaso';
+    const etiquetaJuego = clase === 'repaso' ? `Repaso de ${nombreTema}` : (opciones.find((o) => o.valor === juego)?.etiqueta ?? mision);
     setEstado({ enviando: true });
     const resultados = await Promise.allSettled(
-      gruposDestino.map((g) => asignarTarea(g.id, cartilla, mision, hasta || null)),
+      gruposDestino.map((g) => (clase === 'repaso' ? asignarRepaso(g.id, nombreTema.slice(0, 80), cartillaRepaso, tema, hasta || null) : asignarTarea(g.id, cartilla, mision, hasta || null))),
     );
     const exitosos = gruposDestino.filter((_, idx) => resultados[idx].status === 'fulfilled');
     const fallidos = gruposDestino.filter((_, idx) => resultados[idx].status === 'rejected');
@@ -219,6 +242,7 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
         : `Listo: «${etiquetaJuego}» quedó de tarea en ${exitosos.slice(0, -1).map((g) => g.nombre).join(', ')} y ${exitosos[exitosos.length - 1].nombre}.`;
 
     setJuego('');
+    setTema('');
     setHasta('');
     setExtraIds([]);
 
@@ -235,7 +259,29 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
   return (
     <form ref={forma} className="dejar-tarea panel__relleno" id="dejar-tarea" onSubmit={enviar} noValidate>
       <h3 className="h3">Dejar una tarea</h3>
-      <CampoOpciones id="tarea-juego" etiqueta="Juego" valor={juego} alCambiar={(v) => setJuego(v)} opciones={opciones} vacio="Elija un juego" error={estado.sinJuego} />
+      {grado && opciones.length > 0 && (
+        <div className="tarea-rapidas" role="group" aria-label="Qué dejar de tarea">
+          {(['repaso', 'juego'] as const).map((k) => (
+            <button key={k} type="button" className="tarea-chip" aria-pressed={clase === k} onClick={() => { setClase(k); setEstado({}); }}>
+              {k === 'repaso' ? 'Repaso de un tema' : 'Juego de la cartilla'}
+            </button>
+          ))}
+        </div>
+      )}
+      {clase === 'repaso' && grado ? (
+        <>
+          <div className="tarea-rapidas" role="group" aria-label="Materia">
+            {MATERIAS.map((m) => (
+              <button key={m} type="button" className="tarea-chip" aria-pressed={materia === m} onClick={() => { setMateria(m); setTema(''); }}>
+                {m}
+              </button>
+            ))}
+          </div>
+          <CampoOpciones id="tarea-tema" etiqueta="Tema" valor={tema} alCambiar={(v) => { setTema(v); setEstado({}); }} opciones={(temas.datos ?? []).map((t) => ({ valor: t.id, etiqueta: t.nombre }))} vacio={temas.error ? 'No se pudieron cargar los temas' : 'Elija un tema'} error={estado.sinJuego} />
+        </>
+      ) : (
+        <CampoOpciones id="tarea-juego" etiqueta="Juego" valor={juego} alCambiar={(v) => { setJuego(v); setEstado({}); }} opciones={opciones} vacio="Elija un juego" error={estado.sinJuego} />
+      )}
       <div className="campo">
         <label htmlFor="tarea-hasta">Fecha de entrega (si quiere)</label>
         <input id="tarea-hasta" type="date" value={hasta} min={hoy} onChange={(e) => setHasta(e.target.value)} />
@@ -287,7 +333,11 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
           </div>
         </div>
       )}
-      <p className="meta">Al entrar, los niños de {nombresDestino} verán el juego con una mochila, y se abre aunque todavía no hayan llegado a él en el camino.</p>
+      <p className="meta">
+        {clase === 'repaso'
+          ? `Los niños de ${nombresDestino} lo verán en Tareas, con unas ocho preguntas cortas, y usted verá cuántas acertó cada uno a la primera.`
+          : `Al entrar, los niños de ${nombresDestino} verán el juego con una mochila, y se abre aunque todavía no hayan llegado a él en el camino.`}
+      </p>
       <div className="acciones">
         <Boton variante="primario" tipo="submit" icono="lista" disabled={sinRed || estado.enviando}>
           {estado.enviando ? 'Dejando la tarea…' : 'Dejar la tarea'}

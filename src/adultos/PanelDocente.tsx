@@ -390,7 +390,7 @@ function VistaTareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: Ni
     <>
       <Encabezado
         titulo="Tareas"
-        meta={`Juegos para casa · Grupo ${grupo.nombre}`}
+        meta={`Repasos y juegos para casa · Grupo ${grupo.nombre}`}
         volver={{ ruta: rutaGrupo(grupo.id), etiqueta: `Grupo ${grupo.nombre}` }}
       />
       <TareasGrupo grupo={grupo} ninos={ninos} sinRed={sinRed} />
@@ -487,7 +487,7 @@ function Grupo({
           <TarjetaNav ruta={rutaGrupo(grupo.id, '/tarjetas')} icono="imprimir" titulo="Tarjetas" detalle="Imprimir QR y PIN" />
         )}
         {!soloLectura && (
-          <TarjetaNav ruta={rutaGrupo(grupo.id, '/tareas')} icono="mochila" titulo="Tareas" detalle="Juegos para casa" />
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/tareas')} icono="mochila" titulo="Tareas" detalle="Repasos y juegos para casa" />
         )}
         {!soloLectura && (
           <TarjetaNav ruta="/proyectar" icono="proyectar" titulo="Proyectar" detalle="Juegos en el salón" />

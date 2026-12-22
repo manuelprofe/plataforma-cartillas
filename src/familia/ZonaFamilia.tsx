@@ -585,7 +585,8 @@ function BloqueTareasImprimir({
     void cargarTareasJuego(estudianteId)
       .then((res) => {
         if (!vivo) return;
-        setTareas(combinarTareasEstudiante(reales, res.tareas));
+        // El repaso se hace en pantalla: aquí solo van las que tienen hoja para lápiz.
+        setTareas(combinarTareasEstudiante(reales, res.tareas.filter((t) => t.contenido.motor !== 'repaso')));
         setEsEjemplo(res.esEjemplo);
         setCargando(false);
       })

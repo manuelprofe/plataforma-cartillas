@@ -3336,3 +3336,8 @@ img {
 .cierre__guia { width: auto; height: auto; max-width: min(80vw, 360px); max-height: 40dvh; object-fit: contain; }
 .carita { width: 96px; height: 96px; font-size: 3.2rem; }
 .caritas { gap: 14px; }
+
+/* Materia sin juegos cortos: manda al mundo 3D o de vuelta a la casa. */
+.sin-cortos { gap: 16px; padding: 24px; text-align: center; font-size: 20px; }
+.sin-cortos .sin-cortos__jugar { width: auto; height: auto; min-height: 64px; padding: 14px 40px; border-radius: 999px; font-size: 26px; line-height: 1.2; text-decoration: none; }
+.sin-cortos__casa { min-height: 56px; padding: 10px 24px; border: 2px solid #d9cfb4; border-radius: 18px; background: #fff; color: #573600; font: 400 18px / 1.2 var(--f-nino); }

@@ -119,8 +119,8 @@ export interface PalabraFuente {
   en: string;
   es: string;
   suena?: string;
-  /** Ruta relativa dentro del paquete de la cartilla, si existe. */
-  imagenCartilla?: string;
+  // Sin imagen de la cartilla a propósito. Regla de Manuel: lo que se nombra se ve. Las fichas solo usan el dibujo de
+  // línea negra que corresponde a la palabra (dibujos.json), nunca el ícono suelto de la cartilla.
 }
 
 /** Datos vivos del tema seleccionado, cargados desde pensum.json y los paquetes de la cartilla. */

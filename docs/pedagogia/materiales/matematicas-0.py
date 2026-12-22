@@ -441,8 +441,8 @@ TEMAS += [
         "objetivo": "que el niño cuente en voz alta hasta 100 de uno en uno y de diez en diez, y sepa que del 11 al 19 son \"diez y algo más\", con atados de diez palitos y sin tener que escribirlos.",
         "palabras": [
             ("decena", "iconos/1f4ff.svg", "Un collar de diez cuentas: una decena"), ("diez", "iconos/1f51f.svg", "El número diez"),
-            ("once", N(1), "Once se dice \"diez y uno\": un atado de diez y un palito suelto"), ("doce", N(2), "Doce se dice \"diez y dos\": un atado y dos sueltos"),
-            ("trece", N(3), "Trece se dice \"diez y tres\": un atado y tres sueltos"), ("veinte", "iconos/1f51f.svg", "Dos atados de diez: veinte"),
+            ("once", "iconos/tecla-11.svg", "Once se dice \"diez y uno\": un atado de diez y un palito suelto"), ("doce", "iconos/tecla-12.svg", "Doce se dice \"diez y dos\": un atado y dos sueltos"),
+            ("trece", "iconos/tecla-13.svg", "Trece se dice \"diez y tres\": un atado y tres sueltos"), ("veinte", "iconos/tecla-20.svg", "Dos atados de diez: veinte"),
             ("cien", "iconos/1f4af.svg", "Diez atados de diez: cien"),
         ],
         "frases": [

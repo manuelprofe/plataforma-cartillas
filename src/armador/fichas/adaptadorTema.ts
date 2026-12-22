@@ -317,7 +317,6 @@ function extraerCaritas(doc: TemaDoc | null, contexto: ContextoTema): string[] {
 function extraerNotaCasa(
   doc: TemaDoc | null,
   contexto: ContextoTema,
-  baseCartilla: string,
 ): NotaCasaGuia {
   const mat = doc?.materiales.find((m) => m.tipo === 'casa');
   if (mat) {
@@ -331,7 +330,6 @@ function extraerNotaCasa(
         en: b.palabra,
         es: b.es || '',
         suena: b.suena || undefined,
-        imagenCartilla: b.imagen ? baseCartilla + b.imagen : undefined,
       }));
     if (parrafos.length > 0) {
       return {
@@ -452,7 +450,7 @@ export async function adaptarContenidoTema(
   const metasNino = extraerMetasDeGuia(guiaMat, unidad, contexto);
   const explicacionNino = extraerExplicacionDeGuia(guiaMat, contexto);
   const preguntasCaritas = extraerCaritas(doc, contexto);
-  const notaCasa = extraerNotaCasa(doc, contexto, baseCartilla);
+  const notaCasa = extraerNotaCasa(doc, contexto);
   const { itemsPrueba, casillasObservacion } = extraerPrueba(doc, baseCartilla);
 
   return {

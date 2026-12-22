@@ -46,7 +46,7 @@ TEMAS = [
         "objetivo": "que el niño cuente hasta 20 desde cualquier número, lea y escriba esos números, diga cuál va antes y cuál después, compare con mayor, menor e igual, y reconozca para qué sirve un número en su vida.",
         "palabras": [
             ("diez", N(10), "Diez dedos"), ("once", "iconos/1f34e.svg", "Once manzanas: diez y una"), ("quince", "iconos/1f34c.svg", "Quince bananos"),
-            ("veinte", "iconos/1f4af.svg", "El número veinte, dos dieces"), ("antes", "iconos/2b05.svg", "Lo que va antes en la fila"),
+            ("veinte", "iconos/tecla-20.svg", "El número veinte, dos dieces"), ("antes", "iconos/2b05.svg", "Lo que va antes en la fila"),
             ("después", "iconos/27a1.svg", "Lo que va después en la fila"), ("mayor", "iconos/1f4c8.svg", "El que tiene más"),
             ("menor", "iconos/1f4c9.svg", "El que tiene menos"), ("igual", "iconos/2696.svg", "La balanza en equilibrio"),
         ],

@@ -978,12 +978,11 @@ function desordenarVerificado<T>(lista: readonly T[], azar: () => number, clave:
 
 function buscarDibujoParaOracion(oracion: string, contexto: ContextoTema): string | undefined {
   const normOracion = ` ${normalizar(oracion).replace(/[^a-z0-9\s]/g, ' ')} `;
-  // 1) Busca primero entre las palabras del propio tema (que ya traen imagenCartilla o coincidencia).
+  // 1) Busca primero entre las palabras del propio tema (con su dibujo correspondiente).
   for (const p of contexto.palabras) {
     const en = normalizar(p.en);
     const es = normalizar(p.es);
     if ((en && normOracion.includes(` ${en} `)) || (es && normOracion.includes(` ${es} `))) {
-      if (p.imagenCartilla) return p.imagenCartilla;
       const hitObj = OBJETOS_DIBUJO.find(
         (o) => normalizar(o.es) === es || o.clavesEn.some((c) => normalizar(c) === en),
       );

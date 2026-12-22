@@ -273,7 +273,7 @@ function construirEjemploGuia(adaptado: ContenidoTemaAdaptado): EjemploGuia {
       .filter((p) => p.en.trim())
       .slice(0, 3)
       .map((p) => {
-        const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta ?? p.imagenCartilla;
+        const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta;
         return { en: p.en.trim(), es: p.es.trim(), dibujoRuta: ruta };
       });
     if (tarjetas.length > 0) {

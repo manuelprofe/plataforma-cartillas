@@ -40,6 +40,8 @@ function limpiarOracionReal(raw: string): string[] {
     for (const p of partes) {
       if (/\b(?:docente|no se pide|el niño|los niños|en coro|sin exigir|con el gesto)\b/i.test(p)) continue;
       if (/[()]/.test(p)) continue;
+      // Huecos para completar («___») y alternativas con barra no son oraciones para ordenar.
+      if (/_|\//.test(p)) continue;
       const palabras = p.replace(/^[¿¡]+|[.!?]+$/g, '').trim().split(/\s+/).filter(Boolean);
       if (palabras.length < 3 || palabras.length > 9) continue;
       const limpia = /[.!?]$/.test(p) ? p : `${p}.`;
@@ -129,6 +131,13 @@ export function extraerPalabrasDePensum(unidad: Unidad, materia: MateriaFicha): 
   return salida;
 }
 
+/** Fuera de Inglés la palabra ya viene en español, aunque el paquete no llene «es»: así encuentra su dibujo. */
+function enEspanol(palabras: PalabraFuente[], materia: MateriaFicha): PalabraFuente[] {
+  if (materia === 'Inglés') return palabras;
+  // Sin el artículo, para que «el libro» se trace con la L y no con la E.
+  return palabras.map((p) => (p.es.trim() ? p : { ...p, es: p.en.replace(/^(?:el|la|los|las|un|una)\s+/i, '') }));
+}
+
 /** Construye el contexto completo de un tema (palabras reales de materiales, cartilla.json o pensum.json). */
 export async function resolverContextoTema(
   paquete: PaqueteCartillaFichas,
@@ -139,7 +148,6 @@ export async function resolverContextoTema(
     ? pensum.materia
     : 'Matemáticas') as MateriaFicha;
 
-  const baseCartilla = rutaCartilla(pensum.cartilla);
   const palabras: PalabraFuente[] = [];
   const vistos = new Set<string>();
   const oraciones: string[] = [];
@@ -162,7 +170,7 @@ export async function resolverContextoTema(
   const sumarPalabrasDeDoc = (doc: Awaited<ReturnType<typeof cargarTema>> | null) => {
     if (!doc) return;
     // Índice auxiliar desde bloques tipo "palabra" (guía/láminas) para completar traducciones cuando doc.palabras trae es vacío.
-    const extras = new Map<string, { es: string; suena?: string; imagen?: string }>();
+    const extras = new Map<string, { es: string; suena?: string }>();
     for (const mat of doc.materiales ?? []) {
       const bloques = mat.bloques ?? [];
       for (let i = 0; i < bloques.length; i++) {
@@ -174,7 +182,6 @@ export async function resolverContextoTema(
           extras.set(clave, {
             es: b.es?.trim() || previo?.es || '',
             suena: b.suena?.trim() || previo?.suena,
-            imagen: b.imagen?.trim() || previo?.imagen,
           });
         } else if (
           b.tipo === 'titulo' &&
@@ -190,12 +197,10 @@ export async function resolverContextoTema(
     }
     for (const p of doc.palabras) {
       const ex = extras.get(p.en.trim().toLowerCase());
-      const img = p.imagen || ex?.imagen;
       sumarPalabra({
         en: p.en,
         es: p.es?.trim() || ex?.es || '',
         suena: p.suena?.trim() || ex?.suena,
-        imagenCartilla: img ? baseCartilla + img : undefined,
       });
     }
     for (const [clave, ex] of extras) {
@@ -205,7 +210,6 @@ export async function resolverContextoTema(
         en: clave,
         es: ex.es,
         suena: ex.suena,
-        imagenCartilla: ex.imagen ? baseCartilla + ex.imagen : undefined,
       });
     }
   };
@@ -227,7 +231,7 @@ export async function resolverContextoTema(
         unidadId: unidadRel?.id ?? entrada.id,
         idsTema: [entrada.id],
         temasPensum: unidadRel?.temas ?? [entrada.titulo],
-        palabras,
+        palabras: enEspanol(palabras, materia),
         oraciones,
       };
     }
@@ -261,7 +265,6 @@ export async function resolverContextoTema(
               en: p.en,
               es: p.es ?? '',
               suena: p.pronuncia,
-              imagenCartilla: p.icono ? baseCartilla + p.icono : undefined,
             });
           }
         }
@@ -285,7 +288,7 @@ export async function resolverContextoTema(
     unidadId: unidad?.id ?? 'u1',
     idsTema: unidad ? temasListos.filter((t) => t.unidad === unidad.id).map((t) => t.id) : [],
     temasPensum: unidad?.temas ?? [],
-    palabras,
+    palabras: enEspanol(palabras, materia),
     oraciones,
   };
 }

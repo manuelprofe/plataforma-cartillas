@@ -17,7 +17,7 @@ const mezclar = <T,>(l: readonly T[], az: Azar): T[] => {
 // ---------------------------------------------------------------- Sílabas (español)
 const FUERTES = 'aeoáéóíúàèò';
 const esVocal = (c: string) => /[aeiouáéíóúü]/i.test(c);
-const INSEPARABLES = new Set(['pl', 'pr', 'bl', 'br', 'tr', 'dr', 'cl', 'cr', 'gl', 'gr', 'fl', 'fr', 'kl', 'kr', 'ch', 'll', 'rr']);
+const INSEPARABLES = new Set(['pl', 'pr', 'bl', 'br', 'tr', 'dr', 'cl', 'cr', 'gl', 'gr', 'fl', 'fr', 'kl', 'kr', 'ch', 'll', 'rr', 'qu', 'gu']); // «qu» y «gu» con u muda no se separan: blo-ques
 
 /** Separa en sílabas una palabra en español (reglas generales; sirve para las palabras del tema). */
 export function silabas(palabra: string): string[] {

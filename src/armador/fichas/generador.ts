@@ -277,23 +277,15 @@ export function buscarDibujoParaPalabra(en: string | undefined, es: string | und
       if (fr.clavesEn.some((k) => sinPuntuacion(k) === enNorm)) return { ruta: fr.ruta, esDibujoNegro: true };
     }
   }
-  for (const obj of DIBUJOS_OBJETOS) {
-    if (
-      (enNorm && obj.clavesEn.some((k) => sinPuntuacion(k) === enNorm)) ||
-      (esNorm && (normalizar(obj.es) === esNorm || obj.id === esNorm))
-    ) {
-      return { ruta: obj.ruta, esDibujoNegro: true };
-    }
-  }
-  for (const voc of DIBUJOS_VOCALES) {
-    if (
-      (enNorm && voc.clavesEn.some((k) => normalizar(k) === enNorm)) ||
-      (esNorm && (normalizar(voc.es) === esNorm || voc.id === esNorm))
-    ) {
-      return { ruta: voc.ruta, esDibujoNegro: true };
-    }
-  }
-  return null;
+  const catalogo = [...DIBUJOS_OBJETOS, ...DIBUJOS_VOCALES];
+  const esExacto = (es ?? '').trim().toLowerCase().replace(/^(?:el|la|los|las|un|una)\s+/, '');
+  // Primero la clave en inglés; luego el español con sus tildes («papá» no es la «papa»); y sin tildes solo
+  // cuando a la palabra no le puso ninguna quien la escribió («jugó» no es «jugo»).
+  const porEn = enNorm ? catalogo.find((o) => o.clavesEn.some((k) => sinPuntuacion(k) === enNorm)) : undefined;
+  const porEs = esExacto ? catalogo.find((o) => o.es.toLowerCase() === esExacto) : undefined;
+  const sinTildes = esNorm && !/[áéíóú]/.test(esExacto) ? catalogo.find((o) => normalizar(o.es) === esNorm || o.id === esNorm) : undefined;
+  const hallado = porEn ?? porEs ?? sinTildes;
+  return hallado ? { ruta: hallado.ruta, esDibujoNegro: true } : null;
 }
 
 const PALABRAS_EXCLUIDAS_RESPALDO = new Set([
@@ -550,8 +542,6 @@ function generarContarEscribir(contexto: ContextoTema, op: OpcionesFicha): Ficha
   const max = Math.max(3, Math.min(op.rangoMax, 12));
   const min = Math.max(1, Math.min(op.rangoMin, max - 1));
   const cantidad = Math.max(2, Math.min(16, op.cantidad));
-  // Para contar solo sirven dibujos de objetos del catálogo. La imagen de la cartilla puede ser un número
-  // o un ícono (en «Los números del 1 al 10» son teclas con el 1 al 10) y no se usa aquí.
   const delTema = contexto.palabras
     .map((p) => {
       const d = buscarDibujoParaPalabra(p.en, p.es);
@@ -749,10 +739,10 @@ function generarTrazarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaTr
     const delTema = contexto.palabras.find((p) => {
       const es = (p.es ?? '').trim();
       if (!es || normalizar(es).charAt(0) !== min) return false;
-      return Boolean(buscarDibujoParaPalabra(p.en, p.es)?.ruta ?? p.imagenCartilla);
+      return Boolean(buscarDibujoParaPalabra(p.en, p.es));
     });
     if (delTema) {
-      const rutaTema = buscarDibujoParaPalabra(delTema.en, delTema.es)?.ruta ?? delTema.imagenCartilla;
+      const rutaTema = buscarDibujoParaPalabra(delTema.en, delTema.es)?.ruta;
       return {
         mayuscula: may,
         minuscula: min,
@@ -807,7 +797,7 @@ function generarSilabaInicial(contexto: ContextoTema, op: OpcionesFicha): FichaS
     if (!es || /\s/.test(es) || es.length < 3 || /[^a-záéíóúüñ]/.test(es)) continue;
     const sils = silabas(es);
     if (sils.length < 2) continue;
-    const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta ?? p.imagenCartilla ?? '';
+    const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta ?? '';
     const item: CandSilaba = {
       id: `tema-sil-${i}-${normalizar(es)}`,
       ruta,
@@ -1295,7 +1285,7 @@ function generarRelacionar(contexto: ContextoTema, op: OpcionesFicha): FichaRela
       const delTema = contexto.palabras
         .map((p, idx) => {
           const es = (p.es || p.en || '').trim().toLowerCase();
-          const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta ?? p.imagenCartilla;
+          const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta;
           return es && ruta ? { id: `tema-${idx}`, ruta, es } : null;
         })
         .filter((x): x is { id: string; ruta: string; es: string } => Boolean(x));
@@ -1470,11 +1460,13 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
   const azar = crearAzar(op.semilla + 151);
   const grado = contexto.grado;
   const modo = op.modoSecuencia;
+  // Transición: hasta 20, o hasta 10 si el tema es «del 1 al 10».
+  const topeInicial = /\bhasta\s+10\b|\b1\s+al\s+10\b/.test(normalizar([contexto.tituloTema, ...contexto.temasPensum].join(' '))) ? 10 : 20;
 
   if (modo === 'anterior-siguiente') {
     const cuantos = Math.max(2, Math.min(24, op.cantidad || (op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 8 : 10)));
     const min = grado === 0 ? 2 : grado === 1 ? 10 : grado === 2 ? 20 : 100;
-    const max = grado === 0 ? 19 : grado === 1 ? 98 : grado === 2 ? 98 : 998;
+    const max = grado === 0 ? topeInicial - 1 : grado === 1 ? 98 : grado === 2 ? 98 : 998;
     const usados = new Set<number>();
     const anteriorSiguiente: ItemAnteriorSiguiente[] = [];
     for (let intento = 0; intento < 100 && anteriorSiguiente.length < cuantos; intento++) {
@@ -1504,7 +1496,8 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
     };
   }
 
-  const longitud = modo === 'camino' ? Math.max(6, Math.min(28, op.cantidad || 12)) : modo === 'tren' ? 6 : 7;
+  const largoPedido = modo === 'camino' ? Math.max(6, Math.min(28, op.cantidad || 12)) : modo === 'tren' ? 6 : 7;
+  const longitud = grado === 0 ? Math.min(largoPedido, topeInicial) : largoPedido;
   const numSeries = modo === 'camino' ? 1 : Math.max(1, Math.min(12, op.cantidad || (modo === 'tren' ? 3 : 4)));
   const series: SerieSecuencia[] = [];
 
@@ -1513,8 +1506,8 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
     let etiqueta = '';
 
     if (grado === 0) {
-      // Transición: 1 al 20 de 1 en 1
-      const inicioMax = Math.max(1, 20 - longitud + 1);
+      // Transición: de 1 en 1
+      const inicioMax = Math.max(1, topeInicial - longitud + 1);
       // Cada tren empieza donde sigue el anterior (1, 7, 13...), sin saltos al azar.
       const inicio = 1 + ((s * longitud) % inicioMax);
       valores = Array.from({ length: longitud }, (_, i) => String(inicio + i));
@@ -1842,7 +1835,7 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
     const validasTema = contexto.palabras
       .filter((p) => /^[a-z]+$/i.test(p.en.trim()) && p.en.trim().length >= 3)
       .map((p) => {
-        const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta ?? p.imagenCartilla;
+        const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta;
         return { en: p.en.trim(), es: (p.es ?? '').trim(), ruta };
       });
     const temaConDibujo = barajar(validasTema.filter((x) => Boolean(x.ruta)), azar);
@@ -1885,7 +1878,7 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
       const p = contexto.palabras[i];
       const es = (p.es || p.en || '').trim().toLowerCase();
       if (!es || /\s/.test(es) || es.length < 4 || /[^a-záéíóúüñ]/.test(es)) continue;
-      const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta ?? p.imagenCartilla;
+      const ruta = buscarDibujoParaPalabra(p.en, p.es)?.ruta;
       const cand: CandEs = { id: `tema-${i}`, es, ruta, letra: normalizar(es).charAt(0) };
       if (ruta) temaConDib.push(cand);
       else temaSinDib.push(cand);
@@ -1944,7 +1937,9 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
     tipo: 'completar-palabra',
     titulo: esIngles ? `Complete the word · ${contexto.tituloTema}` : 'Completa cada palabra',
     consigna: esIngles
-      ? 'Mira cada dibujo y completa la palabra con las letras de arriba.'
+      ? items.every((it) => it.dibujoRuta)
+        ? 'Mira cada dibujo y completa la palabra con las letras de arriba.'
+        : 'Lee cada pista y completa la palabra con las letras de arriba.'
       : 'Mira cada dibujo y completa la palabra con la sílaba de arriba.',
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
@@ -2191,7 +2186,7 @@ function palabrasParaPasatiempo(
     const d = buscarDibujoParaPalabra(p.en, p.es);
     const entrada = {
       texto: t,
-      dibujoRuta: d?.ruta ?? p.imagenCartilla,
+      dibujoRuta: d?.ruta,
       pista: esIng ? (p.es?.trim() || undefined) : undefined,
       esDelTema: true,
     };
@@ -2421,14 +2416,15 @@ function generarOrdenarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaO
     if (t.length < 3 || t.length > maxTema || /[^a-záéíóúüñ]/.test(t) || vistas.has(t)) continue;
     vistas.add(t);
     const d = buscarDibujoParaPalabra(p.en, p.es);
-    const ruta = d?.ruta ?? p.imagenCartilla;
+    const ruta = d?.ruta;
     const entrada: CandOrdenar = { texto: t, dibujoRuta: ruta, pista: esIng ? (p.es?.trim() || undefined) : undefined };
     if (ruta && t.length <= maxLetras) temaCortasConDib.push(entrada);
     else if (ruta) temaLargasConDib.push(entrada);
     else temaSinDib.push(entrada);
   }
 
-  const soloTema = [...temaCortasConDib, ...temaLargasConDib, ...temaSinDib];
+  // En Transición y 1.° sin dibujo ni pista no hay cómo saber qué palabra es: esas se cambian por palabras con dibujo.
+  const soloTema = [...temaCortasConDib, ...temaLargasConDib, ...temaSinDib.filter((x) => contexto.grado >= 2 || x.pista)];
   const respaldo: CandOrdenar[] = [];
   // Solo completamos con respaldo si el tema tiene menos de 4 palabras válidas (evita meter goose/cloud en My classroom).
   if (soloTema.length < Math.min(cuantas, 4)) {
@@ -2453,7 +2449,9 @@ function generarOrdenarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaO
   return {
     tipo: 'ordenar-letras',
     titulo: esIng ? `Ordena las letras · ${contexto.tituloTema}` : 'Ordena las letras y escribe la palabra',
-    consigna: 'Mira cada dibujo, ordena las letras revueltas y escribe la palabra.',
+    consigna: items.every((it) => it.dibujoRuta)
+      ? 'Mira cada dibujo, ordena las letras revueltas y escribe la palabra.'
+      : 'Ordena las letras revueltas y escribe la palabra.',
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,

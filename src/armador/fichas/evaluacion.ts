@@ -196,7 +196,7 @@ function palabrasUtilesDelTema(contexto: ContextoTema): PalabraUtil[] {
     if (!en && !es) continue;
     if (vistos.has(clave)) continue;
     vistos.add(clave);
-    const dibujoRuta = buscarDibujoParaPalabra(en, es)?.ruta ?? p.imagenCartilla;
+    const dibujoRuta = buscarDibujoParaPalabra(en, es)?.ruta;
     salida.push({ en, es, dibujoRuta });
   }
   return salida;
@@ -246,7 +246,7 @@ function recursosVisualesDelTema(adaptado: ContenidoTemaAdaptado): RecursoVisual
 
   for (const it of adaptado.itemsPrueba) {
     for (const o of it.opciones) {
-      const img = o.imagen ?? buscarDibujoParaPalabra(o.palabra, o.palabra)?.ruta;
+      const img = buscarDibujoParaPalabra(o.palabra, o.palabra)?.ruta ?? o.imagen;
       if (!img) continue;
       const k = normalizar(o.palabra);
       if (!k || mapa.has(k)) continue;
@@ -274,6 +274,16 @@ function buscarTraduccionEnTema(contexto: ContextoTema, palabra: string): string
 
 // ---------------------------------------------------------------- Constructores de los 5 tipos
 
+/**
+ * Dibujos de las opciones de una pregunta del tema: los de línea negra si todas las palabras tienen el suyo;
+ * si falta alguno se dejan las imágenes de la cartilla, para que la distinta no delate la respuesta.
+ */
+function imagenesDeOpciones(item: ItemPruebaAdaptado): (string | undefined)[] {
+  const dibujos = item.opciones.map((o) => buscarDibujoParaPalabra(o.palabra, o.palabra)?.ruta);
+  const completos = dibujos.every(Boolean) && new Set(dibujos).size === dibujos.length;
+  return item.opciones.map((o, i) => (completos ? dibujos[i] : (o.imagen ?? dibujos[i])));
+}
+
 function convertirItemPrueba(
   item: ItemPruebaAdaptado,
   numero: number,
@@ -281,10 +291,11 @@ function convertirItemPrueba(
   contexto: ContextoTema,
   iconoAsignado?: string,
 ): PreguntaEvalOpcionMultiple | null {
+  const imagenes = imagenesDeOpciones(item);
   const opciones: OpcionMultipleEval[] = item.opciones.map((o, idx) => ({
     id: `ip-${item.numero}-o${idx}`,
     etiqueta: o.palabra,
-    imagen: o.imagen ?? buscarDibujoParaPalabra(o.palabra, o.palabra)?.ruta,
+    imagen: imagenes[idx],
   }));
   if (opciones.length < 2) return null;
 

@@ -197,6 +197,19 @@ if (moduloGenerador) {
     }
     console.log(`OK · ${def.id} (${(def.materias ?? [def.materia]).join(', ')})`);
   }
+  // Contar usa solo dibujos del catálogo, aunque el tema traiga imágenes de números (teclas 1 al 10)
+  const ctxNumeros = {
+    ...ctxMate,
+    grado: 0,
+    gradoNombre: 'Transición',
+    palabras: leerJson('public/cartillas/matematicas-0/materiales/numeros.json').palabras.map((p) => ({ en: p.en, es: p.es, imagenCartilla: `/cartillas/matematicas-0/${p.imagen}` })),
+  };
+  for (const semilla of [1, 2, 3]) {
+    const ficha = generarFicha(ctxNumeros, 'contar-escribir', sugerirOpciones(ctxNumeros, 'contar-escribir', semilla));
+    for (const item of ficha.items) assert.ok(item.dibujoRuta.startsWith('fichas/dibujos/'), `Contar no debe usar la imagen de un número: ${item.dibujoRuta}`);
+  }
+  console.log('OK · contar-escribir usa dibujos, no imágenes de números');
+
   console.log(`OK · ${hojas} hojas generadas sin errores; el acomodo y los desbordes los revisa fichas-hoja.mjs sobre el PDF real`);
 } else {
   const srcGen = readFileSync(join(DIR_FICHAS, 'generador.ts'), 'utf8');

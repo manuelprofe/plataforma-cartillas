@@ -550,11 +550,12 @@ function generarContarEscribir(contexto: ContextoTema, op: OpcionesFicha): Ficha
   const max = Math.max(3, Math.min(op.rangoMax, 12));
   const min = Math.max(1, Math.min(op.rangoMin, max - 1));
   const cantidad = Math.max(2, Math.min(16, op.cantidad));
+  // Para contar solo sirven dibujos de objetos del catálogo. La imagen de la cartilla puede ser un número
+  // o un ícono (en «Los números del 1 al 10» son teclas con el 1 al 10) y no se usa aquí.
   const delTema = contexto.palabras
     .map((p) => {
       const d = buscarDibujoParaPalabra(p.en, p.es);
-      const ruta = d?.ruta ?? p.imagenCartilla;
-      return ruta ? { ruta, es: p.es || p.en } : null;
+      return d ? { ruta: d.ruta, es: p.es || p.en } : null;
     })
     .filter((x): x is { ruta: string; es: string } => Boolean(x));
   const objetosRespaldo = barajar(catalogoRespaldoInfantil(contexto.grado), azar).map((o) => ({ ruta: o.ruta, es: o.es }));

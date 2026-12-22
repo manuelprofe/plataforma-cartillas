@@ -16,6 +16,8 @@ import {
 } from './estiloFicha';
 import { ANCHO_FIRMA_150PPP, altoFirma, cargarFirma, dibujarFirma } from '../../marca/firma';
 import { casillasPorFilaCamino, DPI, dpiExportacion, geometriaHoja, type CeldaHoja } from './hoja';
+import { paginarFicha } from './paginas';
+import { medirRecorte, pintarDibujoEnCaja } from './recorte';
 import { dibujarTextoTrazoVectorial } from './trazos';
 import { pintarCuerpoFichaP5, recolectarRutasFichaP5 } from './pdfP5';
 import type { EncabezadoInstitucional, FichaGenerada, FormaClave, FormatoHoja, PuntoGuia } from './tipos';
@@ -31,7 +33,17 @@ export function cargarImagen(ruta: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => resolve(img);
+    img.onload = () => {
+      // Solo los dibujos para colorear y contar; personajes, láminas y logos conservan su encuadre.
+      if (/fichas\/dibujos\/(objetos|vocales)\//.test(ruta)) {
+        try {
+          medirRecorte(img);
+        } catch {
+          // Sin recorte: el dibujo sale con su margen.
+        }
+      }
+      resolve(img);
+    };
     img.onerror = () => resolve(null);
     img.src = urlDibujo(ruta);
   });
@@ -99,14 +111,9 @@ export function dibujarImagenAjustada(
   h: number,
   bn: boolean,
 ) {
-  const esc = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-  const dw = img.naturalWidth * esc;
-  const dh = img.naturalHeight * esc;
-  const dx = x + (w - dw) / 2;
-  const dy = y + (h - dh) / 2;
   ctx.save();
   if (bn) ctx.filter = 'grayscale(100%) contrast(115%)';
-  ctx.drawImage(img, dx, dy, dw, dh);
+  pintarDibujoEnCaja(ctx, img, x, y, w, h);
   ctx.restore();
 }
 
@@ -759,13 +766,42 @@ export function pintarCuerpoFichaEnRegion(
       }
     });
   } else if (ficha.tipo === 'contar-escribir') {
-    const cols = anchoUtil < 560 ? 1 : 2;
-    const filas = Math.ceil(ficha.items.length / cols);
     const gap = 22;
-    const wCaja = (anchoUtil - gap * (cols - 1)) / cols;
-    const hCaja = Math.min(400, (altoCuerpo - gap * (filas - 1)) / Math.max(1, filas));
-    const yIni = y + Math.max(0, (altoCuerpo - (hCaja * filas + gap * (filas - 1))) / 2);
+    const gapIcon = 6;
     const pisoRes = mmADiseno(medidasMano.casillaResultadoAltoMm, marco.escalaLayout);
+    const repartoContar = (cols: number) => {
+      const filas = Math.ceil(ficha.items.length / cols);
+      const wCaja = (anchoUtil - gap * (cols - 1)) / cols;
+      const hCaja = Math.min(400, (altoCuerpo - gap * (filas - 1)) / Math.max(1, filas));
+      const ladoRes = Math.max(54, Math.min(96, hCaja - 24, Math.max(pisoRes, hCaja * 0.42)));
+      const areaW = Math.max(60, wCaja - ladoRes - 44);
+      const areaH = Math.max(40, hCaja - 24);
+      const tamCon = (n: number, porFila: number) => {
+        const filasDib = Math.max(1, Math.ceil(n / porFila));
+        return Math.max(
+          22,
+          Math.min(
+            150,
+            Math.floor((areaW - gapIcon * (porFila - 1)) / porFila),
+            Math.floor((areaH - gapIcon * (filasDib - 1)) / filasDib),
+          ),
+        );
+      };
+      // Los dibujos por hilera que los dejan más grandes, máximo cinco (seis desde 11) para contarlos sin perderse.
+      const porFilaDe = (n: number) => {
+        let mejor = Math.max(1, Math.min(n, n > 10 ? 6 : 5));
+        for (let porFila = mejor - 1; porFila >= 1; porFila--) if (tamCon(n, porFila) > tamCon(n, mejor)) mejor = porFila;
+        return mejor;
+      };
+      const tamDe = (n: number) => tamCon(n, porFilaDe(n));
+      const menor = Math.min(...ficha.items.map((it) => tamDe(it.cantidad)));
+      return { cols, filas, wCaja, hCaja, ladoRes, areaW, porFilaDe, tamDe, menor };
+    };
+    const unaColumna = repartoContar(1);
+    const dosColumnas = repartoContar(2);
+    const { cols, filas, wCaja, hCaja, ladoRes, areaW, porFilaDe, tamDe } =
+      anchoUtil < 560 || unaColumna.menor >= dosColumnas.menor ? unaColumna : dosColumnas;
+    const yIni = y + Math.max(0, (altoCuerpo - (hCaja * filas + gap * (filas - 1))) / 2);
     ficha.items.forEach((it, idx) => {
       const col = idx % cols;
       const fil = Math.floor(idx / cols);
@@ -775,23 +811,12 @@ export function pintarCuerpoFichaEnRegion(
       ctx.lineWidth = 2;
       ctx.strokeRect(cx, cy, wCaja, hCaja);
 
-      const ladoRes = Math.max(54, Math.min(96, hCaja - 24, Math.max(pisoRes, hCaja * 0.42)));
       const bx = cx + wCaja - ladoRes - 16;
       const by = cy + (hCaja - ladoRes) / 2;
       const areaX = cx + 14;
-      const areaW = Math.max(60, bx - areaX - 14);
-      const areaH = Math.max(40, hCaja - 24);
-      const porFila = it.cantidad > 6 ? 4 : Math.min(3, Math.max(1, it.cantidad));
+      const porFila = porFilaDe(it.cantidad);
       const filasDib = Math.max(1, Math.ceil(it.cantidad / porFila));
-      const gapIcon = 6;
-      const tamIcono = Math.max(
-        22,
-        Math.min(
-          110,
-          Math.floor((areaW - gapIcon * (porFila - 1)) / porFila),
-          Math.floor((areaH - gapIcon * (filasDib - 1)) / filasDib),
-        ),
-      );
+      const tamIcono = tamDe(it.cantidad);
       const colsReales = Math.min(it.cantidad, porFila);
       const wBloque = colsReales * tamIcono + Math.max(0, colsReales - 1) * gapIcon;
       const hBloque = filasDib * tamIcono + Math.max(0, filasDib - 1) * gapIcon;
@@ -848,35 +873,54 @@ export function pintarCuerpoFichaEnRegion(
         const xEqDer = xCaja - 12;
         const xEqIzq = xEqDer - wEq;
 
-        const nIconos = Math.max(1, it.a + (it.signo === '+' ? it.b : 0));
         const anchoMas = it.signo === '+' ? 32 : 0;
         const wDibDisp = Math.max(60, xEqIzq - (MARGEN + 16) - 18);
         const gapIcon = 5;
-        const tam = Math.max(
-          22,
-          Math.min(84, hFila * 0.58, (wDibDisp - anchoMas - Math.max(0, nIconos - 1) * gapIcon) / nIconos),
-        );
+        // En una o en dos hileras, según con cuál queden los dibujos más grandes.
+        const reparto = (porHilera: (n: number) => number) => {
+          const colsA = porHilera(it.a);
+          const colsB = it.signo === '+' ? porHilera(it.b) : 0;
+          const hileras = Math.max(Math.ceil(it.a / colsA), colsB > 0 ? Math.ceil(it.b / colsB) : 1);
+          const nCols = colsA + colsB;
+          const tam = Math.max(
+            22,
+            Math.min(
+              130,
+              (hFila - 16 - (hileras - 1) * gapIcon) / hileras,
+              (wDibDisp - anchoMas - Math.max(0, nCols - 1) * gapIcon) / nCols,
+            ),
+          );
+          return { colsA, colsB, hileras, tam };
+        };
+        const unaHilera = reparto((n) => Math.max(1, n));
+        const dosHileras = reparto((n) => (n <= 3 ? Math.max(1, n) : Math.ceil(n / 2)));
+        const { colsA, colsB, hileras, tam } = dosHileras.tam > unaHilera.tam ? dosHileras : unaHilera;
 
         let dx = MARGEN + 16;
-        const yIcon = fy + (hFila - tam) / 2;
+        const yArriba = fy + (hFila - hileras * tam - (hileras - 1) * gapIcon) / 2;
+        const lugar = (k: number, cols: number) => ({
+          x: dx + (k % cols) * (tam + gapIcon),
+          y: yArriba + Math.floor(k / cols) * (tam + gapIcon),
+        });
         for (let k = 0; k < it.a; k++) {
+          const { x: ix, y: yIcon } = lugar(k, colsA);
           if (img) {
-            dibujarImagenAjustada(ctx, img, dx, yIcon, tam, tam, true);
+            dibujarImagenAjustada(ctx, img, ix, yIcon, tam, tam, true);
           } else {
-            dibujarCirculoConteo(ctx, dx, yIcon, tam);
+            dibujarCirculoConteo(ctx, ix, yIcon, tam);
           }
           if (it.signo === '-' && k >= it.a - it.b) {
             ctx.strokeStyle = '#111111';
             ctx.lineWidth = Math.max(2.6, tam * 0.055);
             ctx.beginPath();
-            ctx.moveTo(dx + tam * 0.14, yIcon + tam * 0.14);
-            ctx.lineTo(dx + tam * 0.86, yIcon + tam * 0.86);
-            ctx.moveTo(dx + tam * 0.86, yIcon + tam * 0.14);
-            ctx.lineTo(dx + tam * 0.14, yIcon + tam * 0.86);
+            ctx.moveTo(ix + tam * 0.14, yIcon + tam * 0.14);
+            ctx.lineTo(ix + tam * 0.86, yIcon + tam * 0.86);
+            ctx.moveTo(ix + tam * 0.86, yIcon + tam * 0.14);
+            ctx.lineTo(ix + tam * 0.14, yIcon + tam * 0.86);
             ctx.stroke();
           }
-          dx += tam + gapIcon;
         }
+        dx += colsA * (tam + gapIcon);
         if (it.signo === '+') {
           ctx.fillStyle = '#111111';
           ctx.font = `400 ${Math.max(22, Math.min(34, Math.round(tam * 0.56)))}px ${FUENTE_FICHA}`;
@@ -887,12 +931,12 @@ export function pintarCuerpoFichaEnRegion(
           ctx.textBaseline = 'top';
           dx += anchoMas;
           for (let k = 0; k < it.b; k++) {
+            const { x: ix, y: yIcon } = lugar(k, colsB);
             if (img) {
-              dibujarImagenAjustada(ctx, img, dx, yIcon, tam, tam, true);
+              dibujarImagenAjustada(ctx, img, ix, yIcon, tam, tam, true);
             } else {
-              dibujarCirculoConteo(ctx, dx, yIcon, tam);
+              dibujarCirculoConteo(ctx, ix, yIcon, tam);
             }
-            dx += tam + gapIcon;
           }
         }
         ctx.fillStyle = '#111111';
@@ -1494,11 +1538,12 @@ export function pintarCuerpoFichaEnRegion(
       const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
       const largo = ficha.modo === 'palabra-definicion';
       const esCantidad = ficha.modo === 'numero-cantidad';
-      const wLado = anchoUtil * (largo ? 0.37 : esCantidad ? 0.31 : 0.34);
+      const wLado = anchoUtil * (largo ? 0.37 : esCantidad ? 0.52 : 0.34);
+      const wLadoDer = anchoUtil * (largo ? 0.37 : esCantidad ? 0.2 : 0.34);
       const xIzqFin = MARGEN + wLado;
       const sepAnclaCant = Math.max(mmADiseno(8, marco.escalaLayout), 38);
       const xPuntoIzq = xIzqFin + (esCantidad ? sepAnclaCant : 24);
-      const xPuntoDer = xDer - wLado - 24;
+      const xPuntoDer = xDer - wLadoDer - 24;
       const rAncla = Math.max(8, Math.min(11, mmADiseno(medidasMano.puntoUnionMm / 2, marco.escalaLayout)));
       const xPuntosIzq: number[] = [];
       const derecha = ficha.ordenDerecha
@@ -1530,12 +1575,12 @@ export function pintarCuerpoFichaEnRegion(
           const img = par.izqDibujoRuta ? imagenes.get(par.izqDibujoRuta) : undefined;
           const wCardMax = Math.max(96, Math.min(wLado, xPuntoDer - MARGEN - sepAnclaCant - 54));
           const padCard = 12;
-          const colsCant = par.izqCantidad > 6 ? 5 : Math.min(4, Math.max(1, par.izqCantidad));
+          const colsCant = par.izqCantidad > 5 ? Math.ceil(par.izqCantidad / 2) : Math.max(1, par.izqCantidad);
           const filasCant = Math.ceil(par.izqCantidad / colsCant);
           const tam = Math.max(
             20,
             Math.min(
-              68,
+              130,
               (wCardMax - padCard * 2 - (colsCant - 1) * 8) / colsCant,
               (hFila - 28 - padCard * 2 - (filasCant - 1) * 8) / filasCant,
             ),
@@ -2708,7 +2753,7 @@ function liberarCanvas(canvas: HTMLCanvasElement) {
 
 /**
  * Dibuja las hojas de la ficha: una por niño (1 por hoja) o de a dos (2 por hoja).
- * Con `soloPrimera` solo dibuja la primera, que es lo que necesita la vista previa.
+ * Con `soloPrimera` solo dibuja las del primer niño, que es lo que necesita la vista previa.
  */
 export async function renderizarHojas(
   ficha: FichaGenerada,
@@ -2722,23 +2767,22 @@ export async function renderizarHojas(
   const [imagenes, firmaImg] = await Promise.all([precargarImagenes(ficha, encabezado), cargarFirmaGris()]);
   const lista = apodos.length > 0 ? apodos : [undefined];
   const g = geometriaHoja(formato, dpi);
-  const dibujar = (apodo: string | undefined, i: number) =>
-    pintarPagina(ficha, imagenes, apodo, encabezado, g.celdas[i] ?? g.celdas[0], formato, firmaImg);
+  const partes = paginarFicha(ficha, g.celdas[0]);
+  const dibujar = (parte: FichaGenerada, apodo: string | undefined, i: number) =>
+    pintarPagina(parte, imagenes, apodo, encabezado, g.celdas[i] ?? g.celdas[0], formato, firmaImg);
   const hojas: HTMLCanvasElement[] = [];
   if (formato.hojasPorPagina === 2) {
-    if (lista.length === 1) {
-      hojas.push(componerHoja([dibujar(lista[0], 0), dibujar(lista[0], 1)], formato, dpi));
-    } else {
-      for (let i = 0; i < lista.length; i += 2) {
-        const izq = dibujar(lista[i], 0);
-        const der = i + 1 < lista.length ? dibujar(lista[i + 1], 1) : dibujar(lista[i], 1);
-        hojas.push(componerHoja([izq, der], formato, dpi));
-        if (soloPrimera) break;
+    for (let i = 0; i < lista.length; i += 2) {
+      // Con un solo nombre (o ninguno), las dos mitades de la hoja son iguales.
+      const otro = i + 1 < lista.length ? lista[i + 1] : lista[i];
+      for (const parte of partes) {
+        hojas.push(componerHoja([dibujar(parte, lista[i], 0), dibujar(parte, otro, 1)], formato, dpi));
       }
+      if (soloPrimera) break;
     }
   } else {
     for (const apodo of lista) {
-      hojas.push(componerHoja([dibujar(apodo, 0)], formato, dpi));
+      for (const parte of partes) hojas.push(componerHoja([dibujar(parte, apodo, 0)], formato, dpi));
       if (soloPrimera) break;
     }
   }
@@ -2851,6 +2895,7 @@ async function renderizarSecuencialAJpeg(
   const imagenes = await precargarImagenes(ficha, encabezado);
   const lista = apodos.length > 0 ? apodos : [undefined];
   const g = geometriaHoja(formato, dpi);
+  const partes = paginarFicha(ficha, g.celdas[0]);
   const paginas: Uint8Array<ArrayBuffer>[] = [];
 
   if (formato.hojasPorPagina === 2) {
@@ -2862,9 +2907,9 @@ async function renderizarSecuencialAJpeg(
             const b = idx * 2 + 1 < lista.length ? lista[idx * 2 + 1] : a;
             return [a, b];
           });
-    for (const [a, b] of pares) {
-      const izq = pintarPagina(ficha, imagenes, a, encabezado, g.celdas[0], formato, firmaImg);
-      const der = pintarPagina(ficha, imagenes, b, encabezado, g.celdas[1] ?? g.celdas[0], formato, firmaImg);
+    for (const [a, b] of pares) for (const parte of partes) {
+      const izq = pintarPagina(parte, imagenes, a, encabezado, g.celdas[0], formato, firmaImg);
+      const der = pintarPagina(parte, imagenes, b, encabezado, g.celdas[1] ?? g.celdas[0], formato, firmaImg);
       const hoja = componerHoja([izq, der], formato, dpi);
       liberarCanvas(izq);
       liberarCanvas(der);
@@ -2872,8 +2917,8 @@ async function renderizarSecuencialAJpeg(
       liberarCanvas(hoja);
     }
   } else {
-    for (const apodo of lista) {
-      const cel = pintarPagina(ficha, imagenes, apodo, encabezado, g.celdas[0], formato, firmaImg);
+    for (const apodo of lista) for (const parte of partes) {
+      const cel = pintarPagina(parte, imagenes, apodo, encabezado, g.celdas[0], formato, firmaImg);
       const hoja = componerHoja([cel], formato, dpi);
       liberarCanvas(cel);
       paginas.push(await canvasAJpegBytes(hoja));

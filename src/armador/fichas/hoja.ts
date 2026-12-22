@@ -173,8 +173,6 @@ export function cuerpoDeCelda(celda: { w: number; h: number; mmW?: number; mmH?:
 
 /** Alto mínimo de un ejercicio por tipo, para saber cuántos caben en la hoja. */
 const ALTO_MIN_EJERCICIO: Partial<Record<TipoFichaId, number>> = {
-  'trazar-numeros': 150,
-  'contar-escribir': 230,
   'sumas-restas': 120,
   'trazar-letras': 150,
   'silaba-inicial': 170,
@@ -224,7 +222,7 @@ function indiceGrado(grado?: number): number {
 export function capacidadDeHoja(
   tipo: TipoFichaId,
   celda: { w: number; h: number; mmW?: number; mmH?: number; dpi?: number; corteLado?: LadoCorte },
-  opciones?: { conDibujos?: boolean; formatoOperacion?: string; modoSecuencia?: string; modoRelojes?: string; grado?: number },
+  opciones?: { conDibujos?: boolean; formatoOperacion?: string; modoSecuencia?: string; modoRelojes?: string; grado?: number; rangoMin?: number; rangoMax?: number; modoRelacionar?: string },
 ): { min: number; max: number; llena: number } | null {
   const { ancho, alto } = cuerpoDeCelda(celda);
   const esDosVert = celda.corteLado === 'arriba' || celda.corteLado === 'abajo';
@@ -233,23 +231,30 @@ export function capacidadDeHoja(
     const filas = Math.max(1, Math.floor((alto - extra) / min));
     return filas * porFila;
   };
+  // Cuántos valores tiene la serie del tema («del 1 al 10» son 10): por defecto sale uno de cada uno.
+  const serie = Math.max(2, (opciones?.rangoMax ?? 10) - Math.max(1, opciones?.rangoMin ?? 1) + 1);
   switch (tipo) {
     case 'vocabulario-ingles':
       if (esDosVert) return { min: 2, max: 6, llena: 4 };
       return rango(bruto(ALTO_MIN_EJERCICIO[tipo]!), 2);
     case 'relacionar':
+      if (opciones?.modoRelacionar === 'numero-cantidad') return { min: 2, max: 12, llena: Math.min(10, serie) };
       return rango(bruto(ALTO_MIN_EJERCICIO[tipo]!), 2);
     case 'silaba-inicial':
       return rango(bruto(ALTO_MIN_EJERCICIO[tipo]!), 2);
-    case 'trazar-numeros':
+    case 'trazar-numeros': {
+      // Si no caben en una hoja salen en varias (paginas.ts); «0 al 9» cuenta el cero.
+      const numeros = Math.min(20, (opciones?.rangoMax ?? 10) - (opciones?.rangoMin ?? 1) + 1);
+      return { min: 2, max: Math.max(4, numeros), llena: Math.max(2, Math.min(10, numeros)) };
+    }
     case 'trazar-letras':
-      return rango(bruto(ALTO_MIN_EJERCICIO[tipo]!), 2);
+      return rango(Math.min(5, bruto(ALTO_MIN_EJERCICIO[tipo]!)), 2);
     case 'contar-escribir':
-      return rango(bruto(ALTO_MIN_EJERCICIO[tipo]!, ancho > 900 ? 2 : 1), 2);
+      return { min: 2, max: 16, llena: Math.min(12, serie) };
     case 'completar-palabra':
       return rango(bruto(ALTO_MIN_EJERCICIO[tipo]!, ancho > 900 ? 2 : 1, 120), 2);
     case 'sumas-restas': {
-      if (opciones?.conDibujos) return rango(bruto(190), 2);
+      if (opciones?.conDibujos) return { min: 2, max: 10, llena: Math.max(2, Math.min(4, bruto(250))) };
       if (opciones?.formatoOperacion === 'columna') {
         const cols = ancho > 1000 ? 4 : ancho > 700 ? 3 : 2;
         return rango(bruto(240, cols), 4);

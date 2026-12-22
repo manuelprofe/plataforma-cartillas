@@ -371,6 +371,10 @@
   width: 100%;
   height: auto;
 }
+/* Cuando la ficha sale en varias hojas, se ven una debajo de otra. */
+.ficha-vista__lienzo + .ficha-vista__lienzo {
+  border-top: 8px solid var(--a-linea-fuerte);
+}
 .ficha-vista__pie {
   margin-top: var(--e-2);
   text-align: center;

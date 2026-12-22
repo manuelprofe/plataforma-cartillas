@@ -213,6 +213,16 @@ if (moduloGenerador) {
   }
   console.log('OK · ninguna hoja usa el ícono suelto de la cartilla como dibujo');
 
+  // En un tema «del 1 al 10», con 10 casillas sale una por cada número, sin repetir
+  for (const semilla of [1, 2, 3, 4]) {
+    const op = sugerirOpciones(ctxNumeros, 'contar-escribir', semilla);
+    const diez = generarFicha(ctxNumeros, 'contar-escribir', { ...op, cantidad: 10 }).items.map((i) => i.cantidad);
+    assert.deepEqual([...diez].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], `Contar repite o salta números: ${diez}`);
+    const seis = generarFicha(ctxNumeros, 'contar-escribir', { ...op, cantidad: 6 }).items.map((i) => i.cantidad);
+    assert.equal(new Set(seis).size, 6, `Con menos casillas no debe repetirse ningún número: ${seis}`);
+  }
+  console.log('OK · contar y escribir: una casilla por cada número del tema');
+
   console.log(`OK · ${hojas} hojas generadas sin errores; el acomodo y los desbordes los revisa fichas-hoja.mjs sobre el PDF real`);
 } else {
   const srcGen = readFileSync(join(DIR_FICHAS, 'generador.ts'), 'utf8');

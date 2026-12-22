@@ -391,8 +391,8 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
   const cantidad =
     tipo === 'sumas-restas'
       ? grado <= 1 ? 8 : 12
-      : tipo === 'contar-escribir'
-        ? 6
+      : tipo === 'contar-escribir' || tipo === 'trazar-numeros'
+        ? Math.min(10, rangoMax)
         : tipo === 'relacionar'
           ? grado === 0 ? 4 : grado <= 2 ? 6 : 8
           : tipo === 'completar-palabra'
@@ -501,7 +501,7 @@ function generarTrazarNumeros(contexto: ContextoTema, op: OpcionesFicha): FichaT
   for (let n = min; n <= max; n++) todos.push(n);
 
   // La cantidad de filas la fija el docente o se ajusta sola para llenar la hoja elegida
-  const maxFilas = Math.min(10, Math.max(2, op.cantidad));
+  const maxFilas = Math.min(20, Math.max(2, op.cantidad));
   const seleccionados =
     todos.length <= maxFilas
       ? todos
@@ -551,13 +551,13 @@ function generarContarEscribir(contexto: ContextoTema, op: OpcionesFicha): Ficha
   const objetosRespaldo = barajar(catalogoRespaldoInfantil(contexto.grado), azar).map((o) => ({ ruta: o.ruta, es: o.es }));
   const objetos = [...barajar(delTema, azar), ...objetosRespaldo];
 
+  // Una casilla por cada número de la serie, en desorden: ninguno se repite hasta que hayan salido todos.
+  const serie = Array.from({ length: max - min + 1 }, (_, i) => min + i);
   const cantidades: number[] = [];
-  for (let i = 0; i < cantidad; i++) {
-    let val = entero(azar, min, max);
-    if (cantidades.length > 0 && cantidades[cantidades.length - 1] === val && max > min) {
-      val = val < max ? val + 1 : min;
-    }
-    cantidades.push(val);
+  while (cantidades.length < cantidad) {
+    const vuelta = barajar(serie, azar);
+    if (vuelta[0] === cantidades[cantidades.length - 1]) vuelta.push(vuelta.shift()!);
+    cantidades.push(...vuelta.slice(0, cantidad - cantidades.length));
   }
 
   const items: ItemContar[] = cantidades.map((c, idx) => {
@@ -1324,8 +1324,10 @@ function generarRelacionar(contexto: ContextoTema, op: OpcionesFicha): FichaRela
       }
     }
   } else if (modo === 'numero-cantidad') {
-    const maxN = op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 10 : 12;
+    const tope = op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 10 : 12;
     const minN = op.dificultad === 'alta' ? 3 : 1;
+    // Si el docente pide más parejas que ese tope, se usan todos los números del rango del tema.
+    const maxN = Math.max(tope, Math.min(12, op.rangoMax, minN + cantidad - 1));
     const todos: number[] = [];
     for (let n = minN; n <= maxN; n++) todos.push(n);
     const elegidos = barajar(todos, azar).slice(0, Math.min(cantidad, todos.length));
@@ -1334,7 +1336,7 @@ function generarRelacionar(contexto: ContextoTema, op: OpcionesFicha): FichaRela
       pares.push({
         id: `rel-n-${n}`,
         izqCantidad: n,
-        izqDibujoRuta: op.conDibujos && n <= 8 ? objetos[idx % objetos.length].ruta : undefined,
+        izqDibujoRuta: op.conDibujos && n <= 10 ? objetos[idx % objetos.length].ruta : undefined,
         derTexto: String(n),
       });
     });

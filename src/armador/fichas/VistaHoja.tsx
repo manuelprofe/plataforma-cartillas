@@ -27,6 +27,7 @@ export function VistaHoja({
   const contenedor = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState<'ancho' | 'ajustar'>('ancho');
   const [estado, setEstado] = useState<'dibujando' | 'lista' | 'error'>('dibujando');
+  const [total, setTotal] = useState(1);
 
   useEffect(() => {
     let vivo = true;
@@ -35,11 +36,13 @@ export function VistaHoja({
       renderizarHojas(ficha, [apodo], formato, encabezado, true)
         .then((hojas) => {
           if (!vivo || !hojas[0]) return;
-          const lienzo = hojas[0];
-          lienzo.className = 'ficha-vista__lienzo';
-          lienzo.setAttribute('role', 'img');
-          lienzo.setAttribute('aria-label', `Vista previa de la hoja: ${ficha.titulo}`);
-          contenedor.current?.replaceChildren(lienzo);
+          hojas.forEach((lienzo, i) => {
+            lienzo.className = 'ficha-vista__lienzo';
+            lienzo.setAttribute('role', 'img');
+            lienzo.setAttribute('aria-label', `Vista previa de la hoja ${i + 1} de ${hojas.length}: ${ficha.titulo}`);
+          });
+          contenedor.current?.replaceChildren(...hojas);
+          setTotal(hojas.length);
           setEstado('lista');
         })
         .catch(() => {
@@ -63,7 +66,10 @@ export function VistaHoja({
       <div className="ficha-vista__hoja" ref={contenedor} aria-busy={estado === 'dibujando'} />
       {estado === 'dibujando' && <p className="sec" role="status">Dibujando la hoja…</p>}
       {estado === 'error' && <p className="mensaje mensaje--error" role="alert">No se pudo dibujar la vista previa. Intente de nuevo.</p>}
-      <figcaption className="meta ficha-vista__pie">Así saldrá impresa: {nombreFormato(formato)}</figcaption>
+      <figcaption className="meta ficha-vista__pie">
+        Así saldrá impresa: {nombreFormato(formato)}
+        {total > 1 ? ` · ${total} hojas por niño, para que los dibujos salgan grandes` : ''}
+      </figcaption>
     </figure>
   );
 }

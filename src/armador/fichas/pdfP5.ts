@@ -3,6 +3,7 @@
 // cero tinta en márgenes y salida idéntica entre vista previa, impresión y PDF (150/200 DPI).
 import { dibujarMarcaFilaNumero, FUENTE_FICHA, mmADiseno, ptADiseno, PISOS_PT } from './estiloFicha';
 import { formatearHora, formatearPesos } from './generadorP5';
+import { pintarDibujoEnCaja } from './recorte';
 import type {
   FichaGenerada,
   FichaMonedasBilletes,
@@ -80,14 +81,9 @@ function dibujarImagenEnCaja(
   h: number,
   bn: boolean,
 ): void {
-  const esc = Math.min(w / Math.max(1, img.naturalWidth), h / Math.max(1, img.naturalHeight));
-  const dw = img.naturalWidth * esc;
-  const dh = img.naturalHeight * esc;
-  const dx = x + (w - dw) / 2;
-  const dy = y + (h - dh) / 2;
   ctx.save();
   if (bn) ctx.filter = 'grayscale(100%) contrast(115%)';
-  ctx.drawImage(img, dx, dy, dw, dh);
+  pintarDibujoEnCaja(ctx, img, x, y, w, h);
   ctx.restore();
 }
 

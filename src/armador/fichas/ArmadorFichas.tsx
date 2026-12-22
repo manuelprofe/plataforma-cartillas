@@ -540,8 +540,11 @@ export function ArmadorFichas() {
         modoSecuencia: opciones.modoSecuencia,
         modoRelojes: opciones.modoRelojes,
         grado: contexto?.grado,
+        rangoMin: opciones.rangoMin,
+        rangoMax: opciones.rangoMax,
+        modoRelacionar: opciones.modoRelacionar,
       }),
-    [tipo, celdaHoja, opciones.conDibujos, opciones.rangoMax, opciones.formatoOperacion, opciones.modoSecuencia, opciones.modoRelojes, contexto?.grado],
+    [tipo, celdaHoja, opciones.conDibujos, opciones.rangoMin, opciones.rangoMax, opciones.formatoOperacion, opciones.modoSecuencia, opciones.modoRelojes, opciones.modoRelacionar, contexto?.grado],
   );
   const aspectoHoja = useMemo(() => {
     const c = cuerpoDeCelda(celdaHoja);

@@ -1,6 +1,6 @@
 # Ficha: repaso tipo cuaderno (elegir, completar, ordenar y unir)
 
-**Estado:** formato aprobado por Manuel (22 dic 2026) para todos los grados y materias. Los 232 temas de las 24 cartillas ya tienen su repaso, sin publicar, en la rama local `repaso-proyectar`.
+**Estado:** formato aprobado por Manuel (22 dic 2026) para todos los grados y materias. Los 232 temas de las 24 cartillas ya tienen su repaso, publicado; se hizo en la rama local `repaso-proyectar`.
 
 **Pedido de Manuel:** juegos 2D entretenidos y muy fáciles, al estilo de las aplicaciones de idiomas, que sirvan para proyectar, para que el niño repase solo y para dejar de tarea y medir. Refuerzan lo que se estudia en los juegos 3D. La meta es cubrir todos los grados, de Transición a 5.°, y todas las materias.
 

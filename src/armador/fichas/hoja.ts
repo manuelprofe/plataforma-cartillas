@@ -280,12 +280,14 @@ export function capacidadDeHoja(
       const llena = Math.max(2, Math.min(techo, bruto(210)));
       return rango(llena, 2);
     }
+    case 'separar-silabas':
+      // Va en una sola columna y con renglones altos para escribir cada sílaba.
+      return rango(bruto(140, 1), 4);
     case 'comparar-numeros':
     case 'descomponer':
     case 'incognita':
     case 'doble-mitad':
     case 'contar-silabas':
-    case 'separar-silabas':
     case 'mayusculas':
     case 'traducir':
       return rango(bruto(115, ancho > 900 ? 2 : 1), 4);

@@ -19,6 +19,16 @@ const FUERTES = 'aeoáéóíúàèò';
 const esVocal = (c: string) => /[aeiouáéíóúü]/i.test(c);
 const INSEPARABLES = new Set(['pl', 'pr', 'bl', 'br', 'tr', 'dr', 'cl', 'cr', 'gl', 'gr', 'fl', 'fr', 'kl', 'kr', 'ch', 'll', 'rr', 'qu', 'gu']); // «qu» y «gu» con u muda no se separan: blo-ques
 
+/** El número más alto que nombra el título del tema («hasta 999», «hasta 9.999», «del 1 al 10»), o null. Solo el título:
+ * los detalles del pensum citan otros números («de diez en diez hasta 100») que no son el rango de la ficha. */
+export function topeDelTema(contexto: ContextoTema): number | null {
+  const texto = contexto.tituloTema.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const m = /\bhasta\s+(?:el\s+)?(\d{1,3}(?:[.\s]\d{3})*|\d+)\b/.exec(texto) ?? /\b1\s+al\s+(\d+)\b/.exec(texto);
+  if (!m) return null;
+  const n = Number(m[1].replace(/\D/g, ''));
+  return n >= 5 ? Math.min(9999, n) : null;
+}
+
 /** Separa en sílabas una palabra en español (reglas generales; sirve para las palabras del tema). */
 export function silabas(palabra: string): string[] {
   const w = palabra.toLowerCase();
@@ -230,7 +240,8 @@ export function generarEjercicios(
 ): FichaEjercicios {
   const n = Math.max(4, Math.min(30, op.cantidad || 12));
   const g = ctx.grado;
-  const tope = g === 0 ? 10 : g === 1 ? 20 : g === 2 ? 99 : g === 3 ? 999 : 9999;
+  const topeTema = topeDelTema(ctx);
+  const tope = topeTema ?? (g === 0 ? 10 : g === 1 ? 20 : g === 2 ? 99 : g === 3 ? 999 : 9999);
   const cabeza = (titulo: string, consigna: string) => ({ ...base(ctx, op, titulo, consigna), personajeRuta });
   const items: ItemEjercicio[] = [];
   const vistos = new Set<string>();
@@ -254,15 +265,17 @@ export function generarEjercicios(
     consigna = 'Escribe en cada cuadro el signo correcto: <, > o =.';
     pista = 'La boca del signo siempre se abre hacia el número mayor.';
   } else if (tipo === 'descomponer') {
-    const tres = g >= 3;
+    const tres = g >= 3 || (g === 2 && tope >= 100);
+    const cuatro = g >= 3 && topeTema !== null && topeTema >= 1000;
     for (let t = 0; t < n * 30 && items.length < n; t++) {
-      const x = tres ? ent(azar, 100, Math.min(tope, 999)) : ent(azar, 11, Math.min(tope === 10 ? 20 : tope, 99));
+      const x = cuatro ? ent(azar, 1000, tope) : tres ? ent(azar, 100, Math.min(tope, 999)) : ent(azar, 11, Math.min(tope === 10 ? 20 : tope, 99));
       if (!nuevo(String(x))) continue;
-      if (tres) items.push({ partes: [`${x} =`, null, 'centenas', null, 'decenas', null, 'unidades'], respuestas: [String(Math.floor(x / 100)), String(Math.floor(x / 10) % 10), String(x % 10)], hueco: 'caja' });
+      if (cuatro) items.push({ partes: [`${x} =`, null, 'um', null, 'c', null, 'd', null, 'u'], respuestas: [1000, 100, 10, 1].map((p) => String(Math.floor(x / p) % 10)), hueco: 'caja' });
+      else if (tres) items.push({ partes: [`${x} =`, null, 'centenas', null, 'decenas', null, 'unidades'], respuestas: [String(Math.floor(x / 100)), String(Math.floor(x / 10) % 10), String(x % 10)], hueco: 'caja' });
       else items.push({ partes: [`${x} =`, null, 'decenas', null, 'unidades'], respuestas: [String(Math.floor(x / 10)), String(x % 10)], hueco: 'caja' });
     }
-    titulo = tres ? 'Descomponemos números de tres cifras' : 'Descomponemos en decenas y unidades';
-    consigna = tres ? 'Escribe cuántas centenas, decenas y unidades tiene cada número.' : 'Escribe cuántas decenas y unidades tiene cada número.';
+    titulo = cuatro ? 'Descomponemos números de cuatro cifras' : tres ? 'Descomponemos números de tres cifras' : 'Descomponemos en decenas y unidades';
+    consigna = cuatro ? 'Escribe cuántas unidades de mil (um), centenas (c), decenas (d) y unidades (u) tiene cada número.' : tres ? 'Escribe cuántas centenas, decenas y unidades tiene cada número.' : 'Escribe cuántas decenas y unidades tiene cada número.';
     columnas = tres || items.length <= 6 ? 1 : 2;
   } else if (tipo === 'incognita') {
     const mul = op.operacion === 'multiplicacion' || op.operacion === 'division';
@@ -304,7 +317,14 @@ export function generarEjercicios(
       ? 'Calcula y escribe en cada cuadro el doble, la mitad o el triple.'
       : 'Calcula y escribe en cada cuadro el doble o la mitad.';
   } else if (tipo === 'contar-silabas') {
-    for (const p of palabrasDelTema(ctx, azar, n, false)) {
+    let lista = palabrasDelTema(ctx, azar, n, false);
+    if (new Set(lista.map((p) => silabas(p.es).length)).size < 2) {
+      // Si todas tienen las mismas sílabas la respuesta se repite: se cambia una de cada tres por otra cantidad.
+      const igual = silabas(lista[0]?.es ?? '').length;
+      const otras = mezclar(['pan', 'sol', 'flor', 'tren', 'pelota', 'camisa', 'gallina', 'mariposa', 'bicicleta'].filter((w) => silabas(w).length !== igual), azar);
+      lista = lista.map((p, i) => (i % 3 === 2 && otras.length ? { es: otras.shift()!, en: '' } : p));
+    }
+    for (const p of lista) {
       items.push({ partes: [p.es, '→', null, 'sílabas'], respuestas: [String(silabas(p.es).length)], hueco: 'caja' });
     }
     titulo = 'Contamos las sílabas';

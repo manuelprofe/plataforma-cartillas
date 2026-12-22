@@ -2652,7 +2652,7 @@
     },
     {
       "id": "saludo-hola",
-      "ruta": "fichas/dibujos/objetos/saludo-hola.webp",
+      "ruta": "fichas/dibujos/objetos/saludo-hello.svg",
       "es": "hola",
       "silaba": "ho",
       "letra": "h",
@@ -2663,7 +2663,7 @@
     },
     {
       "id": "saludo-adios",
-      "ruta": "fichas/dibujos/objetos/saludo-adios.webp",
+      "ruta": "fichas/dibujos/objetos/adios-goodbye.svg",
       "es": "adiós",
       "silaba": "a",
       "letra": "a",

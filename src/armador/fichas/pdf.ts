@@ -35,7 +35,7 @@ export function cargarImagen(ruta: string): Promise<HTMLImageElement | null> {
     img.crossOrigin = 'anonymous';
     img.onload = () => {
       // Solo los dibujos para colorear y contar; personajes, láminas y logos conservan su encuadre.
-      if (/fichas\/dibujos\/(objetos|vocales)\//.test(ruta)) {
+      if (/fichas\/dibujos\/(objetos|vocales)\/[^/]+\.webp$/.test(ruta)) {
         try {
           medirRecorte(img);
         } catch {
@@ -738,19 +738,28 @@ export function pintarCuerpoFichaEnRegion(
     ficha.filas.forEach((fila, i) => {
       const fy = yIni + i * (altoFila + sep);
       let gx = MARGEN;
-      if (ficha.conDibujos) {
+      // A la izquierda va la cantidad que dice el número: tantos dibujos como vale. Con 0 o más de 10 no va nada
+      // y el trazo tiene más espacio.
+      const n = fila.cantidadVisual;
+      if (ficha.conDibujos && n >= 1 && n <= 10) {
         const img = fila.dibujoRuta ? imagenes.get(fila.dibujoRuta) : undefined;
-        const lado = Math.max(36, Math.min(altoFila - 12, 150));
-        if (img) {
-          dibujarImagenAjustada(ctx, img, gx, fy + (altoFila - lado) / 2, lado, lado, true);
-          gx += lado + Math.min(28, Math.max(14, lado * 0.2));
-        } else if (fila.cantidadVisual >= 1 && fila.cantidadVisual <= 10) {
-          // Respaldo limpio: puntos pequeños para contar (nunca un círculo grande vacío que parezca un cero).
-          dibujarPuntosConteo(ctx, gx, fy + (altoFila - lado) / 2, lado, lado, fila.cantidadVisual);
-          gx += lado + Math.min(28, Math.max(14, lado * 0.2));
+        const anchoGrupo = Math.min(420, Math.floor(anchoUtil * 0.36));
+        const porFila = Math.min(n, 5);
+        const hileras = Math.ceil(n / porFila);
+        const lado = Math.floor(Math.min(130, (anchoGrupo - 4 * (porFila - 1)) / porFila, (altoFila - 8 - 4 * (hileras - 1)) / hileras));
+        // En filas bajas (media hoja de una guía) los dibujos quedarían diminutos: allí se cuentan puntos.
+        if (img && lado >= 52) {
+          const yGrupo = fy + (altoFila - (hileras * lado + (hileras - 1) * 4)) / 2;
+          for (let d = 0; d < n; d++) {
+            dibujarImagenAjustada(ctx, img, gx + (d % porFila) * (lado + 4), yGrupo + Math.floor(d / porFila) * (lado + 4), lado, lado, true);
+          }
+        } else {
+          const caja = Math.max(36, Math.min(altoFila - 6, 150));
+          dibujarPuntosConteo(ctx, gx, fy + (altoFila - caja) / 2, caja, caja, n);
         }
-        // Si es 0 o mayor de 10 y falta el dibujo, no se dibuja nada a la izquierda para dar más espacio al trazo.
       }
+      // La columna de cantidades mide lo mismo en todas las filas para que los números queden alineados.
+      if (ficha.conDibujos) gx += Math.min(420, Math.floor(anchoUtil * 0.36)) + 18;
       const wGlifo = (fila.valor.length > 1 ? 132 : 98) * kFila;
       if (gx + wGlifo <= xDer) {
         dibujarGlifoTrazo(ctx, fila.valor, gx, fy, wGlifo, altoFila, true);
@@ -2010,6 +2019,19 @@ export function pintarCuerpoFichaEnRegion(
     const codigosClave = ficha.clave.map(codigoDe);
     const tamCelda = (lado: number) => tamComun(ctx, codigosClave, 400, FUENTE_FICHA, Math.min(44, lado * 0.42), lado - 12, 14);
 
+    // Un punto del color junto a su nombre, para que se entienda sin saber leer (también con ahorro de tinta).
+    const muestraColor = (x: number, yc: number, hex: string) => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x + 8, yc, 8, 0, Math.PI * 2);
+      ctx.fillStyle = hex;
+      ctx.fill();
+      ctx.strokeStyle = '#222222';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    };
+
     ficha.clave.forEach((c, i) => {
       const ix = MARGEN + 10 + (i % colsClave) * wItem;
       const iy = y + 10 + Math.floor(i / colsClave) * hEntrada;
@@ -2064,14 +2086,16 @@ export function pintarCuerpoFichaEnRegion(
           const fsPal = ajustarFuente(ctx, c.etiqueta, 400, FUENTE_FICHA, 22, wTxt, 14);
           ctx.font = `400 ${fsPal}px ${FUENTE_FICHA}`;
           ctx.fillText(c.etiqueta, xTxt, cyE - 12);
-          const fsCol = ajustarFuente(ctx, c.colorNombre, 400, FUENTE_FICHA, 22, wTxt, 14);
+          muestraColor(xTxt, cyE + 14, c.colorHex);
+          const fsCol = ajustarFuente(ctx, c.colorNombre, 400, FUENTE_FICHA, 22, wTxt - 22, 14);
           ctx.font = `400 ${fsCol}px ${FUENTE_FICHA}`;
           ctx.fillStyle = '#333333';
-          ctx.fillText(c.colorNombre, xTxt, cyE + 14);
+          ctx.fillText(c.colorNombre, xTxt + 22, cyE + 14);
         } else {
-          const fsCol = ajustarFuente(ctx, c.colorNombre, 400, FUENTE_FICHA, 26, wTxt, 15);
+          muestraColor(xTxt, cyE + 1, c.colorHex);
+          const fsCol = ajustarFuente(ctx, c.colorNombre, 400, FUENTE_FICHA, 26, wTxt - 22, 15);
           ctx.font = `400 ${fsCol}px ${FUENTE_FICHA}`;
-          ctx.fillText(c.colorNombre, xTxt, cyE + 1);
+          ctx.fillText(c.colorNombre, xTxt + 22, cyE + 1);
         }
         ctx.restore();
       } else {
@@ -2591,7 +2615,7 @@ export function pintarCuerpoFichaEnRegion(
       ctx.textBaseline = 'top';
     });
   } else if (ficha.tipo === 'texto-punteado') {
-    const textoActivo = (ficha.usarNombreNino && apodoNino?.trim() ? apodoNino.trim() : ficha.textoBase).slice(0, 12);
+    const textoActivo = (ficha.usarNombreNino && apodoNino?.trim() ? apodoNino.trim() : ficha.textoBase).slice(0, 16);
     const n = Math.max(1, ficha.filas.length);
     const hFila = Math.min(240, altoCuerpo / n);
     const yIni = y + Math.max(0, (altoCuerpo - hFila * n) / 2);
@@ -3088,7 +3112,7 @@ async function pintarGuiaDocente(datos: DatosKit, formato: FormatoHoja, encabeza
   interface TarjetaKit { icono: HTMLImageElement | null; color: string; titulo: string; parrafos: { t: string; menor?: boolean }[] }
   const tarjetas: TarjetaKit[] = [];
   if (datos.palabras?.length) tarjetas.push({ icono: icoAprendo, color: '#1b5e50', titulo: 'Qué trabaja este tema', parrafos: [{ t: `Palabras del tema: ${datos.palabras.slice(0, 8).join(' · ')}` }] });
-  else if (datos.temasPensum.length) tarjetas.push({ icono: icoAprendo, color: '#1b5e50', titulo: 'Qué trabaja este tema', parrafos: [{ t: datos.temasPensum.slice(0, 5).join(' · ') }] });
+  else if (datos.temasPensum.length) tarjetas.push({ icono: icoAprendo, color: '#1b5e50', titulo: 'Qué trabaja este tema', parrafos: [{ t: datos.temasPensum.slice(0, 5).join(' · ').replace(/\p{L}/u, (l) => l.toUpperCase()).replace(/([^.!?])$/, '$1.') }] });
   tarjetas.push({ icono: icoTareas, color: '#1f3866', titulo: 'La clase, en unos 35 minutos', parrafos: (PASOS_POR_MATERIA[datos.materia] ?? PASOS_POR_MATERIA['Español']).map((t) => ({ t })) });
   if (datos.video) {
     const guia = datos.video.guia && datos.video.guia.length > 190 ? `${datos.video.guia.slice(0, 187).replace(/\s+\S*$/, '')}…` : datos.video.guia;

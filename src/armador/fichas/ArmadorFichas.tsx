@@ -17,6 +17,7 @@ import {
 } from './encabezado';
 import { adaptarContenidoTema, type ContenidoTemaAdaptado } from './adaptadorTema';
 import { cargarPaqueteFichas, resolverContextoTema, type PaqueteCartillaFichas } from './fuentes';
+import { topeDelTema } from './ejercicios';
 import { generarFicha, LAMINAS_COLOREAR, SILUETAS_PUNTOS, sugerirOpciones, tiposDeMateria } from './generador';
 import {
   cargarOracionesLocales,
@@ -2187,8 +2188,8 @@ export function ArmadorFichas() {
                           <span className="fichas-etiqueta">Rango</span>
                           <GrupoBotones
                             etiqueta="Rango numérico"
-                            valores={[10, 20, 99] as const}
-                            valor={opciones.rangoMax <= 10 ? 10 : opciones.rangoMax <= 20 ? 20 : 99}
+                            valores={contexto && (topeDelTema(contexto) ?? 0) > 99 ? [10, 20, 99, topeDelTema(contexto)!] : [10, 20, 99]}
+                            valor={opciones.rangoMax <= 10 ? 10 : opciones.rangoMax <= 20 ? 20 : opciones.rangoMax <= 99 ? 99 : opciones.rangoMax}
                             elegir={(v) => cambiarOpcion('rangoMax', v)}
                             texto={(v) => `Hasta ${v}`}
                           />
@@ -2552,11 +2553,11 @@ export function ArmadorFichas() {
                           <input
                             id="opt-texto-punteado"
                             type="text"
-                            maxLength={12}
+                            maxLength={16}
                             className="fichas-input"
                             value={opciones.textoPunteado}
                             placeholder="Ej. a e i o u"
-                            onChange={(e) => cambiarOpcion('textoPunteado', e.target.value.slice(0, 12))}
+                            onChange={(e) => cambiarOpcion('textoPunteado', e.target.value.slice(0, 16))}
                           />
                         </div>
                         <div className="fichas-grupo">

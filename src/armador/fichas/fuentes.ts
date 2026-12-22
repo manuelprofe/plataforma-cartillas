@@ -45,7 +45,7 @@ function limpiarOracionReal(raw: string): string[] {
       const palabras = p.replace(/^[¿¡]+|[.!?]+$/g, '').trim().split(/\s+/).filter(Boolean);
       if (palabras.length < 3 || palabras.length > 9) continue;
       const limpia = /[.!?]$/.test(p) ? p : `${p}.`;
-      salida.push(limpia);
+      salida.push(limpia.replace(/\p{L}/u, (l) => l.toUpperCase()));
     }
   }
   return salida;

@@ -405,7 +405,8 @@ export function dibujarTextoTrazoVectorial(
     if (opciones.conGuias && caracteres.length === 1) {
       ctx.save();
       const radioPto = Math.max(6, Math.min(9, escY * 5.2));
-      const largoFlecha = escY * 14;
+      // La flecha sale del punto numerado y tiene que verse: la consigna pide seguirla.
+      const largoFlecha = Math.max(radioPto + 15, escY * 22);
       for (const g of guiasDeCaracter(item.ch)) {
         const gx = ox + (g.x - 50) * escX;
         const gy = oy + g.y * escY;

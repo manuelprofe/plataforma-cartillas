@@ -3,7 +3,7 @@
 // del navegador (nunca en Supabase), igual que el encabezado institucional.
 import type { ContenidoTemaAdaptado } from './adaptadorTema';
 import { silabas } from './ejercicios';
-import { buscarDibujoParaPalabra, generarFicha, sugerirOpciones, TIPOS_FICHA, tiposDeMateria } from './generador';
+import { buscarDibujoParaPalabra, generarFicha, recortarPalabras, sugerirOpciones, TIPOS_FICHA, tiposDeMateria } from './generador';
 import { formatearHora, formatearPesos, ordenarOracionDisponible } from './generadorP5';
 import type {
   BloquePracticaGuia,
@@ -493,7 +493,7 @@ function construirBloque(
       const i0 = Math.abs(semillaBloque + numero) % lista.length;
       const w1 = lista[i0];
       const w2 = lista[(i0 + 1) % lista.length];
-      opFicha.textoPunteado = `${w1} ${w2}`.length <= 12 ? `${w1} ${w2}` : w1.slice(0, 12);
+      opFicha.textoPunteado = `${w1} ${w2}`.length <= 16 ? `${w1} ${w2}` : recortarPalabras(w1);
     }
   }
 

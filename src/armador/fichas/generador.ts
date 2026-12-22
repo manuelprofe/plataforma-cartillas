@@ -3,7 +3,7 @@
 // ejercicios y "Hoja de respuestas" corresponde siempre exactamente a la misma ficha.
 import dibujosJson from './dibujos.json';
 import siluetasPuntosJson from './siluetas-puntos.json';
-import { generarEjercicios, silabas } from './ejercicios';
+import { generarEjercicios, silabas, topeDelTema } from './ejercicios';
 import { DENSIDAD_POR_GRADO, normalizarGrado } from './estiloFicha';
 import {
   generarMonedasBilletes,
@@ -367,6 +367,14 @@ function catalogoRespaldoInfantil(grado: number): DibujoObjeto[] {
 
 const CONSONANTES_SILABAS = new Set(['m', 'p', 's', 'l', 't', 'n', 'd', 'r', 'b', 'c', 'f', 'g', 'v']);
 
+/** Recorta por palabras completas, para que un texto largo nunca quede cortado a la mitad («take a showe»). */
+export function recortarPalabras(texto: string, max = 16): string {
+  const t = texto.trim();
+  if (t.length <= max) return t;
+  const corte = t.slice(0, max + 1).lastIndexOf(' ');
+  return t.slice(0, corte > 0 ? corte : max).trim();
+}
+
 /** Sugiere opciones iniciales acordes al grado y al texto del tema en pensum.json. */
 export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semilla = 1): OpcionesFicha {
   const texto = normalizar([contexto.tituloTema, ...contexto.temasPensum].join(' '));
@@ -374,7 +382,9 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
 
   // Rango numérico sugerido desde el tema o el grado
   let rangoMax = grado === 0 ? 10 : grado === 1 ? 20 : 99;
-  if (/\bhasta\s+10\b|\b1\s+al\s+10\b/.test(texto)) rangoMax = 10;
+  const topeTema = topeDelTema(contexto);
+  if (topeTema) rangoMax = grado === 0 ? Math.min(20, topeTema) : topeTema;
+  else if (/\bhasta\s+10\b|\b1\s+al\s+10\b/.test(texto)) rangoMax = 10;
   else if (/\bhasta\s+20\b|\b1\s+al\s+20\b/.test(texto)) rangoMax = 20;
   else if (/\bhasta\s+99\b|\bdecenas\b/.test(texto)) rangoMax = 99;
 
@@ -443,13 +453,19 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
 
   const palabraInicialPunteado =
     contexto.materia === 'Matemáticas'
-      ? grado === 0
+      ? grado === 0 || rangoMax <= 10
         ? '1 2 3 4 5'
-        : '10 20 30'
+        : rangoMax <= 20
+          ? '5 10 15 20'
+          : rangoMax >= 1000
+            ? '1000 2000'
+            : rangoMax >= 300 && grado >= 2
+              ? '100 200 300'
+              : '10 20 30'
       : contexto.palabras[0]?.en && contexto.materia === 'Inglés'
-        ? contexto.palabras[0].en.slice(0, 12)
+        ? recortarPalabras(contexto.palabras[0].en)
         : contexto.palabras[0]?.es
-          ? contexto.palabras[0].es.slice(0, 12)
+          ? recortarPalabras(contexto.palabras[0].es)
           : grado === 0
             ? 'a e i o u'
             : 'mi escuela';
@@ -538,7 +554,8 @@ function generarTrazarNumeros(contexto: ContextoTema, op: OpcionesFicha): FichaT
 }
 
 function generarContarEscribir(contexto: ContextoTema, op: OpcionesFicha): FichaContarEscribir {
-  const azar = crearAzar(op.semilla + 23);
+  const huellaTema = [...contexto.tituloTema].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7);
+  const azar = crearAzar(op.semilla + 23 + huellaTema);
   const max = Math.max(3, Math.min(op.rangoMax, 12));
   const min = Math.max(1, Math.min(op.rangoMin, max - 1));
   const cantidad = Math.max(2, Math.min(16, op.cantidad));
@@ -590,7 +607,7 @@ function generarSumasRestas(contexto: ContextoTema, op: OpcionesFicha): FichaSum
   const esProducto = op.operacion === 'multiplicacion' || op.operacion === 'division';
   const conDibujos = !esProducto && op.conDibujos && op.rangoMax <= 10 && op.formatoOperacion === 'horizontal';
   const maxItems = conDibujos ? Math.max(2, Math.min(10, op.cantidad)) : Math.max(4, Math.min(32, op.cantidad));
-  const rango = Math.max(5, Math.min(99, op.rangoMax));
+  const rango = Math.max(5, Math.min(9999, op.rangoMax));
   const permitirLlevar = op.dificultad === 'alta';
   const objetos = barajar(catalogoRespaldoInfantil(contexto.grado), azar);
 
@@ -619,7 +636,20 @@ function generarSumasRestas(contexto: ContextoTema, op: OpcionesFicha): FichaSum
 
     let a = 1;
     let b = 1;
-    if (signo === '+') {
+    if (rango >= 200) {
+      // Números de tres o cuatro cifras; «sin llevar» se cumple cifra por cifra.
+      const piso = rango >= 1000 ? 1000 : 100;
+      a = entero(azar, signo === '+' ? piso : piso * 2, signo === '+' ? rango - piso : rango);
+      if (permitirLlevar) b = entero(azar, piso / 10, signo === '+' ? rango - a : a - 1);
+      else {
+        b = 0;
+        for (let peso = 1; peso <= a; peso *= 10) {
+          const d = Math.floor(a / peso) % 10;
+          b += entero(azar, 0, signo === '+' ? 9 - d : d) * peso;
+        }
+        if (b < 10 || b === a) continue;
+      }
+    } else if (signo === '+') {
       if (rango <= 10) {
         a = entero(azar, 1, Math.min(5, rango - 1));
         b = entero(azar, 1, Math.min(5, rango - a));
@@ -915,7 +945,10 @@ function generarVocabularioIngles(contexto: ContextoTema, op: OpcionesFicha): Fi
   const conTraduccion = candidatas.filter((c) => !c.esDibujoNegro && c.es.trim());
   const soloTexto = candidatas.filter((c) => !c.esDibujoNegro && !c.es.trim());
   let modo = op.modoIngles;
-  let ordenadas = [...barajar(conDibujoNegro, azar), ...barajar(conTraduccion, azar)];
+  // Si el tema trae al menos tres palabras con dibujo, la hoja usa solo esas: nada de recuadros con texto en español.
+  let ordenadas = conDibujoNegro.length >= 3
+    ? barajar(conDibujoNegro, azar)
+    : [...barajar(conDibujoNegro, azar), ...barajar(conTraduccion, azar)];
   if (ordenadas.length < 2) {
     ordenadas = [...ordenadas, ...barajar(soloTexto, azar)];
     modo = 'trazar';
@@ -924,6 +957,7 @@ function generarVocabularioIngles(contexto: ContextoTema, op: OpcionesFicha): Fi
   const items = ordenadas.slice(0, cantidad);
   const sinDibujo = modo !== op.modoIngles || items.every((it) => !it.dibujoRuta);
 
+  const hayTexto = items.some((it) => !it.dibujoRuta);
   let ordenDerecha = barajar(items.map((it) => it.id), azar);
   if (ordenDerecha.length > 1 && ordenDerecha.every((id, i) => id === items[i].id)) {
     ordenDerecha = [...ordenDerecha.slice(1), ordenDerecha[0]];
@@ -938,7 +972,13 @@ function generarVocabularioIngles(contexto: ContextoTema, op: OpcionesFicha): Fi
   return {
     tipo: 'vocabulario-ingles',
     titulo: `Vocabulario · ${contexto.tituloTema}`,
-    consigna: sinDibujo && modo === 'trazar' ? 'Lee cada palabra en inglés, repásala sobre las líneas punteadas y escríbela otra vez.' : consignaPorModo[modo],
+    consigna: sinDibujo && modo === 'trazar'
+      ? 'Lee cada palabra en inglés, repásala sobre las líneas punteadas y escríbela otra vez.'
+      : hayTexto && modo === 'trazar-unir'
+        ? 'Repasa cada palabra en inglés y únela con una línea a su dibujo o a su significado.'
+        : hayTexto && modo === 'unir'
+          ? 'Traza una línea desde cada dibujo o significado hasta su palabra en inglés.'
+          : consignaPorModo[modo],
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,
@@ -1261,7 +1301,10 @@ function generarRelacionar(contexto: ContextoTema, op: OpcionesFicha): FichaRela
       const conDibujo = contexto.palabras.filter((p) => Boolean(rutaDe(p)));
       const sinDibujo = contexto.palabras.filter((p) => !rutaDe(p) && Boolean(p.es?.trim()));
       const resto = contexto.palabras.filter((p) => !rutaDe(p) && !p.es?.trim());
-      const candidatas = [...barajar(conDibujo, azar), ...barajar(sinDibujo, azar), ...barajar(resto, azar)];
+      const dibujosDistintos = new Set(conDibujo.map(rutaDe)).size;
+      const candidatas = dibujosDistintos >= 3
+        ? barajar(conDibujo, azar)
+        : [...barajar(conDibujo, azar), ...barajar(sinDibujo, azar), ...barajar(resto, azar)];
       for (let i = 0; i < candidatas.length && pares.length < cantidad; i++) {
         const p = candidatas[i];
         const ruta = rutaDe(p);
@@ -1463,12 +1506,16 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
   const grado = contexto.grado;
   const modo = op.modoSecuencia;
   // Transición: hasta 20, o hasta 10 si el tema es «del 1 al 10».
-  const topeInicial = /\bhasta\s+10\b|\b1\s+al\s+10\b/.test(normalizar([contexto.tituloTema, ...contexto.temasPensum].join(' '))) ? 10 : 20;
+  const topeTema = topeDelTema(contexto);
+  const topeInicial = Math.min(20, topeTema ?? (/\bhasta\s+10\b|\b1\s+al\s+10\b/.test(normalizar([contexto.tituloTema, ...contexto.temasPensum].join(' '))) ? 10 : 20));
+  // De 1.° en adelante las series no se salen del número que nombra el tema.
+  const topeSerie = topeTema ?? (grado <= 2 ? 100 : 1000);
 
   if (modo === 'anterior-siguiente') {
     const cuantos = Math.max(2, Math.min(24, op.cantidad || (op.dificultad === 'basica' ? 6 : op.dificultad === 'media' ? 8 : 10)));
-    const min = grado === 0 ? 2 : grado === 1 ? 10 : grado === 2 ? 20 : 100;
-    const max = grado === 0 ? topeInicial - 1 : grado === 1 ? 98 : grado === 2 ? 98 : 998;
+    const max = grado === 0 ? topeInicial - 1 : Math.max(9, topeSerie - (topeSerie % 10 === 9 ? 1 : 2));
+    const minGrado = grado === 0 ? 2 : grado === 1 ? 10 : grado === 2 ? (max > 99 ? 100 : 20) : max > 999 ? 1000 : 100;
+    const min = Math.max(2, Math.min(minGrado, max - cuantos));
     const usados = new Set<number>();
     const anteriorSiguiente: ItemAnteriorSiguiente[] = [];
     for (let intento = 0; intento < 100 && anteriorSiguiente.length < cuantos; intento++) {
@@ -1499,7 +1546,7 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
   }
 
   const largoPedido = modo === 'camino' ? Math.max(6, Math.min(28, op.cantidad || 12)) : modo === 'tren' ? 6 : 7;
-  const longitud = grado === 0 ? Math.min(largoPedido, topeInicial) : largoPedido;
+  const longitud = grado === 0 ? Math.min(largoPedido, topeInicial) : Math.min(largoPedido, topeSerie);
   const numSeries = modo === 'camino' ? 1 : Math.max(1, Math.min(12, op.cantidad || (modo === 'tren' ? 3 : 4)));
   const series: SerieSecuencia[] = [];
 
@@ -1515,18 +1562,20 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
       valores = Array.from({ length: longitud }, (_, i) => String(inicio + i));
       etiqueta = 'Va de 1 en 1';
     } else if (grado === 1) {
-      // 1.°: hasta 100 (de 1 en 1, o de 2 en 2 / 10 en 10 en dificultad alta)
-      const paso = op.dificultad === 'alta' && s % 2 === 1 ? (s === 1 ? 2 : 10) : 1;
-      const maxInicio = Math.max(1, 100 - paso * (longitud - 1));
+      // 1.°: hasta 100 o hasta el número del tema (de 1 en 1, o de 2 en 2 / 10 en 10 en dificultad alta)
+      const pasoAlto = s === 1 ? 2 : 10;
+      const paso = op.dificultad === 'alta' && s % 2 === 1 && pasoAlto * longitud <= topeSerie ? pasoAlto : 1;
+      const maxInicio = Math.max(1, topeSerie - paso * (longitud - 1));
       const inicio = paso === 10 ? 10 : entero(azar, 1, maxInicio);
       valores = Array.from({ length: longitud }, (_, i) => String(inicio + i * paso));
       etiqueta = paso === 1 ? `Familia del ${Math.floor(inicio / 10) * 10 || 1}` : `De ${paso} en ${paso}`;
     } else if (grado === 2) {
       // 2.°: de 2 en 2, de 5 en 5, de 10 en 10
       const pasos = [2, 5, 10];
-      const paso = pasos[(s + op.semilla) % pasos.length];
-      const maxInicio = Math.max(paso, 100 - paso * (longitud - 1));
-      const inicio = paso === 10 ? 10 : Math.floor(entero(azar, paso, maxInicio) / paso) * paso;
+      const posible = pasos[(s + op.semilla) % pasos.length];
+      const paso = posible * longitud <= topeSerie ? posible : 1;
+      const maxInicio = Math.max(paso, topeSerie - paso * (longitud - 1));
+      const inicio = paso === 10 && topeSerie <= 100 ? 10 : Math.max(paso, Math.floor(entero(azar, paso, maxInicio) / paso) * paso);
       valores = Array.from({ length: longitud }, (_, i) => String(inicio + i * paso));
       etiqueta = `De ${paso} en ${paso}`;
     } else {
@@ -1583,10 +1632,22 @@ function generarSecuenciaNumerica(contexto: ContextoTema, op: OpcionesFicha): Fi
 
 function muestrearPolilinea(base: [number, number][], cantidad: number, cerrada: boolean): [number, number][] {
   if (cantidad <= base.length) {
-    const salida: [number, number][] = [];
-    for (let i = 0; i < cantidad; i++) {
-      const idx = Math.floor((i * base.length) / cantidad);
-      salida.push(base[idx]);
+    // Quita uno a uno el punto que menos cambia la silueta (el del triángulo más pequeño con sus vecinos).
+    const salida = [...base];
+    while (salida.length > cantidad) {
+      let quitar = 1;
+      let menor = Infinity;
+      for (let i = cerrada ? 0 : 1; i < salida.length - (cerrada ? 0 : 1); i++) {
+        const a = salida[(i - 1 + salida.length) % salida.length];
+        const b = salida[i];
+        const c = salida[(i + 1) % salida.length];
+        const area = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]));
+        if (area < menor) {
+          menor = area;
+          quitar = i;
+        }
+      }
+      salida.splice(quitar, 1);
     }
     return salida;
   }
@@ -1648,7 +1709,9 @@ function generarUnirPuntos(contexto: ContextoTema, op: OpcionesFicha): FichaUnir
   return {
     tipo: 'unir-puntos',
     titulo: `Une los puntos ${descripcionRango}`,
-    consigna: `Une los puntos en orden ${descripcionRango} y colorea tu figura.`,
+    consigna: silueta.cerrada
+      ? `Une los puntos en orden ${descripcionRango}, vuelve al primero para cerrar la figura y coloréala.`
+      : `Une los puntos en orden ${descripcionRango} y colorea tu figura.`,
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,
@@ -1854,8 +1917,9 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
     const pool = [...soloTema, ...respaldo];
     for (const p of pool) palabrasConocidas.add(normalizar(p.en));
     const vistos = new Set<string>();
-    for (const p of pool) {
-      if (items.length >= cantidad) break;
+    for (const [i, p] of pool.entries()) {
+      // Las palabras que no son del tema solo entran para que la hoja llegue a cuatro.
+      if (items.length >= cantidad || (i >= soloTema.length && items.length >= 4)) break;
       const clave = p.en.toLowerCase();
       if (vistos.has(clave)) continue;
       const cands = candidatosParticionIngles(p.en, op.dificultad);
@@ -1898,13 +1962,15 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
       ...barajar(temaConDib, azar),
       ...barajar(infantil.filter((o) => letrasTema.has(o.letra)), azar),
       ...barajar(infantil.filter((o) => !letrasTema.has(o.letra)), azar),
-      ...barajar(temaSinDib, azar),
       ...barajar(basicos, azar),
     ];
-    for (const o of pool) palabrasConocidas.add(normalizar(o.es));
+    for (const o of [...pool, ...temaSinDib]) palabrasConocidas.add(normalizar(o.es));
     const vistos = new Set<string>();
+    const idsTema = new Set(temaConDib.map((c) => c.id));
     for (const obj of pool) {
+      // Las palabras que no son del tema solo entran para que la hoja llegue a cuatro.
       if (items.length >= cantidad) break;
+      if (!idsTema.has(obj.id) && items.length >= Math.min(4, cantidad)) continue;
       const clave = normalizar(obj.es);
       if (vistos.has(clave)) continue;
       const cands = candidatosParticionEspanol(obj.es, op.dificultad, obj.silaba);
@@ -2034,7 +2100,8 @@ function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaC
       rotulos = ['a', 'e', 'i', 'o', 'u'].slice(0, n).map((v) => ({ etiqueta: `${cons}${v}` }));
     }
   } else if (modo === 'numeros') {
-    const base = grado === 0 ? [1, 2, 3, 4, 5] : grado === 1 ? [10, 20, 30, 40, 50] : [2, 4, 6, 8, 10];
+    const chico = (topeDelTema(contexto) ?? 100) <= 20;
+    const base = grado === 0 ? [1, 2, 3, 4, 5] : grado === 1 && !chico ? [10, 20, 30, 40, 50] : [2, 4, 6, 8, 10];
     const mult = grado >= 3 ? [3, 6, 9, 12, 15] : base;
     rotulos = mult.slice(0, n).map((num) => ({ etiqueta: String(num) }));
   } else {
@@ -2085,14 +2152,14 @@ function generarColorearClave(contexto: ContextoTema, op: OpcionesFicha): FichaC
 
 function generarTextoPunteado(contexto: ContextoTema, op: OpcionesFicha): FichaTextoPunteado {
   const nivel = normalizarGrado(contexto.grado, contexto.gradoNombre);
-  const limpio = (op.textoPunteado || '').trim().slice(0, 12);
+  const limpio = recortarPalabras(op.textoPunteado || '');
   const respaldo =
     contexto.materia === 'Matemáticas'
       ? '1 2 3 4 5'
       : contexto.palabras[0]?.en && contexto.materia === 'Inglés'
-        ? contexto.palabras[0].en.trim().slice(0, 12)
+        ? recortarPalabras(contexto.palabras[0].en)
         : contexto.palabras[0]?.es
-          ? contexto.palabras[0].es.trim().slice(0, 12)
+          ? recortarPalabras(contexto.palabras[0].es)
           : 'mi escuela';
   const textoBase = limpio || respaldo;
 
@@ -2156,7 +2223,7 @@ const PALABRAS_RESPALDO: Record<MateriaFicha, string[]> = {
   Matemáticas: ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'suma', 'resta', 'mitad', 'doble', 'cero', 'decena'],
   Español: [],
   Inglés: [],
-  Artística: ['rojo', 'azul', 'verde', 'amarillo', 'color', 'pincel', 'dibujo', 'forma', 'linea', 'punto', 'pintar', 'cuadro', 'figura', 'circulo', 'cuadrado', 'arte'],
+  Artística: ['rojo', 'azul', 'verde', 'amarillo', 'color', 'pincel', 'dibujo', 'forma', 'línea', 'punto', 'pintar', 'cuadro', 'figura', 'círculo', 'cuadrado', 'arte'],
 };
 
 function sinTildes(texto: string): string {
@@ -2437,7 +2504,7 @@ function generarOrdenarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaO
       if (PALABRAS_EXCLUIDAS_RESPALDO.has(normalizar(t))) continue;
       vistas.add(t);
       respaldo.push({ texto: t, dibujoRuta: o.ruta, pista: esIng ? o.es : undefined });
-      if (soloTema.length + respaldo.length >= cuantas + 2) break;
+      if (soloTema.length + respaldo.length >= Math.min(cuantas, 4)) break;
     }
   }
 

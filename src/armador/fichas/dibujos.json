@@ -3177,6 +3177,93 @@
         "my name is…",
         "my name is..."
       ]
+    },
+    {
+      "id": "wake-up",
+      "ruta": "fichas/dibujos/escenas/despertar.webp",
+      "es": "despertar",
+      "clavesEn": [
+        "wake up",
+        "get up"
+      ]
+    },
+    {
+      "id": "get-dressed",
+      "ruta": "fichas/dibujos/escenas/vestirse.webp",
+      "es": "vestirse",
+      "clavesEn": [
+        "get dressed"
+      ]
+    },
+    {
+      "id": "have-breakfast",
+      "ruta": "fichas/dibujos/escenas/desayunar.webp",
+      "es": "desayunar",
+      "clavesEn": [
+        "have breakfast"
+      ]
+    },
+    {
+      "id": "brush-teeth",
+      "ruta": "fichas/dibujos/escenas/cepillarse.webp",
+      "es": "cepillarme los dientes",
+      "clavesEn": [
+        "brush my teeth",
+        "brush your teeth"
+      ]
+    },
+    {
+      "id": "wash-hands",
+      "ruta": "fichas/dibujos/escenas/lavarse-manos.webp",
+      "es": "lavarme las manos",
+      "clavesEn": [
+        "wash my hands",
+        "wash your hands"
+      ]
+    },
+    {
+      "id": "take-shower",
+      "ruta": "fichas/dibujos/escenas/ducha.webp",
+      "es": "bañarme en la ducha",
+      "clavesEn": [
+        "take a shower",
+        "shower"
+      ]
+    },
+    {
+      "id": "take-bath",
+      "ruta": "fichas/dibujos/escenas/banera.webp",
+      "es": "bañarme en la tina",
+      "clavesEn": [
+        "have a bath",
+        "take a bath"
+      ]
+    },
+    {
+      "id": "do-homework",
+      "ruta": "fichas/dibujos/escenas/tarea.webp",
+      "es": "hacer la tarea",
+      "clavesEn": [
+        "do homework",
+        "do your homework"
+      ]
+    },
+    {
+      "id": "go-park",
+      "ruta": "fichas/dibujos/escenas/parque.webp",
+      "es": "ir al parque",
+      "clavesEn": [
+        "go to the park"
+      ]
+    },
+    {
+      "id": "go-doctor",
+      "ruta": "fichas/dibujos/escenas/doctora.webp",
+      "es": "ir al médico",
+      "clavesEn": [
+        "go to the doctor",
+        "visit the doctor"
+      ]
     }
   ]
 }

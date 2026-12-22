@@ -43,6 +43,7 @@ const rutasDibujos = [
   ...dibujos.objetos.map((d) => d.ruta),
   ...dibujos.vocales.map((d) => d.ruta),
   ...dibujos.laminas.map((d) => d.ruta),
+  ...dibujos.frases.map((d) => d.ruta),
   ...Object.values(dibujos.personajes),
 ];
 

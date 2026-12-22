@@ -1,1 +1,0 @@
-import{wn as e}from"./index-B8F3nMcf.js";var t=e(`chevrons-right`,[[`path`,{d:`m6 17 5-5-5-5`,key:`xnjwq`}],[`path`,{d:`m13 17 5-5-5-5`,key:`17xmmf`}]]);export{t};

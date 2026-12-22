@@ -1,4 +1,4 @@
-// Los mapas con agua (río, periodo 2; bosque, periodo 3): se ven bien, la cámara no se mete en las casas, se cruza por el puente
+// Los mapas con agua (río, periodo 2; bosque, periodo 3; páramo, periodo 4): se ven bien, la cámara no se mete en las casas, se cruza por el puente
 // tocando un lugar de la otra orilla y cambiar de mapa no deja memoria ocupada.
 // Uso: `npm run build`, luego `PUERTO=4362 node scripts/pruebas/mapa-rio.mjs` (MAPA=bosque para el otro; SOLO=cruce para una parte).
 import { chromium, servir, URL_APP, CAPTURAS, simularSupabase } from './comun.mjs';
@@ -53,6 +53,7 @@ const MAPA = process.env.MAPA ?? 'rio';
 const { periodo: P, orilla: ORILLA, lugares: LUGARES, vistas: VISTAS } = {
   rio: { periodo: 2, orilla: 8.6, lugares: ['muelle_pamplonita', 'mercado_ribera', 'puesto_salud_rio', 'plazoleta_puente', 'taller_barcas', 'escuela_ribera', 'casa_cuentos_rio', 'taller_acuarela', 'pista_karts', 'estadio_pueblo', 'patio_bloques', 'bolera_parque', 'hangar_avion', 'mirador_silabas', 'casa_musica', 'bosque_montana'], vistas: [['puente', 0, 4], ['puente-piedra', -26, 11], ['puente-guadua', 26, 11], ['esquina', 50, 50]] },
   bosque: { periodo: 3, orilla: 6, lugares: ['bosque_montana', 'mirador_silabas', 'escuela_vereda', 'taller_hojas', 'hangar_avion', 'cabana_cuentos', 'casa_musica', 'rio_pamplonita', 'mercado_vereda', 'puesto_salud_bosque', 'refugio_guardabosques', 'taller_madera', 'pista_karts', 'estadio_pueblo', 'patio_bloques', 'bolera_parque'], vistas: [['puente', 0, 4], ['vereda', -26, 30], ['loma', 24, -30], ['esquina', 50, 50]] },
+  paramo: { periodo: 4, orilla: 5, lugares: ['mirador_silabas', 'casa_agua_paramo', 'bosque_montana', 'escuela_paramo', 'cabana_leyendas', 'taller_telar', 'casa_musica', 'hangar_avion', 'pista_karts', 'rio_pamplonita', 'mercado_paramo', 'taller_piedra', 'puesto_salud_paramo', 'estadio_pueblo', 'patio_bloques', 'bolera_parque'], vistas: [['pasarela', 0, 4], ['laguna', -20, 9], ['mirador', 0, -14], ['esquina', 50, 50]] },
 }[MAPA];
 const enMapa = (p, tipo) => p.waitForFunction((t) => window.motor.loadedMapKind === t && window.motor.city, tipo);
 const camaraLibre = () => {
@@ -107,12 +108,15 @@ async function cruce() {
 // Al terminar la última obligatoria del periodo 1 se celebra y se ofrece cruzar; también se vuelve por el cuaderno.
 const HECHAS_P1 = ['3-n1-mat-numeros-hasta-9999', '3-n1-mat-problemas-aditivos', '3-n1-esp-la-comunicacion', '3-n1-esp-el-narrador', '3-n1-esp-escribo-cuentos', '3-n1-ing-sintomas-salud', '3-n1-ing-prevencion-dengue', '3-n1-art-mandalas-simetricos', '3-n1-art-fracciones-sonoras'];
 const HECHAS_P2 = ['g3-n2-mat-multiplicacion', 'g3-n2-mat-division', 'g3-n2-esp-comprension-oracion', 'g3-n2-esp-oracion-y-partes', 'g3-n2-esp-mitos-leyendas', 'g3-n2-ing-duties-and-rules', 'g3-n2-ing-telling-time-routines', 'g3-n2-art-bailes-regional-planimetria'];
+const HECHAS_P3 = ['3-n3-mat-fracciones', '3-n3-mat-medir-estimar', '3-n3-esp-diptongo-hiato', '3-n3-esp-ortografia', '3-n3-esp-poesia', '3-n3-ing-cuido-ciudad', '3-n3-art-cualidades-sonido'];
 
 // Al terminar la última obligatoria del periodo anterior sale la tarjeta que lleva a este mapa.
 async function llegada() {
-  const antes = MAPA === 'rio'
-    ? { periodo: 1, mapa: 'pueblo', lugar: 'iglesia_parque', hechas: HECHAS_P1.slice(0, -1), ir: 'Cruzar al Río Pamplonita', volver: 'Volver al Pueblo' }
-    : { periodo: 2, mapa: 'rio', lugar: 'plazoleta_puente', hechas: [...HECHAS_P1, ...HECHAS_P2], ir: 'Subir al Bosque de Montaña', volver: 'Ir al Río Pamplonita' };
+  const antes = {
+    rio: { periodo: 1, mapa: 'pueblo', lugar: 'iglesia_parque', hechas: HECHAS_P1.slice(0, -1), ir: 'Cruzar al Río Pamplonita', volver: 'Volver al Pueblo' },
+    bosque: { periodo: 2, mapa: 'rio', lugar: 'plazoleta_puente', hechas: [...HECHAS_P1, ...HECHAS_P2], ir: 'Subir al Bosque de Montaña', volver: 'Ir al Río Pamplonita' },
+    paramo: { periodo: 3, mapa: 'bosque', lugar: 'taller_hojas', hechas: [...HECHAS_P1, ...HECHAS_P2, 'g3-n2-art-teatro-kamishibai', ...HECHAS_P3], ir: 'Subir al Páramo de Santurbán', volver: 'Bajar al Bosque de Montaña' },
+  }[MAPA];
   const { p, errores } = await abrir(390, 844, antes.periodo, antes.hechas);
   await enMapa(p, antes.mapa);
   await p.evaluate((l) => window.motor.goToBuilding(l, true), antes.lugar);
@@ -215,5 +219,5 @@ const elegidas = Object.entries(partes).filter(([n]) => !process.env.SOLO || n.i
 await Promise.all(elegidas.map(([n, f]) => f().catch((e) => comprobar(false, `${n}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
 await Promise.all(navs.map((n) => n.close()));
 servidor.kill?.();
-console.log(fallos.length ? `\n${fallos.length} FALLAS` : '\nMapa del río: todo bien');
+console.log(fallos.length ? `\n${fallos.length} FALLAS` : `\nMapa (${MAPA}): todo bien`);
 process.exit(fallos.length ? 1 : 0);

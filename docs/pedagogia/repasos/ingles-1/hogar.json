@@ -172,20 +172,19 @@
   {
    "id": "hogar-5",
    "tipo": "ordenar",
-   "habilidad": "Armar sofa",
-   "pregunta": "Arma la palabra que significa sofá.",
+   "habilidad": "Armar shower",
+   "pregunta": "Arma la palabra que significa ducha.",
    "dibujos": [
-    "🛋"
+    "🚿"
    ],
    "piezas": [
-    "s",
-    "o",
-    "f",
-    "a"
+    "sh",
+    "ow",
+    "er"
    ],
    "junto": true,
-   "pista": "Suena casi igual que en español.",
-   "explica": "En inglés sofa no lleva tilde."
+   "pista": "Empieza como cuando pides silencio.",
+   "explica": "Shower es la ducha del baño."
   },
   {
    "id": "hogar-6",

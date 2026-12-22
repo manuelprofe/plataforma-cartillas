@@ -35,7 +35,7 @@ function leerJson(rutaRelativa) {
 
 // 1. Verificar que todos los dibujos declarados en dibujos.json existen en public/fichas/dibujos/
 const dibujos = leerJson('src/armador/fichas/dibujos.json');
-assert.equal(dibujos.objetos.length, 280, "Deben existir los 280 dibujos en objetos/ (264 de la biblioteca, 4 de saludos de Hello y 12 de vocabulario)");
+assert.equal(dibujos.objetos.length, 292, "Deben existir los 292 dibujos en objetos/ (264 de la biblioteca, 4 de saludos de Hello y 24 de vocabulario)");
 assert.equal(dibujos.vocales.length, 5, 'Deben existir los 5 dibujos en vocales/');
 assert.ok(dibujos.laminas.length >= 4, 'Deben existir al menos las 4 láminas originales en laminas/');
 

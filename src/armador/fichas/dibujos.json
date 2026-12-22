@@ -2823,6 +2823,130 @@
         "cake",
         "birthday cake"
       ]
+    },
+    {
+      "id": "correr",
+      "ruta": "fichas/dibujos/objetos/correr.webp",
+      "es": "correr",
+      "silaba": "co",
+      "letra": "c",
+      "clavesEn": [
+        "run",
+        "running"
+      ]
+    },
+    {
+      "id": "saltar",
+      "ruta": "fichas/dibujos/objetos/saltar.webp",
+      "es": "saltar",
+      "silaba": "sal",
+      "letra": "s",
+      "clavesEn": [
+        "jump",
+        "jumping"
+      ]
+    },
+    {
+      "id": "nino",
+      "ruta": "fichas/dibujos/objetos/nino.webp",
+      "es": "niño",
+      "silaba": "ni",
+      "letra": "n",
+      "clavesEn": [
+        "boy"
+      ]
+    },
+    {
+      "id": "nina",
+      "ruta": "fichas/dibujos/objetos/nina.webp",
+      "es": "niña",
+      "silaba": "ni",
+      "letra": "n",
+      "clavesEn": [
+        "girl"
+      ]
+    },
+    {
+      "id": "hermano",
+      "ruta": "fichas/dibujos/objetos/hermano.webp",
+      "es": "hermano",
+      "silaba": "her",
+      "letra": "h",
+      "clavesEn": [
+        "brother"
+      ]
+    },
+    {
+      "id": "hermana",
+      "ruta": "fichas/dibujos/objetos/hermana.webp",
+      "es": "hermana",
+      "silaba": "her",
+      "letra": "h",
+      "clavesEn": [
+        "sister"
+      ]
+    },
+    {
+      "id": "abuelo",
+      "ruta": "fichas/dibujos/objetos/abuelo.webp",
+      "es": "abuelo",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "grandfather",
+        "grandpa"
+      ]
+    },
+    {
+      "id": "cara",
+      "ruta": "fichas/dibujos/objetos/cara.webp",
+      "es": "cara",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "face"
+      ]
+    },
+    {
+      "id": "culebra",
+      "ruta": "fichas/dibujos/objetos/culebra.webp",
+      "es": "culebra",
+      "silaba": "cu",
+      "letra": "c",
+      "clavesEn": [
+        "snake"
+      ]
+    },
+    {
+      "id": "jaguar",
+      "ruta": "fichas/dibujos/objetos/jaguar.webp",
+      "es": "jaguar",
+      "silaba": "ja",
+      "letra": "j",
+      "clavesEn": [
+        "jaguar"
+      ]
+    },
+    {
+      "id": "fruta",
+      "ruta": "fichas/dibujos/objetos/fruta.webp",
+      "es": "fruta",
+      "silaba": "fru",
+      "letra": "f",
+      "clavesEn": [
+        "fruit",
+        "fruits"
+      ]
+    },
+    {
+      "id": "mar",
+      "ruta": "fichas/dibujos/objetos/mar.webp",
+      "es": "mar",
+      "silaba": "mar",
+      "letra": "m",
+      "clavesEn": [
+        "sea"
+      ]
     }
   ],
   "vocales": [

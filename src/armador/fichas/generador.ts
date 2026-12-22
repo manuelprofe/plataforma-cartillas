@@ -302,6 +302,13 @@ const PALABRAS_EXCLUIDAS_RESPALDO = new Set([
   'avergonzado',
   'aburrido',
   'orgulloso',
+  // Acciones, parejas y escenas: solo salen cuando el tema las pide, porque no sirven para contar.
+  'correr',
+  'saltar',
+  'hermano',
+  'hermana',
+  'fruta',
+  'mar',
 ]);
 
 const PALABRAS_COMPLEJAS_INICIAL = new Set([

@@ -149,7 +149,7 @@ export function HojaTareaImprimir({ tarea, apodo, onCerrar, onImprimir }: Props)
   }, [onCerrar]);
 
   const items = tarea.contenido.items.length ? tarea.contenido.items : [tarea.tema || tarea.titulo];
-  const nombreVisible = apodo && apodo !== 'Sin tarjeta' ? apodo : '';
+  const nombreVisible = apodo && apodo !== 'Sin tarjeta' && apodo !== 'su niño' ? apodo : '';
 
   return (
     <div

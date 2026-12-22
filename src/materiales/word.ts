@@ -174,7 +174,7 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
   const total = momentos.reduce((a, m) => a + m.minutos, 0);
   const etiqueta = (t: string) => parrafo(run(t, { negrita: true, tam: 14, color: '#555555' }), { despues: 0 });
   const valor = (t?: string | null) => (t ? parrafo(runs(t)) : raya());
-  const lista = (items?: string[]) => (items?.length ? items.map((t) => parrafo(runs(items.length > 1 ? `• ${t}` : t))).join('') : parrafo(run('Por definir en la malla de la cartilla', { color: '#777777' })));
+  const lista = (items?: string[]) => (items?.length ? items.map((t) => parrafo(runs(items.length > 1 ? `• ${t}` : t))).join('') : raya());
 
   // Membrete: escudo | nombre del colegio y título, con la raya del color de acento.
   const membrete = tabla(

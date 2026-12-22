@@ -505,6 +505,34 @@ export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: str
 
 // ---------------------------------------------------------------- Plan de un tema
 
+/** Una clase a la vez: el docente abre la de hoy sin pasar por la otra. */
+function ClasesDelPlan({ clases, entrada }: { clases: Material[]; entrada: EntradaTema }) {
+  const [abierta, setAbierta] = useState(0);
+  const m = clases[abierta];
+  if (!m) return null;
+  return (
+    <section className="plan-clase">
+      {clases.length > 1 ? (
+        <div className="plan-vista-toggle plan-clases" role="group" aria-label="Clase del tema">
+          {clases.map((c, i) => (
+            <button key={c.id} type="button" className={`plan-vista-btn${i === abierta ? ' plan-vista-btn--activo' : ''}`} aria-pressed={i === abierta} onClick={() => setAbierta(i)}>
+              {nombreClase(c)}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <h2 className="h3">{nombreClase(m)}</h2>
+      )}
+      <CuerpoMaterial key={m.id} material={m} nombreTema={entrada.nombre} otros={entrada.materiales} temaId={entrada.id} rutaMaterial={(id) => rutaTema(entrada.id, id)} />
+      <div className="mat-acciones">
+        <Boton icono="imprimir" ruta={rutaTema(entrada.id, m.id)}>
+          Abrir para imprimir
+        </Boton>
+      </div>
+    </section>
+  );
+}
+
 export function PlanTema({ tema }: { tema: string }) {
   const carga = useCarga(async () => {
     const indice = await cargarIndice();
@@ -536,17 +564,7 @@ export function PlanTema({ tema }: { tema: string }) {
                   nombreTema={entrada.nombre}
                   tiposMaterial={entrada.materiales.map((m) => m.tipo)}
                 />
-                {planeadores.map((m) => (
-                  <section key={m.id} className="plan-clase">
-                    <h2 className="h3">{m.titulo}</h2>
-                    <CuerpoMaterial material={m} nombreTema={entrada.nombre} otros={entrada.materiales} temaId={entrada.id} rutaMaterial={(id) => rutaTema(entrada.id, id)} />
-                    <div className="mat-acciones">
-                      <Boton icono="imprimir" ruta={rutaTema(entrada.id, m.id)}>
-                        Abrir para imprimir
-                      </Boton>
-                    </div>
-                  </section>
-                ))}
+                <ClasesDelPlan clases={planeadores} entrada={entrada} />
               </>
             ) : (
               <Panel>

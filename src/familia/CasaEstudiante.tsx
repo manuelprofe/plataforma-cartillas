@@ -24,7 +24,7 @@ import {
 import { activarAudio, callar, decir, fijarSilencio, sonar, sonarBum, useSilencio } from '../audio';
 import { BotonSostenido } from '../BotonSostenido';
 import { olvidarMundo } from '../estadoMundo';
-import { fechaLargaCo } from '../horarioEscolar';
+import { fechaEnFrase } from '../horarioEscolar';
 import { dibujo } from '../marca';
 import { Pelota } from '../Pelota';
 import { colorPelotaDe, infoColorPelota, infoPelota, pelotaDe } from '../pelotas';
@@ -707,7 +707,7 @@ export function CasaEstudiante({
                     {primeraPendiente.hasta && (
                       <span className="tarea-card__fecha">
                         <CalendarBlank size={16} weight="duotone" aria-hidden="true" />
-                        <span>Para el {fechaLargaCo(primeraPendiente.hasta)}</span>
+                        <span>Para el {fechaEnFrase(primeraPendiente.hasta)}</span>
                       </span>
                     )}
                   </div>
@@ -724,7 +724,7 @@ export function CasaEstudiante({
                     activarAudio();
                     sonar('toque');
                     const fecha = primeraPendiente.hasta
-                      ? ` Es para el ${fechaLargaCo(primeraPendiente.hasta)}.`
+                      ? ` Es para el ${fechaEnFrase(primeraPendiente.hasta)}.`
                       : '';
                     decir(
                       `Tarea del día: ${primeraPendiente.titulo}, de ${primeraPendiente.materia}.${fecha}`,

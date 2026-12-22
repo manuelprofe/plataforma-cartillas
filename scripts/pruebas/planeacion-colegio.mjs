@@ -72,6 +72,7 @@ try {
     const p = await c.newPage();
     p.on('pageerror', (e) => errores.push(String(e)));
     await p.goto(url('/docente/planear/colores'));
+    if (ancho < 700) await p.getByRole('button', { name: 'Formato completo' }).click();
     await p.waitForSelector(`.plan-membrete >> text=${COLEGIO.nombre}`);
     comprobar((await p.locator('.plan-membrete img').count()) >= 1, `${ancho}: el planeador muestra el escudo del colegio`);
     const fondo = await p.locator('.plan-clase thead th').first().evaluate((e) => getComputedStyle(e).backgroundColor).catch(() => '');

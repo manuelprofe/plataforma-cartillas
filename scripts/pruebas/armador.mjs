@@ -50,6 +50,11 @@ try {
     await p.screenshot({ path: `${CAPTURAS}/armador-${ancho}.png`, fullPage: true });
     await p.getByRole('button', { name: 'Armar planeación' }).click();
     await p.waitForURL(/\/docente\/planear\/armar\/p/);
+    if (ancho < 700) {
+      await p.waitForSelector('.plan-guion');
+      comprobar(!(await p.locator('.plan-membrete').first().isVisible()), `${ancho}: en celular la planeación abre en el guion corto`);
+      await p.getByRole('button', { name: 'Formato completo' }).first().click();
+    }
     await p.waitForSelector('.plan-membrete');
     const suma = await p.locator('.plan-clase').first().evaluate((t) => [...t.querySelectorAll('td.plan-min')].reduce((a, td) => a + parseInt(td.textContent), 0));
     const dur = await p.locator('.plan-celda', { hasText: 'Duración' }).first().textContent();
@@ -79,6 +84,7 @@ try {
       await p.goto(url('/docente/planear/armar'));
       await armar(55, 2);
       await p.getByRole('button', { name: 'Armar planeación' }).click();
+      if (p.viewportSize().width < 700) await p.getByRole('button', { name: 'Formato completo' }).first().click();
       await p.waitForSelector('.plan-membrete');
       await p.getByRole('button', { name: 'Imprimir' }).click();
       await p.emulateMedia({ media: 'print' });
@@ -108,6 +114,7 @@ try {
     comprobar(!m3.desborde && m3.toque >= 40, `${ancho}: armador con pensum sin desborde, toque mínimo ${Math.round(m3.toque)}`);
     await p.screenshot({ path: `${CAPTURAS}/armador-pensum-${ancho}.png`, fullPage: true });
     await p.getByRole('button', { name: 'Armar planeación' }).click();
+    if (p.viewportSize().width < 700) await p.getByRole('button', { name: 'Formato completo' }).first().click();
     await p.waitForSelector('.plan-membrete');
     const hoja = await p.locator('main').textContent();
     comprobar(/Determina la cantidad de objetos/.test(hoja) && /T-3c/.test(hoja), `${ancho}: la planeación trae el DBA con su texto`);

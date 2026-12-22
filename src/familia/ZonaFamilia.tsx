@@ -30,7 +30,7 @@ import {
   WifiSlash,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, sonar } from '../audio';
-import { ahoraColombia, fechaHoraCo, fechaLargaCo } from '../horarioEscolar';
+import { ahoraColombia, fechaHoraCo, fechaEnFrase, fechaLargaCo } from '../horarioEscolar';
 import { quitarPerfil, tareasDe } from '../perfiles';
 import { INVITADO } from '../progreso';
 import {
@@ -87,7 +87,7 @@ interface Props {
 
 export function ZonaFamilia({
   estudianteId,
-  apodo,
+  apodo: apodoDeTarjeta,
   cartillaId,
   idiomaVoz,
   ninos,
@@ -96,6 +96,8 @@ export function ZonaFamilia({
   onNinoQuitado,
   renderProgreso,
 }: Props) {
+  // Sin tarjeta no hay nombre: las frases dicen «su niño» en vez de tratar «Sin tarjeta» como un apodo.
+  const apodo = apodoDeTarjeta === 'Sin tarjeta' ? 'su niño' : apodoDeTarjeta;
   const [pestana, setPestana] = useState<PestanaAdulto>('semana');
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [tareaAImprimir, setTareaAImprimir] = useState<TareaJuego | null>(null);
@@ -257,7 +259,7 @@ export function ZonaFamilia({
 
           <div style={{ textAlign: 'right', minWidth: 0 }}>
             <h1 className="zfamilia__titulo-barra">Para la familia</h1>
-            <p className="zfamilia__sub-barra">{apodo}</p>
+            <p className="zfamilia__sub-barra">{apodoDeTarjeta}</p>
           </div>
         </div>
       </header>
@@ -640,7 +642,7 @@ function BloqueTareasImprimir({
                 </div>
                 <strong className="tareas-imp__titulo">{t.titulo}</strong>
                 {t.tema && <span className="fmidia__sub">{t.tema}</span>}
-                {t.hasta && <span className="fmidia__sub">Para el {fechaLargaCo(t.hasta)}</span>}
+                {t.hasta && <span className="fmidia__sub">Para el {fechaEnFrase(t.hasta)}</span>}
               </div>
               <button
                 type="button"
@@ -1129,7 +1131,7 @@ function VistaAsistencia({
                 <div className="zfamilia__exito" role="status">
                   <CheckCircle size={24} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
                   <span>
-                    Ya registramos el aviso de inasistencia para hoy ({fechaLargaCo(hoyIso)}), de modo que el docente recibirá la novedad sin necesidad de escribir de nuevo.
+                    Ya registramos el aviso de inasistencia para hoy ({fechaEnFrase(hoyIso)}), de modo que el docente recibirá la novedad sin necesidad de escribir de nuevo.
                   </span>
                 </div>
               ) : !mostrarForm ? (

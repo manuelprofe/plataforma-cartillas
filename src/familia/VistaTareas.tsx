@@ -14,7 +14,7 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { activarAudio, decir, sonar } from '../audio';
-import { fechaLargaCo } from '../horarioEscolar';
+import { fechaEnFrase } from '../horarioEscolar';
 import { dibujo } from '../marca';
 import type { TareaNino } from '../perfiles';
 import {
@@ -108,7 +108,7 @@ export function VistaTareas({
     activarAudio();
     sonar('toque');
     const estado = t.hecha ? 'Esta tarea ya tiene sello de hecha.' : 'Esta tarea te está esperando para jugar.';
-    const fecha = t.hasta ? `Es para el ${fechaLargaCo(t.hasta)}.` : '';
+    const fecha = t.hasta ? `Es para el ${fechaEnFrase(t.hasta)}.` : '';
     decir(`${t.titulo}, de ${t.materia}. ${t.descripcionNino} ${fecha} ${estado}`, idioma);
   };
 
@@ -310,7 +310,7 @@ export function VistaTareas({
                 {t.hasta && (
                   <span className="tarea-card__fecha">
                     <CalendarBlank size={20} weight="duotone" aria-hidden="true" />
-                    <span>Para el {fechaLargaCo(t.hasta)}</span>
+                    <span>Para el {fechaEnFrase(t.hasta)}</span>
                   </span>
                 )}
               </button>

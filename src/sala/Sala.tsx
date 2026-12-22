@@ -429,7 +429,7 @@ export function Sala() {
             (a, b) => Number(a[0]) - Number(b[0]),
           );
 
-          // Juegos "Esta semana en tu clase" (del tema actual, o del periodo actual del grupo, o de su cartilla)
+          // Juegos "Esta semana en su clase" (del tema actual, o del periodo actual del grupo, o de su cartilla)
           const juegosSemana: ItemJuego[] = [];
           if (ctx.tieneGrupos) {
             const directos: ItemJuego[] = [];
@@ -540,19 +540,19 @@ export function Sala() {
                 </div>
               </section>
 
-              {/* Vista por defecto: "Esta semana en tu clase" (fila deslizable) + "Mundo 3D" */}
+              {/* Vista por defecto: "Esta semana en su clase" (fila deslizable) + "Mundo 3D" */}
               {!hayFiltroExplorar ? (
                 <>
-                  <section className="sala-bloque" aria-label="Esta semana en tu clase">
+                  <section className="sala-bloque" aria-label="Esta semana en su clase">
                     <div className="sala-bloque__cabeza">
                       <div>
-                        <h2 className="h2">Esta semana en tu clase</h2>
+                        <h2 className="h2">Esta semana en su clase</h2>
                         <p className="meta">
                           {ctx.temasActuales.length > 0
                             ? ctx.temasActuales.join(' · ')
                             : ctx.tieneGrupos
-                              ? `Juegos sugeridos para el Periodo ${periodoHoy} de tu grupo`
-                              : 'Elige una materia o un grado arriba para explorar los juegos.'}
+                              ? `Juegos sugeridos para el Periodo ${periodoHoy} de su grupo`
+                              : 'Elija una materia o un grado arriba para explorar los juegos.'}
                         </p>
                       </div>
                     </div>
@@ -573,7 +573,7 @@ export function Sala() {
                     ) : (
                       <Panel>
                         <Vacio
-                          titulo="Aún no hay juegos asignados a tu clase"
+                          titulo="Aún no hay juegos asignados a su clase"
                           texto="Usa los filtros de materia o grado arriba para elegir un juego para proyectar."
                         >
                           <Boton

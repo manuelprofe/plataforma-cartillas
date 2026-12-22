@@ -27,6 +27,9 @@ function partes(m: Momento) {
   return r ? { titulo: r[1].replace(/[.:]$/, ''), cuerpo: r[2], punto: /[.:]$/.test(r[1]) } : { titulo: m.momento, cuerpo: '', punto: false };
 }
 
+/** El texto que seguía al título se lee solo: sin el signo que los unía y con mayúscula inicial. */
+const enMayuscula = (t: string) => t.replace(/^[\s:;,.]+/, '').replace(/^(\**)(\p{Ll})/u, (_, n: string, l: string) => n + l.toUpperCase());
+
 /** Un momento sin nada que hacer (las transiciones) no es una fila: sus minutos van aparte. */
 const vacio = (m: Momento) => !partes(m).cuerpo && !m.material && !m.observar && !m.sinProyector;
 
@@ -184,7 +187,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
               proyectar && (
                 <Enlace key={`${e.id}-p`} ruta={proyectar} className="plan-recurso plan-recurso--proyectar">
                   <Icono nombre="proyectar" />
-                  {esActividad ? `Proyectar ${nombre}` : 'Proyectar consigna'}
+                  Proyectar {nombre}
                 </Enlace>
               ),
             ];
@@ -208,7 +211,10 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
     );
   };
 
-  const [modoGuion, setModoGuion] = useState(false);
+  // En el celular se da la clase: abre con el guion corto; el formato completo queda a un toque.
+  // Quien coordina revisa la planeación entera, así que siempre abre el formato completo.
+  const revisa = useContext(DocenteDelPlan) !== undefined;
+  const [modoGuion, setModoGuion] = useState(() => !impreso && !revisa && matchMedia('(max-width: 699px)').matches);
   const [hechos, setHechos] = useState<Record<number, boolean>>({});
   const [pasoTimer, setPasoTimer] = useState<{ idx: number; titulo: string; baseSeg: number } | null>(null);
   const [restanteSeg, setRestanteSeg] = useState(0);
@@ -313,7 +319,6 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
         <section className="plan-guion no-imprimir" aria-label="Guion de bolsillo de la clase">
           <div className="plan-guion__resumen">
             <div>
-              <strong>{material.titulo}</strong>
               <p className="meta">
                 Pasos listos: {totalHechos} de {filas.length} · {total} min en total
               </p>
@@ -358,7 +363,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
 
           <ol className="plan-guion__lista">
             {filas.map(({ m, fase: f }, i) => {
-              const { titulo, cuerpo, punto } = partes(m);
+              const { titulo, cuerpo } = partes(m);
               const listo = Boolean(hechos[i]);
               const enTimer = pasoTimer?.idx === i;
               return (
@@ -373,8 +378,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                   <h4 className="plan-guion__titulo">{titulo}</h4>
                   {cuerpo && (
                     <p className="plan-guion__cuerpo">
-                      {punto ? '' : ''}
-                      <Texto t={cuerpo} />
+                      <Texto t={enMayuscula(cuerpo)} />
                     </p>
                   )}
                   {(m.enlaces?.length || m.material) && (
@@ -406,7 +410,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                       onClick={() => setHechos((prev) => ({ ...prev, [i]: !prev[i] }))}
                     >
                       <Icono nombre="marca" tam={18} />
-                      {listo ? 'Hecho' : 'Marcar hecho'}
+                      {listo ? 'Hecho' : 'Marcar'}
                     </button>
                     <button
                       type="button"
@@ -414,7 +418,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                       onClick={() => iniciarTimerPaso(i, titulo, m.minutos)}
                     >
                       <Icono nombre="reloj" tam={18} />
-                      Temporizador ({m.minutos} min)
+                      Temporizador
                     </button>
                   </div>
                 </li>
@@ -448,24 +452,25 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
         </Celda>
       </div>
 
-      <table className="plan-ref">
+      {/* Sin referentes en el contenido: en pantalla no se muestran casillas vacías; en papel quedan para llenar a mano. */}
+      <table className={`plan-ref${ref.dba?.length || ref.ebc?.length || ref.desempenos?.length ? '' : ' plan-ref--vacia'}`}>
         <tbody>
           <tr>
             <th scope="row">DBA</th>
             <td>
-              <Lista items={ref.dba} falta="Por definir en la malla de la cartilla" />
+              <Lista items={ref.dba} falta="" />
             </td>
           </tr>
           <tr>
             <th scope="row">Estándares (EBC)</th>
             <td>
-              <Lista items={ref.ebc} falta="Por definir en la malla de la cartilla" />
+              <Lista items={ref.ebc} falta="" />
             </td>
           </tr>
           <tr>
             <th scope="row">Desempeños</th>
             <td>
-              <Lista items={ref.desempenos} falta="Por definir en la malla de la cartilla" />
+              <Lista items={ref.desempenos} falta="" />
             </td>
           </tr>
         </tbody>
@@ -503,7 +508,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                   <strong>{titulo}</strong>
                   {cuerpo && (
                     <>
-                      {punto ? '. ' : ' '}
+                      {punto ? '. ' : /^[:;,.]/.test(cuerpo) ? '' : ' '}
                       <Texto t={cuerpo} />
                     </>
                   )}

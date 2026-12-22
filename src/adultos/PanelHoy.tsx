@@ -900,13 +900,11 @@ function HoyContenido({
                 <h2 className="h3">Su día</h2>
                 <p className="meta">{bloquesHoy.length > 0 ? `${bloquesHoy.length} ${bloquesHoy.length === 1 ? 'clase hoy' : 'clases hoy'}` : 'Sin horario aún'}</p>
               </div>
-              <button
-                type="button"
-                className="hoy-dia__editar"
-                onClick={() => setHoja({ tipo: 'horario' })}
-              >
-                {horarioBloques.length > 0 ? 'Editar horario' : 'Crear horario'}
-              </button>
+              {bloquesHoy.length > 0 && (
+                <button type="button" className="hoy-dia__editar" onClick={() => setHoja({ tipo: 'horario' })}>
+                  Editar horario
+                </button>
+              )}
             </div>
 
             {bloquesHoy.length === 0 ? (

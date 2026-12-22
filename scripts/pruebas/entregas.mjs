@@ -36,6 +36,7 @@ try {
     return null;
   });
   await d.p.goto(url('/docente/planear/armar/pa1'));
+  await d.p.getByRole('button', { name: 'Formato completo' }).click(); // en celular abre en el guion corto
   await d.p.waitForSelector('.plan-membrete');
   await d.p.waitForSelector('.entrega');
   comprobar((await d.p.locator('.entrega h2').textContent()).includes('Entregar al coordinador'), 'la planeación ofrece entregarla');

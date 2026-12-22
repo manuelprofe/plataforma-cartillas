@@ -6,7 +6,7 @@
    "que": "Número que muestra partes iguales de un entero.",
    "ejemplo": "Comí [un cuarto] de pizza.",
    "dibujos": [
-    "🍕"
+    "iconos/fraccion-1-4.svg"
    ]
   },
   {
@@ -63,7 +63,7 @@
    "que": "Fracción que no alcanza a completar un entero.",
    "ejemplo": "[Un medio] es menor que uno.",
    "dibujos": [
-    "🍕"
+    "iconos/fraccion-1-2.svg"
    ]
   },
   {
@@ -71,17 +71,18 @@
    "que": "Fracción que es igual o mayor que un entero.",
    "ejemplo": "[Cinco cuartos] pasan de uno.",
    "dibujos": [
-    "🍕"
+    "iconos/fraccion-4-4.svg",
+    "iconos/fraccion-1-4.svg"
    ]
   },
   {
    "palabra": "número mixto",
    "que": "Número con enteros y una fracción juntos.",
-   "ejemplo": "[Dos y medio] panes comí.",
+   "ejemplo": "Pedimos [dos y media] pizzas.",
    "dibujos": [
-    "🍞",
-    "🍞",
-    "🍞"
+    "iconos/fraccion-1-1.svg",
+    "iconos/fraccion-1-1.svg",
+    "iconos/fraccion-1-2.svg"
    ]
   }
  ],
@@ -93,7 +94,7 @@
    "pregunta": "¿Qué fracción de la pizza comí?",
    "frase": "De 8 porciones comí 3.",
    "dibujos": [
-    "🍕"
+    "iconos/fraccion-3-8.svg"
    ],
    "opciones": [
     {

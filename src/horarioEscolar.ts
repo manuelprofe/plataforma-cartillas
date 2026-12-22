@@ -164,6 +164,12 @@ export function fechaLargaCo(iso: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+/** La misma fecha dentro de una frase («para el viernes 11 de diciembre de 2026»), sin mayúscula en el día. */
+export function fechaEnFrase(iso: string): string {
+  const t = fechaLargaCo(iso);
+  return t.charAt(0).toLowerCase() + t.slice(1);
+}
+
 /** Fecha y hora breve en Colombia para confirmaciones de lectura y mensajes del buzón. */
 export function fechaHoraCo(iso: string): string {
   const d = new Date(iso);

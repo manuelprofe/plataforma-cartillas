@@ -65,11 +65,11 @@
   left: 12%;
   right: 8%;
   bottom: 6%;
-  height: 12%;
+  height: 15%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 800 1.7rem/1 'Outfit', sans-serif;
+  font: 800 1.35rem/1 'Outfit', sans-serif;
   color: #fff;
   background: color-mix(in srgb, var(--grado-color) 65%, #000);
   border-radius: 999px;
@@ -93,4 +93,8 @@
   .portada__libro { transition: none; }
   .portada:hover .portada__libro { transform: none; }
 }
-@media (max-width: 520px) { .portada { width: 104px; } }
+@media (max-width: 520px) {
+  .portada { width: 104px; }
+  .portada__grado { font-size: 1.05rem; border-width: 1.5px; }
+  .portada__grado--largo { font-size: 0.8rem; }
+}

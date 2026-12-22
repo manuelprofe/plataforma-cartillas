@@ -356,7 +356,8 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
   gap: var(--e-2);
 }
 .plan-guion__botones .boton {
-  flex: 1 1 160px;
+  flex: 1 1 130px;
+  padding-inline: 10px;
 }
 
 /* ---------- Lista "Antes de entrar al salón" ---------- */
@@ -451,10 +452,22 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
 }
 .antes-form .campo__control {
   flex: 1 1 220px;
+  min-width: 0;
   min-height: var(--toque);
+  padding: 0 var(--e-3);
+  border: 1px solid var(--a-linea-fuerte);
+  border-radius: 12px;
+  background: var(--a-superficie, #fff);
+  color: inherit;
+  font: inherit;
 }
 .antes-form .campo__control:focus-visible {
   outline: 3px solid var(--a-foco);
   outline-offset: 2px;
 }
 
+
+@media screen {
+  .plan-ref--vacia { display: none; }
+}
+.plan-clases { margin-bottom: var(--e-3); }

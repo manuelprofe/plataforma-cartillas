@@ -55,7 +55,7 @@
 /* Selector compacto de materia y grado (columna angosta del armador de fichas) */
 .elegir-pensum--compacto { display: grid; gap: var(--e-2); margin-bottom: var(--e-3); }
 .elegir-compacto__fila { display: flex; flex-wrap: wrap; gap: 6px; }
-.elegir-compacto__materia, .elegir-compacto__grado { min-height: 40px; padding: 4px 12px; border: 1.5px solid var(--a-linea-fuerte, #c9c9d6); border-radius: 999px; background: var(--a-superficie, #fff); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; flex: 1 1 auto; }
+.elegir-compacto__materia, .elegir-compacto__grado { min-height: 48px; min-width: 48px; padding: 4px 12px; border: 1.5px solid var(--a-linea-fuerte, #c9c9d6); border-radius: 999px; background: var(--a-superficie, #fff); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; flex: 1 1 auto; }
 .elegir-compacto__materia[data-materia='matematicas'] { --c: #1d64b8; }
 .elegir-compacto__materia[data-materia='espanol'] { --c: #1e7544; }
 .elegir-compacto__materia[data-materia='ingles'] { --c: #c45f00; }

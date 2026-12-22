@@ -21,7 +21,7 @@ import {
   DIAS_ESCOLARES,
   estadoHorarioEscolar,
   fechaHoraCo,
-  fechaLargaCo,
+  fechaEnFrase, fechaLargaCo,
   formatearHoraCo,
   NOMBRE_DIA,
   normalizarTexto,
@@ -362,7 +362,7 @@ function MiDiaFamilia({
       setLeyendo(false);
       return;
     }
-    const partes: string[] = [`Hola, soy Goma. Hoy es ${fechaLargaCo(fechaHoy)}.`];
+    const partes: string[] = [`Hola, soy Goma. Hoy es ${fechaEnFrase(fechaHoy)}.`];
     if (filaVisible && uniforme) {
       if (esDescansoHoy) {
         const nomSig = (NOMBRE_DIA[filaVisible.dia_semana] ?? 'el próximo día').toLowerCase();

@@ -2,7 +2,7 @@
 
 **Territorio:** Postales, página 1 del Cuaderno Verde · **Guía:** Goma · **Grado:** tercero · **Estado:** borrador para compartir con docentes, sujeto a su revisión.
 **Cómo se usa:** 2 clases de 55 minutos, con proyector y sin celulares de los niños en el aula. Todo se puede imprimir (regla 9). Lo que se juega en casa es opcional y no cuenta para nada.
-**Límite:** esta secuencia fue diseñada, no medida en aula. Ninguna parte afirma que mejore el aprendizaje o la motivación; el piloto lo dirá.
+Esta secuencia es una propuesta, así que ajústela según cómo responda su grupo.
 
 Convención de campos: **Imagen** = archivo del paquete (carpeta `iconos/`); **Audio** = la palabra dicha dos veces, la segunda más despacio (del paquete); **Cómo suena** = escrito como se lee en español (la `z` es la "th" con la lengua entre los dientes).
 
@@ -69,7 +69,7 @@ Habitante del camino: Caro. Marco: Bruner (de lo concreto a la palabra), Ausubel
 
 ## 2. Planeador
 
-Hora tipo (§0 de la ronda 2): 5 saludo y repaso · 15 juego de aula · 15 ficha o prueba · 10 decir · 5 cierre · 5 transiciones. Suman 55.
+Reparto de la hora: 5 saludo y repaso · 15 juego de aula · 15 ficha o prueba · 10 decir · 5 cierre · 5 transiciones. Suman 55.
 Las calcomanías del docente (participar y trabajar con otros) se marcan **en la lista impresa del grupo**, no en el celular mientras proyecta. Nunca se quitan.
 
 ### Clase 1: mirar y jugar
@@ -91,8 +91,8 @@ Notas del docente: ______________________________
 | --- | --- | --- | --- | --- | --- |
 | 5 | **Repaso.** "Simón dice": el docente dice "pencil" y los niños levantan el lápiz; tres o cuatro palabras al azar | mirar | Objetos de los niños; láminas 1 a 10 | Quién reconoce sin mirar al vecino | Igual |
 | 15 | **Juego de aula:** Memory proyectado (grupo A y B) o Listen & Catch si hay tiempo; "todos señalan". Lo primero que se recorta si falta tiempo es el Memory, nunca el decir | jugar | Juego Memory / Listen & Catch | Palabras que siguen costando (anótelas) | Memory recortable de la ficha 2 en parejas |
-| 15 | **Prueba del tema (escucha, 6 ítems)** proyectada, con la hoja del niño. Cada ítem suena dos veces. Al terminar, recoja hojas y repase los 6 ítems en el telón como juego | jugar | Pantallas de la prueba; hojas | Se registra en §6; nada se dice del resultado frente al grupo | Prueba con lámina grande o tablero (ver §6) |
-| 10 | **Decir en parejas** (§5). Mientras hablan, el docente pasa por las parejas con la lista de cotejo y marca las 3 palabras de decir de la prueba: "intentó" o "todavía no" | decir | Láminas por pareja; lista de cotejo | Intentó o no; si pide repetir; si ayuda | Igual |
+| 15 | **Prueba del tema (escucha, 6 ítems)** proyectada, con la hoja del niño. Cada ítem suena dos veces. Al terminar, recoja hojas y repase los 6 ítems en el telón como juego | jugar | Pantallas de la prueba; hojas | Se anota en la lista de cotejo; nada se dice del resultado frente al grupo | Prueba con lámina grande o tablero |
+| 10 | **Decir en parejas**. Mientras hablan, el docente pasa por las parejas con la lista de cotejo y marca las 3 palabras de decir de la prueba: "intentó" o "todavía no" | decir | Láminas por pareja; lista de cotejo | Intentó o no; si pide repetir; si ayuda | Igual |
 | 5 | **Cierre.** Caritas; "en casa, si pueden, jueguen con la mochila" | autoevaluar | Hoja de caritas; nota para la casa | | Igual |
 | 5 | Transiciones | | | | |
 

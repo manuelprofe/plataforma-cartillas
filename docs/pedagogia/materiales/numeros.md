@@ -2,7 +2,7 @@
 
 **Territorio:** Postales, página 1 del Cuaderno Verde · **Guía:** Goma · **Grado:** tercero · **Estado:** borrador para compartir con docentes, sujeto a su revisión.
 **Cómo se usa:** 2 clases de 55 minutos, con proyector y sin celulares de los niños en el aula. Todo se puede imprimir (regla 9). Lo que se juega en casa es opcional y no cuenta para nada.
-**Límite:** esta secuencia fue diseñada, no medida en aula. Ninguna parte afirma que mejore el aprendizaje o la motivación; el piloto lo dirá.
+Esta secuencia es una propuesta, así que ajústela según cómo responda su grupo.
 
 Convención de campos: **Imagen** = archivo del paquete (carpeta `iconos/`); **Audio** = el número dicho dos veces, la segunda más despacio (del paquete); **Cómo suena** = escrito como se lee en español (la `z` es la "th" con la lengua entre los dientes).
 
@@ -68,13 +68,13 @@ Regla general: se corrige **repitiendo bien**, en coro o de a dos, nunca nombran
 | Numbers 6 to 10 | Listen & Catch | six, seven, eight, nine, ten |
 | Count out loud | Di y brilla | one, three, five, eight, ten |
 
-Habitante del camino: Abu. **Canción del tema:** "One, two, ¡tres dedos!" (letra en `docs/pedagogia/canciones-bosque.md`, pendiente de aprobación de Manuel). Marco: Bruner (dedos, cantidad, numeral) y Krashen (contar cantando, sin ser evaluado).
+Habitante del camino: Abu. **Canción del tema:** "One, two, ¡tres dedos!". Marco: Bruner (dedos, cantidad, numeral) y Krashen (contar cantando, sin ser evaluado).
 
 ---
 
 ## 2. Planeador
 
-Hora tipo (§0 de la ronda 2): 5 saludo y repaso · 15 juego de aula · 15 ficha o prueba · 10 decir · 5 cierre · 5 transiciones. Suman 55.
+Reparto de la hora: 5 saludo y repaso · 15 juego de aula · 15 ficha o prueba · 10 decir · 5 cierre · 5 transiciones. Suman 55.
 Las calcomanías del docente (participar y trabajar con otros) se marcan **en la lista impresa del grupo**. Nunca se quitan.
 
 ### Clase 1: mirar y jugar
@@ -96,8 +96,8 @@ Notas del docente: ______________________________
 | --- | --- | --- | --- | --- | --- |
 | 5 | **Repaso.** De pie, cuente con la canción o solo con los dedos; los niños siguen | mirar | Canción o láminas | Quién cuenta sin mirar al vecino | Igual, sin canción |
 | 15 | **Juego de aula:** Listen & Catch con 6 a 10, o Escucha y toca más rápido ("todos señalan") | jugar | Juego proyectado | Números que siguen costando, por ejemplo five y nine | Ficha 2 "Une cantidad y número" en parejas |
-| 15 | **Prueba del tema (escucha, 6 ítems)** proyectada, con la hoja del niño. Cada ítem suena dos veces. Al terminar, recoja hojas y repase los 6 ítems en el telón como juego | jugar | Pantallas de la prueba; hojas | Se registra en §6 | Lámina grande o tablero (ver §6) |
-| 10 | **Decir en parejas** (§5). El docente pasa con la lista de cotejo y marca las 3 palabras de decir | decir | Tarjetas por pareja; lista de cotejo | Intentó o no; si pide repetir; si ayuda | Igual |
+| 15 | **Prueba del tema (escucha, 6 ítems)** proyectada, con la hoja del niño. Cada ítem suena dos veces. Al terminar, recoja hojas y repase los 6 ítems en el telón como juego | jugar | Pantallas de la prueba; hojas | Se anota en la lista de cotejo | Lámina grande o tablero |
+| 10 | **Decir en parejas**. El docente pasa con la lista de cotejo y marca las 3 palabras de decir | decir | Tarjetas por pareja; lista de cotejo | Intentó o no; si pide repetir; si ayuda | Igual |
 | 5 | **Cierre.** Caritas; nota para la casa | autoevaluar | Hoja de caritas; nota para la casa | | Igual |
 | 5 | Transiciones | | | | |
 

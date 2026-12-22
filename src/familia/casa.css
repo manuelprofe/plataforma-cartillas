@@ -489,6 +489,7 @@
 
 .casa__tarjeta-hoy {
   position: absolute;
+  z-index: 2; /* encima del dibujo, que sobresale de la tarjeta */
   top: 10px;
   left: 10px;
   padding: 2px 9px;
@@ -554,6 +555,7 @@
 
 .casa__tarjeta-sello {
   position: absolute;
+  z-index: 2;
   top: 10px;
   right: 10px;
   min-width: 28px;

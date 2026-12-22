@@ -2,7 +2,7 @@
 
 **Territorio:** Postales, página 1 del Cuaderno Verde · **Guía:** Goma · **Grado:** tercero · **Estado:** borrador para compartir con docentes, sujeto a su revisión.
 **Cómo se usa:** 2 clases de 55 minutos, con proyector y sin celulares de los niños en el aula. Todo se puede imprimir (regla 9). Lo que se juega en casa es opcional y no cuenta para nada.
-**Límite:** esta secuencia fue diseñada, no medida en aula. Ninguna parte afirma que mejore el aprendizaje o la motivación; el piloto lo dirá.
+Esta secuencia es una propuesta, así que ajústela según cómo responda su grupo.
 
 Convención de campos: **Imagen** = archivo del paquete (carpeta `iconos/`); **Audio** = la palabra dicha dos veces, la segunda más despacio (del paquete); **Cómo suena** = escrito como se lee en español (la `z` es la "th"; la `j` es una "h" suave).
 
@@ -68,13 +68,13 @@ Regla general: se corrige **repitiendo bien**, en coro o de a dos, nunca nombran
 | More colors | Listen & Catch | purple, pink, brown, black, white |
 | Say the colors | Di y brilla | red, blue, green, pink, black |
 
-Habitante del camino: Tito. **Canción del tema:** "¡Red, blue, a cantar!" (letra en `docs/pedagogia/canciones-bosque.md`, pendiente de aprobación de Manuel). Marco: Bruner (cuerpo, imagen, palabra) y Krashen (cantar sin ser evaluado).
+Habitante del camino: Tito. **Canción del tema:** "¡Red, blue, a cantar!". Marco: Bruner (cuerpo, imagen, palabra) y Krashen (cantar sin ser evaluado).
 
 ---
 
 ## 2. Planeador
 
-Hora tipo (§0 de la ronda 2): 5 saludo y repaso · 15 juego de aula · 15 ficha o prueba · 10 decir · 5 cierre · 5 transiciones. Suman 55.
+Reparto de la hora: 5 saludo y repaso · 15 juego de aula · 15 ficha o prueba · 10 decir · 5 cierre · 5 transiciones. Suman 55.
 Las calcomanías del docente (participar y trabajar con otros) se marcan **en la lista impresa del grupo**. Nunca se quitan.
 
 ### Clase 1: mirar y jugar
@@ -84,7 +84,7 @@ Las calcomanías del docente (participar y trabajar con otros) se marcan **en la
 | 5 | **Repaso y apertura.** Repase 2 o 3 útiles escolares con los objetos. Luego: "Los colores de la página están en blanco. Vamos a pintarlos." Muestre 5 objetos de colores del salón y diga el color una vez, sin pedir repetir | mirar | Objetos del salón rojo, azul, verde, amarillo, naranja | Quién mira, quién toca el objeto | Igual: no usa proyector |
 | 15 | **Láminas y Escucha y toca.** 5 min: láminas de los 10 colores con su audio. 10 min: Escucha y toca proyectado, tanda A (5 colores) y tanda B. "Todos señalan" con el dedo; repetir y despacio a la mano | mirar → jugar | Láminas 1 a 10; Escucha y toca con los 10 colores | Quién señala sin dudar; quién mira al vecino (es andamiaje) | Láminas impresas en el tablero; el docente dice el color y un niño toca la lámina |
 | 15 | **Ficha 1 "Colorea lo que oyes"** en parejas | jugar | Ficha 1; 5 crayolas por pareja (si faltan, se comparten) | Quién ayuda al compañero (colaborar) | Igual: es papel |
-| 10 | **Canción "¡Red, blue, a cantar!"** (5 min, ver §2 de la canción: primera vez solo escuchar y señalar, segunda el coro). Luego **decir en coro** 5 colores señalando el objeto (5 min), sin micrófono | decir | Letra proyectada (círculo del color en cada palabra); canción | Quién se mueve o canta sin que se le pida | Sin canción: coro con láminas y el gesto del color |
+| 10 | **Canción "¡Red, blue, a cantar!"** (5 min; la primera vez solo escuchar y señalar, segunda el coro). Luego **decir en coro** 5 colores señalando el objeto (5 min), sin micrófono | decir | Letra proyectada (círculo del color en cada palabra); canción | Quién se mueve o canta sin que se le pida | Sin canción: coro con láminas y el gesto del color |
 | 5 | **Cierre.** "Hoy dibujamos 10 colores en el cuaderno." Hoja de caritas; invitación a "Veo, veo un color" en casa | autoevaluar | Hoja de caritas | Cómo se sienten | Igual: papel |
 | 5 | Transiciones | | | | |
 
@@ -96,8 +96,8 @@ Notas del docente: ______________________________
 | --- | --- | --- | --- | --- | --- |
 | 5 | **Repaso.** Cante el coro de la canción, o "Veo, veo": señale un objeto del salón y los niños dicen su color si quieren | mirar | Canción o láminas | Quién se acuerda sin mirar | Igual, sin canción |
 | 15 | **Juego de aula:** Listen & Catch o Escucha y toca proyectado a más velocidad ("todos señalan"). Si falta tiempo, no se hace el Memory | jugar | Juego Listen & Catch | Colores que siguen costando (anótelos) | Ficha 2 Bingo en parejas |
-| 15 | **Prueba del tema (escucha, 6 ítems)** proyectada, con la hoja del niño. Cada ítem suena dos veces. Al terminar, recoja hojas y repase los 6 ítems en el telón como juego | jugar | Pantallas de la prueba; hojas | Se registra en §6 | Lámina grande o tablero (ver §6) |
-| 10 | **Decir en parejas** (§5). El docente pasa con la lista de cotejo y marca las 3 palabras de decir: "intentó" o "todavía no" | decir | Láminas por pareja; lista de cotejo | Intentó o no; si pide repetir; si ayuda | Igual |
+| 15 | **Prueba del tema (escucha, 6 ítems)** proyectada, con la hoja del niño. Cada ítem suena dos veces. Al terminar, recoja hojas y repase los 6 ítems en el telón como juego | jugar | Pantallas de la prueba; hojas | Se anota en la lista de cotejo | Lámina grande o tablero |
+| 10 | **Decir en parejas**. El docente pasa con la lista de cotejo y marca las 3 palabras de decir: "intentó" o "todavía no" | decir | Láminas por pareja; lista de cotejo | Intentó o no; si pide repetir; si ayuda | Igual |
 | 5 | **Cierre.** Caritas; nota para la casa | autoevaluar | Hoja de caritas; nota para la casa | | Igual |
 | 5 | Transiciones | | | | |
 

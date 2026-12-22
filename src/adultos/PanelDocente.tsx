@@ -143,7 +143,7 @@ export function MisGrupos({ sinRed }: { sinRed: boolean }) {
                     cols={colsGrupo}
                     className="grupo-widget-crear"
                     icono="crear"
-                    titulo="+ Crear grupo"
+                    titulo="Crear grupo"
                     linea="Nuevo salón con código propio"
                     alTocar={() => setMostrarCrear(true)}
                   />

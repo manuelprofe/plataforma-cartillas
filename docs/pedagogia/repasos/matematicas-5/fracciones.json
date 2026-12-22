@@ -6,23 +6,23 @@
    "que": "Parte de un todo que se divide en pedazos iguales.",
    "ejemplo": "Comí [3/4] de la pizza.",
    "dibujos": [
-    "🍕"
+    "iconos/fraccion-3-4.svg"
    ]
   },
   {
    "palabra": "numerador",
    "que": "Cifra de arriba que indica cuántas partes iguales se toman.",
-   "ejemplo": "En [2]/4 de torta, tomas dos porciones.",
+   "ejemplo": "En [2]/4 de pizza, tomas dos porciones.",
    "dibujos": [
-    "🍰"
+    "iconos/fraccion-2-4.svg"
    ]
   },
   {
    "palabra": "denominador",
    "que": "Cifra de abajo que muestra en cuántas partes iguales se divide.",
-   "ejemplo": "En 1/[4] de manzana, hay cuatro partes iguales.",
+   "ejemplo": "En 1/[4] de pizza, hay cuatro partes iguales.",
    "dibujos": [
-    "🍎"
+    "iconos/fraccion-1-4.svg"
    ]
   },
   {
@@ -36,9 +36,10 @@
   {
    "palabra": "equivalentes",
    "que": "Fracciones escritas distinto que representan exactamente la misma cantidad.",
-   "ejemplo": "[1/2 y 2/4] de sandía son igual cantidad.",
+   "ejemplo": "[1/2 y 2/4] de pizza son igual cantidad.",
    "dibujos": [
-    "🍉"
+    "iconos/fraccion-1-2.svg",
+    "iconos/fraccion-2-4.svg"
    ]
   },
   {
@@ -110,7 +111,8 @@
    "pregunta": "¿Cuánta pizza comiste en total?",
    "frase": "Comiste 1/2 pizza y luego 1/4 más.",
    "dibujos": [
-    "🍕"
+    "iconos/fraccion-1-2.svg",
+    "iconos/fraccion-1-4.svg"
    ],
    "opciones": [
     {

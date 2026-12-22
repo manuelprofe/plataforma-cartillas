@@ -113,7 +113,7 @@ def construir(cart):
         guia = [
             {"tipo": "parrafo", "texto": f"Territorio: {territorio} · Guía: {datos['GUIA']} · Grado: {pensum['gradoNombre']} · Estado: borrador para compartir con docentes, sujeto a su revisión."},
             {"tipo": "parrafo", "texto": "Cómo se usa: 2 clases, con proyector o sin él; además, todo se puede imprimir, y lo que se juega en casa es opcional y no cuenta para la nota."},
-            {"tipo": "parrafo", "texto": "Límite: esta secuencia fue diseñada, no medida en aula; el piloto dirá qué ajustar."},
+            {"tipo": "parrafo", "texto": "Esta secuencia es una propuesta, así que ajústela según cómo responda su grupo."},
             {"tipo": "parrafo", "texto": f"**Unidad del pensum:** {un['numero']}. {un['titulo']}."},
             {"tipo": "parrafo", "texto": f"**Objetivo (una línea):** {t['objetivo']}"},
             {"tipo": "titulo", "texto": "Palabras clave", "nivel": 2},

@@ -60,10 +60,12 @@ export function Barra({ inicio, antesEstado, estado, fin }: { inicio: string; an
 
 /** Secciones del modo: pestañas abajo en celular, barra lateral de 256 px en computador. */
 export function Pestanas({ secciones, activa, nombre }: { secciones: Seccion[]; activa: string; nombre: string }) {
+  // En computador la sección abierta puede tener su propio renglón: entonces solo se marca ese.
+  const propio = matchMedia('(min-width: 1024px)').matches && secciones.some((s) => s.ruta === activa);
   return (
     <nav className="pestanas" aria-label={nombre}>
       {secciones.map((s) => (
-        <Enlace key={s.ruta} ruta={s.ruta} zona={s.zona} className={`pestanas__item${s.solo ? ` pestanas__item--${s.solo}` : ''}`} actual={s.ruta === activa || Boolean(s.activaEn?.includes(activa))}>
+        <Enlace key={s.ruta} ruta={s.ruta} zona={s.zona} className={`pestanas__item${s.solo ? ` pestanas__item--${s.solo}` : ''}`} actual={s.ruta === activa || (!propio && Boolean(s.activaEn?.includes(activa)))}>
           <Icono nombre={s.icono} />
           {s.etiqueta}
         </Enlace>

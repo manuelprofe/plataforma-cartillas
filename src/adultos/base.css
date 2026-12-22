@@ -1025,6 +1025,9 @@ a.fila:hover .fila__fin > .icono:last-child { transform: translateX(2px); }
 
 .etiqueta-materia {
   display: inline-flex;
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
   align-items: center;
   gap: 5px;
   padding: 3px 10px;
@@ -1646,6 +1649,8 @@ button.widget {
 @media print { .encabezado__margen { background: none; color: inherit; box-shadow: none; } .encabezado__margen h1, .encabezado__margen .meta { color: #000; } }
 .encabezado__margen--con-arte { justify-content: flex-start; }
 .encabezado__margen { background-position: right center; background-size: auto 100%; }
+/* En celular el adorno quedaba detrás del texto. */
+@media (max-width: 699px) { .encabezado__margen, .cascaron[data-zona='colegio'] .encabezado__margen { background-image: none; } }
 
 /* Pulido 17 dic: tarjetas y estados vacíos */
 

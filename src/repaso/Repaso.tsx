@@ -8,7 +8,7 @@ import { Icono } from '../adultos/Icono';
 import { activarAudio, sonar as efecto } from '../audio';
 import { detener, sonar as decir, sonarSeguido } from '../materiales/sonido';
 import { mezclar } from '../juegos/mezclar';
-import { resumir, type Ejercicio, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
+import { dibujosDe, resumir, traerDibujos, type Ejercicio, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
 import { useCabe } from './useCabe';
 import './repaso.css';
 
@@ -89,10 +89,10 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
   const fin = !ej;
   const caja = useCabe<HTMLElement>(`${i} ${resuelto}`);
 
-  // Goma celebrando ya está lista cuando llega el final.
+  // Los dibujos de todos los ejercicios y Goma celebrando se traen al empezar.
   useEffect(() => {
-    new Image().src = GOMA_FIN;
-  }, []);
+    traerDibujos([GOMA_FIN, ...datos.ejercicios.flatMap(dibujosDe).map((d) => d && base + d)]);
+  }, [datos, base]);
 
   const escuchar = useCallback(() => {
     if (!ej) return;
@@ -196,7 +196,7 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
         {ej.dibujos && (
           <div className="rep__dibujos">
             {ej.dibujos.map((d, k) => (
-              <img key={k} src={base + d} width="160" height="160" alt="" />
+              <img key={`${k}${d}`} src={base + d} width="160" height="160" alt="" />
             ))}
           </div>
         )}
@@ -271,7 +271,9 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
   };
   elegir.current = (n) => tocar(orden[n]);
   const partes = ej.tipo === 'completar' ? ej.frase.split('___') : null;
+  // Texto largo: en renglones si va solo; con dibujo, en columnas y con la letra un poco menor.
   const larga = ej.opciones.some((o) => (o.texto?.length ?? 0) > 14);
+  const forma = !larga ? '' : ej.opciones.every((o) => o.dibujos) ? ' rep__tarjetas--medias' : ' rep__tarjetas--largas';
   return (
     <>
       {partes ? (
@@ -283,7 +285,7 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
       ) : (
         ej.frase && <p className="rep__frase">{ej.frase}</p>
       )}
-      <div className={`rep__tarjetas${larga ? ' rep__tarjetas--largas' : ''}`} style={{ ['--n' as string]: ej.opciones.length }}>
+      <div className={`rep__tarjetas${forma}`} style={{ ['--n' as string]: ej.opciones.length }}>
         {orden.map((k, puesto) => {
           const o = ej.opciones[k];
           const { nombre, Marca } = MARCAS[puesto];
@@ -294,7 +296,7 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
               {o.dibujos && (
                 <span className={`rep__fila${o.dibujos.length > 3 ? ' rep__fila--muchos' : ''}`}>
                   {o.dibujos.map((d, x) => (
-                    <img key={x} src={base + d} width="120" height="120" alt="" />
+                    <img key={`${x}${d}`} src={base + d} width="120" height="120" alt="" />
                   ))}
                 </span>
               )}

@@ -16,7 +16,7 @@ import { resaltar, useCancion } from '../materiales/Cancion';
 import { detener, sonar, sonarSeguido } from '../materiales/sonido';
 import { RepasoNino, RepasoTelon } from '../repaso/PantallasRepaso';
 import { useCabe } from '../repaso/useCabe';
-import { cargarRepaso, temasConRepaso, type Explicacion } from '../repaso/datos';
+import { cargarRepaso, temasConRepaso, traerDibujos, type Explicacion } from '../repaso/datos';
 import TEXTOS from './textos.json';
 import { Cargando, SinRed, TextoQueCabe, Telon } from './Telon';
 import { JuegoProyectable, TarjetasJuegos } from './juegos/Juegos';
@@ -37,7 +37,7 @@ export function montar(raiz: HTMLElement) {
 function etiquetaCartillaId(id: string): string {
   const [mat, gradoStr] = id.split('-');
   const materia =
-    mat === 'matematicas' ? 'Matemáticas' : mat === 'espanol' ? 'Español' : mat === 'ingles' ? 'Inglés' : mat;
+    mat === 'matematicas' ? 'Matemáticas' : mat === 'espanol' ? 'Español' : mat === 'ingles' ? 'Inglés' : mat === 'artistica' ? 'Artística' : mat;
   const grado = gradoStr === '0' ? 'Transición' : gradoStr ? `${gradoStr}.°` : '';
   return grado ? `${materia} · ${grado}` : materia;
 }
@@ -450,7 +450,7 @@ function LaminaExplicada({ p, x, oir }: { p: Palabra; x: Explicacion; oir: () =>
       <span className="lamx__ejemplo">
         <span className="lamx__dibujos">
           {x.dibujos.map((d, k) => (
-            <img key={k} src={base() + d} width="160" height="160" alt="" />
+            <img key={`${k}${d}`} src={base() + d} width="160" height="160" alt="" />
           ))}
         </span>
         <span className="lamx__frase">
@@ -470,6 +470,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
   const [visto, setVisto] = useState<number | null>(null);
   const n = slides.length;
   const d = slides[i];
+  useEffect(() => traerDibujos(Object.values(palabras ?? {}).flatMap((x) => x.dibujos.map((r) => base() + r))), [palabras]);
 
   const oir = useCallback(
     (lento: boolean) => {

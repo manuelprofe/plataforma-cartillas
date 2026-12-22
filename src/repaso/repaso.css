@@ -55,6 +55,7 @@
 .rep__tarjeta--si { outline: 7px solid #ffcf3a; animation: rep-si 420ms var(--m-curva); }
 .rep__tarjetas--largas { grid-template-columns: 1fr; width: min(100%, 900px); }
 .rep__tarjetas--largas .rep__tarjeta { min-height: clamp(56px, 10vh, 108px); padding-block: 8px; padding-left: 68px; font-size: clamp(23px, 5.4vh, 54px); }
+.rep__tarjetas--medias .rep__tarjeta { font-size: clamp(23px, 4.8vh, 48px); }
 .rep:has(.rep__tarjetas--largas) { gap: clamp(10px, 2vh, 24px); }
 .rep:has(.rep__tarjetas--largas) .rep__dibujos img { height: clamp(60px, 12vh, 130px); }
 .rep__tarjetas--largas .rep__marca { top: 50%; translate: 0 -50%; left: 18px; }
@@ -105,7 +106,7 @@
   .rep__tarjeta img { height: 60px; }
   .rep__fila--muchos img, .rep__tarjeta .rep__fila--muchos img { height: 34px; }
   .rep__marca { top: 50%; translate: 0 -50%; left: 16px; width: 30px; height: 30px; }
-  .rep__tarjetas--largas .rep__tarjeta { font-size: 25px; padding-left: 56px; }
+  .rep__tarjetas--largas .rep__tarjeta, .rep__tarjetas--medias .rep__tarjeta { font-size: 25px; padding-left: 56px; }
   .rep__frase { font-size: 33px; }
   .rep__dibujos img { height: 92px; }
   .rep__pieza { min-height: 60px; font-size: 29px; }

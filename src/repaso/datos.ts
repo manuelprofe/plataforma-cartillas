@@ -80,6 +80,18 @@ export async function temasConRepaso(cartilla: string): Promise<string[]> {
   }
 }
 
+/** Trae de una vez los dibujos de un repaso o de unas láminas: al pasar de pantalla ya están, aunque el internet falle. */
+export function traerDibujos(rutas: Iterable<string | undefined>) {
+  for (const r of new Set(rutas)) if (r) new Image().src = r;
+}
+
+/** Los dibujos que usa un ejercicio. */
+export const dibujosDe = (e: Ejercicio): (string | undefined)[] => [
+  ...(e.dibujos ?? []),
+  ...('opciones' in e ? e.opciones.flatMap((o) => o.dibujos ?? []) : []),
+  ...('parejas' in e ? e.parejas.flatMap((p) => [p.dibujo, p.dibujoB]) : []),
+];
+
 /** Con esta vista queda marcado, en el avance del niño, que terminó el repaso de un tema. */
 export const vistaRepaso = (cartilla: string, tema: string) => `repaso-${cartilla}-${tema}`;
 

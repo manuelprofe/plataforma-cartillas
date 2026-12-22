@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { Boton, Enlace, Hueco } from '../../adultos/base';
 import { base } from '../../materiales/datos';
+import { traerDibujos } from '../../repaso/datos';
 import { Cargando, SinRed, Telon } from '../Telon';
 import { ofertas, useContexto, type Alcance, type Contexto, type TipoJuego } from './datos';
 import { portadaDe, textoAlcance, tj } from './Escena';
@@ -47,9 +48,7 @@ export function JuegoProyectable({ cartilla, etiqueta, tema, id }: { cartilla: s
   const alcance = juego?.alcance;
   useEffect(() => {
     if (!ctx || !alcance) return;
-    ctx.items[alcance].forEach((it) => {
-      new Image().src = base() + it.imagen;
-    });
+    traerDibujos(ctx.items[alcance].map((it) => base() + it.imagen));
     void document.fonts?.load("24px 'Didact Gothic'");
   }, [ctx, alcance]);
   const marcoBase = { atras: { ruta: menu, etiqueta: 'Menú del tema' } };

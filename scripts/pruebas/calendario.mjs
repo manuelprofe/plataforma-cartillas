@@ -79,21 +79,14 @@ try {
     await p.waitForTimeout(300);
     if (ancho >= 1024) comprobar((await p.locator('.mes-item').count()) === 8, `${ancho}: el mes muestra las clases nuevas`);
     // Poner fecha a la planeación sin fecha.
-    // PENDIENTE (hallazgo 17 dic): en celular (<1024 px) el rediseño dejó la bandeja «Sin fecha» solo en la vista ancha;
-    // allá no hay cómo poner fecha a una planeación sin fecha. Se comprueba solo en pantalla ancha.
-    if (ancho >= 1024) {
-    let bandeja;
-    {
-      // En pantalla ancha «Sin fecha» es un widget que abre una hoja lateral.
-      await p.locator('aside >> text=Sin fecha').first().click();
-      bandeja = p.locator('.hoja-lateral-fondo');
-    }
+    // «Sin fecha» es un widget que abre una hoja lateral, igual en celular y en pantalla ancha.
+    await p.locator('aside >> text=Sin fecha').first().click();
+    const bandeja = p.locator('.hoja-lateral-fondo');
     await bandeja.getByRole('button', { name: 'Poner fecha' }).click();
     await bandeja.locator('input[type=date]').fill('2026-12-10');
     await bandeja.getByRole('button', { name: 'Listo' }).click();
     const fecha = await p.evaluate(() => JSON.parse(localStorage.getItem('cuaderno.mis-planeaciones')).find((x) => x.id === 'pa1').fecha);
     comprobar(fecha === '2026-12-10', `${ancho}: la planeación queda con fecha (${fecha})`);
-    }
     if (ancho >= 1024) comprobar(await p.locator('.mes-item--plan:has-text("Colores")').isVisible(), `${ancho}: la planeación aparece en su día`);
     comprobar(!(await desborda(p)), `${ancho}: sin desborde`);
     await p.screenshot({ path: `${CAPTURAS}/mi-mes-${ancho}.png`, fullPage: true });

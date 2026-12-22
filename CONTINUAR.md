@@ -12,6 +12,7 @@ terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 - **Fracciones** con dibujo propio (`herramientas/dibujos_fracciones.py`).
 - **Cuidado:** `herramientas/materiales_unidad.py` solo regenera artística; las demás materias se pulieron en el JSON y se perderían.
 - **Dudas para un docente:** tambora del Catatumbo sin fuente, Brisas del Pamplonita como bambuco o himno, «medio peso» en fracciones de 3.°, trozos que no son sílabas en Inglés 4.°, danza de Artística 1.° muy fácil.
+- **Entrada al mundo 3D:** «Jugar» lleva al niño directo a su grado y la casita lo devuelve (`src/tareas/ninoPlataforma.ts` en la rama `claude/entrada-nino` del repo 3D; pruebas `entrada-mundo.mjs` y `puente-3d.mjs`). El docente y quien prueba sin tarjeta entran con `/mundo/?libre=1`. `public/mundo` trae además las rondas 23 y 24 del 3D.
 - **Falta:** probar en celular y proyector reales y con niños; después siguen el repaso dentro del mundo 3D y la tienda de Goma.
 
 ## Cierre del 18 dic: pendientes terminados (solo en local, sin publicar)

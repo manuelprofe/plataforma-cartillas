@@ -4,7 +4,7 @@
 // comparte este sitio (pc_aparato_v1 + pc_nino_activo_v1) y registra el resultado. Las demás tareas
 // con items siguen mostrando "Muy pronto" mientras URL_JUEGO_3D sea null.
 import { juegosAbiertos } from '../entrada/Quien';
-import { cartillaDe } from '../perfiles';
+import { cartillaDe, marcarNinoActivo } from '../perfiles';
 import { INVITADO } from '../progreso';
 import { temaDeTarea } from '../repaso/datos';
 
@@ -95,9 +95,9 @@ function gradoNino(nino: NinoPuente | string, cartillaFallback?: string | null):
 
 /** Construye la URL del juego 3D principal con solo el id interno del niño y su grado (nunca el apodo). */
 export function urlJuegoPrincipal3D(nino: NinoPuente | string): string | null {
-  // El 3D lee la sesión compartida (pc_aparato_v1 + pc_nino_activo_v1): no necesita nada en la URL.
-  void nino;
-  return URL_JUEGO_3D;
+  // El 3D lee la sesión compartida (pc_aparato_v1 + pc_nino_activo_v1): no necesita nada en la URL. Quien prueba
+  // sin tarjeta elige grado allá (?libre=1), para no entrar con el avance del último niño de este aparato.
+  return URL_JUEGO_3D && idNino(nino) === INVITADO ? `${URL_JUEGO_3D}?libre=1` : URL_JUEGO_3D;
 }
 
 /** Construye la URL del juego 3D para una tarea (nino, grado y tarea; los ítems nunca viajan en la URL). */
@@ -130,6 +130,7 @@ export function abrirJuegoPrincipal(
     return { tipo: 'cerrado' };
   }
   if (url) {
+    if (idNino(nino) !== INVITADO) marcarNinoActivo(idNino(nino));
     location.assign(url);
     return { tipo: 'juego-3d', url };
   }
@@ -268,6 +269,7 @@ export function abrirTareaJuego(
 
   // Tarea que dejó el docente con un juego del mundo 3D: se abre /mundo/ y el 3D muestra el reto.
   if (esTarea3DDelDocente(tarea)) {
+    if (idNino(nino) !== INVITADO) marcarNinoActivo(idNino(nino));
     location.assign(URL_MUNDO_TAREAS);
     return { tipo: 'juego-3d', url: URL_MUNDO_TAREAS };
   }

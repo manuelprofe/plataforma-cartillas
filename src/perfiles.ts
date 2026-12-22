@@ -250,7 +250,7 @@ function salNueva() {
  */
 /** Contrato con el mundo 3D (mismo sitio, /mundo/): al entrar un niño se deja aquí solo su id de estudiante. */
 export const LLAVE_NINO_ACTIVO = 'pc_nino_activo_v1';
-function marcarNinoActivo(id: string) {
+export function marcarNinoActivo(id: string) {
   try {
     localStorage.setItem(LLAVE_NINO_ACTIVO, id);
   } catch {

@@ -605,7 +605,7 @@ export function Sala() {
                     </div>
                     {urlMundo3d && (
                       <a
-                        href={urlMundo3d}
+                        href={`${urlMundo3d}?libre=1`} /* El docente elige grado, aunque en este aparato haya entrado un niño. */
                         target="_blank"
                         rel="noopener noreferrer"
                         className="boton boton--primario"

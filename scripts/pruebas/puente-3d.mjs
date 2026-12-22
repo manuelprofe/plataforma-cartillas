@@ -5,12 +5,11 @@
 //      y máximos) y deja dos tareas: se comprueba la carga exacta que viaja a asignar_tarea_juego3d.
 //   2. Sin la migración 028 (función inexistente): aviso amable, no se guarda nada ni se finge éxito.
 //   3. El niño entra a su casa (390 px), abre la tarea 3D y llega a /mundo/ sin el apodo en la URL.
-//   4. En el 3D REAL (compilado en public/mundo) el niño entra con un código de ejemplo del propio 3D, el
+//   4. En el 3D REAL (compilado en public/mundo) el niño llega directo a su grado, sin otro código, y el
 //      juego lee la tarea con la sesión compartida (pc_aparato_v1 + pc_nino_activo_v1), la juega y envía el
 //      resultado a registrar_resultado_tarea3d.
-//   5. El niño vuelve con "atrás" y ve el sello de hecha; el docente ve el resultado en el panel del grupo.
-// Tramos que NO son del recorrido real: el código de ejemplo (GOMA-0) del 3D, porque el 3D todavía no
-// valida a un niño de la plataforma por sí mismo, y el servidor (Supabase), que es simulado.
+//   5. El niño vuelve con la casita y ve el sello de hecha; el docente ve el resultado en el panel del grupo.
+// Lo único simulado es el servidor (Supabase).
 // Uso: `npm run build`, luego `PUERTO=4331 node scripts/pruebas/puente-3d.mjs`.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -259,19 +258,32 @@ try {
   const enlace = new URL(n.url());
   comprobar(enlace.pathname === '/mundo/' && enlace.search === '' && !/Ana/i.test(n.url()), `abre /mundo/ sin parámetros ni apodo (${n.url()})`);
 
-  // 3D real: entra con un código de ejemplo del propio 3D (único tramo que no es de la plataforma).
-  await n.waitForSelector('text=Soy estudiante', { timeout: 30000 });
-  await n.click('text=Soy estudiante');
-  await n.fill('#codigo-estudiante-input', 'GOMA-0');
-  await n.keyboard.press('Enter');
-  await n.waitForSelector('section[aria-label="Retos dejados por tu profe"]', { timeout: 30000 });
+  // 3D real: llega directo, sin volver a decir quién es.
+  await n.getByRole('button', { name: 'Volver a mi casa' }).waitFor({ timeout: 30000 });
+  comprobar((await n.getByText('Soy estudiante').count()) === 0, 'el 3D reconoce al niño y no le pide otro código');
+  for (let i = 0; i < 60 && !bd.pedidosAuth.length; i++) await n.waitForTimeout(250);
   comprobar(bd.pedidosAuth.length >= 1 && bd.pedidosAuth[0].auth === 'Bearer anon-1' && bd.pedidosAuth[0].apikey && bd.pedidosAuth[0].cuerpo.p_estudiante === NINO.id && Object.keys(bd.pedidosAuth[0].cuerpo).join() === 'p_estudiante', 'el 3D lee las tareas con la sesión compartida (Bearer del aparato, apikey, solo p_estudiante)');
-  const lista = n.locator('section[aria-label="Retos dejados por tu profe"] li');
-  comprobar((await lista.count()) === 2, 'el 3D muestra las dos tareas del docente');
-  comprobar(await sinDesborde(n), 'el 3D con el aviso de tareas sin desplazamiento lateral a 390 px');
+  // Las tareas del profe van primero en los pasos de hoy (ronda 24), con su marca naranja.
+  await n.getByRole('button', { name: 'Abrir mi Cuaderno de hoy y lugares' }).click();
+  const marcas = n.locator('[aria-label="Tarea de tu profe"]');
+  await marcas.first().waitFor({ timeout: 15000 });
   await foto(n, '07-3d-aviso-390');
-  await lista.filter({ hasText: TAREA.titulo }).locator('button').click();
-  await n.waitForSelector('text=RETO DE TU PROFE');
+  comprobar((await n.locator('div.rounded-3xl:has(> div [aria-label="Tarea de tu profe"])').count()) >= 2, 'el Cuaderno marca las dos tareas del docente');
+  comprobar(await sinDesborde(n), 'el 3D con las tareas sin desplazamiento lateral a 390 px');
+  const paso = n.locator('div.rounded-3xl.p-2\\.5:has([aria-label="Tarea de tu profe"])').first();
+  const lugar = (await paso.locator('p.texto-escolar').first().innerText()).trim();
+  comprobar((await paso.getByRole('button', { name: 'Ir' }).count()) === 1, `el niño ve a dónde ir para hacer la tarea (${lugar})`);
+  await n.mouse.click(5, 420); // toque fuera: cierra el Cuaderno
+  // El niño camina hasta allá; la prueba usa el atajo del docente (3 segundos sobre el Cuaderno) para no manejar la pelota.
+  const libro = n.getByRole('button', { name: 'Abrir mi Cuaderno de hoy y lugares' });
+  await libro.click({ delay: 3200 });
+  await n.getByRole('button', { name: /Lugares/ }).last().click();
+  await n.locator('div:has(> div > button:text-is("Ir rápido"))', { hasText: lugar }).last().getByRole('button', { name: 'Ir rápido' }).click();
+  const jugar = n.getByRole('button', { name: 'Jugar', exact: true });
+  await jugar.first().waitFor({ timeout: 20000 });
+  await foto(n, '08a-3d-llegada-390');
+  await jugar.first().click();
+  await n.waitForTimeout(1500);
   await foto(n, '08-3d-reto-390');
   for (const correcta of CORRECTAS) {
     await n.locator('button', { hasText: correcta }).first().click({ force: true });
@@ -289,12 +301,12 @@ try {
   );
   comprobar(erroresNino.length === 0, `sin errores en la consola del niño ni del 3D${erroresNino.length ? ': ' + erroresNino.join(' | ') : ''}`);
 
-  // El niño vuelve con "atrás" (el 3D no trae botón para regresar a la plataforma) y ve su sello.
-  await n.goBack();
+  // El niño vuelve con la casita y ve su sello.
+  await n.getByRole('button', { name: 'Volver a mi casa' }).click();
   await n.waitForSelector('.casa', { timeout: 20000 });
   await n.click('.casa__tarjeta--tareas');
   await n.locator('.tarea-card', { hasText: TAREA.titulo }).locator('.sello-hecha').waitFor({ timeout: 15000 });
-  comprobar(true, 'al volver con «atrás» la tarea tiene el sello de hecha');
+  comprobar(true, 'al volver a su casa la tarea tiene el sello de hecha');
   await foto(n, '10-nino-hecha-390');
   await nino.close();
 

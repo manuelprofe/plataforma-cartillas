@@ -40,7 +40,7 @@ interface Props {
   onJugar?: () => void;
   /** Enlaza a una misión local cuando el puente abre una tarea o continúa una misión a medias. */
   onAbrirMision?: (misionId: string, tareaId?: string) => void;
-  /** Si el acudiente entró por "Soy el acudiente", abre la zona adulta una sola vez. */
+  /** Si el acudiente entró por la puerta "Familia", abre la zona adulta una sola vez. */
   abrirAdultoInicial?: boolean;
   /** Limpia el indicador transitorio apenas se abre la zona adulta. */
   onConsumirAdultoInicial?: () => void;

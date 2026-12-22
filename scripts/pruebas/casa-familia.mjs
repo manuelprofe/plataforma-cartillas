@@ -1,6 +1,6 @@
-// Panel del estudiante y la familia (ficha panel-estudiante-familia.md): portada con "Estudiante y familia",
-// bienvenida de Goma, casa del niño con sus tarjetas, "Jugar" que abre el mundo y "Soy el acudiente"
-// (mantener presionado) que abre la zona "Para la familia" en "Mi semana", a 390 px y 1280 px, sin errores,
+// Panel del estudiante y la familia (ficha panel-estudiante-familia.md): inicio con sus cuatro puertas,
+// casa del niño con sus tarjetas, "Jugar" que abre el mundo y "Para la familia" (mantener presionado)
+// que abre la zona "Para la familia" en "Mi semana", a 390 px y 1280 px, sin errores,
 // sin desborde y sin Supabase en la primera carga.
 // Uso: `npm run build`, luego `node scripts/pruebas/casa-familia.mjs`.
 import { chromium, servir, URL_APP, CAPTURAS } from './comun.mjs';
@@ -30,24 +30,28 @@ try {
     p.on('pageerror', (e) => errores.push(String(e)));
     p.on('request', (r) => pedidos.push(r.url()));
     await p.goto(URL_APP);
-    await p.waitForSelector('.portada .soy-estudiante');
+    await p.waitForSelector('.acceso--estudiante');
     comprobar(!pedidos.some((u) => /supabase|datosFamilia/.test(u)), `${ancho}: la primera carga no trae Supabase`);
-    comprobar((await p.locator('.portada').textContent()).includes('Estudiante y familia') && !(await p.locator('text=Soy familia').count()), `${ancho}: la portada une "Estudiante y familia" en un solo botón`);
-    await p.click('.soy-estudiante');
-    await p.waitForSelector('.bienvenida');
-    comprobar(!(await p.locator('text=¿Quién va a jugar?').count()) && (await p.locator('text=Entrar con mi tarjeta').count()) === 1, `${ancho}: la bienvenida de Goma con "Entrar con mi tarjeta"`);
-    comprobar(!(await desborde(p)), `${ancho}: bienvenida sin desborde`);
+    comprobar((await p.locator('.acceso__titulo').allTextContents()).join() === 'Estudiante,Familia,Docente,Coordinación', `${ancho}: el inicio tiene las cuatro puertas`);
+    comprobar(!(await desborde(p)), `${ancho}: inicio sin desborde`);
     await p.screenshot({ path: `${CAPTURAS}/casa-bienvenida-${ancho}.png` });
 
-    // Un toque corto en "Soy el acudiente" no abre nada; sostenido abre la zona de la familia.
-    await p.click('.pie-acudiente');
+    // Sin niños guardados, "Familia" pide la tarjeta; desde la casa, "Para la familia" se sostiene.
+    await p.click('.acceso--familia');
+    await p.waitForSelector('.teclado-codigo');
+    comprobar(new URL(p.url()).pathname === '/tarjeta', `${ancho}: "Familia" pide la tarjeta del niño`);
+    await p.goto(new URL('/familia', URL_APP).href);
+    await p.waitForSelector('.casa__puerta-familia');
+    await p.locator('.casa__puerta-familia').scrollIntoViewIfNeeded();
+    await p.click('.casa__puerta-familia');
     await p.waitForTimeout(500);
-    comprobar(!(await p.locator('.casa').count()), `${ancho}: un toque corto en "Soy el acudiente" no abre la zona`);
-    await sostener(p, '.pie-acudiente', 2600);
+    comprobar(!(await p.locator('[class*="zfamilia"]').count()), `${ancho}: un toque corto en "Para la familia" no abre la zona`);
+    await p.locator('.casa__puerta-familia').scrollIntoViewIfNeeded();
+    await sostener(p, '.casa__puerta-familia', 2600);
     await p.waitForSelector('[class*="zfamilia"]', { timeout: 10000 });
     await p.waitForTimeout(1200);
     const texto = await p.locator('body').textContent();
-    comprobar(texto.includes('Mi semana'), `${ancho}: "Soy el acudiente" sostenido abre "Para la familia" en "Mi semana"`);
+    comprobar(texto.includes('Mi semana'), `${ancho}: "Para la familia" sostenido abre "Para la familia" en "Mi semana"`);
     comprobar(!/migración|base de datos/i.test(texto), `${ancho}: sin textos técnicos para el acudiente`);
     comprobar(!(await desborde(p)), `${ancho}: zona de la familia sin desborde`);
     await p.screenshot({ path: `${CAPTURAS}/casa-familia-${ancho}.png` });

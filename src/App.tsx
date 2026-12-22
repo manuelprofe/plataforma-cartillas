@@ -145,7 +145,7 @@ export function App() {
   const [aMateria, setAMateria] = useState(false);
   // Si el niño abrió una tarea desde su casa (/familia), al terminarla vuelve a /familia?tarea-hecha=<id>.
   const [tareaEnJuego, setTareaEnJuego] = useState<string | null>(null);
-  // Si el adulto tocó "Soy el acudiente" en "¿Quién va a jugar?", /familia abre directo en ZonaFamilia una sola vez.
+  // Si el adulto entró por la puerta "Familia" del inicio, /familia abre directo en ZonaFamilia una sola vez.
   const [abrirZonaFamilia, setAbrirZonaFamilia] = useState(false);
   // Evita volver a redirigir automáticamente cuando el usuario regresa manualmente a "/" desde la casa.
   const autoEntradoRef = useRef(false);
@@ -497,14 +497,9 @@ export function App() {
         : { tipo: 'familia' };
     irA(destino, pantalla.tipo === 'inicio' ? 'sumar' : 'reemplazar', true);
   }
-  /** El acudiente entra desde "¿Quién va a jugar?" directo a la zona "Para la familia" del niño elegido. */
-  const abrirComoAcudiente = (nino?: Cara) => {
+  /** El acudiente entra desde el inicio directo a la zona "Para la familia" del niño elegido. */
+  const abrirComoAcudiente = (nino: Cara) => {
     setAbrirZonaFamilia(true);
-    if (!nino) {
-      cambiarA(INVITADO);
-      irA({ tipo: 'familia' });
-      return;
-    }
     cambiarA(nino.id);
     if (cartillaDe(nino.id) !== cartillaId) {
       setPendiente(nino);
@@ -563,6 +558,13 @@ export function App() {
               irA({ tipo: 'tarjeta' });
             }}
             onAcudiente={abrirComoAcudiente}
+            onFamilia={() => {
+              // La bandera queda puesta: al terminar de entrar con la tarjeta se abre "Para la familia".
+              setAbrirZonaFamilia(true);
+              setCodigoQR(undefined);
+              prepararNube();
+              irA({ tipo: 'tarjeta' });
+            }}
           />
         ))}
 

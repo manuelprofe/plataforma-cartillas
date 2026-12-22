@@ -21,7 +21,7 @@ const abrir = async (progreso) => {
   p.on('pageerror', (e) => errores.push(String(e)));
   p.on('console', (m) => m.type() === 'error' && !/mp4|ERR_FAILED|Failed to load resource/.test(m.text()) && errores.push(m.text()));
   await p.goto(URL_APP);
-  if (!progreso) await p.click('.soy-estudiante');
+  await p.waitForSelector('.acceso--estudiante');
   // Desde el 17 dic «Jugar» lleva al 3D: la pantalla de elegir grado sigue en /escoger.
   await p.goto(new URL('/escoger', URL_APP).href);
   await p.waitForSelector('.nino--escoger .grado');

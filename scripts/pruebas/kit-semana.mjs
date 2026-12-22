@@ -88,7 +88,7 @@ try {
   await elegir('Matemáticas', 'Grado 1', 'Números hasta 20', 'Oficio');
   pdf = await bajar();
   const oficio = caja(pdf);
-  comprobar(paginas(pdf) === 3 && oficio && oficio[0] === 612 && oficio[1] === 936, `oficio 612×936 con 3 hojas (${oficio})`);
+  comprobar(paginas(pdf) === 5 && oficio && oficio[0] === 612 && oficio[1] === 936, `oficio 612×936: guía y dos fichas de dos hojas cada una, del 1 al 10 (${oficio}, ${paginas(pdf)} hojas)`);
   col = await colores(pdf);
   comprobar(col.video > 1500 && col.familia > 1500, 'en oficio, matemáticas: video y familia presentes');
   await elegir('Español', 'Grado 2', 'Sílabas trabadas', 'A4');

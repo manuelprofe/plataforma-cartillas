@@ -223,6 +223,8 @@ function textoFalla(e: unknown, contexto: 'entrar' | 'clave' | 'correo'): string
  */
 function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'administrador' }) {
   const [ver, setVer] = useState(false);
+  // La puerta que tocó en el inicio; la cuenta es la misma y cada rol llega a su panel.
+  const para = new URLSearchParams(location.search).get('para');
   const recordadoInicial = puerta === 'colegio' ? correoRecordado() : '';
   const [correo, setCorreo] = useState(recordadoInicial);
   const [recordar, setRecordar] = useState(Boolean(recordadoInicial));
@@ -266,7 +268,7 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
   };
 
   return (
-    <CajaEntrada titulo={puerta === 'administrador' ? 'Administración' : 'Entrar'} texto={puerta === 'administrador' ? 'Entrada del administrador de la plataforma.' : 'Para docentes y directivos del colegio.'} alEnviar={alEnviar}>
+    <CajaEntrada titulo={puerta === 'administrador' ? 'Administración' : para === 'coordinacion' ? 'Coordinación' : para === 'docente' ? 'Docente' : 'Entrar'} texto={puerta === 'administrador' ? 'Entrada del administrador de la plataforma.' : 'Entre con el correo que registró su colegio.'} alEnviar={alEnviar}>
       {avisoSalida && (
         <p className="nota" role="status">
           {avisoSalida}
@@ -307,7 +309,7 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
           Olvidé mi contraseña
         </Boton>
         <Boton variante="texto" ruta="/">
-          Volver al juego
+          Volver al inicio
         </Boton>
         <a className="entrada__privacidad" href="/privacidad/">Política de privacidad</a>
       </div>

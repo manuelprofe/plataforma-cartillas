@@ -41,7 +41,7 @@ export function Descanso({ paquete, ayuda, onInvitado, onQuien }: { paquete: Paq
           Jugar mientras tanto
         </Accion>
         <Accion icono="atras" tipo="tarjeta" className="accion--bajo" onClick={onQuien}>
-          Volver a la bienvenida
+          Volver al inicio
         </Accion>
       </div>
     </main>

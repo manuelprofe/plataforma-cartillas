@@ -622,7 +622,7 @@
   }
 }
 
-/* ---------- Pantalla de bienvenida del estudiante y la familia (Quien.tsx) ---------- */
+/* ---------- Pantalla de inicio (Quien.tsx) ---------- */
 
 .nino.bienvenida {
   position: relative;
@@ -712,7 +712,7 @@
   margin: 0;
   flex: 1;
   min-width: 0;
-  font: 700 1.32rem / 1.25 var(--f-nino);
+  font: 400 1.32rem / 1.25 var(--f-nino);
   color: var(--z-nino-tinta);
   text-align: left;
 }
@@ -781,7 +781,7 @@
 
 .bienvenida__subtitulo {
   margin: 0;
-  font: 700 1.12rem / 1.25 var(--f-nino);
+  font: 400 1.12rem / 1.25 var(--f-nino);
   color: var(--z-colegio);
   text-align: center;
 }
@@ -822,186 +822,14 @@
 }
 
 .bienvenida__cara .cara__apodo {
-  font: 700 1.18rem / 1.15 var(--f-nino);
+  font: 400 1.18rem / 1.15 var(--f-nino);
   color: var(--z-nino-tinta);
-}
-
-.bienvenida__acciones {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.bienvenida__accion-fila {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-}
-
-.bienvenida__accion-fila > .bienvenida__btn-tarjeta,
-.bienvenida__accion-fila > .bienvenida__btn-invitado {
-  flex: 1;
-  min-width: 0;
-}
-
-.bienvenida__accion-voz {
-  min-width: var(--toque);
-  min-height: var(--toque);
-  width: var(--toque);
-  flex: none;
-  border-radius: 18px;
-  border: 2px solid var(--z-nino-oro-hondo);
-  background: #fff4c8;
-  color: var(--z-nino-tinta);
-  box-shadow: 0 4px 0 rgb(217 148 16 / 0.35);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva);
-}
-
-.bienvenida__accion-voz:active {
-  transform: translateY(2px) scale(0.96);
-}
-
-.bienvenida__accion-voz--suave {
-  border-color: var(--linea-fuerte);
-  background: rgb(255 255 255 / 0.9);
-  color: var(--z-colegio);
-  box-shadow: none;
 }
 
 /* Botón principal amarillo y grande: "Entrar con mi tarjeta" */
-.bienvenida__btn-tarjeta {
-  min-height: 76px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 18px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, #ffd857 0%, var(--z-nino-oro) 100%);
-  border: 2px solid var(--z-nino-oro-hondo);
-  color: var(--z-nino-tinta);
-  box-shadow: 0 6px 0 var(--z-nino-oro-hondo);
-  font: 700 1.28rem / 1.2 var(--f-nino);
-  text-align: left;
-  cursor: pointer;
-  transition: transform var(--m-rapido) var(--curva), box-shadow var(--m-rapido) var(--curva);
-}
-
-.bienvenida__btn-tarjeta:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--z-nino-oro-hondo);
-}
-
-.bienvenida__btn-ico {
-  width: 52px;
-  height: 52px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--z-nino-tinta);
-  color: var(--z-nino-oro);
-}
-
-.bienvenida__btn-txt {
-  flex: 1;
-  min-width: 0;
-}
-
-.bienvenida--con-ninos .bienvenida__btn-tarjeta {
-  min-height: 64px;
-  padding: 8px 16px;
-  font-size: 1.16rem;
-}
-
-.bienvenida--con-ninos .bienvenida__btn-ico {
-  width: 44px;
-  height: 44px;
-}
 
 /* Botón secundario más discreto: "Probar sin tarjeta" */
-.bienvenida__btn-invitado {
-  min-height: var(--toque);
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-radius: 18px;
-  background: rgb(255 255 255 / 0.86);
-  border: 1.5px solid var(--linea-fuerte);
-  color: var(--texto-2);
-  font: 700 1.02rem / 1.2 var(--f-nino);
-  cursor: pointer;
-  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva), border-color var(--m-rapido) var(--curva);
-}
 
-.bienvenida__btn-invitado:hover {
-  background: var(--superficie);
-  color: var(--z-nino-tinta);
-  border-color: var(--z-nino-menta-hondo);
-}
-
-.bienvenida__btn-invitado:active {
-  transform: scale(0.98);
-}
-
-/* Pie discreto en la bienvenida: "Soy el acudiente", "Cambiar quién entra" y "Soy profe o coordinador". */
-.quien__pie {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  padding-top: 2px;
-}
-
-.quien__pie-enlaces {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 10px;
-}
-
-.pie-acudiente {
-  align-self: center;
-  min-height: var(--toque);
-  padding: 0 18px;
-  border: 1.5px solid var(--z-familia-borde);
-  border-radius: 999px;
-  background: var(--z-familia-suave);
-  color: var(--z-familia);
-  font-family: var(--f-nino);
-  font-size: 1rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  cursor: pointer;
-}
-
-.pie-acudiente--sostenido {
-  position: relative;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.pie-acudiente--sostenido .sostenido__barra {
-  background: rgb(118 68 150 / 0.22);
-}
-
-.pie-acudiente__contenido {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
 
 .quien__pista-acudiente {
   margin: 6px 0 2px;
@@ -1012,12 +840,7 @@
 }
 
 .bienvenida__voz:focus-visible,
-.bienvenida__accion-voz:focus-visible,
 .bienvenida__cara:focus-visible,
-.bienvenida__btn-tarjeta:focus-visible,
-.bienvenida__btn-invitado:focus-visible,
-.pie-acudiente:focus-visible,
-.pie-adulto:focus-visible,
 .quien__acudiente-cancelar:focus-visible {
   outline: 3px solid var(--foco);
   outline-offset: 2px;
@@ -1092,21 +915,6 @@
   border-color: var(--z-familia-borde);
 }
 
-/* Enlace discreto a la entrada de los adultos, debajo de "Soy el acudiente". */
-.pie-adulto {
-  align-self: center;
-  min-height: var(--toque);
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  color: var(--z-profe);
-  font-family: var(--f-nino);
-  font-size: 0.94rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
 
 /* En computador (>= 900 px): dos columnas amplias, Goma a la izquierda y opciones a la derecha. */
 @media (min-width: 900px) {
@@ -1171,17 +979,6 @@
     height: 104px;
   }
 
-  .bienvenida__btn-tarjeta,
-  .bienvenida--con-ninos .bienvenida__btn-tarjeta {
-    min-height: 78px;
-    padding: 12px 20px;
-    font-size: 1.32rem;
-  }
-
-  .bienvenida--con-ninos .bienvenida__btn-ico {
-    width: 52px;
-    height: 52px;
-  }
 }
 
 @supports (backdrop-filter: blur(0px)) {
@@ -1213,10 +1010,7 @@ html.gama-baja .bienvenida__goma {
     animation: none;
   }
   .bienvenida__voz,
-  .bienvenida__accion-voz,
-  .bienvenida__cara,
-  .bienvenida__btn-tarjeta,
-  .bienvenida__btn-invitado {
+  .bienvenida__cara {
     transition: none;
   }
 }
@@ -1227,3 +1021,30 @@ html.gama-baja .bienvenida__goma {
 }
 .bienvenida::before { opacity: 0.35; }
 .nino.bienvenida .bienvenida__marco { filter: drop-shadow(0 8px 18px rgb(31 36 51 / 0.12)); }
+
+.quien__pie-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; }
+/* Las cuatro puertas del inicio: mismo tamaño, un color por zona, dos por fila también en celular. */
+.accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.acceso { position: relative; overflow: hidden; min-height: 148px; padding: 14px 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 2px solid var(--p-borde); border-radius: 24px; background: var(--superficie); color: var(--p-tinta); font-family: var(--f-nino); text-align: center; box-shadow: 0 5px 0 var(--p-borde); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 140ms var(--curva); }
+.acceso:active { transform: translateY(3px); }
+.acceso:focus-visible, .pie-enlace:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.acceso .sostenido__texto { display: contents; }
+.acceso .sostenido__barra { background: rgb(118 68 150 / 0.22); }
+.acceso__ico { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: var(--p-suave); }
+.acceso__titulo { font-size: 1.32rem; line-height: 1.15; }
+.acceso__sub { font-size: 0.95rem; line-height: 1.2; color: var(--texto-2); }
+.acceso--estudiante { --p-borde: #f0c238; --p-suave: var(--z-nino-oro); --p-tinta: var(--z-nino-tinta); background: #fffaf0; }
+.acceso--familia { --p-borde: var(--z-familia-borde); --p-suave: var(--z-familia-suave); --p-tinta: var(--z-familia); }
+.acceso--docente { --p-borde: var(--z-profe-borde); --p-suave: var(--z-profe-suave); --p-tinta: var(--z-profe); }
+.acceso--coordinacion { --p-borde: var(--z-colegio-borde); --p-suave: var(--z-colegio-suave); --p-tinta: var(--z-colegio); }
+.pie-enlace { min-height: var(--toque); padding: 0 12px; display: inline-flex; align-items: center; border: 0; background: none; color: var(--z-profe); font: 400 1rem / 1.2 var(--f-nino); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bienvenida--con-ninos .acceso { min-height: 112px; padding: 10px 6px; }
+.bienvenida--con-ninos .acceso__ico { width: 46px; height: 46px; }
+.bienvenida--con-ninos .acceso__ico img, .bienvenida--con-ninos .acceso__ico svg { width: 32px; height: 32px; }
+@media (max-width: 899px) and (max-height: 700px) {
+  .bienvenida__goma { width: 84px; }
+  .acceso { min-height: 118px; }
+  .acceso__ico { width: 48px; height: 48px; }
+}
+@media (min-width: 900px) { .acceso { min-height: 172px; } }
+@media (prefers-reduced-motion: reduce) { .acceso { transition: none; } }

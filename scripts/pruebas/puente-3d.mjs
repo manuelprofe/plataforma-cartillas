@@ -237,7 +237,7 @@ try {
   n.on('request', (q) => /\/mundo\//.test(new URL(q.url()).pathname) && pedidosMundo.push(q.url()));
 
   await n.goto(URL_APP);
-  await n.click('text=Entrar con mi tarjeta');
+  await n.click('.acceso--estudiante');
   await n.waitForSelector('.teclado-codigo');
   for (const l of 'K7M2P') await n.click(`.teclado-codigo button:text-is("${l}")`);
   await n.waitForSelector('.cara');

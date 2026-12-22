@@ -330,8 +330,8 @@ try {
     // 2026-12-08T00:30:00Z = lunes 7 dic 2026, 7:30 p. m. hora de Colombia (fuera del horario 7:00-12:00).
     const { c: cDia, p: pDia, errores: erroresDia } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
     await pDia.goto(url('/'));
-    await pDia.waitForSelector('.pie-acudiente');
-    await sostener(pDia, '.pie-acudiente', 3300);
+    await pDia.waitForSelector('.acceso--familia');
+    await sostener(pDia, '.acceso--familia', 3300);
     await pDia.waitForSelector('.zfamilia');
     await pDia.click('[role="tab"]:has-text("Mi día")');
     await pDia.waitForSelector('.fmidia__rutina');
@@ -372,8 +372,8 @@ try {
     // Buzón: entrar por el modo acudiente (sostener el pie del acudiente hasta la zona de adultos).
     const { c: cBuzon, p: pBuzon, errores: erroresBuzon, pedidos, externos } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T00:30:00Z' });
     await pBuzon.goto(url('/'));
-    await pBuzon.waitForSelector('.pie-acudiente');
-    await sostener(pBuzon, '.pie-acudiente', 3300);
+    await pBuzon.waitForSelector('.acceso--familia');
+    await sostener(pBuzon, '.acceso--familia', 3300);
     await pBuzon.waitForSelector('.zfamilia');
     await pBuzon.click('[role="tab"]:has-text("Buzón")');
     await pBuzon.waitForSelector('#buzon-buscar');
@@ -405,7 +405,7 @@ try {
     base.diaSemana = 2;
     const { c, p, errores } = await contextoFamilia(navegador, base, { horaIso: '2026-12-08T14:00:00Z' });
     await p.goto(url('/'));
-    await p.waitForSelector('.pie-acudiente');
+    await p.waitForSelector('.acceso--familia');
     await entrarFamilia(p);
     await p.click('.casa__tarjeta--midia');
     await p.waitForSelector('.fmidia__rutina');
@@ -463,7 +463,7 @@ try {
 
     const f = await contextoFamilia(navegador, baseSin021);
     await f.p.goto(url('/'));
-    await f.p.waitForSelector('.pie-acudiente');
+    await f.p.waitForSelector('.acceso--familia');
     await entrarFamilia(f.p);
     await f.p.click('.casa__tarjeta--midia');
     await f.p.waitForSelector('.fmidia__rutina');

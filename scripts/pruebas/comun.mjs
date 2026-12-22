@@ -57,7 +57,7 @@ export const CLAVE = 'pc_progreso_v4';
 export const CLAVE_V3 = 'pc_progreso_v3';
 
 export async function servir() {
-  const proceso = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PUERTO), '--strictPort'], { stdio: 'ignore' });
+  const proceso = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PUERTO), '--strictPort', ...(process.env.DIST ? ['--outDir', process.env.DIST] : [])], { stdio: 'ignore' });
   for (let i = 0; i < 50; i++) {
     try {
       if ((await fetch(URL_APP)).ok) return proceso;

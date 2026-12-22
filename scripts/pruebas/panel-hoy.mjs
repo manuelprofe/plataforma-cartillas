@@ -451,7 +451,10 @@ try {
       ],
     });
     const fam = await abrir(navegador, { progreso: progFam, ancho: 1440, alto: 900 });
-    const botonAcudiente = fam.pagina.locator('.pie-acudiente');
+    await fam.pagina.click('.jugar-invitado');
+    await fam.pagina.waitForSelector('.casa__puerta-familia');
+    await fam.pagina.waitForSelector('.cortina', { state: 'detached' });
+    const botonAcudiente = fam.pagina.locator('.casa__puerta-familia');
     await botonAcudiente.scrollIntoViewIfNeeded();
     const cajaPie = await botonAcudiente.boundingBox();
     await fam.pagina.mouse.move(cajaPie.x + cajaPie.width / 2, cajaPie.y + cajaPie.height / 2);

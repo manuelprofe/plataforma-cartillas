@@ -93,7 +93,7 @@ async function nuevo(navegador, { sw = false, sembrar } = {}) {
 }
 
 async function entrarConCodigo(p, codigo, apodo, pin) {
-  await p.click('.bienvenida__btn-tarjeta');
+  await p.click('.acceso--estudiante');
   await p.waitForSelector('.teclado-codigo');
   for (const l of codigo) await p.click(`.teclado-codigo button:text-is("${l}")`);
   await p.waitForSelector('.nino--caras');

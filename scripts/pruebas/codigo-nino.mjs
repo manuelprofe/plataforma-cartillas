@@ -86,12 +86,12 @@ try {
     await c.close();
   }
 
-  // 3. Escribir el código con el teclado de la pantalla "Entrar con mi tarjeta".
+  // 3. Escribir el código con el teclado de la puerta Estudiante.
   {
     const { c, p } = await nuevo(navegador);
     await p.goto(url('/'));
-    await p.waitForSelector('text=Entrar con mi tarjeta', { timeout: 30000 });
-    await p.click('text=Entrar con mi tarjeta');
+    await p.waitForSelector('.acceso--estudiante', { timeout: 30000 });
+    await p.click('.acceso--estudiante');
     await p.waitForSelector('.teclado-codigo');
     await p.click('text=La tarjeta tiene el código del niño');
     await p.waitForSelector('.tarjeta__casillas--nino');

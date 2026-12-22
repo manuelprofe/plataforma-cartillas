@@ -3000,22 +3000,30 @@
     {
       "id": "bosque",
       "titulo": "Bosque de montaña",
-      "ruta": "fichas/dibujos/laminas/bosque.webp"
+      "ruta": "fichas/dibujos/laminas/bosque.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
     },
     {
       "id": "escuela",
       "titulo": "La escuela",
-      "ruta": "fichas/dibujos/laminas/escuela.webp"
+      "ruta": "fichas/dibujos/laminas/escuela.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
     },
     {
       "id": "paramo",
       "titulo": "Páramo de Santurbán",
-      "ruta": "fichas/dibujos/laminas/paramo.webp"
+      "ruta": "fichas/dibujos/laminas/paramo.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
     },
     {
       "id": "rio",
       "titulo": "Valle del río",
-      "ruta": "fichas/dibujos/laminas/rio.webp"
+      "ruta": "fichas/dibujos/laminas/rio.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
     },
     {
       "id": "abierto-cerrado",
@@ -3386,6 +3394,188 @@
       "id": "tren-a-vapor",
       "titulo": "Tren a vapor",
       "ruta": "fichas/dibujos/laminas/tren-a-vapor.webp"
+    },
+    {
+      "id": "finca-cafetera",
+      "titulo": "La finca cafetera",
+      "ruta": "fichas/dibujos/laminas/finca-cafetera.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
+    },
+    {
+      "id": "puente-rio",
+      "titulo": "El puente sobre el río",
+      "ruta": "fichas/dibujos/laminas/puente-rio.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
+    },
+    {
+      "id": "casa-bandera",
+      "titulo": "La casa con bandera",
+      "ruta": "fichas/dibujos/laminas/casa-bandera.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
+    },
+    {
+      "id": "rio-piedras",
+      "titulo": "El río y las piedras",
+      "ruta": "fichas/dibujos/laminas/rio-piedras.webp",
+      "encabezado": "Colorea el paisaje",
+      "consigna": "Colorea este paisaje de nuestra región con los colores que más te gusten."
+    },
+    {
+      "id": "laberinto-abeja",
+      "titulo": "La abeja y la flor",
+      "ruta": "fichas/dibujos/laminas/laberinto-abeja.webp",
+      "encabezado": "Laberinto",
+      "consigna": "Ayuda a la abeja a llegar a la flor sin cruzar las paredes."
+    },
+    {
+      "id": "laberinto-raton",
+      "titulo": "El ratón y el queso",
+      "ruta": "fichas/dibujos/laminas/laberinto-raton.webp",
+      "encabezado": "Laberinto",
+      "consigna": "Ayuda al ratón a llegar al queso sin cruzar las paredes."
+    },
+    {
+      "id": "laberinto-barco",
+      "titulo": "El barco y la isla",
+      "ruta": "fichas/dibujos/laminas/laberinto-barco.webp",
+      "encabezado": "Laberinto",
+      "consigna": "Ayuda al barco a llegar a la isla sin cruzar las paredes."
+    },
+    {
+      "id": "mitad-mariposa",
+      "titulo": "La mariposa",
+      "ruta": "fichas/dibujos/laminas/mitad-mariposa.webp",
+      "encabezado": "Completa el dibujo",
+      "consigna": "Dibuja la otra mitad para que quede igual a la primera y después coloréala."
+    },
+    {
+      "id": "mitad-mariquita",
+      "titulo": "La mariquita",
+      "ruta": "fichas/dibujos/laminas/mitad-mariquita.webp",
+      "encabezado": "Completa el dibujo",
+      "consigna": "Dibuja la otra mitad para que quede igual a la primera y después coloréala."
+    },
+    {
+      "id": "mitad-arbol",
+      "titulo": "El árbol de manzanas",
+      "ruta": "fichas/dibujos/laminas/mitad-arbol.webp",
+      "encabezado": "Completa el dibujo",
+      "consigna": "Dibuja la otra mitad para que quede igual a la primera y después coloréala."
+    },
+    {
+      "id": "guiado-gato",
+      "titulo": "El gato",
+      "ruta": "fichas/dibujos/laminas/guiado-gato.webp",
+      "encabezado": "Dibuja paso a paso",
+      "consigna": "Sigue los números y dibújalo en tu cuaderno, haciendo un paso a la vez."
+    },
+    {
+      "id": "guiado-loro",
+      "titulo": "El loro",
+      "ruta": "fichas/dibujos/laminas/guiado-loro.webp",
+      "encabezado": "Dibuja paso a paso",
+      "consigna": "Sigue los números y dibújalo en tu cuaderno, haciendo un paso a la vez."
+    },
+    {
+      "id": "guiado-cohete",
+      "titulo": "El cohete",
+      "ruta": "fichas/dibujos/laminas/guiado-cohete.webp",
+      "encabezado": "Dibuja paso a paso",
+      "consigna": "Sigue los números y dibújalo en tu cuaderno, haciendo un paso a la vez."
+    },
+    {
+      "id": "trazos-animales",
+      "titulo": "Los animales",
+      "ruta": "fichas/dibujos/laminas/trazos-animales.webp",
+      "encabezado": "Practica los trazos",
+      "consigna": "Repasa cada camino punteado con el lápiz, desde el dibujo de la izquierda hasta el de la derecha."
+    },
+    {
+      "id": "trazos-viajes",
+      "titulo": "Los viajes",
+      "ruta": "fichas/dibujos/laminas/trazos-viajes.webp",
+      "encabezado": "Practica los trazos",
+      "consigna": "Repasa cada camino punteado con el lápiz, desde el dibujo de la izquierda hasta el de la derecha."
+    },
+    {
+      "id": "trazos-jardin",
+      "titulo": "El jardín",
+      "ruta": "fichas/dibujos/laminas/trazos-jardin.webp",
+      "encabezado": "Practica los trazos",
+      "consigna": "Repasa cada camino punteado con el lápiz, desde el dibujo de la izquierda hasta el de la derecha."
+    },
+    {
+      "id": "silueta-conejo",
+      "titulo": "El conejo",
+      "ruta": "fichas/dibujos/laminas/silueta-conejo.webp",
+      "encabezado": "Completa la silueta",
+      "consigna": "Dibújale los ojos, la boca y los detalles que le faltan y después coloréala."
+    },
+    {
+      "id": "silueta-jirafa",
+      "titulo": "La jirafa",
+      "ruta": "fichas/dibujos/laminas/silueta-jirafa.webp",
+      "encabezado": "Completa la silueta",
+      "consigna": "Dibújale los ojos, la boca y los detalles que le faltan y después coloréala."
+    },
+    {
+      "id": "manualidad-cubo",
+      "titulo": "El cubo",
+      "ruta": "fichas/dibujos/laminas/manualidad-cubo.webp",
+      "encabezado": "Recorta y arma",
+      "consigna": "Colorea las caras, recorta por las líneas continuas, dobla por las punteadas y pega para armar el cubo."
+    },
+    {
+      "id": "manualidad-casa",
+      "titulo": "La casita",
+      "ruta": "fichas/dibujos/laminas/manualidad-casa.webp",
+      "encabezado": "Recorta y arma",
+      "consigna": "Colorea las piezas, recórtalas, dobla por las líneas punteadas y pega para armar la casita."
+    },
+    {
+      "id": "mascara-felino",
+      "titulo": "La máscara de felino",
+      "ruta": "fichas/dibujos/laminas/mascara-felino.webp",
+      "encabezado": "Recorta y arma",
+      "consigna": "Colorea la máscara, recórtala con ayuda de un adulto y póntela."
+    },
+    {
+      "id": "origami-barco",
+      "titulo": "El barco de papel",
+      "ruta": "fichas/dibujos/laminas/origami-barco.webp",
+      "encabezado": "Origami",
+      "consigna": "Con una hoja rectangular, sigue los pasos en orden para doblar el barco."
+    },
+    {
+      "id": "origami-perro",
+      "titulo": "El perrito",
+      "ruta": "fichas/dibujos/laminas/origami-perro.webp",
+      "encabezado": "Origami",
+      "consigna": "Con una hoja cuadrada, sigue los pasos en orden para doblar el perrito."
+    },
+    {
+      "id": "origami-avion",
+      "titulo": "El avión de papel",
+      "ruta": "fichas/dibujos/laminas/origami-avion.webp",
+      "encabezado": "Origami",
+      "consigna": "Con una hoja rectangular, sigue los pasos en orden para doblar el avión."
+    },
+    {
+      "id": "ruleta-colores",
+      "titulo": "La ruleta de colores",
+      "ruta": "fichas/dibujos/laminas/ruleta-colores.webp",
+      "encabezado": "Círculo de color",
+      "consigna": "Pinta cada parte de la ruleta con el color que dice su nombre."
+    },
+    {
+      "id": "lleno-vacio",
+      "titulo": "El tarro lleno y el vacío",
+      "ruta": "fichas/dibujos/laminas/lleno-vacio.webp",
+      "encabezado": "Lleno y vacío",
+      "consigna": "Colorea el tarro que está lleno y dibuja algo dentro del que está vacío."
     }
   ],
   "personajes": {

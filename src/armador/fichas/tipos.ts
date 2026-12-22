@@ -113,6 +113,9 @@ export interface LaminaColorear {
   id: string;
   titulo: string;
   ruta: string;
+  /** Qué se hace con la lámina cuando no es solo colorear (laberinto, origami, recortar…). */
+  encabezado?: string;
+  consigna?: string;
 }
 
 export interface PalabraFuente {

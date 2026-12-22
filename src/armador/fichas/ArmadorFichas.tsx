@@ -106,28 +106,6 @@ import './fichas.css';
 
 const VOLVER = { ruta: '/docente/planear', etiqueta: 'Planear' };
 
-let promesaLaminasDisponibles: Promise<Set<string>> | null = null;
-
-/** Comprueba una sola vez qué láminas de paisajes existen realmente en el paquete para no ofrecer archivos faltantes. */
-function detectarLaminasDisponibles(): Promise<Set<string>> {
-  if (typeof Image === 'undefined') return Promise.resolve(new Set());
-  if (!promesaLaminasDisponibles) {
-    const base = import.meta.env.BASE_URL;
-    promesaLaminasDisponibles = Promise.all(
-      LAMINAS_COLOREAR.map(
-        (l) =>
-          new Promise<string | null>((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve(l.id);
-            img.onerror = () => resolve(null);
-            img.src = /^(?:\/|https?:|data:)/.test(l.ruta) ? l.ruta : `${base}${l.ruta}`;
-          }),
-      ),
-    ).then((ids) => new Set(ids.filter((id): id is string => Boolean(id))));
-  }
-  return promesaLaminasDisponibles;
-}
-
 function GrupoBotones<T extends string | number>({
   etiqueta,
   valores,
@@ -361,29 +339,6 @@ export function ArmadorFichas() {
   const [descargandoPdf, setDescargandoPdf] = useState(false);
   const [preparandoImpresion, setPreparandoImpresion] = useState(false);
   const [aviso, setAviso] = useState('');
-  const [laminasDisponibles, setLaminasDisponibles] = useState<Set<string> | null>(null);
-
-  useEffect(() => {
-    let vivo = true;
-    void detectarLaminasDisponibles().then((disp) => {
-      if (vivo) setLaminasDisponibles(disp);
-    });
-    return () => {
-      vivo = false;
-    };
-  }, []);
-
-  const laminasVisibles = useMemo(
-    () => (laminasDisponibles ? LAMINAS_COLOREAR.filter((l) => laminasDisponibles.has(l.id)) : LAMINAS_COLOREAR),
-    [laminasDisponibles],
-  );
-
-  useEffect(() => {
-    if (!laminasDisponibles || laminasVisibles.length === 0) return;
-    if (!laminasDisponibles.has(opciones.laminaId)) {
-      setOpciones((prev) => ({ ...prev, laminaId: laminasVisibles[0].id }));
-    }
-  }, [laminasDisponibles, laminasVisibles, opciones.laminaId]);
 
   // Al cambiar de cartilla, se selecciona automáticamente su primera unidad (o el tema pendiente) y su primer tipo.
   const cartillaPrevia = useRef(cartilla);
@@ -2352,33 +2307,23 @@ export function ArmadorFichas() {
                             valores={['lamina', 'objetos']}
                             valor={opciones.modoColorear}
                             elegir={(v) => cambiarOpcion('modoColorear', v)}
-                            texto={(v) => (v === 'lamina' ? 'Paisaje de la región' : 'Dibujos del entorno')}
+                            texto={(v) => (v === 'lamina' ? 'Lámina completa' : 'Dibujos del entorno')}
                           />
                         </div>
                         {opciones.modoColorear === 'lamina' ? (
                           <div className="fichas-grupo">
                             <span className="fichas-etiqueta">Lámina vertical</span>
-                            {laminasDisponibles !== null && laminasVisibles.length === 0 ? (
-                              <div className="fichas-ninos-caja">
-                                <p className="meta">
-                                  Las láminas de paisajes no están cargadas en este paquete; puede usar Dibujos del entorno.
-                                </p>
-                                <Boton
-                                  variante="secundario"
-                                  onClick={() => cambiarOpcion('modoColorear', 'objetos')}
-                                >
-                                  Pasar a dibujos del entorno
-                                </Boton>
-                              </div>
-                            ) : (
-                              <GrupoBotones
-                                etiqueta="Elegir lámina"
-                                valores={laminasVisibles.map((l) => l.id)}
-                                valor={opciones.laminaId}
-                                elegir={(v) => cambiarOpcion('laminaId', v)}
-                                texto={(id) => laminasVisibles.find((l) => l.id === id)?.titulo ?? id}
-                              />
-                            )}
+                            <GrupoBotones
+                              etiqueta="Elegir lámina"
+                              valores={LAMINAS_COLOREAR.map((l) => l.id)}
+                              valor={opciones.laminaId}
+                              elegir={(v) => cambiarOpcion('laminaId', v)}
+                              texto={(id) => {
+                                const l = LAMINAS_COLOREAR.find((x) => x.id === id);
+                                if (!l) return id;
+                                return l.encabezado && !l.encabezado.startsWith('Colorea') ? `${l.encabezado}: ${l.titulo}` : l.titulo;
+                              }}
+                            />
                           </div>
                         ) : (
                           <div className="fichas-grupo">

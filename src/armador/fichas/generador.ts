@@ -1232,8 +1232,8 @@ function generarColorear(contexto: ContextoTema, op: OpcionesFicha): FichaColore
   const lamina = LAMINAS_COLOREAR.find((l) => l.id === op.laminaId) ?? LAMINAS_COLOREAR[0];
   return {
     tipo: 'colorear',
-    titulo: `Colorea el paisaje · ${lamina.titulo}`,
-    consigna: 'Colorea este paisaje de nuestra región con los colores que más te gusten.',
+    titulo: `${lamina.encabezado ?? 'Colorea el dibujo'} · ${lamina.titulo}`,
+    consigna: lamina.consigna ?? 'Colorea este dibujo con los colores que más te gusten.',
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,

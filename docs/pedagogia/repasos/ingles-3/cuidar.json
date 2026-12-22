@@ -1,0 +1,279 @@
+{
+ "tema": "cuidar",
+ "palabras": [
+  {
+   "palabra": "litter",
+   "que": "Significa basura tirada, o botar basura al piso.",
+   "ejemplo": "There is [litter] in the park.",
+   "ejemploEs": "Hay basura en el parque.",
+   "dibujos": [
+    "🗑",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "pollute",
+   "que": "Significa contaminar, ensuciar el aire, agua o tierra.",
+   "ejemplo": "Factories can [pollute] the air.",
+   "ejemploEs": "Las fábricas pueden contaminar el aire.",
+   "dibujos": [
+    "🏭",
+    "🌫"
+   ]
+  },
+  {
+   "palabra": "cut trees",
+   "que": "Significa cortar árboles.",
+   "ejemplo": "Don't [cut trees].",
+   "ejemploEs": "No cortes árboles.",
+   "dibujos": [
+    "🚫",
+    "🪓",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "use plastic",
+   "que": "Significa usar plástico.",
+   "ejemplo": "We [use plastic] bottles too much.",
+   "ejemploEs": "Usamos demasiadas botellas plásticas.",
+   "dibujos": [
+    "🧴",
+    "🧴"
+   ]
+  },
+  {
+   "palabra": "recycle",
+   "que": "Significa reciclar.",
+   "ejemplo": "We can [recycle] paper.",
+   "ejemploEs": "Podemos reciclar papel.",
+   "dibujos": [
+    "♻",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "reuse",
+   "que": "Significa volver a usar una cosa.",
+   "ejemplo": "I [reuse] my jar.",
+   "ejemploEs": "Vuelvo a usar mi frasco.",
+   "dibujos": [
+    "🔁",
+    "🫙"
+   ]
+  },
+  {
+   "palabra": "clean",
+   "que": "Significa limpiar.",
+   "ejemplo": "Let's [clean] the beach.",
+   "ejemploEs": "Limpiemos la playa.",
+   "dibujos": [
+    "🧹",
+    "🏝"
+   ]
+  },
+  {
+   "palabra": "plant trees",
+   "que": "Significa sembrar árboles.",
+   "ejemplo": "We [plant trees] at school.",
+   "ejemploEs": "Sembramos árboles en el colegio.",
+   "dibujos": [
+    "🌱",
+    "🏫"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cuidar-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer reciclar",
+   "pregunta": "¿Cuál es «recycle»?",
+   "opciones": [
+    {
+     "texto": "Pollute",
+     "dibujos": [
+      "🏭"
+     ]
+    },
+    {
+     "texto": "Recycle",
+     "dibujos": [
+      "♻"
+     ]
+    },
+    {
+     "texto": "Cut trees",
+     "dibujos": [
+      "🪓"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Las flechas forman un triángulo.",
+   "explica": "Recycle es reciclar."
+  },
+  {
+   "id": "cuidar-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sembrar",
+   "pregunta": "¿Cuál es «plant trees»?",
+   "opciones": [
+    {
+     "texto": "Plant trees",
+     "dibujos": [
+      "🌱"
+     ]
+    },
+    {
+     "texto": "Cut trees",
+     "dibujos": [
+      "🪓"
+     ]
+    },
+    {
+     "texto": "Litter",
+     "dibujos": [
+      "🗑"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Empieza con una matica pequeña.",
+   "explica": "Plant trees es sembrar árboles."
+  },
+  {
+   "id": "cuidar-3",
+   "tipo": "completar",
+   "habilidad": "Completar una norma",
+   "pregunta": "Completa: el piso no es caneca.",
+   "dibujos": [
+    "🚯"
+   ],
+   "frase": "Don't ___.",
+   "opciones": [
+    {
+     "texto": "recycle"
+    },
+    {
+     "texto": "plant"
+    },
+    {
+     "texto": "litter"
+    }
+   ],
+   "correcta": 2,
+   "pista": "La norma prohíbe tirar cosas.",
+   "explica": "Don't litter: no botes basura."
+  },
+  {
+   "id": "cuidar-4",
+   "tipo": "completar",
+   "habilidad": "Qué debemos hacer",
+   "pregunta": "Completa: las botellas pueden servir otra vez.",
+   "dibujos": [
+    "♻",
+    "🧴"
+   ],
+   "frase": "We must ___.",
+   "opciones": [
+    {
+     "texto": "pollute"
+    },
+    {
+     "texto": "recycle"
+    },
+    {
+     "texto": "litter"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Elige la acción que cuida.",
+   "explica": "We must recycle: debemos reciclar."
+  },
+  {
+   "id": "cuidar-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar clean",
+   "pregunta": "Arma la palabra para «limpiar».",
+   "dibujos": [
+    "🧹"
+   ],
+   "piezas": [
+    "c",
+    "l",
+    "e",
+    "a",
+    "n"
+   ],
+   "junto": true,
+   "pista": "Empieza como «clock».",
+   "explica": "Clean es limpiar."
+  },
+  {
+   "id": "cuidar-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una norma",
+   "pregunta": "Ordena: «Debemos sembrar árboles».",
+   "dibujos": [
+    "🌱"
+   ],
+   "piezas": [
+    "We",
+    "must",
+    "plant",
+    "trees."
+   ],
+   "pista": "Primero quién, luego el deber.",
+   "explica": "We must plant trees."
+  },
+  {
+   "id": "cuidar-7",
+   "tipo": "unir",
+   "habilidad": "Causa y consecuencia",
+   "pregunta": "Une cada acción con su efecto.",
+   "parejas": [
+    {
+     "a": "Cut trees",
+     "b": "No shade",
+     "dibujo": "🪓"
+    },
+    {
+     "a": "Pollute",
+     "b": "Dirty air",
+     "dibujo": "🏭"
+    },
+    {
+     "a": "Recycle",
+     "b": "Less trash",
+     "dibujo": "♻"
+    }
+   ],
+   "pista": "Piensa qué pasa después de cada una.",
+   "explica": "Cada acción deja una consecuencia."
+  },
+  {
+   "id": "cuidar-8",
+   "tipo": "escoger",
+   "habilidad": "Distinguir buenas acciones",
+   "pregunta": "¿Qué frase cuida la ciudad?",
+   "dibujos": [
+    "🏙"
+   ],
+   "opciones": [
+    {
+     "texto": "I reuse bags."
+    },
+    {
+     "texto": "I burn trash."
+    },
+    {
+     "texto": "I cut trees."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca la que ayuda al planeta.",
+   "explica": "Reutilizar produce menos basura."
+  }
+ ]
+}

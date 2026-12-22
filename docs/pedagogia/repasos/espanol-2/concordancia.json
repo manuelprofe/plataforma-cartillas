@@ -1,0 +1,281 @@
+{
+ "tema": "concordancia",
+ "palabras": [
+  {
+   "palabra": "el niño",
+   "que": "Persona pequeña de género masculino, cuando hablamos de uno solo.",
+   "ejemplo": "[El niño] lee un libro.",
+   "dibujos": [
+    "👦",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "la niña",
+   "que": "Persona pequeña de género femenino, cuando hablamos de una sola.",
+   "ejemplo": "[La niña] come una manzana.",
+   "dibujos": [
+    "👧",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "el abuelo",
+   "que": "Nombra al papá de tu mamá o de tu papá.",
+   "ejemplo": "[El abuelo] toma café.",
+   "dibujos": [
+    "👴",
+    "☕"
+   ]
+  },
+  {
+   "palabra": "la abuela",
+   "que": "Nombra a la mamá de tu mamá o tu papá.",
+   "ejemplo": "[La abuela] prepara una sopa.",
+   "dibujos": [
+    "👵",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "el gallo",
+   "que": "Ave macho de la finca que canta al amanecer.",
+   "ejemplo": "[El gallo] canta con el sol.",
+   "dibujos": [
+    "🐓",
+    "☀"
+   ]
+  },
+  {
+   "palabra": "la gallina",
+   "que": "Ave hembra de la finca que pone huevos.",
+   "ejemplo": "[La gallina] puso un huevo.",
+   "dibujos": [
+    "🐔",
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "uno",
+   "que": "Indica que hay un solo elemento, en singular.",
+   "ejemplo": "En el plato hay [uno]: un huevo.",
+   "dibujos": [
+    "🍽",
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "varios",
+   "que": "Indica que hay dos o más elementos, en plural.",
+   "ejemplo": "En la cesta hay [varios] tomates.",
+   "dibujos": [
+    "🧺",
+    "🍅",
+    "🍅",
+    "🍅"
+   ]
+  },
+  {
+   "palabra": "la flor",
+   "que": "Parte colorida de una planta cuando hablamos de una sola.",
+   "ejemplo": "[La flor] roja es bonita.",
+   "dibujos": [
+    "🌹"
+   ]
+  },
+  {
+   "palabra": "las flores",
+   "que": "Nombra varias partes coloridas de las plantas, en plural.",
+   "ejemplo": "[Las flores] crecen con el sol.",
+   "dibujos": [
+    "🌷",
+    "🌻",
+    "🌼",
+    "☀"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "con1",
+   "tipo": "escoger",
+   "habilidad": "Distinguir uno y varios",
+   "pregunta": "¿Qué grupo muestra varios perros?",
+   "opciones": [
+    {
+     "texto": "Un perro",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "texto": "Los perros",
+     "dibujos": [
+      "🐕",
+      "🐕",
+      "🐕"
+     ]
+    },
+    {
+     "texto": "El gato",
+     "dibujos": [
+      "🐈"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca donde veas más de un animal.",
+   "explica": "Los perros está en plural porque hay más de uno."
+  },
+  {
+   "id": "con2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar nombres en femenino",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐔"
+   ],
+   "piezas": [
+    "ga",
+    "lli",
+    "na"
+   ],
+   "pista": "Vive en la finca y pone los huevos.",
+   "explica": "Es el ave hembra que cuida sus pollitos."
+  },
+  {
+   "id": "con3",
+   "tipo": "escoger",
+   "habilidad": "Usar el y la",
+   "pregunta": "¿Qué oración concuerda bien en género?",
+   "opciones": [
+    {
+     "texto": "La abuelo es feliz."
+    },
+    {
+     "texto": "El abuela es feliz."
+    },
+    {
+     "texto": "La abuela es feliz."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira si el artículo y el nombre coinciden.",
+   "explica": "Abuela es femenino, por eso lleva el artículo la."
+  },
+  {
+   "id": "con4",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar nombres en masculino",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "👴"
+   ],
+   "piezas": [
+    "a",
+    "bue",
+    "lo"
+   ],
+   "pista": "Es el papá de tu mamá o tu papá.",
+   "explica": "Es un familiar mayor muy querido en la casa."
+  },
+  {
+   "id": "con5",
+   "tipo": "completar",
+   "habilidad": "Concordar nombre y cualidad",
+   "pregunta": "Completa la oración para que concuerde.",
+   "frase": "La niña es muy ___.",
+   "dibujos": [
+    "👧"
+   ],
+   "opciones": [
+    {
+     "texto": "alta"
+    },
+    {
+     "texto": "alto"
+    },
+    {
+     "texto": "altos"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Como hablamos de una niña, busca la forma femenina.",
+   "explica": "Niña es femenino y singular, por eso decimos alta."
+  },
+  {
+   "id": "con6",
+   "tipo": "unir",
+   "habilidad": "Unir oraciones que concuerdan",
+   "pregunta": "Une cada comienzo con su final correcto.",
+   "parejas": [
+    {
+     "a": "La flor",
+     "dibujo": "🌸",
+     "b": "es bonita."
+    },
+    {
+     "a": "Las flores",
+     "dibujo": "💐",
+     "b": "son bonitas."
+    },
+    {
+     "a": "El gallo",
+     "dibujo": "🐓",
+     "b": "es bonito."
+    }
+   ],
+   "pista": "Fíjate si es uno o varios y el género.",
+   "explica": "El artículo, el nombre y la cualidad cambian juntos."
+  },
+  {
+   "id": "con7",
+   "tipo": "completar",
+   "habilidad": "Concordar sujeto y acción",
+   "pregunta": "Completa la oración con la acción correcta.",
+   "frase": "Los gallos ___ temprano cada mañana.",
+   "dibujos": [
+    "🐓",
+    "🐓",
+    "☀"
+   ],
+   "opciones": [
+    {
+     "texto": "canta"
+    },
+    {
+     "texto": "cantan"
+    },
+    {
+     "texto": "cantar"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Son varios animales, así que la acción cambia.",
+   "explica": "Con varios animales en plural usamos la forma cantan."
+  },
+  {
+   "id": "con8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar oraciones en plural",
+   "pregunta": "Ordena las piezas para formar la oración.",
+   "dibujos": [
+    "👦",
+    "👦",
+    "⚽",
+    "⚽"
+   ],
+   "piezas": [
+    "Los",
+    "niños",
+    "juegan",
+    "con",
+    "pelotas."
+   ],
+   "pista": "Empieza con el artículo y une con la acción.",
+   "explica": "El artículo, el nombre y la acción van en plural."
+  }
+ ]
+}

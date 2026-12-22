@@ -1,0 +1,328 @@
+{
+ "tema": "oficios",
+ "palabras": [
+  {
+   "palabra": "teacher",
+   "que": "Es quien enseña en la escuela, el profesor o la profesora.",
+   "ejemplo": "My [teacher] has a book.",
+   "ejemploEs": "Mi profe tiene un libro.",
+   "dibujos": [
+    "🧑‍🏫",
+    "📘"
+   ]
+  },
+  {
+   "palabra": "farmer",
+   "que": "Es quien cultiva la tierra en el campo.",
+   "ejemplo": "The [farmer] grows corn.",
+   "ejemploEs": "El agricultor cultiva maíz.",
+   "dibujos": [
+    "🧑‍🌾",
+    "🌽"
+   ]
+  },
+  {
+   "palabra": "driver",
+   "que": "Es quien maneja un carro, un bus o camión.",
+   "ejemplo": "The [driver] is on the bus.",
+   "ejemploEs": "El conductor está en el bus.",
+   "dibujos": [
+    "@driver"
+   ]
+  },
+  {
+   "palabra": "doctor",
+   "que": "Es quien te revisa y cura cuando estás enfermo.",
+   "ejemplo": "The [doctor] helps me.",
+   "ejemploEs": "La médica me ayuda.",
+   "dibujos": [
+    "👩‍⚕️",
+    "🩺"
+   ]
+  },
+  {
+   "palabra": "nurse",
+   "que": "Es quien cuida enfermos y ayuda al médico.",
+   "ejemplo": "The [nurse] takes care of people.",
+   "ejemploEs": "El enfermero cuida a la gente.",
+   "dibujos": [
+    "👨‍⚕️",
+    "🤒"
+   ]
+  },
+  {
+   "palabra": "police officer",
+   "que": "Es quien ayuda a cuidar la seguridad del barrio.",
+   "ejemplo": "The [police officer] helps children.",
+   "ejemploEs": "El policía ayuda a los niños.",
+   "dibujos": [
+    "👮",
+    "🧒"
+   ]
+  },
+  {
+   "palabra": "cook",
+   "que": "Es quien prepara la comida.",
+   "ejemplo": "The [cook] makes soup.",
+   "ejemploEs": "El cocinero hace sopa.",
+   "dibujos": [
+    "🧑‍🍳",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "seller",
+   "que": "Es quien vende cosas en una tienda.",
+   "ejemplo": "The [seller] sells apples.",
+   "ejemploEs": "El vendedor vende manzanas.",
+   "dibujos": [
+    "🏪",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "student",
+   "que": "Es quien va al colegio a aprender.",
+   "ejemplo": "I am a [student].",
+   "ejemploEs": "Soy estudiante.",
+   "dibujos": [
+    "🧒",
+    "🎒"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "oficios-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al profesor",
+   "pregunta": "¿Cuál es «teacher»?",
+   "opciones": [
+    {
+     "voz": "Farmer",
+     "dibujos": [
+      "🧑‍🌾"
+     ]
+    },
+    {
+     "voz": "Cook",
+     "dibujos": [
+      "🧑‍🍳"
+     ]
+    },
+    {
+     "voz": "Teacher",
+     "dibujos": [
+      "🧑‍🏫"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Trabaja en el salón con los niños.",
+   "explica": "Teacher es profesor."
+  },
+  {
+   "id": "oficios-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al agricultor",
+   "pregunta": "¿Cuál es «farmer»?",
+   "opciones": [
+    {
+     "voz": "Police officer",
+     "dibujos": [
+      "👮"
+     ]
+    },
+    {
+     "voz": "Farmer",
+     "dibujos": [
+      "🧑‍🌾"
+     ]
+    },
+    {
+     "voz": "Doctor",
+     "dibujos": [
+      "👩‍⚕️"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Trabaja sembrando en el campo.",
+   "explica": "Farmer es agricultor."
+  },
+  {
+   "id": "oficios-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al médico",
+   "pregunta": "¿Cuál es «doctor»?",
+   "opciones": [
+    {
+     "voz": "Doctor",
+     "dibujos": [
+      "👩‍⚕️"
+     ]
+    },
+    {
+     "voz": "Teacher",
+     "dibujos": [
+      "🧑‍🏫"
+     ]
+    },
+    {
+     "voz": "Cook",
+     "dibujos": [
+      "🧑‍🍳"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Usa su aparato para oír tu corazón.",
+   "explica": "Doctor es médico."
+  },
+  {
+   "id": "oficios-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al conductor",
+   "pregunta": "¿Quién es «driver»?",
+   "opciones": [
+    {
+     "voz": "Seller",
+     "dibujos": [
+      "🏪"
+     ]
+    },
+    {
+     "voz": "Student",
+     "dibujos": [
+      "🎒"
+     ]
+    },
+    {
+     "voz": "Driver",
+     "dibujos": [
+      "🚌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa quién lleva el bus.",
+   "explica": "Driver es conductor."
+  },
+  {
+   "id": "oficios-5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al cocinero",
+   "pregunta": "¿Quién es «cook»?",
+   "opciones": [
+    {
+     "voz": "Farmer",
+     "dibujos": [
+      "🧑‍🌾"
+     ]
+    },
+    {
+     "voz": "Cook",
+     "dibujos": [
+      "🧑‍🍳"
+     ]
+    },
+    {
+     "voz": "Police officer",
+     "dibujos": [
+      "👮"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Prepara el almuerzo en la cocina.",
+   "explica": "Cook es cocinero."
+  },
+  {
+   "id": "oficios-6",
+   "tipo": "unir",
+   "habilidad": "Oficio y herramienta",
+   "pregunta": "Une cada persona con lo que usa.",
+   "parejas": [
+    {
+     "a": "Doctor",
+     "b": "The stethoscope",
+     "dibujo": "👩‍⚕️",
+     "dibujoB": "🩺"
+    },
+    {
+     "a": "Teacher",
+     "b": "The book",
+     "dibujo": "🧑‍🏫",
+     "dibujoB": "📘"
+    },
+    {
+     "a": "Cook",
+     "b": "The pan",
+     "dibujo": "🧑‍🍳",
+     "dibujoB": "🍳"
+    }
+   ],
+   "pista": "Piensa qué necesita para trabajar.",
+   "explica": "Cada oficio tiene su herramienta."
+  },
+  {
+   "id": "oficios-7",
+   "tipo": "unir",
+   "habilidad": "Oficio y lugar",
+   "pregunta": "Une cada persona con su lugar.",
+   "parejas": [
+    {
+     "a": "Nurse",
+     "b": "The hospital",
+     "dibujo": "👨‍⚕️",
+     "dibujoB": "🏥"
+    },
+    {
+     "a": "Seller",
+     "b": "The store",
+     "dibujo": "🧑‍💼",
+     "dibujoB": "🏪"
+    },
+    {
+     "a": "Student",
+     "b": "The school",
+     "dibujo": "🧒",
+     "dibujoB": "🏫"
+    }
+   ],
+   "pista": "Piensa dónde trabaja cada uno.",
+   "explica": "Cada persona trabaja en un lugar."
+  },
+  {
+   "id": "oficios-8",
+   "tipo": "escoger",
+   "habilidad": "Decir qué quiero ser",
+   "pregunta": "«I want to be a nurse». ¿Cuál es?",
+   "opciones": [
+    {
+     "voz": "Driver",
+     "dibujos": [
+      "🚌"
+     ]
+    },
+    {
+     "voz": "Farmer",
+     "dibujos": [
+      "🧑‍🌾",
+      "🌽"
+     ]
+    },
+    {
+     "voz": "Nurse",
+     "dibujos": [
+      "👨‍⚕️",
+      "🏥"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa quién cuida a los enfermos.",
+   "explica": "Nurse es enfermera o enfermero."
+  }
+ ]
+}

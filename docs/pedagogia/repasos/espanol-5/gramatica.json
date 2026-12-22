@@ -1,0 +1,248 @@
+{
+ "tema": "gramatica",
+ "palabras": [
+  {
+   "palabra": "sustantivo",
+   "que": "Palabra que nombra personas, animales, cosas o lugares.",
+   "ejemplo": "La [mariposa] vuela sobre el jardín.",
+   "dibujos": [
+    "🦋",
+    "🌷"
+   ]
+  },
+  {
+   "palabra": "adjetivo",
+   "que": "Palabra que describe cómo es una persona, animal o cosa.",
+   "ejemplo": "La manzana [roja] está en el plato.",
+   "dibujos": [
+    "🍎",
+    "🍽"
+   ]
+  },
+  {
+   "palabra": "verbo",
+   "que": "Palabra que expresa una acción o un estado.",
+   "ejemplo": "El niño [corre] hacia la meta.",
+   "dibujos": [
+    "👦",
+    "🏃",
+    "🏁"
+   ]
+  },
+  {
+   "palabra": "adverbio",
+   "que": "Palabra que indica cómo, cuándo o dónde ocurre una acción.",
+   "ejemplo": "La tortuga camina [despacio] hacia el agua.",
+   "dibujos": [
+    "🐢",
+    "💧"
+   ]
+  },
+  {
+   "palabra": "conector",
+   "que": "Palabra o frase que une dos ideas con sentido lógico.",
+   "ejemplo": "Llevé paraguas [porque] empezó a llover.",
+   "dibujos": [
+    "☂",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "pero",
+   "que": "Palabra que une dos ideas contrarias o diferentes.",
+   "ejemplo": "Quería montar bicicleta, [pero] llovió fuerte.",
+   "dibujos": [
+    "🚲",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "por lo tanto",
+   "que": "Expresión que presenta la consecuencia o conclusión de algo.",
+   "ejemplo": "Estudió mucho; [por lo tanto], ganó la medalla.",
+   "dibujos": [
+    "📖",
+    "🥇"
+   ]
+  },
+  {
+   "palabra": "prefijo",
+   "que": "Parte que se añade al inicio de una palabra.",
+   "ejemplo": "El niño estaba [in]feliz por perder su globo.",
+   "dibujos": [
+    "👦",
+    "😢",
+    "🎈"
+   ]
+  },
+  {
+   "palabra": "sufijo",
+   "que": "Parte que se añade al final de una palabra.",
+   "ejemplo": "El cocin[ero] prepara una sopa rica.",
+   "dibujos": [
+    "🧑‍🍳",
+    "🍲"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "gra_1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el verbo",
+   "pregunta": "¿Qué palabra indica la acción en la frase?",
+   "frase": "El caballo café salta la cerca.",
+   "opciones": [
+    {
+     "texto": "caballo"
+    },
+    {
+     "texto": "café"
+    },
+    {
+     "texto": "salta"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca lo que hace el animal.",
+   "explica": "Salta es un verbo porque expresa una acción."
+  },
+  {
+   "id": "gra_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra con prefijo",
+   "pregunta": "Arma lo contrario de feliz con prefijo.",
+   "dibujos": [
+    "😔"
+   ],
+   "piezas": [
+    "in",
+    "fe",
+    "liz"
+   ],
+   "pista": "Empieza con la parte que niega.",
+   "explica": "Infeliz significa que alguien no siente alegría."
+  },
+  {
+   "id": "gra_3",
+   "tipo": "unir",
+   "habilidad": "Clasificar palabras",
+   "pregunta": "Une cada palabra con su clase.",
+   "parejas": [
+    {
+     "a": "tiple",
+     "dibujo": "🎸",
+     "b": "Sustantivo"
+    },
+    {
+     "a": "veloz",
+     "dibujo": "🐆",
+     "b": "Adjetivo"
+    },
+    {
+     "a": "rápidamente",
+     "dibujo": "🏃",
+     "b": "Adverbio"
+    }
+   ],
+   "pista": "Piensa cuál nombra, describe o indica modo.",
+   "explica": "Tiple nombra, veloz describe y rápidamente indica modo."
+  },
+  {
+   "id": "gra_4",
+   "tipo": "completar",
+   "habilidad": "Usar conector de contraste",
+   "pregunta": "Completa con el conector de contraste.",
+   "frase": "Quería jugar fútbol, ___ empezó a llover.",
+   "opciones": [
+    {
+     "texto": "pero"
+    },
+    {
+     "texto": "además"
+    },
+    {
+     "texto": "porque"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Elige la palabra que opone dos ideas.",
+   "explica": "Pero une dos ideas opuestas en la oración."
+  },
+  {
+   "id": "gra_5",
+   "tipo": "completar",
+   "habilidad": "Usar conector conclusivo",
+   "pregunta": "Completa con el conector de conclusión.",
+   "frase": "Entrenó mucho; ___, ganó la carrera.",
+   "opciones": [
+    {
+     "texto": "aunque"
+    },
+    {
+     "texto": "por lo tanto"
+    },
+    {
+     "texto": "sin embargo"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la frase que anuncia un resultado.",
+   "explica": "Por lo tanto introduce la consecuencia de entrenar."
+  },
+  {
+   "id": "gra_6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra con sufijo",
+   "pregunta": "Arma el nombre del oficio del dibujo.",
+   "dibujos": [
+    "🧑‍🍳"
+   ],
+   "piezas": [
+    "co",
+    "ci",
+    "ne",
+    "ro"
+   ],
+   "pista": "Piensa en quien prepara platos ricos.",
+   "explica": "El cocinero es la persona que prepara comidas."
+  },
+  {
+   "id": "gra_7",
+   "tipo": "ordenar",
+   "habilidad": "Formar oración compuesta",
+   "pregunta": "Ordena esta oración con conector.",
+   "piezas": [
+    "Salió",
+    "el sol,",
+    "pero",
+    "hacía",
+    "frío."
+   ],
+   "pista": "Pon el conector después de la coma.",
+   "explica": "El conector pero une dos acciones que contrastan."
+  },
+  {
+   "id": "gra_8",
+   "tipo": "escoger",
+   "habilidad": "Distinguir oración compuesta",
+   "pregunta": "¿Cuál es una oración compuesta?",
+   "opciones": [
+    {
+     "texto": "El esfero azul escribe."
+    },
+    {
+     "texto": "Leo y escribo cartas."
+    },
+    {
+     "texto": "Mi perro duerme mucho."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta cuál tiene dos verbos conjugados.",
+   "explica": "Es compuesta porque tiene dos verbos: leo y escribo."
+  }
+ ]
+}

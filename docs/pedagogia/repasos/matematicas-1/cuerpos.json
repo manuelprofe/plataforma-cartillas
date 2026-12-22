@@ -1,0 +1,262 @@
+{
+ "tema": "cuerpos",
+ "palabras": [
+  {
+   "palabra": "cubo",
+   "que": "Cuerpo con seis caras cuadradas iguales que puedes agarrar.",
+   "ejemplo": "El [dado] tiene seis caras cuadradas.",
+   "dibujos": [
+    "🎲"
+   ]
+  },
+  {
+   "palabra": "esfera",
+   "que": "Cuerpo redondo que rueda hacia cualquier dirección.",
+   "ejemplo": "El [balón] rueda sin parar.",
+   "dibujos": [
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "cilindro",
+   "que": "Cuerpo con dos bases redondas que puede rodar.",
+   "ejemplo": "La [lata] tiene dos bases redondas.",
+   "dibujos": [
+    "🥫"
+   ]
+  },
+  {
+   "palabra": "cono",
+   "que": "Cuerpo con una base redonda y una punta.",
+   "ejemplo": "El [helado] termina en una punta.",
+   "dibujos": [
+    "🍦"
+   ]
+  },
+  {
+   "palabra": "lado",
+   "que": "Cada línea recta que forma el borde de una figura.",
+   "ejemplo": "Cada [borde] del cuadrado es derecho.",
+   "dibujos": [
+    "🟥"
+   ]
+  },
+  {
+   "palabra": "recto",
+   "que": "Algo derecho que no se dobla ni hace curvas.",
+   "ejemplo": "La [regla] tiene un borde derecho.",
+   "dibujos": [
+    "📏"
+   ]
+  },
+  {
+   "palabra": "curvo",
+   "que": "Algo doblado y suave, sin puntas ni esquinas.",
+   "ejemplo": "El [arcoíris] forma un arco suave.",
+   "dibujos": [
+    "🌈"
+   ]
+  },
+  {
+   "palabra": "plano",
+   "que": "Algo liso y delgado que puedes dibujar en una hoja.",
+   "ejemplo": "El [triángulo] rojo no tiene volumen.",
+   "dibujos": [
+    "🔺"
+   ]
+  },
+  {
+   "palabra": "sólido",
+   "que": "Objeto con cuerpo y volumen que puedes agarrar.",
+   "ejemplo": "La [caja] ocupa espacio y tiene volumen.",
+   "dibujos": [
+    "📦"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cuerpos_1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la esfera",
+   "pregunta": "¿Cuál objeto tiene forma de esfera?",
+   "opciones": [
+    {
+     "texto": "El balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "texto": "La caja",
+     "dibujos": [
+      "📦"
+     ]
+    },
+    {
+     "texto": "La lata",
+     "dibujos": [
+      "🥫"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa cuál rueda por todos lados.",
+   "explica": "El balón es redondo y rueda por todos lados."
+  },
+  {
+   "id": "cuerpos_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma el nombre de este cuerpo.",
+   "dibujos": [
+    "⚽"
+   ],
+   "piezas": [
+    "es",
+    "fe",
+    "ra"
+   ],
+   "pista": "Empieza como estrella y rueda sin parar.",
+   "explica": "Es un cuerpo redondo que rueda en todas direcciones."
+  },
+  {
+   "id": "cuerpos_3",
+   "tipo": "unir",
+   "habilidad": "Relacionar objetos y cuerpos",
+   "pregunta": "Une cada objeto con su cuerpo.",
+   "parejas": [
+    {
+     "a": "Dado",
+     "dibujo": "🎲",
+     "b": "Cubo"
+    },
+    {
+     "a": "Lata",
+     "dibujo": "🥫",
+     "b": "Cilindro"
+    },
+    {
+     "a": "Helado",
+     "dibujo": "🍦",
+     "b": "Cono"
+    }
+   ],
+   "pista": "Mira sus caras, bases y puntas.",
+   "explica": "Cada objeto se parece a un sólido distinto."
+  },
+  {
+   "id": "cuerpos_4",
+   "tipo": "escoger",
+   "habilidad": "Contar lados de figuras",
+   "pregunta": "¿Cuál figura tiene tres lados rectos?",
+   "opciones": [
+    {
+     "texto": "El círculo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "texto": "El triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    },
+    {
+     "texto": "El cuadrado",
+     "dibujos": [
+      "🟥"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta los bordes derechos de cada figura.",
+   "explica": "El triángulo tiene tres lados rectos y tres puntas."
+  },
+  {
+   "id": "cuerpos_5",
+   "tipo": "completar",
+   "habilidad": "Distinguir curvo y recto",
+   "pregunta": "Completa la oración sobre el círculo.",
+   "dibujos": [
+    "🔵"
+   ],
+   "frase": "El círculo tiene un borde ___.",
+   "opciones": [
+    {
+     "texto": "recto"
+    },
+    {
+     "texto": "cuadrado"
+    },
+    {
+     "texto": "curvo"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira si su borde tiene esquinas o no.",
+   "explica": "El círculo no tiene esquinas porque su borde es curvo."
+  },
+  {
+   "id": "cuerpos_6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma el nombre de este sólido.",
+   "dibujos": [
+    "🥫"
+   ],
+   "piezas": [
+    "ci",
+    "lin",
+    "dro"
+   ],
+   "pista": "Tiene dos bases redondas como una lata.",
+   "explica": "Es un sólido con dos bases redondas que rueda."
+  },
+  {
+   "id": "cuerpos_7",
+   "tipo": "ordenar",
+   "habilidad": "Contar caras del cubo",
+   "pregunta": "Ordena la oración sobre el cubo.",
+   "dibujos": [
+    "🎲"
+   ],
+   "piezas": [
+    "El",
+    "cubo",
+    "tiene",
+    "seis",
+    "caras."
+   ],
+   "pista": "Empieza con mayúscula y termina en punto.",
+   "explica": "Un cubo siempre tiene seis caras planas cuadradas."
+  },
+  {
+   "id": "cuerpos_8",
+   "tipo": "completar",
+   "habilidad": "Distinguir plano y sólido",
+   "pregunta": "Completa según lo que ves.",
+   "dibujos": [
+    "📦"
+   ],
+   "frase": "Una caja que puedes agarrar es un ___.",
+   "opciones": [
+    {
+     "texto": "sólido"
+    },
+    {
+     "texto": "plano"
+    },
+    {
+     "texto": "lado"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Recuerda cómo se llama lo que tiene volumen.",
+   "explica": "La caja ocupa espacio y puedes agarrarla, es un sólido."
+  }
+ ]
+}

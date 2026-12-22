@@ -1,0 +1,335 @@
+{
+ "tema": "emociones",
+ "palabras": [
+  {
+   "palabra": "alegría",
+   "que": "Es sentirte muy feliz y con ganas de sonreír.",
+   "ejemplo": "Siento [alegría] cuando juego con mi perro.",
+   "dibujos": [
+    "😄",
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "tristeza",
+   "que": "Es sentir pena en el corazón y ganas de llorar.",
+   "ejemplo": "Coco siente [tristeza] sin su globo.",
+   "dibujos": [
+    "😢",
+    "🎈"
+   ]
+  },
+  {
+   "palabra": "miedo",
+   "que": "Es sentir susto cuando algo te parece peligroso.",
+   "ejemplo": "La noche oscura me da [miedo].",
+   "dibujos": [
+    "🌙",
+    "😨"
+   ]
+  },
+  {
+   "palabra": "rabia",
+   "que": "Es ponerte bravo cuando algo no sale como quieres.",
+   "ejemplo": "Rulo siente [rabia] al romper su juguete.",
+   "dibujos": [
+    "😠",
+    "🧸"
+   ]
+  },
+  {
+   "palabra": "un abrazo",
+   "que": "Es apretar con cariño a alguien para hacerlo sentir bien.",
+   "ejemplo": "Doy [un abrazo] a mi amiga.",
+   "dibujos": [
+    "🤗",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "el trueno",
+   "que": "Es un ruido muy fuerte que suena en las tormentas.",
+   "ejemplo": "Suena [el trueno] en la lluvia.",
+   "dibujos": [
+    "🌩",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "la cometa",
+   "que": "Es un juguete de papel que vuela alto con viento.",
+   "ejemplo": "Vuelo [la cometa] en el viento.",
+   "dibujos": [
+    "🪁",
+    "🌬"
+   ]
+  },
+  {
+   "palabra": "el teatro",
+   "que": "Es un juego donde actúas historias con tu cara y cuerpo.",
+   "ejemplo": "Los niños juegan en [el teatro].",
+   "dibujos": [
+    "👧",
+    "👦",
+    "🎭"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "emo-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la alegría",
+   "pregunta": "Nube y Rulo se abrazan. ¿Cómo se sienten?",
+   "dibujos": [
+    "👧",
+    "👦",
+    "🤗"
+   ],
+   "opciones": [
+    {
+     "voz": "Con alegría",
+     "dibujos": [
+      "😄"
+     ]
+    },
+    {
+     "voz": "Con miedo",
+     "dibujos": [
+      "😨"
+     ]
+    },
+    {
+     "voz": "Con rabia",
+     "dibujos": [
+      "😡"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca la cara que tiene una gran sonrisa.",
+   "explica": "Los abrazos nos llenan de alegría."
+  },
+  {
+   "id": "emo-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la tristeza",
+   "pregunta": "Voló el globo de Coco. ¿Cómo se siente?",
+   "dibujos": [
+    "🧒",
+    "🎈"
+   ],
+   "opciones": [
+    {
+     "voz": "Con alegría",
+     "dibujos": [
+      "😄"
+     ]
+    },
+    {
+     "voz": "Con tristeza",
+     "dibujos": [
+      "😢"
+     ]
+    },
+    {
+     "voz": "Con sueño",
+     "dibujos": [
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la cara que tiene una lágrima.",
+   "explica": "Cuando se va un globo da tristeza."
+  },
+  {
+   "id": "emo-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el miedo",
+   "pregunta": "Nube oye un trueno fuerte. ¿Qué siente?",
+   "dibujos": [
+    "👧",
+    "👂",
+    "🌩"
+   ],
+   "opciones": [
+    {
+     "voz": "Alegría",
+     "dibujos": [
+      "😄"
+     ]
+    },
+    {
+     "voz": "Rabia",
+     "dibujos": [
+      "😠"
+     ]
+    },
+    {
+     "voz": "Miedo",
+     "dibujos": [
+      "😨"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira la cara asustada con boca abierta.",
+   "explica": "Los ruidos fuertes pueden dar miedo."
+  },
+  {
+   "id": "emo-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la rabia",
+   "pregunta": "Rulo no voló su cometa. ¿Qué cara pone?",
+   "dibujos": [
+    "👦",
+    "🪁"
+   ],
+   "opciones": [
+    {
+     "voz": "Cara de rabia",
+     "dibujos": [
+      "😠"
+     ]
+    },
+    {
+     "voz": "Cara de risa",
+     "dibujos": [
+      "😂"
+     ]
+    },
+    {
+     "voz": "Cara de sueño",
+     "dibujos": [
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca las cejas abajo y boca seria.",
+   "explica": "Cuando algo no sale puede dar rabia."
+  },
+  {
+   "id": "emo-5",
+   "tipo": "unir",
+   "habilidad": "Unir situación y emoción",
+   "pregunta": "Une cada momento con su emoción.",
+   "parejas": [
+    {
+     "a": "Un regalo",
+     "dibujo": "🎁",
+     "b": "Alegría",
+     "dibujoB": "😄"
+    },
+    {
+     "a": "Un trueno",
+     "dibujo": "🌩",
+     "b": "Miedo",
+     "dibujoB": "😨"
+    },
+    {
+     "a": "Estar enfermo",
+     "dibujo": "🤒",
+     "b": "Tristeza",
+     "dibujoB": "😢"
+    }
+   ],
+   "pista": "Imagina cómo se siente tu cara ahí.",
+   "explica": "Cada momento despierta una emoción diferente."
+  },
+  {
+   "id": "emo-6",
+   "tipo": "escoger",
+   "habilidad": "Cuidar las emociones",
+   "pregunta": "Tu amigo llora triste. ¿Qué le ayuda?",
+   "dibujos": [
+    "👦",
+    "😢"
+   ],
+   "opciones": [
+    {
+     "voz": "Gritarle fuerte",
+     "dibujos": [
+      "📣"
+     ]
+    },
+    {
+     "voz": "Darle un abrazo",
+     "dibujos": [
+      "🤗"
+     ]
+    },
+    {
+     "voz": "Irse corriendo",
+     "dibujos": [
+      "🏃"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en un gesto de mucho cariño.",
+   "explica": "Un abrazo acompaña y calma la tristeza."
+  },
+  {
+   "id": "emo-7",
+   "tipo": "escoger",
+   "habilidad": "Calmar la rabia",
+   "pregunta": "Sientes rabia ahora. ¿Qué te calma?",
+   "dibujos": [
+    "😠"
+   ],
+   "opciones": [
+    {
+     "voz": "Gritar muy fuerte",
+     "dibujos": [
+      "📣"
+     ]
+    },
+    {
+     "voz": "Poner mala cara",
+     "dibujos": [
+      "😡"
+     ]
+    },
+    {
+     "voz": "Respirar en calma",
+     "dibujos": [
+      "🧘"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el cuerpo quieto que toma aire.",
+   "explica": "Respirar despacio ayuda a pensar con calma."
+  },
+  {
+   "id": "emo-8",
+   "tipo": "unir",
+   "habilidad": "Actuar con el cuerpo",
+   "pregunta": "Une cada emoción con su gesto.",
+   "parejas": [
+    {
+     "a": "Alegría",
+     "dibujo": "😄",
+     "b": "Aplaudir feliz",
+     "dibujoB": "👏"
+    },
+    {
+     "a": "Miedo",
+     "dibujo": "😨",
+     "b": "Tapar los ojos",
+     "dibujoB": "🙈"
+    },
+    {
+     "a": "Calma",
+     "dibujo": "😊",
+     "b": "Respirar quieto",
+     "dibujoB": "🧘"
+    }
+   ],
+   "pista": "Mira qué hace el cuerpo al actuar.",
+   "explica": "Nuestro cuerpo muestra lo que sentimos."
+  }
+ ]
+}

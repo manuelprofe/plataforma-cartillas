@@ -1,0 +1,283 @@
+{
+ "tema": "tono",
+ "palabras": [
+  {
+   "palabra": "ritmo",
+   "que": "Es la velocidad con la que hablamos o leemos.",
+   "ejemplo": "El tambor marca un [ritmo] rápido.",
+   "dibujos": [
+    "🥁",
+    "🎵"
+   ]
+  },
+  {
+   "palabra": "pausa",
+   "que": "Es un silencio corto mientras hablas o lees.",
+   "ejemplo": "Hago una [pausa] antes de hablar.",
+   "dibujos": [
+    "⏸",
+    "🗣"
+   ]
+  },
+  {
+   "palabra": "entonación",
+   "que": "Es cómo sube o baja la voz al hablar.",
+   "ejemplo": "El niño sube su [entonación] al preguntar.",
+   "dibujos": [
+    "👦",
+    "🗣",
+    "❓"
+   ]
+  },
+  {
+   "palabra": "volumen",
+   "que": "Es qué tan fuerte o suave suena la voz.",
+   "ejemplo": "El radio tiene un [volumen] muy alto.",
+   "dibujos": [
+    "📻",
+    "🔊"
+   ]
+  },
+  {
+   "palabra": "alegre",
+   "que": "Es sentirse feliz y con ganas de sonreír.",
+   "ejemplo": "La niña está [alegre] con su regalo.",
+   "dibujos": [
+    "👧",
+    "😊",
+    "🎁"
+   ]
+  },
+  {
+   "palabra": "triste",
+   "que": "Es sentirse con pena o ganas de llorar.",
+   "ejemplo": "El perro está [triste] bajo la lluvia.",
+   "dibujos": [
+    "🐕",
+    "😢",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "enojado",
+   "que": "Es sentir rabia cuando algo te molesta mucho.",
+   "ejemplo": "El niño está [enojado] por el ruido.",
+   "dibujos": [
+    "👦",
+    "😠",
+    "🔊"
+   ]
+  },
+  {
+   "palabra": "asustado",
+   "que": "Es sentir miedo ante algo extraño o fuerte.",
+   "ejemplo": "El gato está [asustado] por el rayo.",
+   "dibujos": [
+    "🐈",
+    "😨",
+    "⚡"
+   ]
+  },
+  {
+   "palabra": "pregunta",
+   "que": "Es una oración usada para pedir información.",
+   "ejemplo": "[¿Dónde está mi perro?]",
+   "dibujos": [
+    "❓",
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "exclamación",
+   "que": "Es una oración que expresa emoción con fuerza.",
+   "ejemplo": "[¡Qué rico está este helado!]",
+   "dibujos": [
+    "❗",
+    "🍦"
+   ]
+  },
+  {
+   "palabra": "lento",
+   "que": "Es algo que se mueve o suena despacio.",
+   "ejemplo": "El caracol camina muy [lento].",
+   "dibujos": [
+    "🐌"
+   ]
+  },
+  {
+   "palabra": "rápido",
+   "que": "Es algo que se mueve o suena veloz.",
+   "ejemplo": "El carro avanza muy [rápido].",
+   "dibujos": [
+    "🚗",
+    "💨"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ton-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del tono",
+   "pregunta": "Arma la emoción del dibujo.",
+   "dibujos": [
+    "😄"
+   ],
+   "piezas": [
+    "a",
+    "le",
+    "gre"
+   ],
+   "pista": "Así te sientes cuando algo te hace sonreír.",
+   "explica": "Es una emoción feliz que suena con energía."
+  },
+  {
+   "id": "ton-2",
+   "tipo": "escoger",
+   "habilidad": "Identificar una pregunta",
+   "pregunta": "¿Cuál oración hace una pregunta?",
+   "opciones": [
+    {
+     "texto": "¡Qué lindo día!"
+    },
+    {
+     "texto": "Mi tío tiene un carro."
+    },
+    {
+     "texto": "¿Dónde queda el parque?"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca los signos que sirven para consultar algo.",
+   "explica": "Los signos ¿ y ? indican que alguien pregunta."
+  },
+  {
+   "id": "ton-3",
+   "tipo": "completar",
+   "habilidad": "Usar signos de exclamación",
+   "pregunta": "Elige el signo que falta al inicio.",
+   "frase": "___Qué emoción ganar el partido!",
+   "dibujos": [
+    "🏆",
+    "⚽"
+   ],
+   "opciones": [
+    {
+     "texto": "¡"
+    },
+    {
+     "texto": "¿"
+    },
+    {
+     "texto": "."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira el signo que cierra la oración.",
+   "explica": "Esta oración expresa emoción y abre con ¡."
+  },
+  {
+   "id": "ton-4",
+   "tipo": "unir",
+   "habilidad": "Interpretar el tono vocal",
+   "pregunta": "Une cada frase con su tono.",
+   "parejas": [
+    {
+     "a": "¡Gané la copa!",
+     "dibujo": "🏆",
+     "b": "Tono alegre"
+    },
+    {
+     "a": "¡Suelta mi esfero!",
+     "dibujo": "🖊",
+     "b": "Tono enojado"
+    },
+    {
+     "a": "Se fue mi gato...",
+     "dibujo": "🐈",
+     "b": "Tono triste"
+    }
+   ],
+   "pista": "Imagina cómo dirías cada frase en voz alta.",
+   "explica": "Las palabras y signos muestran la emoción al hablar."
+  },
+  {
+   "id": "ton-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del tono",
+   "pregunta": "Arma la emoción del dibujo.",
+   "dibujos": [
+    "😠"
+   ],
+   "piezas": [
+    "e",
+    "no",
+    "ja",
+    "do"
+   ],
+   "pista": "Así suena alguien cuando está muy bravo.",
+   "explica": "Es sentir rabia y hablar con voz fuerte."
+  },
+  {
+   "id": "ton-6",
+   "tipo": "escoger",
+   "habilidad": "Reconocer pausas y tono",
+   "pregunta": "Lo dice con pausas suaves. ¿Cómo está?",
+   "frase": "¿Quién... anda... ahí?",
+   "opciones": [
+    {
+     "texto": "Muy alegre"
+    },
+    {
+     "texto": "Asustado"
+    },
+    {
+     "texto": "Muy aburrido"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué emoción causa pausas y voz temblorosa.",
+   "explica": "Las pausas cortas muestran duda y miedo al hablar."
+  },
+  {
+   "id": "ton-7",
+   "tipo": "ordenar",
+   "habilidad": "Formar una pregunta",
+   "pregunta": "Ordena las piezas para hacer una pregunta.",
+   "dibujos": [
+    "⏰"
+   ],
+   "piezas": [
+    "¿A",
+    "qué",
+    "hora",
+    "llegas?"
+   ],
+   "pista": "Fíjate en los signos de apertura y cierre.",
+   "explica": "Las preguntas abren con ¿ y suben la voz."
+  },
+  {
+   "id": "ton-8",
+   "tipo": "completar",
+   "habilidad": "Elegir el tono adecuado",
+   "pregunta": "Completa cómo suena una voz muy enojada.",
+   "frase": "Quien está bravo habla con voz ___.",
+   "opciones": [
+    {
+     "texto": "suave y lenta"
+    },
+    {
+     "texto": "fuerte y firme"
+    },
+    {
+     "texto": "baja y dormida"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en el volumen cuando sientes rabia.",
+   "explica": "El enojo suele expresarse con volumen alto y fuerza."
+  }
+ ]
+}

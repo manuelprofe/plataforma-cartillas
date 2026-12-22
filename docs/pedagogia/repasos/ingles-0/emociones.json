@@ -1,0 +1,319 @@
+{
+ "tema": "emociones",
+ "palabras": [
+  {
+   "palabra": "happy",
+   "que": "Significa feliz, cuando te sientes contento.",
+   "ejemplo": "I am [happy].",
+   "ejemploEs": "Estoy feliz.",
+   "dibujos": [
+    "😀"
+   ]
+  },
+  {
+   "palabra": "excited",
+   "que": "Significa emocionado, cuando algo te alegra muchísimo.",
+   "ejemplo": "I am [excited] about the gift.",
+   "ejemploEs": "Estoy emocionado por el regalo.",
+   "dibujos": [
+    "🤩",
+    "🎁"
+   ]
+  },
+  {
+   "palabra": "surprised",
+   "que": "Significa sorprendido, cuando pasa algo que no esperabas.",
+   "ejemplo": "I am [surprised]!",
+   "ejemploEs": "¡Estoy sorprendido!",
+   "dibujos": [
+    "😮"
+   ]
+  },
+  {
+   "palabra": "sad",
+   "que": "Significa triste, cuando quieres llorar o te sientes mal.",
+   "ejemplo": "I am [sad].",
+   "ejemploEs": "Estoy triste.",
+   "dibujos": [
+    "😢"
+   ]
+  },
+  {
+   "palabra": "scared",
+   "que": "Significa asustado, cuando algo te da miedo.",
+   "ejemplo": "I am [scared] of the storm.",
+   "ejemploEs": "Me asusta la tormenta.",
+   "dibujos": [
+    "😨",
+    "🌩"
+   ]
+  },
+  {
+   "palabra": "tired",
+   "que": "Significa cansado, cuando necesitas descansar.",
+   "ejemplo": "I am [tired].",
+   "ejemploEs": "Estoy cansado.",
+   "dibujos": [
+    "🥱"
+   ]
+  },
+  {
+   "palabra": "up",
+   "que": "Significa arriba, hacia lo alto.",
+   "ejemplo": "Hands [up]!",
+   "ejemploEs": "¡Manos arriba!",
+   "dibujos": [
+    "🙌",
+    "⬆"
+   ]
+  },
+  {
+   "palabra": "down",
+   "que": "Significa abajo, hacia el piso.",
+   "ejemplo": "Sit [down], please.",
+   "ejemploEs": "Siéntate, por favor.",
+   "dibujos": [
+    "🪑",
+    "⬇"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "emociones-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la alegría",
+   "pregunta": "¿Cuál cara es «happy»?",
+   "opciones": [
+    {
+     "voz": "Sad",
+     "dibujos": [
+      "😢"
+     ]
+    },
+    {
+     "voz": "Happy",
+     "dibujos": [
+      "😀"
+     ]
+    },
+    {
+     "voz": "Scared",
+     "dibujos": [
+      "😨"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la cara que sonríe.",
+   "explica": "Happy es feliz."
+  },
+  {
+   "id": "emociones-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la tristeza",
+   "pregunta": "¿Cuál cara es «sad»?",
+   "opciones": [
+    {
+     "voz": "Sad",
+     "dibujos": [
+      "😢"
+     ]
+    },
+    {
+     "voz": "Happy",
+     "dibujos": [
+      "😀"
+     ]
+    },
+    {
+     "voz": "Surprised",
+     "dibujos": [
+      "😮"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca la cara con una lágrima.",
+   "explica": "Sad es triste."
+  },
+  {
+   "id": "emociones-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el susto",
+   "pregunta": "¿Cuál cara es «scared»?",
+   "opciones": [
+    {
+     "voz": "Happy",
+     "dibujos": [
+      "😀"
+     ]
+    },
+    {
+     "voz": "Tired",
+     "dibujos": [
+      "🥱"
+     ]
+    },
+    {
+     "voz": "Scared",
+     "dibujos": [
+      "😨"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Así te pones cuando algo da miedo.",
+   "explica": "Scared es asustado."
+  },
+  {
+   "id": "emociones-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el cansancio",
+   "pregunta": "¿Cuál cara es «tired»?",
+   "opciones": [
+    {
+     "voz": "Excited",
+     "dibujos": [
+      "🤩"
+     ]
+    },
+    {
+     "voz": "Tired",
+     "dibujos": [
+      "🥱"
+     ]
+    },
+    {
+     "voz": "Sad",
+     "dibujos": [
+      "😢"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca quien está bostezando.",
+   "explica": "Tired es cansado."
+  },
+  {
+   "id": "emociones-5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la sorpresa",
+   "pregunta": "¿Cuál cara es «surprised»?",
+   "opciones": [
+    {
+     "voz": "Surprised",
+     "dibujos": [
+      "😮"
+     ]
+    },
+    {
+     "voz": "Tired",
+     "dibujos": [
+      "🥱"
+     ]
+    },
+    {
+     "voz": "Sad",
+     "dibujos": [
+      "😢"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira quién abre mucho la boca.",
+   "explica": "Surprised es sorprendido."
+  },
+  {
+   "id": "emociones-6",
+   "tipo": "unir",
+   "habilidad": "Emociones y caras",
+   "pregunta": "Une cada emoción con su situación.",
+   "parejas": [
+    {
+     "a": "Excited",
+     "b": "The gift",
+     "dibujo": "🤩",
+     "dibujoB": "🎁"
+    },
+    {
+     "a": "Tired",
+     "b": "The bed",
+     "dibujo": "🥱",
+     "dibujoB": "🛏"
+    },
+    {
+     "a": "Scared",
+     "b": "The storm",
+     "dibujo": "😨",
+     "dibujoB": "🌩"
+    }
+   ],
+   "pista": "Piensa cómo te sientes en cada momento.",
+   "explica": "Cada situación despierta una emoción."
+  },
+  {
+   "id": "emociones-7",
+   "tipo": "escoger",
+   "habilidad": "Arriba y abajo",
+   "pregunta": "Oyes «Hands up!». ¿Cuál es?",
+   "opciones": [
+    {
+     "voz": "Hands up",
+     "dibujos": [
+      "🙌",
+      "⬆"
+     ]
+    },
+    {
+     "voz": "Sit down",
+     "dibujos": [
+      "🪑",
+      "⬇"
+     ]
+    },
+    {
+     "voz": "Listen",
+     "dibujos": [
+      "👂"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Las manos van hacia el cielo.",
+   "explica": "Up es arriba."
+  },
+  {
+   "id": "emociones-8",
+   "tipo": "escoger",
+   "habilidad": "Responder cómo estás",
+   "pregunta": "«How are you?» Estás contento. ¿Cuál es?",
+   "dibujos": [
+    "😀"
+   ],
+   "opciones": [
+    {
+     "voz": "I am sad",
+     "dibujos": [
+      "😢"
+     ]
+    },
+    {
+     "voz": "I am tired",
+     "dibujos": [
+      "🥱"
+     ]
+    },
+    {
+     "voz": "I am happy",
+     "dibujos": [
+      "😀"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Responde con la cara que sonríe.",
+   "explica": "I am happy: estoy feliz."
+  }
+ ]
+}

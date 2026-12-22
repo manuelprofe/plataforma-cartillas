@@ -1,0 +1,209 @@
+{
+ "tema": "escenografia",
+ "palabras": [
+  {
+   "palabra": "plano de escenografía",
+   "que": "Mapa visto desde arriba de lo que habrá.",
+   "ejemplo": "Dibujo el [plano de escenografía].",
+   "dibujos": [
+    "🗺",
+    "🎭"
+   ]
+  },
+  {
+   "palabra": "coordenadas cartesianas",
+   "que": "Pareja de números que ubica un punto.",
+   "ejemplo": "La silla está en (2, 3), [coordenadas cartesianas].",
+   "dibujos": [
+    "🪑"
+   ]
+  },
+  {
+   "palabra": "primer cuadrante",
+   "que": "Zona del plano donde ambos números son positivos.",
+   "ejemplo": "El punto (4, 2) está en el [primer cuadrante].",
+   "dibujos": [
+    "📍"
+   ]
+  },
+  {
+   "palabra": "utilería a escala",
+   "que": "Objetos de la obra con tamaño proporcionado.",
+   "ejemplo": "La [utilería a escala] cabe en la maqueta.",
+   "dibujos": [
+    "🪑",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "eje horizontal y vertical",
+   "que": "Línea acostada y línea parada que ubican puntos.",
+   "ejemplo": "Marco en el [eje horizontal y vertical].",
+   "dibujos": [
+    "➡",
+    "⬆"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "esceno-1",
+   "tipo": "escoger",
+   "habilidad": "Leer coordenadas",
+   "pregunta": "En (4, 2), ¿qué indica el 4?",
+   "dibujos": [
+    "📍"
+   ],
+   "opciones": [
+    {
+     "texto": "Subir en el eje Y"
+    },
+    {
+     "texto": "El tamaño del mueble"
+    },
+    {
+     "texto": "Avanzar en el eje X"
+    }
+   ],
+   "correcta": 2,
+   "pista": "El primero va de lado.",
+   "explica": "El primer número corresponde a X."
+  },
+  {
+   "id": "esceno-2",
+   "tipo": "escoger",
+   "habilidad": "Ubicar en el plano",
+   "pregunta": "¿Cuál es tres a la derecha, uno arriba?",
+   "opciones": [
+    {
+     "texto": "(3, 1)"
+    },
+    {
+     "texto": "(1, 3)"
+    },
+    {
+     "texto": "(3, 3)"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Primero horizontal y luego vertical.",
+   "explica": "Se escribe (X, Y): tres, uno."
+  },
+  {
+   "id": "esceno-3",
+   "tipo": "completar",
+   "habilidad": "Trasladar utilería",
+   "pregunta": "Completa la frase.",
+   "frase": "De (1, 3) a (5, 3) avanza ___ unidades.",
+   "dibujos": [
+    "🪑"
+   ],
+   "opciones": [
+    {
+     "texto": "5"
+    },
+    {
+     "texto": "4"
+    },
+    {
+     "texto": "2"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Resta los primeros números.",
+   "explica": "5 menos 1 son 4."
+  },
+  {
+   "id": "esceno-4",
+   "tipo": "escoger",
+   "habilidad": "Traslación vertical",
+   "pregunta": "De (2, 1) a (2, 5). ¿Qué cambió?",
+   "opciones": [
+    {
+     "texto": "Solo el lado en X"
+    },
+    {
+     "texto": "Los dos números"
+    },
+    {
+     "texto": "Solo la altura en Y"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Compara número por número.",
+   "explica": "X sigue en 2 y cambia Y."
+  },
+  {
+   "id": "esceno-5",
+   "tipo": "unir",
+   "habilidad": "Unir punto y ubicación",
+   "pregunta": "Une cada punto con su ubicación.",
+   "parejas": [
+    {
+     "a": "(0, 0)",
+     "b": "El origen"
+    },
+    {
+     "a": "(3, 0)",
+     "b": "En el eje X"
+    },
+    {
+     "a": "(0, 3)",
+     "b": "En el eje Y"
+    }
+   ],
+   "pista": "Mira cuál número es cero.",
+   "explica": "El cero muestra que no se avanza."
+  },
+  {
+   "id": "esceno-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🏘"
+   ],
+   "piezas": [
+    "ma",
+    "que",
+    "ta"
+   ],
+   "junto": true,
+   "pista": "Es un modelo pequeño en volumen.",
+   "explica": "Modelo reducido de un lugar."
+  },
+  {
+   "id": "esceno-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎭"
+   ],
+   "piezas": [
+    "te",
+    "lón"
+   ],
+   "junto": true,
+   "pista": "Se abre cuando empieza la función.",
+   "explica": "Cortina grande del teatro."
+  },
+  {
+   "id": "esceno-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el montaje",
+   "pregunta": "Ordena cómo armas la escenografía.",
+   "dibujos": [
+    "🗺"
+   ],
+   "piezas": [
+    "Dibujo,",
+    "reviso,",
+    "ubico",
+    "y ensayo."
+   ],
+   "pista": "El papel va antes de mover muebles.",
+   "explica": "Se planea en el plano y luego se ubica."
+  }
+ ]
+}

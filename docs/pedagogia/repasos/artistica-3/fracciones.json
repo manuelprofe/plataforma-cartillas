@@ -1,0 +1,214 @@
+{
+ "tema": "fracciones",
+ "palabras": [
+  {
+   "palabra": "redonda",
+   "que": "Figura que dura cuatro tiempos en compás de 4/4.",
+   "ejemplo": "La [redonda] dura cuatro palmadas.",
+   "dibujos": [
+    "👏",
+    "👏",
+    "👏",
+    "👏"
+   ]
+  },
+  {
+   "palabra": "blanca",
+   "que": "Figura que dura la mitad de una redonda.",
+   "ejemplo": "La [blanca] dura dos tiempos.",
+   "dibujos": [
+    "👏",
+    "👏"
+   ]
+  },
+  {
+   "palabra": "negra",
+   "que": "Figura que dura un tiempo, un cuarto de redonda.",
+   "ejemplo": "La [negra] dura una palmada.",
+   "dibujos": [
+    "👏"
+   ]
+  },
+  {
+   "palabra": "corcheas",
+   "que": "Figuras rápidas que duran medio tiempo cada una.",
+   "ejemplo": "Dos [corcheas] caben en una palmada.",
+   "dibujos": [
+    "👏",
+    "🎵",
+    "🎵"
+   ]
+  },
+  {
+   "palabra": "fracción sonora",
+   "que": "Parte de una figura musical completa.",
+   "ejemplo": "La blanca es una [fracción sonora]: la mitad.",
+   "dibujos": [
+    "🎵",
+    "➗"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "fracci-1",
+   "tipo": "escoger",
+   "habilidad": "Comparar figuras",
+   "pregunta": "¿Cuál figura dura más tiempo?",
+   "dibujos": [
+    "🎼"
+   ],
+   "opciones": [
+    {
+     "texto": "Blanca"
+    },
+    {
+     "texto": "Redonda"
+    },
+    {
+     "texto": "Negra"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es la unidad completa.",
+   "explica": "La redonda dura cuatro tiempos."
+  },
+  {
+   "id": "fracci-2",
+   "tipo": "escoger",
+   "habilidad": "Equivalencia de blanca",
+   "pregunta": "¿Cuántas negras duran igual que una blanca?",
+   "opciones": [
+    {
+     "texto": "Cuatro"
+    },
+    {
+     "texto": "Una"
+    },
+    {
+     "texto": "Dos"
+    }
+   ],
+   "correcta": 2,
+   "pista": "La blanca vale la mitad de cuatro.",
+   "explica": "Cada blanca equivale a dos negras."
+  },
+  {
+   "id": "fracci-3",
+   "tipo": "completar",
+   "habilidad": "Equivalencia de corcheas",
+   "pregunta": "Completa la frase.",
+   "frase": "En una negra caben ___ corcheas.",
+   "opciones": [
+    {
+     "texto": "dos"
+    },
+    {
+     "texto": "tres"
+    },
+    {
+     "texto": "cuatro"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cada corchea dura medio tiempo.",
+   "explica": "Medio más medio hacen un tiempo."
+  },
+  {
+   "id": "fracci-4",
+   "tipo": "escoger",
+   "habilidad": "Fracción de redonda",
+   "pregunta": "¿Qué fracción de la redonda es la negra?",
+   "opciones": [
+    {
+     "texto": "Un medio"
+    },
+    {
+     "texto": "Un cuarto"
+    },
+    {
+     "texto": "Un tercio"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta cuántas negras caben en la redonda.",
+   "explica": "Cuatro negras completan la redonda."
+  },
+  {
+   "id": "fracci-5",
+   "tipo": "unir",
+   "habilidad": "Unir figura y tiempos",
+   "pregunta": "Une cada figura con sus tiempos.",
+   "parejas": [
+    {
+     "a": "Redonda",
+     "dibujo": "🎼",
+     "b": "4 tiempos"
+    },
+    {
+     "a": "Blanca",
+     "dibujo": "🎶",
+     "b": "2 tiempos"
+    },
+    {
+     "a": "Negra",
+     "dibujo": "🎵",
+     "b": "1 tiempo"
+    }
+   ],
+   "pista": "Cada una dura la mitad que la anterior.",
+   "explica": "Las figuras se parten en mitades."
+  },
+  {
+   "id": "fracci-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎵"
+   ],
+   "piezas": [
+    "cor",
+    "che",
+    "a"
+   ],
+   "junto": true,
+   "pista": "Dura medio tiempo.",
+   "explica": "Figura de medio tiempo."
+  },
+  {
+   "id": "fracci-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎼"
+   ],
+   "piezas": [
+    "re",
+    "don",
+    "da"
+   ],
+   "junto": true,
+   "pista": "Vale cuatro negras.",
+   "explica": "Figura de cuatro tiempos."
+  },
+  {
+   "id": "fracci-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar por duración",
+   "pregunta": "Ordena de la más larga a más corta.",
+   "dibujos": [
+    "🎵"
+   ],
+   "piezas": [
+    "Redonda",
+    "Blanca",
+    "Negra",
+    "Corchea"
+   ],
+   "pista": "Empieza por la de cuatro tiempos.",
+   "explica": "Cada una dura la mitad de la anterior."
+  }
+ ]
+}

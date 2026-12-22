@@ -1,0 +1,256 @@
+{
+ "tema": "cuidado",
+ "palabras": [
+  {
+   "palabra": "garbage can",
+   "que": "Es la caneca, donde se bota la basura.",
+   "ejemplo": "Use the [garbage can].",
+   "ejemploEs": "Usa la caneca.",
+   "dibujos": [
+    "🚮"
+   ]
+  },
+  {
+   "palabra": "paper",
+   "que": "Es el papel, donde escribes o dibujas.",
+   "ejemplo": "Pick up the [paper].",
+   "ejemploEs": "Recoge el papel.",
+   "dibujos": [
+    "✋",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "recycle",
+   "que": "Significa reciclar, para usar otra vez los materiales.",
+   "ejemplo": "We [recycle] bottles.",
+   "ejemploEs": "Reciclamos botellas.",
+   "dibujos": [
+    "♻",
+    "🧴"
+   ]
+  },
+  {
+   "palabra": "clean",
+   "que": "Significa limpio, o limpiar lo que está sucio.",
+   "ejemplo": "The floor is [clean].",
+   "ejemploEs": "El piso está limpio.",
+   "dibujos": [
+    "✨",
+    "🧹"
+   ]
+  },
+  {
+   "palabra": "library",
+   "que": "Es la biblioteca, donde hay libros para leer.",
+   "ejemplo": "I read in the [library].",
+   "ejemploEs": "Leo en la biblioteca.",
+   "dibujos": [
+    "📖",
+    "📚"
+   ]
+  },
+  {
+   "palabra": "patio",
+   "que": "Es el patio, donde juegas en el recreo.",
+   "ejemplo": "We play on the [patio].",
+   "ejemploEs": "Jugamos en el patio.",
+   "dibujos": [
+    "🧒",
+    "⚽",
+    "🌳"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cuidado-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la caneca",
+   "pregunta": "¿Cuál es «garbage can»?",
+   "opciones": [
+    {
+     "texto": "Library",
+     "dibujos": [
+      "📚"
+     ]
+    },
+    {
+     "texto": "Paper",
+     "dibujos": [
+      "📄"
+     ]
+    },
+    {
+     "texto": "Garbage can",
+     "dibujos": [
+      "🚮"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Allí va lo que ya no sirve.",
+   "explica": "Garbage can es la caneca."
+  },
+  {
+   "id": "cuidado-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer reciclar",
+   "pregunta": "¿Cuál es «recycle»?",
+   "opciones": [
+    {
+     "texto": "Stop",
+     "dibujos": [
+      "🛑"
+     ]
+    },
+    {
+     "texto": "Recycle",
+     "dibujos": [
+      "♻"
+     ]
+    },
+    {
+     "texto": "Water",
+     "dibujos": [
+      "💧"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Las flechas muestran que vuelve a usarse.",
+   "explica": "Recycle es reciclar."
+  },
+  {
+   "id": "cuidado-3",
+   "tipo": "completar",
+   "habilidad": "Completar la orden",
+   "pregunta": "Completa: hay una hoja en el piso.",
+   "dibujos": [
+    "✋",
+    "📄"
+   ],
+   "frase": "Pick up the ___.",
+   "opciones": [
+    {
+     "texto": "paper"
+    },
+    {
+     "texto": "patio"
+    },
+    {
+     "texto": "library"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es delgado y sirve para escribir.",
+   "explica": "Paper es el papel."
+  },
+  {
+   "id": "cuidado-4",
+   "tipo": "completar",
+   "habilidad": "Completar el lugar",
+   "pregunta": "Completa: ahí están los libros.",
+   "dibujos": [
+    "📚"
+   ],
+   "frase": "I read in the ___.",
+   "opciones": [
+    {
+     "texto": "garbage can"
+    },
+    {
+     "texto": "paper"
+    },
+    {
+     "texto": "library"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es un lugar para leer en silencio.",
+   "explica": "Library es la biblioteca."
+  },
+  {
+   "id": "cuidado-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar clean",
+   "pregunta": "Arma la palabra que significa limpio.",
+   "dibujos": [
+    "✨"
+   ],
+   "piezas": [
+    "c",
+    "l",
+    "e",
+    "a",
+    "n"
+   ],
+   "junto": true,
+   "pista": "Empieza como «clock».",
+   "explica": "Clean significa limpio."
+  },
+  {
+   "id": "cuidado-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una norma",
+   "pregunta": "Ordena: «Mantén limpio tu salón».",
+   "dibujos": [
+    "🏫",
+    "🧹"
+   ],
+   "piezas": [
+    "Keep",
+    "your",
+    "classroom",
+    "clean."
+   ],
+   "pista": "Empieza con la acción de mantener.",
+   "explica": "Keep your classroom clean."
+  },
+  {
+   "id": "cuidado-7",
+   "tipo": "unir",
+   "habilidad": "Unir lugar y uso",
+   "pregunta": "Une cada lugar u objeto con su uso.",
+   "parejas": [
+    {
+     "a": "Library",
+     "b": "We read."
+    },
+    {
+     "a": "Patio",
+     "b": "We play."
+    },
+    {
+     "a": "Garbage can",
+     "b": "We throw trash."
+    }
+   ],
+   "pista": "Piensa qué haces en cada uno.",
+   "explica": "Cada lugar tiene su actividad."
+  },
+  {
+   "id": "cuidado-8",
+   "tipo": "escoger",
+   "habilidad": "Cuidar la escuela",
+   "pregunta": "Tienes un papel sucio. ¿Qué haces?",
+   "dibujos": [
+    "📄"
+   ],
+   "opciones": [
+    {
+     "texto": "Drop it on the floor."
+    },
+    {
+     "texto": "Put it in the can."
+    },
+    {
+     "texto": "Hide it in a book."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cómo queda limpio el colegio.",
+   "explica": "La basura va en la caneca."
+  }
+ ]
+}

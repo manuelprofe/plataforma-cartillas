@@ -1,0 +1,261 @@
+{
+ "tema": "esquemas",
+ "palabras": [
+  {
+   "palabra": "idea principal",
+   "que": "Mensaje más importante que sostiene todo un párrafo o texto.",
+   "ejemplo": "[Las abejas hacen miel] usando néctar de flores.",
+   "dibujos": [
+    "🐝",
+    "🍯",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "idea secundaria",
+   "que": "Detalle que explica, amplía o da ejemplos del mensaje central.",
+   "ejemplo": "El árbol da sombra; [sus hojas son verdes].",
+   "dibujos": [
+    "🌳",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "jerarquía",
+   "que": "Orden que organiza las ideas poniendo la más importante primero.",
+   "ejemplo": "Orden: [mar arriba; pez y ballena abajo].",
+   "dibujos": [
+    "🌊",
+    "🐟",
+    "🐋"
+   ]
+  },
+  {
+   "palabra": "esquema",
+   "que": "Organizador gráfico que ordena datos breves con líneas o cuadros.",
+   "ejemplo": "[Aves: águila, loro, pato] en una tabla.",
+   "dibujos": [
+    "🦅",
+    "🦜",
+    "🦆",
+    "📋"
+   ]
+  },
+  {
+   "palabra": "mapa mental",
+   "que": "Dibujo con el tema al centro y ramas hacia afuera.",
+   "ejemplo": "[Centro: Frutas; ramas: pera y uva].",
+   "dibujos": [
+    "🍐",
+    "🍇"
+   ]
+  },
+  {
+   "palabra": "resumen",
+   "que": "Texto corto que cuenta solo lo esencial con tus palabras.",
+   "ejemplo": "Libro largo; versión breve: [El lobo ayudó].",
+   "dibujos": [
+    "📕",
+    "🐺"
+   ]
+  },
+  {
+   "palabra": "palabra clave",
+   "que": "Término esencial que guarda el sentido central de una frase.",
+   "ejemplo": "La [abeja] poliniza las flores del jardín.",
+   "dibujos": [
+    "🐝",
+    "🌷"
+   ]
+  },
+  {
+   "palabra": "fuente",
+   "que": "Lugar, libro o persona de donde sacas la información.",
+   "ejemplo": "Leí sobre ranas en [la enciclopedia del colegio].",
+   "dibujos": [
+    "🐸",
+    "📚",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "subrayar",
+   "que": "Trazar una línea debajo de lo más importante al leer.",
+   "ejemplo": "Tomé el lápiz y [marqué el título del libro].",
+   "dibujos": [
+    "✏",
+    "📖"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "esq_1",
+   "tipo": "escoger",
+   "habilidad": "Ubicar el tema central",
+   "pregunta": "¿Qué va en el centro del mapa mental?",
+   "frase": "Ramas: perro, gato, conejo y loro.",
+   "opciones": [
+    {
+     "texto": "Las frutas",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "texto": "Las mascotas",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "texto": "Los deportes",
+     "dibujos": [
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca el grupo que reúne a todos.",
+   "explica": "El tema central agrupa todas las ramas del mapa."
+  },
+  {
+   "id": "esq_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra clave",
+   "pregunta": "Arma el nombre del texto corto.",
+   "dibujos": [
+    "📝",
+    "📄"
+   ],
+   "piezas": [
+    "re",
+    "su",
+    "men"
+   ],
+   "pista": "Cuenta solo lo esencial con tus palabras.",
+   "explica": "Un resumen recoge las ideas principales brevemente."
+  },
+  {
+   "id": "esq_3",
+   "tipo": "escoger",
+   "habilidad": "Hallar la idea principal",
+   "pregunta": "¿Cuál es la idea principal del texto?",
+   "frase": "El agua da vida. Sirve para beber y regar.",
+   "opciones": [
+    {
+     "texto": "El agua es vital"
+    },
+    {
+     "texto": "Hay flores rojas"
+    },
+    {
+     "texto": "Solo sirve para regar"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Elige la frase que abarca todo.",
+   "explica": "Las demás frases son ejemplos de cómo da vida."
+  },
+  {
+   "id": "esq_4",
+   "tipo": "unir",
+   "habilidad": "Jerarquizar ideas",
+   "pregunta": "Une cada parte con su ejemplo.",
+   "parejas": [
+    {
+     "a": "Tema central",
+     "dibujo": "🌳",
+     "b": "Los árboles"
+    },
+    {
+     "a": "Idea secundaria",
+     "dibujo": "🍃",
+     "b": "Tienen hojas"
+    },
+    {
+     "a": "Fuente",
+     "dibujo": "📚",
+     "b": "Libro de ciencias"
+    }
+   ],
+   "pista": "Piensa qué abarca todo y dónde lees.",
+   "explica": "El tema abarca, el detalle explica y el libro informa."
+  },
+  {
+   "id": "esq_5",
+   "tipo": "completar",
+   "habilidad": "Citar la fuente",
+   "pregunta": "Completa cómo indicar la fuente.",
+   "frase": "Saqué los datos del ___ de geografía.",
+   "opciones": [
+    {
+     "texto": "borrador"
+    },
+    {
+     "texto": "morral"
+    },
+    {
+     "texto": "atlas"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Elige el libro donde consultas mapas.",
+   "explica": "El atlas es la fuente que guarda los mapas."
+  },
+  {
+   "id": "esq_6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra clave",
+   "pregunta": "Arma el nombre del organizador gráfico.",
+   "dibujos": [
+    "📊",
+    "📋"
+   ],
+   "piezas": [
+    "es",
+    "que",
+    "ma"
+   ],
+   "pista": "Ordena ideas breves con líneas o llaves.",
+   "explica": "Un esquema ordena ideas de lo general a detalles."
+  },
+  {
+   "id": "esq_7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos del resumen",
+   "pregunta": "Ordena los pasos para hacer un resumen.",
+   "piezas": [
+    "Leer todo,",
+    "subrayar",
+    "claves",
+    "y escribir."
+   ],
+   "pista": "Primero comprendes el texto y luego marcas.",
+   "explica": "Primero lees, luego subrayas claves y al final redactas."
+  },
+  {
+   "id": "esq_8",
+   "tipo": "escoger",
+   "habilidad": "Elegir el mejor resumen",
+   "pregunta": "¿Qué resumen dice lo esencial sin copiar?",
+   "frase": "El cóndor es un ave grande de los Andes.",
+   "opciones": [
+    {
+     "texto": "Ave grande de los Andes"
+    },
+    {
+     "texto": "El cóndor es un pez"
+    },
+    {
+     "texto": "Los Andes tienen nieve"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Conserva lo esencial del animal y lugar.",
+   "explica": "Un buen resumen guarda lo clave con menos palabras."
+  }
+ ]
+}

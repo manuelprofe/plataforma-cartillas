@@ -1,0 +1,221 @@
+{
+ "tema": "duraciones",
+ "palabras": [
+  {
+   "palabra": "sonido largo",
+   "que": "Sonido que dura bastante tiempo.",
+   "ejemplo": "La sirena hace un [sonido largo].",
+   "dibujos": [
+    "📢"
+   ]
+  },
+  {
+   "palabra": "sonido corto",
+   "que": "Sonido que se acaba enseguida.",
+   "ejemplo": "La gota hace un [sonido corto].",
+   "dibujos": [
+    "💧"
+   ]
+  },
+  {
+   "palabra": "blanca",
+   "que": "Figura musical que dura dos tiempos de negra.",
+   "ejemplo": "La [blanca] dura dos tiempos.",
+   "dibujos": [
+    "🎵",
+    "👏",
+    "👏"
+   ]
+  },
+  {
+   "palabra": "negra",
+   "que": "Figura musical que dura un tiempo.",
+   "ejemplo": "La [negra] dura un tiempo.",
+   "dibujos": [
+    "🎵",
+    "👏"
+   ]
+  },
+  {
+   "palabra": "silencio musical",
+   "que": "Tiempo de la música en que no se toca.",
+   "ejemplo": "En el [silencio musical] nadie toca.",
+   "dibujos": [
+    "🤫",
+    "🎼"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "duraci-1",
+   "tipo": "escoger",
+   "habilidad": "Distinguir duración",
+   "pregunta": "¿Cuál suena corto?",
+   "opciones": [
+    {
+     "texto": "Una sirena",
+     "dibujos": [
+      "📢"
+     ]
+    },
+    {
+     "texto": "El río corriendo",
+     "dibujos": [
+      "🌊"
+     ]
+    },
+    {
+     "texto": "Una palmada",
+     "dibujos": [
+      "👏"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se termina apenas empieza.",
+   "explica": "La palmada se acaba enseguida."
+  },
+  {
+   "id": "duraci-2",
+   "tipo": "escoger",
+   "habilidad": "Comparar figuras",
+   "pregunta": "¿Cuál dura más: blanca o negra?",
+   "opciones": [
+    {
+     "texto": "La blanca"
+    },
+    {
+     "texto": "La negra"
+    },
+    {
+     "texto": "Duran igual"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta los tiempos de cada una.",
+   "explica": "La blanca dura dos y negra uno."
+  },
+  {
+   "id": "duraci-3",
+   "tipo": "completar",
+   "habilidad": "Sumar duraciones",
+   "pregunta": "Completa la suma musical.",
+   "frase": "Dos negras duran igual que una ___.",
+   "dibujos": [
+    "👏",
+    "👏"
+   ],
+   "opciones": [
+    {
+     "texto": "redonda"
+    },
+    {
+     "texto": "blanca"
+    },
+    {
+     "texto": "corchea"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la figura de dos tiempos.",
+   "explica": "Uno más uno son dos tiempos."
+  },
+  {
+   "id": "duraci-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el silencio",
+   "pregunta": "¿Qué haces en un silencio musical?",
+   "opciones": [
+    {
+     "texto": "Tocas más fuerte"
+    },
+    {
+     "texto": "Cantas sin parar"
+    },
+    {
+     "texto": "No tocas y esperas"
+    }
+   ],
+   "correcta": 2,
+   "pista": "La música también necesita descansos.",
+   "explica": "En el silencio se cuenta sin sonar."
+  },
+  {
+   "id": "duraci-5",
+   "tipo": "unir",
+   "habilidad": "Unir figura y duración",
+   "pregunta": "La negra dura un tiempo. Une cada figura.",
+   "parejas": [
+    {
+     "a": "Negra",
+     "dibujo": "🎵",
+     "b": "1 tiempo"
+    },
+    {
+     "a": "Blanca",
+     "dibujo": "🎶",
+     "b": "2 tiempos"
+    },
+    {
+     "a": "Dos blancas",
+     "dibujo": "🎼",
+     "b": "4 tiempos"
+    }
+   ],
+   "pista": "Suma los tiempos de cada figura.",
+   "explica": "Las duraciones se pueden sumar."
+  },
+  {
+   "id": "duraci-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎵"
+   ],
+   "piezas": [
+    "ne",
+    "gra"
+   ],
+   "junto": true,
+   "pista": "Figura que dura un tiempo.",
+   "explica": "Figura musical de un tiempo."
+  },
+  {
+   "id": "duraci-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "👂",
+    "🔊"
+   ],
+   "piezas": [
+    "so",
+    "ni",
+    "do"
+   ],
+   "junto": true,
+   "pista": "Lo que entra por tus orejas.",
+   "explica": "Lo que podemos oír."
+  },
+  {
+   "id": "duraci-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar por duración",
+   "pregunta": "Ordena de la que dura menos a más.",
+   "dibujos": [
+    "🎼"
+   ],
+   "piezas": [
+    "Corchea",
+    "Negra",
+    "Blanca",
+    "Redonda"
+   ],
+   "pista": "La primera dura medio tiempo.",
+   "explica": "Duran medio, uno, dos y cuatro tiempos."
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "tema": "frutas",
+ "palabras": [
+  {
+   "palabra": "apple",
+   "que": "Es la manzana, una fruta redonda y crujiente.",
+   "ejemplo": "I eat an [apple].",
+   "ejemploEs": "Me como una manzana.",
+   "dibujos": [
+    "😀",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "banana",
+   "que": "Es el banano, una fruta larga y amarilla.",
+   "ejemplo": "The monkey likes the [banana].",
+   "ejemploEs": "Al mico le gusta el banano.",
+   "dibujos": [
+    "🐒",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "grapes",
+   "que": "Son las uvas, frutas pequeñas que vienen en racimo.",
+   "ejemplo": "I like [grapes].",
+   "ejemploEs": "Me gustan las uvas.",
+   "dibujos": [
+    "😊",
+    "🍇"
+   ]
+  },
+  {
+   "palabra": "mango",
+   "que": "Es el mango, una fruta dulce y jugosa.",
+   "ejemplo": "This [mango] is sweet.",
+   "ejemploEs": "Este mango está dulce.",
+   "dibujos": [
+    "🥭"
+   ]
+  },
+  {
+   "palabra": "tomato",
+   "que": "Es el tomate, rojo y muy usado en ensaladas.",
+   "ejemplo": "The [tomato] is red.",
+   "ejemploEs": "El tomate es rojo.",
+   "dibujos": [
+    "🍅",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "carrot",
+   "que": "Es la zanahoria, una verdura naranja y larga.",
+   "ejemplo": "The rabbit eats a [carrot].",
+   "ejemploEs": "El conejo come una zanahoria.",
+   "dibujos": [
+    "🐇",
+    "🥕"
+   ]
+  },
+  {
+   "palabra": "rice",
+   "que": "Es el arroz, un alimento de granitos blancos.",
+   "ejemplo": "We have [rice] for lunch.",
+   "ejemploEs": "Almorzamos arroz.",
+   "dibujos": [
+    "🍚"
+   ]
+  },
+  {
+   "palabra": "juice",
+   "que": "Es el jugo, una bebida que sale de las frutas.",
+   "ejemplo": "I drink orange [juice].",
+   "ejemploEs": "Tomo jugo de naranja.",
+   "dibujos": [
+    "🍊",
+    "🧃"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "frutas-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la manzana",
+   "pregunta": "¿Cuál es «apple»?",
+   "opciones": [
+    {
+     "texto": "Mango",
+     "dibujos": [
+      "🥭"
+     ]
+    },
+    {
+     "texto": "Apple",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "texto": "Tomato",
+     "dibujos": [
+      "🍅"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es redonda, puede ser roja o verde.",
+   "explica": "Apple es manzana."
+  },
+  {
+   "id": "frutas-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la zanahoria",
+   "pregunta": "¿Cuál es «carrot»?",
+   "opciones": [
+    {
+     "texto": "Carrot",
+     "dibujos": [
+      "🥕"
+     ]
+    },
+    {
+     "texto": "Banana",
+     "dibujos": [
+      "🍌"
+     ]
+    },
+    {
+     "texto": "Grapes",
+     "dibujos": [
+      "🍇"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "A los conejos les encanta.",
+   "explica": "Carrot es zanahoria."
+  },
+  {
+   "id": "frutas-3",
+   "tipo": "completar",
+   "habilidad": "Decir lo que gusta",
+   "pregunta": "Completa: te encantan las uvas.",
+   "dibujos": [
+    "😊",
+    "🍇"
+   ],
+   "frase": "I like ___.",
+   "opciones": [
+    {
+     "texto": "carrots"
+    },
+    {
+     "texto": "rice"
+    },
+    {
+     "texto": "grapes"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Vienen juntas en un racimo.",
+   "explica": "Grapes son las uvas."
+  },
+  {
+   "id": "frutas-4",
+   "tipo": "completar",
+   "habilidad": "Decir un disgusto",
+   "pregunta": "Completa: el mango no te gusta.",
+   "dibujos": [
+    "🙁",
+    "🥭"
+   ],
+   "frase": "I ___ mangoes.",
+   "opciones": [
+    {
+     "texto": "like"
+    },
+    {
+     "texto": "don't like"
+    },
+    {
+     "texto": "eat"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La carita dice que no es feliz.",
+   "explica": "I don't like significa no me gusta."
+  },
+  {
+   "id": "frutas-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar rice",
+   "pregunta": "Arma la palabra que significa arroz.",
+   "dibujos": [
+    "🍚"
+   ],
+   "piezas": [
+    "r",
+    "i",
+    "c",
+    "e"
+   ],
+   "junto": true,
+   "pista": "Empieza como «red».",
+   "explica": "Rice es arroz."
+  },
+  {
+   "id": "frutas-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un gusto",
+   "pregunta": "Ordena: «Me gustan los bananos».",
+   "dibujos": [
+    "😊",
+    "🍌"
+   ],
+   "piezas": [
+    "I",
+    "like",
+    "bananas."
+   ],
+   "pista": "Primero quién, luego el gusto.",
+   "explica": "I like bananas."
+  },
+  {
+   "id": "frutas-7",
+   "tipo": "unir",
+   "habilidad": "Unir fruta y nombre",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "Juice",
+     "b": "Jugo",
+     "dibujo": "🧃"
+    },
+    {
+     "a": "Rice",
+     "b": "Arroz",
+     "dibujo": "🍚"
+    },
+    {
+     "a": "Tomato",
+     "b": "Tomate",
+     "dibujo": "🍅"
+    }
+   ],
+   "pista": "Recuerda cada alimento con su dibujo.",
+   "explica": "Juice es jugo, rice arroz, mango mango."
+  },
+  {
+   "id": "frutas-8",
+   "tipo": "escoger",
+   "habilidad": "Responder sobre comida",
+   "pregunta": "«Do you like carrots?» No te gustan.",
+   "dibujos": [
+    "🥕",
+    "🙁"
+   ],
+   "opciones": [
+    {
+     "texto": "No, I don't."
+    },
+    {
+     "texto": "Yes, I do."
+    },
+    {
+     "texto": "I am a carrot."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Contesta con un no amable.",
+   "explica": "No, I don't significa que no."
+  }
+ ]
+}

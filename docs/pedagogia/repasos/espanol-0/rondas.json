@@ -1,0 +1,318 @@
+{
+ "tema": "rondas",
+ "palabras": [
+  {
+   "palabra": "los pollitos",
+   "que": "Canción alegre sobre crías de gallina que dicen pío, pío.",
+   "ejemplo": "[Los pollitos] buscan abrigo bajo la gallina.",
+   "dibujos": [
+    "🐥",
+    "🐥",
+    "🐔"
+   ]
+  },
+  {
+   "palabra": "arroz con leche",
+   "que": "Ronda tradicional donde giramos tomados de las manos cantando.",
+   "ejemplo": "En la ronda cantamos [arroz con leche].",
+   "dibujos": [
+    "🍚",
+    "🥛",
+    "🎶"
+   ]
+  },
+  {
+   "palabra": "el patio de mi casa",
+   "que": "Ronda para saltar y agacharse cuando se moja el suelo.",
+   "ejemplo": "Cantamos [el patio de mi casa] bajo la lluvia.",
+   "dibujos": [
+    "🏠",
+    "🌧",
+    "🎶"
+   ]
+  },
+  {
+   "palabra": "que llueva",
+   "que": "Canción para pedir agua del cielo mientras se baila.",
+   "ejemplo": "Cantamos [que llueva] mirando las nubes.",
+   "dibujos": [
+    "🌧",
+    "☁",
+    "🎶"
+   ]
+  },
+  {
+   "palabra": "aserrín, aserrán",
+   "que": "Rima para mecerse adelante y atrás como cortando madera.",
+   "ejemplo": "En [aserrín, aserrán] los maderos piden pan y queso.",
+   "dibujos": [
+    "🪵",
+    "🍞",
+    "🧀"
+   ]
+  },
+  {
+   "palabra": "tambor",
+   "que": "Instrumento redondo que golpeas con las manos para marcar ritmo.",
+   "ejemplo": "El niño toca el [tambor] en la ronda.",
+   "dibujos": [
+    "👦",
+    "🥁",
+    "🎶"
+   ]
+  },
+  {
+   "palabra": "palmas",
+   "que": "Aplausos que haces chocando tus manos para seguir la música.",
+   "ejemplo": "Llevamos el ritmo dando [palmas] alegres.",
+   "dibujos": [
+    "👏",
+    "🎶"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ron1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer canciones infantiles",
+   "pregunta": "¿Quiénes dicen pío, pío en la canción?",
+   "opciones": [
+    {
+     "voz": "Los pollitos",
+     "dibujos": [
+      "🐥",
+      "🐥"
+     ]
+    },
+    {
+     "voz": "Los perros",
+     "dibujos": [
+      "🐕",
+      "🐕"
+     ]
+    },
+    {
+     "voz": "Los peces",
+     "dibujos": [
+      "🐟",
+      "🐟"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Son crías amarillas y pequeñas de la gallina.",
+   "explica": "La canción dice que los pollitos hacen pío, pío."
+  },
+  {
+   "id": "ron2",
+   "tipo": "escoger",
+   "habilidad": "Identificar la ronda",
+   "pregunta": "¿Qué canción dice: que llueva, que llueva?",
+   "opciones": [
+    {
+     "voz": "La del sol",
+     "dibujos": [
+      "🌞",
+      "🌻"
+     ]
+    },
+    {
+     "voz": "La de la lluvia",
+     "dibujos": [
+      "🌧",
+      "☁"
+     ]
+    },
+    {
+     "voz": "La de la luna",
+     "dibujos": [
+      "🌙",
+      "⭐"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Habla del agua que cae de las nubes.",
+   "explica": "Esa ronda llama a la lluvia que cae del cielo."
+  },
+  {
+   "id": "ron3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer rondas tradicionales",
+   "pregunta": "¿Qué ronda dice: me quiero casar?",
+   "opciones": [
+    {
+     "voz": "Los pollitos",
+     "dibujos": [
+      "🐥",
+      "🐔"
+     ]
+    },
+    {
+     "voz": "El patio",
+     "dibujos": [
+      "🏠",
+      "🌧"
+     ]
+    },
+    {
+     "voz": "Arroz con leche",
+     "dibujos": [
+      "🍚",
+      "🥛"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Tiene el nombre de un postre blanco y dulce.",
+   "explica": "La ronda empieza diciendo: arroz con leche, me quiero casar."
+  },
+  {
+   "id": "ron4",
+   "tipo": "escoger",
+   "habilidad": "Seguir el ritmo",
+   "pregunta": "¿Con qué haces plas, plas al cantar?",
+   "opciones": [
+    {
+     "voz": "Con las palmas",
+     "dibujos": [
+      "👏"
+     ]
+    },
+    {
+     "voz": "Con los ojos",
+     "dibujos": [
+      "👀"
+     ]
+    },
+    {
+     "voz": "Con la nariz",
+     "dibujos": [
+      "👃"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Chocas tus dos manos al compás de la música.",
+   "explica": "Con las palmas seguimos el ritmo de las canciones."
+  },
+  {
+   "id": "ron5",
+   "tipo": "unir",
+   "habilidad": "Relacionar rondas conocidas",
+   "pregunta": "Une cada verso con su ronda.",
+   "parejas": [
+    {
+     "a": "Pío, pío, pío",
+     "dibujo": "🥚",
+     "b": "Los pollitos",
+     "dibujoB": "🐥"
+    },
+    {
+     "a": "Cuando llueve se moja",
+     "dibujo": "🌧",
+     "b": "El patio de casa",
+     "dibujoB": "🏠"
+    },
+    {
+     "a": "Piden pan y queso",
+     "dibujo": "🧀",
+     "b": "Aserrín, aserrán",
+     "dibujoB": "🪵"
+    }
+   ],
+   "pista": "Recuerda qué pasa en cada canción que cantamos.",
+   "explica": "Cada ronda tiene versos especiales para recordarla."
+  },
+  {
+   "id": "ron6",
+   "tipo": "escoger",
+   "habilidad": "Completar una ronda",
+   "pregunta": "¿Qué pasa en el patio cuando llueve?",
+   "opciones": [
+    {
+     "voz": "Se vuelve noche",
+     "dibujos": [
+      "🌙",
+      "⭐"
+     ]
+    },
+    {
+     "voz": "Se moja todo",
+     "dibujos": [
+      "💧",
+      "☔"
+     ]
+    },
+    {
+     "voz": "Sale un león",
+     "dibujos": [
+      "🦁"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "El agua que cae deja el suelo húmedo.",
+   "explica": "La ronda dice: cuando llueve, se moja como los demás."
+  },
+  {
+   "id": "ron7",
+   "tipo": "escoger",
+   "habilidad": "Hacer gestos cantando",
+   "pregunta": "Los pollitos tienen frío. ¿Qué gesto haces?",
+   "opciones": [
+    {
+     "voz": "Abrazarte fuerte",
+     "dibujos": [
+      "🤗"
+     ]
+    },
+    {
+     "voz": "Ir a dormir",
+     "dibujos": [
+      "😴",
+      "🛏"
+     ]
+    },
+    {
+     "voz": "Comer banano",
+     "dibujos": [
+      "🍌"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué hace tu cuerpo cuando sientes frío.",
+   "explica": "Abrazarnos muestra con el cuerpo que los pollitos tienen frío."
+  },
+  {
+   "id": "ron8",
+   "tipo": "unir",
+   "habilidad": "Seguir ritmos y gestos",
+   "pregunta": "Une cada forma de seguir la ronda.",
+   "parejas": [
+    {
+     "a": "Tocar pum pum",
+     "dibujo": "🎵",
+     "b": "El tambor",
+     "dibujoB": "🥁"
+    },
+    {
+     "a": "Hacer plas plas",
+     "dibujo": "🙌",
+     "b": "Las palmas",
+     "dibujoB": "👏"
+    },
+    {
+     "a": "Cantar en círculo",
+     "dibujo": "🎤",
+     "b": "Con los amigos",
+     "dibujoB": "🧑‍🤝‍🧑"
+    }
+   ],
+   "pista": "Piensa en el instrumento, las manos y el grupo.",
+   "explica": "Podemos disfrutar las rondas con tambor, palmas y amigos."
+  }
+ ]
+}

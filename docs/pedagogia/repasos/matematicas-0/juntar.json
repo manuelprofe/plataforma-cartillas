@@ -1,0 +1,376 @@
+{
+ "tema": "juntar",
+ "palabras": [
+  {
+   "palabra": "llegan",
+   "que": "Vienen más a donde ya había otros.",
+   "ejemplo": "[Llegan] dos pollitos más.",
+   "dibujos": [
+    "🐥",
+    "🐥"
+   ]
+  },
+  {
+   "palabra": "se van",
+   "que": "Salen de donde estaban y quedan menos.",
+   "ejemplo": "El pato [se va].",
+   "dibujos": [
+    "🦆",
+    "🚶"
+   ]
+  },
+  {
+   "palabra": "juntar",
+   "que": "Poner cosas en un mismo grupo.",
+   "ejemplo": "Voy a [juntar] dos manzanas.",
+   "dibujos": [
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "tienda",
+   "que": "Lugar donde se compran cosas.",
+   "ejemplo": "Vamos a la [tienda].",
+   "dibujos": [
+    "🏪"
+   ]
+  },
+  {
+   "palabra": "huevos",
+   "que": "Los ponen las gallinas y se comen.",
+   "ejemplo": "La gallina puso [huevos].",
+   "dibujos": [
+    "🐔",
+    "🥚",
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "pan",
+   "que": "Comida de harina que se hornea.",
+   "ejemplo": "Como [pan] al desayuno.",
+   "dibujos": [
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "¿cuántos hay ahora?",
+   "que": "Pregunta para saber la cantidad que queda al final.",
+   "ejemplo": "Llegó otro: [¿cuántos hay ahora?]",
+   "dibujos": [
+    "🐈",
+    "🐈"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "junta-1",
+   "tipo": "escoger",
+   "habilidad": "Juntar hasta tres",
+   "pregunta": "Dos huevos y uno más. ¿Cuántos?",
+   "dibujos": [
+    "🥚",
+    "🥚",
+    "➕",
+    "🥚"
+   ],
+   "opciones": [
+    {
+     "voz": "Dos huevos",
+     "dibujos": [
+      "🥚",
+      "🥚"
+     ]
+    },
+    {
+     "voz": "Tres huevos",
+     "dibujos": [
+      "🥚",
+      "🥚",
+      "🥚"
+     ]
+    },
+    {
+     "voz": "Cuatro huevos",
+     "dibujos": [
+      "🥚",
+      "🥚",
+      "🥚",
+      "🥚"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Junta todos y cuenta uno por uno.",
+   "explica": "Dos y uno son tres."
+  },
+  {
+   "id": "junta-2",
+   "tipo": "escoger",
+   "habilidad": "Juntar hasta cuatro",
+   "pregunta": "Tres patos y llega otro. ¿Cuántos?",
+   "dibujos": [
+    "🦆",
+    "🦆",
+    "🦆",
+    "➕",
+    "🦆"
+   ],
+   "opciones": [
+    {
+     "voz": "Cuatro patos",
+     "dibujos": [
+      "🦆",
+      "🦆",
+      "🦆",
+      "🦆"
+     ]
+    },
+    {
+     "voz": "Tres patos",
+     "dibujos": [
+      "🦆",
+      "🦆",
+      "🦆"
+     ]
+    },
+    {
+     "voz": "Dos patos",
+     "dibujos": [
+      "🦆",
+      "🦆"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Muestra con dedos los que llegan.",
+   "explica": "Tres y uno son cuatro."
+  },
+  {
+   "id": "junta-3",
+   "tipo": "escoger",
+   "habilidad": "Quitar uno",
+   "pregunta": "Tres panes, comes uno. ¿Cuántos quedan?",
+   "dibujos": [
+    "🍞",
+    "🍞",
+    "🍞"
+   ],
+   "opciones": [
+    {
+     "voz": "Tres panes",
+     "dibujos": [
+      "🍞",
+      "🍞",
+      "🍞"
+     ]
+    },
+    {
+     "voz": "Dos panes",
+     "dibujos": [
+      "🍞",
+      "🍞"
+     ]
+    },
+    {
+     "voz": "Cuatro panes",
+     "dibujos": [
+      "🍞",
+      "🍞",
+      "🍞",
+      "🍞"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tapa el que te comiste.",
+   "explica": "Tres menos uno son dos."
+  },
+  {
+   "id": "junta-4",
+   "tipo": "escoger",
+   "habilidad": "Juntar hasta cinco",
+   "pregunta": "Tres peces y llegan dos. ¿Cuántos?",
+   "dibujos": [
+    "🌊"
+   ],
+   "opciones": [
+    {
+     "voz": "Cinco peces",
+     "dibujos": [
+      "🐟",
+      "🐟",
+      "🐟",
+      "🐟",
+      "🐟"
+     ]
+    },
+    {
+     "voz": "Cuatro peces",
+     "dibujos": [
+      "🐟",
+      "🐟",
+      "🐟",
+      "🐟"
+     ]
+    },
+    {
+     "voz": "Tres peces",
+     "dibujos": [
+      "🐟",
+      "🐟",
+      "🐟"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Sigue contando desde los primeros.",
+   "explica": "Tres y dos son cinco."
+  },
+  {
+   "id": "junta-5",
+   "tipo": "unir",
+   "habilidad": "Unir juntar y total",
+   "pregunta": "Une cada cuento con su cantidad.",
+   "parejas": [
+    {
+     "a": "Uno y uno",
+     "dibujo": "👫",
+     "b": "Dos dedos",
+     "dibujoB": "✌"
+    },
+    {
+     "a": "Dos y uno",
+     "dibujo": "👪",
+     "b": "Tres luces",
+     "dibujoB": "🚦"
+    },
+    {
+     "a": "Cinco y cinco",
+     "dibujo": "🙌",
+     "b": "Diez",
+     "dibujoB": "🔟"
+    }
+   ],
+   "pista": "Junta con los dedos y cuenta.",
+   "explica": "Cada cuento junta dos grupos."
+  },
+  {
+   "id": "junta-6",
+   "tipo": "escoger",
+   "habilidad": "Quitar dos",
+   "pregunta": "Cinco manzanas y se van dos. ¿Cuántas?",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "🍎",
+    "🍎",
+    "🍎"
+   ],
+   "opciones": [
+    {
+     "voz": "Tres manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎",
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Dos manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Cinco manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎",
+      "🍎",
+      "🍎",
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tapa dos y cuenta las otras.",
+   "explica": "Cinco menos dos son tres."
+  },
+  {
+   "id": "junta-7",
+   "tipo": "escoger",
+   "habilidad": "Explicar con dedos",
+   "pregunta": "Dos carros y llegan dos. Elige.",
+   "dibujos": [
+    "🚗",
+    "🚗",
+    "➕",
+    "🚗",
+    "🚗"
+   ],
+   "opciones": [
+    {
+     "voz": "Dos carros",
+     "dibujos": [
+      "🚗",
+      "🚗"
+     ]
+    },
+    {
+     "voz": "Cinco carros",
+     "dibujos": [
+      "🚗",
+      "🚗",
+      "🚗",
+      "🚗",
+      "🚗"
+     ]
+    },
+    {
+     "voz": "Cuatro carros",
+     "dibujos": [
+      "🚗",
+      "🚗",
+      "🚗",
+      "🚗"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Levanta dedos por cada carro.",
+   "explica": "Dos y dos son cuatro."
+  },
+  {
+   "id": "junta-8",
+   "tipo": "unir",
+   "habilidad": "Reconocer llegan y van",
+   "pregunta": "Une lo que pasa con su dibujo.",
+   "parejas": [
+    {
+     "a": "Llega el bus",
+     "dibujo": "🚌",
+     "b": "Suben niños",
+     "dibujoB": "🧒"
+    },
+    {
+     "a": "Vuela el pájaro",
+     "dibujo": "🐦",
+     "b": "El nido solo",
+     "dibujoB": "🪹"
+    },
+    {
+     "a": "Compramos pan",
+     "dibujo": "🍞",
+     "b": "La tienda",
+     "dibujoB": "🏪"
+    }
+   ],
+   "pista": "Piensa si vienen, salen o se compra.",
+   "explica": "Cada dibujo muestra lo que pasa."
+  }
+ ]
+}

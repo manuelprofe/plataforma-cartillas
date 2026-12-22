@@ -1,0 +1,282 @@
+{
+ "tema": "noticiero",
+ "palabras": [
+  {
+   "palabra": "noticiero",
+   "que": "Programa de radio, televisión o colegio que cuenta hechos recientes.",
+   "ejemplo": "El viernes vimos [el programa escolar] en televisión.",
+   "dibujos": [
+    "🏫",
+    "📺"
+   ]
+  },
+  {
+   "palabra": "titular",
+   "que": "Frase corta y llamativa que resume el hecho principal.",
+   "ejemplo": "El periódico dice: [Quinto ganó el torneo de fútbol].",
+   "dibujos": [
+    "📰",
+    "🏆",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "presentador",
+   "que": "Persona que conduce el programa y lee noticias al público.",
+   "ejemplo": "[La niña con micrófono] lee noticias en el televisor.",
+   "dibujos": [
+    "👧",
+    "🎤",
+    "📺"
+   ]
+  },
+  {
+   "palabra": "reportero",
+   "que": "Persona que investiga en el lugar y entrevista testigos.",
+   "ejemplo": "En el parque, [el joven con cámara] hace entrevistas.",
+   "dibujos": [
+    "🌳",
+    "👦",
+    "📷",
+    "🎤"
+   ]
+  },
+  {
+   "palabra": "plan",
+   "que": "Organización previa de las ideas antes de escribir.",
+   "ejemplo": "Escribimos [los pasos ordenados] en el cuaderno.",
+   "dibujos": [
+    "✏",
+    "📋",
+    "📓"
+   ]
+  },
+  {
+   "palabra": "guion",
+   "que": "Texto escrito que indica qué decir durante una presentación.",
+   "ejemplo": "La niña lee [sus hojas escritas] frente al micrófono.",
+   "dibujos": [
+    "👧",
+    "📄",
+    "🎤"
+   ]
+  },
+  {
+   "palabra": "qué pasó",
+   "que": "Pregunta que busca identificar el hecho principal ocurrido.",
+   "ejemplo": "En el colegio, [sembraron muchos árboles nuevos].",
+   "dibujos": [
+    "🏫",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "dónde",
+   "que": "Pregunta que indica el lugar exacto del suceso.",
+   "ejemplo": "El partido de fútbol fue [en el estadio].",
+   "dibujos": [
+    "⚽",
+    "🏟"
+   ]
+  },
+  {
+   "palabra": "cuándo",
+   "que": "Pregunta que señala el día o la hora del hecho.",
+   "ejemplo": "El concierto de guitarra fue [a las ocho].",
+   "dibujos": [
+    "🎸",
+    "🕗"
+   ]
+  },
+  {
+   "palabra": "articular",
+   "que": "Pronunciar con claridad cada sonido abriendo bien la boca.",
+   "ejemplo": "El niño habla despacio para [pronunciar bien cada palabra].",
+   "dibujos": [
+    "👦",
+    "🗣",
+    "👄"
+   ]
+  },
+  {
+   "palabra": "fluidez",
+   "que": "Hablar de corrido, con buen ritmo y sin trabarse.",
+   "ejemplo": "Ella leyó el cuento [sin pausas ni tropiezos].",
+   "dibujos": [
+    "👧",
+    "📖",
+    "🗣"
+   ]
+  },
+  {
+   "palabra": "ensayar",
+   "que": "Practicar varias veces antes de presentar frente al público.",
+   "ejemplo": "El niño [practica en voz alta] frente al espejo.",
+   "dibujos": [
+    "👦",
+    "🗣",
+    "🪞"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "not1",
+   "tipo": "escoger",
+   "habilidad": "Identificar el lugar",
+   "pregunta": "¿Qué parte responde dónde ocurrió la noticia?",
+   "frase": "Ayer, quinto sembró flores en la huerta.",
+   "opciones": [
+    {
+     "texto": "Ayer"
+    },
+    {
+     "texto": "En la huerta"
+    },
+    {
+     "texto": "Sembró flores"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca las palabras que nombran un sitio.",
+   "explica": "La huerta indica el lugar del suceso."
+  },
+  {
+   "id": "not2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar vocabulario periodístico",
+   "pregunta": "Arma la palabra del título llamativo.",
+   "dibujos": [
+    "📰"
+   ],
+   "piezas": [
+    "ti",
+    "tu",
+    "lar"
+   ],
+   "pista": "Es la frase corta que va al inicio.",
+   "explica": "Resume el hecho principal de una noticia."
+  },
+  {
+   "id": "not3",
+   "tipo": "unir",
+   "habilidad": "Planear preguntas de noticia",
+   "pregunta": "Une cada pregunta con el dato correcto.",
+   "parejas": [
+    {
+     "a": "¿Quién lo hizo?",
+     "dibujo": "👧",
+     "b": "El grado quinto."
+    },
+    {
+     "a": "¿Cuándo pasó?",
+     "dibujo": "🕗",
+     "b": "A las ocho."
+    },
+    {
+     "a": "¿Dónde ocurrió?",
+     "dibujo": "🏫",
+     "b": "En el patio."
+    }
+   ],
+   "pista": "Relaciona persona, hora y lugar con su dato.",
+   "explica": "Cada pregunta organiza un dato clave de la noticia."
+  },
+  {
+   "id": "not4",
+   "tipo": "completar",
+   "habilidad": "Preparar una presentación oral",
+   "pregunta": "Completa el paso antes de salir al aire.",
+   "frase": "Antes de grabar, debes ___ con tu guion.",
+   "opciones": [
+    {
+     "texto": "ensayar"
+    },
+    {
+     "texto": "borrar"
+    },
+    {
+     "texto": "olvidar"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Practicar en voz alta mejora tu presentación.",
+   "explica": "Ensayar ayuda a hablar con seguridad y ritmo."
+  },
+  {
+   "id": "not5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar roles del noticiero",
+   "pregunta": "Arma el nombre de quien entrevista.",
+   "dibujos": [
+    "🎤",
+    "📷"
+   ],
+   "piezas": [
+    "re",
+    "por",
+    "te",
+    "ro"
+   ],
+   "pista": "Busca información y pregunta a los testigos.",
+   "explica": "Es la persona que investiga y hace entrevistas."
+  },
+  {
+   "id": "not6",
+   "tipo": "escoger",
+   "habilidad": "Elegir un buen titular",
+   "pregunta": "¿Cuál es el mejor titular para esta noticia?",
+   "frase": "Quinto ganó el torneo escolar de baloncesto.",
+   "opciones": [
+    {
+     "texto": "Un día muy largo"
+    },
+    {
+     "texto": "Quinto gana el torneo"
+    },
+    {
+     "texto": "Hola, amigos míos"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Debe ser corto y contar el hecho principal.",
+   "explica": "Resume de forma breve qué ocurrió en el colegio."
+  },
+  {
+   "id": "not7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos del noticiero",
+   "pregunta": "Ordena los pasos para hacer un noticiero.",
+   "piezas": [
+    "Planear",
+    "Escribir",
+    "Ensayar",
+    "Presentar"
+   ],
+   "pista": "Piensa qué haces primero y qué haces al final.",
+   "explica": "Primero planeas y escribes; luego ensayas y presentas."
+  },
+  {
+   "id": "not8",
+   "tipo": "escoger",
+   "habilidad": "Presentar con buena dicción",
+   "pregunta": "¿Qué te ayuda a articular con claridad?",
+   "opciones": [
+    {
+     "texto": "Leer muy rápido"
+    },
+    {
+     "texto": "Mirar hacia el suelo"
+    },
+    {
+     "texto": "Abrir bien la boca"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Recuerda cómo mueves los labios al pronunciar.",
+   "explica": "Abrir la boca permite pronunciar cada sonido claro."
+  }
+ ]
+}

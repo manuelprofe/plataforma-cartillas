@@ -1,0 +1,269 @@
+{
+ "tema": "deportes",
+ "palabras": [
+  {
+   "palabra": "soccer",
+   "que": "Es el fútbol, donde se patea un balón.",
+   "ejemplo": "I play [soccer].",
+   "ejemploEs": "Juego fútbol.",
+   "dibujos": [
+    "🧒",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "swimming",
+   "que": "Es nadar, moverte en el agua.",
+   "ejemplo": "[Swimming] is fun.",
+   "ejemploEs": "Nadar es divertido.",
+   "dibujos": [
+    "🏊",
+    "😀"
+   ]
+  },
+  {
+   "palabra": "basketball",
+   "que": "Es el baloncesto, donde se encesta un balón.",
+   "ejemplo": "They play [basketball].",
+   "ejemploEs": "Ellos juegan baloncesto.",
+   "dibujos": [
+    "👫",
+    "🏀"
+   ]
+  },
+  {
+   "palabra": "cycling",
+   "que": "Es montar en bicicleta.",
+   "ejemplo": "I like [cycling].",
+   "ejemploEs": "Me gusta montar en bicicleta.",
+   "dibujos": [
+    "😊",
+    "🚴"
+   ]
+  },
+  {
+   "palabra": "walking",
+   "que": "Es caminar, dar paseos a pie.",
+   "ejemplo": "[Walking] to school is healthy.",
+   "ejemploEs": "Caminar al colegio es sano.",
+   "dibujos": [
+    "🚶",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "jogging",
+   "que": "Es trotar, correr despacio.",
+   "ejemplo": "My dad goes [jogging].",
+   "ejemploEs": "Mi papá sale a trotar.",
+   "dibujos": [
+    "👨",
+    "🏃"
+   ]
+  },
+  {
+   "palabra": "water",
+   "que": "Es el agua, que necesitas tomar cada día.",
+   "ejemplo": "Drink [water] after sports.",
+   "ejemploEs": "Toma agua después del deporte.",
+   "dibujos": [
+    "💧",
+    "🏃"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "deportes-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la natación",
+   "pregunta": "¿Cuál es «swimming»?",
+   "opciones": [
+    {
+     "texto": "Swimming",
+     "dibujos": [
+      "🏊"
+     ]
+    },
+    {
+     "texto": "Cycling",
+     "dibujos": [
+      "🚴"
+     ]
+    },
+    {
+     "texto": "Soccer",
+     "dibujos": [
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se practica en una piscina.",
+   "explica": "Swimming es nadar."
+  },
+  {
+   "id": "deportes-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer caminar",
+   "pregunta": "¿Cuál es «walking»?",
+   "opciones": [
+    {
+     "texto": "Swimming",
+     "dibujos": [
+      "🏊"
+     ]
+    },
+    {
+     "texto": "Basketball",
+     "dibujos": [
+      "🏀"
+     ]
+    },
+    {
+     "texto": "Walking",
+     "dibujos": [
+      "🚶"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se hace a pie y sin afán.",
+   "explica": "Walking es caminar."
+  },
+  {
+   "id": "deportes-3",
+   "tipo": "completar",
+   "habilidad": "Completar con fútbol",
+   "pregunta": "Completa: pateas el balón al arco.",
+   "dibujos": [
+    "⚽",
+    "🦶"
+   ],
+   "frase": "I play ___.",
+   "opciones": [
+    {
+     "texto": "swimming"
+    },
+    {
+     "texto": "soccer"
+    },
+    {
+     "texto": "water"
+    }
+   ],
+   "correcta": 1,
+   "pista": "En ese juego mandan los pies.",
+   "explica": "Soccer es fútbol."
+  },
+  {
+   "id": "deportes-4",
+   "tipo": "completar",
+   "habilidad": "Hábito sano",
+   "pregunta": "Completa: tienes sed después de correr.",
+   "dibujos": [
+    "🏃",
+    "🥤"
+   ],
+   "frase": "I drink ___.",
+   "opciones": [
+    {
+     "texto": "water"
+    },
+    {
+     "texto": "soccer"
+    },
+    {
+     "texto": "jogging"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es transparente y quita la sed.",
+   "explica": "Water es agua."
+  },
+  {
+   "id": "deportes-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar walk",
+   "pregunta": "Arma la palabra que significa caminar.",
+   "dibujos": [
+    "🚶"
+   ],
+   "piezas": [
+    "w",
+    "a",
+    "l",
+    "k"
+   ],
+   "junto": true,
+   "pista": "Empieza como «water».",
+   "explica": "Walk significa caminar."
+  },
+  {
+   "id": "deportes-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un gusto",
+   "pregunta": "Ordena: «Me gusta nadar».",
+   "dibujos": [
+    "🏊",
+    "😊"
+   ],
+   "piezas": [
+    "I",
+    "like",
+    "swimming."
+   ],
+   "pista": "Primero quién, después qué le gusta.",
+   "explica": "I like swimming."
+  },
+  {
+   "id": "deportes-7",
+   "tipo": "unir",
+   "habilidad": "Unir deporte y cosa",
+   "pregunta": "Une cada deporte con lo que usas.",
+   "parejas": [
+    {
+     "a": "Soccer",
+     "b": "Balón",
+     "dibujo": "⚽"
+    },
+    {
+     "a": "Cycling",
+     "b": "Bicicleta",
+     "dibujo": "🚲"
+    },
+    {
+     "a": "Basketball",
+     "b": "Canasta",
+     "dibujo": "🏀"
+    }
+   ],
+   "pista": "Piensa qué se necesita para jugarlo.",
+   "explica": "Cada deporte usa algo distinto."
+  },
+  {
+   "id": "deportes-8",
+   "tipo": "escoger",
+   "habilidad": "Preguntar un gusto",
+   "pregunta": "«Do you like soccer?» Sí te gusta.",
+   "dibujos": [
+    "⚽",
+    "👍"
+   ],
+   "opciones": [
+    {
+     "texto": "No, I don't."
+    },
+    {
+     "texto": "I am soccer."
+    },
+    {
+     "texto": "Yes, I do."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Contesta con un sí completo.",
+   "explica": "Yes, I do significa que sí."
+  }
+ ]
+}

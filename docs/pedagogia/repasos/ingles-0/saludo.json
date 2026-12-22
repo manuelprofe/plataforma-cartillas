@@ -1,0 +1,305 @@
+{
+ "tema": "saludo",
+ "palabras": [
+  {
+   "palabra": "Hello",
+   "que": "Es un saludo para decir hola cuando ves a alguien.",
+   "ejemplo": "[Hello], friends!",
+   "ejemploEs": "¡Hola, amigos!",
+   "dibujos": [
+    "👋",
+    "🧑‍🤝‍🧑"
+   ]
+  },
+  {
+   "palabra": "Good morning",
+   "que": "Se dice en la mañana para saludar, como buenos días.",
+   "ejemplo": "[Good morning], teacher!",
+   "ejemploEs": "¡Buenos días, profe!",
+   "dibujos": [
+    "🌅",
+    "🧑‍🏫"
+   ]
+  },
+  {
+   "palabra": "Goodbye",
+   "que": "Es lo que dices al irte, como adiós.",
+   "ejemplo": "[Goodbye], Mom!",
+   "ejemploEs": "¡Adiós, mamá!",
+   "dibujos": [
+    "👋",
+    "👩"
+   ]
+  },
+  {
+   "palabra": "My name is…",
+   "que": "Sirve para contar cómo te llamas.",
+   "ejemplo": "[My name is] Sol.",
+   "ejemploEs": "Me llamo Sol.",
+   "dibujos": [
+    "📛",
+    "🌞"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "saludo-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el saludo",
+   "pregunta": "¿Qué dibujo es «Hello»?",
+   "opciones": [
+    {
+     "voz": "My name is…",
+     "dibujos": [
+      "📛"
+     ]
+    },
+    {
+     "voz": "Hello",
+     "dibujos": [
+      "👋"
+     ]
+    },
+    {
+     "voz": "Good night",
+     "dibujos": [
+      "🌙",
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cómo saludas con la mano.",
+   "explica": "La mano que saluda va con Hello."
+  },
+  {
+   "id": "saludo-2",
+   "tipo": "escoger",
+   "habilidad": "Saludar en la mañana",
+   "pregunta": "¿Cuál es «Good morning»?",
+   "opciones": [
+    {
+     "voz": "Good morning",
+     "dibujos": [
+      "🌅"
+     ]
+    },
+    {
+     "voz": "Good night",
+     "dibujos": [
+      "🌙",
+      "😴"
+     ]
+    },
+    {
+     "voz": "Goodbye",
+     "dibujos": [
+      "👋",
+      "🚪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca el momento en que sale el sol.",
+   "explica": "Good morning se dice en la mañana."
+  },
+  {
+   "id": "saludo-3",
+   "tipo": "escoger",
+   "habilidad": "Despedirse al salir",
+   "pregunta": "¿Cuál es «Goodbye»?",
+   "opciones": [
+    {
+     "voz": "Hello",
+     "dibujos": [
+      "👋",
+      "😀"
+     ]
+    },
+    {
+     "voz": "Good morning",
+     "dibujos": [
+      "🌅"
+     ]
+    },
+    {
+     "voz": "Goodbye",
+     "dibujos": [
+      "👋",
+      "🚪"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en alguien que ya se va.",
+   "explica": "Goodbye se dice al irte."
+  },
+  {
+   "id": "saludo-4",
+   "tipo": "escoger",
+   "habilidad": "Decir el nombre",
+   "pregunta": "¿Cuál es «My name is»?",
+   "opciones": [
+    {
+     "voz": "Goodbye",
+     "dibujos": [
+      "👋",
+      "🚪"
+     ]
+    },
+    {
+     "voz": "My name is…",
+     "dibujos": [
+      "📛"
+     ]
+    },
+    {
+     "voz": "Good morning",
+     "dibujos": [
+      "🌅"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en la escarapela que te identifica.",
+   "explica": "My name is sirve para decir tu nombre."
+  },
+  {
+   "id": "saludo-5",
+   "tipo": "unir",
+   "habilidad": "Unir saludos oídos",
+   "pregunta": "Une cada saludo con su dibujo.",
+   "parejas": [
+    {
+     "a": "Good morning",
+     "b": "The sun",
+     "dibujo": "🌅",
+     "dibujoB": "🌞"
+    },
+    {
+     "a": "Goodbye",
+     "b": "The door",
+     "dibujo": "👋",
+     "dibujoB": "🚪"
+    },
+    {
+     "a": "My name is…",
+     "b": "The child",
+     "dibujo": "📛",
+     "dibujoB": "🧒"
+    }
+   ],
+   "pista": "Escucha bien y mira cada lado.",
+   "explica": "Cada frase tiene su momento."
+  },
+  {
+   "id": "saludo-6",
+   "tipo": "escoger",
+   "habilidad": "Responder un saludo",
+   "pregunta": "La profe dice «Hello!». ¿Qué respondes?",
+   "dibujos": [
+    "🧑‍🏫",
+    "👋"
+   ],
+   "opciones": [
+    {
+     "voz": "Goodbye!",
+     "dibujos": [
+      "👋",
+      "🚪"
+     ]
+    },
+    {
+     "voz": "Hello!",
+     "dibujos": [
+      "👋",
+      "😀"
+     ]
+    },
+    {
+     "voz": "Good night!",
+     "dibujos": [
+      "🌙",
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Devuelve el mismo saludo que oíste.",
+   "explica": "A un saludo respondes saludando: hello."
+  },
+  {
+   "id": "saludo-7",
+   "tipo": "escoger",
+   "habilidad": "Saludar al llegar",
+   "pregunta": "Llegas al colegio por la mañana. ¿Qué dices?",
+   "dibujos": [
+    "🌅",
+    "🏫"
+   ],
+   "opciones": [
+    {
+     "voz": "Good morning",
+     "dibujos": [
+      "🌅",
+      "😀"
+     ]
+    },
+    {
+     "voz": "Goodbye",
+     "dibujos": [
+      "👋",
+      "🚪"
+     ]
+    },
+    {
+     "voz": "Good night",
+     "dibujos": [
+      "🌙",
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "El sol apenas está saliendo.",
+   "explica": "Al llegar en la mañana dices good morning."
+  },
+  {
+   "id": "saludo-8",
+   "tipo": "escoger",
+   "habilidad": "Despedirse en clase",
+   "pregunta": "La clase termina. ¿Qué dices?",
+   "dibujos": [
+    "🏫",
+    "🏠"
+   ],
+   "opciones": [
+    {
+     "voz": "Good morning",
+     "dibujos": [
+      "🌅",
+      "🧒"
+     ]
+    },
+    {
+     "voz": "My name is…",
+     "dibujos": [
+      "📛",
+      "🧒"
+     ]
+    },
+    {
+     "voz": "Goodbye",
+     "dibujos": [
+      "👋",
+      "🚶"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Vas camino a tu casa.",
+   "explica": "Al terminar la clase dices goodbye."
+  }
+ ]
+}

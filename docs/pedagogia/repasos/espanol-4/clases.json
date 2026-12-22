@@ -1,0 +1,241 @@
+{
+ "tema": "clases",
+ "palabras": [
+  {
+   "palabra": "sustantivo",
+   "que": "Palabra que nombra personas, animales, lugares o cosas.",
+   "ejemplo": "El [perro] juega con la pelota.",
+   "dibujos": [
+    "🐕",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "adjetivo",
+   "que": "Palabra que dice cómo es o está algo o alguien.",
+   "ejemplo": "Mi mamá come una manzana [roja].",
+   "dibujos": [
+    "👩",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "pronombre",
+   "que": "Palabra que reemplaza el nombre de una persona o animal.",
+   "ejemplo": "[Ella] lee un libro en la casa.",
+   "dibujos": [
+    "👧",
+    "📖",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "verbo",
+   "que": "Palabra que indica la acción que hace alguien o algo.",
+   "ejemplo": "El pájaro [canta] sobre el árbol.",
+   "dibujos": [
+    "🐦",
+    "🎶",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "ayer",
+   "que": "Indica el día anterior y se usa con acciones pasadas.",
+   "ejemplo": "[Ayer] llovió fuerte sobre la montaña.",
+   "dibujos": [
+    "🌧",
+    "🏔"
+   ]
+  },
+  {
+   "palabra": "hoy",
+   "que": "Indica el día actual y acompaña acciones en presente.",
+   "ejemplo": "[Hoy] monto en bicicleta por el parque.",
+   "dibujos": [
+    "🚴",
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "mañana",
+   "que": "Indica el día siguiente y acompaña acciones en futuro.",
+   "ejemplo": "[Mañana] comeremos sopa caliente y pan.",
+   "dibujos": [
+    "🍲",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "colectivo",
+   "que": "Nombre en singular que agrupa varios seres u objetos iguales.",
+   "ejemplo": "El [cardumen] de peces nada en el mar.",
+   "dibujos": [
+    "🐟",
+    "🐠",
+    "🌊"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cla1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sustantivos propios",
+   "pregunta": "¿Cuál palabra es el sustantivo propio?",
+   "frase": "El niño Mateo llevó su esfero azul.",
+   "opciones": [
+    {
+     "texto": "niño"
+    },
+    {
+     "texto": "Mateo"
+    },
+    {
+     "texto": "esfero"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca el nombre especial de una persona.",
+   "explica": "Mateo nombra a una persona específica con mayúscula."
+  },
+  {
+   "id": "cla2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar un adjetivo",
+   "pregunta": "Arma el adjetivo que muestra el dibujo.",
+   "dibujos": [
+    "😄"
+   ],
+   "piezas": [
+    "a",
+    "le",
+    "gre"
+   ],
+   "pista": "Dice cómo se siente una persona feliz.",
+   "explica": "Es un adjetivo que describe a alguien contento."
+  },
+  {
+   "id": "cla3",
+   "tipo": "escoger",
+   "habilidad": "Identificar pronombres personales",
+   "pregunta": "¿Cuál palabra es el pronombre personal?",
+   "frase": "Ella toca el tiple con alegría.",
+   "opciones": [
+    {
+     "texto": "Ella"
+    },
+    {
+     "texto": "tiple"
+    },
+    {
+     "texto": "alegría"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Reemplaza el nombre de una persona.",
+   "explica": "Ella ocupa el lugar del nombre propio."
+  },
+  {
+   "id": "cla4",
+   "tipo": "unir",
+   "habilidad": "Clasificar clases de palabras",
+   "pregunta": "Une cada palabra con su clase.",
+   "parejas": [
+    {
+     "a": "Carro",
+     "dibujo": "🚗",
+     "b": "Sustantivo"
+    },
+    {
+     "a": "Alegre",
+     "dibujo": "😄",
+     "b": "Adjetivo"
+    },
+    {
+     "a": "Correr",
+     "dibujo": "🏃",
+     "b": "Verbo"
+    }
+   ],
+   "pista": "Distingue entre objeto, cualidad y acción.",
+   "explica": "Carro nombra, alegre describe y correr es acción."
+  },
+  {
+   "id": "cla5",
+   "tipo": "completar",
+   "habilidad": "Conjugar en pasado",
+   "pregunta": "Completa la oración en tiempo pasado.",
+   "frase": "Ayer Sofía ___ una manzana roja.",
+   "opciones": [
+    {
+     "texto": "comerá"
+    },
+    {
+     "texto": "come"
+    },
+    {
+     "texto": "comió"
+    }
+   ],
+   "correcta": 2,
+   "pista": "La palabra ayer indica que ya ocurrió.",
+   "explica": "Comió está en pasado y concuerda con ayer."
+  },
+  {
+   "id": "cla6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar oración con pronombre",
+   "pregunta": "Ordena la oración en tiempo presente.",
+   "piezas": [
+    "Él",
+    "dibuja",
+    "un",
+    "sol",
+    "amarillo."
+   ],
+   "pista": "Empieza con el pronombre y sigue la acción.",
+   "explica": "Une pronombre, verbo en presente, sustantivo y adjetivo."
+  },
+  {
+   "id": "cla7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar sustantivo colectivo",
+   "pregunta": "Arma el sustantivo colectivo de peces.",
+   "dibujos": [
+    "🐟",
+    "🐠"
+   ],
+   "piezas": [
+    "car",
+    "du",
+    "men"
+   ],
+   "pista": "Nombra en singular a un grupo marino.",
+   "explica": "Es un sustantivo colectivo que agrupa peces."
+  },
+  {
+   "id": "cla8",
+   "tipo": "completar",
+   "habilidad": "Conjugar en futuro",
+   "pregunta": "Completa la oración en tiempo futuro.",
+   "frase": "Mañana tú ___ un cuento muy bonito.",
+   "opciones": [
+    {
+     "texto": "escribiste"
+    },
+    {
+     "texto": "escribirás"
+    },
+    {
+     "texto": "escribes"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La palabra mañana anuncia lo que vendrá.",
+   "explica": "Escribirás está en futuro y concuerda con mañana."
+  }
+ ]
+}

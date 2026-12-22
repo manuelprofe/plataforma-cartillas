@@ -1,0 +1,311 @@
+{
+ "tema": "cuantos",
+ "palabras": [
+  {
+   "palabra": "uno",
+   "que": "Es cuando algo está solito, sin otro igual.",
+   "ejemplo": "Solo hay [un] perro.",
+   "dibujos": [
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "dos",
+   "que": "Es juntar una cosa con otra para formar pareja.",
+   "ejemplo": "Hay [dos] manzanas.",
+   "dibujos": [
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "tres",
+   "que": "Es una pareja y un objeto más juntos.",
+   "ejemplo": "Hay [tres] pollitos.",
+   "dibujos": [
+    "🐥",
+    "🐥",
+    "🐥"
+   ]
+  },
+  {
+   "palabra": "muchos",
+   "que": "Es cuando hay gran cantidad de cosas juntas.",
+   "ejemplo": "Hay [muchos] globos.",
+   "dibujos": [
+    "🎈",
+    "🎈",
+    "🎈",
+    "🎈"
+   ]
+  },
+  {
+   "palabra": "pocos",
+   "que": "Es cuando hay una cantidad muy pequeña de cosas.",
+   "ejemplo": "Quedan [pocos] carros.",
+   "dibujos": [
+    "🚗",
+    "🚗"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cua1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer un objeto",
+   "pregunta": "¿Dónde hay solo una manzana?",
+   "opciones": [
+    {
+     "voz": "Dos manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Una manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Tres manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎",
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la fruta que está solita.",
+   "explica": "Ahí hay una manzana solita, sin más."
+  },
+  {
+   "id": "cua2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer dos objetos",
+   "pregunta": "¿Dónde ves dos balones?",
+   "opciones": [
+    {
+     "voz": "Dos balones",
+     "dibujos": [
+      "⚽",
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Un balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Tres balones",
+     "dibujos": [
+      "⚽",
+      "⚽",
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca el grupo que forma una pareja.",
+   "explica": "Uno y otro balón forman dos."
+  },
+  {
+   "id": "cua3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer tres objetos",
+   "pregunta": "¿Dónde hay tres carros?",
+   "opciones": [
+    {
+     "voz": "Un carro",
+     "dibujos": [
+      "🚗"
+     ]
+    },
+    {
+     "voz": "Dos carros",
+     "dibujos": [
+      "🚗",
+      "🚗"
+     ]
+    },
+    {
+     "voz": "Tres carros",
+     "dibujos": [
+      "🚗",
+      "🚗",
+      "🚗"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es una pareja y uno más.",
+   "explica": "En ese grupo ves tres carros juntos."
+  },
+  {
+   "id": "cua4",
+   "tipo": "unir",
+   "habilidad": "Emparejar igual cantidad",
+   "pregunta": "Une los grupos con igual cantidad.",
+   "parejas": [
+    {
+     "a": "Un niño",
+     "dibujo": "👦",
+     "b": "Una manzana",
+     "dibujoB": "🍎"
+    },
+    {
+     "a": "Dos ojos",
+     "dibujo": "👀",
+     "b": "Dos cerezas",
+     "dibujoB": "🍒"
+    },
+    {
+     "a": "Tres personas",
+     "dibujo": "👪",
+     "b": "Tres libros",
+     "dibujoB": "📚"
+    }
+   ],
+   "pista": "Fíjate cuántos hay en cada dibujo.",
+   "explica": "Cada pareja tiene la misma cantidad."
+  },
+  {
+   "id": "cua5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer muchos objetos",
+   "pregunta": "¿Dónde hay muchos bananos?",
+   "opciones": [
+    {
+     "voz": "Un banano",
+     "dibujos": [
+      "🍌"
+     ]
+    },
+    {
+     "voz": "Cinco bananos",
+     "dibujos": [
+      "🍌",
+      "🍌",
+      "🍌",
+      "🍌",
+      "🍌"
+     ]
+    },
+    {
+     "voz": "Dos bananos",
+     "dibujos": [
+      "🍌",
+      "🍌"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Elige el montón más grande.",
+   "explica": "Cinco bananos son muchos frente a pocos."
+  },
+  {
+   "id": "cua6",
+   "tipo": "escoger",
+   "habilidad": "Identificar dónde hay menos",
+   "pregunta": "¿Dónde hay menos globos?",
+   "opciones": [
+    {
+     "voz": "Cuatro globos",
+     "dibujos": [
+      "🎈",
+      "🎈",
+      "🎈",
+      "🎈"
+     ]
+    },
+    {
+     "voz": "Tres globos",
+     "dibujos": [
+      "🎈",
+      "🎈",
+      "🎈"
+     ]
+    },
+    {
+     "voz": "Un globo",
+     "dibujos": [
+      "🎈"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el grupo más pequeño de todos.",
+   "explica": "Un globo es menos que tres o cuatro."
+  },
+  {
+   "id": "cua7",
+   "tipo": "escoger",
+   "habilidad": "Formar colección de tres",
+   "pregunta": "Elige la misma cantidad que estos gatos.",
+   "dibujos": [
+    "🐈",
+    "🐈",
+    "🐈"
+   ],
+   "opciones": [
+    {
+     "voz": "Tres galletas",
+     "dibujos": [
+      "🍪",
+      "🍪",
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Una galleta",
+     "dibujos": [
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Dos galletas",
+     "dibujos": [
+      "🍪",
+      "🍪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira de un vistazo cuántos gatos ves.",
+   "explica": "Son tres gatos, así que eliges tres galletas."
+  },
+  {
+   "id": "cua8",
+   "tipo": "unir",
+   "habilidad": "Asociar cantidades de objetos",
+   "pregunta": "Une cada dibujo con su misma cantidad.",
+   "parejas": [
+    {
+     "a": "Un sol",
+     "dibujo": "🌞",
+     "b": "Una flor",
+     "dibujoB": "🌸"
+    },
+    {
+     "a": "Dos pies",
+     "dibujo": "👣",
+     "b": "Dos huellas",
+     "dibujoB": "🐾"
+    },
+    {
+     "a": "Tres luces",
+     "dibujo": "🚦",
+     "b": "Tres notas",
+     "dibujoB": "🎶"
+    }
+   ],
+   "pista": "Mira de un vistazo cuántos hay ahí.",
+   "explica": "Unes cada grupo con otro de igual cantidad."
+  }
+ ]
+}

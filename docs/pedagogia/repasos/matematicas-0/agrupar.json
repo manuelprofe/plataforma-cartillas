@@ -1,0 +1,347 @@
+{
+ "tema": "agrupar",
+ "palabras": [
+  {
+   "palabra": "grande",
+   "que": "Que ocupa mucho espacio.",
+   "ejemplo": "El elefante es [grande].",
+   "dibujos": [
+    "🐘"
+   ]
+  },
+  {
+   "palabra": "pequeño",
+   "que": "Que ocupa poco espacio.",
+   "ejemplo": "El ratón es [pequeño].",
+   "dibujos": [
+    "🐭"
+   ]
+  },
+  {
+   "palabra": "iguales",
+   "que": "Cosas que se ven lo mismo, sin cambios.",
+   "ejemplo": "Dos manzanas [iguales].",
+   "dibujos": [
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "diferentes",
+   "que": "Cosas que no se ven lo mismo.",
+   "ejemplo": "Perro y gato son [diferentes].",
+   "dibujos": [
+    "🐕",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "rojo",
+   "que": "Es el color de los tomates maduros.",
+   "ejemplo": "El círculo [rojo].",
+   "dibujos": [
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "azul",
+   "que": "Es el color del mar y del cielo.",
+   "ejemplo": "El cuadrado [azul].",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "amarillo",
+   "que": "Es el color de los pollitos y del banano.",
+   "ejemplo": "El círculo [amarillo].",
+   "dibujos": [
+    "🟡"
+   ]
+  },
+  {
+   "palabra": "verde",
+   "que": "Es el color de las hojas.",
+   "ejemplo": "La hoja es [verde].",
+   "dibujos": [
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "círculo",
+   "que": "Forma redonda, sin puntas.",
+   "ejemplo": "La galleta es un [círculo].",
+   "dibujos": [
+    "🍪"
+   ]
+  },
+  {
+   "palabra": "cuadrado",
+   "que": "Forma de cuatro lados igual de largos.",
+   "ejemplo": "Este es un [cuadrado].",
+   "dibujos": [
+    "🟥"
+   ]
+  },
+  {
+   "palabra": "triángulo",
+   "que": "Forma de tres lados y tres puntas.",
+   "ejemplo": "Este es un [triángulo].",
+   "dibujos": [
+    "🔺"
+   ]
+  },
+  {
+   "palabra": "rectángulo",
+   "que": "Forma de cuatro puntas, con dos lados más largos.",
+   "ejemplo": "La puerta es un [rectángulo].",
+   "dibujos": [
+    "🚪"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "agrup-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el color",
+   "pregunta": "¿Cuál es de color rojo?",
+   "opciones": [
+    {
+     "voz": "El círculo rojo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "El círculo azul",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "voz": "El círculo verde",
+     "dibujos": [
+      "🟢"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en el color de un tomate.",
+   "explica": "El círculo rojo tiene ese color."
+  },
+  {
+   "id": "agrup-2",
+   "tipo": "escoger",
+   "habilidad": "Comparar tamaños",
+   "pregunta": "¿Cuál animal es el más grande?",
+   "opciones": [
+    {
+     "voz": "El ratón",
+     "dibujos": [
+      "🐁"
+     ]
+    },
+    {
+     "voz": "El elefante",
+     "dibujos": [
+      "🐘"
+     ]
+    },
+    {
+     "voz": "La abeja",
+     "dibujos": [
+      "🐝"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cuál no cabe en tu casa.",
+   "explica": "El elefante es enorme."
+  },
+  {
+   "id": "agrup-3",
+   "tipo": "escoger",
+   "habilidad": "Hallar objetos iguales",
+   "pregunta": "¿Dónde hay dos frutas iguales?",
+   "opciones": [
+    {
+     "voz": "Dos manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Manzana y banano",
+     "dibujos": [
+      "🍎",
+      "🍌"
+     ]
+    },
+    {
+     "voz": "Pera y uvas",
+     "dibujos": [
+      "🍐",
+      "🍇"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira si las dos se ven lo mismo.",
+   "explica": "Las dos son manzanas."
+  },
+  {
+   "id": "agrup-4",
+   "tipo": "escoger",
+   "habilidad": "Hallar el diferente",
+   "pregunta": "¿En cuál grupo hay uno diferente?",
+   "opciones": [
+    {
+     "voz": "Tres perros",
+     "dibujos": [
+      "🐕",
+      "🐕",
+      "🐕"
+     ]
+    },
+    {
+     "voz": "Tres gatos",
+     "dibujos": [
+      "🐈",
+      "🐈",
+      "🐈"
+     ]
+    },
+    {
+     "voz": "Perro, perro y gato",
+     "dibujos": [
+      "🐕",
+      "🐕",
+      "🐈"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el que no se parece.",
+   "explica": "El gato es distinto de los perros."
+  },
+  {
+   "id": "agrup-5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la forma",
+   "pregunta": "¿Cuál es un triángulo?",
+   "opciones": [
+    {
+     "voz": "El triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    },
+    {
+     "voz": "El cuadrado",
+     "dibujos": [
+      "🟥"
+     ]
+    },
+    {
+     "voz": "El círculo",
+     "dibujos": [
+      "🔴"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta las puntas: son tres.",
+   "explica": "El triángulo tiene tres puntas."
+  },
+  {
+   "id": "agrup-6",
+   "tipo": "unir",
+   "habilidad": "Unir por color",
+   "pregunta": "Une los que tienen el mismo color.",
+   "parejas": [
+    {
+     "a": "El tomate",
+     "dibujo": "🍅",
+     "b": "El círculo rojo",
+     "dibujoB": "🔴"
+    },
+    {
+     "a": "La hoja",
+     "dibujo": "🍃",
+     "b": "El círculo verde",
+     "dibujoB": "🟢"
+    },
+    {
+     "a": "El banano",
+     "dibujo": "🍌",
+     "b": "El círculo amarillo",
+     "dibujoB": "🟡"
+    }
+   ],
+   "pista": "Mira el color de cada dibujo.",
+   "explica": "Van juntos los del mismo color."
+  },
+  {
+   "id": "agrup-7",
+   "tipo": "escoger",
+   "habilidad": "Agrupar por color",
+   "pregunta": "¿Cuál grupo es todo azul?",
+   "opciones": [
+    {
+     "voz": "Círculo rojo y cuadrado azul",
+     "dibujos": [
+      "🔴",
+      "🟦"
+     ]
+    },
+    {
+     "voz": "Círculo y cuadrado azules",
+     "dibujos": [
+      "🔵",
+      "🟦"
+     ]
+    },
+    {
+     "voz": "Círculo amarillo y verde",
+     "dibujos": [
+      "🟡",
+      "🟢"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Todos deben tener el mismo color.",
+   "explica": "En ese grupo todo es azul."
+  },
+  {
+   "id": "agrup-8",
+   "tipo": "unir",
+   "habilidad": "Unir por forma",
+   "pregunta": "Une las formas parecidas.",
+   "parejas": [
+    {
+     "a": "La galleta",
+     "dibujo": "🍪",
+     "b": "El círculo",
+     "dibujoB": "⭕"
+    },
+    {
+     "a": "La porción de pizza",
+     "dibujo": "🍕",
+     "b": "El triángulo",
+     "dibujoB": "🔺"
+    },
+    {
+     "a": "La puerta",
+     "dibujo": "🚪",
+     "b": "El billete",
+     "dibujoB": "💵"
+    }
+   ],
+   "pista": "Toca el borde y cuenta las puntas.",
+   "explica": "Cada forma va con su igual."
+  }
+ ]
+}

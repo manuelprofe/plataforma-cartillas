@@ -1,0 +1,293 @@
+{
+ "tema": "opinion",
+ "palabras": [
+  {
+   "palabra": "hecho",
+   "que": "Dato verdadero que se puede verificar y nadie discute.",
+   "ejemplo": "[Colombia está en América.]",
+   "dibujos": [
+    "🇨🇴",
+    "🌎"
+   ]
+  },
+  {
+   "palabra": "opinión",
+   "que": "Idea personal sobre algo que depende de quien habla.",
+   "ejemplo": "[La guitarra suena mejor que el tambor.]",
+   "dibujos": [
+    "🎸",
+    "🥁"
+   ]
+  },
+  {
+   "palabra": "tesis",
+   "que": "Idea principal que defiendes al presentar tu postura.",
+   "ejemplo": "[Debemos plantar árboles] en el colegio.",
+   "dibujos": [
+    "🌱",
+    "🌳",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "razón",
+   "que": "Motivo que explica por qué defiendes una idea.",
+   "ejemplo": "Cuidemos las abejas [porque hacen miel].",
+   "dibujos": [
+    "🐝",
+    "🍯"
+   ]
+  },
+  {
+   "palabra": "conclusión",
+   "que": "Cierre del texto que resume y reafirma tu idea.",
+   "ejemplo": "[Por eso, cuidemos el agua en casa.]",
+   "dibujos": [
+    "💧",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "dato",
+   "que": "Información concreta o cifra que apoya lo que dices.",
+   "ejemplo": "La bicicleta tiene [dos ruedas].",
+   "dibujos": [
+    "🚲",
+    "🛞"
+   ]
+  },
+  {
+   "palabra": "de acuerdo",
+   "que": "Expresión para mostrar que compartes la misma idea.",
+   "ejemplo": "Estoy [de acuerdo] con ir en bicicleta.",
+   "dibujos": [
+    "👍",
+    "🚲"
+   ]
+  },
+  {
+   "palabra": "en desacuerdo",
+   "que": "Expresión para indicar que piensas distinto a otro.",
+   "ejemplo": "Estoy [en desacuerdo] con ir en carro.",
+   "dibujos": [
+    "👎",
+    "🚗"
+   ]
+  },
+  {
+   "palabra": "porque",
+   "que": "Conector que une una idea con su motivo.",
+   "ejemplo": "Llevo paraguas [porque] está lloviendo afuera.",
+   "dibujos": [
+    "☂",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "punto de vista",
+   "que": "Manera propia en que alguien mira un tema.",
+   "ejemplo": "Desde [mi punto de vista], el gato es tierno.",
+   "dibujos": [
+    "🧒",
+    "💭",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "comprobar",
+   "que": "Revisar con pruebas si algo es cierto o no.",
+   "ejemplo": "Puedes [comprobar] la hora en el reloj.",
+   "dibujos": [
+    "🔍",
+    "⏰"
+   ]
+  },
+  {
+   "palabra": "párrafo",
+   "que": "Grupo de oraciones que desarrolla una misma idea.",
+   "ejemplo": "Escribí [un párrafo] con esfero en mi cuaderno.",
+   "dibujos": [
+    "📄",
+    "🖊",
+    "📓"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "op1",
+   "tipo": "escoger",
+   "habilidad": "Distinguir hecho y opinión",
+   "pregunta": "¿Cuál de estas frases es un hecho?",
+   "opciones": [
+    {
+     "texto": "El mango es riquísimo."
+    },
+    {
+     "texto": "Un año tiene doce meses."
+    },
+    {
+     "texto": "El verde es más bonito."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cuál se puede verificar sin dudas.",
+   "explica": "Es verdadero y todos lo pueden comprobar."
+  },
+  {
+   "id": "op2",
+   "tipo": "escoger",
+   "habilidad": "Identificar la razón",
+   "pregunta": "¿Cuál parte muestra la razón?",
+   "frase": "Leer ayuda porque enseña mucho.",
+   "dibujos": [
+    "📖",
+    "💡"
+   ],
+   "opciones": [
+    {
+     "texto": "Leer ayuda."
+    },
+    {
+     "texto": "Porque enseña mucho."
+    },
+    {
+     "texto": "Leer poco."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la parte que explica el motivo.",
+   "explica": "La razón explica por qué se defiende la idea."
+  },
+  {
+   "id": "op3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Formar palabras del tema",
+   "pregunta": "Arma la palabra para tu idea personal.",
+   "dibujos": [
+    "🧒",
+    "💭"
+   ],
+   "piezas": [
+    "o",
+    "pi",
+    "nión"
+   ],
+   "pista": "Empieza por vocal y lleva tilde al final.",
+   "explica": "Es lo que piensas o sientes sobre un tema."
+  },
+  {
+   "id": "op4",
+   "tipo": "completar",
+   "habilidad": "Usar conectores de razón",
+   "pregunta": "Completa la oración con el conector adecuado.",
+   "frase": "Cuidemos las plantas ___ limpian el aire.",
+   "dibujos": [
+    "🌱",
+    "🍃"
+   ],
+   "opciones": [
+    {
+     "texto": "porque"
+    },
+    {
+     "texto": "por eso"
+    },
+    {
+     "texto": "además"
+    }
+   ],
+   "correcta": 0,
+   "pista": "La segunda parte da el motivo del cuidado.",
+   "explica": "El conector porque introduce la razón de la tesis."
+  },
+  {
+   "id": "op5",
+   "tipo": "unir",
+   "habilidad": "Reconocer partes del párrafo",
+   "pregunta": "Une cada parte con su ejemplo correcto.",
+   "parejas": [
+    {
+     "a": "Tesis",
+     "dibujo": "💡",
+     "b": "Cuidemos el agua."
+    },
+    {
+     "a": "Razón",
+     "dibujo": "💧",
+     "b": "Porque da vida."
+    },
+    {
+     "a": "Conclusión",
+     "dibujo": "🏁",
+     "b": "Por eso, ahórrala."
+    }
+   ],
+   "pista": "Fíjate en la idea, el motivo y el cierre.",
+   "explica": "La tesis propone, la razón explica y el cierre resume."
+  },
+  {
+   "id": "op6",
+   "tipo": "completar",
+   "habilidad": "Usar conectores de cierre",
+   "pregunta": "Elige el conector que cierra el párrafo.",
+   "frase": "El árbol da sombra. ___, cuidémoslo.",
+   "dibujos": [
+    "🌳",
+    "☀"
+   ],
+   "opciones": [
+    {
+     "texto": "Porque"
+    },
+    {
+     "texto": "Por eso"
+    },
+    {
+     "texto": "Aunque"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Necesitas una expresión que anuncie la conclusión final.",
+   "explica": "Por eso presenta el cierre que retoma la idea."
+  },
+  {
+   "id": "op7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Formar palabras del tema",
+   "pregunta": "Arma el nombre del bloque de oraciones.",
+   "dibujos": [
+    "📄",
+    "🖊"
+   ],
+   "piezas": [
+    "pá",
+    "rra",
+    "fo"
+   ],
+   "pista": "Lleva tilde en la primera sílaba y doble erre.",
+   "explica": "Es un conjunto de oraciones sobre un mismo tema."
+  },
+  {
+   "id": "op8",
+   "tipo": "ordenar",
+   "habilidad": "Construir tesis con razón",
+   "pregunta": "Ordena la frase con tesis y razón.",
+   "dibujos": [
+    "🌱",
+    "🌳"
+   ],
+   "piezas": [
+    "Plantemos",
+    "árboles",
+    "porque",
+    "dan",
+    "sombra."
+   ],
+   "pista": "Pon primero la acción y luego el motivo.",
+   "explica": "Primero va la tesis y después la razón con porque."
+  }
+ ]
+}

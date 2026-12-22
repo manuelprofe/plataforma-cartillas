@@ -1,0 +1,280 @@
+{
+ "tema": "medios",
+ "palabras": [
+  {
+   "palabra": "radio",
+   "que": "Es un medio que transmite noticias y música solo por sonido.",
+   "ejemplo": "Escucho música alegre en la [radio].",
+   "dibujos": [
+    "👂",
+    "🎶",
+    "📻"
+   ]
+  },
+  {
+   "palabra": "televisión",
+   "que": "Es un medio con pantalla que muestra imágenes y sonidos.",
+   "ejemplo": "Mi familia ve la [televisión] en casa.",
+   "dibujos": [
+    "👪",
+    "👀",
+    "📺",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "periódico",
+   "que": "Es un medio impreso en papel que trae noticias escritas.",
+   "ejemplo": "El abuelo lee el [periódico] en casa.",
+   "dibujos": [
+    "👴",
+    "📰",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "celular",
+   "que": "Es un aparato portátil para llamar, escribir y ver noticias.",
+   "ejemplo": "Mamá envía un mensaje por [celular].",
+   "dibujos": [
+    "👩",
+    "💬",
+    "📱"
+   ]
+  },
+  {
+   "palabra": "micrófono",
+   "que": "Es un aparato que recoge la voz para que suene fuerte.",
+   "ejemplo": "El locutor habla cerca del [micrófono].",
+   "dibujos": [
+    "🗣",
+    "🎙"
+   ]
+  },
+  {
+   "palabra": "cámara",
+   "que": "Es un aparato que toma fotos o graba videos reales.",
+   "ejemplo": "La niña toma fotos con su [cámara].",
+   "dibujos": [
+    "👧",
+    "🖼",
+    "📷"
+   ]
+  },
+  {
+   "palabra": "noticia",
+   "que": "Es un relato real que cuenta qué pasó, dónde y cuándo.",
+   "ejemplo": "Esta [noticia] cuenta la lluvia en Colombia.",
+   "dibujos": [
+    "📰",
+    "🌧",
+    "🇨🇴"
+   ]
+  },
+  {
+   "palabra": "escuchar",
+   "que": "Es poner atención con los oídos a sonidos y voces.",
+   "ejemplo": "Me gusta [escuchar] historias en la radio.",
+   "dibujos": [
+    "👂",
+    "📻"
+   ]
+  },
+  {
+   "palabra": "ver",
+   "que": "Es mirar con los ojos imágenes, fotos o personas.",
+   "ejemplo": "Podemos [ver] un partido en la televisión.",
+   "dibujos": [
+    "👀",
+    "⚽",
+    "📺"
+   ]
+  },
+  {
+   "palabra": "leer",
+   "que": "Es entender lo que dicen las palabras escritas.",
+   "ejemplo": "Me gusta [leer] libros y periódicos.",
+   "dibujos": [
+    "📖",
+    "📚",
+    "📰"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "med-1",
+   "tipo": "escoger",
+   "habilidad": "Identificar medios de comunicación",
+   "pregunta": "¿Qué medio solo se escucha sin ver imágenes?",
+   "opciones": [
+    {
+     "texto": "La radio",
+     "dibujos": [
+      "📻"
+     ]
+    },
+    {
+     "texto": "El periódico",
+     "dibujos": [
+      "📰"
+     ]
+    },
+    {
+     "texto": "La televisión",
+     "dibujos": [
+      "📺"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Ahí un locutor cuenta todo con su voz.",
+   "explica": "La radio transmite sonidos y voces, sin pantalla."
+  },
+  {
+   "id": "med-2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras clave",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📷"
+   ],
+   "piezas": [
+    "cá",
+    "ma",
+    "ra"
+   ],
+   "pista": "Sirve para tomar fotos de una noticia.",
+   "explica": "La cámara toma fotos y videos de lo que pasa."
+  },
+  {
+   "id": "med-3",
+   "tipo": "unir",
+   "habilidad": "Relacionar medio y sentido",
+   "pregunta": "Une cada medio con cómo recibes noticias.",
+   "parejas": [
+    {
+     "a": "Radio",
+     "dibujo": "📻",
+     "b": "Solo se escucha"
+    },
+    {
+     "a": "Periódico",
+     "dibujo": "📰",
+     "b": "Se lee en papel"
+    },
+    {
+     "a": "Televisión",
+     "dibujo": "📺",
+     "b": "Se ve y escucha"
+    }
+   ],
+   "pista": "Piensa si usas oídos, ojos o ambos sentidos.",
+   "explica": "Cada medio usa distintos sentidos para informar."
+  },
+  {
+   "id": "med-4",
+   "tipo": "completar",
+   "habilidad": "Reconocer partes de noticias",
+   "pregunta": "Completa lo que cuenta una noticia.",
+   "frase": "Una noticia cuenta qué pasó, dónde y ___.",
+   "opciones": [
+    {
+     "texto": "cuánto cuesta"
+    },
+    {
+     "texto": "cuándo"
+    },
+    {
+     "texto": "un chiste"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en el día o la hora del hecho.",
+   "explica": "Toda noticia informa qué pasó, dónde y cuándo."
+  },
+  {
+   "id": "med-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras clave",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🎙"
+   ],
+   "piezas": [
+    "mi",
+    "cró",
+    "fo",
+    "no"
+   ],
+   "pista": "Lo usa el locutor para hablar en la radio.",
+   "explica": "El micrófono recoge la voz para escucharla mejor."
+  },
+  {
+   "id": "med-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar ideas de medios",
+   "pregunta": "Ordena las palabras para formar la oración.",
+   "piezas": [
+    "El",
+    "periódico",
+    "muestra",
+    "un",
+    "titular."
+   ],
+   "pista": "Empieza por el medio que se lee en papel.",
+   "explica": "El periódico presenta cada noticia con un titular."
+  },
+  {
+   "id": "med-7",
+   "tipo": "escoger",
+   "habilidad": "Comparar dos medios",
+   "pregunta": "¿Cómo cuenta el periódico esta misma noticia?",
+   "frase": "En la radio narran un gol con emoción.",
+   "dibujos": [
+    "📻",
+    "⚽"
+   ],
+   "opciones": [
+    {
+     "texto": "Solo con música alta"
+    },
+    {
+     "texto": "Con titular y foto"
+    },
+    {
+     "texto": "Con video en vivo"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Recuerda que en papel no hay sonido ni movimiento.",
+   "explica": "El periódico usa texto y fotos para contar noticias."
+  },
+  {
+   "id": "med-8",
+   "tipo": "completar",
+   "habilidad": "Comparar radio y televisión",
+   "pregunta": "Completa lo que permite la televisión.",
+   "frase": "En televisión, además de oír, puedes ___.",
+   "dibujos": [
+    "📺"
+   ],
+   "opciones": [
+    {
+     "texto": "doblar el papel"
+    },
+    {
+     "texto": "recortar el texto"
+    },
+    {
+     "texto": "ver las imágenes"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa qué sentido usas al mirar una pantalla.",
+   "explica": "La televisión combina sonido e imágenes en movimiento."
+  }
+ ]
+}

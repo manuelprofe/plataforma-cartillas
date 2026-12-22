@@ -1,0 +1,220 @@
+{
+ "tema": "cualidades",
+ "palabras": [
+  {
+   "palabra": "altura",
+   "que": "Cualidad que dice si un sonido es agudo o grave.",
+   "ejemplo": "El pajarito canta con [altura] aguda.",
+   "dibujos": [
+    "🐦"
+   ]
+  },
+  {
+   "palabra": "intensidad",
+   "que": "Cualidad que dice si suena fuerte o suave.",
+   "ejemplo": "El trueno tiene mucha [intensidad].",
+   "dibujos": [
+    "🌩"
+   ]
+  },
+  {
+   "palabra": "timbre",
+   "que": "Cualidad que permite reconocer quién está sonando.",
+   "ejemplo": "Reconozco la guitarra por su [timbre].",
+   "dibujos": [
+    "🎸",
+    "👂"
+   ]
+  },
+  {
+   "palabra": "duración",
+   "que": "Cualidad que dice si un sonido es largo o corto.",
+   "ejemplo": "La sirena tiene larga [duración].",
+   "dibujos": [
+    "📢"
+   ]
+  },
+  {
+   "palabra": "matiz",
+   "que": "Cambios de fuerza al tocar o cantar una música.",
+   "ejemplo": "Cambio el [matiz]: suave y luego fuerte.",
+   "dibujos": [
+    "🔈",
+    "🔊"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cualid-1",
+   "tipo": "escoger",
+   "habilidad": "Distinguir agudo y grave",
+   "pregunta": "¿Cuál animal hace un sonido grave?",
+   "opciones": [
+    {
+     "texto": "El pajarito",
+     "dibujos": [
+      "🐦"
+     ]
+    },
+    {
+     "texto": "El ratón",
+     "dibujos": [
+      "🐭"
+     ]
+    },
+    {
+     "texto": "La vaca",
+     "dibujos": [
+      "🐄"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Grave es como una voz gruesa.",
+   "explica": "El mugido es un sonido grave."
+  },
+  {
+   "id": "cualid-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el timbre",
+   "pregunta": "¿Qué cualidad distingue tiple de tambora?",
+   "dibujos": [
+    "🎸",
+    "🥁"
+   ],
+   "opciones": [
+    {
+     "texto": "Timbre"
+    },
+    {
+     "texto": "Duración"
+    },
+    {
+     "texto": "Altura del techo"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se reconoce cada instrumento sin verlo.",
+   "explica": "Cada fuente sonora tiene su timbre."
+  },
+  {
+   "id": "cualid-3",
+   "tipo": "completar",
+   "habilidad": "Nombrar intensidad",
+   "pregunta": "Completa la frase.",
+   "frase": "Si golpeo más duro, suena más ___.",
+   "dibujos": [
+    "🥁"
+   ],
+   "opciones": [
+    {
+     "texto": "agudo"
+    },
+    {
+     "texto": "fuerte"
+    },
+    {
+     "texto": "corto"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cambia el volumen.",
+   "explica": "Más fuerza produce más intensidad."
+  },
+  {
+   "id": "cualid-4",
+   "tipo": "escoger",
+   "habilidad": "Clasificar un sonido",
+   "pregunta": "¿Cómo suena un pito pequeño?",
+   "opciones": [
+    {
+     "texto": "Grave"
+    },
+    {
+     "texto": "Silencioso"
+    },
+    {
+     "texto": "Agudo"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en una voz finita.",
+   "explica": "Los pitos pequeños suenan agudos."
+  },
+  {
+   "id": "cualid-5",
+   "tipo": "unir",
+   "habilidad": "Unir cualidad y pareja",
+   "pregunta": "Une cada cualidad con sus opuestos.",
+   "parejas": [
+    {
+     "a": "Altura",
+     "dibujo": "🐦",
+     "b": "Agudo o grave"
+    },
+    {
+     "a": "Intensidad",
+     "dibujo": "🔊",
+     "b": "Fuerte o suave"
+    },
+    {
+     "a": "Duración",
+     "dibujo": "⏱",
+     "b": "Largo o corto"
+    }
+   ],
+   "pista": "Cada una describe algo diferente.",
+   "explica": "Las cualidades se oyen en parejas opuestas."
+  },
+  {
+   "id": "cualid-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🔔"
+   ],
+   "piezas": [
+    "tim",
+    "bre"
+   ],
+   "junto": true,
+   "pista": "Es como la huella de cada voz.",
+   "explica": "Cualidad que diferencia las fuentes."
+  },
+  {
+   "id": "cualid-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🐦"
+   ],
+   "piezas": [
+    "a",
+    "gu",
+    "do"
+   ],
+   "junto": true,
+   "pista": "Suena finito, como un pajarito.",
+   "explica": "Sonido alto y finito."
+  },
+  {
+   "id": "cualid-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar por volumen",
+   "pregunta": "Ordena de más suave a más fuerte.",
+   "dibujos": [
+    "🔊"
+   ],
+   "piezas": [
+    "Susurro",
+    "Voz normal",
+    "Grito"
+   ],
+   "pista": "Empieza por lo que casi no se oye.",
+   "explica": "La intensidad va subiendo."
+  }
+ ]
+}

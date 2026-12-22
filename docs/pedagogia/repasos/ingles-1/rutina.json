@@ -1,0 +1,246 @@
+{
+ "tema": "rutina",
+ "palabras": [
+  {
+   "palabra": "take a shower",
+   "que": "Significa bañarte en la ducha para estar limpio.",
+   "ejemplo": "I [take a shower] every day.",
+   "ejemploEs": "Me baño todos los días.",
+   "dibujos": [
+    "🚿",
+    "🧼"
+   ]
+  },
+  {
+   "palabra": "brush my teeth",
+   "que": "Significa cepillarme los dientes para cuidarlos.",
+   "ejemplo": "I [brush my teeth].",
+   "ejemploEs": "Me cepillo los dientes.",
+   "dibujos": [
+    "🪥",
+    "🦷"
+   ]
+  },
+  {
+   "palabra": "wash my hands",
+   "que": "Significa lavarme las manos con agua y jabón.",
+   "ejemplo": "I [wash my hands].",
+   "ejemploEs": "Me lavo las manos.",
+   "dibujos": [
+    "👏",
+    "💧",
+    "🧼"
+   ]
+  },
+  {
+   "palabra": "have breakfast",
+   "que": "Significa desayunar, la primera comida del día.",
+   "ejemplo": "I [have breakfast] with milk.",
+   "ejemploEs": "Desayuno con leche.",
+   "dibujos": [
+    "🥣",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "get dressed",
+   "que": "Significa vestirme, ponerme la ropa.",
+   "ejemplo": "I [get dressed] for school.",
+   "ejemploEs": "Me visto para ir al colegio.",
+   "dibujos": [
+    "👕",
+    "🏫"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "rutina-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el baño",
+   "pregunta": "¿Cuál es «take a shower»?",
+   "opciones": [
+    {
+     "texto": "Have breakfast",
+     "dibujos": [
+      "🥣"
+     ]
+    },
+    {
+     "texto": "Take a shower",
+     "dibujos": [
+      "🚿"
+     ]
+    },
+    {
+     "texto": "Get dressed",
+     "dibujos": [
+      "👕"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en dónde cae agua sobre ti.",
+   "explica": "Take a shower es bañarse en la ducha."
+  },
+  {
+   "id": "rutina-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el cepillado",
+   "pregunta": "¿Qué haces con este cepillo?",
+   "dibujos": [
+    "🪥"
+   ],
+   "opciones": [
+    {
+     "texto": "I brush my teeth."
+    },
+    {
+     "texto": "I wash my hands."
+    },
+    {
+     "texto": "I have breakfast."
+    }
+   ],
+   "correcta": 0,
+   "pista": "El cepillo pequeño limpia la boca.",
+   "explica": "Con ese cepillo te cepillas los dientes."
+  },
+  {
+   "id": "rutina-3",
+   "tipo": "completar",
+   "habilidad": "Completar con hands",
+   "pregunta": "Completa lo que haces antes de comer.",
+   "dibujos": [
+    "🧼",
+    "💧"
+   ],
+   "frase": "I wash my ___.",
+   "opciones": [
+    {
+     "texto": "teeth"
+    },
+    {
+     "texto": "shower"
+    },
+    {
+     "texto": "hands"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Con ellas agarras la cuchara.",
+   "explica": "Las manos son hands."
+  },
+  {
+   "id": "rutina-4",
+   "tipo": "completar",
+   "habilidad": "Completar la comida",
+   "pregunta": "Completa la frase de la mañana.",
+   "dibujos": [
+    "🥣",
+    "🥛"
+   ],
+   "frase": "I have ___.",
+   "opciones": [
+    {
+     "texto": "shower"
+    },
+    {
+     "texto": "breakfast"
+    },
+    {
+     "texto": "dressed"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es la primera comida del día.",
+   "explica": "Have breakfast significa desayunar."
+  },
+  {
+   "id": "rutina-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar wash",
+   "pregunta": "Arma la palabra que significa lavar.",
+   "dibujos": [
+    "💧",
+    "🧼"
+   ],
+   "piezas": [
+    "w",
+    "a",
+    "s",
+    "h"
+   ],
+   "junto": true,
+   "pista": "Empieza con la letra de «water».",
+   "explica": "Wash significa lavar."
+  },
+  {
+   "id": "rutina-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar una oración",
+   "pregunta": "Ordena: «Me cepillo los dientes».",
+   "dibujos": [
+    "🪥",
+    "🦷"
+   ],
+   "piezas": [
+    "I",
+    "brush",
+    "my",
+    "teeth."
+   ],
+   "pista": "Primero quién, después qué hace.",
+   "explica": "La oración es I brush my teeth."
+  },
+  {
+   "id": "rutina-7",
+   "tipo": "unir",
+   "habilidad": "Unir acción y cosa",
+   "pregunta": "Une cada acción con su significado.",
+   "parejas": [
+    {
+     "a": "Take a shower",
+     "b": "Bañarme",
+     "dibujo": "🚿"
+    },
+    {
+     "a": "Brush my teeth",
+     "b": "Cepillarme",
+     "dibujo": "🪥"
+    },
+    {
+     "a": "Get dressed",
+     "b": "Vestirme",
+     "dibujo": "👕"
+    }
+   ],
+   "pista": "Mira el dibujo de cada acción.",
+   "explica": "Cada acción en inglés tiene su significado."
+  },
+  {
+   "id": "rutina-8",
+   "tipo": "escoger",
+   "habilidad": "Elegir por cuidado",
+   "pregunta": "Tus manos tienen tierra. ¿Qué haces?",
+   "dibujos": [
+    "✋",
+    "🌱"
+   ],
+   "opciones": [
+    {
+     "texto": "I wash my hands."
+    },
+    {
+     "texto": "I brush my teeth."
+    },
+    {
+     "texto": "I have breakfast."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué limpia esa parte.",
+   "explica": "Las manos sucias se lavan."
+  }
+ ]
+}

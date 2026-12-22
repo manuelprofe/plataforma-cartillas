@@ -1,0 +1,273 @@
+{
+ "tema": "gestos",
+ "palabras": [
+  {
+   "palabra": "silencio",
+   "que": "Momento sin ruido ni voces para poder escuchar mejor.",
+   "ejemplo": "El gesto pide [silencio] en la escuela.",
+   "dibujos": [
+    "🤫",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "saludar",
+   "que": "Decir hola con la mano o con palabras amables.",
+   "ejemplo": "Muevo la mano para [saludar] al amigo.",
+   "dibujos": [
+    "👋",
+    "👦"
+   ]
+  },
+  {
+   "palabra": "alto",
+   "que": "Señal que avisa que debes detenerte y esperar.",
+   "ejemplo": "La señal roja pide hacer [alto].",
+   "dibujos": [
+    "🛑"
+   ]
+  },
+  {
+   "palabra": "contento",
+   "que": "Estado de alegría que se nota en una sonrisa.",
+   "ejemplo": "El niño está [contento] con su regalo.",
+   "dibujos": [
+    "👦",
+    "😊",
+    "🎁"
+   ]
+  },
+  {
+   "palabra": "triste",
+   "que": "Sentimiento de pena que a veces trae lágrimas.",
+   "ejemplo": "La niña se siente [triste] hoy.",
+   "dibujos": [
+    "👧",
+    "😢"
+   ]
+  },
+  {
+   "palabra": "enojado",
+   "que": "Sentimiento de rabia que arruga las cejas.",
+   "ejemplo": "El rostro muestra que está [enojado].",
+   "dibujos": [
+    "😠"
+   ]
+  },
+  {
+   "palabra": "prohibido",
+   "que": "Aviso de que algo no se puede hacer ahí.",
+   "ejemplo": "Esta señal indica que está [prohibido] pasar.",
+   "dibujos": [
+    "🚫"
+   ]
+  },
+  {
+   "palabra": "baño",
+   "que": "Cuarto de la escuela para lavarse las manos.",
+   "ejemplo": "Esa señal indica dónde queda el [baño].",
+   "dibujos": [
+    "🚻"
+   ]
+  },
+  {
+   "palabra": "niños cruzando",
+   "que": "Aviso de que hay escolares pasando por la calle.",
+   "ejemplo": "La señal amarilla avisa [niños cruzando].",
+   "dibujos": [
+    "🚸"
+   ]
+  },
+  {
+   "palabra": "semáforo",
+   "que": "Poste con luces de colores que ordena el paso.",
+   "ejemplo": "El [semáforo] guía a los carros.",
+   "dibujos": [
+    "🚦",
+    "🚗"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "gest-1",
+   "tipo": "escoger",
+   "habilidad": "Interpretar un gesto",
+   "pregunta": "¿Qué pide este gesto con el dedo?",
+   "dibujos": [
+    "🤫"
+   ],
+   "opciones": [
+    {
+     "texto": "Hacer silencio"
+    },
+    {
+     "texto": "Correr rápido"
+    },
+    {
+     "texto": "Saltar alto"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Pon el dedo en tu boca y piensa.",
+   "explica": "El dedo en la boca pide no hablar."
+  },
+  {
+   "id": "gest-2",
+   "tipo": "escoger",
+   "habilidad": "Leer señales escolares",
+   "pregunta": "¿Cuál señal avisa que hay niños cruzando?",
+   "opciones": [
+    {
+     "texto": "Señal 1",
+     "dibujos": [
+      "🚻"
+     ]
+    },
+    {
+     "texto": "Señal 2",
+     "dibujos": [
+      "🚸"
+     ]
+    },
+    {
+     "texto": "Señal 3",
+     "dibujos": [
+      "🚫"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la señal donde caminan dos pequeños.",
+   "explica": "Esa señal alerta a carros cerca del colegio."
+  },
+  {
+   "id": "gest-3",
+   "tipo": "completar",
+   "habilidad": "Leer el semáforo",
+   "pregunta": "Completa lo que dice la luz verde.",
+   "frase": "Con la luz verde puedes ___.",
+   "dibujos": [
+    "🚦",
+    "🟢"
+   ],
+   "opciones": [
+    {
+     "texto": "parar"
+    },
+    {
+     "texto": "pasar"
+    },
+    {
+     "texto": "dormir"
+    }
+   ],
+   "correcta": 1,
+   "pista": "El rojo detiene y el verde deja avanzar.",
+   "explica": "La luz verde avisa que ya puedes cruzar."
+  },
+  {
+   "id": "gest-4",
+   "tipo": "unir",
+   "habilidad": "Reconocer emociones",
+   "pregunta": "Une cada cara con cómo se siente.",
+   "parejas": [
+    {
+     "a": "Sonrisa grande",
+     "dibujo": "😊",
+     "b": "está contento"
+    },
+    {
+     "a": "Lágrima en el ojo",
+     "dibujo": "😢",
+     "b": "está triste"
+    },
+    {
+     "a": "Cejas arrugadas",
+     "dibujo": "😠",
+     "b": "está enojado"
+    }
+   ],
+   "pista": "Mira los ojos y la boca en cada cara.",
+   "explica": "Nuestra cara expresa lo que sentimos sin hablar."
+  },
+  {
+   "id": "gest-5",
+   "tipo": "escoger",
+   "habilidad": "Interpretar según contexto",
+   "pregunta": "En clase, ¿qué dice levantar la mano?",
+   "frase": "La profe pregunta y tú alzas la mano.",
+   "dibujos": [
+    "🙋",
+    "🏫"
+   ],
+   "opciones": [
+    {
+     "texto": "Saludas de lejos"
+    },
+    {
+     "texto": "Pides silencio"
+    },
+    {
+     "texto": "Pides la palabra"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa qué haces cuando quieres responder en clase.",
+   "explica": "En el salón, alzar la mano pide turno."
+  },
+  {
+   "id": "gest-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre de este gesto.",
+   "dibujos": [
+    "👋"
+   ],
+   "piezas": [
+    "sa",
+    "lu",
+    "do"
+   ],
+   "pista": "Lo haces con la mano al llegar.",
+   "explica": "Es una forma amable de decir hola."
+  },
+  {
+   "id": "gest-7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre de esta señal.",
+   "dibujos": [
+    "🚦"
+   ],
+   "piezas": [
+    "se",
+    "má",
+    "fo",
+    "ro"
+   ],
+   "pista": "Tiene luces roja, amarilla y verde.",
+   "explica": "Ordena el paso de carros y personas."
+  },
+  {
+   "id": "gest-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena las palabras para leer la regla.",
+   "dibujos": [
+    "🚦",
+    "🔴"
+   ],
+   "piezas": [
+    "El",
+    "rojo",
+    "dice",
+    "pare."
+   ],
+   "pista": "Empieza por la mayúscula y termina con punto.",
+   "explica": "En el semáforo, el rojo indica detenerse."
+  }
+ ]
+}

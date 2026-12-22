@@ -1,0 +1,296 @@
+{
+ "tema": "imagen",
+ "palabras": [
+  {
+   "palabra": "historieta",
+   "que": "Es un relato contado con cuadros dibujados y diálogos cortos.",
+   "ejemplo": "Leo [una historieta] sobre un gato muy curioso.",
+   "dibujos": [
+    "📖",
+    "🐱",
+    "💬"
+   ]
+  },
+  {
+   "palabra": "viñeta",
+   "que": "Es cada cuadro que muestra una escena de la narración.",
+   "ejemplo": "En la primera [viñeta] el perro corre feliz.",
+   "dibujos": [
+    "🖼",
+    "🐕",
+    "😄"
+   ]
+  },
+  {
+   "palabra": "globo",
+   "que": "Es la nube donde aparece lo que dice un personaje.",
+   "ejemplo": "El [globo] muestra el saludo del niño.",
+   "dibujos": [
+    "💬",
+    "👋",
+    "👦"
+   ]
+  },
+  {
+   "palabra": "afiche",
+   "que": "Es un cartel con imagen y mensaje corto que avisa algo.",
+   "ejemplo": "Pegaron [un afiche] para anunciar el concierto escolar.",
+   "dibujos": [
+    "🪧",
+    "🎸",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "fotografía",
+   "que": "Es una imagen tomada con cámara que guarda un momento.",
+   "ejemplo": "Tomé [una fotografía] de las montañas al amanecer.",
+   "dibujos": [
+    "📷",
+    "🏔",
+    "🌅"
+   ]
+  },
+  {
+   "palabra": "canción",
+   "que": "Es una obra con música y palabras para cantar.",
+   "ejemplo": "Cantamos [una canción] alegre con guitarra y tambor.",
+   "dibujos": [
+    "🎶",
+    "🎸",
+    "🥁"
+   ]
+  },
+  {
+   "palabra": "letra",
+   "que": "Son las palabras escritas que se cantan con la música.",
+   "ejemplo": "Leímos [la letra] de la canción del pájaro.",
+   "dibujos": [
+    "📝",
+    "🎵",
+    "🐦"
+   ]
+  },
+  {
+   "palabra": "título",
+   "que": "Es el nombre corto que presenta de qué trata un texto.",
+   "ejemplo": "El afiche lleva [el título]: Feria de frutas.",
+   "dibujos": [
+    "🪧",
+    "🍎",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "semilla",
+   "que": "Es el grano pequeño del cual nace una planta nueva.",
+   "ejemplo": "Planté [una semilla] para que nazca un girasol.",
+   "dibujos": [
+    "🌱",
+    "🌻"
+   ]
+  },
+  {
+   "palabra": "agua",
+   "que": "Es el líquido transparente que necesitan las plantas para vivir.",
+   "ejemplo": "La planta crece sana cuando recibe [agua] y sol.",
+   "dibujos": [
+    "🌱",
+    "💧",
+    "☀"
+   ]
+  },
+  {
+   "palabra": "flor",
+   "que": "Es la parte colorida que brota en muchas plantas.",
+   "ejemplo": "Una abeja visitó [la flor] amarilla.",
+   "dibujos": [
+    "🐝",
+    "🌻"
+   ]
+  },
+  {
+   "palabra": "color",
+   "que": "Es el tono que ves en objetos, dibujos y paisajes.",
+   "ejemplo": "Pinté la mariposa con mucho [color].",
+   "dibujos": [
+    "🎨",
+    "🦋"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "img-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Reconocer palabras clave",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🪧"
+   ],
+   "piezas": [
+    "a",
+    "fi",
+    "che"
+   ],
+   "pista": "Cartel con dibujo y mensaje corto para avisar.",
+   "explica": "Un afiche combina imagen y texto corto para anunciar algo."
+  },
+  {
+   "id": "img-2",
+   "tipo": "escoger",
+   "habilidad": "Leer elementos de historietas",
+   "pregunta": "¿Dónde va lo que dice un personaje?",
+   "frase": "En la historieta el gato dice: ¡Hola!",
+   "dibujos": [
+    "📖",
+    "🐱"
+   ],
+   "opciones": [
+    {
+     "texto": "En un globo",
+     "dibujos": [
+      "💬"
+     ]
+    },
+    {
+     "texto": "En una semilla",
+     "dibujos": [
+      "🌱"
+     ]
+    },
+    {
+     "texto": "En un mapa",
+     "dibujos": [
+      "🗺"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene forma de nube sobre quien habla.",
+   "explica": "El globo guarda las palabras que pronuncia cada personaje."
+  },
+  {
+   "id": "img-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer tipos de texto",
+   "pregunta": "¿Qué texto avisa un evento con imagen?",
+   "frase": "Tiene título grande, dibujo y mensaje corto.",
+   "opciones": [
+    {
+     "texto": "Una canción"
+    },
+    {
+     "texto": "Un afiche"
+    },
+    {
+     "texto": "Un diccionario"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Se pega en la pared para informar a todos.",
+   "explica": "El afiche usa título, imagen y mensaje corto para avisar."
+  },
+  {
+   "id": "img-4",
+   "tipo": "completar",
+   "habilidad": "Distinguir imagen y texto",
+   "pregunta": "Completa la oración sobre la canción.",
+   "frase": "Una canción tiene música y una ___.",
+   "dibujos": [
+    "🎵",
+    "🎶"
+   ],
+   "opciones": [
+    {
+     "texto": "viñeta"
+    },
+    {
+     "texto": "cámara"
+    },
+    {
+     "texto": "letra"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Son las palabras escritas que puedes cantar.",
+   "explica": "La letra reúne las palabras que acompañan la música."
+  },
+  {
+   "id": "img-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar vocabulario del tema",
+   "pregunta": "Arma el nombre de lo que siembras.",
+   "dibujos": [
+    "🌱"
+   ],
+   "piezas": [
+    "se",
+    "mi",
+    "lla"
+   ],
+   "pista": "Es el grano que siembras antes del brote.",
+   "explica": "Una semilla guarda el inicio de una nueva planta."
+  },
+  {
+   "id": "img-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una secuencia",
+   "pregunta": "Ordena los pasos para tener una flor.",
+   "piezas": [
+    "Siembra",
+    "Riega",
+    "Crece",
+    "Florece"
+   ],
+   "pista": "Empieza poniendo la semilla y acaba al abrirse.",
+   "explica": "Primero siembras, luego riegas, la planta crece y florece."
+  },
+  {
+   "id": "img-7",
+   "tipo": "unir",
+   "habilidad": "Relacionar imagen y propósito",
+   "pregunta": "Une cada formato con lo que usa.",
+   "parejas": [
+    {
+     "a": "Historieta",
+     "dibujo": "💬",
+     "b": "Viñetas y globos."
+    },
+    {
+     "a": "Afiche",
+     "dibujo": "🪧",
+     "b": "Aviso con título."
+    },
+    {
+     "a": "Fotografía",
+     "dibujo": "📷",
+     "b": "Guarda un momento."
+    }
+   ],
+   "pista": "Piensa para qué sirve cada formato visual.",
+   "explica": "Cada formato combina imágenes y texto con un propósito."
+  },
+  {
+   "id": "img-8",
+   "tipo": "ordenar",
+   "habilidad": "Escribir desde una foto",
+   "pregunta": "Mira la foto y ordena lo que pasa.",
+   "dibujos": [
+    "👧",
+    "💧",
+    "🌻"
+   ],
+   "piezas": [
+    "La niña",
+    "riega",
+    "el girasol",
+    "con agua."
+   ],
+   "pista": "Describe quién aparece, qué hace y con qué.",
+   "explica": "Una fotografía te ayuda a escribir una oración clara."
+  }
+ ]
+}

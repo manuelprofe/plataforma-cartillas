@@ -1,0 +1,253 @@
+{
+ "tema": "hogar",
+ "palabras": [
+  {
+   "palabra": "bed",
+   "que": "Es la cama, donde duermes.",
+   "ejemplo": "I sleep in my [bed].",
+   "ejemploEs": "Duermo en mi cama.",
+   "dibujos": [
+    "😴",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "sofa",
+   "que": "Es el sofá, una silla grande y suave.",
+   "ejemplo": "The cat is on the [sofa].",
+   "ejemploEs": "El gato está en el sofá.",
+   "dibujos": [
+    "🐈",
+    "🛋"
+   ]
+  },
+  {
+   "palabra": "TV",
+   "que": "Es el televisor, donde ves programas.",
+   "ejemplo": "The [TV] is in the living room.",
+   "ejemploEs": "El televisor está en la sala.",
+   "dibujos": [
+    "📺",
+    "🛋"
+   ]
+  },
+  {
+   "palabra": "radio",
+   "que": "Es el radio, donde oyes música y noticias.",
+   "ejemplo": "Grandpa listens to the [radio].",
+   "ejemploEs": "El abuelo escucha el radio.",
+   "dibujos": [
+    "👴",
+    "📻"
+   ]
+  },
+  {
+   "palabra": "shower",
+   "que": "Es la ducha, donde te bañas.",
+   "ejemplo": "The [shower] is in the bathroom.",
+   "ejemploEs": "La ducha está en el baño.",
+   "dibujos": [
+    "🚿"
+   ]
+  },
+  {
+   "palabra": "lights",
+   "que": "Son las luces que alumbran la casa.",
+   "ejemplo": "Turn off the [lights].",
+   "ejemploEs": "Apaga las luces.",
+   "dibujos": [
+    "✋",
+    "💡"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "hogar-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la cama",
+   "pregunta": "¿Cuál es «bed»?",
+   "opciones": [
+    {
+     "texto": "Bed",
+     "dibujos": [
+      "🛏"
+     ]
+    },
+    {
+     "texto": "Sofa",
+     "dibujos": [
+      "🛋"
+     ]
+    },
+    {
+     "texto": "Shower",
+     "dibujos": [
+      "🚿"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Allí duermes toda la noche.",
+   "explica": "Bed es la cama."
+  },
+  {
+   "id": "hogar-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el radio",
+   "pregunta": "¿Cuál es «radio»?",
+   "opciones": [
+    {
+     "texto": "TV",
+     "dibujos": [
+      "📺"
+     ]
+    },
+    {
+     "texto": "Lights",
+     "dibujos": [
+      "💡"
+     ]
+    },
+    {
+     "texto": "Radio",
+     "dibujos": [
+      "📻"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se oye, pero no muestra imágenes.",
+   "explica": "Radio es el radio."
+  },
+  {
+   "id": "hogar-3",
+   "tipo": "completar",
+   "habilidad": "Completar el baño",
+   "pregunta": "Completa: en el baño te mojas.",
+   "dibujos": [
+    "🛁",
+    "💧"
+   ],
+   "frase": "There is a ___ in my bathroom.",
+   "opciones": [
+    {
+     "texto": "sofa"
+    },
+    {
+     "texto": "shower"
+    },
+    {
+     "texto": "radio"
+    }
+   ],
+   "correcta": 1,
+   "pista": "De ahí cae agua para bañarte.",
+   "explica": "Shower es la ducha."
+  },
+  {
+   "id": "hogar-4",
+   "tipo": "completar",
+   "habilidad": "Completar la alcoba",
+   "pregunta": "Completa: en tu alcoba duermes.",
+   "dibujos": [
+    "🛏"
+   ],
+   "frase": "There is a ___ in my bedroom.",
+   "opciones": [
+    {
+     "texto": "bed"
+    },
+    {
+     "texto": "shower"
+    },
+    {
+     "texto": "car"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene almohada y cobija.",
+   "explica": "Bed es la cama."
+  },
+  {
+   "id": "hogar-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar sofa",
+   "pregunta": "Arma la palabra que significa sofá.",
+   "dibujos": [
+    "🛋"
+   ],
+   "piezas": [
+    "s",
+    "o",
+    "f",
+    "a"
+   ],
+   "junto": true,
+   "pista": "Suena casi igual que en español.",
+   "explica": "En inglés sofa no lleva tilde."
+  },
+  {
+   "id": "hogar-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar There is",
+   "pregunta": "Ordena: «Hay una cama en mi alcoba».",
+   "dibujos": [
+    "🛏"
+   ],
+   "piezas": [
+    "There is",
+    "a bed",
+    "in my",
+    "bedroom."
+   ],
+   "pista": "«Hay una» va al comienzo.",
+   "explica": "There is a bed in my bedroom."
+  },
+  {
+   "id": "hogar-7",
+   "tipo": "unir",
+   "habilidad": "Unir cosa y acción",
+   "pregunta": "Une cada cosa con lo que haces.",
+   "parejas": [
+    {
+     "a": "Bed",
+     "b": "I sleep."
+    },
+    {
+     "a": "TV",
+     "b": "I watch shows."
+    },
+    {
+     "a": "Shower",
+     "b": "I wash."
+    }
+   ],
+   "pista": "Piensa para qué sirve cada una.",
+   "explica": "Cada objeto de la casa tiene un uso."
+  },
+  {
+   "id": "hogar-8",
+   "tipo": "escoger",
+   "habilidad": "Decir dónde está",
+   "pregunta": "¿Dónde está el televisor normalmente?",
+   "dibujos": [
+    "📺"
+   ],
+   "opciones": [
+    {
+     "texto": "In the shower."
+    },
+    {
+     "texto": "Under the bed."
+    },
+    {
+     "texto": "In the living room."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es donde la familia se sienta junta.",
+   "explica": "El televisor suele estar en la sala."
+  }
+ ]
+}

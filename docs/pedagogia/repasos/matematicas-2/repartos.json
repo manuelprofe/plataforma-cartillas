@@ -1,0 +1,296 @@
+{
+ "tema": "repartos",
+ "palabras": [
+  {
+   "palabra": "tabla del 6",
+   "que": "Son las multiplicaciones en las que sumas grupos de seis.",
+   "ejemplo": "Hay [6 × 3 = 18] manzanas.",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "tabla del 7",
+   "que": "Son las multiplicaciones donde cuentas grupos de siete.",
+   "ejemplo": "Hay [7 × 2 = 14] girasoles.",
+   "dibujos": [
+    "🌻",
+    "🌻"
+   ]
+  },
+  {
+   "palabra": "tabla del 8",
+   "que": "Son las multiplicaciones en las que sumas de ocho en ocho.",
+   "ejemplo": "Hay [8 × 4 = 32] fresas.",
+   "dibujos": [
+    "🍓",
+    "🍓",
+    "🍓",
+    "🍓"
+   ]
+  },
+  {
+   "palabra": "tabla del 9",
+   "que": "Son las multiplicaciones donde cuentas grupos de nueve.",
+   "ejemplo": "Hay [9 × 3 = 27] naranjas.",
+   "dibujos": [
+    "🍊",
+    "🍊",
+    "🍊"
+   ]
+  },
+  {
+   "palabra": "repartir",
+   "que": "Es dar una cantidad en grupos iguales entre varios.",
+   "ejemplo": "Voy a [repartir] seis galletas entre dos niños.",
+   "dibujos": [
+    "🍪",
+    "👦",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "partes iguales",
+   "que": "Son grupos que tienen exactamente la misma cantidad.",
+   "ejemplo": "Dos niñas reciben peras en [partes iguales].",
+   "dibujos": [
+    "👧",
+    "🍐",
+    "👧",
+    "🍐"
+   ]
+  },
+  {
+   "palabra": "¿qué falta?",
+   "que": "Es buscar el número o signo escondido en una operación.",
+   "ejemplo": "Busco las galletas: [___] + 5 = 12.",
+   "dibujos": [
+    "🔍",
+    "🍪"
+   ]
+  },
+  {
+   "palabra": "cambiar el orden",
+   "que": "Es mover los números de lugar sin variar el resultado.",
+   "ejemplo": "Cuento rosas: [6 × 7 = 7 × 6].",
+   "dibujos": [
+    "🌹",
+    "🌹"
+   ]
+  },
+  {
+   "palabra": "más",
+   "que": "Es la palabra y el signo que indican sumar cantidades.",
+   "ejemplo": "Tres gatos [más] dos gatos son cinco.",
+   "dibujos": [
+    "🐈",
+    "➕",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "veces",
+   "que": "Indica cuántas agrupaciones iguales se repiten al multiplicar.",
+   "ejemplo": "Tres [veces] dos bananos son seis bananos.",
+   "dibujos": [
+    "🍌",
+    "🍌",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "dividir",
+   "que": "Es repartir un total en grupos del mismo tamaño.",
+   "ejemplo": "Vamos a [dividir] ocho dulces en dos frascos.",
+   "dibujos": [
+    "🍬",
+    "🫙",
+    "🫙"
+   ]
+  },
+  {
+   "palabra": "a cada uno",
+   "que": "Indica cuánto recibe una persona al hacer un reparto igual.",
+   "ejemplo": "Reparto un libro [a cada uno].",
+   "dibujos": [
+    "👦",
+    "📘",
+    "👧",
+    "📘"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "rep_1",
+   "tipo": "escoger",
+   "habilidad": "Usar tabla del 6",
+   "pregunta": "¿Cuántas manzanas hay en total?",
+   "frase": "Hay 6 cajas con 4 manzanas.",
+   "dibujos": [
+    "📦",
+    "🍎"
+   ],
+   "opciones": [
+    {
+     "texto": "18 manzanas"
+    },
+    {
+     "texto": "24 manzanas"
+    },
+    {
+     "texto": "20 manzanas"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta de cuatro en cuatro seis veces.",
+   "explica": "Seis por cuatro es igual a veinticuatro."
+  },
+  {
+   "id": "rep_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma la acción que muestra el dibujo.",
+   "dibujos": [
+    "🍪",
+    "👦",
+    "👧"
+   ],
+   "piezas": [
+    "re",
+    "par",
+    "tir"
+   ],
+   "pista": "Significa dar una cantidad igual a cada amigo.",
+   "explica": "Es dar una cantidad en partes iguales entre varios."
+  },
+  {
+   "id": "rep_3",
+   "tipo": "completar",
+   "habilidad": "Hallar número que falta",
+   "pregunta": "¿Qué número completa esta suma?",
+   "frase": "___ + 5 = 12",
+   "opciones": [
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "7"
+    },
+    {
+     "texto": "8"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta desde cinco hasta llegar a doce.",
+   "explica": "Siete más cinco da doce en total."
+  },
+  {
+   "id": "rep_4",
+   "tipo": "escoger",
+   "habilidad": "Repartir en partes iguales",
+   "pregunta": "¿Cuántas galletas le tocan a cada niño?",
+   "frase": "Reparto 12 galletas entre 3 niños por igual.",
+   "dibujos": [
+    "🍪",
+    "👦",
+    "👧",
+    "👦"
+   ],
+   "opciones": [
+    {
+     "texto": "4 galletas"
+    },
+    {
+     "texto": "3 galletas"
+    },
+    {
+     "texto": "6 galletas"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué número por tres da doce.",
+   "explica": "Tres grupos de cuatro galletas suman doce."
+  },
+  {
+   "id": "rep_5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra matemática",
+   "pregunta": "Arma el nombre de esta operación.",
+   "dibujos": [
+    "➗"
+   ],
+   "piezas": [
+    "di",
+    "vi",
+    "dir"
+   ],
+   "pista": "Es la operación de repartir en grupos iguales.",
+   "explica": "Es separar un total en grupos con igual cantidad."
+  },
+  {
+   "id": "rep_6",
+   "tipo": "unir",
+   "habilidad": "Cambiar el orden",
+   "pregunta": "Une cada multiplicación con su equivalente.",
+   "parejas": [
+    {
+     "a": "6 × 7",
+     "dibujo": "🍎",
+     "b": "7 × 6 = 42"
+    },
+    {
+     "a": "8 × 3",
+     "dibujo": "🍓",
+     "b": "3 × 8 = 24"
+    },
+    {
+     "a": "9 × 4",
+     "dibujo": "🍊",
+     "b": "4 × 9 = 36"
+    }
+   ],
+   "pista": "Cambiar el orden no cambia el resultado final.",
+   "explica": "En una multiplicación, el orden no cambia el resultado."
+  },
+  {
+   "id": "rep_7",
+   "tipo": "completar",
+   "habilidad": "Hallar signo que falta",
+   "pregunta": "¿Qué signo hace verdadera la operación?",
+   "frase": "4 ___ 3 = 12",
+   "opciones": [
+    {
+     "texto": "+"
+    },
+    {
+     "texto": "−"
+    },
+    {
+     "texto": "×"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Prueba sumar, restar o repetir cuatro tres veces.",
+   "explica": "Cuatro veces tres es igual a doce."
+  },
+  {
+   "id": "rep_8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar tabla del 9",
+   "pregunta": "Ordena de menor a mayor estos resultados.",
+   "piezas": [
+    "9 × 2 = 18",
+    "9 × 3 = 27",
+    "9 × 4 = 36",
+    "9 × 5 = 45"
+   ],
+   "pista": "Empieza por el número más pequeño y suma nueve.",
+   "explica": "La tabla del nueve sube de nueve en nueve."
+  }
+ ]
+}

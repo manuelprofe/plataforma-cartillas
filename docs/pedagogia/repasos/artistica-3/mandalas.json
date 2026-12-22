@@ -1,0 +1,220 @@
+{
+ "tema": "mandalas",
+ "palabras": [
+  {
+   "palabra": "mandala",
+   "que": "Diseño redondo que se organiza alrededor de un centro.",
+   "ejemplo": "Coloreo un [mandala] desde el centro.",
+   "dibujos": [
+    "⭕",
+    "🖍"
+   ]
+  },
+  {
+   "palabra": "simetría radial",
+   "que": "Cuando las partes se repiten alrededor de un centro.",
+   "ejemplo": "La flor tiene [simetría radial].",
+   "dibujos": [
+    "🌼"
+   ]
+  },
+  {
+   "palabra": "eje de simetría",
+   "que": "Línea que parte una figura en mitades que coinciden.",
+   "ejemplo": "La mariposa tiene un [eje de simetría].",
+   "dibujos": [
+    "🦋"
+   ]
+  },
+  {
+   "palabra": "división circular",
+   "que": "Repartir un círculo en partes iguales.",
+   "ejemplo": "La pizza muestra una [división circular].",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "patrón radial",
+   "que": "Forma que se repite saliendo desde el centro.",
+   "ejemplo": "Los rayos del sol hacen un [patrón radial].",
+   "dibujos": [
+    "🌞"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "mandal-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer simetría radial",
+   "pregunta": "¿Cuál se organiza desde un centro?",
+   "opciones": [
+    {
+     "texto": "La flor",
+     "dibujos": [
+      "🌼"
+     ]
+    },
+    {
+     "texto": "El ladrillo",
+     "dibujos": [
+      "🧱"
+     ]
+    },
+    {
+     "texto": "La escalera",
+     "dibujos": [
+      "🪜"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca pétalos que salen de un punto.",
+   "explica": "Los pétalos giran alrededor del centro."
+  },
+  {
+   "id": "mandal-2",
+   "tipo": "escoger",
+   "habilidad": "Dividir en cuartos",
+   "pregunta": "Partes el círculo en cuartos. ¿Cuántas partes?",
+   "dibujos": [
+    "⭕"
+   ],
+   "opciones": [
+    {
+     "texto": "Tres"
+    },
+    {
+     "texto": "Cuatro"
+    },
+    {
+     "texto": "Ocho"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La palabra cuarto da la clave.",
+   "explica": "Cuartos son cuatro partes iguales."
+  },
+  {
+   "id": "mandal-3",
+   "tipo": "completar",
+   "habilidad": "Nombrar el eje",
+   "pregunta": "Completa la frase.",
+   "frase": "El eje de simetría deja dos mitades ___.",
+   "opciones": [
+    {
+     "texto": "distintas"
+    },
+    {
+     "texto": "torcidas"
+    },
+    {
+     "texto": "iguales"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Imagina que doblas por la línea.",
+   "explica": "Al doblar por el eje coinciden."
+  },
+  {
+   "id": "mandal-4",
+   "tipo": "escoger",
+   "habilidad": "Calcular sectores",
+   "pregunta": "Cada cuarto tiene 3 pétalos. ¿Total?",
+   "dibujos": [
+    "🌸"
+   ],
+   "opciones": [
+    {
+     "texto": "12"
+    },
+    {
+     "texto": "7"
+    },
+    {
+     "texto": "9"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Suma tres en cada una de cuatro.",
+   "explica": "Cuatro por tres es doce."
+  },
+  {
+   "id": "mandal-5",
+   "tipo": "unir",
+   "habilidad": "Unir fracción y partes",
+   "pregunta": "Une cada división con su fracción.",
+   "parejas": [
+    {
+     "a": "En 2 partes",
+     "dibujo": "➗",
+     "b": "Medios"
+    },
+    {
+     "a": "En 3 partes",
+     "dibujo": "🔺",
+     "b": "Tercios"
+    },
+    {
+     "a": "En 4 partes",
+     "dibujo": "🟦",
+     "b": "Cuartos"
+    }
+   ],
+   "pista": "El nombre cuenta las partes iguales.",
+   "explica": "La fracción depende de cuántas partes haya."
+  },
+  {
+   "id": "mandal-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⭕"
+   ],
+   "piezas": [
+    "cír",
+    "cu",
+    "lo"
+   ],
+   "junto": true,
+   "pista": "Es redondo y sin esquinas.",
+   "explica": "Figura redonda sin lados rectos ni puntas."
+  },
+  {
+   "id": "mandal-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎯"
+   ],
+   "piezas": [
+    "cen",
+    "tro"
+   ],
+   "junto": true,
+   "pista": "Desde allí salen los rayos.",
+   "explica": "Punto que está en la mitad."
+  },
+  {
+   "id": "mandal-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos",
+   "pregunta": "Ordena cómo haces tu mandala.",
+   "dibujos": [
+    "⭕",
+    "🖍"
+   ],
+   "piezas": [
+    "Marco,",
+    "divido,",
+    "dibujo",
+    "y coloreo."
+   ],
+   "pista": "El centro se define antes de decorar.",
+   "explica": "Primero la base y al final el color."
+  }
+ ]
+}

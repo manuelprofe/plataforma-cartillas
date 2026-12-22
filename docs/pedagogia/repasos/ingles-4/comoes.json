@@ -1,0 +1,277 @@
+{
+ "tema": "comoes",
+ "palabras": [
+  {
+   "palabra": "tall",
+   "que": "Significa alto de estatura.",
+   "ejemplo": "My uncle is [tall].",
+   "ejemploEs": "Mi tío es alto.",
+   "dibujos": [
+    "👨"
+   ]
+  },
+  {
+   "palabra": "short",
+   "que": "Significa bajo de estatura.",
+   "ejemplo": "My little sister is [short].",
+   "ejemploEs": "Mi hermanita es bajita.",
+   "dibujos": [
+    "👧"
+   ]
+  },
+  {
+   "palabra": "curly",
+   "que": "Significa crespo, con rizos.",
+   "ejemplo": "He has [curly] hair.",
+   "ejemploEs": "Él tiene el pelo crespo.",
+   "dibujos": [
+    "👦",
+    "🦱"
+   ]
+  },
+  {
+   "palabra": "nice",
+   "que": "Significa amable o buena persona.",
+   "ejemplo": "Ana is very [nice].",
+   "ejemploEs": "Ana es muy amable.",
+   "dibujos": [
+    "👧",
+    "😊"
+   ]
+  },
+  {
+   "palabra": "clever",
+   "que": "Significa inteligente, que entiende rápido.",
+   "ejemplo": "Luis is [clever].",
+   "ejemploEs": "Luis es inteligente.",
+   "dibujos": [
+    "👦",
+    "🧠"
+   ]
+  },
+  {
+   "palabra": "friendly",
+   "que": "Significa amistoso, que hace amigos con facilidad.",
+   "ejemplo": "Our neighbor is [friendly].",
+   "ejemploEs": "Nuestro vecino es amistoso.",
+   "dibujos": [
+    "👋",
+    "😊"
+   ]
+  },
+  {
+   "palabra": "shy",
+   "que": "Significa tímido, a quien le da pena hablar.",
+   "ejemplo": "The new girl is [shy].",
+   "ejemploEs": "La niña nueva es tímida.",
+   "dibujos": [
+    "👧",
+    "🙈"
+   ]
+  },
+  {
+   "palabra": "hardworking",
+   "que": "Significa trabajador, que se esfuerza mucho.",
+   "ejemplo": "My mom is [hardworking].",
+   "ejemploEs": "Mi mamá es trabajadora.",
+   "dibujos": [
+    "👩",
+    "💪"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "comoes-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer inteligente",
+   "pregunta": "¿Cuál es «clever»?",
+   "opciones": [
+    {
+     "texto": "Shy",
+     "dibujos": [
+      "🙈"
+     ]
+    },
+    {
+     "texto": "Clever",
+     "dibujos": [
+      "🧠"
+     ]
+    },
+    {
+     "texto": "Curly",
+     "dibujos": [
+      "🦱"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Se relaciona con pensar bien.",
+   "explica": "Clever es inteligente."
+  },
+  {
+   "id": "comoes-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer tímido",
+   "pregunta": "¿Cuál es «shy»?",
+   "opciones": [
+    {
+     "texto": "Shy",
+     "dibujos": [
+      "🙈"
+     ]
+    },
+    {
+     "texto": "Friendly",
+     "dibujos": [
+      "👋"
+     ]
+    },
+    {
+     "texto": "Hardworking",
+     "dibujos": [
+      "💪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se esconde la cara por pena.",
+   "explica": "Shy es tímido."
+  },
+  {
+   "id": "comoes-3",
+   "tipo": "completar",
+   "habilidad": "Describir el pelo",
+   "pregunta": "Completa: su pelo tiene muchos rizos.",
+   "dibujos": [
+    "🦱"
+   ],
+   "frase": "She has ___ hair.",
+   "opciones": [
+    {
+     "texto": "clever"
+    },
+    {
+     "texto": "shy"
+    },
+    {
+     "texto": "curly"
+    }
+   ],
+   "correcta": 2,
+   "pista": "No es liso, da vueltas.",
+   "explica": "Curly significa crespo."
+  },
+  {
+   "id": "comoes-4",
+   "tipo": "completar",
+   "habilidad": "Describir a un trabajador",
+   "pregunta": "Completa: nunca deja nada a medias.",
+   "dibujos": [
+    "💪",
+    "📚"
+   ],
+   "frase": "He studies a lot. He is ___.",
+   "opciones": [
+    {
+     "texto": "short"
+    },
+    {
+     "texto": "hardworking"
+    },
+    {
+     "texto": "curly"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Habla de alguien que se esfuerza.",
+   "explica": "Hardworking es trabajador."
+  },
+  {
+   "id": "comoes-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar nice",
+   "pregunta": "Arma la palabra para «amable».",
+   "dibujos": [
+    "😊"
+   ],
+   "piezas": [
+    "n",
+    "i",
+    "c",
+    "e"
+   ],
+   "junto": true,
+   "pista": "Empieza como «new».",
+   "explica": "Nice es amable."
+  },
+  {
+   "id": "comoes-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una pregunta",
+   "pregunta": "Ordena: «¿Cómo es Luis?».",
+   "dibujos": [
+    "❓",
+    "👦"
+   ],
+   "piezas": [
+    "What",
+    "is",
+    "Luis",
+    "like?"
+   ],
+   "pista": "La pregunta empieza con «What».",
+   "explica": "What is Luis like? pregunta cómo es."
+  },
+  {
+   "id": "comoes-7",
+   "tipo": "unir",
+   "habilidad": "Unir rasgo y ejemplo",
+   "pregunta": "Une cada cualidad con su ejemplo.",
+   "parejas": [
+    {
+     "a": "Friendly",
+     "b": "Says hello",
+     "dibujo": "👋"
+    },
+    {
+     "a": "Shy",
+     "b": "Speaks little",
+     "dibujo": "🙈"
+    },
+    {
+     "a": "Clever",
+     "b": "Solves puzzles",
+     "dibujo": "🧠"
+    }
+   ],
+   "pista": "Piensa qué hace cada persona.",
+   "explica": "Cada cualidad se nota en una acción."
+  },
+  {
+   "id": "comoes-8",
+   "tipo": "escoger",
+   "habilidad": "Contrastar dos personas",
+   "pregunta": "Ana habla mucho; Sara casi nada.",
+   "dibujos": [
+    "🗣",
+    "🤐"
+   ],
+   "opciones": [
+    {
+     "texto": "Sara is shy."
+    },
+    {
+     "texto": "Sara is tall."
+    },
+    {
+     "texto": "Sara is curly."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca lo que describe a quien calla.",
+   "explica": "Shy describe a quien habla poco."
+  }
+ ]
+}

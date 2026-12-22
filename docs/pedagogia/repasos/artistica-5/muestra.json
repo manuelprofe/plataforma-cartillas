@@ -1,0 +1,211 @@
+{
+ "tema": "muestra",
+ "palabras": [
+  {
+   "palabra": "muestra interactiva",
+   "que": "Exposición donde el público mira, pregunta y participa.",
+   "ejemplo": "La [muestra interactiva] recibe a las familias.",
+   "dibujos": [
+    "🖼",
+    "👪"
+   ]
+  },
+  {
+   "palabra": "portafolio de arte",
+   "que": "Carpeta con tus trabajos artísticos reunidos.",
+   "ejemplo": "Mi [portafolio de arte] guarda dibujos.",
+   "dibujos": [
+    "📁",
+    "🎨"
+   ]
+  },
+  {
+   "palabra": "curaduría de obras",
+   "que": "Escoger y ordenar lo que se va a exhibir.",
+   "ejemplo": "Hago la [curaduría de obras] del salón.",
+   "dibujos": [
+    "🔍",
+    "🖼"
+   ]
+  },
+  {
+   "palabra": "ficha técnica de autor",
+   "que": "Tarjeta con nombre, título y técnica de la obra.",
+   "ejemplo": "Pongo la [ficha técnica de autor] junto al cuadro.",
+   "dibujos": [
+    "🏷",
+    "🖼"
+   ]
+  },
+  {
+   "palabra": "estadística de lenguajes",
+   "que": "Conteo de obras según su tipo de arte.",
+   "ejemplo": "La [estadística de lenguajes] muestra cuatro dibujos.",
+   "dibujos": [
+    "📊"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "muestr-1",
+   "tipo": "escoger",
+   "habilidad": "Completar la ficha",
+   "pregunta": "¿Cuál dato va en la ficha técnica?",
+   "dibujos": [
+    "🖼"
+   ],
+   "opciones": [
+    {
+     "texto": "Talla de zapatos"
+    },
+    {
+     "texto": "Precio del mercado"
+    },
+    {
+     "texto": "Título de la obra"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Describe lo que creaste.",
+   "explica": "El título identifica la obra."
+  },
+  {
+   "id": "muestr-2",
+   "tipo": "escoger",
+   "habilidad": "Leer la estadística",
+   "pregunta": "4 dibujos, 2 ritmos, 1 escenografía. ¿Total?",
+   "dibujos": [
+    "📊"
+   ],
+   "opciones": [
+    {
+     "texto": "7"
+    },
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "8"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Junta las tres cantidades.",
+   "explica": "4 más 2 más 1 son 7."
+  },
+  {
+   "id": "muestr-3",
+   "tipo": "completar",
+   "habilidad": "Hacer curaduría",
+   "pregunta": "Completa la frase.",
+   "frase": "Para la galería ___ mis mejores obras.",
+   "opciones": [
+    {
+     "texto": "escondo"
+    },
+    {
+     "texto": "selecciono"
+    },
+    {
+     "texto": "rompo"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La curaduría consiste en elegir.",
+   "explica": "Curar es escoger y organizar."
+  },
+  {
+   "id": "muestr-4",
+   "tipo": "escoger",
+   "habilidad": "Comentar con respeto",
+   "pregunta": "¿Qué le dices a un compañero?",
+   "opciones": [
+    {
+     "texto": "Eso está feo"
+    },
+    {
+     "texto": "No quiero mirar"
+    },
+    {
+     "texto": "Me gustó tu color"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Nombra algo que notaste.",
+   "explica": "Valorar el esfuerzo anima a crear."
+  },
+  {
+   "id": "muestr-5",
+   "tipo": "unir",
+   "habilidad": "Unir dato y respuesta",
+   "pregunta": "Une cada dato con su ejemplo.",
+   "parejas": [
+    {
+     "a": "Título",
+     "b": "El páramo"
+    },
+    {
+     "a": "Técnica",
+     "b": "Collage"
+    },
+    {
+     "a": "Autor",
+     "b": "Mi nombre"
+    }
+   ],
+   "pista": "Piensa qué contesta cada dato.",
+   "explica": "Cada campo informa algo distinto."
+  },
+  {
+   "id": "muestr-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🖼"
+   ],
+   "piezas": [
+    "ga",
+    "le",
+    "rí",
+    "a"
+   ],
+   "junto": true,
+   "pista": "Allí se cuelgan las obras.",
+   "explica": "Lugar de exhibición."
+  },
+  {
+   "id": "muestr-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "👤"
+   ],
+   "piezas": [
+    "au",
+    "tor"
+   ],
+   "junto": true,
+   "pista": "Es quien creó la obra.",
+   "explica": "Persona que crea una obra."
+  },
+  {
+   "id": "muestr-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la muestra",
+   "pregunta": "Ordena cómo preparas la muestra.",
+   "dibujos": [
+    "🖼"
+   ],
+   "piezas": [
+    "Escojo,",
+    "la enmarco,",
+    "la cuelgo",
+    "y presento."
+   ],
+   "pista": "No se presenta lo que no está colgado.",
+   "explica": "Primero elegir y al final explicar."
+  }
+ ]
+}

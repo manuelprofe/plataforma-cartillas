@@ -1,0 +1,274 @@
+{
+ "tema": "describo",
+ "palabras": [
+  {
+   "palabra": "pretty",
+   "que": "Significa bonito o bonita.",
+   "ejemplo": "The garden is [pretty].",
+   "ejemploEs": "El jardín es bonito.",
+   "dibujos": [
+    "🌷",
+    "🌸",
+    "🌻"
+   ]
+  },
+  {
+   "palabra": "slim",
+   "que": "Significa delgado, dicho con respeto.",
+   "ejemplo": "My uncle is tall and [slim].",
+   "ejemploEs": "Mi tío es alto y delgado.",
+   "dibujos": [
+    "👨"
+   ]
+  },
+  {
+   "palabra": "clever",
+   "que": "Significa inteligente.",
+   "ejemplo": "She is very [clever].",
+   "ejemploEs": "Ella es muy inteligente.",
+   "dibujos": [
+    "👧",
+    "🧠"
+   ]
+  },
+  {
+   "palabra": "kind",
+   "que": "Significa amable, que trata bien.",
+   "ejemplo": "The nurse is [kind].",
+   "ejemploEs": "El enfermero es amable.",
+   "dibujos": [
+    "👨‍⚕️",
+    "🤗"
+   ]
+  },
+  {
+   "palabra": "rude",
+   "que": "Significa grosero, que trata mal.",
+   "ejemplo": "It is [rude] to push.",
+   "ejemploEs": "Es grosero empujar.",
+   "dibujos": [
+    "🚫",
+    "😠"
+   ]
+  },
+  {
+   "palabra": "polite",
+   "que": "Significa cortés o educado.",
+   "ejemplo": "He is [polite] and says thank you.",
+   "ejemploEs": "Él es educado y dice gracias.",
+   "dibujos": [
+    "👦",
+    "🙏"
+   ]
+  },
+  {
+   "palabra": "women",
+   "que": "Significa mujeres.",
+   "ejemplo": "Two [women] are walking.",
+   "ejemploEs": "Dos mujeres van caminando.",
+   "dibujos": [
+    "👩",
+    "👩",
+    "🚶"
+   ]
+  },
+  {
+   "palabra": "children",
+   "que": "Significa niños y niñas.",
+   "ejemplo": "The [children] are playing.",
+   "ejemploEs": "Los niños están jugando.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "⚽"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "describo-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer lo grosero",
+   "pregunta": "¿Cuál palabra describe una mala actitud?",
+   "opciones": [
+    {
+     "texto": "Rude"
+    },
+    {
+     "texto": "Kind"
+    },
+    {
+     "texto": "Polite"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en quien trata mal a otros.",
+   "explica": "Rude es grosero."
+  },
+  {
+   "id": "describo-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer niños",
+   "pregunta": "¿Dónde ves «children»?",
+   "opciones": [
+    {
+     "texto": "Women",
+     "dibujos": [
+      "👩",
+      "👩"
+     ]
+    },
+    {
+     "texto": "Man",
+     "dibujos": [
+      "👨"
+     ]
+    },
+    {
+     "texto": "Children",
+     "dibujos": [
+      "👦",
+      "👧"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Son varios y son pequeños.",
+   "explica": "Children son los niños."
+  },
+  {
+   "id": "describo-3",
+   "tipo": "completar",
+   "habilidad": "Plural de woman",
+   "pregunta": "Completa: son dos señoras.",
+   "dibujos": [
+    "👩",
+    "👩"
+   ],
+   "frase": "Two ___ are in the park.",
+   "opciones": [
+    {
+     "texto": "woman"
+    },
+    {
+     "texto": "women"
+    },
+    {
+     "texto": "womans"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Este plural cambia una vocal.",
+   "explica": "Woman en plural es women."
+  },
+  {
+   "id": "describo-4",
+   "tipo": "completar",
+   "habilidad": "Plural de child",
+   "pregunta": "Completa: son varios pequeños.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🧒"
+   ],
+   "frase": "Three ___ are playing.",
+   "opciones": [
+    {
+     "texto": "children"
+    },
+    {
+     "texto": "childs"
+    },
+    {
+     "texto": "child"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Este plural no termina en «s».",
+   "explica": "Child en plural es children."
+  },
+  {
+   "id": "describo-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar kind",
+   "pregunta": "Arma la palabra para «amable».",
+   "dibujos": [
+    "🤗"
+   ],
+   "piezas": [
+    "k",
+    "i",
+    "n",
+    "d"
+   ],
+   "junto": true,
+   "pista": "Empieza como «kite».",
+   "explica": "Kind es amable."
+  },
+  {
+   "id": "describo-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una descripción",
+   "pregunta": "Ordena: «Ella es amable e inteligente».",
+   "dibujos": [
+    "👧"
+   ],
+   "piezas": [
+    "She is",
+    "kind",
+    "and",
+    "clever."
+   ],
+   "pista": "La palabra para «y» va en medio.",
+   "explica": "She is kind and clever."
+  },
+  {
+   "id": "describo-7",
+   "tipo": "unir",
+   "habilidad": "Unir singular y plural",
+   "pregunta": "Une cada singular con su plural.",
+   "parejas": [
+    {
+     "a": "man",
+     "b": "men",
+     "dibujo": "👨"
+    },
+    {
+     "a": "woman",
+     "b": "women",
+     "dibujo": "👩"
+    },
+    {
+     "a": "child",
+     "b": "children",
+     "dibujo": "🧒"
+    }
+   ],
+   "pista": "Estos plurales cambian la palabra.",
+   "explica": "Men, women y children son irregulares."
+  },
+  {
+   "id": "describo-8",
+   "tipo": "escoger",
+   "habilidad": "Describir con respeto",
+   "pregunta": "¿Qué frase es respetuosa?",
+   "dibujos": [
+    "🤗"
+   ],
+   "opciones": [
+    {
+     "texto": "You are rude and ugly."
+    },
+    {
+     "texto": "You are so weird."
+    },
+    {
+     "texto": "You are very clever."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca la que no hace sentir mal.",
+   "explica": "Hablar de sus cualidades es respetuoso."
+  }
+ ]
+}

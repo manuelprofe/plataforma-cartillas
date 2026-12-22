@@ -1,0 +1,302 @@
+{
+ "tema": "sintomas",
+ "palabras": [
+  {
+   "palabra": "sick",
+   "que": "Significa enfermo, cuando tu cuerpo se siente mal.",
+   "ejemplo": "I am [sick].",
+   "ejemploEs": "Estoy enfermo.",
+   "dibujos": [
+    "🤒"
+   ]
+  },
+  {
+   "palabra": "tired",
+   "que": "Significa cansado, cuando necesitas descansar.",
+   "ejemplo": "I am [tired].",
+   "ejemploEs": "Estoy cansado.",
+   "dibujos": [
+    "🥱"
+   ]
+  },
+  {
+   "palabra": "cold",
+   "que": "Es el resfriado, con moco y estornudos.",
+   "ejemplo": "I have a [cold].",
+   "ejemploEs": "Tengo un resfriado.",
+   "dibujos": [
+    "🤧"
+   ]
+  },
+  {
+   "palabra": "flu",
+   "que": "Es la gripa, con fiebre y dolor de cuerpo.",
+   "ejemplo": "She has the [flu].",
+   "ejemploEs": "Ella tiene gripa.",
+   "dibujos": [
+    "👧",
+    "🤒",
+    "🤧"
+   ]
+  },
+  {
+   "palabra": "fever",
+   "que": "Es la fiebre, cuando el cuerpo se calienta.",
+   "ejemplo": "He has a [fever].",
+   "ejemploEs": "Él tiene fiebre.",
+   "dibujos": [
+    "👦",
+    "🌡"
+   ]
+  },
+  {
+   "palabra": "cough",
+   "que": "Es la tos.",
+   "ejemplo": "I have a [cough].",
+   "ejemploEs": "Tengo tos.",
+   "dibujos": [
+    "😷"
+   ]
+  },
+  {
+   "palabra": "headache",
+   "que": "Es el dolor de cabeza.",
+   "ejemplo": "I have a [headache].",
+   "ejemploEs": "Tengo dolor de cabeza.",
+   "dibujos": [
+    "🤕"
+   ]
+  },
+  {
+   "palabra": "stomachache",
+   "que": "Es el dolor de estómago.",
+   "ejemplo": "He has a [stomachache].",
+   "ejemploEs": "Él tiene dolor de estómago.",
+   "dibujos": [
+    "👦",
+    "🤢"
+   ]
+  },
+  {
+   "palabra": "sore throat",
+   "que": "Es el dolor de garganta.",
+   "ejemplo": "I have a [sore throat].",
+   "ejemploEs": "Tengo dolor de garganta.",
+   "dibujos": [
+    "🤒",
+    "🗣"
+   ]
+  },
+  {
+   "palabra": "dengue",
+   "que": "Es el dengue, enfermedad que transmite un zancudo.",
+   "ejemplo": "A mosquito can carry [dengue].",
+   "ejemploEs": "Un zancudo puede transmitir dengue.",
+   "dibujos": [
+    "🦟",
+    "🤒"
+   ]
+  },
+  {
+   "palabra": "zika",
+   "que": "Es el zika, otra enfermedad que transmite un zancudo.",
+   "ejemplo": "A mosquito can carry [zika].",
+   "ejemploEs": "Un zancudo puede transmitir zika.",
+   "dibujos": [
+    "🦟"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "sintomas-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la fiebre",
+   "pregunta": "¿Cuál es «fever»?",
+   "opciones": [
+    {
+     "texto": "Fever",
+     "dibujos": [
+      "🌡"
+     ]
+    },
+    {
+     "texto": "Cough",
+     "dibujos": [
+      "😷"
+     ]
+    },
+    {
+     "texto": "Tired",
+     "dibujos": [
+      "🥱"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se mide con un termómetro.",
+   "explica": "Fever es fiebre."
+  },
+  {
+   "id": "sintomas-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer dolor de cabeza",
+   "pregunta": "¿Cuál es «headache»?",
+   "opciones": [
+    {
+     "texto": "Stomachache",
+     "dibujos": [
+      "🤢"
+     ]
+    },
+    {
+     "texto": "Cold",
+     "dibujos": [
+      "🤧"
+     ]
+    },
+    {
+     "texto": "Headache",
+     "dibujos": [
+      "🤕"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Fíjate en la venda de arriba.",
+   "explica": "Headache es dolor de cabeza."
+  },
+  {
+   "id": "sintomas-3",
+   "tipo": "completar",
+   "habilidad": "Decir el malestar",
+   "pregunta": "Completa: toses mucho.",
+   "dibujos": [
+    "😷"
+   ],
+   "frase": "I have a ___.",
+   "opciones": [
+    {
+     "texto": "sick"
+    },
+    {
+     "texto": "cough"
+    },
+    {
+     "texto": "tired"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es lo que suena en el pecho.",
+   "explica": "Cough es tos."
+  },
+  {
+   "id": "sintomas-4",
+   "tipo": "completar",
+   "habilidad": "Decir cómo estás",
+   "pregunta": "Completa: quieres descansar.",
+   "dibujos": [
+    "🥱"
+   ],
+   "frase": "I am ___.",
+   "opciones": [
+    {
+     "texto": "tired"
+    },
+    {
+     "texto": "fever"
+    },
+    {
+     "texto": "cough"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Los bostezos te delatan.",
+   "explica": "I am tired: estoy cansado."
+  },
+  {
+   "id": "sintomas-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar cold",
+   "pregunta": "Arma la palabra para «resfriado».",
+   "dibujos": [
+    "🤧"
+   ],
+   "piezas": [
+    "c",
+    "o",
+    "l",
+    "d"
+   ],
+   "junto": true,
+   "pista": "Empieza como «cat».",
+   "explica": "Cold es resfriado."
+  },
+  {
+   "id": "sintomas-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar cómo te sientes",
+   "pregunta": "Ordena: «Tengo dolor de garganta».",
+   "dibujos": [
+    "😷"
+   ],
+   "piezas": [
+    "I",
+    "have",
+    "a sore",
+    "throat."
+   ],
+   "pista": "Primero quién, al final el malestar.",
+   "explica": "I have a sore throat."
+  },
+  {
+   "id": "sintomas-7",
+   "tipo": "unir",
+   "habilidad": "Unir síntoma y señal",
+   "pregunta": "Une cada malestar con su señal.",
+   "parejas": [
+    {
+     "a": "Headache",
+     "b": "My head hurts.",
+     "dibujo": "🤕"
+    },
+    {
+     "a": "Stomachache",
+     "b": "My tummy hurts.",
+     "dibujo": "🤢"
+    },
+    {
+     "a": "Fever",
+     "b": "I am very hot.",
+     "dibujo": "🌡"
+    }
+   ],
+   "pista": "Piensa qué parte del cuerpo duele.",
+   "explica": "Cada síntoma tiene su señal."
+  },
+  {
+   "id": "sintomas-8",
+   "tipo": "escoger",
+   "habilidad": "Prevenir el dengue",
+   "pregunta": "¿Qué ayuda a evitar el dengue?",
+   "dibujos": [
+    "🦟",
+    "💧"
+   ],
+   "opciones": [
+    {
+     "texto": "Keep dirty water."
+    },
+    {
+     "texto": "Feed mosquitoes."
+    },
+    {
+     "texto": "Empty old water pots."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Los zancudos nacen en agua quieta.",
+   "explica": "Sin agua quieta nacen menos zancudos."
+  }
+ ]
+}

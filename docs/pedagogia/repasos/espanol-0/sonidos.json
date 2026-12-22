@@ -1,0 +1,331 @@
+{
+ "tema": "sonidos",
+ "palabras": [
+  {
+   "palabra": "guau guau",
+   "que": "Sonido fuerte que hace el perro cuando ladra.",
+   "ejemplo": "El perro hace [guau guau] en casa.",
+   "dibujos": [
+    "🐕",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "miau",
+   "que": "Sonido suave que hace el gato cuando maúlla.",
+   "ejemplo": "El gato pide leche y dice [miau].",
+   "dibujos": [
+    "🐈",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "muu",
+   "que": "Sonido largo que hace la vaca en el campo.",
+   "ejemplo": "La vaca come pasto y hace [muu].",
+   "dibujos": [
+    "🐄",
+    "🌿"
+   ]
+  },
+  {
+   "palabra": "quiquiriquí",
+   "que": "Canto fuerte del gallo al salir el sol.",
+   "ejemplo": "El gallo canta al amanecer: ¡[quiquiriquí]!",
+   "dibujos": [
+    "🐓",
+    "🌅"
+   ]
+  },
+  {
+   "palabra": "cuac cuac",
+   "que": "Sonido alegre que hace el pato en el agua.",
+   "ejemplo": "El pato nada en el agua: ¡[cuac cuac]!",
+   "dibujos": [
+    "🦆",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "tic tac",
+   "que": "Sonido seguido que hace el reloj al caminar.",
+   "ejemplo": "El reloj suena [tic tac] sin parar.",
+   "dibujos": [
+    "⏰"
+   ]
+  },
+  {
+   "palabra": "rin rin",
+   "que": "Sonido agudo del teléfono o de la campana.",
+   "ejemplo": "Suena el teléfono en casa: ¡[rin rin]!",
+   "dibujos": [
+    "☎",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "pum pum",
+   "que": "Sonido fuerte de un golpe o un tambor.",
+   "ejemplo": "El tambor suena [pum pum] en la fiesta.",
+   "dibujos": [
+    "🥁",
+    "🎉"
+   ]
+  },
+  {
+   "palabra": "plic plic",
+   "que": "Sonido suave de las gotas de lluvia al caer.",
+   "ejemplo": "La lluvia cae en gotas: [plic plic].",
+   "dibujos": [
+    "🌧",
+    "💧"
+   ]
+  },
+  {
+   "palabra": "croac",
+   "que": "Sonido que hace la rana cerca del agua.",
+   "ejemplo": "La rana salta sobre una hoja: [croac].",
+   "dibujos": [
+    "🐸",
+    "🍃"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "son1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sonidos animales",
+   "pregunta": "¿Qué animal hace muu en el campo?",
+   "opciones": [
+    {
+     "voz": "La vaca",
+     "dibujos": [
+      "🐄"
+     ]
+    },
+    {
+     "voz": "El pato",
+     "dibujos": [
+      "🦆"
+     ]
+    },
+    {
+     "voz": "La rana",
+     "dibujos": [
+      "🐸"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es un animal grande que nos da leche.",
+   "explica": "La vaca hace muu cuando muge en el campo."
+  },
+  {
+   "id": "son2",
+   "tipo": "escoger",
+   "habilidad": "Identificar el ladrido",
+   "pregunta": "¿Quién dice guau guau cuando ladra?",
+   "opciones": [
+    {
+     "voz": "El gato",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "voz": "El perro",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "voz": "El gallo",
+     "dibujos": [
+      "🐓"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es una mascota fiel que mueve la cola.",
+   "explica": "El perro ladra diciendo guau guau."
+  },
+  {
+   "id": "son3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sonidos diarios",
+   "pregunta": "¿Qué objeto suena tic tac, tic tac?",
+   "opciones": [
+    {
+     "voz": "El teléfono",
+     "dibujos": [
+      "☎"
+     ]
+    },
+    {
+     "voz": "El tambor",
+     "dibujos": [
+      "🥁"
+     ]
+    },
+    {
+     "voz": "El reloj",
+     "dibujos": [
+      "⏰"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Sirve para saber qué hora es.",
+   "explica": "El reloj hace tic tac mientras pasa el tiempo."
+  },
+  {
+   "id": "son4",
+   "tipo": "escoger",
+   "habilidad": "Imitar animales pequeños",
+   "pregunta": "¿Qué animal hace croac al saltar?",
+   "opciones": [
+    {
+     "voz": "La rana",
+     "dibujos": [
+      "🐸"
+     ]
+    },
+    {
+     "voz": "La gallina",
+     "dibujos": [
+      "🐔"
+     ]
+    },
+    {
+     "voz": "El cerdo",
+     "dibujos": [
+      "🐷"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es verde y le encanta vivir cerca del agua.",
+   "explica": "La rana croa haciendo croac junto al agua."
+  },
+  {
+   "id": "son5",
+   "tipo": "unir",
+   "habilidad": "Unir sonido y animal",
+   "pregunta": "Une cada sonido con el animal correcto.",
+   "parejas": [
+    {
+     "a": "Quiquiriquí",
+     "dibujo": "🌅",
+     "b": "El gallo",
+     "dibujoB": "🐓"
+    },
+    {
+     "a": "Cuac cuac",
+     "dibujo": "🌊",
+     "b": "El pato",
+     "dibujoB": "🦆"
+    },
+    {
+     "a": "Miau",
+     "dibujo": "🥛",
+     "b": "El gato",
+     "dibujoB": "🐈"
+    }
+   ],
+   "pista": "Escucha cómo hace cada uno y busca su dibujo.",
+   "explica": "Cada animal tiene su propio sonido especial."
+  },
+  {
+   "id": "son6",
+   "tipo": "escoger",
+   "habilidad": "Escuchar en silencio",
+   "pregunta": "¿Qué haces primero para oír sonidos suaves?",
+   "opciones": [
+    {
+     "voz": "Gritar fuerte",
+     "dibujos": [
+      "📣",
+      "🗣"
+     ]
+    },
+    {
+     "voz": "Guardar silencio",
+     "dibujos": [
+      "🤫",
+      "👂"
+     ]
+    },
+    {
+     "voz": "Tocar tambor",
+     "dibujos": [
+      "🥁",
+      "💥"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Si haces mucho ruido, no puedes oír bien.",
+   "explica": "Al guardar silencio tus oídos descubren sonidos suaves."
+  },
+  {
+   "id": "son7",
+   "tipo": "escoger",
+   "habilidad": "Distinguir fuerte y suave",
+   "pregunta": "¿Cuál de estos suena más suave?",
+   "opciones": [
+    {
+     "voz": "El trueno",
+     "dibujos": [
+      "🌩",
+      "⚡"
+     ]
+    },
+    {
+     "voz": "El tambor",
+     "dibujos": [
+      "🥁"
+     ]
+    },
+    {
+     "voz": "Las gotas",
+     "dibujos": [
+      "💧",
+      "💧"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en el plic plic pequeño de la lluvia.",
+   "explica": "Las gotas suenan suave, mientras el trueno y tambor retumban."
+  },
+  {
+   "id": "son8",
+   "tipo": "unir",
+   "habilidad": "Unir sonidos del entorno",
+   "pregunta": "Une cada sonido con lo que suena.",
+   "parejas": [
+    {
+     "a": "Rin rin",
+     "dibujo": "🔔",
+     "b": "El teléfono",
+     "dibujoB": "☎"
+    },
+    {
+     "a": "Pum pum",
+     "dibujo": "💥",
+     "b": "El tambor",
+     "dibujoB": "🥁"
+    },
+    {
+     "a": "Plic plic",
+     "dibujo": "💧",
+     "b": "La lluvia",
+     "dibujoB": "🌧"
+    }
+   ],
+   "pista": "Escucha si suena como timbre, golpe o agua.",
+   "explica": "Los objetos y la lluvia también tienen sonidos propios."
+  }
+ ]
+}

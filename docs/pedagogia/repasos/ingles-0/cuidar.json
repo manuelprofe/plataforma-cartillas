@@ -1,0 +1,353 @@
+{
+ "tema": "cuidar",
+ "palabras": [
+  {
+   "palabra": "tree",
+   "que": "Es un árbol, grande, con tronco y ramas.",
+   "ejemplo": "A bird is in the [tree].",
+   "ejemploEs": "Un pájaro está en el árbol.",
+   "dibujos": [
+    "🐦",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "leaf",
+   "que": "Es una hoja, la parte verde de las plantas.",
+   "ejemplo": "The [leaf] is green.",
+   "ejemploEs": "La hoja es verde.",
+   "dibujos": [
+    "🍃",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "flower",
+   "que": "Es una flor, la parte bonita de la planta.",
+   "ejemplo": "This [flower] is for Mom.",
+   "ejemploEs": "Esta flor es para mamá.",
+   "dibujos": [
+    "🌸",
+    "👩"
+   ]
+  },
+  {
+   "palabra": "fruit",
+   "que": "Es la fruta, un alimento dulce y sano.",
+   "ejemplo": "I eat [fruit].",
+   "ejemploEs": "Yo como fruta.",
+   "dibujos": [
+    "😀",
+    "🍎",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "sea",
+   "que": "Es el mar, con agua salada y olas.",
+   "ejemplo": "The fish lives in the [sea].",
+   "ejemploEs": "El pez vive en el mar.",
+   "dibujos": [
+    "🐟",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "trash",
+   "que": "Es la basura, lo que botas porque no sirve.",
+   "ejemplo": "Pick up the [trash].",
+   "ejemploEs": "Recoge la basura.",
+   "dibujos": [
+    "✋",
+    "🗑"
+   ]
+  },
+  {
+   "palabra": "recycle",
+   "que": "Significa reciclar, usar de nuevo los materiales.",
+   "ejemplo": "We [recycle] paper.",
+   "ejemploEs": "Reciclamos papel.",
+   "dibujos": [
+    "♻",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "six",
+   "que": "Es el número seis, cinco y uno más.",
+   "ejemplo": "It is [six] o'clock.",
+   "ejemploEs": "Son las seis.",
+   "dibujos": [
+    "🕕"
+   ]
+  },
+  {
+   "palabra": "seven",
+   "que": "Es el número siete, seis y uno más.",
+   "ejemplo": "It is [seven] o'clock.",
+   "ejemploEs": "Son las siete.",
+   "dibujos": [
+    "🕖"
+   ]
+  },
+  {
+   "palabra": "eight",
+   "que": "Es el número ocho, siete y uno más.",
+   "ejemplo": "The spider has [eight] legs.",
+   "ejemploEs": "La araña tiene ocho patas.",
+   "dibujos": [
+    "🕷"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cuidar-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el árbol",
+   "pregunta": "¿Cuál es «tree»?",
+   "opciones": [
+    {
+     "voz": "Flower",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "Tree",
+     "dibujos": [
+      "🌳"
+     ]
+    },
+    {
+     "voz": "Leaf",
+     "dibujos": [
+      "🍃"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tiene tronco y muchas ramas.",
+   "explica": "Tree es el árbol."
+  },
+  {
+   "id": "cuidar-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la flor",
+   "pregunta": "¿Cuál es «flower»?",
+   "opciones": [
+    {
+     "voz": "Flower",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "Tree",
+     "dibujos": [
+      "🌳"
+     ]
+    },
+    {
+     "voz": "Fruit",
+     "dibujos": [
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene pétalos y huele rico.",
+   "explica": "Flower es la flor."
+  },
+  {
+   "id": "cuidar-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la fruta",
+   "pregunta": "¿Cuál es «fruit»?",
+   "opciones": [
+    {
+     "voz": "Trash",
+     "dibujos": [
+      "🗑"
+     ]
+    },
+    {
+     "voz": "Flower",
+     "dibujos": [
+      "🌷"
+     ]
+    },
+    {
+     "voz": "Fruit",
+     "dibujos": [
+      "🍎",
+      "🍌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca lo que se puede comer.",
+   "explica": "Fruit es la fruta."
+  },
+  {
+   "id": "cuidar-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el mar",
+   "pregunta": "¿Cuál es «sea»?",
+   "opciones": [
+    {
+     "voz": "Tree",
+     "dibujos": [
+      "🌳"
+     ]
+    },
+    {
+     "voz": "Sea",
+     "dibujos": [
+      "🌊"
+     ]
+    },
+    {
+     "voz": "Mountain",
+     "dibujos": [
+      "🏔"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Allá hay agua salada y olas.",
+   "explica": "Sea es el mar."
+  },
+  {
+   "id": "cuidar-5",
+   "tipo": "escoger",
+   "habilidad": "Seguir una orden",
+   "pregunta": "«Pick up the trash». ¿Qué recoges?",
+   "dibujos": [
+    "✋"
+   ],
+   "opciones": [
+    {
+     "voz": "Trash",
+     "dibujos": [
+      "🗑"
+     ]
+    },
+    {
+     "voz": "Flower",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "Fruit",
+     "dibujos": [
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es lo que va a la caneca.",
+   "explica": "Trash es la basura."
+  },
+  {
+   "id": "cuidar-6",
+   "tipo": "escoger",
+   "habilidad": "Contar seis",
+   "pregunta": "¿Dónde hay «six»?",
+   "opciones": [
+    {
+     "voz": "Five leaves",
+     "dibujos": [
+      "🍃",
+      "🍃",
+      "🍃",
+      "🍃",
+      "🍃"
+     ]
+    },
+    {
+     "voz": "Three leaves",
+     "dibujos": [
+      "🍃",
+      "🍃",
+      "🍃"
+     ]
+    },
+    {
+     "voz": "Six leaves",
+     "dibujos": [
+      "🍃",
+      "🍃",
+      "🍃",
+      "🍃",
+      "🍃",
+      "🍃"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta cada grupo con el dedo.",
+   "explica": "Six es seis."
+  },
+  {
+   "id": "cuidar-7",
+   "tipo": "unir",
+   "habilidad": "Cuidar la naturaleza",
+   "pregunta": "Une cada palabra con lo que va con ella.",
+   "parejas": [
+    {
+     "a": "Leaf",
+     "b": "The tree",
+     "dibujo": "🍃",
+     "dibujoB": "🌳"
+    },
+    {
+     "a": "Sea",
+     "b": "The fish",
+     "dibujo": "🌊",
+     "dibujoB": "🐟"
+    },
+    {
+     "a": "Recycle",
+     "b": "The paper",
+     "dibujo": "♻",
+     "dibujoB": "📄"
+    }
+   ],
+   "pista": "Escucha y mira con atención.",
+   "explica": "Cada palabra nombra algo del mundo."
+  },
+  {
+   "id": "cuidar-8",
+   "tipo": "escoger",
+   "habilidad": "Reconocer una buena acción",
+   "pregunta": "¿Qué se hace para cuidar el salón?",
+   "opciones": [
+    {
+     "voz": "Trash on the floor",
+     "dibujos": [
+      "🗑",
+      "👇"
+     ]
+    },
+    {
+     "voz": "Trash in the sea",
+     "dibujos": [
+      "🗑",
+      "🌊"
+     ]
+    },
+    {
+     "voz": "Trash in the can",
+     "dibujos": [
+      "🚮"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa dónde debe ir la basura.",
+   "explica": "Botar la basura en la caneca cuida."
+  }
+ ]
+}

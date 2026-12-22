@@ -1,0 +1,272 @@
+{
+ "tema": "implicito",
+ "palabras": [
+  {
+   "palabra": "explícito",
+   "que": "Dato que aparece escrito de forma directa y clara en un texto.",
+   "ejemplo": "Dice claro: [El tren salió a las tres].",
+   "dibujos": [
+    "🚆",
+    "🕒"
+   ]
+  },
+  {
+   "palabra": "implícito",
+   "que": "Idea que el texto no escribe, pero deja entender con señales.",
+   "ejemplo": "Ana abrió su paraguas; [estaba lloviendo].",
+   "dibujos": [
+    "👧",
+    "☂",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "inferir",
+   "que": "Descubrir una idea oculta uniendo señales del texto con tus saberes.",
+   "ejemplo": "El niño bostezó en la cama; [tenía sueño].",
+   "dibujos": [
+    "👦",
+    "🥱",
+    "🛏",
+    "💤"
+   ]
+  },
+  {
+   "palabra": "pista",
+   "que": "Señal o detalle del texto que ayuda a descubrir algo oculto.",
+   "ejemplo": "Hay [huellas] de oso junto a la miel.",
+   "dibujos": [
+    "🐾",
+    "🐻",
+    "🍯"
+   ]
+  },
+  {
+   "palabra": "intención",
+   "que": "Objetivo que busca el autor cuando escribe un mensaje.",
+   "ejemplo": "El aviso busca [convencer] de comprar manzanas.",
+   "dibujos": [
+    "🪧",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "propósito",
+   "que": "Para qué sirve un texto según la tarea que cumple.",
+   "ejemplo": "Esta receta sirve para [enseñar a hacer torta].",
+   "dibujos": [
+    "📄",
+    "🍰"
+   ]
+  },
+  {
+   "palabra": "literal",
+   "que": "Pregunta o dato que se responde exactamente con lo escrito.",
+   "ejemplo": "El texto cuenta que [Sofía tocó el tambor].",
+   "dibujos": [
+    "📖",
+    "👧",
+    "🥁"
+   ]
+  },
+  {
+   "palabra": "crítico",
+   "que": "Tipo de lectura donde juzgas las ideas dando buenas razones.",
+   "ejemplo": "Ana [evalúa con razones] el cuento del lobo.",
+   "dibujos": [
+    "👧",
+    "🤔",
+    "📖",
+    "🐺"
+   ]
+  },
+  {
+   "palabra": "opinión",
+   "que": "Lo que piensas o sientes sobre un tema, con tus razones.",
+   "ejemplo": "[Creo que el mango es rico] porque es dulce.",
+   "dibujos": [
+    "💭",
+    "🥭"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "imp_1",
+   "tipo": "escoger",
+   "habilidad": "Hallar dato literal",
+   "pregunta": "¿Qué llevó Mateo al colegio?",
+   "frase": "Mateo llevó su morral azul y una manzana.",
+   "opciones": [
+    {
+     "texto": "Una pera verde",
+     "dibujos": [
+      "🍐"
+     ]
+    },
+    {
+     "texto": "Una manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "texto": "Un banano maduro",
+     "dibujos": [
+      "🍌"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca en la frase la fruta escrita.",
+   "explica": "La frase nombra directamente una manzana."
+  },
+  {
+   "id": "imp_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra clave",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🪧"
+   ],
+   "piezas": [
+    "le",
+    "tre",
+    "ro"
+   ],
+   "pista": "Es un aviso corto puesto en la calle.",
+   "explica": "Un letrero es un aviso corto que informa o advierte."
+  },
+  {
+   "id": "imp_3",
+   "tipo": "escoger",
+   "habilidad": "Inferir con pistas",
+   "pregunta": "¿Qué pasó antes de salir de casa?",
+   "frase": "Lina vio charcos y llevó su paraguas.",
+   "opciones": [
+    {
+     "texto": "Acababa de llover",
+     "dibujos": [
+      "🌧"
+     ]
+    },
+    {
+     "texto": "Hacía mucho sol",
+     "dibujos": [
+      "☀"
+     ]
+    },
+    {
+     "texto": "Cayó mucha nieve",
+     "dibujos": [
+      "❄"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué deja charcos en la calle.",
+   "explica": "Los charcos y el paraguas indican que llovió."
+  },
+  {
+   "id": "imp_4",
+   "tipo": "completar",
+   "habilidad": "Completar una inferencia",
+   "pregunta": "Completa lo que deja pensar la frase.",
+   "frase": "El pan olía rico y Luis sonrió: tenía ___.",
+   "opciones": [
+    {
+     "texto": "sueño"
+    },
+    {
+     "texto": "hambre"
+    },
+    {
+     "texto": "frío"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué sientes al oler comida rica.",
+   "explica": "Sonreír al oler pan muestra ganas de comer."
+  },
+  {
+   "id": "imp_5",
+   "tipo": "unir",
+   "habilidad": "Identificar el propósito",
+   "pregunta": "Une cada texto con su propósito.",
+   "parejas": [
+    {
+     "a": "Una noticia",
+     "dibujo": "📰",
+     "b": "Informar hechos"
+    },
+    {
+     "a": "Una receta",
+     "dibujo": "🍲",
+     "b": "Enseñar pasos"
+    },
+    {
+     "a": "Un cuento",
+     "dibujo": "📖",
+     "b": "Entretener"
+    }
+   ],
+   "pista": "Piensa para qué lees cada tipo de texto.",
+   "explica": "Cada texto cumple un fin distinto al comunicar."
+  },
+  {
+   "id": "imp_6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar verbo clave",
+   "pregunta": "Arma la acción de descubrir con pistas.",
+   "dibujos": [
+    "🔍",
+    "💡"
+   ],
+   "piezas": [
+    "in",
+    "fe",
+    "rir"
+   ],
+   "pista": "Es deducir algo que el texto no dice.",
+   "explica": "Inferir es descubrir ideas ocultas usando pistas."
+  },
+  {
+   "id": "imp_7",
+   "tipo": "ordenar",
+   "habilidad": "Expresar opinión crítica",
+   "pregunta": "Ordena esta opinión con su razón.",
+   "piezas": [
+    "Opino",
+    "que leer",
+    "es útil",
+    "porque",
+    "enseña."
+   ],
+   "pista": "Empieza por tu postura y da el motivo.",
+   "explica": "Una opinión crítica dice qué piensas y por qué."
+  },
+  {
+   "id": "imp_8",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la intención",
+   "pregunta": "¿Cuál es la intención de este aviso?",
+   "frase": "¡Cierra la llave y ahorra agua hoy!",
+   "opciones": [
+    {
+     "texto": "Contar un chiste"
+    },
+    {
+     "texto": "Narrar un viaje"
+    },
+    {
+     "texto": "Convencer de cuidar"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira qué acción pide hacer al lector.",
+   "explica": "El aviso busca convencer al lector de cuidar agua."
+  }
+ ]
+}

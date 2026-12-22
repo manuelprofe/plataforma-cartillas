@@ -1,0 +1,286 @@
+{
+ "tema": "familia",
+ "palabras": [
+  {
+   "palabra": "hello",
+   "que": "Es un saludo para decir hola.",
+   "ejemplo": "[Hello], Grandma!",
+   "ejemploEs": "¡Hola, abuela!",
+   "dibujos": [
+    "👋",
+    "👵"
+   ]
+  },
+  {
+   "palabra": "mother",
+   "que": "Es la madre o mamá.",
+   "ejemplo": "My [mother] is a doctor.",
+   "ejemploEs": "Mi madre es médica.",
+   "dibujos": [
+    "👩‍⚕️"
+   ]
+  },
+  {
+   "palabra": "father",
+   "que": "Es el padre o papá.",
+   "ejemplo": "My [father] can cook.",
+   "ejemploEs": "Mi padre sabe cocinar.",
+   "dibujos": [
+    "👨",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "sister",
+   "que": "Es la hermana.",
+   "ejemplo": "My [sister] has a doll.",
+   "ejemploEs": "Mi hermana tiene una muñeca.",
+   "dibujos": [
+    "👧",
+    "🪆"
+   ]
+  },
+  {
+   "palabra": "brother",
+   "que": "Es el hermano.",
+   "ejemplo": "My [brother] plays soccer.",
+   "ejemploEs": "Mi hermano juega fútbol.",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "grandmother",
+   "que": "Es la abuela.",
+   "ejemplo": "My [grandmother] is nice.",
+   "ejemploEs": "Mi abuela es amable.",
+   "dibujos": [
+    "👵",
+    "😊"
+   ]
+  },
+  {
+   "palabra": "grandfather",
+   "que": "Es el abuelo.",
+   "ejemplo": "My [grandfather] reads the newspaper.",
+   "ejemploEs": "Mi abuelo lee el periódico.",
+   "dibujos": [
+    "👴",
+    "📰"
+   ]
+  },
+  {
+   "palabra": "baby",
+   "que": "Es el bebé de la familia.",
+   "ejemplo": "The [baby] is sleeping.",
+   "ejemploEs": "El bebé está durmiendo.",
+   "dibujos": [
+    "👶",
+    "💤"
+   ]
+  },
+  {
+   "palabra": "family",
+   "que": "Es la familia, las personas que te cuidan.",
+   "ejemplo": "I love my [family].",
+   "ejemploEs": "Amo a mi familia.",
+   "dibujos": [
+    "❤",
+    "👪"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "familia-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al padre",
+   "pregunta": "¿Cuál es «father»?",
+   "opciones": [
+    {
+     "texto": "Mother",
+     "dibujos": [
+      "👩"
+     ]
+    },
+    {
+     "texto": "Baby",
+     "dibujos": [
+      "👶"
+     ]
+    },
+    {
+     "texto": "Father",
+     "dibujos": [
+      "👨"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el hombre adulto de la casa.",
+   "explica": "Father es padre."
+  },
+  {
+   "id": "familia-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al abuelo",
+   "pregunta": "¿Cuál es «grandfather»?",
+   "opciones": [
+    {
+     "texto": "Grandmother",
+     "dibujos": [
+      "👵"
+     ]
+    },
+    {
+     "texto": "Grandfather",
+     "dibujos": [
+      "👴"
+     ]
+    },
+    {
+     "texto": "Brother",
+     "dibujos": [
+      "👦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es el papá de tu mamá o papá.",
+   "explica": "Grandfather es abuelo."
+  },
+  {
+   "id": "familia-3",
+   "tipo": "completar",
+   "habilidad": "Presentar a mamá",
+   "pregunta": "Completa: ella es tu mamá.",
+   "dibujos": [
+    "👩",
+    "👋"
+   ],
+   "frase": "This is my ___.",
+   "opciones": [
+    {
+     "texto": "mother"
+    },
+    {
+     "texto": "father"
+    },
+    {
+     "texto": "brother"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es la palabra para «madre».",
+   "explica": "Mother es madre."
+  },
+  {
+   "id": "familia-4",
+   "tipo": "completar",
+   "habilidad": "Contar hermanos",
+   "pregunta": "Completa: tienes una hermana.",
+   "dibujos": [
+    "👧"
+   ],
+   "frase": "I have a ___.",
+   "opciones": [
+    {
+     "texto": "grandfather"
+    },
+    {
+     "texto": "house"
+    },
+    {
+     "texto": "sister"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Hablas de una niña de tu casa.",
+   "explica": "Sister es hermana."
+  },
+  {
+   "id": "familia-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar baby",
+   "pregunta": "Arma la palabra para «bebé».",
+   "dibujos": [
+    "👶"
+   ],
+   "piezas": [
+    "b",
+    "a",
+    "b",
+    "y"
+   ],
+   "junto": true,
+   "pista": "Empieza como «ball».",
+   "explica": "Baby es bebé."
+  },
+  {
+   "id": "familia-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una presentación",
+   "pregunta": "Ordena: «Esta es mi familia».",
+   "dibujos": [
+    "👪"
+   ],
+   "piezas": [
+    "This",
+    "is",
+    "my",
+    "family."
+   ],
+   "pista": "Señala primero con «esta».",
+   "explica": "This is my family."
+  },
+  {
+   "id": "familia-7",
+   "tipo": "unir",
+   "habilidad": "Unir familiar y nombre",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "Brother",
+     "b": "Hermano",
+     "dibujo": "👦"
+    },
+    {
+     "a": "Grandmother",
+     "b": "Abuela",
+     "dibujo": "👵"
+    },
+    {
+     "a": "Mother",
+     "b": "Mamá",
+     "dibujo": "👩"
+    }
+   ],
+   "pista": "Fíjate si es hombre o mujer.",
+   "explica": "Cada palabra nombra un familiar."
+  },
+  {
+   "id": "familia-8",
+   "tipo": "escoger",
+   "habilidad": "Entender el parentesco",
+   "pregunta": "«She is my mother's mother».",
+   "dibujos": [
+    "👵"
+   ],
+   "opciones": [
+    {
+     "texto": "My sister"
+    },
+    {
+     "texto": "My grandmother"
+    },
+    {
+     "texto": "My baby"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La mamá de tu mamá, ¿quién es?",
+   "explica": "La mamá de mamá es la abuela."
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "tema": "fluidez",
+ "palabras": [
+  {
+   "palabra": "título",
+   "que": "Nombre que va arriba y anuncia de qué trata un texto.",
+   "ejemplo": "El libro se llama [El pato feliz].",
+   "dibujos": [
+    "📕",
+    "🦆",
+    "😄"
+   ]
+  },
+  {
+   "palabra": "imagen",
+   "que": "Dibujo o foto que acompaña un texto y da pistas.",
+   "ejemplo": "El cuento trae una [imagen] del tren.",
+   "dibujos": [
+    "📖",
+    "🖼",
+    "🚆"
+   ]
+  },
+  {
+   "palabra": "voz",
+   "que": "Sonido que sale de tu boca al hablar o leer.",
+   "ejemplo": "La niña lee con [voz] clara.",
+   "dibujos": [
+    "👧",
+    "📖",
+    "🗣"
+   ]
+  },
+  {
+   "palabra": "despacio",
+   "que": "Hacer algo sin prisa y con calma.",
+   "ejemplo": "El caracol camina [despacio] por la hoja.",
+   "dibujos": [
+    "🐌",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "rápido",
+   "que": "Hacer algo con mucha velocidad y en poco tiempo.",
+   "ejemplo": "El carro corre [rápido] por la vía.",
+   "dibujos": [
+    "🚗",
+    "💨",
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "pausa",
+   "que": "Descanso corto que haces mientras lees o hablas.",
+   "ejemplo": "El niño hace una [pausa] al leer.",
+   "dibujos": [
+    "👦",
+    "⏸",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "punto",
+   "que": "Signo que cierra una oración e indica un descanso.",
+   "ejemplo": "El gato duerme[.]",
+   "dibujos": [
+    "🐈",
+    "😴"
+   ]
+  },
+  {
+   "palabra": "leer",
+   "que": "Mirar las letras y entender lo que dicen.",
+   "ejemplo": "La niña quiere [leer] un libro.",
+   "dibujos": [
+    "👧",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "predecir",
+   "que": "Imaginar de qué trata un texto antes de abrirlo.",
+   "ejemplo": "Al ver nubes, puedo [predecir] lluvia.",
+   "dibujos": [
+    "👀",
+    "☁",
+    "🌧"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "fl-1",
+   "tipo": "escoger",
+   "habilidad": "Predecir por el título",
+   "pregunta": "¿De qué trata este cuento?",
+   "frase": "Título: El caracol que llegó tarde.",
+   "dibujos": [
+    "📖",
+    "🐌"
+   ],
+   "opciones": [
+    {
+     "texto": "Un caracol que se demora"
+    },
+    {
+     "texto": "Un caracol que vuela"
+    },
+    {
+     "texto": "Un caracol que cocina"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué le pasa a quien llega tarde.",
+   "explica": "Llegar tarde anuncia una historia sobre demorarse."
+  },
+  {
+   "id": "fl-2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del tema",
+   "pregunta": "Arma la palabra del dibujo.",
+   "dibujos": [
+    "🖼"
+   ],
+   "piezas": [
+    "i",
+    "ma",
+    "gen"
+   ],
+   "pista": "Es lo que miras para adivinar el cuento.",
+   "explica": "Es un dibujo o foto que acompaña el texto."
+  },
+  {
+   "id": "fl-3",
+   "tipo": "completar",
+   "habilidad": "Respetar el punto",
+   "pregunta": "Completa qué haces al ver un punto.",
+   "frase": "Cuando veo un punto al leer, hago una ___.",
+   "opciones": [
+    {
+     "texto": "carrera"
+    },
+    {
+     "texto": "pausa"
+    },
+    {
+     "texto": "risa"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Sirve para tomar aire antes de seguir.",
+   "explica": "El punto marca un descanso corto al leer."
+  },
+  {
+   "id": "fl-4",
+   "tipo": "escoger",
+   "habilidad": "Leer con buen ritmo",
+   "pregunta": "¿Cómo se lee mejor en voz alta?",
+   "opciones": [
+    {
+     "texto": "Corriendo sin parar"
+    },
+    {
+     "texto": "Susurrando muy bajito"
+    },
+    {
+     "texto": "Claro y con pausas"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa qué ayuda a que todos te entiendan.",
+   "explica": "Leer claro y con pausas permite entender el texto."
+  },
+  {
+   "id": "fl-5",
+   "tipo": "unir",
+   "habilidad": "Usar pistas y pausas",
+   "pregunta": "Une cada parte con lo que haces.",
+   "parejas": [
+    {
+     "a": "El punto",
+     "dibujo": "⏸",
+     "b": "Hago una pausa"
+    },
+    {
+     "a": "El título",
+     "dibujo": "📕",
+     "b": "Adivino el tema"
+    },
+    {
+     "a": "La voz alta",
+     "dibujo": "🗣",
+     "b": "Me escuchan bien"
+    }
+   ],
+   "pista": "Piensa para qué sirve cada una al leer.",
+   "explica": "El título orienta, la voz aclara y el punto pausa."
+  },
+  {
+   "id": "fl-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del tema",
+   "pregunta": "Arma la palabra del dibujo.",
+   "dibujos": [
+    "👧",
+    "📖"
+   ],
+   "piezas": [
+    "lec",
+    "tu",
+    "ra"
+   ],
+   "pista": "Es lo que haces cuando abres un cuento.",
+   "explica": "Es la acción de mirar letras y entenderlas."
+  },
+  {
+   "id": "fl-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos al leer",
+   "pregunta": "Ordena la oración sobre empezar a leer.",
+   "dibujos": [
+    "👀",
+    "📕"
+   ],
+   "piezas": [
+    "Miro",
+    "el",
+    "título",
+    "primero."
+   ],
+   "pista": "Busca la mayúscula al inicio y el punto final.",
+   "explica": "Mirar el título primero ayuda a imaginar la historia."
+  },
+  {
+   "id": "fl-8",
+   "tipo": "escoger",
+   "habilidad": "Predecir una historia",
+   "pregunta": "¿Qué pasará en este cuento?",
+   "frase": "Título: La fiesta del pueblo.",
+   "dibujos": [
+    "🎉",
+    "🏘"
+   ],
+   "opciones": [
+    {
+     "texto": "Todos celebran juntos"
+    },
+    {
+     "texto": "Todos duermen solos"
+    },
+    {
+     "texto": "Un viaje al espacio"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué hace la gente en una fiesta.",
+   "explica": "Una fiesta del pueblo trata de vecinos que celebran."
+  }
+ ]
+}

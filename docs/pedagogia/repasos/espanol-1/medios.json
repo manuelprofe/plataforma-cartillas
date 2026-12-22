@@ -1,0 +1,287 @@
+{
+ "tema": "medios",
+ "palabras": [
+  {
+   "palabra": "la radio",
+   "que": "Es un medio donde escuchas voces y música sin ver imágenes.",
+   "ejemplo": "Escucho música en [la radio].",
+   "dibujos": [
+    "👂",
+    "🎶",
+    "📻"
+   ]
+  },
+  {
+   "palabra": "la televisión",
+   "que": "Es un medio con pantalla que muestra imágenes y sonido.",
+   "ejemplo": "La familia ve [la televisión].",
+   "dibujos": [
+    "👪",
+    "📺"
+   ]
+  },
+  {
+   "palabra": "el periódico",
+   "que": "Son hojas de papel impresas donde lees noticias cada día.",
+   "ejemplo": "El abuelo lee [el periódico].",
+   "dibujos": [
+    "👴",
+    "📰"
+   ]
+  },
+  {
+   "palabra": "el afiche",
+   "que": "Es un cartel grande pegado en la pared para anunciar algo.",
+   "ejemplo": "[El afiche] anuncia una fiesta.",
+   "dibujos": [
+    "🪧",
+    "🎉"
+   ]
+  },
+  {
+   "palabra": "el computador",
+   "que": "Es una máquina con pantalla y teclado para buscar y escribir.",
+   "ejemplo": "La niña estudia en [el computador].",
+   "dibujos": [
+    "👧",
+    "💻"
+   ]
+  },
+  {
+   "palabra": "el celular",
+   "que": "Es un aparato pequeño que llevas contigo para llamar y escribir.",
+   "ejemplo": "Mamá llama desde [el celular].",
+   "dibujos": [
+    "👩",
+    "📱"
+   ]
+  },
+  {
+   "palabra": "el micrófono",
+   "que": "Es un aparato que hace que tu voz se escuche fuerte.",
+   "ejemplo": "El locutor habla por [el micrófono].",
+   "dibujos": [
+    "🗣",
+    "🎤"
+   ]
+  },
+  {
+   "palabra": "la noticia",
+   "que": "Es un dato real sobre algo importante que pasó hace poco.",
+   "ejemplo": "Papá lee [la noticia].",
+   "dibujos": [
+    "👨",
+    "📰"
+   ]
+  },
+  {
+   "palabra": "el teléfono",
+   "que": "Es un aparato para hablar con personas que están lejos.",
+   "ejemplo": "La abuela contesta [el teléfono].",
+   "dibujos": [
+    "👵",
+    "☎"
+   ]
+  },
+  {
+   "palabra": "el mensaje",
+   "que": "Son palabras cortas que envías para contar o avisar algo.",
+   "ejemplo": "Mamá envía [el mensaje] por celular.",
+   "dibujos": [
+    "👩",
+    "💬",
+    "📱"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "med-1",
+   "tipo": "escoger",
+   "habilidad": "Distinguir la radio",
+   "pregunta": "¿Con cuál medio oyes voces sin ver imágenes?",
+   "dibujos": [
+    "👂",
+    "🗣"
+   ],
+   "opciones": [
+    {
+     "texto": "La televisión",
+     "dibujos": [
+      "📺"
+     ]
+    },
+    {
+     "texto": "La radio",
+     "dibujos": [
+      "📻"
+     ]
+    },
+    {
+     "texto": "El periódico",
+     "dibujos": [
+      "📰"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en el aparato que solo se escucha.",
+   "explica": "En la radio oyes voces y música sin pantalla."
+  },
+  {
+   "id": "med-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el afiche",
+   "pregunta": "¿Qué pega el tendero para anunciar una oferta?",
+   "dibujos": [
+    "🏪"
+   ],
+   "opciones": [
+    {
+     "texto": "Un afiche",
+     "dibujos": [
+      "🪧"
+     ]
+    },
+    {
+     "texto": "Un teléfono",
+     "dibujos": [
+      "☎"
+     ]
+    },
+    {
+     "texto": "Un micrófono",
+     "dibujos": [
+      "🎤"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es un cartel grande pegado en la pared.",
+   "explica": "El afiche avisa ofertas o fiestas a mucha gente."
+  },
+  {
+   "id": "med-3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras de medios",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📱"
+   ],
+   "piezas": [
+    "ce",
+    "lu",
+    "lar"
+   ],
+   "pista": "Cabe en tu mano y sirve para llamar.",
+   "explica": "El celular sirve para hablar y enviar mensajes."
+  },
+  {
+   "id": "med-4",
+   "tipo": "completar",
+   "habilidad": "Identificar el periódico",
+   "pregunta": "Completa la frase con el medio correcto.",
+   "frase": "Leo las noticias en papel en el ___.",
+   "opciones": [
+    {
+     "texto": "micrófono"
+    },
+    {
+     "texto": "periódico"
+    },
+    {
+     "texto": "televisor"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tiene hojas impresas con letras y fotos.",
+   "explica": "El periódico trae las noticias escritas en papel."
+  },
+  {
+   "id": "med-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras de medios",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🎤"
+   ],
+   "piezas": [
+    "mi",
+    "cró",
+    "fo",
+    "no"
+   ],
+   "pista": "El locutor lo usa para que oigas su voz.",
+   "explica": "El micrófono recoge la voz para que suene fuerte."
+  },
+  {
+   "id": "med-6",
+   "tipo": "completar",
+   "habilidad": "Comprender la radio",
+   "pregunta": "Completa la frase sobre la radio.",
+   "frase": "En la radio oímos al ___ sin verlo.",
+   "dibujos": [
+    "📻"
+   ],
+   "opciones": [
+    {
+     "texto": "cartel"
+    },
+    {
+     "texto": "periódico"
+    },
+    {
+     "texto": "locutor"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es la persona que habla y cuenta noticias.",
+   "explica": "El locutor informa con su voz por la radio."
+  },
+  {
+   "id": "med-7",
+   "tipo": "unir",
+   "habilidad": "Usar cada medio",
+   "pregunta": "Une cada medio con su uso.",
+   "parejas": [
+    {
+     "a": "La televisión",
+     "dibujo": "📺",
+     "b": "Se ve y se oye."
+    },
+    {
+     "a": "El periódico",
+     "dibujo": "📰",
+     "b": "Se lee en papel."
+    },
+    {
+     "a": "El computador",
+     "dibujo": "💻",
+     "b": "Busca en internet."
+    }
+   ],
+   "pista": "Piensa si cada medio se lee, oye o busca.",
+   "explica": "Cada medio comunica de una forma distinta."
+  },
+  {
+   "id": "med-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar ideas de medios",
+   "pregunta": "Ordena las palabras para formar la frase.",
+   "dibujos": [
+    "👩",
+    "📻"
+   ],
+   "piezas": [
+    "Mamá",
+    "escucha",
+    "la",
+    "radio."
+   ],
+   "pista": "Empieza por la mayúscula y termina en el punto.",
+   "explica": "Primero va quién escucha y luego qué escucha."
+  }
+ ]
+}

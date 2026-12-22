@@ -1,0 +1,262 @@
+{
+ "tema": "medir",
+ "palabras": [
+  {
+   "palabra": "regla",
+   "que": "Herramienta con números para saber qué tan largo es un objeto.",
+   "ejemplo": "Mido el lápiz con [la regla].",
+   "dibujos": [
+    "✏",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "peso",
+   "que": "Nos dice qué tan difícil o fácil es cargar un objeto.",
+   "ejemplo": "La balanza muestra el [peso] de la sandía.",
+   "dibujos": [
+    "⚖",
+    "🍉"
+   ]
+  },
+  {
+   "palabra": "capacidad",
+   "que": "Cantidad de líquido que cabe dentro de un vaso o frasco.",
+   "ejemplo": "El frasco tiene más [capacidad] que la taza.",
+   "dibujos": [
+    "🫙",
+    "🍵"
+   ]
+  },
+  {
+   "palabra": "rápido",
+   "que": "Que se mueve o llega en muy poco tiempo.",
+   "ejemplo": "El conejo es más [rápido] que la tortuga.",
+   "dibujos": [
+    "🐇",
+    "🐢"
+   ]
+  },
+  {
+   "palabra": "lento",
+   "que": "Que se mueve despacio y tarda mucho en llegar.",
+   "ejemplo": "El caracol camina muy [lento].",
+   "dibujos": [
+    "🐌"
+   ]
+  },
+  {
+   "palabra": "reloj",
+   "que": "Aparato con agujas o números que muestra la hora del día.",
+   "ejemplo": "[El reloj] marca las tres en punto.",
+   "dibujos": [
+    "🕒"
+   ]
+  },
+  {
+   "palabra": "calendario",
+   "que": "Cuadro donde ves los días, las semanas y los meses.",
+   "ejemplo": "Miro la fecha de mi cumpleaños en [el calendario].",
+   "dibujos": [
+    "🎂",
+    "📅"
+   ]
+  },
+  {
+   "palabra": "mes",
+   "que": "Grupo de unas cuatro semanas; el año tiene doce.",
+   "ejemplo": "El calendario muestra todo [el mes].",
+   "dibujos": [
+    "📅"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "med-1",
+   "tipo": "escoger",
+   "habilidad": "Comparar rapidez",
+   "pregunta": "¿Cuál de estos animales es más rápido?",
+   "opciones": [
+    {
+     "texto": "La tortuga",
+     "dibujos": [
+      "🐢"
+     ]
+    },
+    {
+     "texto": "El conejo",
+     "dibujos": [
+      "🐇"
+     ]
+    },
+    {
+     "texto": "El caracol",
+     "dibujos": [
+      "🐌"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cuál corre dando saltos muy veloces.",
+   "explica": "El conejo corre mucho más rápido que ellos."
+  },
+  {
+   "id": "med-2",
+   "tipo": "escoger",
+   "habilidad": "Leer la hora",
+   "pregunta": "¿Qué reloj marca las tres en punto?",
+   "opciones": [
+    {
+     "texto": "Reloj A",
+     "dibujos": [
+      "🕕"
+     ]
+    },
+    {
+     "texto": "Reloj B",
+     "dibujos": [
+      "🕘"
+     ]
+    },
+    {
+     "texto": "Reloj C",
+     "dibujos": [
+      "🕒"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca la aguja corta mirando hacia el tres.",
+   "explica": "A las tres la aguja corta señala el tres."
+  },
+  {
+   "id": "med-3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Vocabulario de peso",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⚖"
+   ],
+   "piezas": [
+    "ba",
+    "lan",
+    "za"
+   ],
+   "pista": "Sirve para comparar el peso de dos cosas.",
+   "explica": "La balanza sirve para saber cuánto pesa algo."
+  },
+  {
+   "id": "med-4",
+   "tipo": "completar",
+   "habilidad": "Medir con regla",
+   "pregunta": "Completa cómo usar bien la regla.",
+   "frase": "Para medir con la regla empiezo en el ___.",
+   "dibujos": [
+    "📏"
+   ],
+   "opciones": [
+    {
+     "texto": "cero"
+    },
+    {
+     "texto": "cinco"
+    },
+    {
+     "texto": "diez"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira la primera rayita al borde de la regla.",
+   "explica": "Siempre alineamos el objeto desde el número cero."
+  },
+  {
+   "id": "med-5",
+   "tipo": "unir",
+   "habilidad": "Elegir cómo medir",
+   "pregunta": "Une cada objeto con lo que mide.",
+   "parejas": [
+    {
+     "a": "La regla",
+     "dibujo": "📏",
+     "b": "El largo"
+    },
+    {
+     "a": "La balanza",
+     "dibujo": "⚖",
+     "b": "El peso"
+    },
+    {
+     "a": "El reloj",
+     "dibujo": "⏰",
+     "b": "La hora"
+    }
+   ],
+   "pista": "Piensa qué averiguas cuando usas cada aparato.",
+   "explica": "Cada instrumento sirve para medir una cosa distinta."
+  },
+  {
+   "id": "med-6",
+   "tipo": "completar",
+   "habilidad": "Medir capacidad",
+   "pregunta": "¿Cuántas tazas llenan los dos frascos?",
+   "frase": "Un frasco llena 5 tazas; 2 llenan ___.",
+   "dibujos": [
+    "🫙",
+    "🫙",
+    "🍵"
+   ],
+   "opciones": [
+    {
+     "texto": "7 tazas"
+    },
+    {
+     "texto": "10 tazas"
+    },
+    {
+     "texto": "3 tazas"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Suma lo de un frasco más otro igual.",
+   "explica": "Cinco más cinco da diez tazas en total."
+  },
+  {
+   "id": "med-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la semana",
+   "pregunta": "Ordena estos días de la semana.",
+   "dibujos": [
+    "📅"
+   ],
+   "piezas": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes"
+   ],
+   "pista": "Empieza por el primer día de clase.",
+   "explica": "Los días de colegio van de lunes a viernes."
+  },
+  {
+   "id": "med-8",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del tiempo",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📅"
+   ],
+   "piezas": [
+    "ca",
+    "len",
+    "da",
+    "rio"
+   ],
+   "pista": "Allí buscas los días y los meses.",
+   "explica": "El calendario organiza los días, semanas y meses."
+  }
+ ]
+}

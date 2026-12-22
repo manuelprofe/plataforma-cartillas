@@ -1,0 +1,265 @@
+{
+ "tema": "igual",
+ "palabras": [
+  {
+   "palabra": "igual",
+   "que": "Signo que muestra cuando dos lados tienen el mismo valor.",
+   "ejemplo": "Una manzana [=] una manzana en la balanza.",
+   "dibujos": [
+    "🍎",
+    "⚖",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "equilibrio",
+   "que": "Cuando los dos platos de la balanza quedan nivelados.",
+   "ejemplo": "La balanza está [nivelada] con dos peras.",
+   "dibujos": [
+    "🍐",
+    "⚖",
+    "🍐"
+   ]
+  },
+  {
+   "palabra": "vale lo mismo",
+   "que": "Dos formas distintas que dan exactamente la misma cantidad.",
+   "ejemplo": "Dos monedas [valen lo mismo] que un pan.",
+   "dibujos": [
+    "🪙",
+    "🪙",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "falta",
+   "que": "Cantidad que necesitas poner para completar una cuenta.",
+   "ejemplo": "Para tener tres globos [falta] uno.",
+   "dibujos": [
+    "🎈",
+    "🎈",
+    "❓"
+   ]
+  },
+  {
+   "palabra": "más",
+   "que": "Signo que indica agregar o juntar otra cantidad.",
+   "ejemplo": "Dos bananos [+] un banano son tres.",
+   "dibujos": [
+    "🍌",
+    "🍌",
+    "➕",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "menos",
+   "que": "Signo que indica quitar una cantidad a otra.",
+   "ejemplo": "Dos galletas [-] una galleta queda una.",
+   "dibujos": [
+    "🍪",
+    "🍪",
+    "➖",
+    "🍪"
+   ]
+  },
+  {
+   "palabra": "diferente",
+   "que": "Cuando dos cantidades o cosas no tienen el mismo valor.",
+   "ejemplo": "En la balanza, una fresa y dos son [diferentes].",
+   "dibujos": [
+    "⚖",
+    "🍓",
+    "🍓",
+    "🍓"
+   ]
+  },
+  {
+   "palabra": "cierto",
+   "que": "Algo verdadero que sí se cumple al revisarlo.",
+   "ejemplo": "Es [verdad] que una pera y otra son dos.",
+   "dibujos": [
+    "🍐",
+    "🍐",
+    "✅"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "igual_1",
+   "tipo": "escoger",
+   "habilidad": "Hallar sumas equivalentes",
+   "pregunta": "¿Cuál vale lo mismo que 5 + 3?",
+   "dibujos": [
+    "⚖"
+   ],
+   "opciones": [
+    {
+     "texto": "4 + 4"
+    },
+    {
+     "texto": "4 + 3"
+    },
+    {
+     "texto": "5 + 4"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Calcula 5 + 3 y busca el mismo valor.",
+   "explica": "Los dos lados suman 8, por eso son iguales."
+  },
+  {
+   "id": "igual_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⚖"
+   ],
+   "piezas": [
+    "ba",
+    "lan",
+    "za"
+   ],
+   "pista": "Sirve para comparar si dos lados pesan igual.",
+   "explica": "Es un instrumento que muestra si dos lados pesan igual."
+  },
+  {
+   "id": "igual_3",
+   "tipo": "unir",
+   "habilidad": "Unir expresiones equivalentes",
+   "pregunta": "Une las cuentas que valen lo mismo.",
+   "parejas": [
+    {
+     "a": "6 + 2",
+     "dibujo": "🍎",
+     "b": "4 + 4"
+    },
+    {
+     "a": "5 + 5",
+     "dibujo": "🍌",
+     "b": "6 + 4"
+    },
+    {
+     "a": "3 + 2",
+     "dibujo": "🍐",
+     "b": "4 + 1"
+    }
+   ],
+   "pista": "Suma cada lado y busca el mismo número.",
+   "explica": "Las parejas unidas suman 8, 10 y 5."
+  },
+  {
+   "id": "igual_4",
+   "tipo": "completar",
+   "habilidad": "Completar una igualdad",
+   "pregunta": "¿Qué número falta en la igualdad?",
+   "dibujos": [
+    "⚖"
+   ],
+   "frase": "7 = ___ + 2",
+   "opciones": [
+    {
+     "texto": "9"
+    },
+    {
+     "texto": "5"
+    },
+    {
+     "texto": "4"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cuánto le sumas a 2 para 7.",
+   "explica": "5 más 2 vale 7, así ambos lados son iguales."
+  },
+  {
+   "id": "igual_5",
+   "tipo": "escoger",
+   "habilidad": "Comprobar si es cierto",
+   "pregunta": "¿En cuál opción la balanza está en equilibrio?",
+   "dibujos": [
+    "⚖"
+   ],
+   "opciones": [
+    {
+     "texto": "3 + 4 = 5 + 3"
+    },
+    {
+     "texto": "6 + 1 = 4 + 2"
+    },
+    {
+     "texto": "5 + 2 = 4 + 3"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Suma los dos lados para ver si coinciden.",
+   "explica": "En esa opción ambos lados suman 7 y quedan iguales."
+  },
+  {
+   "id": "igual_6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma la palabra para cantidades que no coinciden.",
+   "dibujos": [
+    "🍎",
+    "⚖",
+    "🍎",
+    "🍎"
+   ],
+   "piezas": [
+    "di",
+    "fe",
+    "ren",
+    "te"
+   ],
+   "pista": "Es lo contrario de valer lo mismo.",
+   "explica": "Significa que dos cantidades no tienen el mismo valor."
+  },
+  {
+   "id": "igual_7",
+   "tipo": "ordenar",
+   "habilidad": "Explicar el signo igual",
+   "pregunta": "Ordena la frase sobre el signo igual.",
+   "dibujos": [
+    "⚖"
+   ],
+   "piezas": [
+    "Los",
+    "dos",
+    "lados",
+    "valen",
+    "igual."
+   ],
+   "pista": "Empieza con mayúscula y termina en punto.",
+   "explica": "El signo igual indica que ambos lados valen lo mismo."
+  },
+  {
+   "id": "igual_8",
+   "tipo": "completar",
+   "habilidad": "Hallar el número faltante",
+   "pregunta": "¿Qué número equilibra esta igualdad?",
+   "dibujos": [
+    "⚖"
+   ],
+   "frase": "4 + ___ = 3 + 6",
+   "opciones": [
+    {
+     "texto": "3"
+    },
+    {
+     "texto": "9"
+    },
+    {
+     "texto": "5"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Primero suma 3 + 6 para saber el total.",
+   "explica": "Ambos lados deben sumar 9, por eso falta 5."
+  }
+ ]
+}

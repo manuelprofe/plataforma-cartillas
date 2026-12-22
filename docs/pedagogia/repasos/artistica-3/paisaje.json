@@ -1,0 +1,217 @@
+{
+ "tema": "paisaje",
+ "palabras": [
+  {
+   "palabra": "línea de horizonte",
+   "que": "Línea donde parece juntarse el cielo con la tierra.",
+   "ejemplo": "El sol toca la [línea de horizonte].",
+   "dibujos": [
+    "🌅"
+   ]
+  },
+  {
+   "palabra": "primer plano",
+   "que": "La parte del paisaje más cercana a ti.",
+   "ejemplo": "La flor está en [primer plano].",
+   "dibujos": [
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "plano medio",
+   "que": "La parte entre lo cercano y lo lejano.",
+   "ejemplo": "La casa está en el [plano medio].",
+   "dibujos": [
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "fondo",
+   "que": "Lo más lejano que se ve en el paisaje.",
+   "ejemplo": "Las montañas están en el [fondo].",
+   "dibujos": [
+    "🏔"
+   ]
+  },
+  {
+   "palabra": "perspectiva visual",
+   "que": "Forma de dibujar para que parezca que hay distancia.",
+   "ejemplo": "La [perspectiva visual] hace pequeño lo lejano.",
+   "dibujos": [
+    "🛣"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "paisaj-1",
+   "tipo": "escoger",
+   "habilidad": "Comparar distancias",
+   "pregunta": "Dos árboles iguales. ¿Cuál se ve pequeño?",
+   "dibujos": [
+    "🌳"
+   ],
+   "opciones": [
+    {
+     "texto": "El que está cerca"
+    },
+    {
+     "texto": "El de primer plano"
+    },
+    {
+     "texto": "El que está lejos"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en un bus que se aleja.",
+   "explica": "Lo lejano se ve más pequeño."
+  },
+  {
+   "id": "paisaj-2",
+   "tipo": "escoger",
+   "habilidad": "Ubicar el fondo",
+   "pregunta": "¿Qué va en el fondo del paisaje?",
+   "dibujos": [
+    "🏔"
+   ],
+   "opciones": [
+    {
+     "texto": "Las montañas lejanas"
+    },
+    {
+     "texto": "Una flor gigante"
+    },
+    {
+     "texto": "Los zapatos cercanos"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es lo que queda muy atrás.",
+   "explica": "El fondo tiene lo más distante."
+  },
+  {
+   "id": "paisaj-3",
+   "tipo": "completar",
+   "habilidad": "Color de la lejanía",
+   "pregunta": "Completa la frase.",
+   "frase": "Lo lejano suele verse más ___.",
+   "dibujos": [
+    "🏔"
+   ],
+   "opciones": [
+    {
+     "texto": "negro"
+    },
+    {
+     "texto": "azulado"
+    },
+    {
+     "texto": "brillante"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Las montañas se ven con niebla.",
+   "explica": "El aire les da un tono azul."
+  },
+  {
+   "id": "paisaj-4",
+   "tipo": "escoger",
+   "habilidad": "Superponer planos",
+   "pregunta": "La casa tapa parte del monte. ¿Dónde va?",
+   "dibujos": [
+    "🏠",
+    "🏔"
+   ],
+   "opciones": [
+    {
+     "texto": "Detrás del monte"
+    },
+    {
+     "texto": "Dentro del cielo"
+    },
+    {
+     "texto": "Delante del monte"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Quien tapa está más cerca.",
+   "explica": "Lo que cubre queda adelante."
+  },
+  {
+   "id": "paisaj-5",
+   "tipo": "unir",
+   "habilidad": "Unir plano y elemento",
+   "pregunta": "Une cada elemento con su plano.",
+   "parejas": [
+    {
+     "a": "Flor grande",
+     "dibujo": "🌸",
+     "b": "Primer plano"
+    },
+    {
+     "a": "Casita",
+     "dibujo": "🏠",
+     "b": "Plano medio"
+    },
+    {
+     "a": "Nevado lejano",
+     "dibujo": "🏔",
+     "b": "Fondo"
+    }
+   ],
+   "pista": "Mira cuál quedaría más cerca.",
+   "explica": "El tamaño muestra la distancia."
+  },
+  {
+   "id": "paisaj-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🏔"
+   ],
+   "piezas": [
+    "mon",
+    "ta",
+    "ña"
+   ],
+   "junto": true,
+   "pista": "Es muy alta y está en el paisaje.",
+   "explica": "Gran elevación de la tierra."
+  },
+  {
+   "id": "paisaj-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🏞"
+   ],
+   "piezas": [
+    "pai",
+    "sa",
+    "je"
+   ],
+   "junto": true,
+   "pista": "Puedes verlo por la ventana.",
+   "explica": "Vista de un lugar y sus elementos."
+  },
+  {
+   "id": "paisaj-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el dibujo",
+   "pregunta": "Ordena cómo dibujas el paisaje.",
+   "dibujos": [
+    "🏞"
+   ],
+   "piezas": [
+    "Horizonte,",
+    "montañas,",
+    "casa",
+    "y flores."
+   ],
+   "pista": "Primero la línea, luego lejos a cerca.",
+   "explica": "Se dibuja de atrás hacia adelante."
+  }
+ ]
+}

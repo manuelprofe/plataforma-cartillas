@@ -1,0 +1,292 @@
+{
+ "tema": "rimas",
+ "palabras": [
+  {
+   "palabra": "gato",
+   "que": "Mascota peluda con bigotes que dice miau.",
+   "ejemplo": "El [gato] está en el sofá.",
+   "dibujos": [
+    "🐈",
+    "🛋"
+   ]
+  },
+  {
+   "palabra": "pato",
+   "que": "Ave con pico plano que nada en el agua.",
+   "ejemplo": "El [pato] nada en el agua.",
+   "dibujos": [
+    "🦆",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "rana",
+   "que": "Animal verde pequeño que salta y vive cerca del agua.",
+   "ejemplo": "La [rana] salta sobre una hoja.",
+   "dibujos": [
+    "🐸",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "campana",
+   "que": "Objeto de metal que suena fuerte cuando se mueve.",
+   "ejemplo": "La [campana] suena en la escuela.",
+   "dibujos": [
+    "🔔",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "manzana",
+   "que": "Fruta redonda, dulce y crujiente que puede ser roja.",
+   "ejemplo": "Muerdo una [manzana] roja.",
+   "dibujos": [
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "sol",
+   "que": "Estrella brillante que nos da luz y calor de día.",
+   "ejemplo": "El [sol] brilla entre las nubes.",
+   "dibujos": [
+    "☀",
+    "☁"
+   ]
+  },
+  {
+   "palabra": "caracol",
+   "que": "Animal pequeño y lento que carga su casita en espiral.",
+   "ejemplo": "El [caracol] camina sobre una hoja.",
+   "dibujos": [
+    "🐌",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "luna",
+   "que": "Astro brillante que vemos en el cielo por la noche.",
+   "ejemplo": "La [luna] brilla junto a una estrella.",
+   "dibujos": [
+    "🌙",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "cuna",
+   "que": "Camita con barandas donde duermen los bebés.",
+   "ejemplo": "El bebé duerme en la [cuna].",
+   "dibujos": [
+    "👶",
+    "💤",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "zapato",
+   "que": "Prenda que te pones en los pies para caminar.",
+   "ejemplo": "El niño se pone un [zapato].",
+   "dibujos": [
+    "👦",
+    "👟"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "rim1",
+   "tipo": "escoger",
+   "habilidad": "Identificar rimas sencillas",
+   "pregunta": "¿Qué palabra rima con gato?",
+   "dibujos": [
+    "🐈"
+   ],
+   "opciones": [
+    {
+     "texto": "Pato",
+     "dibujos": [
+      "🦆"
+     ]
+    },
+    {
+     "texto": "Sol",
+     "dibujos": [
+      "☀"
+     ]
+    },
+    {
+     "texto": "Luna",
+     "dibujos": [
+      "🌙"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Escucha cuáles dos palabras terminan igual.",
+   "explica": "Gato y pato riman porque terminan en ato."
+  },
+  {
+   "id": "rim2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras que riman",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "👟"
+   ],
+   "piezas": [
+    "za",
+    "pa",
+    "to"
+   ],
+   "pista": "Te lo pones en el pie al salir.",
+   "explica": "Es una prenda que cubre y protege tus pies."
+  },
+  {
+   "id": "rim3",
+   "tipo": "completar",
+   "habilidad": "Completar una rima",
+   "pregunta": "Escoge la palabra que completa la rima.",
+   "frase": "En la noche la luna alumbra la ___.",
+   "dibujos": [
+    "🌙"
+   ],
+   "opciones": [
+    {
+     "texto": "mesa"
+    },
+    {
+     "texto": "cuna"
+    },
+    {
+     "texto": "flor"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la palabra que suena igual al final.",
+   "explica": "Luna y cuna riman porque terminan en una."
+  },
+  {
+   "id": "rim4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sonidos finales",
+   "pregunta": "¿Cuál palabra rima con sol?",
+   "dibujos": [
+    "☀"
+   ],
+   "opciones": [
+    {
+     "texto": "Rana",
+     "dibujos": [
+      "🐸"
+     ]
+    },
+    {
+     "texto": "Manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "texto": "Caracol",
+     "dibujos": [
+      "🐌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Di cada palabra despacio y escucha el final.",
+   "explica": "Sol y caracol terminan con el mismo sonido ol."
+  },
+  {
+   "id": "rim5",
+   "tipo": "unir",
+   "habilidad": "Unir parejas de rimas",
+   "pregunta": "Une las palabras que riman entre sí.",
+   "parejas": [
+    {
+     "a": "Rana",
+     "dibujo": "🐸",
+     "b": "campana"
+    },
+    {
+     "a": "Gato",
+     "dibujo": "🐈",
+     "b": "zapato"
+    },
+    {
+     "a": "Sol",
+     "dibujo": "☀",
+     "b": "caracol"
+    }
+   ],
+   "pista": "Fíjate en las últimas letras de cada pareja.",
+   "explica": "Dos palabras riman cuando suenan igual al final."
+  },
+  {
+   "id": "rim6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐌"
+   ],
+   "piezas": [
+    "ca",
+    "ra",
+    "col"
+   ],
+   "pista": "Camina muy lento y carga su casita.",
+   "explica": "Es un animal pequeño que lleva su concha encima."
+  },
+  {
+   "id": "rim7",
+   "tipo": "escoger",
+   "habilidad": "Resolver una adivinanza",
+   "pregunta": "¿Qué es lo que dice la adivinanza?",
+   "frase": "Redondo y amarillo, de día me ves brillar.",
+   "opciones": [
+    {
+     "texto": "La luna",
+     "dibujos": [
+      "🌙"
+     ]
+    },
+    {
+     "texto": "El sol",
+     "dibujos": [
+      "☀"
+     ]
+    },
+    {
+     "texto": "La rana",
+     "dibujos": [
+      "🐸"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Lo ves en el cielo cuando hace calor.",
+   "explica": "El sol es redondo, amarillo y brilla de día."
+  },
+  {
+   "id": "rim8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un verso rimado",
+   "pregunta": "Ordena las palabras del verso que rima.",
+   "dibujos": [
+    "🦆",
+    "👟"
+   ],
+   "piezas": [
+    "El",
+    "pato",
+    "compró",
+    "zapatos."
+   ],
+   "pista": "Empieza por el animal y acaba con punto.",
+   "explica": "Pato y zapatos riman dentro de la misma oración."
+  }
+ ]
+}

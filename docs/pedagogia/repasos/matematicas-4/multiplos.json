@@ -1,0 +1,223 @@
+{
+ "tema": "multiplos",
+ "palabras": [
+  {
+   "palabra": "múltiplo",
+   "que": "Número que sale al multiplicar otro por algo.",
+   "ejemplo": "12 es [múltiplo] de 3.",
+   "dibujos": [
+    "✖"
+   ]
+  },
+  {
+   "palabra": "divisor",
+   "que": "Número que reparte a otro sin que sobre.",
+   "ejemplo": "6 es [divisor] de 18.",
+   "dibujos": [
+    "➗"
+   ]
+  },
+  {
+   "palabra": "divisible",
+   "que": "Que se puede repartir sin que sobre nada.",
+   "ejemplo": "15 es [divisible] por 5.",
+   "dibujos": [
+    "➗"
+   ]
+  },
+  {
+   "palabra": "par",
+   "que": "Número que termina en 0, 2, 4, 6, 8.",
+   "ejemplo": "El 8 es [par].",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "secuencia",
+   "que": "Lista de números que van en orden con regla.",
+   "ejemplo": "3, 6, 9 es una [secuencia].",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "regla",
+   "que": "Lo que se repite para pasar al siguiente.",
+   "ejemplo": "La [regla] es sumar 2.",
+   "dibujos": [
+    "➕"
+   ]
+  },
+  {
+   "palabra": "término",
+   "que": "Cada número de una lista ordenada.",
+   "ejemplo": "El primer [término] es 5.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "predecir",
+   "que": "Decir lo que pasará antes de verlo.",
+   "ejemplo": "Puedo [predecir] el que sigue.",
+   "dibujos": [
+    "🔮"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "multi-1",
+   "tipo": "escoger",
+   "habilidad": "Hallar múltiplos",
+   "pregunta": "¿Cuál número es múltiplo de 7?",
+   "opciones": [
+    {
+     "texto": "42"
+    },
+    {
+     "texto": "40"
+    },
+    {
+     "texto": "48"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Repasa la tabla del siete.",
+   "explica": "7 por 6 es 42."
+  },
+  {
+   "id": "multi-2",
+   "tipo": "escoger",
+   "habilidad": "Hallar divisores",
+   "pregunta": "¿Cuál es divisor de 18?",
+   "opciones": [
+    {
+     "texto": "4"
+    },
+    {
+     "texto": "5"
+    },
+    {
+     "texto": "6"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el que reparte sin dejar sobrante.",
+   "explica": "18 entre 6 es 3, exacto."
+  },
+  {
+   "id": "multi-3",
+   "tipo": "escoger",
+   "habilidad": "Divisible por tres",
+   "pregunta": "¿Cuál se puede dividir por 3?",
+   "opciones": [
+    {
+     "texto": "123"
+    },
+    {
+     "texto": "124"
+    },
+    {
+     "texto": "200"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Suma las cifras de cada uno.",
+   "explica": "1 + 2 + 3 = 6, múltiplo de 3."
+  },
+  {
+   "id": "multi-4",
+   "tipo": "completar",
+   "habilidad": "Continuar secuencias",
+   "pregunta": "¿Qué número sigue?",
+   "frase": "5, 9, 13, 17, ___",
+   "opciones": [
+    {
+     "texto": "20"
+    },
+    {
+     "texto": "22"
+    },
+    {
+     "texto": "21"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Fíjate cuánto aumenta cada vez.",
+   "explica": "Suma 4: 17 más 4 da 21."
+  },
+  {
+   "id": "multi-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de listas",
+   "pregunta": "Arma el nombre de la lista.",
+   "frase": "3, 6, 9, 12 es una…",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "se",
+    "cuen",
+    "cia"
+   ],
+   "pista": "Sus números siguen un mismo patrón.",
+   "explica": "Es una lista ordenada con una regla."
+  },
+  {
+   "id": "multi-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra clave",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "Sumar 5 es la … de la lista.",
+   "dibujos": [
+    "➕"
+   ],
+   "piezas": [
+    "re",
+    "gla"
+   ],
+   "pista": "Indica cómo pasar al siguiente.",
+   "explica": "Dice cómo avanza la lista."
+  },
+  {
+   "id": "multi-7",
+   "tipo": "unir",
+   "habilidad": "Unir número y criterio",
+   "pregunta": "Une cada número con su característica.",
+   "parejas": [
+    {
+     "a": "110",
+     "b": "divisible por 10"
+    },
+    {
+     "a": "49",
+     "b": "divisible por 7"
+    },
+    {
+     "a": "27",
+     "b": "divisible por 3"
+    }
+   ],
+   "pista": "Repasa las tablas y la última cifra.",
+   "explica": "Cada número se divide exacto por su pareja."
+  },
+  {
+   "id": "multi-8",
+   "tipo": "ordenar",
+   "habilidad": "Predecir un término lejano",
+   "pregunta": "Ordena los pasos para hallar el término 10.",
+   "frase": "Lista: 3, 7, 11… Busca el término 10.",
+   "piezas": [
+    "Veo el salto",
+    "Multiplico",
+    "Sumo el 3"
+   ],
+   "pista": "Primero mira cuánto cambia la lista.",
+   "explica": "El salto va 9 veces, más el 3."
+  }
+ ]
+}

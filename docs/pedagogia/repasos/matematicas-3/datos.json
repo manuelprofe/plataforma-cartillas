@@ -1,0 +1,250 @@
+{
+ "tema": "datos",
+ "palabras": [
+  {
+   "palabra": "cuadrilátero",
+   "que": "Figura plana de cuatro lados.",
+   "ejemplo": "El billete es un [cuadrilátero].",
+   "dibujos": [
+    "💵"
+   ]
+  },
+  {
+   "palabra": "triángulo",
+   "que": "Figura plana de tres lados.",
+   "ejemplo": "El aviso es un [triángulo].",
+   "dibujos": [
+    "🔺"
+   ]
+  },
+  {
+   "palabra": "giro",
+   "que": "Vuelta que cambia la dirección.",
+   "ejemplo": "Das un [giro] a la derecha.",
+   "dibujos": [
+    "🔄",
+    "👉"
+   ]
+  },
+  {
+   "palabra": "cara",
+   "que": "Cada parte plana de un cuerpo.",
+   "ejemplo": "El dado muestra una [cara].",
+   "dibujos": [
+    "🎲"
+   ]
+  },
+  {
+   "palabra": "recorrido",
+   "que": "Camino que sigues para llegar.",
+   "ejemplo": "El bus sigue un [recorrido].",
+   "dibujos": [
+    "🚌",
+    "🗺"
+   ]
+  },
+  {
+   "palabra": "secuencia",
+   "que": "Cosas en orden que siguen una regla.",
+   "ejemplo": "2, 4, 6 forman una [secuencia].",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "gráfico de barras",
+   "que": "Dibujo con barras que muestran cantidades.",
+   "ejemplo": "Miro el [gráfico de barras].",
+   "dibujos": [
+    "📊"
+   ]
+  },
+  {
+   "palabra": "tabla",
+   "que": "Cuadro con filas y columnas para anotar datos.",
+   "ejemplo": "Lleno la [tabla] de votos.",
+   "dibujos": [
+    "📋",
+    "🗳"
+   ]
+  },
+  {
+   "palabra": "más probable",
+   "que": "Lo que tiene más posibilidades de pasar.",
+   "ejemplo": "Sacar roja es [más probable].",
+   "dibujos": [
+    "🔴",
+    "🔴",
+    "🔴",
+    "🔵"
+   ]
+  },
+  {
+   "palabra": "dado",
+   "que": "Cubo con puntos para jugar.",
+   "ejemplo": "Lanzo el [dado].",
+   "dibujos": [
+    "🎲"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "datos-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer figuras",
+   "pregunta": "¿Cuál figura tiene tres lados?",
+   "opciones": [
+    {
+     "texto": "El cuadrado"
+    },
+    {
+     "texto": "El círculo"
+    },
+    {
+     "texto": "El triángulo"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta los bordes de cada una.",
+   "explica": "El triángulo tiene tres lados."
+  },
+  {
+   "id": "datos-2",
+   "tipo": "completar",
+   "habilidad": "Contar lados",
+   "pregunta": "¿Cuántos lados tiene un cuadrilátero?",
+   "frase": "Un cuadrilátero tiene ___ lados.",
+   "opciones": [
+    {
+     "texto": "3"
+    },
+    {
+     "texto": "4"
+    },
+    {
+     "texto": "5"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta los lados de una ventana.",
+   "explica": "Un cuadrilátero tiene cuatro lados."
+  },
+  {
+   "id": "datos-3",
+   "tipo": "escoger",
+   "habilidad": "Seguir una secuencia",
+   "pregunta": "En 2, 4, 6, 8, ¿cuál sigue?",
+   "opciones": [
+    {
+     "texto": "10"
+    },
+    {
+     "texto": "9"
+    },
+    {
+     "texto": "12"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira cuánto sube cada vez.",
+   "explica": "Sube de dos en dos: sigue 10."
+  },
+  {
+   "id": "datos-4",
+   "tipo": "escoger",
+   "habilidad": "Ver probabilidad",
+   "pregunta": "¿Qué color es más probable?",
+   "dibujos": [
+    "🔴",
+    "🔴",
+    "🔴",
+    "🔵"
+   ],
+   "opciones": [
+    {
+     "texto": "Azul"
+    },
+    {
+     "texto": "Rojo"
+    },
+    {
+     "texto": "Verde"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Hay muchas más de un color.",
+   "explica": "Hay más bolas rojas que azules."
+  },
+  {
+   "id": "datos-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del cuerpo",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🎲"
+   ],
+   "piezas": [
+    "da",
+    "do"
+   ],
+   "pista": "Sirve para jugar y tiene puntos.",
+   "explica": "Es un cubo con puntos para jugar."
+  },
+  {
+   "id": "datos-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de tablas",
+   "pregunta": "Arma la palabra que falta.",
+   "dibujos": [
+    "📋"
+   ],
+   "piezas": [
+    "ta",
+    "bla"
+   ],
+   "pista": "Es un cuadro con filas y columnas.",
+   "explica": "Sirve para anotar los datos."
+  },
+  {
+   "id": "datos-7",
+   "tipo": "unir",
+   "habilidad": "Unir figura y lados",
+   "pregunta": "Une cada figura con sus lados.",
+   "parejas": [
+    {
+     "a": "Triángulo",
+     "dibujo": "🔺",
+     "b": "3 lados"
+    },
+    {
+     "a": "Cuadrilátero",
+     "dibujo": "🟦",
+     "b": "4 lados"
+    },
+    {
+     "a": "Octágono",
+     "dibujo": "🛑",
+     "b": "8 lados"
+    }
+   ],
+   "pista": "Cuenta cada borde recto.",
+   "explica": "Cada figura tiene su número de lados."
+  },
+  {
+   "id": "datos-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar por probabilidad",
+   "pregunta": "Ordena de menos a más probable.",
+   "piezas": [
+    "1 verde",
+    "2 azules",
+    "5 rojas"
+   ],
+   "pista": "Compara cuántas bolas hay de cada color.",
+   "explica": "Con más bolas de un color, sale más."
+  }
+ ]
+}

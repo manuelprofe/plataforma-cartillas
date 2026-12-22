@@ -1,0 +1,310 @@
+{
+ "tema": "juguetes",
+ "palabras": [
+  {
+   "palabra": "ball",
+   "que": "Es una pelota o un balón para jugar.",
+   "ejemplo": "Kick the [ball].",
+   "ejemploEs": "Patea el balón.",
+   "dibujos": [
+    "🦶",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "doll",
+   "que": "Es una muñeca, un juguete con forma de persona.",
+   "ejemplo": "This is my [doll].",
+   "ejemploEs": "Esta es mi muñeca.",
+   "dibujos": [
+    "🪆"
+   ]
+  },
+  {
+   "palabra": "bike",
+   "que": "Es una bicicleta, con dos ruedas y pedales.",
+   "ejemplo": "Ride your [bike].",
+   "ejemploEs": "Monta en tu bicicleta.",
+   "dibujos": [
+    "🚴"
+   ]
+  },
+  {
+   "palabra": "car",
+   "que": "Es un carro, con ruedas para andar.",
+   "ejemplo": "The [car] is red.",
+   "ejemploEs": "El carro es rojo.",
+   "dibujos": [
+    "🚗",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "jump",
+   "que": "Significa saltar, despegar los pies del piso.",
+   "ejemplo": "[Jump] like a frog.",
+   "ejemploEs": "Salta como una rana.",
+   "dibujos": [
+    "🤸",
+    "🐸"
+   ]
+  },
+  {
+   "palabra": "run",
+   "que": "Significa correr, ir muy rápido con las piernas.",
+   "ejemplo": "[Run] to the tree.",
+   "ejemploEs": "Corre hasta el árbol.",
+   "dibujos": [
+    "🏃",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "play",
+   "que": "Significa jugar y divertirte con algo o alguien.",
+   "ejemplo": "Let's [play] with the ball.",
+   "ejemploEs": "Juguemos con el balón.",
+   "dibujos": [
+    "🧒",
+    "⚽"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "juguetes-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el balón",
+   "pregunta": "¿Cuál es «ball»?",
+   "opciones": [
+    {
+     "voz": "Ball",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Doll",
+     "dibujos": [
+      "🪆"
+     ]
+    },
+    {
+     "voz": "Car",
+     "dibujos": [
+      "🚗"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es redondo y se patea.",
+   "explica": "Ball es el balón."
+  },
+  {
+   "id": "juguetes-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la muñeca",
+   "pregunta": "¿Cuál es «doll»?",
+   "opciones": [
+    {
+     "voz": "Bike",
+     "dibujos": [
+      "🚲"
+     ]
+    },
+    {
+     "voz": "Ball",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Doll",
+     "dibujos": [
+      "🪆"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es un juguete con cara.",
+   "explica": "Doll es la muñeca."
+  },
+  {
+   "id": "juguetes-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la bicicleta",
+   "pregunta": "¿Cuál es «bike»?",
+   "opciones": [
+    {
+     "voz": "Car",
+     "dibujos": [
+      "🚗"
+     ]
+    },
+    {
+     "voz": "Bike",
+     "dibujos": [
+      "🚲"
+     ]
+    },
+    {
+     "voz": "Doll",
+     "dibujos": [
+      "🪆"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tiene dos ruedas y pedales.",
+   "explica": "Bike es la bicicleta."
+  },
+  {
+   "id": "juguetes-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el carro",
+   "pregunta": "¿Cuál es «car»?",
+   "opciones": [
+    {
+     "voz": "Car",
+     "dibujos": [
+      "🚗"
+     ]
+    },
+    {
+     "voz": "Bike",
+     "dibujos": [
+      "🚲"
+     ]
+    },
+    {
+     "voz": "Ball",
+     "dibujos": [
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene cuatro ruedas y un timón.",
+   "explica": "Car es el carro."
+  },
+  {
+   "id": "juguetes-5",
+   "tipo": "escoger",
+   "habilidad": "Seguir la orden correr",
+   "pregunta": "Oyes «Run!». ¿Cuál haces?",
+   "opciones": [
+    {
+     "voz": "Sleep",
+     "dibujos": [
+      "😴"
+     ]
+    },
+    {
+     "voz": "Sit down",
+     "dibujos": [
+      "🪑"
+     ]
+    },
+    {
+     "voz": "Run",
+     "dibujos": [
+      "🏃"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mueve las piernas muy rápido.",
+   "explica": "Run es correr."
+  },
+  {
+   "id": "juguetes-6",
+   "tipo": "escoger",
+   "habilidad": "Seguir la orden saltar",
+   "pregunta": "Oyes «Jump!». ¿Cuál haces?",
+   "opciones": [
+    {
+     "voz": "Sit down",
+     "dibujos": [
+      "🪑"
+     ]
+    },
+    {
+     "voz": "Jump",
+     "dibujos": [
+      "🤸"
+     ]
+    },
+    {
+     "voz": "Sleep",
+     "dibujos": [
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Los pies dejan el piso.",
+   "explica": "Jump es saltar."
+  },
+  {
+   "id": "juguetes-7",
+   "tipo": "unir",
+   "habilidad": "Juguetes oídos",
+   "pregunta": "Une cada juguete con lo que va con él.",
+   "parejas": [
+    {
+     "a": "Ball",
+     "b": "The foot",
+     "dibujo": "⚽",
+     "dibujoB": "🦶"
+    },
+    {
+     "a": "Doll",
+     "b": "The child",
+     "dibujo": "🪆",
+     "dibujoB": "🧒"
+    },
+    {
+     "a": "Car",
+     "b": "The road",
+     "dibujo": "🚗",
+     "dibujoB": "🛣"
+    }
+   ],
+   "pista": "Escucha cada nombre con calma.",
+   "explica": "Cada juguete tiene su nombre."
+  },
+  {
+   "id": "juguetes-8",
+   "tipo": "escoger",
+   "habilidad": "Invitar a jugar",
+   "pregunta": "¿Cuál es «Let's play»?",
+   "opciones": [
+    {
+     "voz": "Let's sleep",
+     "dibujos": [
+      "🛏",
+      "😴"
+     ]
+    },
+    {
+     "voz": "Let's play",
+     "dibujos": [
+      "🧒",
+      "⚽",
+      "🧒"
+     ]
+    },
+    {
+     "voz": "Let's eat",
+     "dibujos": [
+      "🍽",
+      "😀"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en niños divirtiéndose juntos.",
+   "explica": "Play es jugar."
+  }
+ ]
+}

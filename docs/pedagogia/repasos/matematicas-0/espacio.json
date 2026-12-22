@@ -1,0 +1,319 @@
+{
+ "tema": "espacio",
+ "palabras": [
+  {
+   "palabra": "arriba",
+   "que": "En lo más alto.",
+   "ejemplo": "El pájaro está [arriba] del árbol.",
+   "dibujos": [
+    "@arriba"
+   ]
+  },
+  {
+   "palabra": "abajo",
+   "que": "En lo más bajo, cerca del suelo.",
+   "ejemplo": "El pájaro está [abajo] del árbol.",
+   "dibujos": [
+    "@abajo"
+   ]
+  },
+  {
+   "palabra": "encima",
+   "que": "Sobre otra cosa, apoyado en ella.",
+   "ejemplo": "El gato está [encima] de la silla.",
+   "dibujos": [
+    "@encima"
+   ]
+  },
+  {
+   "palabra": "debajo",
+   "que": "Con otra cosa por encima.",
+   "ejemplo": "El gato está [debajo] de la silla.",
+   "dibujos": [
+    "@debajo"
+   ]
+  },
+  {
+   "palabra": "dentro",
+   "que": "En la parte interior.",
+   "ejemplo": "El balón está [dentro] de la caja.",
+   "dibujos": [
+    "@dentro"
+   ]
+  },
+  {
+   "palabra": "fuera",
+   "que": "En la parte exterior.",
+   "ejemplo": "El balón está [fuera] de la caja.",
+   "dibujos": [
+    "@fuera"
+   ]
+  },
+  {
+   "palabra": "delante",
+   "que": "Se ve primero y tapa lo otro.",
+   "ejemplo": "El perro está [delante] del árbol.",
+   "dibujos": [
+    "@delante"
+   ]
+  },
+  {
+   "palabra": "detrás",
+   "que": "Lo otro lo tapa un poquito.",
+   "ejemplo": "El perro está [detrás] del árbol.",
+   "dibujos": [
+    "@detrás"
+   ]
+  },
+  {
+   "palabra": "cerca",
+   "que": "A pocos pasos.",
+   "ejemplo": "El perro está [cerca] de la casa.",
+   "dibujos": [
+    "@cerca"
+   ]
+  },
+  {
+   "palabra": "lejos",
+   "que": "A muchos pasos.",
+   "ejemplo": "El perro está [lejos] de la casa.",
+   "dibujos": [
+    "@lejos"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "arriba",
+   "tipo": "escoger",
+   "habilidad": "Arriba y abajo",
+   "pregunta": "¿Cuál pájaro está arriba del árbol?",
+   "opciones": [
+    {
+     "voz": "El pájaro en la copa",
+     "dibujos": [
+      "@arriba"
+     ]
+    },
+    {
+     "voz": "El pájaro en el suelo",
+     "dibujos": [
+      "@abajo"
+     ]
+    },
+    {
+     "voz": "El perro completo",
+     "dibujos": [
+      "@delante"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca en las hojas del árbol.",
+   "explica": "El pájaro está en lo más alto."
+  },
+  {
+   "id": "dentro",
+   "tipo": "escoger",
+   "habilidad": "Dentro y fuera",
+   "pregunta": "¿Cuál balón está dentro de la caja?",
+   "opciones": [
+    {
+     "voz": "El balón al lado de la caja",
+     "dibujos": [
+      "@fuera"
+     ]
+    },
+    {
+     "voz": "El balón guardado",
+     "dibujos": [
+      "@dentro"
+     ]
+    },
+    {
+     "voz": "El perro junto a la casa",
+     "dibujos": [
+      "@cerca"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira si el borde lo rodea.",
+   "explica": "El balón está metido en la caja."
+  },
+  {
+   "id": "debajo",
+   "tipo": "escoger",
+   "habilidad": "Encima y debajo",
+   "pregunta": "¿Cuál gato está debajo de la silla?",
+   "opciones": [
+    {
+     "voz": "El gato sentado en la silla",
+     "dibujos": [
+      "@encima"
+     ]
+    },
+    {
+     "voz": "El pájaro en la copa",
+     "dibujos": [
+      "@arriba"
+     ]
+    },
+    {
+     "voz": "El gato entre las patas",
+     "dibujos": [
+      "@debajo"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira entre las patas de la silla.",
+   "explica": "La silla queda por encima del gato."
+  },
+  {
+   "id": "lejos",
+   "tipo": "escoger",
+   "habilidad": "Cerca y lejos",
+   "pregunta": "¿Cuál perro está lejos de la casa?",
+   "opciones": [
+    {
+     "voz": "El perro junto a la casa",
+     "dibujos": [
+      "@cerca"
+     ]
+    },
+    {
+     "voz": "El perro al final del camino",
+     "dibujos": [
+      "@lejos"
+     ]
+    },
+    {
+     "voz": "El balón guardado",
+     "dibujos": [
+      "@dentro"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira cuánto camino le falta.",
+   "explica": "Tiene que caminar mucho para llegar."
+  },
+  {
+   "id": "detras",
+   "tipo": "escoger",
+   "habilidad": "Delante y detrás",
+   "pregunta": "¿Cuál perro está detrás del árbol?",
+   "opciones": [
+    {
+     "voz": "El perro completo",
+     "dibujos": [
+      "@delante"
+     ]
+    },
+    {
+     "voz": "El pájaro en el suelo",
+     "dibujos": [
+      "@abajo"
+     ]
+    },
+    {
+     "voz": "El perro medio tapado",
+     "dibujos": [
+      "@detrás"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Al perro casi no se le ve el cuerpo.",
+   "explica": "El árbol tapa una parte del perro."
+  },
+  {
+   "id": "encima",
+   "tipo": "escoger",
+   "habilidad": "Encima y debajo",
+   "pregunta": "¿Cuál gato está encima de la silla?",
+   "opciones": [
+    {
+     "voz": "El gato entre las patas",
+     "dibujos": [
+      "@debajo"
+     ]
+    },
+    {
+     "voz": "El gato sentado en la silla",
+     "dibujos": [
+      "@encima"
+     ]
+    },
+    {
+     "voz": "El balón al lado de la caja",
+     "dibujos": [
+      "@fuera"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca dónde se sentó.",
+   "explica": "El gato está sobre la silla."
+  },
+  {
+   "id": "fuera",
+   "tipo": "escoger",
+   "habilidad": "Dentro y fuera",
+   "pregunta": "¿Cuál balón está fuera de la caja?",
+   "opciones": [
+    {
+     "voz": "El balón al lado de la caja",
+     "dibujos": [
+      "@fuera"
+     ]
+    },
+    {
+     "voz": "El balón guardado",
+     "dibujos": [
+      "@dentro"
+     ]
+    },
+    {
+     "voz": "El perro al final del camino",
+     "dibujos": [
+      "@lejos"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira cuál caja quedó vacía.",
+   "explica": "La caja está vacía y el balón al lado."
+  },
+  {
+   "id": "cerca",
+   "tipo": "escoger",
+   "habilidad": "Cerca y lejos",
+   "pregunta": "¿Cuál perro está cerca de la casa?",
+   "opciones": [
+    {
+     "voz": "El perro al final del camino",
+     "dibujos": [
+      "@lejos"
+     ]
+    },
+    {
+     "voz": "El perro junto a la casa",
+     "dibujos": [
+      "@cerca"
+     ]
+    },
+    {
+     "voz": "El perro medio tapado",
+     "dibujos": [
+      "@detrás"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira cuál llega primero.",
+   "explica": "El perro está junto a la casa."
+  }
+ ]
+}

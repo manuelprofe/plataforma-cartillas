@@ -1,0 +1,300 @@
+{
+ "tema": "ultimas",
+ "palabras": [
+  {
+   "palabra": "gato",
+   "que": "Es un animal peludo que maúlla y vive en casa.",
+   "ejemplo": "El [gato] come queso.",
+   "dibujos": [
+    "🐈",
+    "🧀"
+   ]
+  },
+  {
+   "palabra": "jirafa",
+   "que": "Es un animal muy alto con cuello largo y manchas.",
+   "ejemplo": "La [jirafa] come hojas del árbol.",
+   "dibujos": [
+    "🦒",
+    "🍃",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "piña",
+   "que": "Es una fruta dulce, amarilla por dentro y con corona verde.",
+   "ejemplo": "El niño come [piña].",
+   "dibujos": [
+    "👦",
+    "🍍"
+   ]
+  },
+  {
+   "palabra": "araña",
+   "que": "Es un animal pequeño de ocho patas que teje hilos finos.",
+   "ejemplo": "La [araña] teje su red.",
+   "dibujos": [
+    "🕷",
+    "🕸"
+   ]
+  },
+  {
+   "palabra": "llave",
+   "que": "Es un objeto de metal que abre y cierra puertas.",
+   "ejemplo": "La [llave] abre la puerta.",
+   "dibujos": [
+    "🔑",
+    "🚪"
+   ]
+  },
+  {
+   "palabra": "lluvia",
+   "que": "Es el agua que cae en gotas desde las nubes.",
+   "ejemplo": "La [lluvia] moja la flor.",
+   "dibujos": [
+    "🌧",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "yoyo",
+   "que": "Es un juguete redondo con cuerda que sube y baja.",
+   "ejemplo": "La niña juega con su [yoyo].",
+   "dibujos": [
+    "👧",
+    "🪀"
+   ]
+  },
+  {
+   "palabra": "chocolate",
+   "que": "Es un alimento dulce y café que viene del cacao.",
+   "ejemplo": "El niño come [chocolate].",
+   "dibujos": [
+    "👦",
+    "🍫"
+   ]
+  },
+  {
+   "palabra": "helado",
+   "que": "Es un postre muy frío y dulce que viene en cono.",
+   "ejemplo": "La niña come un [helado].",
+   "dibujos": [
+    "👧",
+    "🍦"
+   ]
+  },
+  {
+   "palabra": "huevo",
+   "que": "Es un alimento ovalado con cáscara que pone la gallina.",
+   "ejemplo": "La gallina puso un [huevo].",
+   "dibujos": [
+    "🐔",
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "queso",
+   "que": "Es un alimento blanco o amarillo hecho con leche.",
+   "ejemplo": "El ratón come [queso].",
+   "dibujos": [
+    "🐁",
+    "🧀"
+   ]
+  },
+  {
+   "palabra": "girasol",
+   "que": "Es una flor grande y amarilla que sigue la luz del día.",
+   "ejemplo": "El [girasol] brilla bajo el sol.",
+   "dibujos": [
+    "🌻",
+    "☀"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ult-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sílaba ga",
+   "pregunta": "¿Qué palabra empieza con la sílaba ga?",
+   "opciones": [
+    {
+     "texto": "Gato",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "texto": "Perro",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "texto": "Pato",
+     "dibujos": [
+      "🦆"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Di cada nombre despacio y escucha el inicio.",
+   "explica": "Gato empieza con ga, la g con la a."
+  },
+  {
+   "id": "ult-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sílaba que",
+   "pregunta": "¿Qué palabra empieza con la sílaba que?",
+   "opciones": [
+    {
+     "texto": "Piña",
+     "dibujos": [
+      "🍍"
+     ]
+    },
+    {
+     "texto": "Queso",
+     "dibujos": [
+      "🧀"
+     ]
+    },
+    {
+     "texto": "Llave",
+     "dibujos": [
+      "🔑"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Pronuncia el inicio de cada dibujo en voz alta.",
+   "explica": "Queso empieza con que, que se escribe con qu."
+  },
+  {
+   "id": "ult-3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con j",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🦒"
+   ],
+   "piezas": [
+    "ji",
+    "ra",
+    "fa"
+   ],
+   "pista": "Es un animal muy alto de cuello largo.",
+   "explica": "La jirafa es un animal muy alto con manchas."
+  },
+  {
+   "id": "ult-4",
+   "tipo": "completar",
+   "habilidad": "Usar la letra h",
+   "pregunta": "¿Cuál palabra completa bien la frase?",
+   "frase": "La gallina puso un ___.",
+   "dibujos": [
+    "🐔"
+   ],
+   "opciones": [
+    {
+     "texto": "uevo"
+    },
+    {
+     "texto": "juevo"
+    },
+    {
+     "texto": "huevo"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Empieza con una letra que no suena.",
+   "explica": "Huevo lleva h al principio aunque no suene."
+  },
+  {
+   "id": "ult-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con ch",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🍫"
+   ],
+   "piezas": [
+    "cho",
+    "co",
+    "la",
+    "te"
+   ],
+   "pista": "Es un dulce de color café muy rico.",
+   "explica": "El chocolate es un dulce hecho con cacao."
+  },
+  {
+   "id": "ult-6",
+   "tipo": "completar",
+   "habilidad": "Completar frases cortas",
+   "pregunta": "Completa la frase con la palabra correcta.",
+   "frase": "Abro la puerta con la ___.",
+   "dibujos": [
+    "🚪"
+   ],
+   "opciones": [
+    {
+     "texto": "llave"
+    },
+    {
+     "texto": "lluvia"
+    },
+    {
+     "texto": "piña"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en el objeto que gira en la cerradura.",
+   "explica": "La llave abre y cierra la puerta."
+  },
+  {
+   "id": "ult-7",
+   "tipo": "unir",
+   "habilidad": "Leer frases cortas",
+   "pregunta": "Une cada dibujo con lo que hace.",
+   "parejas": [
+    {
+     "a": "La araña",
+     "dibujo": "🕷",
+     "b": "teje su red."
+    },
+    {
+     "a": "La lluvia",
+     "dibujo": "🌧",
+     "b": "moja la flor."
+    },
+    {
+     "a": "El gato",
+     "dibujo": "🐈",
+     "b": "come queso."
+    }
+   ],
+   "pista": "Lee cada parte despacio para armar una idea clara.",
+   "explica": "Cada pareja forma una frase que tiene sentido."
+  },
+  {
+   "id": "ult-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar frases cortas",
+   "pregunta": "Ordena las palabras para formar la frase.",
+   "dibujos": [
+    "👧",
+    "🍦"
+   ],
+   "piezas": [
+    "La",
+    "niña",
+    "come",
+    "helado."
+   ],
+   "pista": "Empieza por la mayúscula y termina en el punto.",
+   "explica": "Primero va quién come y luego qué come."
+  }
+ ]
+}

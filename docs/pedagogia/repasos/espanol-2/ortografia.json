@@ -1,0 +1,284 @@
+{
+ "tema": "ortografia",
+ "palabras": [
+  {
+   "palabra": "campana",
+   "que": "Objeto de metal que suena fuerte y lleva m antes de p.",
+   "ejemplo": "La [campana] suena en la escuela.",
+   "dibujos": [
+    "🔔",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "tambor",
+   "que": "Instrumento musical que se golpea y lleva m antes de b.",
+   "ejemplo": "El niño toca el [tambor].",
+   "dibujos": [
+    "👦",
+    "🥁"
+   ]
+  },
+  {
+   "palabra": "piña",
+   "que": "Fruta dulce de cáscara gruesa que se escribe con ñ.",
+   "ejemplo": "La niña corta una [piña].",
+   "dibujos": [
+    "👧",
+    "🍍"
+   ]
+  },
+  {
+   "palabra": "araña",
+   "que": "Animal pequeño de ocho patas que teje hilos y lleva ñ.",
+   "ejemplo": "La [araña] teje su red.",
+   "dibujos": [
+    "🕷",
+    "🕸"
+   ]
+  },
+  {
+   "palabra": "carro",
+   "que": "Vehículo de cuatro ruedas que suena fuerte con doble r.",
+   "ejemplo": "El [carro] va por la vía.",
+   "dibujos": [
+    "🚗",
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "perro",
+   "que": "Mascota fiel que ladra y lleva doble r entre vocales.",
+   "ejemplo": "El [perro] duerme en la casa.",
+   "dibujos": [
+    "🐕",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "arroz",
+   "que": "Grano blanco de la comida diaria que lleva doble r.",
+   "ejemplo": "Sirvo [arroz] en el plato.",
+   "dibujos": [
+    "🍚",
+    "🍽"
+   ]
+  },
+  {
+   "palabra": "pera",
+   "que": "Fruta verde y jugosa que lleva una sola r suave.",
+   "ejemplo": "La niña come una [pera].",
+   "dibujos": [
+    "👧",
+    "🍐"
+   ]
+  },
+  {
+   "palabra": "día",
+   "que": "Tiempo en que brilla el sol, lo contrario de noche.",
+   "ejemplo": "De [día] brilla el sol.",
+   "dibujos": [
+    "☀"
+   ]
+  },
+  {
+   "palabra": "noche",
+   "que": "Tiempo oscuro cuando sale la luna, lo contrario de día.",
+   "ejemplo": "De [noche] brilla la luna.",
+   "dibujos": [
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "frío",
+   "que": "Sensación de temperatura muy baja, lo contrario de caliente.",
+   "ejemplo": "El hielo está muy [frío].",
+   "dibujos": [
+    "🧊"
+   ]
+  },
+  {
+   "palabra": "caliente",
+   "que": "Sensación de temperatura muy alta, lo contrario de frío.",
+   "ejemplo": "El fuego está muy [caliente].",
+   "dibujos": [
+    "🔥"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ort1",
+   "tipo": "escoger",
+   "habilidad": "Escribir palabras con mp",
+   "pregunta": "¿Qué palabra está bien escrita?",
+   "dibujos": [
+    "🔔"
+   ],
+   "opciones": [
+    {
+     "texto": "canpana"
+    },
+    {
+     "texto": "campana"
+    },
+    {
+     "texto": "capana"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Recuerda qué letra va siempre antes de p.",
+   "explica": "Antes de la letra p siempre se escribe m."
+  },
+  {
+   "id": "ort2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con ñ",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🕷"
+   ],
+   "piezas": [
+    "a",
+    "ra",
+    "ña"
+   ],
+   "pista": "Es un animal pequeño de ocho patas.",
+   "explica": "Es un animal pequeño que teje hilos finos."
+  },
+  {
+   "id": "ort3",
+   "tipo": "escoger",
+   "habilidad": "Diferenciar r y rr",
+   "pregunta": "¿Cómo se escribe el nombre del dibujo?",
+   "dibujos": [
+    "🚗"
+   ],
+   "opciones": [
+    {
+     "texto": "caro"
+    },
+    {
+     "texto": "caroo"
+    },
+    {
+     "texto": "carro"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Escucha si suena fuerte entre dos vocales.",
+   "explica": "Entre vocales el sonido fuerte se escribe con doble r."
+  },
+  {
+   "id": "ort4",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con r",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐌"
+   ],
+   "piezas": [
+    "ca",
+    "ra",
+    "col"
+   ],
+   "pista": "Es un animal lento que carga su casita.",
+   "explica": "Es un animal pequeño que camina despacio con su concha."
+  },
+  {
+   "id": "ort5",
+   "tipo": "completar",
+   "habilidad": "Escribir palabras con mb",
+   "pregunta": "Completa la oración con la palabra correcta.",
+   "frase": "El niño toca el ___ muy fuerte.",
+   "dibujos": [
+    "👦",
+    "🥁"
+   ],
+   "opciones": [
+    {
+     "texto": "tambor"
+    },
+    {
+     "texto": "tanbor"
+    },
+    {
+     "texto": "tabor"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué letra va siempre antes de b.",
+   "explica": "Antes de la letra b siempre se escribe m."
+  },
+  {
+   "id": "ort6",
+   "tipo": "unir",
+   "habilidad": "Relacionar palabras antónimas",
+   "pregunta": "Une cada palabra con su contrario.",
+   "parejas": [
+    {
+     "a": "Día",
+     "dibujo": "☀",
+     "b": "Noche"
+    },
+    {
+     "a": "Frío",
+     "dibujo": "🧊",
+     "b": "Caliente"
+    },
+    {
+     "a": "Grande",
+     "dibujo": "🐘",
+     "b": "Pequeño"
+    }
+   ],
+   "pista": "Busca las parejas que significan todo lo opuesto.",
+   "explica": "Los antónimos son palabras que tienen significados contrarios."
+  },
+  {
+   "id": "ort7",
+   "tipo": "completar",
+   "habilidad": "Reconocer palabras sinónimas",
+   "pregunta": "Completa con una palabra que signifique igual.",
+   "frase": "El dibujo está bonito; también está ___.",
+   "dibujos": [
+    "🖼"
+   ],
+   "opciones": [
+    {
+     "texto": "feo"
+    },
+    {
+     "texto": "lindo"
+    },
+    {
+     "texto": "triste"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca un sinónimo que diga lo mismo que bonito.",
+   "explica": "Bonito y lindo son sinónimos porque significan lo mismo."
+  },
+  {
+   "id": "ort8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar oraciones bien escritas",
+   "pregunta": "Ordena las piezas para formar la oración.",
+   "dibujos": [
+    "👧",
+    "🍚"
+   ],
+   "piezas": [
+    "La",
+    "niña",
+    "come",
+    "arroz",
+    "caliente."
+   ],
+   "pista": "Empieza con mayúscula y termina en el punto.",
+   "explica": "Así ordenas bien quién come y qué alimento prueba."
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "tema": "llevando",
+ "palabras": [
+  {
+   "palabra": "sumar",
+   "que": "Es juntar dos o más cantidades para saber el resultado.",
+   "ejemplo": "[8 + 5] manzanas dan 13 en total.",
+   "dibujos": [
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "restar",
+   "que": "Es quitar una cantidad a otra o hallar su diferencia.",
+   "ejemplo": "De 12 galletas como 4: [12 - 4].",
+   "dibujos": [
+    "🍪"
+   ]
+  },
+  {
+   "palabra": "reagrupar",
+   "que": "Es cambiar diez unidades por una decena, o al revés.",
+   "ejemplo": "Cambio [10 lápices por 1 caja] al sumar.",
+   "dibujos": [
+    "✏",
+    "📦"
+   ]
+  },
+  {
+   "palabra": "estimar",
+   "que": "Es calcular un resultado aproximado antes de hacer la cuenta.",
+   "ejemplo": "49 y 29 monedas son [casi 80].",
+   "dibujos": [
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "total",
+   "que": "Es la cantidad completa que resulta al reunir las partes.",
+   "ejemplo": "Entre 15 perros y 10 gatos hay [25].",
+   "dibujos": [
+    "🐶",
+    "🐱"
+   ]
+  },
+  {
+   "palabra": "cuántos más",
+   "que": "Pregunta que compara dos cantidades para hallar la diferencia.",
+   "ejemplo": "Luis tiene 9 carros, Ana 5: [¿cuántos más?]",
+   "dibujos": [
+    "👦",
+    "🚗",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "juntar",
+   "que": "Es reunir dos grupos de cosas en uno solo.",
+   "ejemplo": "Voy a [juntar] 6 bananos con 5 manzanas.",
+   "dibujos": [
+    "🍌",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "tienda",
+   "que": "Es el lugar del barrio donde compras alimentos o cosas.",
+   "ejemplo": "En la [tienda] compré pan y leche.",
+   "dibujos": [
+    "🏪",
+    "🍞",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "dinero",
+   "que": "Son las monedas y billetes que usas para pagar.",
+   "ejemplo": "Pagué el helado con mi [dinero].",
+   "dibujos": [
+    "🍦",
+    "🪙",
+    "💵"
+   ]
+  },
+  {
+   "palabra": "calcular",
+   "que": "Es hacer una operación para encontrar el número exacto.",
+   "ejemplo": "Debo [calcular 28 + 15] con el ábaco.",
+   "dibujos": [
+    "🧮"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "lle-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Reconocer palabras de compras",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🪙",
+    "💵"
+   ],
+   "piezas": [
+    "di",
+    "ne",
+    "ro"
+   ],
+   "pista": "Sirve para pagar cuando compras algo.",
+   "explica": "Son monedas y billetes usados para comprar."
+  },
+  {
+   "id": "lle-2",
+   "tipo": "escoger",
+   "habilidad": "Estimar una suma",
+   "pregunta": "¿Cerca de qué número queda 49 + 29?",
+   "opciones": [
+    {
+     "texto": "50"
+    },
+    {
+     "texto": "80"
+    },
+    {
+     "texto": "100"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Redondea 49 a 50 y 29 a 30.",
+   "explica": "50 más 30 da 80, muy cerca de 78."
+  },
+  {
+   "id": "lle-3",
+   "tipo": "completar",
+   "habilidad": "Reagrupar unidades y decenas",
+   "pregunta": "Completa la idea para sumar llevando.",
+   "frase": "Con 13 unidades, cambio diez por ___.",
+   "opciones": [
+    {
+     "texto": "una decena"
+    },
+    {
+     "texto": "una centena"
+    },
+    {
+     "texto": "dos unidades"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Recuerda cuánto vale un grupo de diez.",
+   "explica": "Diez unidades siempre forman una decena nueva."
+  },
+  {
+   "id": "lle-4",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Nombrar acciones matemáticas",
+   "pregunta": "Arma la acción de hallar el resultado.",
+   "dibujos": [
+    "🧮"
+   ],
+   "piezas": [
+    "cal",
+    "cu",
+    "lar"
+   ],
+   "pista": "Es hacer la suma o resta exacta.",
+   "explica": "Es hacer una operación para encontrar el número."
+  },
+  {
+   "id": "lle-5",
+   "tipo": "ordenar",
+   "habilidad": "Seguir pasos matemáticos",
+   "pregunta": "Ordena los pasos para resolver un problema.",
+   "piezas": [
+    "Primero",
+    "leo el",
+    "problema",
+    "y luego",
+    "calculo."
+   ],
+   "pista": "Empieza por entender el texto antes de operar.",
+   "explica": "Leer bien primero ayuda a elegir la operación."
+  },
+  {
+   "id": "lle-6",
+   "tipo": "unir",
+   "habilidad": "Calcular sumas y restas",
+   "pregunta": "Une cada operación con su resultado.",
+   "parejas": [
+    {
+     "a": "28 + 15 manzanas",
+     "dibujo": "🍎",
+     "b": "43"
+    },
+    {
+     "a": "42 - 17 monedas",
+     "dibujo": "🪙",
+     "b": "25"
+    },
+    {
+     "a": "36 + 29 lápices",
+     "dibujo": "✏",
+     "b": "65"
+    }
+   ],
+   "pista": "Recuerda reagrupar decenas cuando haga falta.",
+   "explica": "28+15=43, 42-17=25 y 36+29=65."
+  },
+  {
+   "id": "lle-7",
+   "tipo": "escoger",
+   "habilidad": "Restar con reagrupación",
+   "pregunta": "¿Cuántos dulces quedan en la caja?",
+   "frase": "En la caja hay 52 dulces y comí 18.",
+   "dibujos": [
+    "📦",
+    "🍬"
+   ],
+   "opciones": [
+    {
+     "texto": "46"
+    },
+    {
+     "texto": "44"
+    },
+    {
+     "texto": "34"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cambia una decena por diez unidades para restar.",
+   "explica": "Al restar 52 menos 18 quedan 34 dulces."
+  },
+  {
+   "id": "lle-8",
+   "tipo": "completar",
+   "habilidad": "Comparar dos cantidades",
+   "pregunta": "Completa la diferencia entre ambas cantidades.",
+   "frase": "45 peras son ___ más que 28 peras.",
+   "dibujos": [
+    "🍐"
+   ],
+   "opciones": [
+    {
+     "texto": "23"
+    },
+    {
+     "texto": "17"
+    },
+    {
+     "texto": "27"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Para hallar cuántos más, resta el número menor.",
+   "explica": "Al restar 45 menos 28 obtienes 17."
+  }
+ ]
+}

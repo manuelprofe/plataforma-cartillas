@@ -1,0 +1,225 @@
+{
+ "tema": "lineas",
+ "palabras": [
+  {
+   "palabra": "línea recta",
+   "que": "Raya que va derechita, sin doblarse.",
+   "ejemplo": "El borde de la regla es una [línea recta].",
+   "dibujos": [
+    "📏"
+   ]
+  },
+  {
+   "palabra": "línea curva",
+   "que": "Raya que se dobla suave, sin esquinas.",
+   "ejemplo": "El arcoíris tiene [líneas curvas].",
+   "dibujos": [
+    "🌈"
+   ]
+  },
+  {
+   "palabra": "línea en zigzag",
+   "que": "Raya que sube y baja haciendo puntas.",
+   "ejemplo": "El rayo baja en [línea en zigzag].",
+   "dibujos": [
+    "⚡"
+   ]
+  },
+  {
+   "palabra": "tramas de puntos",
+   "que": "Muchos puntos juntos que llenan una superficie.",
+   "ejemplo": "Lleno la piedra con [tramas de puntos].",
+   "dibujos": [
+    "🖍"
+   ]
+  },
+  {
+   "palabra": "huella visual",
+   "que": "La marca que se ve después de tocar el papel.",
+   "ejemplo": "Mi dedo deja una [huella visual].",
+   "dibujos": [
+    "☝",
+    "🎨"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "lineas-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la curva",
+   "pregunta": "¿Cuál tiene forma curva?",
+   "opciones": [
+    {
+     "texto": "La regla",
+     "dibujos": [
+      "📏"
+     ]
+    },
+    {
+     "texto": "El arcoíris",
+     "dibujos": [
+      "🌈"
+     ]
+    },
+    {
+     "texto": "La caja",
+     "dibujos": [
+      "📦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca el que no tiene esquinas.",
+   "explica": "El arcoíris dibuja un arco suave."
+  },
+  {
+   "id": "lineas-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el zigzag",
+   "pregunta": "¿Cuál línea va en zigzag?",
+   "opciones": [
+    {
+     "texto": "Arco",
+     "dibujos": [
+      "🌈"
+     ]
+    },
+    {
+     "texto": "Regla",
+     "dibujos": [
+      "📏"
+     ]
+    },
+    {
+     "texto": "Rayo",
+     "dibujos": [
+      "⚡"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Sube y baja haciendo puntas.",
+   "explica": "El rayo cambia de dirección en puntas."
+  },
+  {
+   "id": "lineas-3",
+   "tipo": "completar",
+   "habilidad": "Nombrar la línea",
+   "pregunta": "Completa la frase.",
+   "frase": "El borde de la regla es una línea ___.",
+   "dibujos": [
+    "📏"
+   ],
+   "opciones": [
+    {
+     "texto": "recta"
+    },
+    {
+     "texto": "curva"
+    },
+    {
+     "texto": "en zigzag"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira si se dobla o va derecha.",
+   "explica": "La regla no se dobla nunca."
+  },
+  {
+   "id": "lineas-4",
+   "tipo": "unir",
+   "habilidad": "Unir dibujo y línea",
+   "pregunta": "Une cada cosa con su línea.",
+   "parejas": [
+    {
+     "a": "Regla",
+     "dibujo": "📏",
+     "b": "Recta"
+    },
+    {
+     "a": "Arcoíris",
+     "dibujo": "🌈",
+     "b": "Curva"
+    },
+    {
+     "a": "Rayo",
+     "dibujo": "⚡",
+     "b": "Zigzag"
+    }
+   ],
+   "pista": "Sigue el borde de cada una con el dedo.",
+   "explica": "Cada cosa muestra un tipo de línea."
+  },
+  {
+   "id": "lineas-5",
+   "tipo": "escoger",
+   "habilidad": "Elegir textura de puntos",
+   "pregunta": "¿Cómo haces piedras ásperas con puntos?",
+   "opciones": [
+    {
+     "texto": "Una sola raya recta"
+    },
+    {
+     "texto": "Muchos puntos juntos"
+    },
+    {
+     "texto": "Un círculo vacío"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en llenar la superficie.",
+   "explica": "Muchos puntos juntos forman textura."
+  },
+  {
+   "id": "lineas-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📏"
+   ],
+   "piezas": [
+    "re",
+    "gla"
+   ],
+   "junto": true,
+   "pista": "Sirve para trazar derecho.",
+   "explica": "Con ella trazas líneas rectas."
+  },
+  {
+   "id": "lineas-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🔴"
+   ],
+   "piezas": [
+    "pun",
+    "to"
+   ],
+   "junto": true,
+   "pista": "Es la marca más pequeña del lápiz.",
+   "explica": "Es la marca más pequeña del dibujo."
+  },
+  {
+   "id": "lineas-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena las palabras.",
+   "dibujos": [
+    "🌈"
+   ],
+   "piezas": [
+    "El",
+    "arco",
+    "es",
+    "una",
+    "curva."
+   ],
+   "pista": "Empieza por la palabra con mayúscula.",
+   "explica": "El arco es una línea curva."
+  }
+ ]
+}

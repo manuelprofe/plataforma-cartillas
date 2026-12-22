@@ -62,7 +62,7 @@ TEMAS = [
             ]},
             2: {"titulo": "Clase 2: ensamble de jardines y el reto", "momentos": [
                 (5, "**Juego del perímetro visual.** Trazar en el tablero dos baldosas de igual área pero distinto perímetro", "hacer", "Tiza y tablero reticulado", "Diferenciación clara entre área y perímetro", "Igual"),
-                (10, "**Ensamble de jardines modulares.** Unir 4 baldosas individuales en parejas para formar un gran jardín continuo", "hacer", "Baldozas de papel, tijeras de punta roma, pegante", "Coincidencia de los bordes y continuidad visual", "Igual: taller de composición"),
+                (10, "**Ensamble de jardines modulares.** Unir 4 baldosas individuales en parejas para formar un gran jardín continuo", "hacer", "Baldosas de papel, tijeras de punta roma, pegante", "Coincidencia de los bordes y continuidad visual", "Igual: taller de composición"),
                 (10, "**Ficha 2 \"El gran jardín reticulado\"** en parejas", "hacer", "Ficha 2, crayolas", "Composición colectiva de patrón modular", "Igual", ["ficha-2"]),
                 (10, "**El reto de Goma** (6 ítems sobre baldosas, área y perímetro)", "mirar", "Tarjetas o proyector", "Clave de respuestas", "Lectura del docente y figuras en el tablero", ["prueba"]),
                 (5, "**Observación de hacer.** Pedir al estudiante que calcule el área de una figura de 6 cuadritos y marque su perímetro exterior", "decir", "Hoja cuadriculada, lista de cotejo", "Cálculo correcto de superficie y contorno", "Igual"),

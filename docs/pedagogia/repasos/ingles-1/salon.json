@@ -1,0 +1,243 @@
+{
+ "tema": "salon",
+ "palabras": [
+  {
+   "palabra": "chair",
+   "que": "Es una silla, donde te sientas.",
+   "ejemplo": "Sit on your [chair].",
+   "ejemploEs": "Siéntate en tu silla.",
+   "dibujos": [
+    "🪑"
+   ]
+  },
+  {
+   "palabra": "book",
+   "que": "Es un libro, con páginas para leer.",
+   "ejemplo": "Open your [book].",
+   "ejemploEs": "Abre tu libro.",
+   "dibujos": [
+    "📖"
+   ]
+  },
+  {
+   "palabra": "notebook",
+   "que": "Es un cuaderno, donde escribes tus tareas.",
+   "ejemplo": "I write in my [notebook].",
+   "ejemploEs": "Escribo en mi cuaderno.",
+   "dibujos": [
+    "✍",
+    "📓"
+   ]
+  },
+  {
+   "palabra": "pencil",
+   "que": "Es un lápiz, sirve para escribir y se borra.",
+   "ejemplo": "I draw with a [pencil].",
+   "ejemploEs": "Dibujo con un lápiz.",
+   "dibujos": [
+    "✏"
+   ]
+  },
+  {
+   "palabra": "pen",
+   "que": "Es un esfero, escribe con tinta.",
+   "ejemplo": "This [pen] is blue.",
+   "ejemploEs": "Este esfero es azul.",
+   "dibujos": [
+    "@pen"
+   ]
+  },
+  {
+   "palabra": "classroom",
+   "que": "Es el salón de clase, donde estudias.",
+   "ejemplo": "Our [classroom] is big.",
+   "ejemploEs": "Nuestro salón es grande.",
+   "dibujos": [
+    "🏫"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "salon-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la silla",
+   "pregunta": "¿Cuál es «chair»?",
+   "opciones": [
+    {
+     "texto": "Chair",
+     "dibujos": [
+      "🪑"
+     ]
+    },
+    {
+     "texto": "Book",
+     "dibujos": [
+      "📖"
+     ]
+    },
+    {
+     "texto": "Pencil",
+     "dibujos": [
+      "✏"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Sirve para sentarse en clase.",
+   "explica": "Chair es la silla."
+  },
+  {
+   "id": "salon-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el cuaderno",
+   "pregunta": "¿Cuál es «notebook»?",
+   "opciones": [
+    {
+     "texto": "Chair",
+     "dibujos": [
+      "🪑"
+     ]
+    },
+    {
+     "texto": "Pen",
+     "dibujos": [
+      "@pen"
+     ]
+    },
+    {
+     "texto": "Notebook",
+     "dibujos": [
+      "📓"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Ahí escribes las tareas.",
+   "explica": "Notebook es el cuaderno."
+  },
+  {
+   "id": "salon-3",
+   "tipo": "completar",
+   "habilidad": "Completar con libro",
+   "pregunta": "Completa: abres algo para leer.",
+   "dibujos": [
+    "📖"
+   ],
+   "frase": "Open your ___.",
+   "opciones": [
+    {
+     "texto": "chair"
+    },
+    {
+     "texto": "book"
+    },
+    {
+     "texto": "door"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tiene muchas páginas con cuentos.",
+   "explica": "Book es el libro."
+  },
+  {
+   "id": "salon-4",
+   "tipo": "ordenar",
+   "habilidad": "Armar pen",
+   "pregunta": "Arma la palabra para «esfero».",
+   "dibujos": [
+    "@pen"
+   ],
+   "piezas": [
+    "p",
+    "e",
+    "n"
+   ],
+   "junto": true,
+   "pista": "Empieza igual que «pencil».",
+   "explica": "Pen es el esfero."
+  },
+  {
+   "id": "salon-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar book",
+   "pregunta": "Arma la palabra para «libro».",
+   "dibujos": [
+    "📖"
+   ],
+   "piezas": [
+    "b",
+    "o",
+    "o",
+    "k"
+   ],
+   "junto": true,
+   "pista": "Tiene dos vocales iguales en medio.",
+   "explica": "Book es el libro."
+  },
+  {
+   "id": "salon-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una ubicación",
+   "pregunta": "Ordena: «El libro está en la silla».",
+   "dibujos": [
+    "📘",
+    "🪑"
+   ],
+   "piezas": [
+    "The book",
+    "is",
+    "on",
+    "the chair."
+   ],
+   "pista": "Primero la cosa, después el lugar.",
+   "explica": "The book is on the chair."
+  },
+  {
+   "id": "salon-7",
+   "tipo": "unir",
+   "habilidad": "Unir lugar y palabra",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "in",
+     "b": "dentro de"
+    },
+    {
+     "a": "on",
+     "b": "encima de"
+    },
+    {
+     "a": "under",
+     "b": "debajo de"
+    }
+   ],
+   "pista": "Imagina una caja y una pelota.",
+   "explica": "In es dentro, on sobre, under debajo."
+  },
+  {
+   "id": "salon-8",
+   "tipo": "escoger",
+   "habilidad": "Ubicar con under",
+   "pregunta": "El lápiz está debajo del cuaderno. ¿Cuál es?",
+   "dibujos": [
+    "✏",
+    "📓"
+   ],
+   "opciones": [
+    {
+     "texto": "On the notebook."
+    },
+    {
+     "texto": "Under the notebook."
+    },
+    {
+     "texto": "In the notebook."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la palabra que significa debajo.",
+   "explica": "Under significa debajo de."
+  }
+ ]
+}

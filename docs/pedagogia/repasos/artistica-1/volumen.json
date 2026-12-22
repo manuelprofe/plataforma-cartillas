@@ -1,0 +1,221 @@
+{
+ "tema": "volumen",
+ "palabras": [
+  {
+   "palabra": "collage de papel",
+   "que": "Obra hecha pegando pedazos de papel.",
+   "ejemplo": "Pego hojas en mi [collage de papel].",
+   "dibujos": [
+    "✂",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "capas superpuestas",
+   "que": "Piezas puestas una encima de otra.",
+   "ejemplo": "El sándwich tiene [capas superpuestas].",
+   "dibujos": [
+    "🍞",
+    "🧀",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "sensación de volumen",
+   "que": "Cuando algo parece salir de la hoja.",
+   "ejemplo": "La caja da [sensación de volumen].",
+   "dibujos": [
+    "📦"
+   ]
+  },
+  {
+   "palabra": "conservación de la forma",
+   "que": "La figura sigue igual aunque la muevas.",
+   "ejemplo": "Muevo el cuadrado: [conservación de la forma].",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "orden de planos",
+   "que": "Saber qué va atrás y qué va adelante.",
+   "ejemplo": "Montaña atrás y casa adelante: [orden de planos].",
+   "dibujos": [
+    "🏔",
+    "🏠"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "volume-1",
+   "tipo": "escoger",
+   "habilidad": "Saber qué es collage",
+   "pregunta": "¿Con qué haces un collage?",
+   "opciones": [
+    {
+     "texto": "Agua de la llave",
+     "dibujos": [
+      "🚿"
+     ]
+    },
+    {
+     "texto": "Recortes pegados",
+     "dibujos": [
+      "✂",
+      "📄"
+     ]
+    },
+    {
+     "texto": "Una canción",
+     "dibujos": [
+      "🎵"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Se usan tijeras y pegante.",
+   "explica": "El collage se arma pegando recortes."
+  },
+  {
+   "id": "volume-2",
+   "tipo": "escoger",
+   "habilidad": "Comparar tamaños",
+   "pregunta": "¿Cuál va al fondo para no tapar todo?",
+   "opciones": [
+    {
+     "texto": "El botón pequeño"
+    },
+    {
+     "texto": "El punto diminuto"
+    },
+    {
+     "texto": "La hoja grande"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Lo de atrás sirve de base.",
+   "explica": "La pieza grande sostiene a las demás."
+  },
+  {
+   "id": "volume-3",
+   "tipo": "completar",
+   "habilidad": "Superponer piezas",
+   "pregunta": "Completa la frase.",
+   "frase": "Lo que pego encima ___ lo de abajo.",
+   "opciones": [
+    {
+     "texto": "tapa"
+    },
+    {
+     "texto": "borra"
+    },
+    {
+     "texto": "enfría"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué pasa al poner tu mano.",
+   "explica": "La pieza de arriba cubre a la otra."
+  },
+  {
+   "id": "volume-4",
+   "tipo": "escoger",
+   "habilidad": "Conservar la forma",
+   "pregunta": "Giras un cuadrado. ¿Qué figura es?",
+   "dibujos": [
+    "🟦",
+    "🔄"
+   ],
+   "opciones": [
+    {
+     "texto": "Se vuelve círculo"
+    },
+    {
+     "texto": "Sigue siendo cuadrado"
+    },
+    {
+     "texto": "Se vuelve triángulo"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta otra vez sus lados.",
+   "explica": "Al girar no cambia la forma."
+  },
+  {
+   "id": "volume-5",
+   "tipo": "unir",
+   "habilidad": "Unir capa y lugar",
+   "pregunta": "Une cada cosa con su lugar.",
+   "parejas": [
+    {
+     "a": "Montaña",
+     "dibujo": "🏔",
+     "b": "Atrás"
+    },
+    {
+     "a": "Casa",
+     "dibujo": "🏠",
+     "b": "En el medio"
+    },
+    {
+     "a": "Niño",
+     "dibujo": "👦",
+     "b": "Adelante"
+    }
+   ],
+   "pista": "Piensa qué se ve más cerca.",
+   "explica": "Los planos ordenan lo lejano y lo cercano."
+  },
+  {
+   "id": "volume-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📄"
+   ],
+   "piezas": [
+    "pa",
+    "pel"
+   ],
+   "junto": true,
+   "pista": "En él dibujas y recortas.",
+   "explica": "Material delgado para dibujar y pegar."
+  },
+  {
+   "id": "volume-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "✂"
+   ],
+   "piezas": [
+    "ti",
+    "je",
+    "ra"
+   ],
+   "junto": true,
+   "pista": "Sirve para cortar.",
+   "explica": "Herramienta para recortar."
+  },
+  {
+   "id": "volume-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos",
+   "pregunta": "Ordena cómo haces el collage.",
+   "dibujos": [
+    "✂",
+    "🖼"
+   ],
+   "piezas": [
+    "Recorto,",
+    "acomodo",
+    "y pego."
+   ],
+   "pista": "El pegante es lo último.",
+   "explica": "Se acomoda antes de pegar."
+  }
+ ]
+}

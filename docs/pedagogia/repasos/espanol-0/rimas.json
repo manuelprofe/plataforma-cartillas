@@ -1,0 +1,342 @@
+{
+ "tema": "rimas",
+ "palabras": [
+  {
+   "palabra": "gato",
+   "que": "Es un animal peludo que maúlla y rima con pato.",
+   "ejemplo": "El [gato] toma leche.",
+   "dibujos": [
+    "🐱",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "pato",
+   "que": "Es un ave que nada y termina igual que gato.",
+   "ejemplo": "El [pato] nada en el agua.",
+   "dibujos": [
+    "🦆",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "ratón",
+   "que": "Es un animal pequeño de cola larga que rima con camión.",
+   "ejemplo": "El [ratón] come queso.",
+   "dibujos": [
+    "🐭",
+    "🧀"
+   ]
+  },
+  {
+   "palabra": "camión",
+   "que": "Es un vehículo grande de carga que rima con ratón.",
+   "ejemplo": "El [camión] lleva cajas.",
+   "dibujos": [
+    "🚚",
+    "📦"
+   ]
+  },
+  {
+   "palabra": "sol",
+   "que": "Es la estrella que alumbra el día y rima con caracol.",
+   "ejemplo": "El [sol] alumbra el árbol.",
+   "dibujos": [
+    "🌞",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "caracol",
+   "que": "Es un animalito lento con concha que rima con sol.",
+   "ejemplo": "El [caracol] camina sobre la hoja.",
+   "dibujos": [
+    "🐌",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "rana",
+   "que": "Es un animalito verde que salta y rima con campana.",
+   "ejemplo": "La [rana] salta bajo la lluvia.",
+   "dibujos": [
+    "🐸",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "campana",
+   "que": "Es un objeto que suena fuerte y rima con rana.",
+   "ejemplo": "Suena la [campana] de la iglesia.",
+   "dibujos": [
+    "🔔",
+    "⛪"
+   ]
+  },
+  {
+   "palabra": "foca",
+   "que": "Es un animal marino que aplaude y rima con boca.",
+   "ejemplo": "La [foca] juega con la pelota.",
+   "dibujos": [
+    "🦭",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "boca",
+   "que": "Es la parte de tu cara para hablar y comer.",
+   "ejemplo": "La [boca] come una manzana.",
+   "dibujos": [
+    "👄",
+    "🍎"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "rimas-1",
+   "tipo": "escoger",
+   "habilidad": "Descubrir palabras que riman",
+   "pregunta": "¿Qué palabra rima con gato?",
+   "dibujos": [
+    "🐱"
+   ],
+   "opciones": [
+    {
+     "voz": "El pato",
+     "dibujos": [
+      "🦆"
+     ]
+    },
+    {
+     "voz": "El perro",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "voz": "La vaca",
+     "dibujos": [
+      "🐄"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Oye cómo termina cada nombre.",
+   "explica": "Gato y pato terminan igual: en ato."
+  },
+  {
+   "id": "rimas-2",
+   "tipo": "escoger",
+   "habilidad": "Escuchar el final igual",
+   "pregunta": "¿Qué palabra rima con sol?",
+   "dibujos": [
+    "🌞"
+   ],
+   "opciones": [
+    {
+     "voz": "La luna",
+     "dibujos": [
+      "🌙"
+     ]
+    },
+    {
+     "voz": "El caracol",
+     "dibujos": [
+      "🐌"
+     ]
+    },
+    {
+     "voz": "La nube",
+     "dibujos": [
+      "☁"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Di sol despacio y oye el final.",
+   "explica": "Sol y caracol terminan con el sonido ol."
+  },
+  {
+   "id": "rimas-3",
+   "tipo": "escoger",
+   "habilidad": "Identificar rimas sencillas",
+   "pregunta": "¿Qué palabra rima con rana?",
+   "dibujos": [
+    "🐸"
+   ],
+   "opciones": [
+    {
+     "voz": "El pez",
+     "dibujos": [
+      "🐟"
+     ]
+    },
+    {
+     "voz": "La tortuga",
+     "dibujos": [
+      "🐢"
+     ]
+    },
+    {
+     "voz": "La campana",
+     "dibujos": [
+      "🔔"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Di rana despacio y escucha el final.",
+   "explica": "Rana y campana terminan igual: en ana."
+  },
+  {
+   "id": "rimas-4",
+   "tipo": "escoger",
+   "habilidad": "Encontrar palabras que riman",
+   "pregunta": "¿Qué palabra rima con ratón?",
+   "dibujos": [
+    "🐭"
+   ],
+   "opciones": [
+    {
+     "voz": "El queso",
+     "dibujos": [
+      "🧀"
+     ]
+    },
+    {
+     "voz": "El camión",
+     "dibujos": [
+      "🚚"
+     ]
+    },
+    {
+     "voz": "La casa",
+     "dibujos": [
+      "🏠"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Escucha el sonido fuerte al final.",
+   "explica": "Ratón y camión terminan igual: en ón."
+  },
+  {
+   "id": "rimas-5",
+   "tipo": "unir",
+   "habilidad": "Unir parejas que riman",
+   "pregunta": "Une cada dibujo con su rima.",
+   "parejas": [
+    {
+     "a": "La foca",
+     "dibujo": "🦭",
+     "b": "La boca",
+     "dibujoB": "👄"
+    },
+    {
+     "a": "El gato",
+     "dibujo": "🐱",
+     "b": "El zapato",
+     "dibujoB": "👞"
+    },
+    {
+     "a": "La rana",
+     "dibujo": "🐸",
+     "b": "La manzana",
+     "dibujoB": "🍎"
+    }
+   ],
+   "pista": "Di cada nombre y oye su final.",
+   "explica": "Cada pareja termina con el mismo sonido."
+  },
+  {
+   "id": "rimas-6",
+   "tipo": "escoger",
+   "habilidad": "Completar una retahíla",
+   "pregunta": "Completa la rima: En un camión viaja...",
+   "dibujos": [
+    "🚚"
+   ],
+   "opciones": [
+    {
+     "voz": "Un pollo",
+     "dibujos": [
+      "🐤"
+     ]
+    },
+    {
+     "voz": "Un burro",
+     "dibujos": [
+      "🫏"
+     ]
+    },
+    {
+     "voz": "Un ratón",
+     "dibujos": [
+      "🐭"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca un animal que rime con camión.",
+   "explica": "Camión y ratón terminan igual: en ón."
+  },
+  {
+   "id": "rimas-7",
+   "tipo": "escoger",
+   "habilidad": "Resolver una adivinanza",
+   "pregunta": "¿Quién tiene orejas largas y come zanahoria?",
+   "opciones": [
+    {
+     "voz": "El conejo",
+     "dibujos": [
+      "🐰"
+     ]
+    },
+    {
+     "voz": "El pez",
+     "dibujos": [
+      "🐟"
+     ]
+    },
+    {
+     "voz": "La abeja",
+     "dibujos": [
+      "🐝"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es un animalito suave que da saltos.",
+   "explica": "El conejo tiene orejas largas y salta."
+  },
+  {
+   "id": "rimas-8",
+   "tipo": "unir",
+   "habilidad": "Relacionar nuevas rimas",
+   "pregunta": "Une los dibujos que terminan igual.",
+   "parejas": [
+    {
+     "a": "La abeja",
+     "dibujo": "🐝",
+     "b": "La oreja",
+     "dibujoB": "👂"
+    },
+    {
+     "a": "El león",
+     "dibujo": "🦁",
+     "b": "El limón",
+     "dibujoB": "🍋"
+    },
+    {
+     "a": "La silla",
+     "dibujo": "🪑",
+     "b": "La ardilla",
+     "dibujoB": "🐿"
+    }
+   ],
+   "pista": "Escucha los últimos sonidos de cada palabra.",
+   "explica": "Cada pareja rima porque termina igual."
+  }
+ ]
+}

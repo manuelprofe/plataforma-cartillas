@@ -1,0 +1,299 @@
+{
+ "tema": "lienzo",
+ "palabras": [
+  {
+   "palabra": "lienzo",
+   "que": "Tela estirada donde se pinta un cuadro.",
+   "ejemplo": "Pinto flores en el [lienzo].",
+   "dibujos": [
+    "🌸",
+    "🖼"
+   ]
+  },
+  {
+   "palabra": "composición",
+   "que": "La forma de organizar dibujos y colores en una obra.",
+   "ejemplo": "Mi [composición] tiene sol y casa.",
+   "dibujos": [
+    "🌞",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "galería",
+   "que": "Lugar donde se cuelgan obras para mirarlas.",
+   "ejemplo": "La [galería] muestra nuestros cuadros.",
+   "dibujos": [
+    "🖼",
+    "🖼",
+    "🖼"
+   ]
+  },
+  {
+   "palabra": "figuras geométricas",
+   "que": "Formas como el círculo, el cuadrado y el triángulo.",
+   "ejemplo": "Uso [figuras geométricas] para mi cohete.",
+   "dibujos": [
+    "🔺",
+    "🟦",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "portafolio",
+   "que": "Carpeta donde guardas tus trabajos.",
+   "ejemplo": "Guardo mi dibujo en el [portafolio].",
+   "dibujos": [
+    "🖼",
+    "📁"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "lienzo-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el círculo",
+   "pregunta": "¿Cuál forma sirve para hacer el sol?",
+   "dibujos": [
+    "🌞"
+   ],
+   "opciones": [
+    {
+     "voz": "Un cuadrado",
+     "dibujos": [
+      "🟦"
+     ]
+    },
+    {
+     "voz": "Un círculo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "Un triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "El sol es redondo.",
+   "explica": "El círculo es redondo como el sol."
+  },
+  {
+   "id": "lienzo-2",
+   "tipo": "escoger",
+   "habilidad": "Guardar los trabajos",
+   "pregunta": "¿Dónde guardas tus dibujos?",
+   "opciones": [
+    {
+     "voz": "En la caneca",
+     "dibujos": [
+      "🗑"
+     ]
+    },
+    {
+     "voz": "En el plato",
+     "dibujos": [
+      "🍽"
+     ]
+    },
+    {
+     "voz": "En la carpeta",
+     "dibujos": [
+      "📁"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es un lugar para cuidarlos.",
+   "explica": "El portafolio guarda y cuida tus trabajos."
+  },
+  {
+   "id": "lienzo-3",
+   "tipo": "escoger",
+   "habilidad": "Armar un árbol",
+   "pregunta": "¿Qué forma sirve para la copa del pino?",
+   "dibujos": [
+    "🎄"
+   ],
+   "opciones": [
+    {
+     "voz": "El triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    },
+    {
+     "voz": "El cuadrado",
+     "dibujos": [
+      "🟦"
+     ]
+    },
+    {
+     "voz": "El círculo",
+     "dibujos": [
+      "🔵"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "La copa termina en punta.",
+   "explica": "El triángulo tiene una punta arriba."
+  },
+  {
+   "id": "lienzo-4",
+   "tipo": "escoger",
+   "habilidad": "Trabajo en grupo",
+   "pregunta": "¿Cuál muestra pintar entre todos?",
+   "opciones": [
+    {
+     "voz": "Un niño que duerme",
+     "dibujos": [
+      "👦",
+      "😴"
+     ]
+    },
+    {
+     "voz": "Varios niños juntos",
+     "dibujos": [
+      "👦",
+      "👧",
+      "🎨"
+     ]
+    },
+    {
+     "voz": "Una niña que come",
+     "dibujos": [
+      "👧",
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "El mural se hace en equipo.",
+   "explica": "En el mural colectivo participan varios."
+  },
+  {
+   "id": "lienzo-5",
+   "tipo": "unir",
+   "habilidad": "Unir figura y cosa",
+   "pregunta": "Une cada forma con algo parecido.",
+   "parejas": [
+    {
+     "a": "Círculo",
+     "dibujo": "🔴",
+     "b": "La pelota",
+     "dibujoB": "⚽"
+    },
+    {
+     "a": "Cuadrado",
+     "dibujo": "🟦",
+     "b": "El regalo",
+     "dibujoB": "🎁"
+    },
+    {
+     "a": "Triángulo",
+     "dibujo": "🔺",
+     "b": "La pizza",
+     "dibujoB": "🍕"
+    }
+   ],
+   "pista": "Mira el borde de cada cosa.",
+   "explica": "Las cosas se parecen a las figuras."
+  },
+  {
+   "id": "lienzo-6",
+   "tipo": "escoger",
+   "habilidad": "Contar figuras",
+   "pregunta": "¿Cuál tiene dos círculos?",
+   "opciones": [
+    {
+     "voz": "Tres círculos",
+     "dibujos": [
+      "🔴",
+      "🔴",
+      "🔴"
+     ]
+    },
+    {
+     "voz": "Dos cuadrados",
+     "dibujos": [
+      "🟦",
+      "🟦"
+     ]
+    },
+    {
+     "voz": "Dos círculos",
+     "dibujos": [
+      "🔴",
+      "🔴"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira la forma y luego cuenta.",
+   "explica": "Hay exactamente dos figuras redondas."
+  },
+  {
+   "id": "lienzo-7",
+   "tipo": "escoger",
+   "habilidad": "Lugar para mostrar",
+   "pregunta": "¿Dónde se cuelgan las obras para verlas?",
+   "opciones": [
+    {
+     "voz": "En la pared",
+     "dibujos": [
+      "🖼",
+      "🏛"
+     ]
+    },
+    {
+     "voz": "Dentro del morral",
+     "dibujos": [
+      "🎒"
+     ]
+    },
+    {
+     "voz": "Bajo la cama",
+     "dibujos": [
+      "🛏"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Todos deben poder mirarlas.",
+   "explica": "En la galería las obras se exhiben."
+  },
+  {
+   "id": "lienzo-8",
+   "tipo": "unir",
+   "habilidad": "Unir material y uso",
+   "pregunta": "Une cada material con su uso.",
+   "parejas": [
+    {
+     "a": "El pincel y la pintura",
+     "dibujo": "🎨",
+     "b": "Pintar",
+     "dibujoB": "🖼"
+    },
+    {
+     "a": "Las tijeras",
+     "dibujo": "✂",
+     "b": "Cortar papel",
+     "dibujoB": "📄"
+    },
+    {
+     "a": "La carpeta",
+     "dibujo": "📁",
+     "b": "Guardar dibujos",
+     "dibujoB": "🗂"
+    }
+   ],
+   "pista": "Piensa qué haces con cada uno.",
+   "explica": "Cada material sirve para una tarea."
+  }
+ ]
+}

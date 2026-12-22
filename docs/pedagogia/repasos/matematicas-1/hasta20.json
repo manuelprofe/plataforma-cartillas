@@ -1,0 +1,253 @@
+{
+ "tema": "hasta20",
+ "palabras": [
+  {
+   "palabra": "diez",
+   "que": "Es la cantidad que forman los dedos de tus dos manos.",
+   "ejemplo": "Mis dos manos tienen [diez] dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ]
+  },
+  {
+   "palabra": "once",
+   "que": "Es el número que viene justo después del diez.",
+   "ejemplo": "Dos manos y un dedo suman [once].",
+   "dibujos": [
+    "🖐",
+    "🖐",
+    "👆"
+   ]
+  },
+  {
+   "palabra": "quince",
+   "que": "Es la cantidad que juntan tres manos abiertas.",
+   "ejemplo": "Tres manos abiertas muestran [quince] dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐",
+    "🖐"
+   ]
+  },
+  {
+   "palabra": "veinte",
+   "que": "Es la cantidad que juntan cuatro manos abiertas.",
+   "ejemplo": "Cuatro manos abiertas muestran [veinte] dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐",
+    "🖐",
+    "🖐"
+   ]
+  },
+  {
+   "palabra": "antes",
+   "que": "Indica el lugar o número que va primero en el orden.",
+   "ejemplo": "El carro va [antes] del bus.",
+   "dibujos": [
+    "🚗",
+    "🚌"
+   ]
+  },
+  {
+   "palabra": "después",
+   "que": "Indica el lugar o número que sigue luego de otro.",
+   "ejemplo": "El bus va [después] del carro.",
+   "dibujos": [
+    "🚗",
+    "🚌"
+   ]
+  },
+  {
+   "palabra": "mayor",
+   "que": "Muestra cuál de dos cantidades o números es más grande.",
+   "ejemplo": "Hay [mayor] cantidad de perros que de gatos.",
+   "dibujos": [
+    "🐕",
+    "🐕",
+    "🐕",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "menor",
+   "que": "Muestra cuál de dos cantidades o números es más pequeña.",
+   "ejemplo": "Hay [menor] cantidad de gatos que de perros.",
+   "dibujos": [
+    "🐈",
+    "🐕",
+    "🐕",
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "igual",
+   "que": "Dice que dos grupos tienen exactamente la misma cantidad.",
+   "ejemplo": "Hay [igual] número de manzanas y peras.",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "🍐",
+    "🍐"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "h20-1",
+   "tipo": "escoger",
+   "habilidad": "Leer números hasta veinte",
+   "pregunta": "¿Cómo se escribe con números el quince?",
+   "opciones": [
+    {
+     "texto": "15"
+    },
+    {
+     "texto": "51"
+    },
+    {
+     "texto": "14"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta cinco pasos después del diez.",
+   "explica": "Quince se escribe con un 1 y un 5."
+  },
+  {
+   "id": "h20-2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras matemáticas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "nú",
+    "me",
+    "ro"
+   ],
+   "pista": "Sirve para contar cuántos objetos hay.",
+   "explica": "Un número sirve para contar, ordenar o medir."
+  },
+  {
+   "id": "h20-3",
+   "tipo": "completar",
+   "habilidad": "Contar desde ocho",
+   "pregunta": "Completa la cuenta sin empezar en uno.",
+   "frase": "8, 9, 10, 11, ___.",
+   "opciones": [
+    {
+     "texto": "13"
+    },
+    {
+     "texto": "12"
+    },
+    {
+     "texto": "10"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta un paso más después del once.",
+   "explica": "Al contar uno más que 11 llegas a 12."
+  },
+  {
+   "id": "h20-4",
+   "tipo": "completar",
+   "habilidad": "Hallar número anterior",
+   "pregunta": "¿Qué número va justo antes del 14?",
+   "frase": "Antes del 14 está el ___.",
+   "opciones": [
+    {
+     "texto": "15"
+    },
+    {
+     "texto": "12"
+    },
+    {
+     "texto": "13"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Da un paso hacia atrás desde catorce.",
+   "explica": "En la recta, 13 va justo antes de 14."
+  },
+  {
+   "id": "h20-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras de orden",
+   "pregunta": "Arma el puesto que gana esta medalla.",
+   "dibujos": [
+    "🥇"
+   ],
+   "piezas": [
+    "pri",
+    "me",
+    "ro"
+   ],
+   "pista": "Es el puesto de quien llega adelante.",
+   "explica": "Primero indica el puesto inicial en una carrera."
+  },
+  {
+   "id": "h20-6",
+   "tipo": "escoger",
+   "habilidad": "Comparar números hasta veinte",
+   "pregunta": "¿Cuál de estos números es mayor que 16?",
+   "opciones": [
+    {
+     "texto": "12"
+    },
+    {
+     "texto": "19"
+    },
+    {
+     "texto": "15"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca el que está más adelante contando.",
+   "explica": "19 es mayor porque va después de 16."
+  },
+  {
+   "id": "h20-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar números hasta veinte",
+   "pregunta": "Ordena los números de menor a mayor.",
+   "piezas": [
+    "9",
+    "13",
+    "17",
+    "20"
+   ],
+   "pista": "Empieza por el número más pequeño.",
+   "explica": "Al contar, 9 va antes que 13, 17 y 20."
+  },
+  {
+   "id": "h20-8",
+   "tipo": "unir",
+   "habilidad": "Reconocer usos del número",
+   "pregunta": "Une cada dibujo con su uso numérico.",
+   "parejas": [
+    {
+     "a": "Bus ruta 14",
+     "dibujo": "🚌",
+     "b": "Dice cuál es"
+    },
+    {
+     "a": "Regla escolar",
+     "dibujo": "📏",
+     "b": "Dice cuánto mide"
+    },
+    {
+     "a": "Medalla de oro",
+     "dibujo": "🥇",
+     "b": "Dice el puesto"
+    }
+   ],
+   "pista": "Piensa para qué usas el número allí.",
+   "explica": "Los números sirven para medir, ordenar e identificar."
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "tema": "patrones",
+ "palabras": [
+  {
+   "palabra": "patrón",
+   "que": "Algo que se repite en el mismo orden.",
+   "ejemplo": "Rojo, verde es un [patrón].",
+   "dibujos": [
+    "🔴",
+    "🟢",
+    "🔴",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "naranja",
+   "que": "Fruta redonda para hacer jugo.",
+   "ejemplo": "Como una [naranja].",
+   "dibujos": [
+    "🍊"
+   ]
+  },
+  {
+   "palabra": "mango",
+   "que": "Fruta dulce y amarilla con una pepa grande.",
+   "ejemplo": "Me gusta el [mango].",
+   "dibujos": [
+    "🥭"
+   ]
+  },
+  {
+   "palabra": "sandía",
+   "que": "Fruta grande, verde por fuera y roja adentro.",
+   "ejemplo": "Partí una [sandía].",
+   "dibujos": [
+    "🍉"
+   ]
+  },
+  {
+   "palabra": "banano",
+   "que": "Fruta larga y amarilla que se pela.",
+   "ejemplo": "El mico come [banano].",
+   "dibujos": [
+    "🐒",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "más votos",
+   "que": "Lo que escogió más gente.",
+   "ejemplo": "La manzana tiene [más votos].",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "🍎"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "patro-1",
+   "tipo": "escoger",
+   "habilidad": "Patrón de tres",
+   "pregunta": "Rojo, azul, amarillo, rojo, azul… ¿sigue?",
+   "dibujos": [
+    "🔴",
+    "🔵",
+    "🟡",
+    "🔴",
+    "🔵"
+   ],
+   "opciones": [
+    {
+     "voz": "El rojo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "El amarillo",
+     "dibujos": [
+      "🟡"
+     ]
+    },
+    {
+     "voz": "El azul",
+     "dibujos": [
+      "🔵"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Di los tres colores otra vez.",
+   "explica": "Después del azul va el amarillo."
+  },
+  {
+   "id": "patro-2",
+   "tipo": "escoger",
+   "habilidad": "Patrón con frutas",
+   "pregunta": "Banano, banano, manzana, banano, banano… ¿sigue?",
+   "dibujos": [
+    "🍌",
+    "🍌",
+    "🍎",
+    "🍌",
+    "🍌"
+   ],
+   "opciones": [
+    {
+     "voz": "La manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "voz": "El banano",
+     "dibujos": [
+      "🍌"
+     ]
+    },
+    {
+     "voz": "La pera",
+     "dibujos": [
+      "🍐"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Fíjate: dos iguales y luego otra.",
+   "explica": "Tras dos bananos va manzana."
+  },
+  {
+   "id": "patro-3",
+   "tipo": "escoger",
+   "habilidad": "Patrón de animales",
+   "pregunta": "Perro, gato, pez, perro, gato… ¿sigue?",
+   "dibujos": [
+    "🐕",
+    "🐈",
+    "🐟",
+    "🐕",
+    "🐈"
+   ],
+   "opciones": [
+    {
+     "voz": "El perro",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "voz": "El gato",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "voz": "El pez",
+     "dibujos": [
+      "🐟"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Repite la fila desde el comienzo.",
+   "explica": "La fila es perro, gato, pez."
+  },
+  {
+   "id": "patro-4",
+   "tipo": "escoger",
+   "habilidad": "Patrón dos y uno",
+   "pregunta": "Verde, verde, naranja, verde, verde… ¿sigue?",
+   "dibujos": [
+    "🟢",
+    "🟢",
+    "🟠",
+    "🟢",
+    "🟢"
+   ],
+   "opciones": [
+    {
+     "voz": "El naranja",
+     "dibujos": [
+      "🟠"
+     ]
+    },
+    {
+     "voz": "El verde",
+     "dibujos": [
+      "🟢"
+     ]
+    },
+    {
+     "voz": "El morado",
+     "dibujos": [
+      "🟣"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta cuántos verdes van juntos.",
+   "explica": "Dos verdes y luego naranja."
+  },
+  {
+   "id": "patro-5",
+   "tipo": "escoger",
+   "habilidad": "Leer cuál tiene más",
+   "pregunta": "¿Cuál fruta tiene más votos?",
+   "opciones": [
+    {
+     "voz": "La sandía",
+     "dibujos": [
+      "🍉",
+      "🍉"
+     ]
+    },
+    {
+     "voz": "La naranja",
+     "dibujos": [
+      "🍊"
+     ]
+    },
+    {
+     "voz": "El mango",
+     "dibujos": [
+      "🥭",
+      "🥭",
+      "🥭",
+      "🥭"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca la fila más larga.",
+   "explica": "Los mangos son cuatro, más que todas."
+  },
+  {
+   "id": "patro-6",
+   "tipo": "escoger",
+   "habilidad": "Leer cuál tiene menos",
+   "pregunta": "¿Cuál fruta tiene menos votos?",
+   "opciones": [
+    {
+     "voz": "El banano",
+     "dibujos": [
+      "🍌",
+      "🍌",
+      "🍌"
+     ]
+    },
+    {
+     "voz": "La sandía",
+     "dibujos": [
+      "🍉"
+     ]
+    },
+    {
+     "voz": "La naranja",
+     "dibujos": [
+      "🍊",
+      "🍊",
+      "🍊",
+      "🍊"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la fila más corta.",
+   "explica": "Solo hay una sandía."
+  },
+  {
+   "id": "patro-7",
+   "tipo": "unir",
+   "habilidad": "Unir patrón y final",
+   "pregunta": "Une el comienzo con lo que sigue.",
+   "parejas": [
+    {
+     "a": "Flor, hoja, flor",
+     "dibujo": "🌸",
+     "b": "La hoja",
+     "dibujoB": "🍃"
+    },
+    {
+     "a": "Sol, luna, sol",
+     "dibujo": "🌞",
+     "b": "La luna",
+     "dibujoB": "🌙"
+    },
+    {
+     "a": "Carro, bus, carro",
+     "dibujo": "🚗",
+     "b": "El bus",
+     "dibujoB": "🚌"
+    }
+   ],
+   "pista": "Escucha la fila y repítela.",
+   "explica": "Cada fila repite su orden."
+  },
+  {
+   "id": "patro-8",
+   "tipo": "escoger",
+   "habilidad": "Ver votos iguales",
+   "pregunta": "¿Cuáles tienen iguales votos?",
+   "opciones": [
+    {
+     "voz": "Banano y sandía",
+     "dibujos": [
+      "🍌",
+      "🍉",
+      "🍉",
+      "🍉",
+      "🍉"
+     ]
+    },
+    {
+     "voz": "Naranja y mango",
+     "dibujos": [
+      "🍊",
+      "🍊",
+      "🍊",
+      "🥭",
+      "🥭",
+      "🥭"
+     ]
+    },
+    {
+     "voz": "Mango y banano",
+     "dibujos": [
+      "🥭",
+      "🍌",
+      "🍌",
+      "🍌"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Pon uno con uno y compara.",
+   "explica": "Tres naranjas y tres mangos."
+  }
+ ]
+}

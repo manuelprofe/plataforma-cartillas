@@ -1,0 +1,251 @@
+{
+ "tema": "datos",
+ "palabras": [
+  {
+   "palabra": "dato",
+   "que": "Cada número o respuesta que recogemos.",
+   "ejemplo": "La edad de Ana es un [dato].",
+   "dibujos": [
+    "👧"
+   ]
+  },
+  {
+   "palabra": "tabla de frecuencia",
+   "que": "Cuadro que dice cuántas veces sale cada dato.",
+   "ejemplo": "La [tabla de frecuencia] cuenta votos.",
+   "dibujos": [
+    "📋",
+    "🗳"
+   ]
+  },
+  {
+   "palabra": "gráfico de barras",
+   "que": "Gráfico que usa barras para comparar cantidades.",
+   "ejemplo": "El [gráfico de barras] compara frutas.",
+   "dibujos": [
+    "📊",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "gráfico de líneas",
+   "que": "Gráfico que muestra cambios en el tiempo.",
+   "ejemplo": "El [gráfico de líneas] muestra temperatura.",
+   "dibujos": [
+    "📈",
+    "🌡"
+   ]
+  },
+  {
+   "palabra": "gráfico circular",
+   "que": "Círculo dividido en partes como una torta.",
+   "ejemplo": "El [gráfico circular] muestra partes.",
+   "dibujos": [
+    "🥧"
+   ]
+  },
+  {
+   "palabra": "media",
+   "que": "Resultado de repartir la suma entre los datos.",
+   "ejemplo": "La [media] de 2 y 4 es 3.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "mediana",
+   "que": "El dato del medio cuando están ordenados.",
+   "ejemplo": "En 1, 3, 9 la [mediana] es 3.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "espacio muestral",
+   "que": "Todos los resultados que pueden salir.",
+   "ejemplo": "El [espacio muestral] del dado tiene seis números.",
+   "dibujos": [
+    "🎲"
+   ]
+  },
+  {
+   "palabra": "probabilidad",
+   "que": "Número que dice qué tan posible es algo.",
+   "ejemplo": "La [probabilidad] de cara es 1/2.",
+   "dibujos": [
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "juego justo",
+   "que": "Juego en que todos pueden ganar igual.",
+   "ejemplo": "Lanzar una moneda es un [juego justo].",
+   "dibujos": [
+    "🪙",
+    "👫"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "datos-1",
+   "tipo": "escoger",
+   "habilidad": "Elegir el gráfico",
+   "pregunta": "¿Qué gráfico compara frutas favoritas?",
+   "opciones": [
+    {
+     "texto": "De líneas"
+    },
+    {
+     "texto": "Una recta"
+    },
+    {
+     "texto": "De barras"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Quieres comparar grupos separados.",
+   "explica": "Las barras comparan cantidades de grupos."
+  },
+  {
+   "id": "datos-2",
+   "tipo": "completar",
+   "habilidad": "Calcular la media",
+   "pregunta": "¿Cuál es la media?",
+   "frase": "La media de 2, 4 y 6 es ___.",
+   "opciones": [
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "4"
+    },
+    {
+     "texto": "12"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Suma todos y divide entre tres.",
+   "explica": "12 entre 3 es 4."
+  },
+  {
+   "id": "datos-3",
+   "tipo": "escoger",
+   "habilidad": "Hallar la mediana",
+   "pregunta": "¿Cuál es la mediana?",
+   "frase": "Datos: 3, 9, 5, 7, 1",
+   "opciones": [
+    {
+     "texto": "5"
+    },
+    {
+     "texto": "7"
+    },
+    {
+     "texto": "3"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Primero ordena los datos.",
+   "explica": "Ordenados: 1, 3, 5, 7, 9."
+  },
+  {
+   "id": "datos-4",
+   "tipo": "ordenar",
+   "habilidad": "Hallar mediana par",
+   "pregunta": "Ordena los pasos para la mediana.",
+   "frase": "Datos: 6, 2, 8, 4",
+   "piezas": [
+    "Ordeno",
+    "Tomo 4 y 6",
+    "Los sumo",
+    "Divido en 2"
+   ],
+   "pista": "Primero acomoda los datos de menor a mayor.",
+   "explica": "4 y 6 suman 10; la mitad es 5."
+  },
+  {
+   "id": "datos-5",
+   "tipo": "escoger",
+   "habilidad": "Asignar probabilidad",
+   "pregunta": "¿Probabilidad de sacar 3 en un dado?",
+   "dibujos": [
+    "🎲"
+   ],
+   "opciones": [
+    {
+     "texto": "1/6"
+    },
+    {
+     "texto": "3/6"
+    },
+    {
+     "texto": "1/3"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta favorables sobre posibles.",
+   "explica": "Un caso de seis posibles."
+  },
+  {
+   "id": "datos-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de datos",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "El dato del centro es la…",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "me",
+    "dia",
+    "na"
+   ],
+   "pista": "Es el valor del medio.",
+   "explica": "Divide los datos ordenados en dos."
+  },
+  {
+   "id": "datos-7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de juegos",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "Si ambos pueden ganar igual, es…",
+   "dibujos": [
+    "🪙"
+   ],
+   "piezas": [
+    "jus",
+    "to"
+   ],
+   "pista": "Todos tienen la misma oportunidad.",
+   "explica": "Un juego así no favorece a nadie."
+  },
+  {
+   "id": "datos-8",
+   "tipo": "unir",
+   "habilidad": "Unir probabilidades",
+   "pregunta": "Une cada caso con su probabilidad.",
+   "parejas": [
+    {
+     "a": "Cara en moneda",
+     "dibujo": "🪙",
+     "b": "1 de 2"
+    },
+    {
+     "a": "Un 5 en el dado",
+     "dibujo": "🎲",
+     "b": "1 de 6"
+    },
+    {
+     "a": "Menos de 6",
+     "dibujo": "🎲",
+     "b": "5 de 6"
+    }
+   ],
+   "pista": "Cuenta favorables y luego todos los posibles.",
+   "explica": "Favorables sobre posibles da la probabilidad."
+  }
+ ]
+}

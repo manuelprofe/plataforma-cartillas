@@ -1,0 +1,358 @@
+{
+ "tema": "familia",
+ "palabras": [
+  {
+   "palabra": "mom",
+   "que": "Es mamá, la mujer que te cuida como madre.",
+   "ejemplo": "This is my [mom].",
+   "ejemploEs": "Esta es mi mamá.",
+   "dibujos": [
+    "👩"
+   ]
+  },
+  {
+   "palabra": "dad",
+   "que": "Es papá, el hombre que te cuida como padre.",
+   "ejemplo": "My [dad] can cook.",
+   "ejemploEs": "Mi papá sabe cocinar.",
+   "dibujos": [
+    "👨",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "sister",
+   "que": "Es tu hermana, una niña o mujer de tu familia.",
+   "ejemplo": "My [sister] plays with me.",
+   "ejemploEs": "Mi hermana juega conmigo.",
+   "dibujos": [
+    "👧",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "brother",
+   "que": "Es tu hermano, un niño u hombre de tu familia.",
+   "ejemplo": "My [brother] has a ball.",
+   "ejemploEs": "Mi hermano tiene un balón.",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "grandmother",
+   "que": "Es la abuela, la mamá de tu mamá o papá.",
+   "ejemplo": "My [grandmother] reads a book.",
+   "ejemploEs": "Mi abuela lee un libro.",
+   "dibujos": [
+    "👵",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "grandfather",
+   "que": "Es el abuelo, el papá de tu mamá o papá.",
+   "ejemplo": "My [grandfather] wears glasses.",
+   "ejemploEs": "Mi abuelo usa gafas.",
+   "dibujos": [
+    "👴",
+    "👓"
+   ]
+  },
+  {
+   "palabra": "baby",
+   "que": "Es un bebé, una persona recién nacida.",
+   "ejemplo": "The [baby] is sleeping.",
+   "ejemploEs": "El bebé está durmiendo.",
+   "dibujos": [
+    "👶",
+    "💤"
+   ]
+  },
+  {
+   "palabra": "birthday",
+   "que": "Es el cumpleaños, el día en que cumples un año más.",
+   "ejemplo": "It's my [birthday]!",
+   "ejemploEs": "¡Es mi cumpleaños!",
+   "dibujos": [
+    "🎂",
+    "🎉"
+   ]
+  },
+  {
+   "palabra": "nine",
+   "que": "Es el número nueve, ocho y uno más.",
+   "ejemplo": "It is [nine] o'clock.",
+   "ejemploEs": "Son las nueve.",
+   "dibujos": [
+    "🕘"
+   ]
+  },
+  {
+   "palabra": "ten",
+   "que": "Es el número diez, los dedos de ambas manos.",
+   "ejemplo": "I have [ten] fingers.",
+   "ejemploEs": "Tengo diez dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "familia-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer a mamá",
+   "pregunta": "¿Cuál es «mom»?",
+   "opciones": [
+    {
+     "voz": "Dad",
+     "dibujos": [
+      "👨"
+     ]
+    },
+    {
+     "voz": "Baby",
+     "dibujos": [
+      "👶"
+     ]
+    },
+    {
+     "voz": "Mom",
+     "dibujos": [
+      "👩"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca a la mujer adulta.",
+   "explica": "Mom es mamá."
+  },
+  {
+   "id": "familia-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al hermano",
+   "pregunta": "¿Cuál es «brother»?",
+   "opciones": [
+    {
+     "voz": "Sister",
+     "dibujos": [
+      "👧"
+     ]
+    },
+    {
+     "voz": "Brother",
+     "dibujos": [
+      "👦"
+     ]
+    },
+    {
+     "voz": "Grandfather",
+     "dibujos": [
+      "👴"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca a un niño de la casa.",
+   "explica": "Brother es hermano."
+  },
+  {
+   "id": "familia-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer a la abuela",
+   "pregunta": "¿Cuál es «grandmother»?",
+   "opciones": [
+    {
+     "voz": "Grandmother",
+     "dibujos": [
+      "👵"
+     ]
+    },
+    {
+     "voz": "Grandfather",
+     "dibujos": [
+      "👴"
+     ]
+    },
+    {
+     "voz": "Sister",
+     "dibujos": [
+      "👧"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca a la mujer mayor.",
+   "explica": "Grandmother es abuela."
+  },
+  {
+   "id": "familia-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer a la hermana",
+   "pregunta": "¿Cuál es «sister»?",
+   "opciones": [
+    {
+     "voz": "Brother",
+     "dibujos": [
+      "👦"
+     ]
+    },
+    {
+     "voz": "Grandmother",
+     "dibujos": [
+      "👵"
+     ]
+    },
+    {
+     "voz": "Sister",
+     "dibujos": [
+      "👧"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca a una niña de la casa.",
+   "explica": "Sister es hermana."
+  },
+  {
+   "id": "familia-5",
+   "tipo": "unir",
+   "habilidad": "Mi familia oída",
+   "pregunta": "Une cada persona con su cosa.",
+   "parejas": [
+    {
+     "a": "Dad",
+     "b": "The pot",
+     "dibujo": "👨",
+     "dibujoB": "🍲"
+    },
+    {
+     "a": "Grandfather",
+     "b": "The glasses",
+     "dibujo": "👴",
+     "dibujoB": "👓"
+    },
+    {
+     "a": "Baby",
+     "b": "The bed",
+     "dibujo": "👶",
+     "dibujoB": "🛏"
+    }
+   ],
+   "pista": "Escucha cada nombre antes de unir.",
+   "explica": "Cada familiar tiene su nombre."
+  },
+  {
+   "id": "familia-6",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el cumpleaños",
+   "pregunta": "¿Cuál es «birthday»?",
+   "opciones": [
+    {
+     "voz": "Bedtime",
+     "dibujos": [
+      "🛏",
+      "😴"
+     ]
+    },
+    {
+     "voz": "School day",
+     "dibujos": [
+      "🏫",
+      "🎒"
+     ]
+    },
+    {
+     "voz": "Birthday",
+     "dibujos": [
+      "🎂",
+      "🎉"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Hay una torta con velitas.",
+   "explica": "Birthday es cumpleaños."
+  },
+  {
+   "id": "familia-7",
+   "tipo": "escoger",
+   "habilidad": "Contar diez dedos",
+   "pregunta": "¿Dónde hay «ten» dedos?",
+   "opciones": [
+    {
+     "voz": "Five fingers",
+     "dibujos": [
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Ten fingers",
+     "dibujos": [
+      "🖐",
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Two fingers",
+     "dibujos": [
+      "✌"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Abre tus dos manos y cuenta.",
+   "explica": "Dos manos abiertas tienen ten dedos."
+  },
+  {
+   "id": "familia-8",
+   "tipo": "escoger",
+   "habilidad": "Contar nueve",
+   "pregunta": "¿Dónde hay «nine»?",
+   "opciones": [
+    {
+     "voz": "Nine stars",
+     "dibujos": [
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐"
+     ]
+    },
+    {
+     "voz": "Seven stars",
+     "dibujos": [
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐"
+     ]
+    },
+    {
+     "voz": "Five stars",
+     "dibujos": [
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta una por una sin saltar.",
+   "explica": "Nine es nueve."
+  }
+ ]
+}

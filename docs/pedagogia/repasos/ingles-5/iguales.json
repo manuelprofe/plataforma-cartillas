@@ -1,0 +1,277 @@
+{
+ "tema": "iguales",
+ "palabras": [
+  {
+   "palabra": "old",
+   "que": "Significa viejo o antiguo.",
+   "ejemplo": "This church is very [old].",
+   "ejemploEs": "Esta iglesia es muy antigua.",
+   "dibujos": [
+    "⛪"
+   ]
+  },
+  {
+   "palabra": "modern",
+   "que": "Significa moderno.",
+   "ejemplo": "The new library is [modern].",
+   "ejemploEs": "La biblioteca nueva es moderna.",
+   "dibujos": [
+    "📚",
+    "💻"
+   ]
+  },
+  {
+   "palabra": "quiet",
+   "que": "Significa tranquilo o silencioso.",
+   "ejemplo": "The library is [quiet].",
+   "ejemploEs": "La biblioteca es silenciosa.",
+   "dibujos": [
+    "📚",
+    "🤫"
+   ]
+  },
+  {
+   "palabra": "noisy",
+   "que": "Significa ruidoso.",
+   "ejemplo": "The market is [noisy].",
+   "ejemploEs": "El mercado es ruidoso.",
+   "dibujos": [
+    "🏪",
+    "📢"
+   ]
+  },
+  {
+   "palabra": "culture",
+   "que": "Es la cultura, costumbres de un grupo de personas.",
+   "ejemplo": "Dancing is part of our [culture].",
+   "ejemploEs": "Bailar es parte de nuestra cultura.",
+   "dibujos": [
+    "💃",
+    "🇨🇴"
+   ]
+  },
+  {
+   "palabra": "religion",
+   "que": "Es la religión, las creencias sobre lo sagrado.",
+   "ejemplo": "Each family may have a different [religion].",
+   "ejemploEs": "Cada familia puede tener una religión distinta.",
+   "dibujos": [
+    "👪",
+    "🙏"
+   ]
+  },
+  {
+   "palabra": "free time",
+   "que": "Significa tiempo libre.",
+   "ejemplo": "I read in my [free time].",
+   "ejemploEs": "Leo en mi tiempo libre.",
+   "dibujos": [
+    "📖",
+    "😊"
+   ]
+  },
+  {
+   "palabra": "the best",
+   "que": "Significa el mejor o la mejor.",
+   "ejemplo": "She is [the best] at chess.",
+   "ejemploEs": "Ella es la mejor en ajedrez.",
+   "dibujos": [
+    "👧",
+    "🏆"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "iguales-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer ruidoso",
+   "pregunta": "¿Cuál lugar es «noisy»?",
+   "opciones": [
+    {
+     "texto": "Quiet",
+     "dibujos": [
+      "🤫",
+      "📚"
+     ]
+    },
+    {
+     "texto": "Old",
+     "dibujos": [
+      "⛪"
+     ]
+    },
+    {
+     "texto": "Noisy",
+     "dibujos": [
+      "📢",
+      "🏪"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa dónde hay más sonido.",
+   "explica": "Noisy es ruidoso."
+  },
+  {
+   "id": "iguales-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer antiguo",
+   "pregunta": "¿Qué significa «old»?",
+   "opciones": [
+    {
+     "texto": "Moderno",
+     "dibujos": [
+      "💻"
+     ]
+    },
+    {
+     "texto": "Antiguo",
+     "dibujos": [
+      "🏺"
+     ]
+    },
+    {
+     "texto": "Ruidoso",
+     "dibujos": [
+      "📢"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Lleva muchos años.",
+   "explica": "Old es viejo o antiguo."
+  },
+  {
+   "id": "iguales-3",
+   "tipo": "completar",
+   "habilidad": "Decir lo contrario",
+   "pregunta": "Completa: en la biblioteca no hay bulla.",
+   "dibujos": [
+    "📚",
+    "🤫"
+   ],
+   "frase": "The library is ___.",
+   "opciones": [
+    {
+     "texto": "quiet"
+    },
+    {
+     "texto": "noisy"
+    },
+    {
+     "texto": "old"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es lo contrario de noisy.",
+   "explica": "Quiet significa silencioso."
+  },
+  {
+   "id": "iguales-4",
+   "tipo": "completar",
+   "habilidad": "Usar el superlativo",
+   "pregunta": "Completa: nadie juega mejor.",
+   "dibujos": [
+    "🏆"
+   ],
+   "frase": "He is ___ player.",
+   "opciones": [
+    {
+     "texto": "better than"
+    },
+    {
+     "texto": "good than"
+    },
+    {
+     "texto": "the best"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Antes del superlativo va «the».",
+   "explica": "The best significa el mejor."
+  },
+  {
+   "id": "iguales-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar old",
+   "pregunta": "Arma la palabra para «viejo».",
+   "dibujos": [
+    "🏺"
+   ],
+   "piezas": [
+    "o",
+    "l",
+    "d"
+   ],
+   "junto": true,
+   "pista": "Empieza como «orange».",
+   "explica": "Old es viejo o antiguo."
+  },
+  {
+   "id": "iguales-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un superlativo",
+   "pregunta": "Ordena: «Es el edificio más moderno».",
+   "dibujos": [
+    "🏢"
+   ],
+   "piezas": [
+    "It is",
+    "the most",
+    "modern",
+    "building."
+   ],
+   "pista": "«The most» va antes del adjetivo.",
+   "explica": "It is the most modern building."
+  },
+  {
+   "id": "iguales-7",
+   "tipo": "unir",
+   "habilidad": "Unir palabra y sentido",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "Culture",
+     "b": "Cultura",
+     "dibujo": "💃"
+    },
+    {
+     "a": "Religion",
+     "b": "Religión",
+     "dibujo": "🙏"
+    },
+    {
+     "a": "Free time",
+     "b": "Tiempo libre",
+     "dibujo": "🪁"
+    }
+   ],
+   "pista": "Recuerda un ejemplo de cada una.",
+   "explica": "Cada palabra habla de la comunidad."
+  },
+  {
+   "id": "iguales-8",
+   "tipo": "escoger",
+   "habilidad": "Respetar las diferencias",
+   "pregunta": "¿Qué frase respeta las diferencias?",
+   "dibujos": [
+    "🧑‍🤝‍🧑"
+   ],
+   "opciones": [
+    {
+     "texto": "Only my culture is good."
+    },
+    {
+     "texto": "We are all equal."
+    },
+    {
+     "texto": "Girls can't play."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Todos merecen el mismo trato.",
+   "explica": "Diferentes, pero con los mismos derechos."
+  }
+ ]
+}

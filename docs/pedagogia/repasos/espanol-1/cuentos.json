@@ -1,0 +1,273 @@
+{
+ "tema": "cuentos",
+ "palabras": [
+  {
+   "palabra": "cuento",
+   "que": "Es una historia corta inventada para leer o escuchar juntos.",
+   "ejemplo": "Leemos un [cuento] antes de dormir.",
+   "dibujos": [
+    "📖",
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "título",
+   "que": "Es el nombre que aparece al principio de una historia.",
+   "ejemplo": "El libro se llama [Pipo y la lluvia].",
+   "dibujos": [
+    "📖",
+    "🐥",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "dibujo",
+   "que": "Es una imagen pintada que acompaña las palabras de un libro.",
+   "ejemplo": "El [dibujo] muestra una rana verde.",
+   "dibujos": [
+    "🖼",
+    "🐸"
+   ]
+  },
+  {
+   "palabra": "quién",
+   "que": "Es la palabra que pregunta por el personaje de la historia.",
+   "ejemplo": "[Pipo el pollito] corre bajo la lluvia.",
+   "dibujos": [
+    "🐥",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "dónde",
+   "que": "Es la palabra que pregunta por el lugar de la historia.",
+   "ejemplo": "La rana salta [en la finca].",
+   "dibujos": [
+    "🐸",
+    "🏡"
+   ]
+  },
+  {
+   "palabra": "qué pasó",
+   "que": "Son las palabras que preguntan por los hechos de la historia.",
+   "ejemplo": "Pipo [se escondió bajo una hoja].",
+   "dibujos": [
+    "🐥",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "pollito",
+   "que": "Es la cría pequeña y amarilla de la gallina.",
+   "ejemplo": "El [pollito] come maíz.",
+   "dibujos": [
+    "🐥",
+    "🌽"
+   ]
+  },
+  {
+   "palabra": "lluvia",
+   "que": "Son las gotas de agua que caen desde las nubes.",
+   "ejemplo": "La [lluvia] moja las flores.",
+   "dibujos": [
+    "🌧",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "hoja",
+   "que": "Es la parte verde y plana que crece en las plantas.",
+   "ejemplo": "La rana descansa sobre una [hoja].",
+   "dibujos": [
+    "🐸",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "me gustó",
+   "que": "Es la frase que dices cuando una historia te hace feliz.",
+   "ejemplo": "[Me gustó] porque el final fue alegre.",
+   "dibujos": [
+    "😊",
+    "📖"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cue1",
+   "tipo": "escoger",
+   "habilidad": "Identificar al personaje",
+   "pregunta": "¿Quién es el personaje de esta frase?",
+   "frase": "Pipo el pollito vive en una finca.",
+   "opciones": [
+    {
+     "texto": "Un pollito",
+     "dibujos": [
+      "🐥"
+     ]
+    },
+    {
+     "texto": "Una vaca",
+     "dibujos": [
+      "🐄"
+     ]
+    },
+    {
+     "texto": "Un perro",
+     "dibujos": [
+      "🐕"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca qué animal se nombra en la frase.",
+   "explica": "Pipo el pollito es de quien habla la frase."
+  },
+  {
+   "id": "cue2",
+   "tipo": "escoger",
+   "habilidad": "Identificar el lugar",
+   "pregunta": "¿Dónde se escondió Pipo de la lluvia?",
+   "frase": "Llovió y Pipo se metió bajo una hoja.",
+   "opciones": [
+    {
+     "texto": "En una casa",
+     "dibujos": [
+      "🏠"
+     ]
+    },
+    {
+     "texto": "Bajo una hoja",
+     "dibujos": [
+      "🍃"
+     ]
+    },
+    {
+     "texto": "En un carro",
+     "dibujos": [
+      "🚗"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Lee las últimas tres palabras de la frase.",
+   "explica": "La frase dice que se metió bajo una hoja."
+  },
+  {
+   "id": "cue3",
+   "tipo": "unir",
+   "habilidad": "Partes de un cuento",
+   "pregunta": "Une cada parte del cuento con su nombre.",
+   "parejas": [
+    {
+     "a": "Pipo el pollito",
+     "dibujo": "🐥",
+     "b": "Es el personaje"
+    },
+    {
+     "a": "Una finca",
+     "dibujo": "🏡",
+     "b": "Es el lugar"
+    },
+    {
+     "a": "Pipo y la lluvia",
+     "dibujo": "📖",
+     "b": "Es el título"
+    }
+   ],
+   "pista": "Fíjate si indica alguien, un sitio o un nombre.",
+   "explica": "Todo cuento tiene título, personajes y un lugar."
+  },
+  {
+   "id": "cue4",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐥"
+   ],
+   "piezas": [
+    "po",
+    "lli",
+    "to"
+   ],
+   "pista": "Es una cría amarilla de tres sílabas.",
+   "explica": "Es el bebé amarillo que nace de un huevo."
+  },
+  {
+   "id": "cue5",
+   "tipo": "completar",
+   "habilidad": "Comprender qué pasó",
+   "pregunta": "Completa lo que salió al final.",
+   "frase": "Paró la lluvia y brilló un ___ de colores.",
+   "opciones": [
+    {
+     "texto": "zapato"
+    },
+    {
+     "texto": "esfero"
+    },
+    {
+     "texto": "arcoíris"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Aparece en el cielo cuando deja de llover.",
+   "explica": "El arcoíris tiene colores y sale tras la lluvia."
+  },
+  {
+   "id": "cue6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "☂"
+   ],
+   "piezas": [
+    "pa",
+    "ra",
+    "guas"
+   ],
+   "pista": "Te cubre de la lluvia y son tres golpes.",
+   "explica": "Es un objeto que se abre para no mojarse."
+  },
+  {
+   "id": "cue7",
+   "tipo": "completar",
+   "habilidad": "Expresar si te gustó",
+   "pregunta": "Completa la razón de por qué gustó.",
+   "frase": "Me gustó el cuento porque el final fue ___.",
+   "opciones": [
+    {
+     "texto": "aburrido"
+    },
+    {
+     "texto": "bonito"
+    },
+    {
+     "texto": "malo"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Si algo te gusta, eliges una cualidad buena.",
+   "explica": "Decir que fue bonito explica por qué te gustó."
+  },
+  {
+   "id": "cue8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar hechos del cuento",
+   "pregunta": "Ordena las palabras sobre lo que pasó.",
+   "piezas": [
+    "Pipo",
+    "busca",
+    "una",
+    "hoja."
+   ],
+   "pista": "Mira la mayúscula al inicio y el punto final.",
+   "explica": "Primero va quién actúa, luego qué hace y qué busca."
+  }
+ ]
+}

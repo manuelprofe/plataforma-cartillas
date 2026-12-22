@@ -1,0 +1,263 @@
+{
+ "tema": "mpsl",
+ "palabras": [
+  {
+   "palabra": "mamá",
+   "que": "Es la mujer que te cuida y te quiere en casa.",
+   "ejemplo": "Mi [mamá] lee un libro.",
+   "dibujos": [
+    "👩",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "papá",
+   "que": "Es el hombre que te cuida y te acompaña en casa.",
+   "ejemplo": "Mi [papá] toma sopa.",
+   "dibujos": [
+    "👨",
+    "🥣"
+   ]
+  },
+  {
+   "palabra": "mesa",
+   "que": "Es un mueble con patas donde pones platos o cuadernos.",
+   "ejemplo": "El pan está en la [mesa].",
+   "dibujos": [
+    "🍞",
+    "🍽"
+   ]
+  },
+  {
+   "palabra": "sopa",
+   "que": "Es una comida caliente y líquida que comes con cuchara.",
+   "ejemplo": "La [sopa] tiene zanahoria.",
+   "dibujos": [
+    "🥣",
+    "🥕"
+   ]
+  },
+  {
+   "palabra": "sol",
+   "que": "Es la estrella grande que da luz y calor de día.",
+   "ejemplo": "El [sol] alumbra el árbol.",
+   "dibujos": [
+    "☀",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "pelota",
+   "que": "Es un objeto redondo que rebota cuando juegas con él.",
+   "ejemplo": "El niño patea la [pelota].",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "luna",
+   "que": "Es la esfera brillante que ves arriba en la noche.",
+   "ejemplo": "La [luna] brilla junto a una estrella.",
+   "dibujos": [
+    "🌙",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "lupa",
+   "que": "Es un vidrio con mango que hace ver las cosas grandes.",
+   "ejemplo": "Miro la hormiga con la [lupa].",
+   "dibujos": [
+    "🔍",
+    "🐜"
+   ]
+  },
+  {
+   "palabra": "mapa",
+   "que": "Es un dibujo que muestra dónde quedan los lugares y países.",
+   "ejemplo": "Busco a Colombia en el [mapa].",
+   "dibujos": [
+    "🇨🇴",
+    "🗺"
+   ]
+  },
+  {
+   "palabra": "mono",
+   "que": "Es un animal peludo con cola larga que trepa árboles.",
+   "ejemplo": "El [mono] come banano.",
+   "dibujos": [
+    "🐒",
+    "🍌"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "mpsl1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sílaba inicial",
+   "pregunta": "¿Con qué sílaba empieza este dibujo?",
+   "dibujos": [
+    "🌙"
+   ],
+   "opciones": [
+    {
+     "texto": "lu"
+    },
+    {
+     "texto": "so"
+    },
+    {
+     "texto": "pa"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Di el nombre despacio y escucha el inicio.",
+   "explica": "Luna empieza con la letra l y vocal u."
+  },
+  {
+   "id": "mpsl2",
+   "tipo": "escoger",
+   "habilidad": "Identificar letra inicial",
+   "pregunta": "¿Cuál de estas palabras empieza con m?",
+   "opciones": [
+    {
+     "texto": "sopa",
+     "dibujos": [
+      "🥣"
+     ]
+    },
+    {
+     "texto": "mesa",
+     "dibujos": [
+      "🍽"
+     ]
+    },
+    {
+     "texto": "lupa",
+     "dibujos": [
+      "🔍"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la palabra que inicia con sonido mmm.",
+   "explica": "Mesa empieza con la letra m y vocal e."
+  },
+  {
+   "id": "mpsl3",
+   "tipo": "unir",
+   "habilidad": "Unir palabra y sílaba",
+   "pregunta": "Une cada palabra con su primera sílaba.",
+   "parejas": [
+    {
+     "a": "sopa",
+     "dibujo": "🥣",
+     "b": "so"
+    },
+    {
+     "a": "mapa",
+     "dibujo": "🗺",
+     "b": "ma"
+    },
+    {
+     "a": "lupa",
+     "dibujo": "🔍",
+     "b": "lu"
+    }
+   ],
+   "pista": "Lee despacio y mira las dos primeras letras.",
+   "explica": "Cada palabra empieza con una sílaba distinta."
+  },
+  {
+   "id": "mpsl4",
+   "tipo": "completar",
+   "habilidad": "Completar oraciones cortas",
+   "pregunta": "Elige la palabra que completa la oración.",
+   "frase": "Mi mamá toma ___ caliente.",
+   "opciones": [
+    {
+     "texto": "lupa"
+    },
+    {
+     "texto": "mapa"
+    },
+    {
+     "texto": "sopa"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa qué se toma con cuchara en un plato.",
+   "explica": "La sopa es una comida caliente que se toma."
+  },
+  {
+   "id": "mpsl5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🕊"
+   ],
+   "piezas": [
+    "pa",
+    "lo",
+    "ma"
+   ],
+   "pista": "Nombra este animal en tres golpes de voz.",
+   "explica": "Es un ave blanca que vuela por el cielo."
+  },
+  {
+   "id": "mpsl6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⚽"
+   ],
+   "piezas": [
+    "pe",
+    "lo",
+    "ta"
+   ],
+   "pista": "Sirve para jugar fútbol y tiene tres sílabas.",
+   "explica": "Es un juguete redondo para patear o lanzar."
+  },
+  {
+   "id": "mpsl7",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sílaba final",
+   "pregunta": "¿Con qué sílaba termina la palabra mesa?",
+   "opciones": [
+    {
+     "texto": "me"
+    },
+    {
+     "texto": "sa"
+    },
+    {
+     "texto": "so"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Da dos palmas y escucha el último sonido.",
+   "explica": "Mesa tiene dos sílabas y termina en sa."
+  },
+  {
+   "id": "mpsl8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración corta",
+   "pregunta": "Ordena las palabras para formar la oración.",
+   "piezas": [
+    "Mamá",
+    "toma",
+    "su",
+    "sopa."
+   ],
+   "pista": "Busca la mayúscula al inicio y el punto final.",
+   "explica": "Primero va quién actúa y luego qué está tomando."
+  }
+ ]
+}

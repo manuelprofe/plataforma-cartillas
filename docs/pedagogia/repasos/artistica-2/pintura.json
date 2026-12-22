@@ -1,0 +1,216 @@
+{
+ "tema": "pintura",
+ "palabras": [
+  {
+   "palabra": "código numérico",
+   "que": "Clave que dice qué color va con cada número.",
+   "ejemplo": "Mi [código numérico]: 1 es rojo.",
+   "dibujos": [
+    "🔢",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "campo de color",
+   "que": "Espacio con borde que se pinta de un color.",
+   "ejemplo": "Pinto el [campo de color] de azul.",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "cálculo mental",
+   "que": "Hacer una cuenta solo con la cabeza.",
+   "ejemplo": "Sumo 2 y 2 con [cálculo mental].",
+   "dibujos": [
+    "🧠"
+   ]
+  },
+  {
+   "palabra": "paleta ampliada",
+   "que": "Muchos colores y tonos para elegir.",
+   "ejemplo": "Mi [paleta ampliada] tiene muchos colores.",
+   "dibujos": [
+    "🔴",
+    "🟠",
+    "🟡",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "delimitación",
+   "que": "Marcar el borde de donde va cada color.",
+   "ejemplo": "La [delimitación] separa el cielo del monte.",
+   "dibujos": [
+    "🖊",
+    "🏔"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "pintur-1",
+   "tipo": "escoger",
+   "habilidad": "Resolver el código",
+   "pregunta": "Si 8 es verde, ¿qué pintas con 5+3?",
+   "opciones": [
+    {
+     "texto": "Rojo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "texto": "Verde",
+     "dibujos": [
+      "🟢"
+     ]
+    },
+    {
+     "texto": "Azul",
+     "dibujos": [
+      "🔵"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Haz primero la suma.",
+   "explica": "5 más 3 es 8, verde."
+  },
+  {
+   "id": "pintur-2",
+   "tipo": "escoger",
+   "habilidad": "Calcular resta",
+   "pregunta": "¿Cuánto es 10 menos 4?",
+   "opciones": [
+    {
+     "texto": "Cinco"
+    },
+    {
+     "texto": "Catorce"
+    },
+    {
+     "texto": "Seis"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta hacia atrás desde diez.",
+   "explica": "Diez menos cuatro son seis."
+  },
+  {
+   "id": "pintur-3",
+   "tipo": "completar",
+   "habilidad": "Calcular suma",
+   "pregunta": "Completa la cuenta del código.",
+   "frase": "Si sumo 7 y 8, me da ___.",
+   "dibujos": [
+    "🔢"
+   ],
+   "opciones": [
+    {
+     "texto": "15"
+    },
+    {
+     "texto": "14"
+    },
+    {
+     "texto": "16"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Completa primero hasta diez.",
+   "explica": "7 más 8 son 15."
+  },
+  {
+   "id": "pintur-4",
+   "tipo": "escoger",
+   "habilidad": "Cuidar el borde",
+   "pregunta": "¿Cómo pintas un campo de color?",
+   "opciones": [
+    {
+     "texto": "Encima de todo"
+    },
+    {
+     "texto": "Sin pasar el borde"
+    },
+    {
+     "texto": "Dejando todo en blanco"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La línea marca dónde parar.",
+   "explica": "El borde separa un color del otro."
+  },
+  {
+   "id": "pintur-5",
+   "tipo": "unir",
+   "habilidad": "Unir operación y número",
+   "pregunta": "Une cada cuenta con su resultado.",
+   "parejas": [
+    {
+     "a": "9 + 6",
+     "dibujo": "🔢",
+     "b": "15"
+    },
+    {
+     "a": "12 - 5",
+     "dibujo": "➖",
+     "b": "7"
+    },
+    {
+     "a": "8 + 8",
+     "dibujo": "➕",
+     "b": "16"
+    }
+   ],
+   "pista": "Haz cada cuenta con calma.",
+   "explica": "Cada operación tiene un solo resultado."
+  },
+  {
+   "id": "pintur-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎨"
+   ],
+   "piezas": [
+    "pin",
+    "cel"
+   ],
+   "junto": true,
+   "pista": "Sirve para pintar.",
+   "explica": "Herramienta con pelos para pintar."
+  },
+  {
+   "id": "pintur-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "nú",
+    "me",
+    "ro"
+   ],
+   "junto": true,
+   "pista": "Con ellos se cuenta.",
+   "explica": "Signo que indica una cantidad."
+  },
+  {
+   "id": "pintur-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos",
+   "pregunta": "Ordena cómo pintas por números.",
+   "piezas": [
+    "Calculo,",
+    "busco",
+    "y pinto."
+   ],
+   "pista": "Primero hay que saber el resultado.",
+   "explica": "Se calcula antes de elegir color."
+  }
+ ]
+}

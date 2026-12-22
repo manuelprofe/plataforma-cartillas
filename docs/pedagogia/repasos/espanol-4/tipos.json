@@ -1,0 +1,262 @@
+{
+ "tema": "tipos",
+ "palabras": [
+  {
+   "palabra": "narrativo",
+   "que": "Texto que cuenta una historia con personajes, lugar y sucesos.",
+   "ejemplo": "[El conejo cruzó el bosque buscando una zanahoria.]",
+   "dibujos": [
+    "🐇",
+    "🌳",
+    "🥕"
+   ]
+  },
+  {
+   "palabra": "informativo",
+   "que": "Texto que explica datos reales sobre un hecho o un tema.",
+   "ejemplo": "[Ayer cayó una fuerte lluvia en el parque.]",
+   "dibujos": [
+    "🌧",
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "instructivo",
+   "que": "Texto que da pasos en orden para hacer o preparar algo.",
+   "ejemplo": "[Lava la manzana y sírvela en un plato.]",
+   "dibujos": [
+    "💧",
+    "🍎",
+    "🍽"
+   ]
+  },
+  {
+   "palabra": "descriptivo",
+   "que": "Texto que muestra cómo es una persona, un animal o un lugar.",
+   "ejemplo": "[El gato es pequeño, suave y muy dormilón.]",
+   "dibujos": [
+    "🐈",
+    "💤"
+   ]
+  },
+  {
+   "palabra": "intención",
+   "que": "Es el propósito o la razón con que el autor escribe.",
+   "ejemplo": "El cuento busca [divertir al niño que lee].",
+   "dibujos": [
+    "📖",
+    "👦",
+    "😄"
+   ]
+  },
+  {
+   "palabra": "aviso",
+   "que": "Mensaje corto y claro que comunica algo importante a muchas personas.",
+   "ejemplo": "El cartel dice: [Cierra la llave del agua].",
+   "dibujos": [
+    "🪧",
+    "🚰",
+    "💧"
+   ]
+  },
+  {
+   "palabra": "estructura",
+   "que": "Es la forma en que están ordenadas las partes de un texto.",
+   "ejemplo": "La carta lleva [fecha, saludo y firma].",
+   "dibujos": [
+    "✉",
+    "📅",
+    "👋",
+    "✍"
+   ]
+  },
+  {
+   "palabra": "título",
+   "que": "Nombre corto que va arriba y anuncia de qué trata el texto.",
+   "ejemplo": "[El zorro viajero] aparece en el libro.",
+   "dibujos": [
+    "🦊",
+    "🧳",
+    "📕"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "tipos-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras",
+   "pregunta": "Arma el nombre del mensaje corto.",
+   "dibujos": [
+    "🪧",
+    "📢"
+   ],
+   "piezas": [
+    "a",
+    "vi",
+    "so"
+   ],
+   "pista": "Comunica algo urgente en un cartel público.",
+   "explica": "Es un mensaje breve que informa algo importante."
+  },
+  {
+   "id": "tipos-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer textos",
+   "pregunta": "¿Qué tipo de texto es este?",
+   "frase": "Mezcla harina con agua y amasa bien.",
+   "dibujos": [
+    "🥣",
+    "💧"
+   ],
+   "opciones": [
+    {
+     "texto": "Instructivo"
+    },
+    {
+     "texto": "Narrativo"
+    },
+    {
+     "texto": "Descriptivo"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Fíjate en las acciones que indican pasos.",
+   "explica": "Da pasos claros para preparar una masa."
+  },
+  {
+   "id": "tipos-3",
+   "tipo": "completar",
+   "habilidad": "Identificar intención",
+   "pregunta": "Completa para qué sirve este texto.",
+   "frase": "Un texto narrativo sirve para ___ historias.",
+   "dibujos": [
+    "📖"
+   ],
+   "opciones": [
+    {
+     "texto": "medir"
+    },
+    {
+     "texto": "contar"
+    },
+    {
+     "texto": "dibujar"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué hace el autor con un relato.",
+   "explica": "El texto narrativo relata hechos de personajes."
+  },
+  {
+   "id": "tipos-4",
+   "tipo": "unir",
+   "habilidad": "Relacionar intención",
+   "pregunta": "Une cada texto con su intención.",
+   "parejas": [
+    {
+     "a": "Receta de sopa",
+     "dibujo": "🍲",
+     "b": "Enseñar pasos"
+    },
+    {
+     "a": "Noticia del día",
+     "dibujo": "📰",
+     "b": "Informar hechos"
+    },
+    {
+     "a": "Cuento de hadas",
+     "dibujo": "📖",
+     "b": "Contar historia"
+    }
+   ],
+   "pista": "Pregunta para qué escribirías cada texto.",
+   "explica": "Cada texto cumple un propósito diferente al leerlo."
+  },
+  {
+   "id": "tipos-5",
+   "tipo": "escoger",
+   "habilidad": "Distinguir textos",
+   "pregunta": "¿Qué tipo de texto lees aquí?",
+   "frase": "Mi perro es café, peludo y muy juguetón.",
+   "dibujos": [
+    "🐕"
+   ],
+   "opciones": [
+    {
+     "texto": "Informativo"
+    },
+    {
+     "texto": "Instructivo"
+    },
+    {
+     "texto": "Descriptivo"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira que dice cualidades y rasgos físicos.",
+   "explica": "Muestra cómo es el perro usando cualidades."
+  },
+  {
+   "id": "tipos-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras",
+   "pregunta": "Arma el nombre de este texto instructivo.",
+   "dibujos": [
+    "📜",
+    "🍳"
+   ],
+   "piezas": [
+    "re",
+    "ce",
+    "ta"
+   ],
+   "pista": "Trae ingredientes y pasos para cocinar algo.",
+   "explica": "Es una guía con pasos para preparar comidas."
+  },
+  {
+   "id": "tipos-7",
+   "tipo": "completar",
+   "habilidad": "Reconocer intención",
+   "pregunta": "Completa qué comunica una noticia.",
+   "frase": "Una noticia informa ___ que pasaron ayer.",
+   "dibujos": [
+    "📰"
+   ],
+   "opciones": [
+    {
+     "texto": "hechos reales"
+    },
+    {
+     "texto": "pasos mágicos"
+    },
+    {
+     "texto": "juegos viejos"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa si los datos del periódico suceden.",
+   "explica": "Los textos informativos comunican sucesos reales y comprobables."
+  },
+  {
+   "id": "tipos-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar ideas",
+   "pregunta": "Ordena la oración sobre el aviso.",
+   "dibujos": [
+    "🪧",
+    "🏞"
+   ],
+   "piezas": [
+    "El aviso",
+    "informa",
+    "el horario",
+    "del parque."
+   ],
+   "pista": "Empieza con el cartel y sigue la acción.",
+   "explica": "Un aviso comunica datos útiles como horarios."
+  }
+ ]
+}

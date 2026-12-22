@@ -1,0 +1,255 @@
+{
+ "tema": "aparatos",
+ "palabras": [
+  {
+   "palabra": "TV",
+   "que": "Es el televisor, para ver programas.",
+   "ejemplo": "I watch cartoons on [TV].",
+   "ejemploEs": "Veo dibujos animados en televisión.",
+   "dibujos": [
+    "📺"
+   ]
+  },
+  {
+   "palabra": "computer",
+   "que": "Es el computador, para escribir, buscar y estudiar.",
+   "ejemplo": "I write on the [computer].",
+   "ejemploEs": "Escribo en el computador.",
+   "dibujos": [
+    "✍",
+    "💻"
+   ]
+  },
+  {
+   "palabra": "tablet",
+   "que": "Es la tableta, una pantalla que se toca.",
+   "ejemplo": "My [tablet] is new.",
+   "ejemploEs": "Mi tableta es nueva.",
+   "dibujos": [
+    "@tablet"
+   ]
+  },
+  {
+   "palabra": "cell phone",
+   "que": "Es el celular, para llamar y escribir mensajes.",
+   "ejemplo": "Mom calls on her [cell phone].",
+   "ejemploEs": "Mamá llama por su celular.",
+   "dibujos": [
+    "👩",
+    "📱"
+   ]
+  },
+  {
+   "palabra": "earphones",
+   "que": "Son los audífonos, para oír sin molestar.",
+   "ejemplo": "I use [earphones] to listen.",
+   "ejemploEs": "Uso audífonos para escuchar.",
+   "dibujos": [
+    "🎧"
+   ]
+  },
+  {
+   "palabra": "video game",
+   "que": "Es el videojuego, un juego en pantalla.",
+   "ejemplo": "I play a [video game].",
+   "ejemploEs": "Juego un videojuego.",
+   "dibujos": [
+    "🎮"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "aparatos-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer los audífonos",
+   "pregunta": "¿Cuál es «earphones»?",
+   "opciones": [
+    {
+     "texto": "Earphones",
+     "dibujos": [
+      "🎧"
+     ]
+    },
+    {
+     "texto": "TV",
+     "dibujos": [
+      "📺"
+     ]
+    },
+    {
+     "texto": "Computer",
+     "dibujos": [
+      "💻"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Van en las orejas.",
+   "explica": "Earphones son los audífonos."
+  },
+  {
+   "id": "aparatos-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el videojuego",
+   "pregunta": "¿Cuál es «video game»?",
+   "opciones": [
+    {
+     "texto": "Cell phone",
+     "dibujos": [
+      "📱"
+     ]
+    },
+    {
+     "texto": "TV",
+     "dibujos": [
+      "📺"
+     ]
+    },
+    {
+     "texto": "Video game",
+     "dibujos": [
+      "🎮"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se maneja con un control.",
+   "explica": "Video game es videojuego."
+  },
+  {
+   "id": "aparatos-3",
+   "tipo": "completar",
+   "habilidad": "Completar la tarea",
+   "pregunta": "Completa: escribes la tarea en él.",
+   "dibujos": [
+    "💻",
+    "📝"
+   ],
+   "frase": "I use a ___ to do my homework.",
+   "opciones": [
+    {
+     "texto": "chair"
+    },
+    {
+     "texto": "computer"
+    },
+    {
+     "texto": "tree"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tiene teclado y pantalla.",
+   "explica": "Computer es el computador."
+  },
+  {
+   "id": "aparatos-4",
+   "tipo": "completar",
+   "habilidad": "Completar para llamar",
+   "pregunta": "Completa: llamas a tu abuela.",
+   "dibujos": [
+    "📞",
+    "👵"
+   ],
+   "frase": "I call with a ___.",
+   "opciones": [
+    {
+     "texto": "cell phone"
+    },
+    {
+     "texto": "ruler"
+    },
+    {
+     "texto": "video game"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cabe en el bolsillo.",
+   "explica": "Cell phone es el celular."
+  },
+  {
+   "id": "aparatos-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar use",
+   "pregunta": "Arma la palabra que significa usar.",
+   "dibujos": [
+    "💻"
+   ],
+   "piezas": [
+    "u",
+    "s",
+    "e"
+   ],
+   "junto": true,
+   "pista": "Empieza como «under».",
+   "explica": "Use es usar."
+  },
+  {
+   "id": "aparatos-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar I use",
+   "pregunta": "Ordena: «Uso audífonos para oír música».",
+   "dibujos": [
+    "🎧",
+    "🎵"
+   ],
+   "piezas": [
+    "I use",
+    "earphones",
+    "to listen",
+    "to music."
+   ],
+   "pista": "Primero quién, al final para qué.",
+   "explica": "I use earphones to listen to music."
+  },
+  {
+   "id": "aparatos-7",
+   "tipo": "unir",
+   "habilidad": "Unir aparato y uso",
+   "pregunta": "Une cada aparato con su uso.",
+   "parejas": [
+    {
+     "a": "Earphones",
+     "b": "To listen",
+     "dibujo": "🎧"
+    },
+    {
+     "a": "TV",
+     "b": "To watch",
+     "dibujo": "📺"
+    },
+    {
+     "a": "Cell phone",
+     "b": "To call",
+     "dibujo": "📱"
+    }
+   ],
+   "pista": "Piensa qué haces con cada uno.",
+   "explica": "Cada aparato tiene un uso principal."
+  },
+  {
+   "id": "aparatos-8",
+   "tipo": "escoger",
+   "habilidad": "Responder si tienes",
+   "pregunta": "«Do you have a TV?» Sí tienes.",
+   "dibujos": [
+    "📺",
+    "👍"
+   ],
+   "opciones": [
+    {
+     "texto": "Yes, I am."
+    },
+    {
+     "texto": "Yes, it can."
+    },
+    {
+     "texto": "Yes, I do."
+    }
+   ],
+   "correcta": 2,
+   "pista": "La respuesta usa «do».",
+   "explica": "Yes, I do responde a Do you."
+  }
+ ]
+}

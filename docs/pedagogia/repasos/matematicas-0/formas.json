@@ -1,0 +1,321 @@
+{
+ "tema": "formas",
+ "palabras": [
+  {
+   "palabra": "círculo",
+   "que": "Forma redonda que no tiene puntas.",
+   "ejemplo": "La moneda es un [círculo].",
+   "dibujos": [
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "cuadrado",
+   "que": "Forma con cuatro lados del mismo tamaño.",
+   "ejemplo": "Este [cuadrado] es azul.",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "triángulo",
+   "que": "Forma con tres lados y tres puntas.",
+   "ejemplo": "Pintamos un [triángulo].",
+   "dibujos": [
+    "🔺"
+   ]
+  },
+  {
+   "palabra": "rectángulo",
+   "que": "Forma alargada de cuatro puntas.",
+   "ejemplo": "El billete es un [rectángulo].",
+   "dibujos": [
+    "💵"
+   ]
+  },
+  {
+   "palabra": "reloj redondo",
+   "que": "Aparato de forma circular que dice la hora.",
+   "ejemplo": "El [reloj redondo] suena.",
+   "dibujos": [
+    "⏰"
+   ]
+  },
+  {
+   "palabra": "ventana",
+   "que": "Hueco en la pared para mirar afuera.",
+   "ejemplo": "Abro la [ventana].",
+   "dibujos": [
+    "🪟"
+   ]
+  },
+  {
+   "palabra": "pizza",
+   "que": "Comida redonda que se parte en porciones.",
+   "ejemplo": "Comemos [pizza].",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "puerta",
+   "que": "Sirve para entrar y salir de un lugar.",
+   "ejemplo": "Cierro la [puerta].",
+   "dibujos": [
+    "🚪"
+   ]
+  },
+  {
+   "palabra": "rueda",
+   "que": "Parte redonda que gira y hace andar.",
+   "ejemplo": "El carro tiene una [rueda].",
+   "dibujos": [
+    "🚗",
+    "🛞"
+   ]
+  },
+  {
+   "palabra": "caja",
+   "que": "Objeto con tapa para guardar cosas.",
+   "ejemplo": "Guardo en la [caja].",
+   "dibujos": [
+    "📦"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "forma-1",
+   "tipo": "escoger",
+   "habilidad": "Hallar lo redondo",
+   "pregunta": "¿Cuál tiene forma de círculo?",
+   "opciones": [
+    {
+     "voz": "La puerta",
+     "dibujos": [
+      "🚪"
+     ]
+    },
+    {
+     "voz": "La moneda",
+     "dibujos": [
+      "🪙"
+     ]
+    },
+    {
+     "voz": "La caja",
+     "dibujos": [
+      "📦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca el borde sin puntas.",
+   "explica": "La moneda es redonda."
+  },
+  {
+   "id": "forma-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el triángulo",
+   "pregunta": "¿Cuál tiene puntas como un triángulo?",
+   "opciones": [
+    {
+     "voz": "La porción de pizza",
+     "dibujos": [
+      "🍕"
+     ]
+    },
+    {
+     "voz": "La pelota",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "La llanta",
+     "dibujos": [
+      "🛞"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta tres puntas.",
+   "explica": "La porción de pizza tiene tres puntas."
+  },
+  {
+   "id": "forma-3",
+   "tipo": "escoger",
+   "habilidad": "Saber qué rueda",
+   "pregunta": "¿Cuál puede rodar?",
+   "opciones": [
+    {
+     "voz": "La caja",
+     "dibujos": [
+      "📦"
+     ]
+    },
+    {
+     "voz": "El balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "El libro",
+     "dibujos": [
+      "📘"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cuál no tiene puntas.",
+   "explica": "El balón es redondo y rueda."
+  },
+  {
+   "id": "forma-4",
+   "tipo": "escoger",
+   "habilidad": "Hallar el rectángulo",
+   "pregunta": "¿Cuál tiene forma de rectángulo?",
+   "opciones": [
+    {
+     "voz": "La puerta",
+     "dibujos": [
+      "🚪"
+     ]
+    },
+    {
+     "voz": "El balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "La galleta",
+     "dibujos": [
+      "🍪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene dos lados largos y dos cortos.",
+   "explica": "La puerta es un rectángulo."
+  },
+  {
+   "id": "forma-5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el cuadrado",
+   "pregunta": "¿Cuál es un cuadrado?",
+   "opciones": [
+    {
+     "voz": "El triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    },
+    {
+     "voz": "El círculo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "El cuadrado",
+     "dibujos": [
+      "🟥"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuatro lados igual de largos.",
+   "explica": "El cuadrado tiene lados iguales."
+  },
+  {
+   "id": "forma-6",
+   "tipo": "unir",
+   "habilidad": "Unir forma y objeto",
+   "pregunta": "Une cada cosa con su forma.",
+   "parejas": [
+    {
+     "a": "La pelota",
+     "dibujo": "⚽",
+     "b": "El círculo",
+     "dibujoB": "⭕"
+    },
+    {
+     "a": "El regalo",
+     "dibujo": "🎁",
+     "b": "El cuadrado",
+     "dibujoB": "🟥"
+    },
+    {
+     "a": "La porción de pizza",
+     "dibujo": "🍕",
+     "b": "El triángulo",
+     "dibujoB": "🔺"
+    }
+   ],
+   "pista": "Pasa el dedo por el borde.",
+   "explica": "Cada cosa tiene una de esas formas."
+  },
+  {
+   "id": "forma-7",
+   "tipo": "escoger",
+   "habilidad": "Distinguir lo que rueda",
+   "pregunta": "¿Qué usa el carro para rodar?",
+   "dibujos": [
+    "🚗"
+   ],
+   "opciones": [
+    {
+     "voz": "La caja",
+     "dibujos": [
+      "📦"
+     ]
+    },
+    {
+     "voz": "La ventana",
+     "dibujos": [
+      "🪟"
+     ]
+    },
+    {
+     "voz": "La rueda",
+     "dibujos": [
+      "🛞"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es redonda y gira.",
+   "explica": "La rueda gira porque es redonda."
+  },
+  {
+   "id": "forma-8",
+   "tipo": "unir",
+   "habilidad": "Unir objetos parecidos",
+   "pregunta": "Une las cosas de forma parecida.",
+   "parejas": [
+    {
+     "a": "El reloj",
+     "dibujo": "⏰",
+     "b": "La moneda",
+     "dibujoB": "🪙"
+    },
+    {
+     "a": "La puerta",
+     "dibujo": "🚪",
+     "b": "El billete",
+     "dibujoB": "💵"
+    },
+    {
+     "a": "La caja",
+     "dibujo": "📦",
+     "b": "El regalo",
+     "dibujoB": "🎁"
+    }
+   ],
+   "pista": "Fíjate si tienen puntas o no.",
+   "explica": "Tienen la misma forma."
+  }
+ ]
+}

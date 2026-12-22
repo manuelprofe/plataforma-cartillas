@@ -1,0 +1,280 @@
+{
+ "tema": "chatarra",
+ "palabras": [
+  {
+   "palabra": "sugar",
+   "que": "Es el azúcar, dulce y dañina si comes mucha.",
+   "ejemplo": "Too much [sugar] is bad.",
+   "ejemploEs": "Demasiada azúcar hace daño.",
+   "dibujos": [
+    "🍬",
+    "👎"
+   ]
+  },
+  {
+   "palabra": "salt",
+   "que": "Es la sal, que da sabor a la comida.",
+   "ejemplo": "Don't add more [salt].",
+   "ejemploEs": "No agregues más sal.",
+   "dibujos": [
+    "🚫",
+    "🧂"
+   ]
+  },
+  {
+   "palabra": "fat",
+   "que": "Es la grasa, que abunda en las frituras.",
+   "ejemplo": "French fries have a lot of [fat].",
+   "ejemploEs": "Las papas fritas tienen mucha grasa.",
+   "dibujos": [
+    "🍟"
+   ]
+  },
+  {
+   "palabra": "candy",
+   "que": "Son los dulces o golosinas.",
+   "ejemplo": "She eats [candy] after lunch.",
+   "ejemploEs": "Ella come dulces después de almorzar.",
+   "dibujos": [
+    "👧",
+    "🍬"
+   ]
+  },
+  {
+   "palabra": "fast food",
+   "que": "Es la comida rápida, como hamburguesas y pizza.",
+   "ejemplo": "Burgers are [fast food].",
+   "ejemploEs": "Las hamburguesas son comida rápida.",
+   "dibujos": [
+    "🍔"
+   ]
+  },
+  {
+   "palabra": "sausage",
+   "que": "Es la salchicha.",
+   "ejemplo": "He puts a [sausage] in the bread.",
+   "ejemploEs": "Él pone una salchicha en el pan.",
+   "dibujos": [
+    "🌭"
+   ]
+  },
+  {
+   "palabra": "soda",
+   "que": "Es la gaseosa, una bebida con mucha azúcar.",
+   "ejemplo": "This [soda] is very sweet.",
+   "ejemploEs": "Esta gaseosa es muy dulce.",
+   "dibujos": [
+    "🥤"
+   ]
+  },
+  {
+   "palabra": "fried food",
+   "que": "Es la comida frita en aceite.",
+   "ejemplo": "Fries are [fried food].",
+   "ejemploEs": "Las papas fritas son comida frita.",
+   "dibujos": [
+    "🍟"
+   ]
+  },
+  {
+   "palabra": "caffeine",
+   "que": "Es la cafeína, una sustancia que quita el sueño.",
+   "ejemplo": "Coffee has [caffeine].",
+   "ejemploEs": "El café tiene cafeína.",
+   "dibujos": [
+    "☕"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "chatarra-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la gaseosa",
+   "pregunta": "¿Cuál es «soda»?",
+   "opciones": [
+    {
+     "texto": "Soda",
+     "dibujos": [
+      "🥤"
+     ]
+    },
+    {
+     "texto": "Sausage",
+     "dibujos": [
+      "🌭"
+     ]
+    },
+    {
+     "texto": "Salt",
+     "dibujos": [
+      "🧂"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Viene en vaso con pitillo y burbujas.",
+   "explica": "Soda es gaseosa."
+  },
+  {
+   "id": "chatarra-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer alimento sano",
+   "pregunta": "¿Cuál es sano para cada día?",
+   "opciones": [
+    {
+     "texto": "Candy",
+     "dibujos": [
+      "🍬"
+     ]
+    },
+    {
+     "texto": "Soda",
+     "dibujos": [
+      "🥤"
+     ]
+    },
+    {
+     "texto": "Fruit",
+     "dibujos": [
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el que nace en una planta.",
+   "explica": "La fruta es sana para cada día."
+  },
+  {
+   "id": "chatarra-3",
+   "tipo": "completar",
+   "habilidad": "Dar una recomendación",
+   "pregunta": "Completa: comer fruta es buena idea.",
+   "dibujos": [
+    "🍎",
+    "👍"
+   ],
+   "frase": "You ___ eat more fruit.",
+   "opciones": [
+    {
+     "texto": "must not"
+    },
+    {
+     "texto": "should"
+    },
+    {
+     "texto": "don't"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es un consejo para hacer algo.",
+   "explica": "You should recomienda algo bueno."
+  },
+  {
+   "id": "chatarra-4",
+   "tipo": "completar",
+   "habilidad": "Prohibir un exceso",
+   "pregunta": "Completa: tanta gaseosa hace daño.",
+   "dibujos": [
+    "🥤",
+    "👎"
+   ],
+   "frase": "You ___ drink many sodas.",
+   "opciones": [
+    {
+     "texto": "must not"
+    },
+    {
+     "texto": "should"
+    },
+    {
+     "texto": "can"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Aquí el consejo es frenar.",
+   "explica": "Must not significa que no debes."
+  },
+  {
+   "id": "chatarra-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar salt",
+   "pregunta": "Arma la palabra para «sal».",
+   "dibujos": [
+    "🧂"
+   ],
+   "piezas": [
+    "s",
+    "a",
+    "l",
+    "t"
+   ],
+   "junto": true,
+   "pista": "Empieza como «soda».",
+   "explica": "Salt es sal."
+  },
+  {
+   "id": "chatarra-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una advertencia",
+   "pregunta": "Ordena: «El azúcar es mala para ti».",
+   "dibujos": [
+    "🍬",
+    "👎"
+   ],
+   "piezas": [
+    "Sugar",
+    "is",
+    "bad",
+    "for you."
+   ],
+   "pista": "Empieza por la sustancia.",
+   "explica": "Sugar is bad for you."
+  },
+  {
+   "id": "chatarra-7",
+   "tipo": "unir",
+   "habilidad": "Unir alimento y clase",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "Sausage",
+     "b": "Salchicha",
+     "dibujo": "🌭"
+    },
+    {
+     "a": "Candy",
+     "b": "Dulces",
+     "dibujo": "🍭"
+    },
+    {
+     "a": "Coffee",
+     "b": "Café",
+     "dibujo": "☕"
+    }
+   ],
+   "pista": "Recuerda la forma de cada uno.",
+   "explica": "Sausage salchicha, candy dulces, fat grasa."
+  },
+  {
+   "id": "chatarra-8",
+   "tipo": "escoger",
+   "habilidad": "Clasificar comidas",
+   "pregunta": "¿Qué grupo tiene solo comida chatarra?",
+   "opciones": [
+    {
+     "texto": "Apple, rice, water"
+    },
+    {
+     "texto": "Carrot, milk, fish"
+    },
+    {
+     "texto": "Soda, candy, fries"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Descarta los grupos con fruta o verdura.",
+   "explica": "Los tres abusan de grasa o azúcar."
+  }
+ ]
+}

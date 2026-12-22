@@ -1,0 +1,249 @@
+{
+ "tema": "fracciones",
+ "palabras": [
+  {
+   "palabra": "fracción",
+   "que": "Número que muestra partes iguales de un entero.",
+   "ejemplo": "Comí [un cuarto] de pizza.",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "numerador",
+   "que": "El número de arriba de la fracción.",
+   "ejemplo": "En 3/4 el [tres] está arriba.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "denominador",
+   "que": "El número de abajo de la fracción.",
+   "ejemplo": "En 3/4 el [cuatro] está abajo.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "repartir",
+   "que": "Dar lo mismo a cada uno.",
+   "ejemplo": "Voy a [repartir] 4 panes.",
+   "dibujos": [
+    "🍞",
+    "🍞",
+    "🍞",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "razón",
+   "que": "Comparación entre dos cantidades.",
+   "ejemplo": "Hay [1 gato por 3 perros].",
+   "dibujos": [
+    "🐈",
+    "🐕",
+    "🐕",
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "fracción de una cantidad",
+   "que": "La parte que se toma de un grupo.",
+   "ejemplo": "[La mitad de 4 huevos] son 2.",
+   "dibujos": [
+    "🥚",
+    "🥚",
+    "🥚",
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "propia",
+   "que": "Fracción que no alcanza a completar un entero.",
+   "ejemplo": "[Un medio] es menor que uno.",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "impropia",
+   "que": "Fracción que es igual o mayor que un entero.",
+   "ejemplo": "[Cinco cuartos] pasan de uno.",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "número mixto",
+   "que": "Número con enteros y una fracción juntos.",
+   "ejemplo": "[Dos y medio] panes comí.",
+   "dibujos": [
+    "🍞",
+    "🍞",
+    "🍞"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "fracc-1",
+   "tipo": "escoger",
+   "habilidad": "Parte de un todo",
+   "pregunta": "¿Qué fracción de la pizza comí?",
+   "frase": "De 8 porciones comí 3.",
+   "dibujos": [
+    "🍕"
+   ],
+   "opciones": [
+    {
+     "texto": "8/3"
+    },
+    {
+     "texto": "3/5"
+    },
+    {
+     "texto": "3/8"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta las comidas sobre el total.",
+   "explica": "3 de 8 porciones son 3/8."
+  },
+  {
+   "id": "fracc-2",
+   "tipo": "escoger",
+   "habilidad": "Fracción como cociente",
+   "pregunta": "¿Cuánto pan recibe cada niño?",
+   "frase": "3 panes para 4 niños.",
+   "dibujos": [
+    "🍞",
+    "👫"
+   ],
+   "opciones": [
+    {
+     "texto": "3/4"
+    },
+    {
+     "texto": "4/3"
+    },
+    {
+     "texto": "1/4"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Divide los panes entre los niños.",
+   "explica": "3 panes entre 4 es 3/4."
+  },
+  {
+   "id": "fracc-3",
+   "tipo": "completar",
+   "habilidad": "Leer una razón",
+   "pregunta": "¿Cuál es la razón?",
+   "frase": "Con gorra: 3 de cada 5. Razón: ___.",
+   "opciones": [
+    {
+     "texto": "5 a 3"
+    },
+    {
+     "texto": "3 a 2"
+    },
+    {
+     "texto": "3 a 5"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Pon primero quienes usan gorra.",
+   "explica": "3 con gorra por cada 5 niños."
+  },
+  {
+   "id": "fracc-4",
+   "tipo": "escoger",
+   "habilidad": "Número mixto",
+   "pregunta": "¿Cómo escribes 7/4 como mixto?",
+   "opciones": [
+    {
+     "texto": "3 y 1/4"
+    },
+    {
+     "texto": "1 y 3/4"
+    },
+    {
+     "texto": "1 y 4/7"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca cuántos enteros caben ahí.",
+   "explica": "7/4 son 1 entero y 3/4."
+  },
+  {
+   "id": "fracc-5",
+   "tipo": "ordenar",
+   "habilidad": "Seguir los pasos",
+   "pregunta": "Ordena los pasos: 2/3 de 12.",
+   "piezas": [
+    "Divido en 3",
+    "Tomo 2",
+    "Cuento 8"
+   ],
+   "pista": "Primero forma grupos según el número de abajo.",
+   "explica": "Divido en 3, tomo 2 grupos."
+  },
+  {
+   "id": "fracc-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra clave",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "1 y 1/2 es un número…",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "mix",
+    "to"
+   ],
+   "pista": "Junta un entero y una fracción.",
+   "explica": "Ese número tiene entero y fracción."
+  },
+  {
+   "id": "fracc-7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de comparación",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "2 gatos por 3 perros es una…",
+   "dibujos": [
+    "⚖"
+   ],
+   "piezas": [
+    "ra",
+    "zón"
+   ],
+   "pista": "Compara dos cantidades entre sí.",
+   "explica": "Es una comparación entre cantidades."
+  },
+  {
+   "id": "fracc-8",
+   "tipo": "unir",
+   "habilidad": "Clasificar fracciones",
+   "pregunta": "Une cada fracción con su clase.",
+   "parejas": [
+    {
+     "a": "2/5",
+     "b": "propia"
+    },
+    {
+     "a": "7/3",
+     "b": "impropia"
+    },
+    {
+     "a": "1 y 1/2",
+     "b": "número mixto"
+    }
+   ],
+   "pista": "Compara el de arriba con el de abajo.",
+   "explica": "Depende de si pasa de un entero."
+  }
+ ]
+}

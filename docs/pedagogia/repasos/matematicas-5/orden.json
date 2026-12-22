@@ -1,0 +1,242 @@
+{
+ "tema": "orden",
+ "palabras": [
+  {
+   "palabra": "suma",
+   "que": "Juntar cantidades para hallar el total.",
+   "ejemplo": "La [suma] de 2 y 3.",
+   "dibujos": [
+    "➕"
+   ]
+  },
+  {
+   "palabra": "resta",
+   "que": "Quitar una cantidad a otra.",
+   "ejemplo": "La [resta] de 5 menos 2.",
+   "dibujos": [
+    "➖"
+   ]
+  },
+  {
+   "palabra": "multiplicación",
+   "que": "Sumar varias veces el mismo número.",
+   "ejemplo": "La [multiplicación] de 3 por 4.",
+   "dibujos": [
+    "✖"
+   ]
+  },
+  {
+   "palabra": "división",
+   "que": "Repartir en partes iguales.",
+   "ejemplo": "La [división] de 8 entre 2.",
+   "dibujos": [
+    "➗"
+   ]
+  },
+  {
+   "palabra": "paréntesis",
+   "que": "Signos que encierran lo que va antes.",
+   "ejemplo": "En (2+1) × 3 hay [paréntesis].",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "primero",
+   "que": "Lo que se hace antes que lo demás.",
+   "ejemplo": "[Primero] multiplico, luego sumo.",
+   "dibujos": [
+    "✖",
+    "➕"
+   ]
+  },
+  {
+   "palabra": "después",
+   "que": "Lo que se hace luego de otra cosa.",
+   "ejemplo": "[Después] sumo el resultado.",
+   "dibujos": [
+    "➕"
+   ]
+  },
+  {
+   "palabra": "estimar",
+   "que": "Calcular más o menos antes de la cuenta.",
+   "ejemplo": "Voy a [estimar] 498 más 501.",
+   "dibujos": [
+    "🤔"
+   ]
+  },
+  {
+   "palabra": "verificar",
+   "que": "Revisar que el resultado esté bien.",
+   "ejemplo": "Voy a [verificar] con resta.",
+   "dibujos": [
+    "✅"
+   ]
+  },
+  {
+   "palabra": "paso",
+   "que": "Cada parte de un proceso que sigue orden.",
+   "ejemplo": "Hago un [paso] a la vez.",
+   "dibujos": [
+    "👣"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "orden-1",
+   "tipo": "escoger",
+   "habilidad": "Aplicar el orden",
+   "pregunta": "¿Cuánto es 6 + 3 × 2?",
+   "opciones": [
+    {
+     "texto": "18"
+    },
+    {
+     "texto": "11"
+    },
+    {
+     "texto": "12"
+    }
+   ],
+   "correcta": 2,
+   "pista": "La multiplicación va antes de la suma.",
+   "explica": "3 por 2 es 6; 6 más 6."
+  },
+  {
+   "id": "orden-2",
+   "tipo": "escoger",
+   "habilidad": "Resolver con paréntesis",
+   "pregunta": "¿Cuánto es (6 + 3) × 2?",
+   "opciones": [
+    {
+     "texto": "12"
+    },
+    {
+     "texto": "18"
+    },
+    {
+     "texto": "11"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Haz primero lo que está encerrado.",
+   "explica": "9 por 2 son 18."
+  },
+  {
+   "id": "orden-3",
+   "tipo": "completar",
+   "habilidad": "Restar después de dividir",
+   "pregunta": "¿Cuánto es 20 − 8 ÷ 2?",
+   "frase": "20 − 8 ÷ 2 = ___",
+   "opciones": [
+    {
+     "texto": "16"
+    },
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "24"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Divide antes de restar.",
+   "explica": "8 ÷ 2 es 4; 20 − 4."
+  },
+  {
+   "id": "orden-4",
+   "tipo": "escoger",
+   "habilidad": "Estimar un resultado",
+   "pregunta": "¿4.987 + 3.012 está cerca de?",
+   "opciones": [
+    {
+     "texto": "7.000"
+    },
+    {
+     "texto": "8.000"
+    },
+    {
+     "texto": "9.000"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Redondea cada número a miles cercanos.",
+   "explica": "5.000 más 3.000 son 8.000."
+  },
+  {
+   "id": "orden-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de signos",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "Los signos ( ) son el…",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "pa",
+    "rén",
+    "te",
+    "sis"
+   ],
+   "pista": "Con ellos se encierra lo urgente.",
+   "explica": "Lo encerrado se calcula antes."
+  },
+  {
+   "id": "orden-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de revisión",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "Antes de calcular voy a…",
+   "dibujos": [
+    "🤔"
+   ],
+   "piezas": [
+    "es",
+    "ti",
+    "mar"
+   ],
+   "pista": "Es calcular aproximado antes.",
+   "explica": "Es pensar un valor cercano."
+  },
+  {
+   "id": "orden-7",
+   "tipo": "unir",
+   "habilidad": "Unir cuenta y resultado",
+   "pregunta": "Une cada cuenta con su resultado.",
+   "parejas": [
+    {
+     "a": "2 × 5 + 3 × 4",
+     "b": "22"
+    },
+    {
+     "a": "10 − 2 × 3",
+     "b": "4"
+    },
+    {
+     "a": "(4 + 1) × 3",
+     "b": "15"
+    }
+   ],
+   "pista": "Primero multiplica o divide.",
+   "explica": "Seguir el orden cambia el resultado."
+  },
+  {
+   "id": "orden-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar los pasos",
+   "pregunta": "Ordena los pasos del cálculo.",
+   "frase": "3 + (8 − 2) × 2",
+   "piezas": [
+    "8 − 2 = 6",
+    "6 × 2 = 12",
+    "3 + 12 = 15"
+   ],
+   "pista": "Primero lo encerrado, luego multiplicar.",
+   "explica": "Sale 6, luego 12 y 15."
+  }
+ ]
+}

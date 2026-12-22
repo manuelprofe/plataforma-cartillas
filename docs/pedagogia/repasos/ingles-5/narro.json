@@ -1,0 +1,259 @@
+{
+ "tema": "narro",
+ "palabras": [
+  {
+   "palabra": "one day",
+   "que": "Significa un día, para empezar a contar algo.",
+   "ejemplo": "[One day], I saw a parrot.",
+   "ejemploEs": "Un día vi un loro.",
+   "dibujos": [
+    "👀",
+    "🦜"
+   ]
+  },
+  {
+   "palabra": "then",
+   "que": "Significa luego, para lo que sigue.",
+   "ejemplo": "[Then], I played soccer.",
+   "ejemploEs": "Luego jugué fútbol.",
+   "dibujos": [
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "finally",
+   "que": "Significa finalmente, para cerrar el relato.",
+   "ejemplo": "[Finally], I went to bed.",
+   "ejemploEs": "Finalmente me acosté.",
+   "dibujos": [
+    "🛏",
+    "😴"
+   ]
+  },
+  {
+   "palabra": "when I was younger",
+   "que": "Significa cuando era más pequeño.",
+   "ejemplo": "[When I was younger], I had a doll.",
+   "ejemploEs": "Cuando era más pequeña, tenía una muñeca.",
+   "dibujos": [
+    "👧",
+    "🪆"
+   ]
+  },
+  {
+   "palabra": "walked",
+   "que": "Significa caminé o caminó, en pasado.",
+   "ejemplo": "I [walked] to the park.",
+   "ejemploEs": "Caminé hasta el parque.",
+   "dibujos": [
+    "🚶",
+    "🛝"
+   ]
+  },
+  {
+   "palabra": "played",
+   "que": "Significa jugué o jugó, en pasado.",
+   "ejemplo": "We [played] yesterday.",
+   "ejemploEs": "Jugamos ayer.",
+   "dibujos": [
+    "👫",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "cooked",
+   "que": "Significa cociné o cocinó, en pasado.",
+   "ejemplo": "My mother [cooked] rice.",
+   "ejemploEs": "Mi mamá cocinó arroz.",
+   "dibujos": [
+    "👩",
+    "🍚"
+   ]
+  },
+  {
+   "palabra": "used to",
+   "que": "Significa solía, algo que se hacía antes.",
+   "ejemplo": "Grandma [used to] listen to the radio.",
+   "ejemploEs": "La abuela solía escuchar radio.",
+   "dibujos": [
+    "👵",
+    "📻"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "narro-1",
+   "tipo": "escoger",
+   "habilidad": "Empezar un relato",
+   "pregunta": "¿Con qué frase empiezas un cuento?",
+   "opciones": [
+    {
+     "texto": "One day..."
+    },
+    {
+     "texto": "Finally..."
+    },
+    {
+     "texto": "Then..."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Indica que algo ocurrió una vez.",
+   "explica": "One day abre el relato."
+  },
+  {
+   "id": "narro-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el pasado",
+   "pregunta": "¿Cuál acción ya pasó?",
+   "opciones": [
+    {
+     "texto": "I walk."
+    },
+    {
+     "texto": "I will walk."
+    },
+    {
+     "texto": "I walked."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira cómo termina el verbo.",
+   "explica": "La terminación «ed» indica pasado."
+  },
+  {
+   "id": "narro-3",
+   "tipo": "completar",
+   "habilidad": "Verbo en pasado",
+   "pregunta": "Completa: ayer jugaste fútbol.",
+   "dibujos": [
+    "⚽"
+   ],
+   "frase": "Yesterday I ___ soccer.",
+   "opciones": [
+    {
+     "texto": "play"
+    },
+    {
+     "texto": "played"
+    },
+    {
+     "texto": "playing"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Al verbo se le agrega «ed».",
+   "explica": "Yesterday pide el pasado: played."
+  },
+  {
+   "id": "narro-4",
+   "tipo": "completar",
+   "habilidad": "Contar antes y ahora",
+   "pregunta": "Completa: antes oían radio.",
+   "dibujos": [
+    "👵",
+    "📻"
+   ],
+   "frase": "My grandma ___ listen to the radio.",
+   "opciones": [
+    {
+     "texto": "used to"
+    },
+    {
+     "texto": "use to"
+    },
+    {
+     "texto": "is to"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Habla de una costumbre antigua.",
+   "explica": "Used to significa solía."
+  },
+  {
+   "id": "narro-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar then",
+   "pregunta": "Arma la palabra para «luego».",
+   "dibujos": [
+    "➡"
+   ],
+   "piezas": [
+    "t",
+    "h",
+    "e",
+    "n"
+   ],
+   "junto": true,
+   "pista": "Empieza como «the».",
+   "explica": "Then significa luego."
+  },
+  {
+   "id": "narro-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un recuerdo",
+   "pregunta": "Ordena: «Un día caminé por el parque».",
+   "dibujos": [
+    "🚶",
+    "🌳"
+   ],
+   "piezas": [
+    "One day,",
+    "I walked",
+    "around",
+    "the park."
+   ],
+   "pista": "El «cuándo» va al comienzo.",
+   "explica": "One day, I walked around the park."
+  },
+  {
+   "id": "narro-7",
+   "tipo": "unir",
+   "habilidad": "Unir verbo y pasado",
+   "pregunta": "Une cada verbo con su pasado.",
+   "parejas": [
+    {
+     "a": "walk",
+     "b": "walked",
+     "dibujo": "🚶"
+    },
+    {
+     "a": "play",
+     "b": "played",
+     "dibujo": "⚽"
+    },
+    {
+     "a": "cook",
+     "b": "cooked",
+     "dibujo": "🍳"
+    }
+   ],
+   "pista": "El pasado regular agrega una terminación.",
+   "explica": "Walk, play y cook terminan en «ed»."
+  },
+  {
+   "id": "narro-8",
+   "tipo": "escoger",
+   "habilidad": "Ordenar el relato",
+   "pregunta": "¿Qué palabra va al cerrar la historia?",
+   "dibujos": [
+    "🏁"
+   ],
+   "opciones": [
+    {
+     "texto": "One day"
+    },
+    {
+     "texto": "Then"
+    },
+    {
+     "texto": "Finally"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es lo último que se cuenta.",
+   "explica": "Finally cierra el relato."
+  }
+ ]
+}

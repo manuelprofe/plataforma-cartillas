@@ -1,0 +1,335 @@
+{
+ "tema": "nombre",
+ "palabras": [
+  {
+   "palabra": "hola",
+   "que": "Palabra alegre que dices cuando llegas y ves a alguien.",
+   "ejemplo": "La niña dice [hola] con la mano.",
+   "dibujos": [
+    "👧",
+    "👋"
+   ]
+  },
+  {
+   "palabra": "adiós",
+   "que": "Palabra cariñosa que dices al despedirte cuando te vas.",
+   "ejemplo": "El niño dice [adiós] al salir del colegio.",
+   "dibujos": [
+    "👦",
+    "👋",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "buenos días",
+   "que": "Saludo amable que dices al levantarte cuando sale el sol.",
+   "ejemplo": "[Buenos días], profesora, ya salió el sol.",
+   "dibujos": [
+    "🌅",
+    "🧑‍🏫",
+    "👋"
+   ]
+  },
+  {
+   "palabra": "buenas noches",
+   "que": "Despedida suave que dices antes de ir a dormir.",
+   "ejemplo": "[Buenas noches], mamá, ya voy a la cama.",
+   "dibujos": [
+    "🌙",
+    "👩",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "gracias",
+   "que": "Palabra amable que dices cuando alguien te ayuda o regala algo.",
+   "ejemplo": "¡[Gracias] por este regalo tan bonito!",
+   "dibujos": [
+    "🙏",
+    "🎁"
+   ]
+  },
+  {
+   "palabra": "niño",
+   "que": "Persona pequeña de tu edad que juega y aprende.",
+   "ejemplo": "El [niño] lleva su maleta al colegio.",
+   "dibujos": [
+    "👦",
+    "🎒",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "niña",
+   "que": "Persona pequeña de tu edad que juega y aprende.",
+   "ejemplo": "La [niña] dibuja una flor roja.",
+   "dibujos": [
+    "👧",
+    "🖍",
+    "🌹"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "nom1",
+   "tipo": "escoger",
+   "habilidad": "Saludar en la mañana",
+   "pregunta": "Llegas al colegio temprano. ¿Qué dices?",
+   "dibujos": [
+    "🏫"
+   ],
+   "opciones": [
+    {
+     "voz": "Buenos días",
+     "dibujos": [
+      "🌞",
+      "👋"
+     ]
+    },
+    {
+     "voz": "Buenas noches",
+     "dibujos": [
+      "🌙",
+      "😴"
+     ]
+    },
+    {
+     "voz": "Gracias",
+     "dibujos": [
+      "🙏",
+      "🎁"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en el sol cuando recién te levantas.",
+   "explica": "Al llegar por la mañana saludamos diciendo buenos días."
+  },
+  {
+   "id": "nom2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el saludo",
+   "pregunta": "¿Qué dibujo muestra a alguien diciendo hola?",
+   "opciones": [
+    {
+     "voz": "Ir a dormir",
+     "dibujos": [
+      "🛏",
+      "😴"
+     ]
+    },
+    {
+     "voz": "Mover la mano",
+     "dibujos": [
+      "👋",
+      "😊"
+     ]
+    },
+    {
+     "voz": "Comer pan",
+     "dibujos": [
+      "🍞",
+      "🥛"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Al saludar mueves una parte de tu cuerpo.",
+   "explica": "Movemos la mano con una sonrisa para decir hola."
+  },
+  {
+   "id": "nom3",
+   "tipo": "escoger",
+   "habilidad": "Despedirse al acostarse",
+   "pregunta": "Vas a dormir en tu cama. ¿Qué dices?",
+   "dibujos": [
+    "🛏"
+   ],
+   "opciones": [
+    {
+     "voz": "Hola",
+     "dibujos": [
+      "👋",
+      "😊"
+     ]
+    },
+    {
+     "voz": "Buenos días",
+     "dibujos": [
+      "🌞",
+      "🏫"
+     ]
+    },
+    {
+     "voz": "Buenas noches",
+     "dibujos": [
+      "🌙",
+      "⭐"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Al descansar, el cielo está oscuro y salen estrellas.",
+   "explica": "Antes de dormir nos despedimos diciendo buenas noches."
+  },
+  {
+   "id": "nom4",
+   "tipo": "escoger",
+   "habilidad": "Dar las gracias",
+   "pregunta": "Tu amiga te da un regalo. ¿Qué dices?",
+   "dibujos": [
+    "👧",
+    "🎁"
+   ],
+   "opciones": [
+    {
+     "voz": "Gracias",
+     "dibujos": [
+      "🙏",
+      "😊"
+     ]
+    },
+    {
+     "voz": "Adiós",
+     "dibujos": [
+      "👋",
+      "🚪"
+     ]
+    },
+    {
+     "voz": "Buenas noches",
+     "dibujos": [
+      "🌙",
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Usas una palabra amable cuando recibes algo bonito.",
+   "explica": "Cuando alguien te da algo, dices gracias con cariño."
+  },
+  {
+   "id": "nom5",
+   "tipo": "unir",
+   "habilidad": "Unir momento y saludo",
+   "pregunta": "Une cada momento con lo que dices.",
+   "parejas": [
+    {
+     "a": "Sale el sol",
+     "dibujo": "🌅",
+     "b": "Buenos días",
+     "dibujoB": "🌞"
+    },
+    {
+     "a": "Hora de dormir",
+     "dibujo": "🛏",
+     "b": "Buenas noches",
+     "dibujoB": "🌙"
+    },
+    {
+     "a": "Recibes un regalo",
+     "dibujo": "🎁",
+     "b": "Muchas gracias",
+     "dibujoB": "🙏"
+    }
+   ],
+   "pista": "Piensa qué dices al despertar, dormir y recibir.",
+   "explica": "Cada momento del día tiene un saludo especial."
+  },
+  {
+   "id": "nom6",
+   "tipo": "escoger",
+   "habilidad": "Despedirse al salir",
+   "pregunta": "Sales del colegio para casa. ¿Qué dices?",
+   "dibujos": [
+    "🏫",
+    "🏠"
+   ],
+   "opciones": [
+    {
+     "voz": "Hola",
+     "dibujos": [
+      "😀",
+      "🤝"
+     ]
+    },
+    {
+     "voz": "Adiós",
+     "dibujos": [
+      "👋",
+      "🚶"
+     ]
+    },
+    {
+     "voz": "Con gusto",
+     "dibujos": [
+      "🙏",
+      "💛"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es la palabra que usas cuando te vas.",
+   "explica": "Al salir y despedirnos de los amigos decimos adiós."
+  },
+  {
+   "id": "nom7",
+   "tipo": "escoger",
+   "habilidad": "Reconocer tu nombre",
+   "pregunta": "¿Dónde ves un cartel con tu nombre?",
+   "opciones": [
+    {
+     "voz": "En la manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "voz": "En la pelota",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "En la etiqueta",
+     "dibujos": [
+      "🏷",
+      "✏"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Sirve para marcar tu maleta o tu silla.",
+   "explica": "La etiqueta tiene tu nombre para identificar tus cosas."
+  },
+  {
+   "id": "nom8",
+   "tipo": "unir",
+   "habilidad": "Presentarse y convivir",
+   "pregunta": "Une cada situación con la mejor acción.",
+   "parejas": [
+    {
+     "a": "Conoces un amigo",
+     "dibujo": "🧑‍🤝‍🧑",
+     "b": "Decir tu nombre",
+     "dibujoB": "💬"
+    },
+    {
+     "a": "Te vas a casa",
+     "dibujo": "🚪",
+     "b": "Decir adiós",
+     "dibujoB": "👋"
+    },
+    {
+     "a": "Marcar tu maleta",
+     "dibujo": "🎒",
+     "b": "Poner tu cartel",
+     "dibujoB": "🪧"
+    }
+   ],
+   "pista": "Piensa qué haces al conocer, salir o marcar cosas.",
+   "explica": "Presentarte, despedirte y marcar tu maleta ayuda a convivir."
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "tema": "volumen",
+ "palabras": [
+  {
+   "palabra": "volumen visual",
+   "que": "Cuando un dibujo parece tener cuerpo y no ser plano.",
+   "ejemplo": "El balón tiene [volumen visual].",
+   "dibujos": [
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "luz y sombra",
+   "que": "Partes claras y oscuras que dan forma.",
+   "ejemplo": "La [luz y sombra] redondean la luna.",
+   "dibujos": [
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "capas digitales",
+   "que": "Hojas separadas en el computador para dibujar encima.",
+   "ejemplo": "Uso [capas digitales] en mi dibujo.",
+   "dibujos": [
+    "💻"
+   ]
+  },
+  {
+   "palabra": "portafolio",
+   "que": "Carpeta donde reúnes tus mejores obras.",
+   "ejemplo": "Guardo mis obras en el [portafolio].",
+   "dibujos": [
+    "📁"
+   ]
+  },
+  {
+   "palabra": "curaduría",
+   "que": "Escoger y organizar las obras que se van a mostrar.",
+   "ejemplo": "Hago la [curaduría] de mis dibujos.",
+   "dibujos": [
+    "🔍",
+    "🖼"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "volume-1",
+   "tipo": "escoger",
+   "habilidad": "Ubicar la sombra",
+   "pregunta": "Luz desde arriba. ¿Y la sombra?",
+   "dibujos": [
+    "💡"
+   ],
+   "opciones": [
+    {
+     "texto": "Arriba"
+    },
+    {
+     "texto": "Abajo"
+    },
+    {
+     "texto": "En la luz"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Queda al lado contrario de la luz.",
+   "explica": "La sombra aparece opuesta a la luz."
+  },
+  {
+   "id": "volume-2",
+   "tipo": "escoger",
+   "habilidad": "Dar volumen",
+   "pregunta": "¿Cómo vuelves esfera un círculo?",
+   "dibujos": [
+    "⭕"
+   ],
+   "opciones": [
+    {
+     "texto": "Con un solo color plano"
+    },
+    {
+     "texto": "Borrando el borde"
+    },
+    {
+     "texto": "Con sombra en un lado"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Necesitas partes claras y oscuras.",
+   "explica": "El sombreado crea sensación de cuerpo."
+  },
+  {
+   "id": "volume-3",
+   "tipo": "completar",
+   "habilidad": "Trabajar capas",
+   "pregunta": "Completa la frase.",
+   "frase": "La capa de arriba ___ lo de abajo.",
+   "opciones": [
+    {
+     "texto": "tapa"
+    },
+    {
+     "texto": "borra"
+    },
+    {
+     "texto": "copia"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es como poner un papel encima.",
+   "explica": "Las capas de arriba cubren las otras."
+  },
+  {
+   "id": "volume-4",
+   "tipo": "escoger",
+   "habilidad": "Hacer ficha técnica",
+   "pregunta": "¿Qué dato va en tu ficha?",
+   "dibujos": [
+    "📝"
+   ],
+   "opciones": [
+    {
+     "texto": "El precio del bus"
+    },
+    {
+     "texto": "La técnica que usé"
+    },
+    {
+     "texto": "El menú del recreo"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Debe hablar de tu trabajo.",
+   "explica": "La ficha dice autor, título y técnica."
+  },
+  {
+   "id": "volume-5",
+   "tipo": "unir",
+   "habilidad": "Unir dato y ejemplo",
+   "pregunta": "Une cada dato de la ficha.",
+   "parejas": [
+    {
+     "a": "Autor",
+     "dibujo": "👤",
+     "b": "Mi nombre"
+    },
+    {
+     "a": "Título",
+     "dibujo": "🏷",
+     "b": "Nombre de la obra"
+    },
+    {
+     "a": "Técnica",
+     "dibujo": "🖍",
+     "b": "Crayola"
+    }
+   ],
+   "pista": "Piensa qué pregunta responde cada uno.",
+   "explica": "Cada dato explica algo de la obra."
+  },
+  {
+   "id": "volume-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🌑"
+   ],
+   "piezas": [
+    "som",
+    "bra"
+   ],
+   "junto": true,
+   "pista": "Aparece donde no llega la luz.",
+   "explica": "Zona oscura donde la luz no llega."
+  },
+  {
+   "id": "volume-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⚽"
+   ],
+   "piezas": [
+    "es",
+    "fe",
+    "ra"
+   ],
+   "junto": true,
+   "pista": "Es redonda como un balón.",
+   "explica": "Cuerpo redondo por todos lados."
+  },
+  {
+   "id": "volume-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la muestra",
+   "pregunta": "Ordena cómo preparas tu portafolio.",
+   "dibujos": [
+    "📁"
+   ],
+   "piezas": [
+    "Reúno,",
+    "escojo,",
+    "ordeno",
+    "y muestro."
+   ],
+   "pista": "No puedes escoger sin tener todo.",
+   "explica": "La exhibición es el último paso."
+  }
+ ]
+}

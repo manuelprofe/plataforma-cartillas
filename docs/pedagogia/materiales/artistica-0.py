@@ -22,7 +22,7 @@ TEMAS = [
             ("trazo libre", "iconos/270f.svg", "Trazos que se mueven libremente por la hoja"),
             ("línea gruesa", "iconos/1f58d.svg", "Línea ancha hecha con crayola o pincel"),
             ("línea delgada", "iconos/270f.svg", "Línea fina trazada suavemente"),
-            ("huella", "iconos/1f443.svg", "Marca del dedo o de la mano en el papel"),
+            ("huella", "iconos/1f590.svg", "Marca del dedo o de la mano en el papel"),
         ],
         "frases": [
             "\"Mueve los brazos en el aire como si dibujaras olas gigantes en el cielo de Cúcuta.\"",
@@ -87,7 +87,7 @@ TEMAS = [
                        ("Encierra el dibujo donde hay una línea gruesa", [("iconos/270f.svg", "delgada"), ("iconos/1f58d.svg", "gruesa"), ("iconos/circulo.svg", "círculo")], 2),
                        ("Encierra la mano que muestra el contorno abierto", [("iconos/1f44b.svg", "mano abierta"), ("iconos/270f.svg", "lápiz"), ("iconos/1f44a.svg", "puño")], 1),
                        ("Encierra la imagen que representa un trazo libre y ondulado", [("iconos/rectangulo.svg", "recto"), ("iconos/1f3a8.svg", "ondulado"), ("iconos/cuadrado.svg", "cuadrado")], 2),
-                       ("Encierra la huella de la mano", [("iconos/1f443.svg", "huella mano"), ("iconos/1f34e.svg", "manzana"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra la huella de la mano", [("iconos/1f590.svg", "huella mano"), ("iconos/1f34e.svg", "manzana"), ("iconos/triangulo.svg", "triángulo")], 1),
                        ("Encierra la crayola que sirve para hacer trazos anchos", [("iconos/270f.svg", "lápiz fino"), ("iconos/1f58d.svg", "crayola gruesa"), ("iconos/1f449.svg", "dedo")], 2),
                        ("Encierra el cuerpo que está en postura alta", [("iconos/1f466.svg", "niño alto"), ("iconos/circulo.svg", "bola"), ("iconos/1f467.svg", "sentado")], 1),
                    ],
@@ -96,7 +96,7 @@ TEMAS = [
                    "sinProyector": "Dibuje las opciones en el tablero con tiza o muestre láminas impresas en cartulina."},
         "caritas": [("¿Disfruté mover mi cuerpo y hacer trazos libres?", "iconos/1f466.svg"), ("¿Sé hacer una línea gruesa y una delgada?", "iconos/1f58d.svg"), ("¿Ayudé a mi compañero en la actividad?", "iconos/1f91d.svg")],
         "casa": {"vimos": "Exploramos nuestro cuerpo con juegos de movimiento y descubrimos cómo hacer trazos libres, líneas gruesas y delgadas con crayolas.",
-                 "palabras": [("cuerpo", "iconos/1f466.svg"), ("línea gruesa", "iconos/1f58d.svg"), ("huella", "iconos/1f443.svg")],
+                 "palabras": [("cuerpo", "iconos/1f466.svg"), ("línea gruesa", "iconos/1f58d.svg"), ("huella", "iconos/1f590.svg")],
                  "invitacion": "Inviten al niño a buscar hojas secas en el patio o parque y a bordear su contorno en una hoja con crayolas de colores."},
     },
     # ------------------------------------------------------------------ 2. El color de mi entorno
@@ -194,7 +194,7 @@ TEMAS = [
             ("silencio", "iconos/1f442.svg", "Momento de pausa donde no hay ruido"),
             ("pulso", "iconos/1f941.svg", "El latido constante de la música"),
             ("tambora", "iconos/1f941.svg", "Instrumento de percusión con sonido grave y profundo"),
-            ("maraca", "iconos/1f3b6.svg", "Instrumento que suena al sacudir sus semillas"),
+            ("maraca", "iconos/maraca.svg", "Instrumento que suena al sacudir sus semillas"),
         ],
         "frases": [
             "\"Escucha el canto de los pájaros en la mañana y repítelo con un silbido suave.\"",
@@ -246,7 +246,7 @@ TEMAS = [
              "guion": "\"Observen la ficha y encierren con la crayola azul la tambora que retumba fuerte y con amarillo la manito que indica guardar silencio para escuchar.\"",
              "clave": "Correcta distinción visual de los símbolos de intensidad sonora y pausa de silencio."},
             {"titulo": "Pinta la música de mi tierra", "consigna": "Colorea las maracas y la tambora usando los colores que más te gusten y marca con puntos su ritmo", "iconos": ["iconos/1f3b6.svg", "iconos/270f.svg"],
-             "imagenes": [{"columnas": 2, "items": [("iconos/1f941.svg", "tambora"), ("iconos/1f3b6.svg", "maracas")]}],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f941.svg", "tambora"), ("iconos/maraca.svg", "maracas")]}],
              "guion": "\"Decoren la tambora de la región con líneas gruesas, pinten las maracas y hagan puntitos alrededor para mostrar cómo saltan los sonidos por el aire.\"",
              "clave": "Completitud en el coloreado y representación gráfica intuitiva de la vibración sonora mediante puntos."},
         ],
@@ -258,7 +258,7 @@ TEMAS = [
                    "items": [
                        ("Encierra la imagen que representa la tambora tradicional", [("iconos/1f941.svg", "tambora"), ("iconos/270f.svg", "lápiz"), ("iconos/1f34e.svg", "manzana")], 1),
                        ("Encierra el gesto que nos indica hacer silencio", [("iconos/1f941.svg", "tambor"), ("iconos/1f442.svg", "escuchar/silencio"), ("iconos/1f3a8.svg", "pintura")], 2),
-                       ("Encierra el objeto que suena suave como una maraca de semillas", [("iconos/1f3b6.svg", "maracas/notas"), ("iconos/1f941.svg", "tambor grande"), ("iconos/1f466.svg", "niño")], 1),
+                       ("Encierra el objeto que suena suave como una maraca de semillas", [("iconos/maraca.svg", "maracas"), ("iconos/1f941.svg", "tambor grande"), ("iconos/1f466.svg", "niño")], 1),
                        ("Encierra la imagen donde el niño está marcando el pulso con palmas", [("iconos/1f44b.svg", "palmas"), ("iconos/circulo.svg", "círculo"), ("iconos/270f.svg", "lápiz")], 1),
                        ("Encierra las notas musicales que representan el sonido que viaja", [("iconos/1f34b.svg", "limón"), ("iconos/1f3b6.svg", "notas"), ("iconos/1f7e1.svg", "sol")], 2),
                        ("Encierra la orejita que sirve para escuchar los sonidos de la tierra", [("iconos/1f442.svg", "oreja"), ("iconos/1f58d.svg", "crayola"), ("iconos/1f449.svg", "dedo")], 1),

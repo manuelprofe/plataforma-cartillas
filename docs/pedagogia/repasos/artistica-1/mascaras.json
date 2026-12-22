@@ -1,0 +1,232 @@
+{
+ "tema": "mascaras",
+ "palabras": [
+  {
+   "palabra": "máscara geométrica",
+   "que": "Careta hecha con formas como círculos y triángulos.",
+   "ejemplo": "Mi [máscara geométrica] tiene ojos redondos.",
+   "dibujos": [
+    "🎭",
+    "⭕"
+   ]
+  },
+  {
+   "palabra": "círculo en el rostro",
+   "que": "Forma redonda que pones en la cara de la máscara.",
+   "ejemplo": "Cada ojo es un [círculo en el rostro].",
+   "dibujos": [
+    "👀"
+   ]
+  },
+  {
+   "palabra": "triángulo",
+   "que": "Figura con tres lados y tres puntas.",
+   "ejemplo": "La nariz es un [triángulo].",
+   "dibujos": [
+    "@triángulo",
+    "👃"
+   ]
+  },
+  {
+   "palabra": "cuadrado",
+   "que": "Figura de cuatro lados iguales.",
+   "ejemplo": "La boca es un [cuadrado].",
+   "dibujos": [
+    "@cuadrado",
+    "👄"
+   ]
+  },
+  {
+   "palabra": "dramatización",
+   "que": "Actuar una historia con voz y cuerpo.",
+   "ejemplo": "Hacemos la [dramatización] del cuento.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🎭"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "mascar-1",
+   "tipo": "escoger",
+   "habilidad": "Contar lados",
+   "pregunta": "¿Cuál figura tiene tres lados?",
+   "opciones": [
+    {
+     "texto": "Cuadrado",
+     "dibujos": [
+      "🟦"
+     ]
+    },
+    {
+     "texto": "Triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    },
+    {
+     "texto": "Círculo",
+     "dibujos": [
+      "⭕"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta las rayas del borde.",
+   "explica": "El triángulo tiene tres lados."
+  },
+  {
+   "id": "mascar-2",
+   "tipo": "escoger",
+   "habilidad": "Elegir forma redonda",
+   "pregunta": "¿Qué forma sirve para un ojo redondo?",
+   "opciones": [
+    {
+     "texto": "Triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    },
+    {
+     "texto": "Cuadrado",
+     "dibujos": [
+      "🟦"
+     ]
+    },
+    {
+     "texto": "Círculo",
+     "dibujos": [
+      "⭕"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "No debe tener puntas.",
+   "explica": "El círculo es redondo como un ojo."
+  },
+  {
+   "id": "mascar-3",
+   "tipo": "completar",
+   "habilidad": "Contar vértices",
+   "pregunta": "Completa la frase.",
+   "frase": "El cuadrado tiene ___ lados iguales.",
+   "dibujos": [
+    "🟦"
+   ],
+   "opciones": [
+    {
+     "texto": "cuatro"
+    },
+    {
+     "texto": "tres"
+    },
+    {
+     "texto": "dos"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuéntalos con el dedo.",
+   "explica": "Un cuadrado tiene cuatro lados iguales."
+  },
+  {
+   "id": "mascar-4",
+   "tipo": "escoger",
+   "habilidad": "Cambiar la voz",
+   "pregunta": "¿Cómo habla un viejo sabio en la obra?",
+   "opciones": [
+    {
+     "texto": "Con voz de bebé"
+    },
+    {
+     "texto": "Con voz ronca y lenta"
+    },
+    {
+     "texto": "Sin decir nada nunca"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en la voz de un abuelo.",
+   "explica": "La voz ayuda a mostrar el personaje."
+  },
+  {
+   "id": "mascar-5",
+   "tipo": "unir",
+   "habilidad": "Unir parte y figura",
+   "pregunta": "Une cada figura con sus lados.",
+   "parejas": [
+    {
+     "a": "Triángulo",
+     "dibujo": "🔺",
+     "b": "3 lados"
+    },
+    {
+     "a": "Cuadrado",
+     "dibujo": "🟦",
+     "b": "4 lados"
+    },
+    {
+     "a": "Círculo",
+     "dibujo": "⭕",
+     "b": "Ningún lado"
+    }
+   ],
+   "pista": "Recorre el borde de cada figura.",
+   "explica": "Cada figura tiene su número de lados."
+  },
+  {
+   "id": "mascar-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🎭"
+   ],
+   "piezas": [
+    "más",
+    "ca",
+    "ra"
+   ],
+   "junto": true,
+   "pista": "Se pone en la cara.",
+   "explica": "Cubre la cara para ser un personaje."
+  },
+  {
+   "id": "mascar-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎪",
+    "🎭"
+   ],
+   "piezas": [
+    "te",
+    "a",
+    "tro"
+   ],
+   "junto": true,
+   "pista": "Es el lugar donde se actúa.",
+   "explica": "Es el arte de actuar historias."
+  },
+  {
+   "id": "mascar-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos",
+   "pregunta": "Ordena cómo haces tu máscara.",
+   "dibujos": [
+    "✂",
+    "🎭"
+   ],
+   "piezas": [
+    "Dibujo,",
+    "recorto,",
+    "pongo caucho",
+    "y actúo."
+   ],
+   "pista": "Antes se traza y al final se usa.",
+   "explica": "Primero se hace y después se usa."
+  }
+ ]
+}

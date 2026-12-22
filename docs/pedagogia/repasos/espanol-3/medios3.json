@@ -1,0 +1,318 @@
+{
+ "tema": "medios3",
+ "palabras": [
+  {
+   "palabra": "periódico",
+   "que": "Es una publicación en papel con noticias escritas y fotografías.",
+   "ejemplo": "El abuelo lee el [periódico] en casa.",
+   "dibujos": [
+    "👴",
+    "📰",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "noticiero",
+   "que": "Es un programa de televisión que muestra y narra sucesos actuales.",
+   "ejemplo": "La familia ve el [noticiero] en televisión.",
+   "dibujos": [
+    "👪",
+    "📺"
+   ]
+  },
+  {
+   "palabra": "radio",
+   "que": "Es un medio que transmite voces, noticias y música por sonido.",
+   "ejemplo": "Escuchamos música y noticias en la [radio].",
+   "dibujos": [
+    "👂",
+    "🎶",
+    "📻"
+   ]
+  },
+  {
+   "palabra": "valla",
+   "que": "Es un aviso muy grande puesto en la calle o carretera.",
+   "ejemplo": "Desde el bus miramos una [valla] grande.",
+   "dibujos": [
+    "🚌",
+    "👀",
+    "🪧"
+   ]
+  },
+  {
+   "palabra": "internet",
+   "que": "Es una red mundial que conecta equipos para buscar y compartir datos.",
+   "ejemplo": "Busco información sobre aves en [internet].",
+   "dibujos": [
+    "🔍",
+    "🐦",
+    "🌐"
+   ]
+  },
+  {
+   "palabra": "computador",
+   "que": "Es una máquina con pantalla y teclado para estudiar y buscar datos.",
+   "ejemplo": "La niña hace su tarea en el [computador].",
+   "dibujos": [
+    "👧",
+    "📝",
+    "💻"
+   ]
+  },
+  {
+   "palabra": "celular",
+   "que": "Es un teléfono pequeño que llevas contigo para llamar y leer mensajes.",
+   "ejemplo": "Mamá envía un mensaje desde su [celular].",
+   "dibujos": [
+    "👩",
+    "📩",
+    "📱"
+   ]
+  },
+  {
+   "palabra": "noticia",
+   "que": "Es un relato verdadero sobre algo importante que ocurrió hace poco.",
+   "ejemplo": "La [noticia] cuenta que llovió en el barrio.",
+   "dibujos": [
+    "📰",
+    "🌧",
+    "🏘"
+   ]
+  },
+  {
+   "palabra": "informar",
+   "que": "Es contar hechos reales para que las personas sepan qué pasó.",
+   "ejemplo": "El periódico busca [informar] sobre la lluvia.",
+   "dibujos": [
+    "📰",
+    "📢",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "entretener",
+   "que": "Es divertir y hacer pasar un rato alegre a las personas.",
+   "ejemplo": "Esta película logra [entretener] a los niños.",
+   "dibujos": [
+    "🎬",
+    "😄",
+    "👧",
+    "👦"
+   ]
+  },
+  {
+   "palabra": "anunciar",
+   "que": "Es dar a conocer un producto o evento para invitar gente.",
+   "ejemplo": "La valla sirve para [anunciar] frutas frescas.",
+   "dibujos": [
+    "🪧",
+    "🍎",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "verificar",
+   "que": "Es comprobar si un dato es verdadero antes de creerlo.",
+   "ejemplo": "Debes [verificar] la noticia en otro medio.",
+   "dibujos": [
+    "🔍",
+    "📰",
+    "📻"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "med1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer medios de papel",
+   "pregunta": "¿Qué medio se lee impreso en papel?",
+   "dibujos": [
+    "👀",
+    "📄"
+   ],
+   "opciones": [
+    {
+     "texto": "La radio",
+     "dibujos": [
+      "📻"
+     ]
+    },
+    {
+     "texto": "El noticiero",
+     "dibujos": [
+      "📺"
+     ]
+    },
+    {
+     "texto": "El periódico",
+     "dibujos": [
+      "📰"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en el medio que tiene hojas impresas.",
+   "explica": "El periódico trae noticias escritas y fotos en papel."
+  },
+  {
+   "id": "med2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📱"
+   ],
+   "piezas": [
+    "ce",
+    "lu",
+    "lar"
+   ],
+   "pista": "Sirve para llamar y enviar mensajes desde cualquier lugar.",
+   "explica": "El celular es un teléfono portátil para comunicarse."
+  },
+  {
+   "id": "med3",
+   "tipo": "completar",
+   "habilidad": "Identificar propósitos de medios",
+   "pregunta": "Completa para qué sirve esta valla.",
+   "frase": "La valla de helados busca ___ para vender.",
+   "dibujos": [
+    "🪧",
+    "🍦",
+    "💰"
+   ],
+   "opciones": [
+    {
+     "texto": "anunciar"
+    },
+    {
+     "texto": "entretener"
+    },
+    {
+     "texto": "preguntar"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué hace un medio cuando quiere vender.",
+   "explica": "Las vallas sirven para anunciar productos o eventos."
+  },
+  {
+   "id": "med4",
+   "tipo": "unir",
+   "habilidad": "Relacionar medios y sentidos",
+   "pregunta": "Une cada medio con cómo lo usas.",
+   "parejas": [
+    {
+     "a": "Radio",
+     "dibujo": "📻",
+     "b": "Solo se escucha"
+    },
+    {
+     "a": "Noticiero",
+     "dibujo": "📺",
+     "b": "Se ve y se oye"
+    },
+    {
+     "a": "Periódico",
+     "dibujo": "📰",
+     "b": "Se lee en papel"
+    }
+   ],
+   "pista": "Recuerda si usas los ojos, los oídos o ambos.",
+   "explica": "Cada medio comunica usando lectura, imagen o sonido."
+  },
+  {
+   "id": "med5",
+   "tipo": "escoger",
+   "habilidad": "Comparar dos medios distintos",
+   "pregunta": "¿Qué trae el periódico y no la radio?",
+   "frase": "Ambos cuentan que llovió fuerte en el barrio.",
+   "dibujos": [
+    "📰",
+    "📻",
+    "🌧"
+   ],
+   "opciones": [
+    {
+     "texto": "Voz del locutor"
+    },
+    {
+     "texto": "Fotos y texto escrito"
+    },
+    {
+     "texto": "Música en vivo"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué puedes ver en una hoja impresa.",
+   "explica": "El periódico muestra fotos y texto; la radio solo sonido."
+  },
+  {
+   "id": "med6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del tema",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "💻"
+   ],
+   "piezas": [
+    "com",
+    "pu",
+    "ta",
+    "dor"
+   ],
+   "pista": "Equipo con pantalla y teclado para buscar en internet.",
+   "explica": "El computador sirve para estudiar y buscar información."
+  },
+  {
+   "id": "med7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar ideas sobre medios",
+   "pregunta": "Ordena las palabras para formar la idea.",
+   "dibujos": [
+    "👧",
+    "💻",
+    "🌐"
+   ],
+   "piezas": [
+    "La",
+    "niña",
+    "busca",
+    "en",
+    "internet."
+   ],
+   "pista": "Empieza con mayúscula y termina en el punto.",
+   "explica": "Usamos internet para encontrar datos útiles y aprender."
+  },
+  {
+   "id": "med8",
+   "tipo": "escoger",
+   "habilidad": "Verificar noticias confiables",
+   "pregunta": "¿Qué haces antes de creer una noticia rara?",
+   "frase": "Llega un mensaje: ¡Mañana caerán dulces!",
+   "dibujos": [
+    "📱",
+    "🍬",
+    "🤔"
+   ],
+   "opciones": [
+    {
+     "texto": "Enviarlo a todos ya"
+    },
+    {
+     "texto": "Creerlo sin preguntar"
+    },
+    {
+     "texto": "Comparar en otro medio"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Comprueba quién lo dice y busca otra fuente.",
+   "explica": "Verificar en varios medios evita creer noticias falsas."
+  }
+ ]
+}

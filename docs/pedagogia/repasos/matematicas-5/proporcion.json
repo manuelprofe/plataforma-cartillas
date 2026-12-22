@@ -1,0 +1,262 @@
+{
+ "tema": "proporcion",
+ "palabras": [
+  {
+   "palabra": "razón",
+   "que": "Comparación de dos cantidades por división.",
+   "ejemplo": "La [razón] es 2 gatos a 1 perro.",
+   "dibujos": [
+    "🐈",
+    "🐈",
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "proporcional",
+   "que": "Que cambia al mismo ritmo que otra.",
+   "ejemplo": "El precio es [proporcional] al peso.",
+   "dibujos": [
+    "🍎",
+    "⚖"
+   ]
+  },
+  {
+   "palabra": "tabla",
+   "que": "Cuadro con filas y columnas de datos.",
+   "ejemplo": "Lleno la [tabla] de precios.",
+   "dibujos": [
+    "📋"
+   ]
+  },
+  {
+   "palabra": "receta",
+   "que": "Lista de ingredientes y pasos para cocinar.",
+   "ejemplo": "La [receta] lleva dos huevos.",
+   "dibujos": [
+    "🥚",
+    "🥚",
+    "🍳"
+   ]
+  },
+  {
+   "palabra": "precio",
+   "que": "Lo que cuesta una cosa.",
+   "ejemplo": "El [precio] del pan es claro.",
+   "dibujos": [
+    "🍞",
+    "🏷"
+   ]
+  },
+  {
+   "palabra": "escala",
+   "que": "Relación entre el dibujo y la medida real.",
+   "ejemplo": "El mapa tiene [escala].",
+   "dibujos": [
+    "🗺"
+   ]
+  },
+  {
+   "palabra": "porcentaje",
+   "que": "Parte de cada cien.",
+   "ejemplo": "El [50 %] es la mitad.",
+   "dibujos": [
+    "💯"
+   ]
+  },
+  {
+   "palabra": "inversa",
+   "que": "Cuando una cantidad crece y la otra baja.",
+   "ejemplo": "Más obreros, menos días: [inversa].",
+   "dibujos": [
+    "👷",
+    "📅"
+   ]
+  },
+  {
+   "palabra": "doble",
+   "que": "Dos veces la misma cantidad.",
+   "ejemplo": "El [doble] de 1 es 2.",
+   "dibujos": [
+    "🍞",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "mitad",
+   "que": "Una de dos partes iguales.",
+   "ejemplo": "La [mitad] de 4 panes.",
+   "dibujos": [
+    "🍞",
+    "🍞",
+    "🍞",
+    "🍞"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "propo-1",
+   "tipo": "escoger",
+   "habilidad": "Completar una tabla",
+   "pregunta": "3 panes $3.000. ¿Y 6 panes?",
+   "dibujos": [
+    "🍞"
+   ],
+   "opciones": [
+    {
+     "texto": "$4.000"
+    },
+    {
+     "texto": "$9.000"
+    },
+    {
+     "texto": "$6.000"
+    }
+   ],
+   "correcta": 2,
+   "pista": "El doble de panes, ¿cuánto cuesta?",
+   "explica": "6 es el doble: 6.000 pesos."
+  },
+  {
+   "id": "propo-2",
+   "tipo": "completar",
+   "habilidad": "Usar una escala",
+   "pregunta": "En el plano 1 cm son 5 m.",
+   "frase": "4 cm del plano son ___ metros.",
+   "dibujos": [
+    "🗺"
+   ],
+   "opciones": [
+    {
+     "texto": "20"
+    },
+    {
+     "texto": "9"
+    },
+    {
+     "texto": "5"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Multiplica los centímetros por cinco.",
+   "explica": "4 por 5 son 20 metros."
+  },
+  {
+   "id": "propo-3",
+   "tipo": "escoger",
+   "habilidad": "Calcular porcentaje",
+   "pregunta": "¿Cuánto es el 25 % de 80?",
+   "opciones": [
+    {
+     "texto": "25"
+    },
+    {
+     "texto": "40"
+    },
+    {
+     "texto": "20"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es la cuarta parte del total.",
+   "explica": "80 entre 4 da 20."
+  },
+  {
+   "id": "propo-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer relación inversa",
+   "pregunta": "4 obreros tardan 6 días. ¿8 obreros?",
+   "dibujos": [
+    "👷"
+   ],
+   "opciones": [
+    {
+     "texto": "12 días"
+    },
+    {
+     "texto": "3 días"
+    },
+    {
+     "texto": "6 días"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Más manos terminan antes la obra.",
+   "explica": "Con el doble de obreros, la mitad."
+  },
+  {
+   "id": "propo-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de cocina",
+   "pregunta": "Arma el nombre de la lista.",
+   "dibujos": [
+    "🍳"
+   ],
+   "piezas": [
+    "re",
+    "ce",
+    "ta"
+   ],
+   "pista": "Trae ingredientes y pasos para cocinar.",
+   "explica": "Guía para preparar un plato."
+  },
+  {
+   "id": "propo-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de plano",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "1 cm = 5 m es la…",
+   "dibujos": [
+    "🗺"
+   ],
+   "piezas": [
+    "es",
+    "ca",
+    "la"
+   ],
+   "pista": "Relaciona el dibujo con la realidad.",
+   "explica": "Muestra cuánto representa cada centímetro."
+  },
+  {
+   "id": "propo-7",
+   "tipo": "unir",
+   "habilidad": "Unir porcentaje y parte",
+   "pregunta": "Une cada porcentaje con su resultado.",
+   "parejas": [
+    {
+     "a": "50 % de 200",
+     "b": "100"
+    },
+    {
+     "a": "25 % de 200",
+     "b": "50"
+    },
+    {
+     "a": "10 % de 200",
+     "b": "20"
+    }
+   ],
+   "pista": "Piensa en mitad, cuarta y décima.",
+   "explica": "Son 100, 50 y 20."
+  },
+  {
+   "id": "propo-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar descuentos",
+   "pregunta": "Ordena de menor a mayor.",
+   "dibujos": [
+    "🏷"
+   ],
+   "piezas": [
+    "10 %",
+    "25 %",
+    "50 %",
+    "75 %"
+   ],
+   "pista": "Calcula cada porcentaje de 100.",
+   "explica": "Van 10, 25, 50 y 75."
+  }
+ ]
+}

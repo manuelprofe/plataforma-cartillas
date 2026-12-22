@@ -1,0 +1,270 @@
+{
+ "tema": "limites",
+ "palabras": [
+  {
+   "palabra": "uncle",
+   "que": "Es el tío, hermano de tu mamá o papá.",
+   "ejemplo": "My [uncle] is a farmer.",
+   "ejemploEs": "Mi tío es agricultor.",
+   "dibujos": [
+    "👨",
+    "🌾"
+   ]
+  },
+  {
+   "palabra": "aunt",
+   "que": "Es la tía, hermana de tu mamá o papá.",
+   "ejemplo": "My [aunt] cooks very well.",
+   "ejemploEs": "Mi tía cocina muy bien.",
+   "dibujos": [
+    "👩",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "cousin",
+   "que": "Es el primo o la prima.",
+   "ejemplo": "My [cousin] plays with me.",
+   "ejemploEs": "Mi primo juega conmigo.",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "best friend",
+   "que": "Es tu mejor amigo o amiga.",
+   "ejemplo": "Sam is my [best friend].",
+   "ejemploEs": "Sam es mi mejor amigo.",
+   "dibujos": [
+    "🧑‍🤝‍🧑",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "mine",
+   "que": "Significa mío, que te pertenece.",
+   "ejemplo": "This backpack is [mine].",
+   "ejemploEs": "Esta mochila es mía.",
+   "dibujos": [
+    "👉",
+    "🎒"
+   ]
+  },
+  {
+   "palabra": "Stop it!",
+   "que": "Significa detente, para frenar algo que no te gusta.",
+   "ejemplo": "[Stop it!] I don't like it.",
+   "ejemploEs": "¡Para! No me gusta.",
+   "dibujos": [
+    "✋",
+    "😠"
+   ]
+  },
+  {
+   "palabra": "I'm sorry",
+   "que": "Significa lo siento, para disculparte.",
+   "ejemplo": "[I'm sorry], it was an accident.",
+   "ejemploEs": "Lo siento, fue un accidente.",
+   "dibujos": [
+    "😔",
+    "🙏"
+   ]
+  },
+  {
+   "palabra": "Excuse me",
+   "que": "Significa permiso o disculpa, para pedir paso.",
+   "ejemplo": "[Excuse me], can I pass?",
+   "ejemploEs": "Permiso, ¿puedo pasar?",
+   "dibujos": [
+    "🙋",
+    "🚪"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "limites-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer un límite",
+   "pregunta": "¿Qué frase pone un límite?",
+   "opciones": [
+    {
+     "texto": "Thank you!"
+    },
+    {
+     "texto": "Good morning!"
+    },
+    {
+     "texto": "Stop it!"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se dice con la mano en alto.",
+   "explica": "Stop it! frena algo que molesta."
+  },
+  {
+   "id": "limites-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer parentescos",
+   "pregunta": "«My father's brother» es mi...",
+   "opciones": [
+    {
+     "texto": "Aunt",
+     "dibujos": [
+      "👩"
+     ]
+    },
+    {
+     "texto": "Uncle",
+     "dibujos": [
+      "👨"
+     ]
+    },
+    {
+     "texto": "Cousin",
+     "dibujos": [
+      "👦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es hombre y es familiar de papá.",
+   "explica": "El hermano de papá es el uncle."
+  },
+  {
+   "id": "limites-3",
+   "tipo": "completar",
+   "habilidad": "Decir que es tuyo",
+   "pregunta": "Completa: «Esta mochila es mía».",
+   "dibujos": [
+    "👉",
+    "🎒"
+   ],
+   "frase": "This backpack is ___.",
+   "opciones": [
+    {
+     "texto": "mine"
+    },
+    {
+     "texto": "yours"
+    },
+    {
+     "texto": "my"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Hablas de algo que te pertenece.",
+   "explica": "Mine significa mío."
+  },
+  {
+   "id": "limites-4",
+   "tipo": "completar",
+   "habilidad": "Pedir paso",
+   "pregunta": "Completa: quieres pasar entre dos personas.",
+   "dibujos": [
+    "🚶",
+    "🧑‍🤝‍🧑"
+   ],
+   "frase": "___, can I pass?",
+   "opciones": [
+    {
+     "texto": "Stop it"
+    },
+    {
+     "texto": "Mine"
+    },
+    {
+     "texto": "Excuse me"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es la frase para pedir permiso.",
+   "explica": "Excuse me sirve para pedir paso."
+  },
+  {
+   "id": "limites-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar aunt",
+   "pregunta": "Arma la palabra para «tía».",
+   "dibujos": [
+    "👩"
+   ],
+   "piezas": [
+    "a",
+    "u",
+    "n",
+    "t"
+   ],
+   "junto": true,
+   "pista": "Empieza como «August».",
+   "explica": "Aunt es tía."
+  },
+  {
+   "id": "limites-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un límite",
+   "pregunta": "Ordena: «No me gusta eso».",
+   "dibujos": [
+    "✋"
+   ],
+   "piezas": [
+    "I",
+    "don't",
+    "like",
+    "it."
+   ],
+   "pista": "Primero quién, luego la negación.",
+   "explica": "I don't like it."
+  },
+  {
+   "id": "limites-7",
+   "tipo": "unir",
+   "habilidad": "Unir familiar y sentido",
+   "pregunta": "Une cada familiar con su significado.",
+   "parejas": [
+    {
+     "a": "Aunt",
+     "b": "Tía",
+     "dibujo": "👩"
+    },
+    {
+     "a": "Cousin",
+     "b": "Primo o prima",
+     "dibujo": "🧒"
+    },
+    {
+     "a": "Uncle",
+     "b": "Tío",
+     "dibujo": "👨"
+    }
+   ],
+   "pista": "Piensa en tu árbol familiar.",
+   "explica": "Cada nombre indica un parentesco."
+  },
+  {
+   "id": "limites-8",
+   "tipo": "escoger",
+   "habilidad": "Responder con respeto",
+   "pregunta": "Pisaste a alguien sin querer. ¿Qué dices?",
+   "dibujos": [
+    "👟",
+    "😟"
+   ],
+   "opciones": [
+    {
+     "texto": "Stop it!"
+    },
+    {
+     "texto": "I'm sorry."
+    },
+    {
+     "texto": "It's mine."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Reconoce tu error con amabilidad.",
+   "explica": "I'm sorry sirve para disculparte."
+  }
+ ]
+}

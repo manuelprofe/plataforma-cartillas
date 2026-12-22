@@ -1,0 +1,320 @@
+{
+ "tema": "noticia",
+ "palabras": [
+  {
+   "palabra": "noticia",
+   "que": "Es un relato corto sobre un hecho real y reciente.",
+   "ejemplo": "En el periódico salió [la noticia de la lluvia].",
+   "dibujos": [
+    "📰",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "qué",
+   "que": "Pregunta por el hecho principal sucedido en el relato.",
+   "ejemplo": "Los niños [sembraron un árbol] en la escuela.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🌳",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "quién",
+   "que": "Pregunta por la persona o el grupo protagonista del hecho.",
+   "ejemplo": "[Los niños] ganaron la copa de fútbol.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🏆",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "cuándo",
+   "que": "Pregunta por el día, la fecha o la hora del suceso.",
+   "ejemplo": "Los niños sembraron flores [el lunes].",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🌷",
+    "📅"
+   ]
+  },
+  {
+   "palabra": "dónde",
+   "que": "Pregunta por el lugar exacto en el cual pasó el hecho.",
+   "ejemplo": "Los niños leyeron cuentos [en la escuela].",
+   "dibujos": [
+    "👦",
+    "👧",
+    "📚",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "cómo",
+   "que": "Pregunta por la manera en la cual ocurrió una acción.",
+   "ejemplo": "La lluvia cayó [con truenos y viento].",
+   "dibujos": [
+    "🌧",
+    "🌩",
+    "🌬"
+   ]
+  },
+  {
+   "palabra": "titular",
+   "que": "Es la frase grande arriba que resume de qué trata el texto.",
+   "ejemplo": "El diario dice arriba: [Nace un pollito amarillo].",
+   "dibujos": [
+    "📰",
+    "🐣"
+   ]
+  },
+  {
+   "palabra": "locutor",
+   "que": "Es la persona que habla y cuenta hechos por un micrófono.",
+   "ejemplo": "[El locutor] anunció la lluvia por la radio.",
+   "dibujos": [
+    "🧑",
+    "🎙",
+    "🌧",
+    "📻"
+   ]
+  },
+  {
+   "palabra": "radio",
+   "que": "Es un medio que informa usando solo la voz y sonidos.",
+   "ejemplo": "Mi abuelo oye [la radio] cada mañana.",
+   "dibujos": [
+    "👴",
+    "📻",
+    "🌅"
+   ]
+  },
+  {
+   "palabra": "televisión",
+   "que": "Es un medio que informa mostrando imágenes junto con voces.",
+   "ejemplo": "La familia ve las noticias en [la televisión].",
+   "dibujos": [
+    "👪",
+    "📰",
+    "📺"
+   ]
+  },
+  {
+   "palabra": "imagen",
+   "que": "Es una foto o dibujo que ves para entender algo.",
+   "ejemplo": "La noticia trae [una imagen] de las montañas.",
+   "dibujos": [
+    "📰",
+    "🖼",
+    "🏔"
+   ]
+  },
+  {
+   "palabra": "jardín",
+   "que": "Es un terreno cuidado donde crecen flores, pasto y plantas.",
+   "ejemplo": "Sembramos girasoles y rosas en [el jardín].",
+   "dibujos": [
+    "🌻",
+    "🌹",
+    "🌱"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "not-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Reconocer palabras clave",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📰"
+   ],
+   "piezas": [
+    "no",
+    "ti",
+    "cia"
+   ],
+   "pista": "Cuenta hechos reales en el periódico.",
+   "explica": "Una noticia informa un hecho real que acaba de pasar."
+  },
+  {
+   "id": "not-2",
+   "tipo": "escoger",
+   "habilidad": "Identificar quién actúa",
+   "pregunta": "¿Quién hizo la acción en esta noticia?",
+   "frase": "El lunes los niños sembraron un jardín.",
+   "dibujos": [
+    "📅",
+    "👦",
+    "👧",
+    "🌷"
+   ],
+   "opciones": [
+    {
+     "texto": "El lunes"
+    },
+    {
+     "texto": "Los niños"
+    },
+    {
+     "texto": "Un jardín"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca a las personas que hicieron la acción.",
+   "explica": "La pregunta quién siempre busca a las personas protagonistas."
+  },
+  {
+   "id": "not-3",
+   "tipo": "escoger",
+   "habilidad": "Identificar el lugar",
+   "pregunta": "¿Dónde ocurrió el hecho de esta noticia?",
+   "frase": "Ayer la banda tocó música en el parque.",
+   "dibujos": [
+    "📅",
+    "🎺",
+    "🎵",
+    "🌳"
+   ],
+   "opciones": [
+    {
+     "texto": "En el parque"
+    },
+    {
+     "texto": "La banda"
+    },
+    {
+     "texto": "Ayer"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Fíjate en el sitio exacto donde sucedió todo.",
+   "explica": "Dónde pregunta por el lugar en el que pasa algo."
+  },
+  {
+   "id": "not-4",
+   "tipo": "completar",
+   "habilidad": "Usar preguntas informativas",
+   "pregunta": "Completa la pregunta según la respuesta.",
+   "frase": "¿___ llegó el circo? El domingo.",
+   "dibujos": [
+    "🎪",
+    "📅"
+   ],
+   "opciones": [
+    {
+     "texto": "Dónde"
+    },
+    {
+     "texto": "Quién"
+    },
+    {
+     "texto": "Cuándo"
+    }
+   ],
+   "correcta": 2,
+   "pista": "La respuesta indica un día de la semana.",
+   "explica": "Cuándo sirve para preguntar por el día o la hora."
+  },
+  {
+   "id": "not-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar vocabulario del tema",
+   "pregunta": "Arma el nombre de quien habla aquí.",
+   "dibujos": [
+    "🧑",
+    "🎙",
+    "📻"
+   ],
+   "piezas": [
+    "lo",
+    "cu",
+    "tor"
+   ],
+   "pista": "Habla por micrófono para contar hechos en radio.",
+   "explica": "El locutor narra noticias con su voz en la radio."
+  },
+  {
+   "id": "not-6",
+   "tipo": "unir",
+   "habilidad": "Relacionar preguntas y datos",
+   "pregunta": "Une cada pregunta con su respuesta.",
+   "parejas": [
+    {
+     "a": "¿Quién cantó?",
+     "dibujo": "👧",
+     "b": "Sofía."
+    },
+    {
+     "a": "¿Cuándo cantó?",
+     "dibujo": "🕖",
+     "b": "A las siete."
+    },
+    {
+     "a": "¿Cómo cantó?",
+     "dibujo": "🎶",
+     "b": "Con alegría."
+    }
+   ],
+   "pista": "Piensa si cada dato indica persona, hora o modo.",
+   "explica": "Cada pregunta de la noticia busca un dato distinto."
+  },
+  {
+   "id": "not-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una noticia",
+   "pregunta": "Ordena las piezas para formar el titular.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🏆",
+    "⚽"
+   ],
+   "piezas": [
+    "Los niños",
+    "ganaron",
+    "la copa",
+    "de fútbol."
+   ],
+   "pista": "Empieza por quién actúa y termina en el punto.",
+   "explica": "Un titular claro cuenta primero quién hizo la acción."
+  },
+  {
+   "id": "not-8",
+   "tipo": "escoger",
+   "habilidad": "Comparar radio y televisión",
+   "pregunta": "¿Qué medio usa solo voz y sonidos?",
+   "frase": "Escuchas la noticia, pero no ves imágenes.",
+   "opciones": [
+    {
+     "texto": "La televisión",
+     "dibujos": [
+      "📺"
+     ]
+    },
+    {
+     "texto": "La radio",
+     "dibujos": [
+      "📻"
+     ]
+    },
+    {
+     "texto": "El periódico",
+     "dibujos": [
+      "📰"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en el aparato que oyes sin pantalla.",
+   "explica": "La radio informa con voz y sonidos, sin pantalla."
+  }
+ ]
+}

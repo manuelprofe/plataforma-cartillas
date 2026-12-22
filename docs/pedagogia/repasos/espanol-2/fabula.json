@@ -1,0 +1,288 @@
+{
+ "tema": "fabula",
+ "palabras": [
+  {
+   "palabra": "fábula",
+   "que": "Cuento corto con animales que hablan y dejan enseñanza.",
+   "ejemplo": "Leí una [fábula] de un zorro que habla.",
+   "dibujos": [
+    "📖",
+    "🦊",
+    "💬"
+   ]
+  },
+  {
+   "palabra": "moraleja",
+   "que": "Enseñanza que aprendes al terminar una historia.",
+   "ejemplo": "La [moraleja] del cuento es compartir el pan.",
+   "dibujos": [
+    "💡",
+    "📖",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "león",
+   "que": "Animal grande y fuerte con melena que ruge.",
+   "ejemplo": "El [león] duerme bajo un árbol.",
+   "dibujos": [
+    "🦁",
+    "😴",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "ratón",
+   "que": "Animal muy pequeño con cola larga y bigotes.",
+   "ejemplo": "El [ratón] come un trozo de queso.",
+   "dibujos": [
+    "🐁",
+    "🧀"
+   ]
+  },
+  {
+   "palabra": "liebre",
+   "que": "Animal parecido al conejo que corre muy veloz.",
+   "ejemplo": "La [liebre] corre por el camino.",
+   "dibujos": [
+    "🐇",
+    "💨",
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "tortuga",
+   "que": "Animal lento que lleva un caparazón duro encima.",
+   "ejemplo": "La [tortuga] llega primero a la meta.",
+   "dibujos": [
+    "🐢",
+    "🏁"
+   ]
+  },
+  {
+   "palabra": "hormiga",
+   "que": "Insecto pequeñito y trabajador que vive en grupo.",
+   "ejemplo": "La [hormiga] carga una hoja verde.",
+   "dibujos": [
+    "🐜",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "grillo",
+   "que": "Insecto saltador que hace música con sus alas.",
+   "ejemplo": "El [grillo] canta en la noche.",
+   "dibujos": [
+    "🦗",
+    "🎵",
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "zorro",
+   "que": "Animal astuto de cola peluda y orejas puntiagudas.",
+   "ejemplo": "El [zorro] mira las uvas altas.",
+   "dibujos": [
+    "🦊",
+    "👀",
+    "🍇"
+   ]
+  },
+  {
+   "palabra": "opinar",
+   "que": "Decir lo que piensas o sientes sobre algo.",
+   "ejemplo": "La niña quiere [opinar] sobre el cuento.",
+   "dibujos": [
+    "👧",
+    "💬",
+    "📖"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "fa-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer una fábula",
+   "pregunta": "¿Cuál historia es una fábula?",
+   "opciones": [
+    {
+     "texto": "Un zorro habla y enseña",
+     "dibujos": [
+      "🦊",
+      "💬"
+     ]
+    },
+    {
+     "texto": "Una lista de compras",
+     "dibujos": [
+      "📋",
+      "🛒"
+     ]
+    },
+    {
+     "texto": "La receta de una sopa",
+     "dibujos": [
+      "🍲"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa cuál de esas opciones cuenta una historia.",
+   "explica": "Las fábulas tienen animales que hablan y enseñan."
+  },
+  {
+   "id": "fa-2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras de fábulas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐢"
+   ],
+   "piezas": [
+    "tor",
+    "tu",
+    "ga"
+   ],
+   "pista": "Camina despacio y carga su casa encima.",
+   "explica": "Es un animal lento con caparazón duro."
+  },
+  {
+   "id": "fa-3",
+   "tipo": "completar",
+   "habilidad": "Dar una opinión",
+   "pregunta": "Completa la opinión sobre la hormiga.",
+   "frase": "Me gusta la hormiga porque ___ mucho.",
+   "dibujos": [
+    "🐜"
+   ],
+   "opciones": [
+    {
+     "texto": "duerme"
+    },
+    {
+     "texto": "trabaja"
+    },
+    {
+     "texto": "grita"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué hace la hormiga para guardar comida.",
+   "explica": "Al opinar, das una razón real del personaje."
+  },
+  {
+   "id": "fa-4",
+   "tipo": "escoger",
+   "habilidad": "Encontrar la moraleja",
+   "pregunta": "¿Cuál es la moraleja de esta historia?",
+   "frase": "El pequeño ratón salvó al gran león.",
+   "dibujos": [
+    "🐁",
+    "🦁"
+   ],
+   "opciones": [
+    {
+     "texto": "Solo los grandes ganan"
+    },
+    {
+     "texto": "Los pequeños ayudan"
+    },
+    {
+     "texto": "No salgas de casa"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué enseña lo que hizo el ratón.",
+   "explica": "Muestra que alguien pequeño también puede ayudar."
+  },
+  {
+   "id": "fa-5",
+   "tipo": "unir",
+   "habilidad": "Relacionar personajes",
+   "pregunta": "Une cada animal con su enseñanza.",
+   "parejas": [
+    {
+     "a": "La hormiga",
+     "dibujo": "🐜",
+     "b": "Trabaja a tiempo"
+    },
+    {
+     "a": "La tortuga",
+     "dibujo": "🐢",
+     "b": "No se rinde"
+    },
+    {
+     "a": "El ratón",
+     "dibujo": "🐁",
+     "b": "Ayuda al grande"
+    }
+   ],
+   "pista": "Recuerda qué hizo bien cada uno en su cuento.",
+   "explica": "Cada personaje muestra un valor en su fábula."
+  },
+  {
+   "id": "fa-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras de fábulas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐜"
+   ],
+   "piezas": [
+    "hor",
+    "mi",
+    "ga"
+   ],
+   "pista": "Es un insecto muy trabajador de las fábulas.",
+   "explica": "Es un insecto pequeño que guarda comida."
+  },
+  {
+   "id": "fa-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una enseñanza",
+   "pregunta": "Ordena la oración sobre la carrera.",
+   "dibujos": [
+    "🐢",
+    "🏆"
+   ],
+   "piezas": [
+    "La",
+    "tortuga",
+    "ganó",
+    "sin",
+    "rendirse."
+   ],
+   "pista": "Empieza por la mayúscula y termina en el punto.",
+   "explica": "Seguir paso a paso sin rendirse lleva a ganar."
+  },
+  {
+   "id": "fa-8",
+   "tipo": "escoger",
+   "habilidad": "Opinar con una razón",
+   "pregunta": "¿Qué harías mejor que la liebre?",
+   "frase": "La liebre se durmió y no llegó a la meta.",
+   "dibujos": [
+    "🐇",
+    "😴",
+    "🏁"
+   ],
+   "opciones": [
+    {
+     "texto": "Dormir más tiempo"
+    },
+    {
+     "texto": "Burlarme del rival"
+    },
+    {
+     "texto": "Seguir hasta la meta"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa qué faltó para terminar la carrera.",
+   "explica": "Seguir sin confiarse ayuda a llegar a la meta."
+  }
+ ]
+}

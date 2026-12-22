@@ -1,0 +1,299 @@
+{
+ "tema": "poemas",
+ "palabras": [
+  {
+   "palabra": "poema",
+   "que": "Es un texto con ritmo que expresa sentimientos.",
+   "ejemplo": "Escribí un [poema] bonito para mi gato.",
+   "dibujos": [
+    "📝",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "verso",
+   "que": "Es cada línea corta que forma un poema.",
+   "ejemplo": "El primer [verso] habla de una estrella.",
+   "dibujos": [
+    "📃",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "rima",
+   "que": "Es el sonido igual al final de palabras.",
+   "ejemplo": "Gato y pato forman una [rima].",
+   "dibujos": [
+    "🐈",
+    "🦆"
+   ]
+  },
+  {
+   "palabra": "caligrama",
+   "que": "Es un poema escrito con forma de dibujo.",
+   "ejemplo": "Hice un [caligrama] con forma de corazón.",
+   "dibujos": [
+    "📝",
+    "❤"
+   ]
+  },
+  {
+   "palabra": "gota",
+   "que": "Es una bolita pequeña de agua que cae.",
+   "ejemplo": "Una [gota] de lluvia moja la flor.",
+   "dibujos": [
+    "💧",
+    "🌧",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "mariposa",
+   "que": "Es un insecto con alas de muchos colores.",
+   "ejemplo": "La [mariposa] vuela sobre el girasol.",
+   "dibujos": [
+    "🦋",
+    "🌻"
+   ]
+  },
+  {
+   "palabra": "girasol",
+   "que": "Es una flor amarilla que mira al sol.",
+   "ejemplo": "El [girasol] abre sus pétalos al sol.",
+   "dibujos": [
+    "🌻",
+    "☀"
+   ]
+  },
+  {
+   "palabra": "tortuga",
+   "que": "Es un animal lento con caparazón duro.",
+   "ejemplo": "La [tortuga] descansa bajo un árbol.",
+   "dibujos": [
+    "🐢",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "luna",
+   "que": "Es el astro que alumbra las noches.",
+   "ejemplo": "La [luna] brilla junto a una estrella.",
+   "dibujos": [
+    "🌙",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "declamar",
+   "que": "Es leer un poema en voz alta con emoción.",
+   "ejemplo": "La niña va a [declamar] un poema.",
+   "dibujos": [
+    "👧",
+    "🎤",
+    "📝"
+   ]
+  },
+  {
+   "palabra": "alegría",
+   "que": "Es un sentimiento bonito cuando algo nos hace felices.",
+   "ejemplo": "Canto con [alegría] en mi cumpleaños.",
+   "dibujos": [
+    "😄",
+    "🎵",
+    "🎂"
+   ]
+  },
+  {
+   "palabra": "tristeza",
+   "que": "Es un sentimiento de pena cuando algo nos duele.",
+   "ejemplo": "Siento [tristeza] cuando llueve sin parar.",
+   "dibujos": [
+    "😢",
+    "🌧"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "poe-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del poema",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐢"
+   ],
+   "piezas": [
+    "tor",
+    "tu",
+    "ga"
+   ],
+   "pista": "Camina muy lento y lleva caparazón.",
+   "explica": "Es un animal lento con un duro caparazón."
+  },
+  {
+   "id": "poe-2",
+   "tipo": "escoger",
+   "habilidad": "Identificar la rima",
+   "pregunta": "¿Qué palabra rima con canción?",
+   "opciones": [
+    {
+     "texto": "ventana",
+     "dibujos": [
+      "🪟"
+     ]
+    },
+    {
+     "texto": "corazón",
+     "dibujos": [
+      "❤"
+     ]
+    },
+    {
+     "texto": "árbol",
+     "dibujos": [
+      "🌳"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Escucha el sonido final de cada palabra.",
+   "explica": "Canción y corazón terminan con el mismo sonido."
+  },
+  {
+   "id": "poe-3",
+   "tipo": "completar",
+   "habilidad": "Completar con rima",
+   "pregunta": "Completa el verso para que rime.",
+   "frase": "Salta el gato, juega con el ___.",
+   "dibujos": [
+    "🐈"
+   ],
+   "opciones": [
+    {
+     "texto": "perro"
+    },
+    {
+     "texto": "conejo"
+    },
+    {
+     "texto": "pato"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca un animal que termine como gato.",
+   "explica": "Gato y pato riman porque terminan en ato."
+  },
+  {
+   "id": "poe-4",
+   "tipo": "unir",
+   "habilidad": "Unir palabras con rima",
+   "pregunta": "Une cada palabra con su rima.",
+   "parejas": [
+    {
+     "a": "Luna",
+     "dibujo": "🌙",
+     "b": "cuna"
+    },
+    {
+     "a": "Girasol",
+     "dibujo": "🌻",
+     "b": "caracol"
+    },
+    {
+     "a": "Ratón",
+     "dibujo": "🐁",
+     "b": "león"
+    }
+   ],
+   "pista": "Compara las últimas letras de cada pareja.",
+   "explica": "Las parejas coinciden en sus sonidos finales."
+  },
+  {
+   "id": "poe-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del poema",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🦋"
+   ],
+   "piezas": [
+    "ma",
+    "ri",
+    "po",
+    "sa"
+   ],
+   "pista": "Tiene alas de colores y visita flores.",
+   "explica": "Es un insecto volador con alas muy coloridas."
+  },
+  {
+   "id": "poe-6",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el caligrama",
+   "pregunta": "Ana crea un caligrama del sol. ¿Cómo queda?",
+   "dibujos": [
+    "👧",
+    "☀",
+    "✏"
+   ],
+   "opciones": [
+    {
+     "texto": "Texto con forma de sol."
+    },
+    {
+     "texto": "Texto en líneas rectas."
+    },
+    {
+     "texto": "Un dibujo sin palabras."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en cómo se acomodan los versos.",
+   "explica": "Las palabras del caligrama dibujan el objeto elegido."
+  },
+  {
+   "id": "poe-7",
+   "tipo": "ordenar",
+   "habilidad": "Construir un verso poético",
+   "pregunta": "Ordena el verso para un poema.",
+   "dibujos": [
+    "🌸",
+    "☀"
+   ],
+   "piezas": [
+    "La",
+    "flor",
+    "saluda",
+    "al sol."
+   ],
+   "pista": "Empieza por quien hace el saludo.",
+   "explica": "Así el verso usa personificación y sentido claro."
+  },
+  {
+   "id": "poe-8",
+   "tipo": "escoger",
+   "habilidad": "Declamar con emoción",
+   "pregunta": "¿Cómo declamas este verso alegre?",
+   "frase": "¡Baila el girasol bajo el sol brillante!",
+   "dibujos": [
+    "🌻",
+    "☀"
+   ],
+   "opciones": [
+    {
+     "texto": "Con voz muy lenta."
+    },
+    {
+     "texto": "Con pausas y miedo."
+    },
+    {
+     "texto": "Con voz rápida y viva."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa cómo suena tu voz cuando estás feliz.",
+   "explica": "La alegría se declama con ritmo rápido y energía."
+  }
+ ]
+}

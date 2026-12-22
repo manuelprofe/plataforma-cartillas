@@ -1,0 +1,264 @@
+{
+ "tema": "organizo",
+ "palabras": [
+  {
+   "palabra": "idea principal",
+   "que": "Es el mensaje más importante de lo que habla un texto.",
+   "ejemplo": "[Las abejas producen miel.] También polinizan muchas flores.",
+   "dibujos": [
+    "🐝",
+    "🍯",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "subrayar",
+   "que": "Trazar una raya debajo de palabras clave para recordarlas mejor.",
+   "ejemplo": "Con el lápiz marco [los datos] del libro.",
+   "dibujos": [
+    "✏",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "resumen",
+   "que": "Texto corto que reúne solo lo más importante de una lectura.",
+   "ejemplo": "En mi cuaderno anoté: [El agua cuida plantas.]",
+   "dibujos": [
+    "📓",
+    "💧",
+    "🌱"
+   ]
+  },
+  {
+   "palabra": "esquema",
+   "que": "Dibujo o cuadro que organiza ideas con flechas y títulos.",
+   "ejemplo": "Usé flechas para unir [mascotas: perro y gato].",
+   "dibujos": [
+    "➡",
+    "🐕",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "línea de tiempo",
+   "que": "Dibujo en orden que muestra cuándo ocurrió cada hecho importante.",
+   "ejemplo": "[En enero siembro, en mayo cosecho el maíz.]",
+   "dibujos": [
+    "📅",
+    "🌱",
+    "🌽"
+   ]
+  },
+  {
+   "palabra": "primero",
+   "que": "Palabra que indica lo que sucede al comienzo de una secuencia.",
+   "ejemplo": "[Primero] lavo las fresas con agua fría.",
+   "dibujos": [
+    "🍓",
+    "💧"
+   ]
+  },
+  {
+   "palabra": "después",
+   "que": "Palabra que señala lo que ocurre luego de otro hecho.",
+   "ejemplo": "Cae la lluvia y [después] sale el arcoíris.",
+   "dibujos": [
+    "🌧",
+    "🌈"
+   ]
+  },
+  {
+   "palabra": "al final",
+   "que": "Expresión que marca el último paso o cierre de un suceso.",
+   "ejemplo": "Regamos la planta y [al final] florece.",
+   "dibujos": [
+    "💧",
+    "🌱",
+    "🌸"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "org-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras",
+   "pregunta": "Arma el nombre del texto corto.",
+   "dibujos": [
+    "📄",
+    "✏"
+   ],
+   "piezas": [
+    "re",
+    "su",
+    "men"
+   ],
+   "pista": "Reúne solo lo más importante de una lectura.",
+   "explica": "Es una versión breve con las ideas principales."
+  },
+  {
+   "id": "org-2",
+   "tipo": "escoger",
+   "habilidad": "Hallar idea principal",
+   "pregunta": "¿Cuál es la idea principal?",
+   "frase": "El maíz da arepas, sopas y mucho alimento.",
+   "dibujos": [
+    "🌽",
+    "🍲"
+   ],
+   "opciones": [
+    {
+     "texto": "El maíz nos alimenta"
+    },
+    {
+     "texto": "La sopa está caliente"
+    },
+    {
+     "texto": "Ayer llovió muy duro"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa de qué habla toda la oración.",
+   "explica": "Todo el texto explica cómo alimenta el maíz."
+  },
+  {
+   "id": "org-3",
+   "tipo": "completar",
+   "habilidad": "Ordenar hechos",
+   "pregunta": "Completa el orden de esta siembra.",
+   "frase": "___ pongo la semilla y luego la riego.",
+   "dibujos": [
+    "🌱",
+    "💧"
+   ],
+   "opciones": [
+    {
+     "texto": "Al final"
+    },
+    {
+     "texto": "Primero"
+    },
+    {
+     "texto": "Ayer"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la palabra que inicia una secuencia.",
+   "explica": "Primero indica el paso con que todo empieza."
+  },
+  {
+   "id": "org-4",
+   "tipo": "unir",
+   "habilidad": "Usar herramientas",
+   "pregunta": "Une cada herramienta con su función.",
+   "parejas": [
+    {
+     "a": "Línea de tiempo",
+     "dibujo": "📅",
+     "b": "Ordena fechas"
+    },
+    {
+     "a": "Resumen corto",
+     "dibujo": "📄",
+     "b": "Dice lo esencial"
+    },
+    {
+     "a": "Subrayar datos",
+     "dibujo": "🖍",
+     "b": "Resalta claves"
+    }
+   ],
+   "pista": "Piensa para qué usas cada recurso al estudiar.",
+   "explica": "Cada recurso te ayuda a organizar información."
+  },
+  {
+   "id": "org-5",
+   "tipo": "escoger",
+   "habilidad": "Elegir buen resumen",
+   "pregunta": "¿Cuál resumen guarda lo más importante?",
+   "frase": "El río da agua potable y peces al pueblo.",
+   "dibujos": [
+    "🌊",
+    "🐟",
+    "🏘"
+   ],
+   "opciones": [
+    {
+     "texto": "El pueblo es antiguo"
+    },
+    {
+     "texto": "El río tiene piedras"
+    },
+    {
+     "texto": "El río da agua y peces"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Escoge la opción que junta ambos beneficios.",
+   "explica": "Resume lo esencial sin añadir datos falsos."
+  },
+  {
+   "id": "org-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras",
+   "pregunta": "Arma el nombre del cuadro de ideas.",
+   "dibujos": [
+    "📊",
+    "➡"
+   ],
+   "piezas": [
+    "es",
+    "que",
+    "ma"
+   ],
+   "pista": "Organiza temas con flechas, llaves o cuadros.",
+   "explica": "Es un gráfico que muestra ideas ordenadas."
+  },
+  {
+   "id": "org-7",
+   "tipo": "completar",
+   "habilidad": "Ubicar tiempo",
+   "pregunta": "Completa el cierre de la línea de tiempo.",
+   "frase": "Llovió, creció el maíz y ___ cosechamos.",
+   "dibujos": [
+    "🌧",
+    "🌽"
+   ],
+   "opciones": [
+    {
+     "texto": "al final"
+    },
+    {
+     "texto": "primero"
+    },
+    {
+     "texto": "antes"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Elige la expresión que marca el último paso.",
+   "explica": "Al final indica el cierre de los hechos."
+  },
+  {
+   "id": "org-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar secuencia",
+   "pregunta": "Ordena los pasos del cultivo de maíz.",
+   "dibujos": [
+    "🌱",
+    "🌽"
+   ],
+   "piezas": [
+    "Primero",
+    "siembro,",
+    "después",
+    "cosecho."
+   ],
+   "pista": "Piensa qué haces antes de recoger el fruto.",
+   "explica": "Primero se siembra la semilla y después se cosecha."
+  }
+ ]
+}

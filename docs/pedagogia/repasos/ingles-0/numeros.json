@@ -1,0 +1,291 @@
+{
+ "tema": "numeros",
+ "palabras": [
+  {
+   "palabra": "one",
+   "que": "Es el número uno, una sola cosa.",
+   "ejemplo": "I have [one] ball.",
+   "ejemploEs": "Tengo un balón.",
+   "dibujos": [
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "two",
+   "que": "Es el número dos, una cosa y otra más.",
+   "ejemplo": "I see [two] cats.",
+   "ejemploEs": "Veo dos gatos.",
+   "dibujos": [
+    "🐈",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "three",
+   "que": "Es el número tres, dos cosas y una más.",
+   "ejemplo": "I see [three] ducks.",
+   "ejemploEs": "Veo tres patos.",
+   "dibujos": [
+    "🦆",
+    "🦆",
+    "🦆"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "numeros-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el uno",
+   "pregunta": "¿Dónde hay «one»?",
+   "opciones": [
+    {
+     "voz": "Two apples",
+     "dibujos": [
+      "🍎",
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Three apples",
+     "dibujos": [
+      "🍎",
+      "🍎",
+      "🍎"
+     ]
+    },
+    {
+     "voz": "One apple",
+     "dibujos": [
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca lo que está solito.",
+   "explica": "One es uno."
+  },
+  {
+   "id": "numeros-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el dos",
+   "pregunta": "¿Dónde hay «two»?",
+   "opciones": [
+    {
+     "voz": "One ball",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Two balls",
+     "dibujos": [
+      "⚽",
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Three balls",
+     "dibujos": [
+      "⚽",
+      "⚽",
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca una pareja.",
+   "explica": "Two es dos."
+  },
+  {
+   "id": "numeros-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el tres",
+   "pregunta": "¿Dónde hay «three»?",
+   "opciones": [
+    {
+     "voz": "Three cars",
+     "dibujos": [
+      "🚗",
+      "🚗",
+      "🚗"
+     ]
+    },
+    {
+     "voz": "One car",
+     "dibujos": [
+      "🚗"
+     ]
+    },
+    {
+     "voz": "Two cars",
+     "dibujos": [
+      "🚗",
+      "🚗"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta tocando cada dibujo una vez.",
+   "explica": "Three es tres."
+  },
+  {
+   "id": "numeros-4",
+   "tipo": "escoger",
+   "habilidad": "Mostrar con dedos",
+   "pregunta": "«Show me two». ¿Cuál es?",
+   "opciones": [
+    {
+     "voz": "One finger",
+     "dibujos": [
+      "☝"
+     ]
+    },
+    {
+     "voz": "Five fingers",
+     "dibujos": [
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Two fingers",
+     "dibujos": [
+      "✌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta los dedos que se levantan.",
+   "explica": "La señal con dos dedos es two."
+  },
+  {
+   "id": "numeros-5",
+   "tipo": "escoger",
+   "habilidad": "Entregar la cantidad",
+   "pregunta": "«Give me three crayons». ¿Cuál das?",
+   "opciones": [
+    {
+     "voz": "Two crayons",
+     "dibujos": [
+      "🖍",
+      "🖍"
+     ]
+    },
+    {
+     "voz": "Three crayons",
+     "dibujos": [
+      "🖍",
+      "🖍",
+      "🖍"
+     ]
+    },
+    {
+     "voz": "One crayon",
+     "dibujos": [
+      "🖍"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta los crayones de cada grupo.",
+   "explica": "Three crayons son tres crayones."
+  },
+  {
+   "id": "numeros-6",
+   "tipo": "unir",
+   "habilidad": "Número y cantidad",
+   "pregunta": "Une cada número con su grupo.",
+   "parejas": [
+    {
+     "a": "One",
+     "b": "The dog",
+     "dibujo": "☝",
+     "dibujoB": "🐕"
+    },
+    {
+     "a": "Two",
+     "b": "The eyes",
+     "dibujo": "✌",
+     "dibujoB": "👀"
+    },
+    {
+     "a": "Three",
+     "b": "The books",
+     "dibujo": "🤟",
+     "dibujoB": "📚"
+    }
+   ],
+   "pista": "Cuenta cada grupo en voz alta.",
+   "explica": "One, two, three: uno, dos, tres."
+  },
+  {
+   "id": "numeros-7",
+   "tipo": "escoger",
+   "habilidad": "Contar animales",
+   "pregunta": "¿Cuántos patos ves?",
+   "dibujos": [
+    "🦆",
+    "🦆",
+    "🦆"
+   ],
+   "opciones": [
+    {
+     "voz": "Two",
+     "dibujos": [
+      "🦆",
+      "🦆"
+     ]
+    },
+    {
+     "voz": "Three",
+     "dibujos": [
+      "🦆",
+      "🦆",
+      "🦆"
+     ]
+    },
+    {
+     "voz": "One",
+     "dibujos": [
+      "🦆"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Toca cada pato una sola vez.",
+   "explica": "Hay tres patos: three."
+  },
+  {
+   "id": "numeros-8",
+   "tipo": "escoger",
+   "habilidad": "Contar en orden",
+   "pregunta": "One, two... ¿qué número sigue?",
+   "opciones": [
+    {
+     "voz": "Three",
+     "dibujos": [
+      "🌸",
+      "🌸",
+      "🌸"
+     ]
+    },
+    {
+     "voz": "One",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "Two",
+     "dibujos": [
+      "🌸",
+      "🌸"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta otra vez desde el principio.",
+   "explica": "Después de two viene three."
+  }
+ ]
+}

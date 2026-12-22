@@ -1,0 +1,278 @@
+{
+ "tema": "pantallas",
+ "palabras": [
+  {
+   "palabra": "watch TV",
+   "que": "Significa ver televisión.",
+   "ejemplo": "I [watch TV] with my family.",
+   "ejemploEs": "Veo televisión con mi familia.",
+   "dibujos": [
+    "📺",
+    "👪"
+   ]
+  },
+  {
+   "palabra": "listen to music",
+   "que": "Significa escuchar música.",
+   "ejemplo": "I [listen to music].",
+   "ejemploEs": "Escucho música.",
+   "dibujos": [
+    "🎧",
+    "🎵"
+   ]
+  },
+  {
+   "palabra": "play video games",
+   "que": "Significa jugar videojuegos.",
+   "ejemplo": "They [play video games].",
+   "ejemploEs": "Ellos juegan videojuegos.",
+   "dibujos": [
+    "👫",
+    "🎮"
+   ]
+  },
+  {
+   "palabra": "do homework",
+   "que": "Significa hacer la tarea.",
+   "ejemplo": "We [do homework] after lunch.",
+   "ejemploEs": "Hacemos la tarea después de almorzar.",
+   "dibujos": [
+    "📝"
+   ]
+  },
+  {
+   "palabra": "search for information",
+   "que": "Significa buscar información.",
+   "ejemplo": "I [search for information] online.",
+   "ejemploEs": "Busco información en internet.",
+   "dibujos": [
+    "🔎",
+    "💻"
+   ]
+  },
+  {
+   "palabra": "every day",
+   "que": "Significa todos los días.",
+   "ejemplo": "I read [every day].",
+   "ejemploEs": "Leo todos los días.",
+   "dibujos": [
+    "📖",
+    "📅"
+   ]
+  },
+  {
+   "palabra": "never",
+   "que": "Significa nunca.",
+   "ejemplo": "I [never] eat in bed.",
+   "ejemploEs": "Nunca como en la cama.",
+   "dibujos": [
+    "🚫",
+    "🍽",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "always",
+   "que": "Significa siempre.",
+   "ejemplo": "I [always] brush my teeth.",
+   "ejemploEs": "Siempre me cepillo los dientes.",
+   "dibujos": [
+    "🪥",
+    "🦷"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "pantallas-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer escuchar música",
+   "pregunta": "¿Cuál es «listen to music»?",
+   "opciones": [
+    {
+     "texto": "Watch TV",
+     "dibujos": [
+      "📺"
+     ]
+    },
+    {
+     "texto": "Listen to music",
+     "dibujos": [
+      "🎧"
+     ]
+    },
+    {
+     "texto": "Play video games",
+     "dibujos": [
+      "🎮"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Se hace con los oídos.",
+   "explica": "Listen to music es escuchar música."
+  },
+  {
+   "id": "pantallas-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer buscar",
+   "pregunta": "¿Cuál es «search for information»?",
+   "opciones": [
+    {
+     "texto": "Search for information",
+     "dibujos": [
+      "🔎",
+      "💻"
+     ]
+    },
+    {
+     "texto": "Do homework",
+     "dibujos": [
+      "📝"
+     ]
+    },
+    {
+     "texto": "Watch TV",
+     "dibujos": [
+      "📺"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "La lupa ayuda a encontrar datos.",
+   "explica": "Search for information es buscar información."
+  },
+  {
+   "id": "pantallas-3",
+   "tipo": "completar",
+   "habilidad": "Expresar nunca",
+   "pregunta": "Completa: ni una sola vez juegas.",
+   "dibujos": [
+    "🚫",
+    "🎮"
+   ],
+   "frase": "I ___ play video games.",
+   "opciones": [
+    {
+     "texto": "always"
+    },
+    {
+     "texto": "every"
+    },
+    {
+     "texto": "never"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es lo contrario de siempre.",
+   "explica": "Never significa nunca."
+  },
+  {
+   "id": "pantallas-4",
+   "tipo": "completar",
+   "habilidad": "Expresar cada día",
+   "pregunta": "Completa: ves televisión lunes, martes, todos.",
+   "dibujos": [
+    "📺",
+    "📅"
+   ],
+   "frase": "I watch TV ___.",
+   "opciones": [
+    {
+     "texto": "never"
+    },
+    {
+     "texto": "every day"
+    },
+    {
+     "texto": "yesterday"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La frase va al final.",
+   "explica": "Every day significa todos los días."
+  },
+  {
+   "id": "pantallas-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar day",
+   "pregunta": "Arma la palabra que significa día.",
+   "dibujos": [
+    "📅"
+   ],
+   "piezas": [
+    "d",
+    "a",
+    "y"
+   ],
+   "junto": true,
+   "pista": "Empieza como «dog».",
+   "explica": "Day es día."
+  },
+  {
+   "id": "pantallas-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una frecuencia",
+   "pregunta": "Ordena: «Siempre hago mi tarea».",
+   "dibujos": [
+    "📝"
+   ],
+   "piezas": [
+    "I",
+    "always",
+    "do",
+    "my homework."
+   ],
+   "pista": "La frecuencia va antes de la acción.",
+   "explica": "I always do my homework."
+  },
+  {
+   "id": "pantallas-7",
+   "tipo": "unir",
+   "habilidad": "Unir frecuencia y sentido",
+   "pregunta": "Une cada expresión con su significado.",
+   "parejas": [
+    {
+     "a": "Never",
+     "b": "Nunca",
+     "dibujo": "❌"
+    },
+    {
+     "a": "Always",
+     "b": "Siempre",
+     "dibujo": "✅"
+    },
+    {
+     "a": "Every day",
+     "b": "Cada día",
+     "dibujo": "📅"
+    }
+   ],
+   "pista": "Piensa cuántas veces pasa cada una.",
+   "explica": "Never nunca, always siempre, every day diario."
+  },
+  {
+   "id": "pantallas-8",
+   "tipo": "escoger",
+   "habilidad": "Cuidar los ojos",
+   "pregunta": "¿Qué hábito cuida tus ojos?",
+   "dibujos": [
+    "👀"
+   ],
+   "opciones": [
+    {
+     "texto": "I rest my eyes."
+    },
+    {
+     "texto": "I watch TV all night."
+    },
+    {
+     "texto": "I never sleep."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Descansar de la pantalla ayuda.",
+   "explica": "Demasiada pantalla cansa los ojos."
+  }
+ ]
+}

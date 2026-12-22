@@ -1,0 +1,270 @@
+{
+ "tema": "ecosistema",
+ "palabras": [
+  {
+   "palabra": "habitat",
+   "que": "Es el hábitat, el lugar donde vive un ser vivo.",
+   "ejemplo": "The river is the fish's [habitat].",
+   "ejemploEs": "El río es el hábitat del pez.",
+   "dibujos": [
+    "🐟",
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "ecosystem",
+   "que": "Es el ecosistema, seres vivos y su entorno juntos.",
+   "ejemplo": "A forest is an [ecosystem].",
+   "ejemploEs": "Un bosque es un ecosistema.",
+   "dibujos": [
+    "🌳",
+    "🐒",
+    "🦜"
+   ]
+  },
+  {
+   "palabra": "plants",
+   "que": "Son las plantas.",
+   "ejemplo": "[Plants] need water and sun.",
+   "ejemploEs": "Las plantas necesitan agua y sol.",
+   "dibujos": [
+    "🌱",
+    "💧",
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "clouds",
+   "que": "Son las nubes, que traen la lluvia.",
+   "ejemplo": "The [clouds] are dark.",
+   "ejemploEs": "Las nubes están oscuras.",
+   "dibujos": [
+    "☁",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "pollution",
+   "que": "Es la contaminación, suciedad que daña el ambiente.",
+   "ejemplo": "Cars cause air [pollution].",
+   "ejemploEs": "Los carros contaminan el aire.",
+   "dibujos": [
+    "🚗",
+    "🌫"
+   ]
+  },
+  {
+   "palabra": "smog",
+   "que": "Es el esmog, una nube de humo y suciedad.",
+   "ejemplo": "There is [smog] in the city.",
+   "ejemploEs": "Hay esmog en la ciudad.",
+   "dibujos": [
+    "🏙",
+    "🌫"
+   ]
+  },
+  {
+   "palabra": "ozone layer",
+   "que": "Es la capa de ozono, que nos protege del sol.",
+   "ejemplo": "The [ozone layer] protects the Earth.",
+   "ejemploEs": "La capa de ozono protege la Tierra.",
+   "dibujos": [
+    "🌞",
+    "🛡",
+    "🌎"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ecosistema-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer las nubes",
+   "pregunta": "¿Cuál es «clouds»?",
+   "opciones": [
+    {
+     "texto": "Plants",
+     "dibujos": [
+      "🌱"
+     ]
+    },
+    {
+     "texto": "Smog",
+     "dibujos": [
+      "🏭",
+      "🌫"
+     ]
+    },
+    {
+     "texto": "Clouds",
+     "dibujos": [
+      "☁"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Flotan en el cielo.",
+   "explica": "Clouds son las nubes."
+  },
+  {
+   "id": "ecosistema-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer las plantas",
+   "pregunta": "¿Cuál es «plants»?",
+   "opciones": [
+    {
+     "texto": "Clouds",
+     "dibujos": [
+      "☁"
+     ]
+    },
+    {
+     "texto": "Plants",
+     "dibujos": [
+      "🌱",
+      "🌿"
+     ]
+    },
+    {
+     "texto": "Pollution",
+     "dibujos": [
+      "🏭"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Nacen de semillas y son verdes.",
+   "explica": "Plants son las plantas."
+  },
+  {
+   "id": "ecosistema-3",
+   "tipo": "completar",
+   "habilidad": "Completar la comparación",
+   "pregunta": "Completa: compara dos ríos.",
+   "dibujos": [
+    "🏞"
+   ],
+   "frase": "This river is cleaner ___ that one.",
+   "opciones": [
+    {
+     "texto": "than"
+    },
+    {
+     "texto": "that"
+    },
+    {
+     "texto": "then"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Después de «cleaner» viene una palabra fija.",
+   "explica": "Cleaner than compara: más limpio que."
+  },
+  {
+   "id": "ecosistema-4",
+   "tipo": "completar",
+   "habilidad": "Decir qué necesitan",
+   "pregunta": "Completa: se secan si les falta.",
+   "dibujos": [
+    "🌱",
+    "💧"
+   ],
+   "frase": "Plants need ___.",
+   "opciones": [
+    {
+     "texto": "smog"
+    },
+    {
+     "texto": "litter"
+    },
+    {
+     "texto": "water"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es lo que les echas con la regadera.",
+   "explica": "Las plantas necesitan water."
+  },
+  {
+   "id": "ecosistema-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar smog",
+   "pregunta": "Arma la palabra para «esmog».",
+   "dibujos": [
+    "🌫"
+   ],
+   "piezas": [
+    "s",
+    "m",
+    "o",
+    "g"
+   ],
+   "junto": true,
+   "pista": "Empieza como «sun».",
+   "explica": "Smog es esmog."
+  },
+  {
+   "id": "ecosistema-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una protección",
+   "pregunta": "Ordena: «La capa de ozono nos protege».",
+   "dibujos": [
+    "🌞",
+    "🛡"
+   ],
+   "piezas": [
+    "The",
+    "ozone layer",
+    "protects",
+    "us."
+   ],
+   "pista": "Primero quién protege, después a quién.",
+   "explica": "The ozone layer protects us."
+  },
+  {
+   "id": "ecosistema-7",
+   "tipo": "unir",
+   "habilidad": "Unir palabra y ejemplo",
+   "pregunta": "Une cada palabra con su ejemplo.",
+   "parejas": [
+    {
+     "a": "Habitat",
+     "b": "A nest",
+     "dibujo": "🏠"
+    },
+    {
+     "a": "Pollution",
+     "b": "Dirty smoke",
+     "dibujo": "🏭"
+    },
+    {
+     "a": "Clouds",
+     "b": "Rain comes",
+     "dibujo": "☁"
+    }
+   ],
+   "pista": "Piensa dónde ves cada cosa.",
+   "explica": "Hábitat, contaminación y nubes tienen ejemplos."
+  },
+  {
+   "id": "ecosistema-8",
+   "tipo": "escoger",
+   "habilidad": "Cuidar el hábitat",
+   "pregunta": "¿Qué acción daña un hábitat?",
+   "opciones": [
+    {
+     "texto": "Planting trees."
+    },
+    {
+     "texto": "Littering the river."
+    },
+    {
+     "texto": "Saving water."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué ensucia el agua.",
+   "explica": "La basura en el río daña peces."
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "tema": "aldea",
+ "palabras": [
+  {
+   "palabra": "global village",
+   "que": "Es la aldea global, el mundo conectado como un pueblo.",
+   "ejemplo": "We live in a [global village].",
+   "ejemploEs": "Vivimos en una aldea global.",
+   "dibujos": [
+    "🌎",
+    "🏘"
+   ]
+  },
+  {
+   "palabra": "connection",
+   "que": "Es la conexión, el lazo que une personas o cosas.",
+   "ejemplo": "The internet gives us [connection].",
+   "ejemploEs": "El internet nos da conexión.",
+   "dibujos": [
+    "🌐",
+    "🔗"
+   ]
+  },
+  {
+   "palabra": "affect",
+   "que": "Significa afectar, causar un efecto en alguien.",
+   "ejemplo": "Noise can [affect] your sleep.",
+   "ejemploEs": "El ruido puede afectar tu sueño.",
+   "dibujos": [
+    "📢",
+    "😴"
+   ]
+  },
+  {
+   "palabra": "neighbor",
+   "que": "Es el vecino, quien vive cerca de tu casa.",
+   "ejemplo": "My [neighbor] is very kind.",
+   "ejemploEs": "Mi vecino es muy amable.",
+   "dibujos": [
+    "🏠",
+    "👋"
+   ]
+  },
+  {
+   "palabra": "community",
+   "que": "Es la comunidad, personas que comparten un lugar.",
+   "ejemplo": "Our [community] cleans the park.",
+   "ejemploEs": "Nuestra comunidad limpia el parque.",
+   "dibujos": [
+    "👪",
+    "🧹",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "garbage",
+   "que": "Es la basura.",
+   "ejemplo": "The [garbage] smells bad.",
+   "ejemploEs": "La basura huele mal.",
+   "dibujos": [
+    "🗑",
+    "🤢"
+   ]
+  },
+  {
+   "palabra": "world",
+   "que": "Es el mundo.",
+   "ejemplo": "People around the [world] use phones.",
+   "ejemploEs": "Gente de todo el mundo usa teléfonos.",
+   "dibujos": [
+    "🌍",
+    "📱"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "aldea-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la basura",
+   "pregunta": "¿Cuál es «garbage»?",
+   "opciones": [
+    {
+     "texto": "Garbage",
+     "dibujos": [
+      "🗑"
+     ]
+    },
+    {
+     "texto": "World",
+     "dibujos": [
+      "🌍"
+     ]
+    },
+    {
+     "texto": "Neighbor",
+     "dibujos": [
+      "🏠",
+      "👋"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Va en la caneca.",
+   "explica": "Garbage es la basura."
+  },
+  {
+   "id": "aldea-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el mundo",
+   "pregunta": "¿Cuál es «world»?",
+   "opciones": [
+    {
+     "texto": "Garbage",
+     "dibujos": [
+      "🗑"
+     ]
+    },
+    {
+     "texto": "Connection",
+     "dibujos": [
+      "🔗"
+     ]
+    },
+    {
+     "texto": "World",
+     "dibujos": [
+      "🌎"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el planeta donde estamos todos.",
+   "explica": "World es el mundo."
+  },
+  {
+   "id": "aldea-3",
+   "tipo": "completar",
+   "habilidad": "Explicar un porqué",
+   "pregunta": "Completa: falta la palabra que da razón.",
+   "dibujos": [
+    "🏞",
+    "🗑"
+   ],
+   "frase": "The river is dirty ___ people litter.",
+   "opciones": [
+    {
+     "texto": "but"
+    },
+    {
+     "texto": "because"
+    },
+    {
+     "texto": "or"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Une el hecho con su causa.",
+   "explica": "Because significa porque."
+  },
+  {
+   "id": "aldea-4",
+   "tipo": "completar",
+   "habilidad": "Decir a quién afecta",
+   "pregunta": "Completa: tu basura llega al vecino.",
+   "dibujos": [
+    "🗑",
+    "🏠"
+   ],
+   "frase": "My garbage affects my ___.",
+   "opciones": [
+    {
+     "texto": "neighbors"
+    },
+    {
+     "texto": "pencil"
+    },
+    {
+     "texto": "shoes"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es quien vive al lado.",
+   "explica": "Neighbors son los vecinos."
+  },
+  {
+   "id": "aldea-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar world",
+   "pregunta": "Arma la palabra para «mundo».",
+   "dibujos": [
+    "🌍"
+   ],
+   "piezas": [
+    "wo",
+    "r",
+    "ld"
+   ],
+   "junto": true,
+   "pista": "Empieza como «water».",
+   "explica": "World es el mundo."
+  },
+  {
+   "id": "aldea-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una idea",
+   "pregunta": "Ordena: «Todo está conectado».",
+   "dibujos": [
+    "🔗",
+    "🌎"
+   ],
+   "piezas": [
+    "Everything",
+    "is",
+    "connected."
+   ],
+   "pista": "Primero «todo», después cómo está.",
+   "explica": "Everything is connected."
+  },
+  {
+   "id": "aldea-7",
+   "tipo": "unir",
+   "habilidad": "Unir causa y efecto",
+   "pregunta": "Une cada causa con su efecto.",
+   "parejas": [
+    {
+     "a": "Loud music",
+     "b": "No sleep",
+     "dibujo": "🎶"
+    },
+    {
+     "a": "Throw garbage",
+     "b": "Dirty street",
+     "dibujo": "🗑"
+    },
+    {
+     "a": "Plant trees",
+     "b": "More shade",
+     "dibujo": "🌱"
+    }
+   ],
+   "pista": "Piensa qué produce cada acción.",
+   "explica": "Cada acción afecta a otros."
+  },
+  {
+   "id": "aldea-8",
+   "tipo": "escoger",
+   "habilidad": "Opinar sobre un hecho",
+   "pregunta": "Un señor limpia el parque del barrio.",
+   "dibujos": [
+    "👨",
+    "🧹"
+   ],
+   "opciones": [
+    {
+     "texto": "He hurts the community."
+    },
+    {
+     "texto": "He throws garbage."
+    },
+    {
+     "texto": "He helps the community."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Elige la opinión que valora su ayuda.",
+   "explica": "Limpiar el parque ayuda a la comunidad."
+  }
+ ]
+}

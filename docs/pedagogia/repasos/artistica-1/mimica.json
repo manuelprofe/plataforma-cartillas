@@ -1,0 +1,225 @@
+{
+ "tema": "mimica",
+ "palabras": [
+  {
+   "palabra": "mímica silenciosa",
+   "que": "Contar algo con el cuerpo, sin decir palabras.",
+   "ejemplo": "Hago [mímica silenciosa] de cocinar.",
+   "dibujos": [
+    "🤫",
+    "🍳"
+   ]
+  },
+  {
+   "palabra": "gesto facial",
+   "que": "Lo que muestra la cara al moverse.",
+   "ejemplo": "La sonrisa es un [gesto facial].",
+   "dibujos": [
+    "😊"
+   ]
+  },
+  {
+   "palabra": "oficio tradicional",
+   "que": "Trabajo que las familias hacen desde hace mucho tiempo.",
+   "ejemplo": "El [oficio tradicional] de sembrar.",
+   "dibujos": [
+    "🧑‍🌾",
+    "🌱"
+   ]
+  },
+  {
+   "palabra": "emoción contenida",
+   "que": "Lo que sientes y muestras sin gritar.",
+   "ejemplo": "Muestro la rabia como [emoción contenida].",
+   "dibujos": [
+    "😠"
+   ]
+  },
+  {
+   "palabra": "secuencia de acciones",
+   "que": "Cosas que se hacen en orden.",
+   "ejemplo": "Siembro y riego: [secuencia de acciones].",
+   "dibujos": [
+    "🌱",
+    "🚿"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "mimica-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la emoción",
+   "pregunta": "¿Cuál cara muestra alegría?",
+   "opciones": [
+    {
+     "texto": "Cara triste",
+     "dibujos": [
+      "😢"
+     ]
+    },
+    {
+     "texto": "Cara feliz",
+     "dibujos": [
+      "😄"
+     ]
+    },
+    {
+     "texto": "Cara brava",
+     "dibujos": [
+      "😠"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira hacia dónde va la boca.",
+   "explica": "La boca hacia arriba muestra alegría."
+  },
+  {
+   "id": "mimica-2",
+   "tipo": "escoger",
+   "habilidad": "Adivinar el oficio",
+   "pregunta": "Sin hablar, amasa arcilla. ¿Quién es?",
+   "dibujos": [
+    "🏺"
+   ],
+   "opciones": [
+    {
+     "texto": "Un pescador"
+    },
+    {
+     "texto": "Un conductor"
+    },
+    {
+     "texto": "Un alfarero"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Con arcilla se hacen ollas.",
+   "explica": "Quien trabaja el barro es alfarero."
+  },
+  {
+   "id": "mimica-3",
+   "tipo": "completar",
+   "habilidad": "Comunicar sin voz",
+   "pregunta": "Completa la frase.",
+   "frase": "En la mímica no se usa la ___.",
+   "dibujos": [
+    "🤫"
+   ],
+   "opciones": [
+    {
+     "texto": "voz"
+    },
+    {
+     "texto": "cara"
+    },
+    {
+     "texto": "mano"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se hace con la boca cerrada.",
+   "explica": "La mímica es actuar en silencio."
+  },
+  {
+   "id": "mimica-4",
+   "tipo": "escoger",
+   "habilidad": "Gesto de enojo",
+   "pregunta": "¿Cómo se ven las cejas con rabia?",
+   "dibujos": [
+    "😠"
+   ],
+   "opciones": [
+    {
+     "texto": "Muy levantadas"
+    },
+    {
+     "texto": "Fruncidas hacia abajo"
+    },
+    {
+     "texto": "Quietas y relajadas"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Prueba poner cara brava.",
+   "explica": "Con rabia las cejas se arrugan."
+  },
+  {
+   "id": "mimica-5",
+   "tipo": "unir",
+   "habilidad": "Unir gesto y oficio",
+   "pregunta": "Une cada mímica con su oficio.",
+   "parejas": [
+    {
+     "a": "Sembrar",
+     "dibujo": "🌱",
+     "b": "Campesino"
+    },
+    {
+     "a": "Cocinar",
+     "dibujo": "🍳",
+     "b": "Cocinera"
+    },
+    {
+     "a": "Pescar",
+     "dibujo": "🎣",
+     "b": "Pescador"
+    }
+   ],
+   "pista": "Piensa quién hace cada acción.",
+   "explica": "Cada oficio tiene sus movimientos."
+  },
+  {
+   "id": "mimica-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "👋"
+   ],
+   "piezas": [
+    "ges",
+    "to"
+   ],
+   "junto": true,
+   "pista": "Es un movimiento que comunica.",
+   "explica": "Movimiento que dice algo sin palabras."
+  },
+  {
+   "id": "mimica-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🌱"
+   ],
+   "piezas": [
+    "se",
+    "mi",
+    "lla"
+   ],
+   "junto": true,
+   "pista": "Se pone en la tierra para que nazca.",
+   "explica": "De ella nace una planta."
+  },
+  {
+   "id": "mimica-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar acciones",
+   "pregunta": "Ordena las acciones de sembrar.",
+   "dibujos": [
+    "🌱",
+    "🌽"
+   ],
+   "piezas": [
+    "Buscar",
+    "sembrar",
+    "regar",
+    "cosechar"
+   ],
+   "pista": "Sin semilla no se puede empezar.",
+   "explica": "Primero se prepara y al final se recoge."
+  }
+ ]
+}

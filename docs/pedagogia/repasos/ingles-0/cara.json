@@ -1,0 +1,317 @@
+{
+ "tema": "cara",
+ "palabras": [
+  {
+   "palabra": "face",
+   "que": "Es la cara, la parte de adelante de tu cabeza.",
+   "ejemplo": "Wash your [face].",
+   "ejemploEs": "Lava tu cara.",
+   "dibujos": [
+    "🧼",
+    "🙂"
+   ]
+  },
+  {
+   "palabra": "eyes",
+   "que": "Son los ojos, con ellos miras todo.",
+   "ejemplo": "Close your [eyes].",
+   "ejemploEs": "Cierra tus ojos.",
+   "dibujos": [
+    "🙈",
+    "👀"
+   ]
+  },
+  {
+   "palabra": "mouth",
+   "que": "Es la boca, con ella hablas y comes.",
+   "ejemplo": "Open your [mouth].",
+   "ejemploEs": "Abre tu boca.",
+   "dibujos": [
+    "👄"
+   ]
+  },
+  {
+   "palabra": "nose",
+   "que": "Es la nariz, con ella hueles las cosas.",
+   "ejemplo": "Touch your [nose].",
+   "ejemploEs": "Toca tu nariz.",
+   "dibujos": [
+    "☝",
+    "👃"
+   ]
+  },
+  {
+   "palabra": "head",
+   "que": "Es la cabeza, donde están la cara y el pelo.",
+   "ejemplo": "Touch your [head].",
+   "ejemploEs": "Toca tu cabeza.",
+   "dibujos": [
+    "✋",
+    "@head"
+   ]
+  },
+  {
+   "palabra": "shoulders",
+   "que": "Son los hombros, donde empiezan tus brazos.",
+   "ejemplo": "Move your [shoulders].",
+   "ejemploEs": "Mueve tus hombros.",
+   "dibujos": [
+    "🤷"
+   ]
+  },
+  {
+   "palabra": "knees",
+   "que": "Son las rodillas, con ellas doblas las piernas.",
+   "ejemplo": "Bend your [knees].",
+   "ejemploEs": "Dobla tus rodillas.",
+   "dibujos": [
+    "🦵"
+   ]
+  },
+  {
+   "palabra": "toes",
+   "que": "Son los dedos de tus pies.",
+   "ejemplo": "Touch your [toes].",
+   "ejemploEs": "Toca los dedos de tus pies.",
+   "dibujos": [
+    "☝",
+    "🦶"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cara-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la nariz",
+   "pregunta": "¿Dónde está «nose»?",
+   "opciones": [
+    {
+     "voz": "Mouth",
+     "dibujos": [
+      "👄"
+     ]
+    },
+    {
+     "voz": "Eyes",
+     "dibujos": [
+      "👀"
+     ]
+    },
+    {
+     "voz": "Nose",
+     "dibujos": [
+      "👃"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa con qué hueles una flor.",
+   "explica": "Nose es la nariz."
+  },
+  {
+   "id": "cara-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer los ojos",
+   "pregunta": "¿Dónde están «eyes»?",
+   "opciones": [
+    {
+     "voz": "Ears",
+     "dibujos": [
+      "👂"
+     ]
+    },
+    {
+     "voz": "Eyes",
+     "dibujos": [
+      "👀"
+     ]
+    },
+    {
+     "voz": "Nose",
+     "dibujos": [
+      "👃"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa con qué miras un cuento.",
+   "explica": "Eyes son los ojos."
+  },
+  {
+   "id": "cara-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la boca",
+   "pregunta": "¿Cuál es «mouth»?",
+   "opciones": [
+    {
+     "voz": "Mouth",
+     "dibujos": [
+      "👄"
+     ]
+    },
+    {
+     "voz": "Nose",
+     "dibujos": [
+      "👃"
+     ]
+    },
+    {
+     "voz": "Eyes",
+     "dibujos": [
+      "👀"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa por dónde comes una manzana.",
+   "explica": "Mouth es la boca."
+  },
+  {
+   "id": "cara-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la cara",
+   "pregunta": "¿Cuál es «face»?",
+   "opciones": [
+    {
+     "voz": "Foot",
+     "dibujos": [
+      "🦶"
+     ]
+    },
+    {
+     "voz": "Hand",
+     "dibujos": [
+      "✋"
+     ]
+    },
+    {
+     "voz": "Face",
+     "dibujos": [
+      "🙂"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Ahí se ven ojos, nariz y boca.",
+   "explica": "Face es toda la cara."
+  },
+  {
+   "id": "cara-5",
+   "tipo": "unir",
+   "habilidad": "Parte y acción",
+   "pregunta": "Une cada parte con lo que hace.",
+   "parejas": [
+    {
+     "a": "Eyes",
+     "b": "The book",
+     "dibujo": "👀",
+     "dibujoB": "📖"
+    },
+    {
+     "a": "Nose",
+     "b": "The flower",
+     "dibujo": "👃",
+     "dibujoB": "🌸"
+    },
+    {
+     "a": "Mouth",
+     "b": "The apple",
+     "dibujo": "👄",
+     "dibujoB": "🍎"
+    }
+   ],
+   "pista": "Piensa para qué usas cada parte.",
+   "explica": "Miras con eyes, hueles con nose, comes con mouth."
+  },
+  {
+   "id": "cara-6",
+   "tipo": "escoger",
+   "habilidad": "Seguir una orden",
+   "pregunta": "Oyes «Touch your head». ¿Qué tocas?",
+   "dibujos": [
+    "✋"
+   ],
+   "opciones": [
+    {
+     "voz": "Toes",
+     "dibujos": [
+      "🦶"
+     ]
+    },
+    {
+     "voz": "Knees",
+     "dibujos": [
+      "🦵"
+     ]
+    },
+    {
+     "voz": "Head",
+     "dibujos": [
+      "@head"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Está arriba, donde te pones el gorro.",
+   "explica": "Head es la cabeza."
+  },
+  {
+   "id": "cara-7",
+   "tipo": "escoger",
+   "habilidad": "Reconocer las rodillas",
+   "pregunta": "¿Cuál es «knees»?",
+   "opciones": [
+    {
+     "voz": "Shoulders",
+     "dibujos": [
+      "@shoulders"
+     ]
+    },
+    {
+     "voz": "Knees",
+     "dibujos": [
+      "@knees"
+     ]
+    },
+    {
+     "voz": "Head",
+     "dibujos": [
+      "@head"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Se doblan cuando te sientas.",
+   "explica": "Knees son las rodillas."
+  },
+  {
+   "id": "cara-8",
+   "tipo": "unir",
+   "habilidad": "Cantar señalando partes",
+   "pregunta": "Une cada parte con lo que te pones ahí.",
+   "parejas": [
+    {
+     "a": "Head",
+     "b": "The hat",
+     "dibujo": "@head",
+     "dibujoB": "🎩"
+    },
+    {
+     "a": "Toes",
+     "b": "The shoes",
+     "dibujo": "🦶",
+     "dibujoB": "👟"
+    },
+    {
+     "a": "Eyes",
+     "b": "The glasses",
+     "dibujo": "👀",
+     "dibujoB": "👓"
+    }
+   ],
+   "pista": "Canta la canción y toca tu cuerpo.",
+   "explica": "Cada palabra nombra una parte del cuerpo."
+  }
+ ]
+}

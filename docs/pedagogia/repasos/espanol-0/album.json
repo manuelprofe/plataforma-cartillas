@@ -1,0 +1,342 @@
+{
+ "tema": "album",
+ "palabras": [
+  {
+   "palabra": "el libro",
+   "que": "Es un conjunto de hojas unidas que trae cuentos y dibujos.",
+   "ejemplo": "La niña mira [el libro] rojo.",
+   "dibujos": [
+    "👧",
+    "📕"
+   ]
+  },
+  {
+   "palabra": "la portada",
+   "que": "Es la tapa de adelante donde ves el nombre del cuento.",
+   "ejemplo": "[La portada] del libro tiene un sol.",
+   "dibujos": [
+    "📘",
+    "☀"
+   ]
+  },
+  {
+   "palabra": "la página",
+   "que": "Es cada hoja que tiene dibujos para contar la historia.",
+   "ejemplo": "En [la página] hay una mariposa.",
+   "dibujos": [
+    "📄",
+    "🦋"
+   ]
+  },
+  {
+   "palabra": "el dibujo",
+   "que": "Es una imagen pintada que muestra lo que ocurre.",
+   "ejemplo": "Pinto [el dibujo] de una flor.",
+   "dibujos": [
+    "🖍",
+    "🖼",
+    "🌷"
+   ]
+  },
+  {
+   "palabra": "pasar la página",
+   "que": "Es voltear una hoja para descubrir qué sigue en el cuento.",
+   "ejemplo": "Con mi mano puedo [pasar la página].",
+   "dibujos": [
+    "✋",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "¿qué pasará?",
+   "que": "Es una pregunta para imaginar lo que viene después.",
+   "ejemplo": "Llega una nube gris: [¿qué pasará?]",
+   "dibujos": [
+    "☁",
+    "🤔"
+   ]
+  },
+  {
+   "palabra": "la lluvia",
+   "que": "Son gotas de agua que caen desde las nubes.",
+   "ejemplo": "[La lluvia] moja las hojas del árbol.",
+   "dibujos": [
+    "🌧",
+    "🍃",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "el paraguas",
+   "que": "Es un techo con mango que te cubre del agua.",
+   "ejemplo": "Abro [el paraguas] cuando caen gotas.",
+   "dibujos": [
+    "☔",
+    "💧"
+   ]
+  },
+  {
+   "palabra": "el arcoíris",
+   "que": "Es un arco de muchos colores que sale en el cielo.",
+   "ejemplo": "Después de la lluvia sale [el arcoíris].",
+   "dibujos": [
+    "🌧",
+    "🌈"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "alb-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la portada",
+   "pregunta": "¿Dónde ves un libro cerrado por su portada?",
+   "opciones": [
+    {
+     "voz": "El libro cerrado",
+     "dibujos": [
+      "📕"
+     ]
+    },
+    {
+     "voz": "El lápiz",
+     "dibujos": [
+      "✏"
+     ]
+    },
+    {
+     "voz": "La mochila",
+     "dibujos": [
+      "🎒"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca el objeto con tapa de color.",
+   "explica": "La portada es la tapa del libro cerrado."
+  },
+  {
+   "id": "alb-2",
+   "tipo": "escoger",
+   "habilidad": "Mirar los dibujos",
+   "pregunta": "¿Qué miras en el cuento sin leer?",
+   "dibujos": [
+    "📖"
+   ],
+   "opciones": [
+    {
+     "voz": "Un zapato",
+     "dibujos": [
+      "👞"
+     ]
+    },
+    {
+     "voz": "Los dibujos",
+     "dibujos": [
+      "🖼",
+      "🎨"
+     ]
+    },
+    {
+     "voz": "Un balón",
+     "dibujos": [
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Usas tus ojos para ver imágenes pintadas.",
+   "explica": "Los dibujos cuentan la historia del libro."
+  },
+  {
+   "id": "alb-3",
+   "tipo": "escoger",
+   "habilidad": "Leer la portada",
+   "pregunta": "Esta portada muestra el mar. ¿Quién sale?",
+   "dibujos": [
+    "📘",
+    "🌊"
+   ],
+   "opciones": [
+    {
+     "voz": "El león",
+     "dibujos": [
+      "🦁"
+     ]
+    },
+    {
+     "voz": "El pollo",
+     "dibujos": [
+      "🐔"
+     ]
+    },
+    {
+     "voz": "El pez",
+     "dibujos": [
+      "🐟"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa qué animal nada dentro del agua.",
+   "explica": "La portada con mar anuncia animales del agua."
+  },
+  {
+   "id": "alb-4",
+   "tipo": "unir",
+   "habilidad": "Imaginar cada cuento",
+   "pregunta": "Une cada portada con su personaje.",
+   "parejas": [
+    {
+     "a": "Portada de mar",
+     "dibujo": "🌊",
+     "b": "El pez",
+     "dibujoB": "🐟"
+    },
+    {
+     "a": "Portada de flores",
+     "dibujo": "🌸",
+     "b": "La abeja",
+     "dibujoB": "🐝"
+    },
+    {
+     "a": "Portada de cielo",
+     "dibujo": "☁",
+     "b": "El pájaro",
+     "dibujoB": "🐦"
+    }
+   ],
+   "pista": "Piensa dónde vive o vuela cada animal.",
+   "explica": "Cada dibujo de la portada da pistas."
+  },
+  {
+   "id": "alb-5",
+   "tipo": "escoger",
+   "habilidad": "Predecir qué pasará",
+   "pregunta": "Llegan nubes y cae lluvia. ¿Qué abres?",
+   "dibujos": [
+    "☁",
+    "🌧"
+   ],
+   "opciones": [
+    {
+     "voz": "El paraguas",
+     "dibujos": [
+      "☔"
+     ]
+    },
+    {
+     "voz": "Un regalo",
+     "dibujos": [
+      "🎁"
+     ]
+    },
+    {
+     "voz": "Una manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca algo que te cubre del agua.",
+   "explica": "Cuando llueve abrimos algo para no mojarnos."
+  },
+  {
+   "id": "alb-6",
+   "tipo": "escoger",
+   "habilidad": "Pasar la página",
+   "pregunta": "Terminaste esta página. ¿Qué haces ahora?",
+   "dibujos": [
+    "📖"
+   ],
+   "opciones": [
+    {
+     "voz": "Guardar el balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Pasar la página",
+     "dibujos": [
+      "👆",
+      "📄"
+     ]
+    },
+    {
+     "voz": "Comer helado",
+     "dibujos": [
+      "🍦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Usa tu dedo para ver la hoja siguiente.",
+   "explica": "Al voltear la hoja sigue la historia."
+  },
+  {
+   "id": "alb-7",
+   "tipo": "escoger",
+   "habilidad": "Anticipar el final",
+   "pregunta": "Es de noche y Coco bostezó. ¿Qué hará?",
+   "dibujos": [
+    "🧒",
+    "🌙",
+    "🥱"
+   ],
+   "opciones": [
+    {
+     "voz": "Montar bicicleta",
+     "dibujos": [
+      "🚲"
+     ]
+    },
+    {
+     "voz": "Jugar fútbol",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Ir a dormir",
+     "dibujos": [
+      "🛏",
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuando tienes sueño en la noche descansas.",
+   "explica": "De noche y con sueño toca descansar."
+  },
+  {
+   "id": "alb-8",
+   "tipo": "unir",
+   "habilidad": "Unir causa y efecto",
+   "pregunta": "Une cada escena con lo que sigue.",
+   "parejas": [
+    {
+     "a": "Lluvia y sol",
+     "dibujo": "🌧",
+     "b": "Sale el arcoíris",
+     "dibujoB": "🌈"
+    },
+    {
+     "a": "Semilla en tierra",
+     "dibujo": "🌱",
+     "b": "Crece un árbol",
+     "dibujoB": "🌳"
+    },
+    {
+     "a": "Un huevo",
+     "dibujo": "🥚",
+     "b": "Nace un pollito",
+     "dibujoB": "🐣"
+    }
+   ],
+   "pista": "Piensa qué cambia al pasar la hoja.",
+   "explica": "Los dibujos muestran qué viene después."
+  }
+ ]
+}

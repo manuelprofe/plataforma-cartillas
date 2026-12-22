@@ -1,0 +1,307 @@
+{
+ "tema": "puntuacion",
+ "palabras": [
+  {
+   "palabra": "coma",
+   "que": "Signo que separa elementos en una lista y marca pausas breves.",
+   "ejemplo": "Compré peras[,] uvas y mangos.",
+   "dibujos": [
+    "🍐",
+    "🍇",
+    "🥭"
+   ]
+  },
+  {
+   "palabra": "punto y coma",
+   "que": "Signo que une dos ideas relacionadas con pausa media.",
+   "ejemplo": "Llovió mucho[;] por eso el río creció.",
+   "dibujos": [
+    "🌧",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "dos puntos",
+   "que": "Signo que anuncia una lista o una cita textual.",
+   "ejemplo": "Traje tres frutas[:] manzana, pera y banano.",
+   "dibujos": [
+    "🍎",
+    "🍐",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "comillas",
+   "que": "Signos que encierran las palabras exactas de alguien.",
+   "ejemplo": "El abuelo dijo: [\"Toma tu sopa\".]",
+   "dibujos": [
+    "👴",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "té",
+   "que": "Bebida caliente de hojas que lleva tilde para diferenciarse.",
+   "ejemplo": "Quiero un [té] caliente con limón.",
+   "dibujos": [
+    "🍵",
+    "🍋"
+   ]
+  },
+  {
+   "palabra": "sí",
+   "que": "Palabra de afirmación que lleva tilde diacrítica.",
+   "ejemplo": "Ella dijo que [sí] adopta al perro.",
+   "dibujos": [
+    "👧",
+    "👍",
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "más",
+   "que": "Palabra de cantidad que lleva tilde para distinguirse.",
+   "ejemplo": "El niño quiere [más] manzanas rojas.",
+   "dibujos": [
+    "👦",
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "país",
+   "que": "Territorio con gobierno propio cuya vocal cerrada lleva tilde.",
+   "ejemplo": "Colombia es un [país] lleno de montañas.",
+   "dibujos": [
+    "🇨🇴",
+    "🏔"
+   ]
+  },
+  {
+   "palabra": "baúl",
+   "que": "Caja grande con tapa que lleva tilde por hiato.",
+   "ejemplo": "Guardo mi oso en el [baúl] de madera.",
+   "dibujos": [
+    "🧸",
+    "📦",
+    "🪵"
+   ]
+  },
+  {
+   "palabra": "río",
+   "que": "Corriente de agua dulce con tilde en la vocal débil.",
+   "ejemplo": "En el [río] nadan peces y tortugas.",
+   "dibujos": [
+    "🌊",
+    "🐟",
+    "🐢"
+   ]
+  },
+  {
+   "palabra": "María",
+   "que": "Nombre propio con hiato cuya vocal cerrada lleva tilde.",
+   "ejemplo": "[María] lee un libro en el parque.",
+   "dibujos": [
+    "👧",
+    "📖",
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "revisar",
+   "que": "Volver a leer un texto para corregir errores.",
+   "ejemplo": "Debes [revisar] tu texto con el esfero.",
+   "dibujos": [
+    "👀",
+    "📄",
+    "🖊"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "pun1",
+   "tipo": "escoger",
+   "habilidad": "Usar comas en listas",
+   "pregunta": "¿Cuál oración usa bien la coma?",
+   "dibujos": [
+    "🍞",
+    "🧀",
+    "🍇"
+   ],
+   "opciones": [
+    {
+     "texto": "Comí pan, queso y uva."
+    },
+    {
+     "texto": "Comí pan, queso, y uva."
+    },
+    {
+     "texto": "Comí, pan queso y uva."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Separa los elementos y no pongas antes de y.",
+   "explica": "La coma separa la lista sin ir antes de y."
+  },
+  {
+   "id": "pun2",
+   "tipo": "completar",
+   "habilidad": "Usar la tilde diacrítica",
+   "pregunta": "Completa con la palabra para la bebida.",
+   "frase": "En la tarde quiero tomar un ___ tibio.",
+   "dibujos": [
+    "🍵",
+    "🌅"
+   ],
+   "opciones": [
+    {
+     "texto": "te"
+    },
+    {
+     "texto": "té"
+    },
+    {
+     "texto": "tés"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuando nombra la infusión caliente, lleva tilde.",
+   "explica": "Té con tilde nombra la bebida; te sin tilde, no."
+  },
+  {
+   "id": "pun3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Formar palabras del tema",
+   "pregunta": "Arma los signos para citar palabras exactas.",
+   "dibujos": [
+    "🗣",
+    "💬",
+    "📝"
+   ],
+   "piezas": [
+    "co",
+    "mi",
+    "llas"
+   ],
+   "pista": "Se ponen al abrir y cerrar una cita textual.",
+   "explica": "Son signos que encierran lo que dijo otra persona."
+  },
+  {
+   "id": "pun4",
+   "tipo": "completar",
+   "habilidad": "Anunciar listas con signos",
+   "pregunta": "¿Qué signo anuncia esta lista de útiles?",
+   "frase": "Traje tres útiles___ lápiz, regla y libro.",
+   "dibujos": [
+    "✏",
+    "📏",
+    "📖"
+   ],
+   "opciones": [
+    {
+     "texto": ","
+    },
+    {
+     "texto": ";"
+    },
+    {
+     "texto": ":"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el signo que presenta una enumeración.",
+   "explica": "Los dos puntos se escriben justo antes de una lista."
+  },
+  {
+   "id": "pun5",
+   "tipo": "unir",
+   "habilidad": "Reconocer signos de puntuación",
+   "pregunta": "Une cada signo con el ejemplo adecuado.",
+   "parejas": [
+    {
+     "a": "Coma",
+     "dibujo": "🍐",
+     "b": "Pera, uva y mango."
+    },
+    {
+     "a": "Dos puntos",
+     "dibujo": "🍞",
+     "b": "Traje: pan y miel."
+    },
+    {
+     "a": "Comillas",
+     "dibujo": "👧",
+     "b": "Ana dijo \"hola\"."
+    }
+   ],
+   "pista": "Mira cuál enumera, cuál anuncia y cuál cita.",
+   "explica": "Cada signo cumple una función distinta al escribir."
+  },
+  {
+   "id": "pun6",
+   "tipo": "completar",
+   "habilidad": "Tildar palabras con hiato",
+   "pregunta": "Elige la palabra con hiato bien escrita.",
+   "frase": "Colombia es un ___ con muchos ríos.",
+   "dibujos": [
+    "🇨🇴",
+    "🌊"
+   ],
+   "opciones": [
+    {
+     "texto": "país"
+    },
+    {
+     "texto": "pais"
+    },
+    {
+     "texto": "páis"
+    }
+   ],
+   "correcta": 0,
+   "pista": "La vocal cerrada i suena fuerte y se separa.",
+   "explica": "La tilde en la i rompe el diptongo por hiato."
+  },
+  {
+   "id": "pun7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Formar palabras del tema",
+   "pregunta": "Arma la acción de corregir tu escrito.",
+   "dibujos": [
+    "🔍",
+    "📄",
+    "🖊"
+   ],
+   "piezas": [
+    "re",
+    "vi",
+    "sar"
+   ],
+   "pista": "Lo haces al terminar para mejorar tildes y signos.",
+   "explica": "Es volver a leer un texto para corregir errores."
+  },
+  {
+   "id": "pun8",
+   "tipo": "ordenar",
+   "habilidad": "Usar citas y tildes",
+   "pregunta": "Ordena esta cita con dos puntos y comillas.",
+   "dibujos": [
+    "👧",
+    "💬",
+    "📖"
+   ],
+   "piezas": [
+    "Ana",
+    "dijo:",
+    "\"Hoy",
+    "leo",
+    "más\"."
+   ],
+   "pista": "Primero nombra quién habla y luego abre la cita.",
+   "explica": "Los dos puntos y las comillas introducen la cita exacta."
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "tema": "rcbvf",
+ "palabras": [
+  {
+   "palabra": "rana",
+   "que": "Animal verde que salta y vive cerca del agua.",
+   "ejemplo": "La [rana] salta sobre una hoja.",
+   "dibujos": [
+    "🐸",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "carro",
+   "que": "Transporte de cuatro ruedas que lleva personas por la calle.",
+   "ejemplo": "El [carro] va por la carretera.",
+   "dibujos": [
+    "🚗",
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "casa",
+   "que": "Lugar con techo y paredes donde vive una familia.",
+   "ejemplo": "Mi [casa] tiene un árbol cerca.",
+   "dibujos": [
+    "🏠",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "boca",
+   "que": "Parte de la cara que sirve para comer y hablar.",
+   "ejemplo": "Abro la [boca] para comer manzana.",
+   "dibujos": [
+    "👄",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "vaca",
+   "que": "Animal grande de la finca que nos da leche.",
+   "ejemplo": "La [vaca] nos da leche rica.",
+   "dibujos": [
+    "🐄",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "foca",
+   "que": "Animal del mar con aletas que nada muy bien.",
+   "ejemplo": "La [foca] nada en el mar.",
+   "dibujos": [
+    "🦭",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "camisa",
+   "que": "Prenda de ropa con mangas que cubre el pecho.",
+   "ejemplo": "El niño usa una [camisa] limpia.",
+   "dibujos": [
+    "👦",
+    "👕"
+   ]
+  },
+  {
+   "palabra": "paloma",
+   "que": "Ave con alas suaves que vuela por parques y plazas.",
+   "ejemplo": "La [paloma] vuela bajo el sol.",
+   "dibujos": [
+    "🕊",
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "bicicleta",
+   "que": "Transporte de dos ruedas que avanza cuando pedaleas.",
+   "ejemplo": "La niña monta en su [bicicleta].",
+   "dibujos": [
+    "👧",
+    "🚲"
+   ]
+  },
+  {
+   "palabra": "caballo",
+   "que": "Animal grande de cuatro patas que corre muy rápido.",
+   "ejemplo": "El [caballo] come una manzana.",
+   "dibujos": [
+    "🐎",
+    "🍎"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "rcbvf-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sílaba inicial",
+   "pregunta": "¿Qué dibujo empieza con la sílaba ra?",
+   "opciones": [
+    {
+     "texto": "foca",
+     "dibujos": [
+      "🦭"
+     ]
+    },
+    {
+     "texto": "rana",
+     "dibujos": [
+      "🐸"
+     ]
+    },
+    {
+     "texto": "boca",
+     "dibujos": [
+      "👄"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Escucha el sonido fuerte al inicio.",
+   "explica": "Rana empieza con la sílaba ra."
+  },
+  {
+   "id": "rcbvf-2",
+   "tipo": "unir",
+   "habilidad": "Unir sílaba inicial",
+   "pregunta": "Une cada palabra con su primera sílaba.",
+   "parejas": [
+    {
+     "a": "Casa",
+     "dibujo": "🏠",
+     "b": "empieza por ca"
+    },
+    {
+     "a": "Boca",
+     "dibujo": "👄",
+     "b": "empieza por bo"
+    },
+    {
+     "a": "Foca",
+     "dibujo": "🦭",
+     "b": "empieza por fo"
+    }
+   ],
+   "pista": "Di cada nombre despacio y escucha el inicio.",
+   "explica": "Cada palabra comienza con esa primera sílaba."
+  },
+  {
+   "id": "rcbvf-3",
+   "tipo": "escoger",
+   "habilidad": "Contar tres sílabas",
+   "pregunta": "¿Cuál palabra tiene tres sílabas?",
+   "opciones": [
+    {
+     "texto": "rana",
+     "dibujos": [
+      "🐸"
+     ]
+    },
+    {
+     "texto": "vaca",
+     "dibujos": [
+      "🐄"
+     ]
+    },
+    {
+     "texto": "paloma",
+     "dibujos": [
+      "🕊"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Da una palma por cada golpe de voz.",
+   "explica": "Pa-lo-ma se divide en tres golpes de voz."
+  },
+  {
+   "id": "rcbvf-4",
+   "tipo": "completar",
+   "habilidad": "Escribir con v",
+   "pregunta": "Completa con la palabra bien escrita.",
+   "frase": "La ___ nos da leche.",
+   "dibujos": [
+    "🐄",
+    "🥛"
+   ],
+   "opciones": [
+    {
+     "texto": "vaca"
+    },
+    {
+     "texto": "baca"
+    },
+    {
+     "texto": "foca"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Su primera letra tiene punta hacia abajo.",
+   "explica": "Vaca se escribe con v al comienzo."
+  },
+  {
+   "id": "rcbvf-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "👕"
+   ],
+   "piezas": [
+    "ca",
+    "mi",
+    "sa"
+   ],
+   "pista": "Da tres palmas mientras dices el nombre.",
+   "explica": "Es una prenda de ropa con mangas."
+  },
+  {
+   "id": "rcbvf-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🕊"
+   ],
+   "piezas": [
+    "pa",
+    "lo",
+    "ma"
+   ],
+   "pista": "Escucha cada golpe de voz con tres palmas.",
+   "explica": "Es un ave que vuela por las plazas."
+  },
+  {
+   "id": "rcbvf-7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🐎"
+   ],
+   "piezas": [
+    "ca",
+    "ba",
+    "llo"
+   ],
+   "pista": "Su nombre tiene tres sílabas y corre rápido.",
+   "explica": "Es un animal fuerte de cuatro patas."
+  },
+  {
+   "id": "rcbvf-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena las palabras para formar la oración.",
+   "dibujos": [
+    "🚗"
+   ],
+   "piezas": [
+    "El",
+    "carro",
+    "va",
+    "rápido."
+   ],
+   "pista": "Empieza por la mayúscula y termina con punto.",
+   "explica": "Así la oración se lee con sentido completo."
+  }
+ ]
+}

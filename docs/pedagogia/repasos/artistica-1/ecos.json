@@ -1,0 +1,229 @@
+{
+ "tema": "ecos",
+ "palabras": [
+  {
+   "palabra": "eco rítmico",
+   "que": "Repetir exactamente los golpes que acabas de escuchar.",
+   "ejemplo": "Hago el [eco rítmico] de tus palmas.",
+   "dibujos": [
+    "👏",
+    "👂"
+   ]
+  },
+  {
+   "palabra": "suma rítmica",
+   "que": "Juntar golpes para saber cuántos son en total.",
+   "ejemplo": "Dos golpes y tres: [suma rítmica] de cinco.",
+   "dibujos": [
+    "🥁",
+    "👏"
+   ]
+  },
+  {
+   "palabra": "palmada sonora",
+   "que": "Golpe de las manos que se oye claro.",
+   "ejemplo": "Di una [palmada sonora].",
+   "dibujos": [
+    "👏"
+   ]
+  },
+  {
+   "palabra": "tambora del Catatumbo",
+   "que": "Tambor grande que marca el ritmo grave.",
+   "ejemplo": "Toco la [tambora del Catatumbo].",
+   "dibujos": [
+    "🥁"
+   ]
+  },
+  {
+   "palabra": "frase melódica",
+   "que": "Pedacito de una canción que se entiende completo.",
+   "ejemplo": "Canto una [frase melódica].",
+   "dibujos": [
+    "🎤",
+    "🎵"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ecos-1",
+   "tipo": "escoger",
+   "habilidad": "Responder con eco",
+   "pregunta": "Oyes dos palmadas. ¿Cuál es el eco?",
+   "opciones": [
+    {
+     "texto": "Tres palmadas",
+     "dibujos": [
+      "👏",
+      "👏",
+      "👏"
+     ]
+    },
+    {
+     "texto": "Dos palmadas",
+     "dibujos": [
+      "👏",
+      "👏"
+     ]
+    },
+    {
+     "texto": "Una palmada",
+     "dibujos": [
+      "👏"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "El eco repite igual, sin cambiar.",
+   "explica": "El eco tiene los mismos golpes."
+  },
+  {
+   "id": "ecos-2",
+   "tipo": "escoger",
+   "habilidad": "Sumar golpes",
+   "pregunta": "¿Cuántos golpes son 2 y 3?",
+   "dibujos": [
+    "🥁",
+    "🥁",
+    "👏",
+    "👏",
+    "👏"
+   ],
+   "opciones": [
+    {
+     "texto": "Cuatro"
+    },
+    {
+     "texto": "Seis"
+    },
+    {
+     "texto": "Cinco"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta primero dos y sigue contando tres.",
+   "explica": "Dos más tres son cinco golpes."
+  },
+  {
+   "id": "ecos-3",
+   "tipo": "completar",
+   "habilidad": "Sumar golpes",
+   "pregunta": "Completa la suma.",
+   "frase": "Un golpe más tres golpes son ___.",
+   "dibujos": [
+    "👏"
+   ],
+   "opciones": [
+    {
+     "texto": "cuatro"
+    },
+    {
+     "texto": "tres"
+    },
+    {
+     "texto": "cinco"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Usa tus dedos para contar.",
+   "explica": "Uno más tres son cuatro golpes."
+  },
+  {
+   "id": "ecos-4",
+   "tipo": "escoger",
+   "habilidad": "Escuchar antes de repetir",
+   "pregunta": "¿Qué haces antes de hacer el eco?",
+   "opciones": [
+    {
+     "texto": "Hablar fuerte"
+    },
+    {
+     "texto": "Escuchar callado"
+    },
+    {
+     "texto": "Salir a correr"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Sin oír no sabes qué repetir.",
+   "explica": "Primero se escucha y después se repite."
+  },
+  {
+   "id": "ecos-5",
+   "tipo": "unir",
+   "habilidad": "Unir suma y total",
+   "pregunta": "Une cada suma con su total.",
+   "parejas": [
+    {
+     "a": "1 y 1 golpes",
+     "dibujo": "👏",
+     "b": "2 golpes"
+    },
+    {
+     "a": "2 y 2 golpes",
+     "dibujo": "🥁",
+     "b": "4 golpes"
+    },
+    {
+     "a": "3 y 3 golpes",
+     "dibujo": "🎵",
+     "b": "6 golpes"
+    }
+   ],
+   "pista": "Cuenta todos los golpes juntos.",
+   "explica": "Sumar es juntar los golpes."
+  },
+  {
+   "id": "ecos-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🔊",
+    "🔊"
+   ],
+   "piezas": [
+    "e",
+    "co"
+   ],
+   "junto": true,
+   "pista": "Repite lo que dices en la montaña.",
+   "explica": "Sonido que se repite."
+  },
+  {
+   "id": "ecos-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🥁"
+   ],
+   "piezas": [
+    "tam",
+    "bo",
+    "ra"
+   ],
+   "junto": true,
+   "pista": "Se golpea y suena grave.",
+   "explica": "Tambor grande de sonido grave."
+  },
+  {
+   "id": "ecos-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el juego",
+   "pregunta": "Ordena el juego del eco.",
+   "dibujos": [
+    "👂",
+    "👏"
+   ],
+   "piezas": [
+    "Tú tocas,",
+    "yo escucho",
+    "y repito."
+   ],
+   "pista": "Alguien debe sonar antes de la respuesta.",
+   "explica": "El eco viene después de escuchar."
+  }
+ ]
+}

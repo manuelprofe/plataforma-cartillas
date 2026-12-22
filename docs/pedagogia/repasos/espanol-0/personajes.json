@@ -1,0 +1,343 @@
+{
+ "tema": "personajes",
+ "palabras": [
+  {
+   "palabra": "el cerdito",
+   "que": "Es un animal rosado que construye su hogar en el cuento.",
+   "ejemplo": "[El cerdito] lleva una manzana roja.",
+   "dibujos": [
+    "🐷",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "el lobo",
+   "que": "Es un animal peludo del bosque que sopla muy fuerte.",
+   "ejemplo": "[El lobo] camina entre los árboles.",
+   "dibujos": [
+    "🐺",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "la casa de paja",
+   "que": "Es un hogar hecho con tallos secos muy livianos.",
+   "ejemplo": "El viento mueve [la casa de paja].",
+   "dibujos": [
+    "🌬",
+    "🌾",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "la casa de madera",
+   "que": "Es un hogar armado con tablas y troncos de árbol.",
+   "ejemplo": "El cerdito arma [la casa de madera].",
+   "dibujos": [
+    "🐷",
+    "🪵",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "la casa de ladrillos",
+   "que": "Es un hogar muy firme hecho con bloques duros de barro.",
+   "ejemplo": "[La casa de ladrillos] no se cae.",
+   "dibujos": [
+    "🧱",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "el bosque",
+   "que": "Es un lugar lleno de árboles donde viven muchos animales.",
+   "ejemplo": "Los pájaros cantan en [el bosque].",
+   "dibujos": [
+    "🐦",
+    "🎵",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "el viento",
+   "que": "Es aire que se mueve fuerte y empuja las hojas.",
+   "ejemplo": "[El viento] hace volar las hojas.",
+   "dibujos": [
+    "🌬",
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "¿quién? ¿dónde?",
+   "que": "Son preguntas para saber qué personaje actúa y en qué lugar.",
+   "ejemplo": "Miro al lobo en el bosque: [¿quién? ¿dónde?]",
+   "dibujos": [
+    "👀",
+    "🐺",
+    "🌳"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "per-1",
+   "tipo": "escoger",
+   "habilidad": "Identificar personajes",
+   "pregunta": "Sopla fuerte contra las casas. ¿Quién es?",
+   "dibujos": [
+    "🌬",
+    "🏠"
+   ],
+   "opciones": [
+    {
+     "voz": "El lobo",
+     "dibujos": [
+      "🐺"
+     ]
+    },
+    {
+     "voz": "La tortuga",
+     "dibujos": [
+      "🐢"
+     ]
+    },
+    {
+     "voz": "El pez",
+     "dibujos": [
+      "🐟"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es un animal peludo que vive entre árboles.",
+   "explica": "El lobo es quien sopla las casas."
+  },
+  {
+   "id": "per-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer lugares",
+   "pregunta": "¿En qué lugar vive el lobo?",
+   "dibujos": [
+    "🐺"
+   ],
+   "opciones": [
+    {
+     "voz": "El mar",
+     "dibujos": [
+      "🌊"
+     ]
+    },
+    {
+     "voz": "El bosque",
+     "dibujos": [
+      "🌳",
+      "🌿"
+     ]
+    },
+    {
+     "voz": "La escuela",
+     "dibujos": [
+      "🏫"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca un lugar con mucha sombra verde.",
+   "explica": "El lobo del cuento vive en el bosque."
+  },
+  {
+   "id": "per-3",
+   "tipo": "escoger",
+   "habilidad": "Recordar materiales",
+   "pregunta": "El primer cerdito armó casa liviana. ¿De qué?",
+   "dibujos": [
+    "🐷",
+    "🏠"
+   ],
+   "opciones": [
+    {
+     "voz": "De madera",
+     "dibujos": [
+      "🪵"
+     ]
+    },
+    {
+     "voz": "De ladrillos",
+     "dibujos": [
+      "🧱"
+     ]
+    },
+    {
+     "voz": "De paja",
+     "dibujos": [
+      "🌾"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es amarilla y el viento la mueve fácil.",
+   "explica": "La primera casa era de paja liviana."
+  },
+  {
+   "id": "per-4",
+   "tipo": "unir",
+   "habilidad": "Unir quién y dónde",
+   "pregunta": "Une cada personaje con su lugar.",
+   "parejas": [
+    {
+     "a": "El lobo",
+     "dibujo": "🐺",
+     "b": "El bosque",
+     "dibujoB": "🌳"
+    },
+    {
+     "a": "El pez",
+     "dibujo": "🐟",
+     "b": "El mar",
+     "dibujoB": "🌊"
+    },
+    {
+     "a": "El pajarito",
+     "dibujo": "🐦",
+     "b": "El nido",
+     "dibujoB": "🪹"
+    }
+   ],
+   "pista": "Piensa dónde duerme o pasea cada animal.",
+   "explica": "Cada personaje tiene un lugar donde vive."
+  },
+  {
+   "id": "per-5",
+   "tipo": "escoger",
+   "habilidad": "Contar qué pasó",
+   "pregunta": "El viento sopla muy fuerte. ¿Qué vuela?",
+   "dibujos": [
+    "🌬"
+   ],
+   "opciones": [
+    {
+     "voz": "La casa de paja",
+     "dibujos": [
+      "🌾",
+      "🏠"
+     ]
+    },
+    {
+     "voz": "La casa de ladrillos",
+     "dibujos": [
+      "🧱",
+      "🏠"
+     ]
+    },
+    {
+     "voz": "La montaña",
+     "dibujos": [
+      "🏔"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa qué hogar pesa menos y es liviano.",
+   "explica": "El viento levanta la casa de paja."
+  },
+  {
+   "id": "per-6",
+   "tipo": "escoger",
+   "habilidad": "Identificar el final",
+   "pregunta": "Los cerditos se salvan juntos. ¿En qué casa?",
+   "dibujos": [
+    "🐷",
+    "🐷",
+    "🐷"
+   ],
+   "opciones": [
+    {
+     "voz": "Casa de paja",
+     "dibujos": [
+      "🌾",
+      "🏠"
+     ]
+    },
+    {
+     "voz": "Casa de ladrillos",
+     "dibujos": [
+      "🧱",
+      "🏠"
+     ]
+    },
+    {
+     "voz": "Casa de madera",
+     "dibujos": [
+      "🪵",
+      "🏠"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cuál aguanta el soplo fuerte.",
+   "explica": "Los ladrillos son duros y no se caen."
+  },
+  {
+   "id": "per-7",
+   "tipo": "escoger",
+   "habilidad": "Ordenar tres escenas",
+   "pregunta": "Primero paja, luego madera. ¿Qué casa sigue?",
+   "dibujos": [
+    "🌾",
+    "🪵"
+   ],
+   "opciones": [
+    {
+     "voz": "Una carpa",
+     "dibujos": [
+      "🎪"
+     ]
+    },
+    {
+     "voz": "Un barco",
+     "dibujos": [
+      "🚣"
+     ]
+    },
+    {
+     "voz": "Casa de ladrillos",
+     "dibujos": [
+      "🧱",
+      "🏠"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el material más duro de los tres.",
+   "explica": "Al final arman la casa más firme."
+  },
+  {
+   "id": "per-8",
+   "tipo": "unir",
+   "habilidad": "Relacionar escenas",
+   "pregunta": "Une cada personaje con lo que hace.",
+   "parejas": [
+    {
+     "a": "El lobo",
+     "dibujo": "🐺",
+     "b": "Sopla fuerte",
+     "dibujoB": "🌬"
+    },
+    {
+     "a": "El cerdito",
+     "dibujo": "🐷",
+     "b": "Pone ladrillos",
+     "dibujoB": "🧱"
+    },
+    {
+     "a": "La gallina",
+     "dibujo": "🐔",
+     "b": "Come maíz",
+     "dibujoB": "🌽"
+    }
+   ],
+   "pista": "Recuerda qué acción hace cada animal.",
+   "explica": "Cada personaje cumple una acción distinta."
+  }
+ ]
+}

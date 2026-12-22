@@ -1,0 +1,280 @@
+{
+ "tema": "habitats",
+ "palabras": [
+  {
+   "palabra": "forest",
+   "que": "Es el bosque, con muchos árboles y animales.",
+   "ejemplo": "Monkeys live in the [forest].",
+   "ejemploEs": "Los micos viven en el bosque.",
+   "dibujos": [
+    "🐒",
+    "🌳",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "sea",
+   "que": "Es el mar, con agua salada y olas.",
+   "ejemplo": "The whale lives in the [sea].",
+   "ejemploEs": "La ballena vive en el mar.",
+   "dibujos": [
+    "🐋",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "river",
+   "que": "Es el río, agua dulce que corre.",
+   "ejemplo": "Fish swim in the [river].",
+   "ejemploEs": "Los peces nadan en el río.",
+   "dibujos": [
+    "🐟",
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "house",
+   "que": "Es la casa, donde vives con tu familia.",
+   "ejemplo": "The cat is in the [house].",
+   "ejemploEs": "El gato está en la casa.",
+   "dibujos": [
+    "🐈",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "fly",
+   "que": "Significa volar, moverse por el aire con alas.",
+   "ejemplo": "Birds can [fly].",
+   "ejemploEs": "Los pájaros pueden volar.",
+   "dibujos": [
+    "🐦",
+    "☁"
+   ]
+  },
+  {
+   "palabra": "swim",
+   "que": "Significa nadar, moverse dentro del agua.",
+   "ejemplo": "A duck can [swim].",
+   "ejemploEs": "Un pato puede nadar.",
+   "dibujos": [
+    "🦆",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "run",
+   "que": "Significa correr, moverse muy rápido con las patas.",
+   "ejemplo": "Horses can [run] fast.",
+   "ejemploEs": "Los caballos pueden correr rápido.",
+   "dibujos": [
+    "🐎",
+    "💨"
+   ]
+  },
+  {
+   "palabra": "jump",
+   "que": "Significa saltar, impulsarse para subir del suelo.",
+   "ejemplo": "Frogs can [jump].",
+   "ejemploEs": "Las ranas pueden saltar.",
+   "dibujos": [
+    "🐸"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "habitats-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el río",
+   "pregunta": "¿Cuál es «river»?",
+   "opciones": [
+    {
+     "texto": "River",
+     "dibujos": [
+      "🏞"
+     ]
+    },
+    {
+     "texto": "Forest",
+     "dibujos": [
+      "🌳",
+      "🌳"
+     ]
+    },
+    {
+     "texto": "House",
+     "dibujos": [
+      "🏠"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es agua que corre entre orillas.",
+   "explica": "River es río."
+  },
+  {
+   "id": "habitats-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el bosque",
+   "pregunta": "¿Cuál es «forest»?",
+   "opciones": [
+    {
+     "texto": "Sea",
+     "dibujos": [
+      "🌊"
+     ]
+    },
+    {
+     "texto": "House",
+     "dibujos": [
+      "🏠"
+     ]
+    },
+    {
+     "texto": "Forest",
+     "dibujos": [
+      "🌳",
+      "🌳",
+      "🌳"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Allí hay árboles por todas partes.",
+   "explica": "Forest es bosque."
+  },
+  {
+   "id": "habitats-3",
+   "tipo": "completar",
+   "habilidad": "Acción del pez",
+   "pregunta": "Completa: ¿qué hace un pez?",
+   "dibujos": [
+    "🐟"
+   ],
+   "frase": "A fish can ___.",
+   "opciones": [
+    {
+     "texto": "fly"
+    },
+    {
+     "texto": "swim"
+    },
+    {
+     "texto": "run"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Lo hace con sus aletas.",
+   "explica": "Swim significa nadar."
+  },
+  {
+   "id": "habitats-4",
+   "tipo": "completar",
+   "habilidad": "Negar una acción",
+   "pregunta": "Completa: el perro no tiene alas.",
+   "dibujos": [
+    "🐕"
+   ],
+   "frase": "A dog can't ___.",
+   "opciones": [
+    {
+     "texto": "fly"
+    },
+    {
+     "texto": "run"
+    },
+    {
+     "texto": "jump"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en lo que hacen las aves.",
+   "explica": "Un perro no puede volar."
+  },
+  {
+   "id": "habitats-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar jump",
+   "pregunta": "Arma la palabra que significa saltar.",
+   "dibujos": [
+    "🐸"
+   ],
+   "piezas": [
+    "j",
+    "u",
+    "m",
+    "p"
+   ],
+   "junto": true,
+   "pista": "Empieza con la letra de «juice».",
+   "explica": "Jump es saltar."
+  },
+  {
+   "id": "habitats-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar qué puede hacer",
+   "pregunta": "Ordena: «Un pájaro puede volar».",
+   "dibujos": [
+    "🐦"
+   ],
+   "piezas": [
+    "A",
+    "bird",
+    "can",
+    "fly."
+   ],
+   "pista": "Primero el animal, luego la capacidad.",
+   "explica": "A bird can fly."
+  },
+  {
+   "id": "habitats-7",
+   "tipo": "unir",
+   "habilidad": "Animal y hábitat",
+   "pregunta": "Une cada animal con su hogar.",
+   "parejas": [
+    {
+     "a": "Whale",
+     "b": "Sea",
+     "dibujo": "🐋"
+    },
+    {
+     "a": "Monkey",
+     "b": "Forest",
+     "dibujo": "🐒"
+    },
+    {
+     "a": "Pet cat",
+     "b": "House",
+     "dibujo": "🐈"
+    }
+   ],
+   "pista": "Piensa dónde vive cada uno.",
+   "explica": "Cada animal tiene su hábitat."
+  },
+  {
+   "id": "habitats-8",
+   "tipo": "escoger",
+   "habilidad": "Cuidar los hábitats",
+   "pregunta": "¿Qué frase cuida el río?",
+   "dibujos": [
+    "🏞",
+    "🐟"
+   ],
+   "opciones": [
+    {
+     "texto": "Throw trash in it."
+    },
+    {
+     "texto": "Fish can fly."
+    },
+    {
+     "texto": "Don't litter the river."
+    }
+   ],
+   "correcta": 2,
+   "pista": "La basura daña a los peces.",
+   "explica": "No botar basura protege el río."
+  }
+ ]
+}

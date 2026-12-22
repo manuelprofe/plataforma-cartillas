@@ -1,0 +1,289 @@
+{
+ "tema": "rondas",
+ "palabras": [
+  {
+   "palabra": "ronda",
+   "que": "Juego de cantar y moverse en grupo, tomados de las manos.",
+   "ejemplo": "Jugamos una [ronda] en el patio.",
+   "dibujos": [
+    "🧑‍🤝‍🧑",
+    "🎵"
+   ]
+  },
+  {
+   "palabra": "círculo",
+   "que": "Figura redonda que no tiene esquinas.",
+   "ejemplo": "La pelota se ve como un [círculo].",
+   "dibujos": [
+    "⚽",
+    "⭕"
+   ]
+  },
+  {
+   "palabra": "paso",
+   "que": "Cada movimiento de un pie al caminar o bailar.",
+   "ejemplo": "Doy un [paso] con mi pie.",
+   "dibujos": [
+    "🦶"
+   ]
+  },
+  {
+   "palabra": "adelante y atrás",
+   "que": "Ir hacia el frente y luego volver.",
+   "ejemplo": "Camino [adelante y atrás] en el patio.",
+   "dibujos": [
+    "🚶",
+    "↕"
+   ]
+  },
+  {
+   "palabra": "secuencia",
+   "que": "Cosas que pasan en orden, una después de otra.",
+   "ejemplo": "Hago la [secuencia]: salto y aplaudo.",
+   "dibujos": [
+    "🤸",
+    "👏"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "rondas-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el círculo",
+   "pregunta": "¿Qué forma tiene una ronda?",
+   "opciones": [
+    {
+     "voz": "Círculo",
+     "dibujos": [
+      "⭕"
+     ]
+    },
+    {
+     "voz": "Cuadrado",
+     "dibujos": [
+      "🟦"
+     ]
+    },
+    {
+     "voz": "Triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Los niños giran como una rueda.",
+   "explica": "En la ronda todos forman un círculo."
+  },
+  {
+   "id": "rondas-2",
+   "tipo": "escoger",
+   "habilidad": "Cosas redondas",
+   "pregunta": "¿Cuál cosa es redonda?",
+   "opciones": [
+    {
+     "voz": "La caja",
+     "dibujos": [
+      "📦"
+     ]
+    },
+    {
+     "voz": "El balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "El libro",
+     "dibujos": [
+      "📕"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Puede rodar por el piso.",
+   "explica": "El balón es redondo y rueda."
+  },
+  {
+   "id": "rondas-3",
+   "tipo": "escoger",
+   "habilidad": "Dar la mano",
+   "pregunta": "¿Cómo se unen los niños en ronda?",
+   "opciones": [
+    {
+     "voz": "Acostados a dormir",
+     "dibujos": [
+      "😴"
+     ]
+    },
+    {
+     "voz": "Cada uno leyendo",
+     "dibujos": [
+      "📖"
+     ]
+    },
+    {
+     "voz": "Tomados de las manos",
+     "dibujos": [
+      "🧑‍🤝‍🧑"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Así nadie se sale del juego.",
+   "explica": "Las manos unidas forman la ronda."
+  },
+  {
+   "id": "rondas-4",
+   "tipo": "escoger",
+   "habilidad": "Seguir la secuencia",
+   "pregunta": "Sigue: salto, palmada, salto, ¿y?",
+   "dibujos": [
+    "🤸",
+    "👏",
+    "🤸"
+   ],
+   "opciones": [
+    {
+     "voz": "Palmada",
+     "dibujos": [
+      "👏"
+     ]
+    },
+    {
+     "voz": "Dormir",
+     "dibujos": [
+      "😴"
+     ]
+    },
+    {
+     "voz": "Comer",
+     "dibujos": [
+      "🍽"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira qué va después de cada salto.",
+   "explica": "Después del salto siempre viene la palmada."
+  },
+  {
+   "id": "rondas-5",
+   "tipo": "unir",
+   "habilidad": "Unir movimiento y dibujo",
+   "pregunta": "Une cada orden con su movimiento.",
+   "parejas": [
+    {
+     "a": "Salta",
+     "dibujo": "⬆",
+     "b": "Niño saltando",
+     "dibujoB": "🤸"
+    },
+    {
+     "a": "Camina",
+     "dibujo": "🚶",
+     "b": "Los pies",
+     "dibujoB": "👣"
+    },
+    {
+     "a": "Aplaude",
+     "dibujo": "🎵",
+     "b": "Las palmas",
+     "dibujoB": "👏"
+    }
+   ],
+   "pista": "Haz cada orden con tu cuerpo.",
+   "explica": "Cada orden pide un movimiento distinto."
+  },
+  {
+   "id": "rondas-6",
+   "tipo": "escoger",
+   "habilidad": "Orientación adelante atrás",
+   "pregunta": "¿Cuál flecha señala hacia arriba?",
+   "opciones": [
+    {
+     "voz": "Flecha hacia abajo",
+     "dibujos": [
+      "⬇"
+     ]
+    },
+    {
+     "voz": "Flecha hacia arriba",
+     "dibujos": [
+      "⬆"
+     ]
+    },
+    {
+     "voz": "Flecha hacia un lado",
+     "dibujos": [
+      "➡"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Señala el cielo con tu dedo.",
+   "explica": "Esa flecha apunta hacia el cielo."
+  },
+  {
+   "id": "rondas-7",
+   "tipo": "escoger",
+   "habilidad": "Contar pasos",
+   "pregunta": "Cada pie es un paso. ¿Cuál muestra dos?",
+   "opciones": [
+    {
+     "voz": "Tres pies",
+     "dibujos": [
+      "🦶",
+      "🦶",
+      "🦶"
+     ]
+    },
+    {
+     "voz": "Un pie",
+     "dibujos": [
+      "🦶"
+     ]
+    },
+    {
+     "voz": "Dos pies",
+     "dibujos": [
+      "🦶",
+      "🦶"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta los pies con tu dedo.",
+   "explica": "Dos pies marcan dos pasos."
+  },
+  {
+   "id": "rondas-8",
+   "tipo": "unir",
+   "habilidad": "Unir patrón igual",
+   "pregunta": "Une las secuencias que son iguales.",
+   "parejas": [
+    {
+     "a": "Palmada y salto",
+     "dibujo": "👏",
+     "b": "Aplaudir y brincar",
+     "dibujoB": "🤸"
+    },
+    {
+     "a": "Vuelta y palmada",
+     "dibujo": "🔄",
+     "b": "Girar y aplaudir",
+     "dibujoB": "👏"
+    },
+    {
+     "a": "Salto y vuelta",
+     "dibujo": "⬆",
+     "b": "Brincar y girar",
+     "dibujoB": "🔄"
+    }
+   ],
+   "pista": "Escucha qué va primero y qué después.",
+   "explica": "Las parejas tienen el mismo orden."
+  }
+ ]
+}

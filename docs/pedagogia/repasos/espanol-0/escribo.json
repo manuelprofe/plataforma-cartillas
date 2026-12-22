@@ -1,0 +1,326 @@
+{
+ "tema": "escribo",
+ "palabras": [
+  {
+   "palabra": "escribir",
+   "que": "Es hacer rayas o letras para contar una idea.",
+   "ejemplo": "Uso el lápiz para [escribir] en la hoja.",
+   "dibujos": [
+    "✏",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "mi nombre",
+   "que": "Es la palabra especial con la que te llaman todos.",
+   "ejemplo": "Marco mi cuaderno con [mi nombre].",
+   "dibujos": [
+    "📓",
+    "🔤"
+   ]
+  },
+  {
+   "palabra": "mi mensaje",
+   "que": "Es una idea corta que le dejas a otra persona.",
+   "ejemplo": "Dejo [mi mensaje] de cariño para mamá.",
+   "dibujos": [
+    "📝",
+    "❤",
+    "👩"
+   ]
+  },
+  {
+   "palabra": "mi carta",
+   "que": "Es un papel escrito que envías a alguien querido.",
+   "ejemplo": "Guardo [mi carta] para mi abuelo.",
+   "dibujos": [
+    "✉",
+    "👴"
+   ]
+  },
+  {
+   "palabra": "mi invitación",
+   "que": "Es la tarjeta que haces para llamar amigos a celebrar.",
+   "ejemplo": "Dibujo globos en [mi invitación] de fiesta.",
+   "dibujos": [
+    "🎈",
+    "💌",
+    "🎉"
+   ]
+  },
+  {
+   "palabra": "mi lista",
+   "que": "Es la hoja donde anotas lo que vas a pedir.",
+   "ejemplo": "Anoto leche y pan en [mi lista].",
+   "dibujos": [
+    "🥛",
+    "🍞",
+    "📋"
+   ]
+  },
+  {
+   "palabra": "leer a otros",
+   "que": "Es contar en voz alta lo que pusiste en papel.",
+   "ejemplo": "Me gusta [leer a otros] niños mi cuento.",
+   "dibujos": [
+    "🗣",
+    "👧",
+    "👦",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "el lápiz",
+   "que": "Es una herramienta de madera que pinta rayas y letras.",
+   "ejemplo": "Tomo [el lápiz] y dibujo una estrella.",
+   "dibujos": [
+    "✏",
+    "⭐"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "esc1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer útiles para escribir",
+   "pregunta": "¿Qué usamos para escribir en una hoja?",
+   "dibujos": [
+    "📄"
+   ],
+   "pista": "Tiene punta y deja marcas en papel.",
+   "explica": "Usamos el lápiz para trazar rayas y letras.",
+   "opciones": [
+    {
+     "voz": "El lápiz",
+     "dibujos": [
+      "✏"
+     ]
+    },
+    {
+     "voz": "La manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "voz": "El zapato",
+     "dibujos": [
+      "👟"
+     ]
+    }
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "esc2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la invitación",
+   "pregunta": "¿Qué texto haces para invitar a tu fiesta?",
+   "pista": "Avisa el día y la hora a tus amigos.",
+   "explica": "La invitación cuenta cuándo vienes a celebrar.",
+   "opciones": [
+    {
+     "voz": "Un aviso de pare",
+     "dibujos": [
+      "🛑"
+     ]
+    },
+    {
+     "voz": "Mi invitación",
+     "dibujos": [
+      "💌",
+      "🎈"
+     ]
+    },
+    {
+     "voz": "Una escoba",
+     "dibujos": [
+      "🧹"
+     ]
+    }
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "esc3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la lista",
+   "pregunta": "¿Qué escribes para no olvidar las compras?",
+   "pista": "Anotas todo antes de salir a la tienda.",
+   "explica": "Tu lista recuerda todo lo que necesitas traer.",
+   "opciones": [
+    {
+     "voz": "Un balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Un globo",
+     "dibujos": [
+      "🎈"
+     ]
+    },
+    {
+     "voz": "Mi lista",
+     "dibujos": [
+      "📋",
+      "🍞"
+     ]
+    }
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "esc4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la carta",
+   "pregunta": "¿Qué texto mandas a alguien que vive lejos?",
+   "pista": "Lleva tus dibujos y palabras hasta otra casa.",
+   "explica": "La carta lleva tus palabras a quienes quieres.",
+   "opciones": [
+    {
+     "voz": "Mi carta",
+     "dibujos": [
+      "✉"
+     ]
+    },
+    {
+     "voz": "La pelota",
+     "dibujos": [
+      "🏀"
+     ]
+    },
+    {
+     "voz": "El tambor",
+     "dibujos": [
+      "🥁"
+     ]
+    }
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "esc5",
+   "tipo": "unir",
+   "habilidad": "Relacionar textos escritos",
+   "pregunta": "Une lo que escribes con su uso.",
+   "pista": "Piensa para qué haces cada papel escrito.",
+   "explica": "Cada escrito que haces tiene un propósito claro.",
+   "parejas": [
+    {
+     "a": "Mi invitación",
+     "dibujo": "💌",
+     "b": "Celebrar cumpleaños",
+     "dibujoB": "🎂"
+    },
+    {
+     "a": "Mi lista",
+     "dibujo": "📋",
+     "b": "Comprar comida",
+     "dibujoB": "🛒"
+    },
+    {
+     "a": "Mi carta",
+     "dibujo": "✉",
+     "b": "Saludar lejos",
+     "dibujoB": "👴"
+    }
+   ]
+  },
+  {
+   "id": "esc6",
+   "tipo": "escoger",
+   "habilidad": "Marcar con tu nombre",
+   "pregunta": "¿Qué escribes en tu dibujo para marcarlo?",
+   "dibujos": [
+    "🖼"
+   ],
+   "pista": "Así todos saben que ese trabajo es tuyo.",
+   "explica": "Poner tu nombre muestra que tú lo hiciste.",
+   "opciones": [
+    {
+     "voz": "El sol",
+     "dibujos": [
+      "☀"
+     ]
+    },
+    {
+     "voz": "Mi nombre",
+     "dibujos": [
+      "🔤",
+      "👧"
+     ]
+    },
+    {
+     "voz": "Una sopa",
+     "dibujos": [
+      "🍲"
+     ]
+    }
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "esc7",
+   "tipo": "escoger",
+   "habilidad": "Leer escritos a otros",
+   "pregunta": "Ya escribiste tu cuento. ¿Cómo lo compartes?",
+   "pista": "Usas tu voz para que tus amigos oigan.",
+   "explica": "Puedes leer en voz alta lo que escribiste.",
+   "opciones": [
+    {
+     "voz": "Esconder la hoja",
+     "dibujos": [
+      "🙈",
+      "📄"
+     ]
+    },
+    {
+     "voz": "Dormir encima",
+     "dibujos": [
+      "😴",
+      "📄"
+     ]
+    },
+    {
+     "voz": "Leerlo en voz alta",
+     "dibujos": [
+      "🗣",
+      "📄"
+     ]
+    }
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "esc8",
+   "tipo": "unir",
+   "habilidad": "Elegir qué escribir hoy",
+   "pregunta": "Une cada idea con lo que escribirías.",
+   "pista": "Escoge el mejor texto para cada ocasión.",
+   "explica": "Puedes escribir a tu manera para comunicarte.",
+   "parejas": [
+    {
+     "a": "Decir te quiero",
+     "dibujo": "❤",
+     "b": "Mi mensaje",
+     "dibujoB": "📝"
+    },
+    {
+     "a": "Marcar mi maleta",
+     "dibujo": "🎒",
+     "b": "Mi nombre",
+     "dibujoB": "🔤"
+    },
+    {
+     "a": "Hacer una fiesta",
+     "dibujo": "🎉",
+     "b": "Mi invitación",
+     "dibujoB": "💌"
+    }
+   ]
+  }
+ ]
+}

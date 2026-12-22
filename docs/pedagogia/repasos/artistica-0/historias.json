@@ -1,0 +1,287 @@
+{
+ "tema": "historias",
+ "palabras": [
+  {
+   "palabra": "historia",
+   "que": "Lo que pasa a unos personajes, contado en orden.",
+   "ejemplo": "Mamá me cuenta una [historia].",
+   "dibujos": [
+    "👩",
+    "📖",
+    "👦"
+   ]
+  },
+  {
+   "palabra": "títere",
+   "que": "Muñeco que mueves con la mano para que actúe.",
+   "ejemplo": "Mi [títere] de conejo saluda.",
+   "dibujos": [
+    "🐰",
+    "👋"
+   ]
+  },
+  {
+   "palabra": "escenario",
+   "que": "El lugar donde se presenta la obra.",
+   "ejemplo": "El títere sale al [escenario].",
+   "dibujos": [
+    "🎪"
+   ]
+  },
+  {
+   "palabra": "inicio",
+   "que": "La primera parte, cuando algo empieza.",
+   "ejemplo": "En el [inicio], el conejo camina.",
+   "dibujos": [
+    "🐇"
+   ]
+  },
+  {
+   "palabra": "final",
+   "que": "La última parte, cuando todo termina.",
+   "ejemplo": "En el [final], todos sonríen.",
+   "dibujos": [
+    "😄",
+    "😄"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "histor-1",
+   "tipo": "escoger",
+   "habilidad": "Saber quién escucha",
+   "pregunta": "Cuentan un cuento. ¿Qué usas para oír?",
+   "opciones": [
+    {
+     "voz": "Los zapatos",
+     "dibujos": [
+      "👞"
+     ]
+    },
+    {
+     "voz": "La nariz",
+     "dibujos": [
+      "👃"
+     ]
+    },
+    {
+     "voz": "Las orejas",
+     "dibujos": [
+      "👂"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Con ellas entran las palabras.",
+   "explica": "Escuchamos la historia con las orejas."
+  },
+  {
+   "id": "histor-2",
+   "tipo": "escoger",
+   "habilidad": "Ordenar el día",
+   "pregunta": "¿Qué pasa al inicio de la mañana?",
+   "opciones": [
+    {
+     "voz": "Sale el sol",
+     "dibujos": [
+      "🌅"
+     ]
+    },
+    {
+     "voz": "Sale la luna",
+     "dibujos": [
+      "🌙"
+     ]
+    },
+    {
+     "voz": "Nos vamos a dormir",
+     "dibujos": [
+      "🛏"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es lo primero antes de desayunar.",
+   "explica": "La mañana empieza cuando sale el sol."
+  },
+  {
+   "id": "histor-3",
+   "tipo": "escoger",
+   "habilidad": "Identificar el final",
+   "pregunta": "¿Qué pasa al final del cumpleaños?",
+   "opciones": [
+    {
+     "voz": "El pastel está entero",
+     "dibujos": [
+      "🎂"
+     ]
+    },
+    {
+     "voz": "Queda el plato vacío",
+     "dibujos": [
+      "🍽"
+     ]
+    },
+    {
+     "voz": "Se compran las bombas",
+     "dibujos": [
+      "🛒",
+      "🎈"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué queda cuando todos comieron.",
+   "explica": "Al final ya no queda pastel."
+  },
+  {
+   "id": "histor-4",
+   "tipo": "escoger",
+   "habilidad": "Elegir un personaje",
+   "pregunta": "¿Quién puede ser un personaje animal?",
+   "opciones": [
+    {
+     "voz": "Una puerta",
+     "dibujos": [
+      "🚪"
+     ]
+    },
+    {
+     "voz": "Una silla",
+     "dibujos": [
+      "🪑"
+     ]
+    },
+    {
+     "voz": "Un conejo",
+     "dibujos": [
+      "🐰"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca un ser que camine y salte.",
+   "explica": "El conejo puede actuar en el cuento."
+  },
+  {
+   "id": "histor-5",
+   "tipo": "unir",
+   "habilidad": "Unir inicio y final",
+   "pregunta": "Une cómo empieza y cómo termina.",
+   "parejas": [
+    {
+     "a": "Una semilla",
+     "dibujo": "🌱",
+     "b": "Un árbol",
+     "dibujoB": "🌳"
+    },
+    {
+     "a": "Un huevo",
+     "dibujo": "🥚",
+     "b": "Un pollito",
+     "dibujoB": "🐥"
+    },
+    {
+     "a": "Masa cruda",
+     "dibujo": "🥣",
+     "b": "Pan horneado",
+     "dibujoB": "🍞"
+    }
+   ],
+   "pista": "Piensa en qué se convierte cada uno.",
+   "explica": "Cada cosa cambia del inicio al final."
+  },
+  {
+   "id": "histor-6",
+   "tipo": "escoger",
+   "habilidad": "Orden de acciones",
+   "pregunta": "Primero siembro. ¿Qué pasa después?",
+   "dibujos": [
+    "🌱"
+   ],
+   "opciones": [
+    {
+     "voz": "Riego la planta",
+     "dibujos": [
+      "🚿",
+      "🌱"
+     ]
+    },
+    {
+     "voz": "Como la fruta",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Corto el árbol grande",
+     "dibujos": [
+      "🪓",
+      "🌳"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "La semilla necesita algo para crecer.",
+   "explica": "Después de sembrar toca regar."
+  },
+  {
+   "id": "histor-7",
+   "tipo": "escoger",
+   "habilidad": "Responder al personaje",
+   "pregunta": "El títere dice hola. ¿Qué respondes?",
+   "opciones": [
+    {
+     "voz": "Te duermes",
+     "dibujos": [
+      "😴"
+     ]
+    },
+    {
+     "voz": "Saludas con la mano",
+     "dibujos": [
+      "👋"
+     ]
+    },
+    {
+     "voz": "Te tapas los ojos",
+     "dibujos": [
+      "🙈"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Haz lo mismo que hizo contigo.",
+   "explica": "Un saludo se responde saludando."
+  },
+  {
+   "id": "histor-8",
+   "tipo": "unir",
+   "habilidad": "Unir personaje y lugar",
+   "pregunta": "Une cada personaje con su casa.",
+   "parejas": [
+    {
+     "a": "El pez",
+     "dibujo": "🐟",
+     "b": "El agua",
+     "dibujoB": "🌊"
+    },
+    {
+     "a": "El pájaro",
+     "dibujo": "🐦",
+     "b": "El nido",
+     "dibujoB": "🪹"
+    },
+    {
+     "a": "El perro",
+     "dibujo": "🐕",
+     "b": "La casa",
+     "dibujoB": "🏠"
+    }
+   ],
+   "pista": "Piensa dónde descansa cada uno.",
+   "explica": "Cada personaje vive en un lugar."
+  }
+ ]
+}

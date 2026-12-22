@@ -1,0 +1,358 @@
+{
+ "tema": "repartir",
+ "palabras": [
+  {
+   "palabra": "repartir",
+   "que": "Dar cosas una por una a cada persona.",
+   "ejemplo": "Voy a [repartir] galletas.",
+   "dibujos": [
+    "🍪",
+    "🍪",
+    "👫"
+   ]
+  },
+  {
+   "palabra": "igual",
+   "que": "Cuando todos tienen la misma cantidad.",
+   "ejemplo": "Cada niño recibe [igual].",
+   "dibujos": [
+    "👦",
+    "🍎",
+    "👧",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "galleta",
+   "que": "Dulce de harina, casi siempre redondo.",
+   "ejemplo": "Me comí una [galleta].",
+   "dibujos": [
+    "🍪"
+   ]
+  },
+  {
+   "palabra": "plato",
+   "que": "Sirve para poner la comida.",
+   "ejemplo": "El pan va en el [plato].",
+   "dibujos": [
+    "🍞",
+    "🍽"
+   ]
+  },
+  {
+   "palabra": "niño",
+   "que": "Un muchacho pequeño como tú.",
+   "ejemplo": "El [niño] come un banano.",
+   "dibujos": [
+    "👦",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "niña",
+   "que": "Una muchacha pequeña como tú.",
+   "ejemplo": "La [niña] come una pera.",
+   "dibujos": [
+    "👧",
+    "🍐"
+   ]
+  },
+  {
+   "palabra": "cuento",
+   "que": "Historia que alguien cuenta.",
+   "ejemplo": "Leo un [cuento] de un dragón.",
+   "dibujos": [
+    "📖",
+    "🐉"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "repar-1",
+   "tipo": "escoger",
+   "habilidad": "Ver partes iguales",
+   "pregunta": "¿Dónde cada niño tiene lo mismo?",
+   "opciones": [
+    {
+     "voz": "Dos para el niño",
+     "dibujos": [
+      "👦",
+      "🍪",
+      "🍪",
+      "👧"
+     ]
+    },
+    {
+     "voz": "Una galleta cada uno",
+     "dibujos": [
+      "👦",
+      "🍪",
+      "👧",
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Dos para la niña",
+     "dibujos": [
+      "👦",
+      "👧",
+      "🍪",
+      "🍪"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta lo que hay junto a cada niño.",
+   "explica": "Los dos tienen una galleta."
+  },
+  {
+   "id": "repar-2",
+   "tipo": "escoger",
+   "habilidad": "Repartir entre dos",
+   "pregunta": "Dos galletas para dos niños. ¿Cuántas?",
+   "dibujos": [
+    "🍪",
+    "🍪",
+    "👫"
+   ],
+   "opciones": [
+    {
+     "voz": "Una galleta",
+     "dibujos": [
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Dos galletas",
+     "dibujos": [
+      "🍪",
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Tres galletas",
+     "dibujos": [
+      "🍪",
+      "🍪",
+      "🍪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Da una a cada uno, por turnos.",
+   "explica": "A cada uno le toca una."
+  },
+  {
+   "id": "repar-3",
+   "tipo": "escoger",
+   "habilidad": "Repartir cuatro",
+   "pregunta": "Cuatro manzanas para dos. ¿Cuántas cada uno?",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "🍎",
+    "🍎",
+    "👫"
+   ],
+   "opciones": [
+    {
+     "voz": "Cuatro manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎",
+      "🍎",
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Una manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    },
+    {
+     "voz": "Dos manzanas",
+     "dibujos": [
+      "🍎",
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Una para ti, una para mí.",
+   "explica": "Cuatro entre dos da dos."
+  },
+  {
+   "id": "repar-4",
+   "tipo": "escoger",
+   "habilidad": "Repartir seis",
+   "pregunta": "Seis galletas para tres. ¿Cuántas cada uno?",
+   "dibujos": [
+    "🍽",
+    "🍽",
+    "🍽"
+   ],
+   "opciones": [
+    {
+     "voz": "Dos galletas",
+     "dibujos": [
+      "🍪",
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Tres galletas",
+     "dibujos": [
+      "🍪",
+      "🍪",
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Una galleta",
+     "dibujos": [
+      "🍪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Reparte de una en una en tres platos.",
+   "explica": "Seis entre tres da dos."
+  },
+  {
+   "id": "repar-5",
+   "tipo": "escoger",
+   "habilidad": "Repartir entre tres",
+   "pregunta": "Tres bananos para tres. ¿Cuántos cada uno?",
+   "dibujos": [
+    "🍌",
+    "🍌",
+    "🍌"
+   ],
+   "opciones": [
+    {
+     "voz": "Tres bananos",
+     "dibujos": [
+      "🍌",
+      "🍌",
+      "🍌"
+     ]
+    },
+    {
+     "voz": "Dos bananos",
+     "dibujos": [
+      "🍌",
+      "🍌"
+     ]
+    },
+    {
+     "voz": "Un banano",
+     "dibujos": [
+      "🍌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Entrega uno a cada persona.",
+   "explica": "A cada uno le toca uno."
+  },
+  {
+   "id": "repar-6",
+   "tipo": "unir",
+   "habilidad": "Uno para cada uno",
+   "pregunta": "Une cada quien con lo suyo.",
+   "parejas": [
+    {
+     "a": "El gato",
+     "dibujo": "🐈",
+     "b": "La leche",
+     "dibujoB": "🥛"
+    },
+    {
+     "a": "El conejo",
+     "dibujo": "🐇",
+     "b": "La zanahoria",
+     "dibujoB": "🥕"
+    },
+    {
+     "a": "El mico",
+     "dibujo": "🐒",
+     "b": "El banano",
+     "dibujoB": "🍌"
+    }
+   ],
+   "pista": "Cada animal come una cosa distinta.",
+   "explica": "A cada uno le damos lo suyo."
+  },
+  {
+   "id": "repar-7",
+   "tipo": "escoger",
+   "habilidad": "Repartir entre cuatro",
+   "pregunta": "Ocho galletas para cuatro. ¿Cuántas cada uno?",
+   "dibujos": [
+    "🧒",
+    "🧒",
+    "🧒",
+    "🧒"
+   ],
+   "opciones": [
+    {
+     "voz": "Cuatro galletas",
+     "dibujos": [
+      "🍪",
+      "🍪",
+      "🍪",
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Tres galletas",
+     "dibujos": [
+      "🍪",
+      "🍪",
+      "🍪"
+     ]
+    },
+    {
+     "voz": "Dos galletas",
+     "dibujos": [
+      "🍪",
+      "🍪"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Da vueltas repartiendo hasta acabar.",
+   "explica": "Ocho entre cuatro da dos."
+  },
+  {
+   "id": "repar-8",
+   "tipo": "unir",
+   "habilidad": "Contar el cuento",
+   "pregunta": "Une cada reparto con su resultado.",
+   "parejas": [
+    {
+     "a": "Dos panes, dos niños",
+     "dibujo": "👫",
+     "b": "Uno para cada uno",
+     "dibujoB": "☝"
+    },
+    {
+     "a": "Seis peras, tres niños",
+     "dibujo": "🍐",
+     "b": "Dos para cada uno",
+     "dibujoB": "✌"
+    },
+    {
+     "a": "Diez, para dos niños",
+     "dibujo": "🔟",
+     "b": "Cinco cada uno",
+     "dibujoB": "🖐"
+    }
+   ],
+   "pista": "Imagina los platos y reparte.",
+   "explica": "En cada reparto todos reciben igual."
+  }
+ ]
+}

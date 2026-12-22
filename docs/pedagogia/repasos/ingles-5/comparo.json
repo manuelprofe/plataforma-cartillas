@@ -1,0 +1,277 @@
+{
+ "tema": "comparo",
+ "palabras": [
+  {
+   "palabra": "city",
+   "que": "Es la ciudad.",
+   "ejemplo": "Cúcuta is a big [city].",
+   "ejemploEs": "Cúcuta es una ciudad grande.",
+   "dibujos": [
+    "🏙"
+   ]
+  },
+  {
+   "palabra": "town",
+   "que": "Es el pueblo, más pequeño que una ciudad.",
+   "ejemplo": "My aunt lives in a [town].",
+   "ejemploEs": "Mi tía vive en un pueblo.",
+   "dibujos": [
+    "👩",
+    "🏘"
+   ]
+  },
+  {
+   "palabra": "country",
+   "que": "Es el campo, o también un país.",
+   "ejemplo": "Cows live in the [country].",
+   "ejemploEs": "Las vacas viven en el campo.",
+   "dibujos": [
+    "🐄",
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "tourist",
+   "que": "Es el turista, quien visita un lugar para conocerlo.",
+   "ejemplo": "The [tourist] takes photos.",
+   "ejemploEs": "El turista toma fotos.",
+   "dibujos": [
+    "🧳",
+    "📷"
+   ]
+  },
+  {
+   "palabra": "big",
+   "que": "Significa grande.",
+   "ejemplo": "The stadium is [big].",
+   "ejemploEs": "El estadio es grande.",
+   "dibujos": [
+    "🏟"
+   ]
+  },
+  {
+   "palabra": "small",
+   "que": "Significa pequeño.",
+   "ejemplo": "My house is [small].",
+   "ejemploEs": "Mi casa es pequeña.",
+   "dibujos": [
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "clean",
+   "que": "Significa limpio.",
+   "ejemplo": "The park is [clean].",
+   "ejemploEs": "El parque está limpio.",
+   "dibujos": [
+    "✨",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "dirty",
+   "que": "Significa sucio.",
+   "ejemplo": "The river is [dirty].",
+   "ejemploEs": "El río está sucio.",
+   "dibujos": [
+    "🏞",
+    "🗑"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "comparo-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la ciudad",
+   "pregunta": "¿Cuál es «city»?",
+   "opciones": [
+    {
+     "texto": "Country",
+     "dibujos": [
+      "🏞"
+     ]
+    },
+    {
+     "texto": "Tourist",
+     "dibujos": [
+      "🧳"
+     ]
+    },
+    {
+     "texto": "City",
+     "dibujos": [
+      "🏙"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Tiene muchos edificios altos.",
+   "explica": "City es ciudad."
+  },
+  {
+   "id": "comparo-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sucio",
+   "pregunta": "¿Qué significa «dirty»?",
+   "opciones": [
+    {
+     "texto": "Limpio",
+     "dibujos": [
+      "✨"
+     ]
+    },
+    {
+     "texto": "Sucio",
+     "dibujos": [
+      "🗑"
+     ]
+    },
+    {
+     "texto": "Grande",
+     "dibujos": [
+      "🐘"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es lo contrario de clean.",
+   "explica": "Dirty es sucio."
+  },
+  {
+   "id": "comparo-3",
+   "tipo": "completar",
+   "habilidad": "Comparar tamaños",
+   "pregunta": "Completa: la ciudad es mayor que el pueblo.",
+   "dibujos": [
+    "🏙",
+    "🏘"
+   ],
+   "frase": "A city is ___ than a town.",
+   "opciones": [
+    {
+     "texto": "bigger"
+    },
+    {
+     "texto": "big"
+    },
+    {
+     "texto": "biger"
+    }
+   ],
+   "correcta": 0,
+   "pista": "A «big» se le dobla la última letra.",
+   "explica": "Bigger than: más grande que."
+  },
+  {
+   "id": "comparo-4",
+   "tipo": "completar",
+   "habilidad": "Comparar limpieza",
+   "pregunta": "Completa: el campo tiene menos basura.",
+   "dibujos": [
+    "🏞",
+    "🏙"
+   ],
+   "frase": "The country is ___ than the city.",
+   "opciones": [
+    {
+     "texto": "clean"
+    },
+    {
+     "texto": "more clean"
+    },
+    {
+     "texto": "cleaner"
+    }
+   ],
+   "correcta": 2,
+   "pista": "El adjetivo corto termina en «er».",
+   "explica": "Cleaner than: más limpio que."
+  },
+  {
+   "id": "comparo-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar town",
+   "pregunta": "Arma la palabra para «pueblo».",
+   "dibujos": [
+    "🏘"
+   ],
+   "piezas": [
+    "t",
+    "o",
+    "w",
+    "n"
+   ],
+   "junto": true,
+   "pista": "Empieza como «two».",
+   "explica": "Town es pueblo."
+  },
+  {
+   "id": "comparo-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una comparación",
+   "pregunta": "Ordena: «Cúcuta es más grande que Los Patios».",
+   "dibujos": [
+    "🏙",
+    "🏘"
+   ],
+   "piezas": [
+    "Cúcuta",
+    "is",
+    "bigger than",
+    "Los Patios."
+   ],
+   "pista": "Primero el lugar mayor.",
+   "explica": "Cúcuta is bigger than Los Patios."
+  },
+  {
+   "id": "comparo-7",
+   "tipo": "unir",
+   "habilidad": "Unir contrarios",
+   "pregunta": "Une cada adjetivo con su contrario.",
+   "parejas": [
+    {
+     "a": "big",
+     "b": "small",
+     "dibujo": "🐘"
+    },
+    {
+     "a": "clean",
+     "b": "dirty",
+     "dibujo": "✨"
+    },
+    {
+     "a": "old",
+     "b": "new",
+     "dibujo": "🏺"
+    }
+   ],
+   "pista": "Piensa en la idea opuesta.",
+   "explica": "Big y small, clean y dirty se oponen."
+  },
+  {
+   "id": "comparo-8",
+   "tipo": "escoger",
+   "habilidad": "Comparar animales",
+   "pregunta": "¿Cuál comparación es verdadera?",
+   "dibujos": [
+    "🐘",
+    "🐈"
+   ],
+   "opciones": [
+    {
+     "texto": "A cat is bigger."
+    },
+    {
+     "texto": "An elephant is bigger."
+    },
+    {
+     "texto": "They are the same size."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Imagina los dos animales juntos.",
+   "explica": "El elefante es más grande que el gato."
+  }
+ ]
+}

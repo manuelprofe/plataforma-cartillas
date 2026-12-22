@@ -1,0 +1,335 @@
+{
+ "tema": "animales",
+ "palabras": [
+  {
+   "palabra": "dog",
+   "que": "Es un perro, el animal que ladra y cuida la casa.",
+   "ejemplo": "The [dog] can run.",
+   "ejemploEs": "El perro puede correr.",
+   "dibujos": [
+    "🐕",
+    "🏃"
+   ]
+  },
+  {
+   "palabra": "cat",
+   "que": "Es un gato, el animal que maúlla.",
+   "ejemplo": "The [cat] is sleeping.",
+   "ejemploEs": "El gato está durmiendo.",
+   "dibujos": [
+    "🐈",
+    "💤"
+   ]
+  },
+  {
+   "palabra": "cow",
+   "que": "Es una vaca, el animal que nos da leche.",
+   "ejemplo": "The [cow] gives milk.",
+   "ejemploEs": "La vaca da leche.",
+   "dibujos": [
+    "🐄",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "goat",
+   "que": "Es una cabra, con cuernos y barbita.",
+   "ejemplo": "The [goat] eats grass.",
+   "ejemploEs": "La cabra come pasto.",
+   "dibujos": [
+    "🐐",
+    "🌿"
+   ]
+  },
+  {
+   "palabra": "donkey",
+   "que": "Es un burro, de orejas largas, que lleva carga.",
+   "ejemplo": "The [donkey] carries a box.",
+   "ejemploEs": "El burro carga una caja.",
+   "dibujos": [
+    "🫏",
+    "📦"
+   ]
+  },
+  {
+   "palabra": "monkey",
+   "que": "Es un mico, el animal que trepa los árboles.",
+   "ejemplo": "The [monkey] likes bananas.",
+   "ejemploEs": "Al mico le gustan los bananos.",
+   "dibujos": [
+    "🐒",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "parrot",
+   "que": "Es un loro, un ave de colores que puede volar.",
+   "ejemplo": "The [parrot] is green.",
+   "ejemploEs": "El loro es verde.",
+   "dibujos": [
+    "🦜",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "snake",
+   "que": "Es una culebra, sin patas, que se arrastra.",
+   "ejemplo": "The [snake] can't fly.",
+   "ejemploEs": "La culebra no puede volar.",
+   "dibujos": [
+    "🐍"
+   ]
+  },
+  {
+   "palabra": "jaguar",
+   "que": "Es un jaguar, un gato grande con manchas.",
+   "ejemplo": "The [jaguar] can run fast.",
+   "ejemploEs": "El jaguar puede correr rápido.",
+   "dibujos": [
+    "🐆",
+    "💨"
+   ]
+  },
+  {
+   "palabra": "turtle",
+   "que": "Es una tortuga, que lleva un caparazón y camina despacio.",
+   "ejemplo": "The [turtle] is slow.",
+   "ejemploEs": "La tortuga es lenta.",
+   "dibujos": [
+    "🐢"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "animales-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el perro",
+   "pregunta": "¿Cuál es «dog»?",
+   "opciones": [
+    {
+     "voz": "Dog",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "voz": "Cat",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "voz": "Cow",
+     "dibujos": [
+      "🐄"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es el que hace «woof».",
+   "explica": "Dog es el perro."
+  },
+  {
+   "id": "animales-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la vaca",
+   "pregunta": "¿Cuál es «cow»?",
+   "opciones": [
+    {
+     "voz": "Goat",
+     "dibujos": [
+      "🐐"
+     ]
+    },
+    {
+     "voz": "Donkey",
+     "dibujos": [
+      "🫏"
+     ]
+    },
+    {
+     "voz": "Cow",
+     "dibujos": [
+      "🐄"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el que hace «moo».",
+   "explica": "Cow es la vaca."
+  },
+  {
+   "id": "animales-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el mico",
+   "pregunta": "¿Cuál es «monkey»?",
+   "opciones": [
+    {
+     "voz": "Jaguar",
+     "dibujos": [
+      "🐆"
+     ]
+    },
+    {
+     "voz": "Monkey",
+     "dibujos": [
+      "🐒"
+     ]
+    },
+    {
+     "voz": "Parrot",
+     "dibujos": [
+      "🦜"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Le encanta trepar y comer bananos.",
+   "explica": "Monkey es el mico."
+  },
+  {
+   "id": "animales-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la culebra",
+   "pregunta": "¿Cuál es «snake»?",
+   "opciones": [
+    {
+     "voz": "Snake",
+     "dibujos": [
+      "🐍"
+     ]
+    },
+    {
+     "voz": "Turtle",
+     "dibujos": [
+      "🐢"
+     ]
+    },
+    {
+     "voz": "Cat",
+     "dibujos": [
+      "🐈"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "No tiene patas y se arrastra.",
+   "explica": "Snake es la culebra."
+  },
+  {
+   "id": "animales-5",
+   "tipo": "escoger",
+   "habilidad": "Saber quién vuela",
+   "pregunta": "¿Cuál animal «can fly»?",
+   "opciones": [
+    {
+     "voz": "Snake",
+     "dibujos": [
+      "🐍"
+     ]
+    },
+    {
+     "voz": "Turtle",
+     "dibujos": [
+      "🐢"
+     ]
+    },
+    {
+     "voz": "Parrot",
+     "dibujos": [
+      "🦜"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el que tiene alas.",
+   "explica": "El loro puede volar."
+  },
+  {
+   "id": "animales-6",
+   "tipo": "escoger",
+   "habilidad": "Reconocer un sonido",
+   "pregunta": "Oyes «Meow!». ¿Quién es?",
+   "opciones": [
+    {
+     "voz": "Dog",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "voz": "Cat",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "voz": "Cow",
+     "dibujos": [
+      "🐄"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa quién ronronea en la casa.",
+   "explica": "El gato dice meow."
+  },
+  {
+   "id": "animales-7",
+   "tipo": "unir",
+   "habilidad": "Animales oídos",
+   "pregunta": "Une cada animal con lo que le gusta.",
+   "parejas": [
+    {
+     "a": "Goat",
+     "b": "The leaf",
+     "dibujo": "🐐",
+     "dibujoB": "🌿"
+    },
+    {
+     "a": "Turtle",
+     "b": "The sea",
+     "dibujo": "🐢",
+     "dibujoB": "🌊"
+    },
+    {
+     "a": "Jaguar",
+     "b": "The tree",
+     "dibujo": "🐆",
+     "dibujoB": "🌳"
+    }
+   ],
+   "pista": "Escucha el nombre antes de unir.",
+   "explica": "Cada animal tiene su nombre."
+  },
+  {
+   "id": "animales-8",
+   "tipo": "unir",
+   "habilidad": "Animal y alimento",
+   "pregunta": "Une cada animal con su comida.",
+   "parejas": [
+    {
+     "a": "Monkey",
+     "b": "The banana",
+     "dibujo": "🐒",
+     "dibujoB": "🍌"
+    },
+    {
+     "a": "Cat",
+     "b": "The fish",
+     "dibujo": "🐈",
+     "dibujoB": "🐟"
+    },
+    {
+     "a": "Cow",
+     "b": "The grass",
+     "dibujo": "🐄",
+     "dibujoB": "🌿"
+    }
+   ],
+   "pista": "Piensa qué le gusta comer a cada uno.",
+   "explica": "Cada animal busca su alimento."
+  }
+ ]
+}

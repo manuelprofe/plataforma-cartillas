@@ -1,0 +1,215 @@
+{
+ "tema": "arquitectura",
+ "palabras": [
+  {
+   "palabra": "desarrollo plano",
+   "que": "Figura extendida que al doblarla forma un cuerpo.",
+   "ejemplo": "Doblo el [desarrollo plano] y sale una caja.",
+   "dibujos": [
+    "📄",
+    "📦"
+   ]
+  },
+  {
+   "palabra": "fachada a escala",
+   "que": "Dibujo del frente de una casa, reducido con proporción.",
+   "ejemplo": "Dibujo la [fachada a escala] de mi casa.",
+   "dibujos": [
+    "🏠",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "prisma rectangular",
+   "que": "Cuerpo con seis caras rectangulares, como una caja.",
+   "ejemplo": "La caja es un [prisma rectangular].",
+   "dibujos": [
+    "📦"
+   ]
+  },
+  {
+   "palabra": "área superficial",
+   "que": "Suma de las áreas de todas las caras.",
+   "ejemplo": "Pinto el [área superficial] de la caja.",
+   "dibujos": [
+    "📦",
+    "🎨"
+   ]
+  },
+  {
+   "palabra": "bahareque tradicional",
+   "que": "Construcción antigua de madera, caña y barro.",
+   "ejemplo": "La casa es de [bahareque tradicional].",
+   "dibujos": [
+    "🏡"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "arquit-1",
+   "tipo": "escoger",
+   "habilidad": "Contar caras",
+   "pregunta": "¿Cuántas caras tiene una caja?",
+   "dibujos": [
+    "📦"
+   ],
+   "opciones": [
+    {
+     "texto": "Cuatro"
+    },
+    {
+     "texto": "Ocho"
+    },
+    {
+     "texto": "Seis"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta tapa, base y lados.",
+   "explica": "El prisma rectangular tiene seis caras."
+  },
+  {
+   "id": "arquit-2",
+   "tipo": "escoger",
+   "habilidad": "Contar vértices",
+   "pregunta": "¿Cuántas esquinas tiene una caja?",
+   "dibujos": [
+    "📦"
+   ],
+   "opciones": [
+    {
+     "texto": "Ocho"
+    },
+    {
+     "texto": "Seis"
+    },
+    {
+     "texto": "Doce"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta arriba y abajo por separado.",
+   "explica": "Cuatro arriba y cuatro abajo."
+  },
+  {
+   "id": "arquit-3",
+   "tipo": "completar",
+   "habilidad": "Entender la escala",
+   "pregunta": "Completa la frase.",
+   "frase": "Si 1 cm vale 1 m, 3 cm valen ___.",
+   "dibujos": [
+    "📏"
+   ],
+   "opciones": [
+    {
+     "texto": "30 m"
+    },
+    {
+     "texto": "3 m"
+    },
+    {
+     "texto": "1 m"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cada centímetro representa un metro.",
+   "explica": "Tres centímetros representan tres metros."
+  },
+  {
+   "id": "arquit-4",
+   "tipo": "escoger",
+   "habilidad": "Sumar el área",
+   "pregunta": "Un cubo tiene caras de área 4. ¿Total?",
+   "opciones": [
+    {
+     "texto": "16"
+    },
+    {
+     "texto": "10"
+    },
+    {
+     "texto": "24"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Recuerda cuántas caras tiene.",
+   "explica": "Seis caras por cuatro da veinticuatro."
+  },
+  {
+   "id": "arquit-5",
+   "tipo": "unir",
+   "habilidad": "Unir cuerpo y parte",
+   "pregunta": "Une cada parte de la casa.",
+   "parejas": [
+    {
+     "a": "Paredes",
+     "dibujo": "🧱",
+     "b": "Prisma"
+    },
+    {
+     "a": "Techo en punta",
+     "dibujo": "🔺",
+     "b": "Pirámide"
+    },
+    {
+     "a": "Columna redonda",
+     "dibujo": "🕯",
+     "b": "Cilindro"
+    }
+   ],
+   "pista": "Mira la forma de cada parte.",
+   "explica": "La casa combina cuerpos geométricos."
+  },
+  {
+   "id": "arquit-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🪵"
+   ],
+   "piezas": [
+    "ma",
+    "de",
+    "ra"
+   ],
+   "junto": true,
+   "pista": "Sale del tronco de los árboles.",
+   "explica": "Material que dan los árboles."
+  },
+  {
+   "id": "arquit-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🏠"
+   ],
+   "piezas": [
+    "te",
+    "cho"
+   ],
+   "junto": true,
+   "pista": "Cubre la casa por arriba.",
+   "explica": "Parte superior que protege de la lluvia."
+  },
+  {
+   "id": "arquit-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la maqueta",
+   "pregunta": "Ordena cómo armas la casa de papel.",
+   "dibujos": [
+    "✂"
+   ],
+   "piezas": [
+    "Dibujo,",
+    "recorto,",
+    "doblo",
+    "y pego."
+   ],
+   "pista": "No se puede cortar lo que no existe.",
+   "explica": "El pegante fija las caras ya dobladas."
+  }
+ ]
+}

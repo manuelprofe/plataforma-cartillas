@@ -1,0 +1,279 @@
+{
+ "tema": "sombras",
+ "palabras": [
+  {
+   "palabra": "sombra",
+   "que": "La figura oscura que aparece cuando algo tapa la luz.",
+   "ejemplo": "Mi mano hace [sombra] con la luz.",
+   "dibujos": [
+    "✋",
+    "💡"
+   ]
+  },
+  {
+   "palabra": "personaje",
+   "que": "Alguien que aparece en un cuento o en una obra.",
+   "ejemplo": "El [personaje] del mago usa sombrero.",
+   "dibujos": [
+    "🧙",
+    "🎩"
+   ]
+  },
+  {
+   "palabra": "gesto",
+   "que": "Movimiento de la cara o las manos que dice algo.",
+   "ejemplo": "Saludar con la mano es un [gesto].",
+   "dibujos": [
+    "👋"
+   ]
+  },
+  {
+   "palabra": "máscara",
+   "que": "Algo que te pones en la cara para ser otro.",
+   "ejemplo": "Me pongo una [máscara] de tigre.",
+   "dibujos": [
+    "🎭"
+   ]
+  },
+  {
+   "palabra": "silueta",
+   "que": "El borde de una figura toda oscura, sin detalles.",
+   "ejemplo": "Veo la [silueta] de un gato.",
+   "dibujos": [
+    "🐈"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "sombra-1",
+   "tipo": "escoger",
+   "habilidad": "Hacer una sombra",
+   "pregunta": "¿Qué necesitas para hacer sombras?",
+   "opciones": [
+    {
+     "voz": "Un helado",
+     "dibujos": [
+      "🍦"
+     ]
+    },
+    {
+     "voz": "Una luz",
+     "dibujos": [
+      "💡"
+     ]
+    },
+    {
+     "voz": "Una cuchara",
+     "dibujos": [
+      "🥣"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Sin ella todo queda oscuro.",
+   "explica": "La luz permite que se forme la sombra."
+  },
+  {
+   "id": "sombra-2",
+   "tipo": "escoger",
+   "habilidad": "Gesto de alegría",
+   "pregunta": "¿Cuál cara está alegre?",
+   "opciones": [
+    {
+     "voz": "Cara que llora",
+     "dibujos": [
+      "😢"
+     ]
+    },
+    {
+     "voz": "Cara brava",
+     "dibujos": [
+      "😠"
+     ]
+    },
+    {
+     "voz": "Cara que sonríe",
+     "dibujos": [
+      "😄"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca la boca hacia arriba.",
+   "explica": "La sonrisa muestra alegría."
+  },
+  {
+   "id": "sombra-3",
+   "tipo": "escoger",
+   "habilidad": "Gesto de sorpresa",
+   "pregunta": "Ves algo raro. ¿Qué cara pones?",
+   "opciones": [
+    {
+     "voz": "Cara de sorpresa",
+     "dibujos": [
+      "😮"
+     ]
+    },
+    {
+     "voz": "Cara de sueño",
+     "dibujos": [
+      "😴"
+     ]
+    },
+    {
+     "voz": "Cara de enfermo",
+     "dibujos": [
+      "🤒"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "La boca se abre muy redonda.",
+   "explica": "La boca abierta muestra sorpresa."
+  },
+  {
+   "id": "sombra-4",
+   "tipo": "escoger",
+   "habilidad": "Imitar un animal",
+   "pregunta": "¿Quién camina lento y muy pesado?",
+   "opciones": [
+    {
+     "voz": "La mariposa",
+     "dibujos": [
+      "🦋"
+     ]
+    },
+    {
+     "voz": "El oso",
+     "dibujos": [
+      "🐻"
+     ]
+    },
+    {
+     "voz": "El ratón",
+     "dibujos": [
+      "🐭"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es grande y tiene mucho peso.",
+   "explica": "El oso es grande y pesado."
+  },
+  {
+   "id": "sombra-5",
+   "tipo": "unir",
+   "habilidad": "Unir animal y movimiento",
+   "pregunta": "Une cada animal con cómo se mueve.",
+   "parejas": [
+    {
+     "a": "El conejo",
+     "dibujo": "🐇",
+     "b": "Salta",
+     "dibujoB": "🤸"
+    },
+    {
+     "a": "El pez",
+     "dibujo": "🐟",
+     "b": "Nada",
+     "dibujoB": "🌊"
+    },
+    {
+     "a": "El pájaro",
+     "dibujo": "🐦",
+     "b": "Vuela",
+     "dibujoB": "☁"
+    }
+   ],
+   "pista": "Imita a cada uno con tu cuerpo.",
+   "explica": "Cada animal se mueve de una forma."
+  },
+  {
+   "id": "sombra-6",
+   "tipo": "escoger",
+   "habilidad": "Voz del personaje",
+   "pregunta": "¿Quién hablaría con voz muy gruesa?",
+   "opciones": [
+    {
+     "voz": "Un pollito",
+     "dibujos": [
+      "🐥"
+     ]
+    },
+    {
+     "voz": "Un ratoncito",
+     "dibujos": [
+      "🐭"
+     ]
+    },
+    {
+     "voz": "Un oso grande",
+     "dibujos": [
+      "🐻"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Los cuerpos grandes suenan más graves.",
+   "explica": "Un oso grande imita mejor la voz gruesa."
+  },
+  {
+   "id": "sombra-7",
+   "tipo": "escoger",
+   "habilidad": "Transformarse en otro",
+   "pregunta": "¿Qué te pones para ser otro?",
+   "opciones": [
+    {
+     "voz": "Una máscara",
+     "dibujos": [
+      "🎭"
+     ]
+    },
+    {
+     "voz": "Un zapato",
+     "dibujos": [
+      "👟"
+     ]
+    },
+    {
+     "voz": "Una cuchara",
+     "dibujos": [
+      "🥣"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Va sobre tu cara.",
+   "explica": "La máscara cambia tu cara en la obra."
+  },
+  {
+   "id": "sombra-8",
+   "tipo": "unir",
+   "habilidad": "Unir cara y emoción",
+   "pregunta": "Une cada momento con su cara.",
+   "parejas": [
+    {
+     "a": "Un regalo",
+     "dibujo": "🎁",
+     "b": "Cara alegre",
+     "dibujoB": "😄"
+    },
+    {
+     "a": "Un globo que se va",
+     "dibujo": "🎈",
+     "b": "Cara triste",
+     "dibujoB": "😢"
+    },
+    {
+     "a": "Mucho sueño",
+     "dibujo": "🛏",
+     "b": "Cara dormida",
+     "dibujoB": "😴"
+    }
+   ],
+   "pista": "Piensa cómo te sentirías en cada momento.",
+   "explica": "La cara cuenta lo que sentimos."
+  }
+ ]
+}

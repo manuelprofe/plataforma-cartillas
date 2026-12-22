@@ -1,0 +1,289 @@
+{
+ "tema": "cuerpo",
+ "palabras": [
+  {
+   "palabra": "face",
+   "que": "Es la cara, con ojos, nariz y boca.",
+   "ejemplo": "Wash your [face].",
+   "ejemploEs": "Lava tu cara.",
+   "dibujos": [
+    "🧼",
+    "🙂"
+   ]
+  },
+  {
+   "palabra": "eyes",
+   "que": "Son los ojos, con ellos ves.",
+   "ejemplo": "I see with my [eyes].",
+   "ejemploEs": "Veo con mis ojos.",
+   "dibujos": [
+    "👀"
+   ]
+  },
+  {
+   "palabra": "ears",
+   "que": "Son las orejas, con ellas oyes.",
+   "ejemplo": "I hear with my [ears].",
+   "ejemploEs": "Oigo con mis orejas.",
+   "dibujos": [
+    "👂",
+    "👂"
+   ]
+  },
+  {
+   "palabra": "nose",
+   "que": "Es la nariz, con ella hueles.",
+   "ejemplo": "I smell with my [nose].",
+   "ejemploEs": "Huelo con mi nariz.",
+   "dibujos": [
+    "👃",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "mouth",
+   "que": "Es la boca, con ella hablas y comes.",
+   "ejemplo": "I eat with my [mouth].",
+   "ejemploEs": "Como con la boca.",
+   "dibujos": [
+    "👄",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "teeth",
+   "que": "Son los dientes, con ellos masticas.",
+   "ejemplo": "Brush your [teeth].",
+   "ejemploEs": "Cepilla tus dientes.",
+   "dibujos": [
+    "🪥",
+    "🦷"
+   ]
+  },
+  {
+   "palabra": "hand",
+   "que": "Es la mano, con ella agarras cosas.",
+   "ejemplo": "Raise your [hand].",
+   "ejemploEs": "Levanta la mano.",
+   "dibujos": [
+    "✋"
+   ]
+  },
+  {
+   "palabra": "arm",
+   "que": "Es el brazo, va del hombro a la mano.",
+   "ejemplo": "My [arm] is strong.",
+   "ejemploEs": "Mi brazo es fuerte.",
+   "dibujos": [
+    "💪"
+   ]
+  },
+  {
+   "palabra": "leg",
+   "que": "Es la pierna, con ella caminas y corres.",
+   "ejemplo": "My [leg] is long.",
+   "ejemploEs": "Mi pierna es larga.",
+   "dibujos": [
+    "🦵"
+   ]
+  },
+  {
+   "palabra": "foot",
+   "que": "Es el pie, con él pisas y pateas.",
+   "ejemplo": "Kick with your [foot].",
+   "ejemploEs": "Patea con el pie.",
+   "dibujos": [
+    "🦶",
+    "⚽"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cuerpo-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer las orejas",
+   "pregunta": "¿Cuál es «ears»?",
+   "opciones": [
+    {
+     "texto": "Eyes",
+     "dibujos": [
+      "👀"
+     ]
+    },
+    {
+     "texto": "Ears",
+     "dibujos": [
+      "👂"
+     ]
+    },
+    {
+     "texto": "Teeth",
+     "dibujos": [
+      "🦷"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Sirven para escuchar música.",
+   "explica": "Ears son las orejas."
+  },
+  {
+   "id": "cuerpo-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el pie",
+   "pregunta": "¿Cuál es «foot»?",
+   "opciones": [
+    {
+     "texto": "Foot",
+     "dibujos": [
+      "🦶"
+     ]
+    },
+    {
+     "texto": "Hand",
+     "dibujos": [
+      "✋"
+     ]
+    },
+    {
+     "texto": "Arm",
+     "dibujos": [
+      "💪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Ahí te pones el zapato.",
+   "explica": "Foot es el pie."
+  },
+  {
+   "id": "cuerpo-3",
+   "tipo": "completar",
+   "habilidad": "Completar con nose",
+   "pregunta": "Completa: hueles una flor.",
+   "dibujos": [
+    "🌸"
+   ],
+   "frase": "I smell with my ___.",
+   "opciones": [
+    {
+     "texto": "ears"
+    },
+    {
+     "texto": "foot"
+    },
+    {
+     "texto": "nose"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Está en la mitad de la cara.",
+   "explica": "Nose es la nariz."
+  },
+  {
+   "id": "cuerpo-4",
+   "tipo": "completar",
+   "habilidad": "Completar con dientes",
+   "pregunta": "Completa: después de comer los limpias.",
+   "dibujos": [
+    "🪥"
+   ],
+   "frase": "I brush my ___.",
+   "opciones": [
+    {
+     "texto": "eyes"
+    },
+    {
+     "texto": "teeth"
+    },
+    {
+     "texto": "legs"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Son blancos y están en la boca.",
+   "explica": "Teeth son los dientes."
+  },
+  {
+   "id": "cuerpo-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar hand",
+   "pregunta": "Arma la palabra para «mano».",
+   "dibujos": [
+    "✋"
+   ],
+   "piezas": [
+    "h",
+    "a",
+    "n",
+    "d"
+   ],
+   "junto": true,
+   "pista": "Empieza como «hello».",
+   "explica": "Hand es la mano."
+  },
+  {
+   "id": "cuerpo-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena: «Tengo dos ojos».",
+   "dibujos": [
+    "👀"
+   ],
+   "piezas": [
+    "I",
+    "have",
+    "two",
+    "eyes."
+   ],
+   "pista": "Primero quién, luego cuántos.",
+   "explica": "I have two eyes."
+  },
+  {
+   "id": "cuerpo-7",
+   "tipo": "unir",
+   "habilidad": "Unir parte y acción",
+   "pregunta": "Une cada parte con su acción.",
+   "parejas": [
+    {
+     "a": "Eyes",
+     "b": "I see.",
+     "dibujo": "👀"
+    },
+    {
+     "a": "Ears",
+     "b": "I hear.",
+     "dibujo": "👂"
+    },
+    {
+     "a": "Legs",
+     "b": "I walk.",
+     "dibujo": "🦵"
+    }
+   ],
+   "pista": "Piensa qué haces con cada una.",
+   "explica": "Cada parte del cuerpo sirve para algo."
+  },
+  {
+   "id": "cuerpo-8",
+   "tipo": "escoger",
+   "habilidad": "Saber para qué sirve",
+   "pregunta": "Oyes «mouth». ¿Para qué te sirve?",
+   "opciones": [
+    {
+     "texto": "To eat."
+    },
+    {
+     "texto": "To hear."
+    },
+    {
+     "texto": "To see."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Recuerda qué parte es y úsala.",
+   "explica": "Con la boca, mouth, comes y hablas."
+  }
+ ]
+}

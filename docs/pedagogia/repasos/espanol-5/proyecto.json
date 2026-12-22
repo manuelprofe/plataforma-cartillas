@@ -1,0 +1,284 @@
+{
+ "tema": "proyecto",
+ "palabras": [
+  {
+   "palabra": "plan",
+   "que": "Guía previa donde decides qué, para qué y para quién escribes.",
+   "ejemplo": "Anoté [el orden de mi cuento] en el cuaderno.",
+   "dibujos": [
+    "📝",
+    "📓"
+   ]
+  },
+  {
+   "palabra": "propósito",
+   "que": "Razón o meta por la cual escribes un texto.",
+   "ejemplo": "Escribo este cuento [para divertir a los niños].",
+   "dibujos": [
+    "📖",
+    "😄",
+    "👦",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "público",
+   "que": "Personas que van a leer o escuchar tu escrito.",
+   "ejemplo": "Escribimos poemas dedicados [a los abuelos del barrio].",
+   "dibujos": [
+    "📝",
+    "👴",
+    "👵",
+    "🏘"
+   ]
+  },
+  {
+   "palabra": "borrador",
+   "que": "Primera escritura de un texto que todavía puedes mejorar.",
+   "ejemplo": "Hice [mi primer escrito con lápiz] en el cuaderno.",
+   "dibujos": [
+    "✏",
+    "📓"
+   ]
+  },
+  {
+   "palabra": "revisar",
+   "que": "Volver a leer con atención para detectar errores o mejoras.",
+   "ejemplo": "Mi compañera y yo [leemos el cuaderno] con cuidado.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "📓",
+    "👀"
+   ]
+  },
+  {
+   "palabra": "corregir",
+   "que": "Arreglar tildes, signos o palabras para mejorar el texto.",
+   "ejemplo": "En la hoja [cambié las palabras mal escritas].",
+   "dibujos": [
+    "📄",
+    "✏",
+    "✅"
+   ]
+  },
+  {
+   "palabra": "versión final",
+   "que": "Escrito limpio y terminado, listo para que otros lean.",
+   "ejemplo": "Guardamos [la hoja limpia del cuento] en la carpeta.",
+   "dibujos": [
+    "📄",
+    "📖",
+    "📁"
+   ]
+  },
+  {
+   "palabra": "antología",
+   "que": "Colección de los mejores textos reunidos en un libro.",
+   "ejemplo": "Juntamos [los poemas del salón] en un libro.",
+   "dibujos": [
+    "📝",
+    "🏫",
+    "📘"
+   ]
+  },
+  {
+   "palabra": "periódico del curso",
+   "que": "Publicación hecha por estudiantes con noticias y textos propios.",
+   "ejemplo": "Pegamos [las noticias y dibujos del salón] en papel.",
+   "dibujos": [
+    "📰",
+    "🎨",
+    "🏫",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "tipo de texto",
+   "que": "Clase de escrito, como cuento, carta, poema o noticia.",
+   "ejemplo": "Elegí escribir [una carta] para mi abuela.",
+   "dibujos": [
+    "✉",
+    "👵"
+   ]
+  },
+  {
+   "palabra": "idea",
+   "que": "Pensamiento inicial sobre lo que quieres contar o explicar.",
+   "ejemplo": "Tuve [el pensamiento de escribir] sobre un dragón.",
+   "dibujos": [
+    "💡",
+    "🐉"
+   ]
+  },
+  {
+   "palabra": "compartir",
+   "que": "Mostrar o leer tu escrito para que otros disfruten.",
+   "ejemplo": "La niña [lee su libro] frente a sus amigos.",
+   "dibujos": [
+    "👧",
+    "📖",
+    "👫"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "pro1",
+   "tipo": "escoger",
+   "habilidad": "Identificar el público lector",
+   "pregunta": "¿Quién es el público de un texto?",
+   "opciones": [
+    {
+     "texto": "Quienes leerán el texto"
+    },
+    {
+     "texto": "Las tildes del cuaderno"
+    },
+    {
+     "texto": "El título del libro"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa para quién escribes tu historia.",
+   "explica": "El público son las personas que leen tu texto."
+  },
+  {
+   "id": "pro2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar etapas de escritura",
+   "pregunta": "Arma el nombre de tu primer escrito.",
+   "dibujos": [
+    "✏",
+    "📄"
+   ],
+   "piezas": [
+    "bo",
+    "rra",
+    "dor"
+   ],
+   "pista": "Todavía puede tener errores para mejorar luego.",
+   "explica": "Es la primera versión de un texto por mejorar."
+  },
+  {
+   "id": "pro3",
+   "tipo": "unir",
+   "habilidad": "Planear un proyecto escrito",
+   "pregunta": "Une cada parte del plan con su ejemplo.",
+   "parejas": [
+    {
+     "a": "Tipo de texto",
+     "dibujo": "📖",
+     "b": "Un cuento corto."
+    },
+    {
+     "a": "Propósito",
+     "dibujo": "🎯",
+     "b": "Enseñar a cuidar."
+    },
+    {
+     "a": "Público",
+     "dibujo": "👪",
+     "b": "Las familias."
+    }
+   ],
+   "pista": "Piensa qué escribes, para qué y para quién.",
+   "explica": "El plan define formato, intención y lectores."
+  },
+  {
+   "id": "pro4",
+   "tipo": "completar",
+   "habilidad": "Revisar el borrador",
+   "pregunta": "Completa lo que haces después del borrador.",
+   "frase": "Después del borrador, debes ___ las tildes.",
+   "opciones": [
+    {
+     "texto": "esconder"
+    },
+    {
+     "texto": "revisar"
+    },
+    {
+     "texto": "romper"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Lees con cuidado para encontrar qué mejorar.",
+   "explica": "Revisar permite detectar errores antes de pasar en limpio."
+  },
+  {
+   "id": "pro5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar conceptos del plan",
+   "pregunta": "Arma la palabra que indica para qué escribes.",
+   "dibujos": [
+    "🎯",
+    "📝"
+   ],
+   "piezas": [
+    "pro",
+    "pó",
+    "si",
+    "to"
+   ],
+   "pista": "Es la meta que buscas con tu texto.",
+   "explica": "Es el objetivo o intención de tu escrito."
+  },
+  {
+   "id": "pro6",
+   "tipo": "escoger",
+   "habilidad": "Corregir signos y tildes",
+   "pregunta": "¿Qué oración ya está bien corregida?",
+   "opciones": [
+    {
+     "texto": "¿Donde vive el gato?"
+    },
+    {
+     "texto": "¿Dónde vive el gato?"
+    },
+    {
+     "texto": "Dónde vive el gato?"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Revisa los signos de pregunta y la tilde.",
+   "explica": "Lleva signos de apertura, cierre y tilde en dónde."
+  },
+  {
+   "id": "pro7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el proceso escritor",
+   "pregunta": "Ordena las etapas de tu proyecto escritor.",
+   "piezas": [
+    "Plan",
+    "Borrador",
+    "Revisión",
+    "Antología"
+   ],
+   "pista": "Empieza antes de escribir y termina al publicar.",
+   "explica": "Primero planeas, escribes borrador, revisas y armas la antología."
+  },
+  {
+   "id": "pro8",
+   "tipo": "escoger",
+   "habilidad": "Decidir la versión final",
+   "pregunta": "¿Cuándo debes escribir la versión final?",
+   "opciones": [
+    {
+     "texto": "Antes de hacer el plan"
+    },
+    {
+     "texto": "Sin leer el borrador"
+    },
+    {
+     "texto": "Después de corregir"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Asegúrate primero de que no queden errores.",
+   "explica": "Pasas en limpio solo cuando ya revisaste y corregiste."
+  }
+ ]
+}

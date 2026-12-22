@@ -1,0 +1,307 @@
+{
+ "tema": "comunicacion",
+ "palabras": [
+  {
+   "palabra": "emisor",
+   "que": "Es la persona que envía o dice una idea a alguien.",
+   "ejemplo": "[La profe] habla con el niño.",
+   "dibujos": [
+    "🧑‍🏫",
+    "🗣",
+    "👦"
+   ]
+  },
+  {
+   "palabra": "receptor",
+   "que": "Es la persona que escucha o lee lo que le dicen.",
+   "ejemplo": "[El niño] escucha el cuento de su abuela.",
+   "dibujos": [
+    "👦",
+    "👂",
+    "📖",
+    "👵"
+   ]
+  },
+  {
+   "palabra": "mensaje",
+   "que": "Es la idea o información que alguien quiere compartir.",
+   "ejemplo": "Mamá escribe: [«Trae pan y leche»].",
+   "dibujos": [
+    "👩",
+    "📝",
+    "🍞",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "intención",
+   "que": "Es el motivo o el para qué alguien dice algo.",
+   "ejemplo": "La niña dice hola [para saludar] al niño.",
+   "dibujos": [
+    "👧",
+    "👋",
+    "👦"
+   ]
+  },
+  {
+   "palabra": "voz",
+   "que": "Es el sonido que sale de tu boca al hablar.",
+   "ejemplo": "Escucho [la voz] del niño por el teléfono.",
+   "dibujos": [
+    "👂",
+    "🗣",
+    "👦",
+    "📞"
+   ]
+  },
+  {
+   "palabra": "llamada",
+   "que": "Es hablar con alguien lejos usando un teléfono.",
+   "ejemplo": "El abuelo hace [una llamada] a su nieta.",
+   "dibujos": [
+    "👴",
+    "📞",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "aviso",
+   "que": "Es un letrero o anuncio que informa algo importante.",
+   "ejemplo": "La escuela puso [un aviso] sobre la lluvia.",
+   "dibujos": [
+    "🏫",
+    "🪧",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "saludo",
+   "que": "Son las palabras o gestos amables al llegar o verse.",
+   "ejemplo": "El niño dice [«¡Buenos días!»] a su mamá.",
+   "dibujos": [
+    "👦",
+    "🌞",
+    "👋",
+    "👩"
+   ]
+  },
+  {
+   "palabra": "pedir",
+   "que": "Es decir con respeto lo que necesitas o quieres.",
+   "ejemplo": "El niño quiere [pedir] una manzana a papá.",
+   "dibujos": [
+    "👦",
+    "🙏",
+    "🍎",
+    "👨"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "com-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras clave",
+   "pregunta": "Arma la palabra del dibujo.",
+   "dibujos": [
+    "👋"
+   ],
+   "piezas": [
+    "sa",
+    "lu",
+    "do"
+   ],
+   "pista": "Se dice con cariño al llegar o verse.",
+   "explica": "Al unir sa, lu y do formas saludo."
+  },
+  {
+   "id": "com-2",
+   "tipo": "escoger",
+   "habilidad": "Identificar al emisor",
+   "pregunta": "¿Quién es el emisor en esta situación?",
+   "frase": "La profe dice a Juan: «Guarda tu libro».",
+   "dibujos": [
+    "🧑‍🏫",
+    "👦",
+    "📖"
+   ],
+   "opciones": [
+    {
+     "texto": "La profe",
+     "dibujos": [
+      "🧑‍🏫"
+     ]
+    },
+    {
+     "texto": "Juan",
+     "dibujos": [
+      "👦"
+     ]
+    },
+    {
+     "texto": "El libro",
+     "dibujos": [
+      "📖"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en quién dice las palabras primero.",
+   "explica": "La profe habla y envía el mensaje."
+  },
+  {
+   "id": "com-3",
+   "tipo": "escoger",
+   "habilidad": "Identificar al receptor",
+   "pregunta": "¿Quién es el receptor en esta escena?",
+   "frase": "Mamá le dice a Sofía: «Ven a comer».",
+   "dibujos": [
+    "👩",
+    "🗣",
+    "👧",
+    "🍽"
+   ],
+   "opciones": [
+    {
+     "texto": "Mamá",
+     "dibujos": [
+      "👩"
+     ]
+    },
+    {
+     "texto": "Sofía",
+     "dibujos": [
+      "👧"
+     ]
+    },
+    {
+     "texto": "La comida",
+     "dibujos": [
+      "🍽"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en quién recibe esas palabras.",
+   "explica": "Sofía escucha el mensaje que dice mamá."
+  },
+  {
+   "id": "com-4",
+   "tipo": "completar",
+   "habilidad": "Reconocer la intención",
+   "pregunta": "¿Para qué se puso ese cartel?",
+   "frase": "El cartel «Piso mojado» se usa para ___.",
+   "dibujos": [
+    "🪧",
+    "💧"
+   ],
+   "opciones": [
+    {
+     "texto": "saludar"
+    },
+    {
+     "texto": "felicitar"
+    },
+    {
+     "texto": "avisar"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Sirve para advertir un cuidado en el piso.",
+   "explica": "El cartel informa un peligro para avisar."
+  },
+  {
+   "id": "com-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras clave",
+   "pregunta": "Arma la palabra para lo que comunicamos.",
+   "dibujos": [
+    "📩"
+   ],
+   "piezas": [
+    "men",
+    "sa",
+    "je"
+   ],
+   "pista": "Es la idea que envías a otra persona.",
+   "explica": "Las sílabas men, sa y je forman mensaje."
+  },
+  {
+   "id": "com-6",
+   "tipo": "escoger",
+   "habilidad": "Reconocer quién habla",
+   "pregunta": "Por su voz, ¿quién habla al teléfono?",
+   "frase": "Una voz gruesa dice: «Hola, mi nieto».",
+   "opciones": [
+    {
+     "texto": "El bebé",
+     "dibujos": [
+      "👶"
+     ]
+    },
+    {
+     "texto": "El abuelo",
+     "dibujos": [
+      "👴"
+     ]
+    },
+    {
+     "texto": "La niña",
+     "dibujos": [
+      "👧"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Fíjate en el tono y a quién saluda.",
+   "explica": "La voz gruesa y el saludo muestran al abuelo."
+  },
+  {
+   "id": "com-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un pedido",
+   "pregunta": "Ordena las piezas para armar la oración.",
+   "dibujos": [
+    "👦",
+    "🙏",
+    "🖊",
+    "🔵"
+   ],
+   "piezas": [
+    "El niño",
+    "pide",
+    "un esfero",
+    "azul."
+   ],
+   "pista": "Empieza por quién habla y acaba en punto.",
+   "explica": "Primero va quién pide y luego el objeto."
+  },
+  {
+   "id": "com-8",
+   "tipo": "unir",
+   "habilidad": "Unir frase e intención",
+   "pregunta": "Une cada mensaje con su intención.",
+   "parejas": [
+    {
+     "a": "¡Buenos días!",
+     "dibujo": "🌞",
+     "b": "Saludar"
+    },
+    {
+     "a": "¡Viene un carro!",
+     "dibujo": "🚗",
+     "b": "Avisar"
+    },
+    {
+     "a": "¿Me das agua?",
+     "dibujo": "💧",
+     "b": "Pedir"
+    }
+   ],
+   "pista": "Pregúntate para qué dirías cada frase.",
+   "explica": "Cada mensaje tiene un propósito claro al hablar."
+  }
+ ]
+}

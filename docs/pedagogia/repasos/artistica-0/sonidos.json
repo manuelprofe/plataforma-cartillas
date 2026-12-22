@@ -1,0 +1,286 @@
+{
+ "tema": "sonidos",
+ "palabras": [
+  {
+   "palabra": "sonido",
+   "que": "Todo lo que puedes oír con tus orejas.",
+   "ejemplo": "El [sonido] de la campana es claro.",
+   "dibujos": [
+    "🔔"
+   ]
+  },
+  {
+   "palabra": "silencio",
+   "que": "Cuando nadie habla y no hay ruido.",
+   "ejemplo": "Hago [silencio] para escuchar.",
+   "dibujos": [
+    "🤫",
+    "👂"
+   ]
+  },
+  {
+   "palabra": "pulso",
+   "que": "El golpe que se repite igual, como al marchar.",
+   "ejemplo": "Doy palmas siguiendo el [pulso].",
+   "dibujos": [
+    "👏",
+    "🎵"
+   ]
+  },
+  {
+   "palabra": "tambora",
+   "que": "Tambor grande que se toca con golpes.",
+   "ejemplo": "La [tambora] suena fuerte.",
+   "dibujos": [
+    "🥁"
+   ]
+  },
+  {
+   "palabra": "maraca",
+   "que": "Instrumento con semillas por dentro que se sacude.",
+   "ejemplo": "Sacudo la [maraca] y suena.",
+   "dibujos": [
+    "@maraca",
+    "✋"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "sonido-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la tambora",
+   "pregunta": "¿Cuál se toca dando golpes?",
+   "opciones": [
+    {
+     "voz": "La tambora",
+     "dibujos": [
+      "🥁"
+     ]
+    },
+    {
+     "voz": "La guitarra",
+     "dibujos": [
+      "🎸"
+     ]
+    },
+    {
+     "voz": "La trompeta",
+     "dibujos": [
+      "🎺"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es redondo y suena pum pum.",
+   "explica": "La tambora se golpea para que suene."
+  },
+  {
+   "id": "sonido-2",
+   "tipo": "escoger",
+   "habilidad": "Gesto de silencio",
+   "pregunta": "¿Cuál cara pide silencio?",
+   "opciones": [
+    {
+     "voz": "Cara que se ríe",
+     "dibujos": [
+      "😂"
+     ]
+    },
+    {
+     "voz": "Dedo en la boca",
+     "dibujos": [
+      "🤫"
+     ]
+    },
+    {
+     "voz": "Cara que habla",
+     "dibujos": [
+      "🗣"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca quien no quiere ruido.",
+   "explica": "El dedo en la boca pide callar."
+  },
+  {
+   "id": "sonido-3",
+   "tipo": "escoger",
+   "habilidad": "Sonido fuerte",
+   "pregunta": "¿Cuál suena muy fuerte?",
+   "opciones": [
+    {
+     "voz": "Una pluma que cae",
+     "dibujos": [
+      "🪶"
+     ]
+    },
+    {
+     "voz": "Una mariposa que vuela",
+     "dibujos": [
+      "🦋"
+     ]
+    },
+    {
+     "voz": "Un trueno",
+     "dibujos": [
+      "🌩"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa cuál te haría tapar las orejas.",
+   "explica": "El trueno es un ruido muy fuerte."
+  },
+  {
+   "id": "sonido-4",
+   "tipo": "escoger",
+   "habilidad": "Sonido suave",
+   "pregunta": "¿Cuál hace un sonido muy suave?",
+   "opciones": [
+    {
+     "voz": "Una mariposa volando",
+     "dibujos": [
+      "🦋"
+     ]
+    },
+    {
+     "voz": "Un tambor golpeado",
+     "dibujos": [
+      "🥁"
+     ]
+    },
+    {
+     "voz": "Una trompeta soplada",
+     "dibujos": [
+      "🎺"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Casi no se puede oír.",
+   "explica": "La mariposa vuela casi sin ruido."
+  },
+  {
+   "id": "sonido-5",
+   "tipo": "unir",
+   "habilidad": "Unir animal y sonido",
+   "pregunta": "Une cada animal con su sonido.",
+   "parejas": [
+    {
+     "a": "El perro",
+     "dibujo": "🐕",
+     "b": "Guau guau",
+     "dibujoB": "🔊"
+    },
+    {
+     "a": "El gato",
+     "dibujo": "🐈",
+     "b": "Miau miau",
+     "dibujoB": "🎵"
+    },
+    {
+     "a": "La vaca",
+     "dibujo": "🐄",
+     "b": "Muuu",
+     "dibujoB": "📣"
+    }
+   ],
+   "pista": "Imita con tu voz cada animal.",
+   "explica": "Cada animal tiene su propio sonido."
+  },
+  {
+   "id": "sonido-6",
+   "tipo": "escoger",
+   "habilidad": "Contar el pulso",
+   "pregunta": "¿Cuál muestra tres palmadas?",
+   "opciones": [
+    {
+     "voz": "Dos palmadas",
+     "dibujos": [
+      "👏",
+      "👏"
+     ]
+    },
+    {
+     "voz": "Tres palmadas",
+     "dibujos": [
+      "👏",
+      "👏",
+      "👏"
+     ]
+    },
+    {
+     "voz": "Cuatro palmadas",
+     "dibujos": [
+      "👏",
+      "👏",
+      "👏",
+      "👏"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta las manos una por una.",
+   "explica": "Hay tres palmadas, una tras otra."
+  },
+  {
+   "id": "sonido-7",
+   "tipo": "escoger",
+   "habilidad": "Elegir quién se oye",
+   "pregunta": "¿Qué usas para oír los sonidos?",
+   "opciones": [
+    {
+     "voz": "Los ojos",
+     "dibujos": [
+      "👀"
+     ]
+    },
+    {
+     "voz": "Los pies",
+     "dibujos": [
+      "👣"
+     ]
+    },
+    {
+     "voz": "Las orejas",
+     "dibujos": [
+      "👂"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Tápalas y todo se oye bajito.",
+   "explica": "Con las orejas escuchamos."
+  },
+  {
+   "id": "sonido-8",
+   "tipo": "unir",
+   "habilidad": "Unir instrumento y acción",
+   "pregunta": "Une cada instrumento con cómo suena.",
+   "parejas": [
+    {
+     "a": "El tambor",
+     "dibujo": "🥁",
+     "b": "Dando golpes",
+     "dibujoB": "👊"
+    },
+    {
+     "a": "La trompeta",
+     "dibujo": "🎺",
+     "b": "Soplando",
+     "dibujoB": "💨"
+    },
+    {
+     "a": "La guitarra",
+     "dibujo": "🎸",
+     "b": "Tocando cuerdas",
+     "dibujoB": "✋"
+    }
+   ],
+   "pista": "Imagina que tienes cada uno en las manos.",
+   "explica": "Se golpea, se sopla o se rasguea."
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "tema": "amigos",
+ "palabras": [
+  {
+   "palabra": "boy",
+   "que": "Es un niño.",
+   "ejemplo": "The [boy] has a ball.",
+   "ejemploEs": "El niño tiene un balón.",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "girl",
+   "que": "Es una niña.",
+   "ejemplo": "The [girl] reads a book.",
+   "ejemploEs": "La niña lee un libro.",
+   "dibujos": [
+    "👧",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "tall",
+   "que": "Significa alto, de buena estatura.",
+   "ejemplo": "My dad is [tall].",
+   "ejemploEs": "Mi papá es alto.",
+   "dibujos": [
+    "👨"
+   ]
+  },
+  {
+   "palabra": "short",
+   "que": "Significa bajo o corto, lo contrario de alto o largo.",
+   "ejemplo": "My little brother is [short].",
+   "ejemploEs": "Mi hermanito es bajito.",
+   "dibujos": [
+    "👦"
+   ]
+  },
+  {
+   "palabra": "curly hair",
+   "que": "Es el pelo crespo, con muchos rizos.",
+   "ejemplo": "She has [curly hair].",
+   "ejemploEs": "Ella tiene el pelo crespo.",
+   "dibujos": [
+    "👩",
+    "🦱"
+   ]
+  },
+  {
+   "palabra": "glasses",
+   "que": "Son las gafas que ayudan a ver mejor.",
+   "ejemplo": "My grandpa wears [glasses].",
+   "ejemploEs": "Mi abuelo usa gafas.",
+   "dibujos": [
+    "👴",
+    "👓"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "amigos-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al niño",
+   "pregunta": "¿Cuál es «boy»?",
+   "opciones": [
+    {
+     "texto": "Girl",
+     "dibujos": [
+      "👧"
+     ]
+    },
+    {
+     "texto": "Boy",
+     "dibujos": [
+      "👦"
+     ]
+    },
+    {
+     "texto": "Grandmother",
+     "dibujos": [
+      "👵"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca al niño, no a un adulto.",
+   "explica": "Boy es niño."
+  },
+  {
+   "id": "amigos-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer las gafas",
+   "pregunta": "¿Cuál es «glasses»?",
+   "opciones": [
+    {
+     "texto": "Glasses",
+     "dibujos": [
+      "👓"
+     ]
+    },
+    {
+     "texto": "Hat",
+     "dibujos": [
+      "🎩"
+     ]
+    },
+    {
+     "texto": "Shoes",
+     "dibujos": [
+      "👟"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se ponen sobre los ojos.",
+   "explica": "Glasses son las gafas."
+  },
+  {
+   "id": "amigos-3",
+   "tipo": "completar",
+   "habilidad": "Completar sobre una niña",
+   "pregunta": "Completa la frase sobre tu amiga.",
+   "dibujos": [
+    "👧"
+   ],
+   "frase": "She is a ___.",
+   "opciones": [
+    {
+     "texto": "boy"
+    },
+    {
+     "texto": "dad"
+    },
+    {
+     "texto": "girl"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Recuerda que hablas de una niña.",
+   "explica": "She se usa para una niña."
+  },
+  {
+   "id": "amigos-4",
+   "tipo": "completar",
+   "habilidad": "Lo contrario de alto",
+   "pregunta": "Completa: la jirafa no es así.",
+   "dibujos": [
+    "🦒",
+    "👶"
+   ],
+   "frase": "A giraffe is tall. A baby is ___.",
+   "opciones": [
+    {
+     "texto": "tall"
+    },
+    {
+     "texto": "short"
+    },
+    {
+     "texto": "curly"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en alguien pequeño de estatura.",
+   "explica": "El bebé es short, no tall."
+  },
+  {
+   "id": "amigos-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar tall",
+   "pregunta": "Arma la palabra que significa alto.",
+   "dibujos": [
+    "🦒"
+   ],
+   "piezas": [
+    "t",
+    "a",
+    "l",
+    "l"
+   ],
+   "junto": true,
+   "pista": "Termina con dos letras iguales.",
+   "explica": "Tall significa alto."
+  },
+  {
+   "id": "amigos-6",
+   "tipo": "ordenar",
+   "habilidad": "Presentar una amiga",
+   "pregunta": "Ordena: «Esta es mi amiga».",
+   "dibujos": [
+    "👧",
+    "👋"
+   ],
+   "piezas": [
+    "This",
+    "is",
+    "my",
+    "friend."
+   ],
+   "pista": "Comienza señalando con «esta».",
+   "explica": "This is my friend presenta a alguien."
+  },
+  {
+   "id": "amigos-7",
+   "tipo": "unir",
+   "habilidad": "Unir rasgo y dibujo",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "Curly hair",
+     "b": "Pelo crespo",
+     "dibujo": "🦱"
+    },
+    {
+     "a": "Glasses",
+     "b": "Gafas",
+     "dibujo": "👓"
+    },
+    {
+     "a": "Boy",
+     "b": "Niño",
+     "dibujo": "👦"
+    }
+   ],
+   "pista": "Fíjate en el detalle de cada dibujo.",
+   "explica": "Cada palabra describe algo distinto."
+  },
+  {
+   "id": "amigos-8",
+   "tipo": "escoger",
+   "habilidad": "Describir a alguien",
+   "pregunta": "Lee y escoge a la persona.",
+   "frase": "She is a girl with glasses.",
+   "opciones": [
+    {
+     "texto": "A girl with glasses",
+     "dibujos": [
+      "👧",
+      "👓"
+     ]
+    },
+    {
+     "texto": "A boy with glasses",
+     "dibujos": [
+      "👦",
+      "👓"
+     ]
+    },
+    {
+     "texto": "A girl with a ball",
+     "dibujos": [
+      "👧",
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Fíjate si habla de él o ella.",
+   "explica": "She is a girl habla de una niña."
+  }
+ ]
+}

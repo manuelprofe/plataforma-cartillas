@@ -1,0 +1,275 @@
+{
+ "tema": "lineas",
+ "palabras": [
+  {
+   "palabra": "horizontal",
+   "que": "Línea acostada, como el piso.",
+   "ejemplo": "El piso es [horizontal].",
+   "dibujos": [
+    "↔"
+   ]
+  },
+  {
+   "palabra": "vertical",
+   "que": "Línea parada, que va de arriba abajo.",
+   "ejemplo": "El poste es [vertical].",
+   "dibujos": [
+    "↕"
+   ]
+  },
+  {
+   "palabra": "paralelas",
+   "que": "Líneas que van juntas y nunca se cruzan.",
+   "ejemplo": "Los rieles son [paralelos].",
+   "dibujos": [
+    "🛤"
+   ]
+  },
+  {
+   "palabra": "perpendiculares",
+   "que": "Líneas que se cruzan formando esquinas rectas.",
+   "ejemplo": "La cruz tiene líneas [perpendiculares].",
+   "dibujos": [
+    "➕"
+   ]
+  },
+  {
+   "palabra": "esquina",
+   "que": "Punto donde se juntan dos lados o dos calles.",
+   "ejemplo": "La escuadra tiene una [esquina].",
+   "dibujos": [
+    "📐"
+   ]
+  },
+  {
+   "palabra": "adelante",
+   "que": "Hacia donde miras cuando caminas.",
+   "ejemplo": "Camina hacia [adelante].",
+   "dibujos": [
+    "🚶",
+    "➡"
+   ]
+  },
+  {
+   "palabra": "atrás",
+   "que": "Hacia el lado de tu espalda.",
+   "ejemplo": "El carro va hacia [atrás].",
+   "dibujos": [
+    "🚗",
+    "⬅"
+   ]
+  },
+  {
+   "palabra": "derecha",
+   "que": "El lado de la mano con que muchos escriben.",
+   "ejemplo": "Señala a la [derecha].",
+   "dibujos": [
+    "👉"
+   ]
+  },
+  {
+   "palabra": "izquierda",
+   "que": "El lado contrario de la mano derecha.",
+   "ejemplo": "Señala a la [izquierda].",
+   "dibujos": [
+    "👈"
+   ]
+  },
+  {
+   "palabra": "giro",
+   "que": "Vuelta que cambia la dirección en que miras.",
+   "ejemplo": "Haz un [giro] completo.",
+   "dibujos": [
+    "🔄"
+   ]
+  },
+  {
+   "palabra": "cuadrícula",
+   "que": "Dibujo de cuadros iguales que sirve para ubicarse.",
+   "ejemplo": "El piso de baldosas parece una [cuadrícula].",
+   "dibujos": [
+    "🟦",
+    "🟦",
+    "🟦",
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "recorrido",
+   "que": "Camino que se sigue para llegar a un lugar.",
+   "ejemplo": "El bus hace un [recorrido].",
+   "dibujos": [
+    "🚌",
+    "🗺"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "linea-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer líneas horizontales",
+   "pregunta": "¿Cuál línea va como el piso?",
+   "dibujos": [
+    "↔"
+   ],
+   "opciones": [
+    {
+     "texto": "Vertical"
+    },
+    {
+     "texto": "Horizontal"
+    },
+    {
+     "texto": "Inclinada"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en algo acostado.",
+   "explica": "El piso va acostado, es horizontal."
+  },
+  {
+   "id": "linea-2",
+   "tipo": "completar",
+   "habilidad": "Reconocer líneas verticales",
+   "pregunta": "¿Cómo es la línea de un poste?",
+   "frase": "El poste de luz forma una línea ___.",
+   "opciones": [
+    {
+     "texto": "vertical"
+    },
+    {
+     "texto": "horizontal"
+    },
+    {
+     "texto": "curva"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira si está parado o acostado.",
+   "explica": "El poste sube derecho desde el suelo."
+  },
+  {
+   "id": "linea-3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de recorrido",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🔄"
+   ],
+   "piezas": [
+    "gi",
+    "ro"
+   ],
+   "pista": "Es una vuelta que cambia la dirección.",
+   "explica": "Es dar vuelta para mirar otro lado."
+  },
+  {
+   "id": "linea-4",
+   "tipo": "escoger",
+   "habilidad": "Identificar líneas paralelas",
+   "pregunta": "¿Cómo son los rieles del tren?",
+   "dibujos": [
+    "🛤"
+   ],
+   "opciones": [
+    {
+     "texto": "Paralelas"
+    },
+    {
+     "texto": "Perpendiculares"
+    },
+    {
+     "texto": "Cruzadas en equis"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Fíjate si se llegan a cruzar.",
+   "explica": "Los rieles nunca se juntan."
+  },
+  {
+   "id": "linea-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de ubicación",
+   "pregunta": "¿Qué se forma donde se juntan dos lados?",
+   "dibujos": [
+    "📐"
+   ],
+   "piezas": [
+    "es",
+    "qui",
+    "na"
+   ],
+   "pista": "En la calle, allí puedes doblar.",
+   "explica": "Es el punto donde se unen dos lados."
+  },
+  {
+   "id": "linea-6",
+   "tipo": "unir",
+   "habilidad": "Unir líneas y objetos",
+   "pregunta": "Une cada objeto con su línea.",
+   "parejas": [
+    {
+     "a": "El piso",
+     "dibujo": "↔",
+     "b": "horizontal"
+    },
+    {
+     "a": "El poste",
+     "dibujo": "↕",
+     "b": "vertical"
+    },
+    {
+     "a": "Los rieles",
+     "dibujo": "🛤",
+     "b": "paralelas"
+    }
+   ],
+   "pista": "Piensa hacia dónde va cada uno.",
+   "explica": "Cada objeto muestra una clase de línea."
+  },
+  {
+   "id": "linea-7",
+   "tipo": "escoger",
+   "habilidad": "Seguir un recorrido",
+   "pregunta": "¿Cuántos pasos das en total?",
+   "frase": "Avanzas 2 pasos, giras y avanzas 3.",
+   "dibujos": [
+    "🚶"
+   ],
+   "opciones": [
+    {
+     "texto": "1 paso"
+    },
+    {
+     "texto": "6 pasos"
+    },
+    {
+     "texto": "5 pasos"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Junta los pasos de los dos tramos.",
+   "explica": "2 pasos más 3 pasos son 5."
+  },
+  {
+   "id": "linea-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un recorrido",
+   "pregunta": "Ordena las instrucciones para llegar.",
+   "dibujos": [
+    "🗺"
+   ],
+   "piezas": [
+    "Sal de casa,",
+    "camina hasta",
+    "la esquina",
+    "y gira."
+   ],
+   "pista": "Primero se sale; piensa qué sigue.",
+   "explica": "Se sale, se camina y al final se gira."
+  }
+ ]
+}

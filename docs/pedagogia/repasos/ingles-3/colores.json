@@ -1,0 +1,291 @@
+{
+ "tema": "colores",
+ "palabras": [
+  {
+   "palabra": "red",
+   "que": "Es el color rojo.",
+   "ejemplo": "The strawberry is [red].",
+   "ejemploEs": "La fresa es roja.",
+   "dibujos": [
+    "🍓",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "blue",
+   "que": "Es el color azul.",
+   "ejemplo": "The square is [blue].",
+   "ejemploEs": "El cuadrado es azul.",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "green",
+   "que": "Es el color verde.",
+   "ejemplo": "The leaf is [green].",
+   "ejemploEs": "La hoja es verde.",
+   "dibujos": [
+    "🍃",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "yellow",
+   "que": "Es el color amarillo.",
+   "ejemplo": "The chick is [yellow].",
+   "ejemploEs": "El pollito es amarillo.",
+   "dibujos": [
+    "🐥",
+    "🟡"
+   ]
+  },
+  {
+   "palabra": "orange",
+   "que": "Es el color naranja.",
+   "ejemplo": "The carrot is [orange].",
+   "ejemploEs": "La zanahoria es naranja.",
+   "dibujos": [
+    "🥕",
+    "🟠"
+   ]
+  },
+  {
+   "palabra": "purple",
+   "que": "Es el color morado.",
+   "ejemplo": "The grapes are [purple].",
+   "ejemploEs": "Las uvas son moradas.",
+   "dibujos": [
+    "🍇",
+    "🟣"
+   ]
+  },
+  {
+   "palabra": "pink",
+   "que": "Es el color rosado.",
+   "ejemplo": "The flower is [pink].",
+   "ejemploEs": "La flor es rosada.",
+   "dibujos": [
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "brown",
+   "que": "Es el color café.",
+   "ejemplo": "The bear is [brown].",
+   "ejemploEs": "El oso es café.",
+   "dibujos": [
+    "🐻"
+   ]
+  },
+  {
+   "palabra": "black",
+   "que": "Es el color negro.",
+   "ejemplo": "The dot is [black].",
+   "ejemploEs": "El punto es negro.",
+   "dibujos": [
+    "⚫"
+   ]
+  },
+  {
+   "palabra": "white",
+   "que": "Es el color blanco.",
+   "ejemplo": "The milk is [white].",
+   "ejemploEs": "La leche es blanca.",
+   "dibujos": [
+    "🥛"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "colores-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el morado",
+   "pregunta": "¿Cuál es «purple»?",
+   "opciones": [
+    {
+     "texto": "Green",
+     "dibujos": [
+      "🟢"
+     ]
+    },
+    {
+     "texto": "Orange",
+     "dibujos": [
+      "🟠"
+     ]
+    },
+    {
+     "texto": "Purple",
+     "dibujos": [
+      "🟣"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es como algunas uvas.",
+   "explica": "Purple es morado."
+  },
+  {
+   "id": "colores-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el negro",
+   "pregunta": "¿Cuál es «black»?",
+   "opciones": [
+    {
+     "texto": "Blue",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "texto": "Black",
+     "dibujos": [
+      "⚫"
+     ]
+    },
+    {
+     "texto": "Red",
+     "dibujos": [
+      "🔴"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es como la noche sin luna.",
+   "explica": "Black es negro."
+  },
+  {
+   "id": "colores-3",
+   "tipo": "completar",
+   "habilidad": "Color de la leche",
+   "pregunta": "Completa el color de la leche.",
+   "dibujos": [
+    "🥛"
+   ],
+   "frase": "The milk is ___.",
+   "opciones": [
+    {
+     "texto": "white"
+    },
+    {
+     "texto": "black"
+    },
+    {
+     "texto": "green"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es como las nubes de un día claro.",
+   "explica": "La leche es white."
+  },
+  {
+   "id": "colores-4",
+   "tipo": "completar",
+   "habilidad": "Color de la hoja",
+   "pregunta": "Completa el color de una hoja sana.",
+   "dibujos": [
+    "🍃"
+   ],
+   "frase": "The leaf is ___.",
+   "opciones": [
+    {
+     "texto": "pink"
+    },
+    {
+     "texto": "blue"
+    },
+    {
+     "texto": "green"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es como el pasto.",
+   "explica": "Las hojas son green."
+  },
+  {
+   "id": "colores-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar pink",
+   "pregunta": "Arma la palabra para «rosado».",
+   "dibujos": [
+    "🌸"
+   ],
+   "piezas": [
+    "p",
+    "i",
+    "n",
+    "k"
+   ],
+   "junto": true,
+   "pista": "Empieza como «pen».",
+   "explica": "Pink es rosado."
+  },
+  {
+   "id": "colores-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena: «El oso es café».",
+   "dibujos": [
+    "🐻"
+   ],
+   "piezas": [
+    "The",
+    "bear",
+    "is",
+    "brown."
+   ],
+   "pista": "Primero la cosa, luego su color.",
+   "explica": "The bear is brown."
+  },
+  {
+   "id": "colores-7",
+   "tipo": "unir",
+   "habilidad": "Unir color y cosa",
+   "pregunta": "Une cada color con una cosa.",
+   "parejas": [
+    {
+     "a": "Yellow",
+     "b": "The chick",
+     "dibujo": "🟡"
+    },
+    {
+     "a": "Red",
+     "b": "The strawberry",
+     "dibujo": "🔴"
+    },
+    {
+     "a": "Blue",
+     "b": "The square",
+     "dibujo": "🔵"
+    }
+   ],
+   "pista": "Recuerda el color de cada cosa.",
+   "explica": "Cada cosa tiene su color típico."
+  },
+  {
+   "id": "colores-8",
+   "tipo": "escoger",
+   "habilidad": "Responder el color",
+   "pregunta": "«What color is the carrot?»",
+   "dibujos": [
+    "🥕"
+   ],
+   "opciones": [
+    {
+     "texto": "It's purple."
+    },
+    {
+     "texto": "It's orange."
+    },
+    {
+     "texto": "It's white."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en la verdura de los conejos.",
+   "explica": "La zanahoria es naranja."
+  }
+ ]
+}

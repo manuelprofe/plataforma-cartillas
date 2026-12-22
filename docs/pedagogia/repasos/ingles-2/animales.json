@@ -1,0 +1,273 @@
+{
+ "tema": "animales",
+ "palabras": [
+  {
+   "palabra": "dog",
+   "que": "Es el perro, un animal que ladra.",
+   "ejemplo": "The [dog] runs.",
+   "ejemploEs": "El perro corre.",
+   "dibujos": [
+    "🐕",
+    "🏃"
+   ]
+  },
+  {
+   "palabra": "cat",
+   "que": "Es el gato, un animal que maúlla.",
+   "ejemplo": "The [cat] is small.",
+   "ejemploEs": "El gato es pequeño.",
+   "dibujos": [
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "bird",
+   "que": "Es el pájaro, un animal con plumas y alas.",
+   "ejemplo": "A [bird] can fly.",
+   "ejemploEs": "Un pájaro puede volar.",
+   "dibujos": [
+    "🐦"
+   ]
+  },
+  {
+   "palabra": "parrot",
+   "que": "Es el loro, un ave que imita palabras.",
+   "ejemplo": "The [parrot] is green.",
+   "ejemploEs": "El loro es verde.",
+   "dibujos": [
+    "🦜",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "cow",
+   "que": "Es la vaca, el animal que da leche.",
+   "ejemplo": "A [cow] is big.",
+   "ejemploEs": "Una vaca es grande.",
+   "dibujos": [
+    "🐄"
+   ]
+  },
+  {
+   "palabra": "bee",
+   "que": "Es la abeja, que hace miel.",
+   "ejemplo": "The [bee] is on the flower.",
+   "ejemploEs": "La abeja está en la flor.",
+   "dibujos": [
+    "🐝",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "iguana",
+   "que": "Es la iguana, un reptil que toma el sol.",
+   "ejemplo": "The [iguana] is in the sun.",
+   "ejemploEs": "La iguana está al sol.",
+   "dibujos": [
+    "🦎",
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "fish",
+   "que": "Es el pez, un animal que vive en el agua.",
+   "ejemplo": "The [fish] lives in water.",
+   "ejemploEs": "El pez vive en el agua.",
+   "dibujos": [
+    "🐟",
+    "💧"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "animales-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el loro",
+   "pregunta": "¿Cuál es «parrot»?",
+   "opciones": [
+    {
+     "texto": "Parrot",
+     "dibujos": [
+      "🦜"
+     ]
+    },
+    {
+     "texto": "Iguana",
+     "dibujos": [
+      "🦎"
+     ]
+    },
+    {
+     "texto": "Cow",
+     "dibujos": [
+      "🐄"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es verde y repite lo que oye.",
+   "explica": "Parrot es loro."
+  },
+  {
+   "id": "animales-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la abeja",
+   "pregunta": "¿Cuál es «bee»?",
+   "opciones": [
+    {
+     "texto": "Bird",
+     "dibujos": [
+      "🐦"
+     ]
+    },
+    {
+     "texto": "Fish",
+     "dibujos": [
+      "🐟"
+     ]
+    },
+    {
+     "texto": "Bee",
+     "dibujos": [
+      "🐝"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Zumba y fabrica miel.",
+   "explica": "Bee es abeja."
+  },
+  {
+   "id": "animales-3",
+   "tipo": "completar",
+   "habilidad": "Completar con sonido",
+   "pregunta": "Completa: dice «woof».",
+   "dibujos": [
+    "🏠",
+    "🔊"
+   ],
+   "frase": "It's a ___. Woof!",
+   "opciones": [
+    {
+     "texto": "cat"
+    },
+    {
+     "texto": "dog"
+    },
+    {
+     "texto": "cow"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es el que cuida la casa.",
+   "explica": "Dog es perro."
+  },
+  {
+   "id": "animales-4",
+   "tipo": "completar",
+   "habilidad": "Completar por tamaño",
+   "pregunta": "Completa: una abeja no es grande.",
+   "dibujos": [
+    "🐝"
+   ],
+   "frase": "A bee is ___.",
+   "opciones": [
+    {
+     "texto": "small"
+    },
+    {
+     "texto": "big"
+    },
+    {
+     "texto": "tall"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa cuánto mide una abeja.",
+   "explica": "Small significa pequeño."
+  },
+  {
+   "id": "animales-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar cat",
+   "pregunta": "Arma la palabra que significa gato.",
+   "dibujos": [
+    "🐈"
+   ],
+   "piezas": [
+    "c",
+    "a",
+    "t"
+   ],
+   "junto": true,
+   "pista": "Empieza como «car».",
+   "explica": "Cat es gato."
+  },
+  {
+   "id": "animales-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar It's a",
+   "pregunta": "Ordena: «Es una vaca».",
+   "dibujos": [
+    "🐄"
+   ],
+   "piezas": [
+    "It's",
+    "a",
+    "cow."
+   ],
+   "pista": "«It's» va al comienzo.",
+   "explica": "It's a cow."
+  },
+  {
+   "id": "animales-7",
+   "tipo": "unir",
+   "habilidad": "Animal y dónde está",
+   "pregunta": "Une cada animal con su lugar.",
+   "parejas": [
+    {
+     "a": "Fish",
+     "b": "In water",
+     "dibujo": "🐟"
+    },
+    {
+     "a": "Bird",
+     "b": "In a nest",
+     "dibujo": "🐦"
+    },
+    {
+     "a": "Cow",
+     "b": "On a farm",
+     "dibujo": "🐄"
+    }
+   ],
+   "pista": "Piensa dónde suele estar cada uno.",
+   "explica": "Cada animal tiene su lugar favorito."
+  },
+  {
+   "id": "animales-8",
+   "tipo": "escoger",
+   "habilidad": "Adivinar el animal",
+   "pregunta": "«It has feathers and talks». ¿Cuál es?",
+   "dibujos": [
+    "🪶",
+    "💬"
+   ],
+   "opciones": [
+    {
+     "texto": "A fish"
+    },
+    {
+     "texto": "A cat"
+    },
+    {
+     "texto": "A parrot"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en un ave que habla.",
+   "explica": "El loro tiene plumas e imita palabras."
+  }
+ ]
+}

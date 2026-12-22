@@ -1,0 +1,213 @@
+{
+ "tema": "origami",
+ "palabras": [
+  {
+   "palabra": "origami modular",
+   "que": "Figura armada con varias piezas de papel iguales.",
+   "ejemplo": "La estrella es de [origami modular].",
+   "dibujos": [
+    "⭐",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "módulo de pliegue",
+   "que": "Cada pieza doblada igual que las demás.",
+   "ejemplo": "Doblo un [módulo de pliegue] azul.",
+   "dibujos": [
+    "📄",
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "simetría rotacional",
+   "que": "Al girar la figura se ve igual varias veces.",
+   "ejemplo": "El molino tiene [simetría rotacional].",
+   "dibujos": [
+    "🔄"
+   ]
+  },
+  {
+   "palabra": "poliedro estrellado",
+   "que": "Cuerpo de caras planas con puntas como estrella.",
+   "ejemplo": "Armo un [poliedro estrellado] de papel.",
+   "dibujos": [
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "ángulo de plegado",
+   "que": "Abertura con que se dobla el papel.",
+   "ejemplo": "Doblo en [ángulo de plegado] recto.",
+   "dibujos": [
+    "📐",
+    "📄"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "origam-1",
+   "tipo": "escoger",
+   "habilidad": "Unir sin pegante",
+   "pregunta": "¿Cómo se unen los módulos?",
+   "opciones": [
+    {
+     "texto": "Con grapas"
+    },
+    {
+     "texto": "Encajando solapas"
+    },
+    {
+     "texto": "Con clavos"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Entran unas en otras.",
+   "explica": "Las solapas entran en los bolsillos."
+  },
+  {
+   "id": "origam-2",
+   "tipo": "escoger",
+   "habilidad": "Identificar módulos",
+   "pregunta": "¿Cómo deben ser los módulos de la estrella?",
+   "opciones": [
+    {
+     "texto": "Todos distintos"
+    },
+    {
+     "texto": "Uno muy grande"
+    },
+    {
+     "texto": "Iguales entre sí"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Así encajan sin problema.",
+   "explica": "Las piezas iguales ensamblan bien."
+  },
+  {
+   "id": "origam-3",
+   "tipo": "completar",
+   "habilidad": "Dividir el círculo",
+   "pregunta": "Completa la frase.",
+   "frase": "Estrella de 8 puntas: se repite al girar mínimo ___ grados.",
+   "dibujos": [
+    "⭐"
+   ],
+   "opciones": [
+    {
+     "texto": "45"
+    },
+    {
+     "texto": "90"
+    },
+    {
+     "texto": "60"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Divide 360 entre ocho.",
+   "explica": "360 dividido 8 es 45."
+  },
+  {
+   "id": "origam-4",
+   "tipo": "escoger",
+   "habilidad": "Simetría de la estrella",
+   "pregunta": "Estrella de 4 puntas. ¿Cuántas veces coincide?",
+   "frase": "En una vuelta completa.",
+   "dibujos": [
+    "🔄"
+   ],
+   "opciones": [
+    {
+     "texto": "Dos"
+    },
+    {
+     "texto": "Cuatro"
+    },
+    {
+     "texto": "Ocho"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Gira de cuarto en cuarto.",
+   "explica": "Coincide en cada cuarto de vuelta."
+  },
+  {
+   "id": "origam-5",
+   "tipo": "unir",
+   "habilidad": "Unir ángulo y nombre",
+   "pregunta": "Une cada ángulo con su nombre.",
+   "parejas": [
+    {
+     "a": "90 grados",
+     "dibujo": "📐",
+     "b": "Recto"
+    },
+    {
+     "a": "45 grados",
+     "dibujo": "✂",
+     "b": "Agudo"
+    },
+    {
+     "a": "180 grados",
+     "dibujo": "➖",
+     "b": "Llano"
+    }
+   ],
+   "pista": "Compara con la esquina de un libro.",
+   "explica": "El nombre depende de la abertura."
+  },
+  {
+   "id": "origam-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "📄"
+   ],
+   "piezas": [
+    "plie",
+    "gue"
+   ],
+   "junto": true,
+   "pista": "Marca que deja el doblez.",
+   "explica": "Doblez marcado en el papel."
+  },
+  {
+   "id": "origam-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⭐"
+   ],
+   "piezas": [
+    "es",
+    "tre",
+    "lla"
+   ],
+   "junto": true,
+   "pista": "Tiene puntas y brilla en el cielo.",
+   "explica": "Figura con puntas."
+  },
+  {
+   "id": "origam-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el ensamble",
+   "pregunta": "Ordena cómo haces la estrella.",
+   "dibujos": [
+    "⭐"
+   ],
+   "piezas": [
+    "Corto,",
+    "doblo,",
+    "encajo",
+    "y giro."
+   ],
+   "pista": "El giro solo se hace con la figura lista.",
+   "explica": "Las piezas se doblan antes de unirlas."
+  }
+ ]
+}

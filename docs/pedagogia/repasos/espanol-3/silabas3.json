@@ -1,0 +1,289 @@
+{
+ "tema": "silabas3",
+ "palabras": [
+  {
+   "palabra": "cuaderno",
+   "que": "Libreta con hojas donde escribes tus tareas de la escuela.",
+   "ejemplo": "Escribo en mi [cuaderno] con el lápiz.",
+   "dibujos": [
+    "📓",
+    "✏"
+   ]
+  },
+  {
+   "palabra": "piano",
+   "que": "Instrumento musical grande con teclas blancas y negras.",
+   "ejemplo": "La niña toca canciones en el [piano].",
+   "dibujos": [
+    "👧",
+    "🎹",
+    "🎶"
+   ]
+  },
+  {
+   "palabra": "huevo",
+   "que": "Alimento ovalado con cáscara que pone la gallina.",
+   "ejemplo": "La gallina puso un [huevo] blanco.",
+   "dibujos": [
+    "🐔",
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "ciudad",
+   "que": "Lugar grande con edificios, calles, carros y mucha gente.",
+   "ejemplo": "En la [ciudad] hay edificios y carros.",
+   "dibujos": [
+    "🏙",
+    "🚗"
+   ]
+  },
+  {
+   "palabra": "país",
+   "que": "Territorio grande con bandera propia, como Colombia.",
+   "ejemplo": "Colombia es un [país] con montañas.",
+   "dibujos": [
+    "🇨🇴",
+    "🏔"
+   ]
+  },
+  {
+   "palabra": "maíz",
+   "que": "Planta que da granos amarillos para hacer arepas.",
+   "ejemplo": "El ratón come granos de [maíz].",
+   "dibujos": [
+    "🐭",
+    "🌽"
+   ]
+  },
+  {
+   "palabra": "día",
+   "que": "Tiempo en que brilla el sol y hay luz.",
+   "ejemplo": "En el [día] brilla el sol.",
+   "dibujos": [
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "leona",
+   "que": "Animal salvaje hembra de la familia de los felinos grandes.",
+   "ejemplo": "La [leona] camina bajo el sol.",
+   "dibujos": [
+    "🦁",
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "reír",
+   "que": "Hacer sonidos alegres con la boca cuando algo te divierte.",
+   "ejemplo": "El niño empieza a [reír] mucho.",
+   "dibujos": [
+    "👦",
+    "😂"
+   ]
+  },
+  {
+   "palabra": "buey",
+   "que": "Toro grande y fuerte que ayuda en trabajos del campo.",
+   "ejemplo": "El [buey] come pasto en el campo.",
+   "dibujos": [
+    "🐂",
+    "🌿"
+   ]
+  },
+  {
+   "palabra": "miau",
+   "que": "Sonido corto que hace el gato cuando pide comida o cariño.",
+   "ejemplo": "El gato dice [miau] por su leche.",
+   "dibujos": [
+    "🐈",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "guau",
+   "que": "Sonido fuerte que hace el perro al ladrar.",
+   "ejemplo": "El perro dice [guau] en la casa.",
+   "dibujos": [
+    "🐕",
+    "🏠"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "sil1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras por sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "📓"
+   ],
+   "piezas": [
+    "cua",
+    "der",
+    "no"
+   ],
+   "pista": "Tiene tres golpes de voz y sirve para escribir.",
+   "explica": "Es una libreta con hojas para escribir tareas."
+  },
+  {
+   "id": "sil2",
+   "tipo": "escoger",
+   "habilidad": "Contar golpes de voz",
+   "pregunta": "¿Qué palabra tiene dos golpes de voz?",
+   "opciones": [
+    {
+     "texto": "piano",
+     "dibujos": [
+      "🎹"
+     ]
+    },
+    {
+     "texto": "cuaderno",
+     "dibujos": [
+      "📓"
+     ]
+    },
+    {
+     "texto": "sol",
+     "dibujos": [
+      "🌞"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Da una palmada por cada golpe de voz.",
+   "explica": "Pia-no tiene dos golpes de voz."
+  },
+  {
+   "id": "sil3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras por sílabas",
+   "pregunta": "Arma el nombre de este animal.",
+   "dibujos": [
+    "🐘"
+   ],
+   "piezas": [
+    "e",
+    "le",
+    "fan",
+    "te"
+   ],
+   "pista": "Cuenta cuatro golpes de voz para este animal.",
+   "explica": "Es un animal gris muy grande con trompa."
+  },
+  {
+   "id": "sil4",
+   "tipo": "completar",
+   "habilidad": "Contar sílabas en palabras",
+   "pregunta": "Completa la oración con el número correcto.",
+   "frase": "La palabra leona tiene ___ golpes de voz.",
+   "dibujos": [
+    "🦁"
+   ],
+   "opciones": [
+    {
+     "texto": "dos"
+    },
+    {
+     "texto": "tres"
+    },
+    {
+     "texto": "cuatro"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Pronuncia despacio y separa las vocales e y o.",
+   "explica": "Le-o-na tiene tres sílabas porque e y o se separan."
+  },
+  {
+   "id": "sil5",
+   "tipo": "escoger",
+   "habilidad": "Identificar la sílaba tónica",
+   "pregunta": "¿Cuál es la sílaba más fuerte en ciudad?",
+   "dibujos": [
+    "🏙"
+   ],
+   "opciones": [
+    {
+     "texto": "ciu"
+    },
+    {
+     "texto": "dad"
+    },
+    {
+     "texto": "ci"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Dila en voz alta y oye dónde suena fuerte.",
+   "explica": "En ciu-dad, el golpe más fuerte es dad."
+  },
+  {
+   "id": "sil6",
+   "tipo": "completar",
+   "habilidad": "Reconocer diptongo e hiato",
+   "pregunta": "Completa con la clase de unión de vocales.",
+   "frase": "En la palabra maíz hay un ___.",
+   "dibujos": [
+    "🌽"
+   ],
+   "opciones": [
+    {
+     "texto": "diptongo"
+    },
+    {
+     "texto": "triptongo"
+    },
+    {
+     "texto": "hiato"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Fíjate si las dos vocales van juntas o separadas.",
+   "explica": "En ma-íz la tilde separa las vocales en hiato."
+  },
+  {
+   "id": "sil7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar según las sílabas",
+   "pregunta": "Ordena de menos a más golpes de voz.",
+   "piezas": [
+    "buey",
+    "huevo",
+    "cuaderno",
+    "elefante"
+   ],
+   "pista": "Cuenta las sílabas de cada palabra con palmadas.",
+   "explica": "Tienen una, dos, tres y cuatro sílabas en orden."
+  },
+  {
+   "id": "sil8",
+   "tipo": "unir",
+   "habilidad": "Clasificar uniones de vocales",
+   "pregunta": "Une cada palabra con su grupo de vocales.",
+   "parejas": [
+    {
+     "a": "huevo",
+     "dibujo": "🥚",
+     "b": "Diptongo"
+    },
+    {
+     "a": "país",
+     "dibujo": "🇨🇴",
+     "b": "Hiato"
+    },
+    {
+     "a": "guau",
+     "dibujo": "🐕",
+     "b": "Triptongo"
+    }
+   ],
+   "pista": "Cuenta cuántas vocales van en el mismo golpe.",
+   "explica": "Huevo une dos vocales, país las separa, guau une tres."
+  }
+ ]
+}

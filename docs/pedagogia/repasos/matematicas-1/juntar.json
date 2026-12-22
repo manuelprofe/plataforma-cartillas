@@ -1,0 +1,258 @@
+{
+ "tema": "juntar",
+ "palabras": [
+  {
+   "palabra": "juntar",
+   "que": "Es unir dos grupos para saber cuántos hay en total.",
+   "ejemplo": "Al [juntar] dos peras y una manzana hay tres.",
+   "dibujos": [
+    "🍐",
+    "🍐",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "quitar",
+   "que": "Es sacar una parte de un grupo para ver el resto.",
+   "ejemplo": "Al [quitar] una manzana de tres, quedan dos.",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "faltan",
+   "que": "Es la cantidad que debes agregar para completar una meta.",
+   "ejemplo": "Tengo dos globos y me [faltan] dos para cuatro.",
+   "dibujos": [
+    "🎈",
+    "🎈"
+   ]
+  },
+  {
+   "palabra": "diez",
+   "que": "Es la suma completa que forman los dedos de dos manos.",
+   "ejemplo": "Dos manos abiertas juntan [diez] dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ]
+  },
+  {
+   "palabra": "derecha",
+   "que": "Es el lado hacia donde avanzas al leer una palabra.",
+   "ejemplo": "Camina hacia la [derecha] hasta la caja.",
+   "dibujos": [
+    "🚶",
+    "➡",
+    "📦"
+   ]
+  },
+  {
+   "palabra": "izquierda",
+   "que": "Es el lado contrario a la derecha, donde empieza el renglón.",
+   "ejemplo": "Camina hacia la [izquierda] hasta la puerta.",
+   "dibujos": [
+    "🚪",
+    "⬅",
+    "🚶"
+   ]
+  },
+  {
+   "palabra": "tengo",
+   "que": "Indica la cantidad de cosas que ya son tuyas al inicio.",
+   "ejemplo": "[Tengo] tres lápices en mi maleta.",
+   "dibujos": [
+    "✏",
+    "✏",
+    "✏",
+    "🎒"
+   ]
+  },
+  {
+   "palabra": "quedan",
+   "que": "Es la cantidad que sigue ahí después de sacar una parte.",
+   "ejemplo": "Me [quedan] dos fresas en el plato.",
+   "dibujos": [
+    "🍓",
+    "🍓",
+    "🍽"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "jun-1",
+   "tipo": "escoger",
+   "habilidad": "Resolver problemas de juntar",
+   "pregunta": "¿Cuántas manzanas hay en total ahora?",
+   "frase": "Tengo 4 manzanas y llegan 3 más.",
+   "dibujos": [
+    "🍎"
+   ],
+   "opciones": [
+    {
+     "texto": "6 manzanas"
+    },
+    {
+     "texto": "7 manzanas"
+    },
+    {
+     "texto": "8 manzanas"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta tres pasos más desde el cuatro.",
+   "explica": "Al juntar 4 y 3 obtienes 7 manzanas."
+  },
+  {
+   "id": "jun-2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras de ubicación",
+   "pregunta": "Arma el nombre de esta dirección.",
+   "dibujos": [
+    "➡"
+   ],
+   "piezas": [
+    "de",
+    "re",
+    "cha"
+   ],
+   "pista": "Mira hacia qué lado apunta la flecha.",
+   "explica": "Derecha es el lado hacia donde avanzas al leer."
+  },
+  {
+   "id": "jun-3",
+   "tipo": "completar",
+   "habilidad": "Resolver problemas de quitar",
+   "pregunta": "Completa cuántos pájaros quedaron en el árbol.",
+   "frase": "Había 9 pájaros, volaron 4 y quedan ___.",
+   "dibujos": [
+    "🐦",
+    "🌳"
+   ],
+   "opciones": [
+    {
+     "texto": "5"
+    },
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "13"
+    }
+   ],
+   "correcta": 0,
+   "pista": "A nueve quítale cuatro contando hacia atrás.",
+   "explica": "Si a 9 le quitas 4, quedan 5."
+  },
+  {
+   "id": "jun-4",
+   "tipo": "unir",
+   "habilidad": "Formar parejas de diez",
+   "pregunta": "Une cada número con su pareja para diez.",
+   "parejas": [
+    {
+     "a": "Tengo 7",
+     "dibujo": "🍎",
+     "b": "Faltan 3"
+    },
+    {
+     "a": "Tengo 6",
+     "dibujo": "🍌",
+     "b": "Faltan 4"
+    },
+    {
+     "a": "Tengo 8",
+     "dibujo": "🍐",
+     "b": "Faltan 2"
+    }
+   ],
+   "pista": "Cada pareja debe completar diez al juntarse.",
+   "explica": "Cada pareja junta exactamente diez al sumarse."
+  },
+  {
+   "id": "jun-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras de ubicación",
+   "pregunta": "Arma el nombre de esta dirección.",
+   "dibujos": [
+    "⬅"
+   ],
+   "piezas": [
+    "iz",
+    "quier",
+    "da"
+   ],
+   "pista": "Es el lado contrario a la derecha.",
+   "explica": "Izquierda es el lado donde empieza cada renglón."
+  },
+  {
+   "id": "jun-6",
+   "tipo": "completar",
+   "habilidad": "Completar cantidades hasta veinte",
+   "pregunta": "¿Cuántos carros faltan para completar la fila?",
+   "frase": "Tengo 8 carros y quiero 13; faltan ___.",
+   "dibujos": [
+    "🚗"
+   ],
+   "opciones": [
+    {
+     "texto": "4"
+    },
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "5"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta desde ocho hasta llegar a trece.",
+   "explica": "De 8 hasta 13 faltan exactamente 5 carros."
+  },
+  {
+   "id": "jun-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar indicaciones del salón",
+   "pregunta": "Ordena la indicación para llegar a la caja.",
+   "dibujos": [
+    "📦"
+   ],
+   "piezas": [
+    "Da dos pasos",
+    "a la derecha",
+    "y toma la caja."
+   ],
+   "pista": "Empieza por la acción con letra mayúscula.",
+   "explica": "Primero caminas a la derecha y luego tomas la caja."
+  },
+  {
+   "id": "jun-8",
+   "tipo": "escoger",
+   "habilidad": "Resolver problemas hasta veinte",
+   "pregunta": "¿Cuántos esferos te quedan ahora?",
+   "frase": "Tenías 15 esferos y prestaste 6.",
+   "dibujos": [
+    "🖊"
+   ],
+   "opciones": [
+    {
+     "texto": "9 esferos"
+    },
+    {
+     "texto": "8 esferos"
+    },
+    {
+     "texto": "11 esferos"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Resta seis a quince contando hacia atrás.",
+   "explica": "Al quitar 6 de 15 te quedan 9 esferos."
+  }
+ ]
+}

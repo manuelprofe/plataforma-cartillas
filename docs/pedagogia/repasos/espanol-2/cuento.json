@@ -1,0 +1,263 @@
+{
+ "tema": "cuento",
+ "palabras": [
+  {
+   "palabra": "cuento",
+   "que": "Es una historia corta e inventada que se puede leer.",
+   "ejemplo": "Mi abuelo lee un [cuento] de dragones.",
+   "dibujos": [
+    "👴",
+    "📖",
+    "🐉"
+   ]
+  },
+  {
+   "palabra": "personaje",
+   "que": "Es el ser que vive las aventuras de la historia.",
+   "ejemplo": "[El conejo] salta feliz por el bosque.",
+   "dibujos": [
+    "🐇",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "lugar",
+   "que": "Es el sitio donde ocurren los hechos de la historia.",
+   "ejemplo": "El zorro corre [en la montaña].",
+   "dibujos": [
+    "🦊",
+    "🏔"
+   ]
+  },
+  {
+   "palabra": "acción",
+   "que": "Es todo lo que hacen los personajes en la historia.",
+   "ejemplo": "El oso [busca miel] en un árbol.",
+   "dibujos": [
+    "🐻",
+    "🍯",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "inicio",
+   "que": "Es la primera parte, donde conocemos personajes y lugar.",
+   "ejemplo": "[Había una vez] un pato en el río.",
+   "dibujos": [
+    "🦆",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "nudo",
+   "que": "Es la parte central donde aparece un problema por resolver.",
+   "ejemplo": "El niño [perdió su cometa] entre árboles.",
+   "dibujos": [
+    "👦",
+    "🪁",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "desenlace",
+   "que": "Es el final, cuando el problema se logra resolver.",
+   "ejemplo": "La niña [encontró su gato] y sonrió.",
+   "dibujos": [
+    "👧",
+    "🐱",
+    "😊"
+   ]
+  },
+  {
+   "palabra": "título",
+   "que": "Es el nombre que anuncia de qué trata una historia.",
+   "ejemplo": "El libro se llama [La tortuga veloz].",
+   "dibujos": [
+    "📖",
+    "🐢"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cue1",
+   "tipo": "escoger",
+   "habilidad": "Identificar el personaje",
+   "pregunta": "¿Quién es el personaje de esta historia?",
+   "frase": "En el bosque, una rana perdió su corona.",
+   "dibujos": [
+    "🌳",
+    "🐸",
+    "👑"
+   ],
+   "opciones": [
+    {
+     "texto": "El bosque"
+    },
+    {
+     "texto": "La rana"
+    },
+    {
+     "texto": "La corona"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca quién vive lo que pasa allí.",
+   "explica": "La rana es el ser que actúa en la historia."
+  },
+  {
+   "id": "cue2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del cuento",
+   "pregunta": "Arma la palabra para el nombre del cuento.",
+   "dibujos": [
+    "📖"
+   ],
+   "piezas": [
+    "tí",
+    "tu",
+    "lo"
+   ],
+   "pista": "Va al comienzo del libro y lleva tilde.",
+   "explica": "Es el nombre que indica de qué trata."
+  },
+  {
+   "id": "cue3",
+   "tipo": "escoger",
+   "habilidad": "Identificar el lugar",
+   "pregunta": "¿En qué lugar ocurre esta escena?",
+   "frase": "La gallina buscó a su pollito en el patio.",
+   "dibujos": [
+    "🐔",
+    "🐥",
+    "🏡"
+   ],
+   "opciones": [
+    {
+     "texto": "La gallina"
+    },
+    {
+     "texto": "El pollito"
+    },
+    {
+     "texto": "En el patio"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa dónde estaban buscando al pollito.",
+   "explica": "El patio es el sitio donde sucede todo."
+  },
+  {
+   "id": "cue4",
+   "tipo": "completar",
+   "habilidad": "Reconocer el nudo",
+   "pregunta": "Completa con la parte del cuento correcta.",
+   "frase": "Cuando el perro se perdió, empezó el ___.",
+   "dibujos": [
+    "🐕"
+   ],
+   "opciones": [
+    {
+     "texto": "nudo"
+    },
+    {
+     "texto": "título"
+    },
+    {
+     "texto": "desenlace"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Así llamamos la parte donde surge el problema.",
+   "explica": "El nudo muestra el problema que deben resolver."
+  },
+  {
+   "id": "cue5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del cuento",
+   "pregunta": "Arma la palabra para quien vive la historia.",
+   "dibujos": [
+    "🧙",
+    "🐇"
+   ],
+   "piezas": [
+    "per",
+    "so",
+    "na",
+    "je"
+   ],
+   "pista": "Empieza con p y nombra a quien actúa.",
+   "explica": "Es el ser que participa en el cuento."
+  },
+  {
+   "id": "cue6",
+   "tipo": "unir",
+   "habilidad": "Unir partes del cuento",
+   "pregunta": "Une cada parte con lo que ocurre.",
+   "parejas": [
+    {
+     "a": "Inicio",
+     "dibujo": "🐣",
+     "b": "Nace un pollito."
+    },
+    {
+     "a": "Nudo",
+     "dibujo": "📦",
+     "b": "Cae en una caja."
+    },
+    {
+     "a": "Desenlace",
+     "dibujo": "🐔",
+     "b": "Mamá lo rescata."
+    }
+   ],
+   "pista": "Piensa qué pasa primero, el problema y el final.",
+   "explica": "El cuento presenta, muestra un problema y lo resuelve."
+  },
+  {
+   "id": "cue7",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el título",
+   "pregunta": "¿Cuál título queda mejor para este cuento?",
+   "frase": "Un búho perdió sus gafas y el zorro ayudó.",
+   "dibujos": [
+    "🦉",
+    "👓",
+    "🦊"
+   ],
+   "opciones": [
+    {
+     "texto": "El viaje al mar"
+    },
+    {
+     "texto": "Las gafas del búho"
+    },
+    {
+     "texto": "La torta de fresa"
+    }
+   ],
+   "correcta": 1,
+   "pista": "El nombre debe tratar sobre lo que leíste.",
+   "explica": "Habla de las gafas perdidas del búho."
+  },
+  {
+   "id": "cue8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar partes del cuento",
+   "pregunta": "Ordena las partes de un cuento.",
+   "dibujos": [
+    "📖"
+   ],
+   "piezas": [
+    "Título",
+    "Inicio",
+    "Nudo",
+    "Desenlace"
+   ],
+   "pista": "Empieza por el nombre y sigue hasta el final.",
+   "explica": "Todo cuento va del título al desenlace."
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "tema": "barrio",
+ "palabras": [
+  {
+   "palabra": "neighborhood",
+   "que": "Es el barrio, el sector donde vives.",
+   "ejemplo": "This is my [neighborhood].",
+   "ejemploEs": "Este es mi barrio.",
+   "dibujos": [
+    "🏘"
+   ]
+  },
+  {
+   "palabra": "park",
+   "que": "Es el parque, para jugar al aire libre.",
+   "ejemplo": "I play in the [park].",
+   "ejemploEs": "Juego en el parque.",
+   "dibujos": [
+    "🧒",
+    "🛝",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "river",
+   "que": "Es el río, agua que corre.",
+   "ejemplo": "The [river] is long.",
+   "ejemploEs": "El río es largo.",
+   "dibujos": [
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "tree",
+   "que": "Es el árbol.",
+   "ejemplo": "There is a bird in the [tree].",
+   "ejemploEs": "Hay un pájaro en el árbol.",
+   "dibujos": [
+    "🐦",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "street",
+   "que": "Es la calle, por donde pasan carros y personas.",
+   "ejemplo": "The car is on the [street].",
+   "ejemploEs": "El carro está en la calle.",
+   "dibujos": [
+    "🚗",
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "school",
+   "que": "Es el colegio o la escuela.",
+   "ejemplo": "My [school] is big.",
+   "ejemploEs": "Mi colegio es grande.",
+   "dibujos": [
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "church",
+   "que": "Es la iglesia.",
+   "ejemplo": "The [church] is near the park.",
+   "ejemploEs": "La iglesia está cerca del parque.",
+   "dibujos": [
+    "⛪",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "market",
+   "que": "Es el mercado o la tienda de comida.",
+   "ejemplo": "We buy fruit at the [market].",
+   "ejemploEs": "Compramos fruta en el mercado.",
+   "dibujos": [
+    "🍎",
+    "🏪"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "barrio-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la iglesia",
+   "pregunta": "¿Cuál es «church»?",
+   "opciones": [
+    {
+     "texto": "School",
+     "dibujos": [
+      "🏫"
+     ]
+    },
+    {
+     "texto": "Church",
+     "dibujos": [
+      "⛪"
+     ]
+    },
+    {
+     "texto": "Market",
+     "dibujos": [
+      "🏪"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Suele tener campanas y una cruz.",
+   "explica": "Church es iglesia."
+  },
+  {
+   "id": "barrio-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el río",
+   "pregunta": "¿Cuál es «river»?",
+   "opciones": [
+    {
+     "texto": "River",
+     "dibujos": [
+      "🏞"
+     ]
+    },
+    {
+     "texto": "Park",
+     "dibujos": [
+      "🛝"
+     ]
+    },
+    {
+     "texto": "Street",
+     "dibujos": [
+      "🛣"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es agua que corre.",
+   "explica": "River es río."
+  },
+  {
+   "id": "barrio-3",
+   "tipo": "completar",
+   "habilidad": "Contar lo que hay",
+   "pregunta": "Completa: hay un solo parque.",
+   "dibujos": [
+    "🛝"
+   ],
+   "frase": "___ a park.",
+   "opciones": [
+    {
+     "texto": "There are"
+    },
+    {
+     "texto": "They is"
+    },
+    {
+     "texto": "There is"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Fíjate que hablas de uno solo.",
+   "explica": "There is se usa para una cosa."
+  },
+  {
+   "id": "barrio-4",
+   "tipo": "completar",
+   "habilidad": "Contar dos árboles",
+   "pregunta": "Completa: hay dos árboles.",
+   "dibujos": [
+    "🌳",
+    "🌳"
+   ],
+   "frase": "___ two trees.",
+   "opciones": [
+    {
+     "texto": "There is"
+    },
+    {
+     "texto": "There are"
+    },
+    {
+     "texto": "It is"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Ahora hablas de más de uno.",
+   "explica": "There are se usa para varias cosas."
+  },
+  {
+   "id": "barrio-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar park",
+   "pregunta": "Arma la palabra para «parque».",
+   "dibujos": [
+    "🛝"
+   ],
+   "piezas": [
+    "p",
+    "a",
+    "r",
+    "k"
+   ],
+   "junto": true,
+   "pista": "Empieza como «pen».",
+   "explica": "Park es parque."
+  },
+  {
+   "id": "barrio-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena: «Hay un colegio».",
+   "dibujos": [
+    "🏫"
+   ],
+   "piezas": [
+    "There",
+    "is",
+    "a",
+    "school."
+   ],
+   "pista": "«There» va al comienzo.",
+   "explica": "There is a school."
+  },
+  {
+   "id": "barrio-7",
+   "tipo": "unir",
+   "habilidad": "Unir lugar y acción",
+   "pregunta": "Une cada lugar con lo que haces.",
+   "parejas": [
+    {
+     "a": "Park",
+     "b": "I play.",
+     "dibujo": "🛝"
+    },
+    {
+     "a": "School",
+     "b": "I study.",
+     "dibujo": "🏫"
+    },
+    {
+     "a": "Market",
+     "b": "I buy food.",
+     "dibujo": "🏪"
+    }
+   ],
+   "pista": "Piensa para qué vas a cada sitio.",
+   "explica": "Cada lugar tiene una actividad."
+  },
+  {
+   "id": "barrio-8",
+   "tipo": "escoger",
+   "habilidad": "Ubicar un lugar",
+   "pregunta": "¿Dónde compras tomates?",
+   "dibujos": [
+    "🍅"
+   ],
+   "opciones": [
+    {
+     "texto": "At the market."
+    },
+    {
+     "texto": "At the church."
+    },
+    {
+     "texto": "In the river."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es donde venden comida fresca.",
+   "explica": "En el market se compran alimentos."
+  }
+ ]
+}

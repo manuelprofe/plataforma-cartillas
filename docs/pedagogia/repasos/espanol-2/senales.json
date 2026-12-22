@@ -1,0 +1,299 @@
+{
+ "tema": "senales",
+ "palabras": [
+  {
+   "palabra": "pare",
+   "que": "Es una señal que manda detener el paso por completo.",
+   "ejemplo": "El carro se detiene en [pare].",
+   "dibujos": [
+    "🚗",
+    "🛑"
+   ]
+  },
+  {
+   "palabra": "semáforo",
+   "que": "Es una luz de tres colores que ordena el tránsito.",
+   "ejemplo": "El [semáforo] en rojo detiene el bus.",
+   "dibujos": [
+    "🚦",
+    "🔴",
+    "🚌"
+   ]
+  },
+  {
+   "palabra": "niños cruzando",
+   "que": "Es una señal que avisa que pasan estudiantes cerca.",
+   "ejemplo": "Vemos [niños cruzando] frente a la escuela.",
+   "dibujos": [
+    "🚸",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "prohibido",
+   "que": "Significa que una acción no se puede hacer ahí.",
+   "ejemplo": "Está [prohibido] pasar en carro por aquí.",
+   "dibujos": [
+    "🚫",
+    "🚗"
+   ]
+  },
+  {
+   "palabra": "cuidado",
+   "que": "Es un aviso para estar atento y evitar un peligro.",
+   "ejemplo": "La señal de [cuidado] avisa calle con lluvia.",
+   "dibujos": [
+    "⚠",
+    "🛣",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "baños",
+   "que": "Es el lugar para usar el sanitario y lavarse las manos.",
+   "ejemplo": "El letrero señala los [baños] de la escuela.",
+   "dibujos": [
+    "🚻",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "hospital",
+   "que": "Es el lugar donde médicos atienden a personas enfermas.",
+   "ejemplo": "La doctora trabaja en el [hospital].",
+   "dibujos": [
+    "👩‍⚕️",
+    "🏥"
+   ]
+  },
+  {
+   "palabra": "parqueadero",
+   "que": "Es el sitio señalado para dejar los carros guardados.",
+   "ejemplo": "Mi papá deja el carro en el [parqueadero].",
+   "dibujos": [
+    "👨",
+    "🚗",
+    "🅿"
+   ]
+  },
+  {
+   "palabra": "no botar basura",
+   "que": "Es una norma que impide tirar desechos al suelo.",
+   "ejemplo": "La señal [no botar basura] cuida la escuela.",
+   "dibujos": [
+    "🚯",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "reciclar",
+   "que": "Es separar materiales usados para darles un nuevo uso.",
+   "ejemplo": "Debemos [reciclar] el papel en su caneca.",
+   "dibujos": [
+    "♻",
+    "📄",
+    "🗑"
+   ]
+  },
+  {
+   "palabra": "información",
+   "que": "Son datos útiles que ayudan a ubicar un sitio.",
+   "ejemplo": "El punto de [información] tiene un mapa.",
+   "dibujos": [
+    "ℹ",
+    "🗺"
+   ]
+  },
+  {
+   "palabra": "salida",
+   "que": "Es la puerta marcada para dejar un edificio.",
+   "ejemplo": "La flecha muestra la [salida] del edificio.",
+   "dibujos": [
+    "➡",
+    "🚪",
+    "🏢"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "sen-1",
+   "tipo": "escoger",
+   "habilidad": "Leer señales cotidianas",
+   "pregunta": "¿Qué te indica esta señal en la calle?",
+   "dibujos": [
+    "🚸"
+   ],
+   "opciones": [
+    {
+     "texto": "Lugar para parquear"
+    },
+    {
+     "texto": "Cuidado, niños cruzando"
+    },
+    {
+     "texto": "Aquí hay un hospital"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira quiénes caminan dentro del dibujo amarillo.",
+   "explica": "Esta señal previene para cuidar a los niños."
+  },
+  {
+   "id": "sen-2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras clave",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🏥"
+   ],
+   "piezas": [
+    "hos",
+    "pi",
+    "tal"
+   ],
+   "pista": "Allí trabajan los médicos que cuidan tu salud.",
+   "explica": "El hospital es el lugar donde atienden a los enfermos."
+  },
+  {
+   "id": "sen-3",
+   "tipo": "completar",
+   "habilidad": "Identificar función de señales",
+   "pregunta": "Completa para decir qué hace esta señal.",
+   "dibujos": [
+    "🛑"
+   ],
+   "frase": "La señal de pare ___ seguir avanzando.",
+   "opciones": [
+    {
+     "texto": "informa"
+    },
+    {
+     "texto": "previene"
+    },
+    {
+     "texto": "prohíbe"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa si puedes pasar o debes detenerte.",
+   "explica": "Pare prohíbe seguir porque el carro debe detenerse."
+  },
+  {
+   "id": "sen-4",
+   "tipo": "unir",
+   "habilidad": "Clasificar señales por función",
+   "pregunta": "Une cada señal con lo que hace.",
+   "parejas": [
+    {
+     "a": "Baños",
+     "dibujo": "🚻",
+     "b": "Informa un lugar"
+    },
+    {
+     "a": "Cuidado",
+     "dibujo": "⚠",
+     "b": "Previene peligro"
+    },
+    {
+     "a": "No botar basura",
+     "dibujo": "🚯",
+     "b": "Prohíbe ensuciar"
+    }
+   ],
+   "pista": "Piensa si avisa riesgo, ubica algo o lo impide.",
+   "explica": "Cada señal cumple una función: informar, prevenir o prohibir."
+  },
+  {
+   "id": "sen-5",
+   "tipo": "escoger",
+   "habilidad": "Leer señales de etiquetas",
+   "pregunta": "¿Qué señal buscas en una caja para reutilizar?",
+   "dibujos": [
+    "📦"
+   ],
+   "opciones": [
+    {
+     "texto": "Reciclar",
+     "dibujos": [
+      "♻"
+     ]
+    },
+    {
+     "texto": "Parqueadero",
+     "dibujos": [
+      "🅿"
+     ]
+    },
+    {
+     "texto": "Salida",
+     "dibujos": [
+      "🚪"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Indica que el material se puede volver a usar.",
+   "explica": "Ese símbolo informa que el empaque se puede reciclar."
+  },
+  {
+   "id": "sen-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras clave",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🚦"
+   ],
+   "piezas": [
+    "se",
+    "má",
+    "fo",
+    "ro"
+   ],
+   "pista": "Tiene luces roja, amarilla y verde en la calle.",
+   "explica": "El semáforo ordena cuándo pasan carros y peatones."
+  },
+  {
+   "id": "sen-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar ideas sobre señales",
+   "pregunta": "Ordena las palabras para formar la oración.",
+   "piezas": [
+    "Las",
+    "señales",
+    "usan",
+    "dibujos",
+    "claros."
+   ],
+   "pista": "Empieza por el sujeto y termina con el punto.",
+   "explica": "Los dibujos permiten entender una señal sin leer."
+  },
+  {
+   "id": "sen-8",
+   "tipo": "escoger",
+   "habilidad": "Crear una señal clara",
+   "pregunta": "¿Qué tipo de señal debes crear?",
+   "frase": "Quieres señalar la biblioteca del colegio.",
+   "dibujos": [
+    "📚",
+    "🏫"
+   ],
+   "opciones": [
+    {
+     "texto": "Una señal de prohibir"
+    },
+    {
+     "texto": "Una señal de prevenir"
+    },
+    {
+     "texto": "Una señal de informar"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa si vas a ubicar un lugar seguro.",
+   "explica": "Las señales de información indican dónde queda cada lugar."
+  }
+ ]
+}

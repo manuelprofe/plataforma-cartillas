@@ -1,0 +1,218 @@
+{
+ "tema": "pasos",
+ "palabras": [
+  {
+   "palabra": "secuencia de pasos",
+   "que": "Instrucciones que se siguen una después de otra.",
+   "ejemplo": "Sigo la [secuencia de pasos] para dibujar.",
+   "dibujos": [
+    "📝",
+    "✏"
+   ]
+  },
+  {
+   "palabra": "descomposición geométrica",
+   "que": "Separar un dibujo en figuras sencillas.",
+   "ejemplo": "Mi casa es cuadrado y triángulo: [descomposición geométrica].",
+   "dibujos": [
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "cóndor de los Andes",
+   "que": "Ave muy grande que vuela en las montañas.",
+   "ejemplo": "El [cóndor de los Andes] abre sus alas.",
+   "dibujos": [
+    "🦅",
+    "🏔"
+   ]
+  },
+  {
+   "palabra": "frailejón del páramo",
+   "que": "Planta de hojas peludas que crece en montañas frías.",
+   "ejemplo": "El [frailejón del páramo] guarda agua.",
+   "dibujos": [
+    "🌿",
+    "💧"
+   ]
+  },
+  {
+   "palabra": "proporción del trazo",
+   "que": "Que cada parte tenga el tamaño justo.",
+   "ejemplo": "La cabeza tiene buena [proporción del trazo].",
+   "dibujos": [
+    "📏",
+    "✏"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "pasos-1",
+   "tipo": "escoger",
+   "habilidad": "Elegir la figura",
+   "pregunta": "¿Qué figura usas para un techo puntudo?",
+   "opciones": [
+    {
+     "texto": "Círculo",
+     "dibujos": [
+      "⭕"
+     ]
+    },
+    {
+     "texto": "Cuadrado",
+     "dibujos": [
+      "🟦"
+     ]
+    },
+    {
+     "texto": "Triángulo",
+     "dibujos": [
+      "🔺"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "El techo termina en punta.",
+   "explica": "El triángulo tiene la punta del techo."
+  },
+  {
+   "id": "pasos-2",
+   "tipo": "escoger",
+   "habilidad": "Separar en figuras",
+   "pregunta": "¿Qué figuras forman una casa sencilla?",
+   "dibujos": [
+    "🏠"
+   ],
+   "opciones": [
+    {
+     "texto": "Cuadrado y triángulo"
+    },
+    {
+     "texto": "Dos círculos"
+    },
+    {
+     "texto": "Una estrella sola"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira las paredes y el techo.",
+   "explica": "Paredes cuadradas y techo triangular."
+  },
+  {
+   "id": "pasos-3",
+   "tipo": "completar",
+   "habilidad": "Seguir la secuencia",
+   "pregunta": "Completa la frase.",
+   "frase": "Para dibujar paso a paso sigo el ___.",
+   "opciones": [
+    {
+     "texto": "ruido"
+    },
+    {
+     "texto": "orden"
+    },
+    {
+     "texto": "sueño"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es lo que dice qué va antes.",
+   "explica": "Seguir el orden ayuda a no perderse."
+  },
+  {
+   "id": "pasos-4",
+   "tipo": "escoger",
+   "habilidad": "Ajustar sin borrar",
+   "pregunta": "Te salió torcida la figura. ¿Qué haces?",
+   "opciones": [
+    {
+     "texto": "Rompo la hoja"
+    },
+    {
+     "texto": "Dejo de dibujar"
+    },
+    {
+     "texto": "Ajusto y sigo con calma"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Los errores ayudan a mejorar.",
+   "explica": "Ajustar con calma mejora el dibujo."
+  },
+  {
+   "id": "pasos-5",
+   "tipo": "unir",
+   "habilidad": "Unir parte y figura",
+   "pregunta": "Une cada parte con su figura.",
+   "parejas": [
+    {
+     "a": "Tronco",
+     "dibujo": "🪵",
+     "b": "Rectángulo"
+    },
+    {
+     "a": "Copa redonda",
+     "dibujo": "🌳",
+     "b": "Círculo"
+    },
+    {
+     "a": "Techo",
+     "dibujo": "🏠",
+     "b": "Triángulo"
+    }
+   ],
+   "pista": "Mira la forma de cada parte.",
+   "explica": "Las cosas se arman con figuras simples."
+  },
+  {
+   "id": "pasos-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🦅"
+   ],
+   "piezas": [
+    "cón",
+    "dor"
+   ],
+   "junto": true,
+   "pista": "Vuela muy alto en los Andes.",
+   "explica": "Ave grande de las montañas."
+  },
+  {
+   "id": "pasos-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🏔"
+   ],
+   "piezas": [
+    "pá",
+    "ra",
+    "mo"
+   ],
+   "junto": true,
+   "pista": "Allí crecen los frailejones.",
+   "explica": "Lugar frío y alto de las montañas."
+  },
+  {
+   "id": "pasos-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una secuencia",
+   "pregunta": "Ordena cómo dibujas un ave.",
+   "dibujos": [
+    "🦅"
+   ],
+   "piezas": [
+    "Hago el cuerpo,",
+    "pongo la cabeza",
+    "y le doy pico."
+   ],
+   "pista": "La parte grande va primero.",
+   "explica": "Se empieza por lo grande y se detalla."
+  }
+ ]
+}

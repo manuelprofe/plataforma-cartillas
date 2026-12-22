@@ -1,0 +1,275 @@
+{
+ "tema": "numeros1000",
+ "palabras": [
+  {
+   "palabra": "one hundred",
+   "que": "Significa cien.",
+   "ejemplo": "I have [one hundred] points.",
+   "ejemploEs": "Tengo cien puntos.",
+   "dibujos": [
+    "💯"
+   ]
+  },
+  {
+   "palabra": "two hundred",
+   "que": "Significa doscientos.",
+   "ejemplo": "The book has [two hundred] pages.",
+   "ejemploEs": "El libro tiene doscientas páginas.",
+   "dibujos": [
+    "📘"
+   ]
+  },
+  {
+   "palabra": "three hundred",
+   "que": "Significa trescientos.",
+   "ejemplo": "The candy is [three hundred] pesos.",
+   "ejemploEs": "El dulce vale trescientos pesos.",
+   "dibujos": [
+    "🍬",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "four hundred",
+   "que": "Significa cuatrocientos.",
+   "ejemplo": "There are [four hundred] students.",
+   "ejemploEs": "Hay cuatrocientos estudiantes.",
+   "dibujos": [
+    "🧒",
+    "🧒",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "five hundred",
+   "que": "Significa quinientos.",
+   "ejemplo": "It is [five hundred] pesos.",
+   "ejemploEs": "Son quinientos pesos.",
+   "dibujos": [
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "six hundred",
+   "que": "Significa seiscientos.",
+   "ejemplo": "The lollipop is [six hundred] pesos.",
+   "ejemploEs": "La colombina vale seiscientos pesos.",
+   "dibujos": [
+    "🍭",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "seven hundred",
+   "que": "Significa setecientos.",
+   "ejemplo": "The cookie is [seven hundred] pesos.",
+   "ejemploEs": "La galleta vale setecientos pesos.",
+   "dibujos": [
+    "🍪",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "eight hundred",
+   "que": "Significa ochocientos.",
+   "ejemplo": "The juice is [eight hundred] pesos.",
+   "ejemploEs": "El jugo vale ochocientos pesos.",
+   "dibujos": [
+    "🧃",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "nine hundred",
+   "que": "Significa novecientos.",
+   "ejemplo": "The bread is [nine hundred] pesos.",
+   "ejemploEs": "El pan vale novecientos pesos.",
+   "dibujos": [
+    "🍞",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "one thousand",
+   "que": "Significa mil.",
+   "ejemplo": "I have [one thousand] pesos.",
+   "ejemploEs": "Tengo mil pesos.",
+   "dibujos": [
+    "💵"
+   ]
+  },
+  {
+   "palabra": "one hundred per cent",
+   "que": "Significa cien por ciento, o sea, todo completo.",
+   "ejemplo": "The battery is at [one hundred per cent].",
+   "ejemploEs": "La batería está al cien por ciento.",
+   "dibujos": [
+    "🔋"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "numeros1000-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el cien",
+   "pregunta": "¿Qué número es «one hundred»?",
+   "opciones": [
+    {
+     "texto": "100"
+    },
+    {
+     "texto": "10"
+    },
+    {
+     "texto": "1000"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene dos ceros y empieza en uno.",
+   "explica": "One hundred es 100."
+  },
+  {
+   "id": "numeros1000-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer quinientos",
+   "pregunta": "¿Qué número es «five hundred»?",
+   "opciones": [
+    {
+     "texto": "50"
+    },
+    {
+     "texto": "400"
+    },
+    {
+     "texto": "500"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Primero mira cuántas centenas son.",
+   "explica": "Five hundred es 500."
+  },
+  {
+   "id": "numeros1000-3",
+   "tipo": "completar",
+   "habilidad": "Contar centenas",
+   "pregunta": "Completa la cuenta de cien en cien.",
+   "frase": "One hundred, two hundred, ___.",
+   "opciones": [
+    {
+     "texto": "five hundred"
+    },
+    {
+     "texto": "three hundred"
+    },
+    {
+     "texto": "thirty"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Sigue el orden de uno, dos, tres.",
+   "explica": "Después de two hundred viene three hundred."
+  },
+  {
+   "id": "numeros1000-4",
+   "tipo": "completar",
+   "habilidad": "Leer el precio",
+   "pregunta": "Completa: el dulce vale 700 pesos.",
+   "dibujos": [
+    "🍬"
+   ],
+   "frase": "It is ___ pesos.",
+   "opciones": [
+    {
+     "texto": "seven hundred"
+    },
+    {
+     "texto": "six hundred"
+    },
+    {
+     "texto": "seventy"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca el nombre del siete.",
+   "explica": "Seven hundred es 700."
+  },
+  {
+   "id": "numeros1000-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar hundred",
+   "pregunta": "Arma la palabra que significa cientos.",
+   "dibujos": [
+    "💯"
+   ],
+   "piezas": [
+    "hun",
+    "dred"
+   ],
+   "junto": true,
+   "pista": "Empieza como «hand».",
+   "explica": "Hundred nombra las centenas."
+  },
+  {
+   "id": "numeros1000-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar centenas",
+   "pregunta": "Ordena de menor a mayor.",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "two hundred",
+    "five hundred",
+    "one thousand"
+   ],
+   "pista": "Fíjate primero si dice «hundred» o «thousand».",
+   "explica": "200, 500, 800 y 1.000."
+  },
+  {
+   "id": "numeros1000-7",
+   "tipo": "unir",
+   "habilidad": "Unir nombre y número",
+   "pregunta": "Une cada nombre con su número.",
+   "parejas": [
+    {
+     "a": "three hundred",
+     "b": "300"
+    },
+    {
+     "a": "six hundred",
+     "b": "600"
+    },
+    {
+     "a": "nine hundred",
+     "b": "900"
+    }
+   ],
+   "pista": "La primera palabra dice cuántas centenas.",
+   "explica": "Cada nombre corresponde a un número."
+  },
+  {
+   "id": "numeros1000-8",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el porcentaje",
+   "pregunta": "¿Cómo se lee «100 %»?",
+   "dibujos": [
+    "🔋"
+   ],
+   "opciones": [
+    {
+     "texto": "One hundred pesos"
+    },
+    {
+     "texto": "One thousand"
+    },
+    {
+     "texto": "One hundred per cent"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Fíjate en el signo que va después.",
+   "explica": "100 % es one hundred per cent."
+  }
+ ]
+}

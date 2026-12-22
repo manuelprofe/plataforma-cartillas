@@ -1,0 +1,235 @@
+{
+ "tema": "secuencia",
+ "palabras": [
+  {
+   "palabra": "first",
+   "que": "Significa primero, lo que pasa antes que todo.",
+   "ejemplo": "[First], I wake up.",
+   "ejemploEs": "Primero, me despierto.",
+   "dibujos": [
+    "⏰",
+    "😴"
+   ]
+  },
+  {
+   "palabra": "then",
+   "que": "Significa luego, lo que viene después.",
+   "ejemplo": "[Then], I take a shower.",
+   "ejemploEs": "Luego, me baño.",
+   "dibujos": [
+    "🚿"
+   ]
+  },
+  {
+   "palabra": "next",
+   "que": "Significa después, el paso que sigue.",
+   "ejemplo": "[Next], I get dressed.",
+   "ejemploEs": "Después, me visto.",
+   "dibujos": [
+    "👕"
+   ]
+  },
+  {
+   "palabra": "last",
+   "que": "Significa por último, lo que pasa al final.",
+   "ejemplo": "[Last], I go to school.",
+   "ejemploEs": "Por último, voy al colegio.",
+   "dibujos": [
+    "🚶",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "at night",
+   "que": "Significa en la noche, cuando está oscuro.",
+   "ejemplo": "I sleep [at night].",
+   "ejemploEs": "Duermo en la noche.",
+   "dibujos": [
+    "🛏",
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "before bedtime",
+   "que": "Significa antes de acostarte a dormir.",
+   "ejemplo": "I read [before bedtime].",
+   "ejemploEs": "Leo antes de acostarme.",
+   "dibujos": [
+    "📖",
+    "🛏"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "secuencia-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la noche",
+   "pregunta": "¿Cuál dibujo es «at night»?",
+   "opciones": [
+    {
+     "texto": "In the morning",
+     "dibujos": [
+      "🌅"
+     ]
+    },
+    {
+     "texto": "At night",
+     "dibujos": [
+      "🌙"
+     ]
+    },
+    {
+     "texto": "At noon",
+     "dibujos": [
+      "☀"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en cuándo sale la luna.",
+   "explica": "At night es en la noche."
+  },
+  {
+   "id": "secuencia-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el primero",
+   "pregunta": "¿Qué palabra usas para empezar?",
+   "dibujos": [
+    "🏁"
+   ],
+   "opciones": [
+    {
+     "texto": "First"
+    },
+    {
+     "texto": "Last"
+    },
+    {
+     "texto": "Then"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es la del paso número uno.",
+   "explica": "First significa primero."
+  },
+  {
+   "id": "secuencia-3",
+   "tipo": "completar",
+   "habilidad": "Cerrar la secuencia",
+   "pregunta": "Completa el último paso de la mañana.",
+   "frase": "First, shower. Then, eat. ___, go!",
+   "opciones": [
+    {
+     "texto": "First"
+    },
+    {
+     "texto": "Night"
+    },
+    {
+     "texto": "Last"
+    }
+   ],
+   "correcta": 2,
+   "pista": "No viene nada más después.",
+   "explica": "Last se usa para el final."
+  },
+  {
+   "id": "secuencia-4",
+   "tipo": "ordenar",
+   "habilidad": "Armar then",
+   "pregunta": "Arma la palabra que significa luego.",
+   "dibujos": [
+    "➡"
+   ],
+   "piezas": [
+    "t",
+    "h",
+    "e",
+    "n"
+   ],
+   "junto": true,
+   "pista": "Suena parecido a «ten», con otra letra.",
+   "explica": "Then significa luego."
+  },
+  {
+   "id": "secuencia-5",
+   "tipo": "unir",
+   "habilidad": "Unir palabra y significado",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "First",
+     "b": "Primero"
+    },
+    {
+     "a": "Then",
+     "b": "Luego"
+    },
+    {
+     "a": "Last",
+     "b": "Por último"
+    }
+   ],
+   "pista": "Piensa en el orden de los pasos.",
+   "explica": "First, then y last marcan el orden."
+  },
+  {
+   "id": "secuencia-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la oración",
+   "pregunta": "Ordena: «En la noche me cepillo los dientes».",
+   "dibujos": [
+    "🌙",
+    "🪥"
+   ],
+   "piezas": [
+    "At night,",
+    "I brush",
+    "my teeth."
+   ],
+   "pista": "Empieza diciendo cuándo ocurre.",
+   "explica": "At night puede ir al comienzo."
+  },
+  {
+   "id": "secuencia-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la mañana",
+   "pregunta": "Ordena los pasos de la mañana.",
+   "dibujos": [
+    "⏰"
+   ],
+   "piezas": [
+    "Wake up",
+    "Shower",
+    "Get dressed",
+    "Go to school"
+   ],
+   "pista": "Piensa qué haces apenas abres los ojos.",
+   "explica": "Primero despiertas y de último sales."
+  },
+  {
+   "id": "secuencia-8",
+   "tipo": "escoger",
+   "habilidad": "Momento antes de dormir",
+   "pregunta": "¿Qué haces «before bedtime»?",
+   "dibujos": [
+    "🛏"
+   ],
+   "opciones": [
+    {
+     "texto": "I go to school."
+    },
+    {
+     "texto": "I have lunch."
+    },
+    {
+     "texto": "I brush my teeth."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Justo después te vas a la cama.",
+   "explica": "Antes de dormir te cepillas los dientes."
+  }
+ ]
+}

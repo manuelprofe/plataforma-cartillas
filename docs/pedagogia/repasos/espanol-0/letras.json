@@ -1,0 +1,327 @@
+{
+ "tema": "letras",
+ "palabras": [
+  {
+   "palabra": "el aviso",
+   "que": "Es una señal en la calle que te indica algo importante.",
+   "ejemplo": "[El aviso] rojo detiene al carro en la calle.",
+   "dibujos": [
+    "🛑",
+    "🚗",
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "la etiqueta",
+   "que": "Es un papel pegado que dice qué trae un paquete.",
+   "ejemplo": "[La etiqueta] dice qué hay en la caja.",
+   "dibujos": [
+    "🏷",
+    "📦"
+   ]
+  },
+  {
+   "palabra": "el cartel",
+   "que": "Es un letrero grande que muestra un mensaje o un nombre.",
+   "ejemplo": "[El cartel] tiene el nombre del colegio.",
+   "dibujos": [
+    "🪧",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "la tienda",
+   "que": "Es un lugar del barrio donde compras comida y otras cosas.",
+   "ejemplo": "Compro manzanas en [la tienda].",
+   "dibujos": [
+    "🍎",
+    "🏪"
+   ]
+  },
+  {
+   "palabra": "el bus",
+   "que": "Es un vehículo grande que lleva muchas personas por la calle.",
+   "ejemplo": "[El bus] lleva niños al colegio.",
+   "dibujos": [
+    "🚌",
+    "👧",
+    "👦",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "las letras",
+   "que": "Son los signos que se juntan para formar palabras y nombres.",
+   "ejemplo": "Miro [las letras] en un libro.",
+   "dibujos": [
+    "👀",
+    "🔤",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "buscar",
+   "que": "Es mirar con mucha atención para encontrar algo escondido.",
+   "ejemplo": "Uso una lupa para [buscar] letras.",
+   "dibujos": [
+    "🔍",
+    "🔤"
+   ]
+  },
+  {
+   "palabra": "la leche",
+   "que": "Es una bebida blanca que viene de la vaca.",
+   "ejemplo": "Tomo [la leche] con una galleta.",
+   "dibujos": [
+    "🥛",
+    "🍪"
+   ]
+  },
+  {
+   "palabra": "el pan",
+   "que": "Es un alimento suave que se hornea con harina.",
+   "ejemplo": "Como [el pan] tibio con queso.",
+   "dibujos": [
+    "🍞",
+    "🧀"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "let1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer avisos callejeros",
+   "pregunta": "¿Cuál aviso te dice que pares?",
+   "pista": "Es rojo y detiene a los carros.",
+   "explica": "El aviso rojo indica que debes detenerte.",
+   "opciones": [
+    {
+     "voz": "El aviso de pare",
+     "dibujos": [
+      "🛑"
+     ]
+    },
+    {
+     "voz": "El árbol",
+     "dibujos": [
+      "🌳"
+     ]
+    },
+    {
+     "voz": "El balón",
+     "dibujos": [
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "let2",
+   "tipo": "escoger",
+   "habilidad": "Identificar etiquetas",
+   "pregunta": "¿Qué dice qué hay dentro de una caja?",
+   "dibujos": [
+    "📦"
+   ],
+   "pista": "Va pegada afuera y trae letras pequeñas.",
+   "explica": "La etiqueta muestra el nombre de lo guardado.",
+   "opciones": [
+    {
+     "voz": "El balón",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "La etiqueta",
+     "dibujos": [
+      "🏷"
+     ]
+    },
+    {
+     "voz": "La escoba",
+     "dibujos": [
+      "🧹"
+     ]
+    }
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "let3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la tienda",
+   "pregunta": "¿Qué lugar vende comida y tiene letrero?",
+   "pista": "Allí compras leche, pan y frutas ricas.",
+   "explica": "La tienda tiene un letrero con su nombre.",
+   "opciones": [
+    {
+     "voz": "La playa",
+     "dibujos": [
+      "🏝"
+     ]
+    },
+    {
+     "voz": "El parque",
+     "dibujos": [
+      "🌳",
+      "🛝"
+     ]
+    },
+    {
+     "voz": "La tienda",
+     "dibujos": [
+      "🏪"
+     ]
+    }
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "let4",
+   "tipo": "escoger",
+   "habilidad": "Buscar letras atentamente",
+   "pregunta": "¿Qué usas para mirar letras muy pequeñas?",
+   "pista": "Tiene un vidrio que agranda lo que ves.",
+   "explica": "La lupa agranda las letras para buscarlas mejor.",
+   "opciones": [
+    {
+     "voz": "La lupa",
+     "dibujos": [
+      "🔍"
+     ]
+    },
+    {
+     "voz": "El sombrero",
+     "dibujos": [
+      "🎩"
+     ]
+    },
+    {
+     "voz": "El zapato",
+     "dibujos": [
+      "👟"
+     ]
+    }
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "let5",
+   "tipo": "unir",
+   "habilidad": "Relacionar avisos del barrio",
+   "pregunta": "Une cada aviso con lo que indica.",
+   "pista": "Mira el dibujo de cada señal callejera.",
+   "explica": "Cada señal del barrio nos da un mensaje.",
+   "parejas": [
+    {
+     "a": "Paso de niños",
+     "dibujo": "🚸",
+     "b": "El colegio",
+     "dibujoB": "🏫"
+    },
+    {
+     "a": "Aviso de parqueo",
+     "dibujo": "🅿",
+     "b": "El carro",
+     "dibujoB": "🚗"
+    },
+    {
+     "a": "Botar basura",
+     "dibujo": "🚮",
+     "b": "La caneca",
+     "dibujoB": "🗑"
+    }
+   ]
+  },
+  {
+   "id": "let6",
+   "tipo": "escoger",
+   "habilidad": "Reconocer carteles del bus",
+   "pregunta": "¿Qué vehículo lleva un cartel con su ruta?",
+   "pista": "Es grande y lleva a muchas personas.",
+   "explica": "El bus muestra en su cartel hacia dónde va.",
+   "opciones": [
+    {
+     "voz": "La bicicleta",
+     "dibujos": [
+      "🚲"
+     ]
+    },
+    {
+     "voz": "El bus",
+     "dibujos": [
+      "🚌"
+     ]
+    },
+    {
+     "voz": "El bote",
+     "dibujos": [
+      "🚣"
+     ]
+    }
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "let7",
+   "tipo": "escoger",
+   "habilidad": "Encontrar tu nombre",
+   "pregunta": "¿Dónde encuentras las letras de tu nombre?",
+   "pista": "Va pegada en el morral para marcarlo.",
+   "explica": "La etiqueta de tu maleta lleva tu nombre.",
+   "opciones": [
+    {
+     "voz": "En la flor",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "En la nube",
+     "dibujos": [
+      "☁"
+     ]
+    },
+    {
+     "voz": "En la maleta marcada",
+     "dibujos": [
+      "🎒",
+      "🏷"
+     ]
+    }
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "let8",
+   "tipo": "unir",
+   "habilidad": "Ubicar textos del barrio",
+   "pregunta": "Une cada texto con su lugar.",
+   "pista": "Piensa dónde ves esas letras cada día.",
+   "explica": "Encontramos letras en calles, paquetes y colegios.",
+   "parejas": [
+    {
+     "a": "El aviso de pare",
+     "dibujo": "🛑",
+     "b": "La calle",
+     "dibujoB": "🛣"
+    },
+    {
+     "a": "La etiqueta",
+     "dibujo": "🏷",
+     "b": "El paquete",
+     "dibujoB": "📦"
+    },
+    {
+     "a": "El libro con letras",
+     "dibujo": "📖",
+     "b": "El colegio",
+     "dibujoB": "🏫"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "tema": "acustica",
+ "palabras": [
+  {
+   "palabra": "acústica musical",
+   "que": "Ciencia que estudia cómo se producen los sonidos.",
+   "ejemplo": "La [acústica musical] explica por qué suena.",
+   "dibujos": [
+    "🔊",
+    "🔍"
+   ]
+  },
+  {
+   "palabra": "altura del tono",
+   "que": "Qué tan agudo o grave es un sonido.",
+   "ejemplo": "El silbido tiene [altura del tono] aguda.",
+   "dibujos": [
+    "🎵"
+   ]
+  },
+  {
+   "palabra": "escala diatónica",
+   "que": "Siete notas en orden: do, re, mi y demás.",
+   "ejemplo": "Canto la [escala diatónica] de do.",
+   "dibujos": [
+    "🎼",
+    "🎤"
+   ]
+  },
+  {
+   "palabra": "volumen del agua",
+   "que": "Cantidad de agua que hay en un recipiente.",
+   "ejemplo": "Mido el [volumen del agua] en la botella.",
+   "dibujos": [
+    "💧",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "vibración sonora",
+   "que": "Movimiento rápido de ida y vuelta que produce sonido.",
+   "ejemplo": "La cuerda del tiple hace [vibración sonora].",
+   "dibujos": [
+    "🎸"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "acusti-1",
+   "tipo": "escoger",
+   "habilidad": "Soplar botellas",
+   "pregunta": "Soplas dos botellas. ¿Cuál suena más aguda?",
+   "dibujos": [
+    "💧"
+   ],
+   "opciones": [
+    {
+     "texto": "La que tiene más agua"
+    },
+    {
+     "texto": "La que tiene menos agua"
+    },
+    {
+     "texto": "Suenan igual"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa cuánto aire queda adentro.",
+   "explica": "Menos aire vibrando da sonido agudo."
+  },
+  {
+   "id": "acusti-2",
+   "tipo": "escoger",
+   "habilidad": "Golpear botellas",
+   "pregunta": "Golpeas botellas de vidrio. ¿Cuál suena más grave?",
+   "opciones": [
+    {
+     "texto": "La que tiene menos agua"
+    },
+    {
+     "texto": "La que tiene más agua"
+    },
+    {
+     "texto": "La que está vacía"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Al golpear, el agua frena la vibración.",
+   "explica": "Con más agua vibra más lento."
+  },
+  {
+   "id": "acusti-3",
+   "tipo": "completar",
+   "habilidad": "Explicar el sonido",
+   "pregunta": "Completa la frase.",
+   "frase": "El sonido nace cuando algo ___.",
+   "dibujos": [
+    "🎸"
+   ],
+   "opciones": [
+    {
+     "texto": "descansa"
+    },
+    {
+     "texto": "se congela"
+    },
+    {
+     "texto": "vibra"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Toca una cuerda que está sonando.",
+   "explica": "Las vibraciones producen el sonido."
+  },
+  {
+   "id": "acusti-4",
+   "tipo": "escoger",
+   "habilidad": "Completar la escala",
+   "pregunta": "Do, re, mi, fa, ___.",
+   "dibujos": [
+    "🎼"
+   ],
+   "opciones": [
+    {
+     "texto": "Sol"
+    },
+    {
+     "texto": "Si"
+    },
+    {
+     "texto": "La"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Canta la escala despacio.",
+   "explica": "Después de fa sigue sol."
+  },
+  {
+   "id": "acusti-5",
+   "tipo": "unir",
+   "habilidad": "Unir aire y sonido",
+   "pregunta": "Une cada botella al soplar.",
+   "parejas": [
+    {
+     "a": "Mucho aire",
+     "dibujo": "💨",
+     "b": "Suena grave"
+    },
+    {
+     "a": "Poco aire",
+     "dibujo": "💧",
+     "b": "Suena agudo"
+    },
+    {
+     "a": "Sin vibrar",
+     "dibujo": "🤫",
+     "b": "No suena"
+    }
+   ],
+   "pista": "La columna de aire manda.",
+   "explica": "Más aire da tonos más graves."
+  },
+  {
+   "id": "acusti-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🧴"
+   ],
+   "piezas": [
+    "bo",
+    "te",
+    "lla"
+   ],
+   "junto": true,
+   "pista": "Puedes llenarla de agua y soplarla.",
+   "explica": "Recipiente de cuello angosto."
+  },
+  {
+   "id": "acusti-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🥁"
+   ],
+   "piezas": [
+    "gra",
+    "ve"
+   ],
+   "junto": true,
+   "pista": "Lo contrario de agudo.",
+   "explica": "Sonido bajo y grueso."
+  },
+  {
+   "id": "acusti-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la escala",
+   "pregunta": "Ordena las notas de grave a agudo.",
+   "dibujos": [
+    "🎼"
+   ],
+   "piezas": [
+    "Do",
+    "Re",
+    "Mi",
+    "Fa",
+    "Sol"
+   ],
+   "pista": "Empieza como la escala cantada.",
+   "explica": "La escala sube de do a sol."
+  }
+ ]
+}

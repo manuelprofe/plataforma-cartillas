@@ -1,0 +1,316 @@
+{
+ "tema": "datos",
+ "palabras": [
+  {
+   "palabra": "tabla de conteo",
+   "que": "Es un cuadro donde anotas marcas para saber cuántos votos hay.",
+   "ejemplo": "Uso la [tabla de conteo] con lápiz.",
+   "dibujos": [
+    "📋",
+    "✏"
+   ]
+  },
+  {
+   "palabra": "pictograma",
+   "que": "Es un gráfico que muestra cantidades usando dibujos iguales.",
+   "ejemplo": "El [pictograma] muestra tres estrellas.",
+   "dibujos": [
+    "⭐",
+    "⭐",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "cada dibujo vale",
+   "que": "Indica cuántos elementos representa una sola figura del gráfico.",
+   "ejemplo": "Aquí [cada dibujo vale] dos manzanas.",
+   "dibujos": [
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "encuesta",
+   "que": "Es hacer preguntas a varias personas para recoger información.",
+   "ejemplo": "Hago una [encuesta] a niños sobre su fruta.",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🍎",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "más",
+   "que": "Indica el grupo que tiene la cantidad mayor.",
+   "ejemplo": "Hay [más] gatos que perros en casa.",
+   "dibujos": [
+    "🐈",
+    "🐈",
+    "🐕",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "menos",
+   "que": "Indica el grupo que tiene la cantidad menor.",
+   "ejemplo": "Hay [menos] peras que fresas en la canasta.",
+   "dibujos": [
+    "🍐",
+    "🍓",
+    "🍓",
+    "🧺"
+   ]
+  },
+  {
+   "palabra": "seguro",
+   "que": "Es algo que siempre va a pasar sin duda.",
+   "ejemplo": "Con solo fichas rojas, es [seguro] sacar roja.",
+   "dibujos": [
+    "🔴",
+    "🔴",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "posible",
+   "que": "Es algo que puede pasar, pero también puede no pasar.",
+   "ejemplo": "Con fichas rojas y azules, es [posible] sacar azul.",
+   "dibujos": [
+    "🔴",
+    "🔵",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "imposible",
+   "que": "Es algo que nunca puede suceder de ninguna manera.",
+   "ejemplo": "Con solo fichas rojas, es [imposible] sacar azul.",
+   "dibujos": [
+    "🔴",
+    "🔴",
+    "🚫",
+    "🔵"
+   ]
+  },
+  {
+   "palabra": "dado",
+   "que": "Es un cubo con puntos del uno al seis para jugar.",
+   "ejemplo": "Lanzo el [dado] para jugar con amigos.",
+   "dibujos": [
+    "🎲",
+    "👦",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "bolsa de fichas",
+   "que": "Es un recipiente cerrado de donde sacas objetos sin mirar.",
+   "ejemplo": "Saco un círculo de la [bolsa de fichas].",
+   "dibujos": [
+    "👜",
+    "🔴",
+    "🔵"
+   ]
+  },
+  {
+   "palabra": "pregunta",
+   "que": "Es lo que haces cuando quieres averiguar un dato.",
+   "ejemplo": "La maestra hace una [pregunta] sobre animales.",
+   "dibujos": [
+    "🧑‍🏫",
+    "🐈",
+    "🐕"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "dat_1",
+   "tipo": "escoger",
+   "habilidad": "Leer pictograma de dos",
+   "pregunta": "¿Cuántos puntos representan cuatro estrellas?",
+   "frase": "Cada ⭐ vale 2. Hay 4 estrellas.",
+   "dibujos": [
+    "⭐",
+    "⭐",
+    "⭐",
+    "⭐"
+   ],
+   "opciones": [
+    {
+     "texto": "4 puntos"
+    },
+    {
+     "texto": "8 puntos"
+    },
+    {
+     "texto": "6 puntos"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta de dos en dos por cada estrella.",
+   "explica": "Cuatro estrellas por dos son ocho puntos."
+  },
+  {
+   "id": "dat_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma la palabra para recoger opiniones.",
+   "dibujos": [
+    "📋",
+    "👦",
+    "👧"
+   ],
+   "piezas": [
+    "en",
+    "cues",
+    "ta"
+   ],
+   "pista": "Se hace preguntando a varias personas.",
+   "explica": "Es una serie de preguntas para reunir datos."
+  },
+  {
+   "id": "dat_3",
+   "tipo": "completar",
+   "habilidad": "Identificar evento seguro",
+   "pregunta": "¿Qué palabra completa mejor esta idea?",
+   "frase": "Con solo fichas rojas, sacar roja es ___.",
+   "dibujos": [
+    "👜",
+    "🔴",
+    "🔴",
+    "🔴"
+   ],
+   "opciones": [
+    {
+     "texto": "seguro"
+    },
+    {
+     "texto": "imposible"
+    },
+    {
+     "texto": "difícil"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Todas las fichas dentro son del mismo color.",
+   "explica": "Como todas son rojas, siempre saldrá una roja."
+  },
+  {
+   "id": "dat_4",
+   "tipo": "escoger",
+   "habilidad": "Leer pictograma de cinco",
+   "pregunta": "¿Cuántos niños votaron por el banano?",
+   "frase": "Cada 🍌 vale 5 votos. Hay 3 bananos.",
+   "dibujos": [
+    "🍌",
+    "🍌",
+    "🍌"
+   ],
+   "opciones": [
+    {
+     "texto": "8 niños"
+    },
+    {
+     "texto": "15 niños"
+    },
+    {
+     "texto": "10 niños"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta de cinco en cinco tres veces.",
+   "explica": "Tres dibujos por cinco votos dan quince."
+  },
+  {
+   "id": "dat_5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma el nombre de este gráfico.",
+   "dibujos": [
+    "📊",
+    "⭐",
+    "⭐"
+   ],
+   "piezas": [
+    "pic",
+    "to",
+    "gra",
+    "ma"
+   ],
+   "pista": "Es un gráfico que usa dibujos para contar.",
+   "explica": "Es un gráfico que muestra datos con dibujos."
+  },
+  {
+   "id": "dat_6",
+   "tipo": "unir",
+   "habilidad": "Clasificar eventos",
+   "pregunta": "Une cada caso con su posibilidad.",
+   "parejas": [
+    {
+     "a": "Roja de solo rojas",
+     "dibujo": "🔴",
+     "b": "Seguro"
+    },
+    {
+     "a": "Sacar 4 en un dado",
+     "dibujo": "🎲",
+     "b": "Posible"
+    },
+    {
+     "a": "Azul de solo rojas",
+     "dibujo": "🔵",
+     "b": "Imposible"
+    }
+   ],
+   "pista": "Piensa si pasa siempre, a veces o nunca.",
+   "explica": "Siempre es seguro, a veces posible, nunca imposible."
+  },
+  {
+   "id": "dat_7",
+   "tipo": "completar",
+   "habilidad": "Comparar tabla de conteo",
+   "pregunta": "¿Cuántas marcas más tuvo el perro?",
+   "frase": "Perro: 10 marcas. Gato: 6. Tiene ___ más.",
+   "dibujos": [
+    "🐕",
+    "🐈",
+    "📊"
+   ],
+   "opciones": [
+    {
+     "texto": "4 marcas"
+    },
+    {
+     "texto": "16 marcas"
+    },
+    {
+     "texto": "6 marcas"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Resta las marcas del gato a las del perro.",
+   "explica": "Diez menos seis es igual a cuatro marcas."
+  },
+  {
+   "id": "dat_8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar datos de tabla",
+   "pregunta": "Ordena los conteos de menos a más.",
+   "dibujos": [
+    "📊"
+   ],
+   "piezas": [
+    "Pera: 5",
+    "Manzana: 10",
+    "Banano: 15",
+    "Fresa: 20"
+   ],
+   "pista": "Empieza por la fruta con el número menor.",
+   "explica": "Los conteos suben de cinco en cinco hasta veinte."
+  }
+ ]
+}

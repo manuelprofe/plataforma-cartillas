@@ -1,0 +1,279 @@
+{
+ "tema": "multiplicar",
+ "palabras": [
+  {
+   "palabra": "grupos iguales",
+   "que": "Son conjuntos que tienen exactamente la misma cantidad adentro.",
+   "ejemplo": "Hay [3 cajas con 4] manzanas cada una.",
+   "dibujos": [
+    "📦",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "veces",
+   "que": "Indica cuántas repeticiones haces de una misma cantidad.",
+   "ejemplo": "Comí [3 veces] 2 galletas hoy.",
+   "dibujos": [
+    "🍪"
+   ]
+  },
+  {
+   "palabra": "arreglo",
+   "que": "Es ordenar objetos en filas y columnas muy derechas.",
+   "ejemplo": "Formo un [arreglo] de 3 × 5 huevos.",
+   "dibujos": [
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "fila",
+   "que": "Es una línea acostada de objetos, de izquierda a derecha.",
+   "ejemplo": "Esta [fila] tiene 4 huevos acostados.",
+   "dibujos": [
+    "🥚",
+    "🥚",
+    "🥚",
+    "🥚"
+   ]
+  },
+  {
+   "palabra": "columna",
+   "que": "Es una línea parada de objetos, de arriba hacia abajo.",
+   "ejemplo": "Cada [columna] tiene 4 ladrillos parados.",
+   "dibujos": [
+    "🧱"
+   ]
+  },
+  {
+   "palabra": "doble",
+   "que": "Es sumar dos veces el mismo número o cantidad.",
+   "ejemplo": "El [doble] de 2 bananos es 4.",
+   "dibujos": [
+    "🍌",
+    "🍌",
+    "🍌",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "triple",
+   "que": "Es sumar tres veces el mismo número o cantidad.",
+   "ejemplo": "El [triple] de 1 flor es 3.",
+   "dibujos": [
+    "🌻",
+    "🌻",
+    "🌻"
+   ]
+  },
+  {
+   "palabra": "tabla del 2",
+   "que": "Son los resultados al multiplicar cada número por dos.",
+   "ejemplo": "Contando zapatos: [2, 4, 6, 8, 10].",
+   "dibujos": [
+    "👟"
+   ]
+  },
+  {
+   "palabra": "tabla del 5",
+   "que": "Son los resultados al multiplicar cada número por cinco.",
+   "ejemplo": "Contando manos: [5, 10, 15, 20].",
+   "dibujos": [
+    "✋"
+   ]
+  },
+  {
+   "palabra": "tabla del 10",
+   "que": "Son los resultados al multiplicar cada número por diez.",
+   "ejemplo": "Cajas de diez lápices: [10, 20, 30].",
+   "dibujos": [
+    "📦",
+    "✏"
+   ]
+  },
+  {
+   "palabra": "patrón",
+   "que": "Es una regla que se repite siempre igual.",
+   "ejemplo": "En monedas de 10 [siempre acaba en 0].",
+   "dibujos": [
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "producto",
+   "que": "Es el resultado final que obtienes al multiplicar.",
+   "ejemplo": "En 3 × 4 huevos, son [12].",
+   "dibujos": [
+    "🥚"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "mul-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Reconocer partes del arreglo",
+   "pregunta": "Arma la palabra para una línea vertical.",
+   "dibujos": [
+    "🧱",
+    "⬇"
+   ],
+   "piezas": [
+    "co",
+    "lum",
+    "na"
+   ],
+   "pista": "Va de arriba hacia abajo en un arreglo.",
+   "explica": "Es una línea parada de arriba hacia abajo."
+  },
+  {
+   "id": "mul-2",
+   "tipo": "escoger",
+   "habilidad": "Contar grupos iguales",
+   "pregunta": "¿Cuántas manzanas hay en total?",
+   "frase": "Hay 3 canastas con 4 manzanas cada una.",
+   "dibujos": [
+    "🧺",
+    "🍎"
+   ],
+   "opciones": [
+    {
+     "texto": "7"
+    },
+    {
+     "texto": "12"
+    },
+    {
+     "texto": "16"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Suma cuatro tres veces: 4 + 4 + 4.",
+   "explica": "Tres grupos de 4 dan 12 manzanas."
+  },
+  {
+   "id": "mul-3",
+   "tipo": "completar",
+   "habilidad": "Escribir suma repetida",
+   "pregunta": "¿Qué multiplicación representa esta suma?",
+   "frase": "2 + 2 + 2 + 2 + 2 es igual a ___.",
+   "opciones": [
+    {
+     "texto": "5 × 2"
+    },
+    {
+     "texto": "2 × 2"
+    },
+    {
+     "texto": "5 + 2"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta cuántas veces se repite el dos.",
+   "explica": "El 2 se suma cinco veces: 5 × 2."
+  },
+  {
+   "id": "mul-4",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Nombrar partes matemáticas",
+   "pregunta": "Arma el nombre del resultado al multiplicar.",
+   "dibujos": [
+    "✖"
+   ],
+   "piezas": [
+    "pro",
+    "duc",
+    "to"
+   ],
+   "pista": "Es el número final de una multiplicación.",
+   "explica": "Es el resultado que obtienes al multiplicar."
+  },
+  {
+   "id": "mul-5",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la tabla",
+   "pregunta": "Ordena de menor a mayor: tabla del 5.",
+   "piezas": [
+    "5",
+    "10",
+    "15",
+    "20",
+    "25"
+   ],
+   "pista": "Empieza por el número más pequeño y avanza.",
+   "explica": "La tabla del 5 avanza sumando siempre cinco."
+  },
+  {
+   "id": "mul-6",
+   "tipo": "unir",
+   "habilidad": "Calcular dobles y triples",
+   "pregunta": "Une cada expresión con su producto.",
+   "parejas": [
+    {
+     "a": "Doble de 7 peras",
+     "dibujo": "🍐",
+     "b": "14"
+    },
+    {
+     "a": "Triple de 5 uvas",
+     "dibujo": "🍇",
+     "b": "15"
+    },
+    {
+     "a": "4 × 10 monedas",
+     "dibujo": "🪙",
+     "b": "40"
+    }
+   ],
+   "pista": "Doble suma dos veces; triple suma tres veces.",
+   "explica": "7+7=14, 5+5+5=15 y 4 veces 10 es 40."
+  },
+  {
+   "id": "mul-7",
+   "tipo": "escoger",
+   "habilidad": "Calcular con arreglos",
+   "pregunta": "¿Cuántos huevos hay en el arreglo?",
+   "frase": "Hay 3 filas con 5 huevos en cada una.",
+   "dibujos": [
+    "🥚"
+   ],
+   "opciones": [
+    {
+     "texto": "8"
+    },
+    {
+     "texto": "20"
+    },
+    {
+     "texto": "15"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta de cinco en cinco tres veces.",
+   "explica": "3 filas de 5 son 3 × 5 = 15."
+  },
+  {
+   "id": "mul-8",
+   "tipo": "completar",
+   "habilidad": "Encontrar patrones numéricos",
+   "pregunta": "Completa el patrón de la tabla del 5.",
+   "frase": "En la tabla del 5, acaban en 5 o en ___.",
+   "opciones": [
+    {
+     "texto": "2"
+    },
+    {
+     "texto": "0"
+    },
+    {
+     "texto": "8"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cómo acaba el resultado de dos por cinco.",
+   "explica": "Los resultados siempre terminan en 5 o en 0."
+  }
+ ]
+}

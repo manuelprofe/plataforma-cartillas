@@ -1,0 +1,277 @@
+{
+ "tema": "medir",
+ "palabras": [
+  {
+   "palabra": "metro",
+   "que": "Medida de longitud que tiene cien centímetros.",
+   "ejemplo": "La puerta mide dos [metros].",
+   "dibujos": [
+    "🚪",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "centímetro",
+   "que": "Medida pequeña, marcada con rayitas en la regla.",
+   "ejemplo": "Mi lápiz mide doce [centímetros].",
+   "dibujos": [
+    "✏",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "kilogramo",
+   "que": "Unidad para saber cuánto pesa algo grande.",
+   "ejemplo": "El arroz pesa un [kilogramo].",
+   "dibujos": [
+    "🍚",
+    "⚖"
+   ]
+  },
+  {
+   "palabra": "gramo",
+   "que": "Unidad para saber el peso de cosas pequeñas.",
+   "ejemplo": "La pluma pesa un [gramo].",
+   "dibujos": [
+    "🪶"
+   ]
+  },
+  {
+   "palabra": "litro",
+   "que": "Unidad para medir líquidos como leche o jugo.",
+   "ejemplo": "Compré un [litro] de leche.",
+   "dibujos": [
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "hora",
+   "que": "Tiempo que tiene sesenta minutos.",
+   "ejemplo": "La clase dura una [hora].",
+   "dibujos": [
+    "🕐"
+   ]
+  },
+  {
+   "palabra": "media hora",
+   "que": "Tiempo de treinta minutos.",
+   "ejemplo": "El recreo dura [media hora].",
+   "dibujos": [
+    "🕞",
+    "🛝"
+   ]
+  },
+  {
+   "palabra": "calendario",
+   "que": "Hoja que muestra los días, semanas y meses.",
+   "ejemplo": "Busco mi cumpleaños en el [calendario].",
+   "dibujos": [
+    "📅",
+    "🎂"
+   ]
+  },
+  {
+   "palabra": "moneda",
+   "que": "Dinero redondo de metal.",
+   "ejemplo": "Guardo una [moneda].",
+   "dibujos": [
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "billete",
+   "que": "Dinero de papel.",
+   "ejemplo": "Pago con un [billete].",
+   "dibujos": [
+    "💵"
+   ]
+  },
+  {
+   "palabra": "vueltas",
+   "que": "Plata que te devuelven cuando pagas de más.",
+   "ejemplo": "Me dieron [vueltas] en monedas.",
+   "dibujos": [
+    "💵",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "precio",
+   "que": "Lo que cuesta una cosa.",
+   "ejemplo": "El pan tiene un [precio] justo.",
+   "dibujos": [
+    "🍞",
+    "🏷"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "medir-1",
+   "tipo": "escoger",
+   "habilidad": "Elegir instrumento",
+   "pregunta": "¿Con qué mides un cuaderno?",
+   "dibujos": [
+    "📓"
+   ],
+   "opciones": [
+    {
+     "texto": "Con una balanza"
+    },
+    {
+     "texto": "Con un reloj"
+    },
+    {
+     "texto": "Con una regla"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en algo con rayitas y números.",
+   "explica": "La regla marca los centímetros."
+  },
+  {
+   "id": "medir-2",
+   "tipo": "completar",
+   "habilidad": "Elegir la unidad",
+   "pregunta": "¿En qué se mide la leche?",
+   "frase": "La leche de la jarra se mide en ___.",
+   "opciones": [
+    {
+     "texto": "metros"
+    },
+    {
+     "texto": "litros"
+    },
+    {
+     "texto": "kilogramos"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en lo que se sirve en vaso.",
+   "explica": "Los líquidos se miden en litros."
+  },
+  {
+   "id": "medir-3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de dinero",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🪙"
+   ],
+   "piezas": [
+    "mo",
+    "ne",
+    "da"
+   ],
+   "pista": "Sirve para pagar y suena al caer.",
+   "explica": "Es dinero redondo de metal."
+  },
+  {
+   "id": "medir-4",
+   "tipo": "escoger",
+   "habilidad": "Leer la media hora",
+   "pregunta": "¿Qué hora muestra el reloj?",
+   "dibujos": [
+    "🕞"
+   ],
+   "opciones": [
+    {
+     "texto": "Las tres en punto"
+    },
+    {
+     "texto": "Las tres y media"
+    },
+    {
+     "texto": "Las seis y media"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La aguja larga está abajo, en el seis.",
+   "explica": "Son las tres y treinta minutos."
+  },
+  {
+   "id": "medir-5",
+   "tipo": "escoger",
+   "habilidad": "Calcular las vueltas",
+   "pregunta": "¿Cuánto te devuelven?",
+   "frase": "Pagas con 1.000 un dulce de 600.",
+   "dibujos": [
+    "🍬",
+    "🪙"
+   ],
+   "opciones": [
+    {
+     "texto": "400 pesos"
+    },
+    {
+     "texto": "600 pesos"
+    },
+    {
+     "texto": "1.600 pesos"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Quita el precio a lo que pagas.",
+   "explica": "1.000 menos 600 son 400 pesos."
+  },
+  {
+   "id": "medir-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de medida",
+   "pregunta": "Arma el nombre de la unidad.",
+   "dibujos": [
+    "🥛"
+   ],
+   "piezas": [
+    "li",
+    "tro"
+   ],
+   "pista": "Con esa unidad medimos la leche.",
+   "explica": "Es la unidad de los líquidos."
+  },
+  {
+   "id": "medir-7",
+   "tipo": "unir",
+   "habilidad": "Unir unidad y objeto",
+   "pregunta": "Une cada cosa con su unidad.",
+   "parejas": [
+    {
+     "a": "Un lápiz",
+     "dibujo": "✏",
+     "b": "centímetros"
+    },
+    {
+     "a": "Un bulto de papa",
+     "dibujo": "⚖",
+     "b": "kilogramos"
+    },
+    {
+     "a": "El jugo",
+     "dibujo": "🧃",
+     "b": "litros"
+    }
+   ],
+   "pista": "Piensa si mides largo, peso o líquido.",
+   "explica": "Cada medida usa su propia unidad."
+  },
+  {
+   "id": "medir-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar medidas",
+   "pregunta": "Ordena las medidas de menor a mayor.",
+   "dibujos": [
+    "📏"
+   ],
+   "piezas": [
+    "5 cm",
+    "50 cm",
+    "1 m",
+    "2 m"
+   ],
+   "pista": "Un metro tiene cien centímetros.",
+   "explica": "5 cm, 50 cm, 1 m y 2 m crecen."
+  }
+ ]
+}

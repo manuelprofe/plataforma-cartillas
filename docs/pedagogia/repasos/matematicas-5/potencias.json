@@ -1,0 +1,243 @@
+{
+ "tema": "potencias",
+ "palabras": [
+  {
+   "palabra": "potencia",
+   "que": "Multiplicar un número por sí mismo varias veces.",
+   "ejemplo": "3 × 3 es una [potencia].",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "base",
+   "que": "El número que se multiplica por sí mismo.",
+   "ejemplo": "En 2³ la [base] es 2.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "exponente",
+   "que": "Número pequeño que dice cuántas veces multiplicar.",
+   "ejemplo": "En 2³ el [exponente] es 3.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "cuadrado",
+   "que": "Potencia con exponente dos, como un área.",
+   "ejemplo": "El [cuadrado] de 3 es 9.",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "cubo",
+   "que": "Potencia con exponente tres, como una caja.",
+   "ejemplo": "El [cubo] de 2 es 8.",
+   "dibujos": [
+    "🎲"
+   ]
+  },
+  {
+   "palabra": "primo",
+   "que": "Número que solo se divide por 1 y sí mismo.",
+   "ejemplo": "El [7] no tiene otros divisores.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "compuesto",
+   "que": "Número que tiene más de dos divisores.",
+   "ejemplo": "El [8] se divide por 2 y por 4.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "factores",
+   "que": "Números que se multiplican para dar otro.",
+   "ejemplo": "En 3 × 4 hay dos [factores].",
+   "dibujos": [
+    "✖"
+   ]
+  },
+  {
+   "palabra": "MCM",
+   "que": "El menor número que ambos tienen como múltiplo.",
+   "ejemplo": "El [MCM] de 2 y 3 es 6.",
+   "dibujos": [
+    "🔢"
+   ]
+  },
+  {
+   "palabra": "MCD",
+   "que": "El mayor número que divide a ambos.",
+   "ejemplo": "El [MCD] de 8 y 12 es 4.",
+   "dibujos": [
+    "🔢"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "poten-1",
+   "tipo": "escoger",
+   "habilidad": "Calcular un cuadrado",
+   "pregunta": "¿Cuánto es 4 al cuadrado?",
+   "opciones": [
+    {
+     "texto": "16"
+    },
+    {
+     "texto": "8"
+    },
+    {
+     "texto": "6"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Multiplica el número por sí mismo.",
+   "explica": "4 por 4 es 16."
+  },
+  {
+   "id": "poten-2",
+   "tipo": "escoger",
+   "habilidad": "Calcular un cubo",
+   "pregunta": "¿Cuánto es 2 al cubo?",
+   "dibujos": [
+    "🎲"
+   ],
+   "opciones": [
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "5"
+    },
+    {
+     "texto": "8"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Multiplica tres veces el mismo número.",
+   "explica": "2 × 2 × 2 es 8."
+  },
+  {
+   "id": "poten-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer primos",
+   "pregunta": "¿Cuál de estos números es primo?",
+   "opciones": [
+    {
+     "texto": "13"
+    },
+    {
+     "texto": "15"
+    },
+    {
+     "texto": "21"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca el que solo tiene dos divisores.",
+   "explica": "13 solo se divide por 1 y 13."
+  },
+  {
+   "id": "poten-4",
+   "tipo": "completar",
+   "habilidad": "Descomponer en primos",
+   "pregunta": "¿Cómo se descompone 12?",
+   "frase": "12 = ___",
+   "opciones": [
+    {
+     "texto": "2 × 6"
+    },
+    {
+     "texto": "3 × 4"
+    },
+    {
+     "texto": "2 × 2 × 3"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Todos los factores deben ser primos.",
+   "explica": "2 × 2 × 3 da 12."
+  },
+  {
+   "id": "poten-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de potencia",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "En 5² el número 5 es la…",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "ba",
+    "se"
+   ],
+   "pista": "Es el número que se repite.",
+   "explica": "La base se multiplica varias veces."
+  },
+  {
+   "id": "poten-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra clave",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "En 5² el número 2 es el…",
+   "dibujos": [
+    "🔢"
+   ],
+   "piezas": [
+    "ex",
+    "po",
+    "nen",
+    "te"
+   ],
+   "pista": "Cuenta cuántas veces multiplicas.",
+   "explica": "Es el número pequeño de arriba."
+  },
+  {
+   "id": "poten-7",
+   "tipo": "unir",
+   "habilidad": "Unir potencia y valor",
+   "pregunta": "Une cada potencia con su resultado.",
+   "parejas": [
+    {
+     "a": "5²",
+     "b": "25"
+    },
+    {
+     "a": "3³",
+     "b": "27"
+    },
+    {
+     "a": "2⁴",
+     "b": "16"
+    }
+   ],
+   "pista": "Escribe la multiplicación completa primero.",
+   "explica": "Cada exponente cuenta los factores iguales."
+  },
+  {
+   "id": "poten-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar potencias",
+   "pregunta": "Ordena de menor a mayor.",
+   "piezas": [
+    "2³",
+    "3²",
+    "4²",
+    "5²"
+   ],
+   "pista": "Calcula cada una antes de comparar.",
+   "explica": "Valen 8, 9, 16 y 25."
+  }
+ ]
+}

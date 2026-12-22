@@ -1,0 +1,328 @@
+{
+ "tema": "familias",
+ "palabras": [
+  {
+   "palabra": "decena",
+   "que": "Grupo de diez cosas juntas.",
+   "ejemplo": "Una [decena] de dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ]
+  },
+  {
+   "palabra": "diez",
+   "que": "Número de los dedos de las dos manos.",
+   "ejemplo": "Cuento [diez] dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ]
+  },
+  {
+   "palabra": "once",
+   "que": "Es diez y uno más.",
+   "ejemplo": "[Once] es diez y uno.",
+   "dibujos": [
+    "🔟",
+    "☝"
+   ]
+  },
+  {
+   "palabra": "doce",
+   "que": "Es diez y dos más.",
+   "ejemplo": "[Doce] es diez y dos.",
+   "dibujos": [
+    "🔟",
+    "✌"
+   ]
+  },
+  {
+   "palabra": "trece",
+   "que": "Es diez y tres más.",
+   "ejemplo": "[Trece] es diez y tres.",
+   "dibujos": [
+    "🔟",
+    "✌",
+    "☝"
+   ]
+  },
+  {
+   "palabra": "veinte",
+   "que": "Son dos grupos de diez.",
+   "ejemplo": "[Veinte] son dos dieces.",
+   "dibujos": [
+    "🔟",
+    "🔟"
+   ]
+  },
+  {
+   "palabra": "cien",
+   "que": "Son diez grupos de diez.",
+   "ejemplo": "Conté hasta [cien].",
+   "dibujos": [
+    "💯"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "famil-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el diez",
+   "pregunta": "¿Cuántos dedos hay en dos manos?",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ],
+   "opciones": [
+    {
+     "voz": "Un dedo",
+     "dibujos": [
+      "☝"
+     ]
+    },
+    {
+     "voz": "Diez",
+     "dibujos": [
+      "🔟"
+     ]
+    },
+    {
+     "voz": "Cien",
+     "dibujos": [
+      "💯"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta una mano y sigue con la otra.",
+   "explica": "Cinco y cinco son diez."
+  },
+  {
+   "id": "famil-2",
+   "tipo": "escoger",
+   "habilidad": "Formar el once",
+   "pregunta": "¿Cuál muestra once?",
+   "opciones": [
+    {
+     "voz": "Diez y uno",
+     "dibujos": [
+      "🔟",
+      "☝"
+     ]
+    },
+    {
+     "voz": "Diez y dos",
+     "dibujos": [
+      "🔟",
+      "✌"
+     ]
+    },
+    {
+     "voz": "Diez y cinco",
+     "dibujos": [
+      "🔟",
+      "🖐"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Once va justo después del diez.",
+   "explica": "Once es un diez y un dedo."
+  },
+  {
+   "id": "famil-3",
+   "tipo": "escoger",
+   "habilidad": "Formar el doce",
+   "pregunta": "¿Cuál muestra doce?",
+   "opciones": [
+    {
+     "voz": "Diez y uno",
+     "dibujos": [
+      "🔟",
+      "☝"
+     ]
+    },
+    {
+     "voz": "Dos dieces",
+     "dibujos": [
+      "🔟",
+      "🔟"
+     ]
+    },
+    {
+     "voz": "Diez y dos",
+     "dibujos": [
+      "🔟",
+      "✌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Doce va dos pasos después del diez.",
+   "explica": "Doce es un diez y dos dedos."
+  },
+  {
+   "id": "famil-4",
+   "tipo": "escoger",
+   "habilidad": "Formar el trece",
+   "pregunta": "¿Cuál muestra trece?",
+   "opciones": [
+    {
+     "voz": "Diez y tres",
+     "dibujos": [
+      "🔟",
+      "✌",
+      "☝"
+     ]
+    },
+    {
+     "voz": "Diez y dos",
+     "dibujos": [
+      "🔟",
+      "✌"
+     ]
+    },
+    {
+     "voz": "Tres dedos",
+     "dibujos": [
+      "✌",
+      "☝"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta tres pasos después del diez.",
+   "explica": "Trece es diez, dos y uno."
+  },
+  {
+   "id": "famil-5",
+   "tipo": "escoger",
+   "habilidad": "Contar por decenas",
+   "pregunta": "¿Cuál muestra veinte?",
+   "opciones": [
+    {
+     "voz": "Un diez",
+     "dibujos": [
+      "🔟"
+     ]
+    },
+    {
+     "voz": "Tres dieces",
+     "dibujos": [
+      "🔟",
+      "🔟",
+      "🔟"
+     ]
+    },
+    {
+     "voz": "Dos dieces",
+     "dibujos": [
+      "🔟",
+      "🔟"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta: diez, y otro diez.",
+   "explica": "Dos dieces son veinte."
+  },
+  {
+   "id": "famil-6",
+   "tipo": "escoger",
+   "habilidad": "Formar el quince",
+   "pregunta": "¿Cuál muestra quince?",
+   "opciones": [
+    {
+     "voz": "Diez y dos",
+     "dibujos": [
+      "🔟",
+      "✌"
+     ]
+    },
+    {
+     "voz": "Diez y cinco",
+     "dibujos": [
+      "🔟",
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Diez y uno",
+     "dibujos": [
+      "🔟",
+      "☝"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca un diez con una mano entera.",
+   "explica": "Quince es un diez y cinco dedos."
+  },
+  {
+   "id": "famil-7",
+   "tipo": "escoger",
+   "habilidad": "Contar treinta",
+   "pregunta": "Diez, veinte… ¿cuál sigue?",
+   "dibujos": [
+    "🔟",
+    "🔟"
+   ],
+   "opciones": [
+    {
+     "voz": "Un diez",
+     "dibujos": [
+      "🔟"
+     ]
+    },
+    {
+     "voz": "Dos dieces",
+     "dibujos": [
+      "🔟",
+      "🔟"
+     ]
+    },
+    {
+     "voz": "Tres dieces",
+     "dibujos": [
+      "🔟",
+      "🔟",
+      "🔟"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se agrega otro diez.",
+   "explica": "Después de veinte viene treinta."
+  },
+  {
+   "id": "famil-8",
+   "tipo": "unir",
+   "habilidad": "Unir dieces",
+   "pregunta": "Une las cantidades iguales.",
+   "parejas": [
+    {
+     "a": "Dos manos",
+     "dibujo": "🙌",
+     "b": "Un diez",
+     "dibujoB": "🔟"
+    },
+    {
+     "a": "Diez dieces",
+     "dibujo": "🧮",
+     "b": "Un cien",
+     "dibujoB": "💯"
+    },
+    {
+     "a": "Dos dedos",
+     "dibujo": "✌",
+     "b": "Dos ojos",
+     "dibujoB": "👀"
+    }
+   ],
+   "pista": "Piensa cuántas cosas nombra cada uno.",
+   "explica": "Dos manos abiertas forman un diez."
+  }
+ ]
+}

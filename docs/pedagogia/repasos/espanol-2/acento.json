@@ -1,0 +1,280 @@
+{
+ "tema": "acento",
+ "palabras": [
+  {
+   "palabra": "casa",
+   "que": "Lugar donde vive una familia y se protege.",
+   "ejemplo": "La [casa] tiene un árbol.",
+   "dibujos": [
+    "🏠",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "pelota",
+   "que": "Objeto redondo que rebota y sirve para jugar.",
+   "ejemplo": "El niño patea la [pelota].",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "zapato",
+   "que": "Prenda que te pones para proteger el pie.",
+   "ejemplo": "El perro muerde un [zapato].",
+   "dibujos": [
+    "🐕",
+    "👞"
+   ]
+  },
+  {
+   "palabra": "camisa",
+   "que": "Prenda de tela que cubre el pecho y los brazos.",
+   "ejemplo": "El niño lleva una [camisa].",
+   "dibujos": [
+    "👦",
+    "👕"
+   ]
+  },
+  {
+   "palabra": "conejo",
+   "que": "Animal peludo de orejas largas que da saltos.",
+   "ejemplo": "El [conejo] come una zanahoria.",
+   "dibujos": [
+    "🐇",
+    "🥕"
+   ]
+  },
+  {
+   "palabra": "tomate",
+   "que": "Fruto rojo y jugoso que se usa en ensaladas.",
+   "ejemplo": "Hay un [tomate] sobre el pan.",
+   "dibujos": [
+    "🍅",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "papel",
+   "que": "Hoja delgada donde puedes escribir, pintar o doblar.",
+   "ejemplo": "Escribo en el [papel] con esfero.",
+   "dibujos": [
+    "📄",
+    "🖊"
+   ]
+  },
+  {
+   "palabra": "reloj",
+   "que": "Aparato que marca las horas y los minutos.",
+   "ejemplo": "El [reloj] despierta al niño.",
+   "dibujos": [
+    "⏰",
+    "👦"
+   ]
+  },
+  {
+   "palabra": "mariposa",
+   "que": "Insecto pequeño con alas grandes y de colores.",
+   "ejemplo": "La [mariposa] vuela sobre la flor.",
+   "dibujos": [
+    "🦋",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "jirafa",
+   "que": "Animal alto de cuello muy largo y manchas.",
+   "ejemplo": "La [jirafa] come hojas del árbol.",
+   "dibujos": [
+    "🦒",
+    "🍃",
+    "🌳"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ac-1",
+   "tipo": "escoger",
+   "habilidad": "Contar sílabas",
+   "pregunta": "¿Cuántas sílabas tiene la palabra pelota?",
+   "dibujos": [
+    "⚽"
+   ],
+   "opciones": [
+    {
+     "texto": "Dos sílabas"
+    },
+    {
+     "texto": "Tres sílabas"
+    },
+    {
+     "texto": "Cuatro sílabas"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Da una palma por cada golpe al decirla.",
+   "explica": "Se dice pe-lo-ta: son tres golpes de voz."
+  },
+  {
+   "id": "ac-2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🦒"
+   ],
+   "piezas": [
+    "ji",
+    "ra",
+    "fa"
+   ],
+   "pista": "Dilo despacio y escucha el primer golpe.",
+   "explica": "Es un animal muy alto de cuello largo."
+  },
+  {
+   "id": "ac-3",
+   "tipo": "unir",
+   "habilidad": "Contar sílabas",
+   "pregunta": "Une cada palabra con sus sílabas.",
+   "parejas": [
+    {
+     "a": "casa",
+     "dibujo": "🏠",
+     "b": "2 sílabas"
+    },
+    {
+     "a": "zapato",
+     "dibujo": "👞",
+     "b": "3 sílabas"
+    },
+    {
+     "a": "mariposa",
+     "dibujo": "🦋",
+     "b": "4 sílabas"
+    }
+   ],
+   "pista": "Cuenta con palmas cuántas partes tiene cada una.",
+   "explica": "Ca-sa tiene 2, za-pa-to 3 y ma-ri-po-sa 4."
+  },
+  {
+   "id": "ac-4",
+   "tipo": "completar",
+   "habilidad": "Oír la sílaba fuerte",
+   "pregunta": "Completa con la sílaba más fuerte.",
+   "frase": "En ca-mi-sa, la sílaba fuerte es ___.",
+   "dibujos": [
+    "👕"
+   ],
+   "opciones": [
+    {
+     "texto": "ca"
+    },
+    {
+     "texto": "mi"
+    },
+    {
+     "texto": "sa"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Di la palabra despacio y nota dónde golpea.",
+   "explica": "Al decir ca-MI-sa, la voz sube en mi."
+  },
+  {
+   "id": "ac-5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer acento al final",
+   "pregunta": "¿Qué palabra suena más fuerte al final?",
+   "opciones": [
+    {
+     "texto": "reloj",
+     "dibujos": [
+      "⏰"
+     ]
+    },
+    {
+     "texto": "pelota",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "texto": "zapato",
+     "dibujos": [
+      "👞"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Di cada nombre despacio y oye el último golpe.",
+   "explica": "En re-LOJ la fuerza está en la última sílaba."
+  },
+  {
+   "id": "ac-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras largas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🦋"
+   ],
+   "piezas": [
+    "ma",
+    "ri",
+    "po",
+    "sa"
+   ],
+   "pista": "Tiene cuatro golpes; busca con cuál empieza.",
+   "explica": "Es un insecto volador de alas con colores."
+  },
+  {
+   "id": "ac-7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena la oración sobre las sílabas.",
+   "dibujos": [
+    "👏"
+   ],
+   "piezas": [
+    "Palmea",
+    "cada",
+    "sílaba",
+    "despacio."
+   ],
+   "pista": "Empieza por la mayúscula y cierra con el punto.",
+   "explica": "Palmea cada sílaba despacio te ayuda a contarlas."
+  },
+  {
+   "id": "ac-8",
+   "tipo": "escoger",
+   "habilidad": "Ubicar sílaba fuerte",
+   "pregunta": "¿Qué palabra suena más fuerte al principio?",
+   "opciones": [
+    {
+     "texto": "papel",
+     "dibujos": [
+      "📄"
+     ]
+    },
+    {
+     "texto": "tomate",
+     "dibujos": [
+      "🍅"
+     ]
+    },
+    {
+     "texto": "casa",
+     "dibujos": [
+      "🏠"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Pronuncia cada una y escucha el primer golpe.",
+   "explica": "En CA-sa la fuerza está en la primera sílaba."
+  }
+ ]
+}

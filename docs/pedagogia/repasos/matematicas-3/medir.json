@@ -1,0 +1,251 @@
+{
+ "tema": "medir",
+ "palabras": [
+  {
+   "palabra": "metro",
+   "que": "Medida de longitud de cien centímetros.",
+   "ejemplo": "La mesa mide un [metro].",
+   "dibujos": [
+    "📏"
+   ]
+  },
+  {
+   "palabra": "centímetro",
+   "que": "Medida pequeña de la regla escolar.",
+   "ejemplo": "Mi dedo tiene un [centímetro] de ancho.",
+   "dibujos": [
+    "☝",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "kilogramo",
+   "que": "Unidad de peso de mil gramos.",
+   "ejemplo": "El arroz pesa un [kilogramo].",
+   "dibujos": [
+    "🍚",
+    "⚖"
+   ]
+  },
+  {
+   "palabra": "gramo",
+   "que": "Unidad pequeña para pesos muy livianos.",
+   "ejemplo": "La hoja pesa un [gramo].",
+   "dibujos": [
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "litro",
+   "que": "Unidad para medir líquidos.",
+   "ejemplo": "Compro un [litro] de jugo.",
+   "dibujos": [
+    "🧃"
+   ]
+  },
+  {
+   "palabra": "reloj",
+   "que": "Aparato que muestra la hora.",
+   "ejemplo": "El [reloj] marca las tres.",
+   "dibujos": [
+    "🕒"
+   ]
+  },
+  {
+   "palabra": "hora",
+   "que": "Sesenta minutos juntos.",
+   "ejemplo": "Jugamos una [hora].",
+   "dibujos": [
+    "🕐"
+   ]
+  },
+  {
+   "palabra": "minutos",
+   "que": "Partes pequeñas de una hora.",
+   "ejemplo": "Faltan cinco [minutos].",
+   "dibujos": [
+    "⏱"
+   ]
+  },
+  {
+   "palabra": "estimar",
+   "que": "Pensar cuánto mide algo antes de medirlo.",
+   "ejemplo": "Voy a [estimar] tu altura.",
+   "dibujos": [
+    "🤔",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "medir",
+   "que": "Comparar algo con una unidad para saber cuánto.",
+   "ejemplo": "Voy a [medir] la cuerda.",
+   "dibujos": [
+    "📏",
+    "🪢"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "medir-1",
+   "tipo": "escoger",
+   "habilidad": "Elegir unidad de longitud",
+   "pregunta": "¿Con qué mides un lápiz?",
+   "dibujos": [
+    "✏"
+   ],
+   "opciones": [
+    {
+     "texto": "Kilogramos"
+    },
+    {
+     "texto": "Litros"
+    },
+    {
+     "texto": "Centímetros"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es pequeño y cabe en la mano.",
+   "explica": "Un lápiz se mide en centímetros."
+  },
+  {
+   "id": "medir-2",
+   "tipo": "escoger",
+   "habilidad": "Elegir unidad de peso",
+   "pregunta": "¿En qué se pesa un bulto de papa?",
+   "dibujos": [
+    "⚖"
+   ],
+   "opciones": [
+    {
+     "texto": "Milímetros"
+    },
+    {
+     "texto": "Kilogramos"
+    },
+    {
+     "texto": "Litros"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es algo pesado, no líquido.",
+   "explica": "Los pesos grandes van en kilogramos."
+  },
+  {
+   "id": "medir-3",
+   "tipo": "completar",
+   "habilidad": "Convertir metros",
+   "pregunta": "¿Cuántos centímetros tiene un metro?",
+   "frase": "Un metro tiene ___ centímetros.",
+   "opciones": [
+    {
+     "texto": "100"
+    },
+    {
+     "texto": "10"
+    },
+    {
+     "texto": "1.000"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es la marca final de una regla grande.",
+   "explica": "Un metro son cien centímetros."
+  },
+  {
+   "id": "medir-4",
+   "tipo": "escoger",
+   "habilidad": "Calcular una duración",
+   "pregunta": "Salimos 7:15 y llegamos 7:45. ¿Cuánto?",
+   "dibujos": [
+    "🕒"
+   ],
+   "opciones": [
+    {
+     "texto": "45 minutos"
+    },
+    {
+     "texto": "30 minutos"
+    },
+    {
+     "texto": "15 minutos"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta de cinco en cinco hasta llegar.",
+   "explica": "De 15 a 45 hay 30 minutos."
+  },
+  {
+   "id": "medir-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de medida",
+   "pregunta": "Arma la palabra que falta.",
+   "dibujos": [
+    "🧃"
+   ],
+   "piezas": [
+    "li",
+    "tro"
+   ],
+   "pista": "Sirve para medir líquidos como el jugo.",
+   "explica": "Es la unidad de capacidad."
+  },
+  {
+   "id": "medir-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tiempo",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🕒"
+   ],
+   "piezas": [
+    "re",
+    "loj"
+   ],
+   "pista": "Tiene manecillas y números.",
+   "explica": "Sirve para saber la hora."
+  },
+  {
+   "id": "medir-7",
+   "tipo": "unir",
+   "habilidad": "Unir unidad y valor",
+   "pregunta": "Une cada unidad con lo que vale.",
+   "parejas": [
+    {
+     "a": "1 kilogramo",
+     "b": "1.000 gramos"
+    },
+    {
+     "a": "1 centímetro",
+     "b": "10 milímetros"
+    },
+    {
+     "a": "1 hora",
+     "b": "60 minutos"
+    }
+   ],
+   "pista": "Recuerda cuántas pequeñas caben en una.",
+   "explica": "Cada unidad grande agrupa otras pequeñas."
+  },
+  {
+   "id": "medir-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar para estimar",
+   "pregunta": "Ordena los pasos para medir bien.",
+   "dibujos": [
+    "📏"
+   ],
+   "piezas": [
+    "Estimo",
+    "Mido",
+    "Comparo"
+   ],
+   "pista": "Primero piensas, después compruebas.",
+   "explica": "Se estima, se mide y se compara."
+  }
+ ]
+}

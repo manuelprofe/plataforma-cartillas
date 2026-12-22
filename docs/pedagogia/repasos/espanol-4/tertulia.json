@@ -1,0 +1,316 @@
+{
+ "tema": "tertulia",
+ "palabras": [
+  {
+   "palabra": "tertulia",
+   "que": "Es una reunión donde conversamos y compartimos ideas con respeto.",
+   "ejemplo": "En [la tertulia] hablamos sobre nuestro cuento favorito.",
+   "dibujos": [
+    "👥",
+    "💬",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "turno",
+   "que": "Es el momento ordenado que te toca para hablar.",
+   "ejemplo": "Levanto la mano y espero [mi turno].",
+   "dibujos": [
+    "🙋",
+    "⏰"
+   ]
+  },
+  {
+   "palabra": "escuchar",
+   "que": "Es poner mucha atención a lo que dice otra persona.",
+   "ejemplo": "Debemos [escuchar] con calma cuando habla una compañera.",
+   "dibujos": [
+    "👂",
+    "👧",
+    "💬"
+   ]
+  },
+  {
+   "palabra": "opinar",
+   "que": "Es decir con claridad lo que piensas sobre un tema.",
+   "ejemplo": "Voy a [opinar] sobre los juegos del parque.",
+   "dibujos": [
+    "🗣",
+    "💭",
+    "🛝",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "respeto",
+   "que": "Es tratar con amabilidad a todos, aunque piensen distinto.",
+   "ejemplo": "Hablamos con [respeto] y sin interrumpir a nadie.",
+   "dibujos": [
+    "🤝",
+    "😊",
+    "💬"
+   ]
+  },
+  {
+   "palabra": "exposición",
+   "que": "Es explicar un tema frente a un grupo con orden.",
+   "ejemplo": "Mi [exposición] trata sobre las aves de Colombia.",
+   "dibujos": [
+    "👧",
+    "📋",
+    "🐦",
+    "🇨🇴"
+   ]
+  },
+  {
+   "palabra": "público",
+   "que": "Son las personas que oyen tu charla o leen tu texto.",
+   "ejemplo": "[El público] aplaudió al terminar nuestra presentación.",
+   "dibujos": [
+    "👥",
+    "👏"
+   ]
+  },
+  {
+   "palabra": "folleto",
+   "que": "Es un papel doblado con datos y dibujos sobre algo.",
+   "ejemplo": "Hicimos [un folleto] con dibujos de Los Patios.",
+   "dibujos": [
+    "📄",
+    "🎨",
+    "🏘"
+   ]
+  },
+  {
+   "palabra": "mapa",
+   "que": "Es un dibujo que muestra caminos y lugares de un sitio.",
+   "ejemplo": "El [mapa] señala dónde queda el parque.",
+   "dibujos": [
+    "🗺",
+    "📍",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "turista",
+   "que": "Es una persona que viaja para conocer otros lugares.",
+   "ejemplo": "[El turista] toma fotos con su cámara y mochila.",
+   "dibujos": [
+    "🧑",
+    "📷",
+    "🎒"
+   ]
+  },
+  {
+   "palabra": "parque",
+   "que": "Es un espacio abierto con árboles y juegos para pasear.",
+   "ejemplo": "Las familias caminan alegres por [el parque].",
+   "dibujos": [
+    "👪",
+    "🚶",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "invitación",
+   "que": "Es un mensaje amable para animar a alguien a venir.",
+   "ejemplo": "Escribimos [una invitación] para visitar nuestro municipio.",
+   "dibujos": [
+    "💌",
+    "🏘"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ter-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Reconocer palabras clave",
+   "pregunta": "Arma el nombre del impreso doblado.",
+   "dibujos": [
+    "📄",
+    "🗺"
+   ],
+   "piezas": [
+    "fo",
+    "lle",
+    "to"
+   ],
+   "pista": "Guía de papel con datos para visitantes.",
+   "explica": "Un folleto informa lugares interesantes a quien lo lee."
+  },
+  {
+   "id": "ter-2",
+   "tipo": "escoger",
+   "habilidad": "Respetar turnos al hablar",
+   "pregunta": "¿Qué haces para pedir la palabra?",
+   "frase": "En la tertulia quieres contar tu idea.",
+   "dibujos": [
+    "👥",
+    "💬"
+   ],
+   "opciones": [
+    {
+     "texto": "Gritas muy fuerte",
+     "dibujos": [
+      "😠"
+     ]
+    },
+    {
+     "texto": "Levantas la mano",
+     "dibujos": [
+      "🙋"
+     ]
+    },
+    {
+     "texto": "Interrumpes rápido",
+     "dibujos": [
+      "🚫"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la señal amable para esperar tu momento.",
+   "explica": "Levantar la mano permite esperar tu turno con orden."
+  },
+  {
+   "id": "ter-3",
+   "tipo": "escoger",
+   "habilidad": "Opinar con respeto",
+   "pregunta": "¿Cuál frase muestra respeto al opinar distinto?",
+   "frase": "No piensas igual que tu compañero.",
+   "opciones": [
+    {
+     "texto": "¡Eso está mal!"
+    },
+    {
+     "texto": "Cállate ahora."
+    },
+    {
+     "texto": "Yo lo veo diferente."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Elige palabras amables que no ofendan a nadie.",
+   "explica": "Puedes expresar otra idea siempre con trato amable."
+  },
+  {
+   "id": "ter-4",
+   "tipo": "completar",
+   "habilidad": "Practicar la escucha activa",
+   "pregunta": "Completa lo que haces en una tertulia.",
+   "frase": "Cuando otro compañero habla, yo ___.",
+   "dibujos": [
+    "👦",
+    "💬"
+   ],
+   "opciones": [
+    {
+     "texto": "escucho con atención"
+    },
+    {
+     "texto": "hablo encima"
+    },
+    {
+     "texto": "me pongo a gritar"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa cómo muestras interés por las ideas ajenas.",
+   "explica": "Escuchar con atención ayuda a entender al otro."
+  },
+  {
+   "id": "ter-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar vocabulario turístico",
+   "pregunta": "Arma el nombre de quien viaja aquí.",
+   "dibujos": [
+    "🧑",
+    "📷",
+    "🎒"
+   ],
+   "piezas": [
+    "tu",
+    "ris",
+    "ta"
+   ],
+   "pista": "Persona que visita un lugar para conocerlo.",
+   "explica": "El turista visita otros lugares y lee folletos locales."
+  },
+  {
+   "id": "ter-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una exposición",
+   "pregunta": "Ordena las tres partes de una exposición.",
+   "piezas": [
+    "Inicio",
+    "Desarrollo",
+    "Cierre"
+   ],
+   "pista": "Empieza presentando el tema y termina despidiéndote.",
+   "explica": "Una buena exposición tiene inicio, desarrollo y cierre."
+  },
+  {
+   "id": "ter-7",
+   "tipo": "unir",
+   "habilidad": "Planear un folleto turístico",
+   "pregunta": "Une cada parte del folleto con su uso.",
+   "parejas": [
+    {
+     "a": "El mapa",
+     "dibujo": "🗺",
+     "b": "Ubica los lugares."
+    },
+    {
+     "a": "La invitación",
+     "dibujo": "💌",
+     "b": "Anima a visitar."
+    },
+    {
+     "a": "Las fotos",
+     "dibujo": "📷",
+     "b": "Muestran el sitio."
+    }
+   ],
+   "pista": "Piensa qué ayuda da cada elemento al visitante.",
+   "explica": "Un folleto combina mapa, fotos e invitación para guiar."
+  },
+  {
+   "id": "ter-8",
+   "tipo": "escoger",
+   "habilidad": "Pensar en el público",
+   "pregunta": "¿Para quién escribes un folleto de Los Patios?",
+   "frase": "Muestras los parques de nuestro municipio.",
+   "dibujos": [
+    "📄",
+    "🌳",
+    "🏘"
+   ],
+   "opciones": [
+    {
+     "texto": "Solo para ti",
+     "dibujos": [
+      "🙋"
+     ]
+    },
+    {
+     "texto": "Para mascotas",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "texto": "Para turistas",
+     "dibujos": [
+      "🎒"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa quién quiere viajar y conocer el municipio.",
+   "explica": "El folleto turístico se escribe pensando en los visitantes."
+  }
+ ]
+}

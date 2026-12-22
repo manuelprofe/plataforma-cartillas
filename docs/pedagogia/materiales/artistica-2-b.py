@@ -86,7 +86,7 @@ TEMAS = [
                    "items": [
                        ("Encierra la imagen que representa un campo de color delimitado por bordes", [("iconos/1f5bc.svg", "campo delimitado"), ("iconos/1f58d.svg", "puntos sueltos"), ("iconos/circulo.svg", "círculo")], 1),
                        ("Encierra la paleta con la clave numérica que asigna colores a los números", [("iconos/1f3a8.svg", "paleta numerada"), ("iconos/1f5fa.svg", "mapa"), ("iconos/1f941.svg", "tambor")], 1),
-                       ("Si 6 + 4 = 10 (amarillo), encierra el lápiz que pinta el campo correcto", [("iconos/270f.svg", "lápiz amarillo"), ("iconos/1f443.svg", "huella"), ("iconos/rectangulo.svg", "recta")], 1),
+                       ("Si 6 + 4 = 10 (amarillo), encierra el lápiz que pinta el campo correcto", [("iconos/270f.svg", "lápiz amarillo"), ("iconos/1f590.svg", "huella"), ("iconos/rectangulo.svg", "recta")], 1),
                        ("Encierra la bombilla que representa el cálculo mental para resolver el código", [("iconos/1f4a1.svg", "cálculo mental"), ("iconos/1f3b6.svg", "notas"), ("iconos/cuadrado.svg", "cuadrado")], 1),
                        ("Encierra la obra pintada respetando los contornos sin salirse de las líneas", [("iconos/1f5bc.svg", "obra precisa"), ("iconos/1f58d.svg", "rayón fuera"), ("iconos/triangulo.svg", "triángulo")], 1),
                        ("Encierra la paleta ampliada con diversos tonos de la naturaleza nortesantandereana", [("iconos/1f3a8.svg", "paleta ampliada"), ("iconos/1f550.svg", "reloj"), ("iconos/1f483.svg", "danza")], 1),
@@ -347,7 +347,7 @@ TEMAS = [
                        ("Encierra el rectángulo que señala la arista formada por el pliegue del papel", [("iconos/rectangulo.svg", "arista pliegue"), ("iconos/1f4a1.svg", "bombilla"), ("iconos/1f3b6.svg", "notas")], 1),
                        ("Encierra el triángulo que marca el vértice o esquina de la figura tridimensional", [("iconos/triangulo.svg", "vértice esquina"), ("iconos/1f5fa.svg", "mapa"), ("iconos/1f483.svg", "danza")], 1),
                        ("Encierra la figura terminada en origami de la fauna regional con volumen", [("iconos/1f4c4.svg", "figura origami"), ("iconos/1f3e0.svg", "casa"), ("iconos/1f550.svg", "reloj")], 1),
-                       ("Encierra el lápiz que marca la secuencia ordenada de los dobleces", [("iconos/270f.svg", "secuencia pasos"), ("iconos/1f3ad.svg", "máscara"), ("iconos/1f443.svg", "huella")], 1),
+                       ("Encierra el lápiz que marca la secuencia ordenada de los dobleces", [("iconos/270f.svg", "secuencia pasos"), ("iconos/1f3ad.svg", "máscara"), ("iconos/1f590.svg", "huella")], 1),
                    ],
                    "hacer": "Pida al estudiante que doble una hoja cuadrada por la mitad y muestre con el dedo dónde quedó la arista doblada y un vértice.",
                    "observar": ["1 · Ejecuta el pliegue alinenado adecuadamente los bordes", "2 · Señala con precisión la arista (línea del doblez)", "3 · Identifica el vértice (esquina o punta del papel)"],

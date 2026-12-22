@@ -1,0 +1,293 @@
+{
+ "tema": "escuela",
+ "palabras": [
+  {
+   "palabra": "pencil",
+   "que": "Es el lápiz, escribe y se puede borrar.",
+   "ejemplo": "I write with a [pencil].",
+   "ejemploEs": "Escribo con un lápiz.",
+   "dibujos": [
+    "✍",
+    "✏"
+   ]
+  },
+  {
+   "palabra": "eraser",
+   "que": "Es el borrador, quita lo escrito con lápiz.",
+   "ejemplo": "Can I use your [eraser]?",
+   "ejemploEs": "¿Puedo usar tu borrador?",
+   "dibujos": [
+    "@eraser"
+   ]
+  },
+  {
+   "palabra": "notebook",
+   "que": "Es el cuaderno, donde escribes en clase.",
+   "ejemplo": "My [notebook] is new.",
+   "ejemploEs": "Mi cuaderno es nuevo.",
+   "dibujos": [
+    "📓"
+   ]
+  },
+  {
+   "palabra": "ruler",
+   "que": "Es la regla, sirve para medir y trazar.",
+   "ejemplo": "Draw a line with a [ruler].",
+   "ejemploEs": "Traza una línea con la regla.",
+   "dibujos": [
+    "✏",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "scissors",
+   "que": "Son las tijeras, sirven para cortar papel.",
+   "ejemplo": "Cut with the [scissors].",
+   "ejemploEs": "Corta con las tijeras.",
+   "dibujos": [
+    "✂",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "backpack",
+   "que": "Es la mochila, donde llevas tus útiles.",
+   "ejemplo": "My [backpack] is heavy.",
+   "ejemploEs": "Mi mochila está pesada.",
+   "dibujos": [
+    "🎒"
+   ]
+  },
+  {
+   "palabra": "book",
+   "que": "Es el libro, para leer y aprender.",
+   "ejemplo": "This [book] is interesting.",
+   "ejemploEs": "Este libro es interesante.",
+   "dibujos": [
+    "📘"
+   ]
+  },
+  {
+   "palabra": "pen",
+   "que": "Es el lapicero, escribe con tinta.",
+   "ejemplo": "I have a blue [pen].",
+   "ejemploEs": "Tengo un lapicero azul.",
+   "dibujos": [
+    "@pen",
+    "🔵"
+   ]
+  },
+  {
+   "palabra": "crayon",
+   "que": "Es la crayola, sirve para colorear.",
+   "ejemplo": "The [crayon] is red.",
+   "ejemploEs": "La crayola es roja.",
+   "dibujos": [
+    "🖍",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "chair",
+   "que": "Es la silla, donde te sientas en clase.",
+   "ejemplo": "Sit on your [chair].",
+   "ejemploEs": "Siéntate en tu silla.",
+   "dibujos": [
+    "🪑"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "escuela-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer las tijeras",
+   "pregunta": "¿Cuál es «scissors»?",
+   "opciones": [
+    {
+     "texto": "Ruler",
+     "dibujos": [
+      "📏"
+     ]
+    },
+    {
+     "texto": "Pencil",
+     "dibujos": [
+      "✏"
+     ]
+    },
+    {
+     "texto": "Scissors",
+     "dibujos": [
+      "✂"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Sirven para cortar.",
+   "explica": "Scissors son las tijeras."
+  },
+  {
+   "id": "escuela-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la mochila",
+   "pregunta": "¿Cuál es «backpack»?",
+   "opciones": [
+    {
+     "texto": "Book",
+     "dibujos": [
+      "📘"
+     ]
+    },
+    {
+     "texto": "Backpack",
+     "dibujos": [
+      "🎒"
+     ]
+    },
+    {
+     "texto": "Chair",
+     "dibujos": [
+      "🪑"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "La llevas en la espalda.",
+   "explica": "Backpack es la mochila."
+  },
+  {
+   "id": "escuela-3",
+   "tipo": "completar",
+   "habilidad": "Útil para medir",
+   "pregunta": "Completa: necesitas medir una línea.",
+   "dibujos": [
+    "📏"
+   ],
+   "frase": "I measure with a ___.",
+   "opciones": [
+    {
+     "texto": "ruler"
+    },
+    {
+     "texto": "crayon"
+    },
+    {
+     "texto": "chair"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene numeritos en el borde.",
+   "explica": "La regla se llama ruler."
+  },
+  {
+   "id": "escuela-4",
+   "tipo": "completar",
+   "habilidad": "Útil para borrar",
+   "pregunta": "Completa: te equivocaste con el lápiz.",
+   "dibujos": [
+    "✏",
+    "❌"
+   ],
+   "frase": "I need an ___.",
+   "opciones": [
+    {
+     "texto": "backpack"
+    },
+    {
+     "texto": "pencil"
+    },
+    {
+     "texto": "eraser"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es pequeño y limpia la hoja.",
+   "explica": "Eraser es el borrador."
+  },
+  {
+   "id": "escuela-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar book",
+   "pregunta": "Arma la palabra para «libro».",
+   "dibujos": [
+    "📘"
+   ],
+   "piezas": [
+    "b",
+    "o",
+    "o",
+    "k"
+   ],
+   "junto": true,
+   "pista": "Empieza como «bed».",
+   "explica": "Book es libro."
+  },
+  {
+   "id": "escuela-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una petición",
+   "pregunta": "Ordena: «¿Me prestas tu lapicero?».",
+   "dibujos": [
+    "🙋",
+    "@pen"
+   ],
+   "piezas": [
+    "Can",
+    "I",
+    "use",
+    "your pen?"
+   ],
+   "pista": "Las preguntas de permiso empiezan con «Can».",
+   "explica": "Can I use your pen? pide prestado."
+  },
+  {
+   "id": "escuela-7",
+   "tipo": "unir",
+   "habilidad": "Unir útil y acción",
+   "pregunta": "Une cada útil con su acción.",
+   "parejas": [
+    {
+     "a": "Scissors",
+     "b": "Cortar",
+     "dibujo": "✂"
+    },
+    {
+     "a": "Crayon",
+     "b": "Colorear",
+     "dibujo": "🖍"
+    },
+    {
+     "a": "Chair",
+     "b": "Sentarse",
+     "dibujo": "🪑"
+    }
+   ],
+   "pista": "Piensa qué haces con cada uno.",
+   "explica": "Cada útil tiene su función."
+  },
+  {
+   "id": "escuela-8",
+   "tipo": "escoger",
+   "habilidad": "Responder qué es",
+   "pregunta": "«What is this?» Es un cuaderno.",
+   "dibujos": [
+    "📓"
+   ],
+   "opciones": [
+    {
+     "texto": "It's a ruler."
+    },
+    {
+     "texto": "It's a notebook."
+    },
+    {
+     "texto": "It's a chair."
+    }
+   ],
+   "correcta": 1,
+   "pista": "La respuesta nombra lo que ves.",
+   "explica": "It's a notebook dice que es cuaderno."
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "tema": "bailes",
+ "palabras": [
+  {
+   "palabra": "planimetría",
+   "que": "Dibujo visto desde arriba de cómo se mueven los bailarines.",
+   "ejemplo": "La [planimetría] muestra dos círculos.",
+   "dibujos": [
+    "🗺",
+    "⭕",
+    "⭕"
+   ]
+  },
+  {
+   "palabra": "serpentina",
+   "que": "Recorrido en curvas, como una culebra.",
+   "ejemplo": "La fila avanza en [serpentina].",
+   "dibujos": [
+    "🐍"
+   ]
+  },
+  {
+   "palabra": "cruce",
+   "que": "Momento en que dos bailarines cambian de lado.",
+   "ejemplo": "Las parejas hacen un [cruce] en equis.",
+   "dibujos": [
+    "💃",
+    "✖"
+   ]
+  },
+  {
+   "palabra": "bambuco regional",
+   "que": "Ritmo y baile tradicional de la zona andina colombiana.",
+   "ejemplo": "Bailamos [bambuco regional] en pareja.",
+   "dibujos": [
+    "👫",
+    "🎵"
+   ]
+  },
+  {
+   "palabra": "Brisas del Pamplonita",
+   "que": "Bambuco que es símbolo musical de Norte de Santander.",
+   "ejemplo": "La banda toca [Brisas del Pamplonita].",
+   "dibujos": [
+    "🎺",
+    "🎵"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "bailes-1",
+   "tipo": "escoger",
+   "habilidad": "Leer planimetría",
+   "pregunta": "¿Qué figura es un recorrido en serpentina?",
+   "dibujos": [
+    "🐍"
+   ],
+   "opciones": [
+    {
+     "texto": "Una línea recta"
+    },
+    {
+     "texto": "Curvas como una culebra"
+    },
+    {
+     "texto": "Un cuadrado cerrado"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en cómo se mueve una culebra.",
+   "explica": "La serpentina ondula de lado a lado."
+  },
+  {
+   "id": "bailes-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el cruce",
+   "pregunta": "¿Qué letra forman dos diagonales cruzadas?",
+   "opciones": [
+    {
+     "texto": "La O"
+    },
+    {
+     "texto": "La L"
+    },
+    {
+     "texto": "La X"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Son dos líneas que se encuentran.",
+   "explica": "Dos diagonales que se cortan forman una X."
+  },
+  {
+   "id": "bailes-3",
+   "tipo": "completar",
+   "habilidad": "Comprender planimetría",
+   "pregunta": "Completa la frase.",
+   "frase": "La planimetría se mira desde ___.",
+   "dibujos": [
+    "🗺"
+   ],
+   "opciones": [
+    {
+     "texto": "arriba"
+    },
+    {
+     "texto": "abajo"
+    },
+    {
+     "texto": "dentro"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en un mapa del salón.",
+   "explica": "Es como un mapa del baile."
+  },
+  {
+   "id": "bailes-4",
+   "tipo": "escoger",
+   "habilidad": "Evitar choques",
+   "pregunta": "¿Cómo cruzas sin chocar con tu pareja?",
+   "opciones": [
+    {
+     "texto": "Con los ojos cerrados"
+    },
+    {
+     "texto": "Mirando el espacio"
+    },
+    {
+     "texto": "Corriendo sin mirar"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Para pasar debes saber dónde está.",
+   "explica": "Calcular la distancia evita choques."
+  },
+  {
+   "id": "bailes-5",
+   "tipo": "unir",
+   "habilidad": "Unir forma y recorrido",
+   "pregunta": "Une cada figura con su recorrido.",
+   "parejas": [
+    {
+     "a": "Círculo",
+     "dibujo": "⭕",
+     "b": "Giro en redondo"
+    },
+    {
+     "a": "Serpentina",
+     "dibujo": "🐍",
+     "b": "Curvas seguidas"
+    },
+    {
+     "a": "Equis",
+     "dibujo": "✖",
+     "b": "Cruce diagonal"
+    }
+   ],
+   "pista": "Sigue cada forma con el dedo.",
+   "explica": "Cada figura guía un desplazamiento distinto."
+  },
+  {
+   "id": "bailes-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎵"
+   ],
+   "piezas": [
+    "bam",
+    "bu",
+    "co"
+   ],
+   "junto": true,
+   "pista": "Ritmo andino muy colombiano.",
+   "explica": "Ritmo y baile tradicional andino."
+  },
+  {
+   "id": "bailes-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "⭕"
+   ],
+   "piezas": [
+    "cír",
+    "cu",
+    "lo"
+   ],
+   "junto": true,
+   "pista": "Las parejas giran formando uno.",
+   "explica": "Forma redonda que hace el grupo."
+  },
+  {
+   "id": "bailes-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la coreografía",
+   "pregunta": "Ordena la danza.",
+   "dibujos": [
+    "👫"
+   ],
+   "piezas": [
+    "Entran,",
+    "hacen ruedo,",
+    "giran en él",
+    "y salen."
+   ],
+   "pista": "Primero llegan y al final se van.",
+   "explica": "La entrada abre y la salida cierra."
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "tema": "cuerpo",
+ "palabras": [
+  {
+   "palabra": "nivel alto",
+   "que": "Moverte estirado, cerca del techo.",
+   "ejemplo": "El niño salta en [nivel alto].",
+   "dibujos": [
+    "🤸"
+   ]
+  },
+  {
+   "palabra": "nivel medio",
+   "que": "Moverte agachado un poco, ni alto ni bajo.",
+   "ejemplo": "El oso camina en [nivel medio].",
+   "dibujos": [
+    "🐻"
+   ]
+  },
+  {
+   "palabra": "nivel bajo",
+   "que": "Moverte muy cerca del piso.",
+   "ejemplo": "El gusano va en [nivel bajo].",
+   "dibujos": [
+    "🐛"
+   ]
+  },
+  {
+   "palabra": "estatua de piedra",
+   "que": "Quedarse quieto como una figura sin moverse.",
+   "ejemplo": "Juego a ser [estatua de piedra].",
+   "dibujos": [
+    "🗿"
+   ]
+  },
+  {
+   "palabra": "trayectoria recta",
+   "que": "Camino que va derecho, sin curvas.",
+   "ejemplo": "Camino en [trayectoria recta] hasta la puerta.",
+   "dibujos": [
+    "🚶",
+    "🚪"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cuerpo-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer nivel bajo",
+   "pregunta": "¿Quién se mueve en nivel bajo?",
+   "opciones": [
+    {
+     "texto": "La jirafa",
+     "dibujos": [
+      "🦒"
+     ]
+    },
+    {
+     "texto": "La serpiente",
+     "dibujos": [
+      "🐍"
+     ]
+    },
+    {
+     "texto": "El pájaro que vuela",
+     "dibujos": [
+      "🐦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca quien se arrastra por el suelo.",
+   "explica": "La serpiente va pegada al piso."
+  },
+  {
+   "id": "cuerpo-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer nivel alto",
+   "pregunta": "¿Qué postura es de nivel alto?",
+   "opciones": [
+    {
+     "texto": "Acostado en el piso"
+    },
+    {
+     "texto": "Sentado en cuclillas"
+    },
+    {
+     "texto": "De puntas, brazos arriba"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en tocar las nubes.",
+   "explica": "Estirado hacia arriba es nivel alto."
+  },
+  {
+   "id": "cuerpo-3",
+   "tipo": "completar",
+   "habilidad": "Nombrar la quietud",
+   "pregunta": "Completa la frase.",
+   "frase": "La estatua de piedra se queda ___.",
+   "dibujos": [
+    "🗿"
+   ],
+   "opciones": [
+    {
+     "texto": "quieta"
+    },
+    {
+     "texto": "corriendo"
+    },
+    {
+     "texto": "saltando"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Una piedra no camina.",
+   "explica": "Una estatua no se mueve."
+  },
+  {
+   "id": "cuerpo-4",
+   "tipo": "unir",
+   "habilidad": "Unir animal y nivel",
+   "pregunta": "Une cada uno con su nivel.",
+   "parejas": [
+    {
+     "a": "Gusano",
+     "dibujo": "🐛",
+     "b": "Nivel bajo"
+    },
+    {
+     "a": "Oso",
+     "dibujo": "🐻",
+     "b": "Nivel medio"
+    },
+    {
+     "a": "Jirafa",
+     "dibujo": "🦒",
+     "b": "Nivel alto"
+    }
+   ],
+   "pista": "Piensa qué tan lejos del piso está.",
+   "explica": "Cada animal muestra un nivel distinto."
+  },
+  {
+   "id": "cuerpo-5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer trayectoria",
+   "pregunta": "¿Cuál camino es una trayectoria recta?",
+   "opciones": [
+    {
+     "texto": "Dar vueltas en círculo"
+    },
+    {
+     "texto": "Ir derecho a la puerta"
+    },
+    {
+     "texto": "Ir en zigzag"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es el camino más corto y sin giros.",
+   "explica": "Ir derecho no tiene curvas ni puntas."
+  },
+  {
+   "id": "cuerpo-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "💃"
+   ],
+   "piezas": [
+    "cuer",
+    "po"
+   ],
+   "junto": true,
+   "pista": "Lo usas para bailar y saltar.",
+   "explica": "Con él nos movemos y expresamos."
+  },
+  {
+   "id": "cuerpo-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🗿"
+   ],
+   "piezas": [
+    "es",
+    "ta",
+    "tua"
+   ],
+   "junto": true,
+   "pista": "Es una figura que no se mueve.",
+   "explica": "Es una figura quieta, como de piedra."
+  },
+  {
+   "id": "cuerpo-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar niveles",
+   "pregunta": "Ordena del más bajo al más alto.",
+   "piezas": [
+    "Acostado",
+    "Sentado",
+    "De pie",
+    "De puntas"
+   ],
+   "pista": "Empieza pegado al piso.",
+   "explica": "El cuerpo va subiendo poco a poco."
+  }
+ ]
+}

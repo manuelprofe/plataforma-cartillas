@@ -1,0 +1,209 @@
+{
+ "tema": "escala",
+ "palabras": [
+  {
+   "palabra": "dibujo a escala",
+   "que": "Dibujo que agranda o achica conservando las proporciones.",
+   "ejemplo": "Hago un [dibujo a escala] de mi casa.",
+   "dibujos": [
+    "🏠",
+    "📏"
+   ]
+  },
+  {
+   "palabra": "red de cuadrícula",
+   "que": "Líneas que forman cuadros iguales para guiarte.",
+   "ejemplo": "Uso una [red de cuadrícula] para copiar.",
+   "dibujos": [
+    "📐",
+    "📝"
+   ]
+  },
+  {
+   "palabra": "factor de escala",
+   "que": "Número que dice cuántas veces cambia el tamaño.",
+   "ejemplo": "Con [factor de escala] 2 todo mide doble.",
+   "dibujos": [
+    "📏"
+   ]
+  },
+  {
+   "palabra": "proporción visual",
+   "que": "Que las partes mantengan su tamaño entre sí.",
+   "ejemplo": "Cabeza y cuerpo guardan [proporción visual].",
+   "dibujos": [
+    "🧍"
+   ]
+  },
+  {
+   "palabra": "coordenadas de casilla",
+   "que": "Letra y número que señalan un cuadro exacto.",
+   "ejemplo": "El ojo está en las [coordenadas de casilla] B3.",
+   "dibujos": [
+    "👁"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "escala-1",
+   "tipo": "escoger",
+   "habilidad": "Calcular ampliación",
+   "pregunta": "Agrandas al doble una línea de 3 cm. ¿Cuánto mide?",
+   "dibujos": [
+    "📏"
+   ],
+   "opciones": [
+    {
+     "texto": "6 cm"
+    },
+    {
+     "texto": "5 cm"
+    },
+    {
+     "texto": "1,5 cm"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Multiplica por el factor.",
+   "explica": "3 por 2 son 6 centímetros."
+  },
+  {
+   "id": "escala-2",
+   "tipo": "escoger",
+   "habilidad": "Calcular reducción",
+   "pregunta": "¿Cuánto mide la mitad de una línea de 10 cm?",
+   "dibujos": [
+    "📏"
+   ],
+   "opciones": [
+    {
+     "texto": "20 cm"
+    },
+    {
+     "texto": "5 cm"
+    },
+    {
+     "texto": "8 cm"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Reducir a la mitad es dividir.",
+   "explica": "10 dividido 2 da 5."
+  },
+  {
+   "id": "escala-3",
+   "tipo": "completar",
+   "habilidad": "Leer coordenadas",
+   "pregunta": "Completa la frase.",
+   "frase": "En B3 (columna y fila), la letra B indica la ___.",
+   "opciones": [
+    {
+     "texto": "escala"
+    },
+    {
+     "texto": "sombra"
+    },
+    {
+     "texto": "columna"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Las letras suelen ir arriba, de lado a lado.",
+   "explica": "La letra da la columna y el número, fila."
+  },
+  {
+   "id": "escala-4",
+   "tipo": "escoger",
+   "habilidad": "Mantener proporciones",
+   "pregunta": "Un cuadro mide 2 por 4. ¿Cuánto mide al doble?",
+   "opciones": [
+    {
+     "texto": "4 por 8"
+    },
+    {
+     "texto": "4 por 6"
+    },
+    {
+     "texto": "2 por 8"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Las dos medidas cambian igual.",
+   "explica": "Ambas se multiplican por dos."
+  },
+  {
+   "id": "escala-5",
+   "tipo": "unir",
+   "habilidad": "Unir escala y efecto",
+   "pregunta": "Une cada escala con lo que hace.",
+   "parejas": [
+    {
+     "a": "Escala 2:1",
+     "b": "Agranda"
+    },
+    {
+     "a": "Escala 1:2",
+     "b": "Achica"
+    },
+    {
+     "a": "Escala 1:1",
+     "b": "Queda igual"
+    }
+   ],
+   "pista": "Compara el primer número con el segundo.",
+   "explica": "El primero es el dibujo nuevo."
+  },
+  {
+   "id": "escala-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "📊"
+   ],
+   "piezas": [
+    "co",
+    "lum",
+    "na"
+   ],
+   "junto": true,
+   "pista": "En la cuadrícula va de arriba abajo.",
+   "explica": "Grupo de casillas puestas en vertical."
+  },
+  {
+   "id": "escala-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "📏"
+   ],
+   "piezas": [
+    "me",
+    "di",
+    "da"
+   ],
+   "junto": true,
+   "pista": "La tomas con una regla.",
+   "explica": "Tamaño que se obtiene al medir."
+  },
+  {
+   "id": "escala-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar pasos",
+   "pregunta": "Ordena cómo amplías un dibujo.",
+   "dibujos": [
+    "📝"
+   ],
+   "piezas": [
+    "Cuadriculo,",
+    "observo,",
+    "copio",
+    "y reviso."
+   ],
+   "pista": "Primero las líneas guía.",
+   "explica": "Se revisa al final, cuando ya copiaste."
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "tema": "oracion",
+ "palabras": [
+  {
+   "palabra": "la oración",
+   "que": "Grupo de palabras ordenadas que expresa una idea completa.",
+   "ejemplo": "[El perro come pan.]",
+   "dibujos": [
+    "🐕",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "la mayúscula",
+   "que": "Letra grande que se escribe al empezar un escrito.",
+   "ejemplo": "[E]l sol brilla mucho.",
+   "dibujos": [
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "el punto",
+   "que": "Signo pequeño que se escribe al terminar una idea.",
+   "ejemplo": "La niña salta feliz[.]",
+   "dibujos": [
+    "👧",
+    "😊"
+   ]
+  },
+  {
+   "palabra": "el niño",
+   "que": "Persona pequeña que juega, ríe y aprende cada día.",
+   "ejemplo": "[El niño] juega con la pelota.",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "la niña",
+   "que": "Persona pequeña que juega, ríe y aprende cada día.",
+   "ejemplo": "[La niña] lee un libro.",
+   "dibujos": [
+    "👧",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "el perro",
+   "que": "Animal peludo y fiel que ladra y cuida la casa.",
+   "ejemplo": "[El perro] duerme en la casa.",
+   "dibujos": [
+    "🐕",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "el sol",
+   "que": "Estrella brillante que da luz y calor durante el día.",
+   "ejemplo": "[El sol] alumbra el árbol.",
+   "dibujos": [
+    "🌞",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "el pan",
+   "que": "Alimento suave hecho con harina que se hornea.",
+   "ejemplo": "[El pan] está sobre el plato.",
+   "dibujos": [
+    "🍞",
+    "🍽"
+   ]
+  },
+  {
+   "palabra": "mamá",
+   "que": "Mujer que nos cuida, nos quiere y nos guía.",
+   "ejemplo": "[Mamá] abraza al bebé.",
+   "dibujos": [
+    "👩",
+    "👶"
+   ]
+  },
+  {
+   "palabra": "come",
+   "que": "Acción de masticar y tragar un alimento.",
+   "ejemplo": "El niño [come] una manzana.",
+   "dibujos": [
+    "👦",
+    "🍎"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "orac-1",
+   "tipo": "escoger",
+   "habilidad": "Contar palabras",
+   "pregunta": "¿Cuántas palabras tiene esta oración?",
+   "frase": "El perro come pan.",
+   "dibujos": [
+    "🐕",
+    "🍞"
+   ],
+   "opciones": [
+    {
+     "texto": "Tres palabras"
+    },
+    {
+     "texto": "Cinco palabras"
+    },
+    {
+     "texto": "Cuatro palabras"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta cada palabra separada con tus dedos.",
+   "explica": "El, perro, come y pan son cuatro."
+  },
+  {
+   "id": "orac-2",
+   "tipo": "escoger",
+   "habilidad": "Separar palabras",
+   "pregunta": "¿Cuál oración tiene los espacios bien puestos?",
+   "opciones": [
+    {
+     "texto": "Elsolbrilla."
+    },
+    {
+     "texto": "El sol brilla."
+    },
+    {
+     "texto": "Elsol brilla."
+    }
+   ],
+   "correcta": 1,
+   "pista": "Deja un espacio entre cada palabra.",
+   "explica": "Cada palabra necesita un espacio para leerse bien."
+  },
+  {
+   "id": "orac-3",
+   "tipo": "completar",
+   "habilidad": "Usar mayúscula inicial",
+   "pregunta": "Completa el inicio de la oración.",
+   "frase": "___ perro come pan.",
+   "dibujos": [
+    "🐕",
+    "🍞"
+   ],
+   "opciones": [
+    {
+     "texto": "El"
+    },
+    {
+     "texto": "el"
+    },
+    {
+     "texto": "eL"
+    }
+   ],
+   "correcta": 0,
+   "pista": "La primera letra debe ir grande.",
+   "explica": "Toda oración comienza siempre con letra mayúscula."
+  },
+  {
+   "id": "orac-4",
+   "tipo": "completar",
+   "habilidad": "Cerrar con punto",
+   "pregunta": "Elige cómo termina esta oración.",
+   "frase": "El niño come ___",
+   "dibujos": [
+    "👦",
+    "🍞"
+   ],
+   "opciones": [
+    {
+     "texto": "pan"
+    },
+    {
+     "texto": "pan."
+    },
+    {
+     "texto": "Pan"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Fíjate en el signo que cierra la idea.",
+   "explica": "La oración termina siempre con un punto final."
+  },
+  {
+   "id": "orac-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🍌"
+   ],
+   "piezas": [
+    "ba",
+    "na",
+    "no"
+   ],
+   "pista": "Es una fruta dulce de tres sílabas.",
+   "explica": "Es una fruta amarilla y suave para comer."
+  },
+  {
+   "id": "orac-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⚽"
+   ],
+   "piezas": [
+    "pe",
+    "lo",
+    "ta"
+   ],
+   "pista": "Es un juguete redondo de tres sílabas.",
+   "explica": "Es una bola para jugar y patear."
+  },
+  {
+   "id": "orac-7",
+   "tipo": "unir",
+   "habilidad": "Formar ideas completas",
+   "pregunta": "Une cada pareja para formar una oración.",
+   "parejas": [
+    {
+     "a": "El sol",
+     "dibujo": "🌞",
+     "b": "da luz."
+    },
+    {
+     "a": "El perro",
+     "dibujo": "🐕",
+     "b": "ladra fuerte."
+    },
+    {
+     "a": "La niña",
+     "dibujo": "👧",
+     "b": "lee un cuento."
+    }
+   ],
+   "pista": "Piensa qué puede hacer cada uno.",
+   "explica": "Cada pareja junta forma una idea clara."
+  },
+  {
+   "id": "orac-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración",
+   "pregunta": "Ordena las palabras para formar la oración.",
+   "dibujos": [
+    "👧",
+    "🍞"
+   ],
+   "piezas": [
+    "La",
+    "niña",
+    "come",
+    "pan."
+   ],
+   "pista": "Empieza por la mayúscula y termina con punto.",
+   "explica": "Así las palabras expresan una idea completa."
+  }
+ ]
+}

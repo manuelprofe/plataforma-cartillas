@@ -1,0 +1,302 @@
+{
+ "tema": "texturas",
+ "palabras": [
+  {
+   "palabra": "textura",
+   "que": "Cómo se siente algo al tocarlo: suave o áspero.",
+   "ejemplo": "La [textura] de la pluma es suave.",
+   "dibujos": [
+    "🪶",
+    "✋"
+   ]
+  },
+  {
+   "palabra": "sello",
+   "que": "Cosa que se unta de pintura y se presiona.",
+   "ejemplo": "Presiono el [sello] de hoja.",
+   "dibujos": [
+    "🍃",
+    "🎨"
+   ]
+  },
+  {
+   "palabra": "estampado",
+   "que": "Dibujo que se repite al presionar muchas veces.",
+   "ejemplo": "Hago un [estampado] de huellas.",
+   "dibujos": [
+    "🐾",
+    "🐾",
+    "🐾"
+   ]
+  },
+  {
+   "palabra": "liso y rugoso",
+   "que": "Lo liso no tiene bultos y lo rugoso es áspero.",
+   "ejemplo": "El espejo es liso y la piña [rugosa].",
+   "dibujos": [
+    "🪞",
+    "🍍"
+   ]
+  },
+  {
+   "palabra": "mezcla cromática",
+   "que": "Juntar colores para que salga un color nuevo.",
+   "ejemplo": "La [mezcla cromática] da color verde.",
+   "dibujos": [
+    "🟡",
+    "🔵",
+    "🟢"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "textur-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer lo rugoso",
+   "pregunta": "¿Cuál se siente rugoso?",
+   "opciones": [
+    {
+     "voz": "La piña",
+     "dibujos": [
+      "🍍"
+     ]
+    },
+    {
+     "voz": "El espejo",
+     "dibujos": [
+      "🪞"
+     ]
+    },
+    {
+     "voz": "El globo",
+     "dibujos": [
+      "🎈"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Pasa la mano por encima con la imaginación.",
+   "explica": "La cáscara de la piña es áspera."
+  },
+  {
+   "id": "textur-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer lo liso",
+   "pregunta": "¿Cuál se siente muy liso?",
+   "opciones": [
+    {
+     "voz": "La piña",
+     "dibujos": [
+      "🍍"
+     ]
+    },
+    {
+     "voz": "El espejo",
+     "dibujos": [
+      "🪞"
+     ]
+    },
+    {
+     "voz": "El ladrillo",
+     "dibujos": [
+      "🧱"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tu dedo resbala sin tropezar.",
+   "explica": "El espejo no tiene bultos."
+  },
+  {
+   "id": "textur-3",
+   "tipo": "escoger",
+   "habilidad": "Usar un sello",
+   "pregunta": "¿Cuál sirve como sello?",
+   "opciones": [
+    {
+     "voz": "Un chorro de agua",
+     "dibujos": [
+      "🚿"
+     ]
+    },
+    {
+     "voz": "Una llama de fuego",
+     "dibujos": [
+      "🔥"
+     ]
+    },
+    {
+     "voz": "Una hoja del árbol",
+     "dibujos": [
+      "🍃"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Debes poder untarla y presionarla.",
+   "explica": "La hoja untada deja su forma marcada."
+  },
+  {
+   "id": "textur-4",
+   "tipo": "escoger",
+   "habilidad": "Correspondencia uno a uno",
+   "pregunta": "Tres frutas. ¿Cuál tiene tres huellas?",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "🍎"
+   ],
+   "opciones": [
+    {
+     "voz": "Tres huellas",
+     "dibujos": [
+      "🖐",
+      "🖐",
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Dos huellas",
+     "dibujos": [
+      "🖐",
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Cuatro huellas",
+     "dibujos": [
+      "🖐",
+      "🖐",
+      "🖐",
+      "🖐"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Pon una huella por cada fruta.",
+   "explica": "Una huella para cada una de las tres."
+  },
+  {
+   "id": "textur-5",
+   "tipo": "unir",
+   "habilidad": "Unir sello y marca",
+   "pregunta": "Une cada sello con su marca.",
+   "parejas": [
+    {
+     "a": "Sello de flor",
+     "dibujo": "🌸",
+     "b": "Marca de flor",
+     "dibujoB": "🌼"
+    },
+    {
+     "a": "Sello de estrella",
+     "dibujo": "⭐",
+     "b": "Marca de estrella",
+     "dibujoB": "✨"
+    },
+    {
+     "a": "Sello de corazón",
+     "dibujo": "❤",
+     "b": "Marca de corazón",
+     "dibujoB": "💛"
+    }
+   ],
+   "pista": "La marca repite la forma del sello.",
+   "explica": "Cada sello deja su misma forma."
+  },
+  {
+   "id": "textur-6",
+   "tipo": "escoger",
+   "habilidad": "Seguir un estampado",
+   "pregunta": "Flor, hoja, flor, hoja. ¿Qué sigue?",
+   "dibujos": [
+    "🌸",
+    "🍃",
+    "🌸",
+    "🍃"
+   ],
+   "opciones": [
+    {
+     "voz": "Una hoja",
+     "dibujos": [
+      "🍃"
+     ]
+    },
+    {
+     "voz": "Una flor",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "Una piedra gris",
+     "dibujos": [
+      "🗿"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira con cuál empezó el estampado.",
+   "explica": "El estampado se repite: flor y hoja."
+  },
+  {
+   "id": "textur-7",
+   "tipo": "escoger",
+   "habilidad": "Elegir herramienta de pintar",
+   "pregunta": "¿Con qué pintas usando los dedos?",
+   "opciones": [
+    {
+     "voz": "Un teléfono",
+     "dibujos": [
+      "📱"
+     ]
+    },
+    {
+     "voz": "Una llave",
+     "dibujos": [
+      "🔑"
+     ]
+    },
+    {
+     "voz": "La mano con pintura",
+     "dibujos": [
+      "🖐",
+      "🎨"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Puedes dejar tus propias huellas.",
+   "explica": "Los dedos untados dejan huellas de color."
+  },
+  {
+   "id": "textur-8",
+   "tipo": "unir",
+   "habilidad": "Unir cosa y textura",
+   "pregunta": "Une cada cosa con cómo se siente.",
+   "parejas": [
+    {
+     "a": "La pluma",
+     "dibujo": "🪶",
+     "b": "Suave",
+     "dibujoB": "🧸"
+    },
+    {
+     "a": "El ladrillo",
+     "dibujo": "🧱",
+     "b": "Áspero",
+     "dibujoB": "🪵"
+    },
+    {
+     "a": "El hielo",
+     "dibujo": "🧊",
+     "b": "Frío",
+     "dibujoB": "❄"
+    }
+   ],
+   "pista": "Recuerda qué sientes al tocar cada uno.",
+   "explica": "Cada cosa se siente diferente al tacto."
+  }
+ ]
+}

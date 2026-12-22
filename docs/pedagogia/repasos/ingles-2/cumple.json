@@ -1,0 +1,248 @@
+{
+ "tema": "cumple",
+ "palabras": [
+  {
+   "palabra": "birthday",
+   "que": "Es el cumpleaños, el día en que cumples un año más.",
+   "ejemplo": "My [birthday] is in June.",
+   "ejemploEs": "Mi cumpleaños es en junio.",
+   "dibujos": [
+    "🎂",
+    "📅"
+   ]
+  },
+  {
+   "palabra": "calendar",
+   "que": "Es el calendario, muestra los días y meses.",
+   "ejemplo": "Look at the [calendar].",
+   "ejemploEs": "Mira el calendario.",
+   "dibujos": [
+    "👀",
+    "📅"
+   ]
+  },
+  {
+   "palabra": "gift",
+   "que": "Es el regalo que das o recibes.",
+   "ejemplo": "This [gift] is for you.",
+   "ejemploEs": "Este regalo es para ti.",
+   "dibujos": [
+    "🎁",
+    "👉"
+   ]
+  },
+  {
+   "palabra": "party",
+   "que": "Es la fiesta para celebrar con amigos.",
+   "ejemplo": "Come to my [party]!",
+   "ejemploEs": "¡Ven a mi fiesta!",
+   "dibujos": [
+    "🎉",
+    "🧑‍🤝‍🧑"
+   ]
+  },
+  {
+   "palabra": "balloon",
+   "que": "Es el globo, se infla y flota.",
+   "ejemplo": "I have a red [balloon].",
+   "ejemploEs": "Tengo un globo rojo.",
+   "dibujos": [
+    "🎈",
+    "🔴"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "cumple-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el regalo",
+   "pregunta": "¿Cuál es «gift»?",
+   "opciones": [
+    {
+     "texto": "Balloon",
+     "dibujos": [
+      "🎈"
+     ]
+    },
+    {
+     "texto": "Gift",
+     "dibujos": [
+      "🎁"
+     ]
+    },
+    {
+     "texto": "Calendar",
+     "dibujos": [
+      "📅"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Viene envuelto y con moño.",
+   "explica": "Gift es regalo."
+  },
+  {
+   "id": "cumple-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el calendario",
+   "pregunta": "¿Cuál es «calendar»?",
+   "opciones": [
+    {
+     "texto": "Calendar",
+     "dibujos": [
+      "📅"
+     ]
+    },
+    {
+     "texto": "Party",
+     "dibujos": [
+      "🎉"
+     ]
+    },
+    {
+     "texto": "Birthday",
+     "dibujos": [
+      "🎂"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Ahí buscas fechas y meses.",
+   "explica": "Calendar es calendario."
+  },
+  {
+   "id": "cumple-3",
+   "tipo": "completar",
+   "habilidad": "Desear feliz cumpleaños",
+   "pregunta": "Completa el saludo para tu amigo.",
+   "dibujos": [
+    "🎂",
+    "🎉"
+   ],
+   "frase": "Happy ___!",
+   "opciones": [
+    {
+     "texto": "calendar"
+    },
+    {
+     "texto": "gift"
+    },
+    {
+     "texto": "birthday"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el día en que alguien cumple años.",
+   "explica": "Happy birthday: feliz cumpleaños."
+  },
+  {
+   "id": "cumple-4",
+   "tipo": "completar",
+   "habilidad": "Decir el mes",
+   "pregunta": "Completa: el mes que sigue a mayo.",
+   "dibujos": [
+    "📅"
+   ],
+   "frase": "January... May, ___.",
+   "opciones": [
+    {
+     "texto": "April"
+    },
+    {
+     "texto": "June"
+    },
+    {
+     "texto": "March"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Los meses van en orden.",
+   "explica": "Después de May viene June."
+  },
+  {
+   "id": "cumple-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar gift",
+   "pregunta": "Arma la palabra para «regalo».",
+   "dibujos": [
+    "🎁"
+   ],
+   "piezas": [
+    "g",
+    "i",
+    "f",
+    "t"
+   ],
+   "junto": true,
+   "pista": "Empieza como «girl».",
+   "explica": "Gift es regalo."
+  },
+  {
+   "id": "cumple-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar la pregunta",
+   "pregunta": "Ordena: «¿Cuándo es tu cumpleaños?».",
+   "dibujos": [
+    "🎂",
+    "❓"
+   ],
+   "piezas": [
+    "When",
+    "is",
+    "your",
+    "birthday?"
+   ],
+   "pista": "Las preguntas de fecha empiezan con «When».",
+   "explica": "When is your birthday?"
+  },
+  {
+   "id": "cumple-7",
+   "tipo": "unir",
+   "habilidad": "Unir meses",
+   "pregunta": "Une cada mes con su nombre en español.",
+   "parejas": [
+    {
+     "a": "January",
+     "b": "Enero",
+     "dibujo": "📅"
+    },
+    {
+     "a": "June",
+     "b": "Junio",
+     "dibujo": "🌞"
+    },
+    {
+     "a": "August",
+     "b": "Agosto",
+     "dibujo": "🪁"
+    }
+   ],
+   "pista": "Suenan parecido a los de español.",
+   "explica": "January enero, June junio, August agosto."
+  },
+  {
+   "id": "cumple-8",
+   "tipo": "escoger",
+   "habilidad": "Responder la fecha",
+   "pregunta": "«When is your birthday?» ¿Qué dices?",
+   "dibujos": [
+    "📅"
+   ],
+   "opciones": [
+    {
+     "texto": "My birthday is in June."
+    },
+    {
+     "texto": "I am at school."
+    },
+    {
+     "texto": "It is a red balloon."
+    }
+   ],
+   "correcta": 0,
+   "pista": "La respuesta nombra un mes.",
+   "explica": "My birthday is in June dice cuándo."
+  }
+ ]
+}

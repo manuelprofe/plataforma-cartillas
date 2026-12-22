@@ -227,5 +227,10 @@ def construir(cart):
 
 
 if __name__ == "__main__":
-    for c in sys.argv[1:] or ["matematicas-0"]:
+    forzar = "--forzar" in sys.argv
+    for c in [x for x in sys.argv[1:] if x != "--forzar"] or ["matematicas-0"]:
+        # Matemáticas, español e inglés se pulieron directamente en public/: regenerarlas borraría esa redacción.
+        if not c.startswith("artistica-") and not forzar and (RAIZ / f"public/cartillas/{c}/materiales/indice.json").exists():
+            sys.exit(f"{c}: sus textos se corrigieron en public/cartillas/{c}/materiales y regenerar los borraría. "
+                     "Edite esos .json, o use --forzar si de verdad quiere volver a la fuente.")
         construir(c)

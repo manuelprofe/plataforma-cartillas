@@ -1,0 +1,266 @@
+{
+ "tema": "presento",
+ "palabras": [
+  {
+   "palabra": "name",
+   "que": "Es el nombre, como te llaman.",
+   "ejemplo": "My [name] is Sol.",
+   "ejemploEs": "Mi nombre es Sol.",
+   "dibujos": [
+    "📛",
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "classmates",
+   "que": "Son los compañeros de clase.",
+   "ejemplo": "My [classmates] are nice.",
+   "ejemploEs": "Mis compañeros son amables.",
+   "dibujos": [
+    "🧑‍🤝‍🧑",
+    "😊"
+   ]
+  },
+  {
+   "palabra": "teacher",
+   "que": "Es el profesor o la profesora, quien enseña.",
+   "ejemplo": "My [teacher] reads a story.",
+   "ejemploEs": "Mi profe lee un cuento.",
+   "dibujos": [
+    "🧑‍🏫",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "principal",
+   "que": "Es el rector o la rectora, quien dirige el colegio.",
+   "ejemplo": "The [principal] is at school.",
+   "ejemploEs": "El rector está en el colegio.",
+   "dibujos": [
+    "🧑‍💼",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "school",
+   "que": "Es el colegio o la escuela donde aprendes.",
+   "ejemplo": "I walk to [school].",
+   "ejemploEs": "Camino al colegio.",
+   "dibujos": [
+    "🚶",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "study",
+   "que": "Significa estudiar, aprender leyendo y practicando.",
+   "ejemplo": "I [study] English.",
+   "ejemploEs": "Estudio inglés.",
+   "dibujos": [
+    "🧒",
+    "📚"
+   ]
+  },
+  {
+   "palabra": "homework",
+   "que": "Son las tareas que haces en casa.",
+   "ejemplo": "I do my [homework].",
+   "ejemploEs": "Hago mis tareas.",
+   "dibujos": [
+    "✍",
+    "📓"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "presento-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer al profesor",
+   "pregunta": "¿Cuál es «teacher»?",
+   "opciones": [
+    {
+     "texto": "Teacher",
+     "dibujos": [
+      "🧑‍🏫"
+     ]
+    },
+    {
+     "texto": "School",
+     "dibujos": [
+      "🏫"
+     ]
+    },
+    {
+     "texto": "Homework",
+     "dibujos": [
+      "📝"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Explica la clase en el tablero.",
+   "explica": "Teacher es profesor."
+  },
+  {
+   "id": "presento-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el colegio",
+   "pregunta": "¿Cuál es «school»?",
+   "opciones": [
+    {
+     "texto": "House",
+     "dibujos": [
+      "🏠"
+     ]
+    },
+    {
+     "texto": "Hospital",
+     "dibujos": [
+      "🏥"
+     ]
+    },
+    {
+     "texto": "School",
+     "dibujos": [
+      "🏫"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el edificio donde aprendes.",
+   "explica": "School es colegio."
+  },
+  {
+   "id": "presento-3",
+   "tipo": "completar",
+   "habilidad": "Presentar tu nombre",
+   "pregunta": "Completa para decir cómo te llamas.",
+   "dibujos": [
+    "📛"
+   ],
+   "frase": "My ___ is Ana.",
+   "opciones": [
+    {
+     "texto": "school"
+    },
+    {
+     "texto": "name"
+    },
+    {
+     "texto": "homework"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es la palabra para «nombre».",
+   "explica": "My name is significa me llamo."
+  },
+  {
+   "id": "presento-4",
+   "tipo": "completar",
+   "habilidad": "Decir de dónde eres",
+   "pregunta": "Completa: eres de Los Patios.",
+   "dibujos": [
+    "🗺"
+   ],
+   "frase": "I am ___ Los Patios.",
+   "opciones": [
+    {
+     "texto": "from"
+    },
+    {
+     "texto": "in love"
+    },
+    {
+     "texto": "on"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Indica el lugar de origen.",
+   "explica": "I am from significa soy de."
+  },
+  {
+   "id": "presento-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar name",
+   "pregunta": "Arma la palabra que significa nombre.",
+   "dibujos": [
+    "📛"
+   ],
+   "piezas": [
+    "n",
+    "a",
+    "m",
+    "e"
+   ],
+   "junto": true,
+   "pista": "Empieza como «no».",
+   "explica": "Name es nombre."
+  },
+  {
+   "id": "presento-6",
+   "tipo": "ordenar",
+   "habilidad": "Presentarse al hablar",
+   "pregunta": "Ordena: «Soy de Los Patios».",
+   "dibujos": [
+    "🗺"
+   ],
+   "piezas": [
+    "I",
+    "am",
+    "from",
+    "Los Patios."
+   ],
+   "pista": "Primero quién, al final el lugar.",
+   "explica": "I am from Los Patios."
+  },
+  {
+   "id": "presento-7",
+   "tipo": "unir",
+   "habilidad": "Unir personas y lugares",
+   "pregunta": "Une cada palabra con su significado.",
+   "parejas": [
+    {
+     "a": "Classmates",
+     "b": "Compañeros",
+     "dibujo": "🧑‍🤝‍🧑"
+    },
+    {
+     "a": "Principal",
+     "b": "Rector",
+     "dibujo": "🧑‍💼"
+    },
+    {
+     "a": "Homework",
+     "b": "Tareas",
+     "dibujo": "📝"
+    }
+   ],
+   "pista": "Piensa en las personas del colegio.",
+   "explica": "Cada palabra nombra algo del colegio."
+  },
+  {
+   "id": "presento-8",
+   "tipo": "escoger",
+   "habilidad": "Responder de dónde",
+   "pregunta": "«Where are you from?» ¿Qué contestas?",
+   "dibujos": [
+    "🗺"
+   ],
+   "opciones": [
+    {
+     "texto": "My name is Ana."
+    },
+    {
+     "texto": "I am eight."
+    },
+    {
+     "texto": "I am from Los Patios."
+    }
+   ],
+   "correcta": 2,
+   "pista": "La pregunta pide un lugar.",
+   "explica": "Where pregunta por el lugar."
+  }
+ ]
+}

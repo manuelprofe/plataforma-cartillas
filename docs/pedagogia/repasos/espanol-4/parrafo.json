@@ -1,0 +1,261 @@
+{
+ "tema": "parrafo",
+ "palabras": [
+  {
+   "palabra": "párrafo",
+   "que": "Grupo de oraciones que desarrolla un mismo tema y acaba aparte.",
+   "ejemplo": "[Mi perro corre. También juega feliz con la pelota.]",
+   "dibujos": [
+    "🐕",
+    "⚽",
+    "😄"
+   ]
+  },
+  {
+   "palabra": "idea central",
+   "que": "Es el asunto principal del que tratan todas las oraciones juntas.",
+   "ejemplo": "[Debemos ahorrar agua.] Cierro la llave al lavarme.",
+   "dibujos": [
+    "💧",
+    "🚰"
+   ]
+  },
+  {
+   "palabra": "conector",
+   "que": "Palabra que une dos ideas para dar orden o explicar causas.",
+   "ejemplo": "Llevo sombrilla [porque] está lloviendo muy fuerte.",
+   "dibujos": [
+    "☂",
+    "🌧"
+   ]
+  },
+  {
+   "palabra": "primero",
+   "que": "Palabra que señala el inicio de una serie de pasos.",
+   "ejemplo": "[Primero] abro la maleta y saco el cuaderno.",
+   "dibujos": [
+    "🎒",
+    "📓"
+   ]
+  },
+  {
+   "palabra": "luego",
+   "que": "Palabra que indica lo que pasa en el paso siguiente.",
+   "ejemplo": "Como banano y [luego] voy a la escuela.",
+   "dibujos": [
+    "🍌",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "finalmente",
+   "que": "Palabra que presenta el último paso o cierre de una acción.",
+   "ejemplo": "Lavo mis dientes y [finalmente] me acuesto a dormir.",
+   "dibujos": [
+    "🪥",
+    "🦷",
+    "🛏",
+    "😴"
+   ]
+  },
+  {
+   "palabra": "porque",
+   "que": "Palabra que explica la causa o motivo de un hecho.",
+   "ejemplo": "Tomo jugo [porque] corrí mucho hoy.",
+   "dibujos": [
+    "🧃",
+    "🏃"
+   ]
+  },
+  {
+   "palabra": "oración",
+   "que": "Conjunto de palabras con sentido completo que termina en punto.",
+   "ejemplo": "[La niña toca el tambor con alegría.]",
+   "dibujos": [
+    "👧",
+    "🥁",
+    "😄"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "par-1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras",
+   "pregunta": "Arma el nombre de este bloque escrito.",
+   "dibujos": [
+    "📄",
+    "✏"
+   ],
+   "piezas": [
+    "pá",
+    "rra",
+    "fo"
+   ],
+   "pista": "Agrupa varias oraciones sobre una misma idea.",
+   "explica": "Es un grupo de oraciones con punto aparte."
+  },
+  {
+   "id": "par-2",
+   "tipo": "completar",
+   "habilidad": "Usar conectores",
+   "pregunta": "Completa con el conector de causa.",
+   "frase": "No salí al parque ___ estaba lloviendo.",
+   "dibujos": [
+    "🏞",
+    "🌧"
+   ],
+   "opciones": [
+    {
+     "texto": "primero"
+    },
+    {
+     "texto": "porque"
+    },
+    {
+     "texto": "finalmente"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la palabra que explica el motivo.",
+   "explica": "Porque une el hecho con su causa."
+  },
+  {
+   "id": "par-3",
+   "tipo": "escoger",
+   "habilidad": "Mantener idea central",
+   "pregunta": "¿Qué oración sigue esta misma idea?",
+   "frase": "Mi perro es fiel. Corre feliz en el parque.",
+   "dibujos": [
+    "🐕",
+    "🏞"
+   ],
+   "opciones": [
+    {
+     "texto": "Juega con su pelota."
+    },
+    {
+     "texto": "La sopa lleva papa."
+    },
+    {
+     "texto": "El bus llega temprano."
+    }
+   ],
+   "correcta": 0,
+   "pista": "Elige la oración que habla del mismo animal.",
+   "explica": "Un párrafo mantiene todas sus oraciones en un tema."
+  },
+  {
+   "id": "par-4",
+   "tipo": "unir",
+   "habilidad": "Clasificar conectores",
+   "pregunta": "Une cada conector con su uso.",
+   "parejas": [
+    {
+     "a": "Primero",
+     "dibujo": "▶",
+     "b": "Inicia los pasos"
+    },
+    {
+     "a": "Porque",
+     "dibujo": "💡",
+     "b": "Explica la causa"
+    },
+    {
+     "a": "Finalmente",
+     "dibujo": "🏁",
+     "b": "Cierra el orden"
+    }
+   ],
+   "pista": "Piensa si abre, da un motivo o termina.",
+   "explica": "Cada conector guía al lector dentro del párrafo."
+  },
+  {
+   "id": "par-5",
+   "tipo": "completar",
+   "habilidad": "Cerrar secuencias",
+   "pregunta": "Completa el último paso del párrafo.",
+   "frase": "Primero corto, luego pego y ___ pinto.",
+   "dibujos": [
+    "✂",
+    "🎨"
+   ],
+   "opciones": [
+    {
+     "texto": "porque"
+    },
+    {
+     "texto": "primero"
+    },
+    {
+     "texto": "finalmente"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el conector que marca el último paso.",
+   "explica": "Finalmente anuncia la acción con que todo termina."
+  },
+  {
+   "id": "par-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras",
+   "pregunta": "Arma el nombre de la palabra enlace.",
+   "dibujos": [
+    "🔗"
+   ],
+   "piezas": [
+    "co",
+    "nec",
+    "tor"
+   ],
+   "pista": "Une oraciones para dar orden o explicar causas.",
+   "explica": "Es la palabra que enlaza ideas con sentido."
+  },
+  {
+   "id": "par-7",
+   "tipo": "escoger",
+   "habilidad": "Hallar idea central",
+   "pregunta": "¿Cuál es la idea central del párrafo?",
+   "frase": "Primero cepillo, luego enjuago mis dientes.",
+   "dibujos": [
+    "🪥",
+    "🦷"
+   ],
+   "opciones": [
+    {
+     "texto": "Comprar un cepillo"
+    },
+    {
+     "texto": "Lavarse los dientes"
+    },
+    {
+     "texto": "Ir al parque hoy"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa de qué trata toda la rutina.",
+   "explica": "Ambas acciones explican cómo cuidar la boca."
+  },
+  {
+   "id": "par-8",
+   "tipo": "ordenar",
+   "habilidad": "Construir oraciones",
+   "pregunta": "Ordena la oración usando el conector.",
+   "dibujos": [
+    "💧",
+    "🌞"
+   ],
+   "piezas": [
+    "Llevo",
+    "agua",
+    "porque",
+    "hace calor."
+   ],
+   "pista": "Pon primero la acción y luego la causa.",
+   "explica": "Porque conecta lo que haces con su motivo."
+  }
+ ]
+}

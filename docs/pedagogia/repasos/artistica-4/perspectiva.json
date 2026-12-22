@@ -1,0 +1,209 @@
+{
+ "tema": "perspectiva",
+ "palabras": [
+  {
+   "palabra": "punto de fuga",
+   "que": "Punto lejano donde parecen juntarse las líneas paralelas.",
+   "ejemplo": "La carretera se cierra en el [punto de fuga].",
+   "dibujos": [
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "líneas de fuga",
+   "que": "Líneas que van desde cerca hacia el punto lejano.",
+   "ejemplo": "Los bordes del andén son [líneas de fuga].",
+   "dibujos": [
+    "🛤"
+   ]
+  },
+  {
+   "palabra": "línea de horizonte",
+   "que": "Línea a la altura de los ojos, al fondo.",
+   "ejemplo": "El sol sale en la [línea de horizonte].",
+   "dibujos": [
+    "🌅"
+   ]
+  },
+  {
+   "palabra": "profundidad visual",
+   "que": "Sensación de que un dibujo plano tiene distancia.",
+   "ejemplo": "El camino largo da [profundidad visual].",
+   "dibujos": [
+    "🛣",
+    "🏞"
+   ]
+  },
+  {
+   "palabra": "disminución proporcional",
+   "que": "Lo lejano se dibuja más pequeño, sin deformarse.",
+   "ejemplo": "Los postes lejanos muestran [disminución proporcional].",
+   "dibujos": [
+    "🛣",
+    "🌳"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "perspe-1",
+   "tipo": "escoger",
+   "habilidad": "Ubicar el punto",
+   "pregunta": "¿Dónde va el punto de fuga central?",
+   "opciones": [
+    {
+     "texto": "Sobre el horizonte"
+    },
+    {
+     "texto": "En una esquina de abajo"
+    },
+    {
+     "texto": "Encima de las nubes"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Coincide con la altura de los ojos.",
+   "explica": "Se ubica en la línea de horizonte."
+  },
+  {
+   "id": "perspe-2",
+   "tipo": "escoger",
+   "habilidad": "Leer convergencia",
+   "pregunta": "¿Qué hacen las líneas de fuga lejos?",
+   "dibujos": [
+    "🛤"
+   ],
+   "opciones": [
+    {
+     "texto": "Se separan más"
+    },
+    {
+     "texto": "Se acercan entre sí"
+    },
+    {
+     "texto": "Quedan siempre iguales"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira los rieles hasta el fondo.",
+   "explica": "Parecen encontrarse en un punto."
+  },
+  {
+   "id": "perspe-3",
+   "tipo": "completar",
+   "habilidad": "Aplicar la disminución",
+   "pregunta": "Completa la frase.",
+   "frase": "Una casa más lejana se dibuja más ___.",
+   "opciones": [
+    {
+     "texto": "grande"
+    },
+    {
+     "texto": "ancha"
+    },
+    {
+     "texto": "pequeña"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Compara un bus cercano con uno lejano.",
+   "explica": "La distancia reduce el tamaño aparente."
+  },
+  {
+   "id": "perspe-4",
+   "tipo": "escoger",
+   "habilidad": "Calcular proporción",
+   "pregunta": "¿Cuánto mide el poste lejano?",
+   "frase": "Cerca mide 8 cm y lejos, la mitad.",
+   "dibujos": [
+    "📏"
+   ],
+   "opciones": [
+    {
+     "texto": "4 cm"
+    },
+    {
+     "texto": "2 cm"
+    },
+    {
+     "texto": "16 cm"
+    }
+   ],
+   "correcta": 0,
+   "pista": "La mitad es dividir entre dos.",
+   "explica": "La mitad de ocho son cuatro."
+  },
+  {
+   "id": "perspe-5",
+   "tipo": "unir",
+   "habilidad": "Unir término y función",
+   "pregunta": "Une cada término con su función.",
+   "parejas": [
+    {
+     "a": "Horizonte",
+     "b": "Altura del ojo"
+    },
+    {
+     "a": "Punto de fuga",
+     "b": "Junta las líneas"
+    },
+    {
+     "a": "Líneas de fuga",
+     "b": "Guían al fondo"
+    }
+   ],
+   "pista": "Piensa qué hace cada una.",
+   "explica": "Juntas construyen la profundidad."
+  },
+  {
+   "id": "perspe-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🏠"
+   ],
+   "piezas": [
+    "fa",
+    "cha",
+    "da"
+   ],
+   "junto": true,
+   "pista": "Es el frente de una casa.",
+   "explica": "Cara principal de un edificio."
+  },
+  {
+   "id": "perspe-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🚶"
+   ],
+   "piezas": [
+    "an",
+    "dén"
+   ],
+   "junto": true,
+   "pista": "Por él caminan las personas en la calle.",
+   "explica": "Borde de la calle para peatones."
+  },
+  {
+   "id": "perspe-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el dibujo",
+   "pregunta": "Ordena cómo dibujas en perspectiva.",
+   "dibujos": [
+    "📏"
+   ],
+   "piezas": [
+    "Horizonte,",
+    "punto,",
+    "líneas",
+    "y casas."
+   ],
+   "pista": "Antes de la casa van las guías.",
+   "explica": "Cada paso se apoya en el anterior."
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "tema": "plano",
+ "palabras": [
+  {
+   "palabra": "plano cartesiano",
+   "que": "Plano con dos rectas numeradas para ubicar puntos.",
+   "ejemplo": "El [plano cartesiano] tiene dos ejes.",
+   "dibujos": [
+    "🗺"
+   ]
+  },
+  {
+   "palabra": "eje horizontal",
+   "que": "La recta acostada del plano.",
+   "ejemplo": "El [eje horizontal] va de lado.",
+   "dibujos": [
+    "↔"
+   ]
+  },
+  {
+   "palabra": "eje vertical",
+   "que": "La recta parada del plano.",
+   "ejemplo": "El [eje vertical] va de arriba abajo.",
+   "dibujos": [
+    "↕"
+   ]
+  },
+  {
+   "palabra": "origen",
+   "que": "El punto donde se cruzan los dos ejes.",
+   "ejemplo": "El [origen] es (0, 0).",
+   "dibujos": [
+    "📍"
+   ]
+  },
+  {
+   "palabra": "coordenada",
+   "que": "Cada número que ubica un punto.",
+   "ejemplo": "En (3, 2), la primera [coordenada] es 3.",
+   "dibujos": [
+    "📍"
+   ]
+  },
+  {
+   "palabra": "par ordenado",
+   "que": "Dos números en orden que ubican un punto.",
+   "ejemplo": "El (3, 2) es un [par ordenado].",
+   "dibujos": [
+    "📍"
+   ]
+  },
+  {
+   "palabra": "trayectoria",
+   "que": "Camino que sigue un punto o un objeto.",
+   "ejemplo": "El carro sigue una [trayectoria].",
+   "dibujos": [
+    "🚗",
+    "🛣"
+   ]
+  },
+  {
+   "palabra": "prisma",
+   "que": "Cuerpo con dos bases iguales y caras planas.",
+   "ejemplo": "La caja es un [prisma].",
+   "dibujos": [
+    "📦"
+   ]
+  },
+  {
+   "palabra": "pirámide",
+   "que": "Cuerpo con una base y caras que terminan en punta.",
+   "ejemplo": "La carpa parece una [pirámide].",
+   "dibujos": [
+    "🔺"
+   ]
+  },
+  {
+   "palabra": "desarrollo",
+   "que": "Figura plana que se dobla y arma un cuerpo.",
+   "ejemplo": "El [desarrollo] del cubo tiene 6 cuadros.",
+   "dibujos": [
+    "🟦",
+    "🟦",
+    "🟦"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "plano-1",
+   "tipo": "escoger",
+   "habilidad": "Ubicar el origen",
+   "pregunta": "¿Cuál es el origen del plano?",
+   "opciones": [
+    {
+     "texto": "(1, 1)"
+    },
+    {
+     "texto": "(0, 1)"
+    },
+    {
+     "texto": "(0, 0)"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el punto de partida de todo.",
+   "explica": "Los dos ejes se cruzan ahí."
+  },
+  {
+   "id": "plano-2",
+   "tipo": "escoger",
+   "habilidad": "Leer coordenadas",
+   "pregunta": "¿Cómo llegas al punto (3, 2)?",
+   "opciones": [
+    {
+     "texto": "2 derecha, 3 arriba"
+    },
+    {
+     "texto": "3 derecha, 2 arriba"
+    },
+    {
+     "texto": "3 arriba, 2 izquierda"
+    }
+   ],
+   "correcta": 1,
+   "pista": "El primer número va hacia la derecha.",
+   "explica": "Tres a la derecha y dos arriba."
+  },
+  {
+   "id": "plano-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el eje",
+   "pregunta": "¿Qué punto está en el eje horizontal?",
+   "opciones": [
+    {
+     "texto": "(4, 0)"
+    },
+    {
+     "texto": "(0, 4)"
+    },
+    {
+     "texto": "(4, 4)"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Allí la altura es cero.",
+   "explica": "El segundo número es 0."
+  },
+  {
+   "id": "plano-4",
+   "tipo": "completar",
+   "habilidad": "Seguir una trayectoria",
+   "pregunta": "¿A dónde llegas?",
+   "frase": "(1, 1), 2 derecha y 3 arriba: ___.",
+   "opciones": [
+    {
+     "texto": "(4, 3)"
+    },
+    {
+     "texto": "(3, 4)"
+    },
+    {
+     "texto": "(2, 3)"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Suma a la derecha y luego arriba.",
+   "explica": "1+2 = 3 y 1+3 = 4."
+  },
+  {
+   "id": "plano-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del cuerpo",
+   "pregunta": "Arma el nombre del cuerpo.",
+   "dibujos": [
+    "🔺"
+   ],
+   "piezas": [
+    "pi",
+    "rá",
+    "mi",
+    "de"
+   ],
+   "pista": "Sus caras se juntan en una punta.",
+   "explica": "Tiene una base y termina en punta."
+  },
+  {
+   "id": "plano-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del plano",
+   "pregunta": "Arma la palabra que falta.",
+   "frase": "El punto (0, 0) es el…",
+   "dibujos": [
+    "📍"
+   ],
+   "piezas": [
+    "o",
+    "ri",
+    "gen"
+   ],
+   "pista": "Es donde todo comienza.",
+   "explica": "Es el punto (0, 0)."
+  },
+  {
+   "id": "plano-7",
+   "tipo": "unir",
+   "habilidad": "Unir cuerpo y caras",
+   "pregunta": "Une cada cuerpo con sus caras.",
+   "parejas": [
+    {
+     "a": "Prisma triangular",
+     "b": "5 caras, 2 triángulos"
+    },
+    {
+     "a": "Cubo",
+     "b": "6 cuadrados"
+    },
+    {
+     "a": "Pirámide cuadrada",
+     "b": "1 cuadrado, 4 triángulos"
+    }
+   ],
+   "pista": "Cuenta bases y caras de los lados.",
+   "explica": "Cada cuerpo se reconoce por sus caras."
+  },
+  {
+   "id": "plano-8",
+   "tipo": "ordenar",
+   "habilidad": "Ubicar un punto",
+   "pregunta": "Ordena los pasos para marcar (4, 2).",
+   "dibujos": [
+    "📍"
+   ],
+   "piezas": [
+    "Salgo de 0",
+    "4 derecha",
+    "2 arriba",
+    "Marco"
+   ],
+   "pista": "Se empieza en el punto de partida.",
+   "explica": "Primero derecha, después arriba."
+  }
+ ]
+}

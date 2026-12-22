@@ -1,0 +1,330 @@
+{
+ "tema": "inicio",
+ "palabras": [
+  {
+   "palabra": "abeja",
+   "que": "Es un insecto que hace miel y empieza con a.",
+   "ejemplo": "La [abeja] vuela a la flor.",
+   "dibujos": [
+    "🐝",
+    "🌻"
+   ]
+  },
+  {
+   "palabra": "avión",
+   "que": "Es un transporte que vuela alto y empieza con a.",
+   "ejemplo": "El [avión] pasa entre nubes.",
+   "dibujos": [
+    "✈",
+    "☁"
+   ]
+  },
+  {
+   "palabra": "elefante",
+   "que": "Es un animal grande con trompa y empieza con e.",
+   "ejemplo": "El [elefante] juega con agua.",
+   "dibujos": [
+    "🐘",
+    "💧"
+   ]
+  },
+  {
+   "palabra": "estrella",
+   "que": "Es una luz que brilla de noche y empieza con e.",
+   "ejemplo": "La [estrella] brilla con la luna.",
+   "dibujos": [
+    "⭐",
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "iglesia",
+   "que": "Es una casa grande con campana y empieza con i.",
+   "ejemplo": "La [iglesia] tiene una campana.",
+   "dibujos": [
+    "⛪",
+    "🔔"
+   ]
+  },
+  {
+   "palabra": "isla",
+   "que": "Es tierra rodeada de mar y empieza con i.",
+   "ejemplo": "La [isla] está en el mar.",
+   "dibujos": [
+    "🏝",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "oso",
+   "que": "Es un animal grande y peludo que empieza con o.",
+   "ejemplo": "El [oso] come miel.",
+   "dibujos": [
+    "🐻",
+    "🍯"
+   ]
+  },
+  {
+   "palabra": "ojo",
+   "que": "Es la parte para ver y empieza con o.",
+   "ejemplo": "Con mi [ojo] miro el arcoíris.",
+   "dibujos": [
+    "👁",
+    "🌈"
+   ]
+  },
+  {
+   "palabra": "uvas",
+   "que": "Son frutas redondas en racimo que empiezan con u.",
+   "ejemplo": "La niña come [uvas].",
+   "dibujos": [
+    "👧",
+    "🍇"
+   ]
+  },
+  {
+   "palabra": "uno",
+   "que": "Es el primer número al contar y empieza con u.",
+   "ejemplo": "El niño muestra [uno] con su dedo.",
+   "dibujos": [
+    "👦",
+    "☝"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "inicio-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el sonido a",
+   "pregunta": "¿Cuál empieza con el sonido aaa?",
+   "opciones": [
+    {
+     "voz": "Abeja",
+     "dibujos": [
+      "🐝"
+     ]
+    },
+    {
+     "voz": "Oso",
+     "dibujos": [
+      "🐻"
+     ]
+    },
+    {
+     "voz": "Uvas",
+     "dibujos": [
+      "🍇"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Abre grande la boca al decirlo.",
+   "explica": "Abeja empieza con el sonido a."
+  },
+  {
+   "id": "inicio-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el sonido o",
+   "pregunta": "¿Cuál empieza con el sonido ooo?",
+   "opciones": [
+    {
+     "voz": "Avión",
+     "dibujos": [
+      "✈"
+     ]
+    },
+    {
+     "voz": "Oso",
+     "dibujos": [
+      "🐻"
+     ]
+    },
+    {
+     "voz": "Isla",
+     "dibujos": [
+      "🏝"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Haz un círculo con tu boca.",
+   "explica": "Oso empieza con el sonido o."
+  },
+  {
+   "id": "inicio-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el sonido e",
+   "pregunta": "¿Cuál empieza con el sonido eee?",
+   "opciones": [
+    {
+     "voz": "Uvas",
+     "dibujos": [
+      "🍇"
+     ]
+    },
+    {
+     "voz": "Ojo",
+     "dibujos": [
+      "👁"
+     ]
+    },
+    {
+     "voz": "Elefante",
+     "dibujos": [
+      "🐘"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Alarga el primer sonido de cada dibujo.",
+   "explica": "Elefante empieza con el sonido e."
+  },
+  {
+   "id": "inicio-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el sonido u",
+   "pregunta": "¿Cuál empieza con el sonido uuu?",
+   "opciones": [
+    {
+     "voz": "Estrella",
+     "dibujos": [
+      "⭐"
+     ]
+    },
+    {
+     "voz": "Uvas",
+     "dibujos": [
+      "🍇"
+     ]
+    },
+    {
+     "voz": "Iglesia",
+     "dibujos": [
+      "⛪"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Pon tus labios como un tubito.",
+   "explica": "Uvas empieza con el sonido u."
+  },
+  {
+   "id": "inicio-5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el sonido i",
+   "pregunta": "¿Cuál empieza con el sonido iii?",
+   "opciones": [
+    {
+     "voz": "Isla",
+     "dibujos": [
+      "🏝"
+     ]
+    },
+    {
+     "voz": "Árbol",
+     "dibujos": [
+      "🌳"
+     ]
+    },
+    {
+     "voz": "Oreja",
+     "dibujos": [
+      "👂"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Sonríe un poco y oye el inicio.",
+   "explica": "Isla empieza con el sonido i."
+  },
+  {
+   "id": "inicio-6",
+   "tipo": "unir",
+   "habilidad": "Unir inicios iguales",
+   "pregunta": "Une los dibujos que empiezan igual.",
+   "parejas": [
+    {
+     "a": "Abeja",
+     "dibujo": "🐝",
+     "b": "Avión",
+     "dibujoB": "✈"
+    },
+    {
+     "a": "Elefante",
+     "dibujo": "🐘",
+     "b": "Estrella",
+     "dibujoB": "⭐"
+    },
+    {
+     "a": "Oso",
+     "dibujo": "🐻",
+     "b": "Ojo",
+     "dibujoB": "👁"
+    }
+   ],
+   "pista": "Alarga el primer sonido de cada nombre.",
+   "explica": "Cada pareja comienza con la misma vocal."
+  },
+  {
+   "id": "inicio-7",
+   "tipo": "escoger",
+   "habilidad": "Comparar el primer sonido",
+   "pregunta": "¿Cuál empieza igual que abeja?",
+   "dibujos": [
+    "🐝"
+   ],
+   "opciones": [
+    {
+     "voz": "Escoba",
+     "dibujos": [
+      "🧹"
+     ]
+    },
+    {
+     "voz": "Árbol",
+     "dibujos": [
+      "🌳"
+     ]
+    },
+    {
+     "voz": "Iguana",
+     "dibujos": [
+      "🦎"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Escucha cómo suena el inicio de abeja.",
+   "explica": "Abeja y árbol empiezan con el sonido a."
+  },
+  {
+   "id": "inicio-8",
+   "tipo": "unir",
+   "habilidad": "Emparejar el primer sonido",
+   "pregunta": "Une los que tienen igual inicio.",
+   "parejas": [
+    {
+     "a": "Iglesia",
+     "dibujo": "⛪",
+     "b": "Iguana",
+     "dibujoB": "🦎"
+    },
+    {
+     "a": "Uvas",
+     "dibujo": "🍇",
+     "b": "Unicornio",
+     "dibujoB": "🦄"
+    },
+    {
+     "a": "Estrella",
+     "dibujo": "⭐",
+     "b": "Espejo",
+     "dibujoB": "🪞"
+    }
+   ],
+   "pista": "Di el primer sonido bien largo.",
+   "explica": "Cada pareja empieza con la misma vocal."
+  }
+ ]
+}

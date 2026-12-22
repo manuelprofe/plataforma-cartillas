@@ -1,0 +1,349 @@
+{
+ "tema": "colores2",
+ "palabras": [
+  {
+   "palabra": "green",
+   "que": "Es el color verde, como las hojas.",
+   "ejemplo": "The frog is [green].",
+   "ejemploEs": "La rana es verde.",
+   "dibujos": [
+    "🐸",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "orange",
+   "que": "Es el color naranja, como una zanahoria.",
+   "ejemplo": "The carrot is [orange].",
+   "ejemploEs": "La zanahoria es naranja.",
+   "dibujos": [
+    "🥕",
+    "🟠"
+   ]
+  },
+  {
+   "palabra": "purple",
+   "que": "Es el color morado, como las uvas.",
+   "ejemplo": "The grapes are [purple].",
+   "ejemploEs": "Las uvas son moradas.",
+   "dibujos": [
+    "🍇",
+    "🟣"
+   ]
+  },
+  {
+   "palabra": "paint",
+   "que": "Es la pintura con la que das color.",
+   "ejemplo": "I have blue [paint].",
+   "ejemploEs": "Tengo pintura azul.",
+   "dibujos": [
+    "🎨",
+    "🔵"
+   ]
+  },
+  {
+   "palabra": "paper",
+   "que": "Es el papel donde dibujas, pintas o escribes.",
+   "ejemplo": "Draw on the [paper].",
+   "ejemploEs": "Dibuja en el papel.",
+   "dibujos": [
+    "✏",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "clay",
+   "que": "Es la arcilla o plastilina para moldear figuras.",
+   "ejemplo": "Make a turtle with [clay].",
+   "ejemploEs": "Haz una tortuga con arcilla.",
+   "dibujos": [
+    "🐢",
+    "@clay"
+   ]
+  },
+  {
+   "palabra": "crayon",
+   "que": "Es la crayola para colorear tus dibujos.",
+   "ejemplo": "I have a green [crayon].",
+   "ejemploEs": "Tengo un crayón verde.",
+   "dibujos": [
+    "🖍",
+    "🟢"
+   ]
+  },
+  {
+   "palabra": "four",
+   "que": "Es el número cuatro, tres y uno más.",
+   "ejemplo": "I have [four] crayons.",
+   "ejemploEs": "Tengo cuatro crayones.",
+   "dibujos": [
+    "🖍",
+    "🖍",
+    "🖍",
+    "🖍"
+   ]
+  },
+  {
+   "palabra": "five",
+   "que": "Es el número cinco, los dedos de una mano.",
+   "ejemplo": "I have [five] fingers.",
+   "ejemploEs": "Tengo cinco dedos.",
+   "dibujos": [
+    "🖐"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "colores2-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el verde",
+   "pregunta": "¿Cuál es «green»?",
+   "opciones": [
+    {
+     "voz": "Green",
+     "dibujos": [
+      "🟢"
+     ]
+    },
+    {
+     "voz": "Orange",
+     "dibujos": [
+      "🟠"
+     ]
+    },
+    {
+     "voz": "Purple",
+     "dibujos": [
+      "🟣"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en el color del pasto.",
+   "explica": "Green es verde."
+  },
+  {
+   "id": "colores2-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el naranja",
+   "pregunta": "¿Cuál es «orange»?",
+   "opciones": [
+    {
+     "voz": "Purple",
+     "dibujos": [
+      "🟣"
+     ]
+    },
+    {
+     "voz": "Green",
+     "dibujos": [
+      "🟢"
+     ]
+    },
+    {
+     "voz": "Orange",
+     "dibujos": [
+      "🟠"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en el color de la zanahoria.",
+   "explica": "Orange es naranja."
+  },
+  {
+   "id": "colores2-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el morado",
+   "pregunta": "¿Cuál es «purple»?",
+   "opciones": [
+    {
+     "voz": "Green",
+     "dibujos": [
+      "🟢"
+     ]
+    },
+    {
+     "voz": "Purple",
+     "dibujos": [
+      "🟣"
+     ]
+    },
+    {
+     "voz": "Orange",
+     "dibujos": [
+      "🟠"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en el color de las uvas.",
+   "explica": "Purple es morado."
+  },
+  {
+   "id": "colores2-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el papel",
+   "pregunta": "¿Cuál es «paper»?",
+   "opciones": [
+    {
+     "voz": "Paper",
+     "dibujos": [
+      "📄"
+     ]
+    },
+    {
+     "voz": "Paint",
+     "dibujos": [
+      "🎨"
+     ]
+    },
+    {
+     "voz": "Crayon",
+     "dibujos": [
+      "🖍"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es plano y sirve para dibujar.",
+   "explica": "Paper es el papel."
+  },
+  {
+   "id": "colores2-5",
+   "tipo": "escoger",
+   "habilidad": "Contar hasta cuatro",
+   "pregunta": "¿Dónde hay «four»?",
+   "opciones": [
+    {
+     "voz": "Three crayons",
+     "dibujos": [
+      "🖍",
+      "🖍",
+      "🖍"
+     ]
+    },
+    {
+     "voz": "Two crayons",
+     "dibujos": [
+      "🖍",
+      "🖍"
+     ]
+    },
+    {
+     "voz": "Four crayons",
+     "dibujos": [
+      "🖍",
+      "🖍",
+      "🖍",
+      "🖍"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta cada grupo con el dedo.",
+   "explica": "Four es cuatro."
+  },
+  {
+   "id": "colores2-6",
+   "tipo": "escoger",
+   "habilidad": "Contar hasta cinco",
+   "pregunta": "¿Dónde hay «five»?",
+   "opciones": [
+    {
+     "voz": "Four stars",
+     "dibujos": [
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐"
+     ]
+    },
+    {
+     "voz": "Five stars",
+     "dibujos": [
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐",
+      "⭐"
+     ]
+    },
+    {
+     "voz": "Three stars",
+     "dibujos": [
+      "⭐",
+      "⭐",
+      "⭐"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Son tantos como los dedos de tu mano.",
+   "explica": "Five es cinco."
+  },
+  {
+   "id": "colores2-7",
+   "tipo": "unir",
+   "habilidad": "Colores y cosas",
+   "pregunta": "Une cada color con una cosa.",
+   "parejas": [
+    {
+     "a": "Green",
+     "b": "The frog",
+     "dibujo": "🟢",
+     "dibujoB": "🐸"
+    },
+    {
+     "a": "Orange",
+     "b": "The carrot",
+     "dibujo": "🟠",
+     "dibujoB": "🥕"
+    },
+    {
+     "a": "Purple",
+     "b": "The grapes",
+     "dibujo": "🟣",
+     "dibujoB": "🍇"
+    }
+   ],
+   "pista": "Recuerda de qué color es cada cosa.",
+   "explica": "Cada cosa tiene su color."
+  },
+  {
+   "id": "colores2-8",
+   "tipo": "escoger",
+   "habilidad": "Mezclar colores",
+   "pregunta": "«Red and yellow make...» ¿Qué color?",
+   "dibujos": [
+    "🔴",
+    "➕",
+    "🟡"
+   ],
+   "opciones": [
+    {
+     "voz": "Green",
+     "dibujos": [
+      "🟢"
+     ]
+    },
+    {
+     "voz": "Orange",
+     "dibujos": [
+      "🟠"
+     ]
+    },
+    {
+     "voz": "Purple",
+     "dibujos": [
+      "🟣"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Es el color de una mandarina.",
+   "explica": "Rojo con amarillo forman orange."
+  }
+ ]
+}

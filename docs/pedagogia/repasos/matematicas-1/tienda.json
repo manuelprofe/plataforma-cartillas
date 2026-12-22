@@ -1,0 +1,258 @@
+{
+ "tema": "tienda",
+ "palabras": [
+  {
+   "palabra": "sumar",
+   "que": "Juntar dos o más cantidades para saber cuánto hay en total.",
+   "ejemplo": "[Junto] dos manzanas y una pera.",
+   "dibujos": [
+    "🍎",
+    "🍎",
+    "➕",
+    "🍐"
+   ]
+  },
+  {
+   "palabra": "restar",
+   "que": "Quitar una cantidad a otra para saber cuánto queda.",
+   "ejemplo": "A dos panes les [quito] uno.",
+   "dibujos": [
+    "🍞",
+    "🍞",
+    "➖",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "doble",
+   "que": "Tener dos veces la misma cantidad de algo.",
+   "ejemplo": "[Dos panes y dos panes] son cuatro.",
+   "dibujos": [
+    "🍞",
+    "🍞",
+    "🍞",
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "completar",
+   "que": "Agregar lo que falta para llegar a un número redondo.",
+   "ejemplo": "Con dos monedas más [llego a diez].",
+   "dibujos": [
+    "🪙",
+    "🪙",
+    "🔟"
+   ]
+  },
+  {
+   "palabra": "tienda",
+   "que": "Lugar del barrio donde compras alimentos y otras cosas.",
+   "ejemplo": "Compro pan y leche en la [tienda].",
+   "dibujos": [
+    "🍞",
+    "🥛",
+    "🏪"
+   ]
+  },
+  {
+   "palabra": "precio",
+   "que": "Cantidad de dinero que cuesta cada producto.",
+   "ejemplo": "La etiqueta muestra el [valor] del jugo.",
+   "dibujos": [
+    "🏷",
+    "🧃"
+   ]
+  },
+  {
+   "palabra": "moneda",
+   "que": "Pieza redonda de metal que usas para pagar.",
+   "ejemplo": "Pago un dulce con una [moneda].",
+   "dibujos": [
+    "🍬",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "billete",
+   "que": "Dinero de papel que vale más que una moneda.",
+   "ejemplo": "Compro una torta con un [billete].",
+   "dibujos": [
+    "🍰",
+    "💵"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "tienda_1",
+   "tipo": "escoger",
+   "habilidad": "Calcular el doble",
+   "pregunta": "¿Cuántos dulces compras en total?",
+   "frase": "Compras el doble de 8 dulces.",
+   "dibujos": [
+    "🍬"
+   ],
+   "opciones": [
+    {
+     "texto": "14 dulces"
+    },
+    {
+     "texto": "16 dulces"
+    },
+    {
+     "texto": "10 dulces"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Suma 8 más 8 para hallar el resultado.",
+   "explica": "8 más 8 da 16, ese es el doble."
+  },
+  {
+   "id": "tienda_2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🪙"
+   ],
+   "piezas": [
+    "mo",
+    "ne",
+    "da"
+   ],
+   "pista": "Es redonda y sirve para pagar.",
+   "explica": "Es una pieza de metal que usas para comprar."
+  },
+  {
+   "id": "tienda_3",
+   "tipo": "completar",
+   "habilidad": "Completar a la decena",
+   "pregunta": "¿Cuánto falta para llegar a 30?",
+   "frase": "Desde 26, faltan ___ para llegar a 30.",
+   "opciones": [
+    {
+     "texto": "4"
+    },
+    {
+     "texto": "6"
+    },
+    {
+     "texto": "3"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta desde 26 hasta llegar a 30.",
+   "explica": "26 más 4 da 30, así completas la decena."
+  },
+  {
+   "id": "tienda_4",
+   "tipo": "unir",
+   "habilidad": "Calcular sumas y dobles",
+   "pregunta": "Une cada cuenta con su resultado.",
+   "parejas": [
+    {
+     "a": "Doble de 7",
+     "dibujo": "🍎",
+     "b": "14"
+    },
+    {
+     "a": "45 más 30",
+     "dibujo": "🍞",
+     "b": "75"
+    },
+    {
+     "a": "20 más 15",
+     "dibujo": "🥛",
+     "b": "35"
+    }
+   ],
+   "pista": "Suma primero los dieces y luego los unos.",
+   "explica": "Sumar dieces y unos ayuda a calcular rápido."
+  },
+  {
+   "id": "tienda_5",
+   "tipo": "escoger",
+   "habilidad": "Sumar dos cifras",
+   "pregunta": "¿Cuánto pagas en total en la tienda?",
+   "frase": "Un pan cuesta 23 y un jugo cuesta 14.",
+   "dibujos": [
+    "🍞",
+    "🧃"
+   ],
+   "opciones": [
+    {
+     "texto": "36"
+    },
+    {
+     "texto": "27"
+    },
+    {
+     "texto": "37"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Suma 20 más 10, y luego 3 más 4.",
+   "explica": "20 más 10 son 30, más 7 dan 37."
+  },
+  {
+   "id": "tienda_6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra del tema",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "💵"
+   ],
+   "piezas": [
+    "bi",
+    "lle",
+    "te"
+   ],
+   "pista": "Es dinero de papel para pagar compras.",
+   "explica": "Es el dinero de papel con el que pagas."
+  },
+  {
+   "id": "tienda_7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar precios hasta 99",
+   "pregunta": "Ordena los precios del menor al mayor.",
+   "dibujos": [
+    "🏷"
+   ],
+   "piezas": [
+    "15 pesos",
+    "28 pesos",
+    "54 pesos",
+    "80 pesos"
+   ],
+   "pista": "Compara primero los dieces de cada número.",
+   "explica": "15 tiene menos dieces y 80 tiene más dieces."
+  },
+  {
+   "id": "tienda_8",
+   "tipo": "completar",
+   "habilidad": "Restar dos cifras",
+   "pregunta": "¿Cuántos huevos quedan en la tienda?",
+   "frase": "Hay 58 huevos, venden 25 y quedan ___.",
+   "dibujos": [
+    "🥚",
+    "🏪"
+   ],
+   "opciones": [
+    {
+     "texto": "33 huevos"
+    },
+    {
+     "texto": "35 huevos"
+    },
+    {
+     "texto": "83 huevos"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Quita 2 dieces y luego quita 5 unos.",
+   "explica": "A 58 le quitas 20 y 5, quedan 33."
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "tema": "ortografia3",
+ "palabras": [
+  {
+   "palabra": "zapato",
+   "que": "Prenda que cubre y protege tu pie al caminar.",
+   "ejemplo": "El niño se pone su [zapato].",
+   "dibujos": [
+    "👦",
+    "👞"
+   ]
+  },
+  {
+   "palabra": "luz",
+   "que": "Claridad que te deja ver los objetos a tu alrededor.",
+   "ejemplo": "El bombillo da [luz] en la casa.",
+   "dibujos": [
+    "💡",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "cebolla",
+   "que": "Verdura redonda con capas que da sabor a la comida.",
+   "ejemplo": "La cocinera corta una [cebolla].",
+   "dibujos": [
+    "🧑‍🍳",
+    "🧅"
+   ]
+  },
+  {
+   "palabra": "sopa",
+   "que": "Comida caliente y líquida que se toma con cuchara.",
+   "ejemplo": "La abuela prepara una [sopa] caliente.",
+   "dibujos": [
+    "👵",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "casa",
+   "que": "Lugar con techo y paredes donde vive una familia.",
+   "ejemplo": "La familia vive en esta [casa].",
+   "dibujos": [
+    "👪",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "queso",
+   "que": "Alimento sólido hecho con leche, rico con arepa o pan.",
+   "ejemplo": "El ratón come un trozo de [queso].",
+   "dibujos": [
+    "🐭",
+    "🧀"
+   ]
+  },
+  {
+   "palabra": "koala",
+   "que": "Animal peludo y gris que vive subido en los árboles.",
+   "ejemplo": "El [koala] descansa en el árbol.",
+   "dibujos": [
+    "🐨",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "kiwi",
+   "que": "Fruta pequeña de cáscara café y pulpa verde con semillas.",
+   "ejemplo": "La niña come un [kiwi] verde.",
+   "dibujos": [
+    "👧",
+    "🥝"
+   ]
+  },
+  {
+   "palabra": "gato",
+   "que": "Mascota peluda de bigotes largos que dice miau.",
+   "ejemplo": "El [gato] duerme en la cama.",
+   "dibujos": [
+    "🐈",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "girasol",
+   "que": "Flor grande y amarilla que gira buscando el sol.",
+   "ejemplo": "Un [girasol] crece bajo el sol.",
+   "dibujos": [
+    "🌻",
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "jirafa",
+   "que": "Animal muy alto de cuello largo y manchas oscuras.",
+   "ejemplo": "La [jirafa] come hojas del árbol.",
+   "dibujos": [
+    "🦒",
+    "🍃",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "jugo",
+   "que": "Bebida dulce y fresca hecha al exprimir frutas.",
+   "ejemplo": "El niño toma [jugo] de naranja.",
+   "dibujos": [
+    "👦",
+    "🧃",
+    "🍊"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "ort1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con z",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "👞"
+   ],
+   "piezas": [
+    "za",
+    "pa",
+    "to"
+   ],
+   "pista": "Su nombre empieza igual que zorro.",
+   "explica": "Es una prenda para proteger los pies."
+  },
+  {
+   "id": "ort2",
+   "tipo": "escoger",
+   "habilidad": "Usar qu y c",
+   "pregunta": "¿Cuál palabra está bien escrita?",
+   "dibujos": [
+    "🧀"
+   ],
+   "opciones": [
+    {
+     "texto": "ceso"
+    },
+    {
+     "texto": "queso"
+    },
+    {
+     "texto": "keso"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Recuerda cómo se escribe el sonido antes de e.",
+   "explica": "Con e o i, ese sonido va con qu."
+  },
+  {
+   "id": "ort3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con j",
+   "pregunta": "Arma el nombre de este animal.",
+   "dibujos": [
+    "🦒"
+   ],
+   "piezas": [
+    "ji",
+    "ra",
+    "fa"
+   ],
+   "pista": "Su nombre empieza igual que jugo.",
+   "explica": "Es un animal alto con cuello muy largo."
+  },
+  {
+   "id": "ort4",
+   "tipo": "completar",
+   "habilidad": "Escribir con c",
+   "pregunta": "Completa la oración con la palabra correcta.",
+   "frase": "La sopa lleva ___ picada.",
+   "dibujos": [
+    "🍲",
+    "🧅"
+   ],
+   "opciones": [
+    {
+     "texto": "cebolla"
+    },
+    {
+     "texto": "sebolla"
+    },
+    {
+     "texto": "zebolla"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Antes de e nunca se escribe la letra z.",
+   "explica": "Cebolla se escribe con c, no con s ni z."
+  },
+  {
+   "id": "ort5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer sonidos de g",
+   "pregunta": "¿Qué palabra tiene g que suena como j?",
+   "opciones": [
+    {
+     "texto": "gato",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "texto": "jugo",
+     "dibujos": [
+      "🧃"
+     ]
+    },
+    {
+     "texto": "girasol",
+     "dibujos": [
+      "🌻"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Pronuncia cada palabra y oye cómo suena la g.",
+   "explica": "Antes de i, la g suena fuerte como j."
+  },
+  {
+   "id": "ort6",
+   "tipo": "completar",
+   "habilidad": "Usar mayúscula en nombres",
+   "pregunta": "Elige la escritura correcta del nombre propio.",
+   "frase": "Mi familia viaja por ___.",
+   "dibujos": [
+    "👪",
+    "🇨🇴"
+   ],
+   "opciones": [
+    {
+     "texto": "colombia"
+    },
+    {
+     "texto": "Colombia"
+    },
+    {
+     "texto": "cOlombia"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Los nombres de países empiezan con letra grande.",
+   "explica": "Los nombres propios siempre empiezan con mayúscula."
+  },
+  {
+   "id": "ort7",
+   "tipo": "ordenar",
+   "habilidad": "Usar coma y punto",
+   "pregunta": "Ordena la oración usando coma y punto.",
+   "dibujos": [
+    "🐈",
+    "🐕",
+    "🦜"
+   ],
+   "piezas": [
+    "Tengo",
+    "un gato,",
+    "un perro",
+    "y un loro."
+   ],
+   "pista": "Empieza con mayúscula, pon la coma y cierra.",
+   "explica": "La coma separa elementos y el punto cierra ideas."
+  },
+  {
+   "id": "ort8",
+   "tipo": "unir",
+   "habilidad": "Elegir la letra correcta",
+   "pregunta": "Une cada palabra con la letra que falta.",
+   "parejas": [
+    {
+     "a": "___apato",
+     "dibujo": "👞",
+     "b": "z"
+    },
+    {
+     "a": "___eso",
+     "dibujo": "🧀",
+     "b": "qu"
+    },
+    {
+     "a": "___iwi",
+     "dibujo": "🥝",
+     "b": "k"
+    }
+   ],
+   "pista": "Piensa en la ortografía de cada dibujo.",
+   "explica": "Zapato va con z, queso con qu, kiwi con k."
+  }
+ ]
+}

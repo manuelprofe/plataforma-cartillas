@@ -1,0 +1,328 @@
+{
+ "tema": "textos",
+ "palabras": [
+  {
+   "palabra": "la receta",
+   "que": "Es un texto que explica pasos para preparar una comida.",
+   "ejemplo": "Leo [la receta] para cocinar una sopa.",
+   "dibujos": [
+    "📄",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "la carta",
+   "que": "Es un mensaje escrito para alguien que está lejos.",
+   "ejemplo": "Mando [la carta] a mi abuela.",
+   "dibujos": [
+    "✉",
+    "👵"
+   ]
+  },
+  {
+   "palabra": "la invitación",
+   "que": "Es una tarjeta que avisa de una fiesta o reunión.",
+   "ejemplo": "Entrego [la invitación] de mi cumpleaños.",
+   "dibujos": [
+    "💌",
+    "🎂"
+   ]
+  },
+  {
+   "palabra": "la lista",
+   "que": "Es un papel donde anotas cosas para no olvidarlas.",
+   "ejemplo": "Anoto las frutas en [la lista].",
+   "dibujos": [
+    "🍎",
+    "🍌",
+    "📋"
+   ]
+  },
+  {
+   "palabra": "el cancionero",
+   "que": "Es un cuaderno que guarda melodías escritas para cantar.",
+   "ejemplo": "Abro [el cancionero] para cantar con guitarra.",
+   "dibujos": [
+    "🎼",
+    "🎤",
+    "🎸"
+   ]
+  },
+  {
+   "palabra": "el libro",
+   "que": "Es un conjunto de páginas con cuentos o datos nuevos.",
+   "ejemplo": "Leo cuentos de animales en [el libro].",
+   "dibujos": [
+    "🦁",
+    "🐸",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "ir de compras",
+   "que": "Es salir a la tienda para conseguir lo necesario.",
+   "ejemplo": "Uso el carrito al [ir de compras].",
+   "dibujos": [
+    "🛒",
+    "🏪"
+   ]
+  },
+  {
+   "palabra": "el pan",
+   "que": "Es un alimento suave que preparan con harina al horno.",
+   "ejemplo": "Pongo [el pan] en la canasta.",
+   "dibujos": [
+    "🍞",
+    "🧺"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "tex1",
+   "tipo": "escoger",
+   "habilidad": "Identificar uso de receta",
+   "pregunta": "¿Para qué sirve una receta?",
+   "dibujos": [
+    "📄"
+   ],
+   "pista": "La miras para preparar algo rico.",
+   "explica": "La receta explica los pasos para cocinar.",
+   "opciones": [
+    {
+     "voz": "Para dormir",
+     "dibujos": [
+      "🛏"
+     ]
+    },
+    {
+     "voz": "Para cocinar",
+     "dibujos": [
+      "🍳",
+      "🍲"
+     ]
+    },
+    {
+     "voz": "Para jugar fútbol",
+     "dibujos": [
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "tex2",
+   "tipo": "escoger",
+   "habilidad": "Identificar uso de invitación",
+   "pregunta": "¿Para qué sirve una invitación?",
+   "dibujos": [
+    "💌"
+   ],
+   "pista": "Trae el día para celebrar con amigos.",
+   "explica": "La invitación avisa cuándo y dónde celebramos.",
+   "opciones": [
+    {
+     "voz": "Para ir a una fiesta",
+     "dibujos": [
+      "🎂",
+      "🎈"
+     ]
+    },
+    {
+     "voz": "Para barrer la casa",
+     "dibujos": [
+      "🧹"
+     ]
+    },
+    {
+     "voz": "Para cepillar dientes",
+     "dibujos": [
+      "🪥"
+     ]
+    }
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "tex3",
+   "tipo": "escoger",
+   "habilidad": "Identificar uso de carta",
+   "pregunta": "¿Para qué sirve una carta?",
+   "dibujos": [
+    "✉"
+   ],
+   "pista": "Lleva tus palabras hasta otra ciudad.",
+   "explica": "La carta envía un mensaje a alguien lejano.",
+   "opciones": [
+    {
+     "voz": "Para lavar manos",
+     "dibujos": [
+      "🧼"
+     ]
+    },
+    {
+     "voz": "Para cortar papel",
+     "dibujos": [
+      "✂"
+     ]
+    },
+    {
+     "voz": "Para mandar mensajes",
+     "dibujos": [
+      "💬",
+      "👵"
+     ]
+    }
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "tex4",
+   "tipo": "escoger",
+   "habilidad": "Identificar uso de lista",
+   "pregunta": "¿Para qué sirve una lista?",
+   "dibujos": [
+    "📋"
+   ],
+   "pista": "La llevas a la tienda para no olvidar.",
+   "explica": "La lista ayuda a recordar tus compras.",
+   "opciones": [
+    {
+     "voz": "Para recordar compras",
+     "dibujos": [
+      "🛒",
+      "🍞"
+     ]
+    },
+    {
+     "voz": "Para volar cometa",
+     "dibujos": [
+      "🪁"
+     ]
+    },
+    {
+     "voz": "Para pintar cuadros",
+     "dibujos": [
+      "🎨"
+     ]
+    }
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "tex5",
+   "tipo": "unir",
+   "habilidad": "Unir textos con usos",
+   "pregunta": "Une cada texto con su uso.",
+   "pista": "Piensa qué actividad haces con cada papel.",
+   "explica": "Cada texto escrito sirve para algo distinto.",
+   "parejas": [
+    {
+     "a": "La receta",
+     "dibujo": "📄",
+     "b": "Cocinar sopa",
+     "dibujoB": "🍲"
+    },
+    {
+     "a": "La invitación",
+     "dibujo": "💌",
+     "b": "Ir a la fiesta",
+     "dibujoB": "🎂"
+    },
+    {
+     "a": "El cancionero",
+     "dibujo": "🎼",
+     "b": "Cantar música",
+     "dibujoB": "🎤"
+    }
+   ]
+  },
+  {
+   "id": "tex6",
+   "tipo": "escoger",
+   "habilidad": "Elegir texto para cantar",
+   "pregunta": "¿Qué texto usas para aprender una canción?",
+   "pista": "Guarda la letra de muchas melodías alegres.",
+   "explica": "El cancionero reúne las letras para cantar.",
+   "opciones": [
+    {
+     "voz": "La lista",
+     "dibujos": [
+      "📋"
+     ]
+    },
+    {
+     "voz": "El cancionero",
+     "dibujos": [
+      "🎼"
+     ]
+    },
+    {
+     "voz": "La carta",
+     "dibujos": [
+      "✉"
+     ]
+    }
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "tex7",
+   "tipo": "escoger",
+   "habilidad": "Elegir texto para cuentos",
+   "pregunta": "¿Dónde lees un cuento antes de dormir?",
+   "pista": "Tiene muchas páginas con dibujos e historias.",
+   "explica": "El libro guarda cuentos largos para disfrutar.",
+   "opciones": [
+    {
+     "voz": "En la etiqueta",
+     "dibujos": [
+      "🏷"
+     ]
+    },
+    {
+     "voz": "En el aviso de pare",
+     "dibujos": [
+      "🛑"
+     ]
+    },
+    {
+     "voz": "En el libro",
+     "dibujos": [
+      "📖"
+     ]
+    }
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "tex8",
+   "tipo": "unir",
+   "habilidad": "Elegir texto según necesidad",
+   "pregunta": "Une cada momento con el texto correcto.",
+   "pista": "Piensa qué papel necesitas en cada actividad.",
+   "explica": "Escogemos un texto distinto según lo que hacemos.",
+   "parejas": [
+    {
+     "a": "Ir de compras",
+     "dibujo": "🛒",
+     "b": "La lista",
+     "dibujoB": "📋"
+    },
+    {
+     "a": "Saludar a la abuela",
+     "dibujo": "👵",
+     "b": "La carta",
+     "dibujoB": "✉"
+    },
+    {
+     "a": "Preparar comida",
+     "dibujo": "🍳",
+     "b": "La receta",
+     "dibujoB": "📄"
+    }
+   ]
+  }
+ ]
+}

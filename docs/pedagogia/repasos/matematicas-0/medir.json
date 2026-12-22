@@ -1,0 +1,301 @@
+{
+ "tema": "medir",
+ "palabras": [
+  {
+   "palabra": "largo",
+   "que": "Que mide mucho de una punta a otra.",
+   "ejemplo": "El tren es [largo].",
+   "dibujos": [
+    "🚆"
+   ]
+  },
+  {
+   "palabra": "corto",
+   "que": "Que mide poco de una punta a otra.",
+   "ejemplo": "El gusano es [corto].",
+   "dibujos": [
+    "🐛"
+   ]
+  },
+  {
+   "palabra": "alto",
+   "que": "Que llega muy arriba.",
+   "ejemplo": "El edificio es [alto].",
+   "dibujos": [
+    "🏢"
+   ]
+  },
+  {
+   "palabra": "bajo",
+   "que": "Que no llega muy arriba.",
+   "ejemplo": "La flor es [baja].",
+   "dibujos": [
+    "🌷"
+   ]
+  },
+  {
+   "palabra": "pesado",
+   "que": "Que cuesta mucho levantarlo.",
+   "ejemplo": "El elefante es [pesado].",
+   "dibujos": [
+    "🐘"
+   ]
+  },
+  {
+   "palabra": "liviano",
+   "que": "Que se levanta muy fácil.",
+   "ejemplo": "La pluma es [liviana].",
+   "dibujos": [
+    "🪶"
+   ]
+  },
+  {
+   "palabra": "lleno",
+   "que": "Que no le cabe nada más.",
+   "ejemplo": "El vaso está [lleno].",
+   "dibujos": [
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "vacío",
+   "que": "Que no tiene nada adentro.",
+   "ejemplo": "El nido está [vacío].",
+   "dibujos": [
+    "🪹"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "medir-1",
+   "tipo": "escoger",
+   "habilidad": "Comparar peso",
+   "pregunta": "¿Cuál es el más pesado?",
+   "opciones": [
+    {
+     "voz": "El gato",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "voz": "La mariposa",
+     "dibujos": [
+      "🦋"
+     ]
+    },
+    {
+     "voz": "El elefante",
+     "dibujos": [
+      "🐘"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa cuál no podrías cargar.",
+   "explica": "El elefante pesa muchísimo."
+  },
+  {
+   "id": "medir-2",
+   "tipo": "escoger",
+   "habilidad": "Hallar lo liviano",
+   "pregunta": "¿Cuál es el más liviano?",
+   "opciones": [
+    {
+     "voz": "El ladrillo",
+     "dibujos": [
+      "🧱"
+     ]
+    },
+    {
+     "voz": "La pluma",
+     "dibujos": [
+      "🪶"
+     ]
+    },
+    {
+     "voz": "La maleta",
+     "dibujos": [
+      "🧳"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa cuál vuela si soplas.",
+   "explica": "La pluma casi no pesa."
+  },
+  {
+   "id": "medir-3",
+   "tipo": "escoger",
+   "habilidad": "Comparar altura",
+   "pregunta": "¿Cuál es el más alto?",
+   "opciones": [
+    {
+     "voz": "La montaña",
+     "dibujos": [
+      "🏔"
+     ]
+    },
+    {
+     "voz": "La casa",
+     "dibujos": [
+      "🏠"
+     ]
+    },
+    {
+     "voz": "La flor",
+     "dibujos": [
+      "🌷"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Mira hasta dónde llega cada uno.",
+   "explica": "La montaña llega más arriba."
+  },
+  {
+   "id": "medir-4",
+   "tipo": "escoger",
+   "habilidad": "Comparar longitud",
+   "pregunta": "¿Cuál es el más largo?",
+   "opciones": [
+    {
+     "voz": "El carro",
+     "dibujos": [
+      "🚗"
+     ]
+    },
+    {
+     "voz": "El tren",
+     "dibujos": [
+      "🚆"
+     ]
+    },
+    {
+     "voz": "La bicicleta",
+     "dibujos": [
+      "🚲"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa de punta a punta.",
+   "explica": "El tren es muy largo."
+  },
+  {
+   "id": "medir-5",
+   "tipo": "escoger",
+   "habilidad": "Hallar lo corto",
+   "pregunta": "¿Cuál es el más corto?",
+   "opciones": [
+    {
+     "voz": "La hormiga",
+     "dibujos": [
+      "🐜"
+     ]
+    },
+    {
+     "voz": "La culebra",
+     "dibujos": [
+      "🐍"
+     ]
+    },
+    {
+     "voz": "El lagarto",
+     "dibujos": [
+      "🦎"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca el que mide menos.",
+   "explica": "La hormiga mide muy poquito."
+  },
+  {
+   "id": "medir-6",
+   "tipo": "escoger",
+   "habilidad": "Lleno o vacío",
+   "pregunta": "¿Cuál está vacío?",
+   "opciones": [
+    {
+     "voz": "El vaso de leche",
+     "dibujos": [
+      "🥛"
+     ]
+    },
+    {
+     "voz": "El plato con sopa",
+     "dibujos": [
+      "🍲"
+     ]
+    },
+    {
+     "voz": "El nido",
+     "dibujos": [
+      "🪹"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira cuál no tiene nada adentro.",
+   "explica": "Ese nido no tiene huevos."
+  },
+  {
+   "id": "medir-7",
+   "tipo": "unir",
+   "habilidad": "Unir contrarios",
+   "pregunta": "Une cada cosa con su contrario.",
+   "parejas": [
+    {
+     "a": "Pesado",
+     "dibujo": "🐘",
+     "b": "Liviano",
+     "dibujoB": "🪶"
+    },
+    {
+     "a": "Alto",
+     "dibujo": "🏢",
+     "b": "Bajo",
+     "dibujoB": "🌱"
+    },
+    {
+     "a": "Grande",
+     "dibujo": "🌳",
+     "b": "Pequeño",
+     "dibujoB": "🍀"
+    }
+   ],
+   "pista": "Compara siempre de a dos.",
+   "explica": "Cada par es de cosas contrarias."
+  },
+  {
+   "id": "medir-8",
+   "tipo": "unir",
+   "habilidad": "Unir por medida",
+   "pregunta": "Une las cosas que se parecen.",
+   "parejas": [
+    {
+     "a": "El elefante",
+     "dibujo": "🐘",
+     "b": "La ballena",
+     "dibujoB": "🐋"
+    },
+    {
+     "a": "La pluma",
+     "dibujo": "🪶",
+     "b": "El globo",
+     "dibujoB": "🎈"
+    },
+    {
+     "a": "El tren",
+     "dibujo": "🚆",
+     "b": "La culebra",
+     "dibujoB": "🐍"
+    }
+   ],
+   "pista": "Piensa si es pesado, liviano o largo.",
+   "explica": "Van juntas por su medida."
+  }
+ ]
+}

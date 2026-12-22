@@ -1,0 +1,216 @@
+{
+ "tema": "mitos",
+ "palabras": [
+  {
+   "palabra": "teatro foro",
+   "que": "Teatro donde el público propone cómo cambiar la historia.",
+   "ejemplo": "En el [teatro foro] opino y actúo.",
+   "dibujos": [
+    "🎭",
+    "🙋"
+   ]
+  },
+  {
+   "palabra": "dilema escénico",
+   "que": "Momento en que el personaje debe escoger algo difícil.",
+   "ejemplo": "El campesino enfrenta un [dilema escénico].",
+   "dibujos": [
+    "🧑‍🌾",
+    "❓"
+   ]
+  },
+  {
+   "palabra": "leyenda regional",
+   "que": "Relato tradicional propio de una zona.",
+   "ejemplo": "La del Duende es una [leyenda regional].",
+   "dibujos": [
+    "🌳",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "improvisación",
+   "que": "Actuar inventando en el momento, sin libreto.",
+   "ejemplo": "Hago una [improvisación] con un sombrero.",
+   "dibujos": [
+    "🎩"
+   ]
+  },
+  {
+   "palabra": "resolución alternativa",
+   "que": "Otra forma de resolver el problema de la historia.",
+   "ejemplo": "Propongo una [resolución alternativa] con diálogo.",
+   "dibujos": [
+    "💡",
+    "💬"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "mitos-1",
+   "tipo": "escoger",
+   "habilidad": "Entender el foro",
+   "pregunta": "¿Qué hace el público en el teatro foro?",
+   "dibujos": [
+    "🙋"
+   ],
+   "opciones": [
+    {
+     "texto": "Solo mira callado"
+    },
+    {
+     "texto": "Apaga las luces"
+    },
+    {
+     "texto": "Propone y entra a actuar"
+    }
+   ],
+   "correcta": 2,
+   "pista": "El público participa activamente.",
+   "explica": "El público puede cambiar la escena."
+  },
+  {
+   "id": "mitos-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer un dilema",
+   "pregunta": "¿Cuál es un dilema?",
+   "dibujos": [
+    "🌳"
+   ],
+   "opciones": [
+    {
+     "texto": "Talar o cuidar el bosque"
+    },
+    {
+     "texto": "Peinarse con peine"
+    },
+    {
+     "texto": "El cielo es azul"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Debe obligar a escoger y pensar.",
+   "explica": "Hay dos caminos con consecuencias."
+  },
+  {
+   "id": "mitos-3",
+   "tipo": "completar",
+   "habilidad": "Comprender la leyenda",
+   "pregunta": "Completa la frase.",
+   "frase": "Las leyendas se transmiten de ___ en voz.",
+   "dibujos": [
+    "🗣"
+   ],
+   "opciones": [
+    {
+     "texto": "piedra"
+    },
+    {
+     "texto": "voz"
+    },
+    {
+     "texto": "nube"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en cómo se cuentan.",
+   "explica": "Pasan hablando de unos a otros."
+  },
+  {
+   "id": "mitos-4",
+   "tipo": "escoger",
+   "habilidad": "Resolver con respeto",
+   "pregunta": "Dos quieren el mismo río. ¿Qué propones?",
+   "dibujos": [
+    "🌊"
+   ],
+   "opciones": [
+    {
+     "texto": "Gritarle al otro"
+    },
+    {
+     "texto": "Esconder el agua"
+    },
+    {
+     "texto": "Conversar y acordar"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca que ambos se escuchen.",
+   "explica": "El diálogo permite acuerdos justos."
+  },
+  {
+   "id": "mitos-5",
+   "tipo": "unir",
+   "habilidad": "Unir término y sentido",
+   "pregunta": "Une cada término con su sentido.",
+   "parejas": [
+    {
+     "a": "Dilema",
+     "b": "Elección difícil"
+    },
+    {
+     "a": "Leyenda",
+     "b": "Relato antiguo"
+    },
+    {
+     "a": "Improvisar",
+     "b": "Crear al momento"
+    }
+   ],
+   "pista": "Recuerda cuándo se usa cada uno.",
+   "explica": "Cada palabra describe algo del teatro."
+  },
+  {
+   "id": "mitos-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🧙"
+   ],
+   "piezas": [
+    "duen",
+    "de"
+   ],
+   "junto": true,
+   "pista": "Ser pequeño de muchas leyendas.",
+   "explica": "Personaje fantástico de relatos."
+  },
+  {
+   "id": "mitos-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎭"
+   ],
+   "piezas": [
+    "es",
+    "ce",
+    "na"
+   ],
+   "junto": true,
+   "pista": "Cada momento de la obra.",
+   "explica": "Parte de una obra de teatro."
+  },
+  {
+   "id": "mitos-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el teatro foro",
+   "pregunta": "Ordena los momentos del teatro foro.",
+   "dibujos": [
+    "🎭"
+   ],
+   "piezas": [
+    "Actúan,",
+    "se detienen,",
+    "proponen",
+    "y ensayan."
+   ],
+   "pista": "Antes de opinar hay que ver la escena.",
+   "explica": "Se ve el problema y luego se cambia."
+  }
+ ]
+}

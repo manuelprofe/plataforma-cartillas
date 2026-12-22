@@ -1,0 +1,207 @@
+{
+ "tema": "capas",
+ "palabras": [
+  {
+   "palabra": "arte por capas",
+   "que": "Dibujo armado con hojas puestas una sobre otra.",
+   "ejemplo": "Hago [arte por capas] en el computador.",
+   "dibujos": [
+    "💻",
+    "🎨"
+   ]
+  },
+  {
+   "palabra": "nivel de opacidad",
+   "que": "Qué tanto una capa deja ver lo de atrás.",
+   "ejemplo": "Bajo el [nivel de opacidad] de la niebla.",
+   "dibujos": [
+    "🌫"
+   ]
+  },
+  {
+   "palabra": "plano de fondo",
+   "que": "Lo que queda más atrás en la imagen.",
+   "ejemplo": "El cielo está en el [plano de fondo].",
+   "dibujos": [
+    "☁"
+   ]
+  },
+  {
+   "palabra": "plano medio",
+   "que": "Lo que está entre el fondo y lo cercano.",
+   "ejemplo": "La casa está en el [plano medio].",
+   "dibujos": [
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "primer plano",
+   "que": "Lo que se ve más cerca de quien mira.",
+   "ejemplo": "El perro está en [primer plano].",
+   "dibujos": [
+    "🐕"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "capas-1",
+   "tipo": "escoger",
+   "habilidad": "Entender opacidad",
+   "pregunta": "Opacidad al 100 %. ¿Cómo se ve?",
+   "opciones": [
+    {
+     "texto": "Totalmente invisible"
+    },
+    {
+     "texto": "Medio transparente"
+    },
+    {
+     "texto": "No deja ver atrás"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el valor más alto.",
+   "explica": "Con 100 % la capa es opaca."
+  },
+  {
+   "id": "capas-2",
+   "tipo": "escoger",
+   "habilidad": "Lograr transparencia",
+   "pregunta": "¿Cómo haces ver la neblina suave?",
+   "dibujos": [
+    "🌫"
+   ],
+   "opciones": [
+    {
+     "texto": "Bajo la opacidad"
+    },
+    {
+     "texto": "La pinto de negro"
+    },
+    {
+     "texto": "Borro el fondo"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Debe dejar ver lo de atrás.",
+   "explica": "Menos opacidad da transparencia."
+  },
+  {
+   "id": "capas-3",
+   "tipo": "completar",
+   "habilidad": "Ordenar capas",
+   "pregunta": "Completa la frase.",
+   "frase": "La capa del fondo va ___ de todas.",
+   "opciones": [
+    {
+     "texto": "encima"
+    },
+    {
+     "texto": "debajo"
+    },
+    {
+     "texto": "fuera"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Las demás la tapan en parte.",
+   "explica": "El fondo es la capa inferior."
+  },
+  {
+   "id": "capas-4",
+   "tipo": "escoger",
+   "habilidad": "Cambiar el orden",
+   "pregunta": "Subes la capa del niño encima. ¿Qué pasa?",
+   "dibujos": [
+    "👦",
+    "🏠"
+   ],
+   "opciones": [
+    {
+     "texto": "Queda detrás"
+    },
+    {
+     "texto": "Se borra la casa"
+    },
+    {
+     "texto": "Queda delante"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Lo de arriba tapa lo de abajo.",
+   "explica": "La capa superior se ve al frente."
+  },
+  {
+   "id": "capas-5",
+   "tipo": "unir",
+   "habilidad": "Unir plano y ejemplo",
+   "pregunta": "Une cada plano con su ejemplo.",
+   "parejas": [
+    {
+     "a": "Fondo",
+     "dibujo": "☁",
+     "b": "Cielo lejano"
+    },
+    {
+     "a": "Plano medio",
+     "dibujo": "🏠",
+     "b": "Casona"
+    },
+    {
+     "a": "Primer plano",
+     "dibujo": "🌿",
+     "b": "Frailejón cercano"
+    }
+   ],
+   "pista": "Mira qué estaría más próximo.",
+   "explica": "La distancia decide el plano."
+  },
+  {
+   "id": "capas-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🏞"
+   ],
+   "piezas": [
+    "fon",
+    "do"
+   ],
+   "junto": true,
+   "pista": "Queda detrás de todo.",
+   "explica": "La parte más lejana de la imagen."
+  },
+  {
+   "id": "capas-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🌫"
+   ],
+   "piezas": [
+    "nie",
+    "bla"
+   ],
+   "junto": true,
+   "pista": "Nube baja que tapa un poco la vista.",
+   "explica": "Nube a ras del suelo."
+  },
+  {
+   "id": "capas-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar de atrás adelante",
+   "pregunta": "Ordena de atrás hacia adelante.",
+   "piezas": [
+    "Cielo",
+    "Montañas",
+    "Casona",
+    "Niña"
+   ],
+   "pista": "Empieza por lo más alejado.",
+   "explica": "Cada capa tapa parte de la anterior."
+  }
+ ]
+}

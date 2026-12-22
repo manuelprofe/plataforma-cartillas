@@ -1,0 +1,270 @@
+{
+ "tema": "consejos",
+ "palabras": [
+  {
+   "palabra": "you should",
+   "que": "Significa deberías, para recomendar algo bueno.",
+   "ejemplo": "[You should] sleep early.",
+   "ejemploEs": "Deberías dormir temprano.",
+   "dibujos": [
+    "🛏",
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "you shouldn't",
+   "que": "Significa no deberías, para aconsejar evitar algo.",
+   "ejemplo": "[You shouldn't] run in class.",
+   "ejemploEs": "No deberías correr en clase.",
+   "dibujos": [
+    "🚫",
+    "🏃",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "wash your hands",
+   "que": "Significa lávate las manos.",
+   "ejemplo": "[Wash your hands] with soap.",
+   "ejemploEs": "Lávate las manos con jabón.",
+   "dibujos": [
+    "✋",
+    "🧼"
+   ]
+  },
+  {
+   "palabra": "drink water",
+   "que": "Significa tomar agua.",
+   "ejemplo": "[Drink water] every day.",
+   "ejemploEs": "Toma agua todos los días.",
+   "dibujos": [
+    "💧",
+    "📅"
+   ]
+  },
+  {
+   "palabra": "rest",
+   "que": "Significa descansar.",
+   "ejemplo": "[Rest] in your bed.",
+   "ejemploEs": "Descansa en tu cama.",
+   "dibujos": [
+    "😴",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "go to the doctor",
+   "que": "Significa ir al médico.",
+   "ejemplo": "You should [go to the doctor].",
+   "ejemploEs": "Deberías ir al médico.",
+   "dibujos": [
+    "🚶",
+    "👨‍⚕️"
+   ]
+  },
+  {
+   "palabra": "eat with dirty hands",
+   "que": "Significa comer con las manos sucias.",
+   "ejemplo": "Don't [eat with dirty hands].",
+   "ejemploEs": "No comas con las manos sucias.",
+   "dibujos": [
+    "🚫",
+    "✋",
+    "🍽"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "consejos-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer tomar agua",
+   "pregunta": "¿Cuál es «drink water»?",
+   "opciones": [
+    {
+     "texto": "Drink water",
+     "dibujos": [
+      "💧"
+     ]
+    },
+    {
+     "texto": "Rest",
+     "dibujos": [
+      "🛏"
+     ]
+    },
+    {
+     "texto": "Wash your hands",
+     "dibujos": [
+      "🧼"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se hace cuando hay sed.",
+   "explica": "Drink water es tomar agua."
+  },
+  {
+   "id": "consejos-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer descansar",
+   "pregunta": "¿Cuál es «rest»?",
+   "opciones": [
+    {
+     "texto": "Run",
+     "dibujos": [
+      "🏃"
+     ]
+    },
+    {
+     "texto": "Eat",
+     "dibujos": [
+      "🍽"
+     ]
+    },
+    {
+     "texto": "Rest",
+     "dibujos": [
+      "😴"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se hace cuando el cuerpo está agotado.",
+   "explica": "Rest es descansar."
+  },
+  {
+   "id": "consejos-3",
+   "tipo": "completar",
+   "habilidad": "Dar un buen consejo",
+   "pregunta": "Completa: lavarse las manos es bueno.",
+   "dibujos": [
+    "🧼"
+   ],
+   "frase": "___ wash your hands.",
+   "opciones": [
+    {
+     "texto": "You shouldn't"
+    },
+    {
+     "texto": "You should"
+    },
+    {
+     "texto": "You are"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Estás recomendando hacerlo.",
+   "explica": "You should recomienda algo bueno."
+  },
+  {
+   "id": "consejos-4",
+   "tipo": "completar",
+   "habilidad": "Aconsejar evitar algo",
+   "pregunta": "Completa: las manos están sucias.",
+   "dibujos": [
+    "✋",
+    "🍽"
+   ],
+   "frase": "___ eat with dirty hands.",
+   "opciones": [
+    {
+     "texto": "You shouldn't"
+    },
+    {
+     "texto": "You should"
+    },
+    {
+     "texto": "You can"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Estás aconsejando no hacerlo.",
+   "explica": "You shouldn't recomienda evitar algo."
+  },
+  {
+   "id": "consejos-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar rest",
+   "pregunta": "Arma la palabra para «descansar».",
+   "dibujos": [
+    "😴"
+   ],
+   "piezas": [
+    "r",
+    "e",
+    "s",
+    "t"
+   ],
+   "junto": true,
+   "pista": "Empieza como «red».",
+   "explica": "Rest es descansar."
+  },
+  {
+   "id": "consejos-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un consejo",
+   "pregunta": "Ordena: «Deberías ir al médico».",
+   "dibujos": [
+    "👨‍⚕️"
+   ],
+   "piezas": [
+    "You should",
+    "go",
+    "to the",
+    "doctor."
+   ],
+   "pista": "Primero «tú deberías», luego la acción.",
+   "explica": "You should go to the doctor."
+  },
+  {
+   "id": "consejos-7",
+   "tipo": "unir",
+   "habilidad": "Unir problema y consejo",
+   "pregunta": "Une cada problema con su consejo.",
+   "parejas": [
+    {
+     "a": "Dirty hands",
+     "b": "Wash them.",
+     "dibujo": "✋"
+    },
+    {
+     "a": "Thirsty",
+     "b": "Drink water.",
+     "dibujo": "🥤"
+    },
+    {
+     "a": "Very sick",
+     "b": "See a doctor.",
+     "dibujo": "🤒"
+    }
+   ],
+   "pista": "Piensa qué ayuda en cada caso.",
+   "explica": "Cada problema tiene un consejo."
+  },
+  {
+   "id": "consejos-8",
+   "tipo": "escoger",
+   "habilidad": "Aconsejar a un amigo",
+   "pregunta": "Tu amigo tiene fiebre. ¿Qué le dices?",
+   "dibujos": [
+    "🌡",
+    "🤒"
+   ],
+   "opciones": [
+    {
+     "texto": "You should run."
+    },
+    {
+     "texto": "You shouldn't drink."
+    },
+    {
+     "texto": "You should rest."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa qué ayuda a recuperarse.",
+   "explica": "Con fiebre conviene descansar."
+  }
+ ]
+}

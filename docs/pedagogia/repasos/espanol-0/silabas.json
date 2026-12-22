@@ -1,0 +1,337 @@
+{
+ "tema": "silabas",
+ "palabras": [
+  {
+   "palabra": "sol",
+   "que": "Es la estrella que nos da luz y tiene una palma.",
+   "ejemplo": "El [sol] brilla sobre la flor.",
+   "dibujos": [
+    "🌞",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "pan",
+   "que": "Es un alimento suave de harina y tiene una palma.",
+   "ejemplo": "Como [pan] con queso.",
+   "dibujos": [
+    "🍞",
+    "🧀"
+   ]
+  },
+  {
+   "palabra": "ga-to",
+   "que": "Es una mascota que maúlla y suena con dos palmas.",
+   "ejemplo": "El [ga-to] duerme en la cama.",
+   "dibujos": [
+    "🐱",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "ca-sa",
+   "que": "Es el lugar donde vives y suena con dos palmas.",
+   "ejemplo": "La [ca-sa] tiene un árbol.",
+   "dibujos": [
+    "🏠",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "pe-lo-ta",
+   "que": "Es un juguete redondo para patear y tiene tres palmas.",
+   "ejemplo": "El niño patea la [pe-lo-ta].",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "co-ne-jo",
+   "que": "Es un animal de orejas largas y tiene tres palmas.",
+   "ejemplo": "El [co-ne-jo] come zanahoria.",
+   "dibujos": [
+    "🐰",
+    "🥕"
+   ]
+  },
+  {
+   "palabra": "ma-ri-po-sa",
+   "que": "Es un insecto de alas coloridas y tiene cuatro palmas.",
+   "ejemplo": "La [ma-ri-po-sa] vuela a la flor.",
+   "dibujos": [
+    "🦋",
+    "🌷"
+   ]
+  },
+  {
+   "palabra": "e-le-fan-te",
+   "que": "Es un animal gigante con trompa y tiene cuatro palmas.",
+   "ejemplo": "El [e-le-fan-te] toma agua.",
+   "dibujos": [
+    "🐘",
+    "💧"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "silabas-1",
+   "tipo": "escoger",
+   "habilidad": "Contar una sola palma",
+   "pregunta": "¿Qué palabra tiene una palma?",
+   "dibujos": [
+    "👏"
+   ],
+   "opciones": [
+    {
+     "voz": "Sol",
+     "dibujos": [
+      "🌞"
+     ]
+    },
+    {
+     "voz": "Pelota",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Mariposa",
+     "dibujos": [
+      "🦋"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Aplaude cada palabra y busca la corta.",
+   "explica": "Sol se dice con una sola palma."
+  },
+  {
+   "id": "silabas-2",
+   "tipo": "escoger",
+   "habilidad": "Contar dos palmas",
+   "pregunta": "¿Qué palabra tiene dos palmas?",
+   "dibujos": [
+    "👏",
+    "👏"
+   ],
+   "opciones": [
+    {
+     "voz": "Pan",
+     "dibujos": [
+      "🍞"
+     ]
+    },
+    {
+     "voz": "Gato",
+     "dibujos": [
+      "🐱"
+     ]
+    },
+    {
+     "voz": "Elefante",
+     "dibujos": [
+      "🐘"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Aplaude despacio cada nombre y cuenta.",
+   "explica": "Ga-to se parte en dos palmas."
+  },
+  {
+   "id": "silabas-3",
+   "tipo": "escoger",
+   "habilidad": "Contar palmas de casa",
+   "pregunta": "¿Cuántas palmas tiene la palabra casa?",
+   "dibujos": [
+    "🏠"
+   ],
+   "opciones": [
+    {
+     "voz": "Una palma",
+     "dibujos": [
+      "👏"
+     ]
+    },
+    {
+     "voz": "Dos palmas",
+     "dibujos": [
+      "👏",
+      "👏"
+     ]
+    },
+    {
+     "voz": "Cuatro palmas",
+     "dibujos": [
+      "👏",
+      "👏",
+      "👏",
+      "👏"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Di la palabra despacio y aplaude.",
+   "explica": "Ca-sa tiene dos palmas al decirla."
+  },
+  {
+   "id": "silabas-4",
+   "tipo": "escoger",
+   "habilidad": "Contar tres palmas",
+   "pregunta": "¿Qué palabra tiene tres palmas?",
+   "dibujos": [
+    "👏",
+    "👏",
+    "👏"
+   ],
+   "opciones": [
+    {
+     "voz": "Flor",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "Luna",
+     "dibujos": [
+      "🌙"
+     ]
+    },
+    {
+     "voz": "Conejo",
+     "dibujos": [
+      "🐰"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Da una palma por cada partecita.",
+   "explica": "Co-ne-jo se dice con tres palmas."
+  },
+  {
+   "id": "silabas-5",
+   "tipo": "escoger",
+   "habilidad": "Comparar palabras largas",
+   "pregunta": "¿Cuál palabra es más larga al decirla?",
+   "opciones": [
+    {
+     "voz": "Tren",
+     "dibujos": [
+      "🚆"
+     ]
+    },
+    {
+     "voz": "Pato",
+     "dibujos": [
+      "🦆"
+     ]
+    },
+    {
+     "voz": "Mariposa",
+     "dibujos": [
+      "🦋"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "No mires su tamaño: cuenta las palmas.",
+   "explica": "Ma-ri-po-sa suena con cuatro palmas."
+  },
+  {
+   "id": "silabas-6",
+   "tipo": "unir",
+   "habilidad": "Emparejar por palmas",
+   "pregunta": "Une las palabras con iguales palmas.",
+   "parejas": [
+    {
+     "a": "Sol",
+     "dibujo": "🌞",
+     "b": "Pan",
+     "dibujoB": "🍞"
+    },
+    {
+     "a": "Gato",
+     "dibujo": "🐱",
+     "b": "Casa",
+     "dibujoB": "🏠"
+    },
+    {
+     "a": "Pelota",
+     "dibujo": "⚽",
+     "b": "Conejo",
+     "dibujoB": "🐰"
+    }
+   ],
+   "pista": "Aplaude cada palabra para contar sus palmas.",
+   "explica": "Cada pareja tiene igual cantidad de palmas."
+  },
+  {
+   "id": "silabas-7",
+   "tipo": "escoger",
+   "habilidad": "Contar cuatro palmas",
+   "pregunta": "¿Cuántas palmas tiene la palabra elefante?",
+   "dibujos": [
+    "🐘"
+   ],
+   "opciones": [
+    {
+     "voz": "Dos palmas",
+     "dibujos": [
+      "👏",
+      "👏"
+     ]
+    },
+    {
+     "voz": "Tres palmas",
+     "dibujos": [
+      "👏",
+      "👏",
+      "👏"
+     ]
+    },
+    {
+     "voz": "Cuatro palmas",
+     "dibujos": [
+      "👏",
+      "👏",
+      "👏",
+      "👏"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Aplaude despacio cada sonido de la palabra.",
+   "explica": "E-le-fan-te suena con cuatro palmas."
+  },
+  {
+   "id": "silabas-8",
+   "tipo": "unir",
+   "habilidad": "Agrupar según las palmas",
+   "pregunta": "Une las que tienen las mismas palmas.",
+   "parejas": [
+    {
+     "a": "Pez",
+     "dibujo": "🐟",
+     "b": "Flor",
+     "dibujoB": "🌸"
+    },
+    {
+     "a": "Vaca",
+     "dibujo": "🐄",
+     "b": "Luna",
+     "dibujoB": "🌙"
+    },
+    {
+     "a": "Mariposa",
+     "dibujo": "🦋",
+     "b": "Bicicleta",
+     "dibujoB": "🚲"
+    }
+   ],
+   "pista": "Aplaude cada dibujo y compara las cantidades.",
+   "explica": "Cada pareja suena con las mismas palmas."
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "tema": "figuras",
+ "palabras": [
+  {
+   "palabra": "triángulo",
+   "que": "Figura plana de tres lados.",
+   "ejemplo": "El aviso tiene forma de [triángulo].",
+   "dibujos": [
+    "🔺"
+   ]
+  },
+  {
+   "palabra": "cuadrado",
+   "que": "Figura de cuatro lados iguales y esquinas rectas.",
+   "ejemplo": "La baldosa es un [cuadrado].",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "rectángulo",
+   "que": "Figura de cuatro lados, con esquinas rectas.",
+   "ejemplo": "El billete es un [rectángulo].",
+   "dibujos": [
+    "💵"
+   ]
+  },
+  {
+   "palabra": "octágono",
+   "que": "Figura plana de ocho lados.",
+   "ejemplo": "La señal de pare es un [octágono].",
+   "dibujos": [
+    "🛑"
+   ]
+  },
+  {
+   "palabra": "lado",
+   "que": "Cada línea recta que forma el borde de figuras.",
+   "ejemplo": "El triángulo tiene tres [lados].",
+   "dibujos": [
+    "🔺"
+   ]
+  },
+  {
+   "palabra": "vértice",
+   "que": "Punto donde se juntan dos lados.",
+   "ejemplo": "El cuadrado tiene cuatro [vértices].",
+   "dibujos": [
+    "🟦"
+   ]
+  },
+  {
+   "palabra": "cubo",
+   "que": "Cuerpo con seis caras cuadradas iguales.",
+   "ejemplo": "El dado es un [cubo].",
+   "dibujos": [
+    "🎲"
+   ]
+  },
+  {
+   "palabra": "prisma",
+   "que": "Cuerpo con dos bases iguales y caras planas.",
+   "ejemplo": "La caja es un [prisma].",
+   "dibujos": [
+    "📦"
+   ]
+  },
+  {
+   "palabra": "cilindro",
+   "que": "Cuerpo con dos tapas redondas y lado curvo.",
+   "ejemplo": "La lata es un [cilindro].",
+   "dibujos": [
+    "🥫"
+   ]
+  },
+  {
+   "palabra": "cono",
+   "que": "Cuerpo con una base redonda y una punta.",
+   "ejemplo": "El barquillo tiene forma de [cono].",
+   "dibujos": [
+    "🍦"
+   ]
+  },
+  {
+   "palabra": "esfera",
+   "que": "Cuerpo redondo como una bola.",
+   "ejemplo": "El balón es una [esfera].",
+   "dibujos": [
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "cara",
+   "que": "Parte plana de un cuerpo.",
+   "ejemplo": "El dado tiene seis [caras].",
+   "dibujos": [
+    "🎲"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "figur-1",
+   "tipo": "escoger",
+   "habilidad": "Contar lados",
+   "pregunta": "¿Cuántos lados tiene un triángulo?",
+   "dibujos": [
+    "🔺"
+   ],
+   "opciones": [
+    {
+     "texto": "3 lados"
+    },
+    {
+     "texto": "4 lados"
+    },
+    {
+     "texto": "5 lados"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Pasa el dedo por cada borde.",
+   "explica": "El triángulo tiene tres lados."
+  },
+  {
+   "id": "figur-2",
+   "tipo": "completar",
+   "habilidad": "Contar vértices",
+   "pregunta": "¿Cuántas puntas tiene el cuadrado?",
+   "frase": "El cuadrado tiene ___ vértices.",
+   "dibujos": [
+    "🟦"
+   ],
+   "opciones": [
+    {
+     "texto": "3"
+    },
+    {
+     "texto": "4"
+    },
+    {
+     "texto": "6"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta las esquinas una por una.",
+   "explica": "El cuadrado tiene cuatro vértices."
+  },
+  {
+   "id": "figur-3",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar nombre de cuerpo",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🎲"
+   ],
+   "piezas": [
+    "cu",
+    "bo"
+   ],
+   "pista": "Cuerpo con seis caras cuadradas.",
+   "explica": "Es el cuerpo que tiene forma de dado."
+  },
+  {
+   "id": "figur-4",
+   "tipo": "escoger",
+   "habilidad": "Saber qué rueda",
+   "pregunta": "¿Cuál cuerpo rueda para todos lados?",
+   "opciones": [
+    {
+     "texto": "El cubo"
+    },
+    {
+     "texto": "El prisma"
+    },
+    {
+     "texto": "La esfera"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el que no tiene caras planas.",
+   "explica": "La esfera es redonda por todas partes."
+  },
+  {
+   "id": "figur-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar nombre de figura",
+   "pregunta": "Arma el nombre de la figura.",
+   "dibujos": [
+    "🔺"
+   ],
+   "piezas": [
+    "trián",
+    "gu",
+    "lo"
+   ],
+   "pista": "Tiene tres lados y tres puntas.",
+   "explica": "Es una figura plana de tres lados."
+  },
+  {
+   "id": "figur-6",
+   "tipo": "unir",
+   "habilidad": "Unir figura y lados",
+   "pregunta": "Une cada figura con sus lados.",
+   "parejas": [
+    {
+     "a": "Triángulo",
+     "dibujo": "🔺",
+     "b": "3 lados"
+    },
+    {
+     "a": "Cuadrado",
+     "dibujo": "🟦",
+     "b": "4 lados"
+    },
+    {
+     "a": "Octágono",
+     "dibujo": "🛑",
+     "b": "8 lados"
+    }
+   ],
+   "pista": "Cuenta el borde de cada figura.",
+   "explica": "Cada figura tiene su número de lados."
+  },
+  {
+   "id": "figur-7",
+   "tipo": "escoger",
+   "habilidad": "Relacionar caras",
+   "pregunta": "¿Qué figura tienen las caras del cubo?",
+   "dibujos": [
+    "🎲"
+   ],
+   "opciones": [
+    {
+     "texto": "Triángulos"
+    },
+    {
+     "texto": "Cuadrados"
+    },
+    {
+     "texto": "Círculos"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira una cara de un dado.",
+   "explica": "Cada cara del cubo es un cuadrado."
+  },
+  {
+   "id": "figur-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar por lados",
+   "pregunta": "Ordena de menos a más lados.",
+   "piezas": [
+    "Triángulo",
+    "Cuadrado",
+    "Pentágono",
+    "Octágono"
+   ],
+   "pista": "Cuenta los lados de cada una.",
+   "explica": "Tienen 3, 4, 5 y 8 lados."
+  }
+ ]
+}

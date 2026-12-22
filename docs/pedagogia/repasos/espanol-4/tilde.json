@@ -1,0 +1,250 @@
+{
+ "tema": "tilde",
+ "palabras": [
+  {
+   "palabra": "café",
+   "que": "Bebida caliente de granos tostados; palabra aguda con tilde al final.",
+   "ejemplo": "Mi abuelo toma [café] caliente.",
+   "dibujos": [
+    "👴",
+    "☕"
+   ]
+  },
+  {
+   "palabra": "mamá",
+   "que": "Mujer que cuida a sus hijos; palabra aguda tildada al final.",
+   "ejemplo": "Mi [mamá] prepara sopa rica.",
+   "dibujos": [
+    "👩",
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "autobús",
+   "que": "Vehículo grande que lleva pasajeros; palabra aguda terminada en ese.",
+   "ejemplo": "El [autobús] pasa frente a la escuela.",
+   "dibujos": [
+    "🚌",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "árbol",
+   "que": "Planta grande con tronco y ramas; palabra grave que lleva tilde.",
+   "ejemplo": "El [árbol] da manzanas rojas.",
+   "dibujos": [
+    "🌳",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "lápiz",
+   "que": "Útil de madera para escribir o dibujar; palabra grave con tilde.",
+   "ejemplo": "Dibujo una estrella con mi [lápiz].",
+   "dibujos": [
+    "✏",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "álbum",
+   "que": "Libro para guardar fotos o láminas; palabra grave que lleva tilde.",
+   "ejemplo": "Guardo mis dibujos en el [álbum] azul.",
+   "dibujos": [
+    "🖼",
+    "📘"
+   ]
+  },
+  {
+   "palabra": "teléfono",
+   "que": "Aparato para hablar a distancia; palabra esdrújula que siempre lleva tilde.",
+   "ejemplo": "Llamo a mi abuela por [teléfono].",
+   "dibujos": [
+    "👵",
+    "☎"
+   ]
+  },
+  {
+   "palabra": "pájaro",
+   "que": "Animal con plumas que vuela; palabra esdrújula con tilde siempre.",
+   "ejemplo": "Un [pájaro] azul canta en la ventana.",
+   "dibujos": [
+    "🐦",
+    "🎶",
+    "🪟"
+   ]
+  },
+  {
+   "palabra": "lámpara",
+   "que": "Objeto que da luz en casa; palabra esdrújula siempre tildada.",
+   "ejemplo": "Prendo la [lámpara] cuando llega la noche.",
+   "dibujos": [
+    "💡",
+    "🌙"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "til1",
+   "tipo": "escoger",
+   "habilidad": "Encontrar la sílaba tónica",
+   "pregunta": "¿Qué sílaba suena más fuerte en «tortuga»?",
+   "dibujos": [
+    "🐢"
+   ],
+   "opciones": [
+    {
+     "texto": "tor"
+    },
+    {
+     "texto": "tu"
+    },
+    {
+     "texto": "ga"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Pronúnciala despacio y escucha cuál suena fuerte.",
+   "explica": "En tor-tu-ga la sílaba tónica es tu."
+  },
+  {
+   "id": "til2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra aguda",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "❤"
+   ],
+   "piezas": [
+    "co",
+    "ra",
+    "zón"
+   ],
+   "pista": "Lleva tilde al final porque termina en ene.",
+   "explica": "Órgano que bombea sangre; es palabra aguda."
+  },
+  {
+   "id": "til3",
+   "tipo": "escoger",
+   "habilidad": "Clasificar palabras según acento",
+   "pregunta": "«Café» suena fuerte al final. ¿Qué clase es?",
+   "dibujos": [
+    "☕"
+   ],
+   "opciones": [
+    {
+     "texto": "Aguda"
+    },
+    {
+     "texto": "Grave"
+    },
+    {
+     "texto": "Esdrújula"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Recuerda cómo se llama el acento final.",
+   "explica": "Su sílaba tónica es la última."
+  },
+  {
+   "id": "til4",
+   "tipo": "unir",
+   "habilidad": "Clasificar según la tilde",
+   "pregunta": "Une cada palabra con su clase.",
+   "parejas": [
+    {
+     "a": "Mamá",
+     "dibujo": "👩",
+     "b": "Aguda"
+    },
+    {
+     "a": "Lápiz",
+     "dibujo": "✏",
+     "b": "Grave"
+    },
+    {
+     "a": "Lámpara",
+     "dibujo": "💡",
+     "b": "Esdrújula"
+    }
+   ],
+   "pista": "Ubica dónde suena fuerte cada palabra.",
+   "explica": "La posición de la sílaba tónica las clasifica."
+  },
+  {
+   "id": "til5",
+   "tipo": "completar",
+   "habilidad": "Tildar palabras agudas",
+   "pregunta": "Completa con la palabra bien tildada.",
+   "frase": "El ___ azul llegó temprano al colegio.",
+   "opciones": [
+    {
+     "texto": "autobus"
+    },
+    {
+     "texto": "áutobus"
+    },
+    {
+     "texto": "autobús"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Suena fuerte al final y termina en ese.",
+   "explica": "Es aguda terminada en ese y lleva tilde."
+  },
+  {
+   "id": "til6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar clases de palabras",
+   "pregunta": "Ordena de la última a la antepenúltima.",
+   "piezas": [
+    "Aguda",
+    "Grave",
+    "Esdrújula"
+   ],
+   "pista": "Empieza por la que suena fuerte al final.",
+   "explica": "Van en orden: última, penúltima y antepenúltima sílaba."
+  },
+  {
+   "id": "til7",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra esdrújula",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "☎"
+   ],
+   "piezas": [
+    "te",
+    "lé",
+    "fo",
+    "no"
+   ],
+   "pista": "Suena fuerte en la antepenúltima sílaba.",
+   "explica": "Aparato para hablar a distancia; es palabra esdrújula."
+  },
+  {
+   "id": "til8",
+   "tipo": "completar",
+   "habilidad": "Tildar palabras graves",
+   "pregunta": "Completa con la palabra grave bien escrita.",
+   "frase": "Guardé mis dibujos en el ___ nuevo.",
+   "opciones": [
+    {
+     "texto": "album"
+    },
+    {
+     "texto": "álbum"
+    },
+    {
+     "texto": "albúm"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Suena fuerte en la penúltima y acaba en eme.",
+   "explica": "Es grave terminada en eme y lleva tilde."
+  }
+ ]
+}

@@ -87,7 +87,7 @@ TEMAS = [
                        ("Encierra el primer paso para dibujar una casa: un cuadrado simple", [("iconos/cuadrado.svg", "cuadrado"), ("iconos/triangulo.svg", "triángulo"), ("iconos/circulo.svg", "círculo")], 1),
                        ("Encierra el cóndor completado tras seguir la secuencia de tres pasos", [("iconos/1f985.svg", "cóndor completo"), ("iconos/circulo.svg", "círculo solo"), ("iconos/rectangulo.svg", "rectángulo")], 1),
                        ("Encierra la forma geométrica usada para las hojas picuditas del frailejón", [("iconos/triangulo.svg", "triángulo"), ("iconos/circulo.svg", "círculo"), ("iconos/rectangulo.svg", "rectángulo")], 1),
-                       ("Encierra la figura de un árbol del páramo terminado", [("iconos/1f333.svg", "frailejón"), ("iconos/1f58d.svg", "lápiz"), ("iconos/1f443.svg", "huella")], 1),
+                       ("Encierra la figura de un árbol del páramo terminado", [("iconos/1f333.svg", "frailejón"), ("iconos/1f58d.svg", "lápiz"), ("iconos/1f590.svg", "huella")], 1),
                        ("Encierra el rectángulo usado para dibujar el tronco erguido", [("iconos/rectangulo.svg", "rectángulo"), ("iconos/circulo.svg", "círculo"), ("iconos/triangulo.svg", "triángulo")], 1),
                        ("Encierra la herramienta utilizada para hacer trazos finos y precisos", [("iconos/1f58d.svg", "lápiz trazo"), ("iconos/1f985.svg", "ave"), ("iconos/1f333.svg", "planta")], 1),
                    ],
@@ -106,7 +106,7 @@ TEMAS = [
         "palabras": [
             ("eco rítmico", "iconos/1f442.svg", "Repetir exactamente el mismo patrón de golpes que se escucha"),
             ("suma rítmica", "iconos/1f3b6.svg", "Juntar dos grupos de golpes para contar el total"),
-            ("palmada sonara", "iconos/1f44f.svg", "Golpe claro de palmas para marcar la pulsación"),
+            ("palmada sonora", "iconos/1f44f.svg", "Golpe claro de palmas para marcar la pulsación"),
             ("tambora del Catatumbo", "iconos/1f941.svg", "Instrumento de percusión con sonido grave y profundo"),
             ("frase melódica", "iconos/1f3a4.svg", "Grupo de sonidos musicales que forman una idea completa"),
         ],

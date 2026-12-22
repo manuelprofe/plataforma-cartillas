@@ -1,0 +1,360 @@
+{
+ "tema": "numeros",
+ "palabras": [
+  {
+   "palabra": "uno",
+   "que": "Es la cantidad de una sola cosa.",
+   "ejemplo": "Hay [un] perro.",
+   "dibujos": [
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "dos",
+   "que": "Es uno y otro más.",
+   "ejemplo": "Hay [dos] gatos.",
+   "dibujos": [
+    "🐈",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "tres",
+   "que": "Es dos y uno más.",
+   "ejemplo": "Hay [tres] peces.",
+   "dibujos": [
+    "🐟",
+    "🐟",
+    "🐟"
+   ]
+  },
+  {
+   "palabra": "cuatro",
+   "que": "Es tres y uno más.",
+   "ejemplo": "Hay [cuatro] flores.",
+   "dibujos": [
+    "🌸",
+    "🌸",
+    "🌸",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "cinco",
+   "que": "Son los dedos de una mano.",
+   "ejemplo": "La mano tiene [cinco] dedos.",
+   "dibujos": [
+    "🖐"
+   ]
+  },
+  {
+   "palabra": "seis",
+   "que": "Es cinco y uno más.",
+   "ejemplo": "[Seis] dedos arriba.",
+   "dibujos": [
+    "🖐",
+    "☝"
+   ]
+  },
+  {
+   "palabra": "siete",
+   "que": "Es cinco y dos más.",
+   "ejemplo": "[Siete] dedos arriba.",
+   "dibujos": [
+    "🖐",
+    "✌"
+   ]
+  },
+  {
+   "palabra": "ocho",
+   "que": "Es cinco y tres más.",
+   "ejemplo": "[Ocho] dedos arriba.",
+   "dibujos": [
+    "🖐",
+    "✌",
+    "☝"
+   ]
+  },
+  {
+   "palabra": "nueve",
+   "que": "Es cinco y cuatro más.",
+   "ejemplo": "[Nueve] dedos arriba.",
+   "dibujos": [
+    "🖐",
+    "✌",
+    "✌"
+   ]
+  },
+  {
+   "palabra": "diez",
+   "que": "Son los dedos de las dos manos.",
+   "ejemplo": "Tengo [diez] dedos.",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "numer-1",
+   "tipo": "escoger",
+   "habilidad": "Contar hasta tres",
+   "pregunta": "¿Dónde hay tres balones?",
+   "opciones": [
+    {
+     "voz": "Tres balones",
+     "dibujos": [
+      "⚽",
+      "⚽",
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Dos balones",
+     "dibujos": [
+      "⚽",
+      "⚽"
+     ]
+    },
+    {
+     "voz": "Cuatro balones",
+     "dibujos": [
+      "⚽",
+      "⚽",
+      "⚽",
+      "⚽"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Toca cada balón una sola vez.",
+   "explica": "Contamos uno, dos, tres."
+  },
+  {
+   "id": "numer-2",
+   "tipo": "escoger",
+   "habilidad": "Contar hasta cuatro",
+   "pregunta": "¿Dónde hay cuatro patos?",
+   "opciones": [
+    {
+     "voz": "Cinco patos",
+     "dibujos": [
+      "🦆",
+      "🦆",
+      "🦆",
+      "🦆",
+      "🦆"
+     ]
+    },
+    {
+     "voz": "Cuatro patos",
+     "dibujos": [
+      "🦆",
+      "🦆",
+      "🦆",
+      "🦆"
+     ]
+    },
+    {
+     "voz": "Tres patos",
+     "dibujos": [
+      "🦆",
+      "🦆",
+      "🦆"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta despacio tocando cada uno.",
+   "explica": "El último número que dices es cuatro."
+  },
+  {
+   "id": "numer-3",
+   "tipo": "escoger",
+   "habilidad": "Contar con dedos",
+   "pregunta": "¿Cuál muestra cinco dedos?",
+   "opciones": [
+    {
+     "voz": "La mano abierta",
+     "dibujos": [
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Dos dedos",
+     "dibujos": [
+      "✌"
+     ]
+    },
+    {
+     "voz": "Un dedo",
+     "dibujos": [
+      "☝"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta los dedos de cada dibujo.",
+   "explica": "Una mano abierta tiene cinco dedos."
+  },
+  {
+   "id": "numer-4",
+   "tipo": "escoger",
+   "habilidad": "Decir cuántos hay",
+   "pregunta": "¿Cuántas manzanas hay? Elige la mano.",
+   "dibujos": [
+    "🍎",
+    "🍎"
+   ],
+   "opciones": [
+    {
+     "voz": "Un dedo",
+     "dibujos": [
+      "☝"
+     ]
+    },
+    {
+     "voz": "Cinco dedos",
+     "dibujos": [
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Dos dedos",
+     "dibujos": [
+      "✌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta las manzanas y luego los dedos.",
+   "explica": "Hay dos manzanas y dos dedos."
+  },
+  {
+   "id": "numer-5",
+   "tipo": "escoger",
+   "habilidad": "Contar hasta siete",
+   "pregunta": "¿Dónde hay siete dedos?",
+   "opciones": [
+    {
+     "voz": "Siete dedos",
+     "dibujos": [
+      "🖐",
+      "✌"
+     ]
+    },
+    {
+     "voz": "Seis dedos",
+     "dibujos": [
+      "🖐",
+      "☝"
+     ]
+    },
+    {
+     "voz": "Diez dedos",
+     "dibujos": [
+      "🖐",
+      "🖐"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Cuenta una mano y sigue contando.",
+   "explica": "Cinco y dos más son siete."
+  },
+  {
+   "id": "numer-6",
+   "tipo": "unir",
+   "habilidad": "Unir cantidad igual",
+   "pregunta": "Une los grupos con igual cantidad.",
+   "parejas": [
+    {
+     "a": "Un sol",
+     "dibujo": "🌞",
+     "b": "Un dedo",
+     "dibujoB": "☝"
+    },
+    {
+     "a": "Dos ojos",
+     "dibujo": "👀",
+     "b": "Dos dedos",
+     "dibujoB": "✌"
+    },
+    {
+     "a": "Cinco dedos",
+     "dibujo": "🖐",
+     "b": "Otra mano abierta",
+     "dibujoB": "✋"
+    }
+   ],
+   "pista": "Cuenta cada grupo antes de unir.",
+   "explica": "Cada pareja tiene la misma cantidad."
+  },
+  {
+   "id": "numer-7",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el diez",
+   "pregunta": "¿Cuál muestra el número diez?",
+   "dibujos": [
+    "🖐",
+    "🖐"
+   ],
+   "opciones": [
+    {
+     "voz": "El número cien",
+     "dibujos": [
+      "💯"
+     ]
+    },
+    {
+     "voz": "El número diez",
+     "dibujos": [
+      "🔟"
+     ]
+    },
+    {
+     "voz": "Un dedo",
+     "dibujos": [
+      "☝"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Son las dos manos abiertas.",
+   "explica": "El dibujo del diez nombra diez cosas."
+  },
+  {
+   "id": "numer-8",
+   "tipo": "escoger",
+   "habilidad": "Contar hasta seis",
+   "pregunta": "¿Cuántos dedos muestran seis?",
+   "opciones": [
+    {
+     "voz": "Una mano y dos dedos",
+     "dibujos": [
+      "🖐",
+      "✌"
+     ]
+    },
+    {
+     "voz": "Dos manos",
+     "dibujos": [
+      "🖐",
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Una mano y un dedo",
+     "dibujos": [
+      "🖐",
+      "☝"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Cuenta una mano y sigue hasta seis.",
+   "explica": "Cinco y uno más son seis."
+  }
+ ]
+}

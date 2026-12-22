@@ -1,0 +1,269 @@
+{
+ "tema": "colores",
+ "palabras": [
+  {
+   "palabra": "red",
+   "que": "Es el color rojo, como una manzana madura.",
+   "ejemplo": "The apple is [red].",
+   "ejemploEs": "La manzana es roja.",
+   "dibujos": [
+    "🍎",
+    "🔴"
+   ]
+  },
+  {
+   "palabra": "yellow",
+   "que": "Es el color amarillo, como el sol.",
+   "ejemplo": "The banana is [yellow].",
+   "ejemploEs": "El banano es amarillo.",
+   "dibujos": [
+    "🍌",
+    "🟡"
+   ]
+  },
+  {
+   "palabra": "blue",
+   "que": "Es el color azul, como el mar.",
+   "ejemplo": "The ball is [blue].",
+   "ejemploEs": "La bola es azul.",
+   "dibujos": [
+    "🔵"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "colores-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el rojo",
+   "pregunta": "¿Cuál es «red»?",
+   "opciones": [
+    {
+     "voz": "Blue",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "voz": "Yellow",
+     "dibujos": [
+      "🟡"
+     ]
+    },
+    {
+     "voz": "Red",
+     "dibujos": [
+      "🔴"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en el color del tomate.",
+   "explica": "Red es rojo."
+  },
+  {
+   "id": "colores-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el amarillo",
+   "pregunta": "¿Cuál es «yellow»?",
+   "opciones": [
+    {
+     "voz": "Red",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "Yellow",
+     "dibujos": [
+      "🟡"
+     ]
+    },
+    {
+     "voz": "Blue",
+     "dibujos": [
+      "🔵"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en el color del pollito.",
+   "explica": "Yellow es amarillo."
+  },
+  {
+   "id": "colores-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el azul",
+   "pregunta": "¿Cuál es «blue»?",
+   "opciones": [
+    {
+     "voz": "Blue",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "voz": "Yellow",
+     "dibujos": [
+      "🟡"
+     ]
+    },
+    {
+     "voz": "Red",
+     "dibujos": [
+      "🔴"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en el color del mar.",
+   "explica": "Blue es azul."
+  },
+  {
+   "id": "colores-4",
+   "tipo": "escoger",
+   "habilidad": "Buscar algo rojo",
+   "pregunta": "Show me «red». ¿Cuál señalas?",
+   "opciones": [
+    {
+     "voz": "The banana",
+     "dibujos": [
+      "🍌"
+     ]
+    },
+    {
+     "voz": "The leaf",
+     "dibujos": [
+      "🌿"
+     ]
+    },
+    {
+     "voz": "The apple",
+     "dibujos": [
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el color de una fresa.",
+   "explica": "La manzana es red."
+  },
+  {
+   "id": "colores-5",
+   "tipo": "escoger",
+   "habilidad": "Buscar algo amarillo",
+   "pregunta": "¿Qué cosa es «yellow»?",
+   "opciones": [
+    {
+     "voz": "The strawberry",
+     "dibujos": [
+      "🍓"
+     ]
+    },
+    {
+     "voz": "The banana",
+     "dibujos": [
+      "🍌"
+     ]
+    },
+    {
+     "voz": "The grapes",
+     "dibujos": [
+      "🍇"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mira cuál tiene el color del sol.",
+   "explica": "El banano es yellow."
+  },
+  {
+   "id": "colores-6",
+   "tipo": "unir",
+   "habilidad": "Color y objeto",
+   "pregunta": "Une cada color con una cosa.",
+   "parejas": [
+    {
+     "a": "Red",
+     "b": "The apple",
+     "dibujo": "🔴",
+     "dibujoB": "🍎"
+    },
+    {
+     "a": "Yellow",
+     "b": "The banana",
+     "dibujo": "🟡",
+     "dibujoB": "🍌"
+    },
+    {
+     "a": "Blue",
+     "b": "The blue book",
+     "dibujo": "🔵",
+     "dibujoB": "📘"
+    }
+   ],
+   "pista": "Mira de qué color es cada cosa.",
+   "explica": "Cada cosa tiene su color."
+  },
+  {
+   "id": "colores-7",
+   "tipo": "unir",
+   "habilidad": "Unir colores iguales",
+   "pregunta": "Une las cosas del mismo color.",
+   "parejas": [
+    {
+     "a": "The red circle",
+     "b": "The strawberry",
+     "dibujo": "🔴",
+     "dibujoB": "🍓"
+    },
+    {
+     "a": "The yellow circle",
+     "b": "The chick",
+     "dibujo": "🟡",
+     "dibujoB": "🐥"
+    },
+    {
+     "a": "The blue circle",
+     "b": "The blue square",
+     "dibujo": "🔵",
+     "dibujoB": "🟦"
+    }
+   ],
+   "pista": "Compara los colores uno por uno.",
+   "explica": "Van juntas las cosas del mismo color."
+  },
+  {
+   "id": "colores-8",
+   "tipo": "escoger",
+   "habilidad": "Color de una cosa",
+   "pregunta": "El banano: ¿de qué color es?",
+   "dibujos": [
+    "🍌"
+   ],
+   "opciones": [
+    {
+     "voz": "Blue",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "voz": "Red",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "Yellow",
+     "dibujos": [
+      "🟡"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira la fruta antes de escoger.",
+   "explica": "El banano es yellow."
+  }
+ ]
+}

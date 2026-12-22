@@ -1,0 +1,325 @@
+{
+ "tema": "tiempo",
+ "palabras": [
+  {
+   "palabra": "antes",
+   "que": "Lo que pasa primero que otra cosa.",
+   "ejemplo": "[Antes] de comer, me lavo.",
+   "dibujos": [
+    "🧼",
+    "🍽"
+   ]
+  },
+  {
+   "palabra": "ahora",
+   "que": "Lo que está pasando en este momento.",
+   "ejemplo": "[Ahora] estoy leyendo.",
+   "dibujos": [
+    "📖"
+   ]
+  },
+  {
+   "palabra": "después",
+   "que": "Lo que pasa luego de otra cosa.",
+   "ejemplo": "[Después] de comer, me cepillo.",
+   "dibujos": [
+    "🍽",
+    "🪥"
+   ]
+  },
+  {
+   "palabra": "día",
+   "que": "Cuando hay sol y luz afuera.",
+   "ejemplo": "De [día] brilla el sol.",
+   "dibujos": [
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "noche",
+   "que": "Cuando está oscuro y sale la luna.",
+   "ejemplo": "De [noche] sale la luna.",
+   "dibujos": [
+    "🌙"
+   ]
+  },
+  {
+   "palabra": "dormir",
+   "que": "Descansar con los ojos cerrados.",
+   "ejemplo": "Voy a [dormir] en mi cama.",
+   "dibujos": [
+    "😴",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "desayuno",
+   "que": "La primera comida de la mañana.",
+   "ejemplo": "En el [desayuno] como pan.",
+   "dibujos": [
+    "🍞",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "calendario",
+   "que": "Hoja donde se ven los días y meses.",
+   "ejemplo": "Miro el [calendario].",
+   "dibujos": [
+    "📅"
+   ]
+  },
+  {
+   "palabra": "cien",
+   "que": "Es diez veces diez.",
+   "ejemplo": "Van [cien] días de clase.",
+   "dibujos": [
+    "💯",
+    "🏫"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "tiemp-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la noche",
+   "pregunta": "¿Cuál se ve de noche?",
+   "opciones": [
+    {
+     "voz": "El sol",
+     "dibujos": [
+      "🌞"
+     ]
+    },
+    {
+     "voz": "La luna",
+     "dibujos": [
+      "🌙"
+     ]
+    },
+    {
+     "voz": "El arcoíris",
+     "dibujos": [
+      "🌈"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Sale cuando está oscuro.",
+   "explica": "La luna se ve de noche."
+  },
+  {
+   "id": "tiemp-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el día",
+   "pregunta": "¿Cuál nos alumbra de día?",
+   "opciones": [
+    {
+     "voz": "El sol",
+     "dibujos": [
+      "🌞"
+     ]
+    },
+    {
+     "voz": "La luna",
+     "dibujos": [
+      "🌙"
+     ]
+    },
+    {
+     "voz": "La vela",
+     "dibujos": [
+      "🕯"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Calienta mucho por la mañana.",
+   "explica": "El sol brilla de día."
+  },
+  {
+   "id": "tiemp-3",
+   "tipo": "escoger",
+   "habilidad": "La primera comida",
+   "pregunta": "¿Qué haces al levantarte?",
+   "opciones": [
+    {
+     "voz": "Dormir",
+     "dibujos": [
+      "😴",
+      "🛏"
+     ]
+    },
+    {
+     "voz": "Desayunar",
+     "dibujos": [
+      "🍞",
+      "🥛"
+     ]
+    },
+    {
+     "voz": "Ver la luna",
+     "dibujos": [
+      "🌙",
+      "👀"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Pasa por la mañana, antes del colegio.",
+   "explica": "Por la mañana desayunamos."
+  },
+  {
+   "id": "tiemp-4",
+   "tipo": "escoger",
+   "habilidad": "Saber qué va después",
+   "pregunta": "¿Qué haces justo antes de dormir?",
+   "opciones": [
+    {
+     "voz": "Cepillarse",
+     "dibujos": [
+      "🪥"
+     ]
+    },
+    {
+     "voz": "Ir al colegio",
+     "dibujos": [
+      "🏫",
+      "🎒"
+     ]
+    },
+    {
+     "voz": "Desayunar",
+     "dibujos": [
+      "🍞",
+      "🍳"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en algo de la noche.",
+   "explica": "De noche te lavas los dientes."
+  },
+  {
+   "id": "tiemp-5",
+   "tipo": "escoger",
+   "habilidad": "Ordenar tres momentos",
+   "pregunta": "¿Qué fila va en orden?",
+   "opciones": [
+    {
+     "voz": "Cama, colegio, desayuno",
+     "dibujos": [
+      "🛏",
+      "🏫",
+      "🍞"
+     ]
+    },
+    {
+     "voz": "Colegio, cama, desayuno",
+     "dibujos": [
+      "🏫",
+      "🛏",
+      "🍞"
+     ]
+    },
+    {
+     "voz": "Desayuno, colegio, cama",
+     "dibujos": [
+      "🍞",
+      "🏫",
+      "🛏"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Empieza por la mañana.",
+   "explica": "Desayuno, colegio y al final dormir."
+  },
+  {
+   "id": "tiemp-6",
+   "tipo": "escoger",
+   "habilidad": "Contar los días",
+   "pregunta": "¿Dónde miras los días de clase?",
+   "opciones": [
+    {
+     "voz": "El calendario",
+     "dibujos": [
+      "📅"
+     ]
+    },
+    {
+     "voz": "El reloj de arena",
+     "dibujos": [
+      "⏳"
+     ]
+    },
+    {
+     "voz": "El teléfono",
+     "dibujos": [
+      "☎"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Tiene muchos cuadritos con números.",
+   "explica": "El calendario muestra los días."
+  },
+  {
+   "id": "tiemp-7",
+   "tipo": "unir",
+   "habilidad": "Unir día y noche",
+   "pregunta": "Une cada cosa con su momento.",
+   "parejas": [
+    {
+     "a": "De día",
+     "dibujo": "🌞",
+     "b": "Jugar en el parque",
+     "dibujoB": "🛝"
+    },
+    {
+     "a": "De noche",
+     "dibujo": "🌙",
+     "b": "Dormir",
+     "dibujoB": "🛏"
+    },
+    {
+     "a": "De mañana",
+     "dibujo": "🌅",
+     "b": "Desayunar",
+     "dibujoB": "🍳"
+    }
+   ],
+   "pista": "Piensa cuándo lo haces o lo ves.",
+   "explica": "Cada cosa va con su momento."
+  },
+  {
+   "id": "tiemp-8",
+   "tipo": "unir",
+   "habilidad": "Unir antes y después",
+   "pregunta": "Une lo de antes con lo siguiente.",
+   "parejas": [
+    {
+     "a": "Mojar las manos",
+     "dibujo": "💧",
+     "b": "Enjabonarlas",
+     "dibujoB": "🧼"
+    },
+    {
+     "a": "Sembrar",
+     "dibujo": "🌱",
+     "b": "Sale la flor",
+     "dibujoB": "🌷"
+    },
+    {
+     "a": "Huevo",
+     "dibujo": "🥚",
+     "b": "Sale el pollito",
+     "dibujoB": "🐣"
+    }
+   ],
+   "pista": "Piensa qué se hace enseguida.",
+   "explica": "Una cosa sigue a la otra."
+  }
+ ]
+}

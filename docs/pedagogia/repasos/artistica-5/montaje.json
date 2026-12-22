@@ -1,0 +1,217 @@
+{
+ "tema": "montaje",
+ "palabras": [
+  {
+   "palabra": "montaje dancístico",
+   "que": "Baile preparado en grupo de principio a fin.",
+   "ejemplo": "Presentamos nuestro [montaje dancístico].",
+   "dibujos": [
+    "💃",
+    "👫"
+   ]
+  },
+  {
+   "palabra": "formación en bloque",
+   "que": "Grupo ordenado en filas y columnas juntas.",
+   "ejemplo": "Formamos una [formación en bloque].",
+   "dibujos": [
+    "👯",
+    "👯",
+    "👯"
+   ]
+  },
+  {
+   "palabra": "rotación de bloque",
+   "que": "Todo el grupo gira junto sin desarmarse.",
+   "ejemplo": "Hacemos una [rotación de bloque].",
+   "dibujos": [
+    "👯",
+    "🔄"
+   ]
+  },
+  {
+   "palabra": "geometría posicional",
+   "que": "Lugar que ocupa cada uno para formar figuras.",
+   "ejemplo": "La [geometría posicional] forma un triángulo.",
+   "dibujos": [
+    "🔺",
+    "👯"
+   ]
+  },
+  {
+   "palabra": "transición coreográfica",
+   "que": "Movimiento que lleva de una formación a otra.",
+   "ejemplo": "La [transición coreográfica] abre el círculo.",
+   "dibujos": [
+    "⭕",
+    "➡"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "montaj-1",
+   "tipo": "escoger",
+   "habilidad": "Calcular el bloque",
+   "pregunta": "3 filas de 4 bailarines. ¿Total?",
+   "dibujos": [
+    "💃"
+   ],
+   "opciones": [
+    {
+     "texto": "7"
+    },
+    {
+     "texto": "12"
+    },
+    {
+     "texto": "16"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Multiplica filas por personas.",
+   "explica": "3 por 4 son 12 bailarines."
+  },
+  {
+   "id": "montaj-2",
+   "tipo": "escoger",
+   "habilidad": "Medir el giro",
+   "pregunta": "¿Cuánto es un cuarto de vuelta?",
+   "dibujos": [
+    "🔄"
+   ],
+   "opciones": [
+    {
+     "texto": "180 grados"
+    },
+    {
+     "texto": "360 grados"
+    },
+    {
+     "texto": "90 grados"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Una vuelta completa son 360.",
+   "explica": "360 dividido 4 son 90."
+  },
+  {
+   "id": "montaj-3",
+   "tipo": "completar",
+   "habilidad": "Girar el bloque",
+   "pregunta": "Completa la frase.",
+   "frase": "Al girar 180 grados miramos ___.",
+   "opciones": [
+    {
+     "texto": "atrás"
+    },
+    {
+     "texto": "arriba"
+    },
+    {
+     "texto": "igual"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es media vuelta.",
+   "explica": "Media vuelta deja al grupo mirando atrás."
+  },
+  {
+   "id": "montaj-4",
+   "tipo": "escoger",
+   "habilidad": "Reconocer transición",
+   "pregunta": "¿Cuál es una transición?",
+   "opciones": [
+    {
+     "texto": "Quedarse quieto"
+    },
+    {
+     "texto": "Pasar de fila a círculo"
+    },
+    {
+     "texto": "Cambiar de zapatos"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cambia la forma del grupo.",
+   "explica": "La transición une dos formaciones."
+  },
+  {
+   "id": "montaj-5",
+   "tipo": "unir",
+   "habilidad": "Unir formación y forma",
+   "pregunta": "Une cada formación con su forma.",
+   "parejas": [
+    {
+     "a": "Fila",
+     "dibujo": "➖",
+     "b": "En una línea"
+    },
+    {
+     "a": "Círculo",
+     "dibujo": "⭕",
+     "b": "En redondo"
+    },
+    {
+     "a": "Bloque",
+     "dibujo": "🟦",
+     "b": "Filas y columnas"
+    }
+   ],
+   "pista": "Imagina verlas desde arriba.",
+   "explica": "Cada formación dibuja una figura."
+  },
+  {
+   "id": "montaj-6",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "💃"
+   ],
+   "piezas": [
+    "co",
+    "lum",
+    "na"
+   ],
+   "junto": true,
+   "pista": "Bailarines uno detrás de otro.",
+   "explica": "Grupo alineado de adelante hacia atrás."
+  },
+  {
+   "id": "montaj-7",
+   "tipo": "ordenar",
+   "habilidad": "Armar con sílabas",
+   "pregunta": "Arma la palabra.",
+   "dibujos": [
+    "🎪"
+   ],
+   "piezas": [
+    "es",
+    "ce",
+    "na",
+    "rio"
+   ],
+   "junto": true,
+   "pista": "Lugar donde se presenta el baile.",
+   "explica": "Espacio para las presentaciones."
+  },
+  {
+   "id": "montaj-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el montaje",
+   "pregunta": "Ordena cómo preparas el montaje.",
+   "dibujos": [
+    "💃"
+   ],
+   "piezas": [
+    "Planeo,",
+    "marco,",
+    "ensayo",
+    "y presento."
+   ],
+   "pista": "El público llega al final.",
+   "explica": "Cada etapa prepara la siguiente."
+  }
+ ]
+}

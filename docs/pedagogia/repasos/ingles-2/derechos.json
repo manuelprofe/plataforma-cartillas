@@ -1,0 +1,249 @@
+{
+ "tema": "derechos",
+ "palabras": [
+  {
+   "palabra": "education",
+   "que": "Es la educación, el derecho a aprender en la escuela.",
+   "ejemplo": "I have the right to [education].",
+   "ejemploEs": "Tengo derecho a la educación.",
+   "dibujos": [
+    "🧒",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "protection",
+   "que": "Es la protección, que te cuiden de los peligros.",
+   "ejemplo": "Children need [protection].",
+   "ejemploEs": "Los niños necesitan protección.",
+   "dibujos": [
+    "🧒",
+    "🛡"
+   ]
+  },
+  {
+   "palabra": "love",
+   "que": "Es el amor, el cariño que todos merecen.",
+   "ejemplo": "My family gives me [love].",
+   "ejemploEs": "Mi familia me da amor.",
+   "dibujos": [
+    "👪",
+    "❤"
+   ]
+  },
+  {
+   "palabra": "play",
+   "que": "Significa jugar, algo que todo niño merece.",
+   "ejemplo": "I can [play] in the park.",
+   "ejemploEs": "Puedo jugar en el parque.",
+   "dibujos": [
+    "🧒",
+    "🛝"
+   ]
+  },
+  {
+   "palabra": "health",
+   "que": "Es la salud, estar bien del cuerpo y ánimo.",
+   "ejemplo": "The doctor checks my [health].",
+   "ejemploEs": "El médico revisa mi salud.",
+   "dibujos": [
+    "👨‍⚕️",
+    "🩺"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "derechos-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el juego",
+   "pregunta": "¿Cuál es «play»?",
+   "opciones": [
+    {
+     "texto": "Play",
+     "dibujos": [
+      "🛝"
+     ]
+    },
+    {
+     "texto": "Education",
+     "dibujos": [
+      "📚"
+     ]
+    },
+    {
+     "texto": "Health",
+     "dibujos": [
+      "🩺"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es lo que haces en el recreo.",
+   "explica": "Play es jugar."
+  },
+  {
+   "id": "derechos-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el amor",
+   "pregunta": "¿Cuál es «love»?",
+   "opciones": [
+    {
+     "texto": "Protection",
+     "dibujos": [
+      "🛡"
+     ]
+    },
+    {
+     "texto": "Play",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "texto": "Love",
+     "dibujos": [
+      "❤"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se dibuja con un corazón.",
+   "explica": "Love es amor."
+  },
+  {
+   "id": "derechos-3",
+   "tipo": "completar",
+   "habilidad": "Derecho a aprender",
+   "pregunta": "Completa: vas al colegio a aprender.",
+   "dibujos": [
+    "🏫",
+    "📚"
+   ],
+   "frase": "I have the right to ___.",
+   "opciones": [
+    {
+     "texto": "hit"
+    },
+    {
+     "texto": "education"
+    },
+    {
+     "texto": "litter"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Tiene que ver con estudiar.",
+   "explica": "Education es educación."
+  },
+  {
+   "id": "derechos-4",
+   "tipo": "completar",
+   "habilidad": "Lo que puedes hacer",
+   "pregunta": "Completa: sí puedes hacerlo.",
+   "dibujos": [
+    "👍",
+    "⚽"
+   ],
+   "frase": "I ___ play.",
+   "opciones": [
+    {
+     "texto": "can"
+    },
+    {
+     "texto": "can't"
+    },
+    {
+     "texto": "not"
+    }
+   ],
+   "correcta": 0,
+   "pista": "El pulgar arriba dice que es posible.",
+   "explica": "I can significa puedo."
+  },
+  {
+   "id": "derechos-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar love",
+   "pregunta": "Arma la palabra que significa amor.",
+   "dibujos": [
+    "❤"
+   ],
+   "piezas": [
+    "l",
+    "o",
+    "v",
+    "e"
+   ],
+   "junto": true,
+   "pista": "Empieza como «lights».",
+   "explica": "Love es amor."
+  },
+  {
+   "id": "derechos-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar un derecho",
+   "pregunta": "Ordena: «Tengo derecho a jugar».",
+   "dibujos": [
+    "🧒",
+    "🛝"
+   ],
+   "piezas": [
+    "I have",
+    "the right",
+    "to",
+    "play."
+   ],
+   "pista": "«I have» va al comienzo.",
+   "explica": "I have the right to play."
+  },
+  {
+   "id": "derechos-7",
+   "tipo": "unir",
+   "habilidad": "Unir derecho y lugar",
+   "pregunta": "Une cada derecho con su significado.",
+   "parejas": [
+    {
+     "a": "Education",
+     "b": "Aprender",
+     "dibujo": "🏫"
+    },
+    {
+     "a": "Health",
+     "b": "Estar sano",
+     "dibujo": "🏥"
+    },
+    {
+     "a": "Protection",
+     "b": "Estar seguro",
+     "dibujo": "🛡"
+    }
+   ],
+   "pista": "Piensa quién ayuda a cumplirlo.",
+   "explica": "Cada derecho se ve en algo distinto."
+  },
+  {
+   "id": "derechos-8",
+   "tipo": "escoger",
+   "habilidad": "Respetar a otros",
+   "pregunta": "¿Cuál frase respeta a los demás?",
+   "dibujos": [
+    "🤝"
+   ],
+   "opciones": [
+    {
+     "texto": "I can hurt others."
+    },
+    {
+     "texto": "I can't play."
+    },
+    {
+     "texto": "I can't hurt others."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Lastimar nunca está bien.",
+   "explica": "I can't hurt others respeta a todos."
+  }
+ ]
+}

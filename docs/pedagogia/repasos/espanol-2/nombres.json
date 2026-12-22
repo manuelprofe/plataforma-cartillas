@@ -1,0 +1,286 @@
+{
+ "tema": "nombres",
+ "palabras": [
+  {
+   "palabra": "niña",
+   "que": "Nombra a una persona pequeña, como tu amiga del colegio.",
+   "ejemplo": "La [niña] lee un libro.",
+   "dibujos": [
+    "👧",
+    "📖"
+   ]
+  },
+  {
+   "palabra": "perro",
+   "que": "Animal de cuatro patas que ladra y cuida la casa.",
+   "ejemplo": "El [perro] juega con la pelota.",
+   "dibujos": [
+    "🐕",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "pelota",
+   "que": "Objeto redondo que rebota y sirve para jugar.",
+   "ejemplo": "El niño patea la [pelota].",
+   "dibujos": [
+    "👦",
+    "⚽"
+   ]
+  },
+  {
+   "palabra": "escuela",
+   "que": "Lugar donde los niños estudian y aprenden con sus profesores.",
+   "ejemplo": "Los niños llegan a la [escuela].",
+   "dibujos": [
+    "👦",
+    "👧",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "Luna",
+   "que": "Nombre propio de una mascota y siempre empieza con mayúscula.",
+   "ejemplo": "Mi gata [Luna] toma leche.",
+   "dibujos": [
+    "🐈",
+    "🥛"
+   ]
+  },
+  {
+   "palabra": "grande",
+   "que": "Palabra que indica que algo tiene mucho tamaño.",
+   "ejemplo": "El elefante es muy [grande].",
+   "dibujos": [
+    "🐘"
+   ]
+  },
+  {
+   "palabra": "pequeño",
+   "que": "Palabra que indica que algo tiene poco tamaño.",
+   "ejemplo": "El ratón es muy [pequeño].",
+   "dibujos": [
+    "🐁"
+   ]
+  },
+  {
+   "palabra": "lento",
+   "que": "Palabra que dice que alguien se mueve despacio.",
+   "ejemplo": "El caracol es muy [lento].",
+   "dibujos": [
+    "🐌"
+   ]
+  },
+  {
+   "palabra": "rápido",
+   "que": "Palabra que dice que alguien se mueve con mucha velocidad.",
+   "ejemplo": "El conejo es muy [rápido].",
+   "dibujos": [
+    "🐇"
+   ]
+  },
+  {
+   "palabra": "frío",
+   "que": "Palabra que indica que algo tiene temperatura muy baja.",
+   "ejemplo": "El helado está muy [frío].",
+   "dibujos": [
+    "🍦"
+   ]
+  },
+  {
+   "palabra": "caliente",
+   "que": "Palabra que indica que algo tiene temperatura muy alta.",
+   "ejemplo": "La sopa está muy [caliente].",
+   "dibujos": [
+    "🍲"
+   ]
+  },
+  {
+   "palabra": "bonita",
+   "que": "Palabra que dice que algo agrada mucho al mirarlo.",
+   "ejemplo": "La flor es muy [bonita].",
+   "dibujos": [
+    "🌸"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "nom1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer nombres de lugares",
+   "pregunta": "¿Cuál palabra nombra un lugar?",
+   "opciones": [
+    {
+     "texto": "La pelota",
+     "dibujos": [
+      "⚽"
+     ]
+    },
+    {
+     "texto": "La escuela",
+     "dibujos": [
+      "🏫"
+     ]
+    },
+    {
+     "texto": "El perro",
+     "dibujos": [
+      "🐕"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en el sitio adonde vas a estudiar.",
+   "explica": "La escuela es un lugar donde los niños estudian."
+  },
+  {
+   "id": "nom2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar nombres de cosas",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "⚽"
+   ],
+   "piezas": [
+    "pe",
+    "lo",
+    "ta"
+   ],
+   "pista": "Di el nombre despacio y escucha sus tres partes.",
+   "explica": "Es un objeto redondo que sirve para jugar."
+  },
+  {
+   "id": "nom3",
+   "tipo": "escoger",
+   "habilidad": "Escribir nombres propios",
+   "pregunta": "¿Qué oración tiene bien el nombre propio?",
+   "dibujos": [
+    "🐈"
+   ],
+   "opciones": [
+    {
+     "texto": "Mi gata se llama Luna."
+    },
+    {
+     "texto": "Mi gata se llama luna."
+    },
+    {
+     "texto": "Mi Gata se llama luna."
+    }
+   ],
+   "correcta": 0,
+   "pista": "El nombre de tu mascota lleva mayúscula inicial.",
+   "explica": "Los nombres propios siempre empiezan con letra mayúscula."
+  },
+  {
+   "id": "nom4",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar nombres de lugares",
+   "pregunta": "Arma el nombre del dibujo.",
+   "dibujos": [
+    "🏫"
+   ],
+   "piezas": [
+    "es",
+    "cue",
+    "la"
+   ],
+   "pista": "Piensa en el sitio donde aprendes con tu profe.",
+   "explica": "Es el lugar adonde vas a estudiar cada día."
+  },
+  {
+   "id": "nom5",
+   "tipo": "unir",
+   "habilidad": "Describir con cualidades",
+   "pregunta": "Une cada dibujo con cómo es.",
+   "parejas": [
+    {
+     "a": "El ratón",
+     "dibujo": "🐁",
+     "b": "es pequeño."
+    },
+    {
+     "a": "El helado",
+     "dibujo": "🍦",
+     "b": "está frío."
+    },
+    {
+     "a": "La sopa",
+     "dibujo": "🍲",
+     "b": "está caliente."
+    }
+   ],
+   "pista": "Fíjate en el tamaño o en la temperatura.",
+   "explica": "Cada palabra describe una cualidad propia de cada uno."
+  },
+  {
+   "id": "nom6",
+   "tipo": "completar",
+   "habilidad": "Describir animales correctamente",
+   "pregunta": "Completa la oración con la palabra correcta.",
+   "frase": "La tortuga camina despacio; es muy ___.",
+   "dibujos": [
+    "🐢"
+   ],
+   "opciones": [
+    {
+     "texto": "rápida"
+    },
+    {
+     "texto": "lenta"
+    },
+    {
+     "texto": "fría"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca la palabra que significa ir sin prisa.",
+   "explica": "Quien camina despacio se describe con la palabra lenta."
+  },
+  {
+   "id": "nom7",
+   "tipo": "completar",
+   "habilidad": "Elegir palabras que describen",
+   "pregunta": "Completa con una palabra que describe al perro.",
+   "frase": "Mi perro es peludo, suave y ___.",
+   "dibujos": [
+    "🐶"
+   ],
+   "opciones": [
+    {
+     "texto": "escuela"
+    },
+    {
+     "texto": "pelota"
+    },
+    {
+     "texto": "juguetón"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Necesitas una cualidad, no un lugar ni un objeto.",
+   "explica": "Juguetón dice cómo es el perro; los otros son nombres."
+  },
+  {
+   "id": "nom8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una oración descriptiva",
+   "pregunta": "Ordena las palabras para formar la oración.",
+   "dibujos": [
+    "🐈"
+   ],
+   "piezas": [
+    "La",
+    "gata",
+    "Luna",
+    "es",
+    "bonita."
+   ],
+   "pista": "Empieza con el artículo y termina en el punto.",
+   "explica": "Primero va quién es, luego su nombre y cómo es."
+  }
+ ]
+}

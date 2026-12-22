@@ -1,0 +1,267 @@
+{
+ "tema": "quehaces",
+ "palabras": [
+  {
+   "palabra": "sweep",
+   "que": "Significa barrer.",
+   "ejemplo": "I [sweep] the floor.",
+   "ejemploEs": "Barro el piso.",
+   "dibujos": [
+    "🧹"
+   ]
+  },
+  {
+   "palabra": "clean",
+   "que": "Significa limpiar.",
+   "ejemplo": "We [clean] the windows.",
+   "ejemploEs": "Limpiamos las ventanas.",
+   "dibujos": [
+    "🧽",
+    "🪟"
+   ]
+  },
+  {
+   "palabra": "dust",
+   "que": "Significa quitar el polvo.",
+   "ejemplo": "I [dust] the shelf.",
+   "ejemploEs": "Quito el polvo del estante.",
+   "dibujos": [
+    "🧽",
+    "📚"
+   ]
+  },
+  {
+   "palabra": "throw away",
+   "que": "Significa botar algo a la basura.",
+   "ejemplo": "[Throw away] the old paper.",
+   "ejemploEs": "Bota el papel viejo.",
+   "dibujos": [
+    "🗑",
+    "📄"
+   ]
+  },
+  {
+   "palabra": "study",
+   "que": "Significa estudiar.",
+   "ejemplo": "I [study] in my room.",
+   "ejemploEs": "Estudio en mi cuarto.",
+   "dibujos": [
+    "📚",
+    "🛏"
+   ]
+  },
+  {
+   "palabra": "cook",
+   "que": "Significa cocinar.",
+   "ejemplo": "My dad can [cook] rice.",
+   "ejemploEs": "Mi papá sabe cocinar arroz.",
+   "dibujos": [
+    "👨",
+    "🍚"
+   ]
+  },
+  {
+   "palabra": "classroom",
+   "que": "Es el salón de clase.",
+   "ejemplo": "This is our [classroom].",
+   "ejemploEs": "Este es nuestro salón.",
+   "dibujos": [
+    "🏫"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "quehaces-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer barrer",
+   "pregunta": "¿Cuál es «sweep»?",
+   "opciones": [
+    {
+     "texto": "Sweep",
+     "dibujos": [
+      "🧹"
+     ]
+    },
+    {
+     "texto": "Cook",
+     "dibujos": [
+      "🍳"
+     ]
+    },
+    {
+     "texto": "Study",
+     "dibujos": [
+      "📚"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Se hace con una escoba.",
+   "explica": "Sweep es barrer."
+  },
+  {
+   "id": "quehaces-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer cocinar",
+   "pregunta": "¿Cuál es «cook»?",
+   "opciones": [
+    {
+     "texto": "Dust",
+     "dibujos": [
+      "🧽"
+     ]
+    },
+    {
+     "texto": "Throw away",
+     "dibujos": [
+      "🗑"
+     ]
+    },
+    {
+     "texto": "Cook",
+     "dibujos": [
+      "🍳"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Se hace en la estufa.",
+   "explica": "Cook es cocinar."
+  },
+  {
+   "id": "quehaces-3",
+   "tipo": "completar",
+   "habilidad": "Decir qué haces",
+   "pregunta": "Completa: tienes la escoba en la mano.",
+   "dibujos": [
+    "🧹"
+   ],
+   "frase": "I am ___ the classroom.",
+   "opciones": [
+    {
+     "texto": "sweep"
+    },
+    {
+     "texto": "sweeping"
+    },
+    {
+     "texto": "sweeps"
+    }
+   ],
+   "correcta": 1,
+   "pista": "La acción en curso termina en «ing».",
+   "explica": "I am sweeping: estoy barriendo."
+  },
+  {
+   "id": "quehaces-4",
+   "tipo": "completar",
+   "habilidad": "Usar am, is, are",
+   "pregunta": "Completa sobre un niño que limpia.",
+   "dibujos": [
+    "👦",
+    "🧽"
+   ],
+   "frase": "He ___ cleaning the river.",
+   "opciones": [
+    {
+     "texto": "is"
+    },
+    {
+     "texto": "am"
+    },
+    {
+     "texto": "are"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Con «he» va una forma especial.",
+   "explica": "Con he se usa is."
+  },
+  {
+   "id": "quehaces-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar dust",
+   "pregunta": "Arma la palabra para «quitar el polvo».",
+   "dibujos": [
+    "🧽"
+   ],
+   "piezas": [
+    "d",
+    "u",
+    "s",
+    "t"
+   ],
+   "junto": true,
+   "pista": "Empieza como «dog».",
+   "explica": "Dust es quitar el polvo."
+  },
+  {
+   "id": "quehaces-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar una negación",
+   "pregunta": "Ordena: «No estoy cocinando».",
+   "dibujos": [
+    "🍳",
+    "❌"
+   ],
+   "piezas": [
+    "I",
+    "am",
+    "not",
+    "cooking."
+   ],
+   "pista": "«Not» va justo después de «am».",
+   "explica": "I am not cooking."
+  },
+  {
+   "id": "quehaces-7",
+   "tipo": "unir",
+   "habilidad": "Unir acción y objeto",
+   "pregunta": "Une cada acción con lo que usa.",
+   "parejas": [
+    {
+     "a": "Sweeping",
+     "b": "A broom",
+     "dibujo": "🧹"
+    },
+    {
+     "a": "Cooking",
+     "b": "A pan",
+     "dibujo": "🍳"
+    },
+    {
+     "a": "Studying",
+     "b": "A book",
+     "dibujo": "📚"
+    }
+   ],
+   "pista": "Piensa qué necesitas en cada una.",
+   "explica": "Cada tarea tiene su herramienta."
+  },
+  {
+   "id": "quehaces-8",
+   "tipo": "escoger",
+   "habilidad": "Responder una pregunta",
+   "pregunta": "«Are you studying?» Sí, estudias.",
+   "dibujos": [
+    "📚",
+    "👍"
+   ],
+   "opciones": [
+    {
+     "texto": "Yes, I do."
+    },
+    {
+     "texto": "Yes, I can."
+    },
+    {
+     "texto": "Yes, I am."
+    }
+   ],
+   "correcta": 2,
+   "pista": "La respuesta usa el mismo verbo «to be».",
+   "explica": "Yes, I am responde a Are you."
+  }
+ ]
+}

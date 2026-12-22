@@ -1,0 +1,276 @@
+{
+ "tema": "salud",
+ "palabras": [
+  {
+   "palabra": "headache",
+   "que": "Es el dolor de cabeza.",
+   "ejemplo": "I have a [headache].",
+   "ejemploEs": "Tengo dolor de cabeza.",
+   "dibujos": [
+    "🤕"
+   ]
+  },
+  {
+   "palabra": "obesity",
+   "que": "Es la obesidad, exceso de grasa en el cuerpo.",
+   "ejemplo": "Exercise helps prevent [obesity].",
+   "ejemploEs": "El ejercicio ayuda a prevenir la obesidad.",
+   "dibujos": [
+    "🏃",
+    "🤸"
+   ]
+  },
+  {
+   "palabra": "diabetes",
+   "que": "Es la diabetes, demasiada azúcar en la sangre.",
+   "ejemplo": "Too much sugar can cause [diabetes].",
+   "ejemploEs": "Demasiada azúcar puede causar diabetes.",
+   "dibujos": [
+    "🍬",
+    "🩸"
+   ]
+  },
+  {
+   "palabra": "heart problems",
+   "que": "Son los problemas del corazón.",
+   "ejemplo": "Fat can cause [heart problems].",
+   "ejemploEs": "La grasa puede causar problemas cardíacos.",
+   "dibujos": [
+    "🍟",
+    "🫀"
+   ]
+  },
+  {
+   "palabra": "fruit",
+   "que": "Es la fruta.",
+   "ejemplo": "I eat [fruit] every day.",
+   "ejemploEs": "Como fruta todos los días.",
+   "dibujos": [
+    "🍎",
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "vegetables",
+   "que": "Son las verduras.",
+   "ejemplo": "[Vegetables] are good for you.",
+   "ejemploEs": "Las verduras son buenas para ti.",
+   "dibujos": [
+    "🥕",
+    "🥦"
+   ]
+  },
+  {
+   "palabra": "water",
+   "que": "Es el agua.",
+   "ejemplo": "Drink [water], not soda.",
+   "ejemploEs": "Toma agua, no gaseosa.",
+   "dibujos": [
+    "💧",
+    "🚫",
+    "🥤"
+   ]
+  },
+  {
+   "palabra": "exercise",
+   "que": "Es el ejercicio, mover el cuerpo para estar sano.",
+   "ejemplo": "We do [exercise] in the park.",
+   "ejemploEs": "Hacemos ejercicio en el parque.",
+   "dibujos": [
+    "🤸",
+    "🌳"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "salud-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer verduras",
+   "pregunta": "¿Cuál es «vegetables»?",
+   "opciones": [
+    {
+     "texto": "Vegetables",
+     "dibujos": [
+      "🥕",
+      "🥦"
+     ]
+    },
+    {
+     "texto": "Fruit",
+     "dibujos": [
+      "🍎",
+      "🍌"
+     ]
+    },
+    {
+     "texto": "Water",
+     "dibujos": [
+      "💧"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en lo que va en la ensalada.",
+   "explica": "Vegetables son las verduras."
+  },
+  {
+   "id": "salud-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el corazón",
+   "pregunta": "¿Cuál es «heart problems»?",
+   "opciones": [
+    {
+     "texto": "Headache",
+     "dibujos": [
+      "🤕"
+     ]
+    },
+    {
+     "texto": "Exercise",
+     "dibujos": [
+      "🤸"
+     ]
+    },
+    {
+     "texto": "Heart problems",
+     "dibujos": [
+      "🫀"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Busca el órgano que late.",
+   "explica": "Heart significa corazón."
+  },
+  {
+   "id": "salud-3",
+   "tipo": "completar",
+   "habilidad": "Explicar la causa",
+   "pregunta": "Completa: falta la palabra que da razón.",
+   "frase": "Sugar is bad ___ it can cause diabetes.",
+   "opciones": [
+    {
+     "texto": "but"
+    },
+    {
+     "texto": "because"
+    },
+    {
+     "texto": "or"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Une el efecto con su motivo.",
+   "explica": "Because significa porque."
+  },
+  {
+   "id": "salud-4",
+   "tipo": "completar",
+   "habilidad": "Deletrear water",
+   "pregunta": "Completa la letra que falta en el deletreo.",
+   "dibujos": [
+    "💧"
+   ],
+   "frase": "W - A - ___ - E - R",
+   "opciones": [
+    {
+     "texto": "T"
+    },
+    {
+     "texto": "D"
+    },
+    {
+     "texto": "P"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Di la palabra despacio y escucha.",
+   "explica": "Water se deletrea W-A-T-E-R."
+  },
+  {
+   "id": "salud-5",
+   "tipo": "ordenar",
+   "habilidad": "Armar heart",
+   "pregunta": "Arma la palabra para «corazón».",
+   "dibujos": [
+    "🫀"
+   ],
+   "piezas": [
+    "he",
+    "ar",
+    "t"
+   ],
+   "junto": true,
+   "pista": "Empieza como «head».",
+   "explica": "Heart es corazón."
+  },
+  {
+   "id": "salud-6",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar el deletreo",
+   "pregunta": "Ordena: «¿Cómo se deletrea agua?».",
+   "dibujos": [
+    "🔤",
+    "💧"
+   ],
+   "piezas": [
+    "How",
+    "do you",
+    "spell",
+    "water?"
+   ],
+   "pista": "Las preguntas de modo empiezan con «How».",
+   "explica": "How do you spell water?"
+  },
+  {
+   "id": "salud-7",
+   "tipo": "unir",
+   "habilidad": "Unir causa y efecto",
+   "pregunta": "Une cada hábito con su resultado.",
+   "parejas": [
+    {
+     "a": "Too much sugar",
+     "b": "Diabetes",
+     "dibujo": "🍬"
+    },
+    {
+     "a": "Exercise",
+     "b": "Strong body",
+     "dibujo": "🤸"
+    },
+    {
+     "a": "Too much TV",
+     "b": "Tired eyes",
+     "dibujo": "📺"
+    }
+   ],
+   "pista": "Piensa qué le pasa al cuerpo.",
+   "explica": "Cada hábito tiene un efecto."
+  },
+  {
+   "id": "salud-8",
+   "tipo": "escoger",
+   "habilidad": "Dar un consejo sano",
+   "pregunta": "Me duele la cabeza por tanta gaseosa.",
+   "dibujos": [
+    "🤕",
+    "🥤"
+   ],
+   "opciones": [
+    {
+     "texto": "Drink more soda."
+    },
+    {
+     "texto": "You should eat candy."
+    },
+    {
+     "texto": "You should drink water."
+    }
+   ],
+   "correcta": 2,
+   "pista": "Elige la bebida más sana.",
+   "explica": "El agua es mejor que la gaseosa."
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "tema": "trazos",
+ "palabras": [
+  {
+   "palabra": "cuerpo",
+   "que": "Todo lo que eres por fuera: cabeza, brazos, manos y pies.",
+   "ejemplo": "Muevo mi [cuerpo] al bailar.",
+   "dibujos": [
+    "💃"
+   ]
+  },
+  {
+   "palabra": "trazo libre",
+   "que": "Raya que haces como quieres, moviendo la mano sin guía.",
+   "ejemplo": "Hago un [trazo libre] con mi crayola.",
+   "dibujos": [
+    "🖍"
+   ]
+  },
+  {
+   "palabra": "línea gruesa",
+   "que": "Una raya ancha, que se ve muy bien.",
+   "ejemplo": "La crayola pinta una [línea gruesa].",
+   "dibujos": [
+    "🖍"
+   ]
+  },
+  {
+   "palabra": "línea delgada",
+   "que": "Una raya finita y angosta.",
+   "ejemplo": "El lápiz hace una [línea delgada].",
+   "dibujos": [
+    "✏"
+   ]
+  },
+  {
+   "palabra": "huella",
+   "que": "La marca que queda al apoyar la mano o el pie.",
+   "ejemplo": "El perro deja su [huella].",
+   "dibujos": [
+    "🐕",
+    "🐾"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "trazos-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer la huella",
+   "pregunta": "¿Qué marca deja el perro al caminar?",
+   "dibujos": [
+    "🐕"
+   ],
+   "opciones": [
+    {
+     "voz": "Una flor",
+     "dibujos": [
+      "🌸"
+     ]
+    },
+    {
+     "voz": "Huellas de patas",
+     "dibujos": [
+      "🐾"
+     ]
+    },
+    {
+     "voz": "Una estrella",
+     "dibujos": [
+      "⭐"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa en sus patas sobre el barro.",
+   "explica": "Las patas dejan marcas en el piso."
+  },
+  {
+   "id": "trazos-2",
+   "tipo": "escoger",
+   "habilidad": "Partes del cuerpo",
+   "pregunta": "¿Con qué parte del cuerpo aplaudes?",
+   "opciones": [
+    {
+     "voz": "Las orejas",
+     "dibujos": [
+      "👂"
+     ]
+    },
+    {
+     "voz": "La nariz",
+     "dibujos": [
+      "👃"
+     ]
+    },
+    {
+     "voz": "Las manos",
+     "dibujos": [
+      "👏"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Aplaude y mira lo que se mueve.",
+   "explica": "Al aplaudir chocan las dos manos."
+  },
+  {
+   "id": "trazos-3",
+   "tipo": "escoger",
+   "habilidad": "Elegir trazo grueso",
+   "pregunta": "¿Con cuál haces la línea más gruesa?",
+   "opciones": [
+    {
+     "voz": "La crayola",
+     "dibujos": [
+      "🖍"
+     ]
+    },
+    {
+     "voz": "El lápiz",
+     "dibujos": [
+      "✏"
+     ]
+    },
+    {
+     "voz": "El esfero",
+     "dibujos": [
+      "🖊"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca la punta más ancha.",
+   "explica": "La crayola tiene punta ancha y gorda."
+  },
+  {
+   "id": "trazos-4",
+   "tipo": "escoger",
+   "habilidad": "Trazo de olas",
+   "pregunta": "¿Cuál dibujo sube y baja como ondas?",
+   "opciones": [
+    {
+     "voz": "Una regla derecha",
+     "dibujos": [
+      "📏"
+     ]
+    },
+    {
+     "voz": "Las olas del agua",
+     "dibujos": [
+      "🌊"
+     ]
+    },
+    {
+     "voz": "Una caja cuadrada",
+     "dibujos": [
+      "📦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Mueve tu brazo como el mar.",
+   "explica": "Las olas suben y bajan en curvas."
+  },
+  {
+   "id": "trazos-5",
+   "tipo": "unir",
+   "habilidad": "Relacionar acción y cuerpo",
+   "pregunta": "Une cada acción con su parte.",
+   "parejas": [
+    {
+     "a": "Caminar",
+     "dibujo": "🚶",
+     "b": "Los pies",
+     "dibujoB": "👣"
+    },
+    {
+     "a": "Mirar",
+     "dibujo": "🖼",
+     "b": "Los ojos",
+     "dibujoB": "👀"
+    },
+    {
+     "a": "Escuchar",
+     "dibujo": "🎵",
+     "b": "Las orejas",
+     "dibujoB": "👂"
+    }
+   ],
+   "pista": "Haz cada acción y siente tu cuerpo.",
+   "explica": "Cada parte del cuerpo nos ayuda en algo."
+  },
+  {
+   "id": "trazos-6",
+   "tipo": "escoger",
+   "habilidad": "Estirar el cuerpo",
+   "pregunta": "Vas a ser un árbol alto. ¿Cómo?",
+   "dibujos": [
+    "🌳"
+   ],
+   "opciones": [
+    {
+     "voz": "Sentado en una silla",
+     "dibujos": [
+      "🪑"
+     ]
+    },
+    {
+     "voz": "Acostado a dormir",
+     "dibujos": [
+      "😴",
+      "🛏"
+     ]
+    },
+    {
+     "voz": "De pie con brazos arriba",
+     "dibujos": [
+      "🙌",
+      "🧍"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Los árboles crecen hacia el cielo.",
+   "explica": "Con brazos arriba tu cuerpo se ve alto."
+  },
+  {
+   "id": "trazos-7",
+   "tipo": "escoger",
+   "habilidad": "Identificar la mano",
+   "pregunta": "¿Cuál es el dibujo de una mano abierta?",
+   "opciones": [
+    {
+     "voz": "Mano abierta",
+     "dibujos": [
+      "🖐"
+     ]
+    },
+    {
+     "voz": "Puño cerrado",
+     "dibujos": [
+      "👊"
+     ]
+    },
+    {
+     "voz": "Un pie",
+     "dibujos": [
+      "🦶"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca los cinco dedos separados.",
+   "explica": "La mano abierta muestra sus cinco dedos."
+  },
+  {
+   "id": "trazos-8",
+   "tipo": "unir",
+   "habilidad": "Unir quién deja huella",
+   "pregunta": "Une cada uno con su huella.",
+   "parejas": [
+    {
+     "a": "El perro",
+     "dibujo": "🐕",
+     "b": "Huella de patas",
+     "dibujoB": "🐾"
+    },
+    {
+     "a": "La niña",
+     "dibujo": "👧",
+     "b": "Huella de pies",
+     "dibujoB": "👣"
+    },
+    {
+     "a": "El carro",
+     "dibujo": "🚗",
+     "b": "Marca de llanta",
+     "dibujoB": "🛞"
+    }
+   ],
+   "pista": "Piensa con qué toca el piso cada uno.",
+   "explica": "Cada uno marca el piso con algo distinto."
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "tema": "colores",
+ "palabras": [
+  {
+   "palabra": "amarillo",
+   "que": "El color del banano maduro y del sol pintado.",
+   "ejemplo": "El banano es [amarillo].",
+   "dibujos": [
+    "🍌"
+   ]
+  },
+  {
+   "palabra": "azul",
+   "que": "El color del cielo en un día despejado.",
+   "ejemplo": "Pinto el círculo de [azul].",
+   "dibujos": [
+    "🔵"
+   ]
+  },
+  {
+   "palabra": "rojo",
+   "que": "El color de la fresa y del corazón pintado.",
+   "ejemplo": "La fresa es de color [rojo].",
+   "dibujos": [
+    "🍓"
+   ]
+  },
+  {
+   "palabra": "verde",
+   "que": "El color de las hojas y de la rana.",
+   "ejemplo": "La hoja es [verde].",
+   "dibujos": [
+    "🍃"
+   ]
+  },
+  {
+   "palabra": "mezcla",
+   "que": "Lo que sale cuando juntas dos cosas y las revuelves.",
+   "ejemplo": "La [mezcla] de amarillo y azul da verde.",
+   "dibujos": [
+    "🟡",
+    "🔵",
+    "🟢"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "colore-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el amarillo",
+   "pregunta": "¿Cuál fruta es amarilla?",
+   "opciones": [
+    {
+     "voz": "La fresa",
+     "dibujos": [
+      "🍓"
+     ]
+    },
+    {
+     "voz": "El banano",
+     "dibujos": [
+      "🍌"
+     ]
+    },
+    {
+     "voz": "Las uvas moradas",
+     "dibujos": [
+      "🍇"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Busca el color del sol.",
+   "explica": "El banano maduro es amarillo."
+  },
+  {
+   "id": "colore-2",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el rojo",
+   "pregunta": "¿Cuál cosa es de color rojo?",
+   "opciones": [
+    {
+     "voz": "La hoja",
+     "dibujos": [
+      "🍃"
+     ]
+    },
+    {
+     "voz": "El limón amarillo",
+     "dibujos": [
+      "🍋"
+     ]
+    },
+    {
+     "voz": "La manzana",
+     "dibujos": [
+      "🍎"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Piensa en el color de la fresa.",
+   "explica": "Esta manzana es roja."
+  },
+  {
+   "id": "colore-3",
+   "tipo": "escoger",
+   "habilidad": "Reconocer el azul",
+   "pregunta": "¿Cuál círculo es azul?",
+   "opciones": [
+    {
+     "voz": "Círculo azul",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "voz": "Círculo rojo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "Círculo amarillo",
+     "dibujos": [
+      "🟡"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es del color del cielo despejado.",
+   "explica": "Ese círculo tiene el color del cielo."
+  },
+  {
+   "id": "colore-4",
+   "tipo": "escoger",
+   "habilidad": "Agrupar por color",
+   "pregunta": "¿Cuál va con el tomate rojo?",
+   "dibujos": [
+    "🍅"
+   ],
+   "opciones": [
+    {
+     "voz": "El banano",
+     "dibujos": [
+      "🍌"
+     ]
+    },
+    {
+     "voz": "La fresa",
+     "dibujos": [
+      "🍓"
+     ]
+    },
+    {
+     "voz": "El brócoli",
+     "dibujos": [
+      "🥦"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Fíjate en el color del tomate.",
+   "explica": "La fresa y el tomate son rojos."
+  },
+  {
+   "id": "colore-5",
+   "tipo": "unir",
+   "habilidad": "Unir fruta y color",
+   "pregunta": "Une cada cosa con su color.",
+   "parejas": [
+    {
+     "a": "La zanahoria",
+     "dibujo": "🥕",
+     "b": "Naranja",
+     "dibujoB": "🟠"
+    },
+    {
+     "a": "El brócoli",
+     "dibujo": "🥦",
+     "b": "Verde",
+     "dibujoB": "🟢"
+    },
+    {
+     "a": "El banano",
+     "dibujo": "🍌",
+     "b": "Amarillo",
+     "dibujoB": "🟡"
+    }
+   ],
+   "pista": "Mira bien el color de cada alimento.",
+   "explica": "Cada alimento tiene su propio color."
+  },
+  {
+   "id": "colore-6",
+   "tipo": "escoger",
+   "habilidad": "Mezclar dos colores",
+   "pregunta": "Juntas amarillo y azul. ¿Qué sale?",
+   "dibujos": [
+    "🟡",
+    "🔵"
+   ],
+   "opciones": [
+    {
+     "voz": "Rojo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "Morado",
+     "dibujos": [
+      "🟣"
+     ]
+    },
+    {
+     "voz": "Verde",
+     "dibujos": [
+      "🟢"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Es el color de las hojas.",
+   "explica": "Amarillo con azul forman verde."
+  },
+  {
+   "id": "colore-7",
+   "tipo": "escoger",
+   "habilidad": "Mezcla naranja",
+   "pregunta": "Juntas rojo y amarillo. ¿Qué sale?",
+   "dibujos": [
+    "🔴",
+    "🟡"
+   ],
+   "opciones": [
+    {
+     "voz": "Naranja",
+     "dibujos": [
+      "🟠"
+     ]
+    },
+    {
+     "voz": "Azul",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "voz": "Verde",
+     "dibujos": [
+      "🟢"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Es el color de la zanahoria.",
+   "explica": "Rojo con amarillo forman naranja."
+  },
+  {
+   "id": "colore-8",
+   "tipo": "unir",
+   "habilidad": "Unir colores iguales",
+   "pregunta": "Une las cosas del mismo color.",
+   "parejas": [
+    {
+     "a": "El sol pintado",
+     "dibujo": "🟡",
+     "b": "El limón amarillo",
+     "dibujoB": "🍋"
+    },
+    {
+     "a": "La fresa",
+     "dibujo": "🍓",
+     "b": "El corazón rojo",
+     "dibujoB": "❤"
+    },
+    {
+     "a": "La rana",
+     "dibujo": "🐸",
+     "b": "El árbol",
+     "dibujoB": "🌳"
+    }
+   ],
+   "pista": "Compara los colores de cada pareja.",
+   "explica": "Las parejas comparten el mismo color."
+  }
+ ]
+}

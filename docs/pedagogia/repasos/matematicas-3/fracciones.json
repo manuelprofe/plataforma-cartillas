@@ -1,0 +1,247 @@
+{
+ "tema": "fracciones",
+ "palabras": [
+  {
+   "palabra": "medio",
+   "que": "Una de dos partes iguales de algo.",
+   "ejemplo": "Me como [un medio] de pizza.",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "tercio",
+   "que": "Una de tres partes iguales de algo.",
+   "ejemplo": "Tengo [un tercio] de chocolate.",
+   "dibujos": [
+    "🍫"
+   ]
+  },
+  {
+   "palabra": "cuarto",
+   "que": "Una de cuatro partes iguales de algo.",
+   "ejemplo": "Tomo [un cuarto] de torta.",
+   "dibujos": [
+    "🍰"
+   ]
+  },
+  {
+   "palabra": "octavo",
+   "que": "Una de ocho partes iguales de algo.",
+   "ejemplo": "Sirvo [un octavo] de pizza.",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "partes iguales",
+   "que": "Trozos del mismo tamaño de un entero.",
+   "ejemplo": "El pan tiene [partes iguales].",
+   "dibujos": [
+    "🍞"
+   ]
+  },
+  {
+   "palabra": "fracción",
+   "que": "Número que cuenta partes iguales de un entero.",
+   "ejemplo": "Comer [una parte de cuatro] es fracción.",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "la mitad",
+   "que": "Lo que toca al partir en dos grupos iguales.",
+   "ejemplo": "[La mitad] de 2 manzanas es 1.",
+   "dibujos": [
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "medio peso",
+   "que": "Cada una de las dos mitades de un peso.",
+   "ejemplo": "Dos [medios pesos] forman un peso.",
+   "dibujos": [
+    "🪙",
+    "🪙"
+   ]
+  },
+  {
+   "palabra": "mayor",
+   "que": "Que tiene más tamaño que otro.",
+   "ejemplo": "Un medio es [mayor] que un cuarto.",
+   "dibujos": [
+    "🍕"
+   ]
+  },
+  {
+   "palabra": "menor",
+   "que": "Que tiene menos tamaño que otro.",
+   "ejemplo": "Un octavo es [menor] que un medio.",
+   "dibujos": [
+    "🍕"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "fracc-1",
+   "tipo": "escoger",
+   "habilidad": "Reconocer un medio",
+   "pregunta": "¿Cómo se escribe un medio?",
+   "dibujos": [
+    "🍕"
+   ],
+   "opciones": [
+    {
+     "texto": "2/1"
+    },
+    {
+     "texto": "1/4"
+    },
+    {
+     "texto": "1/2"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Una parte de dos partes iguales.",
+   "explica": "Arriba va 1 y abajo 2."
+  },
+  {
+   "id": "fracc-2",
+   "tipo": "escoger",
+   "habilidad": "Leer tres cuartos",
+   "pregunta": "¿Qué fracción es tres cuartos?",
+   "opciones": [
+    {
+     "texto": "3/4"
+    },
+    {
+     "texto": "4/3"
+    },
+    {
+     "texto": "1/3"
+    }
+   ],
+   "correcta": 0,
+   "pista": "El de arriba cuenta las partes tomadas.",
+   "explica": "Tres partes de cuatro iguales."
+  },
+  {
+   "id": "fracc-3",
+   "tipo": "completar",
+   "habilidad": "Fracción de una colección",
+   "pregunta": "¿Cuánto es la mitad de 10 manzanas?",
+   "frase": "La mitad de 10 manzanas son ___.",
+   "opciones": [
+    {
+     "texto": "2"
+    },
+    {
+     "texto": "8"
+    },
+    {
+     "texto": "5"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Reparte las diez en dos grupos iguales.",
+   "explica": "5 y 5 forman 10."
+  },
+  {
+   "id": "fracc-4",
+   "tipo": "escoger",
+   "habilidad": "Comparar fracciones",
+   "pregunta": "¿Cuál pedazo de pizza es mayor?",
+   "dibujos": [
+    "🍕"
+   ],
+   "opciones": [
+    {
+     "texto": "1/4"
+    },
+    {
+     "texto": "1/2"
+    },
+    {
+     "texto": "1/8"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Entre menos partes, más grande cada una.",
+   "explica": "Un medio es la parte más grande."
+  },
+  {
+   "id": "fracc-5",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de partes",
+   "pregunta": "Arma la parte de cuatro.",
+   "dibujos": [
+    "🍰"
+   ],
+   "piezas": [
+    "cuar",
+    "to"
+   ],
+   "pista": "La tomas al partir en cuatro.",
+   "explica": "Es una de cuatro partes iguales."
+  },
+  {
+   "id": "fracc-6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabra de ocho",
+   "pregunta": "Arma la parte de ocho.",
+   "dibujos": [
+    "🍕"
+   ],
+   "piezas": [
+    "oc",
+    "ta",
+    "vo"
+   ],
+   "pista": "La obtienes partiendo en ocho.",
+   "explica": "Es una de ocho partes iguales."
+  },
+  {
+   "id": "fracc-7",
+   "tipo": "unir",
+   "habilidad": "Unir fracción y medida",
+   "pregunta": "Une cada medida con su valor.",
+   "parejas": [
+    {
+     "a": "Medio kilo",
+     "b": "500 gramos"
+    },
+    {
+     "a": "Un cuarto de hora",
+     "b": "15 minutos"
+    },
+    {
+     "a": "Medio metro",
+     "b": "50 centímetros"
+    }
+   ],
+   "pista": "Piensa en partir el kilo y la hora.",
+   "explica": "Cada fracción es parte de un entero."
+  },
+  {
+   "id": "fracc-8",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar fracciones",
+   "pregunta": "Ordena de menor a mayor las partes.",
+   "dibujos": [
+    "🍕"
+   ],
+   "piezas": [
+    "1/8",
+    "1/4",
+    "1/2"
+   ],
+   "pista": "Entre más partes, más pequeña es cada una.",
+   "explica": "Octavo, cuarto y medio van creciendo."
+  }
+ ]
+}

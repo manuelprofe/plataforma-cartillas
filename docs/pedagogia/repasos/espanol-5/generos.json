@@ -1,0 +1,273 @@
+{
+ "tema": "generos",
+ "palabras": [
+  {
+   "palabra": "narrativo",
+   "que": "Grupo de textos donde una voz cuenta hechos de personajes.",
+   "ejemplo": "[Un zorro encontró un pan en el bosque.]",
+   "dibujos": [
+    "🦊",
+    "🍞",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "lírico",
+   "que": "Grupo de textos en líneas cortas que expresan sentimientos profundos.",
+   "ejemplo": "[Luna de mi casa, brillas como una estrella.]",
+   "dibujos": [
+    "🌙",
+    "🏠",
+    "⭐"
+   ]
+  },
+  {
+   "palabra": "dramático",
+   "que": "Grupo de textos escritos con diálogos para actuar en escena.",
+   "ejemplo": "[ANA: (feliz) ¡Traje una torta!]",
+   "dibujos": [
+    "👧",
+    "😄",
+    "🎂"
+   ]
+  },
+  {
+   "palabra": "verso",
+   "que": "Es cada línea corta que forma parte de un poema.",
+   "ejemplo": "[Canta el gallo,] / sale el sol.",
+   "dibujos": [
+    "🐓",
+    "🌞"
+   ]
+  },
+  {
+   "palabra": "estrofa",
+   "que": "Es un grupo de versos reunidos dentro de un poema.",
+   "ejemplo": "[Sale el sol, / brilla la flor.]",
+   "dibujos": [
+    "🌞",
+    "🌸"
+   ]
+  },
+  {
+   "palabra": "diálogo",
+   "que": "Conversación entre dos o más personajes que se turnan para hablar.",
+   "ejemplo": "[LUIS: ¿Comes manzana? ANA: ¡Sí!]",
+   "dibujos": [
+    "👦",
+    "🍎",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "narrador",
+   "que": "Es la voz que cuenta los hechos de una historia.",
+   "ejemplo": "[Una voz contó] que el pato nadó.",
+   "dibujos": [
+    "🗣",
+    "🦆",
+    "🌊"
+   ]
+  },
+  {
+   "palabra": "emoción",
+   "que": "Sentimiento fuerte como alegría, miedo o tristeza que vive alguien.",
+   "ejemplo": "La canción de la luna me dio [alegría].",
+   "dibujos": [
+    "🎶",
+    "🌙",
+    "😄"
+   ]
+  },
+  {
+   "palabra": "género",
+   "que": "Es cada gran grupo que clasifica los textos según su forma.",
+   "ejemplo": "[Cuento, poema y teatro] son tres formas.",
+   "dibujos": [
+    "📖",
+    "📜",
+    "🎭"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "gen1",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Reconocer palabras líricas",
+   "pregunta": "Arma el nombre del texto en versos.",
+   "dibujos": [
+    "📜",
+    "❤"
+   ],
+   "piezas": [
+    "po",
+    "e",
+    "ma"
+   ],
+   "pista": "Se escribe en líneas cortas con mucha emoción.",
+   "explica": "Es un texto lírico escrito en versos con sentimientos."
+  },
+  {
+   "id": "gen2",
+   "tipo": "escoger",
+   "habilidad": "Identificar género lírico",
+   "pregunta": "¿De qué género es este texto?",
+   "frase": "Luna de mi barrio, plata en el tejado.",
+   "dibujos": [
+    "🌙",
+    "🏘"
+   ],
+   "opciones": [
+    {
+     "texto": "Narrativo"
+    },
+    {
+     "texto": "Lírico"
+    },
+    {
+     "texto": "Dramático"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Fíjate si tiene versos que expresan belleza.",
+   "explica": "Es lírico porque usa versos para expresar sentimientos."
+  },
+  {
+   "id": "gen3",
+   "tipo": "escoger",
+   "habilidad": "Identificar género narrativo",
+   "pregunta": "¿A qué género pertenece este texto?",
+   "frase": "Ayer un perro bajó la loma y entró.",
+   "dibujos": [
+    "🐕",
+    "🏔"
+   ],
+   "opciones": [
+    {
+     "texto": "Narrativo"
+    },
+    {
+     "texto": "Lírico"
+    },
+    {
+     "texto": "Dramático"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa si alguien cuenta hechos que pasaron.",
+   "explica": "Es narrativo porque un narrador cuenta hechos que ocurrieron."
+  },
+  {
+   "id": "gen4",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Reconocer partes del poema",
+   "pregunta": "Arma cómo se llama el grupo de versos.",
+   "dibujos": [
+    "📜",
+    "📝"
+   ],
+   "piezas": [
+    "es",
+    "tro",
+    "fa"
+   ],
+   "pista": "Reúne varias líneas cortas dentro de un poema.",
+   "explica": "Es un conjunto de versos agrupados en un poema."
+  },
+  {
+   "id": "gen5",
+   "tipo": "completar",
+   "habilidad": "Distinguir género dramático",
+   "pregunta": "Completa con el género de este texto.",
+   "frase": "ANA: (riendo) ¡Hola! Es un texto ___.",
+   "dibujos": [
+    "👧",
+    "😄"
+   ],
+   "opciones": [
+    {
+     "texto": "lírico"
+    },
+    {
+     "texto": "narrativo"
+    },
+    {
+     "texto": "dramático"
+    }
+   ],
+   "correcta": 2,
+   "pista": "Trae el nombre del personaje y cómo actúa.",
+   "explica": "Es dramático porque usa diálogos y gestos para actuar."
+  },
+  {
+   "id": "gen6",
+   "tipo": "unir",
+   "habilidad": "Relacionar géneros y rasgos",
+   "pregunta": "Une cada género con lo que usa.",
+   "parejas": [
+    {
+     "a": "Narrativo",
+     "dibujo": "📖",
+     "b": "Narrador y hechos"
+    },
+    {
+     "a": "Lírico",
+     "dibujo": "📜",
+     "b": "Versos y emoción"
+    },
+    {
+     "a": "Dramático",
+     "dibujo": "🎭",
+     "b": "Diálogo y escena"
+    }
+   ],
+   "pista": "Recuerda qué distingue un cuento, poema y obra.",
+   "explica": "Cada género se reconoce por su forma de escribirse."
+  },
+  {
+   "id": "gen7",
+   "tipo": "ordenar",
+   "habilidad": "Explicar por qué clasificar",
+   "pregunta": "Ordena la explicación sobre el cuento.",
+   "dibujos": [
+    "📖"
+   ],
+   "piezas": [
+    "Es",
+    "narrativo",
+    "porque",
+    "cuenta",
+    "hechos."
+   ],
+   "pista": "Empieza con el verbo y luego nombra el género.",
+   "explica": "Clasificas un texto explicando los rasgos que observas."
+  },
+  {
+   "id": "gen8",
+   "tipo": "escoger",
+   "habilidad": "Comparar poemas y obras",
+   "pregunta": "¿Qué trae una obra y no un poema?",
+   "dibujos": [
+    "🎭",
+    "📜"
+   ],
+   "opciones": [
+    {
+     "texto": "Versos con rima"
+    },
+    {
+     "texto": "Acotaciones para actuar"
+    },
+    {
+     "texto": "Palabras con emoción"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Piensa qué indicaciones guían los gestos en escena.",
+   "explica": "Las obras incluyen acotaciones para indicar gestos y movimientos."
+  }
+ ]
+}

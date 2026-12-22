@@ -1,0 +1,310 @@
+{
+ "tema": "historieta",
+ "palabras": [
+  {
+   "palabra": "historieta",
+   "que": "Es un relato contado con dibujos en cuadros y pocas palabras.",
+   "ejemplo": "El niño lee una [historieta] de un gato.",
+   "dibujos": [
+    "👦",
+    "📖",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "viñeta",
+   "que": "Es cada cuadro dibujado que muestra un momento del relato.",
+   "ejemplo": "En la primera [viñeta] corre un perro.",
+   "dibujos": [
+    "🖼",
+    "🐕"
+   ]
+  },
+  {
+   "palabra": "globo",
+   "que": "Es la figura redondeada donde se escribe lo que alguien habla.",
+   "ejemplo": "El [globo] muestra el saludo de la niña.",
+   "dibujos": [
+    "💬",
+    "👋",
+    "👧"
+   ]
+  },
+  {
+   "palabra": "pensamiento",
+   "que": "Es la nube dibujada que muestra las ideas de un personaje.",
+   "ejemplo": "La nube de [pensamiento] muestra una manzana.",
+   "dibujos": [
+    "💭",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "¡pum!",
+   "que": "Es una palabra que imita el ruido fuerte de un golpe.",
+   "ejemplo": "La pelota cayó y sonó [¡pum!] en casa.",
+   "dibujos": [
+    "⚽",
+    "💥",
+    "🏠"
+   ]
+  },
+  {
+   "palabra": "texto",
+   "que": "Son las palabras escritas que acompañan el dibujo para explicar algo.",
+   "ejemplo": "El [texto] del cuaderno habla de un árbol.",
+   "dibujos": [
+    "📝",
+    "📓",
+    "🌳"
+   ]
+  },
+  {
+   "palabra": "afiche",
+   "que": "Es un cartel grande con dibujo y letras para avisar algo.",
+   "ejemplo": "El [afiche] invita a la feria del colegio.",
+   "dibujos": [
+    "🪧",
+    "🎪",
+    "🏫"
+   ]
+  },
+  {
+   "palabra": "fotografía",
+   "que": "Es una imagen real que se toma usando una cámara.",
+   "ejemplo": "Tomé una [fotografía] de la mariposa.",
+   "dibujos": [
+    "📷",
+    "🦋"
+   ]
+  },
+  {
+   "palabra": "canción",
+   "que": "Es una pieza musical con letra que entonas con ritmo.",
+   "ejemplo": "Cantamos una [canción] alegre con la guitarra.",
+   "dibujos": [
+    "🎤",
+    "🎶",
+    "🎸"
+   ]
+  },
+  {
+   "palabra": "mochila arhuaca",
+   "que": "Es un bolso tejido en Colombia cuyos dibujos cuentan historias.",
+   "ejemplo": "Tejen la [mochila arhuaca] con lana en Colombia.",
+   "dibujos": [
+    "👜",
+    "🧶",
+    "🇨🇴"
+   ]
+  },
+  {
+   "palabra": "baile",
+   "que": "Es una expresión artística donde el cuerpo se mueve con música.",
+   "ejemplo": "El [baile] alegra la fiesta con tambores.",
+   "dibujos": [
+    "💃",
+    "🎉",
+    "🥁"
+   ]
+  },
+  {
+   "palabra": "color",
+   "que": "Es el tono brillante que da vida y alegría a un dibujo.",
+   "ejemplo": "Pinto el arcoíris con mucho [color].",
+   "dibujos": [
+    "🖍",
+    "🌈",
+    "🎨"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "his1",
+   "tipo": "escoger",
+   "habilidad": "Identificar el globo hablado",
+   "pregunta": "¿Dónde escribes lo que dice un personaje?",
+   "dibujos": [
+    "👧",
+    "🗣"
+   ],
+   "opciones": [
+    {
+     "texto": "En el globo",
+     "dibujos": [
+      "💬"
+     ]
+    },
+    {
+     "texto": "En la nube",
+     "dibujos": [
+      "💭"
+     ]
+    },
+    {
+     "texto": "En el sonido",
+     "dibujos": [
+      "💥"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Piensa en la figura que señala la boca.",
+   "explica": "El globo muestra las palabras que habla el personaje."
+  },
+  {
+   "id": "his2",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras del tema",
+   "pregunta": "Arma el nombre de cada cuadro dibujado.",
+   "dibujos": [
+    "🖼"
+   ],
+   "piezas": [
+    "vi",
+    "ñe",
+    "ta"
+   ],
+   "pista": "Cada escena de una historieta va dentro.",
+   "explica": "Una viñeta es cada cuadro de la historieta."
+  },
+  {
+   "id": "his3",
+   "tipo": "completar",
+   "habilidad": "Usar onomatopeyas en historietas",
+   "pregunta": "Completa el ruido cuando cae un libro.",
+   "frase": "El libro cayó al suelo: ___",
+   "dibujos": [
+    "📕"
+   ],
+   "opciones": [
+    {
+     "texto": "¡Hola!"
+    },
+    {
+     "texto": "¡Pum!"
+    },
+    {
+     "texto": "¡Gracias!"
+    }
+   ],
+   "correcta": 1,
+   "pista": "Escoge la palabra que imita un golpe fuerte.",
+   "explica": "¡Pum! es una onomatopeya que escribe el sonido."
+  },
+  {
+   "id": "his4",
+   "tipo": "unir",
+   "habilidad": "Relacionar partes de historietas",
+   "pregunta": "Une cada dibujo con lo que expresa.",
+   "parejas": [
+    {
+     "a": "Globo",
+     "dibujo": "💬",
+     "b": "Lo que habla"
+    },
+    {
+     "a": "Nube",
+     "dibujo": "💭",
+     "b": "Lo que piensa"
+    },
+    {
+     "a": "¡Pum!",
+     "dibujo": "💥",
+     "b": "Un ruido fuerte"
+    }
+   ],
+   "pista": "Mira la forma de cada figura dibujada.",
+   "explica": "Cada signo muestra si hablan, piensan o hay ruido."
+  },
+  {
+   "id": "his5",
+   "tipo": "escoger",
+   "habilidad": "Reconocer mensajes de afiches",
+   "pregunta": "¿Qué mensaje sirve mejor para un afiche?",
+   "dibujos": [
+    "🪧",
+    "🎪"
+   ],
+   "opciones": [
+    {
+     "texto": "Un cuento muy largo"
+    },
+    {
+     "texto": "Una lista sin dibujo"
+    },
+    {
+     "texto": "Ven a la feria hoy"
+    }
+   ],
+   "correcta": 2,
+   "pista": "El cartel debe avisar rápido con pocas palabras.",
+   "explica": "El afiche usa letras grandes y mensajes breves."
+  },
+  {
+   "id": "his6",
+   "tipo": "ordenar",
+   "junto": true,
+   "habilidad": "Armar palabras con sílabas",
+   "pregunta": "Arma el nombre del cartel que avisa.",
+   "dibujos": [
+    "🪧"
+   ],
+   "piezas": [
+    "a",
+    "fi",
+    "che"
+   ],
+   "pista": "Lleva letras grandes y un dibujo para invitar.",
+   "explica": "Un afiche es un cartel que anuncia un evento."
+  },
+  {
+   "id": "his7",
+   "tipo": "ordenar",
+   "habilidad": "Ordenar oraciones de historietas",
+   "pregunta": "Ordena las palabras para formar la oración.",
+   "dibujos": [
+    "👧",
+    "🖍",
+    "🖼"
+   ],
+   "piezas": [
+    "La",
+    "niña",
+    "dibuja",
+    "una",
+    "viñeta."
+   ],
+   "pista": "Empieza con mayúscula y termina en el punto.",
+   "explica": "La oración cuenta en orden lo que pasa."
+  },
+  {
+   "id": "his8",
+   "tipo": "escoger",
+   "habilidad": "Interpretar dibujo y texto",
+   "pregunta": "¿Qué desea el gato en esta viñeta?",
+   "frase": "Nube: ¡Qué hambre! Dibujo: gato y pez.",
+   "dibujos": [
+    "🐱",
+    "💭",
+    "🐟"
+   ],
+   "opciones": [
+    {
+     "texto": "Comerse el pez"
+    },
+    {
+     "texto": "Dormir una siesta"
+    },
+    {
+     "texto": "Salir a correr"
+    }
+   ],
+   "correcta": 0,
+   "pista": "Lee la nube y mira qué observa el gato.",
+   "explica": "El dibujo y el texto juntos muestran que quiere comer."
+  }
+ ]
+}

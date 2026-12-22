@@ -1,0 +1,348 @@
+{
+ "tema": "comparar",
+ "palabras": [
+  {
+   "palabra": "más",
+   "que": "Es una cantidad mayor que otra.",
+   "ejemplo": "Aquí hay [más] globos.",
+   "dibujos": [
+    "🎈",
+    "🎈",
+    "🎈"
+   ]
+  },
+  {
+   "palabra": "menos",
+   "que": "Es una cantidad que no alcanza a la otra.",
+   "ejemplo": "Hay [menos] peras que manzanas.",
+   "dibujos": [
+    "🍐",
+    "🍎",
+    "🍎"
+   ]
+  },
+  {
+   "palabra": "igual",
+   "que": "Es cuando dos grupos tienen la misma cantidad.",
+   "ejemplo": "Hay [igual] de gatos y peces.",
+   "dibujos": [
+    "🐈",
+    "🐟"
+   ]
+  },
+  {
+   "palabra": "primero",
+   "que": "Es el que va adelante de todos.",
+   "ejemplo": "El perro va [primero].",
+   "dibujos": [
+    "🐕",
+    "🐈"
+   ]
+  },
+  {
+   "palabra": "segundo",
+   "que": "Es el que va después del que encabeza.",
+   "ejemplo": "El pato va de [segundo].",
+   "dibujos": [
+    "🐘",
+    "🦆"
+   ]
+  },
+  {
+   "palabra": "último",
+   "que": "Es el que va al final de la fila.",
+   "ejemplo": "La tortuga llega de [última].",
+   "dibujos": [
+    "🐇",
+    "🐢"
+   ]
+  },
+  {
+   "palabra": "patrón",
+   "que": "Es algo que se repite en orden.",
+   "ejemplo": "Rojo, azul es un [patrón].",
+   "dibujos": [
+    "🔴",
+    "🔵",
+    "🔴",
+    "🔵"
+   ]
+  }
+ ],
+ "ejercicios": [
+  {
+   "id": "compa-1",
+   "tipo": "escoger",
+   "habilidad": "Saber dónde hay más",
+   "pregunta": "¿Dónde hay más globos?",
+   "opciones": [
+    {
+     "voz": "Dos globos",
+     "dibujos": [
+      "🎈",
+      "🎈"
+     ]
+    },
+    {
+     "voz": "Cuatro globos",
+     "dibujos": [
+      "🎈",
+      "🎈",
+      "🎈",
+      "🎈"
+     ]
+    },
+    {
+     "voz": "Un globo",
+     "dibujos": [
+      "🎈"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Pon uno con uno y mira cuál sobra.",
+   "explica": "Cuatro globos son más que los otros."
+  },
+  {
+   "id": "compa-2",
+   "tipo": "escoger",
+   "habilidad": "Saber dónde hay menos",
+   "pregunta": "¿Dónde hay menos peces?",
+   "opciones": [
+    {
+     "voz": "Un pez",
+     "dibujos": [
+      "🐟"
+     ]
+    },
+    {
+     "voz": "Tres peces",
+     "dibujos": [
+      "🐟",
+      "🐟",
+      "🐟"
+     ]
+    },
+    {
+     "voz": "Cinco peces",
+     "dibujos": [
+      "🐟",
+      "🐟",
+      "🐟",
+      "🐟",
+      "🐟"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Busca el grupo más pequeño.",
+   "explica": "Un pez es la menor cantidad."
+  },
+  {
+   "id": "compa-3",
+   "tipo": "escoger",
+   "habilidad": "Hallar cantidades iguales",
+   "pregunta": "¿Dónde hay igual de perros y gatos?",
+   "opciones": [
+    {
+     "voz": "Tres perros y un gato",
+     "dibujos": [
+      "🐕",
+      "🐕",
+      "🐕",
+      "🐈"
+     ]
+    },
+    {
+     "voz": "Un perro y tres gatos",
+     "dibujos": [
+      "🐕",
+      "🐈",
+      "🐈",
+      "🐈"
+     ]
+    },
+    {
+     "voz": "Dos perros y dos gatos",
+     "dibujos": [
+      "🐕",
+      "🐕",
+      "🐈",
+      "🐈"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Junta cada perro con un gato.",
+   "explica": "Dos perros y dos gatos."
+  },
+  {
+   "id": "compa-4",
+   "tipo": "escoger",
+   "habilidad": "Continuar el patrón",
+   "pregunta": "Rojo, azul, rojo, azul… ¿qué sigue?",
+   "dibujos": [
+    "🔴",
+    "🔵",
+    "🔴",
+    "🔵"
+   ],
+   "opciones": [
+    {
+     "voz": "El rojo",
+     "dibujos": [
+      "🔴"
+     ]
+    },
+    {
+     "voz": "El azul",
+     "dibujos": [
+      "🔵"
+     ]
+    },
+    {
+     "voz": "El verde",
+     "dibujos": [
+      "🟢"
+     ]
+    }
+   ],
+   "correcta": 0,
+   "pista": "Di los colores en voz alta.",
+   "explica": "Después de azul vuelve el rojo."
+  },
+  {
+   "id": "compa-5",
+   "tipo": "escoger",
+   "habilidad": "Saber quién va primero",
+   "pregunta": "¿Quién va primero en la fila?",
+   "dibujos": [
+    "🏁",
+    "🐌",
+    "🐢",
+    "🐇"
+   ],
+   "opciones": [
+    {
+     "voz": "La tortuga",
+     "dibujos": [
+      "🐢"
+     ]
+    },
+    {
+     "voz": "El conejo",
+     "dibujos": [
+      "🐇"
+     ]
+    },
+    {
+     "voz": "El caracol",
+     "dibujos": [
+      "🐌"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "La fila empieza donde está la bandera.",
+   "explica": "El caracol está junto a la bandera."
+  },
+  {
+   "id": "compa-6",
+   "tipo": "unir",
+   "habilidad": "Unir grupos iguales",
+   "pregunta": "Une los grupos con igual cantidad.",
+   "parejas": [
+    {
+     "a": "Una luna",
+     "dibujo": "🌙",
+     "b": "Un sol",
+     "dibujoB": "🌞"
+    },
+    {
+     "a": "Dos cerezas",
+     "dibujo": "🍒",
+     "b": "Dos pies",
+     "dibujoB": "👣"
+    },
+    {
+     "a": "Tres personas",
+     "dibujo": "👪",
+     "b": "Tres libros",
+     "dibujoB": "📚"
+    }
+   ],
+   "pista": "Cuenta cada grupo.",
+   "explica": "Tienen la misma cantidad."
+  },
+  {
+   "id": "compa-7",
+   "tipo": "escoger",
+   "habilidad": "Saber quién va último",
+   "pregunta": "¿Quién va de último?",
+   "dibujos": [
+    "🏁",
+    "🐕",
+    "🐈",
+    "🦆"
+   ],
+   "opciones": [
+    {
+     "voz": "El perro",
+     "dibujos": [
+      "🐕"
+     ]
+    },
+    {
+     "voz": "El gato",
+     "dibujos": [
+      "🐈"
+     ]
+    },
+    {
+     "voz": "El pato",
+     "dibujos": [
+      "🦆"
+     ]
+    }
+   ],
+   "correcta": 2,
+   "pista": "Mira quién está más lejos de la bandera.",
+   "explica": "El pato quedó al final de la fila."
+  },
+  {
+   "id": "compa-8",
+   "tipo": "escoger",
+   "habilidad": "Saber quién va segundo",
+   "pregunta": "¿Quién va de segundo?",
+   "dibujos": [
+    "🏁",
+    "🐘",
+    "🐁",
+    "🐜"
+   ],
+   "opciones": [
+    {
+     "voz": "El elefante",
+     "dibujos": [
+      "🐘"
+     ]
+    },
+    {
+     "voz": "El ratón",
+     "dibujos": [
+      "🐁"
+     ]
+    },
+    {
+     "voz": "La hormiga",
+     "dibujos": [
+      "🐜"
+     ]
+    }
+   ],
+   "correcta": 1,
+   "pista": "Cuenta desde la bandera: uno y dos.",
+   "explica": "El ratón está después del elefante."
+  }
+ ]
+}

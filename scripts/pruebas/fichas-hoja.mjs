@@ -15,9 +15,19 @@ try {
   const errores = [];
   p.on('pageerror', (e) => errores.push(String(e)));
   await p.goto(new URL('/docente/fichas', URL_APP).href);
+  // Abre con la ficha recomendada para el tema, y «hasta 20» en 1.° traza los números nuevos.
+  await p.getByRole('button', { name: 'Matemáticas', exact: true }).first().click();
+  await p.locator('button', { hasText: /^1\./ }).first().click();
+  await p.locator('#ficha-paso-1 select, select').first().selectOption({ label: 'Números hasta 20' });
+  await p.waitForFunction(() => /hasta 20/.test(document.querySelector('.fichas-recomendadas')?.textContent ?? ''));
+  const [primera] = await p.locator('.fichas-recomendadas button').allInnerTexts();
+  const activa = await p.locator('#ficha-paso-2 [aria-pressed="true"]').allInnerTexts();
+  comprobar(activa.some((t) => t.trim() === primera.trim()), `abre con la primera recomendada (${primera})`);
+  await p.locator('#ficha-paso-2 button', { hasText: 'Trazar números' }).first().click();
+  comprobar((await p.locator('[aria-label="Rango de números"] [aria-pressed="true"]').innerText()) === '11 al 20', '1.°, números hasta 20: traza del 11 al 20');
   await p.getByRole('button', { name: 'Matemáticas', exact: true }).first().click();
   await p.getByRole('button', { name: 'Transición', exact: true }).first().click();
-  await p.locator('#ficha-paso-2 button', { hasText: 'Secuencia numérica' }).click();
+  await p.locator('#ficha-paso-2 button', { hasText: 'Secuencia numérica' }).last().click();
   await p.waitForSelector('.ficha-vista__lienzo');
   const ancho = () => p.evaluate(() => { const l = document.querySelector('.ficha-vista__lienzo'); return [l.width, l.height]; });
   const caja = async (formato) => {

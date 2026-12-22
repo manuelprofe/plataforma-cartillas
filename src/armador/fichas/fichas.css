@@ -454,7 +454,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--e-2);
-  margin-bottom: var(--e-3);
+  margin-block: var(--e-3);
 }
 @media (min-width: 600px) {
   .fichas-familias {

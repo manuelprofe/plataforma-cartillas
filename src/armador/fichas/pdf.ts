@@ -705,6 +705,27 @@ export interface RegionCuerpoFicha {
   esDosVertical?: boolean;
 }
 
+/** Un marco de diez lleno y otro con las unidades que sobran: «trece es diez y tres». */
+function dibujarMarcosDeDiez(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, n: number) {
+  const aire = 14;
+  const lado = Math.floor(Math.min((w - aire) / 10, (h - 8) / 2, 44));
+  const yMarco = y + (h - lado * 2) / 2;
+  ctx.save();
+  ctx.strokeStyle = '#666666';
+  ctx.fillStyle = '#333333';
+  for (let k = 0; k < 20; k++) {
+    const cx = x + (k % 5) * lado + (k >= 10 ? lado * 5 + aire : 0);
+    const cy = yMarco + (Math.floor(k / 5) % 2) * lado;
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(cx, cy, lado, lado);
+    if (k >= n) continue;
+    ctx.beginPath();
+    ctx.arc(cx + lado / 2, cy + lado / 2, lado * 0.32, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 /**
  * Pinta únicamente el cuerpo de ejercicios de cualquiera de los 25 tipos dentro del rectángulo indicado.
  * Lo usan tanto `pintarPagina` (hojas sueltas, sin cambiar un píxel) como `pdfGuia.ts` (guías por tema).
@@ -738,8 +759,8 @@ export function pintarCuerpoFichaEnRegion(
     ficha.filas.forEach((fila, i) => {
       const fy = yIni + i * (altoFila + sep);
       let gx = MARGEN;
-      // A la izquierda va la cantidad que dice el número: tantos dibujos como vale. Con 0 o más de 10 no va nada
-      // y el trazo tiene más espacio.
+      // A la izquierda va la cantidad que dice el número: tantos dibujos como vale; del 11 al 20, un marco lleno de
+      // diez y otro con lo que sobra. Con 0 no va nada.
       const n = fila.cantidadVisual;
       if (ficha.conDibujos && n >= 1 && n <= 10) {
         const img = fila.dibujoRuta ? imagenes.get(fila.dibujoRuta) : undefined;
@@ -757,6 +778,8 @@ export function pintarCuerpoFichaEnRegion(
           const caja = Math.max(36, Math.min(altoFila - 6, 150));
           dibujarPuntosConteo(ctx, gx, fy + (altoFila - caja) / 2, caja, caja, n);
         }
+      } else if (ficha.conDibujos && n > 10) {
+        dibujarMarcosDeDiez(ctx, gx, fy, Math.min(420, Math.floor(anchoUtil * 0.36)), altoFila, n);
       }
       // La columna de cantidades mide lo mismo en todas las filas para que los números queden alineados.
       if (ficha.conDibujos) gx += Math.min(420, Math.floor(anchoUtil * 0.36)) + 18;

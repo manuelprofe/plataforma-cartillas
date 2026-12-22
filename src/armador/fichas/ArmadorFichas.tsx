@@ -267,6 +267,15 @@ function recomendadasPara(materia: MateriaFicha, grado: number, tema: string): T
   return r;
 }
 
+/** La primera recomendada que se puede armar bien: con ella abre la pantalla mientras el docente no elija otra. */
+function fichaDelTema(ctx: ContextoTema): TipoFichaId {
+  return (
+    recomendadasPara(ctx.materia, ctx.grado, `${ctx.tituloTema} ${ctx.temasPensum.join(' ')}`).find(
+      (t) => tiposDeMateria(ctx.materia).some((x) => x.id === t) && !faltanDibujos(ctx, t),
+    ) ?? defaultTipoParaMateria(ctx.materia)
+  );
+}
+
 /** Agrupa los temas con material por unidad para el selector. */
 function gruposTemas(temas: { id: string; unidad?: string; nombre: string; territorio: string }[]): [string, typeof temas][] {
   const mapa = new Map<string, typeof temas>();
@@ -296,6 +305,7 @@ export function ArmadorFichas() {
   const [vistaEval, setVistaEval] = useState<VistaEvaluacionModo>('A');
   const [paginaEval, setPaginaEval] = useState(1);
   const [tipo, setTipo] = useState<TipoFichaId>('sumas-restas');
+  const tipoElegido = useRef(false); // El docente ya escogió una ficha: se respeta al cambiar de tema.
   const [opciones, setOpciones] = useState<OpcionesFicha>(() =>
     sugerirOpciones(
       {
@@ -370,6 +380,7 @@ export function ArmadorFichas() {
       : 'Matemáticas') as MateriaFicha;
     const tiposMat = tiposDeMateria(mat);
     if (!tiposMat.some((t) => t.id === tipo)) {
+      tipoElegido.current = false;
       setTipo(defaultTipoParaMateria(mat));
     }
   }, [carga.datos, cartilla, claveTema, tipo]);
@@ -381,6 +392,8 @@ export function ArmadorFichas() {
     void adaptarContenidoTema(carga.datos, claveTema).then((adaptado) => {
       if (!vivo) return;
       const ctx = adaptado.contexto;
+      const tipoTema = tipoElegido.current ? tipo : fichaDelTema(ctx);
+      setTipo(tipoTema);
       setContenidoAdaptado(adaptado);
       setContexto(ctx);
       setPaginaGuia(0);
@@ -388,7 +401,7 @@ export function ArmadorFichas() {
       setPaginaEval(1);
       const oracGuardadas = cargarOracionesLocales(cartilla, claveTema);
       setOpciones((prev) => {
-        const sug = sugerirOpciones(ctx, tipo, 1);
+        const sug = sugerirOpciones(ctx, tipoTema, 1);
         return {
           ...sug,
           oracionesPropias: oracGuardadas,
@@ -419,6 +432,7 @@ export function ArmadorFichas() {
 
   // Al cambiar el tipo de ficha dentro de la misma materia, ajusta las opciones sugeridas manteniendo tinta y respuestas.
   const elegirTipo = (nuevoTipo: TipoFichaId) => {
+    tipoElegido.current = true;
     setTipo(nuevoTipo);
     setAviso('');
     if (contexto) {
@@ -2081,13 +2095,14 @@ export function ArmadorFichas() {
                           <span className="fichas-etiqueta">Rango de números</span>
                           <GrupoBotones
                             etiqueta="Rango de números"
-                            valores={[9, 10, 20] as const}
-                            valor={opciones.rangoMax <= 9 ? 9 : opciones.rangoMax <= 10 ? 10 : 20}
+                            valores={['0 al 9', '1 al 10', '11 al 20', '1 al 20'] as const}
+                            valor={opciones.rangoMax <= 9 ? '0 al 9' : opciones.rangoMax <= 10 ? '1 al 10' : opciones.rangoMin >= 11 ? '11 al 20' : '1 al 20'}
                             elegir={(v) => {
-                              cambiarOpcion('rangoMin', v === 9 ? 0 : 1);
-                              cambiarOpcion('rangoMax', v);
+                              const [desde, hasta] = v.split(' al ').map(Number);
+                              cambiarOpcion('rangoMin', desde);
+                              cambiarOpcion('rangoMax', hasta);
                             }}
-                            texto={(v) => (v === 9 ? '0 al 9' : v === 10 ? '1 al 10' : '1 al 20')}
+                            texto={(v) => v}
                           />
                         </div>
                         <CasillaFicha

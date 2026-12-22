@@ -477,9 +477,12 @@ export function sugerirOpciones(contexto: ContextoTema, tipo: TipoFichaId, semil
             ? 'a e i o u'
             : 'mi escuela';
 
+  // De 1.° en adelante, «hasta 20» traza los números nuevos (11 al 20): los primeros diez ya se trazaron en transición.
+  const trazaNuevos = tipo === 'trazar-numeros' && grado >= 1 && topeTema === 20;
+
   return {
-    rangoMin: tipo === 'trazar-numeros' ? 1 : 1,
-    rangoMax: tipo === 'trazar-numeros' ? Math.min(rangoMax, 10) : tipo === 'contar-escribir' ? Math.min(rangoMax, 10) : rangoMax,
+    rangoMin: trazaNuevos ? 11 : 1,
+    rangoMax: tipo === 'trazar-numeros' ? (trazaNuevos ? 20 : Math.min(rangoMax, 10)) : tipo === 'contar-escribir' ? Math.min(rangoMax, 10) : rangoMax,
     cantidad,
     dificultad: grado === 0 ? 'basica' : grado <= 2 ? 'media' : 'alta',
     operacion,
@@ -546,7 +549,9 @@ function generarTrazarNumeros(contexto: ContextoTema, op: OpcionesFicha): FichaT
   return {
     tipo: 'trazar-numeros',
     titulo: `Trazamos los números (${min} al ${max})`,
-    consigna: 'Sigue la flecha, repasa cada número punteado y escríbelo en el renglón.',
+    consigna: min > 10
+      ? `${op.conDibujos ? 'Cuenta los puntos' : 'Di cada número'}, repasa los números punteados y escríbelos en tu cuaderno.`
+      : 'Sigue la flecha, repasa cada número punteado y escríbelo en el renglón.',
     materia: contexto.materia,
     gradoNombre: contexto.gradoNombre,
     tituloTema: contexto.tituloTema,

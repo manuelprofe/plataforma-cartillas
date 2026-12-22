@@ -66,6 +66,9 @@ const VistaMiDiaBuzon = lazy(() =>
   import('./VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
 );
 
+/** Al salir de un repaso se vuelve a «Lo que aprendo» (/familia?aprendo=materia-grado.periodo). */
+const aprendoInicial = () => new URLSearchParams(location.search).get('aprendo') ?? undefined;
+
 type SeccionNino = 'inicio' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 type TarjetaClave = 'tarea-dia' | 'jugar' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 
@@ -134,7 +137,8 @@ export function CasaEstudiante({
   const activo = useActivo();
   const perfiles = usePerfiles();
   const silenciado = useSilencio();
-  const [seccion, setSeccion] = useState<SeccionNino>('inicio');
+  const [seccion, setSeccion] = useState<SeccionNino>(() => (aprendoInicial() ? 'aprendo' : 'inicio'));
+  const [volverA] = useState(aprendoInicial);
   const [pistaFamilia, setPistaFamilia] = useState(false);
   const [rebote, setRebote] = useState(0);
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
@@ -928,7 +932,7 @@ export function CasaEstudiante({
 
         {seccion === 'aprendo' && (
           <Suspense fallback={<p>Cargando temas…</p>}>
-            <VistaLoQueAprendo cartilla={cartilla} territorio={territorio} idiomaVoz={idioma} />
+            <VistaLoQueAprendo cartilla={cartilla} idiomaVoz={idioma} volverA={volverA} />
           </Suspense>
         )}
 

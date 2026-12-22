@@ -80,6 +80,9 @@ export async function temasConRepaso(cartilla: string): Promise<string[]> {
   }
 }
 
+/** Con esta vista queda marcado, en el avance del niño, que terminó el repaso de un tema. */
+export const vistaRepaso = (cartilla: string, tema: string) => `repaso-${cartilla}-${tema}`;
+
 export async function cargarRepaso(cartilla: string, tema: string): Promise<Repaso | null> {
   if (!(await temasConRepaso(cartilla)).includes(tema)) return null;
   const r = await fetch(`${rutaCartilla(cartilla)}repasos/${tema}.json`);

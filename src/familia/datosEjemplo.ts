@@ -67,16 +67,6 @@ export interface EstadoChatGrupo {
   mensajes: MensajeChatGrupo[];
 }
 
-export interface TemaAprendo {
-  id: string;
-  periodo: number;
-  materia: string;
-  tituloNino: string;
-  resumenNino: string;
-  practicado: boolean;
-  misionId?: string;
-}
-
 export interface CapituloVideoEjemplo {
   id: string;
   numero: number;
@@ -166,73 +156,6 @@ export const CALCOMANIAS_EJEMPLO: Partial<Record<Exclude<Conducta, 'anterior'>, 
   mejorar: 1,
   autoevaluar: 3,
 };
-
-export const TEMAS_APRENDO_EJEMPLO: readonly TemaAprendo[] = [
-  {
-    id: 'p1-contar',
-    periodo: 1,
-    materia: 'Matemáticas',
-    tituloNino: 'Contamos y comparamos cantidades',
-    resumenNino: 'Usamos objetos del salón para saber dónde hay más y dónde hay menos.',
-    practicado: true,
-  },
-  {
-    id: 'p1-recta',
-    periodo: 1,
-    materia: 'Matemáticas',
-    tituloNino: 'Sumamos y restamos dando saltos',
-    resumenNino: 'Avanzamos y retrocedemos paso a paso en la recta numérica.',
-    practicado: true,
-  },
-  {
-    id: 'p1-palabras',
-    periodo: 1,
-    materia: 'Español',
-    tituloNino: 'Leemos cuentos cortos y ordenamos qué pasó',
-    resumenNino: 'Escuchamos historias con Renglón y contamos el inicio y el final.',
-    practicado: true,
-  },
-  {
-    id: 'p1-ingles',
-    periodo: 1,
-    materia: 'Inglés',
-    tituloNino: 'Saludamos y nombramos útiles del salón',
-    resumenNino: 'Practicamos con Postal cómo decir saludo, lápiz, cuaderno y regla.',
-    practicado: false,
-  },
-  {
-    id: 'p2-decenas',
-    periodo: 2,
-    materia: 'Matemáticas',
-    tituloNino: 'Armamos grupos de diez',
-    resumenNino: 'Descubrimos cómo diez unidades juntas forman una decena completa.',
-    practicado: false,
-  },
-  {
-    id: 'p2-oraciones',
-    periodo: 2,
-    materia: 'Español',
-    tituloNino: 'Escribimos frases claras sobre nuestro día',
-    resumenNino: 'Unimos palabras conocidas para contar qué hicimos en el colegio.',
-    practicado: false,
-  },
-  {
-    id: 'p3-figuras',
-    periodo: 3,
-    materia: 'Matemáticas',
-    tituloNino: 'Reconocemos figuras y medidas del entorno',
-    resumenNino: 'Medimos con pasos, palmas y reglas los objetos del salón.',
-    practicado: false,
-  },
-  {
-    id: 'p4-problemas',
-    periodo: 4,
-    materia: 'Matemáticas',
-    tituloNino: 'Resolvemos retos cotidianos en equipo',
-    resumenNino: 'Aplicamos todo lo aprendido en situaciones divertidas de la tienda escolar.',
-    practicado: false,
-  },
-];
 
 export const CAPITULOS_VIDEO_EJEMPLO: readonly CapituloVideoEjemplo[] = [
   {

@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { esIdCartilla } from '../cartillas';
 import { Boton, Hueco } from '../adultos/base';
 import { Cargando, SinRed, Telon } from '../proyectar/Telon';
-import { cargarRepaso, type Repaso as Datos } from './datos';
+import { marcarVista } from '../progreso';
+import { cargarRepaso, vistaRepaso, type Repaso as Datos } from './datos';
 import { Repaso, type MarcoProps } from './Repaso';
 
 function useRepaso(cartilla: string, tema: string) {
@@ -51,10 +52,21 @@ export function RepasoTelon({ cartilla, etiqueta, tema }: { cartilla: string; et
 
 const MarcoNino = ({ children }: MarcoProps) => <div className="telon rep-nino">{children}</div>;
 
+/** Si llegó desde «Lo que aprendo», vuelve ahí mismo, a su materia y su periodo. */
+const volver = () => {
+  const de = new URLSearchParams(location.search).get('de');
+  return de && /^[a-z]+-\d\.\d$/.test(de) ? `/familia?aprendo=${de}` : '/familia?aprendo=1';
+};
+
 export function RepasoNino({ cartilla, tema }: { cartilla: string; tema: string }) {
   const valida = esIdCartilla(cartilla);
   const { datos, error } = useRepaso(valida ? cartilla : '', tema);
-  if (datos) return <Repaso datos={datos} cartilla={cartilla} marco={MarcoNino} salida={<Boton ruta="/">Salir</Boton>} />;
+  const salir = (
+    <a className="rep__btn" href={volver()}>
+      Salir
+    </a>
+  );
+  if (datos) return <Repaso datos={datos} cartilla={cartilla} marco={MarcoNino} alTerminar={() => marcarVista(vistaRepaso(cartilla, tema))} salida={salir} cerrar={volver()} />;
   return (
     <div className="telon rep-nino">
       {error ? (
@@ -62,6 +74,7 @@ export function RepasoNino({ cartilla, tema }: { cartilla: string; tema: string 
       ) : datos === null ? (
         <main className="telon__cuerpo">
           <Hueco titulo="Aquí irá este repaso" />
+          {salir}
         </main>
       ) : (
         <Cargando />

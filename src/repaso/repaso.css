@@ -17,13 +17,16 @@
 .rep button { font-family: var(--f-nino); font-weight: 400; touch-action: manipulation; cursor: pointer; }
 .rep button:disabled { cursor: default; }
 
-.rep__avance { flex: none; width: min(100%, 1100px); height: 16px; border-radius: 99px; background: rgb(31 56 102 / 0.14); overflow: hidden; margin-bottom: auto; }
+.rep__arriba { flex: none; width: min(100%, 1100px); display: flex; align-items: center; gap: 12px; margin-bottom: auto; }
+.rep__cerrar { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: var(--p-control); }
+.rep__cerrar:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.rep__avance { flex: 1; height: 16px; border-radius: 99px; background: rgb(31 56 102 / 0.14); overflow: hidden; }
 .rep__avance span { display: block; height: 100%; border-radius: 99px; background: #1e7544; transform-origin: left; transition: transform 300ms var(--m-curva); }
 .rep__pregunta { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
 .rep__oir { flex: none; width: clamp(56px, 9vh, 80px); height: clamp(56px, 9vh, 80px); display: grid; place-items: center; border: 0; border-radius: 20px; background: var(--p-control); color: #fff; box-shadow: 0 5px 0 rgb(0 0 0 / 0.3); }
 .rep__oir .icono { width: 55%; height: 55%; }
 /* Lo largo se encoge solo hasta caber (useCabe). */
-.rep > :not(.rep__avance) { zoom: var(--z, 1); }
+.rep > :not(.rep__arriba) { zoom: var(--z, 1); }
 .rep__dibujos { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 2vw, 28px); }
 .rep__dibujos img { width: auto; height: clamp(76px, 17vh, 170px); }
 
@@ -83,7 +86,7 @@
 .rep__pie--bien { background: #dff3e6; border-color: #1e7544; }
 .rep__mensaje { margin: 0; display: flex; align-items: center; gap: 12px; font: 400 clamp(20px, 4.6vh, 42px) / 1.2 var(--f-nino); color: var(--p-texto); }
 .rep__mensaje .icono { flex: none; width: 1.3em; height: 1.3em; color: #1e7544; }
-.rep__btn { flex: none; min-height: 64px; display: inline-flex; align-items: center; gap: 10px; padding: 0 clamp(18px, 2.4vw, 32px); border: 2px solid var(--p-control); border-radius: 18px; background: #fff; color: var(--p-control); font: 400 clamp(21px, 3.8vh, 34px) / 1 var(--f-nino); box-shadow: 0 5px 0 rgb(31 56 102 / 0.4); cursor: pointer; touch-action: manipulation; }
+.rep__btn { flex: none; min-height: 64px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 0 clamp(18px, 2.4vw, 32px); border: 2px solid var(--p-control); border-radius: 18px; background: #fff; color: var(--p-control); font: 400 clamp(21px, 3.8vh, 34px) / 1 var(--f-nino); box-shadow: 0 5px 0 rgb(31 56 102 / 0.4); cursor: pointer; touch-action: manipulation; }
 .rep__btn .icono { width: 1.2em; height: 1.2em; }
 .rep__btn--si { background: #1e7544; border-color: #1e7544; color: #fff; box-shadow: 0 5px 0 #12492a; }
 

@@ -2,7 +2,7 @@
 // (todo el grupo) y el niño que repasa solo. Sin reloj, sin puestos y sin "perdiste": lo que costó
 // vuelve a salir una vez al final.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Drop, Flower, Leaf, Sun, type Icon } from '@phosphor-icons/react';
+import { Drop, Flower, Leaf, Sun, X, type Icon } from '@phosphor-icons/react';
 import { rutaCartilla } from '../cartillas';
 import { Icono } from '../adultos/Icono';
 import { activarAudio, sonar as efecto } from '../audio';
@@ -37,7 +37,7 @@ export interface MarcoProps {
   children: ReactNode;
 }
 
-export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo = false, salida }: {
+export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo = false, salida, cerrar }: {
   datos: Datos;
   cartilla: string;
   marco: (p: MarcoProps) => ReactNode;
@@ -46,6 +46,8 @@ export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo
   /** Al proyectar, el cierre dice qué conviene volver a ver con el grupo. */
   resumenGrupo?: boolean;
   salida: ReactNode;
+  /** Adónde va la X de arriba, para salir sin terminar (el telón ya tiene su barra). */
+  cerrar?: string;
 }) {
   const [vuelta, setVuelta] = useState(0);
   return (
@@ -57,18 +59,20 @@ export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo
       alTerminar={alTerminar}
       resumenGrupo={resumenGrupo}
       salida={salida}
+      cerrar={cerrar}
       otraVez={() => setVuelta((v) => v + 1)}
     />
   );
 }
 
-function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, otraVez }: {
+function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar, otraVez }: {
   datos: Datos;
   base: string;
   Marco: (p: MarcoProps) => ReactNode;
   alTerminar?: (r: ResultadoRepaso) => void;
   resumenGrupo: boolean;
   salida: ReactNode;
+  cerrar?: string;
   otraVez: () => void;
 }) {
   const total = datos.ejercicios.length;
@@ -173,8 +177,15 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, otraVez
   return (
     <Marco alTecla={alTecla}>
       <main className="rep" ref={caja}>
-        <div className="rep__avance" role="progressbar" aria-label="Avance del repaso" aria-valuemin={0} aria-valuemax={cola.length} aria-valuenow={i + (resuelto ? 1 : 0)}>
+        <div className="rep__arriba">
+          {cerrar && (
+            <a className="rep__cerrar" href={cerrar} aria-label="Salir del repaso">
+              <X size={28} weight="bold" aria-hidden="true" />
+            </a>
+          )}
+          <div className="rep__avance" role="progressbar" aria-label="Avance del repaso" aria-valuemin={0} aria-valuemax={cola.length} aria-valuenow={i + (resuelto ? 1 : 0)}>
           <span style={{ transform: `scaleX(${(i + (resuelto ? 1 : 0)) / cola.length})` }} />
+          </div>
         </div>
         <div className="rep__pregunta">
           <button type="button" className="rep__oir" onClick={escuchar} aria-label="Escuchar la pregunta">

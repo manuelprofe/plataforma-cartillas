@@ -21,7 +21,6 @@ import {
   obtenerNotasEjemplo,
   obtenerTareasEjemplo,
   registrarAvisoInasistenciaEjemplo,
-  TEMAS_APRENDO_EJEMPLO,
   type CapituloVideoEjemplo,
   type ContenidoTareaJuego,
   type EstadoChatGrupo,
@@ -30,7 +29,6 @@ import {
   type RegistroAsistencia,
   type ResumenAsistencia,
   type TareaJuego,
-  type TemaAprendo,
 } from './datosEjemplo';
 
 export {
@@ -39,7 +37,6 @@ export {
   crearMiDiaEjemplo,
   etiquetaMotor,
   MOTIVOS_INASISTENCIA,
-  TEMAS_APRENDO_EJEMPLO,
   type CapituloVideoEjemplo,
   type ContenidoTareaJuego,
   type EstadoChatGrupo,
@@ -48,7 +45,6 @@ export {
   type RegistroAsistencia,
   type ResumenAsistencia,
   type TareaJuego,
-  type TemaAprendo,
 };
 
 function tituloLegibleMision(slug: string): string {

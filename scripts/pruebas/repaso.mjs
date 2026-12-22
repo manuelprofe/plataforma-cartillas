@@ -34,6 +34,23 @@ async function recorrer(nombre, ruta, ancho, alto, conErrores) {
   if (ruta.startsWith('/proyectar')) {
     await pagina.goto(new URL('/proyectar/oracion?cartilla=espanol-3', URL_APP).href);
     await pagina.locator('a.tarjeta-t', { hasText: 'Repaso' }).click();
+  } else if (nombre === 'nino') {
+    // El camino del niño: su casa, «Lo que aprendo», la materia y «Repasar».
+    await pagina.goto(new URL('/familia', URL_APP).href);
+    await pagina.click('.casa__tarjeta--aprendo');
+    await pagina.click('.aprendo__materias button:has-text("Español")');
+    await pagina.click('[aria-label="Periodo 2"]');
+    await pagina.locator('.aprendo__repasar').first().waitFor();
+    await pagina.waitForTimeout(400);
+    comprobar((await pagina.locator('.aprendo__estado--si').count()) === 0, 'Lo que aprendo: sin repasar nada, ningún tema sale como practicado');
+    comprobar(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth && Math.min(...[...document.querySelectorAll('.aprendo button, .aprendo a')].map((b) => Math.min(b.offsetHeight, b.offsetWidth))) >= 48), 'Lo que aprendo: sin desborde y con toques de 48 px o más');
+    await pagina.screenshot({ path: `${CAPTURAS}/aprendo-390.png`, fullPage: true });
+    await pagina.click('.aprendo__repasar[href*="/repasar/espanol-3/oracion"]');
+    await pagina.locator('.rep h2').waitFor();
+    await pagina.click('.rep__cerrar');
+    await pagina.locator('.aprendo__materias button[aria-pressed="true"]:has-text("Español")').waitFor();
+    comprobar(await pagina.locator('[aria-label="Periodo 2"]').getAttribute('aria-pressed') === 'true', 'la X saca del repaso y vuelve a Lo que aprendo, en la misma materia y periodo');
+    await pagina.click('.aprendo__repasar[href*="/repasar/espanol-3/oracion"]');
   } else await pagina.goto(new URL(ruta, URL_APP).href);
 
   const vistos = [];
@@ -92,6 +109,12 @@ async function recorrer(nombre, ruta, ancho, alto, conErrores) {
   comprobar(vistos.length === datos.length + (conErrores ? 2 : 0), `${nombre}: lo que costó vuelve una vez al final`);
   comprobar(cortes.length === 0, `${nombre}: todo cabe sin bajar ni cortarse ${JSON.stringify(cortes)}`);
   comprobar((await pagina.getByText('Para volver a ver').count()) === (conErrores && ruta.startsWith('/proyectar') ? 1 : 0), `${nombre}: el resumen solo sale al grupo y si algo costó`);
+  if (nombre === 'nino') {
+    await pagina.getByText('Salir', { exact: true }).click();
+    await pagina.locator('.aprendo__estado--si').waitFor();
+    comprobar((await pagina.locator('.aprendo__tema--practicado').innerText()).includes('La oración'), 'al terminar, solo ese tema queda como «Ya lo practiqué»');
+    await pagina.screenshot({ path: `${CAPTURAS}/aprendo-practicado-390.png` });
+  }
   comprobar(errores.length === 0, `${nombre}: sin errores de consola ${errores}`);
   await pagina.close();
 }

@@ -4301,8 +4301,8 @@
       "titulo": "Brisa de M y P",
       "materia": "Español",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Sílabas con M y P",
+      "periodo": 2,
+      "tema": "U5 · Palmas y sílabas",
       "descripcion": "Atrapa sílabas suaves desde el mirador.",
       "icono": "atrapa_silaba",
       "parametros": [
@@ -4331,7 +4331,7 @@
       "materia": "Español",
       "grado": 0,
       "periodo": 2,
-      "tema": "Sílabas con S y L",
+      "tema": "U6 · ¿Con qué empieza?",
       "descripcion": "Palabras alegres con ese y ele.",
       "icono": "atrapa_silaba",
       "parametros": [
@@ -4359,8 +4359,8 @@
       "titulo": "Tarde de T y D",
       "materia": "Español",
       "grado": 0,
-      "periodo": 3,
-      "tema": "Sílabas con T y D",
+      "periodo": 4,
+      "tema": "U10 · Letras a mi alrededor",
       "descripcion": "Objetos cercanos con te y de.",
       "icono": "atrapa_silaba",
       "parametros": [
@@ -4388,8 +4388,8 @@
       "titulo": "Sendero de N, R y C",
       "materia": "Español",
       "grado": 1,
-      "periodo": 1,
-      "tema": "Sílabas con N, R y C",
+      "periodo": 3,
+      "tema": "U7 · r, c, b, v, f",
       "descripcion": "Palabras de la montaña y el hogar.",
       "icono": "atrapa_silaba",
       "parametros": [
@@ -4418,7 +4418,7 @@
       "materia": "Español",
       "grado": 1,
       "periodo": 2,
-      "tema": "Palabras trisílabas",
+      "tema": "U5 · t, n, d",
       "descripcion": "Arma palabras largas de tres sílabas.",
       "icono": "atrapa_silaba",
       "parametros": [
@@ -4447,7 +4447,7 @@
       "materia": "Español",
       "grado": 1,
       "periodo": 3,
-      "tema": "Vocabulario escolar",
+      "tema": "U7 · r, c, b, v, f",
       "descripcion": "Útiles y tesoros del salón de clase.",
       "icono": "atrapa_silaba",
       "parametros": [
@@ -4476,7 +4476,7 @@
       "materia": "Inglés",
       "grado": 0,
       "periodo": 1,
-      "tema": "Colors & Numbers",
+      "tema": "P1 · Juego y aprendo sobre mi cuerpo",
       "descripcion": "Atrapa colores y números en inglés.",
       "icono": "atrapa_silaba",
       "parametros": [
@@ -4504,8 +4504,8 @@
       "titulo": "Contemos del 1 al 5 volando",
       "materia": "Matemáticas",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Conteo visual 1 al 5",
+      "periodo": 2,
+      "tema": "U3 · Los números del 1 al 10",
       "descripcion": "Cuenta los puntitos de cada aro y pasa por la cantidad que pide Cuadrito.",
       "icono": "avion_papel",
       "parametros": [
@@ -4558,7 +4558,7 @@
       "materia": "Matemáticas",
       "grado": 1,
       "periodo": 1,
-      "tema": "Sumas hasta 10",
+      "tema": "U2 · Juntar, quitar y completar",
       "descripcion": "Vuela tu avioncito de papel por los aros de sumas hasta 10.",
       "icono": "avion_papel",
       "parametros": [
@@ -4610,8 +4610,8 @@
       "titulo": "Restas y comparar en el valle",
       "materia": "Matemáticas",
       "grado": 2,
-      "periodo": 2,
-      "tema": "Restas y comparar",
+      "periodo": 1,
+      "tema": "U2 · Sumas y restas llevando",
       "descripcion": "Sobre el río del valle, resta cantidades y descubre el número mayor.",
       "icono": "avion_papel",
       "parametros": [
@@ -4663,8 +4663,8 @@
       "titulo": "Tablas del 2, 5 y 10 en el bosque",
       "materia": "Matemáticas",
       "grado": 3,
-      "periodo": 3,
-      "tema": "Tablas del 2, 5 y 10",
+      "periodo": 2,
+      "tema": "U3 · Multiplicación",
       "descripcion": "Mira los grupos iguales de manzanas y semillas para multiplicar volando.",
       "icono": "avion_papel",
       "parametros": [
@@ -4716,8 +4716,8 @@
       "titulo": "Colors and numbers in the forest",
       "materia": "Inglés",
       "grado": 3,
-      "periodo": 3,
-      "tema": "Colors & numbers",
+      "periodo": 1,
+      "tema": "P1 · Cuido mi salud y la de mi familia",
       "descripcion": "Vuela entre los árboles del bosque encontrando colores y números en inglés.",
       "icono": "avion_papel",
       "parametros": [
@@ -4769,8 +4769,8 @@
       "titulo": "School objects over Santurbán",
       "materia": "Inglés",
       "grado": 3,
-      "periodo": 4,
-      "tema": "School objects",
+      "periodo": 2,
+      "tema": "P2 · Cumplo mis deberes",
       "descripcion": "Recoge semillas y gotas en el páramo mientras reconoces útiles escolares.",
       "icono": "avion_papel",
       "parametros": [
@@ -4822,8 +4822,8 @@
       "titulo": "Repartir en partes iguales",
       "materia": "Matemáticas",
       "grado": 4,
-      "periodo": 4,
-      "tema": "División exacta",
+      "periodo": 1,
+      "tema": "U1 · Naturales y operaciones",
       "descripcion": "Divide exactamente sobre Santurbán mirando cuántos caben en cada grupo.",
       "icono": "avion_papel",
       "parametros": [
@@ -4875,8 +4875,8 @@
       "titulo": "Camino de sonidos",
       "materia": "Español",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Sonidos iniciales con dibujos",
+      "periodo": 2,
+      "tema": "U6 · ¿Con qué empieza?",
       "descripcion": "Escucha el sonido inicial y rueda por el dibujo correcto.",
       "icono": "carrera_carriles",
       "parametros": [
@@ -4912,8 +4912,8 @@
       "titulo": "Puente de sumas",
       "materia": "Matemáticas",
       "grado": 1,
-      "periodo": 2,
-      "tema": "Sumas hasta 10 con apoyo visual",
+      "periodo": 1,
+      "tema": "U2 · Juntar, quitar y completar",
       "descripcion": "Suma despacio junto al río y cruza por el resultado correcto.",
       "icono": "carrera_carriles",
       "parametros": [
@@ -4949,8 +4949,8 @@
       "titulo": "Sendero de tablas",
       "materia": "Matemáticas",
       "grado": 3,
-      "periodo": 3,
-      "tema": "Tablas del 2, 5 y 10",
+      "periodo": 2,
+      "tema": "U3 · Multiplicación",
       "descripcion": "Rueda por el bosque andino con las tablas del 2, 5 y 10.",
       "icono": "carrera_carriles",
       "parametros": [
@@ -4986,8 +4986,8 @@
       "titulo": "Ruta de palabras",
       "materia": "Inglés",
       "grado": 3,
-      "periodo": 4,
-      "tema": "Vocabulario en inglés con dibujos",
+      "periodo": 3,
+      "tema": "P3 · Cuido mi ciudad",
       "descripcion": "Escucha a Postal y cruza la puerta de cada palabra en inglés.",
       "icono": "carrera_carriles",
       "parametros": [
@@ -5023,8 +5023,8 @@
       "titulo": "Bolos de puntitos",
       "materia": "Matemáticas",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Conteo hasta 5 con puntitos",
+      "periodo": 2,
+      "tema": "U3 · Los números del 1 al 10",
       "descripcion": "Lanza tu pelota en el patio y cuenta cuántos bolos cayeron.",
       "icono": "bolos_recreo",
       "parametros": [
@@ -5053,7 +5053,7 @@
       "materia": "Matemáticas",
       "grado": 1,
       "periodo": 1,
-      "tema": "Resta visual hasta 10",
+      "tema": "U2 · Juntar, quitar y completar",
       "descripcion": "Lanza contra 10 bolos y descubre cuántos quedaron de pie en el patio.",
       "icono": "bolos_recreo",
       "parametros": [
@@ -5081,8 +5081,8 @@
       "titulo": "Dos tiros en el recreo",
       "materia": "Matemáticas",
       "grado": 2,
-      "periodo": 2,
-      "tema": "Suma de dos tiros hasta 20",
+      "periodo": 1,
+      "tema": "U2 · Sumas y restas llevando",
       "descripcion": "Lanza dos veces seguidas y suma cuántos bolos cayeron en total hasta 20.",
       "icono": "bolos_recreo",
       "parametros": [
@@ -5110,8 +5110,8 @@
       "titulo": "Bowling in English!",
       "materia": "Inglés",
       "grado": 3,
-      "periodo": 3,
-      "tema": "Números one a ten en Spanglish",
+      "periodo": 2,
+      "tema": "P2 · Cumplo mis deberes",
       "descripcion": "Derriba bolos en el bosque y elige el número en inglés con Postal.",
       "icono": "bolos_recreo",
       "parametros": [
@@ -5139,8 +5139,8 @@
       "titulo": "Rally de puntitos y figuras",
       "materia": "Matemáticas",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Conteo visual hasta 5 y figuras básicas (banco aleatorio de 21)",
+      "periodo": 2,
+      "tema": "U3 · Los números del 1 al 10",
       "descripcion": "Cruza bajo los puntitos o la figura correcta para ganar Turbo y subir al atajo elevado.",
       "icono": "rally_cuaderno",
       "parametros": [
@@ -5200,8 +5200,8 @@
       "titulo": "English Sound Rally!",
       "materia": "Inglés",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Vocabulario visual por sonido en inglés (colores y naturaleza, 5–6 años)",
+      "periodo": 3,
+      "tema": "P3 · ¡Puedo cuidar mi mundo!",
       "descripcion": "Escucha la palabra con Postal y cruza el color o dibujo en inglés para activar Turbo.",
       "icono": "rally_cuaderno",
       "parametros": [
@@ -5262,7 +5262,7 @@
       "materia": "Español",
       "grado": 1,
       "periodo": 2,
-      "tema": "Banco aleatorio de 16 sílabas iniciales (10 por carrera)",
+      "tema": "U5 · t, n, d",
       "descripcion": "Domina las chicanas del valle del río y elige el dibujo de cada sílaba inicial.",
       "icono": "rally_cuaderno",
       "parametros": [
@@ -5322,8 +5322,8 @@
       "titulo": "Rally de sumas turbo",
       "materia": "Matemáticas",
       "grado": 2,
-      "periodo": 3,
-      "tema": "Banco aleatorio de 20 sumas y restas hasta 20 (10 por carrera)",
+      "periodo": 1,
+      "tema": "U2 · Sumas y restas llevando",
       "descripcion": "Curvas cerradas de montaña, flechas turbo y cálculo mental ágil hasta 20.",
       "icono": "rally_cuaderno",
       "parametros": [
@@ -5383,8 +5383,8 @@
       "titulo": "Nitro Rally in English!",
       "materia": "Inglés",
       "grado": 3,
-      "periodo": 4,
-      "tema": "Banco aleatorio de 16 palabras en Spanglish (10 por carrera)",
+      "periodo": 3,
+      "tema": "P3 · Cuido mi ciudad",
       "descripcion": "Maneja por el páramo con Postal eligiendo colores, útiles y naturaleza en inglés.",
       "icono": "rally_cuaderno",
       "parametros": [
@@ -5444,8 +5444,8 @@
       "titulo": "Rally de multiplicaciones",
       "materia": "Matemáticas",
       "grado": 4,
-      "periodo": 4,
-      "tema": "Multiplicaciones ágiles del 2 al 9 (banco aleatorio de 16)",
+      "periodo": 1,
+      "tema": "U1 · Naturales y operaciones",
       "descripcion": "Encadena 3 multiplicaciones seguidas para activar Súper Turbo junto a Goma y Crayón.",
       "icono": "rally_cuaderno",
       "parametros": [
@@ -5506,7 +5506,7 @@
       "materia": "Inglés",
       "grado": 0,
       "periodo": 1,
-      "tema": "Colores, formas y objetos en inglés con pista visual y sonido claro",
+      "tema": "P1 · Juego y aprendo sobre mi cuerpo",
       "descripcion": "Escucha la palabra en inglés, surfea la boya correcta y haz piruetas en las olas.",
       "icono": "tabla_surf",
       "parametros": [
@@ -5534,8 +5534,8 @@
       "titulo": "Surf de Sumas y Restas",
       "materia": "Matemáticas",
       "grado": 2,
-      "periodo": 2,
-      "tema": "Cálculo mental de sumas y restas rápidas sobre las olas",
+      "periodo": 1,
+      "tema": "U2 · Sumas y restas llevando",
       "descripcion": "Resuelve sumas y restas ágiles mientras la moto acuática te lleva entre olas, peces y delfines.",
       "icono": "tabla_surf",
       "parametros": [
@@ -5563,8 +5563,8 @@
       "titulo": "Copa Surf · Tablas e Inglés",
       "materia": "Matemáticas",
       "grado": 4,
-      "periodo": 4,
-      "tema": "Multiplicaciones y vocabulario escolar en inglés sobre las olas",
+      "periodo": 1,
+      "tema": "U1 · Naturales y operaciones",
       "descripcion": "Surfea las olas de Bahía Coral con multiplicaciones y vocabulario en inglés.",
       "icono": "tabla_surf",
       "parametros": [
@@ -5592,8 +5592,8 @@
       "titulo": "Pesca de Puntitos y Formas",
       "materia": "Matemáticas",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Conteo visual del 1 al 5 y figuras geométricas básicas sin lectura obligatoria",
+      "periodo": 2,
+      "tema": "U4 · Formas que me rodean",
       "descripcion": "Cuenta los puntitos o reconoce la forma geométrica y lanza tu anzuelo al pez correcto.",
       "icono": "pez_rio",
       "parametros": [
@@ -5621,8 +5621,8 @@
       "titulo": "Pesca de Palabras en Inglés",
       "materia": "Inglés",
       "grado": 1,
-      "periodo": 2,
-      "tema": "Vocabulario inicial de colores, naturaleza y útiles escolares en inglés (Spanglish)",
+      "periodo": 3,
+      "tema": "P3 · Cuido mi escuela",
       "descripcion": "Escucha la palabra en inglés y pesca el dibujo o color correcto.",
       "icono": "pez_rio",
       "parametros": [
@@ -5650,8 +5650,8 @@
       "titulo": "Pesca de Retos Matemáticos",
       "materia": "Matemáticas",
       "grado": 3,
-      "periodo": 3,
-      "tema": "Cálculo mental de sumas, restas y tablas de multiplicar",
+      "periodo": 2,
+      "tema": "U3 · Multiplicación",
       "descripcion": "Resuelve sumas, restas y multiplicaciones rápidas mientras los peces nadan por la corriente.",
       "icono": "pez_rio",
       "parametros": [
@@ -5679,8 +5679,8 @@
       "titulo": "Linterna de Sonidos del Bosque",
       "materia": "Español",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Conciencia fonológica, sílabas iniciales y reconocimiento visual sin exigir lectura",
+      "periodo": 2,
+      "tema": "U6 · ¿Con qué empieza?",
       "descripcion": "Ilumina los escondites entre los árboles y descubre qué dibujo empieza por el sonido que escuchas.",
       "icono": "linterna_bosque",
       "parametros": [
@@ -5708,8 +5708,8 @@
       "titulo": "Linterna de Palabras en Inglés",
       "materia": "Inglés",
       "grado": 1,
-      "periodo": 2,
-      "tema": "Vocabulario de naturaleza, útiles y colores en inglés con apoyo Spanglish",
+      "periodo": 3,
+      "tema": "P3 · Cuido mi escuela",
       "descripcion": "Escucha la palabra en inglés, barre los escondites con tu linterna y elige la correcta.",
       "icono": "linterna_bosque",
       "parametros": [
@@ -5737,8 +5737,8 @@
       "titulo": "Linterna de Retos Matemáticos",
       "materia": "Matemáticas",
       "grado": 3,
-      "periodo": 3,
-      "tema": "Dobles, mitades, cálculo mental y tablas de multiplicar",
+      "periodo": 2,
+      "tema": "U4 · División",
       "descripcion": "Ilumina los escondites del páramo y descubre qué número resuelve cada acertijo matemático.",
       "icono": "linterna_bosque",
       "parametros": [
@@ -5766,8 +5766,8 @@
       "titulo": "Patrones de colores y figuras",
       "materia": "Matemáticas",
       "grado": 1,
-      "periodo": 1,
-      "tema": "Secuencias y patrones visuales (ABAB, AABB, ABC)",
+      "periodo": 4,
+      "tema": "U8 · Datos y cambios",
       "descripcion": "Empuja el bloque que sigue en la fila de madera mirando bien el orden.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5796,7 +5796,7 @@
       "materia": "Matemáticas",
       "grado": 2,
       "periodo": 2,
-      "tema": "Secuencias numéricas de 2 en 2, 5 en 5 y 10 en 10",
+      "tema": "U3 · Multiplicar como sumar repetido",
       "descripcion": "Descubre de cuánto en cuánto saltan los números y empuja el bloque faltante.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5824,8 +5824,8 @@
       "titulo": "Espejo de bloques simétricos",
       "materia": "Matemáticas",
       "grado": 3,
-      "periodo": 2,
-      "tema": "Simetría axial y reflexión espacial en cuadrícula",
+      "periodo": 4,
+      "tema": "U8 · Formas, movimiento, datos y azar",
       "descripcion": "Empuja bloques al lado derecho de la línea azul para reflejar igual el lado izquierdo.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5853,8 +5853,8 @@
       "titulo": "Recta numérica de decenas y centenas",
       "materia": "Matemáticas",
       "grado": 3,
-      "periodo": 3,
-      "tema": "Ubicación de decenas y centenas en la recta numérica",
+      "periodo": 1,
+      "tema": "U1 · Números hasta 9.999",
       "descripcion": "Empuja cada número hasta su puesto exacto sobre la recta pintada en la mesa.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5882,8 +5882,8 @@
       "titulo": "Recta numérica de decimales",
       "materia": "Matemáticas",
       "grado": 5,
-      "periodo": 4,
-      "tema": "Decimales sencillos en la recta numérica (0.5, 1.5, décimas)",
+      "periodo": 2,
+      "tema": "U3 · Fracciones y decimales",
       "descripcion": "Ordena y empuja decimales sencillos hasta su punto exacto en la recta del páramo.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5911,8 +5911,8 @@
       "titulo": "Fracciones con arepas doradas",
       "materia": "Matemáticas",
       "grado": 4,
-      "periodo": 3,
-      "tema": "Composición de fracciones propias y la unidad (1/2, 1/3, 1/4)",
+      "periodo": 2,
+      "tema": "U4 · Comparar y operar fracciones",
       "descripcion": "Empuja pedazos de arepa (medios, tercios y cuartos) hasta el plato de Cuadrito.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5940,8 +5940,8 @@
       "titulo": "Reparto de arepas por igual",
       "materia": "Matemáticas",
       "grado": 5,
-      "periodo": 4,
-      "tema": "Fracciones equivalentes y reparto equitativo entre platos",
+      "periodo": 2,
+      "tema": "U3 · Fracciones y decimales",
       "descripcion": "Reparte los pedazos de arepa en partes iguales entre los platos de los amigos.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5970,7 +5970,7 @@
       "materia": "Inglés",
       "grado": 2,
       "periodo": 1,
-      "tema": "Colores y números en inglés en Spanglish (sin traducciones)",
+      "tema": "P1 · Tengo hábitos sanos",
       "descripcion": "Escucha a Postal en Spanglish y empuja los bloques de colores y números en inglés.",
       "icono": "bloque_cuadrito",
       "parametros": [
@@ -5998,8 +5998,8 @@
       "titulo": "Eco musical: Aserrín, aserrán",
       "materia": "Artística",
       "grado": 0,
-      "periodo": 1,
-      "tema": "Agudo y grave · suave y fuerte · eco de oído",
+      "periodo": 2,
+      "tema": "U3 · Sonidos y ritmos de la tierra",
       "descripcion": "Escucha a Goma y repite frases cortas probando sonidos suaves y fuertes.",
       "icono": "piano_goma",
       "parametros": [
@@ -6028,7 +6028,7 @@
       "materia": "Artística",
       "grado": 1,
       "periodo": 1,
-      "tema": "Escala ascendente y descendente · oído musical",
+      "tema": "U2 · Golpe y pulso musical",
       "descripcion": "Sube y baja la escalerita de sonidos escuchando a Goma.",
       "icono": "piano_goma",
       "parametros": [
@@ -6056,8 +6056,8 @@
       "titulo": "Ritmo del río: Arroz con leche",
       "materia": "Artística",
       "grado": 2,
-      "periodo": 2,
-      "tema": "Nombres de notas · largas y cortas · contar 1-2-3-4",
+      "periodo": 3,
+      "tema": "U6 · Duraciones del sonido",
       "descripcion": "Lee los nombres de las notas, cuenta 1-2-3-4 y siente las notas largas y cortas.",
       "icono": "piano_goma",
       "parametros": [
@@ -6085,8 +6085,8 @@
       "titulo": "Play Music: Martinillo",
       "materia": "Inglés",
       "grado": 3,
-      "periodo": 2,
-      "tema": "Spanglish musical: Play, high, low, loud y soft",
+      "periodo": 4,
+      "tema": "P4 · Uso apropiadamente la tecnología",
       "descripcion": "Toca en Spanglish jugando con play, high, low, loud y soft junto a Postal.",
       "icono": "piano_goma",
       "parametros": [
@@ -6115,7 +6115,7 @@
       "materia": "Artística",
       "grado": 4,
       "periodo": 3,
-      "tema": "Del color al pentagrama · 13 teclas con sostenidos",
+      "tema": "U6 · Polirritmia y lectura",
       "descripcion": "Toca en teclado de 13 teclas pasando poco a poco del color a la lectura en pentagrama.",
       "icono": "piano_goma",
       "parametros": [
@@ -6143,8 +6143,8 @@
       "titulo": "Fracciones que suenan en el páramo",
       "materia": "Matemáticas",
       "grado": 5,
-      "periodo": 4,
-      "tema": "Figuras musicales y fracciones (1, 1/2, 1/4, 1/8) · pentagrama",
+      "periodo": 2,
+      "tema": "U3 · Fracciones y decimales",
       "descripcion": "Conecta matemáticas y música: redonda = 1, blanca = 1/2, negra = 1/4 y corchea = 1/8.",
       "icono": "piano_goma",
       "parametros": [
@@ -6163,6 +6163,2022 @@
           "min": 1,
           "max": 4,
           "valorPorDefecto": 1
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-matematicas-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Mi cuerpo en el espacio; Mirar, comparar y agrupar",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-matematicas-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Los números del 1 al 10; Formas que me rodean",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-matematicas-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Las familias del 10 al 100; Juntar y quitar",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-matematicas-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Medir y ordenar; El tiempo, patrones y datos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-espanol-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Mi nombre y yo; Sonidos de mi mundo; Rondas, arrullos y canciones",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-espanol-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Palabras que riman; Palmas y sílabas; ¿Con qué empieza?",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-espanol-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: El libro álbum; Personajes y lugares de los cuentos; Mis emociones en los cuentos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-espanol-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Letras a mi alrededor; Para qué sirve lo escrito; Yo escribo a mi manera",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-ingles-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Juego y aprendo sobre mi cuerpo",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-ingles-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Comparto mis emociones",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-ingles-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: ¡Puedo cuidar mi mundo!",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-ingles-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Me reconozco como miembro de una comunidad",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-artistica-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Trazos libres y mi cuerpo; El color de mi entorno",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-artistica-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Sonidos y ritmos de la tierra; Sombras y personajes",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-artistica-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Movimientos y rondas; Manos a la pintura",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-transicion-artistica-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Historias teatrales; El gran lienzo del aula",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-matematicas-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Números hasta 20; Juntar, quitar y completar",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-matematicas-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Decenas y unidades hasta 99; Formas y cuerpos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-matematicas-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Sumas y restas con dos cifras; El signo igual",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-matematicas-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Medir y el tiempo; Datos y cambios",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-espanol-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Conversamos; Las vocales; Rimas, retahílas y adivinanzas",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-espanol-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: m, p, s, l; t, n, d; Cuentos para leer juntos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-espanol-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: r, c, b, v, f; La oración; Gestos, señales e imágenes",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-espanol-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: g, j, ñ, ll, y, ch, h, qu; Medios de comunicación; Escribo para otros",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-ingles-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Cuido mi cuerpo",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-ingles-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Valoro nuestras diferencias",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-ingles-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Cuido mi escuela",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-ingles-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Colaboro en mi casa",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-artistica-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Puntos, líneas y huellas; Golpe y pulso musical",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-artistica-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: El cuerpo se expresa; Máscaras e historias",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-artistica-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Dibujo guiado por pasos; Ecos y sumas rítmicas",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-primero-artistica-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Mímica y gestos; Formas y volumen digital",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-matematicas-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Números hasta 999; Sumas y restas llevando",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-matematicas-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Multiplicar como sumar repetido; Líneas y desplazamientos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-matematicas-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Medir y el dinero; Figuras y cuerpos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-matematicas-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Más tablas y repartos; Datos y posibilidad",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-espanol-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Repaso de letras y sílabas; Sílabas trabadas; El cuento",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-espanol-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Sílabas y acento; Leer con fluidez; La fábula",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-espanol-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Sustantivos y adjetivos; Singular, plural, masculino, femenino; Ortografía de 2.°",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-espanol-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Señales y símbolos; Los medios de comunicación masiva; Textos con propósito",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-ingles-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Tengo hábitos sanos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-ingles-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Conozco mis derechos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-ingles-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Valoro nuestra biodiversidad",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-ingles-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Reconozco otras culturas",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-artistica-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Mosaicos de colores; Compases y sumas",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-artistica-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Danza y secuencias; Historias representadas",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-artistica-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Pintura por números; Duraciones del sonido",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-segundo-artistica-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Escenarios de bahareque; Pliegues y formas geométricas",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-matematicas-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Números hasta 9.999; Problemas aditivos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-matematicas-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Multiplicación; División",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-matematicas-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Fracciones comunes; Medir y estimar",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-matematicas-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Área y perímetro; Formas, movimiento, datos y azar",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-espanol-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: La comunicación; El narrador y la estructura del cuento; Escribo cuentos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-espanol-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Comprensión inferencial; La oración y sus partes; Mitos y leyendas de Colombia",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-espanol-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Diptongo, hiato y triptongo; Ortografía de 3.°; La poesía",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-espanol-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: La historieta y el afiche; Medios de mi entorno; Hablo en público",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-ingles-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Cuido mi salud y la de mi familia",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-ingles-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Cumplo mis deberes",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-ingles-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Cuido mi ciudad",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-ingles-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Uso apropiadamente la tecnología",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-artistica-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Mandalas simétricos; Fracciones sonoras",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-artistica-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Bailes de Norte de Santander; Teatro de papel",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-artistica-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Paisaje y perspectiva; Cualidades del sonido",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-tercero-artistica-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Geometría corporal; Volumen digital y portafolio",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-matematicas-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Naturales y operaciones; Múltiplos, divisores y secuencias",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-matematicas-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Fracciones en cuatro sentidos; Comparar y operar fracciones",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-matematicas-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Decimales; Magnitudes y medición",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-matematicas-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Geometría y movimientos; Variación, datos y azar",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-espanol-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Tipos de texto y su intención; Organizo la información; El párrafo y los conectores",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-espanol-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Narrador y personajes; Clases de palabras; La tilde",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-espanol-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Figuras literarias; Escribo y declamo poemas; El tono de la voz",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-espanol-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: La noticia; Imagen y texto; La tertulia y la exposición",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-ingles-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Cuido mi alimentación",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-ingles-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Me gusta dialogar",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-ingles-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Cuidemos nuestro mundo",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-ingles-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Vivo en una aldea global",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-artistica-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Dibujo en perspectiva; Patrones rítmicos",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-artistica-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Expresión y simetría; Mitos en el escenario",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-artistica-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Baldosas y jardines; Polirritmia y lectura",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-cuarto-artistica-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Arquitectura espacial; Ejes y pliegues modulares",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-matematicas-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Naturales, potencias y primos; Operaciones y estrategias",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-matematicas-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Fracciones y decimales; Proporcionalidad",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-matematicas-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Perímetro, área y volumen; Cuerpos y plano cartesiano",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-matematicas-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Matemáticas",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Variación y operaciones nuevas; Estadística y probabilidad",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-espanol-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Narrativo, lírico y dramático; Autor, narrador y personajes; El teatro",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-espanol-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Lo explícito y lo implícito; Esquemas y mapas mentales; Gramática para escribir mejor",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-espanol-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: El texto de opinión; Mesa redonda, panel, foro y debate; Ortografía y puntuación de 5.°",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-espanol-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Español",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Medios y publicidad; El noticiero escolar; Mi proyecto de escritura",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-ingles-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Respeto mi cuerpo",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-ingles-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Cuido mi lenguaje",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-ingles-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Todos somos iguales",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-ingles-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Inglés",
+      "materia": "Inglés",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Estamos bien informados",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-artistica-p1",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "Repaso del periodo 1: Dibujo a escala; Composición rítmica",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-artistica-p2",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "Repaso del periodo 2: Montaje dancístico; Libretos y comedia",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-artistica-p3",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "Repaso del periodo 3: Lienzo por capas; Acústica y tono",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
+    },
+    {
+      "id": "mision:gran-reto-quinto-artistica-p4",
+      "tipo": "mision",
+      "titulo": "Gran reto de Artística",
+      "materia": "Artística",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "Repaso del periodo 4: Plano y escenografía; Muestra interactiva",
+      "descripcion": "Un poco de todo, y siempre distinto.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
         }
       ]
     },
@@ -6697,6 +8713,26 @@
       "tema": "Clasificación por color y cuidado ambiental",
       "descripcion": "Clasifica cada objeto en la caneca del color correcto para cuidar la ciudad.",
       "icono": "reciclaje_colores"
+    },
+    {
+      "id": "minijuego:gran_reto",
+      "tipo": "minijuego",
+      "titulo": "Gran reto del periodo",
+      "materia": "Español",
+      "grado": 1,
+      "tema": "Repaso de todas las unidades del periodo",
+      "descripcion": "Junta preguntas de todas las unidades del periodo, distintas cada vez.",
+      "icono": "escucha_y_toca",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Preguntas",
+          "tipo": "numero",
+          "min": 4,
+          "max": 15,
+          "valorPorDefecto": 8
+        }
+      ]
     },
     {
       "id": "minijuego:escucha_y_toca",

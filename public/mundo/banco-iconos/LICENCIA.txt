@@ -1,0 +1,3 @@
+Dibujos de Twemoji (https://github.com/jdecked/twemoji), con licencia CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+Los que tienen cuadro de 128 son de Noto Emoji (Apache 2.0); los demás son dibujos propios.

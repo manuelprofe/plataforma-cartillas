@@ -25,7 +25,7 @@ Cada tema es un archivo en `public/cartillas/<cartilla>/repasos/<tema>.json`, y 
 Esos archivos se generan: lo que se edita está en `docs/pedagogia/repasos/<cartilla>/<tema>.json`, y `python -X utf8 herramientas/repasos_a_json.py` lo revisa y lo pasa a la página. El revisor quita un ejercicio con dibujo inexistente, respuesta fuera de lugar, texto demasiado largo o pista que dice la respuesta, y explica por qué.
 
 ## Tareas y medición
-**Estado:** construido el 22 dic 2026 en la rama local, sin publicar.
+**Estado:** construido y publicado el 22 dic 2026.
 
 | Quién | Qué hace |
 | --- | --- |

@@ -267,7 +267,13 @@ a.tarjeta-t:active { transform: scale(0.98); }
   .deck__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-2); }
   .deck__opcion { min-height: 18vh; }
   .tarjetas { grid-template-columns: 1fr; }
-  .telon__cabeza { flex-wrap: wrap; gap: var(--e-2); padding: var(--e-3) var(--e-4); }
+  /* En el celular el encabezado es una sola franja: volver, título y la X de terminar. */
+  .telon__cabeza { gap: var(--e-3); min-height: 72px; padding: var(--e-2) var(--e-3); }
+  .telon__titulo { flex: 1; flex-direction: column; gap: 2px; align-items: flex-start; }
+  .telon__cabeza h1 { font-size: 20px; }
+  .telon__cabeza .meta { font-size: 14px; }
+  .telon__terminar { flex: none; width: 56px; padding: 0; justify-content: center; }
+  .telon__terminar span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .telon__cuerpo { padding: var(--e-4); }
   .telon__selector { padding: var(--e-3); gap: var(--e-2); }
   .telon__selector-etiqueta { min-width: 100%; font-size: 14px; }

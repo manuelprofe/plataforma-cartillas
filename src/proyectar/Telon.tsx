@@ -71,7 +71,7 @@ export function Telon({ titulo, sub, atras, ayuda, alTecla, children }: TelonPro
         )}
         <button type="button" className="telon__terminar" onClick={() => setConfirmar(true)}>
           <Icono nombre="cerrar" />
-          Terminar
+          <span>Terminar</span>
         </button>
       </header>
       {children}

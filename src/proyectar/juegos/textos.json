@@ -1,0 +1,31 @@
+{
+  "juegos": {
+    "ruleta": { "nombre": "Ruleta de retos", "para": "Gira y el salón hace el reto con una palabra del tema.", "titulo": "Ruleta de retos" },
+    "bingo": { "nombre": "Bingo del salón", "para": "Sale una bola con dibujo y los niños la marcan en su cartón impreso.", "titulo": "Bingo del salón" },
+    "memoria": { "nombre": "Memoria gigante", "para": "Cartas numeradas: el salón dice dos números y se busca la pareja.", "titulo": "Memoria gigante" },
+    "secuencia": { "nombre": "¿Qué falta en la secuencia?", "para": "Una secuencia con un hueco y tres opciones para el salón.", "titulo": "¿Qué falta?" },
+    "carrera": { "nombre": "Carrera de equipos", "para": "Cuatro equipos avanzan por el tablero del periodo con preguntas de escucha.", "titulo": "Carrera de equipos" },
+    "intruso": { "nombre": "El intruso", "para": "Cuatro cuadros numerados: uno no pertenece; todos levantan los dedos.", "titulo": "El intruso" },
+    "semaforo": { "nombre": "Semáforo express", "para": "Cinco afirmaciones de verdadero o falso para ver cómo va el grupo.", "titulo": "Semáforo express" }
+  },
+  "alcance": { "tema": "Del tema", "periodo": "De todo el periodo {n}" },
+  "empezar": "Empezar",
+  "otraVez": "Jugar otra vez",
+  "volver": "Volver al menú del tema",
+  "cierreTitulo": "¡Muy bien, salón!",
+  "cierreTexto": "Jugamos juntos y aprendimos.",
+  "sinMaterial": "Este tema todavía no tiene lo necesario para este juego.",
+  "ruleta": { "girar": "Girar la ruleta", "girando": "Girando…", "treinta": "30 segundos", "cuarentaycinco": "45 segundos", "tiempo": "¡Tiempo! Un aplauso para todos", "retoDe": "Reto {n} de {total}", "terminar": "Terminar la ruleta", "palabra": "La palabra" },
+  "bingo": { "sacar": "Sacar la siguiente bola", "terminar": "Terminar el bingo", "volver": "Volver al bingo", "bola": "Bola {n} de {total}", "salieron": "Ya salieron", "cartones": "Cartones para imprimir", "oir": "Decirla otra vez", "reiniciar": "Empezar de nuevo", "hojas": "Hojas", "imprimir": "Imprimir", "cuatroPorHoja": "4 cartones por hoja", "tituloCarton": "Bingo", "listo": "¡Ya salieron todas las bolas!" },
+  "memoria": { "parejas": "Parejas: {n} de {total}", "tapar": "Tapar las cartas", "elegi": "Di dos números", "pareja": "¡Pareja!" },
+  "retos": [
+    { "id": "simon", "estrategia": "simon-dice", "texto": "Simón dice: haz con el cuerpo «{palabra}»." },
+    { "id": "mimica", "estrategia": "mimica-del-tema", "texto": "Todo el salón actúa «{palabra}» sin hablar." },
+    { "id": "escalera", "estrategia": "escalera-de-palabras", "texto": "Sube un peldaño imaginario, señala el dibujo y di «{palabra}»." },
+    { "id": "pareja", "estrategia": "dialogo-en-parejas", "texto": "En parejas, díganse una frase con «{palabra}»." },
+    { "id": "eco", "estrategia": "lectura-compartida", "texto": "Digan «{palabra}» juntos: en voz baja, en voz alta y como un eco." },
+    { "id": "ritmo", "estrategia": "relevos-de-tarjetas", "texto": "Aplaude al ritmo de «{palabra}» y el salón repite." },
+    { "id": "busca", "estrategia": "cuaderno-de-evidencias", "texto": "Busca en el salón algo que te recuerde «{palabra}» y muéstralo." },
+    { "id": "dibuja", "estrategia": "ordena-la-fila", "texto": "Dibujen «{palabra}» en el aire con el dedo, todos a la vez." }
+  ]
+}

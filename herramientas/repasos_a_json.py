@@ -77,6 +77,7 @@ def compilar(cart, tema):
 
     def ejercicio(e):
         s = {k: e[k] for k in ("id", "tipo", "habilidad", "pregunta")}
+        s["id"] = s["id"].lower().replace("_", "-")
         exige(re.fullmatch(r"[a-z0-9-]+", s["id"]), "id")
         exige(len(e["pregunta"].split()) <= 10 and len(e["pista"].split()) <= 11, "pregunta o pista larga")
         if e.get("dibujos"): s["dibujos"] = dibujos(e["dibujos"][:6])

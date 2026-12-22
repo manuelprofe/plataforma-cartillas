@@ -19,6 +19,7 @@ import { useCabe } from '../repaso/useCabe';
 import { cargarRepaso, temasConRepaso, type Explicacion } from '../repaso/datos';
 import TEXTOS from './textos.json';
 import { Cargando, SinRed, TextoQueCabe, Telon } from './Telon';
+import { JuegoProyectable, TarjetasJuegos } from './juegos/Juegos';
 import './proyectar.css';
 
 /** Texto fijo del telón (textos.json) con sus huecos `{nombre}` llenos. */
@@ -104,6 +105,7 @@ function Proyectar() {
   if (!tema) return <Temas cartilla={cartilla} etiqueta={etiqueta} catalogo={catalogo} />;
   if (!material) return <MenuTema cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} />;
   if (material === 'repaso') return <RepasoTelon cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} />;
+  if (material.startsWith('juego-')) return <JuegoProyectable cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} id={decodeURIComponent(material)} />;
   return <Pieza cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} id={decodeURIComponent(material)} />;
 }
 
@@ -308,6 +310,7 @@ function MenuTema({ cartilla, etiqueta, tema }: { cartilla: string; etiqueta: st
               </Enlace>
             )}
             {tarjetas(e, indice)}
+            <TarjetasJuegos cartilla={cartilla} tema={e.id} />
           </div>
         </main>
       )}

@@ -4,8 +4,10 @@ import { base } from './datos';
 
 let actual: HTMLAudioElement | null = null;
 let temporizador = 0;
+let turno = 0;
 
 export function detener() {
+  turno += 1;
   window.clearTimeout(temporizador);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (actual) {
@@ -36,6 +38,34 @@ export function sonar(ruta: string | undefined, { veces = 1, despacio = false }:
     if (faltan > 0) temporizador = window.setTimeout(una, 600);
   };
   una();
+}
+
+/** Dice una tras otra; si algo la interrumpe, no sigue con la que faltaba. */
+export function sonarSeguido(rutas: string[]) {
+  detener();
+  const mio = turno;
+  const paso = (k: number) => {
+    const ruta = rutas[k];
+    if (!ruta || mio !== turno) return;
+    const sigue = () => {
+      if (mio === turno) temporizador = window.setTimeout(() => paso(k + 1), 250);
+    };
+    if (ruta.startsWith('tts:')) {
+      if (!('speechSynthesis' in window)) return;
+      const [, idioma, ...resto] = ruta.split(':');
+      const u = new SpeechSynthesisUtterance(resto.join(':'));
+      u.lang = idioma || 'es-CO';
+      u.rate = 0.9;
+      u.onend = sigue;
+      window.speechSynthesis.speak(u);
+    } else {
+      const audio = new Audio(base() + ruta);
+      actual = audio;
+      audio.onended = sigue;
+      audio.play().catch(() => {});
+    }
+  };
+  paso(0);
 }
 
 /** Dice con la voz del aparato un texto escrito como "tts:<idioma>:<texto>". Sin voz, no suena. */

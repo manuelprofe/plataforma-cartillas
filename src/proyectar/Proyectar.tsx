@@ -13,7 +13,10 @@ import { base, cargarIndice, cargarMaterial, cartillasGruposDocente, elegirCarti
 import { cargarCatalogo, MATERIAS, nombreCartilla, type EntradaCatalogo } from '../pensum/datos';
 import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
-import { detener, sonar } from '../materiales/sonido';
+import { detener, sonar, sonarSeguido } from '../materiales/sonido';
+import { RepasoNino, RepasoTelon } from '../repaso/PantallasRepaso';
+import { useCabe } from '../repaso/useCabe';
+import { cargarRepaso, temasConRepaso, type Explicacion } from '../repaso/datos';
 import TEXTOS from './textos.json';
 import { Cargando, SinRed, TextoQueCabe, Telon } from './Telon';
 import './proyectar.css';
@@ -24,7 +27,7 @@ const tx = (clave: keyof typeof TEXTOS, datos: Record<string, string | number> =
 export function montar(raiz: HTMLElement) {
   createRoot(raiz).render(
     <StrictMode>
-      <Proyectar />
+      <Entrada />
     </StrictMode>,
   );
 }
@@ -72,6 +75,12 @@ function useCartillasProyectar() {
   return catalogo;
 }
 
+/** /repasar/:cartilla/:tema es el niño repasando solo; lo demás es el telón. */
+function Entrada() {
+  const [, modo, cartilla = '', tema = ''] = useRuta().split('/');
+  return modo === 'repasar' ? <RepasoNino cartilla={cartilla} tema={decodeURIComponent(tema)} /> : <Proyectar />;
+}
+
 function Proyectar() {
   const ruta = useRuta().replace(/\/+$/, '') || '/proyectar';
   const [, , tema, material] = ruta.split('/');
@@ -94,6 +103,7 @@ function Proyectar() {
   if (tema === 'fin') return <Fin />;
   if (!tema) return <Temas cartilla={cartilla} etiqueta={etiqueta} catalogo={catalogo} />;
   if (!material) return <MenuTema cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} />;
+  if (material === 'repaso') return <RepasoTelon cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} />;
   return <Pieza cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} id={decodeURIComponent(material)} />;
 }
 
@@ -262,6 +272,14 @@ const ICONO_TIPO: Record<string, NombreIcono> = { laminas: 'materiales', cancion
 function MenuTema({ cartilla, etiqueta, tema }: { cartilla: string; etiqueta: string; tema: string }) {
   const { indice, error } = useIndice(cartilla);
   const e = indice?.temas.find((t) => t.id === tema);
+  const [conRepaso, setConRepaso] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    void temasConRepaso(cartilla).then((temas) => vivo && setConRepaso(temas.includes(tema)));
+    return () => {
+      vivo = false;
+    };
+  }, [cartilla, tema]);
   const sub = [etiqueta, e?.territorio].filter(Boolean).join(' · ');
   return (
     <Telon titulo={e?.nombre ?? 'Tema'} sub={sub} atras={{ ruta: '/proyectar', etiqueta: 'Elegir tema' }}>
@@ -279,7 +297,18 @@ function MenuTema({ cartilla, etiqueta, tema }: { cartilla: string; etiqueta: st
             <img src={`${base()}${indice.guia ?? 'personajes/goma-senalar.webp'}`} width="280" height="320" alt="" />
             <p>{tx('hoyAprendemos', { tema: e.nombre.toLowerCase() })}</p>
           </aside>
-          <div className="tarjetas">{tarjetas(e, indice)}</div>
+          <div className="tarjetas">
+            {conRepaso && (
+              <Enlace ruta={`/proyectar/${encodeURIComponent(e.id)}/repaso`} className="tarjeta-t">
+                <span className="tarjeta-t__icono">
+                  <Icono nombre="juegos" />
+                </span>
+                <span className="tarjeta-t__titulo">{tx('repaso')}</span>
+                <span className="tarjeta-t__sub">{tx('repasoSub')}</span>
+              </Enlace>
+            )}
+            {tarjetas(e, indice)}
+          </div>
         </main>
       )}
     </Telon>
@@ -329,12 +358,13 @@ function tarjetas(e: EntradaTema, _indice: Indice) {
 // ---------------------------------------------------------------- Una pieza: pantallas o canción
 
 function Pieza({ cartilla, etiqueta, tema, id }: { cartilla: string; etiqueta: string; tema: string; id: string }) {
-  const [estado, setEstado] = useState<{ material?: Material; nombre?: string; listo: boolean; error?: boolean }>({ listo: false });
+  const [estado, setEstado] = useState<{ material?: Material; nombre?: string; palabras?: Record<string, Explicacion>; listo: boolean; error?: boolean }>({ listo: false });
   useEffect(() => {
     let vivo = true;
     setEstado({ listo: false });
-    cargarMaterial(tema, id).then(
-      (r) => vivo && setEstado({ material: r.material, nombre: r.entrada?.nombre, listo: true }),
+    // Sin las explicaciones (tema sin repaso, sin red) la lámina sale como antes: palabra y dibujo.
+    Promise.all([cargarMaterial(tema, id), cargarRepaso(cartilla, tema).catch(() => null)]).then(
+      ([r, repaso]) => vivo && setEstado({ material: r.material, nombre: r.entrada?.nombre, palabras: repaso?.palabras, listo: true }),
       () => vivo && setEstado({ listo: true, error: true }),
     );
     return () => {
@@ -375,14 +405,14 @@ function Pieza({ cartilla, etiqueta, tema, id }: { cartilla: string; etiqueta: s
   return cancion && cancion.tipo === 'cancion' ? (
     <CantoTelon titulo={titulo} sub={sub} menu={menu} audio={cancion.audio} ingles={cancion.ingles} lineas={cancion.lineas} />
   ) : (
-    <Pantallas key={material.id} material={material} titulo={titulo} sub={sub} menu={menu} />
+    <Pantallas key={material.id} material={material} palabras={material.tipo === 'laminas' ? estado.palabras : undefined} titulo={titulo} sub={sub} menu={menu} />
   );
 }
 
 // ---------------------------------------------------------------- Pantallas (láminas, consignas, prueba)
 
 type Diapositiva =
-  | { k: 'palabra'; p: Palabra }
+  | { k: 'palabra'; p: Palabra; x?: Explicacion }
   | { k: 'consigna'; iconos: string[]; texto: string; audio?: string }
   | { k: 'item'; fila: string; objetivo: string; audio: string; opciones: Opcion[]; respuesta: number }
   | { k: 'imagenes'; titulo?: string; columnas: number; items: ItemImagen[]; etiquetas: boolean }
@@ -390,13 +420,13 @@ type Diapositiva =
   | { k: 'titulo'; texto: string };
 
 /** Solo lo proyectable: el guion, la clave, las casillas y lo del docente nunca llegan aquí. */
-function diapositivas(m: Material): Diapositiva[] {
+function diapositivas(m: Material, palabras?: Record<string, Explicacion>): Diapositiva[] {
   const todo = m.formatos.proyectar === 'todo';
   const res: Diapositiva[] = [];
   for (const b of m.bloques) {
     if (b.solo === 'docente') continue;
     if (b.tipo === 'consigna') res.push({ k: 'consigna', iconos: b.iconos, texto: b.texto, audio: b.audio });
-    else if (todo && b.tipo === 'palabra') res.push({ k: 'palabra', p: b });
+    else if (todo && b.tipo === 'palabra') res.push({ k: 'palabra', p: b, x: palabras?.[b.palabra] });
     else if (todo && b.tipo === 'item-prueba') res.push({ k: 'item', fila: b.fila, objetivo: b.objetivo, audio: b.audio, opciones: b.opciones, respuesta: b.respuesta });
     else if (todo && b.tipo === 'imagenes') res.push({ k: 'imagenes', titulo: b.titulo, columnas: b.columnas, items: b.items, etiquetas: b.etiquetas });
     else if (todo && b.tipo === 'tabla') res.push({ k: 'tabla', columnas: b.columnas, filas: b.filas });
@@ -405,8 +435,34 @@ function diapositivas(m: Material): Diapositiva[] {
   return res;
 }
 
-function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo: string; sub: string; menu: string }) {
-  const slides = useMemo(() => diapositivas(material), [material]);
+/** La palabra, qué es y un ejemplo dibujado con la parte que la muestra resaltada. */
+function LaminaExplicada({ p, x, oir }: { p: Palabra; x: Explicacion; oir: () => void }) {
+  const caja = useCabe<HTMLButtonElement>(p.palabra);
+  const [antes, parte, despues] = x.ejemplo.includes('[') ? x.ejemplo.split(/[[\]]/) : [x.ejemplo, '', ''];
+  return (
+    <button type="button" ref={caja} className="lamx" onClick={oir} aria-label={`Oír ${p.palabra}`}>
+      <span className="lamx__palabra">{p.palabra.charAt(0).toUpperCase() + p.palabra.slice(1)}</span>
+      {p.suena && <span className="deck__suena">{tx('suena', { suena: p.suena })}</span>}
+      <span className="lamx__que">{x.que}</span>
+      <span className="lamx__ejemplo">
+        <span className="lamx__dibujos">
+          {x.dibujos.map((d, k) => (
+            <img key={k} src={base() + d} width="160" height="160" alt="" />
+          ))}
+        </span>
+        <span className="lamx__frase">
+          {antes}
+          {parte && <mark>{parte}</mark>}
+          {despues}
+        </span>
+        {x.ejemploEs && <span className="lamx__es">{x.ejemploEs}</span>}
+      </span>
+    </button>
+  );
+}
+
+function Pantallas({ material, palabras, titulo, sub, menu }: { material: Material; palabras?: Record<string, Explicacion>; titulo: string; sub: string; menu: string }) {
+  const slides = useMemo(() => diapositivas(material, palabras), [material, palabras]);
   const [i, setI] = useState(0);
   const [visto, setVisto] = useState<number | null>(null);
   const n = slides.length;
@@ -415,7 +471,10 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
   const oir = useCallback(
     (lento: boolean) => {
       if (!d) return;
-      if (d.k === 'palabra') sonar(d.p.audio, { despacio: lento });
+      if (d.k === 'palabra' && d.x && !lento) {
+        const idioma = d.p.audio?.startsWith('tts:es') ? 'es-CO' : 'en-US';
+        sonarSeguido([d.p.audio ?? `tts:${idioma}:${d.p.palabra}`, `tts:es-CO:${d.x.que}`, `tts:${idioma}:${d.x.ejemplo.replace(/[[\]]/g, '')}`]);
+      } else if (d.k === 'palabra') sonar(d.p.audio, { despacio: lento });
       else if (d.k === 'item') sonar(d.audio, { veces: 2, despacio: lento });
       else if (d.k === 'consigna') sonar(d.audio, { despacio: lento });
     },
@@ -448,7 +507,8 @@ function Pantallas({ material, titulo, sub, menu }: { material: Material; titulo
   return (
     <Telon titulo={titulo} sub={sub} atras={{ ruta: menu, etiqueta: 'Menú del tema' }} ayuda alTecla={alTecla}>
       <main className="deck" aria-live="polite">
-        {d.k === 'palabra' && (
+        {d.k === 'palabra' && d.x && <LaminaExplicada p={d.p} x={d.x} oir={() => oir(false)} />}
+        {d.k === 'palabra' && !d.x && (
           <button type="button" className="deck__lamina" onClick={() => oir(false)} aria-label={`Oír ${d.p.palabra}`}>
             <Visual p={d.p} tam={400} />
             <span className="deck__texto">

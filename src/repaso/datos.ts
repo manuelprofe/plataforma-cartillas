@@ -1,0 +1,87 @@
+// Repaso corto de un tema: ejercicios que llegan como datos del paquete de la cartilla
+// (public/cartillas/<id>/repasos/<tema>.json). El motor no sabe de grados ni de materias.
+import { rutaCartilla } from '../cartillas';
+
+export interface OpcionRepaso {
+  /** Sin texto, la tarjeta es solo dibujo (para quien todavía no lee) y `voz` dice qué es. */
+  texto?: string;
+  dibujos?: string[];
+  voz?: string;
+}
+
+interface Comun {
+  id: string;
+  /** Qué se practica; sirve para saber qué conviene volver a ver. */
+  habilidad: string;
+  pregunta: string;
+  dibujos?: string[];
+  /** Ayuda que nunca dice la respuesta. */
+  pista: string;
+  explica?: string;
+}
+
+export type Ejercicio = Comun &
+  (
+    | { tipo: 'escoger'; frase?: string; opciones: OpcionRepaso[]; correcta: number }
+    /** `frase` lleva `___` donde falta la palabra. */
+    | { tipo: 'completar'; frase: string; opciones: OpcionRepaso[]; correcta: number }
+    /** `piezas` en el orden correcto; `junto` arma una palabra con sílabas o letras. */
+    | { tipo: 'ordenar'; piezas: string[]; junto?: boolean }
+    | { tipo: 'unir'; parejas: { a: string; dibujo?: string; b: string; dibujoB?: string }[] }
+  );
+
+/** Explicación de una palabra clave para su lámina; en `ejemplo`, lo que va entre [corchetes] se resalta. */
+export interface Explicacion {
+  que: string;
+  ejemplo: string;
+  ejemploEs?: string;
+  dibujos: string[];
+}
+
+export interface Repaso {
+  tema: string;
+  nombre: string;
+  /** Idioma en que suenan frases, opciones y piezas; las preguntas siempre van en español. */
+  idioma?: string;
+  palabras?: Record<string, Explicacion>;
+  ejercicios: Ejercicio[];
+}
+
+/** Lo que deja cada ejercicio: con esto una tarea se puede medir sin guardar nada del niño aquí. */
+export interface ResultadoEjercicio {
+  id: string;
+  habilidad: string;
+  aLaPrimera: boolean;
+  fallos: number;
+  pidioPista: boolean;
+}
+
+/** Mismo par que ya guardan las tareas en `tareas_resultados`: aciertos (a la primera) de un total. */
+export interface ResultadoRepaso {
+  aciertos: number;
+  total: number;
+  ejercicios: ResultadoEjercicio[];
+}
+
+export function resumir(ejercicios: ResultadoEjercicio[]): ResultadoRepaso {
+  return { aciertos: ejercicios.filter((e) => e.aLaPrimera).length, total: ejercicios.length, ejercicios };
+}
+
+let catalogo: Promise<Record<string, string[]>> | null = null;
+
+/** Temas de una cartilla que ya tienen repaso. Sin red, ninguno. */
+export async function temasConRepaso(cartilla: string): Promise<string[]> {
+  catalogo ??= fetch(`${import.meta.env.BASE_URL}cartillas/repasos.json`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  try {
+    return (await catalogo)[cartilla] ?? [];
+  } catch {
+    catalogo = null;
+    return [];
+  }
+}
+
+export async function cargarRepaso(cartilla: string, tema: string): Promise<Repaso | null> {
+  if (!(await temasConRepaso(cartilla)).includes(tema)) return null;
+  const r = await fetch(`${rutaCartilla(cartilla)}repasos/${tema}.json`);
+  return r.ok ? ((await r.json()) as Repaso) : null;
+}

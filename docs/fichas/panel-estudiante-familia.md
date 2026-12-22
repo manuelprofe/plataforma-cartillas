@@ -11,7 +11,7 @@
 3. **Mis logros:** calcomanías, estelas desbloqueadas y la pelota con sus colores y diseños, para que el niño vea lo que ha ganado y la familia lo celebre con él.
 4. **Mi día:** el horario de hoy, el dibujo del uniforme que toca y las novedades del muro, tal como ya funciona desde la migración 021, ahora dentro de este panel.
 5. **Buzón** (dentro de "Para la familia", porque manejarlo es deber del acudiente y no del niño): conserva el canal privado familia–profe que ya existe y agrega el **chat del grupo**, donde la profe publica y decide con un interruptor si todas las familias pueden escribir o si solo ella escribe (modo anuncios, que viene encendido por defecto).
-6. **Lo que aprendo:** el pensum del periodo contado al niño ("Este periodo aprendo a contar hasta 20 y a leer palabras con m"), con lo que ya practicó marcado, y para la familia la misma lista con una idea para reforzar en casa.
+6. **Lo que aprendo:** el pensum del periodo contado al niño ("Este periodo aprendo a contar hasta 20 y a leer palabras con m"), con lo que ya practicó marcado y un botón «Repasar» en cada tema, y para la familia la misma lista con una idea para reforzar en casa.
 7. **Videos:** los capítulos de la serie del canal que acompañan cada tema, cuando estén publicados, abiertos dentro del panel y sin publicidad.
 8. **Progreso** (dentro de "Para la familia"): el resumen que ya existe en `src/Familia.tsx`, mejorado con lo que hizo en tareas y en el 3D.
 9. **Asistencia** (dentro de "Para la familia"): los días que el niño fue y faltó en el periodo, leídos del historial de asistencia que guarda el panel docente, con un botón "Avisar que hoy no va" que le llega a la profe por el buzón privado, de manera que la excusa quede registrada sin pasar por WhatsApp.

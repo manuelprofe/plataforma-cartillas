@@ -27,6 +27,14 @@
 3. Nivelación entre periodos y cruce multigrado.
 4. Indicadores del administrador, después de confirmar que la política de privacidad aprobada los cubre.
 
+## Juegos para proyectar (hechos el 22 de diciembre, sin publicar)
+
+**Qué hacen:** en el menú de cada tema de Proyectar aparecen hasta tres juegos para el salón completo, que se arman solos con las palabras de la cartilla. La Ruleta de retos pone a todos a actuar, decir o dibujar en el aire una palabra. El Bingo saca bolas con dibujo y voz, y trae cartones para imprimir. La Memoria gigante numera las cartas para que el salón diga dos números.
+
+**Reglas:** si un tema no tiene palabras suficientes, el juego usa las del periodo o no se ofrece. Una vez abierto, el juego sigue sin internet. No hay puestos ni perdedores, y el tiempo de los retos es opcional.
+
+**Cómo se prueba:** `npm run build` y `node scripts/pruebas/juegos-proyectables.mjs`.
+
 ## Estado al 17 de diciembre (por dónde seguir)
 
 Todo vive en la rama local `phva-organico` (carpeta `Documentos\plataforma-phva`), sin subir ni publicar.
@@ -45,7 +53,7 @@ Todo vive en la rama local `phva-organico` (carpeta `Documentos\plataforma-phva`
 - Para ver todo de una vez: `scripts/pruebas/capturas-juegos.mjs`.
 
 **Después**
-1. Juegos proyectables: Ruleta, Bingo y Memoria; luego Secuencia y Carrera; El Intruso y Semáforo con contenido revisado.
+1. Juegos proyectables que faltan: Secuencia y Carrera; El Intruso y Semáforo con contenido revisado.
 2. Palabras que más costaron en un juego, para practicarlas en Armar ficha.
 3. Cruce multigrado y refuerzo desde Grupo.
 4. Indicadores del administrador, solo si la política de privacidad aprobada los cubre.

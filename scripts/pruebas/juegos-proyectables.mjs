@@ -21,6 +21,10 @@ async function abrirMenu(c, cartilla, tema, ancho = 1366, alto = 768) {
   const p = await c.newPage();
   await p.setViewportSize({ width: ancho, height: alto });
   p.on('pageerror', (e) => fallos.push(`error de página: ${e}`));
+  const enCamino = new Set();
+  p.on('request', (r) => enCamino.add(r));
+  for (const fin of ['requestfinished', 'requestfailed']) p.on(fin, (r) => enCamino.delete(r));
+  p.enCamino = enCamino;
   await p.goto(url(`/proyectar?cartilla=${cartilla}`));
   await p.waitForSelector('.tarjeta-t');
   await p.goto(url(`/proyectar/${tema}`));
@@ -32,8 +36,13 @@ const tarjeta = (p, nombre) => p.locator('a.tarjeta-t--juego', { hasText: nombre
 
 // Con la portada del juego abierta ya bajó todo; de ahí en adelante se juega sin conexión (en el caso de computador).
 async function sinRed(p, ancho) {
-  await p.waitForLoadState('networkidle');
-  if (ancho > 700) await p.context().setOffline(true);
+  if (ancho <= 700) return;
+  // «networkidle» ya se cumplió al abrir la página; aquí se espera a que no quede ninguna descarga por 400 ms.
+  for (let quieto = 0, k = 0; quieto < 4 && k < 150; k++) {
+    await p.waitForTimeout(100);
+    quieto = p.enCamino.size ? 0 : quieto + 1;
+  }
+  await p.context().setOffline(true);
 }
 const sinDibujo = (p) => p.evaluate(() => [...document.querySelectorAll('.jp img')].filter((i) => i.complete && !i.naturalWidth).length);
 

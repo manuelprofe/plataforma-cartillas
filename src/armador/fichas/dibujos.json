@@ -2691,6 +2691,138 @@
       "clavesEn": [
         "good morning"
       ]
+    },
+    {
+      "id": "ojos",
+      "ruta": "fichas/dibujos/objetos/ojos.webp",
+      "es": "ojos",
+      "silaba": "o",
+      "letra": "o",
+      "clavesEn": [
+        "eyes"
+      ]
+    },
+    {
+      "id": "hombros",
+      "ruta": "fichas/dibujos/objetos/hombros.webp",
+      "es": "hombros",
+      "silaba": "hom",
+      "letra": "h",
+      "clavesEn": [
+        "shoulders",
+        "shoulder"
+      ]
+    },
+    {
+      "id": "rodillas",
+      "ruta": "fichas/dibujos/objetos/rodillas.webp",
+      "es": "rodillas",
+      "silaba": "ro",
+      "letra": "r",
+      "clavesEn": [
+        "knees",
+        "knee"
+      ]
+    },
+    {
+      "id": "dedos-del-pie",
+      "ruta": "fichas/dibujos/objetos/dedos-del-pie.webp",
+      "es": "dedos del pie",
+      "silaba": "de",
+      "letra": "d",
+      "clavesEn": [
+        "toes"
+      ]
+    },
+    {
+      "id": "abuela",
+      "ruta": "fichas/dibujos/objetos/abuela.webp",
+      "es": "abuela",
+      "silaba": "a",
+      "letra": "a",
+      "clavesEn": [
+        "grandmother",
+        "grandma",
+        "granny"
+      ]
+    },
+    {
+      "id": "caneca",
+      "ruta": "fichas/dibujos/objetos/caneca.webp",
+      "es": "caneca",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "trash can",
+        "bin",
+        "rubbish bin",
+        "trash"
+      ]
+    },
+    {
+      "id": "pintura",
+      "ruta": "fichas/dibujos/objetos/pintura.webp",
+      "es": "pintura",
+      "silaba": "pin",
+      "letra": "p",
+      "clavesEn": [
+        "paint",
+        "paints"
+      ]
+    },
+    {
+      "id": "cama",
+      "ruta": "fichas/dibujos/objetos/cama.webp",
+      "es": "cama",
+      "silaba": "ca",
+      "letra": "c",
+      "clavesEn": [
+        "bed"
+      ]
+    },
+    {
+      "id": "sofa",
+      "ruta": "fichas/dibujos/objetos/sofa.webp",
+      "es": "sofá",
+      "silaba": "so",
+      "letra": "s",
+      "clavesEn": [
+        "sofa",
+        "couch"
+      ]
+    },
+    {
+      "id": "gafas",
+      "ruta": "fichas/dibujos/objetos/gafas.webp",
+      "es": "gafas",
+      "silaba": "ga",
+      "letra": "g",
+      "clavesEn": [
+        "glasses"
+      ]
+    },
+    {
+      "id": "llave-de-agua",
+      "ruta": "fichas/dibujos/objetos/llave-de-agua.webp",
+      "es": "llave de agua",
+      "silaba": "lla",
+      "letra": "l",
+      "clavesEn": [
+        "tap",
+        "faucet",
+        "water tap"
+      ]
+    },
+    {
+      "id": "torta",
+      "ruta": "fichas/dibujos/objetos/torta.webp",
+      "es": "torta",
+      "silaba": "tor",
+      "letra": "t",
+      "clavesEn": [
+        "cake",
+        "birthday cake"
+      ]
     }
   ],
   "vocales": [

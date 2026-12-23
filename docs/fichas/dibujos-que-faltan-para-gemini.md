@@ -31,3 +31,12 @@ LAS HOJAS (el nombre entre paréntesis es solo para mí)
 10. (falta-10) lagartija, niño en bicicleta, papas fritas, pluma de ave, esponja, bañera, escalera, trofeo, ovillo de lana, vela, espejo, colmena con miel.
 
 Empieza ahora con la hoja 1.
+
+---
+
+## Segunda tanda (las hojas 1 a 10 ya están puestas, 23 dic 2026)
+Mismas reglas de arriba; se guardan como falta-11, falta-12 y falta-13.
+
+11. Dos manos estrechándose, niño apenado pidiendo disculpas, niña con los brazos cruzados en X diciendo que no, nube de pensamiento vacía, globo de internet con líneas, tabla con lista de chequeo, gráfico de línea que sube, gráfico de línea que baja, hombre bailando, confeti de fiesta, sombrero de copa, niño agachado.
+12. Niño con una curita en la frente, niña con tapabocas, niño mareado, niña riéndose, niño bostezando, niña preocupada, niño encogido de hombros, pulgar abajo, cadena de eslabones, vaso con pitillo, matica de hierba, edificio moderno.
+13. Mano escribiendo con lápiz, mano con dos dedos en V, engranaje, cronómetro sin números, carpeta, carpa de circo, niña meditando, estetoscopio, noche estrellada, carretera, balón de baloncesto, pollito saliendo del huevo.

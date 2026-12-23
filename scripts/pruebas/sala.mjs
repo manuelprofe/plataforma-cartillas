@@ -38,6 +38,8 @@ try {
   await p.waitForSelector('h1:has-text("Más")');
   await p.locator('main a[href="/docente/juegos"]').click();
   await p.waitForSelector('.ruta__tema');
+  // Los grupos del docente llegan un momento después que la ruta: se espera a que marque su grado.
+  await p.waitForFunction(() => [...document.querySelectorAll('.ruta-filtros [aria-pressed="true"]')].map((b) => b.innerText).join() === 'Inglés,3.°', null, { timeout: 5000 }).catch(() => {});
   const textoSala = await p.locator('main').innerText();
   comprobar(textoSala.includes('Sala de juegos') && textoSala.includes('Armar un juego') && textoSala.includes('Periodo 1') && textoSala.includes('Juegos 3D para casa'), 'la sala trae la ruta del año, «Armar un juego» y los juegos 3D');
   comprobar((await p.locator('.ruta-filtros [aria-pressed="true"]').allInnerTexts()).join() === 'Inglés,3.°', 'abre en la cartilla de su grupo');

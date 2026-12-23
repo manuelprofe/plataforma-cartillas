@@ -1,18 +1,18 @@
 # Cómo continuar
 
-## Dibujos en lugar de íconos (23 dic, tarde; sin publicar)
+## Dibujos en lugar de íconos y Sala nueva (23 dic, publicado con permiso de Manuel)
 
-- El 91 % de los usos en cartillas y repasos ya sale con dibujos propios a color. Las láminas se pintan con `herramientas/fichas/colorear.py`, y las escenas, números, relojes, flechas y caritas se arman con `node herramientas/fichas/escenas.mjs [muestra.png]`.
-- Faltan sobre todo la carita neutral (`1f610`, 929 usos), que está sin dibujar, y unos 100 íconos de poco uso. Hay dos láminas nuevas de 12 dibujos en Gemini, en la cuenta de El Cuaderno de Goma, por descargar, recortar y colorear.
-- `operacion-silabas-leer.mjs` falla a veces al entrar a «Arma la palabra» (2 de 3 intentos): se queda esperando `.mision`. La causa está sin encontrar.
-- Después de estos dibujos no se ha repetido `repaso-todos`, y `juegos-todos` se corrió solo en tres cartillas.
-- Los libretos del 24 al 31 (versión 2) esperan otra revisión en NotebookLM con la cuenta de El Cuaderno de Goma.
+- El 96 % de los usos en cartillas y repasos ya sale con dibujos propios a color. Las láminas se piden en Gemini con la cuenta de El Cuaderno de Goma, se recortan con `recortar_hojas.py`, se numeran con `zonas.py` y se pintan con `colorear.py`; las escenas, números, relojes, flechas y caritas se arman con `node herramientas/fichas/escenas.mjs [muestra.png]`.
+- Faltan unos 100 íconos de poco uso (los que más se repiten: `1f3b6`, `1f9d2`, `1f574`, `1f305`; el primero y el último chocan con otro dibujo en la misma pregunta). El estadio salió como podio y sigue pendiente.
+- `operacion-silabas-leer.mjs` falla a veces al entrar a una misión: pasa en el mapa 2D viejo, donde la prueba cierra otro diálogo y el personaje se queda en el mapa. No afecta a los juegos de la Sala.
+- Con los dibujos nuevos pasaron los 232 repasos en 390×844 y 1366×768; `juegos-todos` se corrió en matemáticas 0, español 0 e inglés 0 y 3.
+- Los libretos del 24 al 31 van en la versión 3 (`fabrica-videos/guiones-biblicos/semana-24-al-31-dic-v3.md`), revisados otra vez en NotebookLM; Manuel los aprobó el 23 dic; falta el permiso para la voz.
 
 Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan vivo
 (`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
-## 23 dic: pendientes, todo en local y sin publicar (rama `claude/pendientes-23-dic`)
+## 23 dic: pendientes, publicados junto con lo de arriba (rama `claude/pendientes-23-dic`)
 - **Fichas, aquí:** las evaluaciones arman unir, completar y verdadero o falso con el repaso del tema (el repaso sigue marcado como borrador, sujeto a revisión docente); si el dibujo de las opciones se repite, sale el número o el texto; los temas con 2 o más palabras propias ya no se rellenan con palabras ajenas. Unido en la rama local `claude/union-fichas-23-dic` con el arreglo dd641f7 (números escritos igual y hojas llenas), que sí está publicado. En la unión pasan `fichas.mjs`, `kit-semana.mjs` y `fichas-hoja.mjs`.
 - **Siguen cortas (a propósito):** 5 evaluaciones completas de temas con 3 a 5 palabras (matemáticas 0 `cuantos`; inglés 0 `saludo`, `colores`, `numeros`; inglés 1 `rutina`).
 - **Taller de Cuadrito:** corregido en el repo 3D (commit 360e328) y ya incluido en `public/mundo` de la rama local `claude/union-fichas-23-dic` (7d5444a). Pasan `puente-3d`, `entrada-mundo`, `golf-tienda-repaso` y `banco-3d`. Falta el permiso de Manuel para publicar.
@@ -21,7 +21,7 @@ terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 - **Docente** (panel, avisos, cierre de clase y proyectar): ya estaba publicado y sus pruebas pasan; no se cambió.
 - **Videos:** `fabrica-videos/fabrica/generador.py` y la skill mejorada en `fabrica-videos/skill-videos` (falta guardarla en la cuenta).
 
-- **Dibujos a color propios:** 144 dibujos en `public/fichas/dibujos/color`, pintados por código (`herramientas/fichas/colorear.py` + `colores.jsonl`), reemplazan los íconos en juegos, repasos y proyección (`src/dibujosColor.json`). Faltan por pintar los que aún salen con el ícono viejo: números, relojes, borrador, manos arriba, escenas de los cuentos y dibujos de posición.
+- **Dibujos a color propios:** (el estado nuevo está arriba) dibujos en `public/fichas/dibujos/color`, pintados por código (`herramientas/fichas/colorear.py` + `colores.jsonl`), reemplazan los íconos en juegos, repasos y proyección (`src/dibujosColor.json`). Faltan por pintar los que aún salen con el ícono viejo: números, relojes, borrador, manos arriba, escenas de los cuentos y dibujos de posición.
 - **Juegos cortos en formato de repaso (pedido de Manuel, 23 dic):** los 107 de `/jugar/…` y los que arma el docente se juegan con el motor de `src/repaso` (`juegoARepaso.ts` convierte cada juego con sus mismas preguntas). Con `?nino=&tarea=<id>` juega el niño desde su casa y guarda su avance. Los de caminar y saltar solo quedan en el mapa 2D viejo, que está en retiro.
 - **Sala de juegos nueva:** la ruta del año por materia y grado, con los 232 repasos y los juegos de cada tema (`public/cartillas/ruta.json`, lo escribe `herramientas/indice_juegos.mjs`; dibujos escogidos en `herramientas/dibujos_ruta.json`).
 - **Pruebas:** `juegos-todos.mjs <ancho> <alto> [cartilla]` juega los 107 completos y reemplaza a `juegos-solapes.mjs`; `sala.mjs` recorre las 24 rutas. Rama local `claude/dibujos-propios-23-dic`, sin publicar.

@@ -291,7 +291,18 @@ function convertirItemPrueba(
   contexto: ContextoTema,
   iconoAsignado?: string,
 ): PreguntaEvalOpcionMultiple | null {
-  const imagenes = imagenesDeOpciones(item);
+  let imagenes = imagenesDeOpciones(item);
+  const indiceResp = Math.max(0, Math.min(item.opciones.length - 1, item.respuesta - 1));
+  const conDibujo = imagenes.filter(Boolean);
+  if (item.opciones.every((o) => /^[\d.,]+$/.test(o.palabra.trim()))) {
+    // Los números van siempre escritos y del mismo modo en toda la hoja: ni teclas ni dibujos repetidos.
+    imagenes = imagenes.map(() => undefined);
+  } else if (esOralInicial) {
+    // Con el dibujo de la respuesta repetido no se puede contestar, y quien aún no lee tampoco puede usar la palabra.
+    if (conDibujo.length > 0 && imagenes.filter((img) => img === imagenes[indiceResp]).length > 1) return null;
+  } else if (new Set(conDibujo).size < conDibujo.length) {
+    imagenes = imagenes.map(() => undefined);
+  }
   const opciones: OpcionMultipleEval[] = item.opciones.map((o, idx) => ({
     id: `ip-${item.numero}-o${idx}`,
     etiqueta: o.palabra,
@@ -312,7 +323,7 @@ function convertirItemPrueba(
       idBase: `ip-${item.numero}`,
       numero,
       tipo: 'opcion-multiple',
-      consigna: 'Escucha y encierra el dibujo correcto.',
+      consigna: 'Escucha y encierra la respuesta correcta.',
       enunciado: undefined,
       esVisualOral: true,
       filaIcono: iconoAsignado,
@@ -343,7 +354,10 @@ function convertirItemPrueba(
   // Construye un enunciado seguro para el caso sin dibujos (nunca contiene la palabra respuesta).
   let enunciadoSinDibujo: string | undefined;
   if (!fugaRespuesta) {
-    enunciadoSinDibujo = enunciadoDibujo;
+    // Sin dibujos se conserva la instrucción original: «Encierra el número mayor» pasa a «Marca el número mayor».
+    enunciadoSinDibujo = mEncierra
+      ? `${objLimpio.replace(/^encierra/i, 'Marca').replace(/\.$/, '')}.`
+      : enunciadoDibujo;
   } else if (contexto.materia === 'Inglés') {
     const tradEs = buscarTraduccionEnTema(contexto, respuestaEtiq);
     if (tradEs && !contieneRespuestaEnTexto(tradEs, respuestaEtiq)) {
@@ -393,7 +407,8 @@ function construirOpcionMultipleVisualOral(
   objetivosUsados: Set<string>,
 ): PreguntaEvalOpcionMultiple | null {
   const { contexto } = adaptado;
-  const visuales = recursosVisualesDelTema(adaptado);
+  // Un número no se pregunta con un dibujo: sus teclas y dibujos genéricos confunden.
+  const visuales = recursosVisualesDelTema(adaptado).filter((v) => !/^[\d.,]+$/.test(v.etiqueta.trim()));
   if (visuales.length < 3) return null;
 
   // Prioriza palabras/dibujos del tema que todavía no fueron el objetivo de otra fila.
@@ -404,10 +419,13 @@ function construirOpcionMultipleVisualOral(
   const objetivo = candidatos[0];
   if (!objetivo) return null;
 
+  const dibujosUsados = new Set([objetivo.imagen]);
   const distractores = barajar(
     visuales.filter((v) => normalizar(v.etiqueta) !== normalizar(objetivo.etiqueta)),
     azar,
-  ).slice(0, 2);
+  )
+    .filter((v) => !dibujosUsados.has(v.imagen) && Boolean(dibujosUsados.add(v.imagen)))
+    .slice(0, 2);
   if (distractores.length < 2) return null;
 
   objetivosUsados.add(normalizar(objetivo.etiqueta));

@@ -202,7 +202,7 @@ function dibujarFranjaSuperiorEvaluacion(
       ctx.font = `400 ${fsOral}px ${FUENTE_FICHA}`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      const texto = 'Escucha a tu docente y encierra el dibujo correcto en cada fila.';
+      const texto = 'Escucha a tu docente y encierra la respuesta correcta en cada fila.';
       const lineas = envolverTexto(ctx, texto, wMaxOral).slice(0, 2);
       const paso = fsOral * 1.26;
       const yBase = y + hCaja / 2 - ((lineas.length - 1) * paso) / 2;
@@ -259,7 +259,7 @@ function dibujarFranjaSuperiorEvaluacion(
   if (tieneOral) {
     ctx.fillStyle = '#111111';
     ctx.textAlign = 'left';
-    const texto = 'Escucha a tu docente y encierra el dibujo correcto en cada fila.';
+    const texto = 'Escucha a tu docente y encierra la respuesta correcta en cada fila.';
     const wMaxOral = evaluacion.mostrarPuntaje
       ? Math.max(80, marco.anchoUtil - wCaja - mmADiseno(4, esc))
       : marco.anchoUtil;
@@ -401,11 +401,12 @@ function dibujarPreguntaOpcionMultiple(
           opt.etiqueta,
           400,
           FUENTE_FICHA,
-          ptADiseno(nivel === 0 ? 13 : 12, esc, 10),
+          // Un número suelto reemplaza al dibujo: va grande para que los más pequeños lo reconozcan.
+          ptADiseno(/^[\d.,]+$/.test(opt.etiqueta.trim()) ? 30 : nivel === 0 ? 13 : 12, esc, 10),
           wZonaImg,
           12,
         );
-        ctx.fillText(opt.etiqueta, cxCard + padImg + wZonaImg / 2, yCard + hCard / 2);
+        ctx.fillText(opt.etiqueta, cxCard + wCard / 2, yCard + hCard / 2);
       }
 
       // Círculo generoso para marcar en la esquina inferior derecha, sin tapar el dibujo
@@ -809,6 +810,60 @@ function dibujarPreguntaRespuestaCorta(
   ctx.restore();
 }
 
+/** Alto mínimo cómodo de la pregunta con ese ancho; infinito si algún texto se cortaría o se saldría. */
+function altoNecesario(
+  ctx: CanvasRenderingContext2D,
+  p: PreguntaEvaluacion,
+  nivel: NivelGrado,
+  ancho: number,
+  esc: number,
+  mostrarPuntaje: boolean,
+): number {
+  const tipo = TIPOGRAFIA_POR_GRADO[nivel];
+  const medidas = MEDIDAS_MANO_POR_GRADO[nivel];
+  const fsCab = ptADiseno(tipo.consigna, esc, PISOS_PT.consigna);
+  const fsEj = ptADiseno(tipo.ejercicio, esc, PISOS_PT.ejercicio);
+  const wPts = mostrarPuntaje ? mmADiseno(16, esc) : 0;
+  const renglones = (texto: string, w: number) => {
+    ctx.font = `400 ${fsCab}px ${FUENTE_FICHA}`;
+    return envolverTexto(ctx, `${p.numero}. ${texto}`, w).length;
+  };
+  if (p.tipo === 'verdadero-falso') {
+    const n = renglones(p.afirmacion, ancho - mmADiseno(31, esc) - wPts);
+    return n <= 2 ? Math.max(n * fsCab * 1.24, mmADiseno(9, esc)) + mmADiseno(3, esc) : Infinity;
+  }
+  const texto = p.tipo === 'opcion-multiple'
+    ? (p.enunciado || p.enunciadoSinDibujo || p.consigna)
+    : p.tipo === 'respuesta-corta' ? p.enunciado : p.consigna;
+  const nCab = renglones(texto, ancho - wPts);
+  if (nCab > 2) return Infinity;
+  const altoCab = nCab * fsCab * 1.24 + mmADiseno(3.5, esc);
+  if (p.tipo === 'opcion-multiple' && p.esOpcionesConDibujo) return altoCab + mmADiseno(24, esc);
+  if (p.tipo === 'opcion-multiple') {
+    const enFila = p.opciones.length <= 4 && p.opciones.every((o) => o.etiqueta.length <= 14);
+    const cols = enFila ? p.opciones.length : 2;
+    ctx.font = `400 ${ptADiseno(tipo.opcion, esc, PISOS_PT.opcion)}px ${FUENTE_FICHA}`;
+    const wTxt = ancho / cols - mmADiseno(medidas.burbujaMm + 7, esc);
+    return p.opciones.every((o) => ctx.measureText(o.etiqueta).width <= wTxt)
+      ? altoCab + Math.ceil(p.opciones.length / cols) * mmADiseno(medidas.burbujaMm + 2.5, esc)
+      : Infinity;
+  }
+  if (p.tipo === 'unir') {
+    ctx.font = `400 ${fsEj}px ${FUENTE_FICHA}`;
+    const wLado = ancho * 0.34 - mmADiseno(4, esc);
+    return p.pares.every((x) => ctx.measureText(x.izq).width <= wLado && ctx.measureText(x.der).width <= wLado)
+      ? altoCab + p.pares.length * mmADiseno(10.5, esc)
+      : Infinity;
+  }
+  if (p.tipo === 'completar') {
+    ctx.font = `400 ${fsEj}px ${FUENTE_FICHA}`;
+    return p.items.every((it) => ctx.measureText(`${it.antes}${it.despues}`).width + mmADiseno(28, esc) <= ancho)
+      ? altoCab + p.items.length * mmADiseno(9.5, esc) + (p.banco?.length ? mmADiseno(10, esc) : 0)
+      : Infinity;
+  }
+  return altoCab + (p.modo === 'dibujar' ? mmADiseno(40, esc) : Math.max(2, p.lineas) * mmADiseno(medidas.renglonMm + 1.5, esc));
+}
+
 // ---------------------------------------------------------------- Página del estudiante
 
 function pintarPaginaEstudianteEval(
@@ -866,8 +921,24 @@ function pintarPaginaEstudianteEval(
   // En 1.° el total va arriba y los puntos de cada pregunta solo en la clave del docente (nunca junto a cada fila).
   const mostrarPtsEnFila = evaluacion.mostrarPuntaje && !evaluacion.esOralInicial;
 
+  // Con pocas preguntas sobra papel: letra, casillas y burbujas crecen juntas hasta donde quepa la página completa.
+  const anchoPregunta = marco.xDer - marco.xIzq;
+  let ampliar = 1;
+  let altos = preguntas.map((p) => (altoUtil * pesoPregunta(p)) / sumaPesos);
+  if (!evaluacion.esOralInicial) {
+    for (let f = 1.5; f >= 1; f -= 0.05) {
+      const minimos = preguntas.map((p) => altoNecesario(ctx, p, nivel, anchoPregunta / f, escalaLayout, mostrarPtsEnFila) * f);
+      const sobra = altoUtil - minimos.reduce((a, b) => a + b, 0);
+      if (sobra >= 0) {
+        ampliar = f;
+        altos = minimos.map((m) => m + sobra / preguntas.length);
+        break;
+      }
+    }
+  }
+
   preguntas.forEach((p, idx) => {
-    const altoP = (altoUtil * pesoPregunta(p)) / sumaPesos;
+    const altoP = altos[idx];
 
     if (idx > 0) {
       // Separador sutil entre preguntas
@@ -881,17 +952,21 @@ function pintarPaginaEstudianteEval(
       ctx.restore();
     }
 
+    ctx.save();
+    ctx.translate(marco.xIzq, y);
+    ctx.scale(ampliar, ampliar);
     if (p.tipo === 'opcion-multiple') {
-      dibujarPreguntaOpcionMultiple(ctx, p, imagenes, mostrarPtsEnFila, nivel, marco.xIzq, marco.xDer, y, altoP, escalaLayout);
+      dibujarPreguntaOpcionMultiple(ctx, p, imagenes, mostrarPtsEnFila, nivel, 0, anchoPregunta / ampliar, 0, altoP / ampliar, escalaLayout);
     } else if (p.tipo === 'unir') {
-      dibujarPreguntaUnir(ctx, p, mostrarPtsEnFila, nivel, marco.xIzq, marco.xDer, y, altoP, escalaLayout);
+      dibujarPreguntaUnir(ctx, p, mostrarPtsEnFila, nivel, 0, anchoPregunta / ampliar, 0, altoP / ampliar, escalaLayout);
     } else if (p.tipo === 'completar') {
-      dibujarPreguntaCompletar(ctx, p, mostrarPtsEnFila, nivel, marco.xIzq, marco.xDer, y, altoP, escalaLayout);
+      dibujarPreguntaCompletar(ctx, p, mostrarPtsEnFila, nivel, 0, anchoPregunta / ampliar, 0, altoP / ampliar, escalaLayout);
     } else if (p.tipo === 'verdadero-falso') {
-      dibujarPreguntaVerdaderoFalso(ctx, p, mostrarPtsEnFila, nivel, marco.xIzq, marco.xDer, y, altoP, escalaLayout);
+      dibujarPreguntaVerdaderoFalso(ctx, p, mostrarPtsEnFila, nivel, 0, anchoPregunta / ampliar, 0, altoP / ampliar, escalaLayout);
     } else {
-      dibujarPreguntaRespuestaCorta(ctx, p, mostrarPtsEnFila, nivel, marco.xIzq, marco.xDer, y, altoP, escalaLayout);
+      dibujarPreguntaRespuestaCorta(ctx, p, mostrarPtsEnFila, nivel, 0, anchoPregunta / ampliar, 0, altoP / ampliar, escalaLayout);
     }
+    ctx.restore();
 
     y += altoP + gap;
   });

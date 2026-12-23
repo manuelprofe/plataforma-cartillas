@@ -6,6 +6,7 @@ import { sonar, detener } from '../../materiales/sonido';
 import { barajar, memoriaItems, MEMORIA_MAX, type Alcance, type Contexto, type Item } from './datos';
 import { Cierre, Portada, tj } from './Escena';
 import { Telon, type TelonProps } from '../Telon';
+import { rutaDibujo } from '../../dibujoColor';
 
 interface Carta {
   par: string;
@@ -69,7 +70,7 @@ export function MemoriaGigante({ ctx, alcance, marco, menu }: { ctx: Contexto; a
               <li key={i}>
                 <button type="button" className={`jp__carta${arriba ? ' jp__carta--arriba' : ''}${halladas.includes(i) ? ' jp__carta--hallada' : ''}`} onClick={() => voltear(i)} aria-label={arriba ? `Carta ${i + 1}: ${c.item.texto}` : `Carta ${i + 1}`}>
                   {arriba ? (
-                    c.cara === 'imagen' ? <img src={base() + c.item.imagen} alt="" draggable={false} /> : <strong style={{ ['--l' as string]: Math.max(4, ...c.item.texto.split(' ').map((w) => w.length)) }}>{c.item.texto}</strong>
+                    c.cara === 'imagen' ? <img src={rutaDibujo(base(), c.item.imagen)} alt="" draggable={false} /> : <strong style={{ ['--l' as string]: Math.max(4, ...c.item.texto.split(' ').map((w) => w.length)) }}>{c.item.texto}</strong>
                   ) : (
                     <span className="jp__numero">{i + 1}</span>
                   )}

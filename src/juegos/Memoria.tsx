@@ -12,6 +12,7 @@ import { EscuchaToca } from './EscuchaToca';
 import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
 import { IcBocina, IcCerrar, IcManita } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 const MS_VER_FALLO = 1100;
 const MS_MEDIO_GIRO = 200;
@@ -315,7 +316,7 @@ function Tableros(props: PropsJuego) {
                     </span>
                     <span className="carta__cara carta__frente" aria-hidden="true">
                       {c.cara === 'imagen' ? (
-                        <img src={base + c.palabra.icono} alt="" width="96" height="96" draggable={false} />
+                        <img src={rutaDibujo(base, c.palabra.icono)} alt="" width="96" height="96" draggable={false} />
                       ) : forma === 'imagen-sonido' ? (
                         <span className="carta__sonido"><IcBocina /></span>
                       ) : (

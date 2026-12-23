@@ -10,6 +10,7 @@ import { decirAyuda } from './ayuda';
 import { callar, decir, sonar } from '../audio';
 import './contar.css';
 import { IcBocina, IcCerrar, IcListo } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 // Un leve giro a cada objeto, siempre el mismo, para que no parezcan una tabla.
 const GIROS = [-6, 4, -2, 7, -5, 3, -8, 5, -3, 6, -4, 2];
@@ -139,7 +140,7 @@ export function ContarToca(props: PropsJuego) {
                   aria-pressed={marcado}
                   aria-label={`Objeto ${i + 1}`}
                 >
-                  <img src={base + ronda.objeto} alt="" draggable={false} />
+                  <img src={rutaDibujo(base, ronda.objeto)} alt="" draggable={false} />
                   {marcado && (
                     <span className="contar__cuenta" aria-hidden="true">
                       {orden + 1}

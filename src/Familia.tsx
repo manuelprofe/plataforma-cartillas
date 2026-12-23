@@ -27,6 +27,7 @@ import { invitadoUsado, usePerfiles } from './perfiles';
 import { BotonSostenido } from './BotonSostenido';
 import { navegar } from './navegacion';
 import { CasaEstudiante } from './familia/CasaEstudiante';
+import { rutaDibujo } from './dibujoColor';
 
 const ZonaFamilia = lazy(() => import('./familia/ZonaFamilia').then((m) => ({ default: m.ZonaFamilia })));
 
@@ -238,7 +239,7 @@ function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Pro
   const ficha = (p: Palabra) => (
     <li key={p.en}>
       <img
-        src={base + p.icono}
+        src={rutaDibujo(base, p.icono)}
         alt=""
         width="36"
         height="36"

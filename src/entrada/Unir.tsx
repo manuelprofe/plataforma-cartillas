@@ -1,6 +1,7 @@
 // "¿Este camino lo recorriste tú?" (`/unir`, ronda-2-docente §2.3): un niño entra con su
 // tarjeta y en el celular hay avance del invitado. Sí: se suma a su cuenta (nada se pierde ni
 // se pisa) y Goma cuenta sus estrellas. No: queda como invitado para quien lo reclame.
+import { rutaDibujo } from '../dibujoColor';
 import { useEffect, useRef, useState } from 'react';
 import { sonar } from '../audio';
 import type { Mision } from '../tipos';
@@ -52,7 +53,7 @@ export function Unir({ paquete, heroe, misiones, onSi, onNo, onListo }: Props) {
         <ul className="faroles" aria-label={`${misiones.length} ${misiones.length === 1 ? 'misión terminada' : 'misiones terminadas'}`}>
           {misiones.slice(0, MAX_FAROLES).map((m, i) => (
             <li key={m.id} className="farol-chico" style={{ transitionDelay: `${i * 25}ms` }}>
-              <img src={paquete.base + m.icono} alt="" width="32" height="32" />
+              <img src={rutaDibujo(paquete.base, m.icono)} alt="" width="32" height="32" />
             </li>
           ))}
         </ul>

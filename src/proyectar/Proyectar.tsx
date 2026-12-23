@@ -21,6 +21,7 @@ import TEXTOS from './textos.json';
 import { Cargando, SinRed, TextoQueCabe, Telon } from './Telon';
 import { JuegoProyectable, TarjetasJuegos } from './juegos/Juegos';
 import './proyectar.css';
+import { rutaDibujo } from '../dibujoColor';
 
 /** Texto fijo del telón (textos.json) con sus huecos `{nombre}` llenos. */
 const tx = (clave: keyof typeof TEXTOS, datos: Record<string, string | number> = {}) => TEXTOS[clave].replace(/\{(\w+)\}/g, (_, k: string) => String(datos[k] ?? ''));
@@ -450,7 +451,7 @@ function LaminaExplicada({ p, x, oir }: { p: Palabra; x: Explicacion; oir: () =>
       <span className="lamx__ejemplo">
         <span className="lamx__dibujos">
           {x.dibujos.map((d, k) => (
-            <img key={`${k}${d}`} src={base() + d} width="160" height="160" alt="" />
+            <img key={`${k}${d}`} src={rutaDibujo(base(), d)} width="160" height="160" alt="" />
           ))}
         </span>
         <span className="lamx__frase">
@@ -470,7 +471,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
   const [visto, setVisto] = useState<number | null>(null);
   const n = slides.length;
   const d = slides[i];
-  useEffect(() => traerDibujos(Object.values(palabras ?? {}).flatMap((x) => x.dibujos.map((r) => base() + r))), [palabras]);
+  useEffect(() => traerDibujos(Object.values(palabras ?? {}).flatMap((x) => x.dibujos.map((r) => rutaDibujo(base(), r)))), [palabras]);
 
   const oir = useCallback(
     (lento: boolean) => {
@@ -526,7 +527,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
             {d.iconos.length > 0 && (
               <span className="deck__iconos">
                 {d.iconos.map((x) => (
-                  <img key={x} src={base() + x} width="120" height="120" alt="" />
+                  <img key={x} src={rutaDibujo(base(), x)} width="120" height="120" alt="" />
                 ))}
               </span>
             )}

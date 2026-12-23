@@ -26,6 +26,30 @@ for (const c of readdirSync('public/cartillas')) {
     recorrer(JSON.parse(t), `${c}/${a}`);
   }
 }
+// A color (juegos, repaso y proyección): el dibujo existe y dos tarjetas de una misma lista no quedan iguales.
+const color = JSON.parse(readFileSync('src/dibujosColor.json', 'utf8'));
+for (const [i, d] of Object.entries(color)) if (!existsSync(`public/fichas/dibujos/color/${d}.webp`)) fallos.push(`${i}: no existe el dibujo a color ${d}`);
+let aColor = 0, todos = 0;
+const listas = (o, f) => {
+  if (!o || typeof o !== 'object') return;
+  if (Array.isArray(o)) {
+    const solos = o.map(nombres).filter((n) => n.length === 1).map((n) => n[0]);
+    const de = new Map();
+    for (const n of new Set(solos)) if (color[n]) de.set(color[n], [...(de.get(color[n]) ?? []), n]);
+    for (const [d, ns] of de) if (ns.length > 1) fallos.push(`${f}: ${ns.join(' y ')} quedan con el mismo dibujo a color (${d})`);
+  }
+  Object.values(o).forEach((x) => listas(x, f));
+};
+for (const c of readdirSync('public/cartillas')) for (const parte of ['cartilla.json', 'repasos', 'materiales']) {
+  const r = `public/cartillas/${c}/${parte}`;
+  if (!existsSync(r)) continue;
+  for (const a of parte.endsWith('.json') ? [r] : readdirSync(r).filter((x) => x.endsWith('.json')).map((x) => `${r}/${x}`)) {
+    const t = readFileSync(a, 'utf8');
+    for (const [, n] of t.matchAll(/iconos\/([\w.-]+)\.svg/g)) { todos++; if (color[n]) aColor++; }
+    listas(JSON.parse(t), a.slice(17));
+  }
+}
+console.log(`A color: ${aColor} de ${todos} usos (${Math.round((100 * aColor) / todos)} %).`);
 const cubiertos = [...usos].reduce((s, [n, k]) => s + (mapa[n] ? k : 0), 0);
 console.log(`Cubiertos ${cubiertos} de ${total} usos (${Math.round((100 * cubiertos) / total)} %), con ${Object.keys(mapa).length} equivalencias.`);
 if (process.env.FALTAN) console.log([...usos].filter(([n]) => !mapa[n]).sort((a, b) => b[1] - a[1]).map(([n, k]) => `${n} ${k}`).join('\n'));

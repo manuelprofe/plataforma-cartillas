@@ -7,6 +7,7 @@ import { sonar, detener } from '../../materiales/sonido';
 import { barajar, bingoItems, type Alcance, type Contexto } from './datos';
 import { Cierre, Portada, tj } from './Escena';
 import { Telon, type TelonProps } from '../Telon';
+import { rutaDibujo } from '../../dibujoColor';
 
 export const sufijoAlcance = (a: Alcance) => (a === 'periodo' ? '.periodo' : '');
 
@@ -49,7 +50,7 @@ export function Bingo({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: A
         <section className="jp__bola" aria-live="polite">
           {actual ? (
             <button type="button" className="jp__palabra jp__palabra--grande" key={n} onClick={() => sonar(actual.audio)} aria-label={`${tj('bingo.oir')}: ${actual.texto}`}>
-              <img src={base() + actual.imagen} alt="" width="320" height="320" />
+              <img src={rutaDibujo(base(), actual.imagen)} alt="" width="320" height="320" />
               <strong>{actual.texto}</strong>
               {actual.es && <small>{actual.es}</small>}
             </button>
@@ -74,7 +75,7 @@ export function Bingo({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: A
           <ul>
             {orden.slice(0, n).map((it) => (
               <li key={it.clave}>
-                <img src={base() + it.imagen} alt="" width="48" height="48" />
+                <img src={rutaDibujo(base(), it.imagen)} alt="" width="48" height="48" />
                 <span>{it.texto}</span>
               </li>
             ))}

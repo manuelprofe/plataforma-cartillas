@@ -12,6 +12,7 @@ import { Bingo, sufijoAlcance } from './Bingo';
 import { CartonesBingo } from './CartonesBingo';
 import { MemoriaGigante } from './MemoriaGigante';
 import './juegos.css';
+import { rutaDibujo } from '../../dibujoColor';
 
 const TIPOS = ['ruleta', 'bingo', 'memoria', 'secuencia', 'carrera', 'intruso', 'semaforo'] as const;
 
@@ -48,7 +49,7 @@ export function JuegoProyectable({ cartilla, etiqueta, tema, id }: { cartilla: s
   const alcance = juego?.alcance;
   useEffect(() => {
     if (!ctx || !alcance) return;
-    traerDibujos(ctx.items[alcance].map((it) => base() + it.imagen));
+    traerDibujos(ctx.items[alcance].map((it) => rutaDibujo(base(), it.imagen)));
     void document.fonts?.load("24px 'Didact Gothic'");
   }, [ctx, alcance]);
   const marcoBase = { atras: { ruta: menu, etiqueta: 'Menú del tema' } };

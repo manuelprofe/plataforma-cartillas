@@ -6,6 +6,7 @@ import { Icono } from '../../adultos/Icono';
 import { base } from '../../materiales/datos';
 import { barajar, bingoItems, type Alcance, type Contexto, type Item } from './datos';
 import { tj } from './Escena';
+import { rutaDibujo } from '../../dibujoColor';
 
 const huella = (c: Item[]) => c.map((i) => i.clave).sort().join('|');
 
@@ -58,7 +59,7 @@ export function CartonesBingo({ ctx, alcance, menu }: { ctx: Contexto; alcance: 
                 <ul className="carton__rejilla">
                   {c.map((it) => (
                     <li key={it.clave}>
-                      <img src={base() + it.imagen} alt="" />
+                      <img src={rutaDibujo(base(), it.imagen)} alt="" />
                       <span>{it.texto}</span>
                     </li>
                   ))}

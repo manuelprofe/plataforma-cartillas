@@ -28,25 +28,35 @@ def centro(m):
         if not s.any(): ys, xs = np.nonzero(m); k = len(ys) // 2; return ys[k], xs[k]
         m = s
 
-def zonas(ruta, cierra=()):
+def zonas(ruta, cierra=(), corta=()):
+    """-1 = fondo; 0 = línea; 1.. = zonas de mayor a menor. Las que aparecen al cerrar formas abiertas se numeran al final."""
     g = np.asarray(Image.open('public/' + ruta).convert('L').resize((640, 640))).astype(np.uint8)
-    m = Image.fromarray((g > 150).astype(np.uint8)); d = ImageDraw.Draw(m)
-    for l in cierra: d.line(l, fill=0, width=3)
-    et = etiquetar(np.asarray(m) > 0)
-    areas = np.bincount(et.ravel())[1:]
-    orden = [i + 1 for i in np.argsort(-areas, kind='stable') if areas[i] >= 60]
-    fondo = et[0, 0]
-    z = np.zeros_like(et)
-    for k, i in enumerate([i for i in orden if i != fondo], 1): z[et == i] = k
-    z[et == fondo] = -1
-    return g, z  # -1 = fondo; 0 = línea; 1.. = zonas de mayor a menor
+    et = etiquetar(g > 150); areas = np.bincount(et.ravel()); fondo = et[0, 0]; z = np.zeros_like(et); k = 0
+    for i in np.argsort(-areas, kind='stable'):
+        if i and i != fondo and areas[i] >= 60: k += 1; z[et == i] = k
+    z[et == fondo] = -1; base = k
+    if cierra:
+        m = Image.fromarray((z == -1).astype(np.uint8)); d = ImageDraw.Draw(m)
+        for l in cierra: d.line(l, fill=0, width=3)
+        e2 = etiquetar(np.asarray(m) > 0); ar = np.bincount(e2.ravel()); f2 = e2[0, 0]
+        z[(z == -1) & (e2 != f2)] = 0
+        for i in np.argsort(-ar, kind='stable'):
+            if i and i != f2 and ar[i] >= 60: k += 1; z[e2 == i] = k
+    for l in corta:   # parte en dos una zona ya cerrada (una cinta que se pierde detrás de una cara)
+        m = Image.new('L', (640, 640)); ImageDraw.Draw(m).line(l, fill=1, width=2); m = np.asarray(m) > 0
+        toca = [i for i in np.unique(z[m]) if i > 0]; z[m & (z > 0)] = 0
+        for i in toca:
+            e3 = etiquetar(z == i); ar = np.bincount(e3.ravel()); ar[0] = 0
+            for j in np.argsort(-ar, kind='stable')[1:]:
+                if j and ar[j] >= 60: k += 1; z[e3 == j] = k
+    return g, z, base
 
 if __name__ == '__main__':
     hoja = json.load(open('herramientas/fichas/hojas_color.json'))[sys.argv[1]]
     r = Image.new('RGB', (4 * 640, 3 * 640), 'white'); f = ImageFont.truetype('arialbd.ttf', 17)
     rng = np.random.default_rng(3)
     for k, ruta in enumerate(hoja):
-        g, z = zonas(ruta); n = z.max(); pal = rng.integers(170, 250, (n + 2, 3)); pal[0] = 0; pal[-1] = 255
+        g, z, _ = zonas(ruta); n = z.max(); pal = rng.integers(170, 250, (n + 2, 3)); pal[0] = 0; pal[-1] = 255
         im = Image.fromarray((pal[z] * (g[..., None] / 255)).astype(np.uint8)); d = ImageDraw.Draw(im)
         for i in range(1, n + 1):
             y, x = centro(z == i)

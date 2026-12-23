@@ -1,6 +1,7 @@
 // Sala de juegos del docente (/docente/juegos): juegos de práctica 2D de las cartillas
 // (public/cartillas/juegos.json) para proyectar en clase, dejar de tarea o probar, más los juegos
 // armados por el docente, y los juegos 3D del Mundo de Goma para dejar de tarea (/mundo/).
+import { rutaDibujo } from '../dibujoColor';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   Boton,
@@ -789,7 +790,7 @@ function ImagenJuego({
   icono?: string;
   grande?: boolean;
 }) {
-  const imgPropia = icono ? rutaCartilla(cartillaId) + icono : null;
+  const imgPropia = icono ? rutaDibujo(rutaCartilla(cartillaId), icono) : null;
   const [falloPropia, setFalloPropia] = useState(false);
   const mat = claveMateriaToken(materia);
   const iconoMat = mat ? MATERIAS_INFO[mat].icono : 'juegos';

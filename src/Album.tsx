@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import type { Palabra } from './tipos';
 import { decir, sonar } from './audio';
+import { rutaDibujo } from './dibujoColor';
 
 export interface Recuerdo {
   id: string;
@@ -86,7 +87,7 @@ export function Album({ palabras, repasar, total, recuerdos, sinVideo, onVerRecu
                 }}
                 aria-label={`Repasar ${p.en}`}
               >
-                <img src={base + p.icono} alt="" width="44" height="44" draggable={false} />
+                <img src={rutaDibujo(base, p.icono)} alt="" width="44" height="44" draggable={false} />
                 <span lang="en">{p.en}</span>
               </button>
             ))}
@@ -107,7 +108,7 @@ export function Album({ palabras, repasar, total, recuerdos, sinVideo, onVerRecu
                   decir(p.en, vozIngles);
                 }}
               >
-                <img src={base + p.icono} alt="" width="56" draggable={false} />
+                <img src={rutaDibujo(base, p.icono)} alt="" width="56" draggable={false} />
                 <span lang="en">{p.en}</span>
                 <small>{p.es}</small>
               </button>

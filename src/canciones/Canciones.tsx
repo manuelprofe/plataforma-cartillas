@@ -11,6 +11,7 @@ import type { LineaLetra } from '../materiales/datos';
 import type { CancionCartilla } from '../tipos';
 import '../entrada/entrada.css';
 import './canciones.css';
+import { rutaDibujo } from '../dibujoColor';
 
 interface Letra {
   ingles: string[];
@@ -33,7 +34,7 @@ export function Canciones({ canciones, base, onVolver }: Props) {
       <div className="canciones__lista">
         {canciones.map((c) => (
           <button key={c.id} type="button" className="cancion-tarjeta" aria-label={c.titulo} onClick={() => (sonar('toque'), setElegida(c))}>
-            <img src={base + c.icono} alt="" width="88" height="88" draggable={false} />
+            <img src={rutaDibujo(base, c.icono)} alt="" width="88" height="88" draggable={false} />
             <span className="cancion-tarjeta__titulo">{c.titulo}</span>
             <span className="cancion-tarjeta__nota" aria-hidden="true">
               <Nota />
@@ -64,7 +65,7 @@ function Reproductor({ cancion, base, onVolver }: { cancion: CancionCartilla; ba
   return (
     <main className="nino canciones canciones--sonando">
       <header className="canciones__cabeza">
-        <img src={base + cancion.icono} alt="" width="56" height="56" draggable={false} />
+        <img src={rutaDibujo(base, cancion.icono)} alt="" width="56" height="56" draggable={false} />
         <h1>{cancion.titulo}</h1>
       </header>
       {letra ? <Sonando cancion={cancion} base={base} letra={letra} /> : <p className="canciones__espera">{fallo ? 'Esta canción necesita internet la primera vez.' : ''}</p>}

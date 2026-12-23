@@ -12,6 +12,7 @@ import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 import './ordenar.css';
 import { IcBocina, IcCerrar } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 /** Movimiento (px) desde el que un toque se vuelve arrastre. */
 const UMBRAL_ARRASTRE = 10;
@@ -143,7 +144,7 @@ export function Ordenar(props: PropsJuego) {
 
   const cara = (t: TarjetaOrdenar) => (
     <>
-      {t.icono && <img src={base + t.icono} alt="" draggable={false} />}
+      {t.icono && <img src={rutaDibujo(base, t.icono)} alt="" draggable={false} />}
       {t.texto && <strong>{t.texto}</strong>}
     </>
   );

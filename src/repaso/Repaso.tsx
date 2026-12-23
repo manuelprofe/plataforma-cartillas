@@ -11,6 +11,7 @@ import { mezclar } from '../juegos/mezclar';
 import { dibujosDe, resumir, traerDibujos, type Ejercicio, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
 import { useCabe } from './useCabe';
 import './repaso.css';
+import { rutaDibujo } from '../dibujoColor';
 
 const ES = 'es-CO';
 const voz = (texto: string, idioma = ES) => decir(`tts:${idioma}:${texto}`);
@@ -91,7 +92,7 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
 
   // Los dibujos de todos los ejercicios y Goma celebrando se traen al empezar.
   useEffect(() => {
-    traerDibujos([GOMA_FIN, ...datos.ejercicios.flatMap(dibujosDe).map((d) => d && base + d)]);
+    traerDibujos([GOMA_FIN, ...datos.ejercicios.flatMap(dibujosDe).map((d) => d && rutaDibujo(base, d))]);
   }, [datos, base]);
 
   const escuchar = useCallback(() => {
@@ -196,7 +197,7 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
         {ej.dibujos && (
           <div className="rep__dibujos">
             {ej.dibujos.map((d, k) => (
-              <img key={`${k}${d}`} src={base + d} width="160" height="160" alt="" />
+              <img key={`${k}${d}`} src={rutaDibujo(base, d)} width="160" height="160" alt="" />
             ))}
           </div>
         )}
@@ -296,7 +297,7 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
               {o.dibujos && (
                 <span className={`rep__fila${o.dibujos.length > 3 ? ' rep__fila--muchos' : ''}`}>
                   {o.dibujos.map((d, x) => (
-                    <img key={`${x}${d}`} src={base + d} width="120" height="120" alt="" />
+                    <img key={`${x}${d}`} src={rutaDibujo(base, d)} width="120" height="120" alt="" />
                   ))}
                 </span>
               )}
@@ -413,7 +414,7 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir }: CuerpoPro
       <div>
         {ej.parejas.map((p, k) => (
           <button key={k} type="button" data-a={k} className={clase(k, a === k)} aria-pressed={a === k} disabled={resuelto || hechas.includes(k)} onClick={() => probar(k, b)}>
-            {p.dibujo && <img src={base + p.dibujo} width="80" height="80" alt="" />}
+            {p.dibujo && <img src={rutaDibujo(base, p.dibujo)} width="80" height="80" alt="" />}
             <span>{p.a}</span>
           </button>
         ))}
@@ -421,7 +422,7 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir }: CuerpoPro
       <div>
         {derecha.map((k) => (
           <button key={k} type="button" data-b={k} className={clase(k, b === k)} aria-pressed={b === k} disabled={resuelto || hechas.includes(k)} onClick={() => probar(a, k)}>
-            {ej.parejas[k].dibujoB && <img src={base + ej.parejas[k].dibujoB} width="80" height="80" alt="" />}
+            {ej.parejas[k].dibujoB && <img src={rutaDibujo(base, ej.parejas[k].dibujoB)} width="80" height="80" alt="" />}
             <span>{ej.parejas[k].b}</span>
           </button>
         ))}

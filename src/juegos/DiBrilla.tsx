@@ -14,6 +14,7 @@ import { comparaEscrito, escuchar, hayMicrofono, lengua, palabraMeta, seOyo } fr
 import { CierreMision } from './CierreMision';
 import { mezclar } from './mezclar';
 import { IcBocina, IcCerrar, IcHablar, IcListo, IcMicro, IcSiguiente, IcTeclado } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 const RONDAS = 5;
 
@@ -176,7 +177,7 @@ export function DiBrilla({ mision, base, idiomaVoz, imagenFiesta, onTerminar, on
       {!fin && palabra && (
         <main className={`decir decir--${estado}`}>
           <button type="button" className="carta-grande decir__carta" key={palabra.en} onClick={oir} aria-label={mostrarEscrita ? `Escuchar ${meta}` : 'Escuchar la palabra'}>
-            <img src={base + palabra.icono} alt="" width="150" height="150" draggable={false} />
+            <img src={rutaDibujo(base, palabra.icono)} alt="" width="150" height="150" draggable={false} />
             {/* Antes de intentarlo solo se ve cómo suena: si estuviera escrita, escribirla no sería reto. */}
             {mostrarEscrita || !palabra.pronuncia ? (
               <strong lang={idioma} className={leer ? 'decir__leer' : undefined}>{meta}</strong>

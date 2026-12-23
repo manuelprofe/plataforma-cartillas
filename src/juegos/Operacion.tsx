@@ -12,6 +12,7 @@ import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 import './operacion.css';
 import { IcBocina, IcCerrar } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 interface Cuenta {
   signo: '+' | '-';
@@ -57,7 +58,7 @@ function Cantidad({ n, objeto, base, tachados = 0 }: { n: number; objeto?: strin
     return (
       <span className="operacion__grupo" style={{ gridTemplateColumns: `repeat(${Math.min(n, 5)}, 28px)` }} aria-hidden="true">
         {Array.from({ length: n }, (_, i) => (
-          <img key={i} src={base + objeto} alt="" draggable={false} className={i >= n - tachados ? 'operacion__se-va' : undefined} />
+          <img key={i} src={rutaDibujo(base, objeto)} alt="" draggable={false} className={i >= n - tachados ? 'operacion__se-va' : undefined} />
         ))}
       </span>
     );

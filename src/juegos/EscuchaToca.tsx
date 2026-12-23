@@ -8,6 +8,7 @@ import { CuentaPensar, usePensar } from './pensar';
 import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 import { IcBocina, IcCerrar, IcSiguiente } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 const RONDAS = 6;
 const OPCIONES = 3;
@@ -111,7 +112,7 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
       {fase === 'mirar' && objetivo && (
         <main className="mirar">
           <button type="button" className="carta-grande" key={objetivo.en} onClick={repetir} aria-label={`Escuchar ${objetivo.en}`}>
-            <img src={base + objetivo.icono} alt="" width="160" height="160" draggable={false} />
+            <img src={rutaDibujo(base, objetivo.icono)} alt="" width="160" height="160" draggable={false} />
             {objetivo.cifra && <span className="carta-grande__cifra">{objetivo.cifra}</span>}
             <strong lang={idiomaVoz}>{objetivo.en}</strong>
             {/* En una cartilla en español la palabra ya está en su idioma: no se repite. */}
@@ -144,7 +145,7 @@ export function EscuchaToca({ mision, base, idiomaVoz, imagenGuia, imagenFiesta,
                   onClick={() => elegir(p)}
                   aria-label={p.en}
                 >
-                  <img src={base + p.icono} alt="" width="96" height="96" draggable={false} />
+                  <img src={rutaDibujo(base, p.icono)} alt="" width="96" height="96" draggable={false} />
                   {acertada && <strong>{p.en}</strong>}
                 </button>
               );

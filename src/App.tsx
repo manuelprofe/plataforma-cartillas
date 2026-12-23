@@ -1,3 +1,4 @@
+import { rutaDibujo } from './dibujoColor';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import type { Cartilla, Mision, Palabra, PropsJuego, Territorio } from './tipos';
 import { olvidarMundo } from './estadoMundo';
@@ -726,7 +727,7 @@ export function App() {
           <BotonesMapa
             materias={materias.length > 1}
             tareaEnOtra={tareaEnOtra}
-            tareaIcono={tareaAqui !== undefined ? BASE + territorio.misiones[tareaAqui].icono : undefined}
+            tareaIcono={tareaAqui !== undefined ? rutaDibujo(BASE, territorio.misiones[tareaAqui].icono) : undefined}
             canciones={hayCanciones}
             alMaterias={() => (sonar('toque'), callar(), irA({ tipo: 'materias' }))}
             alTarea={() => tareaAqui !== undefined && (sonar('toque'), callar(), setTareaEnJuego(null), irA({ tipo: 'mision', indice: tareaAqui }))}

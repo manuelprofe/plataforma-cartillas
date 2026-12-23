@@ -11,6 +11,7 @@ import { mezclar } from '../mezclar';
 import { callar, decir, sonar } from '../../audio';
 import './cuento.css';
 import { IcAdelante, IcAtras, IcBocina, IcCerrar, IcLibro } from '../iconos';
+import { rutaDibujo } from '../../dibujoColor';
 
 type Fase = { tipo: 'leer'; pagina: number; repaso: boolean } | { tipo: 'pregunta'; indice: number };
 
@@ -119,7 +120,7 @@ export function Cuento(props: PropsJuego) {
       {!cierre && pagina && fase.tipo === 'leer' && (
         <main className="cuento__pagina" key={fase.pagina}>
           <button type="button" className="cuento__dibujo" onClick={() => narrar(pagina.texto)} aria-label="Escuchar la página otra vez">
-            <img src={base + pagina.imagen} alt="" draggable={false} />
+            <img src={rutaDibujo(base, pagina.imagen)} alt="" draggable={false} />
           </button>
           <p className="cuento__texto" lang={idiomaVoz}>
             {pagina.texto}
@@ -240,7 +241,7 @@ function Pregunta({ pregunta, props, base, idiomaVoz, imagenGuia, alFallar, alTe
               onClick={() => elegir(i)}
               aria-label={o.texto ?? `Opción ${i + 1}`}
             >
-              <img src={base + o.imagen} alt="" draggable={false} />
+              <img src={rutaDibujo(base, o.imagen)} alt="" draggable={false} />
               {o.texto && <span>{o.texto}</span>}
             </button>
           ))}
@@ -258,7 +259,7 @@ function Pregunta({ pregunta, props, base, idiomaVoz, imagenGuia, alFallar, alTe
                 onClick={() => tocarParaOrdenar(i)}
                 aria-label={puesto >= 0 ? `Puesta en el lugar ${puesto + 1}` : 'Escena del cuento'}
               >
-                <img src={base + pregunta.imagenes[i]} alt="" draggable={false} />
+                <img src={rutaDibujo(base, pregunta.imagenes[i])} alt="" draggable={false} />
                 {puesto >= 0 && <span className="cuento__numero">{puesto + 1}</span>}
               </button>
             );

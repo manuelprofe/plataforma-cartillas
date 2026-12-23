@@ -9,6 +9,7 @@ import { Icono } from '../adultos/Icono';
 import { base, TIPO_NOMBRE, type Bloque, type EntradaTema, type Impresion, type ItemImagen, type Material, type Palabra, type TipoCatalogo } from './datos';
 import { sonar } from './sonido';
 import { dibujoPropio } from './dibujosPropios';
+import { rutaDibujo } from '../dibujoColor';
 import { NOMBRE } from '../marca';
 import { FirmaHoja } from '../marca/FirmaHoja';
 import { CancionPantalla, LetraImpresa } from './Cancion';
@@ -49,7 +50,7 @@ export function Estrellas({ n }: { n: number }) {
 }
 
 function Img({ src, alt = '', tam, color = false }: { src: string; alt?: string; tam: number; color?: boolean }) {
-  return <img src={(!color && dibujoPropio(src)) || base() + src} alt={alt} width={tam} height={tam} decoding="async" draggable={false} />;
+  return <img src={color ? rutaDibujo(base(), src) : dibujoPropio(src) ?? base() + src} alt={alt} width={tam} height={tam} decoding="async" draggable={false} />;
 }
 
 /** Lo que se ve de una palabra: su imagen, el objeto o la mano, y las estrellas si es un número. */

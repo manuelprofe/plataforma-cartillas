@@ -12,6 +12,7 @@ import { callar, decir, sonar } from '../../audio';
 import { abrirPuerta, casilla, leerMapa, mover, palancaCerca, puertas, saltar, usarPalanca, type Estado, type Paso, type Punto } from './motor';
 import './plataformas.css';
 import { IcAdelante, IcAtras, IcBocina, IcCerrar, IcPalanca, IcReiniciar, IcSalto } from '../iconos';
+import { rutaDibujo } from '../../dibujoColor';
 
 const MS_CUADRO = 110;
 const SOLIDAS = new Set(['#', '=', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
@@ -326,7 +327,7 @@ export function Plataformas(props: PropsJuego) {
         )}
         {!cierre && estado.totalFrutas > 0 && nivel.fruta && (
           <span className="pl-contador" aria-label={`Frutas: ${estado.totalFrutas - estado.frutas.length} de ${estado.totalFrutas}`}>
-            <img src={base + nivel.fruta} alt="" />
+            <img src={rutaDibujo(base, nivel.fruta)} alt="" />
             {estado.totalFrutas - estado.frutas.length}/{estado.totalFrutas}
           </span>
         )}
@@ -349,7 +350,7 @@ export function Plataformas(props: PropsJuego) {
               ))}
               {nivel.fruta &&
                 estado.frutas.map((f) => (
-                  <img key={`f${f.x},${f.y}`} className="pl-fruta" src={base + nivel.fruta} alt="" draggable={false} style={{ width: c * 0.7, height: c * 0.7, left: f.x * c + c * 0.15, top: f.y * c + c * 0.15 }} />
+                  <img key={`f${f.x},${f.y}`} className="pl-fruta" src={rutaDibujo(base, nivel.fruta)} alt="" draggable={false} style={{ width: c * 0.7, height: c * 0.7, left: f.x * c + c * 0.15, top: f.y * c + c * 0.15 }} />
                 ))}
               <div className={`pl-heroe${splash ? ' pl-heroe--agua' : ''}`} style={{ width: c, height: c, transform: `translate3d(${estado.heroe.x * c}px, ${estado.heroe.y * c}px, 0)` }}>
                 <div className="pl-heroe__mira" style={{ transform: `scaleX(${estado.mira})` }}>
@@ -409,7 +410,7 @@ export function Plataformas(props: PropsJuego) {
               {reto.datos.ver && (
                 <div className="pl-reto__ver">
                   {Array.from({ length: reto.datos.ver.cantidad }, (_, i) => (
-                    <img key={i} src={base + reto.datos.ver!.imagen} alt="" draggable={false} />
+                    <img key={i} src={rutaDibujo(base, reto.datos.ver!.imagen)} alt="" draggable={false} />
                   ))}
                 </div>
               )}
@@ -423,11 +424,11 @@ export function Plataformas(props: PropsJuego) {
                     onClick={() => elegir(i)}
                     aria-label={o.texto ?? `Opción ${i + 1}`}
                   >
-                    {o.imagen && !o.cantidad && <img src={base + o.imagen} alt="" draggable={false} className={o.tam ? `pl-opcion--${o.tam}` : undefined} />}
+                    {o.imagen && !o.cantidad && <img src={rutaDibujo(base, o.imagen)} alt="" draggable={false} className={o.tam ? `pl-opcion--${o.tam}` : undefined} />}
                     {o.imagen && o.cantidad && (
                       <span className="pl-grupo">
                         {Array.from({ length: o.cantidad }, (_, k) => (
-                          <img key={k} src={base + o.imagen} alt="" draggable={false} />
+                          <img key={k} src={rutaDibujo(base, o.imagen)} alt="" draggable={false} />
                         ))}
                       </span>
                     )}

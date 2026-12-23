@@ -8,6 +8,7 @@ import { useProgreso } from '../progreso';
 import { estados, porTema, useCelebrarPeriodo, useEntrada, useVestidor } from './comun';
 import { sonar } from '../audio';
 import './biblioteca.css';
+import { rutaDibujo } from '../dibujoColor';
 
 /** Color de la tapa de cada estante, en orden. */
 const TAPAS = ['#f08a5d', '#6cc3d5', '#b08bd8', '#f6c445', '#7fc97f', '#ef7aa1', '#8aa1f2'];
@@ -88,7 +89,7 @@ export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, acces
   return (
     <div className="biblioteca" ref={sala}>
       <header className="biblioteca__cabeza">
-        <img src={base + guia?.imagen} alt="" draggable={false} />
+        <img src={rutaDibujo(base, guia?.imagen)} alt="" draggable={false} />
         <div>
           <strong>{territorio.nombre}</strong>
           <span>Periodo 1 · {etapas[0]}</span>
@@ -129,7 +130,7 @@ export function Biblioteca({ territorio, periodos, heroe, etapas, estelas, acces
                           aria-label={m.titulo}
                         >
                           <span className="libro__tapa">
-                            <img src={base + m.icono} alt="" draggable={false} />
+                            <img src={rutaDibujo(base, m.icono)} alt="" draggable={false} />
                           </span>
                           <span className="libro__titulo">{m.titulo}</span>
                           {estado[i] === 'hecha' && <span className="libro__cinta" aria-hidden="true" />}

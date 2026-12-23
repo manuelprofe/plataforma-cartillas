@@ -11,6 +11,7 @@ import { bancoDePalabras, guardarJuegoPropio, leerJuegosPropios, plantillasDe, t
 import { cargarSala, fuenteJuegos, nombreTipo, RUTA_SALA, rutaJugar, TIPOS } from './Sala';
 import { miId } from '../adultos/cuenta';
 import { subirCreacion } from '../adultos/nubeCreaciones';
+import { rutaDibujo } from '../dibujoColor';
 
 const MINIMO = 3;
 const MAXIMO = 12;
@@ -117,7 +118,7 @@ function Pasos({ cartillaId, previo }: { cartillaId: string; previo?: ReturnType
                         return (
                           <li key={p.en}>
                             <button type="button" className="palabra-chip" aria-pressed={puesta} disabled={!puesta && elegidas.length >= MAXIMO} onClick={() => alternar(p.en)}>
-                              <img src={rutaCartilla(c.id) + p.icono} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                              <img src={rutaDibujo(rutaCartilla(c.id), p.icono)} alt="" width="40" height="40" loading="lazy" decoding="async" />
                               <span>{c.idiomaVoz.startsWith('en') ? p.en : p.es}</span>
                             </button>
                           </li>

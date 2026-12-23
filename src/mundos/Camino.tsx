@@ -11,6 +11,7 @@ import { sonar } from '../audio';
 import { Pelota } from '../Pelota';
 import { pelotaDe, resolverEstelaPelota } from '../pelotas';
 import './camino.css';
+import { rutaDibujo } from '../dibujoColor';
 
 const PASO = 150;
 /** Espacio de más entre el final de un periodo y el comienzo del siguiente, para su letrero. */
@@ -154,7 +155,7 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
                 onClick={() => tocar(i)}
                 aria-label={m.titulo}
               >
-                <img src={base + m.icono} alt="" draggable={false} />
+                <img src={rutaDibujo(base, m.icono)} alt="" draggable={false} />
                 {estado[i] === 'hecha' && (
                   <span className="camino__hecha" aria-hidden="true">
                     ✓
@@ -215,7 +216,7 @@ export function Camino({ territorio, periodos, heroe, etapas, estelas, accesorio
       </div>
 
       <div className="camino__cabeza">
-        <img src={base + territorio.personajes[territorio.guia]?.imagen} alt="" draggable={false} />
+        <img src={rutaDibujo(base, territorio.personajes[territorio.guia]?.imagen)} alt="" draggable={false} />
         <span>{periodos[periodo(donde) - 1]?.nombre ?? territorio.nombre}</span>
       </div>
 

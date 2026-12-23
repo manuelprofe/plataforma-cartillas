@@ -12,6 +12,7 @@ import { mezclar } from './mezclar';
 import { callar, decir, sonar } from '../audio';
 import './silabas.css';
 import { IcBocina, IcCerrar } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 interface Ficha {
   texto: string;
@@ -123,7 +124,7 @@ export function Silabas(props: PropsJuego) {
       {!cierre && (
         <main className="silabas">
           <button type="button" className={`silabas__carta${completa ? ' silabas__carta--lista' : ''}`} key={indice} onClick={oirPalabra} aria-label="Escuchar la palabra">
-            <img src={base + ronda.icono} alt="" width="140" height="140" draggable={false} />
+            <img src={rutaDibujo(base, ronda.icono)} alt="" width="140" height="140" draggable={false} />
             <span className="silabas__oir" aria-hidden="true"><IcBocina /></span>
           </button>
 

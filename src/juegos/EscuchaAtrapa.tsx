@@ -14,6 +14,7 @@ import { EscuchaToca } from './EscuchaToca';
 import { decirAyuda } from './ayuda';
 import { mezclar } from './mezclar';
 import { IcBocina, IcCerrar, IcSiguiente } from './iconos';
+import { rutaDibujo } from '../dibujoColor';
 
 /** Solo si el contenido no trae ajustes: los límites del pedagogo (6 s a 4,5 s, nunca más rápido). */
 const AJUSTES_BASE: AjustesAtrapa = { cruceInicio: 6, cruceFinal: 4.5, distractores: [2, 2, 3] };
@@ -365,7 +366,7 @@ function Atrapa(props: PropsJuego) {
       {fase === 'mirar' && objetivo && (
         <main className="mirar">
           <button type="button" className="carta-grande" key={objetivo.en} onClick={repetir} aria-label={`Escuchar ${objetivo.en}`}>
-            <img src={base + objetivo.icono} alt="" width="160" height="160" draggable={false} />
+            <img src={rutaDibujo(base, objetivo.icono)} alt="" width="160" height="160" draggable={false} />
             <strong lang={idiomaVoz}>{objetivo.en}</strong>
             {objetivo.es !== objetivo.en && <small>{objetivo.es}</small>}
             <span className="carta-grande__oir" aria-hidden="true">
@@ -409,7 +410,7 @@ function Atrapa(props: PropsJuego) {
                 aria-label={f.palabra.en}
               >
                 <span className="farolito__luz">
-                  <img src={base + f.palabra.icono} alt="" width="52" height="52" draggable={false} />
+                  <img src={rutaDibujo(base, f.palabra.icono)} alt="" width="52" height="52" draggable={false} />
                 </span>
               </button>
             ))}

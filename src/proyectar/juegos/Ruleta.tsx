@@ -6,6 +6,7 @@ import { barajar, retosPara, type Alcance, type Contexto, type Item, type Reto }
 import { Cierre, Portada, tj } from './Escena';
 import { Telon, type TelonProps } from '../Telon';
 import { useCabe } from '../../repaso/useCabe';
+import { rutaDibujo } from '../../dibujoColor';
 
 const COLORES = ['#e4572e', '#f2a541', '#4aa96c', '#2f7fc1', '#8a5bb3', '#d94f8a', '#17a2a2', '#7d8a2e'];
 const RETOS_POR_PARTIDA = 6;
@@ -87,7 +88,7 @@ export function Ruleta({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: 
           {res ? (
             <div className="jp__reto" key={n}>
               <button type="button" className="jp__palabra" onClick={() => sonar(res.item.audio)} aria-label={`${tj('ruleta.palabra')}: ${res.item.texto}`}>
-                <img src={base() + res.item.imagen} alt="" width="200" height="200" />
+                <img src={rutaDibujo(base(), res.item.imagen)} alt="" width="200" height="200" />
                 <strong>{res.item.texto}</strong>
                 {res.item.es && <small>{res.item.es}</small>}
               </button>

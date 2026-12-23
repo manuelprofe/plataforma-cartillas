@@ -1,0 +1,144 @@
+{"manzana": {"e5383b": "1", "5aa845": "2", "8a5a33": "3 4"}}
+{"nina": {"c98a5e": "1 5 6 9 10 13 17 18", "3b2417": "4 7 8", "ffc93c": "2 19", "d94f8a": "3 24 25", "-": "14", "ffffff": "15 16 20 21 22 23", "7b4fc9": "11 12"}}
+{"libro": {"fffdf5": "1 2", "f1e6cc": "3 4 7 8", "2f7fd6": "5 6 9 11", "1f5fa8": "12 13", "e5383b": "10"}}
+{"nino": {"f0b98d": "2 5 6 7 12 13", "6b3f22": "3", "38a3e0": "1 16", "2f4b8f": "4", "26407a": "19 20", "4a69b5": "8 9", "e5383b": "10 11", "ffffff": "14 15 17 18 21 22"}}
+{"pelota": {"e5383b": "1 8", "ffd23f": "2 10", "ffffff": "3 6", "2f9be6": "4 9", "3bb273": "5", "ff8c2b": "7"}}
+{"mano": {"cierra": [[246, 602, 444, 602]], "*": "e0a57a"}}
+{"arbol": {"5cb85c": "1 9 10", "8b5a33": "2", "3f8f46": "3 4 5 6 7 8"}}
+{"perro": {"d9a066": "1 2 3 4 5", "f27c8d": "8", "e5383b": "6 7", "ffd23f": "9 13", "ffffff": "10 11 12"}}
+{"gato": {"f5a04c": "1 2", "b7e07a": "3 4", "ffffff": "10 11", "f7a1a1": "5 6", "f27c8d": "8 9", "b03a48": "7"}}
+{"notas-musicales": {"7b4fc9": "1", "e5383b": "2", "2f9be6": "3", "3bb273": "4", "-": "5 6 7", "ffd23f": "8 9 10"}}
+{"casa": {"*": "d8593b", "ffe3a3": "1", "b5713c": "2 3", "8a5a33": "4 5 6 8 9 31 32 43", "a9dcf5": "11 12 13 14", "c4c4c4": "7 10 21", "d9774b": "40", "ffd23f": "259,422"}}
+{"aplaudir": {"cierra": [[150, 616, 392, 616]], "8d5a3b": "296,210 310,508 418,511 285,390", "2a1a12": "222,90", "b03a48": "330,307", "f27c8d": "302,324", "3bb273": "209,433 256,595"}}
+{"pan":{"d99a4e":"1","f3cf94":"2-4"}}
+{"sol":{"amarillo":"1","ffb02e":"2-13","boca":"14","blanco":"15 16 20 21","ff9d5c":"17 18","rosa":"19"}}
+{"banano":{"ffdb3a":"1","cafe":"2 3"}}
+{"estrella":{"amarillo":"1"}}
+{"saludo-hola":{"crema":"1","6ec3ea":"2 3 5 6 14","rojo":"4","blanco":"7 9 10 15 16","boca":"8","rosa":"11","mejilla":"12 13"}}
+{"escuela":{"*":"cielo","pared":"1 7","f7c873":"2 3","teja":"4 5 8 13","hoja":"6 12","madera":"9 10","blanco":"11 16","amarillo":"14 18","gris":"15 17 19 20"}}
+{"carro":{"*":"gris","rojo":"1 2 10 16","cielo":"3 4 9 12","oscuro":"5 6 11 13","blanco":"18 19","amarillo":"17 20","naranja":"21 23"}}
+{"luna":{"sol":"1"}}
+{"lapiz":{"amarillo":"1","f0b62a":"2","sol":"3","f3cf94":"4","gris":"5","rosa":"6","oscuro":"7"}}
+{"pez":{"naranja":"1","amarillo":"2-6 8","blanco":"7 9"}}
+{"pato":{"fafaf5":"1","d9dde3":"2","naranja":"3 4 5","blanco":"6"}}
+{"caja-de-carton":{"arena":"1","c48a50":"2 9","e3b17c":"3-6","a87340":"7 8","f3e3c0":"10 11","boca":"12","rosa":"15","mejilla":"13 14","blanco":"16 17"}}
+{"ojos":{"cafe":"1 2","negro":"5 6","blanco":"3 4 9 10","castano":"7 8"}}
+{"gota-de-agua":{"azul":"1 3-6","d5f0ff":"2 7"}}
+{"galleta":{"arena":"1","f0cf9b":"2","castano":"3-11 14","blanco":"12 13"}}
+{"flor":{"amarillo":"1","rosado":"2-6","hoja":"7-9"}}
+{"hoja-de-papel":{"papel":"1","e9e2cf":"2","mejilla":"3 4","blanco":"5 6"}}
+{"regla":{"amarillo":"1","-":"2"}}
+{"feliz":{"amarillo":"1","boca":"2","rosa":"5","blanco":"3 4 6 7"}}
+{"globo-de-dialogo":{"blanco":"1"}}
+{"mar":{"cierra":[[22,369,22,560,615,560,615,372]],"*":"azul","amarillo":"1 8-19","blanco":"3 4 6 20","cafe":"7","58b4f0":"2"}}
+{"oreja":{"cierra":[[147,191,150,509]],"*":"piel2"}}
+{"lluvia":{"dfe8f2":"1","azul":"2-11","blanco":"12 13"}}
+{"tambor":{"*":"blanco","rojo":"1 8-13","amarillo":"3 4 5 16","crema":"2 15 17 18","madera":"6 7","vino":"14 23 24","mejilla":"20 21"}}
+{"crayola":{"azul":"1-3","1f6fb5":"4-8"}}
+{"mama":{"castano":"1","e0a57a":"2 7-11 14 15","fucsia":"4 5","blanco":"6","marino":"3","rojo":"12 13","boca":"16"}}
+{"cuadro":{"cielo":"1","hoja":"2","-":"3","madera":"4-7","amarillo":"8 10-13","blanco":"9 14","gris":"15"}}
+{"hoja":{"hoja":"1","blanco":"2 3"}}
+{"rana":{"*":"8ed66f","6cc551":"1 3 4","e6f2b0":"2","blanco":"5 6 25 26","mejilla":"7 8","3b8f3a":"9-12 15 16 19-22"}}
+{"dormir":{"cierra":[[274,525,353,538,619,341]],"*":"lila","piel1":"1 6 10 11","cielo":"2 5","azul":"8","castano":"3","amarillo":"4 9","blanco":"7"}}
+{"hablar":{"cierra":[[66,614,358,614]],"*":"naranja","piel2":"1 3 4 6 8 9 109,586","negro":"2","boca":"5","rosa":"7"}}
+{"cama":{"*":"madera","azul":"1","7fc4f2":"4","blanco":"3 5","d9dde3":"19"}}
+{"elefante":{"*":"e8ebf0","a9b4c2":"1 2","8e9aab":"3 4 5 11 19","rosa":"7","blanco":"17 18"}}
+{"brote":{"cierra":[[110,514,528,514]],"*":"cafe","hoja":"1","madera":"2-4"}}
+{"pintura":{"*":"e3edf5","rojo":"1 8 17 23 27","azul":"3 21 35","amarillo":"2 14 22","madera":"4","gris":"7 9 10 11 13 34"}}
+{"globo":{"rojo":"1","ffb3b3":"2 10","boca":"3","rosa":"9","ff8f8f":"4 6","c92a2c":"5 7 8 11","blanco":"12 13"}}
+{"televisor":{"9fd8e8":"1","madera":"2","oscuro":"3-7","gris":"8 9 16-19","cafe":"10 11","crema":"12-15"}}
+{"periodico":{"f4f1e8":"1","d9d5c8":"2","gris":"3","cielo":"4","boca":"5","rosa":"8","mejilla":"6 7","blanco":"9 10"}}
+{"moneda":{"*":"d99a1e","ffcf3a":"1","f0b62a":"2","sol":"3"}}
+{"huevo":{"fde8cf":"1"}}
+{"calendario":{"*":"papel","rojo":"2","-":"3 37","d9dde3":"4","hueso":"29","gris":"30-36"}}
+{"balanza":{"*":"f0b62a","-":"2 3","amarillo":"1","d99a1e":"4","sol":"10 11"}}
+{"bombillo":{"sol":"1","fff3b0":"2 7-10","gris":"3-6"}}
+{"vaso-de-leche":{"*":"rojo","blanco":"1 4 15 16","d5eefc":"2 3 5","rosa":"10"}}
+{"pollito":{"ffdb3a":"1 2","naranja":"3-5","boca":"6","blanco":"7"}}
+{"abuela":{"cierra":[[230,613,570,613]],"*":"lila","canas":"1 4 11 34 36","piel1":"2 3 5 10 13 14 15","e6f4fb":"6 7","blanco":"8 9 25 355,514","boca":"17","fucsia":"12 33"}}
+{"mascaras-de-teatro":{"amarillo":"1","7fc4f2":"2","4a2a2a":"3 4 9-12","rojo":"5-8"}}
+{"vaca":{"*":"blanco","oscuro":"3 4 6 9 11 12 15 17 18 26","f7b6b6":"2 8","hueso":"16 19","cafe":"20-23"}}
+{"mapa":{"hueso":"4 5 9 10","bfe39a":"1-3","7fc4f2":"6-8","selva":"12-15","rojo":"11"}}
+{"tortuga":{"*":"hueso","8ed66f":"1 7 8 18 20 25 26","a8743d":"3-6 9 10 21 23","arena":"2","c48a50":"11-17 19 22 24 28","blanco":"27"}}
+{"radio":{"crema":"1 24-28","rojo":"2 4 29 33","vino":"3","blanco":"5 10","-":"6 9","oscuro":"7 22 23","gris":"8 17-21 30","cafe":"11-14","amarillo":"15 16","d99a1e":"31 32"}}
+{"puerta":{"*":"a0622f","madera":"1","cafe":"2 3 6","c98750":"4 5 7 8","amarillo":"25","gris":"26-29"}}
+{"tranquilo":{"amarillo":"1"}}
+{"ayudarse":{"*":"blanco","-":"1 22 30","castano":"5","negro":"8","piel1":"6 11 15 27 31","piel2":"7 12 13 24","rojo":"3 16 17","azul":"4","marino":"2","verde":"9 10","boca":"19 26","amarillo":"14 18"}}
+{"lupa":{"d5eefc":"1","gris":"2","madera":"3","blanco":"4 6 7","oscuro":"5"}}
+{"pera":{"b7d84b":"1","hoja":"2","cafe":"3","rosa":"4","blanco":"5 6"}}
+{"plato-de-sopa":{"azul":"1","cielo":"3","f5a04c":"2","gris":"4","1f6fb5":"5-7","hoja":"8","blanco":"9 10"}}
+{"microfono":{"*":"gris","5b6370":"1 11","amarillo":"8 10","8e97a3":"2-4 6 7 9","rojo":"5"}}
+{"girasol":{"cierra":[[303,597,335,597]],"*":"hoja","b5713c":"1","amarillo":"4-19","blanco":"20 21"}}
+{"uva":{"a47be8":"1","8a5ad6":"3-10","hoja":"2","cafe":"11","-":"12","blanco":"13 14"}}
+{"mariposa":{"*":"naranja","3a3a45":"3 4 9 10","amarillo":"5 6 13 14","azul":"24 25 32 33","cafe":"19 34-41"}}
+{"dado":{"*":"oscuro","blanco":"1-3 12 17-19"}}
+{"reloj":{"*":"oscuro","blanco":"1 10 11","rojo":"2"}}
+{"conejo":{"*":"blanco","e9d9c6":"1-4"}}
+{"raton":{"a9b0ba":"1 2","rosa":"3 4","blanco":"5-7"}}
+{"mango":{"ffb52e":"1","hoja":"2","ffe9a8":"3 5","-":"4","cafe":"6"}}
+{"montana":{"7f9ac0":"1","6b86ad":"2","blanco":"3 5 15 16","selva":"4 7 9","hoja":"6","gris":"8 11","-":"10 12 13","cafe":"14"}}
+{"rio":{"cierra":[[38,78,38,572,366,572],[366,572,603,572,603,78]],"*":"8ed66f","azul":"371,367","selva":"70,112 522,112","c48a50":"1 2 70,462","gris":"3 4 5"}}
+{"abeja":{"amarillo":"1 4 5 8 14 15","dff1fb":"2 3","oscuro":"6 7 9-13","blanco":"16 17"}}
+{"caminar":{"*":"blanco","castano":"3","piel2":"2 5 6 18 22","verde":"1 17","marino":"4 7 8 21","4a69b5":"11 12","rojo":"9 10","boca":"20","rosa":"23"}}
+{"triste":{"*":"blanco","amarillo":"1","azul":"2"}}
+{"morral":{"*":"gris","rojo":"1","amarillo":"2","f0b62a":"3","vino":"4 7 8 18 19","azul":"5 6","-":"9","oscuro":"10-15","1f6fb5":"16 17"}}
+{"pajaro":{"cierra":[[23,512,27,584]],"*":"madera","azul":"1","naranja":"9 11 12","boca":"17 18","hoja":"3 5-8","-":"4","oscuro":"13-16"}}
+{"caneca":{"verde":"1","4cc486":"2","2f9a60":"3 8","2a8553":"4-7","oscuro":"9-11","-":"12-14"}}
+{"plato-con-cubiertos":{"cierra":[[28,119,100,119]],"*":"gris","blanco":"1","cielo":"2"}}
+{"ladrillos":{"cierra":[[120,135,160,109,522,109,522,208,618,208,618,290,592,327,522,327,522,410,618,412,618,488,590,532,24,532,24,440,60,412,120,412,120,327,24,327,24,240,60,210,120,210,120,135]],"*":"e08a68","cf6a48":"1-10"}}
+{"abuelo":{"*":"2f6e38","piel1":"4 5 9 13 14 491,222","canas":"16 17 38 39","e6f4fb":"10 11","selva":"2 3","blanco":"19 20 22 23 42","b89a6a":"1","8a6d45":"33 36","cafe":"6 7 8 25","oscuro":"24"}}
+{"cuaderno":{"*":"gris","azul":"1","blanco":"2","1f6fb5":"3","hueso":"4","amarillo":"5"}}
+{"libros":{"rojo":"2 10 14","amarillo":"15 17-19","hueso":"3 7 8 9","azul":"4 11 12 16","vino":"20","verde":"1","morado":"5 6 13"}}
+{"dar-las-gracias":{"piel3":"1 6 7 10 12 14","negro":"2","amarillo":"4 5","marino":"3","26407a":"17 18","4a69b5":"11 13","rojo":"8 9","blanco":"15 16"}}
+{"nariz":{"cierra":[[223,69,413,69],[194,346,179,369],[443,346,460,369],[208,551,255,548],[430,551,378,551]],"*":"piel1"}}
+{"bailar":{"*":"blanco","castano":"2 54","piel2":"3 26","boca":"44 50","rojo":"7 11 14 22 27 28 30 31 34 36 42 45 48 49","marino":"1","cafe":"12 13","amarillo":"17 20 21 38 52","piel1":"4 18 19 24 29 35 37 46 60","negro":"5 10","azul":"32 33 40 53","-":"8"}}
+{"amanecer":{"cierra":[[23,354,23,560,618,560,618,354]],"*":"8ed66f","7f9ac0":"1 2","amarillo":"3","blanco":"4-7"}}
+{"megafono":{"rojo":"1 7","vino":"2","blanco":"3","gris":"4 6 8","oscuro":"5","amarillo":"9"}}
+{"letrero":{"*":"f0cf9b","madera":"1","-":"2","cafe":"3 5","a0622f":"4 7 9 10","castano":"6 11","gris":"8"}}
+{"papa-2":{"*":"azul","piel1":"1 7 10 12 15","castano":"3 11","blanco":"6 17 18","marino":"2","cafe":"8 9","boca":"16"}}
+{"regalo":{"corta":[[186,340,186,470],[237,360,237,475]],"*":"rojo","amarillo":"1 2 132,486 305,509","sol":"7 8 12","f0b62a":"5","rojo":"3 4 6 9 10 11 17 213,289","boca":"13","rosa":"16","mejilla":"14 15","blanco":"19 20"}}
+{"bicicleta":{"*":"-","rojo":"2 9 10 11 43","oscuro":"1 3 44","gris":"4 6 7","cafe":"8","arena":"41 47-50 55 57-61 68 70 71"}}
+{"torta-de-cumpleanos":{"*":"blanco","ffe0a8":"1","rosado":"2","cielo":"3 5","fff3d6":"4","naranja":"6","amarillo":"23 47 49 51 52","azul":"7 10","rosa":"22"}}
+{"nube":{"dcecf9":"1"}}
+{"correr":{"*":"piel2","negro":"3","rojo":"2 20","azul":"5 9 10 21","blanco":"13-17 19 24 25","verde":"11 12","boca":"18","rosa":"22"}}
+{"tienda":{"*":"naranja","pared":"1","crema":"2","blanco":"6 8 10 18 22 24 33","rojo":"7 9 11 12 19 20 21 23 32 41","madera":"3","cielo":"4 5","cafe":"13 16","arena":"14 25 26 27","gris":"15 17 29 30 31","sol":"28","amarillo":"36 38 40"}}
+{"boca":{"e8607a":"1 3","7a1f2b":"2","blanco":"4","ff8fa0":"5"}}
+{"reciclaje":{"verde":"1-3","2a8553":"4-6"}}
+{"silla":{"azul":"1 2","1f6fb5":"7","-":"3","madera":"4-6 8-10","oscuro":"11-14","blanco":"15 16"}}
+{"grafico-de-barras":{"blanco":"1","madera":"2 3 7 8 13","cafe":"10-12","rojo":"9","azul":"5","amarillo":"6","verde":"4"}}
+{"campana":{"amarillo":"1","madera":"2","d99a1e":"3 4","rosa":"5","blanco":"6 7"}}
+{"fresa":{"*":"sol","rojo":"1","hoja":"2 3 4"}}
+{"enojado":{"ff7a59":"1","blanco":"2-5"}}
+{"queso":{"*":"dfa52c","amarillo":"1","sol":"2","rosa":"9","blanco":"12 13"}}
+{"levantar-la-mano":{"piel2":"3 4 5 17 21","castano":"2","amarillo":"6 7","azul":"1 8 9 12 15","cielo":"13 14","rojo":"10 11","blanco":"16 18 19 20 23 25 26","rosa":"22","boca":"27","rosado":"24"}}
+{"barrio":{"*":"e6f4fb","pared":"1","f7b6a0":"2","d9c8f5":"3","teja":"9-11","hoja":"4 5 12","selva":"7 8 18-21","-":"24 36","hueso":"6 14 15","madera":"13 16 17","gris":"22 38 39","cf6a48":"23 34 35","blanco":"25 27-33 37 40"}}
+{"caracol":{"d99a4e":"1","f3cf94":"2 4","b5713c":"3","blanco":"5 6"}}
+{"escoba":{"e8bf55":"1 3","madera":"2","rojo":"4-7"}}
+{"grupo-de-ninos":{"*":"blanco","piel3":"4 21 44","piel2":"6 10 23 24 41 65","piel1":"9 22 25 27 47","negro":"8 11 26","castano":"7 29 66","6b3f22":"12","rojo":"1 30-37","amarillo":"2 28","azul":"3 13","lila":"15 17","fucsia":"14","verde":"16 19 38","marino":"5","4a69b5":"39 40"}}
+{"naranja":{"naranja":"1","hoja":"2 3","cafe":"4"}}
+{"billetes":{"*":"8fcf9a","5cb07a":"1 5 6 14 15 18 30 31","b8e0bd":"2 3 7 8","crema":"4 24-29 32","sol":"19 20"}}
+{"zapato":{"*":"gris","rojo":"1 3 7 10 11","blanco":"2 4 5 12-15 19 28 29","azul":"6","vino":"8 9 16 17 18"}}
+{"tijeras":{"rojo":"1 2 9","-":"4 5","gris":"3 6","claro":"7 8","oscuro":"10 11"}}
+{"oso":{"*":"f0cf9b","b07a45":"1","gris":"7","blanco":"14 15"}}
+{"familia":{"*":"cafe","-":"17 22","castano":"3 14 24 27","negro":"11 12","piel2":"6 7 8 10 18-21 23 25 26 30-39 50 54 56 57 60 63 64","azul":"1 46 47","b89a6a":"2 52 53","rojo":"5 40-45","marino":"4 16","verde":"9","amarillo":"15","fucsia":"13","blanco":"48 49 58 59","boca":"55 61"}}
+{"carta-con-corazon":{"crema":"1","f1dfb5":"2","f7ead0":"3 4","rojo":"5"}}
+{"pulgar-arriba":{"piel2":"1-4","amarillo":"5-7"}}
+{"silencio":{"cierra":[[204,614,498,614]],"*":"verde","castano":"1","piel1":"2 3 5 6 7 465,590"}}
+{"sarten-con-huevo":{"6b7280":"1","blanco":"2","5b6370":"3","oscuro":"4 6 10","gris":"5 8","ffb52e":"7","-":"9"}}
+{"etiqueta":{"f3cf94":"1","-":"2","rojo":"3","blanco":"4"}}
+{"docente-y-tablero":{"2f7d5a":"1","negro":"2","piel2":"3 17 18 20 22 24 28 29 30","fucsia":"6 7","blanco":"8 27","marino":"4","rojo":"25 26","boca":"32","rosa":"33","madera":"5 9 11","cafe":"10 12 13 21 23 31","-":"14 15 16","amarillo":"19"}}
+{"corazon":{"rojo":"1"}}
+{"pie":{"cierra":[[325,78,555,78]],"*":"piel2","f7d9cc":"1-5"}}
+{"asustado":{"amarillo":"1","blanco":"2 3 5 6","boca":"4"}}
+{"gallina":{"d98a4a":"1 10","f0b87a":"2","madera":"3","rojo":"4 8 11 14","-":"5","ffb52e":"6 7 9 12","blanco":"13"}}
+{"camara":{"gris":"1 6 7 14 16 17","5b6370":"2 3","7fc4f2":"4","oscuro":"5 8","cielo":"9","sol":"11","blanco":"12","cafe":"10 15 19 20","-":"13","rojo":"18"}}
+{"pizza":{"amarillo":"1","d99a4e":"2 3 8 9","teja":"4-7","rosa":"10","hoja":"11-13","blanco":"14 15"}}
+{"bus":{"*":"rojo","amarillo":"1 3 6","f0b62a":"2 7 8","oscuro":"4 5 14 15 27 29 30 33","gris":"24 25 26 28 32 34 35","cielo":"9-13 16-23","sol":"36 37"}}
+{"huellas":{"arena":"1-12"}}
+{"celular":{"7fc4f2":"1","gris":"2","oscuro":"3-5"}}
+{"bandera-de-cuadros":{"*":"blanco","madera":"1","amarillo":"37","oscuro":"6 22 23 21 3 34 13 7 29 19 30 8 35 9 14 27 25 32"}}
+{"plato-de-arroz":{"*":"blanco","papel":"1","7fc4f2":"2","azul":"4","1f6fb5":"5","gris":"3"}}
+{"cometa":{"*":"blanco","rojo":"1 34 36 37 38 39","azul":"2 7 8 23 24","amarillo":"3 14 15 25 26","mejilla":"28 29","verde":"11 13","naranja":"18 19","fucsia":"21 22","madera":"4 5 9 10 12 31"}}
+{"casa-2":{"pared":"1","f7c873":"2","teja":"3","madera":"4","cf6a48":"5","cafe":"6","cielo":"7-18","amarillo":"19"}}
+{"jirafa":{"*":"madera","ffd25e":"1 2 4 5 6 11","ffe9b0":"3"}}
+{"computador":{"*":"blanco","cielo":"1","claro":"2 7 13 16","gris":"3 4 6 9 36","8e97a3":"5","rosa":"14","oscuro":"35"}}

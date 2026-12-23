@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { Escena, Linea, ModoIdioma, Opcion, Personaje } from './tipos';
 import { callar, decir, sonar } from './audio';
+import { rutaDibujo } from './dibujoColor';
 
 interface Props {
   lineas: Linea[];
@@ -95,7 +96,7 @@ export function Dialogo({ lineas, luego, escenas, personajes, base, modo, vozIng
           <div className="dialogo__opciones">
             {linea.opciones.map((o) => (
               <button type="button" className="opcion-historia" key={o.es} onClick={() => elegir(o)}>
-                {o.icono && <img src={base + o.icono} alt="" width="36" height="36" draggable={false} />}
+                {o.icono && <img src={rutaDibujo(base, o.icono)} alt="" width="36" height="36" draggable={false} />}
                 <span>
                   {enIngles ? o.en : o.es}
                   {modo === 'mixto' && o.en !== o.es && <small>{o.es}</small>}

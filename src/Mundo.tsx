@@ -15,6 +15,7 @@ import { atenuarAmbiente, callar, decir, fijarSilencio, iniciarAmbiente, pararAm
 import { Dialogo } from './Dialogo';
 import { Caminos, type Circulo, type Punto } from './rutas';
 import { estadoMundo, olvidarMundo } from './estadoMundo';
+import { rutaDibujo } from './dibujoColor';
 
 export { olvidarMundo };
 
@@ -1115,7 +1116,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
             {mundo.huellas.map((h, i) =>
               enVista(h.x, h.y) ? (
                 <span key={i} className={`huella${!h.mision || progreso.misiones[h.mision] ? ' es-hecha' : ''}`} style={{ left: h.x, top: h.y }} aria-hidden="true">
-                  {h.icono ? <img src={base + h.icono} alt="" width="40" height="40" loading="lazy" draggable={false} /> : '★'}
+                  {h.icono ? <img src={rutaDibujo(base, h.icono)} alt="" width="40" height="40" loading="lazy" draggable={false} /> : '★'}
                 </span>
               ) : null,
             )}
@@ -1190,7 +1191,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
                   style={{ left: o.x, top: o.y, zIndex: Math.round(o.y) }}
                   aria-hidden="true"
                 >
-                  <img src={base + o.imagen} alt="" width={o.ancho} loading="lazy" draggable={false} />
+                  <img src={rutaDibujo(base, o.imagen)} alt="" width={o.ancho} loading="lazy" draggable={false} />
                 </div>
               );
             })}
@@ -1206,7 +1207,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
                 style={{ transform: `translate3d(${c.x}px, ${c.y}px, 0)`, zIndex: c.movimiento === 'salta' ? Math.round(c.y) : mundo.alto + 10 }}
                 aria-hidden="true"
               >
-                <img src={base + c.imagen} alt="" width={c.ancho} draggable={false} style={{ animationDelay: `${-i * 0.37}s` }} />
+                <img src={rutaDibujo(base, c.imagen)} alt="" width={c.ancho} draggable={false} style={{ animationDelay: `${-i * 0.37}s` }} />
               </div>
               ),
             )}
@@ -1217,7 +1218,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
 
             {destello && (
               <span key={destello.n} className="destello" style={{ left: destello.x, top: destello.y, zIndex: mundo.alto + 30 }}>
-                <img src={base + destello.palabra.icono} alt="" width="52" height="52" draggable={false} />
+                <img src={rutaDibujo(base, destello.palabra.icono)} alt="" width="52" height="52" draggable={false} />
                 {destello.palabra.en}
               </span>
             )}
@@ -1258,7 +1259,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
                 >
                   <span className="nodo__isla" />
                   <span className="nodo__farol">
-                    <img src={base + m.icono} alt="" width="44" height="44" draggable={false} />
+                    <img src={rutaDibujo(base, m.icono)} alt="" width="44" height="44" draggable={false} />
                   </span>
                   {hecha && <span className="nodo__sello">{progreso.misiones[m.id].mejoras ? '🏅' : '✓'}</span>}
                   {dormida && <span className="nodo__sello nodo__sello--dormida">💤</span>}
@@ -1285,7 +1286,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
               const c = cosa(`toma-${i}`);
               return carga?.en === p.en ? null : (
                 <button key={p.en} type="button" className="toma" style={{ left: c.x, top: c.y, zIndex: Math.round(c.y) }} onClick={() => tocarCosa(c)} aria-label={p.en}>
-                  <img src={base + p.icono} alt="" width="46" height="46" draggable={false} />
+                  <img src={rutaDibujo(base, p.icono)} alt="" width="46" height="46" draggable={false} />
                 </button>
               );
             })}
@@ -1322,7 +1323,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
               </div>
               {carga && (
                 <span className="guia__carga" key={carga.en}>
-                  <img src={base + carga.icono} alt={carga.en} width="38" height="38" draggable={false} />
+                  <img src={rutaDibujo(base, carga.icono)} alt={carga.en} width="38" height="38" draggable={false} />
                 </span>
               )}
             </div>
@@ -1435,7 +1436,7 @@ export function Mundo({ territorio, heroe, estelas, accesorios, cinematicas, ayu
             ancho={mundo.ancho}
             alto={mundo.alto}
             yo={{ x: mov.current.x, y: mov.current.y, imagen: iconoPelota(disenoPelota) }}
-            misiones={misiones.map((m) => ({ id: m.id, x: m.x, y: m.y, icono: base + m.icono, hecha: Boolean(progreso.misiones[m.id]), elegida: progreso.destino === m.id, dormida: !despierta(m) }))}
+            misiones={misiones.map((m) => ({ id: m.id, x: m.x, y: m.y, icono: rutaDibujo(base, m.icono), hecha: Boolean(progreso.misiones[m.id]), elegida: progreso.destino === m.id, dormida: !despierta(m) }))}
             vecinos={mundo.habitantes.filter((h) => h.encargo).map((h) => ({ id: h.id, x: h.x, y: h.y, imagen: base + personajes[h.personaje].imagen, ayudado: progreso.ayudados.includes(h.id) }))}
             puente={{ x: puerta.x, y: puerta.y, abierto: puertaAbierta }}
             onCerrar={() => setPanel(null)}

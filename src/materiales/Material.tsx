@@ -8,6 +8,7 @@ import { Boton, Encabezado, Enlace, Hueco, Panel, Fila } from '../adultos/base';
 import { Icono } from '../adultos/Icono';
 import { base, TIPO_NOMBRE, type Bloque, type EntradaTema, type Impresion, type ItemImagen, type Material, type Palabra, type TipoCatalogo } from './datos';
 import { sonar } from './sonido';
+import { dibujoPropio } from './dibujosPropios';
 import { NOMBRE } from '../marca';
 import { FirmaHoja } from '../marca/FirmaHoja';
 import { CancionPantalla, LetraImpresa } from './Cancion';
@@ -47,17 +48,17 @@ export function Estrellas({ n }: { n: number }) {
   );
 }
 
-function Img({ src, alt = '', tam }: { src: string; alt?: string; tam: number }) {
-  return <img src={base() + src} alt={alt} width={tam} height={tam} decoding="async" draggable={false} />;
+function Img({ src, alt = '', tam, color = false }: { src: string; alt?: string; tam: number; color?: boolean }) {
+  return <img src={(!color && dibujoPropio(src)) || base() + src} alt={alt} width={tam} height={tam} decoding="async" draggable={false} />;
 }
 
 /** Lo que se ve de una palabra: su imagen, el objeto o la mano, y las estrellas si es un número. */
-export function Visual({ p, tam }: { p: { imagen?: string; apoyo?: string; cantidad?: number; alt?: string }; tam: number }) {
+export function Visual({ p, tam, color }: { p: { imagen?: string; apoyo?: string; cantidad?: number; alt?: string }; tam: number; /** En el telón van a color; en los materiales, nuestros dibujos de línea. */ color?: boolean }) {
   return (
     <span className="mat-visual">
-      {p.imagen && <Img src={p.imagen} tam={tam} alt={p.alt ?? ''} />}
+      {p.imagen && <Img src={p.imagen} tam={tam} alt={p.alt ?? ''} color={color} />}
       {p.cantidad ? <Estrellas n={p.cantidad} /> : null}
-      {p.apoyo && <Img src={p.apoyo} tam={tam} />}
+      {p.apoyo && <Img src={p.apoyo} tam={tam} color={color} />}
     </span>
   );
 }

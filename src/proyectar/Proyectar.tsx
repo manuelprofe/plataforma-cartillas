@@ -514,7 +514,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
         {d.k === 'palabra' && d.x && <LaminaExplicada p={d.p} x={d.x} oir={() => oir(false)} />}
         {d.k === 'palabra' && !d.x && (
           <button type="button" className="deck__lamina" onClick={() => oir(false)} aria-label={`Oír ${d.p.palabra}`}>
-            <Visual p={d.p} tam={400} />
+            <Visual p={d.p} tam={400} color />
             <span className="deck__texto">
               <TextoQueCabe className="deck__palabra" texto={d.p.palabra} />
               {d.p.suena && <span className="deck__suena">{tx('suena', { suena: d.p.suena })}</span>}
@@ -540,7 +540,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
             <ul className="deck__rejilla" style={{ ['--cols' as string]: Math.min(d.columnas, 4) }}>
               {d.items.map((it, k) => (
                 <li key={k} className="deck__celda">
-                  <Visual p={it} tam={120} />
+                  <Visual p={it} tam={120} color />
                   {d.etiquetas && it.palabra && <span className="deck__celda-txt">{it.palabra}</span>}
                 </li>
               ))}
@@ -582,7 +582,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
                 return (
                   <li key={k}>
                     <button type="button" className={`deck__opcion${marcada ? ' deck__opcion--si' : ''}`} onClick={() => setVisto(k)} aria-label={visto !== null && correcta ? `${o.palabra}, la que sonó` : `Opción ${k + 1}`}>
-                      <Visual p={o} tam={200} />
+                      <Visual p={o} tam={200} color />
                       {marcada && <span className="deck__respuesta">{o.palabra}</span>}
                     </button>
                   </li>

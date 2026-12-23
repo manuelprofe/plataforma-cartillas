@@ -6,6 +6,7 @@ import { Printer, Smiley, SmileyBlank, SmileyMeh, X } from '@phosphor-icons/reac
 import { activarAudio, sonar } from '../audio';
 import { fechaLargaCo } from '../horarioEscolar';
 import { etiquetaMotor, type TareaJuego } from './datosFamilia';
+import { FirmaHoja } from '../marca/FirmaHoja';
 
 interface Props {
   tarea: TareaJuego;
@@ -247,6 +248,8 @@ export function HojaTareaImprimir({ tarea, apodo, onCerrar, onImprimir }: Props)
             <div className="hoja-tarea__renglon-doble" aria-hidden="true" />
           </div>
         </footer>
+        {/* El nombre ya sale en la firma, una por hoja física, en el margen inferior: no se repite en el encabezado impreso. */}
+        <FirmaHoja />
       </article>
     </div>
   );

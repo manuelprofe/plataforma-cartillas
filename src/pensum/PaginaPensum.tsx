@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Boton, Enlace, MATERIAS_INFO, claveMateria } from '../adultos/base';
 import { Icono, type NombreIcono } from '../adultos/Icono';
+import { FirmaHoja } from '../marca/FirmaHoja';
 import { Cargado, useCarga, useTitulo } from '../adultos/comun';
 import { cartillaMateriales } from '../materiales/datos';
 import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido, type EntradaCatalogo, type Pensum, type Unidad } from './datos';
@@ -192,6 +193,7 @@ function Documento({ p }: { p: Pensum }) {
           ))}
         </ol>
       </section>
+      <FirmaHoja />
     </article>
   );
 }

@@ -1,5 +1,6 @@
 // Hojas laterales de la pantalla Hoy: horario semanal, detalle de clase, planeación de una página
 // y resumen de "Falta por hacer".
+import { FirmaHoja } from '../marca/FirmaHoja';
 import { useState } from 'react';
 import { DIAS_ESCOLARES, formatearHoraCo } from '../horarioEscolar';
 import { navegar } from '../navegacion';
@@ -497,6 +498,7 @@ export function VistaPlaneacionSheet({
           </div>
         </div>
       </div>
+      <FirmaHoja />
 
       {guardado && (
         <p className="mensaje mensaje--ok" role="status">

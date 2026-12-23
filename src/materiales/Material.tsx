@@ -9,6 +9,7 @@ import { Icono } from '../adultos/Icono';
 import { base, TIPO_NOMBRE, type Bloque, type EntradaTema, type Impresion, type ItemImagen, type Material, type Palabra, type TipoCatalogo } from './datos';
 import { sonar } from './sonido';
 import { NOMBRE } from '../marca';
+import { FirmaHoja } from '../marca/FirmaHoja';
 import { CancionPantalla, LetraImpresa } from './Cancion';
 import { FormatoPlaneador } from './Planeador';
 
@@ -500,7 +501,7 @@ export function CuerpoMaterial({ material, rutaMaterial, abrirMomentos, nombreTe
 
 // ---------------------------------------------------------------- Impresión
 
-function Hoja({ material, impresion, nombreTema, copia, bloques }: { material: Material; impresion: Impresion; nombreTema: string; copia: number; bloques: Bloque[] }) {
+function Hoja({ material, impresion, nombreTema, copia, bloques, firmaEnPie }: { material: Material; impresion: Impresion; nombreTema: string; copia: number; bloques: Bloque[]; firmaEnPie: boolean }) {
   const oculta = new Set(impresion.oculta ?? []);
   const nino = oculta.size > 0;
   const ctx: Ctx = { modo: 'impresion', material, oculta, abrirMomentos: true };
@@ -521,6 +522,7 @@ function Hoja({ material, impresion, nombreTema, copia, bloques }: { material: M
           {material.tipo === 'ficha' ? ` · ${material.titulo}` : ''}
         </span>
         {material.tipo === 'prueba' && nino && <span>Sin nota ni puntaje</span>}
+        {firmaEnPie && <FirmaHoja modo="pie" />}
       </footer>
     </section>
   );
@@ -538,8 +540,10 @@ function Impreso({ material, indice, nombreTema }: { material: Material; indice:
   return (
     <div className={`mat-imp mat-imp--${formato}`} data-formato={formato} data-hoja={indice}>
       {hojas.map((bl, i) => (
-        <Hoja key={i} material={material} impresion={impresion} nombreTema={nombreTema} copia={i + 1} bloques={bl} />
+        <Hoja key={i} material={material} impresion={impresion} nombreTema={nombreTema} copia={i + 1} bloques={bl} firmaEnPie={formato === 'media-carta'} />
       ))}
+      {/* Carta: una firma en el margen de cada hoja física. Media carta: una en cada mitad, que se recorta. */}
+      {formato !== 'media-carta' && <FirmaHoja />}
     </div>
   );
 }

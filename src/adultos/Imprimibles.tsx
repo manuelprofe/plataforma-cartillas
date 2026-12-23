@@ -9,6 +9,7 @@ import { Confirmar, textoAccion, useTitulo } from './comun';
 import { cambiarPin, codigoDe, darCodigos, pinDe, renovarTarjeta, traerCodigos, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara } from './docenteComun';
 import { crearQr, trazoQr } from './qr';
+import { FirmaHoja } from '../marca/FirmaHoja';
 
 const rutaGrupo = (id: string, sub = '') => `/docente/grupos/${encodeURIComponent(id)}${sub}`;
 
@@ -210,6 +211,7 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
               <TarjetaEntrada key={n.id} nino={n} grupo={grupo} paquete={paquete} pin={pinDe(n.id)!} codigo={codigoDe(n.id)} />
             ))}
           </div>
+          <FirmaHoja />
         </>
       )}
     </>
@@ -291,6 +293,7 @@ export function ListaEstrellas({ grupo, ninos, soloLectura = false }: { grupo: G
               </tbody>
             </table>
           </div>
+          <FirmaHoja />
         </div>
       )}
     </>

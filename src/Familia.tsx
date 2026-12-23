@@ -8,6 +8,7 @@ import '@fontsource/outfit/latin-600.css';
 import '@fontsource/outfit/latin-700.css';
 import { Printer, Smiley, SmileyBlank, SmileyMeh, SpeakerHigh, Stop } from '@phosphor-icons/react';
 import './familia/casa.css';
+import { FirmaHoja } from './marca/FirmaHoja';
 import type { Cartilla, Palabra, Territorio } from './tipos';
 import { activarAudio, callar, decir, sonar } from './audio';
 import {
@@ -372,6 +373,7 @@ function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Pro
                 <p>Observaciones de la docente:</p>
                 <div className="familia__renglon" />
               </div>
+              <FirmaHoja />
 
               <button
                 type="button"

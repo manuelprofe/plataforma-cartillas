@@ -22,6 +22,7 @@ import { PaginaPensum } from '../pensum/PaginaPensum';
 import { ElegirPensum } from '../pensum/ElegirPensum';
 import { PaginaLaminas } from './BibliotecaLaminas';
 import { abrirFichasConTemaId, RUTA_FICHAS } from '../armador/fichas/ruta';
+import { FirmaHoja } from '../marca/FirmaHoja';
 import './biblioteca.css';
 
 const URL_ESTRATEGIAS = `${import.meta.env.BASE_URL}biblioteca/estrategias.json`;
@@ -514,6 +515,7 @@ function PaginaHistoria() {
                 </ul>
               </Panel>
             )}
+            <FirmaHoja />
           </div>
         )
       }
@@ -1081,6 +1083,7 @@ function Documento({ id, titulo, bloques }: { id: string; titulo: string; bloque
           <p key={i}>{g.texto}</p>
         ),
       )}
+      <FirmaHoja />
     </div>
   );
 }

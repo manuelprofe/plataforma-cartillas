@@ -1,0 +1,16 @@
+/* Firma en las hojas impresas (src/marca/FirmaHoja.tsx). Ancho de 32 mm: entre los 28 y 34 mm de la ficha. */
+.firma-hoja { display: none; width: 32mm; height: auto; }
+.firma-hoja--visible { display: block; }
+
+@media print {
+  .firma-hoja { display: block; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  /* En el flujo: a la derecha y sin partirse entre hojas. */
+  .firma-hoja--pie { margin-left: auto; break-inside: avoid; }
+  /* Sin cajas de margen: una sola, al final del documento. */
+  .firma-hoja--margen { margin: 3mm 0 0 auto; break-inside: avoid; break-before: avoid; }
+}
+
+/* La hoja de tarea de casa ya decía el nombre en el encabezado: impresa, la firma del margen lo reemplaza. */
+@media print {
+  .hoja-tarea__sello-marca strong { display: none; }
+}

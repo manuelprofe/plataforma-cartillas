@@ -1,5 +1,14 @@
 # Cómo continuar
 
+## Cierre del 23 dic (noche): videos, en `Documentos/fabrica-videos`
+- **Regla de Manuel:** un solo video a la vez, hasta que el PC sea más potente.
+- **Número 1 de preescolar («El osito de Nina»), `preescolar/01-uno`:** voz definitiva de ElevenLabs en `voz/` (608 créditos, no regenerar), tiempos y mezcla listos, escenas revisadas con la voz nueva. Falta dibujar: hay 38 de 3.412 cuadros en `cuadros/`.
+- **Lo primero al volver: acelerar el dibujo antes de seguir** (iba para 2,5 a 4 horas). Por medir en pocos cuadros del cuarto, que son los lentos (8,5 s): 12 muestras en vez de 20, sin trazado de rayos, un proceso contra dos, dibujar una sola vez los tramos quietos y 1600x900. Mostrarle a Manuel la comparación si cambia la imagen. Si cambia la calidad, usar otra carpeta para no mezclar cuadros.
+- **Para retomar:** `blender -b --factory-startup -P video.py -- cuadros 0-3411 100 20` salta los cuadros ya hechos; después unir a 24 fps con `voz/mezcla.wav`, revisar y mandárselo a Manuel. No se publica sin su visto bueno.
+- **Video del 24 («La buena noticia», Lucas 2:10-11):** terminado en `prueba-1corintios13/out/lucas-2-10-celular-v2.mp4`. Manuel dijo que NO se publica el 24.
+- **Lucas 2:7:** se canceló la tarea de las 7 p. m. del 23 que compartía el reel en Instagram; quedó cargado sin compartir. Falta verificar YouTube, Facebook y TikTok.
+- **Después:** voz de los otros siete videos bíblicos (autorizados unos 2.500 créditos, 329 usados) y unos 100 íconos raros por cambiar.
+
 ## Dibujos en lugar de íconos y Sala nueva (23 dic, publicado con permiso de Manuel)
 
 - El 96 % de los usos en cartillas y repasos ya sale con dibujos propios a color. Las láminas se piden en Gemini con la cuenta de El Cuaderno de Goma, se recortan con `recortar_hojas.py`, se numeran con `zonas.py` y se pintan con `colorear.py`; las escenas, números, relojes, flechas y caritas se arman con `node herramientas/fichas/escenas.mjs [muestra.png]`.

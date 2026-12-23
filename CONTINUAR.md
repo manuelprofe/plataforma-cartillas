@@ -1,5 +1,13 @@
 # Cómo continuar
 
+## Dibujos en lugar de íconos (23 dic, tarde; sin publicar)
+
+- El 91 % de los usos en cartillas y repasos ya sale con dibujos propios a color. Las láminas se pintan con `herramientas/fichas/colorear.py`, y las escenas, números, relojes, flechas y caritas se arman con `node herramientas/fichas/escenas.mjs [muestra.png]`.
+- Faltan sobre todo la carita neutral (`1f610`, 929 usos), que está sin dibujar, y unos 100 íconos de poco uso. Hay dos láminas nuevas de 12 dibujos en Gemini, en la cuenta de El Cuaderno de Goma, por descargar, recortar y colorear.
+- `operacion-silabas-leer.mjs` falla a veces al entrar a «Arma la palabra» (2 de 3 intentos): se queda esperando `.mision`. La causa está sin encontrar.
+- Después de estos dibujos no se ha repetido `repaso-todos`, y `juegos-todos` se corrió solo en tres cartillas.
+- Los libretos del 24 al 31 (versión 2) esperan otra revisión en NotebookLM con la cuenta de El Cuaderno de Goma.
+
 Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan vivo
 (`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.

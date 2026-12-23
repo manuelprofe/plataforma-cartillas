@@ -5,6 +5,10 @@
 import { readFileSync } from 'node:fs';
 import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO, cerrarCharla, entrarAMision, menorToque, jugarInvitado } from './comun.mjs';
 
+// En pantalla se ve nuestro dibujo a color, no el ícono que nombra la cartilla.
+const COLOR = JSON.parse(readFileSync('src/dibujosColor.json', 'utf8'));
+const dibujada = (img) => { const c = COLOR[img.split('/').pop().replace('.svg', '')]; return c ? `dibujos/color/${c}.webp` : img; };
+
 const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
 const ID = process.argv[2] ?? 'espanol-0';
@@ -68,7 +72,7 @@ try {
     } else {
       await p.screenshot({ path: `${CAPTURAS}/cuento-${mision.id}-ordenar.png` });
       comprobar(await p.evaluate(() => [...document.querySelectorAll('.cuento *')].every((e) => e.getBoundingClientRect().right <= innerWidth + 1)), 'ordenar sin desborde a 390');
-      for (const img of q.imagenes) await p.locator(`.cuento__escena:has(img[src$="${img}"])`).click();
+      for (const img of q.imagenes) await p.locator(`.cuento__escena:has(img[src$="${dibujada(img)}"])`).click();
     }
     await p.waitForTimeout(300);
     comprobar(await p.locator('.cuento__opcion--bien').count() > 0, `pregunta ${i + 1} (${q.tipo}) resuelta`);

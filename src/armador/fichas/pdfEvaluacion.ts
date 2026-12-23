@@ -396,13 +396,14 @@ function dibujarPreguntaOpcionMultiple(
         ctx.fillStyle = '#111111';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        // Un número suelto reemplaza al dibujo: va grande para que los más pequeños lo reconozcan.
+        const esNumero = /^[\d.,]+$/.test(opt.etiqueta.trim());
         ajustarFuente(
           ctx,
           opt.etiqueta,
           400,
           FUENTE_FICHA,
-          // Un número suelto reemplaza al dibujo: va grande para que los más pequeños lo reconozcan.
-          ptADiseno(/^[\d.,]+$/.test(opt.etiqueta.trim()) ? 30 : nivel === 0 ? 13 : 12, esc, 10),
+          ptADiseno(esNumero ? 30 : nivel === 0 ? 13 : 12, esc, 10),
           wZonaImg,
           12,
         );
@@ -659,27 +660,57 @@ function dibujarPreguntaCompletar(
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
 
-  p.items.forEach((it, idx) => {
-    const cy = y + idx * hFila + hFila / 2;
-    let cx = xIzq + mmADiseno(2, esc);
-    ctx.fillStyle = '#111111';
-    if (it.antes) {
-      ctx.fillText(it.antes, cx, cy);
-      cx += ctx.measureText(it.antes).width + mmADiseno(1.2, esc);
+  // Cada frase se reparte en los renglones que necesite; la línea de escritura no se parte.
+  const x0 = xIzq + mmADiseno(2, esc);
+  const xMax = xDer - mmADiseno(2, esc);
+  const HUECO = '\u0000';
+  const repartir = (tam: number, antes: string, despues: string) => {
+    ctx.font = `400 ${tam}px ${FUENTE_FICHA}`;
+    const espacio = ctx.measureText(' ').width;
+    const piezas = [...antes.split(/\s+/).filter(Boolean), HUECO, ...despues.split(/\s+/).filter(Boolean)];
+    const renglones: { texto: string; x: number; ancho: number }[][] = [[]];
+    let cx = x0;
+    for (const texto of piezas) {
+      const w = texto === HUECO ? wHueco : ctx.measureText(texto).width;
+      // Un signo suelto tras el hueco se queda pegado a la línea.
+      const pegado = /^[.,;:!?»]+$/.test(texto);
+      if (!pegado && cx + w > xMax && cx > x0) {
+        renglones.push([]);
+        cx = x0;
+      }
+      renglones[renglones.length - 1].push({ texto, x: pegado ? cx - espacio : cx, ancho: w });
+      cx += w + espacio;
     }
-    // Línea de escritura clara
-    const yLinea = cy + fs * 0.42;
-    ctx.strokeStyle = '#111111';
-    ctx.lineWidth = mmADiseno(0.32, esc);
-    ctx.beginPath();
-    ctx.moveTo(cx, yLinea);
-    ctx.lineTo(cx + wHueco, yLinea);
-    ctx.stroke();
-    cx += wHueco + mmADiseno(1.5, esc);
+    return renglones;
+  };
 
-    if (it.despues) {
-      ctx.fillText(it.despues, cx, cy);
-    }
+  let tam = fs;
+  let bloques = p.items.map((it) => repartir(tam, it.antes, it.despues));
+  while (tam > fs * 0.7 && bloques.some((b) => b.length * tam * 1.45 > hFila)) {
+    tam *= 0.94;
+    bloques = p.items.map((it) => repartir(tam, it.antes, it.despues));
+  }
+
+  ctx.font = `400 ${tam}px ${FUENTE_FICHA}`;
+  bloques.forEach((renglones, idx) => {
+    const paso = tam * 1.45;
+    const y0 = y + idx * hFila + hFila / 2 - ((renglones.length - 1) * paso) / 2;
+    renglones.forEach((renglon, r) => {
+      const cy = y0 + r * paso;
+      for (const pieza of renglon) {
+        if (pieza.texto !== HUECO) {
+          ctx.fillStyle = '#111111';
+          ctx.fillText(pieza.texto, pieza.x, cy);
+          continue;
+        }
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = mmADiseno(0.32, esc);
+        ctx.beginPath();
+        ctx.moveTo(pieza.x, cy + tam * 0.42);
+        ctx.lineTo(pieza.x + pieza.ancho, cy + tam * 0.42);
+        ctx.stroke();
+      }
+    });
   });
   ctx.restore();
 }
@@ -717,8 +748,15 @@ function dibujarPreguntaVerdaderoFalso(
   ctx.font = `400 ${fs}px ${FUENTE_FICHA}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  const lineas = envolverTexto(ctx, `${p.numero}. ${p.afirmacion}`, wTexto).slice(0, 2);
-  const paso = fs * 1.24;
+  // Las afirmaciones largas del repaso se achican hasta caber: nunca se corta el final.
+  let tamVf = fs;
+  let lineas = envolverTexto(ctx, `${p.numero}. ${p.afirmacion}`, wTexto);
+  while (tamVf > fs * 0.7 && (lineas.length > 3 || lineas.length * tamVf * 1.24 > alto)) {
+    tamVf *= 0.94;
+    ctx.font = `400 ${tamVf}px ${FUENTE_FICHA}`;
+    lineas = envolverTexto(ctx, `${p.numero}. ${p.afirmacion}`, wTexto);
+  }
+  const paso = tamVf * 1.24;
   const y0 = cy - ((lineas.length - 1) * paso) / 2;
   lineas.forEach((lin, i) => ctx.fillText(lin, xIzq, y0 + i * paso));
 

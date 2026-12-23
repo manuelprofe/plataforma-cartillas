@@ -4,6 +4,13 @@ Cada día es un hilo nuevo: escriba **/hoy** y Claude lee este archivo y el plan
 (`docs/plan/hoja-de-ruta-ideas.md`). Este archivo guarda lo que sirve para todo lo que viene; lo
 terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 
+## 23 dic: pendientes, todo en local y sin publicar (rama `claude/pendientes-23-dic`)
+- **Fichas, aquí:** las evaluaciones arman unir, completar y verdadero o falso con el repaso del tema (el repaso sigue marcado como borrador, sujeto a revisión docente); si el dibujo de las opciones se repite, sale el número o el texto; los temas con 2 o más palabras propias ya no se rellenan con palabras ajenas. Unido en la rama local `claude/union-fichas-23-dic` con el arreglo dd641f7 (números escritos igual y hojas llenas), que sí está publicado. En la unión pasan `fichas.mjs`, `kit-semana.mjs` y `fichas-hoja.mjs`.
+- **Siguen cortas (a propósito):** 5 evaluaciones completas de temas con 3 a 5 palabras (matemáticas 0 `cuantos`; inglés 0 `saludo`, `colores`, `numeros`; inglés 1 `rutina`).
+- **Taller de Cuadrito:** corregido en el repo 3D (misma rama, commit 360e328). Al publicar hay que reconstruir `public/mundo`.
+- **Docente** (panel, avisos, cierre de clase y proyectar): ya estaba publicado y sus pruebas pasan; no se cambió.
+- **Videos:** `fabrica-videos/fabrica/generador.py` y la skill mejorada en `fabrica-videos/skill-videos` (falta guardarla en la cuenta).
+
 ## 22 dic: trabajo autónomo, publicado con el visto bueno de Manuel
 - **Casa del niño corregida:** desde el 18 dic, un niño con tarjeta de una materia sin juegos cortos (20 de las 24) no llegaba a su casa y solo veía «Los juegos están en el mundo 3D». Ya llega, con personajes prestados de la predeterminada (`prestarCartilla` en `src/cartillas.ts`; prueba `cartillas-sin-juegos.mjs`, que recorre las 24).
 - **Repasos:** 232 temas y 1.858 ejercicios, para proyectar, repasar y **dejar de tarea** (ficha `repaso-tipo-cuaderno.md`, prueba `tareas-repaso.mjs`). Sin migración nueva.

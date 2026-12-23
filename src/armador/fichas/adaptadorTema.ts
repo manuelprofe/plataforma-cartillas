@@ -16,6 +16,18 @@ export interface ItemPruebaAdaptado {
   respuesta: number;
 }
 
+/** Ejercicio del repaso del tema: la fuente de unir, completar y verdadero o falso en la evaluación. */
+export interface EjercicioRepasoTema {
+  id: string;
+  tipo: 'escoger' | 'completar' | 'unir' | 'ordenar';
+  pregunta: string;
+  frase?: string;
+  dibujos?: string[];
+  opciones?: { texto: string }[];
+  correcta?: number;
+  parejas?: { a: string; b: string }[];
+}
+
 export interface ContenidoTemaAdaptado {
   contexto: ContextoTema;
   tieneMaterialesPropios: boolean;
@@ -30,6 +42,19 @@ export interface ContenidoTemaAdaptado {
   /** Deja lista la lectura real de `prueba` para la Parte 4 (Evaluaciones). */
   itemsPrueba: ItemPruebaAdaptado[];
   casillasObservacion: { columnas: string[]; filas: string[] } | null;
+  /** Vacío si el tema no tiene repaso (Transición, 1.° o sin materiales). */
+  repaso: EjercicioRepasoTema[];
+}
+
+async function cargarRepasoTema(base: string, idTema: string): Promise<EjercicioRepasoTema[]> {
+  try {
+    const r = await fetch(`${base}repasos/${idTema}.json`);
+    if (!r.ok) return [];
+    const d = (await r.json()) as { ejercicios?: EjercicioRepasoTema[] };
+    return d.ejercicios ?? [];
+  } catch {
+    return [];
+  }
 }
 
 function limpiarMarkdown(texto: string): string {
@@ -452,6 +477,7 @@ export async function adaptarContenidoTema(
   const preguntasCaritas = extraerCaritas(doc, contexto);
   const notaCasa = extraerNotaCasa(doc, contexto);
   const { itemsPrueba, casillasObservacion } = extraerPrueba(doc, baseCartilla);
+  const repaso = doc ? await cargarRepasoTema(baseCartilla, doc.id) : [];
 
   return {
     contexto,
@@ -462,5 +488,6 @@ export async function adaptarContenidoTema(
     notaCasa,
     itemsPrueba,
     casillasObservacion,
+    repaso,
   };
 }

@@ -543,7 +543,7 @@
       },
       "misiones": [
         {
-          "titulo": "Cuadrito salta",
+          "titulo": "Arriba y abajo",
           "plantilla": "plataformas",
           "icono": "iconos/arriba.svg",
           "palabras": [
@@ -800,7 +800,7 @@
       },
       "misiones": [
         {
-          "titulo": "El camino de colores",
+          "titulo": "Los colores",
           "plantilla": "plataformas",
           "icono": "iconos/1f534.svg",
           "palabras": [
@@ -1114,7 +1114,7 @@
           }
         },
         {
-          "titulo": "La puerta de los números",
+          "titulo": "Cuenta hasta tres",
           "plantilla": "plataformas",
           "icono": "iconos/tres.svg",
           "palabras": [
@@ -1289,7 +1289,7 @@
       },
       "misiones": [
         {
-          "titulo": "Formas en el camino",
+          "titulo": "Las formas",
           "plantilla": "plataformas",
           "icono": "iconos/triangulo.svg",
           "palabras": [
@@ -1454,13 +1454,13 @@
   },
   "pozo": {
     "id": "cuadrito-pozo",
-    "titulo": "El pozo de las parejas",
+    "titulo": "Parejas para repasar",
     "antes": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
   },
   "extras": [
     {
       "id": "cuadrito-saltar",
-      "titulo": "Saltar a la respuesta",
+      "titulo": "Suma y resta hasta diez",
       "plantilla": "saltar",
       "opcional": true,
       "icono": "iconos/saltar.svg",

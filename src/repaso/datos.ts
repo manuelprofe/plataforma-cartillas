@@ -7,6 +7,8 @@ export interface OpcionRepaso {
   texto?: string;
   dibujos?: string[];
   voz?: string;
+  /** Para comparar tamaños con el mismo dibujo. */
+  tam?: 'grande' | 'pequeno';
 }
 
 interface Comun {
@@ -18,6 +20,16 @@ interface Comun {
   /** Ayuda que nunca dice la respuesta. */
   pista: string;
   explica?: string;
+  /** Se dice después de la pregunta, sin mostrarse escrito. */
+  oye?: string;
+  /** Al acertar no se dice la respuesta (son dibujos sin nombre). */
+  mudo?: boolean;
+  /** La frase se ve y no se dice (una cuenta en cifras). */
+  mudaFrase?: boolean;
+  /** Los últimos dibujos de la pregunta van tachados (restas). */
+  tachados?: number;
+  /** Tras tantos dibujos se deja un espacio (los dos grupos de una suma). */
+  corte?: number;
 }
 
 export type Ejercicio = Comun &
@@ -26,8 +38,12 @@ export type Ejercicio = Comun &
     /** `frase` lleva `___` donde falta la palabra. */
     | { tipo: 'completar'; frase: string; opciones: OpcionRepaso[]; correcta: number }
     /** `piezas` en el orden correcto; `junto` arma una palabra con sílabas o letras. */
-    | { tipo: 'ordenar'; piezas: string[]; junto?: boolean }
-    | { tipo: 'unir'; parejas: { a: string; dibujo?: string; b: string; dibujoB?: string }[] }
+    /** `caras` cambia lo que se ve en cada pieza (cifra o dibujo) y `sobran` son piezas de más que confunden. */
+    | { tipo: 'ordenar'; piezas: string[]; junto?: boolean; caras?: { texto?: string; dibujo?: string }[]; sobran?: string[] }
+    /** Una página de cuento, o algo para decir en voz alta: se mira, se oye y se sigue. No se califica. */
+    | { tipo: 'pagina'; frase?: string }
+    /** Con `oir`, a la izquierda suena la palabra y a la derecha va solo el dibujo. */
+    | { tipo: 'unir'; oir?: boolean; parejas: { a: string; dibujo?: string; b: string; dibujoB?: string }[] }
   );
 
 /** Explicación de una palabra clave para su lámina; en `ejemplo`, lo que va entre [corchetes] se resalta. */
@@ -105,6 +121,7 @@ export function traerDibujos(rutas: Iterable<string | undefined>) {
 export const dibujosDe = (e: Ejercicio): (string | undefined)[] => [
   ...(e.dibujos ?? []),
   ...('opciones' in e ? e.opciones.flatMap((o) => o.dibujos ?? []) : []),
+  ...('caras' in e ? (e.caras?.map((c) => c.dibujo) ?? []) : []),
   ...('parejas' in e ? e.parejas.flatMap((p) => [p.dibujo, p.dibujoB]) : []),
 ];
 

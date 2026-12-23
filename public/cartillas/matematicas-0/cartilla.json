@@ -20,7 +20,7 @@
    "misiones": [
     {
      "id": "cuadrito-arriba",
-     "titulo": "Cuadrito salta",
+     "titulo": "Arriba y abajo",
      "plantilla": "plataformas",
      "icono": "iconos/arriba.svg",
      "palabras": [
@@ -328,7 +328,7 @@
     },
     {
      "id": "cuadrito-colores",
-     "titulo": "El camino de colores",
+     "titulo": "Los colores",
      "plantilla": "plataformas",
      "icono": "iconos/1f534.svg",
      "palabras": [
@@ -738,7 +738,7 @@
     },
     {
      "id": "cuadrito-cuantos-2",
-     "titulo": "La puerta de los números",
+     "titulo": "Cuenta hasta tres",
      "plantilla": "plataformas",
      "icono": "iconos/tres.svg",
      "palabras": [
@@ -943,7 +943,7 @@
     },
     {
      "id": "cuadrito-formas",
-     "titulo": "Formas en el camino",
+     "titulo": "Las formas",
      "plantilla": "plataformas",
      "icono": "iconos/triangulo.svg",
      "palabras": [
@@ -1125,7 +1125,7 @@
     },
     {
      "id": "cuadrito-pozo",
-     "titulo": "El pozo de las parejas",
+     "titulo": "Parejas para repasar",
      "plantilla": "memoria",
      "icono": "mundo/objeto-6.webp",
      "palabras": [],
@@ -1163,7 +1163,7 @@
     },
     {
      "id": "cuadrito-saltar",
-     "titulo": "Saltar a la respuesta",
+     "titulo": "Suma y resta hasta diez",
      "plantilla": "saltar",
      "icono": "iconos/saltar.svg",
      "palabras": [
@@ -1224,7 +1224,11 @@
        "objeto": "mango",
        "texto": "Mira estos dos mangos dulces y sumemos un mango más, así que toca la piedra con el total para que tu pelota salte.",
        "pista": "Esa piedra se hundió un poquito, pero no pasa nada porque tu pelota vuelve y puedes contar los mangos uno por uno con calma.",
-       "felicitacion": "¡Saltaste de maravilla, porque dos mangos más un mango nos dan tres mangos!"
+       "felicitacion": "¡Saltaste de maravilla, porque dos mangos más un mango nos dan tres mangos!",
+       "cuenta": {
+        "dibujo": "iconos/1f96d.svg",
+        "historia": "Tienes dos mangos y te dan uno más. ¿Cuántos mangos tienes?"
+       }
       },
       {
        "operacion": "suma",
@@ -1239,7 +1243,11 @@
        "objeto": "mango",
        "texto": "En la vereda recogimos tres mangos y después llegaron dos mangos más, entonces ¿a qué piedra debe saltar tu pelota?",
        "pista": "Esa piedra bajó suave, así que cuenta los tres mangos primeros y sigue contando dos más sin afán.",
-       "felicitacion": "¡Qué gran salto diste, ya que tres mangos más dos mangos son cinco mangos!"
+       "felicitacion": "¡Qué gran salto diste, ya que tres mangos más dos mangos son cinco mangos!",
+       "cuenta": {
+        "dibujo": "iconos/1f96d.svg",
+        "historia": "Recogimos tres mangos y después dos más. ¿Cuántos mangos hay?"
+       }
       },
       {
        "operacion": "suma",
@@ -1254,7 +1262,11 @@
        "objeto": "arepa",
        "texto": "En la mesa hay dos arepas calientes y trajeron cuatro arepas más, así que busca la piedra que tiene el total.",
        "pista": "Volvamos a mirar con tranquilidad, porque si cuentas todas las arepas del dibujo sabrás a cuál piedra saltar.",
-       "felicitacion": "¡Muy bien hecho, porque dos arepas más cuatro arepas son seis arepas!"
+       "felicitacion": "¡Muy bien hecho, porque dos arepas más cuatro arepas son seis arepas!",
+       "cuenta": {
+        "dibujo": "iconos/1f95a.svg",
+        "historia": "La gallina puso dos huevos y después cuatro más. ¿Cuántos huevos hay?"
+       }
       },
       {
        "operacion": "suma",
@@ -1269,7 +1281,11 @@
        "objeto": "panela",
        "texto": "Tenemos cuatro panelas de la finca y luego agregamos tres panelas más, entonces ¿qué número debemos tocar?",
        "pista": "Esa piedra todavía no es la respuesta, pero si cuentas las cuatro panelas junto con las otras tres encontrarás el número.",
-       "felicitacion": "¡Caíste justo en el centro, porque cuatro panelas más tres panelas suman siete panelas!"
+       "felicitacion": "¡Caíste justo en el centro, porque cuatro panelas más tres panelas suman siete panelas!",
+       "cuenta": {
+        "dibujo": "iconos/1f34c.svg",
+        "historia": "Compramos cuatro bananos y luego tres más. ¿Cuántos bananos hay?"
+       }
       },
       {
        "operacion": "resta",
@@ -1284,7 +1300,11 @@
        "objeto": "guayaba",
        "texto": "Había cinco guayabas en el árbol y regalamos dos guayabas tachadas, así que ¿cuántas guayabas quedaron?",
        "pista": "Fíjate con calma en las guayabas que quedaron sin tachar, porque ese número es el de la piedra correcta.",
-       "felicitacion": "¡Súper bien, ya que si a cinco guayabas les quitamos dos, nos quedan tres guayabas!"
+       "felicitacion": "¡Súper bien, ya que si a cinco guayabas les quitamos dos, nos quedan tres guayabas!",
+       "cuenta": {
+        "dibujo": "iconos/1f34e.svg",
+        "historia": "Había cinco manzanas y regalamos dos. ¿Cuántas manzanas quedan?"
+       }
       },
       {
        "operacion": "suma",
@@ -1299,7 +1319,11 @@
        "objeto": "naranja",
        "texto": "Recogimos cinco naranjas en la loma y luego cogimos tres naranjas más, entonces ¿hasta qué piedra salta tu pelota?",
        "pista": "Tómate tu tiempo para contar desde cinco y sumar tres naranjas más, pues así verás la piedra correcta.",
-       "felicitacion": "¡Qué buen brinco diste, porque cinco naranjas más tres naranjas nos dan ocho naranjas!"
+       "felicitacion": "¡Qué buen brinco diste, porque cinco naranjas más tres naranjas nos dan ocho naranjas!",
+       "cuenta": {
+        "dibujo": "iconos/1f34a.svg",
+        "historia": "Recogimos cinco naranjas y luego tres más. ¿Cuántas naranjas hay?"
+       }
       },
       {
        "operacion": "resta",
@@ -1314,7 +1338,11 @@
        "objeto": "mango",
        "texto": "Teníamos siete mangos en la canasta y compartimos tres mangos tachados, así que ¿cuántos mangos quedan ahora?",
        "pista": "Intentemos otra vez sin afán, pues solo debes contar los mangos que siguen libres sin tachar.",
-       "felicitacion": "¡Lo lograste genial, porque siete mangos menos tres mangos dejan cuatro mangos!"
+       "felicitacion": "¡Lo lograste genial, porque siete mangos menos tres mangos dejan cuatro mangos!",
+       "cuenta": {
+        "dibujo": "iconos/1f96d.svg",
+        "historia": "Teníamos siete mangos y compartimos tres. ¿Cuántos mangos quedan?"
+       }
       },
       {
        "operacion": "suma",
@@ -1329,7 +1357,11 @@
        "objeto": "cafe",
        "texto": "En el cafetal había seis sacos de café y trajeron tres sacos más, entonces ¿qué piedra marca el total?",
        "pista": "No pasa nada si esa piedra se hundió, porque al contar todos los sacos de café uno a uno verás el número.",
-       "felicitacion": "¡Saltaste altísimo, ya que seis sacos de café más tres son nueve sacos!"
+       "felicitacion": "¡Saltaste altísimo, ya que seis sacos de café más tres son nueve sacos!",
+       "cuenta": {
+        "dibujo": "iconos/1f331.svg",
+        "historia": "Sembramos seis matas y luego tres más. ¿Cuántas matas hay?"
+       }
       },
       {
        "operacion": "suma",
@@ -1344,7 +1376,11 @@
        "objeto": "arepa",
        "texto": "Preparamos seis arepas en la mañana y luego asamos cuatro arepas más, así que ¿qué número completa la cuenta?",
        "pista": "Cuenta con calma las seis arepas y luego las cuatro más, así tu pelota caerá en la piedra correcta.",
-       "felicitacion": "¡Fantástico salto, porque seis arepas más cuatro arepas completan diez arepas!"
+       "felicitacion": "¡Fantástico salto, porque seis arepas más cuatro arepas completan diez arepas!",
+       "cuenta": {
+        "dibujo": "iconos/1f35e.svg",
+        "historia": "Horneamos seis panes y luego cuatro más. ¿Cuántos panes hay?"
+       }
       },
       {
        "operacion": "resta",
@@ -1359,7 +1395,11 @@
        "objeto": "panela",
        "texto": "Esta es la última pregunta del valle, donde teníamos nueve panelas y usamos cuatro tachadas, así que ¿cuántas quedaron?",
        "pista": "Ya estás en el último salto, así que cuenta despacio las panelas sin tachar para llegar a la meta.",
-       "felicitacion": "¡Llegaste a la meta de maravilla, porque nueve panelas menos cuatro nos dejan cinco panelas!"
+       "felicitacion": "¡Llegaste a la meta de maravilla, porque nueve panelas menos cuatro nos dejan cinco panelas!",
+       "cuenta": {
+        "dibujo": "iconos/1f350.svg",
+        "historia": "Teníamos nueve peras y repartimos cuatro. ¿Cuántas peras quedan?"
+       }
       }
      ]
     }
@@ -4325,7 +4365,7 @@
     },
     {
      "id": "cuadrito-p2-numeros",
-     "titulo": "Placas del puente",
+     "titulo": "Cuenta hasta diez",
      "plantilla": "plataformas",
      "icono": "iconos/0039_20e3.svg",
      "palabras": [
@@ -4958,7 +4998,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Un rectángulo!"
+         "bien": "¡Un rectángulo!",
+         "ver": {
+          "imagen": "iconos/1f6aa.svg",
+          "cantidad": 1
+         }
         },
         {
          "dice": "¿Qué forma tiene la ventana?",
@@ -4977,7 +5021,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Un cuadrado!"
+         "bien": "¡Un cuadrado!",
+         "ver": {
+          "imagen": "iconos/1fa9f.svg",
+          "cantidad": 1
+         }
         }
        ]
       },

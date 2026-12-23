@@ -8,7 +8,8 @@ export type Modo = 'estudiante' | 'adultos' | 'proyectar';
 export const TRAMOS: Record<Exclude<Modo, 'estudiante'>, readonly string[]> = {
   adultos: ['adultos', 'docente', 'colegio', 'plataforma'],
   // El repaso del niño comparte paquete con el telón: es la misma pantalla sin controles de docente.
-  proyectar: ['proyectar', 'repasar'],
+  // Los juegos cortos (/jugar/…) también se juegan con ese motor.
+  proyectar: ['proyectar', 'repasar', 'jugar'],
 };
 
 export function modoDe(ruta: string): Modo {

@@ -57,7 +57,7 @@ TEMAS = [
             ]},
             2: {"titulo": "Clase 2: en el dibujo y el reto", "momentos": [
                 (5, "**Repaso con el cuerpo.** \"Pon tu cuaderno **encima de** la mesa, ahora **debajo**\"", "hacer", "Cuadernos", "Quién ya no necesita mirar", "Igual"),
-                (10, "**Juego proyectado.** \"Cuadrito salta\" o \"Dentro y fuera\" para todo el grupo: los niños dicen hacia dónde va Cuadrito", "mirar", "Juego de la Sala", "Quién anticipa la posición", "Escondite: un niño esconde un muñeco y el grupo lo busca diciendo dónde está"),
+                (10, "**Juego proyectado.** \"Arriba y abajo\" o \"Dentro y fuera\" para todo el grupo: los niños dicen hacia dónde va Cuadrito", "mirar", "Juego de la Sala", "Quién anticipa la posición", "Escondite: un niño esconde un muñeco y el grupo lo busca diciendo dónde está"),
                 (10, "**Ficha 2 \"Dibuja dónde va\"** en parejas", "hacer", "Ficha 2, colores", "Quién dibuja en el lugar pedido", "Igual", ["ficha-2"]),
                 (10, "**El reto de Cuadrito** (6 ítems). Cada ítem se lee dos veces", "mirar", "Pantallas del reto; hojas", "Se registra en la clave", "Diga el ítem y muestre las tres opciones dibujadas en el tablero", ["prueba"]),
                 (5, "**Observación de hacer.** Mientras tanto, pida a algunos niños tres posiciones con su cuerpo y marque", "decir", "Lista de cotejo del reto", "Lo hizo o todavía no", "Igual"),
@@ -141,7 +141,7 @@ TEMAS = [
             ]},
             2: {"titulo": "Clase 2: formas y el reto", "momentos": [
                 (5, "**Búsqueda de formas.** \"Busquen en el salón algo redondo como un círculo\"", "hacer", "El salón", "Quién encuentra figuras", "Igual"),
-                (10, "**Juego proyectado** \"Formas en el camino\" o \"El camino de colores\"", "mirar", "Juego de la Sala", "Quién anticipa", "Figuras recortadas en cartulina: el grupo las clasifica en el piso"),
+                (10, "**Juego proyectado** \"Las formas\" o \"Los colores\"", "mirar", "Juego de la Sala", "Quién anticipa", "Figuras recortadas en cartulina: el grupo las clasifica en el piso"),
                 (10, "**Ficha 2 \"Une los iguales\"** en parejas", "hacer", "Ficha 2, lápiz", "Quién revisa al compañero", "Igual", ["ficha-2"]),
                 (10, "**El reto de Cuadrito** (6 ítems)", "mirar", "Pantallas del reto; hojas", "Clave", "Lea el ítem y muestre las opciones en el tablero", ["prueba"]),
                 (5, "**Observación de hacer.** Algunos niños agrupan 6 tapas por color y dicen por qué", "decir", "Tapas; lista de cotejo", "Lo hizo o todavía no", "Igual"),
@@ -223,7 +223,7 @@ TEMAS = [
             ]},
             2: {"titulo": "Clase 2: formar colecciones y el reto", "momentos": [
                 (5, "**Ronda \"Los pollitos dicen\"** contando con los dedos", "hacer", "Su voz", "", "Igual"),
-                (10, "**Juego proyectado** \"Toca uno, dos o tres\" o \"La puerta de los números\"", "mirar", "Juego de la Sala", "Quién anticipa", "Con tapas: el grupo arma la cantidad que se dice"),
+                (10, "**Juego proyectado** \"Toca uno, dos o tres\" o \"Cuenta hasta tres\"", "mirar", "Juego de la Sala", "Quién anticipa", "Con tapas: el grupo arma la cantidad que se dice"),
                 (10, "**Ficha 2 \"Dibuja los que faltan\"** en parejas", "hacer", "Ficha 2, lápiz", "Quién completa la cantidad", "Igual", ["ficha-2"]),
                 (10, "**El reto de Cuadrito** (6 ítems)", "mirar", "Pantallas del reto; hojas", "Clave", "Tarjetas con puntos en el tablero", ["prueba"]),
                 (5, "**Observación de hacer.** El niño entrega 1, 2 y 3 tapas cuando se le piden", "decir", "Tapas; lista de cotejo", "Lo hizo o todavía no", "Igual"),
@@ -390,7 +390,7 @@ TEMAS += [
             ]},
             2: {"titulo": "Clase 2: armar y rodar, y el reto", "momentos": [
                 (5, "**Rueda o no rueda.** Pruebe con un balón, una caja y una lata en una rampa", "hacer", "Balón, caja, lata, un cuaderno", "Quién anticipa", "Igual"),
-                (10, "**Juego proyectado** \"Formas en el camino\"", "mirar", "Juego de la Sala", "Quién nombra la forma", "Figuras en el piso: el grupo salta a la que se nombra"),
+                (10, "**Juego proyectado** \"Las formas\"", "mirar", "Juego de la Sala", "Quién nombra la forma", "Figuras en el piso: el grupo salta a la que se nombra"),
                 (10, "**Ficha 2 \"Arma una casa\"** en parejas", "hacer", "Ficha 2, figuras recortadas", "Quién combina formas", "Igual", ["ficha-2"]),
                 (10, "**El reto de Cuadrito** (6 ítems)", "mirar", "Pantallas del reto; hojas", "Clave", "Figuras de cartón en el tablero", ["prueba"]),
                 (5, "**Observación de hacer.** El niño encuentra en el salón un objeto de cada forma", "decir", "Lista de cotejo", "Lo hizo o todavía no", "Igual"),

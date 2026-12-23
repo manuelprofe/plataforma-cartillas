@@ -521,14 +521,13 @@ export function App() {
     irA(activo === INVITADO && !hayVistaPrevia && !invitadoUsado() ? { tipo: 'escoger' } : alEntrar(activo));
   /** Abre una misión local desde la casa del niño (por tarea o para seguir donde quedó). */
   const irAMisionDesdeCasa = (misionId: string, tareaId?: string) => {
-    const indice = territorio.misiones.findIndex((m) => m.id === misionId);
-    if (indice < 0) {
+    if (!cartilla.territorios.some((t) => t.misiones.some((m) => m.id === misionId))) {
       irAlJuegoLocal();
       return;
     }
     if (sinHeroe && cartilla.heroes[0]) elegirHeroe(cartilla.heroes[0].id);
-    setTareaEnJuego(tareaId ?? null);
-    irA({ tipo: 'mision', indice });
+    // Se juega con el motor del repaso, que al terminar guarda el avance y vuelve a la casa.
+    location.assign(`/jugar/${cartillaId}/${encodeURIComponent(misionId)}?nino=${tareaId ? `&tarea=${encodeURIComponent(tareaId)}` : ''}`);
   };
   const materias = activo === INVITADO ? [] : materiasDe(activo);
   const pendientes = activo === INVITADO ? [] : tareasDe(activo);

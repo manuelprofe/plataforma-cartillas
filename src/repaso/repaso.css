@@ -44,6 +44,7 @@
 @media (min-width: 701px), (orientation: landscape) {
   .rep__tarjeta--dibujo { padding-top: calc(clamp(24px, 4.4vh, 42px) + 16px); }
   .rep__tarjeta--dibujo .rep__fila:not(.rep__fila--muchos) img { height: clamp(64px, min(20vh, 8vw), 200px); }
+  .rep__tarjeta--dibujo .rep__fila img:only-child { height: clamp(64px, min(27vh, 14vw), 300px); }
 }
 .rep__texto { min-width: 0; overflow-wrap: anywhere; }
 .rep__tarjeta:active:not(:disabled) { transform: translateY(4px); }
@@ -138,3 +139,26 @@
 @keyframes rep-si { 40% { transform: scale(1.06); } }
 @keyframes rep-no { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 @media (prefers-reduced-motion: reduce) { .rep *, .rep { animation: none !important; transition: none !important; } }
+
+/* Juegos con el motor del repaso: páginas de cuento, grupos para contar, restas y piezas con dibujo. */
+.rep__cosa { position: relative; display: inline-flex; }
+.rep__cosa--otro { margin-left: clamp(18px, 5vw, 72px); }
+.rep__cosa--tachada img { opacity: 0.45; }
+.rep__cosa--tachada::after { content: ''; position: absolute; inset: 46% -4% auto; height: 6px; border-radius: 9px; background: #b3261e; rotate: -28deg; }
+.rep__dibujos--muchos { max-width: 1000px; gap: clamp(8px, 1.2vw, 18px); }
+.rep .rep__dibujos--muchos img { height: clamp(48px, 11vh, 112px); }
+.rep .rep__dibujos--pagina img { height: clamp(180px, 40vh, 420px); }
+.rep:has(.rep__dibujos--pagina) > .rep__frase, .rep:has(.rep__dibujos--pagina) > .rep__dibujos:last-child { margin-bottom: auto; }
+.rep .rep__tarjeta .rep__fila--pequeno img { height: clamp(30px, 6vh, 58px); }
+.rep .rep__tarjeta .rep__fila--grande img { height: clamp(84px, 19vh, 190px); }
+.rep__renglon--dibujos .rep__pieza, .rep__pieza:has(img) { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 12px; }
+.rep__pieza img { width: auto; height: clamp(60px, 15vh, 150px); }
+.rep__lado .icono { flex: none; width: 1em; height: 1em; color: var(--p-control); }
+.rep__lado--hecho .icono { color: inherit; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .rep .rep__dibujos--muchos img { height: 52px; }
+  .rep .rep__dibujos--pagina img { height: min(38vh, 300px); }
+  .rep__pieza img { height: 84px; }
+  .rep .rep__tarjeta .rep__fila--pequeno img { height: 34px; }
+  .rep .rep__tarjeta .rep__fila--grande img { height: 92px; }
+}

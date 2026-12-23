@@ -14,7 +14,15 @@ import './repaso.css';
 import { rutaDibujo } from '../dibujoColor';
 
 const ES = 'es-CO';
-const voz = (texto: string, idioma = ES) => decir(`tts:${idioma}:${texto}`);
+/** Dice una frase tras otra. Los juegos ponen la suya, que usa las voces grabadas de la cartilla. */
+export interface Hablar {
+  decir: (frases: [texto: string, idioma: string][]) => void;
+  callar: () => void;
+}
+const VOZ_APARATO: Hablar = {
+  decir: (f) => (f.length === 1 ? decir(`tts:${f[0][1]}:${f[0][0]}`) : sonarSeguido(f.map(([t, i]) => `tts:${i}:${t}`))),
+  callar: detener,
+};
 
 const GOMA_FIN = `${import.meta.env.BASE_URL}marca/goma-celebrar.webp`;
 
@@ -27,6 +35,7 @@ const MARCAS: { nombre: string; Marca: Icon }[] = [
 ];
 
 const completa = (ej: Ejercicio): string => {
+  if (ej.mudo) return '';
   if (ej.tipo === 'completar') return ej.frase.replace('___', ej.opciones[ej.correcta].texto ?? '');
   if (ej.tipo === 'ordenar') return ej.piezas.join(ej.junto ? '' : ' ');
   if (ej.tipo === 'escoger') return ej.opciones[ej.correcta].texto ?? ej.opciones[ej.correcta].voz ?? '';
@@ -38,7 +47,7 @@ export interface MarcoProps {
   children: ReactNode;
 }
 
-export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo = false, salida, cerrar }: {
+export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo = false, salida, cerrar, hablar = VOZ_APARATO }: {
   datos: Datos;
   cartilla: string;
   marco: (p: MarcoProps) => ReactNode;
@@ -49,6 +58,7 @@ export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo
   salida: ReactNode;
   /** Adónde va la X de arriba, para salir sin terminar (el telón ya tiene su barra). */
   cerrar?: string;
+  hablar?: Hablar;
 }) {
   const [vuelta, setVuelta] = useState(0);
   return (
@@ -61,12 +71,13 @@ export function Repaso({ datos, cartilla, marco: Marco, alTerminar, resumenGrupo
       resumenGrupo={resumenGrupo}
       salida={salida}
       cerrar={cerrar}
+      hablar={hablar}
       otraVez={() => setVuelta((v) => v + 1)}
     />
   );
 }
 
-function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar, otraVez }: {
+function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar, hablar, otraVez }: {
   datos: Datos;
   base: string;
   Marco: (p: MarcoProps) => ReactNode;
@@ -74,20 +85,25 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
   resumenGrupo: boolean;
   salida: ReactNode;
   cerrar?: string;
+  hablar: Hablar;
   otraVez: () => void;
 }) {
+  const voz = useCallback((texto: string, en = ES) => hablar.decir([[texto, en]]), [hablar]);
   const total = datos.ejercicios.length;
   const idioma = datos.idioma ?? ES;
   const [cola, setCola] = useState<Ejercicio[]>(datos.ejercicios);
   const [i, setI] = useState(0);
   const [resultados, setResultados] = useState<ResultadoEjercicio[]>([]);
-  const [resuelto, setResuelto] = useState(false);
+  const [acertado, setAcertado] = useState(false);
   const [fallos, setFallos] = useState(0);
   const [pista, setPista] = useState(false);
   const elegir = useRef<((n: number) => void) | null>(null);
   const avisado = useRef(false);
   const ej = cola[i] as Ejercicio | undefined;
   const fin = !ej;
+  // Una página de cuento no se resuelve: se puede seguir de una vez.
+  const pagina = ej?.tipo === 'pagina';
+  const resuelto = acertado || pagina;
   const caja = useCabe<HTMLElement>(`${i} ${resuelto}`);
 
   // Los dibujos de todos los ejercicios y Goma celebrando se traen al empezar.
@@ -98,14 +114,14 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
   const escuchar = useCallback(() => {
     if (!ej) return;
     activarAudio();
-    const frase = 'frase' in ej && ej.frase ? ej.frase.replace('___', ', mmm, ') : '';
-    sonarSeguido([`tts:${ES}:${ej.pregunta}`, ...(frase ? [`tts:${idioma}:${frase}`] : [])]);
-  }, [ej, idioma]);
+    const frase = ej.oye ?? ('frase' in ej && ej.frase && !ej.mudaFrase ? ej.frase.replace('___', ', mmm, ') : '');
+    hablar.decir([[ej.pregunta, ES], ...(frase ? [[frase, idioma] as [string, string]] : [])]);
+  }, [ej, idioma, hablar]);
 
   useEffect(() => {
     escuchar();
-    return detener;
-  }, [escuchar]);
+    return hablar.callar;
+  }, [escuchar, hablar]);
 
   useEffect(() => {
     if (!fin || avisado.current) return;
@@ -122,19 +138,19 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
   const acertar = useCallback(() => {
     if (!ej) return;
     efecto('acierto');
-    setResuelto(true);
+    setAcertado(true);
     const dicho = completa(ej);
     if (dicho) voz(dicho, idioma);
-  }, [ej, idioma]);
+  }, [ej, idioma, voz]);
 
   const siguiente = () => {
     if (!ej || !resuelto) return;
     const primeraVuelta = i < total;
-    if (primeraVuelta) {
+    if (primeraVuelta && !pagina) {
       setResultados((r) => [...r, { id: ej.id, habilidad: ej.habilidad, aLaPrimera: fallos === 0 && !pista, fallos, pidioPista: pista }]);
       if (fallos > 0) setCola((c) => [...c, ej]);
     }
-    setResuelto(false);
+    setAcertado(false);
     setFallos(0);
     setPista(false);
     setI((n) => n + 1);
@@ -195,17 +211,23 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
           <h2>{ej.pregunta}</h2>
         </div>
         {ej.dibujos && (
-          <div className="rep__dibujos">
-            {ej.dibujos.map((d, k) => (
-              <img key={`${k}${d}`} src={rutaDibujo(base, d)} width="160" height="160" alt="" />
-            ))}
+          <div className={`rep__dibujos${pagina ? ' rep__dibujos--pagina' : ''}${ej.dibujos.length > 5 ? ' rep__dibujos--muchos' : ''}`}>
+            {ej.dibujos.map((d, k) => {
+              const img = <img src={rutaDibujo(base, d)} width="160" height="160" alt="" />;
+              const tachado = k >= ej.dibujos!.length - (ej.tachados ?? 0);
+              return (
+                <span key={`${k}${d}`} className={`rep__cosa${tachado ? ' rep__cosa--tachada' : ''}${ej.corte === k ? ' rep__cosa--otro' : ''}`}>
+                  {img}
+                </span>
+              );
+            })}
           </div>
         )}
-        <Cuerpo key={`${ej.id}-${i}`} ej={ej} base={base} idioma={idioma} resuelto={resuelto} fallar={fallar} acertar={acertar} elegir={elegir} />
+        <Cuerpo key={`${ej.id}-${i}`} ej={ej} base={base} idioma={idioma} resuelto={resuelto} fallar={fallar} acertar={acertar} elegir={elegir} voz={voz} />
       </main>
-      <footer className={`rep__pie${resuelto ? ' rep__pie--bien' : ''}`}>
+      <footer className={`rep__pie${acertado ? ' rep__pie--bien' : ''}`}>
         <p className="rep__mensaje" role="status">
-          {resuelto ? (
+          {acertado ? (
             <>
               <Icono nombre="guardado" />
               {ej.explica ?? '¡Muy bien!'}
@@ -243,12 +265,15 @@ interface CuerpoProps<T extends Ejercicio['tipo']> {
   resuelto: boolean;
   fallar: () => void;
   acertar: () => void;
+  voz: (texto: string, idioma?: string) => void;
   /** Lo que hace la tecla 1, 2, 3… en este ejercicio. */
   elegir: { current: ((n: number) => void) | null };
 }
 
 function Cuerpo(p: CuerpoProps<Ejercicio['tipo']>) {
   switch (p.ej.tipo) {
+    case 'pagina':
+      return p.ej.frase ? <p className="rep__frase">{p.ej.frase}</p> : null;
     case 'ordenar':
       return <Ordenar {...(p as CuerpoProps<'ordenar'>)} />;
     case 'unir':
@@ -295,7 +320,7 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
             <button key={k} type="button" data-op={k} className={`rep__tarjeta rep__tarjeta--${nombre}${o.texto ? '' : ' rep__tarjeta--dibujo'}${estado}`} disabled={resuelto || fuera.includes(k)} onClick={() => tocar(k)} aria-label={o.texto ?? o.voz}>
               <Marca className="rep__marca" weight="fill" aria-hidden="true" />
               {o.dibujos && (
-                <span className={`rep__fila${o.dibujos.length > 3 ? ' rep__fila--muchos' : ''}`}>
+                <span className={`rep__fila${o.dibujos.length > 3 ? ' rep__fila--muchos' : ''}${o.tam ? ` rep__fila--${o.tam}` : ''}`}>
                   {o.dibujos.map((d, x) => (
                     <img key={`${x}${d}`} src={rutaDibujo(base, d)} width="120" height="120" alt="" />
                   ))}
@@ -310,14 +335,25 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
   );
 }
 
-function Ordenar({ ej, resuelto, fallar, acertar, elegir }: CuerpoProps<'ordenar'>) {
+function Ordenar({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'ordenar'>) {
   const orden = useMemo(() => {
-    const natural = ej.piezas.map((_, k) => k);
+    const natural = [...ej.piezas, ...(ej.sobran ?? [])].map((_, k) => k);
     let m = mezclar(natural);
     // Nunca sale ya ordenada.
     while (m.length > 1 && m.every((k, n) => ej.piezas[k] === ej.piezas[n])) m = mezclar(natural);
     return m;
   }, [ej]);
+  const nombre = (k: number) => ej.piezas[k] ?? ej.sobran?.[k - ej.piezas.length] ?? '';
+  const cara = (k: number) => {
+    const c = ej.caras?.[k];
+    if (!c) return nombre(k);
+    return (
+      <>
+        {c.dibujo && <img src={rutaDibujo(base, c.dibujo)} width="120" height="120" alt="" />}
+        {c.texto && <span>{c.texto}</span>}
+      </>
+    );
+  };
   const [puestas, setPuestas] = useState<number[]>([]);
   const [error, setError] = useState(false);
 
@@ -331,7 +367,7 @@ function Ordenar({ ej, resuelto, fallar, acertar, elegir }: CuerpoProps<'ordenar
       setPuestas(nueva);
       return;
     }
-    const malo = nueva.findIndex((p, n) => ej.piezas[p] !== ej.piezas[n]);
+    const malo = nueva.findIndex((p, n) => nombre(p) !== ej.piezas[n]);
     if (malo < 0) {
       setPuestas(nueva);
       acertar();
@@ -346,21 +382,21 @@ function Ordenar({ ej, resuelto, fallar, acertar, elegir }: CuerpoProps<'ordenar
 
   return (
     <>
-      <div className={`rep__renglon${ej.junto ? ' rep__renglon--junto' : ''}${resuelto ? ' rep__renglon--si' : ''}${error ? ' rep__renglon--no' : ''}`} aria-label="Lo que vas armando">
+      <div className={`rep__renglon${ej.junto ? ' rep__renglon--junto' : ''}${ej.caras?.some((c) => c.dibujo) ? ' rep__renglon--dibujos' : ''}${resuelto ? ' rep__renglon--si' : ''}${error ? ' rep__renglon--no' : ''}`} aria-label="Lo que vas armando">
         {ej.piezas.map((_, n) =>
           puestas[n] === undefined ? (
             <span key={n} className="rep__puesto" aria-hidden="true" />
           ) : (
-            <button key={n} type="button" className="rep__pieza rep__pieza--puesta" disabled={resuelto} onClick={() => setPuestas((p) => p.slice(0, n))} aria-label={`Quitar ${ej.piezas[puestas[n]]}`}>
-              {ej.piezas[puestas[n]]}
+            <button key={n} type="button" className="rep__pieza rep__pieza--puesta" disabled={resuelto} onClick={() => setPuestas((p) => p.slice(0, n))} aria-label={`Quitar ${nombre(puestas[n])}`}>
+              {cara(puestas[n])}
             </button>
           ),
         )}
       </div>
       <div className="rep__piezas">
         {orden.map((k) => (
-          <button key={k} type="button" data-pieza={k} className="rep__pieza" disabled={resuelto || puestas.includes(k)} onClick={() => poner(k)}>
-            {ej.piezas[k]}
+          <button key={k} type="button" data-pieza={k} className="rep__pieza" disabled={resuelto || puestas.includes(k)} onClick={() => poner(k)} aria-label={nombre(k)}>
+            {cara(k)}
           </button>
         ))}
       </div>
@@ -368,7 +404,7 @@ function Ordenar({ ej, resuelto, fallar, acertar, elegir }: CuerpoProps<'ordenar
   );
 }
 
-function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir }: CuerpoProps<'unir'>) {
+function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir, voz }: CuerpoProps<'unir'>) {
   const derecha = useMemo(() => {
     const natural = ej.parejas.map((_, k) => k);
     let m = mezclar(natural);
@@ -385,7 +421,7 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir }: CuerpoPro
     if (izq === null || der === null) {
       const dicho = izq !== null ? ej.parejas[izq].a : der !== null ? ej.parejas[der].b : '';
       // Con dibujo en los dos lados todavía no se lee: al tocar se oye qué es.
-      if (soloDibujo && dicho) voz(dicho, idioma);
+      if ((soloDibujo || (ej.oir && izq !== null)) && dicho) voz(dicho, idioma);
       else efecto('toque');
       setA(izq);
       setB(der);
@@ -399,7 +435,7 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir }: CuerpoPro
     if (listas.length === ej.parejas.length) acertar();
     else {
       efecto('pareja');
-      voz(idioma === ES ? `${ej.parejas[izq].a} ${ej.parejas[izq].b}` : ej.parejas[izq].a, idioma);
+      voz(idioma === ES && !ej.oir ? `${ej.parejas[izq].a} ${ej.parejas[izq].b}` : ej.parejas[izq].a, idioma);
     }
   };
   const n = ej.parejas.length;
@@ -415,15 +451,16 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir }: CuerpoPro
         {ej.parejas.map((p, k) => (
           <button key={k} type="button" data-a={k} className={clase(k, a === k)} aria-pressed={a === k} disabled={resuelto || hechas.includes(k)} onClick={() => probar(k, b)}>
             {p.dibujo && <img src={rutaDibujo(base, p.dibujo)} width="80" height="80" alt="" />}
+            {ej.oir && <Icono nombre="sonido" />}
             <span>{p.a}</span>
           </button>
         ))}
       </div>
       <div>
         {derecha.map((k) => (
-          <button key={k} type="button" data-b={k} className={clase(k, b === k)} aria-pressed={b === k} disabled={resuelto || hechas.includes(k)} onClick={() => probar(a, k)}>
+          <button key={k} type="button" data-b={k} className={clase(k, b === k)} aria-pressed={b === k} disabled={resuelto || hechas.includes(k)} onClick={() => probar(a, k)} aria-label={ej.parejas[k].b}>
             {ej.parejas[k].dibujoB && <img src={rutaDibujo(base, ej.parejas[k].dibujoB)} width="80" height="80" alt="" />}
-            <span>{ej.parejas[k].b}</span>
+            {!ej.oir && <span>{ej.parejas[k].b}</span>}
           </button>
         ))}
       </div>

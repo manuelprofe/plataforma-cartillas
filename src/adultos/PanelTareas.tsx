@@ -15,7 +15,9 @@ import { rutaCartilla } from '../cartillas';
 import { cargarSala, type CartillaJuegos } from '../sala/Sala';
 
 /** El juego que llega desde la Sala de juegos (?tarea=cartilla/juego). */
+/** Lo elegido en la Sala: un juego («cartilla/juego») o el repaso de un tema («repaso:cartilla/tema»). */
 const pedidoDeSala = () => new URLSearchParams(location.search).get('tarea') ?? '';
+const repasoPedido = () => /^repaso:([a-z]+-[0-5])\/(.+)$/.exec(pedidoDeSala());
 
 function sumarDiasIso(iso: string, dias: number): string {
   const [a, m, d] = iso.split('-').map(Number);
@@ -172,11 +174,11 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
   // Repaso: cualquier materia del grado del grupo. Juego: solo si ese grado ya tiene juegos.
   const propiaId = grupo.cartilla_id ?? '';
   const grado = /-([0-5])$/.exec(propiaId)?.[1] ?? gradoANumero(grupo.grado ?? '')?.toString();
-  const [clase, setClase] = useState<'repaso' | 'juego'>(pedidoDeSala() || !grado ? 'juego' : 'repaso');
-  const [materia, setMateria] = useState<string>(materiaDe(propiaId) || MATERIAS[0]);
+  const [clase, setClase] = useState<'repaso' | 'juego'>((pedidoDeSala() && !repasoPedido()) || !grado ? 'juego' : 'repaso');
+  const [materia, setMateria] = useState<string>(materiaDe(repasoPedido()?.[1] ?? propiaId) || MATERIAS[0]);
   const cartillaRepaso = `${PREFIJO[materia]}-${grado}`;
   const temas = useCarga(async () => (grado ? temasRepaso(cartillaRepaso) : []), `repasos-${cartillaRepaso}`);
-  const [tema, setTema] = useState('');
+  const [tema, setTema] = useState(repasoPedido()?.[2] ?? '');
 
   const [juego, setJuego] = useState(() => (opciones.some((o) => o.valor === pedidoDeSala()) ? pedidoDeSala() : ''));
   const [hasta, setHasta] = useState('');

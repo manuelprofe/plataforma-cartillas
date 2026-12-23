@@ -13,6 +13,11 @@ terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 - **Docente** (panel, avisos, cierre de clase y proyectar): ya estaba publicado y sus pruebas pasan; no se cambió.
 - **Videos:** `fabrica-videos/fabrica/generador.py` y la skill mejorada en `fabrica-videos/skill-videos` (falta guardarla en la cuenta).
 
+- **Dibujos a color propios:** 144 dibujos en `public/fichas/dibujos/color`, pintados por código (`herramientas/fichas/colorear.py` + `colores.jsonl`), reemplazan los íconos en juegos, repasos y proyección (`src/dibujosColor.json`). Faltan por pintar los que aún salen con el ícono viejo: números, relojes, borrador, manos arriba, escenas de los cuentos y dibujos de posición.
+- **Juegos cortos en formato de repaso (pedido de Manuel, 23 dic):** los 107 de `/jugar/…` y los que arma el docente se juegan con el motor de `src/repaso` (`juegoARepaso.ts` convierte cada juego con sus mismas preguntas). Con `?nino=&tarea=<id>` juega el niño desde su casa y guarda su avance. Los de caminar y saltar solo quedan en el mapa 2D viejo, que está en retiro.
+- **Sala de juegos nueva:** la ruta del año por materia y grado, con los 232 repasos y los juegos de cada tema (`public/cartillas/ruta.json`, lo escribe `herramientas/indice_juegos.mjs`; dibujos escogidos en `herramientas/dibujos_ruta.json`).
+- **Pruebas:** `juegos-todos.mjs <ancho> <alto> [cartilla]` juega los 107 completos y reemplaza a `juegos-solapes.mjs`; `sala.mjs` recorre las 24 rutas. Rama local `claude/dibujos-propios-23-dic`, sin publicar.
+
 ## 22 dic: trabajo autónomo, publicado con el visto bueno de Manuel
 - **Casa del niño corregida:** desde el 18 dic, un niño con tarjeta de una materia sin juegos cortos (20 de las 24) no llegaba a su casa y solo veía «Los juegos están en el mundo 3D». Ya llega, con personajes prestados de la predeterminada (`prestarCartilla` en `src/cartillas.ts`; prueba `cartillas-sin-juegos.mjs`, que recorre las 24).
 - **Repasos:** 232 temas y 1.858 ejercicios, para proyectar, repasar y **dejar de tarea** (ficha `repaso-tipo-cuaderno.md`, prueba `tareas-repaso.mjs`). Sin migración nueva.
@@ -29,7 +34,7 @@ terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 - **Unidas en local a la rama del sitio:** `tarea-kit` (fichas sin dibujos repetidos), `tarea-indicadores` (031, interruptor `ENCENDIDO`), `tarea-codigo` (migración 030, 111 comprobaciones, sin aplicar) y `tarea-pruebas` (bocetos del Pensum). Falta la pantalla de ingreso por código y las tarjetas.
 - **Pensum rediseñado** (bocetos 4 y 5): `src/pensum/PaginaPensum.tsx`, prueba `pensum.mjs`.
 - **Cartillas de 1.° a 5.° sin juegos cortos:** el niño ve «los juegos están en el mundo 3D» y el docente usa los personajes de la predeterminada (prueba `cartillas-sin-juegos.mjs`). Publicar no exige juegos cortos.
-- **Juegos cortos:** `juegos-solapes.mjs` recorre los 107 a 360 y 1366 px sin hallar respuestas montadas; «Ya sé» sobre las opciones es la cuenta «Piensa», a propósito. El micrófono (di-brilla) tumba el navegador sin cabeza y se prueba a mano.
+- **Juegos cortos:** «Ya sé» sobre las opciones es la cuenta «Piensa», a propósito. El micrófono (di-brilla) tumba el navegador sin cabeza y se prueba a mano.
 - **Pruebas viejas al día:** escoger, mundos, plataformas, contar-ordenar, saltar y goma. El mapa 2D sigue en retiro.
 - **Regla nueva de Manuel:** toda oración o frase empieza en mayúscula.
 

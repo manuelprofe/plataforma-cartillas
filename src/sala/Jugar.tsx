@@ -1,129 +1,115 @@
-// Sala de juegos (/jugar/<cartilla>/<juego>): el docente abre cualquier juego de cualquier
-// cartilla para probarlo o proyectarlo en clase. Usa las mismas plantillas del niño y el mismo
-// contenido; el progreso juega en un perfil de prueba que no se guarda (ver PRUEBA en progreso.ts).
-import { Suspense, useEffect, useMemo, useState, type ComponentType } from 'react';
-import type { Cartilla, Mision, Palabra, PropsJuego } from '../tipos';
-import { JUEGOS, IMAGEN_FIESTA } from '../App';
-import { rutaCartilla } from '../cartillas';
-import { configurarVoz } from '../audio';
-import { fijarCartilla } from '../progreso';
+// Juego corto (/jugar/<cartilla>/<juego>): una pregunta por pantalla, con el motor del repaso. El docente lo
+// proyecta o lo prueba, y no guarda progreso; con ?nino=… lo juega el niño solo y al terminar guarda su avance.
+import { useEffect, useMemo, useState } from 'react';
+import type { Cartilla, Mision, Palabra } from '../tipos';
+import { esIdCartilla, rutaCartilla } from '../cartillas';
+import { callar, configurarVoz, decir } from '../audio';
+import { Boton, Hueco } from '../adultos/base';
+import { Cargando, SinRed, Telon } from '../proyectar/Telon';
+import { juegoARepaso } from '../repaso/juegoARepaso';
+import { Repaso, type Hablar, type MarcoProps } from '../repaso/Repaso';
+import { fijarCartilla, INVITADO, perfilActivo, registrarMision } from '../progreso';
+import { marcarTarea } from '../perfiles';
+import { limpiarMisionEnCurso, rutaRegresoTareaHecha } from '../familia/puenteJuegos';
+import type { ResultadoRepaso } from '../repaso/datos';
 import { cargarJuegoPropio } from './propios';
-import { ArrowCounterClockwise, ArrowLeft, CornersIn, CornersOut } from '@phosphor-icons/react';
-import './sala-juego.css';
 
 const SALA = '/docente/juegos';
 
-/** Vuelve a la sala: con el historial si se llegó desde ella; si no, a la dirección. */
-function volverASala() {
-  if (history.length > 1 && document.referrer.includes('/docente/')) history.back();
-  else location.assign(SALA);
+/** Con la voz grabada de la cartilla cuando existe; si no, la del aparato. */
+const VOZ_CARTILLA: Hablar = {
+  decir: ([primera, ...resto]) => primera && decir(primera[0], primera[1], resto.length ? () => VOZ_CARTILLA.decir(resto) : undefined),
+  callar,
+};
+
+const MarcoNino = ({ children }: MarcoProps) => <div className="telon rep-nino">{children}</div>;
+
+/** Adónde se vuelve: al tema que se estaba proyectando, a «Lo que aprendo» del niño o a la sala. */
+function regreso(): { ruta: string; etiqueta: string; nino: boolean } {
+  const de = new URLSearchParams(location.search).get('nino');
+  if (de !== null) return { ruta: /^[a-z]+-\d\.\d$/.test(de) ? `/familia?aprendo=${de}` : '/familia', etiqueta: 'Salir', nino: true };
+  try {
+    const u = new URL(document.referrer);
+    if (u.origin === location.origin && u.pathname.startsWith('/proyectar/')) return { ruta: u.pathname, etiqueta: 'Menú del tema', nino: false };
+  } catch {
+    // Se abrió directo.
+  }
+  return { ruta: SALA, etiqueta: 'Sala de juegos', nino: false };
 }
 
-export function Jugar({ ruta }: { ruta: string }) {
-  const [, , cartillaId = '', juegoId = ''] = ruta.split('/').map(decodeURIComponent);
-  const BASE = rutaCartilla(cartillaId);
+export function Jugar({ cartillaId, juegoId }: { cartillaId: string; juegoId: string }) {
+  const valida = esIdCartilla(cartillaId);
   const [cartilla, setCartilla] = useState<Cartilla | null>(null);
   const [fallo, setFallo] = useState(false);
-  const [vuelta, setVuelta] = useState(0);
-  const [pantallaCompleta, setPantallaCompleta] = useState(false);
-  useEffect(() => {
-    const f = () => setPantallaCompleta(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', f);
-    return () => document.removeEventListener('fullscreenchange', f);
-  }, []);
-  const alternarPantalla = () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void document.documentElement.requestFullscreen().catch(() => undefined);
-  };
+  const [vuelve] = useState(regreso);
 
   useEffect(() => {
+    if (!valida) return;
     let vigente = true;
-    fetch(`${BASE}cartilla.json`)
+    const base = rutaCartilla(cartillaId);
+    fetch(`${base}cartilla.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((c: Cartilla) => {
         if (!vigente) return;
-        fijarCartilla(c.id);
-        configurarVoz(BASE, c.voz);
+        configurarVoz(base, c.voz);
         setCartilla(c);
       })
       .catch(() => vigente && setFallo(true));
     return () => {
       vigente = false;
     };
-  }, [BASE]);
+  }, [cartillaId, valida]);
 
-  const hallado = useMemo(() => {
-    if (!cartilla) return null;
-    for (const territorio of cartilla.territorios) {
-      const propio = cargarJuegoPropio(juegoId, cartilla, territorio);
-      const mision = propio ?? territorio.misiones.find((m) => m.id === juegoId);
-      if (mision) return { territorio, mision: conPalabrasDeRepaso(mision, territorio.misiones) };
+  const datos = useMemo(() => {
+    for (const t of cartilla?.territorios ?? []) {
+      const m = cargarJuegoPropio(juegoId, cartilla!, t) ?? t.misiones.find((x) => x.id === juegoId);
+      if (m) return juegoARepaso(conPalabrasDeRepaso(m, t.misiones), { cartilla: cartillaId, idiomaVoz: cartilla!.idiomaVoz, grado: Number(cartillaId.split('-')[1]) });
     }
     return null;
-  }, [cartilla, juegoId]);
+  }, [cartilla, cartillaId, juegoId]);
 
-  if (fallo || (cartilla && !hallado)) {
-    return (
-      <main className="sala-aviso">
-        <p>{fallo ? 'No pudimos abrir este juego porque hace falta señal la primera vez.' : 'No encontramos este juego.'}</p>
-        <button type="button" className="sala-aviso__boton" onClick={volverASala}>
-          Volver a la sala de juegos
-        </button>
-      </main>
+  const marco = useMemo(() => {
+    if (vuelve.nino) return MarcoNino;
+    return ({ alTecla, children }: MarcoProps) => (
+      <Telon titulo={datos?.nombre ?? 'Juego'} atras={vuelve} alTecla={alTecla}>
+        {children}
+      </Telon>
     );
-  }
-  if (!cartilla || !hallado) return <div className="mision" />;
+  }, [datos, vuelve]);
 
-  const { territorio, mision } = hallado;
-  const Juego = (JUEGOS as Partial<Record<string, ComponentType<PropsJuego>>>)[mision.plantilla];
-  if (!Juego) return null;
-  const materia = cartillaId.split('-')[0];
+  const [tarea] = useState(() => new URLSearchParams(location.search).get('tarea'));
+  const [hecha, setHecha] = useState(false);
+  const alTerminar = (r: ResultadoRepaso) => {
+    if (!vuelve.nino) return;
+    fijarCartilla(cartillaId);
+    registrarMision(juegoId, r.total - r.aciertos);
+    limpiarMisionEnCurso(perfilActivo(), juegoId);
+    if (perfilActivo() !== INVITADO) marcarTarea(perfilActivo(), cartillaId, juegoId);
+    setHecha(true);
+  };
+  const salida = vuelve.nino ? <a className={tarea && hecha ? 'rep__btn rep__btn--si' : 'rep__btn'} href={tarea && hecha ? rutaRegresoTareaHecha(tarea) : vuelve.ruta}>{tarea && hecha ? 'Tarea lista' : 'Salir'}</a> : <Boton ruta={vuelve.ruta}>{vuelve.etiqueta}</Boton>;
+  if (datos) return <Repaso datos={datos} cartilla={cartillaId} marco={marco} alTerminar={alTerminar} resumenGrupo={false} salida={salida} cerrar={vuelve.nino ? vuelve.ruta : undefined} hablar={VOZ_CARTILLA} />;
+  const Marco = marco;
   return (
-    <div className="sala-juego" data-materia={materia} data-plantilla={mision.plantilla}>
-    {/* Barra común de todos los juegos del salón. Plataformas ya trae su propio botón de repetir el nivel. */}
-    <nav className="sala-juego__barra" aria-label="Controles del juego">
-      <button type="button" className="sala-juego__boton" onClick={volverASala}>
-        <ArrowLeft weight="bold" aria-hidden="true" />
-        Salir
-      </button>
-      <span className="sala-juego__relleno" />
-      {mision.plantilla !== 'plataformas' && (
-        <button type="button" className="sala-juego__boton" onClick={() => setVuelta((v) => v + 1)}>
-          <ArrowCounterClockwise weight="bold" aria-hidden="true" />
-          Repetir
-        </button>
+    <Marco alTecla={() => {}}>
+      {fallo ? (
+        <SinRed />
+      ) : !valida || cartilla ? (
+        <main className="telon__cuerpo">
+          <Hueco titulo="No encontramos este juego" />
+          {salida}
+        </main>
+      ) : (
+        <Cargando />
       )}
-      {document.fullscreenEnabled && (
-        <button type="button" className="sala-juego__boton" aria-pressed={pantallaCompleta} onClick={alternarPantalla}>
-          {pantallaCompleta ? <CornersIn weight="bold" aria-hidden="true" /> : <CornersOut weight="bold" aria-hidden="true" />}
-          {pantallaCompleta ? 'Ventana' : <>Pantalla<span className="sala-juego__largo"> completa</span></>}
-        </button>
-      )}
-    </nav>
-    <Suspense fallback={<div className="mision" />}>
-      <Juego
-        key={`${mision.id}-${vuelta}`}
-        mision={mision}
-        base={BASE}
-        idiomaVoz={cartilla.idiomaVoz}
-        imagenGuia={territorio.personajes[territorio.guia].imagen}
-        imagenFiesta={cartilla.imagenes?.fiesta ?? IMAGEN_FIESTA}
-        ayudas={cartilla.ayudas ?? {}}
-        modo={territorio.idiomaPorAvance[0]}
-        vozHistoria={cartilla.idiomaHistoria}
-        imagenHeroe={cartilla.heroes[0]?.imagen}
-        onTerminar={() => setVuelta((v) => v + 1)}
-        onSalir={volverASala}
-      />
-    </Suspense>
-    </div>
+    </Marco>
   );
 }
 
-/** En la sala no hay avance: un repaso trae todas las palabras de las misiones que repasa. */
+/** Un juego de repaso trae todas las palabras de los juegos que repasa. */
 function conPalabrasDeRepaso(m: Mision, todas: Mision[]): Mision {
   if (!m.palabrasDe) return m;
   const vistas = new Map<string, Palabra>();
-  todas.filter((o) => m.palabrasDe?.includes(o.id)).forEach((o) => o.palabras.forEach((p) => vistas.set(p.en, p)));
+  todas.filter((o) => m.palabrasDe?.includes(o.id)).forEach((o) => o.palabras.forEach((p) => vistas.has(p.en) || vistas.set(p.en, { ...p, grupo: o.id.replace(/-\d$/, '') })));
   return { ...m, palabras: [...m.palabras, ...vistas.values()] };
 }

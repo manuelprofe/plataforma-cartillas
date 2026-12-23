@@ -37,47 +37,60 @@ try {
   await p.click('.pestanas >> text=Más');
   await p.waitForSelector('h1:has-text("Más")');
   await p.locator('main a[href="/docente/juegos"]').click();
-  await p.waitForSelector('.sala-tarjeta');
+  await p.waitForSelector('.ruta__tema');
   const textoSala = await p.locator('main').innerText();
-  comprobar(textoSala.includes('Sala de juegos') && textoSala.includes('Armar un juego') && textoSala.includes('Para proyectar en clase') && textoSala.includes('Tareas para casa'), 'la sala trae sus dos bloques y «Armar un juego»');
-  const total = await p.locator('.sala-tarjeta').count();
-  comprobar(total >= 6, `muestra juegos sugeridos para el grupo (${total})`);
+  comprobar(textoSala.includes('Sala de juegos') && textoSala.includes('Armar un juego') && textoSala.includes('Periodo 1') && textoSala.includes('Juegos 3D para casa'), 'la sala trae la ruta del año, «Armar un juego» y los juegos 3D');
+  comprobar((await p.locator('.ruta-filtros [aria-pressed="true"]').allInnerTexts()).join() === 'Inglés,3.°', 'abre en la cartilla de su grupo');
+  await p.locator('.ruta__dibujo img').first().waitFor();
   await foto(p, '1-sala');
-  await p.evaluate(() => window.scrollTo(0, 0));
   await p.screenshot({ path: `${CAPTURAS_REPO}/juegos-390.png`, fullPage: true, clip: { x: 0, y: 0, width: 390, height: 1400 } });
   await p.setViewportSize({ width: 1440, height: 900 });
-  await p.waitForTimeout(200);
-  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.waitForTimeout(400);
   await p.screenshot({ path: `${CAPTURAS_REPO}/juegos-1440.png`, fullPage: true, clip: { x: 0, y: 0, width: 1440, height: 1350 } });
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.waitForTimeout(150);
 
-  // 2. Filtro rápido por materia: el bloque «Juegos filtrados» solo trae esa materia.
-  await p.locator('.sala-filtros-fila__chips .sala-chip-sm', { hasText: 'Matemáticas' }).first().click();
-  await p.waitForSelector('.sala-bloque[aria-label="Juegos filtrados"] .sala-tarjeta');
-  const filtradas = await p.locator('.sala-bloque[aria-label="Juegos filtrados"] .sala-tarjeta').allInnerTexts();
-  comprobar(filtradas.length > 0 && filtradas.every((t) => t.includes('Matemáticas')), `filtra por materia (${filtradas.length})`);
-  const ancho = await p.evaluate(() => document.documentElement.scrollWidth);
-  comprobar(ancho <= 390, `sin desborde a 390 px (${ancho})`);
+  // 2. Todas las materias y grados traen su ruta: 24 cartillas, cada tema con dibujo y sin desborde.
+  let temas = 0;
+  const flojas = [];
+  for (const m of ['Matemáticas', 'Español', 'Inglés', 'Artística']) {
+    await p.click(`.ruta-filtros >> text="${m}"`);
+    for (const g of ['Transición', '1.°', '2.°', '3.°', '4.°', '5.°']) {
+      await p.click(`.ruta-filtros >> text="${g}"`);
+      const r = await p.evaluate(() => ({ n: document.querySelectorAll('.ruta__tema').length, sin: [...document.querySelectorAll('.ruta__tema')].filter((x) => !x.querySelector('img')).length, ancho: document.documentElement.scrollWidth }));
+      temas += r.n;
+      if (!r.n || r.sin || r.ancho > 390) flojas.push(`${m} ${g} ${JSON.stringify(r)}`);
+    }
+  }
+  comprobar(temas === 232 && !flojas.length, `las 24 rutas salen completas (${temas} temas) ${flojas.join(' · ')}`);
 
-  // 3. «Probar ahora» abre el juego en pantalla completa sin guardar progreso y volver regresa a la sala.
-  await p.locator('.sala-bloque[aria-label="Juegos filtrados"] .sala-tarjeta__zona-toque').first().click();
-  await p.locator('button:has-text("Probar ahora")').click();
-  await p.waitForURL(/\/jugar\/matematicas-/);
-  await p.waitForSelector('.mision, main', { timeout: 10000 });
-  await p.waitForTimeout(800);
+  // 3. Un tema abre su repaso y un juego abre en el mismo formato, sin guardar progreso; volver regresa a la sala.
+  await p.click('.ruta-filtros >> text="Matemáticas"');
+  await p.click('.ruta-filtros >> text="3.°"');
+  await p.locator('.ruta__tema').first().click();
+  await p.click('text=Jugar con el salón');
+  await p.waitForURL(/\/proyectar\/.+\/repaso/);
+  await p.waitForSelector('.rep h2');
+  await p.goBack();
+  await p.waitForSelector('.ruta__tema');
+  comprobar((await p.locator('.ruta-filtros [aria-pressed="true"]').allInnerTexts()).join() === 'Matemáticas,3.°', 'al volver sigue en la misma ruta');
+  await p.click('.ruta-filtros >> text="Transición"');
+  await p.locator('.ruta__juego').first().click();
+  await foto(p, '2-detalle');
+  await p.click('text=Jugar con el salón');
+  await p.waitForURL(/\/jugar\/matematicas-0/);
+  await p.waitForSelector('.rep h2');
   await foto(p, '2-jugar');
   const progreso = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('pc_') && !k.startsWith('pc_cola')));
   comprobar(!progreso.some((k) => k.includes('prueba')), `jugar en la sala no guarda progreso (${progreso.join(',') || 'nada'})`);
   await p.goBack();
-  await p.waitForSelector('.sala-tarjeta');
+  await p.waitForSelector('.ruta__tema');
 
   // 4. Armar un juego: inglés 3, memoria, 4 palabras.
   await p.click('text=Armar un juego >> nth=0');
   await p.waitForSelector('.armar-juego');
   await p.click('.armar-juego .sala-chip >> text=Inglés · 3.°');
   await p.waitForSelector('.palabra-chip');
-  await p.click('.armar-actividad >> text=Memoria');
+  await p.click('.armar-actividad >> text=Unir parejas');
   for (const i of [0, 1, 2, 3]) await p.locator('.palabra-chip').nth(i).click();
   await p.fill('#nombre-juego', 'Memoria de los útiles');
   await foto(p, '3-armar');
@@ -87,8 +100,7 @@ try {
   await p.click('.sala-listo >> text=Jugar ahora');
   await p.waitForURL(/\/jugar\/ingles-3\/propio-/);
   await p.waitForTimeout(1200);
-  const cartas = await p.locator('.memoria, [class*="memoria"]').count();
-  comprobar(cartas > 0, 'el juego propio abre con la plantilla de memoria');
+  comprobar((await p.locator('.rep__unir [data-a]').count()) === 4, 'el juego propio abre con sus cuatro parejas');
   await foto(p, '4-propio');
   const cola = await p.evaluate(() => localStorage.getItem('pc_cola_v1'));
   comprobar(!cola, 'nada sube a la nube desde la sala');
@@ -130,6 +142,19 @@ try {
   await p2.waitForTimeout(300);
   comprobar(envios.some((e) => e.metodo === 'DELETE' && e.consulta.includes(`id=eq.${subido?.cuerpo.id}`)), 'borrar el juego lo quita de la cuenta');
   await c2.close();
+
+  // 8. El niño juega solo (?nino): al terminar queda guardado su avance y vuelve a su casa con la tarea hecha.
+  const p3 = await (await navegador.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' })).newPage();
+  await p3.goto(url('/jugar/ingles-3/bosque-time-2?nino=&tarea=t9'));
+  for (let n = 0; n < 40 && !(await p3.locator('.rep--fin').count()); n++) {
+    await p3.locator('.rep h2').waitFor();
+    for (let k = 0; k < 4 && !(await p3.locator('.rep__btn--si').count()); k++) await p3.evaluate((k) => document.querySelector(`[data-op="${k}"]:not(:disabled)`)?.click(), k);
+    await p3.locator('.rep__btn--si').click();
+    await p3.waitForTimeout(40);
+  }
+  const avance = await p3.evaluate(() => JSON.parse(localStorage.getItem('pc_progreso_v4') ?? '{}').misiones ?? {});
+  comprobar(Boolean(avance['bosque-time-2']), 'el niño que juega solo guarda su avance');
+  comprobar((await p3.locator('a:has-text("Tarea lista")').getAttribute('href')) === '/familia?tarea-hecha=t9', 'al terminar vuelve a su casa con la tarea hecha');
 } finally {
   await navegador.close();
   servidor.kill();

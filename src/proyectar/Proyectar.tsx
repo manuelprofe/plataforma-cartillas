@@ -22,6 +22,7 @@ import { Cargando, SinRed, TextoQueCabe, Telon } from './Telon';
 import { JuegoProyectable, TarjetasJuegos } from './juegos/Juegos';
 import './proyectar.css';
 import { rutaDibujo } from '../dibujoColor';
+import { Jugar } from '../sala/Jugar';
 
 /** Texto fijo del telón (textos.json) con sus huecos `{nombre}` llenos. */
 const tx = (clave: keyof typeof TEXTOS, datos: Record<string, string | number> = {}) => TEXTOS[clave].replace(/\{(\w+)\}/g, (_, k: string) => String(datos[k] ?? ''));
@@ -80,6 +81,7 @@ function useCartillasProyectar() {
 /** /repasar/:cartilla/:tema es el niño repasando solo; lo demás es el telón. */
 function Entrada() {
   const [, modo, cartilla = '', tema = ''] = useRuta().split('/');
+  if (modo === 'jugar') return <Jugar cartillaId={cartilla} juegoId={decodeURIComponent(tema)} />;
   return modo === 'repasar' ? <RepasoNino cartilla={cartilla} tema={decodeURIComponent(tema)} /> : <Proyectar />;
 }
 

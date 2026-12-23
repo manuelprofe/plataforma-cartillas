@@ -16,6 +16,8 @@ export interface Palabra {
   aceptar?: string[];
   /** Frase completa con que se presenta la palabra ("It's three o'clock."). Opcional. */
   frase?: string;
+  /** Tema del que viene, en los juegos que repasan varios. */
+  grupo?: string;
   /** La misma palabra en cifras, como se ve en un celular ("3:00"). Se muestra al presentarla. Opcional. */
   cifra?: string;
 }
@@ -227,6 +229,8 @@ export interface PreguntaSaltar {
   texto: string;
   pista: string;
   felicitacion: string;
+  /** La misma cuenta para jugarla como pregunta: su historia corta y el dibujo que se cuenta. */
+  cuenta?: { dibujo: string; historia: string };
 }
 
 export type PreguntaCuento =

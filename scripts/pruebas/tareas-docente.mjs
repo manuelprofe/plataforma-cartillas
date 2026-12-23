@@ -84,7 +84,7 @@ try {
   const b = estado.asignadas[0];
   comprobar(b && b.p_grupo === 'g1' && b.p_cartilla === 'matematicas-0' && b.p_mision === 'cuadrito-colores' && b.p_hasta === '2099-12-10', `manda grupo, juego y fecha (${JSON.stringify(b)})`);
   await p.waitForFunction(() => document.querySelectorAll('.tarea__fila').length === 2);
-  comprobar((await p.locator('.tarea__fila').first().innerText()).includes('El camino de colores'), 'la nueva tarea aparece arriba');
+  comprobar((await p.locator('.tarea__fila').first().innerText()).includes('Los colores'), 'la nueva tarea aparece arriba');
 
   // 3. Quitarla.
   await p.locator('.tarea__fila').first().click();
@@ -96,8 +96,8 @@ try {
   // 4. Desde la Sala de juegos: "Dejar de tarea" lleva al grupo con el juego elegido.
   await p.goto(url('/docente/juegos?materia=Español&grado=0'));
   // La Sala se rediseñó: tarjetas, hoja de detalle y elección de grupo.
-  await p.waitForSelector('.sala-tarjeta');
-  await p.locator('.sala-tarjeta__zona-toque').first().click();
+  await p.waitForSelector('.ruta__tema');
+  await p.locator('.ruta__juego').first().click();
   await p.locator('[role="dialog"] button:has-text("Dejar de tarea")').first().click();
   const eligeGrupo = p.locator('.sala-hoja__grupos button').first();
   if (await eligeGrupo.count()) await eligeGrupo.click();

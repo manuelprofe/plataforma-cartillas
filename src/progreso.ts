@@ -124,7 +124,8 @@ const CLAVE_ACTIVO = 'pc_activo_v1';
  * progreso de ningún niño. Juega un perfil que vive solo en memoria y nunca sube a la nube.
  */
 export const PRUEBA = 'prueba-docente';
-const enSala = typeof location !== 'undefined' && location.pathname.startsWith('/jugar/');
+// Con ?nino el que juega es el niño (tarea de su casa) y sí guarda su avance.
+const enSala = typeof location !== 'undefined' && location.pathname.startsWith('/jugar/') && !new URLSearchParams(location.search).has('nino');
 const claveDe = (perfil: string) => (perfil === INVITADO ? CLAVE : `${CLAVE}:${perfil}`);
 
 /**

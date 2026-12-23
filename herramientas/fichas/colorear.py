@@ -11,7 +11,7 @@ PALETA = dict(x.split(':') for x in """rojo:e5383b vino:b02a2e azul:2f9be6 marin
  gris:b8bcc4 claro:e3e8ee oscuro:4a4a52 teja:d8593b pared:ffe3a3 piel1:f0b98d piel2:c98a5e piel3:8d5a3b negro:2a1a12 castano:6b3f22 canas:d5d8de""".split())
 
 def rgb(c):
-    c = PALETA.get(c, c); return [int(c[k:k + 2], 16) for k in (0, 2, 4)]
+    c = PALETA.get(c.strip(), c.strip()); return [int(c[k:k + 2], 16) for k in (0, 2, 4)]
 
 def cerca(z, x, y):
     """La zona del punto, o la más cercana si el punto cayó en una línea."""

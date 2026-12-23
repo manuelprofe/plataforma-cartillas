@@ -142,3 +142,165 @@
 {"casa-2":{"pared":"1","f7c873":"2","teja":"3","madera":"4","cf6a48":"5","cafe":"6","cielo":"7-18","amarillo":"19"}}
 {"jirafa":{"*":"madera","ffd25e":"1 2 4 5 6 11","ffe9b0":"3"}}
 {"computador":{"*":"blanco","cielo":"1","claro":"2 7 13 16","gris":"3 4 6 9 36","8e97a3":"5","rosa":"14","oscuro":"35"}}
+{"lista-de-chequeo": {"papel": "1 4", "crema": "5", "madera": "2", "gris": "3", "oscuro": "6"}}
+{"dos-dedos": {"cierra": [[195, 612, 418, 612]], "*": "piel2", "e8b894": "3 4 5"}}
+{"confeti": {"*": "rojo", "azul": "17 10 9 18", "marino": "25 29 38 45 44 47", "naranja": "16 19 20 24", "teja": "28 32 42 43 46 48", "verde": "22 8 23 21 3 6", "morado": "26 27 11 13 5", "rosado": "30 31 12 4", "amarillo": "1 2 7 14 15 35 40"}}
+{"bostezar": {"cierra": [[135, 612, 440, 612]], "*": "azul", "piel1": "1 3 5 6 177,578", "castano": "2", "boca": "7"}}
+{"zanahoria": {"naranja": "1", "hoja": "2 3 4", "boca": "5"}}
+{"guitarra": {"*": "cafe", "arena": "1 8 9 11 14", "madera": "2 5 6", "cafe": "3", "castano": "4 7 10 12 13 15 16 17"}}
+{"espejo": {"cielo": "1", "lila": "2", "amarillo": "3", "blanco": "4 6", "rosa": "5"}}
+{"esfero": {"azul": "1", "cielo": "2", "gris": "3 10", "marino": "4 5 6 7 9", "-": "11", "rojo": "8", "oscuro": "12"}}
+{"carretera": {"cierra": [[24, 552, 618, 552], [24, 95, 24, 552], [618, 95, 618, 552]], "*": "gris", "hoja": "116,282 578,282", "selva": "116,143 509,143", "amarillo": "1-6"}}
+{"rodadero": {"*": "oscuro", "sol": "1 3", "naranja": "2 25 27", "rojo": "6 8", "azul": "9 13 10 11 14 18 20 21", "cielo": "5 7", "-": "4 12 15 16 17 19", "amarillo": "22 23 24 28"}}
+{"arcoiris": {"rojo": "3", "naranja": "4", "amarillo": "5", "verde": "6", "azul": "7", "e9f4fc": "1 2"}}
+{"cepillo-de-dientes": {"azul": "1", "marino": "2", "blanco": "3", "bdf0e0": "4", "cielo": "5 6 7"}}
+{"bebe": {"*": "piel1", "blanco": "3 7 8 12 14", "azul": "6 9", "amarillo": "10", "boca": "13"}}
+{"jugo": {"naranja": "1 5", "ffb05c": "3", "e1f3fc": "2 4 8", "ffc168": "9-16", "crema": "18", "rojo": "6 7 19 20", "boca": "17", "blanco": "21 22"}}
+{"mazorca": {"*": "amarillo", "hoja": "1 3 4", "blanco": "37 38"}}
+{"paraguas": {"rojo": "1", "amarillo": "2 3", "madera": "4", "gris": "5 12", "azul": "6-11", "blanco": "13 14"}}
+{"sobre": {"crema": "1", "hueso": "2", "e8d9b5": "3 4"}}
+{"zorro": {"naranja": "1 3 4 10 11", "crema": "2 5", "mejilla": "6 7", "castano": "8 9", "-": "12", "blanco": "13 14 15"}}
+{"dulce": {"rojo": "1", "blanco": "5 6", "rosado": "2 3 4 7", "amarillo": "8 9"}}
+{"tomate": {"rojo": "1", "selva": "2 3", "boca": "4", "blanco": "5 6"}}
+{"helado": {"*": "arena", "f7b5d0": "1", "cafe": "2", "rojo": "4", "selva": "22", "boca": "20", "amarillo": "25", "azul": "26", "verde": "27", "blanco": "28 29"}}
+{"lena": {"*": "cafe", "madera": "1 2 3", "arena": "5 6 7 8 10 11 13 16 17 25-29"}}
+{"viento": {"cierra": [[477, 330, 470, 375], [470, 375, 448, 426]], "*": "cielo", "hoja": "1", "naranja": "2"}}
+{"senal-de-pare": {"*": "gris", "rojo": "1", "blanco": "2"}}
+{"telefono": {"rojo": "1 2", "vino": "4 5", "-": "3 16 19-25", "oscuro": "6 17 18", "blanco": "7-15 26 27"}}
+{"mono": {"cafe": "2 3 5 8 9 12 13", "f0c79b": "1 4 6 7 10 11 14 15", "-": "16 17 18", "blanco": "19 20"}}
+{"ducha": {"cierra": [[558, 612, 604, 612]], "*": "azul", "claro": "1", "c9d3dd": "2", "gris": "3 4 +1"}}
+{"ventana": {"*": "cafe", "rosa": "1 2 10 11 38-42 44", "amarillo": "15 16 17", "cielo": "3 5 6 7 21", "blanco": "4 12", "madera": "8 9", "teja": "14 18", "naranja": "46", "hoja": "22 23"}}
+{"lagartija": {"hoja": "1 2 3", "sol": "4", "amarillo": "5 6", "blanco": "7 8"}}
+{"gallo": {"teja": "1 16", "crema": "2", "rojo": "3 9 15", "amarillo": "14", "boca": "17", "selva": "4", "azul": "5", "verde": "6", "marino": "8", "cafe": "7 11 13", "naranja": "10 12 18 19 20"}}
+{"jabon": {"f9a8cf": "1", "azul": "2", "e9f4fc": "3 4 5", "cielo": "6-14"}}
+{"carrito-de-compras": {"*": "-", "gris": "1 2 6 7 8 9 10 17 23 36 38 42 50 52 60", "rojo": "4 11 29 51", "oscuro": "41 45 56 79 86 100 106"}}
+{"escuadra": {"7cc4f5": "1", "-": "2"}}
+{"chinche": {"rojo": "1 2", "f0605a": "3", "vino": "5", "gris": "4"}}
+{"leon": {"c8742c": "1 6", "ffc65c": "2 3 4 5 7", "mejilla": "8 9", "-": "10", "blanco": "11 12"}}
+{"iglesia": {"*": "cielo", "pared": "1 4 5", "f3d58c": "3", "e6c67a": "7", "teja": "2 6", "c04a30": "11 13 15", "cafe": "8 9", "hoja": "10 12", "gris": "14 45"}}
+{"trofeo": {"amarillo": "1 4 5 7 8 14", "d9a520": "6", "naranja": "9", "cafe": "2", "sol": "3", "castano": "10 15 16", "madera": "13", "-": "11 12"}}
+{"isla": {"f3d79b": "1", "hoja": "2-7", "madera": "8 9 11 14-17", "selva": "10 18", "cafe": "12 13"}}
+{"colmena": {"cierra": [[42, 122, 42, 192]], "*": "f5b532", "castano": "8", "cafe": "14 22 25 +1", "ff9d2b": "11", "hoja": "13 15-19", "cielo": "20 21 26 27", "amarillo": "23 24 28-31"}}
+{"hormiga": {"*": "b5533a", "blanco": "26 28", "-": "27"}}
+{"arana": {"*": "morado", "lila": "2 29 30 33", "blanco": "22 24 31 32"}}
+{"escribir": {"cierra": [[617, 236, 617, 392]], "*": "piel2", "papel": "1", "amarillo": "3", "sol": "4", "naranja": "5", "rosa": "6", "gris": "13 14", "crema": "9 12 15", "e8b894": "8 21"}}
+{"ciudad": {"cierra": [[22, 518, 22, 578], [617, 518, 617, 578]], "*": "gris", "ffb37a": "1", "lila": "2", "rosa": "3", "9ad9b8": "4", "8cc4f0": "5 41", "crema": "6", "e9f4fc": "7 13", "6fa9dc": "8 22 70", "teja": "14 15 71", "d98a50": "16 43", "morado": "17", "d95f75": "18 27", "hoja": "9 10 12", "selva": "23 28 44", "cafe": "24-26 29-31 46 47", "sol": "19-21 48-68", "blanco": "32-40"}}
+{"loro": {"verde": "1 17 18 20", "amarillo": "2 9", "arena": "3", "cafe": "13", "rojo": "4", "azul": "6 7 10 15", "hoja": "11", "madera": "5 8 19", "gris": "12 14 16", "blanco": "21"}}
+{"vaso-con-pitillo": {"8fd0f5": "1", "b9e4fa": "4", "e9f4fc": "2 3 6", "rojo": "5 7-12"}}
+{"abaco": {"madera": "1 8 10 11", "cafe": "2 12 13", "-": "3-7 9", "rojo": "16 44 37 39 33 34 23", "amarillo": "19 30 38 45 25", "verde": "15 42 28 29 35 36 20", "azul": "18 31 40 43 32 27", "morado": "14 41 21 24 22 26 17"}}
+{"sandia": {"*": "negro", "rojo": "1", "dff5c8": "3", "selva": "2"}}
+{"saludo-buenos-dias": {"cierra": [[69, 160, 69, 248]], "*": "marino", "crema": "1", "azul": "2 3", "9fc9f0": "13 18 21 42 56", "-": "17", "rojo": "14", "blanco": "10 11 15 16", "boca": "43", "amarillo": "5 22 25", "e9f4fc": "4 +1", "rosado": "23 24 26-29 32", "lila": "30 31 34-38", "hoja": "20 33 40 41", "naranja": "19 39 44 59 60"}}
+{"carpa-de-circo": {"rojo": "6 4 5 8 18 9 15 11 26 21 25 20 27", "crema": "2 19 3 7 12 10 16 23 24 22 28", "vino": "1", "amarillo": "13 14 29", "azul": "17"}}
+{"sorprendido": {"amarillo": "1", "blanco": "2 3 5 6", "boca": "4"}}
+{"enfermo": {"d5dc6a": "1", "blanco": "3 4 5 6", "cielo": "2"}}
+{"reirse": {"cierra": [[204, 614, 439, 614]], "*": "morado", "piel2": "1 3 4 9 10", "castano": "2 5 6 7 8", "rosado": "13 14", "blanco": "11", "boca": "12"}}
+{"pluma": {"azul": "1", "crema": "2"}}
+{"llave": {"amarillo": "1", "d9a520": "2", "-": "3"}}
+{"oso-de-peluche": {"c98d55": "1 2 4 5 15 18 19", "crema": "3 6 7 10 11", "rojo": "8 9 12 13 14", "amarillo": "16 17", "blanco": "20 21 22"}}
+{"culebra": {"*": "selva", "hoja": "1 2 3 4 34 35 37 41 42", "sol": "5 6 7 9 11 15 18 19 21 25 29 31 36 40 43", "rojo": "33", "blanco": "27 39"}}
+{"vela": {"crema": "1", "naranja": "2", "azul": "3 4", "marino": "5"}}
+{"pensar": {"piel1": "1 7 8 13 16", "castano": "2", "e9f4fc": "3 14 20", "marino": "4 18 21", "verde": "5 6 19", "cielo": "11 12", "rojo": "9 10", "blanco": "15 17"}}
+{"camiseta": {"azul": "1 2 3 10", "marino": "4 5 6 8 9", "-": "7", "blanco": "11 12"}}
+{"gafas": {"*": "rojo", "cielo": "1 2 6 10", "-": "14 9 7"}}
+{"sombrero-de-copa": {"oscuro": "1", "5c5c66": "2", "rojo": "3", "3a3a42": "4 5"}}
+{"pina": {"*": "f5b93a", "hoja": "1-4 10 13 20 21 27 28", "cafe": "40"}}
+{"agricultor-y-azadon": {"*": "rojo", "piel2": "1 17 18 19 20", "castano": "14 15 16", "e8c36a": "2 4 162,81 280,81 69,173", "vino": "9", "marino": "6 7 8 21 22 24 25 36", "azul": "12", "cafe": "10 11 28 29", "madera": "3 23", "gris": "5", "claro": "13", "blanco": "26", "boca": "41"}}
+{"cronometro": {"blanco": "1", "rojo": "2 4", "gris": "3 5 8", "azul": "7", "oscuro": "6"}}
+{"brazo": {"cierra": [[257, 46, 304, 220]], "*": "piel2"}}
+{"abrazo": {"cierra": [[113, 613, 296, 613], [312, 613, 541, 607]], "*": "marino", "castano": "1", "negro": "4", "piel2": "2 8 13 18 21 24 27", "piel1": "3 7 11 19 20 22 26", "verde": "5 9", "amarillo": "6", "-": "15 23 16 12", "castano ": "10 25", "blanco": "14", "boca": "17"}}
+{"cerdo": {"f9b4c4": "1 3 4 5 6", "rosa": "2 7 8 9 10 11", "blanco": "12 13", "-": "14 15"}}
+{"lobo": {"8d97a5": "2 3 4 5 7", "claro": "1 6", "mejilla": "8 9", "blanco": "10 11 12"}}
+{"tren": {"azul": "1 9", "rojo": "2 5", "cielo": "3", "vino": "6 7", "amarillo": "4 8 10 13 15 18", "gris": "11 16 19 22 20 21", "marino": "12 14 17"}}
+{"semaforo": {"cierra": [[292, 616, 347, 616]], "*": "gris", "e8b83a": "1 11 12", "rojo": "2", "amarillo": "4", "verde": "3", "oscuro": "5-10 13 14 15"}}
+{"dragon": {"*": "naranja", "verde": "1 2 7 14", "sol": "3 6 8 12 15 17 20 30 27 28 36 55 18 19", "ffb26b": "4 5 9 10 11 16", "crema": "21 24 29 32 35 38 40 47 46 48 50 53 54 59 62 63", "blanco": "25 34 52 58 57", "boca": "26"}}
+{"edificio-moderno": {"*": "cielo", "crema": "1", "hueso": "2", "gris": "3 6 22 24 29 40 44", "azul": "8 16", "marino": "18 27 37", "hoja": "10 33", "selva": "12 31", "cafe": "48 49 50"}}
+{"nube-de-pensamiento": {"e9f4fc": "1 2 3"}}
+{"cocinero-y-olla": {"blanco": "1 5 7 25", "piel2": "3 17 21 23 24 30 32", "castano": "18 20", "rojo": "2 6 27 28 31", "vino": "9", "azul": "4", "marino": "12 10 11", "oscuro": "13 14 15 16 22 26", "madera": "8 19", "boca": "29"}}
+{"diente": {"blanco": "1 4 5", "boca": "2", "mejilla": "3"}}
+{"globo-terraqueo": {"azul": "1 10 18 19", "hoja": "2 4 8 13 14 16 20", "madera": "3 6", "cafe": "5 7 9", "amarillo": "11 12", "blanco": "15 17"}}
+{"termometro": {"e9f4fc": "1", "rojo": "2 3"}}
+{"esponja": {"*": "e0a520", "amarillo": "1", "f3bd3a": "2", "e9f4fc": "3", "cielo": "4 5 8 13"}}
+{"saludo-adios": {"rosa": "1 3 4", "crema": "2", "f9a9b5": "5 6 7 14 15", "blanco": "9 10 16 17", "boca": "8", "mejilla": "11", "f0607a": "12 13"}}
+{"nido": {"cierra": [[21, 481, 82, 573], [620, 347, 620, 369]], "*": "cafe", "c99a5b": "1 2 10-16", "hoja": "4 6 7 8"}}
+{"carpeta": {"amarillo": "1", "e8b02e": "2", "blanco": "3 4 5"}}
+{"fogata": {"naranja": "1 11 12 17 18", "amarillo": "2", "cafe": "3-7", "arena": "8 9 10 13-16 19 20"}}
+{"ojo": {"blanco": "1 4", "9a6236": "2", "castano": "3", "-": "5 6"}}
+{"caballo": {"b5713c": "1 4 5 14", "castano": "2 3 7", "crema": "8", "e6b98c": "6", "oscuro": "10-13", "-": "9", "mejilla": "15", "blanco": "16"}}
+{"taza": {"azul": "1 3", "cafe": "2", "-": "4", "e9f4fc": "5 6 7"}}
+{"buho": {"b98350": "1", "crema": "2", "cafe": "3 4 6 8 20 21 22", "amarillo": "9 10", "naranja": "11 13 14 15 16 18 19", "madera": "5 7 12", "arena": "17", "blanco": "23 24"}}
+{"hospital": {"*": "cielo", "blanco": "1 4 7", "claro": "2 3", "azul": "6 10 13 15 16", "gris": "11 12", "8cc4f0": "8 9", "rojo": "14", "hoja": "5"}}
+{"preocuparse": {"cierra": [[207, 619, 445, 619]], "*": "naranja", "castano": "1", "piel1": "2 4 5 7 8 9", "blanco": "10 11"}}
+{"pulgar-abajo": {"cierra": [[25, 88, 25, 341]], "*": "piel1"}}
+{"torta": {"*": "azul", "f9a8cf": "1 5", "crema": "2 3 6", "cielo": "4 7", "rojo": "8-14 20 27", "blanco": "15-19", "amarillo": "37 38 41 45 46 49 50"}}
+{"medico-y-estetoscopio": {"piel2": "1 22-25", "castano": "2", "blanco": "3 4 7 11 12 15 18 26", "azul": "6", "marino": "5", "oscuro": "13 14 8 9 21 29-34", "piel2 ": "19", "gris": "10 16 17", "claro": "20", "5c5c66": "27 28"}}
+{"frasco": {"d5effa": "1", "rojo": "2 3", "vino": "4", "blanco": "5 8 9 10", "mejilla": "6 7"}}
+{"copo-de-nieve": {"8fd3f5": "1"}}
+{"pierna": {"cierra": [[327, 37, 483, 135]], "*": "piel1"}}
+{"avion": {"blanco": "1", "claro": "4 6 7", "azul": "2 3 9 10", "marino": "8 11 12 16 25 26", "gris": "5 13 23", "oscuro": "24", "cielo": "14 15 17-22"}}
+{"rosa": {"*": "rojo", "vino": "5 7 8 9 18 20 13", "hoja": "3 4 10 16 17", "blanco": "21"}}
+{"espiga-de-arroz": {"cierra": [[102, 607, 131, 607]], "*": "ecc45c", "hoja": "1 2 3 4 +1"}}
+{"foca": {"9fb0c2": "1", "8397ab": "3", "rojo": "2 7 6", "amarillo": "4 5", "blanco": "8", "azul": "9 10", "oscuro": "12 14 15", "boca": "11 13"}}
+{"canasta": {"*": "arena", "-": "1", "cafe": "2", "madera": "52 55-65 67 68 70 71 79 78 81 82"}}
+{"maleta": {"*": "oscuro", "c4703a": "1 2 3", "a85a2c": "5", "d98a55": "16 17 28 32 34 35 36 38 39 41 42", "cafe": "7 8 9 10 11 12 13 14 18 19 20 26 27 31", "amarillo": "21-24", "gris": "15 25", "-": "4"}}
+{"pergamino": {"f3deb0": "1", "e6c88e": "2 3", "arena": "4 5 10 11", "cafe": "6 7 8 9 12 13"}}
+{"pedir-disculpas": {"cierra": [[202, 616, 395, 616]], "*": "marino", "piel1": "1 5 6 7", "cafe": "2", "amarillo": "3 4", "azul": "8 9"}}
+{"audifonos": {"cierra": [[585, 567, 583, 581]], "*": "5c5c66", "oscuro": "1 2 4 14 +1", "rojo": "3 5 6 11", "vino": "8 7 18", "gris": "12 15 16 17"}}
+{"fabrica": {"cierra": [[111, 155, 138, 155], [491, 219, 501, 219], [560, 156, 597, 161]], "*": "cielo", "d9705a": "1", "e8a87c": "2", "gris": "3 4 5 6 11 12 13", "rojo": "14 15 20", "blanco": "16 17 31", "cafe": "7 8", "vino": "9", "amarillo": "10", "claro": "+1 +2"}}
+{"mareado": {"cierra": [[237, 617, 544, 617]], "*": "azul", "piel1": "1 3 5 6 510,590", "castano": "2", "-": "7 8 9 11 12", "azul ": "4", "blanco": "10"}}
+{"grafico-que-sube": {"verde": "1 2 3 8 9", "naranja": "4 5 6 7"}}
+{"cerebro": {"f7a1b8": "1", "e87d9c": "2", "d9708f": "3"}}
+{"paloma": {"blanco": "1", "claro": "2", "hoja": "3 4 5", "naranja": "6 7"}}
+{"unicornio": {"f6effc": "1 5 10", "rosado": "4 6 2 13", "lila": "7 11 3 24", "cielo": "9 16 8 18", "morado": "12 14 15 17", "amarillo": "19-23 25 26 27"}}
+{"nadar": {"cierra": [[494, 413, 508, 417]], "piel2": "2 3 6 7 8 9 10 13 18 19 +1", "morado": "1", "rojo": "4", "blanco": "5 11", "cielo": "12 14", "azul": "16 17 20 23 25 15 21 22 24 26"}}
+{"escudo": {"gris": "1", "azul": "2 5", "rojo": "3 4", "amarillo": "6"}}
+{"control-de-videojuego": {"azul": "1", "cielo": "2 3", "oscuro": "4 5 6 13 14", "marino": "8 12", "amarillo": "11", "rojo": "9", "verde": "10", "rosado": "7"}}
+{"lata": {"rojo": "1", "gris": "2 3 4", "claro": "5 6 11 12 15", "boca": "7", "mejilla": "8 9 10", "blanco": "13 14"}}
+{"limon": {"ffe03a": "1", "hoja": "2", "cafe": "3", "blanco": "4 5"}}
+{"brocoli": {"*": "selva", "hoja": "1", "a9d98a": "2"}}
+{"arbol-de-navidad": {"*": "rojo", "selva": "1-4 49", "amarillo": "5 6 8 23 26 33 34 38 39 21 47 48", "cafe": "9", "vino": "7", "azul": "11 12 29 30 17 18 36 42", "verde": "10 20 24 25", "blanco": "40 43 41", "morado": "22 27 28", "naranja": "19 37 46"}}
+{"aguila": {"cierra": [[43, 455, 43, 480], [601, 534, 596, 610]], "*": "madera", "cafe": "1 6 10 11 20", "blanco": "2", "castano": "3 8", "claro": "4 14 15 18", "amarillo": "5 19 7 9 17", "hoja": "12 13 16"}}
+{"escalera": {"*": "-", "madera": "1 2 3 13 22 23", "cafe": "6 7 10 25 26 27 30 31 32", "arena": "14 15 16 18 19 20 21 24"}}
+{"pollito-naciendo": {"amarillo": "1", "crema": "2 3", "e8d3b0": "5-8", "naranja": "4", "boca": "9 10", "blanco": "11 12"}}
+{"baloncesto": {"naranja": "1-8"}}
+{"sofa": {"azul": "1 3 4 8 7 10", "1f7fce": "2 6 11 12 13", "amarillo": "5 9", "cafe": "14-19"}}
+{"cebolla": {"c274ad": "1", "hoja": "2 3 4", "blanco": "5 6"}}
+{"montar-en-bicicleta": {"*": "-", "piel2": "1 9 12 39 61 67 68 71 72", "naranja": "2", "azul": "3", "marino": "4 8 11 42", "oscuro": "5 6 51 34 35 53 60 63 70 73", "rojo": "7 10 13 62 41", "castano": "43 44 50 52", "blanco": "14 48 64", "boca": "74"}}
+{"cadena": {"gris": "1 2 3 9", "8d97a5": "4 5 10 11", "-": "6 7 8 12 13"}}
+{"jaguar": {"*": "cf7f24", "f2b04a": "1 2 3 8 14 15 24 30", "crema": "4 5", "rosa": "10", "-": "6", "blanco": "63 65"}}
+{"estetoscopio": {"azul": "1", "gris": "2 5 6", "claro": "4", "-": "3", "oscuro": "7 8"}}
+{"con-tapabocas": {"cierra": [[146, 616, 494, 616]], "*": "rosado", "castano": "1 4 5 11 12", "piel1": "2 6 7 8 9 10 13 14 180,590 465,590", "8fd3f5": "3", "blanco": "15 16"}}
+{"cereza": {"rojo": "1 2", "-": "3", "hoja": "4 5", "blanco": "6 7 8 9"}}
+{"oruga": {"*": "naranja", "selva": "1 10", "a4d94a": "2 5 7 6 4 13", "amarillo": "8 18 3 9", "sol": "11", "cafe": "12", "mejilla": "21 24", "boca": "30", "blanco": "31 33"}}
+{"meditar": {"morado": "1", "piel2": "2 5 6 8 9 10 12 13", "marino": "3", "castano": "4 7", "-": "11 14-17"}}
+{"tiro-al-blanco": {"rojo": "1 3 7", "blanco": "2 4", "vino": "5", "madera": "6", "azul": "8 9"}}
+{"camion": {"amarillo": "1", "e8b02e": "3", "rojo": "2", "cielo": "4 6", "gris": "5 10 12 15 16 21 23 20", "oscuro": "7 8 9 11 17 18 24 25", "sol": "14 19", "claro": "13 22 26"}}
+{"burro": {"9aa0ab": "1 4 5 6 12", "claro": "2", "5c5c66": "3 7 8", "oscuro": "9 10 11 13", "blanco": "14"}}
+{"grillo": {"*": "hoja", "selva": "2 4 5 25", "a4d94a": "9 10 11 17 15", "blanco": "14 19 43 44"}}
+{"internet": {"*": "azul", "hoja": "1 3 7 8 9 13 16 27 28 31 38 39 41 43", "amarillo": "30 32 33 34"}}
+{"cabra": {"*": "fbf6ea", "arena": "6 7 11 12 14 15 16", "oscuro": "8 9 10 13"}}
+{"cara": {"piel2": "1 3 4", "castano": "2 7 8", "9a6236": "5 6"}}
+{"policia-y-silbato": {"*": "selva", "piel1": "1 12 13 20 22", "amarillo": "11 23 26", "oscuro": "7 8 10 14 15 16 24 27 34 35 36 37 38 47 48", "castano": "18 19", "azul": "5 6 17", "marino": "9 21 32 44 45", "gris": "25 33", "-": "31"}}
+{"banera": {"8cc4f0": "1", "blanco": "3", "e9f4fc": "2", "claro": "4 8", "gris": "5 10 11 13", "amarillo": "6 7", "cielo": "9 12 14"}}
+{"colombina": {"rosado": "14 2 9 3 13 11 17 19 20 23", "blanco": "10 4 6 21 8 16 15 24 18 22 5 7 29", "azul": "1 12 25 26 27 28"}}
+{"zancudo": {"*": "6b5a55", "d8ecf7": "1 4 5 6 9-14", "9c8880": "3 7 18 20 30", "blanco": "16 22 42 43"}}
+{"salero": {"d5effa": "1", "gris": "2 3", "blanco": "4-11"}}
+{"papas-fritas": {"*": "amarillo", "rojo": "1", "vino": "2 3", "e8b02e": "15-26 32 33"}}
+{"ardilla": {"c2703a": "1 4 6 7", "9a5228": "2", "crema": "3", "arena": "5", "cafe": "10-20", "oscuro": "8", "blanco": "9 21 22"}}
+{"chocolate": {"*": "5f3a20", "cafe": "4-9", "rojo": "1", "claro": "2 3", "blanco": "31 32"}}
+{"corona": {"*": "amarillo", "vino": "3 4 8 9 13 14 15 18", "rojo": "19 24 29 30 33 34 44 45 47 49 23", "azul": "27 28 39 40 50 51", "morado": "31 32"}}
+{"lana": {"*": "rosado", "madera": "427,116 502,168 109,486 167,521", "amarillo": "24 26"}}
+{"claqueta": {"7f93ad": "1", "gris": "2", "blanco": "3 4 8 16 13 11 9 17 18 19", "oscuro": "7 5 6 14 10 12 15"}}
+{"bolsa-con-monedas": {"*": "amarillo", "arena": "1 2", "cafe": "15 19", "rojo": "7 9 13 14 20", "-": "17"}}
+{"piano": {"*": "blanco", "madera": "1 2 3 4 7 10 25", "cafe": "5 11-24 26-37 39 40 42 45 46 56 59 62 92 90", "rojo": "6", "azul": "51", "amarillo": "48 50 52"}}
+{"no-se": {"cierra": [[211, 606, 428, 606]], "*": "verde", "piel2": "1 3-11", "castano": "2", "blanco": "12 13"}}
+{"decir-que-no": {"cierra": [[218, 616, 422, 616]], "*": "marino", "piel1": "1 4 5 8 12 13 14", "castano": "2 6 7 17 18", "rojo": "3 9 10 11", "azul": "15 16"}}
+{"grafico-que-baja": {"rojo": "1 2 3 8 9", "amarillo": "4 5 6 7"}}
+{"edificio-antiguo": {"*": "hueso", "d9c9a3": "1 6 8 19 20 21 22", "cafe": "10", "b89a6a": "18 31", "crema": "2 3 4 7 9 5 15"}}
+{"maraca": {"rojo": "2 4", "verde": "1", "amarillo": "5 6", "blanco": "10-14", "madera": "3 7", "cafe": "8 9"}}
+{"hilo-y-aguja": {"*": "azul", "arena": "1 3 4 6 16 25", "cafe": "29", "gris": "5 18 34", "-": "2 40 41 42"}}
+{"yoyo": {"*": "blanco", "amarillo": "1", "rojo": "2", "vino": "3", "oscuro": "4 10", "-": "5", "boca": "6", "mejilla": "9", "naranja": "7 8"}}
+{"superheroe": {"*": "rojo", "castano": "1 26", "azul": "2 7 10", "vino": "3 13 18 23", "piel2": "4 12 27 28", "amarillo": "17 20 22 25", "blanco": "19 21 24", "boca": "29"}}
+{"hamburguesa": {"*": "sol", "d99a4e": "1 2", "cafe": "3", "hoja": "4 10", "amarillo": "5", "rojo": "6 7", "ff8a7a": "8 9", "blanco": "11 12"}}
+{"engranaje": {"gris": "1", "8d97a5": "3", "-": "2"}}
+{"rompecabezas": {"corta": [[320, 308, 317, 374], [244, 370, 318, 345], [319, 330, 395, 274]], "*": "rojo", "rojo": "220,170", "azul": "463,193", "amarillo": "174,436", "verde": "428,471", "mejilla": "2 3", "blanco": "4 5"}}
+{"globo-terraqueo": {"corta": [[229, 110, 221, 107], [121, 207, 111, 196]], "*": "azul", "hoja": "2 4 8 13 14 16 20 170,150", "madera": "3 6", "cafe": "5 7 9", "amarillo": "11 12", "blanco": "15 17"}}

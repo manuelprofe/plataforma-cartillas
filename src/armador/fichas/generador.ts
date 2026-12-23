@@ -1919,8 +1919,8 @@ function generarCompletarPalabra(contexto: ContextoTema, op: OpcionesFicha): Fic
     const temaSinDibujo = barajar(validasTema.filter((x) => !x.ruta), azar);
     const soloTema = [...temaConDibujo, ...temaSinDibujo];
 
-    // 2) Respaldo infantil solo si el tema aporta menos de 4 palabras válidas.
-    const respaldo = soloTema.length >= 4
+    // 2) Respaldo infantil solo si el tema no alcanza ni a dos palabras: una hoja corta del tema es mejor que una rellena.
+    const respaldo = soloTema.length >= 2
       ? []
       : barajar(catalogoRespaldoInfantil(contexto.grado), azar)
           .map((o) => ({ en: (o.clavesEn[0] ?? '').trim(), es: o.es, ruta: o.ruta }))
@@ -2276,8 +2276,8 @@ function palabrasParaPasatiempo(
   }
 
   const soloTema = [...delTemaCortas, ...delTemaExtendidas];
-  // Si el tema aporta 4 o más palabras válidas (o cubre todas las pedidas), no mezclamos palabras ajenas al tema.
-  if (soloTema.length >= Math.min(cuantas, 4)) {
+  // Con dos o más palabras propias no mezclamos ajenas, aunque la hoja quede más corta.
+  if (soloTema.length >= 2) {
     return soloTema;
   }
 
@@ -2309,7 +2309,7 @@ function generarSopaLetras(contexto: ContextoTema, op: OpcionesFicha): FichaSopa
     Math.min(op.cantidadManual ? 14 : dens.sopaPalabras, op.cantidad || dens.sopaPalabras),
   );
   // En Transición mantenemos <= 6 letras para preservar la grilla 6×6; desde 1.° permitimos palabras reales del tema hasta 9 letras.
-  const maxTema = nivel === 0 ? dens.sopaMaxLargo : Math.max(dens.sopaMaxLargo, 9);
+  const maxTema = nivel === 0 ? Math.max(dens.sopaMaxLargo, 6) : Math.max(dens.sopaMaxLargo, 9);
   const elegidas = palabrasParaPasatiempo(contexto, azar, cuantas, dens.sopaMaxLargo, maxTema).slice(0, cuantas);
   const limpias = elegidas.map((p) => sinTildes(p.texto).toUpperCase());
   const largo = Math.max(...limpias.map((w) => w.length), 4);
@@ -2507,8 +2507,8 @@ function generarOrdenarLetras(contexto: ContextoTema, op: OpcionesFicha): FichaO
   // En Transición y 1.° sin dibujo ni pista no hay cómo saber qué palabra es: esas se cambian por palabras con dibujo.
   const soloTema = [...temaCortasConDib, ...temaLargasConDib, ...temaSinDib.filter((x) => contexto.grado >= 2 || x.pista)];
   const respaldo: CandOrdenar[] = [];
-  // Solo completamos con respaldo si el tema tiene menos de 4 palabras válidas (evita meter goose/cloud en My classroom).
-  if (soloTema.length < Math.min(cuantas, 4)) {
+  // Solo completamos con respaldo si el tema no alcanza ni a dos palabras (evita meter shoe/park en Colors).
+  if (soloTema.length < 2) {
     for (const o of barajar(catalogoRespaldoInfantil(contexto.grado), azar)) {
       const raw = esIng ? (o.clavesEn[0] ?? '') : o.es;
       const t = raw.trim().toLowerCase();

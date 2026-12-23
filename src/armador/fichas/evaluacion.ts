@@ -2,7 +2,7 @@
 // Todo el contenido sale de los bloques reales del tema (incluyendo `item-prueba` y `casillas`
 // cuando existen) y del pensum. Esta evaluación es solo para imprimir y calificar en papel:
 // nunca guarda ni publica notas en la plataforma.
-import type { ContenidoTemaAdaptado, ItemPruebaAdaptado } from './adaptadorTema';
+import type { ContenidoTemaAdaptado, EjercicioRepasoTema, ItemPruebaAdaptado } from './adaptadorTema';
 import { silabas } from './ejercicios';
 import { normalizarGrado } from './estiloFicha';
 import { buscarDibujoParaPalabra, DIBUJOS_OBJETOS } from './generador';
@@ -291,7 +291,18 @@ function convertirItemPrueba(
   contexto: ContextoTema,
   iconoAsignado?: string,
 ): PreguntaEvalOpcionMultiple | null {
-  const imagenes = imagenesDeOpciones(item);
+  let imagenes = imagenesDeOpciones(item);
+  // Un mismo dibujo en varias opciones no permite contestar: se muestra el texto o el número.
+  const indiceResp = Math.max(0, Math.min(item.opciones.length - 1, item.respuesta - 1));
+  if (esOralInicial) {
+    if (imagenes.filter((img) => img === imagenes[indiceResp]).length > 1) {
+      // Quien aún no lee puede reconocer un número, pero no una palabra: esa pregunta se omite.
+      if (!item.opciones.every((o) => /^[\d.,]+$/.test(o.palabra.trim()))) return null;
+      imagenes = imagenes.map(() => undefined);
+    }
+  } else if (new Set(imagenes.filter(Boolean)).size < imagenes.filter(Boolean).length) {
+    imagenes = imagenes.map(() => undefined);
+  }
   const opciones: OpcionMultipleEval[] = item.opciones.map((o, idx) => ({
     id: `ip-${item.numero}-o${idx}`,
     etiqueta: o.palabra,
@@ -336,14 +347,17 @@ function convertirItemPrueba(
   const mEncierra = /^encierra\s+(?:el|la|los|las)?\s*[:«"]?(.+?)["»]?\.?$/i.exec(objLimpio);
   if (mEncierra) {
     enunciadoDibujo = `Marca el dibujo que corresponde a «${mEncierra[1].trim()}».`;
-  } else if (!/[.!?]$/.test(enunciadoDibujo)) {
+  } else if (!/[.!?:]$/.test(enunciadoDibujo)) {
     enunciadoDibujo = `${enunciadoDibujo}.`;
   }
 
   // Construye un enunciado seguro para el caso sin dibujos (nunca contiene la palabra respuesta).
   let enunciadoSinDibujo: string | undefined;
   if (!fugaRespuesta) {
-    enunciadoSinDibujo = enunciadoDibujo;
+    // Sin dibujos se conserva la instrucción original: «Encierra el número mayor» pasa a «Marca el número mayor».
+    enunciadoSinDibujo = mEncierra
+      ? `${objLimpio.replace(/^encierra/i, 'Marca').replace(/\.$/, '')}.`
+      : enunciadoDibujo;
   } else if (contexto.materia === 'Inglés') {
     const tradEs = buscarTraduccionEnTema(contexto, respuestaEtiq);
     if (tradEs && !contieneRespuestaEnTexto(tradEs, respuestaEtiq)) {
@@ -404,10 +418,13 @@ function construirOpcionMultipleVisualOral(
   const objetivo = candidatos[0];
   if (!objetivo) return null;
 
+  const dibujosUsados = new Set([objetivo.imagen]);
   const distractores = barajar(
     visuales.filter((v) => normalizar(v.etiqueta) !== normalizar(objetivo.etiqueta)),
     azar,
-  ).slice(0, 2);
+  )
+    .filter((v) => !dibujosUsados.has(v.imagen) && Boolean(dibujosUsados.add(v.imagen)))
+    .slice(0, 2);
   if (distractores.length < 2) return null;
 
   objetivosUsados.add(normalizar(objetivo.etiqueta));
@@ -596,6 +613,7 @@ function construirUnir(
   indiceExtra: number,
   azar: () => number,
   firmasUsadas: Set<string>,
+  repaso: EjercicioRepasoTema[] = [],
 ): PreguntaEvalUnir | null {
   const cantidad = 4;
   const esEspacial = esTemaEspacialOMedida(contexto);
@@ -604,7 +622,20 @@ function construirUnir(
   let consigna = 'Une con una línea cada pareja que corresponda.';
   const pares: ParUnirEval[] = [];
 
-  if (contexto.materia === 'Matemáticas') {
+  // Con repaso del tema las parejas salen de él: nunca se rellena con ejercicios de otra cosa.
+  const delRepaso = contexto.materia === 'Inglés' ? [] : repaso.filter((e) => e.tipo === 'unir' && e.parejas);
+  if (delRepaso.length > 0) {
+    const ejercicio = delRepaso.find((e) => !firmasUsadas.has(`rp-${e.id}`));
+    if (!ejercicio) return null;
+    firmasUsadas.add(`rp-${ejercicio.id}`);
+    consigna = ejercicio.pregunta;
+    const vistas = new Set<string>();
+    for (const p of barajar(ejercicio.parejas ?? [], azar)) {
+      if (pares.length >= cantidad || !p.a || !p.b || vistas.has(normalizar(p.b))) continue;
+      vistas.add(normalizar(p.b));
+      pares.push({ id: `u-${numero}-${pares.length}`, izq: p.a, der: p.b });
+    }
+  } else if (contexto.materia === 'Matemáticas') {
     if (esEspacial) {
       if (indiceExtra >= 1) return null;
       consigna = 'Une cada palabra de posición con su contrario.';
@@ -763,6 +794,7 @@ function construirCompletar(
   indiceExtra: number,
   azar: () => number,
   firmasUsadas: Set<string>,
+  repaso: EjercicioRepasoTema[] = [],
 ): PreguntaEvalCompletar | null {
   const esEspacial = esTemaEspacialOMedida(contexto);
   const nivel = normalizarGrado(contexto.grado, contexto.gradoNombre);
@@ -770,7 +802,29 @@ function construirCompletar(
   let consigna = 'Completa los espacios en blanco.';
   let usarBanco = nivel <= 2;
 
-  if (contexto.materia === 'Matemáticas') {
+  const delRepaso = contexto.materia === 'Inglés'
+    ? []
+    : repaso.filter((e) => (e.tipo === 'completar' || e.tipo === 'escoger') && e.opciones?.[e.correcta ?? -1]);
+  if (delRepaso.length > 0) {
+    // Primero las frases con hueco y sin dibujo; si no alcanzan, preguntas sin dibujo con la respuesta en blanco.
+    const orden = (e: EjercicioRepasoTema) =>
+      (e.frase?.includes('___') ? 0 : 2) + (e.dibujos?.length ? 1 : 0);
+    const libres = barajar(delRepaso.filter((e) => !firmasUsadas.has(`rp-${e.id}`)), azar)
+      .filter((e) => e.frase?.includes('___') || !e.dibujos?.length)
+      .sort((a, b) => orden(a) - orden(b));
+    // Si alcanza, se deja una pregunta sin usar para el verdadero o falso.
+    libres.splice(Math.min(3, Math.max(2, libres.length - 1)));
+    // Con una sola palabra en el banco la respuesta queda regalada.
+    if (libres.length < 2) return null;
+    consigna = 'Completa cada espacio usando el banco.';
+    for (const e of libres) {
+      firmasUsadas.add(`rp-${e.id}`);
+      const enunciado = [e.pregunta, e.frase].filter(Boolean).join(' ');
+      const [antes, ...resto] = (e.frase?.includes('___') ? e.frase : `${enunciado} ___`).split('___');
+      items.push({ antes, faltante: e.opciones![e.correcta!].texto, despues: resto.join('___') });
+    }
+    usarBanco = true;
+  } else if (contexto.materia === 'Matemáticas') {
     if (esEspacial) {
       const disponibles = barajar(OPUESTOS_ESPACIALES, azar).filter(
         ([a]) => !firmasUsadas.has(`cp-esp-${a}`),
@@ -895,6 +949,7 @@ function construirVerdaderoFalso(
   indiceExtra: number,
   azar: () => number,
   firmasUsadas: Set<string>,
+  repaso: EjercicioRepasoTema[] = [],
 ): PreguntaEvalVerdaderoFalso | null {
   const esEspacial = esTemaEspacialOMedida(contexto);
   const esVerdadero = (indiceExtra + Math.floor(azar() * 2)) % 2 === 0;
@@ -905,7 +960,25 @@ function construirVerdaderoFalso(
   let dibujoRuta: string | undefined;
   let firma = '';
 
-  if (contexto.materia === 'Matemáticas') {
+  // Las preguntas con dibujo se dejan fuera: la afirmación debe entenderse sola.
+  const delRepaso = contexto.materia === 'Inglés'
+    ? []
+    : repaso.filter(
+        (e) => (e.tipo === 'escoger' || e.tipo === 'completar') && !e.dibujos?.length && (e.opciones?.length ?? 0) > 1,
+      );
+  if (delRepaso.length > 0) {
+    const libres = delRepaso.filter((e) => !firmasUsadas.has(`rp-${e.id}`));
+    if (libres.length === 0) return null;
+    const e = libres[Math.floor(azar() * libres.length)];
+    const correcta = e.opciones![e.correcta ?? 0].texto;
+    const otras = e.opciones!.filter((_, i) => i !== (e.correcta ?? 0));
+    const texto = esVerdadero ? correcta : otras[Math.floor(azar() * otras.length)].texto;
+    const enunciado = [e.pregunta, e.frase].filter(Boolean).join(' ');
+    afirmacion = enunciado.includes('___')
+      ? `${enunciado.replace('___', texto)}`
+      : `${enunciado} Respuesta: ${texto.replace(/[.]$/, '')}.`;
+    firma = `rp-${e.id}`;
+  } else if (contexto.materia === 'Matemáticas') {
     if (esEspacial) {
       const par = OPUESTOS_ESPACIALES.find(([a]) => !firmasUsadas.has(`vf-esp-${a}`));
       if (!par) return null;
@@ -956,8 +1029,8 @@ function construirVerdaderoFalso(
     const otra = FORMAS_ARTISTICA[(idx + 1) % FORMAS_ARTISTICA.length];
     firma = `vf-art-${f.nombre}`;
     afirmacion = esVerdadero
-      ? `El ${f.nombre} es ${f.pista}.`
-      : `El ${f.nombre} es ${otra.pista}.`;
+      ? `${capitalizar(f.nombre)}: ${f.pista}.`
+      : `${capitalizar(f.nombre)}: ${otra.pista}.`;
   }
 
   firmasUsadas.add(firma);
@@ -1358,11 +1431,11 @@ export function generarEvaluacion(
       if (tipo === 'opcion-multiple') {
         construida = construirOpcionMultiple(contexto, num, idxTipo, azar, firmasUsadas);
       } else if (tipo === 'unir') {
-        construida = construirUnir(contexto, num, idxTipo, azar, firmasUsadas);
+        construida = construirUnir(contexto, num, idxTipo, azar, firmasUsadas, adaptado.repaso);
       } else if (tipo === 'completar') {
-        construida = construirCompletar(contexto, num, idxTipo, azar, firmasUsadas);
+        construida = construirCompletar(contexto, num, idxTipo, azar, firmasUsadas, adaptado.repaso);
       } else if (tipo === 'verdadero-falso') {
-        construida = construirVerdaderoFalso(contexto, num, idxTipo, azar, firmasUsadas);
+        construida = construirVerdaderoFalso(contexto, num, idxTipo, azar, firmasUsadas, adaptado.repaso);
       } else {
         construida = construirRespuestaCorta(contexto, num, idxTipo, false);
       }

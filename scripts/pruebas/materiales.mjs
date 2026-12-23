@@ -141,7 +141,7 @@ try {
     }
     await p.goto(url('/docente/temas/colores/colores-ficha-1'));
     await p.waitForSelector('.mat-pantalla h1');
-    comprobar((await p.locator('.mat-pantalla [data-hueco]').count()) === 0 && (await p.locator('.mat-pantalla img[src*="contorno-"]').count()) === 5, 'ficha 1 de colores: los 5 contornos para colorear, sin hueco');
+    comprobar((await p.locator('.mat-pantalla [data-hueco]').count()) === 0 && (await p.locator('.mat-pantalla img').evaluateAll((l) => l.filter((i) => /objetos\/(globo|camiseta|flor|pez|casa)\.webp$/.test(i.src)).length)) === 5, 'ficha 1 de colores: los 5 contornos para colorear, sin hueco');
     await foto(p, 'ficha-colores-1-390');
     comprobar((await menorToque(p, '.mat-acciones .boton, .mat-oir')) >= 48, 'botones de la ficha de 48 px o más');
 

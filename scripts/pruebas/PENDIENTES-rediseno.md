@@ -10,3 +10,6 @@ Cambios de nombre conocidos: «Crear mi primer grupo» → «Crea tu primer grup
 ## Al día el 17 dic (noche)
 Ya pasan: `panel-hoy`, `mi-dia`, `plan-grupo`, `calendario`, `docente`, `rutas`, `adultos` y `accesibilidad-adultos`. Siguen con selectores viejos: `sala` (busca `.sala-juego`, que ahora es de la pantalla de jugar), `biblioteca`, `informe`, `materiales`, `docente-cartillas`, `tareas-docente` y `armador`; y los juegos `saltar`, `goma`, `plataformas`, `contar-ordenar` y `escoger`.
 Hallazgo: en celular (<1024 px) Mi mes no ofrece poner fecha a una planeación «Sin fecha» (solo está en la vista ancha).
+
+## Al día el 23 dic
+Las 14 que quedaban en la lista ya pasan: `sala`, `biblioteca`, `informe`, `materiales`, `docente-cartillas`, `tareas-docente`, `armador`, `calendario`, `panel-hoy`, `saltar`, `goma`, `plataformas`, `contar-ordenar` y `escoger`. El hallazgo de Mi mes en celular está resuelto: «Sin fecha» abre una hoja lateral y `calendario` lo comprueba a 390 px. `contar-ordenar` puede agotar la espera si corre junto con otras cuatro; sola pasa.

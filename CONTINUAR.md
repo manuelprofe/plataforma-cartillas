@@ -7,7 +7,7 @@ terminado vive en git, no aquí. Las reglas permanentes están en `CLAUDE.md`.
 ## 23 dic: pendientes, todo en local y sin publicar (rama `claude/pendientes-23-dic`)
 - **Fichas, aquí:** las evaluaciones arman unir, completar y verdadero o falso con el repaso del tema (el repaso sigue marcado como borrador, sujeto a revisión docente); si el dibujo de las opciones se repite, sale el número o el texto; los temas con 2 o más palabras propias ya no se rellenan con palabras ajenas. Unido en la rama local `claude/union-fichas-23-dic` con el arreglo dd641f7 (números escritos igual y hojas llenas), que sí está publicado. En la unión pasan `fichas.mjs`, `kit-semana.mjs` y `fichas-hoja.mjs`.
 - **Siguen cortas (a propósito):** 5 evaluaciones completas de temas con 3 a 5 palabras (matemáticas 0 `cuantos`; inglés 0 `saludo`, `colores`, `numeros`; inglés 1 `rutina`).
-- **Taller de Cuadrito:** corregido en el repo 3D (misma rama, commit 360e328). Al publicar hay que reconstruir `public/mundo`.
+- **Taller de Cuadrito:** corregido en el repo 3D (commit 360e328) y ya incluido en `public/mundo` de la rama local `claude/union-fichas-23-dic` (7d5444a). Pasan `puente-3d`, `entrada-mundo`, `golf-tienda-repaso` y `banco-3d`. Falta el permiso de Manuel para publicar.
 - **Docente** (panel, avisos, cierre de clase y proyectar): ya estaba publicado y sus pruebas pasan; no se cambió.
 - **Videos:** `fabrica-videos/fabrica/generador.py` y la skill mejorada en `fabrica-videos/skill-videos` (falta guardarla en la cuenta).
 

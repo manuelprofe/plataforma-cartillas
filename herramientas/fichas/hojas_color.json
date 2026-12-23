@@ -355,5 +355,33 @@
   "fichas/dibujos/objetos/hamburguesa.webp",
   "fichas/dibujos/materiales/engranaje.webp",
   "fichas/dibujos/objetos/rompecabezas.webp"
+ ],
+ "27": [
+  "fichas/dibujos/materiales/mano-que-senala.webp",
+  "fichas/dibujos/materiales/nina-y-nino.webp",
+  "fichas/dibujos/materiales/voltereta.webp",
+  "fichas/dibujos/materiales/partitura.webp",
+  "fichas/dibujos/materiales/medica.webp",
+  "fichas/dibujos/materiales/grifo-con-vaso.webp",
+  "fichas/dibujos/materiales/escarapela.webp",
+  "fichas/dibujos/materiales/mono-sin-ver.webp",
+  "fichas/dibujos/materiales/via-de-tren.webp",
+  "fichas/dibujos/materiales/munecas-rusas.webp",
+  "fichas/dibujos/materiales/celebrar.webp",
+  "fichas/dibujos/materiales/estornudar.webp"
+ ],
+ "28": [
+  "fichas/dibujos/materiales/hacha.webp",
+  "fichas/dibujos/materiales/crema-corporal.webp",
+  "fichas/dibujos/materiales/podio.webp",
+  "fichas/dibujos/materiales/ballena-azul.webp",
+  "fichas/dibujos/materiales/fuegos-artificiales.webp",
+  "fichas/dibujos/materiales/perro-caliente.webp",
+  "fichas/dibujos/materiales/nudo.webp",
+  "fichas/dibujos/materiales/urna-de-votacion.webp",
+  "fichas/dibujos/materiales/periodico-enrollado.webp",
+  "fichas/dibujos/materiales/candado-cerrado.webp",
+  "fichas/dibujos/materiales/trompeta.webp",
+  "fichas/dibujos/materiales/reloj-de-arena.webp"
  ]
 }

@@ -16,6 +16,8 @@ HOJAS = {
  '11': 'apreton-de-manos pedir-disculpas decir-que-no nube-de-pensamiento internet lista-de-chequeo grafico-que-sube grafico-que-baja hombre-bailando confeti sombrero-de-copa agacharse',
  '12': 'con-curita con-tapabocas mareado reirse bostezar preocuparse no-se pulgar-abajo cadena vaso-con-pitillo hierba edificio-moderno',
  '13': 'escribir dos-dedos engranaje cronometro carpeta carpa-de-circo meditar estetoscopio noche carretera baloncesto pollito-naciendo',
+ '14': 'mano-que-senala nina-y-nino voltereta partitura medica grifo-con-vaso escarapela mono-sin-ver via-de-tren munecas-rusas celebrar estornudar',
+ '15': 'hacha crema-corporal podio ballena-azul fuegos-artificiales perro-caliente nudo urna-de-votacion periodico-enrollado candado-cerrado trompeta reloj-de-arena',
 }
 destino = pathlib.Path('public/fichas/dibujos/materiales'); destino.mkdir(parents=True, exist_ok=True)
 for h, ids in HOJAS.items():

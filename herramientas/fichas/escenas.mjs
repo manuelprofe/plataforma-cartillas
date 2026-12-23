@@ -70,6 +70,7 @@ const S = {
   '1f4a5': `<path d="M50 3l9 23 19-15-4 24 24 1-19 15 17 17-24 1 5 24-21-14-13 20-6-23-25 9 10-23L2 53l21-11L9 20l25 6z" fill="${C.rojo}"/><path d="M50 28l5 13 13-4-6 13 11 8-14 2-3 14-9-11-13 5 5-13-10-9 14-2z" fill="${C.amarillo}"/>`,
   '1f4a8': `<path d="M10 40h44q14 0 13-12-2-10-12-9-8 1-8 8M10 54h64q16 0 16 14-2 12-14 11-8-2-7-9M10 68h30q12 0 11 11-2 9-11 8" fill="none" stroke="${T}" stroke-width="8"/><path d="M10 40h44q14 0 13-12-2-10-12-9-8 1-8 8M10 54h64q16 0 16 14-2 12-14 11-8-2-7-9M10 68h30q12 0 11 11-2 9-11 8" fill="none" stroke="${C.cielo}" stroke-width="4"/>`,
   '1f9ca': `<path d="M50 8l38 18v46L50 92 12 72V26z" fill="${C.cielo}"/><path d="M12 26l38 18 38-18L50 8z" fill="#e4f5fd"/><path d="M50 44v48" /><path d="M22 42v14M78 40v20" stroke="#fff" stroke-width="5"/>`,
+  '1f610': carita(C.amarillo, ojos + '<path d="M34 70h32" fill="none" stroke-width="5"/>'),
   '1f641': carita(C.amarillo, ojos + '<path d="M34 74q16-15 32 0" fill="none" stroke-width="5"/>'), '1f61e': carita(C.amarillo, '<path d="M24 40q9 9 20 3M76 40q-9 9-20 3M36 74q14-13 28 0" fill="none" stroke-width="5"/>'),
   '1f922': carita(C.hoja, '<path d="M24 40l16-7M76 40l-16-7" stroke-width="5"/><circle cx="35" cy="48" r="4.500" fill="#14100e"/><circle cx="65" cy="48" r="4.500" fill="#14100e"/><path d="M30 72q7-9 13 0t14 0 13 0" fill="none" stroke-width="5"/>'),
   '1f929': carita(C.amarillo, estrella(32, 38, 17, C.naranja) + estrella(68, 38, 17, C.naranja) + `<path d="M26 60h48q-4 24-24 24T26 60z" fill="${C.boca}"/><path d="M29 60h42l-2 8H31z" fill="#fff"/>`), '1f612': carita(C.amarillo, '<path d="M22 38h20M58 38h20M36 72q14-9 28-2" fill="none" stroke-width="5"/><circle cx="37" cy="45" r="4.500" fill="#14100e"/><circle cx="73" cy="45" r="4.500" fill="#14100e"/>'),
@@ -112,6 +113,8 @@ for (const k of archivos.keys()) {
     dibujos[k] = cabeza('0 0 36 36', 0.5) + armado;
   }
 }
+// La mano que señala, girada: arriba, abajo y a la izquierda.
+for (const [k, giro] of [['1f446', 'rotate(-90 18 18)'], ['1f447', 'rotate(90 18 18)'], ['1f448', 'matrix(-1 0 0 1 36 0)']]) dibujos[k] = `${cabeza('0 0 36 36', 0.5)}<image width="36" height="36" transform="${giro}" href="${b64(`${DIR}/mano-que-senala.webp`, 'image/webp')}"/></svg>`;
 const nav = await chromium.launch();
 const pagina = await nav.newPage({ viewport: { width: 480, height: 480 } });
 await pagina.setContent(`<style>@font-face{font-family:Outfit;font-weight:800;src:url(${fuente})}body{margin:0;background:transparent}svg{display:block}</style><b style="font-family:Outfit;font-weight:800">1</b><div id="d"></div>`);

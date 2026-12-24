@@ -57,3 +57,12 @@ Todo en la rama local, comprobado antes y después. «R» = lo encontró `script
 
 ## Después de la auditoría (pedido de Manuel, 24 dic)
 - Optimizar la skill de videos: más calidad, menos tiempo de render y animación más fluida. Mirar primero qué usa la sesión «Tareas pendientes del proyecto» para no cambiarle nada antes de las 5:57 p. m.
+
+## Pedidos del 24 de diciembre que se sumaron a la auditoría
+
+- **Apartado Estudiante (mensaje 4):** faltan los repasos tipo Duolingo y más actividades que el docente pueda asignar, como rompecabezas, gráficas, colorear guiado y música con instrumentos.
+- **Juegos (mensaje 5):** todos deben sentirse más como el rally, que además recibe pistas nuevas.
+- **Orden (mensaje 6):** primero el rally.
+- **Aspecto (mensajes 7 y 8):** jugabilidad, interfaz y estilo, con apoyo de Gemini (cuenta del proyecto), Blender, Canva o diseño a mano.
+
+El trabajo del rally va en `Documentos\wt-consola`, rama `claude/consola-24-dic` del mundo 3D, que sale de `claude/pendientes-23-dic` y no está publicada.

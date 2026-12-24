@@ -66,3 +66,25 @@ Todo en la rama local, comprobado antes y después. «R» = lo encontró `script
 - **Aspecto (mensajes 7 y 8):** jugabilidad, interfaz y estilo, con apoyo de Gemini (cuenta del proyecto), Blender, Canva o diseño a mano.
 
 El trabajo del rally va en `Documentos\wt-consola`, rama `claude/consola-24-dic` del mundo 3D, que sale de `claude/pendientes-23-dic` y no está publicada.
+- **Enfoque pedagógico (mensaje 9):** enganchar a niños de 5 a 12 años, enseñando con ejemplos de la vida diaria que se puedan comprobar y que lleven a pensar con lógica y espíritu crítico, y no con mundos ficticios.
+- **Personaje (mensaje 10):** evaluar si sigue la pelota, porque el rebote aburre o marea.
+- **Permiso (mensaje 11):** se puede rediseñar todo, tanto lo visual como la jugabilidad, pensando como niño y como docente.
+
+## Guía de trabajo (24 dic, 1:45 p. m.)
+
+Manuel aprobó la revisión 2 del rally (respuestas colgadas del puente y pistas de Colombia) y fijó este orden. Un bloque a la vez, sin publicar, sin tocar la base de datos, sin gastar y sin borrar en GitHub.
+
+1. **Rally, cierre:** carros nuevos, estela y sonido del derrape, ambiente por pista. Después, tres arreglos suyos:
+   - Tarjetas del puente: la misma letra grande en las tres, texto corto y fondo menos transparente.
+   - Faro del Catatumbo: en modo tranquilo, rayos sin destellos ni parpadeo.
+   - Botón «¡Súper!»: que se note cuándo está listo con algo más que el color.
+   - De la revisión 1: círculos claros de la pista, árboles cercanos oscuros y de caras duras, hongo rojo y pinos del bosque, frailejones y roca en el nevado, arcos de formas distintas, flechas de curva en celular vertical, moneda sin estrella.
+   - Dos muestras para la pelota (rodando sin rebotar y en patineta) para que Manuel escoja; no cambiarla antes en todo el juego.
+2. **Textos por NotebookLM:** primero `docs/pedagogia/vision-pedagogica.md` y la séptima pregunta del prompt, luego español de 3.° con unos 6 ejemplos de antes y después. Solo contenidos y documentos del MEN, nunca datos de personas. NotebookLM propone y aquí se comprueba.
+3. **Docente.** 4. **Coordinador.** 5. **Administrador:** tablero con número, comparación, meta y decisión; la primera vista responde «cómo crecer y avanzar el proyecto»; sin nombres de niños ni grupos muy pequeños. 6. **Familias.**
+7. Las demás pistas y juegos. 8. Apartado Estudiante. 9. Lo que falte de la auditoría, la skill de videos y, de último, la copia semanal de la base (solo preparada: en el PC de Manuel, fuera de GitHub; la clave la escribe él).
+
+**Un bloque está terminado si** no quedan fallas sin anotar, se entiende sin explicación, funciona en celular, con poca señal y con datos vacíos, ningún rol ve lo que no le toca, la persona logra lo que vino a hacer a la primera, un error dice qué hacer sin culpar ni perder lo escrito, y pasan las pruebas.
+
+**Imprescindible para las pruebas con profes:** entrar, crear grupo, dar clase, ficha, tarea, que el niño juegue y que la familia lo vea, sin fallas ni pérdida de datos.
+**Puede venir después:** las demás pistas y juegos.

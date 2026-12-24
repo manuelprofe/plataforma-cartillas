@@ -16,7 +16,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 1. Mosaicos de colores
     {
         "id": "mosaicos", "unidad": "u1", "nombre": "Mosaicos de colores", "titulo": "Mosaicos, teselaciones y patrones de color en mi plano",
-        "objetivo": "que el niño diseñe mosaicos bidimensionales en el Taller de Cuadrito o en papel, encajando cuadrados y triángulos para recubrir la superficie sin huecos y aplicando reglas de color.",
+        "objetivo": "que el niño diseñe mosaicos bidimensionales en papel, encajando cuadrados y triángulos para recubrir la superficie sin huecos y aplicando reglas de color.",
         "palabras": [
             ("mosaico", "iconos/1f5bc.svg", "Composición formada por pequeñas piezas encajadas"),
             ("teselación", "iconos/cuadrado.svg", "Recubrimiento del plano con figuras sin dejar espacios vacíos"),

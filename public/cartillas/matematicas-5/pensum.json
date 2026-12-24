@@ -5,8 +5,8 @@
  "gradoNombre": "5.°",
  "guia": "Cuadrito",
  "titulo": "El cuaderno de Cuadrito · 5.°",
- "fuente": "Contenidos programáticos de Matemáticas · Versión 1 · 24 de noviembre de 2026",
- "proposito": "cerrar la primaria con números naturales y racionales bien comprendidos, potenciación, proporcionalidad, área y volumen, plano cartesiano y estadística con media y mediana, puesto que cierra el grupo de grados 4.°–5.° de los Estándares y es grado evaluado por Saber 5.°.",
+ "fuente": "Contenidos programáticos de Matemáticas · Versión 2 · 24 de diciembre de 2026",
+ "proposito": "cerrar la primaria con números naturales y racionales bien comprendidos, potenciación, proporcionalidad, área y volumen, plano cartesiano y estadística con media y mediana, con lo que se cierra el grupo de grados 4.°–5.° de los Estándares en uno de los grados de la evaluación formativa nacional «Quiero Ser, Quiero Saber».",
  "dba": [
   {
    "id": "1",
@@ -46,7 +46,7 @@
   },
   {
    "id": "10",
-   "texto": "Formula preguntas que requieren comparar dos grupos de datos, para lo cual recolecta, organiza y usa tablas de frecuencia, gráficos de barras, circulares, de línea, entre otros, y luego analiza la información presentada y comunica los resultados."
+   "texto": "Formula preguntas que requieren comparar dos grupos de datos, para lo cual recolecta, organiza y usa tablas de frecuencia, gráficos de barras, circulares, de línea, entre otros. Analiza la información presentada y comunica los resultados."
   },
   {
    "id": "11",
@@ -86,8 +86,26 @@
     "descompone un número en factores primos",
     "usa MCM y MCD para resolver problemas"
    ],
-   "juegos": "escucha-atrapa (\"atrapa los primos\"); memoria (potencia ↔ valor); di-brilla.",
-   "analogo": "criba de Eratóstenes en tabla del 100; cubos de cartulina."
+   "actividades": "Escuchar y escoger (\"escoge los primos\"); unir parejas (potencia ↔ valor); decir en voz alta.",
+   "analogo": "criba de Eratóstenes en tabla del 100; cubos de cartulina.",
+   "factores": [
+    {
+     "id": "N8",
+     "nombre": "Pensamiento numérico",
+     "texto": "Identifico la potenciación y la radicación en contextos matemáticos y no matemáticos."
+    },
+    {
+     "id": "N12",
+     "nombre": "Pensamiento numérico",
+     "texto": "Justifico regularidades y propiedades de los números, sus relaciones y operaciones."
+    }
+   ],
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "reconoce qué le cuesta y pide apoyo a tiempo"
+   }
   },
   {
    "id": "u2",
@@ -116,8 +134,26 @@
     "justifica estrategias con propiedades",
     "verifica si un resultado es razonable"
    ],
-   "juegos": "ordenar (pasos de una operación combinada); [plantilla nueva: completar la operación].",
-   "analogo": "fichas de problemas tipo Saber."
+   "actividades": "Ordenar (pasos de una operación combinada).",
+   "analogo": "fichas con problemas de la vida diaria que piden varias operaciones.",
+   "factores": [
+    {
+     "id": "N5",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas cuya estrategia de solución requiera de las relaciones y propiedades de los números naturales y sus operaciones."
+    },
+    {
+     "id": "N11",
+     "nombre": "Pensamiento numérico",
+     "texto": "Identifico, en el contexto de una situación, la necesidad de un cálculo exacto o aproximado y lo razonable de los resultados obtenidos."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "estima primero y decide si el resultado tiene sentido"
+   }
   },
   {
    "id": "u3",
@@ -146,8 +182,26 @@
     "opera con fracciones y decimales en problemas",
     "pasa de fracción a decimal"
    ],
-   "juegos": "ordenar; memoria (fracción ↔ decimal); [plantilla nueva: recta numérica].",
-   "analogo": "tiras de fracciones; recibos con decimales."
+   "actividades": "Ordenar; unir parejas (fracción ↔ decimal).",
+   "analogo": "tiras de fracciones; recibos con decimales.",
+   "factores": [
+    {
+     "id": "N1",
+     "nombre": "Pensamiento numérico",
+     "texto": "Interpreto las fracciones en diferentes contextos: situaciones de medición, relaciones parte todo, cociente, razones y proporciones."
+    },
+    {
+     "id": "N3",
+     "nombre": "Pensamiento numérico",
+     "texto": "Utilizo la notación decimal para expresar fracciones en diferentes contextos y relaciono estas dos notaciones con la de los porcentajes."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "arma un presupuesto pequeño y ajusta lo que no alcanza"
+   }
   },
   {
    "id": "u4",
@@ -178,8 +232,31 @@
     "usa escalas en planos",
     "reconoce cuándo una relación no es proporcional"
    ],
-   "juegos": "memoria (cantidad ↔ precio); [plantilla nueva: completar la operación].",
-   "analogo": "recetas para el curso; plano del colegio a escala."
+   "actividades": "Unir parejas (cantidad ↔ precio).",
+   "analogo": "recetas para el curso; plano del colegio a escala.",
+   "factores": [
+    {
+     "id": "N7",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas en situaciones de proporcionalidad directa, inversa y producto de medidas."
+    },
+    {
+     "id": "N9",
+     "nombre": "Pensamiento numérico",
+     "texto": "Modelo situaciones de dependencia mediante la proporcionalidad directa e inversa."
+    },
+    {
+     "id": "V3",
+     "nombre": "Pensamiento variacional",
+     "texto": "Represento y relaciono patrones numéricos con tablas y reglas verbales."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "reparte en proporción a lo que cada uno necesita o aportó"
+   }
   },
   {
    "id": "u5",
@@ -208,8 +285,26 @@
     "explica que cambiar el perímetro no siempre cambia el área",
     "calcula el volumen de una caja con cubos y con medidas"
    ],
-   "juegos": "escucha-toca (\"toca la de mayor volumen\"); [plantillas nuevas: cuadrícula y plano, medir y comparar].",
-   "analogo": "cajas de cartón, cubos de 1 cm."
+   "actividades": "Escuchar y tocar (\"toca la de mayor volumen\").",
+   "analogo": "cajas de cartón, cubos de 1 cm.",
+   "factores": [
+    {
+     "id": "M4",
+     "nombre": "Pensamiento métrico",
+     "texto": "Utilizo diferentes procedimientos de cálculo para hallar el área de la superficie exterior y el volumen de algunos cuerpos sólidos."
+    },
+    {
+     "id": "M7",
+     "nombre": "Pensamiento métrico",
+     "texto": "Describo y argumento relaciones entre el perímetro y el área de figuras diferentes, cuando se fija una de estas medidas."
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "calcula cuánto material hace falta para no desperdiciar"
+   }
   },
   {
    "id": "u6",
@@ -237,8 +332,26 @@
     "ubica y nombra puntos con coordenadas",
     "describe trayectorias en el plano"
    ],
-   "juegos": "escucha-toca (el punto dicho); memoria (cuerpo ↔ desarrollo); [plantilla nueva: cuadrícula y plano].",
-   "analogo": "batalla naval en papel cuadriculado."
+   "actividades": "Escuchar y tocar (el punto dicho); unir parejas (cuerpo ↔ desarrollo).",
+   "analogo": "batalla naval en papel cuadriculado.",
+   "factores": [
+    {
+     "id": "E1",
+     "nombre": "Pensamiento espacial",
+     "texto": "Comparo y clasifico objetos tridimensionales de acuerdo con componentes (caras, lados) y propiedades."
+    },
+    {
+     "id": "E4",
+     "nombre": "Pensamiento espacial",
+     "texto": "Utilizo sistemas de coordenadas para especificar localizaciones y describir relaciones espaciales."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "sigue y da instrucciones precisas en un trabajo de equipo"
+   }
   },
   {
    "id": "u7",
@@ -266,8 +379,26 @@
     "aplica y explora una operación inventada",
     "halla el valor desconocido en una igualdad"
    ],
-   "juegos": "ordenar (completar el patrón); [plantilla nueva: completar la operación].",
-   "analogo": "máquinas de entrada y salida en papel."
+   "actividades": "Ordenar (completar el patrón).",
+   "analogo": "máquinas de entrada y salida en papel.",
+   "factores": [
+    {
+     "id": "V1",
+     "nombre": "Pensamiento variacional",
+     "texto": "Describo e interpreto variaciones representadas en gráficos."
+    },
+    {
+     "id": "V3",
+     "nombre": "Pensamiento variacional",
+     "texto": "Represento y relaciono patrones numéricos con tablas y reglas verbales."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "compara dos planes y explica cuál escoge y por qué"
+   }
   },
   {
    "id": "u8",
@@ -300,8 +431,31 @@
     "enumera resultados posibles y asigna una probabilidad",
     "argumenta si un juego es justo"
    ],
-   "juegos": "escucha-toca (el gráfico que responde la pregunta); [plantilla nueva: gráfico vivo].",
-   "analogo": "ruletas, dados y encuesta comparando dos cursos."
+   "actividades": "Escuchar y tocar (el gráfico que responde la pregunta).",
+   "analogo": "ruletas, dados y encuesta comparando dos cursos.",
+   "factores": [
+    {
+     "id": "A1",
+     "nombre": "Pensamiento aleatorio",
+     "texto": "Represento datos usando tablas y gráficas (pictogramas, gráficas de barras, diagramas de líneas, diagramas circulares)."
+    },
+    {
+     "id": "A6",
+     "nombre": "Pensamiento aleatorio",
+     "texto": "Uso e interpreto la media (o promedio) y la mediana y comparo lo que indican."
+    },
+    {
+     "id": "A4",
+     "nombre": "Pensamiento aleatorio",
+     "texto": "Conjeturo y pongo a prueba predicciones acerca de la posibilidad de ocurrencia de eventos."
+    }
+   ],
+   "integral": {
+    "competencia": "Ciudadanía digital y mediática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "descubre cuándo una noticia usa mal un porcentaje"
+   }
   }
  ]
 }

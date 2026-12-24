@@ -54,4 +54,32 @@ for (const [id, conRepaso] of Object.entries(repasos)) {
   });
 }
 writeFileSync(`${RAIZ}/ruta.json`, JSON.stringify(ruta) + '\n');
+
+// juegos-unidad.json: lo que ya se puede jugar en cada unidad del pensum (repasos, juegos cortos y juegos 3D).
+const UNIDAD_3D = /^([UP])(\d+) · /;
+const mundo = existsSync('public/mundo/juegos3d.json') ? JSON.parse(readFileSync('public/mundo/juegos3d.json', 'utf8')).juegos : [];
+const porUnidad = {};
+let sinJuego = 0;
+for (const [id, conRepaso] of Object.entries(repasos)) {
+  const c = cartillas.find((x) => x.id === id);
+  const { materia, grado, unidades } = JSON.parse(readFileSync(`${RAIZ}/${id}/pensum.json`, 'utf8'));
+  const temas = JSON.parse(readFileSync(`${RAIZ}/${id}/materiales/indice.json`, 'utf8')).temas;
+  porUnidad[id] = {};
+  for (const u of unidades) {
+    const suyos = temas.filter((t) => t.unidad === u.id);
+    const cortos = new Set(suyos.flatMap((t) => (t.misiones ?? []).map((m) => m.id)));
+    const en3d = mundo.filter((j) => {
+      const m = UNIDAD_3D.exec(j.tema ?? '');
+      return m && j.tipo === 'mision' && j.materia === materia && j.grado === grado && `${m[1].toLowerCase()}${m[2]}` === u.id;
+    });
+    porUnidad[id][u.id] = {
+      repasos: suyos.filter((t) => conRepaso.includes(t.id)).map((t) => ({ id: t.id, nombre: t.nombre })),
+      juegos: (c?.juegos ?? []).filter((j) => cortos.has(j.id)).map((j) => ({ id: j.id, nombre: j.titulo })),
+      juegos3d: en3d.map((j) => ({ id: j.id, nombre: j.titulo })),
+    };
+    if (!porUnidad[id][u.id].repasos.length && !en3d.length) sinJuego++;
+  }
+}
+writeFileSync(`${RAIZ}/juegos-unidad.json`, JSON.stringify(porUnidad) + '\n');
+if (sinJuego) console.warn(`juegos-unidad.json: ${sinJuego} unidades sin nada para jugar`);
 console.log(`juegos.json: ${cartillas.length} cartillas, ${cartillas.reduce((n, c) => n + c.juegos.length, 0)} juegos`);

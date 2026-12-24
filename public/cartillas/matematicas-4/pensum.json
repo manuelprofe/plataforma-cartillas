@@ -5,7 +5,7 @@
  "gradoNombre": "4.°",
  "guia": "Cuadrito",
  "titulo": "El cuaderno de Cuadrito · 4.°",
- "fuente": "Contenidos programáticos de Matemáticas · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Matemáticas · Versión 2 · 24 de diciembre de 2026",
  "proposito": "operar con naturales grandes, comprender las fracciones en sus cuatro sentidos (parte-todo, cociente, razón y operador), pasar a los decimales, medir magnitudes nuevas (masa, capacidad, temperatura) y transformar figuras, según los Estándares 4.°–5.° (MEN, 2006).",
  "dba": [
   {
@@ -46,7 +46,7 @@
   },
   {
    "id": "10",
-   "texto": "Recopila y organiza datos en tablas de doble entrada y los representa en gráficos de barras agrupadas o gráficos de líneas, para dar respuesta a una pregunta planteada; además, interpreta la información y comunica sus conclusiones."
+   "texto": "Recopila y organiza datos en tablas de doble entrada y los representa en gráficos de barras agrupadas o gráficos de líneas, para dar respuesta a una pregunta planteada. Interpreta la información y comunica sus conclusiones."
   },
   {
    "id": "11",
@@ -81,8 +81,26 @@
     "estima resultados antes de calcular",
     "resuelve problemas de varios pasos y verifica"
    ],
-   "juegos": "di-brilla (leer números grandes); ordenar; escucha-atrapa (el resultado estimado).",
-   "analogo": "facturas, datos de población del municipio."
+   "actividades": "Decir en voz alta (leer números grandes); ordenar; escuchar y escoger (el resultado estimado).",
+   "analogo": "facturas, datos de población del municipio.",
+   "factores": [
+    {
+     "id": "N4",
+     "nombre": "Pensamiento numérico",
+     "texto": "Justifico el valor de posición en el sistema de numeración decimal en relación con el conteo recurrente de unidades."
+    },
+    {
+     "id": "N5",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas cuya estrategia de solución requiera de las relaciones y propiedades de los números naturales y sus operaciones."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "escoge la operación y defiende su elección con razones"
+   }
   },
   {
    "id": "u2",
@@ -111,8 +129,26 @@
     "aplica criterios de divisibilidad",
     "describe la regla de una secuencia y predice el término 10 o 20"
    ],
-   "juegos": "escucha-atrapa (\"atrapa los múltiplos de 3\"); ordenar (completar la secuencia).",
-   "analogo": "tabla del 100 para colorear múltiplos."
+   "actividades": "Escuchar y escoger (\"escoge los múltiplos de 3\"); ordenar (completar la secuencia).",
+   "analogo": "tabla del 100 para colorear múltiplos.",
+   "factores": [
+    {
+     "id": "N12",
+     "nombre": "Pensamiento numérico",
+     "texto": "Justifico regularidades y propiedades de los números, sus relaciones y operaciones."
+    },
+    {
+     "id": "V2",
+     "nombre": "Pensamiento variacional",
+     "texto": "Predigo patrones de variación en una secuencia numérica, geométrica o gráfica."
+    }
+   ],
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "insiste con otra estrategia cuando la primera no le sirve"
+   }
   },
   {
    "id": "u3",
@@ -138,8 +174,26 @@
     "calcula la fracción de una cantidad",
     "representa una fracción en figuras, colecciones y la recta"
    ],
-   "juegos": "contar-toca (\"toca 2/3 de las fichas\"); memoria (fracción ↔ situación); [plantillas nuevas: partir y pintar, recta numérica].",
-   "analogo": "regletas, tiras de fracciones."
+   "actividades": "Contar y tocar (\"toca 2/3 de las fichas\"); unir parejas (fracción ↔ situación).",
+   "analogo": "regletas, tiras de fracciones.",
+   "factores": [
+    {
+     "id": "N1",
+     "nombre": "Pensamiento numérico",
+     "texto": "Interpreto las fracciones en diferentes contextos: situaciones de medición, relaciones parte todo, cociente, razones y proporciones."
+    },
+    {
+     "id": "N2",
+     "nombre": "Pensamiento numérico",
+     "texto": "Identifico y uso medidas relativas en distintos contextos."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "usa fracciones para mostrar si un reparto fue justo"
+   }
   },
   {
    "id": "u4",
@@ -166,8 +220,26 @@
     "justifica cuál fracción es mayor",
     "suma y resta fracciones en problemas"
    ],
-   "juegos": "ordenar (fracciones de menor a mayor); memoria (fracciones equivalentes).",
-   "analogo": "tiras de fracciones, dominó de equivalencias."
+   "actividades": "Ordenar (fracciones de menor a mayor); unir parejas (fracciones equivalentes).",
+   "analogo": "tiras de fracciones, dominó de equivalencias.",
+   "factores": [
+    {
+     "id": "N1",
+     "nombre": "Pensamiento numérico",
+     "texto": "Interpreto las fracciones en diferentes contextos: situaciones de medición, relaciones parte todo, cociente, razones y proporciones."
+    },
+    {
+     "id": "N6",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas en situaciones aditivas de composición, transformación, comparación e igualación."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "discute una respuesta con razones y escucha las del otro"
+   }
   },
   {
    "id": "u5",
@@ -195,8 +267,26 @@
     "compara decimales",
     "suma y resta decimales en problemas de dinero y medida"
    ],
-   "juegos": "ordenar; memoria (fracción decimal ↔ decimal); [plantilla nueva: recta numérica].",
-   "analogo": "cuadrícula de 100; dinero didáctico."
+   "actividades": "Ordenar; unir parejas (fracción decimal ↔ decimal).",
+   "analogo": "cuadrícula de 100; dinero didáctico.",
+   "factores": [
+    {
+     "id": "N3",
+     "nombre": "Pensamiento numérico",
+     "texto": "Utilizo la notación decimal para expresar fracciones en diferentes contextos y relaciono estas dos notaciones con la de los porcentajes."
+    },
+    {
+     "id": "N10",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso diversas estrategias de cálculo y de estimación para resolver problemas en situaciones aditivas y multiplicativas."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "compara precios y decide qué compra le conviene a su familia"
+   }
   },
   {
    "id": "u6",
@@ -223,8 +313,26 @@
     "convierte entre unidades del sistema métrico",
     "calcula áreas y perímetros en problemas"
    ],
-   "juegos": "escucha-toca (el instrumento adecuado); memoria (equivalencias); [plantilla nueva: medir y comparar].",
-   "analogo": "receta de cocina con medidas; termómetro."
+   "actividades": "Escuchar y tocar (el instrumento adecuado); unir parejas (equivalencias).",
+   "analogo": "receta de cocina con medidas; termómetro.",
+   "factores": [
+    {
+     "id": "M2",
+     "nombre": "Pensamiento métrico",
+     "texto": "Selecciono unidades, tanto convencionales como estandarizadas, apropiadas para diferentes mediciones."
+    },
+    {
+     "id": "M7",
+     "nombre": "Pensamiento métrico",
+     "texto": "Describo y argumento relaciones entre el perímetro y el área de figuras diferentes, cuando se fija una de estas medidas."
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "mide lo que se gasta o se bota en el colegio y propone un cambio"
+   }
   },
   {
    "id": "u7",
@@ -254,8 +362,26 @@
     "aplica traslaciones, giros y simetrías a una figura",
     "amplía o reduce una figura en cuadrícula"
    ],
-   "juegos": "memoria (cuerpo ↔ desarrollo plano); escucha-toca (la figura simétrica); [plantilla nueva: cuadrícula y plano].",
-   "analogo": "armar cuerpos con desarrollos de cartulina; espejo para simetría."
+   "actividades": "Unir parejas (cuerpo ↔ desarrollo plano); escuchar y tocar (la figura simétrica).",
+   "analogo": "armar cuerpos con desarrollos de cartulina; espejo para simetría.",
+   "factores": [
+    {
+     "id": "E3",
+     "nombre": "Pensamiento espacial",
+     "texto": "Identifico, represento y utilizo ángulos en giros, aberturas, inclinaciones, figuras, puntas y esquinas en situaciones estáticas y dinámicas."
+    },
+    {
+     "id": "E7",
+     "nombre": "Pensamiento espacial",
+     "texto": "Conjeturo y verifico los resultados de aplicar transformaciones a figuras en el plano para construir diseños."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "coordina movimientos con su equipo y respeta los turnos"
+   }
   },
   {
    "id": "u8",
@@ -288,8 +414,31 @@
     "halla moda y rango",
     "distingue lo que depende del azar"
    ],
-   "juegos": "escucha-toca (\"¿azar o seguro?\"); [plantilla nueva: gráfico vivo].",
-   "analogo": "registro del clima del mes; encuesta de recreo."
+   "actividades": "Escuchar y tocar (\"¿azar o seguro?\").",
+   "analogo": "registro del clima del mes; encuesta de recreo.",
+   "factores": [
+    {
+     "id": "V4",
+     "nombre": "Pensamiento variacional",
+     "texto": "Analizo y explico relaciones de dependencia entre cantidades que varían en el tiempo con cierta regularidad en situaciones económicas, sociales y de las ciencias naturales."
+    },
+    {
+     "id": "A1",
+     "nombre": "Pensamiento aleatorio",
+     "texto": "Represento datos usando tablas y gráficas (pictogramas, gráficas de barras, diagramas de líneas, diagramas circulares)."
+    },
+    {
+     "id": "A4",
+     "nombre": "Pensamiento aleatorio",
+     "texto": "Conjeturo y pongo a prueba predicciones acerca de la posibilidad de ocurrencia de eventos."
+    }
+   ],
+   "integral": {
+    "competencia": "Ciudadanía digital y mediática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "revisa de dónde sale una gráfica antes de creerle"
+   }
   }
  ]
 }

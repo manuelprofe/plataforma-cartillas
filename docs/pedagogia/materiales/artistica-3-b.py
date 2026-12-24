@@ -17,7 +17,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 5. Paisaje y perspectiva
     {
         "id": "paisaje", "unidad": "u5", "territorio": "Goma, periodo 3 · El paisaje de Norte de Santander", "nombre": "Paisaje y perspectiva", "titulo": "Línea de horizonte, planos y profundidad en el paisaje",
-        "objetivo": "que el niño aplique nociones intuitivas de línea de horizonte, plano cercano, medio y lejano, y cambio de tamaño por distancia en el Lienzo Digital o en papel para representar paisajes del entorno regional.",
+        "objetivo": "que el niño aplique nociones intuitivas de línea de horizonte, plano cercano, medio y lejano, y cambio de tamaño por distancia en papel para representar paisajes del entorno regional.",
         "palabras": [
             ("línea de horizonte", "iconos/1f304.svg", "Línea donde el cielo se encuentra visualmente con las montañas"),
             ("primer plano", "iconos/1f333.svg", "Elementos cercanos, grandes y detallados en la composición"),
@@ -201,7 +201,7 @@ TEMAS = [
             "\"Doblamos los codos a noventa grados para formar las esquinas rectangulares con los brazos.\"",
             "\"Entre tres compañeros unimos las manos y nos inclinamos hacia afuera para formar un triángulo equilátero.\"",
             "\"Mantengan la tensión muscular en las piernas para sostener la escultura viva de forma simétrica.\"",
-            "\"Observamos la forma que creamos con nuestro cuerpo en la pantalla interactiva o en la sombra projected.\"",
+            "\"Observamos la forma que creamos con nuestro cuerpo en un espejo o en la sombra que proyecta la luz.\"",
         ],
         "errores": [
             ("Pierde el equilibrio al intentar sostener una postura geométrica inclinada", "Falta de control del centro de gravedad y tensión muscular", "Indique separar levemente los pies y apretar el abdomen para fijar el punto de apoyo."),
@@ -275,17 +275,17 @@ TEMAS = [
     # ------------------------------------------------------------------ 8. Volumen digital y portafolio
     {
         "id": "volumen", "unidad": "u8", "territorio": "Goma, periodo 4 · Galería y portafolio de 3.º", "nombre": "Volumen digital y portafolio", "titulo": "Luz, sombra, capas y mi galería artística",
-        "objetivo": "que el niño cree sensación de volumen en sus dibujos usando luces, sombras y capas en el Lienzo Digital o en papel, y seleccione y organice sus producciones en el portafolio artístico anual.",
+        "objetivo": "que el niño cree sensación de volumen en sus dibujos usando luces, sombras y capas en papel, y seleccione y organice sus producciones en el portafolio artístico anual.",
         "palabras": [
             ("volumen visual", "iconos/1f4e6.svg", "Sensación de tres dimensiones (cuerpo) en una superficie plana"),
             ("luz y sombra", "iconos/1f311.svg", "Degradado de claroscuro que genera relieve y tridimensionalidad"),
-            ("capas digitales", "iconos/1f5c3.svg", "Niveles superpuestos independientes para organizar la obra"),
+            ("capas", "iconos/1f5c3.svg", "Niveles superpuestos independientes para organizar la obra"),
             ("portafolio", "iconos/1f4c1.svg", "Colección organizada que muestra el proceso creativo del año"),
             ("curaduría", "iconos/1f3a8.svg", "Selección y presentación reflexiva de las mejores obras personales"),
         ],
         "frases": [
             "\"Aplicamos una sombra oscura en la parte inferior del círculo para convertirlo en una esfera con volumen.\"",
-            "\"Organizamos nuestro portafolio digital seleccionando las obras más queridas de los cuatro periodos.\"",
+            "\"Organizamos nuestro portafolio seleccionando las obras más queridas de los cuatro periodos.\"",
             "\"La luz viene desde la esquina superior derecha, por eso la sombra proyectada cae hacia la izquierda.\"",
             "\"Escribimos la ficha técnica de autor con nuestro nombre, título de la obra y técnica utilizada.\"",
         ],
@@ -298,7 +298,7 @@ TEMAS = [
             "Las galerías de arte y museos coloniales de Pamplona y Cúcuta.",
             "La luz solar de la tarde y las sombras proyectadas por las casas y árboles de Los Patios.",
             "Los recipientes, jarrones de arcilla y artesanías tridimensionales de Norte de Santander.",
-            "La carpeta personal de trabajos impresos y la galería virtual de la plataforma Goma.",
+            "La carpeta personal donde cada niño guarda los trabajos del año.",
         ],
         "viene": "el tema \"Mandalas simétricos\" de tercer grado (división circular y equilibrio visual).",
         "prepara": "el tema \"Dibujo a escala\" o \"Arquitectura espacial\" de cuarto grado (escalas y planos proyectados).",
@@ -308,12 +308,12 @@ TEMAS = [
             "**Difuminado con el dedo:** en parejas practican el sombreado a lápiz difuminando con el yema del dedo de lo oscuro a lo claro.",
             "**Curadores de la exposición:** los niños organizan en la pared del salón sus mejores 4 trabajos del año con fichas de autor."
         ],
-        "laminas": "Una lámina ilustrada con la esfera sombreada (luz, tono medio, sombra propia y proyectada), capas digitales y carpeta de portafolio.",
+        "laminas": "Una lámina ilustrada con la esfera sombreada (luz, tono medio, sombra propia y proyectada), capas y carpeta de portafolio.",
         "clases": {
             1: {"titulo": "Clase 1: dando volumen con luz y sombra", "momentos": [
                 (5, "**Saludo de claroscuro.** Tapar la cara con las manos simulando sombra y abrir las palmas a la luz", "hacer", "Manos y rostro", "Sensibilidad hacia el contraste de luz", "Igual"),
                 (10, "**Sombreado de la esfera.** Pintar un círculo plano y convertirlo en esfera aplicando degradado de sombra a lápiz", "hacer", "Lápices 2B/HB, papel", "Técnica de difuminado y degradado", "Igual: taller de dibujo", ["guia"]),
-                (10, "**Láminas de volumen visual.** Análisis de la luz de la mañana sobre objetos tridimensionales y capas digitales", "mirar", "Láminas de luz y sombra", "Comprensión de la tridimensionalidad en el plano", "Láminas impresas", ["laminas"]),
+                (10, "**Láminas de volumen visual.** Análisis de la luz de la mañana sobre objetos tridimensionales y capas", "mirar", "Láminas de luz y sombra", "Comprensión de la tridimensionalidad en el plano", "Láminas impresas", ["laminas"]),
                 (10, "**Ficha 1 \"Del círculo a la esfera\"** en parejas", "hacer", "Ficha 1, lápiz", "Aplicación de sombreado y dirección de luz", "Igual", ["ficha-1"]),
                 (5, "**Decir.** \"Al aplicar sombra en la parte opuesta a la luz mi dibujo ganó...\"", "decir", "Ficha terminada", "Expresión verbal de los conceptos de volumen y sombra", "Igual", ["decir"]),
                 (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Valoración de la delicadeza en el sombreado", "Igual", ["caritas"]),
@@ -340,12 +340,12 @@ TEMAS = [
         "decir": {"titulo": "Mi portafolio artístico", "consigna": "Muestra tu carpeta de portafolio a tu compañero y explícale por qué elegiste esas obras.", "iconos": ["iconos/1f4c1.svg", "iconos/1f91d.svg"],
                   "frases": ["\"Mi obra favorita es la del paisaje porque logré dar volumen con las sombras.\"", "\"Organicé mi portafolio con trabajos de plástica, música, danza y teatro.\"", "\"Aprendí que la luz proyecta la sombra en el lado opuesto del cuerpo.\""],
                   "turnos": "Un niño expone sus 4 obras del portafolio mientras su compañero realiza un comentario positivo sobre el uso del volumen o color, y luego cambian.",
-                  "docente": "Evalúe la apropiación del vocabulario: volumen visual, luz y sombra, capas digitales, portafolio y curaduría."},
+                  "docente": "Evalúe la apropiación del vocabulario: volumen visual, luz y sombra, capas, portafolio y curaduría."},
         "prueba": {"intro": "Goma nos invita a celebrar nuestro recorrido artístico del año, así que escucha cada consigna que el docente leerá dos veces.",
                    "items": [
                        ("Encierra el objeto 3D que muestra volumen visual mediante el uso de luz y sombra", [("iconos/1f4e6.svg", "objeto con volumen"), ("iconos/1f58d.svg", "puntos"), ("iconos/circulo.svg", "círculo")], 1),
                        ("Encierra el círculo sombreado que representa la luna iluminada con degradado", [("iconos/1f311.svg", "esfera sombreada"), ("iconos/1f5fa.svg", "mapa"), ("iconos/cuadrado.svg", "cuadrado")], 1),
-                       ("Encierra las capas digitales usadas para organizar los planos independientes del dibujo", [("iconos/1f5c3.svg", "capas digitales"), ("iconos/1f941.svg", "tambor"), ("iconos/triangulo.svg", "triángulo")], 1),
+                       ("Encierra las capas usadas para organizar los planos independientes del dibujo", [("iconos/1f5c3.svg", "capas"), ("iconos/1f941.svg", "tambor"), ("iconos/triangulo.svg", "triángulo")], 1),
                        ("Encierra la carpeta del portafolio donde guardamos nuestras mejores producciones del año", [("iconos/1f4c1.svg", "portafolio escolar"), ("iconos/1f550.svg", "reloj"), ("iconos/rectangulo.svg", "rectángulo")], 1),
                        ("Encierra la paleta de artista usada en el proceso de curaduría de nuestra galería", [("iconos/1f3a8.svg", "paleta curaduría"), ("iconos/1f333.svg", "árbol"), ("iconos/1f483.svg", "baile")], 1),
                        ("Encierra el lápiz de dibujo empleado para realizar el difuminado de sombras", [("iconos/270f.svg", "lápiz sombreado"), ("iconos/1f33b.svg", "girasol"), ("iconos/1f4d6.svg", "libro")], 1),

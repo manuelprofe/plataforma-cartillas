@@ -223,7 +223,8 @@ inmersiva va después de terminar docente e interfaz.
   otra cartilla. Prueba: `scripts/pruebas/materiales-grados.mjs [cartilla…]`.
   Inglés 3 escuela/colores/numeros (29 nov): caritas en la sección "## 8. Hoja de caritas" de su .md,
   contornos para colorear en `iconos/contorno-*.svg` y sus juegos en Proyectar (`misiones` sale de la
-  columna Misión); correr `materiales_a_json.py` y luego `materiales_unidad.py ingles-3`.
+  columna Misión). Desde el 24 dic los de matemáticas, español e inglés se corrigen a mano en
+  `public/cartillas/<cartilla>/materiales/*.json`: esos dos generadores se niegan a pisarlos sin `--forzar`.
   Pendiente de contenido: revisar con docentes los textos inventados (cuentos, nombres de
   lugar por periodo, leyendas) y las claves que los agentes marcaron dudosas (mate 4: geometría y
   datos). Después: mapas por periodo (Canva) y juegos de los periodos 2 a 4 (ficha aprobada).
@@ -381,7 +382,7 @@ Manuel pidió una sola publicación grande al final. Lo preparado y SIN commit n
 - **Migración `supabase/migraciones/027-cartillas-artistica.sql`:** escrita, NO aplicada; la aplica Manuel justo antes del push.
 - **Política de privacidad v2:** completa (servidores EE. UU. este, conservación 3 años, acudiente lo verifica el coordinador del colegio) y ya pasada a `public/privacidad/index.html` (E14).
 - **Falta antes de publicar:** revisar Artística a 390 px dentro de la app (seleccionando la cartilla), E12 (inglés 3.° P1 a la cartilla), E07 (armador de fichas), correr toda la tanda de pruebas, restaurar `public/cartillas/juegos.json` (lo toca el build) y pedir el "publica" de Manuel.
-- **Cuidado:** `pensum_a_json.py` regenera 13 pensum de otras materias con cambios de puntuación; tras correrlo, `git checkout` de esos 13 (solo se conserva Artística).
+- **Pensum (desde el 24 dic):** las mallas de `docs/pedagogia/pensum/*.md` son la fuente; se corre `pensum_a_json.py` y después `referentes_a_materiales.py` (pone DBA, estándares y formación integral en planeadores y guías). Los dos tienen `--comprobar`, y no hay que deshacer nada con `git checkout`.
 - Mundo 3D: Manuel subió las rondas 12–15 (198 misiones); compila, tipos bien, 390 px sin errores.
 - Videos e imágenes: en pausa por decisión de Manuel.
 

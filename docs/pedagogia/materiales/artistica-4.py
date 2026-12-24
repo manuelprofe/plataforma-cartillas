@@ -17,7 +17,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 1. Dibujo en perspectiva
     {
         "id": "perspectiva", "unidad": "u1", "nombre": "Dibujo en perspectiva", "titulo": "Punto de fuga, profundidad y líneas convergentes",
-        "objetivo": "que el niño aplique la perspectiva con un punto de fuga central en el Lienzo Digital o en papel para representar paisajes urbanos y arquitectónicos de Pamplona y Cúcuta, reconociendo líneas convergentes y disminución proporcional.",
+        "objetivo": "que el niño aplique la perspectiva con un punto de fuga central en papel para representar paisajes urbanos y arquitectónicos de Pamplona y Cúcuta, reconociendo líneas convergentes y disminución proporcional.",
         "palabras": [
             ("punto de fuga", "iconos/1f3db.svg", "Punto en la línea de horizonte donde parecen juntarse todas las líneas paralelas"),
             ("líneas de fuga", "iconos/1f58d.svg", "Líneas diagonales convergentes que guían la mirada hacia el fondo del dibujo"),
@@ -103,7 +103,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 2. Patrones rítmicos
     {
         "id": "ritmos", "unidad": "u2", "nombre": "Patrones rítmicos", "titulo": "Secuencias rítmicas progresivas, patrones numéricos y tempo",
-        "objetivo": "que el niño interprete y programe en la Banda de Goma secuencias rítmicas complejas que incorporen patrones numéricos crecientes y decrecientes, manteniendo el pulso al cambiar el tempo (acelerando y ritardando).",
+        "objetivo": "que el niño interprete e invente secuencias rítmicas complejas que incorporen patrones numéricos crecientes y decrecientes, manteniendo el pulso al cambiar el tempo (acelerando y ritardando).",
         "palabras": [
             ("patrón rítmico", "iconos/1f3b6.svg", "Secuencia de golpes y duraciones que se repite siguiendo una regla"),
             ("patrón creciente", "iconos/1f941.svg", "Secuencia sonora donde el número de golpes aumenta progresivamente (1, 2, 3, 4)"),
@@ -113,7 +113,7 @@ TEMAS = [
         ],
         "frases": [
             "\"Comenzamos con un golpe en la tambora, luego dos, después tres: es un patrón rítmico creciente.\"",
-            "\"En la Banda de Goma programamos secuencias numéricas que aumentan o disminuyen los golpes por pulso.\"",
+            "\"Con palmas y tambor inventamos secuencias numéricas que aumentan o disminuyen los golpes por pulso.\"",
             "\"Al hacer ritardando los golpes se van separando despacito sin perder la precisión del tiempo.\"",
             "\"Combinamos acentos y patrones matemáticos para crear ritmos dinámicos de percusión regional.\"",
         ],
@@ -189,7 +189,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 3. Expresión y simetría
     {
         "id": "simetria", "unidad": "u3", "territorio": "Goma, periodo 2 · Movimiento y simetría en Norte de Santander", "nombre": "Expresión y simetría", "titulo": "Espejo corporal, simetría axial, traslaciones y rotaciones",
-        "objetivo": "que el niño explore el movimiento corporal reflejado proponiendo secuencias dancísticas que incorporen ejes de simetría axial, traslaciones y rotaciones en parejas y en la plataforma.",
+        "objetivo": "que el niño explore el movimiento corporal reflejado proponiendo secuencias dancísticas que incorporen ejes de simetría axial, traslaciones y rotaciones en parejas.",
         "palabras": [
             ("simetría axial", "iconos/1f483.svg", "Correspondencia exacta de postura a ambos lados de un eje vertical central"),
             ("espejo corporal", "iconos/1f574.svg", "Ejercicio dancístico donde un bailarín imita exactamente los gestos del otro de frente"),
@@ -275,7 +275,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 4. Mitos en el escenario
     {
         "id": "mitos", "unidad": "u4", "territorio": "Goma, periodo 2 · Mitos y leyendas de Norte de Santander", "nombre": "Mitos en el escenario", "titulo": "Teatro foro, dilemas y leyendas regionales",
-        "objetivo": "que el niño dramatice mitos y leyendas de Norte de Santander (como el Duende o la Mancarita) aplicando la estructura del teatro foro interactivo para analizar dilemas y proponer resoluciones alternativas.",
+        "objetivo": "que el niño dramatice mitos y leyendas de Norte de Santander (como el Duende o la Mancarita) aplicando la estructura del teatro foro para analizar dilemas y proponer resoluciones alternativas.",
         "palabras": [
             ("teatro foro", "iconos/1f3ad.svg", "Técnica teatral donde el público puede congelar la escena e intervenir para proponer soluciones"),
             ("dilema escénico", "iconos/1f4a1.svg", "Situación de conflicto o decisión difícil que enfrentan los personajes del mito"),

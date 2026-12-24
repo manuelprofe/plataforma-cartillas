@@ -6,18 +6,19 @@ import { Icono, type NombreIcono } from '../adultos/Icono';
 import { FirmaHoja } from '../marca/FirmaHoja';
 import { Cargado, useCarga, useTitulo } from '../adultos/comun';
 import { cartillaMateriales } from '../materiales/datos';
-import { cargarCatalogo, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido, type EntradaCatalogo, type Pensum, type Unidad } from './datos';
+import { sonar } from '../materiales/sonido';
+import { cargarCatalogo, cargarJuegosUnidad, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, textoIntegral, usePensumElegido, type EntradaCatalogo, type JuegosUnidad, type Pensum, type Unidad } from './datos';
 import { ElegirPensum } from './ElegirPensum';
 import './pensum.css';
 
 export function PaginaPensum() {
   useTitulo('Pensum del año');
   const cartilla = usePensumElegido(cartillaMateriales());
-  const carga = useCarga(() => Promise.all([cargarCatalogo(), cargarPensum(cartilla)]), `pensum-${cartilla}`);
+  const carga = useCarga(() => Promise.all([cargarCatalogo(), cargarPensum(cartilla), cargarJuegosUnidad(cartilla)]), `pensum-${cartilla}`);
   return (
     <div className="pensum">
       <Cargado carga={carga}>
-        {([catalogo, p]) => <Pantallas catalogo={catalogo} p={p} cartilla={cartilla} />}
+        {([catalogo, p, juegosDe]) => <Pantallas catalogo={catalogo} p={p} cartilla={cartilla} juegosDe={juegosDe} />}
       </Cargado>
     </div>
   );
@@ -29,7 +30,9 @@ const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const COLOR_PERIODO = ['#e0457b', '#12a594', '#c98f00', '#7c4dd6'];
 
 /** Dos pantallas como en los bocetos 4 y 5: las unidades del periodo y, al tocar una, su tema con cuatro tarjetas. */
-function Pantallas({ catalogo, p, cartilla }: { catalogo: EntradaCatalogo[]; p: Pensum; cartilla: string }) {
+type JuegosDe = (unidad: string) => JuegosUnidad;
+
+function Pantallas({ catalogo, p, cartilla, juegosDe }: { catalogo: EntradaCatalogo[]; p: Pensum; cartilla: string; juegosDe: JuegosDe }) {
   const [periodo, setPeriodo] = useState(1);
   const [abierta, setAbierta] = useState<string | null>(null);
   const unidad = p.unidades.find((u) => u.id === abierta);
@@ -37,12 +40,12 @@ function Pantallas({ catalogo, p, cartilla }: { catalogo: EntradaCatalogo[]; p: 
     <>
       <div className="no-imprimir">
         {unidad ? (
-          <Tema p={p} u={unidad} cartilla={cartilla} volver={() => setAbierta(null)} />
+          <Tema p={p} u={unidad} cartilla={cartilla} juegos={juegosDe(unidad.id)} volver={() => setAbierta(null)} />
         ) : (
           <Unidades catalogo={catalogo} p={p} cartilla={cartilla} periodo={periodo} setPeriodo={setPeriodo} abrir={setAbierta} />
         )}
       </div>
-      <Documento p={p} />
+      <Documento p={p} juegosDe={juegosDe} />
     </>
   );
 }
@@ -97,13 +100,20 @@ function Unidades({ catalogo, p, cartilla, periodo, setPeriodo, abrir }: { catal
 
 type Parte = 'aprenden' | 'metas' | 'juegos' | 'imprimir';
 
-function Tema({ p, u, cartilla, volver }: { p: Pensum; u: Unidad; cartilla: string; volver: () => void }) {
+function Tema({ p, u, cartilla, juegos, volver }: { p: Pensum; u: Unidad; cartilla: string; juegos: JuegosUnidad; volver: () => void }) {
   const [parte, setParte] = useState<Parte | null>(null);
   const dba = (id: string) => p.dba.find((d) => d.id === id)?.texto;
+  const sala = `/docente/juegos?materia=${encodeURIComponent(p.materia)}&grado=${p.grado}`;
+  const paraJugar: { ruta: string; icono: NombreIcono; nombre: string; clase: string }[] = [
+    ...juegos.repasos.map((r) => ({ ruta: `${sala}&abrir=repaso:${encodeURIComponent(r.id)}`, icono: 'lista' as const, nombre: r.nombre, clase: 'Repaso' })),
+    ...juegos.juegos.map((j) => ({ ruta: `${sala}&abrir=juego:${encodeURIComponent(j.id)}`, icono: 'juegos' as const, nombre: j.nombre, clase: 'Juego corto' })),
+    ...juegos.juegos3d.map((j) => ({ ruta: `${sala}&abrir=3d:${encodeURIComponent(j.id)}`, icono: 'mochila' as const, nombre: j.nombre, clase: 'Juego 3D' })),
+  ];
+  const integral = textoIntegral(u);
   const tarjetas: { id: Parte; icono: NombreIcono; titulo: string; detalle: string }[] = [
     { id: 'aprenden', icono: 'materiales', titulo: 'Qué aprenden', detalle: u.temas.length ? `${u.temas.length} temas` : 'El propósito' },
     { id: 'metas', icono: 'meta', titulo: 'Metas', detalle: 'DBA y desempeños' },
-    { id: 'juegos', icono: 'juegos', titulo: 'Juegos 3D', detalle: 'Dejar de tarea' },
+    { id: 'juegos', icono: 'juegos', titulo: 'Juegos', detalle: 'En clase o de tarea' },
     { id: 'imprimir', icono: 'imprimir', titulo: 'Para imprimir', detalle: 'Fichas y hojas' },
   ];
   return (
@@ -133,6 +143,36 @@ function Tema({ p, u, cartilla, volver }: { p: Pensum; u: Unidad; cartilla: stri
               {u.proposito && <p>{mayus(u.proposito)}</p>}
               {u.temas.length > 0 && <ul>{u.temas.map((t, i) => <li key={i}>{mayus(t)}</li>)}</ul>}
               {u.gramatica && <p>{mayus(u.gramatica)}</p>}
+              {u.reconocer?.length ? <p><strong>Solo para reconocer, con dibujo y voz:</strong> {u.reconocer.join(', ')}.</p> : null}
+              {u.rutina && (
+                <div className="pensum__rutina">
+                  <p className="pensum__rutina-titulo">Para empezar cada clase</p>
+                  <button type="button" className="pensum__juego pensum__oir" onClick={() => sonar(`tts:en-US:${u.rutina?.frase}`)} aria-label={`Oír ${u.rutina.frase}`}>
+                    <Icono nombre="sonido" tam={28} />
+                    <span className="pensum__frase" lang="en">{u.rutina.frase}</span>
+                  </button>
+                  <p><strong>Suena:</strong> {u.rutina.suena}</p>
+                  <p><strong>Quiere decir:</strong> {u.rutina.es}</p>
+                  <p>{u.rutina.como}</p>
+                  <p><strong>Palabras:</strong> {u.rutina.palabras.join(', ')}.</p>
+                </div>
+              )}
+              {u.gratis?.length ? (
+                <>
+                  <p><strong>Gratis para usted, en la página del British Council:</strong></p>
+                  <ul className="pensum__juegos">
+                    {u.gratis.map((g) => (
+                      <li key={g.ruta}>
+                        <a className="pensum__juego" href={g.ruta} target="_blank" rel="noopener noreferrer">
+                          <Icono nombre={g.clase === 'Canción' ? 'sonido' : 'imprimir'} tam={28} />
+                          <span className="pensum__juego-nombre" lang="en">{g.nombre}</span>
+                          <span className="pensum__detalle">{g.clase}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
             </>
           )}
           {parte === 'metas' && (
@@ -145,9 +185,31 @@ function Tema({ p, u, cartilla, volver }: { p: Pensum; u: Unidad; cartilla: stri
                 </ul>
               )}
               <ul>{u.desempenos.map((d, i) => <li key={i}>{mayus(d.replace(/\.$/, ''))}.</li>)}</ul>
+              {integral && <p><strong>Formación integral:</strong> {integral}</p>}
+              {u.factores?.length ? (
+                <details className="pensum__estandares">
+                  <summary>Ver los estándares del Ministerio</summary>
+                  <Estandares u={u} />
+                </details>
+              ) : null}
             </>
           )}
-          {parte === 'juegos' && <p>{mayus(u.juegos || 'Este tema todavía no tiene juegos.')}</p>}
+          {parte === 'juegos' &&
+            (paraJugar.length ? (
+              <ul className="pensum__juegos">
+                {paraJugar.map((j) => (
+                  <li key={j.ruta}>
+                    <Enlace ruta={j.ruta} className="pensum__juego">
+                      <Icono nombre={j.icono} tam={28} />
+                      <span className="pensum__juego-nombre">{j.nombre}</span>
+                      <span className="pensum__detalle">{j.clase}</span>
+                    </Enlace>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No pudimos cargar los juegos de este tema. Revise su conexión.</p>
+            ))}
           {parte === 'imprimir' && <p>{mayus(u.analogo || 'Arme una ficha de este tema desde los materiales.')}</p>}
         </div>
       )}
@@ -160,7 +222,17 @@ function Tema({ p, u, cartilla, volver }: { p: Pensum; u: Unidad; cartilla: stri
 
 const esDba = (id: string) => /^(T-|\d)/.test(id);
 
-function Documento({ p }: { p: Pensum }) {
+function Estandares({ u }: { u: Unidad }) {
+  return (
+    <ul>
+      {u.factores?.map((f) => (
+        <li key={f.id}><strong>{f.nombre}.</strong> {f.texto}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Documento({ p, juegosDe }: { p: Pensum; juegosDe: JuegosDe }) {
   const dba = (id: string) => p.dba.find((d) => d.id === id)?.texto;
   const sinDba = p.dba.length > 0 && p.dba.every((d) => !esDba(d.id));
   return (
@@ -179,7 +251,7 @@ function Documento({ p }: { p: Pensum }) {
             {per.titulo ? ` · ${per.titulo}` : ''}
           </h3>
           {per.unidades.map((u) => (
-            <UnidadVista key={u.id} u={u} dba={dba} cartilla={p.cartilla} />
+            <UnidadVista key={u.id} u={u} dba={dba} cartilla={p.cartilla} juegos={juegosDe(u.id)} />
           ))}
         </section>
       ))}
@@ -202,11 +274,15 @@ export function UnidadVista({
   u,
   dba,
   cartilla,
+  juegos,
 }: {
   u: Unidad;
   dba: (id: string) => string | undefined;
   cartilla?: string;
+  juegos?: JuegosUnidad;
 }) {
+  const integral = textoIntegral(u);
+  const enPlataforma = juegos ? [...juegos.repasos, ...juegos.juegos, ...juegos.juegos3d].map((j) => j.nombre) : [];
   return (
     <div className="pensum__unidad">
       <div className="pensum__unidad-cabeza">
@@ -234,6 +310,8 @@ export function UnidadVista({
         {u.funciones?.length ? (<><dt>Qué hace con la lengua</dt><dd>{u.funciones.join('; ')}.</dd></>) : null}
         {u.temas.length > 0 && (<><dt>{u.eje ? 'Vocabulario' : 'Temas'}</dt><dd>{u.temas.join('; ')}</dd></>)}
         {u.gramatica && (<><dt>Frases en uso</dt><dd>{u.gramatica}</dd></>)}
+        {u.reconocer?.length ? (<><dt>Solo para reconocer</dt><dd>{u.reconocer.join(', ')}</dd></>) : null}
+        {u.rutina && (<><dt>Para empezar cada clase</dt><dd>“{u.rutina.frase}” (suena «{u.rutina.suena}»). {u.rutina.como} Palabras: {u.rutina.palabras.join(', ')}.</dd></>)}
         {u.dba.length > 0 && (
           <>
             <dt>{u.dba.every(esDba) ? 'DBA' : 'Referentes del MEN'}</dt>
@@ -248,8 +326,14 @@ export function UnidadVista({
             </dd>
           </>
         )}
-        {u.pensamientos?.length ? (<><dt>Pensamiento</dt><dd>{u.pensamientos.join(', ')}</dd></>) : null}
-        {u.factores?.length ? (<><dt>Estándares</dt><dd>{u.factores.map((f) => f.nombre).join(', ')}</dd></>) : null}
+        {u.factores?.length ? (
+          <>
+            <dt>Estándares</dt>
+            <dd><Estandares u={u} /></dd>
+          </>
+        ) : u.pensamientos?.length ? (
+          <><dt>Pensamiento</dt><dd>{u.pensamientos.join(', ')}</dd></>
+        ) : null}
         <dt>Desempeños</dt>
         <dd>
           <ul>
@@ -259,7 +343,9 @@ export function UnidadVista({
           </ul>
         </dd>
         {u.refuerzaMatematicas && (<><dt>Refuerza matemáticas</dt><dd>{u.refuerzaMatematicas}</dd></>)}
-        {u.juegos && (<><dt>{u.lenguajes?.length ? 'En la plataforma' : 'Juegos'}</dt><dd>{u.juegos}</dd></>)}
+        {integral && (<><dt>Formación integral</dt><dd>{integral}</dd></>)}
+        {u.actividades && (<><dt>Actividades sugeridas</dt><dd>{u.actividades}</dd></>)}
+        {enPlataforma.length > 0 && (<><dt>Para jugar en la plataforma</dt><dd>{[...new Set(enPlataforma)].join('; ')}</dd></>)}
         {u.analogo && (<><dt>Para imprimir y en el aula</dt><dd>{u.analogo}</dd></>)}
         {u.nota && (<><dt>Nota</dt><dd>{u.nota}</dd></>)}
       </dl>

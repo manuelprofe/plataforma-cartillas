@@ -726,6 +726,50 @@
   text-align: center;
 }
 
+.casa__ayuda-boton {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  border: 2px solid var(--goma-borde);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 400 18px / 1.3 var(--f-nino);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.casa__ayuda-texto {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--superficie);
+  border: 2px solid var(--goma-borde);
+}
+
+.casa__ayuda-texto p {
+  margin: 0;
+  font: 400 19px / 1.45 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.casa__ayuda-texto p + p {
+  margin-top: 8px;
+}
+
+.casa__ayuda-texto a {
+  min-height: 48px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-weight: 700;
+}
+
 /* ---------- Paneles y subvistas del niño ---------- */
 
 .subvista__encabezado {
@@ -1723,6 +1767,49 @@
   .zfamilia__toggle {
     align-self: center;
   }
+}
+
+/* Pausa acordada y ayuda de «Para la familia» */
+.zfamilia__opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.zfamilia__opciones .zfamilia__toggle {
+  align-self: stretch;
+}
+
+.zfamilia__card .zfamilia__hoy {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.zfamilia__ayuda summary {
+  min-height: var(--toque);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 17px / 1.25 var(--f-ui);
+  color: var(--z-familia);
+  cursor: pointer;
+}
+
+.zfamilia__ayuda ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.zfamilia__ayuda li {
+  display: grid;
+  gap: 6px;
+}
+
+.zfamilia__ayuda a.zfamilia__toggle {
+  text-decoration: none;
 }
 
 /* Selector de periodos 1 a 4 en Asistencia y Notas (botones >= 56 px) */

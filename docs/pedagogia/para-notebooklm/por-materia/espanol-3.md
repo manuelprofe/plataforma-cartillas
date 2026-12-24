@@ -1,6 +1,6 @@
 # Español · 3.° · malla por periodos y misiones de los juegos
 
-Cartilla: El cuaderno de Renglón · 3.°. Propósito: Leer y escribir textos con sentido completo: narrar con estructura, comprender lo que no está dicho (inferir) y escribir cuidando la gramática y la ortografía; esto cierra el ciclo 1.° a 3.° y lo evalúa Saber 3.°.
+Cartilla: El cuaderno de Renglón · 3.°. Propósito: Leer y escribir textos con sentido completo: narrar con estructura, comprender lo que no está dicho (inferir) y escribir cuidando la gramática y la ortografía; esto cierra el ciclo 1.° a 3.° en uno de los grados de la evaluación formativa nacional «Quiero Ser, Quiero Saber».
 
 Este documento reúne la malla (pensum) con sus desempeños por periodo, los juegos de la plataforma y las misiones del mundo 3D, para revisar su coherencia, su corrección conceptual y su adecuación a la edad.
 

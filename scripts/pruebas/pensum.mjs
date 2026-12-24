@@ -33,10 +33,27 @@ try {
     await p.locator('.pensum__lista .pensum__tarjeta').first().click();
     await p.waitForSelector('.pensum__cuatro');
     comprobar((await p.locator('.pensum__cuatro .pensum__tarjeta').count()) === 4, `${ancho}: la pantalla del tema trae cuatro tarjetas`);
+    // Inglés (la cartilla elegida por omisión): rutina de entrada con sonido, palabras para reconocer y enlaces gratuitos.
+    await p.getByRole('button', { name: /Qué aprenden/ }).click();
+    const caja = await p.locator('.pensum__detalle-caja').innerText();
+    comprobar(/Para empezar cada clase/.test(caja) && /Suena:/.test(caja) && /Quiere decir:/.test(caja) && /Solo para reconocer/.test(caja), `${ancho}: inglés trae la rutina de entrada, cómo suena y las palabras para reconocer`);
+    const fuera = await p.locator('.pensum__detalle-caja a.pensum__juego').evaluateAll((e) => e.map((a) => ({ alto: a.getBoundingClientRect().height, ruta: a.href, abre: a.target, rel: a.rel })));
+    comprobar(fuera.length === 2 && fuera.every((a) => a.alto >= 48 && a.ruta.startsWith('https://learnenglishkids.britishcouncil.org/') && a.abre === '_blank' && /noopener/.test(a.rel)), `${ancho}: los recursos gratuitos del British Council abren aparte`);
+    comprobar((await p.locator('.pensum__oir').boundingBox()).height >= 48, `${ancho}: la rutina se puede oír con un toque cómodo`);
+    await p.screenshot({ path: `${CAPTURAS}/pensum-aprenden-${ancho}.png`, fullPage: true });
     await p.getByRole('button', { name: /Metas/ }).click();
     comprobar((await p.locator('.pensum__detalle-caja li').count()) > 0, `${ancho}: Metas muestra DBA y desempeños`);
-    await p.getByRole('button', { name: /Juegos 3D/ }).click();
-    comprobar((await p.locator('.pensum__detalle-caja').innerText()).length > 10, `${ancho}: Juegos 3D dice algo`);
+    comprobar(/Formación integral:/.test(await p.locator('.pensum__detalle-caja').innerText()), `${ancho}: Metas trae la formación integral`);
+    const estandares = p.locator('.pensum__estandares summary');
+    if (await estandares.count()) {
+      comprobar((await estandares.boundingBox()).height >= 48, `${ancho}: los estándares se abren con un toque cómodo`);
+      await estandares.click();
+      comprobar((await p.locator('.pensum__estandares li').first().innerText()).length > 30, `${ancho}: los estándares salen con su texto`);
+      await p.screenshot({ path: `${CAPTURAS}/pensum-metas-${ancho}.png`, fullPage: true });
+    } else comprobar(false, `${ancho}: Metas trae los estándares`);
+    await p.getByRole('button', { name: /Juegos/ }).click();
+    const juegos = await p.locator('.pensum__juego').evaluateAll((e) => e.map((x) => ({ alto: x.getBoundingClientRect().height, ruta: x.getAttribute('href') })));
+    comprobar(juegos.length > 0 && juegos.every((j) => j.alto >= 48 && /[?&]abrir=(repaso|juego|3d):/.test(j.ruta)), `${ancho}: Juegos lleva a cada uno de los ${juegos.length} juegos del tema`);
     comprobar((await p.getByRole('link', { name: 'Abrir materiales del tema' }).getAttribute('href'))?.includes('/docente/planear/tema/') ?? false, `${ancho}: abre los materiales del tema`);
     const m2 = await medir();
     comprobar(!m2.desborde && m2.toque >= 48, `${ancho}: tema sin desborde, toque mínimo ${Math.round(m2.toque)}`);

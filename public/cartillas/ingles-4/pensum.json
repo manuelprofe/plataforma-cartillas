@@ -5,7 +5,7 @@
  "gradoNombre": "4.°",
  "guia": "Postal",
  "titulo": "El cuaderno de Postal · 4.°",
- "fuente": "Contenidos programáticos de Inglés · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Inglés · Versión 2 · 24 de diciembre de 2026",
  "proposito": "Nivel principiante A1.1.",
  "dba": [
   {
@@ -54,13 +54,65 @@
     "2"
    ],
    "desempenos": [
-    "saber reconoce alimentos dañinos y sus efectos",
-    "saber hacer lee un texto informativo corto y responde quién, cuándo y dónde; escribe dos recomendaciones",
-    "saber ser se interesa por su salud y la de otros."
+    "Saber: reconoce alimentos dañinos y sus efectos",
+    "Saber hacer: lee un texto informativo corto y responde quién, cuándo y dónde; escribe dos recomendaciones",
+    "Saber ser: se interesa por su salud y la de otros"
    ],
-   "juegos": "escucha-atrapa (sano o no sano), memoria imagen-palabra escrita, di-brilla (deletreo y frases de consejo) y ordenar (armar la oración Sugar can cause… palabra por palabra), teniendo en cuenta que para deletrear hace falta una plantilla nueva (ver sección 10).",
+   "actividades": "Escuchar y escoger (sano o no sano); unir parejas de imagen y palabra escrita; decir en voz alta (deletreo y frases de consejo); ordenar (armar la oración Sugar can cause… palabra por palabra).",
    "analogo": "folleto \"Comer bien en el recreo\" con revisión de la tienda escolar.",
-   "fuente": "MEN, 2016b, pp. 187-189."
+   "fuente": "MEN, 2016b, pp. 187-189.",
+   "rutina": {
+    "frase": "Would you like some cheese? Yes, please. No, thank you.",
+    "suena": "uúd yu láik sam chiis? yes, plis; nou, zénkiu",
+    "es": "¿Quieres queso? Sí, por favor. No, gracias.",
+    "palabras": [
+     "cheese",
+     "sandwich",
+     "pasta",
+     "potato",
+     "bowl",
+     "cup",
+     "bottle"
+    ],
+    "como": "Jueguen a la tienda con empaques vacíos: uno ofrece y el otro acepta o rechaza con cortesía."
+   },
+   "reconocer": [
+    "caffeine",
+    "obesity",
+    "diabetes",
+    "heart problems",
+    "fried food"
+   ],
+   "gratis": [
+    {
+     "nombre": "Cooking flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/cooking-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Food flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/food-flashcards",
+     "clase": "Tarjetas"
+    }
+   ],
+   "factores": [
+    {
+     "id": "LE2",
+     "nombre": "Lectura",
+     "texto": "Comprendo descripciones cortas sobre personas, lugares y acciones conocidas."
+    },
+    {
+     "id": "MO3",
+     "nombre": "Monólogos",
+     "texto": "Deletreo palabras que me son conocidas."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "compara lo que come con lo que le conviene comer"
+   }
   },
   {
    "id": "p2",
@@ -89,13 +141,65 @@
     "4"
    ],
    "desempenos": [
-    "saber reconoce expresiones de opinión y cortesía",
-    "saber hacer sostiene un intercambio de tres turnos dando su opinión",
-    "saber ser respeta las opiniones distintas."
+    "Saber: reconoce expresiones de opinión y cortesía",
+    "Saber hacer: sostiene un intercambio de tres turnos dando su opinión",
+    "Saber ser: respeta las opiniones distintas"
    ],
-   "juegos": "escucha-toca (¿de acuerdo o en desacuerdo?, con caritas); di-brilla (frases de cortesía); ordenar (ordenar un diálogo corto); memoria (adjetivo de personalidad-situación).",
+   "actividades": "Escuchar y tocar (¿de acuerdo o en desacuerdo?, con caritas); decir en voz alta (frases de cortesía); ordenar (un diálogo corto); unir parejas (adjetivo de personalidad-situación).",
    "analogo": "\"Rincón del diálogo\": juego de roles para resolver conflictos del salón.",
-   "fuente": "MEN, 2016b, pp. 187, 197."
+   "fuente": "MEN, 2016b, pp. 187, 197.",
+   "rutina": {
+    "frase": "Who is it? She's wearing a green sweater and she's funny.",
+    "suena": "jú is it? shis uérin a grin suéter an shis fáni",
+    "es": "¿Quién es? Lleva un suéter verde y es divertida.",
+    "palabras": [
+     "sweater",
+     "scarf",
+     "coat",
+     "young",
+     "old",
+     "funny",
+     "kind"
+    ],
+    "como": "Jueguen a adivinar quién es con personajes de un cuento, nunca con un compañero."
+   },
+   "reconocer": [
+    "outgoing",
+    "easygoing",
+    "hardworking",
+    "shy",
+    "slim"
+   ],
+   "gratis": [
+    {
+     "nombre": "Describing flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/describing-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Friends",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/worksheets/friends",
+     "clase": "Ficha"
+    }
+   ],
+   "factores": [
+    {
+     "id": "CO7",
+     "nombre": "Conversación",
+     "texto": "Mantengo una conversación simple en inglés con un compañero cuando desarrollo una actividad de aula."
+    },
+    {
+     "id": "CO5",
+     "nombre": "Conversación",
+     "texto": "Pido y acepto disculpas de forma simple y cortés."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "resuelve un desacuerdo hablando"
+   }
   },
   {
    "id": "p3",
@@ -123,13 +227,66 @@
     "3"
    ],
    "desempenos": [
-    "saber reconoce vocabulario ambiental y comparativos",
-    "saber hacer compara dos lugares de su comunidad y propone una acción",
-    "saber ser se interesa por el medio ambiente."
+    "Saber: reconoce vocabulario ambiental y comparativos",
+    "Saber hacer: compara dos lugares de su comunidad y propone una acción",
+    "Saber ser: se interesa por el medio ambiente"
    ],
-   "juegos": "escucha-toca (¿cuál es más grande o más limpio?); ordenar (frase comparativa); di-brilla (Let's recycle); escucha-atrapa (acciones que ayudan).",
+   "actividades": "Escuchar y tocar (¿cuál es más grande o más limpio?); ordenar (frase comparativa); decir en voz alta (Let's recycle); escuchar y escoger (acciones que ayudan).",
    "analogo": "huerta o jardín escolar con rótulos y diario en inglés (Plant a garden, del MEN).",
-   "fuente": "MEN, 2016a, p. 23; MEN, 2016b, pp. 187, 205."
+   "fuente": "MEN, 2016a, p. 23; MEN, 2016b, pp. 187, 205.",
+   "rutina": {
+    "frase": "What can you see? I can see a lake and a waterfall.",
+    "suena": "uát can yu si? ái can si a léik an a uóterfol",
+    "es": "¿Qué ves? Veo un lago y una cascada.",
+    "palabras": [
+     "lake",
+     "waterfall",
+     "field",
+     "island",
+     "rock",
+     "countryside",
+     "sky"
+    ],
+    "como": "Miren una foto o un dibujo de un lugar de la región y nombren lo que ven."
+   },
+   "reconocer": [
+    "habitat",
+    "ecosystem",
+    "smog",
+    "ozone layer",
+    "disappointed",
+    "hopeful"
+   ],
+   "gratis": [
+    {
+     "nombre": "Nature flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/nature-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "It's up to me and you!",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/its-me-you",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "LE2",
+     "nombre": "Lectura",
+     "texto": "Comprendo descripciones cortas sobre personas, lugares y acciones conocidas."
+    },
+    {
+     "id": "EC6",
+     "nombre": "Escritura",
+     "texto": "Escribo textos cortos que describen mi estado de ánimo y mis preferencias."
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "explica cómo una acción suya afecta a otros seres vivos"
+   }
   },
   {
    "id": "p4",
@@ -158,13 +315,65 @@
     "1"
    ],
    "desempenos": [
-    "saber reconoce el presente continuo",
-    "saber hacer describe una imagen de su comunidad diciendo quién hace qué y dónde",
-    "saber ser se interesa por las consecuencias de sus acciones."
+    "Saber: reconoce el presente continuo",
+    "Saber hacer: describe una imagen de su comunidad diciendo quién hace qué y dónde",
+    "Saber ser: se interesa por las consecuencias de sus acciones"
    ],
-   "juegos": "escucha-toca (¿quién está barriendo?); di-brilla (I am cleaning…); ordenar (pregunta What are you doing? y su respuesta); memoria (acción-dibujo).",
+   "actividades": "Escuchar y tocar (¿quién está barriendo?); decir en voz alta (I am cleaning…); ordenar (pregunta What are you doing? y su respuesta); unir parejas (acción-dibujo).",
    "analogo": "cartelera \"Mi comunidad conectada con el mundo\" con fotos o dibujos y pies de foto.",
-   "fuente": "MEN, 2016b, pp. 187, 211."
+   "fuente": "MEN, 2016b, pp. 187, 211.",
+   "rutina": {
+    "frase": "What are they doing? They're shopping.",
+    "suena": "uát ar dei dúin? der shópin",
+    "es": "¿Qué están haciendo? Están haciendo compras.",
+    "palabras": [
+     "shopping",
+     "cooking",
+     "painting",
+     "skating",
+     "sailing",
+     "helping"
+    ],
+    "como": "Hagan mímica por equipos: uno actúa, otro pregunta y otro contesta."
+   },
+   "reconocer": [
+    "global village",
+    "connection",
+    "affect",
+    "community",
+    "sweep",
+    "dust"
+   ],
+   "gratis": [
+    {
+     "nombre": "Chores flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/chores-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "One small world",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/one-small-world",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "ES7",
+     "nombre": "Escucha",
+     "texto": "Identifico objetos, personas y acciones que me son conocidas en un texto descriptivo corto leído por el profesor."
+    },
+    {
+     "id": "EC2",
+     "nombre": "Escritura",
+     "texto": "Escribo descripciones y narraciones cortas basadas en una secuencia de ilustraciones."
+    }
+   ],
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "encuentra algo en común con niños de otro país"
+   }
   }
  ]
 }

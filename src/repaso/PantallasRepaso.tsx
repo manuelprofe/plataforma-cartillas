@@ -4,6 +4,7 @@ import { esIdCartilla } from '../cartillas';
 import { Boton, Hueco } from '../adultos/base';
 import { Cargando, SinRed, Telon } from '../proyectar/Telon';
 import { marcarVista, perfilActivo } from '../progreso';
+import { useContarJuego } from '../tiempoJuego';
 import { rutaRegresoRepaso } from '../familia/puenteJuegos';
 import { cargarRepaso, vistaRepaso, type Repaso as Datos, type ResultadoRepaso } from './datos';
 import { Repaso, type MarcoProps } from './Repaso';
@@ -65,6 +66,7 @@ export function RepasoNino({ cartilla, tema }: { cartilla: string; tema: string 
   // De tarea (?tarea=<id>): al terminar guarda cuántas salieron a la primera y vuelve a la casa a celebrar.
   const [tarea] = useState(() => new URLSearchParams(location.search).get('tarea'));
   const [hecha, setHecha] = useState(false);
+  useContarJuego(perfilActivo(), Boolean(datos));
   // Lo que guarda el resultado se trae al abrir: al terminar puede que ya no haya internet.
   const [guardado] = useState(() => (tarea ? import('../familia/datosFamilia').catch(() => null) : null));
   const alTerminar = (r: ResultadoRepaso) => {

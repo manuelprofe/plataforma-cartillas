@@ -118,7 +118,7 @@ try {
     await p.waitForSelector('.plan-membrete');
     const hoja = await p.locator('main').textContent();
     comprobar(/Determina la cantidad de objetos/.test(hoja) && /T-3c/.test(hoja), `${ancho}: la planeación trae el DBA con su texto`);
-    comprobar(/cuenta en voz alta hasta 100/.test(hoja), `${ancho}: la planeación trae los desempeños de la unidad`);
+    comprobar(/Cuenta en voz alta hasta 100/.test(hoja), `${ancho}: la planeación trae los desempeños de la unidad`);
     comprobar(/Matemáticas/.test(hoja) && /Transición/.test(hoja), `${ancho}: encabezado con área y grado del pensum`);
     comprobar(/Láminas impresas/.test(hoja), `${ancho}: el tema de matemáticas ya tiene láminas listas y la apertura las pide`);
     await p.screenshot({ path: `${CAPTURAS}/armada-pensum-${ancho}.png`, fullPage: true });

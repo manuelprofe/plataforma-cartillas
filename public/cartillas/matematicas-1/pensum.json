@@ -5,7 +5,7 @@
  "gradoNombre": "1.°",
  "guia": "Cuadrito",
  "titulo": "El cuaderno de Cuadrito · 1.°",
- "fuente": "Contenidos programáticos de Matemáticas · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Matemáticas · Versión 2 · 24 de diciembre de 2026",
  "proposito": "usar los números hasta 99 en la vida, sumar y restar para resolver problemas de juntar, quitar y completar, ubicarse en el espacio y organizar datos sencillos.",
  "dba": [
   {
@@ -79,8 +79,26 @@
     "reconoce para qué sirve un número en una etiqueta, una camiseta o una casa",
     "compara dos números y dice cuál es mayor"
    ],
-   "juegos": "contar-toca; ordenar (números); escucha-atrapa (el número dicho).",
-   "analogo": "recta numérica en el piso; cartas del 0 al 20."
+   "actividades": "Contar y tocar; ordenar (números); escuchar y escoger (el número dicho).",
+   "analogo": "recta numérica en el piso; cartas del 0 al 20.",
+   "factores": [
+    {
+     "id": "N1",
+     "nombre": "Pensamiento numérico",
+     "texto": "Reconozco significados del número en diferentes contextos (medición, conteo, comparación, codificación, localización entre otros)."
+    },
+    {
+     "id": "N7",
+     "nombre": "Pensamiento numérico",
+     "texto": "Reconozco propiedades de los números (ser par, ser impar, etc.) y relaciones entre ellos (ser mayor que, ser menor que, ser múltiplo de, ser divisible por, etc.) en diferentes contextos."
+    }
+   ],
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "pide ayuda cuando se pierde en el conteo y lo retoma"
+   }
   },
   {
    "id": "u2",
@@ -111,8 +129,26 @@
     "encuentra parejas que suman 10",
     "da indicaciones para llegar a un lugar del salón"
    ],
-   "juegos": "contar-toca (agregar y quitar); memoria (3 + 7 ↔ 10); escucha-toca (derecha/izquierda).",
-   "analogo": "marco de 10, tapas, mapa del salón."
+   "actividades": "Contar y tocar (agregar y quitar); unir parejas (3 + 7 ↔ 10); escuchar y tocar (derecha/izquierda).",
+   "analogo": "marco de 10, tapas, mapa del salón.",
+   "factores": [
+    {
+     "id": "N8",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas en situaciones aditivas de composición y de transformación."
+    },
+    {
+     "id": "E9",
+     "nombre": "Pensamiento espacial",
+     "texto": "Desarrollo habilidades para relacionar dirección, distancia y posición en el espacio."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "escucha cómo lo hizo otro niño antes de decir su respuesta"
+   }
   },
   {
    "id": "u3",
@@ -141,8 +177,26 @@
     "ordena números hasta 99",
     "cuenta de 10 en 10"
    ],
-   "juegos": "contar-toca (armar decenas); ordenar (de menor a mayor); di-brilla (leer el número).",
-   "analogo": "paquetes de 10 palitos con caucho; ábaco."
+   "actividades": "Contar y tocar (armar decenas); ordenar (de menor a mayor); decir en voz alta (leer el número).",
+   "analogo": "paquetes de 10 palitos con caucho; ábaco.",
+   "factores": [
+    {
+     "id": "N5",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso representaciones –principalmente concretas y pictóricas– para explicar el valor de posición en el sistema de numeración decimal."
+    },
+    {
+     "id": "N6",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso representaciones –principalmente concretas y pictóricas– para realizar equivalencias de un número en las diferentes unidades del sistema decimal."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "arma las decenas en equipo y cada uno cumple su parte"
+   }
   },
   {
    "id": "u4",
@@ -169,8 +223,26 @@
     "cuenta lados y caras",
     "arma y desarma formas con material"
    ],
-   "juegos": "escucha-toca (la figura dicha); memoria (sólido ↔ objeto real).",
-   "analogo": "cajas y envases para reconocer sólidos; plastilina y palitos."
+   "actividades": "Escuchar y tocar (la figura dicha); unir parejas (sólido ↔ objeto real).",
+   "analogo": "cajas y envases para reconocer sólidos; plastilina y palitos.",
+   "factores": [
+    {
+     "id": "E1",
+     "nombre": "Pensamiento espacial",
+     "texto": "Diferencio atributos y propiedades de objetos tridimensionales."
+    },
+    {
+     "id": "E8",
+     "nombre": "Pensamiento espacial",
+     "texto": "Realizo construcciones y diseños utilizando cuerpos y figuras geométricas tridimensionales y dibujos o figuras geométricas bidimensionales."
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "construye con cajas y empaques que iban para la basura"
+   }
   },
   {
    "id": "u5",
@@ -197,8 +269,26 @@
     "explica su estrategia",
     "inventa un problema a partir de un dibujo"
    ],
-   "juegos": "escucha-atrapa (el resultado); memoria (operación ↔ resultado); [plantilla nueva: completar la operación].",
-   "analogo": "dinero didáctico, la tienda del salón."
+   "actividades": "Escuchar y escoger (el resultado); unir parejas (operación ↔ resultado).",
+   "analogo": "dinero didáctico, la tienda del salón.",
+   "factores": [
+    {
+     "id": "N8",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas en situaciones aditivas de composición y de transformación."
+    },
+    {
+     "id": "N10",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso diversas estrategias de cálculo (especialmente cálculo mental) y de estimación para resolver problemas en situaciones aditivas y multiplicativas."
+    }
+   ],
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "revisa su cuenta sin rabia y corrige lo que haga falta"
+   }
   },
   {
    "id": "u6",
@@ -227,8 +317,26 @@
     "propone números que cumplen una igualdad",
     "explica con la balanza por qué una igualdad es cierta"
    ],
-   "juegos": "memoria (expresiones equivalentes); [plantilla nueva: completar la operación].",
-   "analogo": "balanza de ganchos, tarjetas de igualdades."
+   "actividades": "Unir parejas (expresiones equivalentes).",
+   "analogo": "balanza de ganchos, tarjetas de igualdades.",
+   "factores": [
+    {
+     "id": "V3",
+     "nombre": "Pensamiento variacional",
+     "texto": "Reconozco y genero equivalencias entre expresiones numéricas y describo cómo cambian los símbolos aunque el valor siga igual."
+    },
+    {
+     "id": "N10",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso diversas estrategias de cálculo (especialmente cálculo mental) y de estimación para resolver problemas en situaciones aditivas y multiplicativas."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "busca que los dos lados de un reparto queden iguales"
+   }
   },
   {
    "id": "u7",
@@ -256,8 +364,26 @@
     "ordena objetos por longitud o peso",
     "reconoce la hora en punto y los días de la semana"
    ],
-   "juegos": "ordenar (del más corto al más largo; días); escucha-toca (el reloj de la hora dicha); [plantilla nueva: reloj].",
-   "analogo": "regla, cuerdas, recipientes, calendario del aula."
+   "actividades": "Ordenar (del más corto al más largo; días); escuchar y tocar (el reloj de la hora dicha).",
+   "analogo": "regla, cuerdas, recipientes, calendario del aula.",
+   "factores": [
+    {
+     "id": "M1",
+     "nombre": "Pensamiento métrico",
+     "texto": "Reconozco en los objetos propiedades o atributos que se puedan medir (longitud, área, volumen, capacidad, peso y masa) y, en los eventos, su duración."
+    },
+    {
+     "id": "M3",
+     "nombre": "Pensamiento métrico",
+     "texto": "Realizo y describo procesos de medición con patrones arbitrarios y algunos estandarizados, de acuerdo al contexto."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "organiza su tiempo para terminar una tarea sencilla"
+   }
   },
   {
    "id": "u8",
@@ -287,8 +413,26 @@
     "responde cuántos hay, cuál se repite más y cuál menos",
     "describe con dibujos cómo cambia algo"
    ],
-   "juegos": "escucha-toca (\"¿cuál tiene más?\"); contar-toca (contar marcas de la tabla); [plantilla nueva: gráfico vivo].",
-   "analogo": "encuesta del curso en cartelera."
+   "actividades": "Escuchar y tocar (\"¿cuál tiene más?\"); contar y tocar (contar marcas de la tabla).",
+   "analogo": "encuesta del curso en cartelera.",
+   "factores": [
+    {
+     "id": "A4",
+     "nombre": "Pensamiento aleatorio",
+     "texto": "Represento datos relativos a mi entorno usando objetos concretos, pictogramas y diagramas de barras."
+    },
+    {
+     "id": "V2",
+     "nombre": "Pensamiento variacional",
+     "texto": "Describo cualitativamente situaciones de cambio y variación utilizando el lenguaje natural, dibujos y gráficas."
+    }
+   ],
+   "integral": {
+    "competencia": "Participación democrática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "acepta el resultado cuando el grupo vota y cuenta los votos"
+   }
   }
  ]
 }

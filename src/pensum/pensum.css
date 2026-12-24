@@ -51,6 +51,21 @@
 .pensum__detalle-caja p { margin: 0 0 var(--e-2); }
 .pensum__detalle-caja ul { margin: 0 0 var(--e-2); padding-left: 1.2em; }
 .pensum__detalle-caja li { margin-bottom: var(--e-2); }
+.pensum__estandares summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; font-weight: 700; color: #a3265a; }
+.pensum__estandares summary::before { content: ''; width: 9px; height: 9px; margin: 0 12px 0 4px; border: solid; border-width: 0 3px 3px 0; transform: rotate(-45deg); }
+.pensum__estandares[open] summary::before { transform: rotate(45deg); }
+.pensum__detalle-caja .pensum__juegos { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.pensum__detalle-caja .pensum__juegos li { margin: 0; }
+.pensum__juego { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 14px; border: 2px solid #f0b3cb; border-radius: 16px; background: #fff; color: var(--a-tinta, #1f3866); text-decoration: none; }
+.pensum__rutina { margin: var(--e-3) 0; padding: var(--e-3); border-radius: 16px; background: #fff4f8; }
+.pensum__rutina p:last-child { margin: 0; }
+.pensum__rutina-titulo { font-weight: 700; color: #a3265a; }
+.pensum__oir { width: 100%; margin: 0 0 var(--e-2); text-align: left; font: inherit; cursor: pointer; }
+.pensum__frase { flex: 1; min-width: 0; font-size: 1.2rem; font-weight: 700; }
+.pensum__juego:hover, .pensum__juego:focus-visible { background: #fff4f8; border-color: #e0457b; }
+.pensum__juego .icono { flex: none; color: #7c4dd6; }
+.pensum__juego-nombre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pensum__juego .pensum__detalle { flex: none; }
 .pensum__barra { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
 .pensum__barra .boton, .pensum__principal { min-height: 64px; border-radius: 32px; font-size: 1.2rem; font-weight: 500; justify-content: center; }
 @media (min-width: 700px) { .pensum__pantalla { max-width: 720px; } }

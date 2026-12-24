@@ -135,7 +135,7 @@ TEMAS = [
             "**El raspado de la guacharaca:** con palitos de paleta sobre cartón corrugado, hacen ritmos de raspe largo y raspe corto.",
             "**El eco del tiple:** el docente toca en el pandereto o tiple 2 golpes y el grupo responde imitando el patrón exacto."
         ],
-        "laminas": "Una lámina interactiva con el tiple y la guacharaca, esquemas gráficos del pulso 1-2 (pie fuerte, palma suave) y ondas de sonidos largos y cortos.",
+        "laminas": "Una lámina con el tiple y la guacharaca, esquemas gráficos del pulso 1-2 (pie fuerte, palma suave) y ondas de sonidos largos y cortos.",
         "clases": {
             1: {"titulo": "Clase 1: marcando el pulso 1-2", "momentos": [
                 (5, "**Saludo ritmado.** Marchar en el sitio contando 'uno, dos, uno, dos' al ritmo de la voz", "hacer", "Voz y cuerpo", "Mantenimiento de la velocidad constante", "Igual"),
@@ -156,7 +156,7 @@ TEMAS = [
         },
         "fichas": [
             {"titulo": "El camino del pulso", "consigna": "Encierra con rojo el número 1 del pie fuerte y con azul el número 2 de las palmas suaves", "iconos": ["iconos/1f941.svg", "iconos/1f44b.svg"],
-             "imagenes": [{"columnas": 2, "items": [("iconos/1f941.svg", "1 pie fuerte"), ("iconos/1f44b.svg", "2 palmas suaves")]}],
+             "imagenes": [{"columnas": 2, "items": [("iconos/1f941.svg", "1 pie fuerte"), ("iconos/270b.svg", "2 palmas suaves")]}],
              "guion": "\"Sigan el camino rítmico, encierren con rojo la pisada fuerte del tiempo uno y con azul las palmas suaves del tiempo dos, y cuenten en voz alta 'uno, dos' mientras marcan.\"",
              "clave": "Alternancia correcta de colores según la función acentuada en el patrón binario."},
             {"titulo": "Ondas de tiple y guacharaca", "consigna": "Traza una línea larga para el sonido del tiple y líneas cortitas para los raspes de la guacharaca", "iconos": ["iconos/1f3b8.svg", "iconos/1f3a4.svg"],
@@ -171,9 +171,9 @@ TEMAS = [
         "prueba": {"intro": "Goma nos invita a escuchar el pulso y los instrumentos en esta prueba que diagnostica la percepción del sonido y el pulso traídos de transición; el docente lee la frase dos veces y el niño encierra la opción.",
                    "items": [
                        ("Encierra el instrumento del tiple tradicional de cuerdas", [("iconos/1f3b8.svg", "tiple"), ("iconos/1f941.svg", "tambor"), ("iconos/guacharaca.svg", "guacharaca")], 1),
-                       ("Encierra la imagen que representa el tiempo uno con pisada fuerte", [("iconos/1f941.svg", "pie fuerte"), ("iconos/1f44b.svg", "palma"), ("iconos/1f3b6.svg", "notas")], 1),
+                       ("Encierra la imagen que representa el tiempo uno con pisada fuerte", [("iconos/1f941.svg", "pie fuerte"), ("iconos/270b.svg", "palma"), ("iconos/1f3b6.svg", "notas")], 1),
                        ("Encierra la línea que representa un sonido largo", [("iconos/rectangulo.svg", "línea larga"), ("iconos/1f58d.svg", "puntos cortos"), ("iconos/circulo.svg", "círculo")], 1),
-                       ("Encierra la guacharaca que suena al raspar", [("iconos/guacharaca.svg", "guacharaca"), ("iconos/1f3b8.svg", "tiple"), ("iconos/1f44b.svg", "palmas")], 1),
+                       ("Encierra la guacharaca que suena al raspar", [("iconos/guacharaca.svg", "guacharaca"), ("iconos/1f3b8.svg", "tiple"), ("iconos/270b.svg", "palmas")], 1),
                        ("Encierra las palmas que marcan el pulso de la música", [("iconos/1f44b.svg", "palmas"), ("iconos/1f590.svg", "huella"), ("iconos/rectangulo.svg", "recta")], 1),
                        ("Encierra el dibujo que muestra el ritmo de dos tiempos: uno-dos", [("iconos/1f3b6.svg", "ritmo 1-2"), ("iconos/1f58d.svg", "puntos"), ("iconos/triangulo.svg", "triángulo")], 1),
                    ],

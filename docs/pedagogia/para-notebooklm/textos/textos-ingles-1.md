@@ -1,0 +1,763 @@
+# Inglés 1.° (6 años): todos los textos
+
+## Inglés 1.°, unidad 1: Cuido mi cuerpo (periodo 1)
+
+Se espera que el niño: saber reconoce palabras de rutinas de higiene y de secuencia saber hacer ordena imágenes de su rutina y la cuenta con first, then saber ser se preocupa por su aseo personal.
+
+### Reto para hacer en casa
+- [casa/primero/ingles/p1] Mientras te lavas las manos y la cara, di en inglés cómo se llama cada parte.
+
+### Palabras del repaso
+- rutina/take a shower: Significa bañarte en la ducha para estar limpio. Ejemplo: I [take a shower] every day.
+- rutina/brush my teeth: Significa cepillarme los dientes para cuidarlos. Ejemplo: I [brush my teeth].
+- rutina/wash my hands: Significa lavarme las manos con agua y jabón. Ejemplo: I [wash my hands].
+- rutina/have breakfast: Significa desayunar, la primera comida del día. Ejemplo: I [have breakfast] with milk.
+- rutina/get dressed: Significa vestirme, ponerme la ropa. Ejemplo: I [get dressed] for school.
+- secuencia/first: Significa primero, lo que pasa antes que todo. Ejemplo: [First], I wake up.
+- secuencia/then: Significa luego, lo que viene después. Ejemplo: [Then], I take a shower.
+- secuencia/next: Significa después, el paso que sigue. Ejemplo: [Next], I get dressed.
+- secuencia/last: Significa por último, lo que pasa al final. Ejemplo: [Last], I go to school.
+- secuencia/at night: Significa en la noche, cuando está oscuro. Ejemplo: I sleep [at night].
+- secuencia/before bedtime: Significa antes de acostarte a dormir. Ejemplo: I read [before bedtime].
+
+### Misión [1o-n1-ing-cuido-mi-cuerpo]
+- mundoId: ingles
+- lugar: Barrio la Ladera en Cúcuta
+- vecino: Teacher Diana
+- tema: P1 · Cuido mi cuerpo
+- tituloCorto: Cuido mi cuerpo en el hogar
+- subtitulo: Ordena rutinas de salud y palabras en inglés
+- historiaVecino: Teacher Diana quiere motivar a los niños del barrio La Ladera en Cúcuta a cuidar su higiene personal y contar sus rutinas diarias en inglés.
+- vozVecino: ¡Hola! Cuidemos nuestro cuerpo aprendiendo en inglés.
+- mensajeExito: ¡Great job! Has aprendido muy bien las rutinas de higiene en inglés y Teacher Diana se siente muy orgullosa de ti.
+- tipoMinijuego: ordenar
+- datos retos 1 consigna: Escucha a Teacher Diana y ordena los tres pasos de la mañana: primero “wake up”, luego “take a shower” y al final “wash my hands”.
+- datos retos 1 itemsEnOrden 1 etiqueta: Wake up
+- datos retos 1 itemsEnOrden 2 etiqueta: Take a shower
+- datos retos 1 itemsEnOrden 3 etiqueta: Wash my hands
+- datos retos 1 pista: Toca primero el saludo del amanecer, luego el baño y por último las manos limpias.
+- datos retos 2 consigna: Ordena la rutina de la noche antes de dormir: primero “eat”, luego “brush my teeth” y al final “sleep”.
+- datos retos 2 itemsEnOrden 1 etiqueta: Eat
+- datos retos 2 itemsEnOrden 2 etiqueta: Brush my teeth
+- datos retos 2 itemsEnOrden 3 etiqueta: Sleep
+- datos retos 2 pista: Primero cenamos, luego cuidamos nuestra sonrisa y al final descansamos.
+- datos retos 3 consigna: Teacher Diana cuenta los cepillos del baño en inglés. Ordena estos números de menor a mayor: “ten”, “eleven”, “twelve”.
+- datos retos 3 itemsEnOrden 1 etiqueta: Ten
+- datos retos 3 itemsEnOrden 2 etiqueta: Eleven
+- datos retos 3 itemsEnOrden 3 etiqueta: Twelve
+- datos retos 3 pista: Empieza por diez, sigue con once y termina en doce.
+- datos retos 4 consigna: Presenta a la familia en orden desde los mayores hasta el más pequeño: “grandmother”, “father”, “baby”.
+- datos retos 4 itemsEnOrden 1 etiqueta: Grandmother
+- datos retos 4 itemsEnOrden 2 etiqueta: Father
+- datos retos 4 itemsEnOrden 3 etiqueta: Baby
+- datos retos 4 pista: Busca primero a la abuela, luego al papá y por último al bebé.
+- datos retos 5 consigna: Ordena los pasos para salir listo al colegio: “first, shower”, “wash hands”, “say hello”.
+- datos retos 5 itemsEnOrden 1 etiqueta: First, shower
+- datos retos 5 itemsEnOrden 2 etiqueta: Wash hands
+- datos retos 5 itemsEnOrden 3 etiqueta: Say hello
+- datos retos 5 pista: “First” indica el primer paso de la mañana y al final saludamos al llegar.
+
+### Preguntas del repaso
+- [rutina/rutina-1] ¿Cuál es «take a shower»? CORRECTA: Take a shower. Otras: Have breakfast; Get dressed. Pista: Piensa en dónde cae agua sobre ti. Explica: Take a shower es bañarse en la ducha.
+- [rutina/rutina-2] ¿Qué haces con este cepillo? CORRECTA: I brush my teeth.. Otras: I wash my hands.; I have breakfast.. Pista: El cepillo pequeño limpia la boca. Explica: Con ese cepillo te cepillas los dientes.
+- [rutina/rutina-3] Completa lo que haces antes de comer. «I wash my ___.» CORRECTA: hands. Otras: teeth; shower. Pista: Con ellas agarras la cuchara. Explica: Las manos son hands.
+- [rutina/rutina-4] Completa la frase de la mañana. «I have ___.» CORRECTA: breakfast. Otras: shower; dressed. Pista: Es la primera comida del día. Explica: Have breakfast significa desayunar.
+- [rutina/rutina-5] Arma la palabra que significa lavar. Orden correcto: w-a-s-h. Pista: Empieza con la letra de «water». Explica: Wash significa lavar.
+- [rutina/rutina-6] Ordena: «Me cepillo los dientes». Orden correcto: I / brush / my / teeth.. Pista: Primero quién, después qué hace. Explica: La oración es I brush my teeth.
+- [rutina/rutina-7] Une cada acción con su significado. Take a shower = Bañarme; Brush my teeth = Cepillarme; Get dressed = Vestirme. Pista: Mira el dibujo de cada acción. Explica: Cada acción en inglés tiene su significado.
+- [rutina/rutina-8] Tus manos tienen tierra. ¿Qué haces? CORRECTA: I wash my hands.. Otras: I brush my teeth.; I have breakfast.. Pista: Piensa qué limpia esa parte. Explica: Las manos sucias se lavan.
+- [secuencia/secuencia-1] ¿Cuál dibujo es «at night»? CORRECTA: At night. Otras: In the morning; At noon. Pista: Piensa en cuándo sale la luna. Explica: At night es en la noche.
+- [secuencia/secuencia-2] ¿Qué palabra usas para empezar? CORRECTA: First. Otras: Last; Then. Pista: Es la del paso número uno. Explica: First significa primero.
+- [secuencia/secuencia-3] Completa el último paso de la mañana. «First, shower. Then, eat. ___, go!» CORRECTA: Last. Otras: First; Night. Pista: No viene nada más después. Explica: Last se usa para el final.
+- [secuencia/secuencia-4] Arma la palabra que significa luego. Orden correcto: t-h-e-n. Pista: Suena parecido a «ten», con otra letra. Explica: Then significa luego.
+- [secuencia/secuencia-5] Une cada palabra con su significado. First = Primero; Then = Luego; Last = Por último. Pista: Piensa en el orden de los pasos. Explica: First, then y last marcan el orden.
+- [secuencia/secuencia-6] Ordena: «En la noche me cepillo los dientes». Orden correcto: At night, / I brush / my teeth.. Pista: Empieza diciendo cuándo ocurre. Explica: At night puede ir al comienzo.
+- [secuencia/secuencia-7] Ordena los pasos de la mañana. Orden correcto: Wake up / Shower / Get dressed / Go to school. Pista: Piensa qué haces apenas abres los ojos. Explica: Primero despiertas y de último sales.
+- [secuencia/secuencia-8] ¿Qué haces «before bedtime»? CORRECTA: I brush my teeth.. Otras: I go to school.; I have lunch.. Pista: Justo después te vas a la cama. Explica: Antes de dormir te cepillas los dientes.
+
+## Inglés 1.°, unidad 2: Valoro nuestras diferencias (periodo 2)
+
+Se espera que el niño: saber reconoce his/her y adjetivos de apariencia saber hacer presenta a un compañero con This is my friend. He is tall saber ser respeta a los demás sin importar sus diferencias físicas o de género.
+
+### Reto para hacer en casa
+- [casa/primero/ingles/p2] Mira a alguien de tu casa y di en inglés cómo es: su pelo, sus ojos y si es alto o bajo.
+
+### Palabras del repaso
+- amigos/boy: Es un niño. Ejemplo: The [boy] has a ball.
+- amigos/girl: Es una niña. Ejemplo: The [girl] reads a book.
+- amigos/tall: Significa alto, de buena estatura. Ejemplo: My dad is [tall].
+- amigos/short: Significa bajo o corto, lo contrario de alto o largo. Ejemplo: My little brother is [short].
+- amigos/curly hair: Es el pelo crespo, con muchos rizos. Ejemplo: She has [curly hair].
+- amigos/glasses: Son las gafas que ayudan a ver mejor. Ejemplo: My grandpa wears [glasses].
+- respeto/help: Significa ayudar a otra persona cuando lo necesita. Ejemplo: I [help] my mom.
+- respeto/share: Significa compartir tus cosas con los demás. Ejemplo: I [share] my apple.
+- respeto/be kind: Significa sé amable, trata bien a los demás. Ejemplo: [Be kind] to your friends.
+- respeto/laugh: Significa reír, lo que haces cuando algo es gracioso. Ejemplo: We [laugh] at the circus.
+- respeto/I like: Significa me gusta, para decir lo que disfrutas. Ejemplo: [I like] apples.
+- respeto/I don't like: Significa no me gusta, para decirlo con respeto. Ejemplo: [I don't like] onions.
+
+### Misión [1-n2-ing-valoro-nuestras-diferencias]
+- mundoId: ingles
+- lugar: Escuela rural de Bochalema
+- vecino: Miss Clara
+- tema: P2 · Valoro nuestras diferencias
+- tituloCorto: Valoro nuestras diferencias
+- subtitulo: Escucha frases en inglés sobre respeto y amistad
+- historiaVecino: En la escuela rural de Bochalema, Miss Clara enseña a valorar a cada estudiante porque todos somos únicos e importantes en Norte de Santander.
+- vozVecino: ¡Hola! Celebremos nuestras diferencias hablando en inglés.
+- mensajeExito: ¡Wonderful! Celebras nuestras diferencias y tratas a tus compañeros con cariño y respeto.
+- datos retos 1 consigna: Escucha la frase de Miss Clara y toca el dibujo del estudiante que corresponde.
+- datos retos 1 palabraIngles: He is tall
+- datos retos 1 pronunciacion: ji is tol
+- datos retos 1 opciones 1 etiqueta: He is tall
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: He is short
+- datos retos 1 opciones 3 etiqueta: A tree
+- datos retos 1 pista: Escucha bien la palabra «tall»: describe a una persona de gran estatura.
+- datos retos 2 consigna: Escucha con atención y toca a la compañera que describe Miss Clara.
+- datos retos 2 palabraIngles: Curly hair
+- datos retos 2 pronunciacion: ker-li jer
+- datos retos 2 opciones 1 etiqueta: Curly hair
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Straight hair
+- datos retos 2 opciones 3 etiqueta: A pencil
+- datos retos 2 pista: «Curly» se refiere a un cabello con rizos o crespos.
+- datos retos 3 consigna: Escucha la acción de convivencia en el salón y toca la imagen que la muestra.
+- datos retos 3 palabraIngles: Share with friends
+- datos retos 3 pronunciacion: sher uid frends
+- datos retos 3 opciones 1 etiqueta: Share with friends
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Shout
+- datos retos 3 opciones 3 etiqueta: Push
+- datos retos 3 pista: «Share» es prestar y repartir los útiles con alegría y respeto.
+- datos retos 4 consigna: Escucha esta descripción de un compañero del salón y elige el dibujo correcto.
+- datos retos 4 palabraIngles: He wears glasses
+- datos retos 4 pronunciacion: ji uers glá-ses
+- datos retos 4 opciones 1 etiqueta: He wears glasses
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: No glasses
+- datos retos 4 opciones 3 etiqueta: Pencil
+- datos retos 4 pista: «Glasses» son los anteojos que ayudan a ver mejor.
+- datos retos 5 consigna: Escucha el número de estudiantes del salón en inglés y toca la tarjeta correcta.
+- datos retos 5 pronunciacion: tuen-ti faiv
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 pista: «Twenty» es veinte y «five» es cinco: júntalos para encontrar el número.
+
+### Preguntas del repaso
+- [amigos/amigos-1] ¿Cuál es «boy»? CORRECTA: Boy. Otras: Girl; Grandmother. Pista: Busca al niño, no a un adulto. Explica: Boy es niño.
+- [amigos/amigos-2] ¿Cuál es «glasses»? CORRECTA: Glasses. Otras: Hat; Shoes. Pista: Se ponen sobre los ojos. Explica: Glasses son las gafas.
+- [amigos/amigos-3] Completa la frase sobre tu amiga. «She is a ___.» CORRECTA: girl. Otras: boy; dad. Pista: Recuerda que hablas de una niña. Explica: She se usa para una niña.
+- [amigos/amigos-4] Completa: la jirafa no es así. «A giraffe is tall. A baby is ___.» CORRECTA: short. Otras: tall; curly. Pista: Piensa en alguien pequeño de estatura. Explica: El bebé es short, no tall.
+- [amigos/amigos-5] Arma la palabra que significa alto. Orden correcto: t-a-l-l. Pista: Termina con dos letras iguales. Explica: Tall significa alto.
+- [amigos/amigos-6] Ordena: «Esta es mi amiga». Orden correcto: This / is / my / friend.. Pista: Comienza señalando con «esta». Explica: This is my friend presenta a alguien.
+- [amigos/amigos-7] Une cada palabra con su significado. Curly hair = Pelo crespo; Glasses = Gafas; Boy = Niño. Pista: Fíjate en el detalle de cada dibujo. Explica: Cada palabra describe algo distinto.
+- [amigos/amigos-8] Lee y escoge a la persona. «She is a girl with glasses.» CORRECTA: A girl with glasses. Otras: A boy with glasses; A girl with a ball. Pista: Fíjate si habla de él o ella. Explica: She is a girl habla de una niña.
+- [respeto/respeto-1] ¿Cuál es «share»? CORRECTA: Share. Otras: Sleep; Run. Pista: Dos personas disfrutan la misma cosa. Explica: Share es compartir.
+- [respeto/respeto-2] ¿Cuál es «laugh»? CORRECTA: Laugh. Otras: Cry; Sleep. Pista: Piensa en algo muy gracioso. Explica: Laugh es reírse.
+- [respeto/respeto-3] Completa: te encantan las manzanas. «I ___ apples.» CORRECTA: like. Otras: don't like; help. Pista: La carita muestra que es rico. Explica: I like significa me gusta.
+- [respeto/respeto-4] Completa: no quieres cebolla. «I ___ onions.» CORRECTA: don't like. Otras: like; share. Pista: La carita no está contenta. Explica: I don't like significa no me gusta.
+- [respeto/respeto-5] Arma la palabra que significa ayudar. Orden correcto: h-e-l-p. Pista: Empieza como «hello». Explica: Help significa ayudar.
+- [respeto/respeto-6] Ordena: «No te rías de tus amigos». Orden correcto: Don't / laugh at / your / friends.. Pista: La prohibición va al principio. Explica: Don't laugh at your friends es una regla.
+- [respeto/respeto-7] Une cada frase con su significado. Help me. = Ayúdame.; Be kind. = Sé amable.; Share, please. = Comparte, porfa.. Pista: Piensa en lo que haría un buen amigo. Explica: Cada frase dice algo diferente.
+- [respeto/respeto-8] Tu amigo no tiene colores. ¿Qué dices? CORRECTA: Let's share.. Otras: Go away.; I laugh at you.. Pista: Piensa qué haría alguien generoso. Explica: Compartir es ser amable.
+
+## Inglés 1.°, unidad 3: Cuido mi escuela (periodo 3)
+
+Se espera que el niño: saber reconoce objetos y lugares del colegio saber hacer dice dónde está un objeto y cuántos hay saber ser cuida y limpia su salón.
+
+### Reto para hacer en casa
+- [casa/primero/ingles/p3] Alista tu morral y di en inglés cada cosa que guardas.
+
+### Palabras del repaso
+- salon/chair: Es una silla, donde te sientas. Ejemplo: Sit on your [chair].
+- salon/book: Es un libro, con páginas para leer. Ejemplo: Open your [book].
+- salon/notebook: Es un cuaderno, donde escribes tus tareas. Ejemplo: I write in my [notebook].
+- salon/pencil: Es un lápiz, sirve para escribir y se borra. Ejemplo: I draw with a [pencil].
+- salon/pen: Es un esfero, escribe con tinta. Ejemplo: This [pen] is blue.
+- salon/classroom: Es el salón de clase, donde estudias. Ejemplo: Our [classroom] is big.
+- cuidado/garbage can: Es la caneca, donde se bota la basura. Ejemplo: Use the [garbage can].
+- cuidado/paper: Es el papel, donde escribes o dibujas. Ejemplo: Pick up the [paper].
+- cuidado/recycle: Significa reciclar, para usar otra vez los materiales. Ejemplo: We [recycle] bottles.
+- cuidado/clean: Significa limpio, o limpiar lo que está sucio. Ejemplo: The floor is [clean].
+- cuidado/library: Es la biblioteca, donde hay libros para leer. Ejemplo: I read in the [library].
+- cuidado/patio: Es el patio, donde juegas en el recreo. Ejemplo: We play on the [patio].
+
+### Misión [1g-n3-ing-cuido-mi-escuela]
+- mundoId: ingles
+- lugar: La escuela rural de Ocaña
+- vecino: Miss Clara
+- tema: P3 · Cuido mi escuela y el ambiente
+- tituloCorto: Clean and Happy School
+- subtitulo: Cuida los útiles y el salón escuchando en inglés
+- historiaVecino: En la escuela rural de Ocaña, Miss Clara enseña a mantener el salón limpio y a cuidar los útiles escolares practicando frases cortas en inglés.
+- vozVecino: ¡Hola! Cuidemos nuestra escuela aprendiendo palabras en inglés.
+- mensajeExito: ¡Great job! Miss Clara te da las gracias por cuidar la escuela y practicar inglés con tanto entusiasmo.
+- datos retos 1 consignaEs: Miss Clara nombra un útil escolar para escribir en el cuaderno. Escucha en inglés y toca el dibujo.
+- datos retos 1 palabraIngles: Take your pencil
+- datos retos 1 pronunciacion: teik yur pén-sil
+- datos retos 1 elementoPaisaje: sol
+- datos retos 1 opciones 1 nombreEs: Pencil
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 nombreEs: Chair
+- datos retos 1 opciones 3 nombreEs: Eraser
+- datos retos 1 pista: Sirve para hacer trazos y escribir en tu libreta.
+- datos retos 2 consignaEs: Escucha la instrucción de Miss Clara para cuidar el salón y elige la escena correcta.
+- datos retos 2 palabraIngles: Keep your classroom clean
+- datos retos 2 pronunciacion: kip yur clas-rum clin
+- datos retos 2 elementoPaisaje: frailejon
+- datos retos 2 opciones 1 nombreEs: Clean classroom
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 nombreEs: Messy floor
+- datos retos 2 opciones 3 nombreEs: Running
+- datos retos 2 pista: Busca la escena donde los niños mantienen el salón limpio y ordenado.
+- datos retos 3 consignaEs: Escucha dónde está el libro en inglés y toca el dibujo que corresponde.
+- datos retos 3 palabraIngles: The book is on the desk
+- datos retos 3 pronunciacion: de buk is on de desk
+- datos retos 3 elementoPaisaje: sol
+- datos retos 3 opciones 1 nombreEs: On the desk
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 nombreEs: Under the chair
+- datos retos 3 opciones 3 nombreEs: In the bag
+- datos retos 3 pista: La palabra «on» indica que el objeto está encima de la mesa.
+- datos retos 4 consignaEs: Miss Clara señala qué hacer con el papel usado. Escucha en inglés y toca la acción correcta.
+- datos retos 4 palabraIngles: Throw garbage in the can
+- datos retos 4 pronunciacion: drou gár-bich in de can
+- datos retos 4 elementoPaisaje: agua
+- datos retos 4 opciones 1 nombreEs: In the can
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 nombreEs: Pencil case
+- datos retos 4 opciones 3 nombreEs: Clean notebook
+- datos retos 4 pista: «In the can» nos recuerda poner siempre los residuos dentro de la caneca.
+- datos retos 5 consignaEs: Escucha cuántos colores hay en la cartuchera y toca la cantidad correcta.
+- datos retos 5 palabraIngles: There are forty pencils
+- datos retos 5 pronunciacion: der ar fór-ti pén-sils
+- datos retos 5 elementoPaisaje: sol
+- datos retos 5 opciones 2: (es la correcta)
+- datos retos 5 pista: Escucha «forty»: representa cuatro decenas completas.
+
+### Misión [pesca-rio-ingles-palabras]
+- mundoId: ingles
+- lugar: Muelle del Río Pamplonita
+- vecino: Don Pescador
+- tema: P3 · Cuido mi escuela
+- tituloCorto: Pesca de Palabras en Inglés
+- subtitulo: Escucha la palabra en inglés y pesca el dibujo o color correcto.
+- historiaVecino: ¡Escucha cada palabra en inglés y pesca el pez!
+- vozVecino: ¡Hola! Lanza la caña y pesca en el río.
+- mensajeExito: ¡Lo lograste! Ganaste tu calcomanía del río.
+- datos escenarioEtiqueta: Río del Bosque
+- datos titulo: Pesca de Palabras en Inglés
+- datos subtitulo: Escucha la palabra en inglés y pesca el dibujo o color correcto.
+- datos gradoEtiqueta: Transición y 1.° (5–7 años)
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Vocabulario inicial de colores, naturaleza y útiles escolares en inglés (Spanglish)
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: ¡Escucha cada palabra en inglés y pesca el pez!
+- datos frases aciertoPez 1 texto: ¡Súper! ¡Atrapaste justo la palabra que escuchaste!
+- datos frases aciertoPez 2 texto: ¡Excelente oído! Ese pez salta a tu canasta.
+- datos frases aciertoPez 3 texto: ¡Fantástico! Ya dominas ese sonido en inglés.
+- datos frases otroPez 1 texto: Ese pez era {opcion}. ¡Escuchemos de nuevo!
+- datos frases otroPez 2 texto: Pescaste {opcion}. ¡Escucha y apunta al otro pez!
+- datos frases cierreMision texto: ¡Lo lograste! Ganaste tu calcomanía del río.
+- datos frases etiquetaRepetir: Escuchar palabra
+- datos frases pistaPesca: Escucha el sonido · Desliza tu dedo o toca el río · Lanza y jala
+- datos preguntas 1 consigna texto: Pesca el pez de blue. Blue!
+- datos preguntas 1 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 1 pistaReintento texto: Escucha despacio y busca el color: blue.
+- datos preguntas 1 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 1 textoCorto: BLUE
+- datos preguntas 1 pistaVisual: Busca el color
+- datos preguntas 1 opciones 1 etiqueta: blue
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: blue
+- datos preguntas 1 opciones 2 etiqueta: red
+- datos preguntas 1 opciones 2 vozOpcion texto: red
+- datos preguntas 1 opciones 3 etiqueta: yellow
+- datos preguntas 1 opciones 3 vozOpcion texto: yellow
+- datos preguntas 2 consigna texto: Pesca el pez de sun. Sun!
+- datos preguntas 2 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 2 pistaReintento texto: Mira los dibujos y busca: sun.
+- datos preguntas 2 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 2 textoCorto: SUN
+- datos preguntas 2 pistaVisual: Busca el dibujo
+- datos preguntas 2 opciones 1 etiqueta: moon
+- datos preguntas 2 opciones 1 dibujo: luna
+- datos preguntas 2 opciones 1 vozOpcion texto: moon
+- datos preguntas 2 opciones 2 etiqueta: sun
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 dibujo: sol
+- datos preguntas 2 opciones 2 vozOpcion texto: sun
+- datos preguntas 2 opciones 3 etiqueta: tree
+- datos preguntas 2 opciones 3 dibujo: arbol
+- datos preguntas 2 opciones 3 vozOpcion texto: tree
+- datos preguntas 3 consigna texto: Pesca el pez de apple. Apple!
+- datos preguntas 3 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 3 pistaReintento texto: Mira los dibujos y busca: apple.
+- datos preguntas 3 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 3 textoCorto: APPLE
+- datos preguntas 3 pistaVisual: Busca el dibujo
+- datos preguntas 3 opciones 1 etiqueta: apple
+- datos preguntas 3 opciones 1: (es la correcta)
+- datos preguntas 3 opciones 1 dibujo: manzana
+- datos preguntas 3 opciones 1 vozOpcion texto: apple
+- datos preguntas 3 opciones 2 etiqueta: book
+- datos preguntas 3 opciones 2 dibujo: libro
+- datos preguntas 3 opciones 2 vozOpcion texto: book
+- datos preguntas 3 opciones 3 etiqueta: house
+- datos preguntas 3 opciones 3 dibujo: casa
+- datos preguntas 3 opciones 3 vozOpcion texto: house
+- datos preguntas 4 consigna texto: Pesca el pez de green. Green!
+- datos preguntas 4 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 4 pistaReintento texto: Escucha despacio y busca el color: green.
+- datos preguntas 4 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 4 textoCorto: GREEN
+- datos preguntas 4 pistaVisual: Busca el color
+- datos preguntas 4 opciones 1 etiqueta: purple
+- datos preguntas 4 opciones 1 vozOpcion texto: purple
+- datos preguntas 4 opciones 2 etiqueta: green
+- datos preguntas 4 opciones 2: (es la correcta)
+- datos preguntas 4 opciones 2 vozOpcion texto: green
+- datos preguntas 4 opciones 3 etiqueta: orange
+- datos preguntas 4 opciones 3 vozOpcion texto: orange
+- datos preguntas 5 consigna texto: Pesca el pez de book. Book!
+- datos preguntas 5 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 5 pistaReintento texto: Mira los dibujos y busca: book.
+- datos preguntas 5 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 5 textoCorto: BOOK
+- datos preguntas 5 pistaVisual: Busca el dibujo
+- datos preguntas 5 opciones 1 etiqueta: pencil
+- datos preguntas 5 opciones 1 dibujo: lapiz
+- datos preguntas 5 opciones 1 vozOpcion texto: pencil
+- datos preguntas 5 opciones 2 etiqueta: ruler
+- datos preguntas 5 opciones 2 dibujo: regla
+- datos preguntas 5 opciones 2 vozOpcion texto: ruler
+- datos preguntas 5 opciones 3 etiqueta: book
+- datos preguntas 5 opciones 3: (es la correcta)
+- datos preguntas 5 opciones 3 dibujo: libro
+- datos preguntas 5 opciones 3 vozOpcion texto: book
+- datos preguntas 6 consigna texto: Pesca el pez de duck. Duck!
+- datos preguntas 6 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 6 pistaReintento texto: Mira los dibujos y busca: duck.
+- datos preguntas 6 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 6 textoCorto: DUCK
+- datos preguntas 6 pistaVisual: Busca el dibujo
+- datos preguntas 6 opciones 1 etiqueta: duck
+- datos preguntas 6 opciones 1: (es la correcta)
+- datos preguntas 6 opciones 1 dibujo: pato
+- datos preguntas 6 opciones 1 vozOpcion texto: duck
+- datos preguntas 6 opciones 2 etiqueta: frog
+- datos preguntas 6 opciones 2 dibujo: sapo
+- datos preguntas 6 opciones 2 vozOpcion texto: frog
+- datos preguntas 6 opciones 3 etiqueta: parrot
+- datos preguntas 6 opciones 3 dibujo: loro
+- datos preguntas 6 opciones 3 vozOpcion texto: parrot
+- datos preguntas 7 consigna texto: Pesca el pez de yellow. Yellow!
+- datos preguntas 7 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 7 pistaReintento texto: Escucha despacio y busca el color: yellow.
+- datos preguntas 7 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 7 textoCorto: YELLOW
+- datos preguntas 7 pistaVisual: Busca el color
+- datos preguntas 7 opciones 1 etiqueta: red
+- datos preguntas 7 opciones 1 vozOpcion texto: red
+- datos preguntas 7 opciones 2 etiqueta: yellow
+- datos preguntas 7 opciones 2: (es la correcta)
+- datos preguntas 7 opciones 2 vozOpcion texto: yellow
+- datos preguntas 7 opciones 3 etiqueta: blue
+- datos preguntas 7 opciones 3 vozOpcion texto: blue
+- datos preguntas 8 consigna texto: Pesca el pez de pencil. Pencil!
+- datos preguntas 8 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 8 pistaReintento texto: Mira los dibujos y busca: pencil.
+- datos preguntas 8 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 8 textoCorto: PENCIL
+- datos preguntas 8 pistaVisual: Busca el dibujo
+- datos preguntas 8 opciones 1 etiqueta: eraser
+- datos preguntas 8 opciones 1 dibujo: goma
+- datos preguntas 8 opciones 1 vozOpcion texto: eraser
+- datos preguntas 8 opciones 2 etiqueta: bag
+- datos preguntas 8 opciones 2 dibujo: maleta
+- datos preguntas 8 opciones 2 vozOpcion texto: bag
+- datos preguntas 8 opciones 3 etiqueta: pencil
+- datos preguntas 8 opciones 3: (es la correcta)
+- datos preguntas 8 opciones 3 dibujo: lapiz
+- datos preguntas 8 opciones 3 vozOpcion texto: pencil
+- datos preguntas 9 consigna texto: Pesca el pez de tree. Tree!
+- datos preguntas 9 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 9 pistaReintento texto: Mira los dibujos y busca: tree.
+- datos preguntas 9 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 9 textoCorto: TREE
+- datos preguntas 9 pistaVisual: Busca el dibujo
+- datos preguntas 9 opciones 1 etiqueta: tree
+- datos preguntas 9 opciones 1: (es la correcta)
+- datos preguntas 9 opciones 1 dibujo: arbol
+- datos preguntas 9 opciones 1 vozOpcion texto: tree
+- datos preguntas 9 opciones 2 etiqueta: cloud
+- datos preguntas 9 opciones 2 dibujo: nube
+- datos preguntas 9 opciones 2 vozOpcion texto: cloud
+- datos preguntas 9 opciones 3 etiqueta: rose
+- datos preguntas 9 opciones 3 dibujo: rosa
+- datos preguntas 9 opciones 3 vozOpcion texto: rose
+- datos preguntas 10 consigna texto: Pesca el pez de red. Red!
+- datos preguntas 10 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 10 pistaReintento texto: Escucha despacio y busca el color: red.
+- datos preguntas 10 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 10 textoCorto: RED
+- datos preguntas 10 pistaVisual: Busca el color
+- datos preguntas 10 opciones 1 etiqueta: green
+- datos preguntas 10 opciones 1 vozOpcion texto: green
+- datos preguntas 10 opciones 2 etiqueta: red
+- datos preguntas 10 opciones 2: (es la correcta)
+- datos preguntas 10 opciones 2 vozOpcion texto: red
+- datos preguntas 10 opciones 3 etiqueta: purple
+- datos preguntas 10 opciones 3 vozOpcion texto: purple
+- datos preguntas 11 consigna texto: Pesca el pez de house. House!
+- datos preguntas 11 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 11 pistaReintento texto: Mira los dibujos y busca: house.
+- datos preguntas 11 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 11 textoCorto: HOUSE
+- datos preguntas 11 pistaVisual: Busca el dibujo
+- datos preguntas 11 opciones 1 etiqueta: cup
+- datos preguntas 11 opciones 1 dibujo: taza
+- datos preguntas 11 opciones 1 vozOpcion texto: cup
+- datos preguntas 11 opciones 2 etiqueta: house
+- datos preguntas 11 opciones 2: (es la correcta)
+- datos preguntas 11 opciones 2 dibujo: casa
+- datos preguntas 11 opciones 2 vozOpcion texto: house
+- datos preguntas 11 opciones 3 etiqueta: hand
+- datos preguntas 11 opciones 3 dibujo: mano
+- datos preguntas 11 opciones 3 vozOpcion texto: hand
+- datos preguntas 12 consigna texto: Pesca el pez de frog. Frog!
+- datos preguntas 12 consigna segmentos 1 texto: Pesca el pez de
+- datos preguntas 12 pistaReintento texto: Mira los dibujos y busca: frog.
+- datos preguntas 12 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 12 textoCorto: FROG
+- datos preguntas 12 pistaVisual: Busca el dibujo
+- datos preguntas 12 opciones 1 etiqueta: duck
+- datos preguntas 12 opciones 1 dibujo: pato
+- datos preguntas 12 opciones 1 vozOpcion texto: duck
+- datos preguntas 12 opciones 2 etiqueta: parrot
+- datos preguntas 12 opciones 2 dibujo: loro
+- datos preguntas 12 opciones 2 vozOpcion texto: parrot
+- datos preguntas 12 opciones 3 etiqueta: frog
+- datos preguntas 12 opciones 3: (es la correcta)
+- datos preguntas 12 opciones 3 dibujo: sapo
+- datos preguntas 12 opciones 3 vozOpcion texto: frog
+
+### Misión [linterna-bosque-ingles-naturaleza]
+- mundoId: ingles
+- lugar: Bosque de Montaña
+- vecino: Guardabosques Goma
+- tema: P3 · Cuido mi escuela
+- tituloCorto: Linterna de Palabras en Inglés
+- subtitulo: Escucha la palabra en inglés, barre los escondites con tu linterna y elige la correcta.
+- historiaVecino: ¡Escucha en inglés y alumbra el escondite correcto!
+- vozVecino: ¡Hola! Alumbra el bosque y descubre escondites.
+- mensajeExito: ¡Misión cumplida! Ganaste tu calcomanía de linterna.
+- datos escenarioEtiqueta: Sendero de Niebla
+- datos titulo: Linterna de Palabras en Inglés
+- datos subtitulo: Escucha la palabra en inglés, barre los escondites con tu linterna y elige la correcta.
+- datos gradoEtiqueta: 1.° y 2.° (6–8 años)
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Vocabulario de naturaleza, útiles y colores en inglés con apoyo Spanglish
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: ¡Escucha en inglés y alumbra el escondite correcto!
+- datos frases aciertoEscondite 1 texto: ¡Muy bien! Iluminaste la palabra que escuchaste.
+- datos frases aciertoEscondite 2 texto: ¡Excelente oído en inglés! Sigamos el sendero.
+- datos frases aciertoEscondite 3 texto: ¡Súper descubrimiento! Las luciérnagas iluminan tu camino.
+- datos frases otroEscondite 1 texto: Ahí estaba {opcion}. ¡Alumbra otro escondite!
+- datos frases otroEscondite 2 texto: Ese escondía {opcion}. ¡Escucha y busca de nuevo!
+- datos frases cierreMision texto: ¡Misión cumplida! Ganaste tu calcomanía de linterna.
+- datos frases etiquetaRepetir: Escuchar en inglés
+- datos frases pistaLinterna: Escucha la palabra · Desliza tu dedo para alumbrar · Pulsa Elegir
+- datos preguntas 1 consigna texto: Alumbra el escondite de moon. Moon!
+- datos preguntas 1 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 1 pistaReintento texto: Mira los dibujos y busca: moon.
+- datos preguntas 1 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 1 textoCorto: MOON
+- datos preguntas 1 pistaVisual: Busca el dibujo
+- datos preguntas 1 opciones 1 etiqueta: moon
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 dibujo: luna
+- datos preguntas 1 opciones 1 vozOpcion texto: moon
+- datos preguntas 1 opciones 2 etiqueta: sun
+- datos preguntas 1 opciones 2 dibujo: sol
+- datos preguntas 1 opciones 2 vozOpcion texto: sun
+- datos preguntas 1 opciones 3 etiqueta: cloud
+- datos preguntas 1 opciones 3 dibujo: nube
+- datos preguntas 1 opciones 3 vozOpcion texto: cloud
+- datos preguntas 2 consigna texto: Alumbra el escondite de tree. Tree!
+- datos preguntas 2 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 2 pistaReintento texto: Mira los dibujos y busca: tree.
+- datos preguntas 2 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 2 textoCorto: TREE
+- datos preguntas 2 pistaVisual: Busca el dibujo
+- datos preguntas 2 opciones 1 etiqueta: rose
+- datos preguntas 2 opciones 1 dibujo: rosa
+- datos preguntas 2 opciones 1 vozOpcion texto: rose
+- datos preguntas 2 opciones 2 etiqueta: tree
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 dibujo: arbol
+- datos preguntas 2 opciones 2 vozOpcion texto: tree
+- datos preguntas 2 opciones 3 etiqueta: house
+- datos preguntas 2 opciones 3 dibujo: casa
+- datos preguntas 2 opciones 3 vozOpcion texto: house
+- datos preguntas 3 consigna texto: Alumbra el escondite de frog. Frog!
+- datos preguntas 3 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 3 pistaReintento texto: Mira los dibujos y busca: frog.
+- datos preguntas 3 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 3 textoCorto: FROG
+- datos preguntas 3 pistaVisual: Busca el dibujo
+- datos preguntas 3 opciones 1 etiqueta: duck
+- datos preguntas 3 opciones 1 dibujo: pato
+- datos preguntas 3 opciones 1 vozOpcion texto: duck
+- datos preguntas 3 opciones 2 etiqueta: parrot
+- datos preguntas 3 opciones 2 dibujo: loro
+- datos preguntas 3 opciones 2 vozOpcion texto: parrot
+- datos preguntas 3 opciones 3 etiqueta: frog
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 dibujo: sapo
+- datos preguntas 3 opciones 3 vozOpcion texto: frog
+- datos preguntas 4 consigna texto: Alumbra el escondite de purple. Purple!
+- datos preguntas 4 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 4 pistaReintento texto: Escucha despacio y busca el color: purple.
+- datos preguntas 4 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 4 textoCorto: PURPLE
+- datos preguntas 4 pistaVisual: Busca el color
+- datos preguntas 4 opciones 1 etiqueta: purple
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 vozOpcion texto: purple
+- datos preguntas 4 opciones 2 etiqueta: orange
+- datos preguntas 4 opciones 2 vozOpcion texto: orange
+- datos preguntas 4 opciones 3 etiqueta: green
+- datos preguntas 4 opciones 3 vozOpcion texto: green
+- datos preguntas 5 consigna texto: Alumbra el escondite de bag. Bag!
+- datos preguntas 5 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 5 pistaReintento texto: Mira los dibujos y busca: bag.
+- datos preguntas 5 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 5 textoCorto: BAG
+- datos preguntas 5 pistaVisual: Busca el dibujo
+- datos preguntas 5 opciones 1 etiqueta: book
+- datos preguntas 5 opciones 1 dibujo: libro
+- datos preguntas 5 opciones 1 vozOpcion texto: book
+- datos preguntas 5 opciones 2 etiqueta: bag
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 dibujo: maleta
+- datos preguntas 5 opciones 2 vozOpcion texto: bag
+- datos preguntas 5 opciones 3 etiqueta: ruler
+- datos preguntas 5 opciones 3 dibujo: regla
+- datos preguntas 5 opciones 3 vozOpcion texto: ruler
+- datos preguntas 6 consigna texto: Alumbra el escondite de cloud. Cloud!
+- datos preguntas 6 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 6 pistaReintento texto: Mira los dibujos y busca: cloud.
+- datos preguntas 6 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 6 textoCorto: CLOUD
+- datos preguntas 6 pistaVisual: Busca el dibujo
+- datos preguntas 6 opciones 1 etiqueta: sun
+- datos preguntas 6 opciones 1 dibujo: sol
+- datos preguntas 6 opciones 1 vozOpcion texto: sun
+- datos preguntas 6 opciones 2 etiqueta: moon
+- datos preguntas 6 opciones 2 dibujo: luna
+- datos preguntas 6 opciones 2 vozOpcion texto: moon
+- datos preguntas 6 opciones 3 etiqueta: cloud
+- datos preguntas 6 opciones 3: (es la correcta)
+- datos preguntas 6 opciones 3 dibujo: nube
+- datos preguntas 6 opciones 3 vozOpcion texto: cloud
+- datos preguntas 7 consigna texto: Alumbra el escondite de orange. Orange!
+- datos preguntas 7 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 7 pistaReintento texto: Escucha despacio y busca el color: orange.
+- datos preguntas 7 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 7 textoCorto: ORANGE
+- datos preguntas 7 pistaVisual: Busca el color
+- datos preguntas 7 opciones 1 etiqueta: orange
+- datos preguntas 7 opciones 1: (es la correcta)
+- datos preguntas 7 opciones 1 vozOpcion texto: orange
+- datos preguntas 7 opciones 2 etiqueta: blue
+- datos preguntas 7 opciones 2 vozOpcion texto: blue
+- datos preguntas 7 opciones 3 etiqueta: yellow
+- datos preguntas 7 opciones 3 vozOpcion texto: yellow
+- datos preguntas 8 consigna texto: Alumbra el escondite de ruler. Ruler!
+- datos preguntas 8 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 8 pistaReintento texto: Mira los dibujos y busca: ruler.
+- datos preguntas 8 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 8 textoCorto: RULER
+- datos preguntas 8 pistaVisual: Busca el dibujo
+- datos preguntas 8 opciones 1 etiqueta: pencil
+- datos preguntas 8 opciones 1 dibujo: lapiz
+- datos preguntas 8 opciones 1 vozOpcion texto: pencil
+- datos preguntas 8 opciones 2 etiqueta: ruler
+- datos preguntas 8 opciones 2: (es la correcta)
+- datos preguntas 8 opciones 2 dibujo: regla
+- datos preguntas 8 opciones 2 vozOpcion texto: ruler
+- datos preguntas 8 opciones 3 etiqueta: eraser
+- datos preguntas 8 opciones 3 dibujo: goma
+- datos preguntas 8 opciones 3 vozOpcion texto: eraser
+- datos preguntas 9 consigna texto: Alumbra el escondite de eraser. Eraser!
+- datos preguntas 9 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 9 pistaReintento texto: Mira los dibujos y busca: eraser.
+- datos preguntas 9 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 9 textoCorto: ERASER
+- datos preguntas 9 pistaVisual: Busca el dibujo
+- datos preguntas 9 opciones 1 etiqueta: book
+- datos preguntas 9 opciones 1 dibujo: libro
+- datos preguntas 9 opciones 1 vozOpcion texto: book
+- datos preguntas 9 opciones 2 etiqueta: bag
+- datos preguntas 9 opciones 2 dibujo: maleta
+- datos preguntas 9 opciones 2 vozOpcion texto: bag
+- datos preguntas 9 opciones 3 etiqueta: eraser
+- datos preguntas 9 opciones 3: (es la correcta)
+- datos preguntas 9 opciones 3 dibujo: goma
+- datos preguntas 9 opciones 3 vozOpcion texto: eraser
+- datos preguntas 10 consigna texto: Alumbra el escondite de cup. Cup!
+- datos preguntas 10 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 10 pistaReintento texto: Mira los dibujos y busca: cup.
+- datos preguntas 10 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 10 textoCorto: CUP
+- datos preguntas 10 pistaVisual: Busca el dibujo
+- datos preguntas 10 opciones 1 etiqueta: cup
+- datos preguntas 10 opciones 1: (es la correcta)
+- datos preguntas 10 opciones 1 dibujo: taza
+- datos preguntas 10 opciones 1 vozOpcion texto: cup
+- datos preguntas 10 opciones 2 etiqueta: apple
+- datos preguntas 10 opciones 2 dibujo: manzana
+- datos preguntas 10 opciones 2 vozOpcion texto: apple
+- datos preguntas 10 opciones 3 etiqueta: house
+- datos preguntas 10 opciones 3 dibujo: casa
+- datos preguntas 10 opciones 3 vozOpcion texto: house
+- datos preguntas 11 consigna texto: Alumbra el escondite de parrot. Parrot!
+- datos preguntas 11 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 11 pistaReintento texto: Mira los dibujos y busca: parrot.
+- datos preguntas 11 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 11 textoCorto: PARROT
+- datos preguntas 11 pistaVisual: Busca el dibujo
+- datos preguntas 11 opciones 1 etiqueta: duck
+- datos preguntas 11 opciones 1 dibujo: pato
+- datos preguntas 11 opciones 1 vozOpcion texto: duck
+- datos preguntas 11 opciones 2 etiqueta: parrot
+- datos preguntas 11 opciones 2: (es la correcta)
+- datos preguntas 11 opciones 2 dibujo: loro
+- datos preguntas 11 opciones 2 vozOpcion texto: parrot
+- datos preguntas 11 opciones 3 etiqueta: frog
+- datos preguntas 11 opciones 3 dibujo: sapo
+- datos preguntas 11 opciones 3 vozOpcion texto: frog
+- datos preguntas 12 consigna texto: Alumbra el escondite de hand. Hand!
+- datos preguntas 12 consigna segmentos 1 texto: Alumbra el escondite de
+- datos preguntas 12 pistaReintento texto: Mira los dibujos y busca: hand.
+- datos preguntas 12 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 12 textoCorto: HAND
+- datos preguntas 12 pistaVisual: Busca el dibujo
+- datos preguntas 12 opciones 1 etiqueta: rose
+- datos preguntas 12 opciones 1 dibujo: rosa
+- datos preguntas 12 opciones 1 vozOpcion texto: rose
+- datos preguntas 12 opciones 2 etiqueta: cup
+- datos preguntas 12 opciones 2 dibujo: taza
+- datos preguntas 12 opciones 2 vozOpcion texto: cup
+- datos preguntas 12 opciones 3 etiqueta: hand
+- datos preguntas 12 opciones 3: (es la correcta)
+- datos preguntas 12 opciones 3 dibujo: mano
+- datos preguntas 12 opciones 3 vozOpcion texto: hand
+
+### Preguntas del repaso
+- [salon/salon-1] ¿Cuál es «chair»? CORRECTA: Chair. Otras: Book; Pencil. Pista: Sirve para sentarse en clase. Explica: Chair es la silla.
+- [salon/salon-2] ¿Cuál es «notebook»? CORRECTA: Notebook. Otras: Chair; Pen. Pista: Ahí escribes las tareas. Explica: Notebook es el cuaderno.
+- [salon/salon-3] Completa: abres algo para leer. «Open your ___.» CORRECTA: book. Otras: chair; door. Pista: Tiene muchas páginas con cuentos. Explica: Book es el libro.
+- [salon/salon-4] Arma la palabra para «esfero». Orden correcto: p-e-n. Pista: Empieza igual que «pencil». Explica: Pen es el esfero.
+- [salon/salon-5] Arma la palabra para «libro». Orden correcto: b-o-o-k. Pista: Tiene dos vocales iguales en medio. Explica: Book es el libro.
+- [salon/salon-6] Ordena: «El libro está en la silla». Orden correcto: The book / is / on / the chair.. Pista: Primero la cosa, después el lugar. Explica: The book is on the chair.
+- [salon/salon-7] Une cada palabra con su significado. in = dentro de; on = encima de; under = debajo de. Pista: Imagina una caja y una pelota. Explica: In es dentro, on sobre, under debajo.
+- [salon/salon-8] El lápiz está debajo del cuaderno. ¿Cuál es? CORRECTA: Under the notebook.. Otras: On the notebook.; In the notebook.. Pista: Busca la palabra que significa debajo. Explica: Under significa debajo de.
+- [cuidado/cuidado-1] ¿Cuál es «garbage can»? CORRECTA: Garbage can. Otras: Library; Paper. Pista: Allí va lo que ya no sirve. Explica: Garbage can es la caneca.
+- [cuidado/cuidado-2] ¿Cuál es «recycle»? CORRECTA: Recycle. Otras: Stop; Water. Pista: Las flechas muestran que vuelve a usarse. Explica: Recycle es reciclar.
+- [cuidado/cuidado-3] Completa: hay una hoja en el piso. «Pick up the ___.» CORRECTA: paper. Otras: patio; library. Pista: Es delgado y sirve para escribir. Explica: Paper es el papel.
+- [cuidado/cuidado-4] Completa: ahí están los libros. «I read in the ___.» CORRECTA: library. Otras: garbage can; paper. Pista: Es un lugar para leer en silencio. Explica: Library es la biblioteca.
+- [cuidado/cuidado-5] Arma la palabra que significa limpio. Orden correcto: c-l-e-a-n. Pista: Empieza como «clock». Explica: Clean significa limpio.
+- [cuidado/cuidado-6] Ordena: «Mantén limpio tu salón». Orden correcto: Keep / your / classroom / clean.. Pista: Empieza con la acción de mantener. Explica: Keep your classroom clean.
+- [cuidado/cuidado-7] Une cada lugar u objeto con su uso. Library = We read.; Patio = We play.; Garbage can = We throw trash.. Pista: Piensa qué haces en cada uno. Explica: Cada lugar tiene su actividad.
+- [cuidado/cuidado-8] Tienes un papel sucio. ¿Qué haces? CORRECTA: Put it in the can.. Otras: Drop it on the floor.; Hide it in a book.. Pista: Piensa cómo queda limpio el colegio. Explica: La basura va en la caneca.
+
+## Inglés 1.°, unidad 4: Colaboro en mi casa (periodo 4)
+
+Se espera que el niño: saber reconoce objetos de la casa y acciones de ahorro saber hacer dice una lista de cosas para ahorrar en casa saber ser practica hábitos de ahorro con su familia.
+
+### Reto para hacer en casa
+- [casa/primero/ingles/p4] Ayuda con un oficio, como tender la cama, y di en inglés en qué parte de la casa estás.
+
+### Palabras del repaso
+- hogar/bed: Es la cama, donde duermes. Ejemplo: I sleep in my [bed].
+- hogar/sofa: Es el sofá, una silla grande y suave. Ejemplo: The cat is on the [sofa].
+- hogar/TV: Es el televisor, donde ves programas. Ejemplo: The [TV] is in the living room.
+- hogar/radio: Es el radio, donde oyes música y noticias. Ejemplo: Grandpa listens to the [radio].
+- hogar/shower: Es la ducha, donde te bañas. Ejemplo: The [shower] is in the bathroom.
+- hogar/lights: Son las luces que alumbran la casa. Ejemplo: Turn off the [lights].
+- ahorro/turn on: Significa prender o encender algo. Ejemplo: [Turn on] the radio.
+- ahorro/turn off: Significa apagar lo que no estás usando. Ejemplo: [Turn off] the TV.
+- ahorro/lights: Son las luces que alumbran cuando está oscuro. Ejemplo: The [lights] are on.
+- ahorro/tap: Es la llave del agua. Ejemplo: The [tap] has water.
+- ahorro/close: Significa cerrar, para que no salga ni entre. Ejemplo: [Close] the door.
+- ahorro/save water: Significa ahorrar agua, sin desperdiciarla. Ejemplo: We [save water] at home.
+
+### Misión [1-n4-ing-colaboro-casa]
+- mundoId: ingles
+- lugar: Casa campesina en Mutiscua
+- vecino: Abuela Rosa
+- tema: P4 · Colaboro en mi casa
+- tituloCorto: Colaboro en mi casa
+- subtitulo: Cuida agua y energía con oraciones en inglés
+- historiaVecino: En su casa campesina de Mutiscua, la Abuela Rosa nos enseña que cuidar los recursos del hogar es cuidar el planeta entero, practicando en inglés.
+- vozVecino: ¡Hola! Ayudemos en casa practicando palabras en inglés.
+- mensajeExito: ¡Wonderful! Eres un gran colaborador en casa y ahora sabes cómo cuidar el planeta hablando inglés.
+- datos retos 1 consigna: Escucha el consejo de la Abuela Rosa para ahorrar energía y toca el objeto que nombra.
+- datos retos 1 palabraIngles: Turn off the lights
+- datos retos 1 pronunciacion: tern of de laits
+- datos retos 1 opciones 1 etiqueta: Lights
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Bed
+- datos retos 1 opciones 3 etiqueta: Table
+- datos retos 1 pista: Son las que iluminan el cuarto cuando está oscuro y apagamos al salir.
+- datos retos 2 consigna: Escucha qué debemos cerrar para no desperdiciar agua en la cocina.
+- datos retos 2 palabraIngles: Close the tap
+- datos retos 2 pronunciacion: clous de tap
+- datos retos 2 opciones 1 etiqueta: Tap
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Chair
+- datos retos 2 opciones 3 etiqueta: TV
+- datos retos 2 pista: Es el lugar por donde sale el agua cuando nos lavamos las manos.
+- datos retos 3 consigna: Escucha qué aparato no debemos dejar encendido si nadie lo está mirando.
+- datos retos 3 palabraIngles: Turn off the TV
+- datos retos 3 pronunciacion: tern of de ti-vi
+- datos retos 3 opciones 1 etiqueta: TV
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Radio
+- datos retos 3 opciones 3 etiqueta: Lamp
+- datos retos 3 pista: Tiene pantalla y allí vemos programas y dibujos animados.
+- datos retos 4 consigna: Escucha dónde guarda la Abuela Rosa la leche para que se mantenga fresca.
+- datos retos 4 palabraIngles: Put milk in the fridge
+- datos retos 4 pronunciacion: put milk in de fridsh
+- datos retos 4 opciones 1 etiqueta: Fridge
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Sofa
+- datos retos 4 opciones 3 etiqueta: Shower
+- datos retos 4 pista: Es el electrodoméstico frío de la cocina donde conservamos los alimentos.
+- datos retos 5 consigna: Escucha cuántas arepas preparó la Abuela Rosa para la familia y toca el número.
+- datos retos 5 palabraIngles: There are sixty arepas
+- datos retos 5 pronunciacion: der ar six-ti arepas
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 pista: Escucha «sixty»: empieza por seis decenas y termina en cero.
+
+### Preguntas del repaso
+- [hogar/hogar-1] ¿Cuál es «bed»? CORRECTA: Bed. Otras: Sofa; Shower. Pista: Allí duermes toda la noche. Explica: Bed es la cama.
+- [hogar/hogar-2] ¿Cuál es «radio»? CORRECTA: Radio. Otras: TV; Lights. Pista: Se oye, pero no muestra imágenes. Explica: Radio es el radio.
+- [hogar/hogar-3] Completa: en el baño te mojas. «There is a ___ in my bathroom.» CORRECTA: shower. Otras: sofa; radio. Pista: De ahí cae agua para bañarte. Explica: Shower es la ducha.
+- [hogar/hogar-4] Completa: en tu alcoba duermes. «There is a ___ in my bedroom.» CORRECTA: bed. Otras: shower; car. Pista: Tiene almohada y cobija. Explica: Bed es la cama.
+- [hogar/hogar-5] Arma la palabra que significa ducha. Orden correcto: sh-ow-er. Pista: Empieza como cuando pides silencio. Explica: Shower es la ducha del baño.
+- [hogar/hogar-6] Ordena: «Hay una cama en mi alcoba». Orden correcto: There is / a bed / in my / bedroom.. Pista: «Hay una» va al comienzo. Explica: There is a bed in my bedroom.
+- [hogar/hogar-7] Une cada cosa con lo que haces. Bed = I sleep.; TV = I watch shows.; Shower = I wash.. Pista: Piensa para qué sirve cada una. Explica: Cada objeto de la casa tiene un uso.
+- [hogar/hogar-8] ¿Dónde está el televisor normalmente? CORRECTA: In the living room.. Otras: In the shower.; Under the bed.. Pista: Es donde la familia se sienta junta. Explica: El televisor suele estar en la sala.
+- [ahorro/ahorro-1] ¿Cuál es «tap»? CORRECTA: Tap. Otras: Lights; Door. Pista: De ahí sale el agua. Explica: Tap es la llave del agua.
+- [ahorro/ahorro-2] ¿Cuál es «lights»? CORRECTA: Lights. Otras: Tap; Radio. Pista: Iluminan el cuarto de noche. Explica: Lights son las luces.
+- [ahorro/ahorro-3] Completa: es de día y sobran. «___ the lights.» CORRECTA: Turn off. Otras: Turn on; Open. Pista: Es lo contrario de encender. Explica: Turn off significa apagar.
+- [ahorro/ahorro-4] Completa: el agua se está regando. «___ the tap.» CORRECTA: Close. Otras: Open; Drink. Pista: Hay que detener el chorro. Explica: Close significa cerrar.
+- [ahorro/ahorro-5] Arma la palabra para «llave del agua». Orden correcto: t-a-p. Pista: Empieza como «TV». Explica: Tap es la llave del agua.
+- [ahorro/ahorro-6] Ordena: «Apaga las luces, por favor». Orden correcto: Turn off / the / lights, / please.. Pista: La acción va primero. Explica: Turn off the lights, please.
+- [ahorro/ahorro-7] Une cada orden con su significado. Turn on = Enciende; Turn off = Apaga; Close = Cierra. Pista: Fíjate en on, off y close. Explica: On enciende, off apaga, close cierra.
+- [ahorro/ahorro-8] Te cepillas los dientes. ¿Qué ayuda? CORRECTA: Close the tap.. Otras: Open all the taps.; Turn on the lights.. Pista: Piensa cómo gastar menos agua. Explica: Cerrar la llave ahorra agua.

@@ -5,8 +5,8 @@
  "gradoNombre": "3.°",
  "guia": "Cuadrito",
  "titulo": "El cuaderno de Cuadrito · 3.°",
- "fuente": "Contenidos programáticos de Matemáticas · Versión 1 · 24 de noviembre de 2026",
- "proposito": "resolver problemas aditivos y multiplicativos, iniciar la división y las fracciones comunes, medir y estimar, relacionar área y perímetro, y leer gráficos de barras; además, cierra el grupo de grados 1.°–3.° de los Estándares y es grado evaluado por Saber 3.°, con los DBA V.2 de 3.°: 1 a 11.",
+ "fuente": "Contenidos programáticos de Matemáticas · Versión 2 · 24 de diciembre de 2026",
+ "proposito": "resolver problemas aditivos y multiplicativos, iniciar la división y las fracciones comunes, medir y estimar, relacionar área y perímetro, y leer gráficos de barras; además, cierra el grupo de grados 1.°–3.° de los Estándares y es uno de los grados de la evaluación formativa nacional «Quiero Ser, Quiero Saber».",
  "dba": [
   {
    "id": "1",
@@ -81,8 +81,26 @@
     "redondea para estimar",
     "compara cantidades en precios reales"
    ],
-   "juegos": "ordenar; di-brilla (leer números grandes); escucha-atrapa.",
-   "analogo": "tablero de valor posicional; recibos y facturas."
+   "actividades": "Ordenar; decir en voz alta (leer números grandes); escuchar y escoger.",
+   "analogo": "tablero de valor posicional; recibos y facturas.",
+   "factores": [
+    {
+     "id": "N5",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso representaciones –principalmente concretas y pictóricas– para explicar el valor de posición en el sistema de numeración decimal."
+    },
+    {
+     "id": "N7",
+     "nombre": "Pensamiento numérico",
+     "texto": "Reconozco propiedades de los números (ser par, ser impar, etc.) y relaciones entre ellos (ser mayor que, ser menor que, ser múltiplo de, ser divisible por, etc.) en diferentes contextos."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "dice por qué un dato le parece razonable o exagerado"
+   }
   },
   {
    "id": "u2",
@@ -112,8 +130,26 @@
     "justifica su estrategia",
     "propone valores posibles cuando falta un dato"
    ],
-   "juegos": "memoria (problema dibujado ↔ operación); ordenar (pasos para resolver); [plantilla nueva: completar la operación].",
-   "analogo": "fichas de problemas del barrio y la tienda."
+   "actividades": "Unir parejas (problema dibujado ↔ operación); ordenar (pasos para resolver).",
+   "analogo": "fichas de problemas del barrio y la tienda.",
+   "factores": [
+    {
+     "id": "N8",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas en situaciones aditivas de composición y de transformación."
+    },
+    {
+     "id": "V3",
+     "nombre": "Pensamiento variacional",
+     "texto": "Reconozco y genero equivalencias entre expresiones numéricas y describo cómo cambian los símbolos aunque el valor siga igual."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "compara su camino con el de otro sin decir que está mal"
+   }
   },
   {
    "id": "u3",
@@ -143,8 +179,26 @@
     "multiplica abreviadamente por 10 y 100",
     "resuelve problemas de grupos iguales"
    ],
-   "juegos": "di-brilla (tablas); escucha-atrapa (el producto); memoria (multiplicación ↔ arreglo).",
-   "analogo": "cuadrícula, juego de cartas de tablas."
+   "actividades": "Decir en voz alta (tablas); escuchar y escoger (el producto); unir parejas (multiplicación ↔ arreglo).",
+   "analogo": "cuadrícula, juego de cartas de tablas.",
+   "factores": [
+    {
+     "id": "N9",
+     "nombre": "Pensamiento numérico",
+     "texto": "Resuelvo y formulo problemas en situaciones de variación proporcional."
+    },
+    {
+     "id": "N10",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso diversas estrategias de cálculo (especialmente cálculo mental) y de estimación para resolver problemas en situaciones aditivas y multiplicativas."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "ayuda a un compañero con las tablas sin darle la respuesta"
+   }
   },
   {
    "id": "u4",
@@ -172,8 +226,26 @@
     "usa la multiplicación para comprobar una división",
     "distingue cuándo dividir y cuándo multiplicar"
    ],
-   "juegos": "contar-toca (repartir); escucha-atrapa (el cociente).",
-   "analogo": "repartir semillas en vasos."
+   "actividades": "Contar y tocar (repartir); escuchar y escoger (el cociente).",
+   "analogo": "repartir semillas en vasos.",
+   "factores": [
+    {
+     "id": "N7",
+     "nombre": "Pensamiento numérico",
+     "texto": "Reconozco propiedades de los números (ser par, ser impar, etc.) y relaciones entre ellos (ser mayor que, ser menor que, ser múltiplo de, ser divisible por, etc.) en diferentes contextos."
+    },
+    {
+     "id": "N10",
+     "nombre": "Pensamiento numérico",
+     "texto": "Uso diversas estrategias de cálculo (especialmente cálculo mental) y de estimación para resolver problemas en situaciones aditivas y multiplicativas."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "distingue un reparto igual de un reparto justo"
+   }
   },
   {
    "id": "u5",
@@ -202,8 +274,26 @@
     "compara fracciones con dibujos",
     "usa fracciones para describir medidas"
    ],
-   "juegos": "contar-toca (\"toca la mitad\"); memoria (fracción ↔ dibujo); [plantilla nueva: partir y pintar].",
-   "analogo": "doblado de papel; regletas."
+   "actividades": "Contar y tocar (\"toca la mitad\"); unir parejas (fracción ↔ dibujo).",
+   "analogo": "doblado de papel; regletas.",
+   "factores": [
+    {
+     "id": "N4",
+     "nombre": "Pensamiento numérico",
+     "texto": "Describo situaciones de medición utilizando fracciones comunes."
+    },
+    {
+     "id": "N3",
+     "nombre": "Pensamiento numérico",
+     "texto": "Describo situaciones que requieren el uso de medidas relativas."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "parte y reparte de modo que todos reciban lo mismo"
+   }
   },
   {
    "id": "u6",
@@ -232,8 +322,26 @@
     "lee la hora en reloj de manecillas",
     "calcula duraciones sencillas"
    ],
-   "juegos": "escucha-toca (el reloj; la unidad adecuada); ordenar (de menor a mayor duración); [plantilla nueva: medir y comparar].",
-   "analogo": "metro, balanza, recipientes, reloj de cartón."
+   "actividades": "Escuchar y tocar (el reloj; la unidad adecuada); ordenar (de menor a mayor duración).",
+   "analogo": "metro, balanza, recipientes, reloj de cartón.",
+   "factores": [
+    {
+     "id": "M4",
+     "nombre": "Pensamiento métrico",
+     "texto": "Analizo y explico sobre la pertinencia de patrones e instrumentos en procesos de medición."
+    },
+    {
+     "id": "M5",
+     "nombre": "Pensamiento métrico",
+     "texto": "Realizo estimaciones de medidas requeridas en la resolución de problemas relativos particularmente a la vida social, económica y de las ciencias."
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "mide cuánta agua usa en casa y propone cómo gastar menos"
+   }
   },
   {
    "id": "u7",
@@ -261,8 +369,31 @@
     "calcula el perímetro y el área de un rectángulo en cuadritos",
     "explica por qué dos figuras con igual perímetro pueden tener distinta área"
    ],
-   "juegos": "escucha-toca (\"toca la de mayor área\"); [plantilla nueva: cuadrícula y plano].",
-   "analogo": "geoplano, papel cuadriculado."
+   "actividades": "Escuchar y tocar (\"toca la de mayor área\").",
+   "analogo": "geoplano, papel cuadriculado.",
+   "factores": [
+    {
+     "id": "M1",
+     "nombre": "Pensamiento métrico",
+     "texto": "Reconozco en los objetos propiedades o atributos que se puedan medir (longitud, área, volumen, capacidad, peso y masa) y, en los eventos, su duración."
+    },
+    {
+     "id": "M3",
+     "nombre": "Pensamiento métrico",
+     "texto": "Realizo y describo procesos de medición con patrones arbitrarios y algunos estandarizados, de acuerdo al contexto."
+    },
+    {
+     "id": "E8",
+     "nombre": "Pensamiento espacial",
+     "texto": "Realizo construcciones y diseños utilizando cuerpos y figuras geométricas tridimensionales y dibujos o figuras geométricas bidimensionales."
+    }
+   ],
+   "integral": {
+    "competencia": "Convivencia pacífica y reconciliación",
+    "grupo": "Ciudadana",
+    "eje": "Yo con los otros",
+    "seNota": "acuerda con otros cómo usar un espacio que comparten"
+   }
   },
   {
    "id": "u8",
@@ -299,8 +430,31 @@
     "lee gráficos de barras y responde preguntas",
     "ordena eventos del más al menos probable"
    ],
-   "juegos": "ordenar (secuencias, eventos por probabilidad); escucha-toca; [plantillas nuevas: gráfico vivo, cuadrícula y plano].",
-   "analogo": "encuesta del curso; dados y ruletas."
+   "actividades": "Ordenar (secuencias, eventos por probabilidad); escuchar y tocar.",
+   "analogo": "encuesta del curso; dados y ruletas.",
+   "factores": [
+    {
+     "id": "E5",
+     "nombre": "Pensamiento espacial",
+     "texto": "Reconozco y aplico traslaciones y giros sobre una figura."
+    },
+    {
+     "id": "V1",
+     "nombre": "Pensamiento variacional",
+     "texto": "Reconozco y describo regularidades y patrones en distintos contextos (numérico, geométrico, musical, entre otros)."
+    },
+    {
+     "id": "A7",
+     "nombre": "Pensamiento aleatorio",
+     "texto": "Predigo si la posibilidad de ocurrencia de un evento es mayor que la de otro."
+    }
+   ],
+   "integral": {
+    "competencia": "Participación democrática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "usa los datos del grupo para proponer una mejora"
+   }
   }
  ]
 }

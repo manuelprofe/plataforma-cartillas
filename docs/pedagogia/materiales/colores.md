@@ -58,7 +58,7 @@ Regla general: se corrige **repitiendo bien**, en coro o de a dos, nunca nombran
 - Lo que hay en el salón y el patio: pasto (green), el cielo (blue), la nube (white), la noche (black).
 - Juego "Veo, veo un color" en el patio o camino a la escuela.
 
-**Estándar del MEN (por verificar):** Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés, grados 1 a 3, escucha: reconoce palabras y expresiones muy conocidas con apoyo de gestos e imágenes. Para tercero no hay DBA de inglés (empiezan en grado 6); confirmar con Manuel antes de publicar.
+**Referentes del MEN:** los pone `herramientas/referentes_a_materiales.py` desde `docs/pedagogia/pensum/estandares.md` («Temas de entrada de Inglés 3.°»).
 
 **Misiones de la app (práctica en casa, opcional)**
 

@@ -6,8 +6,8 @@ este script lo vuelve documentos de bloques (los mismos que usa inglés 3) en
 public/cartillas/<cartilla>/materiales/: indice.json y <tema>.json.
 
 Cada tema trae: guía, planeador de la clase 1 y 2, láminas, ficha 1 y 2, decir en parejas, reto
-(prueba), hoja de caritas y nota para la casa. Los referentes (DBA y desempeños) salen del
-pensum de la cartilla; los juegos, de public/cartillas/juegos.json. Sin audio grabado: las
+(prueba), hoja de caritas y nota para la casa. Los referentes (DBA, estándares, desempeños y formación integral) salen del
+pensum de la cartilla, con la misma función de referentes_a_materiales.py; los juegos, de public/cartillas/juegos.json. Sin audio grabado: las
 palabras y consignas suenan con la voz del aparato ("tts:es-CO:<texto>").
 
 Uso:  python3 herramientas/materiales_unidad.py matematicas-0
@@ -19,6 +19,9 @@ import runpy
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "herramientas"))
+from referentes_a_materiales import items_guia, referentes_de  # noqa: E402
+
 VOZ = "es-CO"
 
 RANURAS = ["guia", "planeador-1", "planeador-2", "laminas", "ficha-1", "ficha-2", "decir", "prueba", "caritas", "casa"]
@@ -96,12 +99,10 @@ def construir(cart):
         for m in t["misiones"]:
             if m not in juegos:
                 errores.append(f"{t['id']}: no existe el juego {m}")
-        dba = [f"DBA {d['id']}: {d['texto']}" for d in pensum["dba"] if d["id"] in un.get("dba", [])]
+        refs = referentes_de(pensum, un)
         nombre = t["nombre"]
         territorio = t.get("territorio", datos["TERRITORIO"])
         palabras = [palabra((p[0], img(p[1]), *p[2:])) for p in t["palabras"]]
-        ebc = t.get("ebc") or ([pensum["ebc"]] if pensum.get("ebc") else ["Transición no tiene Estándares Básicos de Competencias: se guía por los DBA de transición y las Bases curriculares de la educación inicial (MEN, 2017)."])
-        refs = {"area": pensum["materia"], "grado": pensum["gradoNombre"], "dba": dba, "ebc": ebc, "desempenos": un.get("desempenos", []), "fuente": pensum.get("fuente", "")}
         clase = lambda n: [  # noqa: E731
             {"tipo": "parrafo", "texto": datos["HORA_TIPO"]},
             *[{"tipo": "momento", "minutos": m[0], "momento": m[1], "ritmo": m[2], "material": m[3], "observar": m[4], "sinProyector": m[5],
@@ -128,7 +129,7 @@ def construir(cart):
             {"tipo": "titulo", "texto": "Viene de y prepara para", "nivel": 2},
             {"tipo": "lista", "items": [f"**Viene de:** {t['viene']}", f"**Prepara para:** {t['prepara']}"]},
             {"tipo": "titulo", "texto": "Referentes del MEN", "nivel": 2},
-            {"tipo": "lista", "items": dba + [f"Desempeño: {d}" for d in un.get("desempenos", [])]},
+            {"tipo": "lista", "items": items_guia(refs)},
             *([{"tipo": "titulo", "texto": "Juegos de la app (en clase o en casa, opcional)", "nivel": 2},
                {"tipo": "tabla", "columnas": ["Juego", "Qué hace el niño"], "filas": [[juegos[m]["titulo"], t["misiones"][m]] for m in t["misiones"] if m in juegos]}] if t["misiones"] else []),
             *([{"tipo": "titulo", "texto": "Juegos de aula (sin pantalla)", "nivel": 2}, {"tipo": "lista", "items": t["juegosAula"]}] if t.get("juegosAula") else []),

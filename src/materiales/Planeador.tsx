@@ -7,13 +7,14 @@ import { createContext, useContext, useEffect, useRef, useState, type CSSPropert
 import { Enlace } from '../adultos/base';
 import { Icono } from '../adultos/Icono';
 import { leer, useCuenta } from '../adultos/cuenta';
-import { cartillaMateriales } from './datos';
+import { cartillaMateriales, rotulosReferentes } from './datos';
 import { identidadColegio, type IdentidadColegio } from '../adultos/docente';
 import { COLOR_1, COLOR_2, tintaSobre } from '../adultos/Identidad';
 import { Boton } from '../adultos/base';
 import type { Bloque, Enlace as EnlaceMaterial, EntradaTema, Fase, Material } from './datos';
 import { esHojaActividad, idHojaActividad } from '../armador/hojaActividad';
 import { Texto } from './Material';
+import { apoyosDe, TITULO_APOYOS } from './apoyos';
 import { ajustarDuracion, DURACIONES, elegirDuracion, useDuracion } from './duracion';
 import './planeador.css';
 
@@ -114,6 +115,8 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
   const color1 = identidad?.color_1 ?? COLOR_1;
   const color2 = identidad?.color_2 ?? COLOR_2;
   const ref = material.referentes ?? {};
+  const rotulos = rotulosReferentes(ref);
+  const apoyos = apoyosDe(ref.area ?? area);
   const momentos = material.bloques.filter((b): b is Momento => b.tipo === 'momento');
   const fase = fases(momentos);
   const filas = momentos.map((m, i) => ({ m, fase: fase[i] })).filter(({ m }) => !vacio(m));
@@ -308,7 +311,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                 </button>
               </div>
             )}
-            <Boton icono="descargar" onClick={() => void import('./word').then((w) => w.descargarPlaneador({ material, nombreTema, docente, colegio, identidad, area: material.referentes?.area ?? area, grado: material.referentes?.grado ?? grado }))}>
+            <Boton icono="descargar" onClick={() => void import('./word').then((w) => w.descargarPlaneador({ material: { ...material, referentes: ref }, nombreTema, docente, colegio, identidad, area: ref.area ?? area, grado: ref.grado ?? grado }))}>
               Descargar en Word
             </Boton>
           </div>
@@ -379,6 +382,11 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                   {cuerpo && (
                     <p className="plan-guion__cuerpo">
                       <Texto t={enMayuscula(cuerpo)} />
+                    </p>
+                  )}
+                  {i === 0 && ref.rutina && (
+                    <p className="plan-guion__cuerpo">
+                      <strong>Para empezar:</strong> “{ref.rutina}”
                     </p>
                   )}
                   {(m.enlaces?.length || m.material) && (
@@ -456,13 +464,13 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
       <table className={`plan-ref${ref.dba?.length || ref.ebc?.length || ref.desempenos?.length ? '' : ' plan-ref--vacia'}`}>
         <tbody>
           <tr>
-            <th scope="row">DBA</th>
+            <th scope="row">{rotulos.dba}</th>
             <td>
               <Lista items={ref.dba} falta="" />
             </td>
           </tr>
           <tr>
-            <th scope="row">Estándares (EBC)</th>
+            <th scope="row">{rotulos.ebc}</th>
             <td>
               <Lista items={ref.ebc} falta="" />
             </td>
@@ -473,6 +481,12 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
               <Lista items={ref.desempenos} falta="" />
             </td>
           </tr>
+          {ref.integral && (
+            <tr>
+              <th scope="row">Formación integral</th>
+              <td>{ref.integral}</td>
+            </tr>
+          )}
         </tbody>
       </table>
       {ref.fuente && <p className="plan-fuente">Fuente: {ref.fuente}</p>}
@@ -512,6 +526,7 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
                       <Texto t={cuerpo} />
                     </>
                   )}
+                  {i === 0 && ref.rutina && <span className="plan-rutina"> <strong>Para empezar:</strong> “{ref.rutina}”</span>}
                 </td>
                 <td data-etiqueta="Recursos">
                   {enlaces(m)}
@@ -540,8 +555,9 @@ export function FormatoPlaneador({ material: original, nombreTema, rutaMaterial,
             </tr>
           )}
           <tr>
-            <th scope="row">Adaptaciones (ritmos y necesidades educativas)</th>
+            <th scope="row">{apoyos.length ? TITULO_APOYOS : 'Adaptaciones (ritmos y necesidades educativas)'}</th>
             <td>
+              {apoyos.length > 0 && <Lista items={apoyos} falta="" />}
               <span className="plan-raya" />
             </td>
           </tr>

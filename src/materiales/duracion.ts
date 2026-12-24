@@ -1,5 +1,5 @@
 // Duración de la clase: tres opciones fijas (45, 55 y 90 min) para que todos los colegios usen el
-// mismo formato. Los planeadores de la cartilla están escritos para 55 min; al elegir otra
+// mismo formato. Los planeadores están escritos para 45 min (o 55, los primeros de inglés); al elegir otra
 // duración, los minutos de cada momento (y los que se nombran dentro del texto) se reparten en
 // proporción y siempre suman el total. La elección se recuerda en este aparato.
 import { useSyncExternalStore } from 'react';
@@ -57,6 +57,11 @@ export function ajustarDuracion(material: Material, total: Duracion): Material {
     if (b.tipo === 'momento') {
       const n = nuevos[k++];
       return [{ ...b, minutos: n, momento: textoAjustado(b.momento, b.minutos, n) }];
+    }
+    // «Clase de 45 minutos para tercero: 5 saludo · 10…» repite la tabla con los minutos viejos: se deja solo lo demás.
+    if (b.tipo === 'parrafo' && /^Clase de \d+ minutos/.test(b.texto)) {
+      const resto = b.texto.replace(/^Clase de \d+ minutos[^:.]*:[^.]*\.\s*/, '');
+      return resto ? [{ ...b, texto: resto }] : [];
     }
     // La "hora tipo" describe la clase de 55; con otra duración se dice cómo se ajustó.
     if (b.tipo === 'parrafo' && /^Hora tipo/.test(b.texto)) {

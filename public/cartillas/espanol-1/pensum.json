@@ -5,7 +5,7 @@
  "gradoNombre": "1.°",
  "guia": "Renglón",
  "titulo": "El cuaderno de Renglón · 1.°",
- "fuente": "Contenidos programáticos de Español · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Español · Versión 2 · 24 de diciembre de 2026",
  "proposito": "Alfabetización inicial: que el niño lea y escriba palabras y oraciones sencillas con sentido, a partir del sonido, la imagen y textos que le importan.",
  "dba": [
   {
@@ -67,7 +67,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F5",
@@ -78,7 +78,13 @@
    "desempenos": [
     "Habla de un tema de su interés respetando turnos."
    ],
-   "juegos": "di-brilla, en el aula"
+   "actividades": "Decir en voz alta, actividad en el aula",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "escucha hasta el final antes de hablar"
+   }
   },
   {
    "id": "u2",
@@ -107,7 +113,13 @@
    "desempenos": [
     "Asocia cada vocal con su sonido y con palabras que la contienen."
    ],
-   "juegos": "escucha-toca, escucha-atrapa, memoria (vocal y dibujo), di-brilla"
+   "actividades": "Escuchar y tocar, escuchar y escoger, unir parejas (vocal y dibujo), decir en voz alta",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "intenta de nuevo cuando una letra se le confunde"
+   }
   },
   {
    "id": "u3",
@@ -135,7 +147,13 @@
    "desempenos": [
     "Identifica la rima y dice o inventa una adivinanza."
    ],
-   "juegos": "escucha-atrapa, memoria, di-brilla"
+   "actividades": "Escuchar y escoger, unir parejas, decir en voz alta",
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "trae una rima o adivinanza de su casa y la comparte"
+   }
   },
   {
    "id": "u4",
@@ -157,7 +175,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F2",
@@ -168,7 +186,13 @@
    "desempenos": [
     "Lee y escribe palabras con m, p, s y l."
    ],
-   "juegos": "escucha-toca, contar-toca (sílabas), ordenar o armar sílaba o palabra, di-brilla"
+   "actividades": "Escuchar y tocar, contar y tocar (sílabas), ordenar o armar sílabas o palabras, decir en voz alta",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "celebra lo que ya puede leer y sigue con lo que falta"
+   }
   },
   {
    "id": "u5",
@@ -190,7 +214,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F2",
@@ -201,7 +225,13 @@
    "desempenos": [
     "Lee palabras sencillas y distingue palabras que cambian un solo sonido."
    ],
-   "juegos": "escucha-toca, memoria (palabra y dibujo), ordenar o armar sílaba o palabra"
+   "actividades": "Escuchar y tocar, unir parejas (palabra y dibujo), ordenar o armar sílabas o palabras",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "ayuda a leer a un compañero sin apurarlo"
+   }
   },
   {
    "id": "u6",
@@ -229,7 +259,13 @@
    "desempenos": [
     "Responde quién, dónde y qué pasó de un cuento escuchado."
    ],
-   "juegos": "ordenar (escenas), escucha-toca, en el aula"
+   "actividades": "Ordenar (escenas), escuchar y tocar, actividad en el aula",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "cuenta qué haría en el lugar del personaje"
+   }
   },
   {
    "id": "u7",
@@ -251,7 +287,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F2",
@@ -262,7 +298,13 @@
    "desempenos": [
     "Lee y escribe palabras de tres sílabas con las letras vistas."
    ],
-   "juegos": "escucha-toca, contar-toca, ordenar o armar sílaba o palabra, di-brilla"
+   "actividades": "Escuchar y tocar, contar y tocar, ordenar o armar sílabas o palabras, decir en voz alta",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "lee a su ritmo y respeta el ritmo de los demás"
+   }
   },
   {
    "id": "u8",
@@ -285,13 +327,19 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
     }
    ],
    "desempenos": [
     "Escribe una oración sencilla separando las palabras."
    ],
-   "juegos": "ordenar (palabras de una oración), contar-toca (cuántas palabras)"
+   "actividades": "Ordenar (palabras de una oración), contar y tocar (cuántas palabras)",
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "arma oraciones que dicen cómo se siente"
+   }
   },
   {
    "id": "u9",
@@ -313,13 +361,19 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden; asimismo, comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
+     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden. Comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
     }
    ],
    "desempenos": [
     "Interpreta lo que comunican un gesto, una imagen o una señal."
    ],
-   "juegos": "escucha-toca, memoria (gesto y significado)"
+   "actividades": "Escuchar y tocar, unir parejas (gesto y significado)",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "reconoce por la cara y el gesto cómo está otra persona"
+   }
   },
   {
    "id": "u10",
@@ -348,7 +402,13 @@
    "desempenos": [
     "Lee en voz alta palabras y frases cortas con fluidez inicial."
    ],
-   "juegos": "escucha-toca, escucha-atrapa, di-brilla (leer en voz alta), ordenar o armar sílaba o palabra"
+   "actividades": "Escuchar y tocar, escuchar y escoger, decir en voz alta (leer en voz alta), ordenar o armar sílabas o palabras",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "pide ayuda con las letras difíciles"
+   }
   },
   {
    "id": "u11",
@@ -370,13 +430,19 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden; asimismo, comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
+     "texto": "Reconozco los medios de comunicación masiva y caracterizo la información que difunden. Comprendo la información que circula a través de algunos sistemas de comunicación no verbal."
     }
    ],
    "desempenos": [
     "Distingue los medios y dice para qué sirve cada uno."
    ],
-   "juegos": "escucha-toca, memoria (medio y uso), en el aula"
+   "actividades": "Escuchar y tocar, unir parejas (medio y uso), actividad en el aula",
+   "integral": {
+    "competencia": "Ciudadanía digital y mediática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "sabe que con un adulto decide qué ver y cuánto tiempo"
+   }
   },
   {
    "id": "u12",
@@ -397,7 +463,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos, y produzco textos escritos que responden a diversas necesidades comunicativas."
+     "texto": "Produzco textos orales que responden a distintos propósitos comunicativos. Produzco textos escritos que responden a diversas necesidades comunicativas."
     },
     {
      "id": "F5",
@@ -408,7 +474,13 @@
    "desempenos": [
     "Escribe una invitación o un mensaje corto con palabras y oraciones sencillas."
    ],
-   "juegos": "en el aula (ficha imprimible), ordenar (partes de la invitación)"
+   "actividades": "Actividad en el aula (ficha imprimible), ordenar (partes de la invitación)",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "escribe algo amable para alguien de su familia"
+   }
   }
  ]
 }

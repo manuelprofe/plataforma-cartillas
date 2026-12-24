@@ -3,9 +3,9 @@
 // para ahorrar tiempo (misma nota para varios, sugerencia por misiones y calcomanías, avance
 // "X de Y listas"), copiar la columna en el orden de la lista para pegar en Web Colegios,
 // imprimir la planilla y publicar o retirar las notas para las familias.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import './registro.css';
-import { Boton, Encabezado, Panel, Vacio } from './base';
+import { Boton, Encabezado, Enlace, Panel, Vacio } from './base';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
 import { useCuenta } from './cuenta';
 import {
@@ -18,18 +18,20 @@ import {
 } from './docente';
 import { Cara, fechaCorta } from './docenteComun';
 import { Icono } from './Icono';
+import { gradosDelGrupo, soloTransicion, useMapaMultigrado } from './gradosGrupo';
 import { AvisoColaRegistro } from './AvisoColaRegistro';
 import {
   ajustarUmbralEscala,
   cargarEscalaColegio,
   desempenoDe,
-  ESCALA_DECRETO_1290,
-  esEscalaDecreto,
+  ESCALA_SUGERIDA,
+  esEscalaSugerida,
   guardarEscalaColegio,
   limitesUmbral,
   opcionesDecimas,
   puedeEditarEscala,
   rangosDeEscala,
+  TEXTOS_ESCALA,
   type EscalaDesempeno,
 } from './escala';
 import {
@@ -57,22 +59,62 @@ interface BorradorFila {
 
 const PRESETS_NOTA = ['3.0', '3.5', '4.0', '4.5', '5.0'];
 
-export function PanelNotas({
-  grupo,
-  ninos,
-  paquete,
-  docente,
-  sinRed,
-  soloLectura = false,
-}: {
+interface PropsNotas {
   grupo: GrupoDoc;
   ninos: Nino[];
   paquete: Paquete;
   docente?: string;
   sinRed: boolean;
   soloLectura?: boolean;
-}) {
+}
+
+/**
+ * En transición no se ponen notas ni se pierde el año: el avance se describe con palabras
+ * (Decreto 1411 de 2022, artículo 2.3.3.2.2.3.4 del Decreto 1075 de 2015). Ese grupo va al informe por
+ * dimensiones; uno multigrado sigue con su planilla y un recordatorio.
+ */
+export function PanelNotas(props: PropsNotas) {
+  const { grupo, soloLectura } = props;
   useTitulo(`Notas · ${grupo.nombre}`);
+  const mapa = useMapaMultigrado();
+  const conTransicion = gradosDelGrupo(grupo, mapa).includes('Preescolar');
+  const informe = `/docente/grupos/${encodeURIComponent(grupo.id)}/informe`;
+  if (soloTransicion(grupo, mapa))
+    return (
+      <>
+        <Encabezado titulo={`Notas del periodo · ${grupo.nombre}`} volver={volverDe(grupo, soloLectura)} />
+        <Panel>
+          <Vacio
+            titulo="En transición no se ponen notas"
+            texto="El avance de cada niño se cuenta con palabras, en sus seis dimensiones, y todos pasan a primero. En el informe del periodo ya están las frases para describirlo."
+          >
+            <Boton variante="primario" icono="documento" ruta={informe}>
+              Abrir el informe del periodo
+            </Boton>
+          </Vacio>
+        </Panel>
+      </>
+    );
+  return (
+    <PlanillaNotas
+      {...props}
+      recordatorio={
+        conTransicion && (
+          <p className="nota no-imprimir">
+            Los niños de transición no llevan nota, porque su avance se describe con palabras. <Enlace ruta={informe}>Abrir el informe del periodo</Enlace>
+          </p>
+        )
+      }
+    />
+  );
+}
+
+const volverDe = (grupo: GrupoDoc, soloLectura?: boolean) =>
+  soloLectura
+    ? { ruta: '/docente/grupos', etiqueta: 'Mis grupos' }
+    : { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
+
+function PlanillaNotas({ grupo, ninos, paquete, docente, sinRed, soloLectura = false, recordatorio }: PropsNotas & { recordatorio?: ReactNode }) {
   const hoy = hoyCo();
   const periodos = useMemo(() => leerPeriodos(Number(hoy.slice(0, 4))), [hoy]);
   const [periodo, setPeriodo] = useState<number>(() => periodoActual(periodos, hoy));
@@ -91,7 +133,7 @@ export function PanelNotas({
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null);
   const [copiado, setCopiado] = useState(false);
   const [respaldoCopiar, setRespaldoCopiar] = useState<string | null>(null);
-  const [escala, setEscala] = useState<EscalaDesempeno>(() => ({ ...ESCALA_DECRETO_1290 }));
+  const [escala, setEscala] = useState<EscalaDesempeno>(() => ({ ...ESCALA_SUGERIDA }));
   const [guardandoEscala, setGuardandoEscala] = useState(false);
   const [avisoEscala, setAvisoEscala] = useState<{ ok: boolean; texto: string } | null>(null);
 
@@ -103,7 +145,7 @@ export function PanelNotas({
     Boolean(grupo.colegio_id);
 
   const rangosEscala = useMemo(() => rangosDeEscala(escala), [escala]);
-  const escalaEsDecreto = useMemo(() => esEscalaDecreto(escala), [escala]);
+  const escalaEsSugerida = useMemo(() => esEscalaSugerida(escala), [escala]);
   const limBasico = useMemo(() => limitesUmbral(escala, 'minBasico'), [escala]);
   const limAlto = useMemo(() => limitesUmbral(escala, 'minAlto'), [escala]);
   const limSuperior = useMemo(() => limitesUmbral(escala, 'minSuperior'), [escala]);
@@ -197,9 +239,7 @@ export function PanelNotas({
   const sugerencias = sugCarga.datos ?? {};
   const falta024 = notasCarga.datos?.activoEnNube === false || colaReg.falta024;
 
-  const volver = soloLectura
-    ? { ruta: '/docente/grupos', etiqueta: 'Mis grupos' }
-    : { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
+  const volver = volverDe(grupo, soloLectura);
 
   const filaDe = (id: string): BorradorFila =>
     borradores[id] ?? { valorTexto: '', observacion: '', publicada: false, modificada: false };
@@ -476,6 +516,8 @@ export function PanelNotas({
         />
       </div>
 
+      {recordatorio}
+
       {falta024 && (
         <p className="nota no-imprimir" role="status">
           Las notas en la nube y su publicación para familias se activan con la próxima actualización; mientras tanto puede llenar la planilla aquí, copiarla para Web Colegios e imprimirla.
@@ -612,23 +654,23 @@ export function PanelNotas({
           <summary className="notas-escala__resumen">
             <span className="notas-escala__titulo">
               <Icono nombre="siguiente" tam={18} />
-              <span>Escala nacional (Decreto 1290)</span>
+              <span>{TEXTOS_ESCALA.titulo}</span>
             </span>
-            {!escalaEsDecreto && (
-              <span className="reg-insignia reg-insignia--aviso">Escala del colegio</span>
+            {!escalaEsSugerida && (
+              <span className="reg-insignia reg-insignia--aviso">{TEXTOS_ESCALA.propia}</span>
             )}
           </summary>
           <div className="notas-escala__cuerpo">
             <p className="meta">
               {puedeEditarRangos
-                ? 'Estos rangos muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios, y al ajustar los mínimos se guardan para todo el colegio evitando huecos o traslapes.'
+                ? TEXTOS_ESCALA.editar
                 : escalaCarga.datos?.activoEnNube === false
-                  ? 'Estos rangos muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios; por ahora se usan los cortes guardados en este aparato, y los rangos institucionales del SIEE los ajusta coordinación.'
-                  : escalaEsDecreto
-                    ? 'Estos rangos corresponden al Decreto 1290 y muestran el desempeño junto a cada nota en la pantalla y en la planilla impresa sin cambiar lo que usted copia para Web Colegios; si el colegio define cortes distintos en su SIEE, los ajusta coordinación.'
-                    : 'Estos son los rangos institucionales vigentes de su colegio para mostrar el desempeño junto a cada nota sin cambiar lo que usted copia para Web Colegios, y cualquier cambio los ajusta coordinación.'}
+                  ? TEXTOS_ESCALA.sinNube
+                  : escalaEsSugerida
+                    ? TEXTOS_ESCALA.sugerida
+                    : TEXTOS_ESCALA.delColegio}
             </p>
-            <ul className="notas-escala__rangos" aria-label="Rangos vigentes de la escala nacional">
+            <ul className="notas-escala__rangos" aria-label="Notas que corresponden a cada nivel">
               {rangosEscala.map((r) => (
                 <li key={r.nivel} className="notas-escala__rango">
                   <span className={`nota-desempeno nota-desempeno--${r.nivel}`}>{r.etiqueta}</span>
@@ -702,10 +744,10 @@ export function PanelNotas({
                 <div>
                   <Boton
                     variante="secundario"
-                    disabled={escalaEsDecreto || guardandoEscala}
-                    onClick={() => void aplicarCambioEscala({ ...ESCALA_DECRETO_1290 })}
+                    disabled={escalaEsSugerida || guardandoEscala}
+                    onClick={() => void aplicarCambioEscala({ ...ESCALA_SUGERIDA })}
                   >
-                    Volver a los rangos del Decreto
+                    {TEXTOS_ESCALA.volver}
                   </Boton>
                 </div>
                 {avisoEscala && (
@@ -1006,7 +1048,7 @@ export function PanelNotas({
                   </tbody>
                 </table>
                 <p className="notas-planilla-imprimir__escala">
-                  <strong>Escala nacional:</strong>{' '}
+                  <strong>{TEXTOS_ESCALA.titulo}:</strong>{' '}
                   {rangosEscala
                     .map((r) => `${r.etiqueta} ${formatearNota(r.min, ',')} a ${formatearNota(r.max, ',')}`)
                     .join(' · ')}

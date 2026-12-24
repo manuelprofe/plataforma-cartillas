@@ -1,6 +1,6 @@
 # Matemáticas · 5.° · malla por periodos y misiones de los juegos
 
-Cartilla: El cuaderno de Cuadrito · 5.°. Propósito: cerrar la primaria con números naturales y racionales bien comprendidos, potenciación, proporcionalidad, área y volumen, plano cartesiano y estadística con media y mediana, puesto que cierra el grupo de grados 4.°–5.° de los Estándares y es grado evaluado por Saber 5.°.
+Cartilla: El cuaderno de Cuadrito · 5.°. Propósito: cerrar la primaria con números naturales y racionales bien comprendidos, potenciación, proporcionalidad, área y volumen, plano cartesiano y estadística con media y mediana, con lo que se cierra el grupo de grados 4.°–5.° de los Estándares en uno de los grados de la evaluación formativa nacional «Quiero Ser, Quiero Saber».
 
 Este documento reúne la malla (pensum) con sus desempeños por periodo, los juegos de la plataforma y las misiones del mundo 3D, para revisar su coherencia, su corrección conceptual y su adecuación a la edad.
 

@@ -4,6 +4,8 @@ Basado en los archivos `artistica.md` y `E03-artistica-pensum.md`, se presenta e
 
 ---
 
+> **Resuelto el 24 dic 2026:** las páginas ya se contrastaron con los PDF del Ministerio. El resultado está en `docs/pedagogia/para-notebooklm/01-citas-a-contrastar.md`.
+
 ## 1. Citas marcadas con `[verificar]` o `[verificar página]` en la malla
 
 A continuación se relacionan las 6 ubicaciones exactas dentro del archivo `artistica.md` donde se requiere confirmar la paginación de los documentos oficiales del Ministerio de Educación Nacional (MEN):

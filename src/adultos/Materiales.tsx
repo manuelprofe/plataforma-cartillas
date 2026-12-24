@@ -11,7 +11,7 @@ import { navegar } from '../navegacion';
 import { armarConTema, MisPlaneaciones, RUTA_ARMAR } from '../armador/Armador';
 import { abrirFichasConTema, RUTA_FICHAS } from '../armador/fichas/ruta';
 import { idHojaActividad, PLANTILLAS_ACTIVIDAD } from '../armador/hojaActividad';
-import { cargarCatalogo, cargarPensum, elegirPensum, MATERIAS, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido } from '../pensum/datos';
+import { cargarCatalogo, cargarJuegosUnidad, cargarPensum, elegirPensum, MATERIAS, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido } from '../pensum/datos';
 import { UnidadVista } from '../pensum/PaginaPensum';
 import { Faroles, FechasDelTema, usePlanes } from './FechasPlan';
 import { PlanearMultigrado } from './Multigrado';
@@ -448,7 +448,7 @@ const rutaTemaPensum = (cartilla: string, unidad: string) => `/docente/planear/t
 
 /** Ficha de un tema del pensum: qué se ve, DBA y desempeños, y el atajo para armar su clase. */
 export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: string }) {
-  const carga = useCarga(() => Promise.all([cargarPensum(cartilla), indiceDe(cartilla)]).then(([p, i]) => Object.assign(p, { indice: i })), `pensum-mat-${cartilla}`);
+  const carga = useCarga(() => Promise.all([cargarPensum(cartilla), indiceDe(cartilla), cargarJuegosUnidad(cartilla)]).then(([p, i, juegosDe]) => ({ ...p, indice: i, juegosDe })), `pensum-mat-${cartilla}`);
   const u = carga.datos?.unidades.find((x) => x.id === unidad);
   useTitulo(u ? u.titulo : 'Tema');
   return (
@@ -494,7 +494,7 @@ export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: str
               </Panel>
             )}
             <article className="pensum__doc">
-              <UnidadVista u={un} dba={dba} />
+              <UnidadVista u={un} dba={dba} juegos={p.juegosDe(un.id)} />
             </article>
           </div>
         );

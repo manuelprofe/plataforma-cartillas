@@ -647,6 +647,12 @@ export function gradosDelGrupo(
   return ordenarGrados(baseNorm ? [baseNorm, ...extras] : extras);
 }
 
+/** Grupo que solo tiene niños de transición: allí el avance se describe y no se ponen notas. */
+export function soloTransicion(grupo: Pick<GrupoDoc, 'id' | 'grado'>, mapa: MapaMultigrado = snapshot): boolean {
+  const grados = gradosDelGrupo(grupo, mapa);
+  return grados.length > 0 && grados.every((g) => g === 'Preescolar');
+}
+
 export function esMultigrado(
   grupo: Pick<GrupoDoc, 'id' | 'grado'>,
   mapa: MapaMultigrado = snapshot,

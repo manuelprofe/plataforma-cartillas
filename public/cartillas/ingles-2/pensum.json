@@ -5,7 +5,7 @@
  "gradoNombre": "2.°",
  "guia": "Postal",
  "titulo": "El cuaderno de Postal · 2.°",
- "fuente": "Contenidos programáticos de Inglés · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Inglés · Versión 2 · 24 de diciembre de 2026",
  "proposito": "Nivel preparatorio pre-A1.",
  "dba": [
   {
@@ -56,13 +56,67 @@
     "3"
    ],
    "desempenos": [
-    "saber reconoce alimentos y deportes",
-    "saber hacer dice qué come y qué deporte practica",
-    "saber ser se preocupa por comer sano y moverse."
+    "Saber: reconoce alimentos y deportes",
+    "Saber hacer: dice qué come y qué deporte practica",
+    "Saber ser: se preocupa por comer sano y moverse"
    ],
-   "juegos": "escucha-toca (frutas, verduras, deportes); escucha-atrapa (\"atrapa solo las frutas\"); memoria (alimento-palabra); di-brilla (I like bananas); contar-toca (How many apples?, hasta 100 por decenas).",
+   "actividades": "Escuchar y tocar (frutas, verduras, deportes); escuchar y escoger (\"escoge solo las frutas\"); unir parejas (alimento-palabra); decir en voz alta (I like bananas); contar y tocar (How many apples?, hasta 100 por decenas).",
    "analogo": "\"plato saludable\" con recortes y encuesta de gustos del curso; imprimible: plato vacío y tarjetas de alimentos.",
-   "fuente": "MEN, 2016b, pp. 119-121."
+   "fuente": "MEN, 2016b, pp. 119-121.",
+   "rutina": {
+    "frase": "What do you like for breakfast? I like eggs.",
+    "suena": "uát du yu láik for brékfast? ái láik egs",
+    "es": "¿Qué te gusta desayunar? Me gustan los huevos.",
+    "palabras": [
+     "egg",
+     "bread",
+     "potato",
+     "pineapple",
+     "watermelon",
+     "lemonade"
+    ],
+    "como": "Pregunte por lo que les gusta y no por lo que comieron en la casa, para que nadie quede expuesto."
+   },
+   "reconocer": [
+    "guava",
+    "passion fruit",
+    "blackberry",
+    "plum",
+    "cucumber",
+    "lettuce",
+    "cabbage",
+    "jogging"
+   ],
+   "gratis": [
+    {
+     "nombre": "Food flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/food-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Snack time",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/snack-time",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "ES11",
+     "nombre": "Escucha",
+     "texto": "Comprendo secuencias relacionadas con hábitos y rutinas."
+    },
+    {
+     "id": "MO3",
+     "nombre": "Monólogos",
+     "texto": "Menciono lo que me gusta y lo que no me gusta."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "explica por qué un hábito le hace bien"
+   }
   },
   {
    "id": "p2",
@@ -92,13 +146,63 @@
     "1"
    ],
    "desempenos": [
-    "saber reconoce palabras de derechos y preguntas wh",
-    "saber hacer se presenta con nombre, edad y procedencia",
-    "saber ser respeta los derechos de los demás."
+    "Saber: reconoce palabras de derechos y preguntas wh",
+    "Saber hacer: se presenta con nombre, edad y procedencia",
+    "Saber ser: respeta los derechos de los demás"
    ],
-   "juegos": "escucha-toca (derechos ilustrados); di-brilla (I am from…); memoria (derecho-dibujo); ordenar (armar la frase I have the right to… con tarjetas-imagen).",
+   "actividades": "Escuchar y tocar (derechos ilustrados); decir en voz alta (I am from…); unir parejas (derecho-dibujo); ordenar (armar la frase I have the right to… con tarjetas-imagen).",
    "analogo": "mural \"Our rights\" y entrevistas en parejas con modelo; imprimible: tarjeta de presentación personal.",
-   "fuente": "MEN, 2016b, pp. 119, 129."
+   "fuente": "MEN, 2016b, pp. 119, 129.",
+   "rutina": {
+    "frase": "What do you do on Saturday? I ride my bike.",
+    "suena": "uát du yu du on sáturdei? ái ráid mái báik",
+    "es": "¿Qué haces el sábado? Monto en bicicleta.",
+    "palabras": [
+     "weekend",
+     "Saturday",
+     "Sunday",
+     "draw",
+     "sing",
+     "ride a bike"
+    ],
+    "como": "Un niño hace la mímica de algo que le gusta y el grupo la adivina en inglés."
+   },
+   "reconocer": [
+    "principal",
+    "education",
+    "protection",
+    "health"
+   ],
+   "gratis": [
+    {
+     "nombre": "Free time activities flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/free-time-activities-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Can I play with you?",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/can-i-play-you",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "EC4",
+     "nombre": "Escritura",
+     "texto": "Escribo información personal en formatos sencillos."
+    },
+    {
+     "id": "MO5",
+     "nombre": "Monólogos",
+     "texto": "Nombro algunas cosas que puedo hacer y que no puedo hacer."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "reconoce cuándo se respeta un derecho de los niños"
+   }
   },
   {
    "id": "p3",
@@ -127,13 +231,64 @@
     "2"
    ],
    "desempenos": [
-    "saber reconoce animales y hábitats",
-    "saber hacer describe un animal con dos o tres frases",
-    "saber ser muestra interés por cuidar a los seres vivos."
+    "Saber: reconoce animales y hábitats",
+    "Saber hacer: describe un animal con dos o tres frases",
+    "Saber ser: muestra interés por cuidar a los seres vivos"
    ],
-   "juegos": "escucha-toca (animal-hábitat); escucha-atrapa (animales); memoria (animal-sonido); di-brilla (A fish can swim); ordenar (cuento corto sobre un animal, DBA 2).",
+   "actividades": "Escuchar y tocar (animal-hábitat); escuchar y escoger (animales); unir parejas (animal-sonido); decir en voz alta (A fish can swim); ordenar (cuento corto sobre un animal, DBA 2).",
    "analogo": "ficha \"mi animal de la región\" con dibujo y tres frases modeladas; imprimible: mapa de hábitats para pegar animales.",
-   "fuente": "MEN, 2016b, pp. 119, 137."
+   "fuente": "MEN, 2016b, pp. 119, 137.",
+   "rutina": {
+    "frase": "Does it have a tail? Yes, it does.",
+    "suena": "das it jav a téil? yes, it das",
+    "es": "¿Tiene cola? Sí, tiene.",
+    "palabras": [
+     "tail",
+     "sheep",
+     "crocodile",
+     "shark",
+     "penguin",
+     "zebra"
+    ],
+    "como": "Juegue a la adivinanza del día: tres pistas, un animal y todos lo imitan cuando lo descubren."
+   },
+   "reconocer": [
+    "savannah",
+    "hunt",
+    "endangered",
+    "wild",
+    "domestic"
+   ],
+   "gratis": [
+    {
+     "nombre": "Animal body parts flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/animal-body-parts-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Can a flea climb a tree?",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/can-flea-climb-tree",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "LE3",
+     "nombre": "Lectura",
+     "texto": "Relaciono ilustraciones con oraciones simples."
+    },
+    {
+     "id": "MO8",
+     "nombre": "Monólogos",
+     "texto": "Describo algunas características de mí mismo, de otras personas, de animales, de lugares y del clima."
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "propone cómo proteger un animal de su región"
+   }
   },
   {
    "id": "p4",
@@ -162,13 +317,62 @@
     "1"
    ],
    "desempenos": [
-    "saber reconoce vocabulario de celebraciones y fechas",
-    "saber hacer dice qué se celebra y cuándo",
-    "saber ser valora las tradiciones de distintas comunidades."
+    "Saber: reconoce vocabulario de celebraciones y fechas",
+    "Saber hacer: dice qué se celebra y cuándo",
+    "Saber ser: valora las tradiciones de distintas comunidades"
    ],
-   "juegos": "escucha-toca (celebraciones); ordenar (meses del año; fechas de cumpleaños del curso); di-brilla (My birthday is in…); memoria (fiesta-objeto).",
+   "actividades": "Escuchar y tocar (celebraciones); ordenar (meses del año; fechas de cumpleaños del curso); decir en voz alta (My birthday is in…); unir parejas (fiesta-objeto).",
    "analogo": "calendario de cumpleaños del curso y muestra de fiestas regionales; imprimible: calendario.",
-   "fuente": "MEN, 2016b, pp. 119, 143."
+   "fuente": "MEN, 2016b, pp. 119, 143.",
+   "rutina": {
+    "frase": "What is she wearing? She's wearing boots.",
+    "suena": "uát is shi uérin? shis uérin buts",
+    "es": "¿Qué lleva puesto ella? Lleva botas.",
+    "palabras": [
+     "boots",
+     "hat",
+     "jacket",
+     "jeans",
+     "shorts"
+    ],
+    "como": "Vistan un muñeco de papel para una fiesta de la región y digan qué lleva puesto."
+   },
+   "reconocer": [
+    "Holy Week",
+    "carnival",
+    "parade",
+    "candles"
+   ],
+   "gratis": [
+    {
+     "nombre": "International festivals flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/international-festivals-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Clothes",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/worksheets/clothes",
+     "clase": "Ficha"
+    }
+   ],
+   "factores": [
+    {
+     "id": "ES10",
+     "nombre": "Escucha",
+     "texto": "Reconozco que hay otras personas como yo que se comunican en inglés."
+    },
+    {
+     "id": "EC5",
+     "nombre": "Escritura",
+     "texto": "Escribo mensajes de invitación y felicitación usando formatos sencillos."
+    }
+   ],
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "muestra curiosidad y respeto por una costumbre distinta"
+   }
   }
  ]
 }

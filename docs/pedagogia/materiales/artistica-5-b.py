@@ -13,10 +13,10 @@ HORA_TIPO = ("Clase de 45 minutos para quinto grado (periodos 3 y 4): 5 saludo y
 TEMAS = [
     # ------------------------------------------------------------------ 5. Lienzo por capas
     {
-        "id": "capas", "unidad": "u5", "territorio": "Goma, periodo 3 · El paisaje y la luz de Norte de Santander", "nombre": "Lienzo por capas", "titulo": "Arte digital por capas, opacidad y profundidad visual",
-        "objetivo": "que el niño componga ilustraciones digitales o análogas organizando los elementos visuales en al menos tres capas independientes (fondo, plano medio y frente), aplicando transparencias y gradación cromática.",
+        "id": "capas", "unidad": "u5", "territorio": "Goma, periodo 3 · El paisaje y la luz de Norte de Santander", "nombre": "Lienzo por capas", "titulo": "Arte por capas, opacidad y profundidad visual",
+        "objetivo": "que el niño componga ilustraciones organizando los elementos visuales en al menos tres capas independientes (fondo, plano medio y frente), aplicando transparencias y gradación cromática.",
         "palabras": [
-            ("arte por capas", "iconos/1f5bc.svg", "Técnica digital o plástica de superponer planos independientes sin borrar lo de atrás"),
+            ("arte por capas", "iconos/1f5bc.svg", "Técnica de superponer planos independientes sin borrar lo de atrás"),
             ("nivel de opacidad", "iconos/1f50e.svg", "Grado de transparencia de un elemento que deja ver los tonos del fondo"),
             ("plano de fondo", "iconos/1f3a8.svg", "Capa posterior que representa el cielo, las montañas lejanas o la atmósfera"),
             ("plano medio", "iconos/rectangulo.svg", "Capa intermedia donde se ubican casas, árboles y estructuras principales"),
@@ -26,7 +26,7 @@ TEMAS = [
             "\"Dibujamos primero el fondo del páramo de Santurbán en la capa inferior antes de agregar los frailejones.\"",
             "\"Al ajustar la opacidad de la capa superior, logramos la transparencia del agua o de la neblina.\"",
             "\"Si cambiamos el orden de las capas, los personajes pasan de estar detrás de la casona a quedar en frente.\"",
-            "\"Superponer acetatos o papeles transparentes nos permite entender el jerarquizado de planos digitales.\"",
+            "\"Superponer acetatos o papeles transparentes nos permite entender el orden de los planos.\"",
         ],
         "errores": [
             ("Dibuja todo en una sola capa mezclando los contornos del fondo con los personajes", "Desconocimiento del principio de separación por capas", "Haga recortar tres tiras de papel transparente y pida dibujar en cada una un plano distinto."),
@@ -47,12 +47,12 @@ TEMAS = [
             "**Cambiando el orden:** tres niños con tarjetas de objetos (cielo, casa, árbol) se organizan en fila para mostrar qué taparía a qué.",
             "**El velo de neblina:** prueban colocar un papel delgado sobre una imagen para observar cómo disminuye la opacidad."
         ],
-        "laminas": "Una lámina ilustrada con el esquema de capas digitales (fondo, plano medio, frente), control de opacidad y superposición de acetatos.",
+        "laminas": "Una lámina ilustrada con el esquema de capas (fondo, plano medio, frente), control de opacidad y superposición de acetatos.",
         "clases": {
             1: {"titulo": "Clase 1: planos y superposición de capas", "momentos": [
                 (5, "**Saludo de capas.** Extender las manos a distintas distancias del rostro para simular profundidad", "hacer", "Manos y vista", "Comprensión kinestésica de planos en profundidad", "Igual"),
                 (10, "**Superposición de papeles.** Dibujar el fondo en una hoja base, una casa en papel transparente y un árbol en otra capa", "hacer", "Hojas, papel mantequilla, colores", "Organización secuencial de capas independientes", "Igual: taller plástico", ["guia"]),
-                (10, "**Láminas de capas y opacidad.** Analizar cómo se construye un paisaje digital por capas independientes", "mirar", "Láminas de capas e imágenes digitales", "Reconocimiento gráfico del ordenamiento por capas", "Láminas impresas", ["laminas"]),
+                (10, "**Láminas de capas y opacidad.** Analizar cómo se construye un paisaje por capas independientes", "mirar", "Láminas de capas", "Reconocimiento gráfico del ordenamiento por capas", "Láminas impresas", ["laminas"]),
                 (10, "**Ficha 1 \"Organizando la imagen por capas\"** en parejas", "hacer", "Ficha 1, lápiz", "Clasificar elementos según el plano que deben ocupar (1, 2 o 3)", "Igual", ["ficha-1"]),
                 (5, "**Decir.** \"Mi paisaje tiene tres capas: en el fondo puse el cielo, en el medio la casa de bahareque...\"", "decir", "Composición de capas", "Sustentación del ordenamiento espacial y profundidad", "Igual", ["decir"]),
                 (5, "**Cierre.** Hoja de caritas", "autoevaluar", "Hoja de caritas", "Valoración del orden y el detalle compositivo", "Igual", ["caritas"]),
@@ -212,7 +212,7 @@ TEMAS = [
             "La distribución del mercado y puestos de comercio organizados en cuadrícula.",
         ],
         "viene": "el tema \"Montaje dancístico\" de quinto periodo 2 (formaciones, rotación de bloques y geometría posicional).",
-        "prepara": "el tema \"Muestra interactiva\" de quinto periodo 4 (exposición digital, fichas de autor y portafolio final).",
+        "prepara": "el tema \"Muestra interactiva\" de quinto periodo 4 (exposición, fichas de autor y portafolio final).",
         "misiones": {},
         "juegosAula": [
             "**El mapa humano:** en una cuadrícula trazada con tiza en el piso, el docente dicta coordenadas y un niño camina hasta esa posición.",
@@ -271,7 +271,7 @@ TEMAS = [
     },
     # ------------------------------------------------------------------ 8. Muestra interactiva
     {
-        "id": "muestra", "unidad": "u8", "territorio": "Goma, periodo 4 · La muestra final en Los Patios", "nombre": "Muestra interactiva", "titulo": "Portafolio digital, curaduría de arte y fichas técnicas de autor",
+        "id": "muestra", "unidad": "u8", "territorio": "Goma, periodo 4 · La muestra final en Los Patios", "nombre": "Muestra interactiva", "titulo": "Portafolio, curaduría de arte y fichas técnicas de autor",
         "objetivo": "que el niño organice y presente su portafolio definitivo de producciones artísticas del año en una muestra interactiva escolar, redactando fichas técnicas de autor y sustentando su proceso creativo sin juicios punitivos.",
         "palabras": [
             ("muestra interactiva", "iconos/1f3a8.svg", "Exposición escolar pública para compartir el portafolio artístico y dialogar sobre el proceso"),

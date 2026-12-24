@@ -249,6 +249,9 @@ interface Actividad {
   repaso?: boolean;
 }
 
+const deRepaso = (cartilla: string, t: TemaRuta): Actividad => ({ cartilla, id: t.id, titulo: t.nombre, icono: t.icono, hace: 'Preguntas para repasar el tema: escoger, completar, ordenar y unir.', repaso: true });
+const deJuego = (cartilla: string, j: JuegoIndice): Actividad => ({ cartilla, id: j.id, titulo: j.titulo, icono: j.icono, hace: TIPOS[j.plantilla]?.hace ?? '' });
+
 /** Como la nombra una tarea: «cartilla/juego» o «repaso:cartilla/tema». */
 const claveTarea = (a: Actividad) => `${a.repaso ? 'repaso:' : ''}${a.cartilla}/${a.id}`;
 
@@ -290,6 +293,20 @@ export function Sala() {
 
   const cartilla = elegida ?? [...ctx.cartillasGrupo][0] ?? 'matematicas-0';
   const [materia, grado] = cartilla.split('-');
+
+  // El pensum manda aquí con el juego ya escogido: ?abrir=repaso:tema, juego:id o 3d:id.
+  const [abrir] = useState(() => new URLSearchParams(location.search).get('abrir') ?? '');
+  const yaAbrio = useRef(false);
+  useEffect(() => {
+    const [, clase, id] = /^(repaso|juego):(.+)$/.exec(abrir) ?? [];
+    if (!clase || !carga.datos || !elegida || yaAbrio.current) return;
+    yaAbrio.current = true;
+    const t = clase === 'repaso' ? carga.datos.ruta[elegida]?.find((x) => x.id === id) : undefined;
+    const j = clase === 'juego' ? carga.datos.juegos.find((c) => c.id === elegida)?.juegos.find((x) => x.id === id) : undefined;
+    if (t) setAbiertaAct(deRepaso(elegida, t));
+    else if (j) setAbiertaAct(deJuego(elegida, j));
+  }, [abrir, carga.datos, elegida]);
+
   const ver = (id: string) => {
     setElegida(id);
     try {
@@ -388,7 +405,7 @@ export function Sala() {
           )}
         </div>
         <Suspense fallback={<p className="meta" role="status">Cargando los juegos 3D…</p>}>
-          <TareasCasa3D grupos={ctx.grupos} gruposListos={ctx.cargado} periodoHoy={periodoActualCo()} />
+          <TareasCasa3D grupos={ctx.grupos} gruposListos={ctx.cargado} periodoHoy={periodoActualCo()} abrir={abrir.startsWith('3d:') ? abrir.slice(3) : ''} />
         </Suspense>
       </section>
 
@@ -418,7 +435,6 @@ export function Sala() {
 function Ruta({ cartilla, temas, juegos, ctx, alTocar }: { cartilla: string; temas: TemaRuta[]; juegos: JuegoIndice[]; ctx: ContextoDocenteSala; alTocar: (a: Actividad) => void }) {
   const materia = materiaDeCartilla(cartilla);
   const deTema = new Set(temas.flatMap((t) => t.juegos ?? []));
-  const actividad = (j: JuegoIndice): Actividad => ({ cartilla, id: j.id, titulo: j.titulo, icono: j.icono, hace: TIPOS[j.plantilla]?.hace ?? '' });
   const enTarea = (a: Actividad) => ctx.enTareas.has(claveTarea(a));
   const periodos = [1, 2, 3, 4]
     .map((p) => ({ p, temas: temas.filter((t) => t.periodo === p), sueltos: juegos.filter((j) => j.periodo === p && !deTema.has(j.id)) }))
@@ -444,14 +460,14 @@ function Ruta({ cartilla, temas, juegos, ctx, alTocar }: { cartilla: string; tem
           <ul className="ruta__lista">
             {suyos.map((t) => (
               <li key={t.id} className="ruta__parada">
-                {boton({ cartilla, id: t.id, titulo: t.nombre, icono: t.icono, hace: 'Preguntas para repasar el tema: escoger, completar, ordenar y unir.', repaso: true }, true, ctx.cartillasGrupo.has(cartilla) && ctx.temasActuales.includes(t.nombre))}
-                {t.juegos && <div className="ruta__juegos">{juegos.filter((j) => t.juegos!.includes(j.id)).map((j) => boton(actividad(j), false))}</div>}
+                {boton(deRepaso(cartilla, t), true, ctx.cartillasGrupo.has(cartilla) && ctx.temasActuales.includes(t.nombre))}
+                {t.juegos && <div className="ruta__juegos">{juegos.filter((j) => t.juegos!.includes(j.id)).map((j) => boton(deJuego(cartilla, j), false))}</div>}
               </li>
             ))}
             {sueltos.length > 0 && (
               <li className="ruta__parada ruta__parada--sueltos">
                 <h3 className="ruta__mas">Más juegos del periodo</h3>
-                <div className="ruta__juegos">{sueltos.map((j) => boton(actividad(j), false))}</div>
+                <div className="ruta__juegos">{sueltos.map((j) => boton(deJuego(cartilla, j), false))}</div>
               </li>
             )}
           </ul>

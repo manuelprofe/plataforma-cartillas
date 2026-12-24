@@ -24,7 +24,7 @@ import { RefuerzoNino, RefuerzosGrupo } from './RefuerzoNino';
 import { PiarNino } from './PiarNino';
 import { materiaPorCartilla } from './registro';
 import { ControlMultigrado } from './Multigrado';
-import { resumenGradosGrupo, useMapaMultigrado } from './gradosGrupo';
+import { resumenGradosGrupo, soloTransicion, useMapaMultigrado } from './gradosGrupo';
 
 const SIN_INTERNET = 'Necesita internet';
 
@@ -480,7 +480,10 @@ function Grupo({
       {/* Accesos directos en un solo toque: 8 tarjetas parejas con íconos duotone */}
       <RejillaTarjetas className={soloLectura ? 'grupo-atajos grupo-atajos--archivo' : 'grupo-atajos'}>
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/asistencia')} icono="asistencia" titulo="Asistencia" detalle="Historial y periodo" />
-        <TarjetaNav ruta={rutaGrupo(grupo.id, '/notas')} icono="registro" titulo="Notas" detalle="Planilla Web Colegios" />
+        {/* En transición no hay notas: el avance va descrito en el informe. */}
+        {!soloTransicion(grupo, mapaMulti) && (
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/notas')} icono="registro" titulo="Notas" detalle="Planilla Web Colegios" />
+        )}
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/avance')} icono="uso" titulo="Avance" detalle="Progreso y Excel" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} icono="documento" titulo="Informe" detalle="Periodo y familias" />
         {!soloLectura && (

@@ -118,7 +118,7 @@ TEMAS = [
         ],
         "errores": [
             ("Empieza a aplaudir antes de que el docente termine la frase", "Ansiedad por responder sin escuchar el patrón completo", "Establezca la regla: 'primero mis manos hablan (escuchar), luego las tuyas responden (eco)'."),
-            ("Pierde la cuenta total de golpes al sumar dos patrones", "Dificultad en la adición auditiva abstracta", "Acompañe los golpes con conteo digital en los dedos o puntos en el tablero para apoyar la adición visual."),
+            ("Pierde la cuenta total de golpes al sumar dos patrones", "Dificultad en la adición auditiva abstracta", "Acompañe los golpes contando con los dedos o con puntos en el tablero, para que la suma también se vea."),
             ("Varía la velocidad al repetir el eco", "Falta de estabilidad en la retención del tempo", "Utilice un péndulo o movimiento de brazos constante para marcar la velocidad del eco."),
         ],
         "entorno": [

@@ -5,7 +5,7 @@
  "gradoNombre": "Transición",
  "guia": "Postal",
  "titulo": "El cuaderno de Postal · Transición",
- "fuente": "Contenidos programáticos de Inglés · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Inglés · Versión 2 · 24 de diciembre de 2026",
  "proposito": "Nivel preparatorio pre-A1.",
  "dba": [
   {
@@ -60,13 +60,47 @@
     "4"
    ],
    "desempenos": [
-    "saber reconoce las partes principales del cuerpo cuando las oye",
-    "saber hacer toca o señala la parte que se nombra y sigue órdenes dichas despacio",
-    "saber ser cuida su cuerpo y el de los demás en el juego."
+    "Saber: reconoce las partes principales del cuerpo cuando las oye",
+    "Saber hacer: toca o señala la parte que se nombra y sigue órdenes dichas despacio",
+    "Saber ser: cuida su cuerpo y el de los demás en el juego"
    ],
-   "juegos": "escucha-toca (partes del cuerpo, juguetes); memoria imagen-sonido (cuerpo); contar-toca (1 a 3); di-brilla (saludo y My name is…); escucha-atrapa (colores, ya en la segunda mitad).",
-   "analogo": "Simon says y la canción tradicional Head, shoulders, knees and toes (dominio público) grabada con voz propia, junto con el imprimible: cara para completar y títere de bolsa de papel (MEN, 2016b, pp. 249-250).",
-   "fuente": "MEN, 2016b, pp. 46-47."
+   "actividades": "Escuchar y tocar (partes del cuerpo, juguetes); unir parejas de imagen y sonido (cuerpo); contar y tocar (1 a 3); decir en voz alta (saludo y My name is…); escuchar y escoger (colores, ya en la segunda mitad).",
+   "analogo": "Simon says y la canción tradicional Head, shoulders, knees and toes (dominio público) grabada con voz propia, junto con el imprimible: cara para completar y títere de bolsa de papel.",
+   "fuente": "MEN, 2016b, pp. 46-47.",
+   "rutina": {
+    "frase": "What's the weather like? It's sunny.",
+    "suena": "uáts de uéder láik? its sáni",
+    "es": "¿Cómo está el clima? Está soleado.",
+    "palabras": [
+     "sunny",
+     "rainy",
+     "hot",
+     "cold"
+    ],
+    "como": "Miren por la ventana y hagan el gesto del día: brazos arriba para el sol, dedos que bajan para la lluvia, abanico para el calor y abrazo para el frío."
+   },
+   "reconocer": [
+    "triangle",
+    "see-saw"
+   ],
+   "gratis": [
+    {
+     "nombre": "Weather flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/weather-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "The hokey cokey",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/hokey-cokey",
+     "clase": "Canción"
+    }
+   ],
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "nombra las partes del cuerpo con respeto por el suyo y el ajeno"
+   }
   },
   {
    "id": "p2",
@@ -96,13 +130,47 @@
     "3"
    ],
    "desempenos": [
-    "saber reconoce las palabras de emociones al oírlas",
-    "saber hacer dice cómo se siente con una frase aprendida y responde How are you?",
-    "saber ser respeta el espacio y los sentimientos de los demás."
+    "Saber: reconoce las palabras de emociones al oírlas",
+    "Saber hacer: dice cómo se siente con una frase aprendida y responde How are you?",
+    "Saber ser: respeta el espacio y los sentimientos de los demás"
    ],
-   "juegos": "escucha-toca (caras con emociones); di-brilla (I am happy); memoria (emoción-sonido); contar-toca (1 a 5); escucha-atrapa (colores).",
-   "analogo": "\"termómetro de emociones\" al inicio de la clase y canción tradicional If you're happy and you know it. Imprimible: tarjetas de emociones para colgar.",
-   "fuente": "MEN, 2016b, pp. 56-57."
+   "actividades": "Escuchar y tocar (caras con emociones); decir en voz alta (I am happy); unir parejas (emoción-sonido); contar y tocar (1 a 5); escuchar y escoger (colores).",
+   "analogo": "\"termómetro de emociones\" al inicio de la clase y canción tradicional If you're happy and you know it; imprimible: tarjetas de emociones para colgar.",
+   "fuente": "MEN, 2016b, pp. 56-57.",
+   "rutina": {
+    "frase": "Where are the shoes? Here!",
+    "suena": "uér ar de shus? jíer",
+    "es": "¿Dónde están los zapatos? ¡Aquí!",
+    "palabras": [
+     "shoes",
+     "socks",
+     "T-shirt",
+     "hat"
+    ],
+    "como": "Nombre una prenda para que los niños la señalen en un títere o en un dibujo, nunca en la ropa de un compañero, y así nadie queda expuesto."
+   },
+   "reconocer": [
+    "playdough",
+    "clay"
+   ],
+   "gratis": [
+    {
+     "nombre": "Clothes flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/clothes-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "If you're happy and you know it",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/if-youre-happy-you-know-it",
+     "clase": "Canción"
+    }
+   ],
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "dice cómo se siente con una palabra, un gesto o un dibujo"
+   }
   },
   {
    "id": "p3",
@@ -136,13 +204,49 @@
     "3"
    ],
    "desempenos": [
-    "saber reconoce de oído animales y elementos de la naturaleza",
-    "saber hacer dice qué puede o no puede hacer un animal con can / can't",
-    "saber ser bota la basura en la caneca y trabaja con otros para cuidar el salón."
+    "Saber: reconoce de oído animales y elementos de la naturaleza",
+    "Saber hacer: dice qué puede o no puede hacer un animal con can / can't",
+    "Saber ser: bota la basura en la caneca y trabaja con otros para cuidar el salón"
    ],
-   "juegos": "escucha-toca (animales, partes de la casa); escucha-atrapa (animales); memoria (animal-sonido); contar-toca (6 a 8: I see six trees); di-brilla (A bird can fly).",
+   "actividades": "Escuchar y tocar (animales, partes de la casa); escuchar y escoger (animales); unir parejas (animal-sonido); contar y tocar (6 a 8: I see six trees); decir en voz alta (A bird can fly).",
    "analogo": "recorrido por el colegio recogiendo basura con órdenes en inglés, cuento ilustrado del ciclo de la oruga y, como imprimible, lámina de la casa para señalar.",
-   "fuente": "MEN, 2016b, pp. 66-67."
+   "fuente": "MEN, 2016b, pp. 66-67.",
+   "rutina": {
+    "frase": "What's this? It's a bus.",
+    "suena": "uáts dis? its a bas",
+    "es": "¿Qué es esto? Es un bus.",
+    "palabras": [
+     "bus",
+     "truck",
+     "plane",
+     "boat"
+    ],
+    "como": "Haga el sonido o el movimiento de un vehículo para que los niños lo imiten y digan cuál es."
+   },
+   "reconocer": [
+    "wild",
+    "domestic",
+    "bull",
+    "crawl"
+   ],
+   "gratis": [
+    {
+     "nombre": "Transport flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/transport-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Old MacDonald had a farm",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/old-macdonald-had-farm",
+     "clase": "Canción"
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "cuida una planta, un animal o su salón"
+   }
   },
   {
    "id": "p4",
@@ -174,13 +278,47 @@
     "2"
    ],
    "desempenos": [
-    "saber reconoce de oído miembros de la familia y oficios",
-    "saber hacer responde su nombre, edad y qué quiere ser",
-    "saber ser valora las costumbres de su familia y las de sus compañeros."
+    "Saber: reconoce de oído miembros de la familia y oficios",
+    "Saber hacer: responde su nombre, edad y qué quiere ser",
+    "Saber ser: valora las costumbres de su familia y las de sus compañeros"
    ],
-   "juegos": "escucha-toca (familia, oficios); di-brilla (I want to be a…); memoria (oficio-herramienta); contar-toca (9 y 10, edades); ordenar (meses, con apoyo de audio, solo como juego de escucha).",
+   "actividades": "Escuchar y tocar (familia, oficios); decir en voz alta (I want to be a…); unir parejas (oficio-herramienta); contar y tocar (9 y 10, edades); ordenar (meses, con apoyo de audio, solo como juego de escucha).",
    "analogo": "juego de roles \"el pueblo\" con disfraces de oficios, árbol familiar dibujado y, como imprimible, árbol familiar y tarjetas de oficios.",
-   "fuente": "MEN, 2016b, pp. 76-77."
+   "fuente": "MEN, 2016b, pp. 76-77.",
+   "rutina": {
+    "frase": "Good morning! Good afternoon! Good night!",
+    "suena": "gud mórnin, gud áfternun, gud náit",
+    "es": "¡Buenos días! ¡Buenas tardes! ¡Buenas noches!",
+    "palabras": [
+     "morning",
+     "afternoon",
+     "evening",
+     "night"
+    ],
+    "como": "Muestre el dibujo del sol que sale, del sol alto o de la luna, para que el grupo conteste con el saludo que corresponde."
+   },
+   "reconocer": [
+    "seller",
+    "los doce meses, solo como canción"
+   ],
+   "gratis": [
+    {
+     "nombre": "Family flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/family-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Hello, hello, hello",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/hello-hello-hello",
+     "clase": "Canción"
+    }
+   ],
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "agradece el trabajo de las personas de su comunidad"
+   }
   }
  ]
 }

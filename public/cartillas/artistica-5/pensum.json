@@ -5,8 +5,8 @@
  "gradoNombre": "5.°",
  "guia": "Goma",
  "titulo": "El cuaderno de Goma · 5.°",
- "fuente": "Contenidos programáticos de Artística · Versión 1 · 8 de diciembre de 2026",
- "proposito": "dominar la representación a escala y la producción plástica por capas digitales, componer piezas musicales según reglas de métrica, crear libretos teatrales completos y organizar la muestra interactiva del portafolio artístico digital de cierre de primaria.",
+ "fuente": "Contenidos programáticos de Artística · Versión 2 · 24 de diciembre de 2026",
+ "proposito": "dominar la representación a escala y la composición por capas, componer piezas musicales según reglas de métrica, crear libretos teatrales completos y organizar la muestra del portafolio artístico con la que se cierra la primaria.",
  "dba": [
   {
    "id": "Doc. 16",
@@ -30,16 +30,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "traslada un dibujo celda por celda a una cuadrícula modificada sin deformar la figura, calcula el factor de escala utilizado en la plataforma y aplica matices de luz y sombra"
+    "traslada un dibujo casilla por casilla a una cuadrícula más grande o más pequeña sin deformarlo, calcula el factor de escala que usó y aplica luces y sombras"
    ],
-   "juegos": "lienzo con cuadrícula interactiva de escala variable y guía visual de traslación celda a celda.",
    "analogo": "ficha imprimible opcional con cuadrícula impresas para realizar la ampliación a mano sobre papel.",
-   "proposito": "ampliar o reducir ilustraciones en el lienzo digital utilizando el método de cuadrícula y respetando las proporciones matemáticas de la imagen original.",
+   "proposito": "ampliar o reducir ilustraciones con el método de la cuadrícula, conservando las proporciones de la imagen original.",
    "lenguajes": [
     "Plástica"
    ],
    "competencias": "dominio técnico de la proporción y apreciación estética.",
-   "refuerzaMatematicas": "proporcionalidad directa, razones, escalas en planos y ubicación en coordenadas de cuadrícula."
+   "refuerzaMatematicas": "proporcionalidad directa, razones, escalas en planos y ubicación en coordenadas de cuadrícula.",
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "decide qué tamaño conviene y da sus razones"
+   }
   },
   {
    "id": "u2",
@@ -56,16 +61,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "escribe y programa una secuencia musical de 4 compases que cumple la suma estricta de duraciones, interpreta su obra en la plataforma y justifica sus decisiones compositivas"
+    "escribe una secuencia de 4 compases en la que las duraciones suman los tiempos exactos, la interpreta con percusión o voz y explica las decisiones que tomó"
    ],
-   "juegos": "editor interactivo de partituras sencillas que verifica matemáticamente la suma de tiempos en cada compás.",
    "analogo": "ficha imprimible opcional con papel pautado casero para escribir composiciones rítmicas a lápiz.",
-   "proposito": "componer una estructura musical breve en la Banda de Goma creando un tema propio que cumpla reglas de suma de tiempos por compás.",
+   "proposito": "componer una pieza musical breve con un tema propio que cumpla la suma de tiempos de cada compás.",
    "lenguajes": [
     "Música"
    ],
    "competencias": "creación musical y razonamiento formal.",
-   "refuerzaMatematicas": "equivalencias entre fracciones, ecuaciones sencillas de suma temporal y reconocimiento de patrones."
+   "refuerzaMatematicas": "equivalencias entre fracciones, ecuaciones sencillas de suma temporal y reconocimiento de patrones.",
+   "integral": {
+    "competencia": "Participación democrática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "compone con el grupo y decide por acuerdo"
+   }
   },
   {
    "id": "u3",
@@ -82,16 +92,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "propone y ejecuta variaciones de formación en el simulador digital, sincroniza movimientos con los cambios de ritmo musical y colabora en la puesta en escena grupal"
+    "propone y ensaya cambios de formación a partir de un plano dibujado, ajusta sus movimientos a los cambios de ritmo y colabora en la presentación del grupo"
    ],
-   "juegos": "simulador coreográfico para diseñar formaciones e itinerarios de bailarines en un escenario virtual.",
    "analogo": "ficha imprimible opcional con plantillas de plano de escenario para dibujar formaciones dancísticas.",
-   "proposito": "coordinar y diseñar un montaje dancístico colectivo utilizando el simulador coreográfico para estructurar partes, ritmos y formaciones.",
+   "proposito": "diseñar y coordinar un montaje de danza en grupo, con partes, ritmos y formaciones.",
    "lenguajes": [
     "Danza"
    ],
    "competencias": "comunicación dancística y liderazgo creativo.",
-   "refuerzaMatematicas": "transformaciones en el plano cartesiano, rotación de bloques y geometría posicional de grupos."
+   "refuerzaMatematicas": "transformaciones en el plano cartesiano, rotación de bloques y geometría posicional de grupos.",
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "incluye en el montaje las habilidades de todos"
+   }
   },
   {
    "id": "u4",
@@ -108,16 +123,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "escribe un libreto respetando la estructura dramática en la plataforma, interpreta su personaje con precisión expresiva y evalúa la recepción de su escena"
+    "escribe un libreto con inicio, nudo, desenlace y acotaciones, interpreta a su personaje con intención y comenta cómo recibió el público su escena"
    ],
-   "juegos": "procesador digital de libretos con plantillas interactivas para diálogos y acotaciones escénicas.",
    "analogo": "ficha imprimible opcional con formato impreso de libreto teatral para completar en grupo.",
-   "proposito": "redactar e interpretar libretos teatrales breves en el procesador digital incorporando comedia costumbrista de la región y acotaciones formales.",
+   "proposito": "escribir e interpretar libretos breves con humor costumbrista de la región y acotaciones de teatro.",
    "lenguajes": [
     "Teatro"
    ],
    "competencias": "comunicación dramática y creación literario-escénica.",
-   "refuerzaMatematicas": "estructura temporal precisa, cálculo de tiempos de intervención verbal y continuidad lógica argumental."
+   "refuerzaMatematicas": "estructura temporal precisa, cálculo de tiempos de intervención verbal y continuidad lógica argumental.",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "hace reír sin burlarse de nadie"
+   }
   },
   {
    "id": "u5",
@@ -128,22 +148,27 @@
     "3": 2
    },
    "temas": [
-    "el arte digital por capas, opacidad, modos de fusión visual y teoría cromática aplicada a contrastes y armonías"
+    "el trabajo por capas, la transparencia, la superposición de colores, y los contrastes y armonías"
    ],
    "dba": [
     "Doc. 16"
    ],
    "desempenos": [
-    "organiza los elementos de su ilustración en al menos tres capas digitales independientes, modifica la opacidad para generar transparencias y explica la función del ordenamiento por capas"
+    "organiza su ilustración en al menos tres capas con papel mantequilla, acetato o recortes, prueba qué cambia al superponerlas y explica por qué las ordenó así"
    ],
-   "juegos": "Lienzo Digital avanzado dotado con gestor de capas deslizantes, control de opacidad y herramientas de fusión.",
    "analogo": "ficha imprimible opcional con hojas de papel transparente para componer superponiendo planos.",
-   "proposito": "componer ilustraciones digitales utilizando la técnica de trabajo por capas compuestas por fondo, plano medio, frente y detalles.",
+   "proposito": "componer ilustraciones por capas, con fondo, plano medio, frente y detalles.",
    "lenguajes": [
     "Plástica"
    ],
-   "competencias": "sensibilidad estética y dominio del entorno digital de creación.",
-   "refuerzaMatematicas": "jerarquía de conjuntos, superposición visual en dimensiones y coordenadas dentro del sistema cartesiano."
+   "competencias": "sensibilidad estética y dominio de las técnicas de composición.",
+   "refuerzaMatematicas": "jerarquía de conjuntos, superposición visual en dimensiones y coordenadas dentro del sistema cartesiano.",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "corrige por capas y aprovecha sus errores"
+   }
   },
   {
    "id": "u6",
@@ -160,16 +185,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "ajusta parámetros en la plataforma para graduar tonos musicales, interpreta una melodía sencilla en la escala construida y explica la relación entre volumen y altura tonal"
+    "gradúa el agua de varios recipientes hasta lograr sonidos distintos, interpreta una melodía sencilla con la escala que construyó y explica cómo cambia el sonido con la cantidad de agua"
    ],
-   "juegos": "laboratorio acústico virtual que simula la frecuencia generada por diferentes volúmenes de agua o recipientes.",
    "analogo": "ficha imprimible opcional con tablas de registro de capacidades e intencionalidad de tonos sonoros.",
-   "proposito": "experimentar con los principios de la acústica mediante el laboratorio virtual ajustando variables para construir una escala musical funcional.",
+   "proposito": "experimentar con la acústica y construir una escala musical con frascos, agua u otros recipientes.",
    "lenguajes": [
     "Música"
    ],
    "competencias": "apreciación física del sonido y sensibilidad melódica.",
-   "refuerzaMatematicas": "medición de capacidad en mililitros, proporcionalidad inversa y secuencias ascendentes de frecuencia."
+   "refuerzaMatematicas": "medición de capacidad en mililitros, proporcionalidad inversa y secuencias ascendentes de frecuencia.",
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "cuida el volumen para no molestar a otros"
+   }
   },
   {
    "id": "u7",
@@ -186,9 +216,8 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "ubica los elementos de la escenografía dentro de la cuadrícula cartesiana mediante pares ordenados, traslada objetos respetando posiciones en la pantalla y justifica la distribución escénica"
+    "ubica los elementos de la escenografía en un plano cartesiano con pares ordenados, los traslada conservando sus distancias y justifica dónde puso cada uno"
    ],
-   "juegos": "planificador escénico interactivo que ubica utilería y escenografía mediante coordenadas numéricas.",
    "analogo": "ficha imprimible opcional con rejilla del plano cartesiano para dibujar y ubicar la escenografía.",
    "proposito": "diseñar el plano de escenografía para una producción teatral utilizando coordenadas en el primer cuadrante del plano cartesiano.",
    "lenguajes": [
@@ -196,7 +225,13 @@
     "Plástica"
    ],
    "competencias": "producción artística integrada y geometría aplicada.",
-   "refuerzaMatematicas": "localización de puntos en el plano cartesiano (primer cuadrante) y lectura de pares ordenados (x, y)."
+   "refuerzaMatematicas": "localización de puntos en el plano cartesiano (primer cuadrante) y lectura de pares ordenados (x, y).",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "reparte tareas y cumple la suya a tiempo"
+   }
   },
   {
    "id": "u8",
@@ -207,23 +242,28 @@
     "3": 3
    },
    "temas": [
-    "la exposición digital interactiva, la curaduría de la obra propia, la redacción de fichas técnicas de autor y la proyección comunicativa"
+    "la exposición, la selección de la obra propia, la redacción de fichas técnicas de autor y la manera de presentarla al público"
    ],
    "dba": [
     "Doc. 16"
    ],
    "desempenos": [
-    "selecciona y clasifica sus mejores producciones digitales guardadas en el año, redacta fichas descriptivas sobre su proceso y presenta su portafolio ante la comunidad con claridad y seguridad"
+    "selecciona y clasifica sus mejores trabajos del año, redacta fichas cortas sobre cómo los hizo y presenta su portafolio a la comunidad con claridad y seguridad"
    ],
-   "juegos": "módulo de proyección interactiva para presentar la galería personal completa del estudiante en el aula.",
    "analogo": "ficha imprimible opcional con formato de ficha técnica de autor para acompañar la muestra física escolar.",
-   "proposito": "organizar el portafolio digital definitivo y proyectar la exposición interactiva de cierre de la primaria sin juicios punitivos ni competencias.",
+   "proposito": "organizar el portafolio final y la exposición con la que se cierra la primaria, sin juicios que castiguen ni competencias.",
    "lenguajes": [
     "Plástica",
     "Integración total de lenguajes"
    ],
    "competencias": "comunicación y valoración crítica del trayecto artístico personal.",
-   "refuerzaMatematicas": "estadística descriptiva básica aplicada a la clasificación de los lenguajes explorados en su portafolio."
+   "refuerzaMatematicas": "estadística descriptiva básica aplicada a la clasificación de los lenguajes explorados en su portafolio.",
+   "integral": {
+    "competencia": "Participación democrática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "presenta su obra y recibe opiniones con respeto"
+   }
   }
  ]
 }

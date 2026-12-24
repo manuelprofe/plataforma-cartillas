@@ -9,6 +9,7 @@ import { callar, configurarVoz, decir, sonar } from './audio';
 import { elegirHeroe, fijarCartilla, INVITADO, marcarActividad, marcarVista, progresoDe, reconocerVoz, reiniciarProgreso, ultimaActividad, useActivo, useProgreso, usarPerfil } from './progreso';
 import { cartillaDe, elegirCartillaInvitado, formatoCodigoNino, elegirMateria, volverAMateriaDelGrupo, traerAvanceDe, hayVistaPrevia, invitadoUsado, marcarTarea, materiasDe, noEsMio, perfilDe, preguntarSiEsSuyo, prepararNube, sincronizar, sumarInvitado, tareasDe, traerTareas, usePerfiles, type Cara } from './perfiles';
 import { navegar, useRuta, volver } from './navegacion';
+import { useContarJuego } from './tiempoJuego';
 import { Quien, juegosAbiertos } from './entrada/Quien';
 import { CodigoNino } from './entrada/CodigoNino';
 import { TarjetaCodigo, TarjetaQuien } from './entrada/Tarjeta';
@@ -234,6 +235,8 @@ export function App() {
     window.addEventListener('online', alVolverLaRed);
     return () => window.removeEventListener('online', alVolverLaRed);
   }, []);
+
+  useContarJuego(activo, ['mapa', 'cine', 'mision'].includes(pantalla.tipo));
 
   // Celular quieto un rato con más de un niño: al volver, "¿Quién va a jugar?".
   const varios = perfiles.length + (invitadoUsado() ? 1 : 0) > 1;

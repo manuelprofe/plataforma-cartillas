@@ -1,6 +1,6 @@
 # Matemáticas · 3.° · malla por periodos y misiones de los juegos
 
-Cartilla: El cuaderno de Cuadrito · 3.°. Propósito: resolver problemas aditivos y multiplicativos, iniciar la división y las fracciones comunes, medir y estimar, relacionar área y perímetro, y leer gráficos de barras; además, cierra el grupo de grados 1.°–3.° de los Estándares y es grado evaluado por Saber 3.°, con los DBA V.2 de 3.°: 1 a 11.
+Cartilla: El cuaderno de Cuadrito · 3.°. Propósito: resolver problemas aditivos y multiplicativos, iniciar la división y las fracciones comunes, medir y estimar, relacionar área y perímetro, y leer gráficos de barras; además, cierra el grupo de grados 1.°–3.° de los Estándares y es uno de los grados de la evaluación formativa nacional «Quiero Ser, Quiero Saber».
 
 Este documento reúne la malla (pensum) con sus desempeños por periodo, los juegos de la plataforma y las misiones del mundo 3D, para revisar su coherencia, su corrección conceptual y su adecuación a la edad.
 

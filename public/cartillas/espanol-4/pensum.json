@@ -5,7 +5,7 @@
  "gradoNombre": "4.°",
  "guia": "Renglón",
  "titulo": "El cuaderno de Renglón · 4.°",
- "fuente": "Contenidos programáticos de Español · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Español · Versión 2 · 24 de diciembre de 2026",
  "proposito": "Leer para aprender y escribir con un plan: organizar información, producir textos según el público y crear textos literarios con figuras del lenguaje.",
  "dba": [
   {
@@ -74,7 +74,13 @@
    "desempenos": [
     "Identifica la intención y la estructura de un texto."
    ],
-   "juegos": "escucha-toca (¿qué tipo de texto?), memoria"
+   "actividades": "Escuchar y tocar (¿qué tipo de texto?), unir parejas",
+   "integral": {
+    "competencia": "Ciudadanía digital y mediática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "reconoce si un texto quiere informar, convencer o vender"
+   }
   },
   {
    "id": "u2",
@@ -103,7 +109,13 @@
    "desempenos": [
     "Organiza la información de un texto en un esquema o línea de tiempo."
    ],
-   "juegos": "ordenar (línea de tiempo), en el aula"
+   "actividades": "Ordenar (línea de tiempo), actividad en el aula",
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "escoge la información útil y dice de dónde la tomó"
+   }
   },
   {
    "id": "u3",
@@ -124,13 +136,19 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria, así como textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
+     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria. Produzco textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
     }
    ],
    "desempenos": [
     "Escribe párrafos con conectores."
    ],
-   "juegos": "ordenar (párrafos), escucha-atrapa (conectores)"
+   "actividades": "Ordenar (párrafos), escuchar y escoger (conectores)",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "une ideas propias y ajenas y dice de quién es cada una"
+   }
   },
   {
    "id": "u4",
@@ -157,7 +175,13 @@
    "desempenos": [
     "Crea una historia nueva a partir de una lectura y le da voz a cada personaje."
    ],
-   "juegos": "ordenar, en el aula"
+   "actividades": "Ordenar, actividad en el aula",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "explica un conflicto desde la mirada de dos personajes"
+   }
   },
   {
    "id": "u5",
@@ -177,13 +201,19 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria, así como textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
+     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria. Produzco textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
     }
    ],
    "desempenos": [
     "Usa pronombres y tiempos verbales con coherencia."
    ],
-   "juegos": "memoria, escucha-atrapa, escucha-toca"
+   "actividades": "Unir parejas, escuchar y escoger, escuchar y tocar",
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "reemplaza una palabra que hiere por otra respetuosa"
+   }
   },
   {
    "id": "u6",
@@ -204,13 +234,19 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria, así como textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
+     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria. Produzco textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
     }
    ],
    "desempenos": [
     "Marca la tilde en palabras agudas, graves y esdrújulas."
    ],
-   "juegos": "escucha-atrapa (clasificar), memoria, escucha-toca"
+   "actividades": "Escuchar y escoger (clasificar), unir parejas, escuchar y tocar",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "pide una segunda mirada a su texto y la agradece"
+   }
   },
   {
    "id": "u7",
@@ -237,7 +273,13 @@
    "desempenos": [
     "Reconoce y usa símil, metáfora y personificación."
    ],
-   "juegos": "memoria (figura y ejemplo), escucha-toca"
+   "actividades": "Unir parejas (figura y ejemplo), escuchar y tocar",
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "usa una comparación para explicar una emoción"
+   }
   },
   {
    "id": "u8",
@@ -263,13 +305,19 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria, así como textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
+     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria. Produzco textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
     }
    ],
    "desempenos": [
     "Escribe un poema o caligrama y lo declama."
    ],
-   "juegos": "di-brilla (declamar), en el aula"
+   "actividades": "Decir en voz alta (declamar), actividad en el aula",
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "declama mostrando lo que siente"
+   }
   },
   {
    "id": "u9",
@@ -292,7 +340,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria, así como textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
+     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria. Produzco textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
     },
     {
      "id": "F5",
@@ -303,7 +351,13 @@
    "desempenos": [
     "Interpreta el tono de un mensaje oral y usa ¿? y ¡! en sus escritos."
    ],
-   "juegos": "escucha-toca (¿cómo se siente?), di-brilla"
+   "actividades": "Escuchar y tocar (¿cómo se siente?), decir en voz alta",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "cuida el tono para que el otro se sienta escuchado"
+   }
   },
   {
    "id": "u10",
@@ -324,13 +378,19 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Caracterizo los medios de comunicación masiva y selecciono la información que emiten para utilizarla en la creación de nuevos textos, y además caracterizo el funcionamiento de algunos códigos no verbales con miras a su uso en situaciones comunicativas auténticas."
+     "texto": "Caracterizo los medios de comunicación masiva y selecciono la información que emiten, para utilizarla en la creación de nuevos textos. Caracterizo el funcionamiento de algunos códigos no verbales con miras a su uso en situaciones comunicativas auténticas."
     }
    ],
    "desempenos": [
     "Compara una noticia en dos medios y responde las preguntas básicas."
    ],
-   "juegos": "ordenar (partes de la noticia), escucha-toca, en el aula"
+   "actividades": "Ordenar (partes de la noticia), escuchar y tocar, actividad en el aula",
+   "integral": {
+    "competencia": "Ciudadanía digital y mediática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "compara dos fuentes antes de contar una noticia"
+   }
   },
   {
    "id": "u11",
@@ -351,13 +411,19 @@
     {
      "id": "F4",
      "nombre": "Medios de comunicación y otros sistemas simbólicos",
-     "texto": "Caracterizo los medios de comunicación masiva y selecciono la información que emiten para utilizarla en la creación de nuevos textos, y además caracterizo el funcionamiento de algunos códigos no verbales con miras a su uso en situaciones comunicativas auténticas."
+     "texto": "Caracterizo los medios de comunicación masiva y selecciono la información que emiten, para utilizarla en la creación de nuevos textos. Caracterizo el funcionamiento de algunos códigos no verbales con miras a su uso en situaciones comunicativas auténticas."
     }
    ],
    "desempenos": [
     "Escribe un texto a partir de una imagen o fotografía."
    ],
-   "juegos": "ordenar (viñetas), en el aula"
+   "actividades": "Ordenar (viñetas), actividad en el aula",
+   "integral": {
+    "competencia": "Ciudadanía digital y mediática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "se da cuenta de lo que una imagen muestra y lo que deja por fuera"
+   }
   },
   {
    "id": "u12",
@@ -379,7 +445,7 @@
     {
      "id": "F1",
      "nombre": "Producción textual",
-     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria, así como textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
+     "texto": "Produzco textos orales, en situaciones comunicativas que permiten evidenciar el uso significativo de la entonación y la pertinencia articulatoria. Produzco textos escritos que responden a diversas necesidades comunicativas y que siguen un procedimiento estratégico para su elaboración."
     },
     {
      "id": "F5",
@@ -390,7 +456,13 @@
    "desempenos": [
     "Participa en una tertulia y produce un texto pensado para un público."
    ],
-   "juegos": "en el aula"
+   "actividades": "Actividad en el aula",
+   "integral": {
+    "competencia": "Participación democrática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "da la palabra y defiende su idea con respeto"
+   }
   }
  ]
 }

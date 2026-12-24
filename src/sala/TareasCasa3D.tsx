@@ -40,9 +40,11 @@ interface Props {
   gruposListos: boolean;
   /** Periodo en curso (1 a 4), valor inicial del filtro. */
   periodoHoy: number;
+  /** Juego que ya viene escogido desde el pensum. */
+  abrir?: string;
 }
 
-export function TareasCasa3D({ grupos, gruposListos, periodoHoy }: Props) {
+export function TareasCasa3D({ grupos, gruposListos, periodoHoy, abrir }: Props) {
   const [catalogo, setCatalogo] = useState<EstadoCatalogo3D | null>(null);
   const [intento, setIntento] = useState(0);
   const [grupoId, setGrupoId] = useState('');
@@ -80,6 +82,20 @@ export function TareasCasa3D({ grupos, gruposListos, periodoHoy }: Props) {
   }, [grupos]);
 
   const juegos = catalogo?.estado === 'listo' ? catalogo.juegos : [];
+
+  const pedido = useRef(abrir);
+  useEffect(() => {
+    const j = gruposListos && pedido.current ? juegos.find((x) => x.id === pedido.current) : undefined;
+    if (!j) return;
+    pedido.current = '';
+    const g = grupos.find((x) => gradoDe(x) === j.grado);
+    if (g) setGrupoId(g.id);
+    setMateria(j.materia);
+    setGrado(String(j.grado));
+    setPeriodo(j.periodo ? String(j.periodo) : '');
+    setElegido(j);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [catalogo, gruposListos]);
   const filtrados = useMemo(
     () =>
       [...juegos].sort((a, b) => Number(b.tipo === 'minijuego') - Number(a.tipo === 'minijuego')).filter(

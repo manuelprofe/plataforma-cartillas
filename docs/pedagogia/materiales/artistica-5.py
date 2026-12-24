@@ -12,7 +12,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 1. Dibujo a escala
     {
         "id": "escala", "unidad": "u1", "nombre": "Dibujo a escala", "titulo": "Ampliación, reducción y cuadrícula de proporción",
-        "objetivo": "que el niño amplíe o reduzca ilustraciones en el Lienzo Digital o en papel utilizando el método de cuadrícula y manteniendo las proporciones matemáticas de la imagen original.",
+        "objetivo": "que el niño amplíe o reduzca ilustraciones en papel utilizando el método de cuadrícula y manteniendo las proporciones matemáticas de la imagen original.",
         "palabras": [
             ("dibujo a escala", "iconos/1f3a8.svg", "Reproducción de una imagen modificando su tamaño sin alterar sus proporciones"),
             ("red de cuadrícula", "iconos/rectangulo.svg", "Malla de cuadrados iguales que ayuda a ubicar los trazos casilla por casilla"),
@@ -24,7 +24,7 @@ TEMAS = [
             "\"Si la cuadrícula del papel es el doble de grande que la guía, estamos haciendo una ampliación a escala dos a uno.\"",
             "\"Observamos la casilla B3 de la guía e imitamos exactamente la línea que pasa por ese cuadrito.\"",
             "\"Mantener la proporción significa que la cabeza de la figura no quede gigante respecto al cuerpo al ampliar.\"",
-            "\"Contamos los cuadros de ancho y alto antes de trazar para asegurar la escala correcta en el Lienzo Digital.\"",
+            "\"Contamos los cuadros de ancho y alto antes de trazar para asegurar la escala correcta.\"",
         ],
         "errores": [
             ("Deforma la figura al ampliar porque dibuja a ojo sin contar las casillas", "Dificultad para seguir el método algorítmico de la cuadrícula", "Exija marcar con el lápiz la casilla correspondiente en ambas cuadrículas antes de trazar la línea."),
@@ -98,7 +98,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 2. Composición rítmica
     {
         "id": "composicion", "unidad": "u2", "nombre": "Composición rítmica", "titulo": "Métrica, compás de 4 tiempos y forma musical A-B",
-        "objetivo": "que el niño componga una estructura musical breve en la Banda de Goma o en notación gráfica, creando un tema propio que cumpla la regla de suma estricta de 4 tiempos por compás en forma binaria (A-B).",
+        "objetivo": "que el niño componga una estructura musical breve en notación gráfica, creando un tema propio que cumpla la regla de suma estricta de 4 tiempos por compás en forma binaria (A-B).",
         "palabras": [
             ("composición rítmica", "iconos/1f3b6.svg", "Creación de una pieza musical propia organizando ritmos y duraciones"),
             ("compás de 4 tiempos", "iconos/1f3bc.svg", "Unidad de medida musical que debe sumar exactamente 4 tiempos en cada casilla"),
@@ -110,7 +110,7 @@ TEMAS = [
             "\"En el compás de cuatro cuartos, las figuras de cada casilla deben sumar exactamente cuatro tiempos.\"",
             "\"La sección A de nuestra composición será alegre y rápida, y la sección B será más pausada y suave.\"",
             "\"Una negra vale un tiempo y una blanca dos: al juntarlas en un compás ya tenemos tres tiempos creados.\"",
-            "\"Revisamos matemáticamente cada compás en la Banda de Goma antes de interpretar nuestra obra rítmica.\"",
+            "\"Revisamos matemáticamente cada compás antes de interpretar nuestra obra rítmica.\"",
         ],
         "errores": [
             ("Pone más o menos de 4 tiempos en un compás (ej. 5 o 3 tiempos)", "Comprensión imprecisa de la suma de duraciones por casilla", "Use una balanza rítmica visual: cada compás es una caja donde solo caben 4 fichas de un tiempo."),
@@ -184,7 +184,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 3. Montaje dancístico
     {
         "id": "montaje", "unidad": "u3", "territorio": "Goma, periodo 2 · Coreografía y geometría posicional en Norte de Santander", "nombre": "Montaje dancístico", "titulo": "Formaciones dancísticas, rotación de bloques y geometría posicional",
-        "objetivo": "que el niño coordine y diseñe un montaje dancístico colectivo utilizando el simulador coreográfico o esquemas de escenario para estructurar partes, ritmos, formaciones (filas, círculos, bloques) y transformaciones en el plano.",
+        "objetivo": "que el niño coordine y diseñe un montaje dancístico colectivo con esquemas de escenario dibujados para estructurar partes, ritmos, formaciones (filas, círculos, bloques) y transformaciones en el plano.",
         "palabras": [
             ("montaje dancístico", "iconos/1f483.svg", "Organización integral de una puesta en escena de danza con música, formaciones y pasos"),
             ("formación en bloque", "iconos/cuadrado.svg", "Disposición geométrica del grupo en filas y columnas ordenadas en el escenario"),
@@ -296,7 +296,7 @@ TEMAS = [
             "Las historias divertidas sobre los viajes en chiva o buseta entre los municipios de la región.",
         ],
         "viene": "el tema \"Mitos en el escenario\" de cuarto (teatro foro, dilemas escénicos y leyendas regionales).",
-        "prepara": "el tema \"Muestra interactiva\" de quinto periodo 4 (galería virtual, fichas técnicas de autor y portafolio final).",
+        "prepara": "el tema \"Muestra interactiva\" de quinto periodo 4 (galería de trabajos, fichas técnicas de autor y portafolio final).",
         "misiones": {},
         "juegosAula": [
             "**La estatua de la acotación:** el docente lee una acotación (ej. 'sorprendido tomando café') y los niños la interpretan con el cuerpo.",

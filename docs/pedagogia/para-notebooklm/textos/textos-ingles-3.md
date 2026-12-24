@@ -1,0 +1,1350 @@
+# Inglés 3.° (8 años): todos los textos
+
+## Inglés 3.°, unidad 1: Cuido mi salud y la de mi familia (periodo 1)
+
+Se espera que el niño: saber reconoce partes del cuerpo, enfermedades y síntomas saber hacer describe con frases sencillas cómo se siente y da un consejo con should saber ser se preocupa por su salud y la de los demás.
+
+### Reto para hacer en casa
+- [casa/tercero/ingles/p1] Mira qué comieron hoy en tu casa y di en inglés los alimentos que cuidan tu cuerpo.
+
+### Palabras del repaso
+- cuerpo/face: Es la cara, con ojos, nariz y boca. Ejemplo: Wash your [face].
+- cuerpo/eyes: Son los ojos, con ellos ves. Ejemplo: I see with my [eyes].
+- cuerpo/ears: Son las orejas, con ellas oyes. Ejemplo: I hear with my [ears].
+- cuerpo/nose: Es la nariz, con ella hueles. Ejemplo: I smell with my [nose].
+- cuerpo/mouth: Es la boca, con ella hablas y comes. Ejemplo: I eat with my [mouth].
+- cuerpo/teeth: Son los dientes, con ellos masticas. Ejemplo: Brush your [teeth].
+- cuerpo/hand: Es la mano, con ella agarras cosas. Ejemplo: Raise your [hand].
+- cuerpo/arm: Es el brazo, va del hombro a la mano. Ejemplo: My [arm] is strong.
+- cuerpo/leg: Es la pierna, con ella caminas y corres. Ejemplo: My [leg] is long.
+- cuerpo/foot: Es el pie, con él pisas y pateas. Ejemplo: Kick with your [foot].
+- familia/hello: Es un saludo para decir hola. Ejemplo: [Hello], Grandma!
+- familia/mother: Es la madre o mamá. Ejemplo: My [mother] is a doctor.
+- familia/father: Es el padre o papá. Ejemplo: My [father] can cook.
+- familia/sister: Es la hermana. Ejemplo: My [sister] has a doll.
+- familia/brother: Es el hermano. Ejemplo: My [brother] plays soccer.
+- familia/grandmother: Es la abuela. Ejemplo: My [grandmother] is nice.
+- familia/grandfather: Es el abuelo. Ejemplo: My [grandfather] reads the newspaper.
+- familia/baby: Es el bebé de la familia. Ejemplo: The [baby] is sleeping.
+- familia/family: Es la familia, las personas que te cuidan. Ejemplo: I love my [family].
+- hora/clock: Es el reloj, que marca la hora. Ejemplo: The [clock] is on the wall.
+- hora/one o'clock: Significa la una en punto. Ejemplo: It's [one o'clock].
+- hora/three o'clock: Significa las tres en punto. Ejemplo: It's [three o'clock].
+- hora/six o'clock: Significa las seis en punto. Ejemplo: It's [six o'clock].
+- hora/seven o'clock: Significa las siete en punto. Ejemplo: It's [seven o'clock].
+- hora/nine o'clock: Significa las nueve en punto. Ejemplo: It's [nine o'clock].
+- hora/twelve o'clock: Significa las doce en punto. Ejemplo: It's [twelve o'clock].
+- hora/morning: Es la mañana, cuando empieza el día. Ejemplo: I wake up in the [morning].
+- hora/night: Es la noche, cuando está oscuro. Ejemplo: I sleep at [night].
+- sintomas/sick: Significa enfermo, cuando tu cuerpo se siente mal. Ejemplo: I am [sick].
+- sintomas/tired: Significa cansado, cuando necesitas descansar. Ejemplo: I am [tired].
+- sintomas/cold: Es el resfriado, con moco y estornudos. Ejemplo: I have a [cold].
+- sintomas/flu: Es la gripa, con fiebre y dolor de cuerpo. Ejemplo: She has the [flu].
+- sintomas/fever: Es la fiebre, cuando el cuerpo se calienta. Ejemplo: He has a [fever].
+- sintomas/cough: Es la tos. Ejemplo: I have a [cough].
+- sintomas/headache: Es el dolor de cabeza. Ejemplo: I have a [headache].
+- sintomas/stomachache: Es el dolor de estómago. Ejemplo: He has a [stomachache].
+- sintomas/sore throat: Es el dolor de garganta. Ejemplo: I have a [sore throat].
+- sintomas/dengue: Es el dengue, enfermedad que transmite un zancudo. Ejemplo: A mosquito can carry [dengue].
+- sintomas/zika: Es el zika, otra enfermedad que transmite un zancudo. Ejemplo: A mosquito can carry [zika].
+- consejos/you should: Significa deberías, para recomendar algo bueno. Ejemplo: [You should] sleep early.
+- consejos/you shouldn't: Significa no deberías, para aconsejar evitar algo. Ejemplo: [You shouldn't] run in class.
+- consejos/wash your hands: Significa lávate las manos. Ejemplo: [Wash your hands] with soap.
+- consejos/drink water: Significa tomar agua. Ejemplo: [Drink water] every day.
+- consejos/rest: Significa descansar. Ejemplo: [Rest] in your bed.
+- consejos/go to the doctor: Significa ir al médico. Ejemplo: You should [go to the doctor].
+- consejos/eat with dirty hands: Significa comer con las manos sucias. Ejemplo: Don't [eat with dirty hands].
+- numeros1000/one hundred: Significa cien. Ejemplo: I have [one hundred] points.
+- numeros1000/two hundred: Significa doscientos. Ejemplo: The book has [two hundred] pages.
+- numeros1000/three hundred: Significa trescientos. Ejemplo: The candy is [three hundred] pesos.
+- numeros1000/four hundred: Significa cuatrocientos. Ejemplo: There are [four hundred] students.
+- numeros1000/five hundred: Significa quinientos. Ejemplo: It is [five hundred] pesos.
+- numeros1000/six hundred: Significa seiscientos. Ejemplo: The lollipop is [six hundred] pesos.
+- numeros1000/seven hundred: Significa setecientos. Ejemplo: The cookie is [seven hundred] pesos.
+- numeros1000/eight hundred: Significa ochocientos. Ejemplo: The juice is [eight hundred] pesos.
+- numeros1000/nine hundred: Significa novecientos. Ejemplo: The bread is [nine hundred] pesos.
+- numeros1000/one thousand: Significa mil. Ejemplo: I have [one thousand] pesos.
+- numeros1000/one hundred per cent: Significa cien por ciento, o sea, todo completo. Ejemplo: The battery is at [one hundred per cent].
+
+### Misión [3-n1-ing-sintomas-salud]
+- mundoId: ingles
+- lugar: Centro de salud de Bochalema
+- vecino: Enfermera Patricia
+- tema: P1 · Cuido mi salud y la de mi familia
+- tituloCorto: Symptoms and Health
+- subtitulo: Síntomas de salud en inglés con apoyo en español en el centro médico
+- historiaVecino: ¡Welcome to our clinic! Ayúdame a entender cómo se sienten nuestros pacientes hoy en inglés para cuidarlos muy bien.
+- vozVecino: ¡Hola! Aprendamos a cuidar la salud en inglés.
+- mensajeExito: ¡Great job, doctor! Gracias a tu oído en inglés, la Enfermera Patricia atendió a cada paciente con cariño y precisión.
+- datos retos 1 consigna: Escucha lo que dice Camilo en inglés y toca el síntoma que siente.
+- datos retos 1 palabraIngles: I have a headache
+- datos retos 1 pronunciacion: ái jáv e jádeik
+- datos retos 1 opciones 1 etiqueta: Dolor de cabeza
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Dolor de estómago
+- datos retos 1 opciones 3 etiqueta: Tiene fiebre
+- datos retos 1 pista: «Head» significa cabeza, así que «headache» es dolor de cabeza.
+- datos retos 2 consigna: Escucha a Sofía en la clínica y señala qué molestia tiene hoy.
+- datos retos 2 palabraIngles: I have a stomachache
+- datos retos 2 pronunciacion: ái jáv e stómakeik
+- datos retos 2 opciones 1 etiqueta: Dolor de estómago
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Dolor de garganta
+- datos retos 2 opciones 3 etiqueta: Resfriado
+- datos retos 2 pista: «Stomachache» suena parecido a estómago y significa dolor de barriga.
+- datos retos 3 consigna: Escucha cómo describe Mateo su estado de salud y elige la opción correcta.
+- datos retos 3 palabraIngles: I have a fever and flu
+- datos retos 3 pronunciacion: ái jáv e fíver end flu
+- datos retos 3 opciones 1 etiqueta: Fiebre y gripe
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Sano y fuerte
+- datos retos 3 opciones 3 etiqueta: Solo tiene sueño
+- datos retos 3 pista: «Fever» es fiebre y «flu» significa gripe.
+- datos retos 4 consigna: Escucha lo que cuenta Lucía al pasar alimento y toca su síntoma.
+- datos retos 4 palabraIngles: I have a sore throat
+- datos retos 4 pronunciacion: ái jáv e sor zróut
+- datos retos 4 opciones 1 etiqueta: Dolor de garganta
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Dolor de cabeza
+- datos retos 4 opciones 3 etiqueta: Dolor de pie
+- datos retos 4 pista: «Sore throat» se refiere a la molestia o irritación de garganta.
+- datos retos 5 consigna: Andrés trabajó todo el día en la huerta y dijo esta frase en inglés. ¿Cómo se siente?
+- datos retos 5 palabraIngles: I am sick and tired
+- datos retos 5 pronunciacion: ái em sik end táierd
+- datos retos 5 opciones 1 etiqueta: Enfermo y cansado
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Feliz y rápido
+- datos retos 5 opciones 3 etiqueta: Fuerte y limpio
+- datos retos 5 pista: «Sick» significa enfermo y «tired» significa cansado.
+
+### Misión [3-n1-ing-prevencion-dengue]
+- mundoId: ingles
+- lugar: Parque principal de Los Patios
+- vecino: Don Fabio
+- tema: P1 · Cuido mi salud y la de mi familia
+- tituloCorto: Health Advice and Numbers
+- subtitulo: Consejos con should, artículos y centenas en inglés
+- historiaVecino: Lideramos una campaña comunitaria contra el dengue y el zika para enseñar hábitos de salud usando frases claras en inglés con apoyo en español.
+- vozVecino: ¡Hola! Practiquemos consejos de salud en inglés.
+- mensajeExito: ¡Awesome campaign! Con tus consejos de higiene y números en inglés, Don Fabio protege la salud de todo Los Patios.
+- datos retos 1 consignaEs: Escucha el consejo con «should» y toca el hábito saludable que recomienda Don Fabio.
+- datos retos 1 palabraIngles: You should wash your hands
+- datos retos 1 pronunciacion: iú shud uósh iur jands
+- datos retos 1 elementoPaisaje: agua
+- datos retos 1 opciones 1 nombreEs: Lavar las manos
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 nombreEs: No lavar manos
+- datos retos 1 opciones 3 nombreEs: No tomar agua
+- datos retos 1 pista: Usamos «should» para dar un buen consejo: «wash your hands» es lavarse las manos.
+- datos retos 2 consignaEs: Escucha la advertencia con «shouldn't» para prevenir el mosquito del dengue.
+- datos retos 2 palabraIngles: You shouldn't leave water uncovered
+- datos retos 2 pronunciacion: iú shudnt líiv uóter ankóverd
+- datos retos 2 elementoPaisaje: agua
+- datos retos 2 opciones 1 nombreEs: No destapar agua
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 nombreEs: Dejar agua abierta
+- datos retos 2 opciones 3 nombreEs: Botar basura
+- datos retos 2 pista: «Shouldn't» indica algo que no debemos hacer: siempre tapemos el agua limpia.
+- datos retos 3 consignaEs: Completa el consejo saludable antes de una vocal: «Eat ___ apple every day».
+- datos retos 3 palabraIngles: Eat ___ apple every day
+- datos retos 3 pronunciacion: íit ... ápl évri déi
+- datos retos 3 elementoPaisaje: frailejon
+- datos retos 3 opciones 1 nombreEs: an
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 3 nombreEs: two hundred
+- datos retos 3 pista: Se usa «an» antes de palabras que empiezan con sonido de vocal, como «apple».
+- datos retos 4 consignaEs: Don Fabio entregó estos folletos informativos en el parque. Escucha y toca la cifra correcta.
+- datos retos 4 palabraIngles: Three hundred
+- datos retos 4 pronunciacion: zrí jándred
+- datos retos 4 elementoPaisaje: sol
+- datos retos 4 opciones 1 nombreEs: 300 folletos
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 nombreEs: 100 folletos
+- datos retos 4 opciones 3 nombreEs: 500 folletos
+- datos retos 4 pista: «Three» es tres y «hundred» es cien: juntos forman trescientos (300).
+- datos retos 5 consignaEs: En la jornada comunitaria participaron todas estas personas. Escucha el número en inglés.
+- datos retos 5 palabraIngles: One thousand
+- datos retos 5 pronunciacion: uan záusand
+- datos retos 5 elementoPaisaje: sol
+- datos retos 5 opciones 1 nombreEs: 1.000 personas
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 nombreEs: 600 personas
+- datos retos 5 opciones 3 nombreEs: 800 personas
+- datos retos 5 pista: La palabra «thousand» expresa la unidad de mil (1.000) en inglés.
+
+### Misión [vuelo-en-p3-bosque]
+- mundoId: ingles
+- lugar: Hangar del Avioncito
+- vecino: Postal Piloto
+- tema: P1 · Cuido mi salud y la de mi familia
+- tituloCorto: Colors and numbers in the forest
+- subtitulo: Vuela entre los árboles del bosque encontrando colores y números en inglés
+- historiaVecino: Hello! Escucha bien y vuela por el aro. Let's go!
+- vozVecino: ¡Hola! Volemos juntos practicando palabras en inglés.
+- mensajeExito: Great job! Terminaste el vuelo y ganaste tu calcomanía.
+- datos escenarioEtiqueta: Periodo 3 · Bosque de montaña
+- datos titulo: Colors and numbers in the forest
+- datos subtitulo: Vuela entre los árboles del bosque encontrando colores y números en inglés
+- datos gradoEtiqueta: 3.° Grado
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Colors & numbers
+- datos frases bienvenida texto: Hello! Escucha bien y vuela por el aro. Let's go!
+- datos frases bienvenida segmentos 2 texto: Escucha bien y vuela por el aro.
+- datos frases bienvenida segmentos 3 texto: Let's go!
+- datos frases aciertoAro 1 texto: Great job! ¡Pasaste por el aro correcto!
+- datos frases aciertoAro 1 segmentos 1 texto: Great job!
+- datos frases aciertoAro 1 segmentos 2 texto: ¡Pasaste por el aro correcto!
+- datos frases aciertoAro 2 texto: Awesome! Qué buen vuelo, sigue así.
+- datos frases aciertoAro 2 segmentos 2 texto: Qué buen vuelo, sigue así.
+- datos frases aciertoAro 3 texto: Well done! ¡Lo encontraste!
+- datos frases aciertoAro 3 segmentos 1 texto: Well done!
+- datos frases aciertoAro 3 segmentos 2 texto: ¡Lo encontraste!
+- datos frases otroAro 1 texto: Ese aro era {opcion}. Tranquilo, try again!
+- datos frases otroAro 1 segmentos 1 texto: Ese aro era
+- datos frases otroAro 1 segmentos 4 texto: try again!
+- datos frases otroAro 2 texto: Pasaste por {opcion}. Escucha de nuevo y busca el correcto.
+- datos frases otroAro 2 segmentos 1 texto: Pasaste por
+- datos frases otroAro 2 segmentos 3 texto: Escucha de nuevo y busca el correcto.
+- datos frases cierreMision texto: Great job! Terminaste el vuelo y ganaste tu calcomanía.
+- datos frases cierreMision segmentos 1 texto: Great job!
+- datos frases cierreMision segmentos 2 texto: Terminaste el vuelo y ganaste tu calcomanía.
+- datos frases etiquetaRepetir: Escuchar de nuevo
+- datos frases pistaVuelo: Desliza el dedo para volar
+- datos preguntas 1 consigna texto: Pasa por el aro de red. Red!
+- datos preguntas 1 consigna segmentos 1 texto: Pasa por el aro de
+- datos preguntas 1 pistaReintento texto: Escucha despacio y busca el color: red.
+- datos preguntas 1 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 1 textoCorto: red
+- datos preguntas 1 pistaVisual: Busca el color
+- datos preguntas 1 opciones 1 etiqueta: red
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: red
+- datos preguntas 1 opciones 2 etiqueta: blue
+- datos preguntas 1 opciones 2 vozOpcion texto: blue
+- datos preguntas 1 opciones 3 etiqueta: green
+- datos preguntas 1 opciones 3 vozOpcion texto: green
+- datos preguntas 2 consigna texto: Pasa por el aro de seven. Seven!
+- datos preguntas 2 consigna segmentos 1 texto: Pasa por el aro de
+- datos preguntas 2 pistaReintento texto: Cuenta los puntitos con calma y busca: seven.
+- datos preguntas 2 pistaReintento segmentos 1 texto: Cuenta los puntitos con calma y busca:
+- datos preguntas 2 textoCorto: seven
+- datos preguntas 2 pistaVisual: Cuenta los puntitos
+- datos preguntas 2 opciones 1 vozOpcion texto: five
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 vozOpcion texto: seven
+- datos preguntas 2 opciones 3 vozOpcion texto: nine
+- datos preguntas 3 consigna texto: Pasa por el aro de yellow. Yellow!
+- datos preguntas 3 consigna segmentos 1 texto: Pasa por el aro de
+- datos preguntas 3 pistaReintento texto: Escucha despacio y busca el color: yellow.
+- datos preguntas 3 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 3 textoCorto: yellow
+- datos preguntas 3 pistaVisual: Busca el color
+- datos preguntas 3 opciones 1 etiqueta: orange
+- datos preguntas 3 opciones 1 vozOpcion texto: orange
+- datos preguntas 3 opciones 2 etiqueta: purple
+- datos preguntas 3 opciones 2 vozOpcion texto: purple
+- datos preguntas 3 opciones 3 etiqueta: yellow
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 vozOpcion texto: yellow
+- datos preguntas 4 consigna texto: Pasa por el aro de blue. Blue!
+- datos preguntas 4 consigna segmentos 1 texto: Pasa por el aro de
+- datos preguntas 4 pistaReintento texto: Escucha despacio y busca el color: blue.
+- datos preguntas 4 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 4 textoCorto: blue
+- datos preguntas 4 pistaVisual: Busca el color
+- datos preguntas 4 opciones 1 etiqueta: blue
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 vozOpcion texto: blue
+- datos preguntas 4 opciones 2 etiqueta: red
+- datos preguntas 4 opciones 2 vozOpcion texto: red
+- datos preguntas 4 opciones 3 etiqueta: yellow
+- datos preguntas 4 opciones 3 vozOpcion texto: yellow
+- datos preguntas 5 consigna texto: Pasa por el aro de ten. Ten!
+- datos preguntas 5 consigna segmentos 1 texto: Pasa por el aro de
+- datos preguntas 5 pistaReintento texto: Cuenta los puntitos con calma y busca: ten.
+- datos preguntas 5 pistaReintento segmentos 1 texto: Cuenta los puntitos con calma y busca:
+- datos preguntas 5 textoCorto: ten
+- datos preguntas 5 pistaVisual: Cuenta los puntitos
+- datos preguntas 5 opciones 1 vozOpcion texto: eight
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 vozOpcion texto: ten
+- datos preguntas 5 opciones 3 vozOpcion texto: six
+
+### Preguntas del repaso
+- [cuerpo/cuerpo-1] ¿Cuál es «ears»? CORRECTA: Ears. Otras: Eyes; Teeth. Pista: Sirven para escuchar música. Explica: Ears son las orejas.
+- [cuerpo/cuerpo-2] ¿Cuál es «foot»? CORRECTA: Foot. Otras: Hand; Arm. Pista: Ahí te pones el zapato. Explica: Foot es el pie.
+- [cuerpo/cuerpo-3] Completa: hueles una flor. «I smell with my ___.» CORRECTA: nose. Otras: ears; foot. Pista: Está en la mitad de la cara. Explica: Nose es la nariz.
+- [cuerpo/cuerpo-4] Completa: después de comer los limpias. «I brush my ___.» CORRECTA: teeth. Otras: eyes; legs. Pista: Son blancos y están en la boca. Explica: Teeth son los dientes.
+- [cuerpo/cuerpo-5] Arma la palabra para «mano». Orden correcto: h-a-n-d. Pista: Empieza como «hello». Explica: Hand es la mano.
+- [cuerpo/cuerpo-6] Ordena: «Tengo dos ojos». Orden correcto: I / have / two / eyes.. Pista: Primero quién, luego cuántos. Explica: I have two eyes.
+- [cuerpo/cuerpo-7] Une cada parte con su acción. Eyes = I see.; Ears = I hear.; Legs = I walk.. Pista: Piensa qué haces con cada una. Explica: Cada parte del cuerpo sirve para algo.
+- [cuerpo/cuerpo-8] Oyes «mouth». ¿Para qué te sirve? CORRECTA: To eat.. Otras: To hear.; To see.. Pista: Recuerda qué parte es y úsala. Explica: Con la boca, mouth, comes y hablas.
+- [familia/familia-1] ¿Cuál es «father»? CORRECTA: Father. Otras: Mother; Baby. Pista: Es el hombre adulto de la casa. Explica: Father es padre.
+- [familia/familia-2] ¿Cuál es «grandfather»? CORRECTA: Grandfather. Otras: Grandmother; Brother. Pista: Es el papá de tu mamá o papá. Explica: Grandfather es abuelo.
+- [familia/familia-3] Completa: ella es tu mamá. «This is my ___.» CORRECTA: mother. Otras: father; brother. Pista: Es la palabra para «madre». Explica: Mother es madre.
+- [familia/familia-4] Completa: tienes una hermana. «I have a ___.» CORRECTA: sister. Otras: grandfather; house. Pista: Hablas de una niña de tu casa. Explica: Sister es hermana.
+- [familia/familia-5] Arma la palabra para «bebé». Orden correcto: b-a-b-y. Pista: Empieza como «ball». Explica: Baby es bebé.
+- [familia/familia-6] Ordena: «Esta es mi familia». Orden correcto: This / is / my / family.. Pista: Señala primero con «esta». Explica: This is my family.
+- [familia/familia-7] Une cada palabra con su significado. Brother = Hermano; Grandmother = Abuela; Mother = Mamá. Pista: Fíjate si es hombre o mujer. Explica: Cada palabra nombra un familiar.
+- [familia/familia-8] «She is my mother's mother». CORRECTA: My grandmother. Otras: My sister; My baby. Pista: La mamá de tu mamá, ¿quién es? Explica: La mamá de mamá es la abuela.
+- [hora/hora-1] ¿Cuál reloj marca «three o'clock»? CORRECTA: Three o'clock. Otras: Six o'clock; Nine o'clock. Pista: Mira dónde apunta la manecilla corta. Explica: Three o'clock son las tres.
+- [hora/hora-2] ¿Cuál reloj marca «twelve o'clock»? CORRECTA: Twelve o'clock. Otras: One o'clock; Seven o'clock. Pista: Las dos manecillas apuntan arriba. Explica: Twelve o'clock son las doce.
+- [hora/hora-3] Completa la hora del reloj. «It's ___ o'clock.» CORRECTA: seven. Otras: six; nine. Pista: Cuenta a qué número apunta. Explica: El reloj marca las siete.
+- [hora/hora-4] Completa: ya salió la luna. «Good ___! I'm going to bed.» CORRECTA: night. Otras: morning; clock. Pista: Es el momento oscuro del día. Explica: At night es en la noche.
+- [hora/hora-5] Arma la palabra para «reloj». Orden correcto: c-l-o-c-k. Pista: Empieza como «class». Explica: Clock es reloj.
+- [hora/hora-6] Ordena: «¿Qué hora es?». Orden correcto: What / time / is / it?. Pista: Empieza con «What». Explica: What time is it? pregunta la hora.
+- [hora/hora-7] Une cada hora con su reloj. One o'clock = 1:00; Six o'clock = 6:00; Nine o'clock = 9:00. Pista: Fíjate en la manecilla corta. Explica: Cada reloj marca una hora distinta.
+- [hora/hora-8] «What time is it?» Son las seis. CORRECTA: It's six o'clock.. Otras: It's sick.; I am six.. Pista: La respuesta empieza con «It's». Explica: It's six o'clock: son las seis.
+- [sintomas/sintomas-1] ¿Cuál es «fever»? CORRECTA: Fever. Otras: Cough; Tired. Pista: Se mide con un termómetro. Explica: Fever es fiebre.
+- [sintomas/sintomas-2] ¿Cuál es «headache»? CORRECTA: Headache. Otras: Stomachache; Cold. Pista: Fíjate en la venda de arriba. Explica: Headache es dolor de cabeza.
+- [sintomas/sintomas-3] Completa: toses mucho. «I have a ___.» CORRECTA: cough. Otras: sick; tired. Pista: Es lo que suena en el pecho. Explica: Cough es tos.
+- [sintomas/sintomas-4] Completa: quieres descansar. «I am ___.» CORRECTA: tired. Otras: fever; cough. Pista: Los bostezos te delatan. Explica: I am tired: estoy cansado.
+- [sintomas/sintomas-5] Arma la palabra para «resfriado». Orden correcto: c-o-l-d. Pista: Empieza como «cat». Explica: Cold es resfriado.
+- [sintomas/sintomas-6] Ordena: «Tengo dolor de garganta». Orden correcto: I / have / a sore / throat.. Pista: Primero quién, al final el malestar. Explica: I have a sore throat.
+- [sintomas/sintomas-7] Une cada malestar con su señal. Headache = My head hurts.; Stomachache = My tummy hurts.; Fever = I am very hot.. Pista: Piensa qué parte del cuerpo duele. Explica: Cada síntoma tiene su señal.
+- [sintomas/sintomas-8] ¿Qué ayuda a evitar el dengue? CORRECTA: Empty old water pots.. Otras: Keep dirty water.; Feed mosquitoes.. Pista: Los zancudos nacen en agua quieta. Explica: Sin agua quieta nacen menos zancudos.
+- [consejos/consejos-1] ¿Cuál es «drink water»? CORRECTA: Drink water. Otras: Rest; Wash your hands. Pista: Se hace cuando hay sed. Explica: Drink water es tomar agua.
+- [consejos/consejos-2] ¿Cuál es «rest»? CORRECTA: Rest. Otras: Run; Eat. Pista: Se hace cuando el cuerpo está agotado. Explica: Rest es descansar.
+- [consejos/consejos-3] Completa: lavarse las manos es bueno. «___ wash your hands.» CORRECTA: You should. Otras: You shouldn't; You are. Pista: Estás recomendando hacerlo. Explica: You should recomienda algo bueno.
+- [consejos/consejos-4] Completa: las manos están sucias. «___ eat with dirty hands.» CORRECTA: You shouldn't. Otras: You should; You can. Pista: Estás aconsejando no hacerlo. Explica: You shouldn't recomienda evitar algo.
+- [consejos/consejos-5] Arma la palabra para «descansar». Orden correcto: r-e-s-t. Pista: Empieza como «red». Explica: Rest es descansar.
+- [consejos/consejos-6] Ordena: «Deberías ir al médico». Orden correcto: You should / go / to the / doctor.. Pista: Primero «tú deberías», luego la acción. Explica: You should go to the doctor.
+- [consejos/consejos-7] Une cada problema con su consejo. Dirty hands = Wash them.; Thirsty = Drink water.; Very sick = See a doctor.. Pista: Piensa qué ayuda en cada caso. Explica: Cada problema tiene un consejo.
+- [consejos/consejos-8] Tu amigo tiene fiebre. ¿Qué le dices? CORRECTA: You should rest.. Otras: You should run.; You shouldn't drink.. Pista: Piensa qué ayuda a recuperarse. Explica: Con fiebre conviene descansar.
+- [numeros1000/numeros1000-1] ¿Qué número es «one hundred»? CORRECTA: 100. Otras: 10; 1000. Pista: Tiene dos ceros y empieza en uno. Explica: One hundred es 100.
+- [numeros1000/numeros1000-2] ¿Qué número es «five hundred»? CORRECTA: 500. Otras: 50; 400. Pista: Primero mira cuántas centenas son. Explica: Five hundred es 500.
+- [numeros1000/numeros1000-3] Completa la cuenta de cien en cien. «One hundred, two hundred, ___.» CORRECTA: three hundred. Otras: five hundred; thirty. Pista: Sigue el orden de uno, dos, tres. Explica: Después de two hundred viene three hundred.
+- [numeros1000/numeros1000-4] Completa: el dulce vale 700 pesos. «It is ___ pesos.» CORRECTA: seven hundred. Otras: six hundred; seventy. Pista: Busca el nombre del siete. Explica: Seven hundred es 700.
+- [numeros1000/numeros1000-5] Arma la palabra que significa cientos. Orden correcto: hun-dred. Pista: Empieza como «hand». Explica: Hundred nombra las centenas.
+- [numeros1000/numeros1000-6] Ordena de menor a mayor. Orden correcto: two hundred / five hundred / one thousand. Pista: Fíjate primero si dice «hundred» o «thousand». Explica: 200, 500, 800 y 1.000.
+- [numeros1000/numeros1000-7] Une cada nombre con su número. three hundred = 300; six hundred = 600; nine hundred = 900. Pista: La primera palabra dice cuántas centenas. Explica: Cada nombre corresponde a un número.
+- [numeros1000/numeros1000-8] ¿Cómo se lee «100 %»? CORRECTA: One hundred per cent. Otras: One hundred pesos; One thousand. Pista: Fíjate en el signo que va después. Explica: 100 % es one hundred per cent.
+
+## Inglés 3.°, unidad 2: Cumplo mis deberes (periodo 2)
+
+Se espera que el niño: saber reconoce normas del salón y la hora en punto saber hacer dice tres deberes y a qué hora hace sus actividades saber ser cultiva relaciones positivas y aprecia opiniones distintas.
+
+### Reto para hacer en casa
+- [casa/tercero/ingles/p2] Di en inglés tres oficios que haces en tu casa. ¿A qué hora haces cada uno?
+
+### Palabras del repaso
+- normas/rules: Son las reglas, acuerdos para convivir bien. Ejemplo: We follow the class [rules].
+- normas/raise your hand: Significa levanta la mano. Ejemplo: [Raise your hand] to speak.
+- normas/listen: Significa escucha con atención. Ejemplo: [Listen] to the teacher.
+- normas/do your homework: Significa haz tu tarea. Ejemplo: [Do your homework] today.
+- normas/respect others: Significa respeta a los demás. Ejemplo: [Respect others] in class.
+- normas/tell the truth: Significa di la verdad. Ejemplo: Always [tell the truth].
+- normas/don't litter: Significa no botes basura. Ejemplo: [Don't litter] in the park.
+- normas/be on time: Significa llega a tiempo, sé puntual. Ejemplo: [Be on time] for class.
+- deberes/responsible: Significa responsable, cumples lo que te toca. Ejemplo: I am [responsible] with my homework.
+- deberes/careful: Significa cuidadoso, haces las cosas con atención. Ejemplo: Be [careful] with the scissors.
+- deberes/nice: Significa amable o agradable con los demás. Ejemplo: My classmate is [nice].
+- deberes/respectful: Significa respetuoso, tratas bien a todos. Ejemplo: She is [respectful] to everyone.
+- deberes/honest: Significa honesto, dices la verdad. Ejemplo: He is [honest].
+- deberes/homework: Son las tareas para hacer en casa. Ejemplo: I do my [homework] at three.
+- deberes/help: Significa ayudar. Ejemplo: I [help] at home.
+- deberes/clean: Significa limpiar. Ejemplo: I [clean] my desk.
+
+### Misión [g3-n2-ing-duties-and-rules]
+- mundoId: ingles
+- lugar: Barrio San Mateo en Cúcuta
+- vecino: Teacher Diana
+- tema: P2 · Cumplo mis deberes
+- tituloCorto: Normas para convivir en paz
+- subtitulo: Deberes, normas del salón y valores en inglés
+- historiaVecino: Queremos acordar las normas de convivencia del centro comunitario para que todos nos tratemos con respeto y mantengamos el barrio limpio.
+- vozVecino: ¡Hola! Aprendamos normas de convivencia en inglés.
+- mensajeExito: ¡Well done! Demostraste un excelente conocimiento de las normas y valores en inglés para hacer de la comunidad un lugar más organizado y respetuoso.
+- datos retos 1 consigna: Escucha esta norma de clase en inglés y toca la imagen que la representa.
+- datos retos 1 palabraIngles: Raise your hand
+- datos retos 1 pronunciacion: reiz yur jand
+- datos retos 1 opciones 1 etiqueta: Levantar la mano
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Correr en el salón
+- datos retos 1 opciones 3 etiqueta: Dormir en clase
+- datos retos 1 pista: Significa pedir el turno de palabra de manera ordenada levantando la mano.
+- datos retos 2 consigna: Escucha este deber escolar en inglés y toca la acción correcta.
+- datos retos 2 palabraIngles: Do your homework
+- datos retos 2 pronunciacion: du yur jom-work
+- datos retos 2 opciones 1 etiqueta: Hacer las tareas
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Dejar todo tirado
+- datos retos 2 opciones 3 etiqueta: Dormir todo el día
+- datos retos 2 pista: «Homework» se refiere a las tareas escolares que cumplimos en casa.
+- datos retos 3 consigna: Escucha la frase que promueve la paz entre compañeros y elige su significado.
+- datos retos 3 palabraIngles: Respect others
+- datos retos 3 pronunciacion: ris-pekt o-ders
+- datos retos 3 opciones 1 etiqueta: Respetar a los demás
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Gritar en la calle
+- datos retos 3 opciones 3 etiqueta: Empujar amigos
+- datos retos 3 pista: «Respect others» nos recuerda tratar bien y con cariño a todas las personas.
+- datos retos 4 consigna: Escucha esta regla para cuidar el parque comunitario y toca el dibujo correcto.
+- datos retos 4 palabraIngles: Don't litter
+- datos retos 4 pronunciacion: dont li-ter
+- datos retos 4 opciones 1 etiqueta: No tirar basura
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Regar agua al piso
+- datos retos 4 opciones 3 etiqueta: Pisar las flores
+- datos retos 4 pista: «Don't litter» nos pide cuidar la limpieza y no arrojar basura al suelo.
+- datos retos 5 consigna: Escucha el valor en inglés y selecciona qué describe.
+- datos retos 5 palabraIngles: Be honest
+- datos retos 5 pronunciacion: bi o-nest
+- datos retos 5 opciones 1 etiqueta: Ser honesto
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Ser egoísta
+- datos retos 5 opciones 3 etiqueta: Ser ruidoso
+- datos retos 5 pista: «Honest» suena parecido a honesto: decir siempre la verdad.
+
+### Misión [g3-n2-ing-telling-time-routines]
+- mundoId: ingles
+- lugar: Parque Principal de Pamplona
+- vecino: Don Mateo
+- tema: P2 · La hora y mis rutinas
+- tituloCorto: El reloj del parque pamplonés
+- subtitulo: Une horas en punto y rutinas diarias en inglés
+- historiaVecino: Como relojero de la plaza, ayudo a los estudiantes a organizar su horario diario en inglés para que cumplan sus deberes a la hora correcta.
+- vozVecino: ¡Hola! Practiquemos horas y rutinas en inglés.
+- mensajeExito: ¡Great job! Ahora sabes decir la hora en punto en inglés y organizar tus rutinas de manera responsable junto a Don Mateo.
+- tipoMinijuego: emparejar
+- datos retos 1 consigna: Une cada hora en punto en inglés con el reloj correcto del parque.
+- datos retos 1 parejas 1 etiquetaIzq: Seven o'clock
+- datos retos 1 parejas 1 etiquetaDer: 7:00 en punto
+- datos retos 1 parejas 1 palabraIngles: Seven o'clock
+- datos retos 1 parejas 2 etiquetaIzq: Ten o'clock
+- datos retos 1 parejas 2 etiquetaDer: 10:00 en punto
+- datos retos 1 parejas 2 palabraIngles: Ten o'clock
+- datos retos 1 parejas 3 etiquetaIzq: Four o'clock
+- datos retos 1 parejas 3 etiquetaDer: 4:00 en punto
+- datos retos 1 parejas 3 palabraIngles: Four o'clock
+- datos retos 1 pista: Usamos «o'clock» para indicar las horas exactas en punto.
+- datos retos 2 consigna: Une cada hora de tu horario con la rutina diaria que corresponde.
+- datos retos 2 parejas 1 etiquetaIzq: At seven o'clock
+- datos retos 2 parejas 1 etiquetaDer: I study at school
+- datos retos 2 parejas 1 palabraIngles: At seven o'clock
+- datos retos 2 parejas 2 etiquetaIzq: At four o'clock
+- datos retos 2 parejas 2 etiquetaDer: I do homework
+- datos retos 2 parejas 2 palabraIngles: At four o'clock
+- datos retos 2 parejas 3 etiquetaIzq: At nine o'clock
+- datos retos 2 parejas 3 etiquetaDer: I sleep in bed
+- datos retos 2 parejas 3 palabraIngles: At nine o'clock
+- datos retos 2 pista: A las 7 estudiamos, a las 4 hacemos tareas y a las 9 descansamos.
+- datos retos 3 consigna: Une cada expresión de rutina en inglés con su significado en español.
+- datos retos 3 parejas 1 etiquetaIzq: I study at school
+- datos retos 3 parejas 1 etiquetaDer: Estudio en el colegio
+- datos retos 3 parejas 1 palabraIngles: I study at school
+- datos retos 3 parejas 2 etiquetaIzq: Our duties
+- datos retos 3 parejas 2 etiquetaDer: Nuestros deberes
+- datos retos 3 parejas 2 palabraIngles: Our duties
+- datos retos 3 parejas 3 etiquetaIzq: Do homework
+- datos retos 3 parejas 3 etiquetaDer: Hacer tareas
+- datos retos 3 parejas 3 palabraIngles: Do homework
+- datos retos 3 pista: «Our» significa nuestros y «duties» significa deberes.
+- datos retos 4 consigna: Une cada pregunta de horario en inglés con la respuesta más adecuada.
+- datos retos 4 parejas 1 etiquetaIzq: What time is it?
+- datos retos 4 parejas 1 etiquetaDer: Ten o'clock
+- datos retos 4 parejas 1 palabraIngles: What time is it?
+- datos retos 4 parejas 2 etiquetaIzq: When do you do homework?
+- datos retos 4 parejas 2 etiquetaDer: At four o'clock
+- datos retos 4 parejas 2 palabraIngles: When do you do homework?
+- datos retos 4 parejas 3 etiquetaIzq: What do you do at 7?
+- datos retos 4 parejas 3 etiquetaDer: I study at school
+- datos retos 4 parejas 3 palabraIngles: What do you do at seven?
+- datos retos 4 pista: Fíjate si la pregunta pide la hora («What time») o la actividad («What do you do»).
+- datos retos 5 consigna: Une los relojes de Don Mateo con su hora exacta en inglés.
+- datos retos 5 parejas 1 etiquetaIzq: Three o'clock
+- datos retos 5 parejas 1 etiquetaDer: Las 3:00
+- datos retos 5 parejas 1 palabraIngles: Three o'clock
+- datos retos 5 parejas 2 etiquetaIzq: Six o'clock
+- datos retos 5 parejas 2 etiquetaDer: Las 6:00
+- datos retos 5 parejas 2 palabraIngles: Six o'clock
+- datos retos 5 parejas 3 etiquetaIzq: Twelve o'clock
+- datos retos 5 parejas 3 etiquetaDer: Las 12:00
+- datos retos 5 parejas 3 palabraIngles: Twelve o'clock
+- datos retos 5 pista: Escucha el número en inglés antes de «o'clock» para encontrar la hora exacta.
+
+### Misión [vuelo-en-p4-paramo]
+- mundoId: ingles
+- lugar: Hangar del Avioncito
+- vecino: Postal Piloto
+- tema: P2 · Cumplo mis deberes
+- tituloCorto: School objects over Santurbán
+- subtitulo: Recoge semillas y gotas en el páramo mientras reconoces útiles escolares
+- historiaVecino: Welcome! Escucha el útil y cruza su aro. Let's go!
+- vozVecino: ¡Hola! Volemos juntos practicando palabras en inglés.
+- mensajeExito: Amazing! Completaste el vuelo sobre Santurbán y ganaste tu calcomanía.
+- datos escenarioEtiqueta: Periodo 4 · Páramo de Santurbán
+- datos titulo: School objects over Santurbán
+- datos subtitulo: Recoge semillas y gotas en el páramo mientras reconoces útiles escolares
+- datos gradoEtiqueta: 3.° Grado
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: School objects
+- datos frases bienvenida texto: Welcome! Escucha el útil y cruza su aro. Let's go!
+- datos frases bienvenida segmentos 2 texto: Escucha el útil y cruza su aro.
+- datos frases bienvenida segmentos 3 texto: Let's go!
+- datos frases aciertoAro 1 texto: Super! ¡Encontraste ese útil!
+- datos frases aciertoAro 1 segmentos 2 texto: ¡Encontraste ese útil!
+- datos frases aciertoAro 2 texto: Great job! Qué buen vuelo en el páramo.
+- datos frases aciertoAro 2 segmentos 1 texto: Great job!
+- datos frases aciertoAro 2 segmentos 2 texto: Qué buen vuelo en el páramo.
+- datos frases aciertoAro 3 texto: Yes! Sigue volando.
+- datos frases aciertoAro 3 segmentos 2 texto: Sigue volando.
+- datos frases otroAro 1 texto: Ese es {opcion}. Try again!
+- datos frases otroAro 1 segmentos 1 texto: Ese es
+- datos frases otroAro 1 segmentos 3 texto: Try again!
+- datos frases otroAro 2 texto: Pasaste por {opcion}. Escucha otra vez con calma.
+- datos frases otroAro 2 segmentos 1 texto: Pasaste por
+- datos frases otroAro 2 segmentos 3 texto: Escucha otra vez con calma.
+- datos frases cierreMision texto: Amazing! Completaste el vuelo sobre Santurbán y ganaste tu calcomanía.
+- datos frases cierreMision segmentos 2 texto: Completaste el vuelo sobre Santurbán y ganaste tu calcomanía.
+- datos frases etiquetaRepetir: Escuchar de nuevo
+- datos frases pistaVuelo: Desliza el dedo para volar
+- datos preguntas 1 consigna texto: Vuela por el aro de pencil. Pencil!
+- datos preguntas 1 consigna segmentos 1 texto: Vuela por el aro de
+- datos preguntas 1 pistaReintento texto: Mira los dibujos y busca: pencil.
+- datos preguntas 1 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 1 textoCorto: pencil
+- datos preguntas 1 pistaVisual: Busca el dibujo
+- datos preguntas 1 opciones 1 etiqueta: pencil
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 dibujo: lapiz
+- datos preguntas 1 opciones 1 vozOpcion texto: pencil
+- datos preguntas 1 opciones 2 etiqueta: book
+- datos preguntas 1 opciones 2 dibujo: libro
+- datos preguntas 1 opciones 2 vozOpcion texto: book
+- datos preguntas 1 opciones 3 etiqueta: ruler
+- datos preguntas 1 opciones 3 dibujo: regla
+- datos preguntas 1 opciones 3 vozOpcion texto: ruler
+- datos preguntas 2 consigna texto: Vuela por el aro de book. Book!
+- datos preguntas 2 consigna segmentos 1 texto: Vuela por el aro de
+- datos preguntas 2 pistaReintento texto: Mira los dibujos y busca: book.
+- datos preguntas 2 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 2 textoCorto: book
+- datos preguntas 2 pistaVisual: Busca el dibujo
+- datos preguntas 2 opciones 1 etiqueta: eraser
+- datos preguntas 2 opciones 1 dibujo: goma
+- datos preguntas 2 opciones 1 vozOpcion texto: eraser
+- datos preguntas 2 opciones 2 etiqueta: book
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 dibujo: libro
+- datos preguntas 2 opciones 2 vozOpcion texto: book
+- datos preguntas 2 opciones 3 etiqueta: backpack
+- datos preguntas 2 opciones 3 dibujo: maleta
+- datos preguntas 2 opciones 3 vozOpcion texto: backpack
+- datos preguntas 3 consigna texto: Vuela por el aro de ruler. Ruler!
+- datos preguntas 3 consigna segmentos 1 texto: Vuela por el aro de
+- datos preguntas 3 pistaReintento texto: Mira los dibujos y busca: ruler.
+- datos preguntas 3 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 3 textoCorto: ruler
+- datos preguntas 3 pistaVisual: Busca el dibujo
+- datos preguntas 3 opciones 1 etiqueta: pencil
+- datos preguntas 3 opciones 1 dibujo: lapiz
+- datos preguntas 3 opciones 1 vozOpcion texto: pencil
+- datos preguntas 3 opciones 2 etiqueta: eraser
+- datos preguntas 3 opciones 2 dibujo: goma
+- datos preguntas 3 opciones 2 vozOpcion texto: eraser
+- datos preguntas 3 opciones 3 etiqueta: ruler
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 dibujo: regla
+- datos preguntas 3 opciones 3 vozOpcion texto: ruler
+- datos preguntas 4 consigna texto: Vuela por el aro de eraser. Eraser!
+- datos preguntas 4 consigna segmentos 1 texto: Vuela por el aro de
+- datos preguntas 4 pistaReintento texto: Mira los dibujos y busca: eraser.
+- datos preguntas 4 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 4 textoCorto: eraser
+- datos preguntas 4 pistaVisual: Busca el dibujo
+- datos preguntas 4 opciones 1 etiqueta: eraser
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 dibujo: goma
+- datos preguntas 4 opciones 1 vozOpcion texto: eraser
+- datos preguntas 4 opciones 2 etiqueta: book
+- datos preguntas 4 opciones 2 dibujo: libro
+- datos preguntas 4 opciones 2 vozOpcion texto: book
+- datos preguntas 4 opciones 3 etiqueta: backpack
+- datos preguntas 4 opciones 3 dibujo: maleta
+- datos preguntas 4 opciones 3 vozOpcion texto: backpack
+- datos preguntas 5 consigna texto: Vuela por el aro de backpack. Backpack!
+- datos preguntas 5 consigna segmentos 1 texto: Vuela por el aro de
+- datos preguntas 5 pistaReintento texto: Mira los dibujos y busca: backpack.
+- datos preguntas 5 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 5 textoCorto: backpack
+- datos preguntas 5 pistaVisual: Busca el dibujo
+- datos preguntas 5 opciones 1 etiqueta: ruler
+- datos preguntas 5 opciones 1 dibujo: regla
+- datos preguntas 5 opciones 1 vozOpcion texto: ruler
+- datos preguntas 5 opciones 2 etiqueta: backpack
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 dibujo: maleta
+- datos preguntas 5 opciones 2 vozOpcion texto: backpack
+- datos preguntas 5 opciones 3 etiqueta: pencil
+- datos preguntas 5 opciones 3 dibujo: lapiz
+- datos preguntas 5 opciones 3 vozOpcion texto: pencil
+
+### Misión [golf-tercero-ingles]
+- mundoId: ingles
+- lugar: Cancha del Estadio
+- vecino: Profe Mateo
+- tema: P2 · Cumplo mis deberes
+- tituloCorto: Park Golf in English!
+- subtitulo: Mira el dibujo y busca su palabra en inglés.
+- historiaVecino: Mira el dibujo y busca su palabra en inglés.
+- vozVecino: ¡Hola! Elige una bandera y golpea la pelota.
+- mensajeExito: Leíste palabras en inglés en cada hoyo.
+- datos escenarioEtiqueta: Parque del río
+- datos titulo: Park Golf in English!
+- datos subtitulo: Mira el dibujo y busca su palabra en inglés.
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Colores, útiles y números en inglés
+- datos frases pistaBanderas texto: Toca cada bandera y escucha su palabra.
+- datos recorrido 1 obstaculo: libre
+- datos recorrido 2 obstaculo: puente
+- datos recorrido 3 obstaculo: borrador
+- datos recorrido 4 obstaculo: rampa
+- datos recorrido 5 obstaculo: reglas
+- datos hoyos 1 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 1 correcta: pencil
+- datos hoyos 1 otras: ruler
+- datos hoyos 1 otras: eraser
+- datos hoyos 1 dibujo: lapiz
+- datos hoyos 2 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 2 correcta: book
+- datos hoyos 2 otras: bag
+- datos hoyos 2 otras: pencil
+- datos hoyos 2 dibujo: libro
+- datos hoyos 3 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 3 correcta: apple
+- datos hoyos 3 otras: tree
+- datos hoyos 3 otras: sun
+- datos hoyos 3 dibujo: manzana
+- datos hoyos 4 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 4 correcta: house
+- datos hoyos 4 otras: moon
+- datos hoyos 4 otras: cloud
+- datos hoyos 4 dibujo: casa
+- datos hoyos 5 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 5 correcta: tree
+- datos hoyos 5 otras: house
+- datos hoyos 5 otras: three
+- datos hoyos 5 dibujo: arbol
+- datos hoyos 6 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 6 correcta: blue
+- datos hoyos 6 otras: green
+- datos hoyos 6 otras: red
+- datos hoyos 7 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 7 correcta: green
+- datos hoyos 7 otras: yellow
+- datos hoyos 7 otras: blue
+- datos hoyos 8 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 8 correcta: yellow
+- datos hoyos 8 otras: red
+- datos hoyos 8 otras: green
+- datos hoyos 9 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 9 correcta: twelve
+- datos hoyos 9 otras: twenty
+- datos hoyos 9 otras: two
+- datos hoyos 10 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 10 correcta: fifteen
+- datos hoyos 10 otras: five
+- datos hoyos 10 otras: fifty
+- datos hoyos 11 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 11 correcta: twenty
+- datos hoyos 11 otras: twelve
+- datos hoyos 11 otras: ten
+- datos hoyos 12 consigna texto: ¿Cómo se dice en inglés?
+- datos hoyos 12 correcta: eight
+- datos hoyos 12 otras: three
+- datos hoyos 12 otras: eleven
+
+### Misión [ing-tercero-bolos-numbers-spanglish]
+- mundoId: ingles
+- lugar: Bolera del Parque
+- vecino: Cuadrito en la Bolera
+- tema: P2 · Cumplo mis deberes
+- tituloCorto: Bowling in English!
+- subtitulo: Derriba bolos en el bosque y elige el número en inglés con Postal.
+- historiaVecino: ¡Hola! Juguemos bowling y contemos bolos in English!
+- vozVecino: ¡Hola! Lanza la pelota y cuenta los bolos.
+- mensajeExito: Awesome! Contaste in English y ganaste tu calcomanía.
+- datos escenarioEtiqueta: Bosque de montaña
+- datos titulo: Bowling in English!
+- datos subtitulo: Derriba bolos en el bosque y elige el número en inglés con Postal.
+- datos gradoEtiqueta: 3.° · Periodo 3
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Números one a ten en Spanglish
+- datos modoPregunta: caidos
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: ¡Hola! Juguemos bowling y contemos bolos in English!
+- datos frases bienvenida segmentos 1 texto: ¡Hola! Juguemos
+- datos frases bienvenida segmentos 2 texto: bowling
+- datos frases bienvenida segmentos 3 texto: y contemos bolos
+- datos frases bienvenida segmentos 4 texto: in English!
+- datos frases consignaLanzar texto: Lanza tu pelota: roll the ball!
+- datos frases consignaLanzar segmentos 1 texto: Lanza tu pelota:
+- datos frases consignaLanzar segmentos 2 texto: roll the ball!
+- datos frases preguntaResultado texto: ¿Cuántos bolos cayeron? Say it in English!
+- datos frases preguntaResultado segmentos 1 texto: ¿Cuántos bolos cayeron?
+- datos frases preguntaResultado segmentos 2 texto: Say it in English!
+- datos frases animoContarDeNuevo 1 texto: ¡Casi! Contemos otra vez: count again!
+- datos frases animoContarDeNuevo 1 segmentos 1 texto: ¡Casi! Contemos otra vez:
+- datos frases animoContarDeNuevo 1 segmentos 2 texto: count again!
+- datos frases animoContarDeNuevo 2 texto: Mira los que brillan y prueba: try again!
+- datos frases animoContarDeNuevo 2 segmentos 1 texto: Mira los que brillan y prueba:
+- datos frases animoContarDeNuevo 2 segmentos 2 texto: try again!
+- datos frases aciertoRespuesta 1 texto: Yes, {respuesta}! ¡Contaste súper bien!
+- datos frases aciertoRespuesta 1 segmentos 1 texto: Yes, {respuesta}!
+- datos frases aciertoRespuesta 1 segmentos 2 texto: ¡Contaste súper bien!
+- datos frases aciertoRespuesta 2 texto: Great job! Son {respuesta} bolos.
+- datos frases aciertoRespuesta 2 segmentos 1 texto: Great job!
+- datos frases aciertoRespuesta 2 segmentos 2 texto: Son
+- datos frases cierreMision texto: Awesome! Contaste in English y ganaste tu calcomanía.
+- datos frases cierreMision segmentos 2 texto: Contaste
+- datos frases cierreMision segmentos 3 texto: in English
+- datos frases cierreMision segmentos 4 texto: y ganaste tu calcomanía.
+- datos frases etiquetaRepetir: Repetir la pregunta en inglés
+- datos frases pistaLanzamiento: Desliza para apuntar y lanza · Roll the ball!
+
+### Preguntas del repaso
+- [normas/normas-1] ¿Cuál es «raise your hand»? CORRECTA: Raise your hand. Otras: Listen; Don't litter. Pista: Lo haces antes de hablar. Explica: Raise your hand es levantar la mano.
+- [normas/normas-2] ¿Cuál es «be on time»? CORRECTA: Be on time. Otras: Do your homework; Respect others. Pista: Tiene que ver con el reloj. Explica: Be on time es llegar a tiempo.
+- [normas/normas-3] Completa: el papel va a la caneca. «Don't ___.» CORRECTA: litter. Otras: listen; run. Pista: La norma prohíbe botar basura. Explica: Don't litter: no botes basura.
+- [normas/normas-4] Completa: la profe está explicando. «___ to your teacher.» CORRECTA: Listen. Otras: Litter; Sleep. Pista: Usas los oídos para esto. Explica: Listen significa escuchar.
+- [normas/normas-5] Arma la palabra que significa decir. Orden correcto: t-e-l-l. Pista: Termina con dos letras iguales. Explica: Tell the truth: di la verdad.
+- [normas/normas-6] Ordena: «Haz tu tarea, por favor». Orden correcto: Do / your / homework, / please.. Pista: La acción va al principio. Explica: Do your homework, please.
+- [normas/normas-7] Une cada norma con su significado. Respect others = Respetar; Tell the truth = No mentir; Listen = Escuchar. Pista: Piensa en lo que pide cada una. Explica: Cada norma pide una acción.
+- [normas/normas-8] Quieres hablar en clase. ¿Qué haces? CORRECTA: I raise my hand.. Otras: I shout.; I litter.. Pista: Hay que pedir turno. Explica: Levantar la mano pide el turno.
+- [deberes/deberes-1] ¿Cuál es «clean»? CORRECTA: Clean. Otras: Homework; Sleep. Pista: Deja las cosas sin mugre. Explica: Clean es limpiar.
+- [deberes/deberes-2] ¿Cuál es «help»? CORRECTA: Help. Otras: Run; Eat. Pista: Dos manos que se apoyan. Explica: Help es ayudar.
+- [deberes/deberes-3] Completa: tienes una tarea de inglés. «I do my ___.» CORRECTA: homework. Otras: nose; river. Pista: Es lo que el profe deja. Explica: Homework es la tarea.
+- [deberes/deberes-4] Completa: siempre dices la verdad. «I am ___.» CORRECTA: honest. Otras: sleepy; hungry. Pista: Es la cualidad contraria a mentiroso. Explica: Honest significa honesto.
+- [deberes/deberes-5] Arma la palabra para «amable». Orden correcto: n-i-c-e. Pista: Empieza como «no». Explica: Nice es amable.
+- [deberes/deberes-6] Ordena: «Hago mi tarea a las cinco». Orden correcto: I do / my / homework / at five.. Pista: La hora va al final. Explica: I do my homework at five.
+- [deberes/deberes-7] Une cada cualidad con su acción. Careful = Ir con cuidado; Honest = Decir verdad; Respectful = Tratar bien. Pista: Piensa qué hace alguien así. Explica: Cada cualidad se ve en una acción.
+- [deberes/deberes-8] ¿Qué frase es de alguien responsable? CORRECTA: I do my homework.. Otras: I never help.; I break my pencil.. Pista: Piensa quién cumple con lo suyo. Explica: Cumplir las tareas es ser responsable.
+
+## Inglés 3.°, unidad 3: Cuido mi ciudad (periodo 3)
+
+Se espera que el niño: saber reconoce acciones que dañan y que cuidan saber hacer describe su barrio en tres o cuatro oraciones y dice una consecuencia saber ser actúa con respeto por el medio ambiente y trabaja en grupo.
+
+### Reto para hacer en casa
+- [casa/tercero/ingles/p3] Mira tu calle con un adulto y di en inglés cinco cosas que veas. ¿Cuál necesita más cuidado?
+
+### Palabras del repaso
+- barrio/neighborhood: Es el barrio, el sector donde vives. Ejemplo: This is my [neighborhood].
+- barrio/park: Es el parque, para jugar al aire libre. Ejemplo: I play in the [park].
+- barrio/river: Es el río, agua que corre. Ejemplo: The [river] is long.
+- barrio/tree: Es el árbol. Ejemplo: There is a bird in the [tree].
+- barrio/street: Es la calle, por donde pasan carros y personas. Ejemplo: The car is on the [street].
+- barrio/school: Es el colegio o la escuela. Ejemplo: My [school] is big.
+- barrio/church: Es la iglesia. Ejemplo: The [church] is near the park.
+- barrio/market: Es el mercado o la tienda de comida. Ejemplo: We buy fruit at the [market].
+- cuidar/litter: Significa basura tirada, o botar basura al piso. Ejemplo: There is [litter] in the park.
+- cuidar/pollute: Significa contaminar, ensuciar el aire, agua o tierra. Ejemplo: Factories can [pollute] the air.
+- cuidar/cut trees: Significa cortar árboles. Ejemplo: Don't [cut trees].
+- cuidar/use plastic: Significa usar plástico. Ejemplo: We [use plastic] bottles too much.
+- cuidar/recycle: Significa reciclar. Ejemplo: We can [recycle] paper.
+- cuidar/reuse: Significa volver a usar una cosa. Ejemplo: I [reuse] my jar.
+- cuidar/clean: Significa limpiar. Ejemplo: Let's [clean] the beach.
+- cuidar/plant trees: Significa sembrar árboles. Ejemplo: We [plant trees] at school.
+
+### Misión [3-n3-ing-cuido-ciudad]
+- mundoId: ingles
+- lugar: Valle del Río Pamplonita
+- vecino: Guardián Samuel
+- tema: P3 · Cuido mi ciudad
+- tituloCorto: Guardianes del Río Pamplonita
+- subtitulo: Palabras y frases ecológicas en inglés para cuidar el valle
+- historiaVecino: Recorro el río Pamplonita para enseñar a los niños cómo mantener nuestro entorno limpio y lleno de vida en inglés y español.
+- vozVecino: ¡Hola! Cuidemos nuestro río aprendiendo en inglés.
+- mensajeExito: ¡You are a great guardian! Samuel está muy feliz porque ahora sabes cómo cuidar nuestra ciudad en dos idiomas.
+- datos retos 1 consignaEs: Samuel dice que debemos proteger el lugar donde corre el agua. Escucha la palabra en inglés y tócala.
+- datos retos 1 palabraIngles: River
+- datos retos 1 pronunciacion: ríver
+- datos retos 1 elementoPaisaje: agua
+- datos retos 1 opciones 1 nombreEs: Río
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 nombreEs: Parque
+- datos retos 1 opciones 3 nombreEs: Calle
+- datos retos 1 pista: «River» empieza con R y nombra la corriente de agua dulce.
+- datos retos 2 consignaEs: Escucha esta palabra que nombra una acción que daña el aire y el agua de la ciudad.
+- datos retos 2 palabraIngles: Polluting
+- datos retos 2 pronunciacion: polútin
+- datos retos 2 elementoPaisaje: agua
+- datos retos 2 opciones 1 nombreEs: Contaminar
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 nombreEs: Limpiar
+- datos retos 2 opciones 3 nombreEs: Sembrar
+- datos retos 2 pista: Es lo que ocurre cuando el humo o la basura ensucian el entorno.
+- datos retos 3 consignaEs: Escucha esta acción mágica con el plástico y el papel limpio para cuidar el valle.
+- datos retos 3 palabraIngles: Recycle
+- datos retos 3 pronunciacion: risáicol
+- datos retos 3 elementoPaisaje: frailejon
+- datos retos 3 opciones 1 nombreEs: Reciclar
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 nombreEs: Botar basura
+- datos retos 3 opciones 3 nombreEs: Cortar
+- datos retos 3 pista: Suena muy parecida al español y es una de las tres «R» del planeta.
+- datos retos 4 consignaEs: Samuel nos da una orden importante para proteger el bosque. ¿Qué significa esta frase?
+- datos retos 4 palabraIngles: Don't cut trees
+- datos retos 4 pronunciacion: dont cat tris
+- datos retos 4 elementoPaisaje: frailejon
+- datos retos 4 opciones 1 nombreEs: No cortar árboles
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 nombreEs: Sembrar flores
+- datos retos 4 opciones 3 nombreEs: Mirar nubes
+- datos retos 4 pista: «Don't» indica prohibición y «trees» significa árboles.
+- datos retos 5 consignaEs: Si queremos decir en inglés que «hay un parque» (uno solo) en nuestro barrio, ¿qué frase elegimos?
+- datos retos 5 elementoPaisaje: sol
+- datos retos 5 opciones 1 nombreEs: There is a park
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 nombreEs: There are parks
+- datos retos 5 opciones 3 nombreEs: This is a tree
+- datos retos 5 pista: Usamos «There is» cuando hablamos de una sola cosa que existe en un lugar.
+
+### Misión [ing-tercero-rally-spanglish]
+- mundoId: ingles
+- lugar: Pista de Karts
+- vecino: Capitán Rally
+- tema: P3 · Cuido mi ciudad
+- tituloCorto: Nitro Rally in English!
+- subtitulo: Maneja por el páramo con Postal eligiendo colores, útiles y naturaleza en inglés.
+- historiaVecino: Let’s race!
+- vozVecino: ¡Hola! Sube al kart para correr el rally.
+- mensajeExito: You did it! Ganaste la Semilla de Frailejón.
+- datos escenarioEtiqueta: Páramo de Santurbán
+- datos titulo: Nitro Rally in English!
+- datos subtitulo: Maneja por el páramo con Postal eligiendo colores, útiles y naturaleza en inglés.
+- datos gradoEtiqueta: 3.° · Periodo 4
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Banco aleatorio de 16 palabras en Spanglish (10 por carrera)
+- datos premioAcierto: gota
+- datos frases bienvenida texto: Let’s race!
+- datos frases bienvenida segmentos 1 texto: Let’s race!
+- datos frases otroPortal 1 texto: {opcion}. Try again!
+- datos frases otroPortal 1 segmentos 2 texto: Try again!
+- datos frases cierreMision texto: You did it! Ganaste la Semilla de Frailejón.
+- datos frases cierreMision segmentos 1 texto: You did it!
+- datos frases cierreMision segmentos 2 texto: Ganaste la Semilla de Frailejón.
+- datos frases etiquetaRepetir: Escuchar en inglés
+- datos frases pistaConduccion: Desliza tu dedo para girar · Hit the turbo arrows!
+- datos preguntas 1 consigna texto: Pasa por el arco de pencil. Pencil!
+- datos preguntas 1 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 1 pistaReintento texto: Escucha despacio y mira los dibujos: pencil.
+- datos preguntas 1 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 1 textoCorto: pencil
+- datos preguntas 1 pistaVisual: Busca el dibujo
+- datos preguntas 1 opciones 1 etiqueta: pencil
+- datos preguntas 1 opciones 1 dibujo: lapiz
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: pencil
+- datos preguntas 1 opciones 1 vozOpcion segmentos 1 texto: pencil
+- datos preguntas 1 opciones 2 etiqueta: book
+- datos preguntas 1 opciones 2 dibujo: libro
+- datos preguntas 1 opciones 2 vozOpcion texto: book
+- datos preguntas 1 opciones 2 vozOpcion segmentos 1 texto: book
+- datos preguntas 1 opciones 3 etiqueta: bag
+- datos preguntas 1 opciones 3 dibujo: maleta
+- datos preguntas 1 opciones 3 vozOpcion texto: bag
+- datos preguntas 1 opciones 3 vozOpcion segmentos 1 texto: bag
+- datos preguntas 2 consigna texto: Pasa por el arco de blue. Blue!
+- datos preguntas 2 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 2 pistaReintento texto: Escucha despacio y busca el color: blue.
+- datos preguntas 2 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 2 textoCorto: blue
+- datos preguntas 2 pistaVisual: Busca el color
+- datos preguntas 2 opciones 1 etiqueta: red
+- datos preguntas 2 opciones 1 vozOpcion texto: red
+- datos preguntas 2 opciones 1 vozOpcion segmentos 1 texto: red
+- datos preguntas 2 opciones 2 etiqueta: blue
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 vozOpcion texto: blue
+- datos preguntas 2 opciones 2 vozOpcion segmentos 1 texto: blue
+- datos preguntas 2 opciones 3 etiqueta: yellow
+- datos preguntas 2 opciones 3 vozOpcion texto: yellow
+- datos preguntas 2 opciones 3 vozOpcion segmentos 1 texto: yellow
+- datos preguntas 3 consigna texto: Pasa por el arco de book. Book!
+- datos preguntas 3 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 3 pistaReintento texto: Escucha despacio y mira los dibujos: book.
+- datos preguntas 3 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 3 textoCorto: book
+- datos preguntas 3 pistaVisual: Busca el dibujo
+- datos preguntas 3 opciones 1 etiqueta: ruler
+- datos preguntas 3 opciones 1 dibujo: regla
+- datos preguntas 3 opciones 1 vozOpcion texto: ruler
+- datos preguntas 3 opciones 1 vozOpcion segmentos 1 texto: ruler
+- datos preguntas 3 opciones 2 etiqueta: eraser
+- datos preguntas 3 opciones 2 dibujo: goma
+- datos preguntas 3 opciones 2 vozOpcion texto: eraser
+- datos preguntas 3 opciones 2 vozOpcion segmentos 1 texto: eraser
+- datos preguntas 3 opciones 3 etiqueta: book
+- datos preguntas 3 opciones 3 dibujo: libro
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 vozOpcion texto: book
+- datos preguntas 3 opciones 3 vozOpcion segmentos 1 texto: book
+- datos preguntas 4 consigna texto: Pasa por el arco de green. Green!
+- datos preguntas 4 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 4 pistaReintento texto: Escucha despacio y busca el color: green.
+- datos preguntas 4 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 4 textoCorto: green
+- datos preguntas 4 pistaVisual: Busca el color
+- datos preguntas 4 opciones 1 etiqueta: green
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 vozOpcion texto: green
+- datos preguntas 4 opciones 1 vozOpcion segmentos 1 texto: green
+- datos preguntas 4 opciones 2 etiqueta: orange
+- datos preguntas 4 opciones 2 vozOpcion texto: orange
+- datos preguntas 4 opciones 2 vozOpcion segmentos 1 texto: orange
+- datos preguntas 4 opciones 3 etiqueta: purple
+- datos preguntas 4 opciones 3 vozOpcion texto: purple
+- datos preguntas 4 opciones 3 vozOpcion segmentos 1 texto: purple
+- datos preguntas 5 consigna texto: Pasa por el arco de ruler. Ruler!
+- datos preguntas 5 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 5 pistaReintento texto: Escucha despacio y mira los dibujos: ruler.
+- datos preguntas 5 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 5 textoCorto: ruler
+- datos preguntas 5 pistaVisual: Busca el dibujo
+- datos preguntas 5 opciones 1 etiqueta: bag
+- datos preguntas 5 opciones 1 dibujo: maleta
+- datos preguntas 5 opciones 1 vozOpcion texto: bag
+- datos preguntas 5 opciones 1 vozOpcion segmentos 1 texto: bag
+- datos preguntas 5 opciones 2 etiqueta: ruler
+- datos preguntas 5 opciones 2 dibujo: regla
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 vozOpcion texto: ruler
+- datos preguntas 5 opciones 2 vozOpcion segmentos 1 texto: ruler
+- datos preguntas 5 opciones 3 etiqueta: pencil
+- datos preguntas 5 opciones 3 dibujo: lapiz
+- datos preguntas 5 opciones 3 vozOpcion texto: pencil
+- datos preguntas 5 opciones 3 vozOpcion segmentos 1 texto: pencil
+- datos preguntas 6 consigna texto: Pasa por el arco de sun. Sun!
+- datos preguntas 6 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 6 pistaReintento texto: Escucha despacio y mira los dibujos: sun.
+- datos preguntas 6 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 6 textoCorto: sun
+- datos preguntas 6 pistaVisual: Busca el dibujo
+- datos preguntas 6 opciones 1 etiqueta: cloud
+- datos preguntas 6 opciones 1 dibujo: nube
+- datos preguntas 6 opciones 1 vozOpcion texto: cloud
+- datos preguntas 6 opciones 1 vozOpcion segmentos 1 texto: cloud
+- datos preguntas 6 opciones 2 etiqueta: tree
+- datos preguntas 6 opciones 2 dibujo: arbol
+- datos preguntas 6 opciones 2 vozOpcion texto: tree
+- datos preguntas 6 opciones 2 vozOpcion segmentos 1 texto: tree
+- datos preguntas 6 opciones 3 etiqueta: sun
+- datos preguntas 6 opciones 3 dibujo: sol
+- datos preguntas 6 opciones 3: (es la correcta)
+- datos preguntas 6 opciones 3 vozOpcion texto: sun
+- datos preguntas 6 opciones 3 vozOpcion segmentos 1 texto: sun
+- datos preguntas 7 consigna texto: Pasa por el arco de red. Red!
+- datos preguntas 7 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 7 pistaReintento texto: Escucha despacio y busca el color: red.
+- datos preguntas 7 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 7 textoCorto: red
+- datos preguntas 7 pistaVisual: Busca el color
+- datos preguntas 7 opciones 1 etiqueta: red
+- datos preguntas 7 opciones 1: (es la correcta)
+- datos preguntas 7 opciones 1 vozOpcion texto: red
+- datos preguntas 7 opciones 1 vozOpcion segmentos 1 texto: red
+- datos preguntas 7 opciones 2 etiqueta: green
+- datos preguntas 7 opciones 2 vozOpcion texto: green
+- datos preguntas 7 opciones 2 vozOpcion segmentos 1 texto: green
+- datos preguntas 7 opciones 3 etiqueta: blue
+- datos preguntas 7 opciones 3 vozOpcion texto: blue
+- datos preguntas 7 opciones 3 vozOpcion segmentos 1 texto: blue
+- datos preguntas 8 consigna texto: Pasa por el arco de eraser. Eraser!
+- datos preguntas 8 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 8 pistaReintento texto: Escucha despacio y mira los dibujos: eraser.
+- datos preguntas 8 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 8 textoCorto: eraser
+- datos preguntas 8 pistaVisual: Busca el dibujo
+- datos preguntas 8 opciones 1 etiqueta: pencil
+- datos preguntas 8 opciones 1 dibujo: lapiz
+- datos preguntas 8 opciones 1 vozOpcion texto: pencil
+- datos preguntas 8 opciones 1 vozOpcion segmentos 1 texto: pencil
+- datos preguntas 8 opciones 2 etiqueta: eraser
+- datos preguntas 8 opciones 2 dibujo: goma
+- datos preguntas 8 opciones 2: (es la correcta)
+- datos preguntas 8 opciones 2 vozOpcion texto: eraser
+- datos preguntas 8 opciones 2 vozOpcion segmentos 1 texto: eraser
+- datos preguntas 8 opciones 3 etiqueta: book
+- datos preguntas 8 opciones 3 dibujo: libro
+- datos preguntas 8 opciones 3 vozOpcion texto: book
+- datos preguntas 8 opciones 3 vozOpcion segmentos 1 texto: book
+- datos preguntas 9 consigna texto: Pasa por el arco de yellow. Yellow!
+- datos preguntas 9 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 9 pistaReintento texto: Escucha despacio y busca el color: yellow.
+- datos preguntas 9 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 9 textoCorto: yellow
+- datos preguntas 9 pistaVisual: Busca el color
+- datos preguntas 9 opciones 1 etiqueta: purple
+- datos preguntas 9 opciones 1 vozOpcion texto: purple
+- datos preguntas 9 opciones 1 vozOpcion segmentos 1 texto: purple
+- datos preguntas 9 opciones 2 etiqueta: blue
+- datos preguntas 9 opciones 2 vozOpcion texto: blue
+- datos preguntas 9 opciones 2 vozOpcion segmentos 1 texto: blue
+- datos preguntas 9 opciones 3 etiqueta: yellow
+- datos preguntas 9 opciones 3: (es la correcta)
+- datos preguntas 9 opciones 3 vozOpcion texto: yellow
+- datos preguntas 9 opciones 3 vozOpcion segmentos 1 texto: yellow
+- datos preguntas 10 consigna texto: Pasa por el arco de bag. Bag!
+- datos preguntas 10 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 10 pistaReintento texto: Escucha despacio y mira los dibujos: bag.
+- datos preguntas 10 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 10 textoCorto: bag
+- datos preguntas 10 pistaVisual: Busca el dibujo
+- datos preguntas 10 opciones 1 etiqueta: bag
+- datos preguntas 10 opciones 1 dibujo: maleta
+- datos preguntas 10 opciones 1: (es la correcta)
+- datos preguntas 10 opciones 1 vozOpcion texto: bag
+- datos preguntas 10 opciones 1 vozOpcion segmentos 1 texto: bag
+- datos preguntas 10 opciones 2 etiqueta: ruler
+- datos preguntas 10 opciones 2 dibujo: regla
+- datos preguntas 10 opciones 2 vozOpcion texto: ruler
+- datos preguntas 10 opciones 2 vozOpcion segmentos 1 texto: ruler
+- datos preguntas 10 opciones 3 etiqueta: eraser
+- datos preguntas 10 opciones 3 dibujo: goma
+- datos preguntas 10 opciones 3 vozOpcion texto: eraser
+- datos preguntas 10 opciones 3 vozOpcion segmentos 1 texto: eraser
+- datos preguntas 11 consigna texto: Pasa por el arco de cloud. Cloud!
+- datos preguntas 11 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 11 pistaReintento texto: Escucha despacio y mira los dibujos: cloud.
+- datos preguntas 11 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 11 textoCorto: cloud
+- datos preguntas 11 pistaVisual: Busca el dibujo
+- datos preguntas 11 opciones 1 etiqueta: sun
+- datos preguntas 11 opciones 1 dibujo: sol
+- datos preguntas 11 opciones 1 vozOpcion texto: sun
+- datos preguntas 11 opciones 1 vozOpcion segmentos 1 texto: sun
+- datos preguntas 11 opciones 2 etiqueta: cloud
+- datos preguntas 11 opciones 2 dibujo: nube
+- datos preguntas 11 opciones 2: (es la correcta)
+- datos preguntas 11 opciones 2 vozOpcion texto: cloud
+- datos preguntas 11 opciones 2 vozOpcion segmentos 1 texto: cloud
+- datos preguntas 11 opciones 3 etiqueta: moon
+- datos preguntas 11 opciones 3 dibujo: luna
+- datos preguntas 11 opciones 3 vozOpcion texto: moon
+- datos preguntas 11 opciones 3 vozOpcion segmentos 1 texto: moon
+- datos preguntas 12 consigna texto: Pasa por el arco de orange. Orange!
+- datos preguntas 12 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 12 pistaReintento texto: Escucha despacio y busca el color: orange.
+- datos preguntas 12 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 12 textoCorto: orange
+- datos preguntas 12 pistaVisual: Busca el color
+- datos preguntas 12 opciones 1 etiqueta: green
+- datos preguntas 12 opciones 1 vozOpcion texto: green
+- datos preguntas 12 opciones 1 vozOpcion segmentos 1 texto: green
+- datos preguntas 12 opciones 2 etiqueta: red
+- datos preguntas 12 opciones 2 vozOpcion texto: red
+- datos preguntas 12 opciones 2 vozOpcion segmentos 1 texto: red
+- datos preguntas 12 opciones 3 etiqueta: orange
+- datos preguntas 12 opciones 3: (es la correcta)
+- datos preguntas 12 opciones 3 vozOpcion texto: orange
+- datos preguntas 12 opciones 3 vozOpcion segmentos 1 texto: orange
+- datos preguntas 13 consigna texto: Pasa por el arco de tree. Tree!
+- datos preguntas 13 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 13 pistaReintento texto: Escucha despacio y mira los dibujos: tree.
+- datos preguntas 13 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 13 textoCorto: tree
+- datos preguntas 13 pistaVisual: Busca el dibujo
+- datos preguntas 13 opciones 1 etiqueta: tree
+- datos preguntas 13 opciones 1 dibujo: arbol
+- datos preguntas 13 opciones 1: (es la correcta)
+- datos preguntas 13 opciones 1 vozOpcion texto: tree
+- datos preguntas 13 opciones 1 vozOpcion segmentos 1 texto: tree
+- datos preguntas 13 opciones 2 etiqueta: house
+- datos preguntas 13 opciones 2 dibujo: casa
+- datos preguntas 13 opciones 2 vozOpcion texto: house
+- datos preguntas 13 opciones 2 vozOpcion segmentos 1 texto: house
+- datos preguntas 13 opciones 3 etiqueta: sun
+- datos preguntas 13 opciones 3 dibujo: sol
+- datos preguntas 13 opciones 3 vozOpcion texto: sun
+- datos preguntas 13 opciones 3 vozOpcion segmentos 1 texto: sun
+- datos preguntas 14 consigna texto: Pasa por el arco de apple. Apple!
+- datos preguntas 14 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 14 pistaReintento texto: Escucha despacio y mira los dibujos: apple.
+- datos preguntas 14 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 14 textoCorto: apple
+- datos preguntas 14 pistaVisual: Busca el dibujo
+- datos preguntas 14 opciones 1 etiqueta: cup
+- datos preguntas 14 opciones 1 dibujo: taza
+- datos preguntas 14 opciones 1 vozOpcion texto: cup
+- datos preguntas 14 opciones 1 vozOpcion segmentos 1 texto: cup
+- datos preguntas 14 opciones 2 etiqueta: apple
+- datos preguntas 14 opciones 2 dibujo: manzana
+- datos preguntas 14 opciones 2: (es la correcta)
+- datos preguntas 14 opciones 2 vozOpcion texto: apple
+- datos preguntas 14 opciones 2 vozOpcion segmentos 1 texto: apple
+- datos preguntas 14 opciones 3 etiqueta: flower
+- datos preguntas 14 opciones 3 dibujo: rosa
+- datos preguntas 14 opciones 3 vozOpcion texto: flower
+- datos preguntas 14 opciones 3 vozOpcion segmentos 1 texto: flower
+- datos preguntas 15 consigna texto: Pasa por el arco de purple. Purple!
+- datos preguntas 15 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 15 pistaReintento texto: Escucha despacio y busca el color: purple.
+- datos preguntas 15 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 15 textoCorto: purple
+- datos preguntas 15 pistaVisual: Busca el color
+- datos preguntas 15 opciones 1 etiqueta: yellow
+- datos preguntas 15 opciones 1 vozOpcion texto: yellow
+- datos preguntas 15 opciones 1 vozOpcion segmentos 1 texto: yellow
+- datos preguntas 15 opciones 2 etiqueta: orange
+- datos preguntas 15 opciones 2 vozOpcion texto: orange
+- datos preguntas 15 opciones 2 vozOpcion segmentos 1 texto: orange
+- datos preguntas 15 opciones 3 etiqueta: purple
+- datos preguntas 15 opciones 3: (es la correcta)
+- datos preguntas 15 opciones 3 vozOpcion texto: purple
+- datos preguntas 15 opciones 3 vozOpcion segmentos 1 texto: purple
+- datos preguntas 16 consigna texto: Pasa por el arco de moon. Moon!
+- datos preguntas 16 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 16 pistaReintento texto: Escucha despacio y mira los dibujos: moon.
+- datos preguntas 16 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 16 textoCorto: moon
+- datos preguntas 16 pistaVisual: Busca el dibujo
+- datos preguntas 16 opciones 1 etiqueta: moon
+- datos preguntas 16 opciones 1 dibujo: luna
+- datos preguntas 16 opciones 1: (es la correcta)
+- datos preguntas 16 opciones 1 vozOpcion texto: moon
+- datos preguntas 16 opciones 1 vozOpcion segmentos 1 texto: moon
+- datos preguntas 16 opciones 2 etiqueta: cloud
+- datos preguntas 16 opciones 2 dibujo: nube
+- datos preguntas 16 opciones 2 vozOpcion texto: cloud
+- datos preguntas 16 opciones 2 vozOpcion segmentos 1 texto: cloud
+- datos preguntas 16 opciones 3 etiqueta: tree
+- datos preguntas 16 opciones 3 dibujo: arbol
+- datos preguntas 16 opciones 3 vozOpcion texto: tree
+- datos preguntas 16 opciones 3 vozOpcion segmentos 1 texto: tree
+
+### Preguntas del repaso
+- [barrio/barrio-1] ¿Cuál es «church»? CORRECTA: Church. Otras: School; Market. Pista: Suele tener campanas y una cruz. Explica: Church es iglesia.
+- [barrio/barrio-2] ¿Cuál es «river»? CORRECTA: River. Otras: Park; Street. Pista: Es agua que corre. Explica: River es río.
+- [barrio/barrio-3] Completa: hay un solo parque. «___ a park.» CORRECTA: There is. Otras: There are; They is. Pista: Fíjate que hablas de uno solo. Explica: There is se usa para una cosa.
+- [barrio/barrio-4] Completa: hay dos árboles. «___ two trees.» CORRECTA: There are. Otras: There is; It is. Pista: Ahora hablas de más de uno. Explica: There are se usa para varias cosas.
+- [barrio/barrio-5] Arma la palabra para «parque». Orden correcto: p-a-r-k. Pista: Empieza como «pen». Explica: Park es parque.
+- [barrio/barrio-6] Ordena: «Hay un colegio». Orden correcto: There / is / a / school.. Pista: «There» va al comienzo. Explica: There is a school.
+- [barrio/barrio-7] Une cada lugar con lo que haces. Park = I play.; School = I study.; Market = I buy food.. Pista: Piensa para qué vas a cada sitio. Explica: Cada lugar tiene una actividad.
+- [barrio/barrio-8] ¿Dónde compras tomates? CORRECTA: At the market.. Otras: At the church.; In the river.. Pista: Es donde venden comida fresca. Explica: En el market se compran alimentos.
+- [cuidar/cuidar-1] ¿Cuál es «recycle»? CORRECTA: Recycle. Otras: Pollute; Cut trees. Pista: Las flechas forman un triángulo. Explica: Recycle es reciclar.
+- [cuidar/cuidar-2] ¿Cuál es «plant trees»? CORRECTA: Plant trees. Otras: Cut trees; Litter. Pista: Empieza con una matica pequeña. Explica: Plant trees es sembrar árboles.
+- [cuidar/cuidar-3] Completa: el piso no es caneca. «Don't ___.» CORRECTA: litter. Otras: recycle; plant. Pista: La norma prohíbe tirar cosas. Explica: Don't litter: no botes basura.
+- [cuidar/cuidar-4] Completa: las botellas pueden servir otra vez. «We must ___.» CORRECTA: recycle. Otras: pollute; litter. Pista: Elige la acción que cuida. Explica: We must recycle: debemos reciclar.
+- [cuidar/cuidar-5] Arma la palabra para «limpiar». Orden correcto: c-l-e-a-n. Pista: Empieza como «clock». Explica: Clean es limpiar.
+- [cuidar/cuidar-6] Ordena: «Debemos sembrar árboles». Orden correcto: We / must / plant / trees.. Pista: Primero quién, luego el deber. Explica: We must plant trees.
+- [cuidar/cuidar-7] Une cada acción con su efecto. Cut trees = No shade; Pollute = Dirty air; Recycle = Less trash. Pista: Piensa qué pasa después de cada una. Explica: Cada acción deja una consecuencia.
+- [cuidar/cuidar-8] ¿Qué frase cuida la ciudad? CORRECTA: I reuse bags.. Otras: I burn trash.; I cut trees.. Pista: Busca la que ayuda al planeta. Explica: Reutilizar produce menos basura.
+
+## Inglés 3.°, unidad 4: Uso apropiadamente la tecnología (periodo 4)
+
+Se espera que el niño: saber reconoce aparatos y expresiones de frecuencia saber hacer responde preguntas sobre un texto corto (como el del niño y la tableta del DBA 1) y dice cuánto usa la pantalla saber ser reconoce que no todos tienen el mismo acceso a la tecnología.
+
+### Reto para hacer en casa
+- [casa/tercero/ingles/p4] Cuenta los aparatos de tu casa y di en inglés los que sepas. ¿Cuál podrías dejar de usar un rato?
+
+### Palabras del repaso
+- aparatos/TV: Es el televisor, para ver programas. Ejemplo: I watch cartoons on [TV].
+- aparatos/computer: Es el computador, para escribir, buscar y estudiar. Ejemplo: I write on the [computer].
+- aparatos/tablet: Es la tableta, una pantalla que se toca. Ejemplo: My [tablet] is new.
+- aparatos/cell phone: Es el celular, para llamar y escribir mensajes. Ejemplo: Mom calls on her [cell phone].
+- aparatos/earphones: Son los audífonos, para oír sin molestar. Ejemplo: I use [earphones] to listen.
+- aparatos/video game: Es el videojuego, un juego en pantalla. Ejemplo: I play a [video game].
+- pantallas/watch TV: Significa ver televisión. Ejemplo: I [watch TV] with my family.
+- pantallas/listen to music: Significa escuchar música. Ejemplo: I [listen to music].
+- pantallas/play video games: Significa jugar videojuegos. Ejemplo: They [play video games].
+- pantallas/do homework: Significa hacer la tarea. Ejemplo: We [do homework] after lunch.
+- pantallas/search for information: Significa buscar información. Ejemplo: I [search for information] online.
+- pantallas/every day: Significa todos los días. Ejemplo: I read [every day].
+- pantallas/never: Significa nunca. Ejemplo: I [never] eat in bed.
+- pantallas/always: Significa siempre. Ejemplo: I [always] brush my teeth.
+
+### Misión [3-n4-ing-tecnologia]
+- mundoId: ingles
+- lugar: Sala de informática
+- vecino: Profe Clara
+- tema: P4 · Uso apropiadamente la tecnología
+- tituloCorto: Tecnología responsable en inglés
+- subtitulo: Dispositivos y buenos hábitos digitales en inglés con apoyo en español
+- historiaVecino: ¡Welcome! Vamos a aprender a usar los aparatos tecnológicos en inglés para hacer nuestras tareas de forma responsable.
+- vozVecino: ¡Hola! Usemos bien la tecnología hablando en inglés.
+- mensajeExito: ¡Wonderful! Ahora sabes nombrar tus herramientas tecnológicas y cómo usarlas para aprender cosas nuevas cada día.
+- datos retos 1 consigna: Escucha a la Profe Clara y toca el aparato que usamos para investigar y escribir trabajos.
+- datos retos 1 palabraIngles: Computer
+- datos retos 1 opciones 1 etiqueta: Computador
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Televisor
+- datos retos 1 opciones 3 etiqueta: Radio
+- datos retos 1 pista: Es la máquina con teclado y pantalla que usamos en el salón.
+- datos retos 2 consigna: ¿Cómo decimos en inglés que practicamos con la tableta todos los días de la semana?
+- datos retos 2 opciones 1 etiqueta: Every day
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Never
+- datos retos 2 opciones 3 etiqueta: Sometimes
+- datos retos 2 pista: Si haces algo de lunes a domingo, lo haces «every day» (todos los días).
+- datos retos 3 consigna: Escucha esta palabra en inglés y toca el objeto para oír música sin molestar a los demás.
+- datos retos 3 palabraIngles: Earphones
+- datos retos 3 opciones 1 etiqueta: Audífonos
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Computador
+- datos retos 3 opciones 3 etiqueta: Televisor
+- datos retos 3 pista: «Ear» significa oreja: los audífonos se ponen en las orejas para escuchar.
+- datos retos 4 consigna: Escucha esta frase en inglés y elige para qué usamos la tecnología en casa.
+- datos retos 4 palabraIngles: To do homework
+- datos retos 4 pronunciacion: tu du hóm-uorc
+- datos retos 4 opciones 1 etiqueta: Hacer tareas
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Dormir
+- datos retos 4 opciones 3 etiqueta: Comer sopa
+- datos retos 4 pista: «Homework» son las tareas escolares que practicamos en casa.
+- datos retos 5 consigna: Escucha la abreviatura en inglés y toca el aparato con pantalla grande para ver noticias en familia.
+- datos retos 5 palabraIngles: TV
+- datos retos 5 opciones 1 etiqueta: Televisor
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Radio
+- datos retos 5 opciones 3 etiqueta: Computador
+- datos retos 5 pista: Es la abreviación de «television» para ver programas en familia.
+
+### Misión [piano-tercero-spanglish-martinillo]
+- mundoId: ingles
+- lugar: Casa de la Música
+- vecino: Maestro Tiple
+- tema: P4 · Uso apropiadamente la tecnología
+- tituloCorto: Play Music: Martinillo
+- subtitulo: Toca en Spanglish jugando con play, high, low, loud y soft junto a Postal.
+- historiaVecino: ¡Play music! Escucha si cada nota suena high o low.
+- vozVecino: ¡Hola! Ven a tocar el Piano de Goma.
+- mensajeExito: Wonderful! Tocaste con ritmo y ganaste tu calcomanía.
+- datos escenarioEtiqueta: Valle del río
+- datos titulo: Play Music: Martinillo
+- datos subtitulo: Toca en Spanglish jugando con play, high, low, loud y soft junto a Postal.
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Spanglish musical: Play, high, low, loud y soft
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: ¡Play music! Escucha si cada nota suena high o low.
+- datos frases bienvenida segmentos 1 texto: ¡Play music!
+- datos frases bienvenida segmentos 2 texto: Escucha si cada nota suena
+- datos frases bienvenida segmentos 3 texto: high
+- datos frases escuchaEco texto: Listen con atención a las notas del piano.
+- datos frases escuchaEco segmentos 1 texto: Listen
+- datos frases escuchaEco segmentos 2 texto: con atención a las notas del piano.
+- datos frases tuTurnoEco texto: Your turn! Play las notas sin afán.
+- datos frases tuTurnoEco segmentos 1 texto: Your turn! Play
+- datos frases tuTurnoEco segmentos 2 texto: las notas sin afán.
+- datos frases fraseLograda 1 texto: Great job! Ya suena otro instrumento en tu banda.
+- datos frases fraseLograda 1 segmentos 1 texto: Great job!
+- datos frases fraseLograda 1 segmentos 2 texto: Ya suena otro instrumento en tu banda.
+- datos frases fraseLograda 2 texto: Awesome music! Sigue con la próxima frase.
+- datos frases fraseLograda 2 segmentos 1 texto: Awesome music!
+- datos frases fraseLograda 2 segmentos 2 texto: Sigue con la próxima frase.
+- datos frases animoExplorar 1 texto: Try again! Escucha si suena high o low.
+- datos frases animoExplorar 1 segmentos 1 texto: Try again!
+- datos frases animoExplorar 1 segmentos 2 texto: Escucha si suena
+- datos frases animoExplorar 1 segmentos 3 texto: high
+- datos frases animoExplorar 2 texto: Good try! Mira el color del carril e intenta.
+- datos frases animoExplorar 2 segmentos 1 texto: Good try!
+- datos frases animoExplorar 2 segmentos 2 texto: Mira el color del carril e intenta.
+- datos frases recitalFinal texto: Amazing! Listen to your song con toda la banda.
+- datos frases recitalFinal segmentos 1 texto: Amazing! Listen to your song
+- datos frases recitalFinal segmentos 2 texto: con toda la banda.
+- datos frases cierreMision texto: Wonderful! Tocaste con ritmo y ganaste tu calcomanía.
+- datos frases cierreMision segmentos 2 texto: Tocaste con ritmo y ganaste tu calcomanía.
+- datos frases etiquetaRepetir: Listen again
+- datos frases pistaTeclado: Play las teclas y cambia entre soft y loud.
+- datos cancion titulo: Martinillo (Frère Jacques)
+- datos cancion dominioPublico: Canción popular tradicional · dominio público
+- datos cancion frases 1 consigna texto: Play en soft empezando por notas low.
+- datos cancion frases 1 consigna segmentos 1 texto: Play
+- datos cancion frases 1 consigna segmentos 2 texto: en
+- datos cancion frases 1 consigna segmentos 3 texto: soft
+- datos cancion frases 1 consigna segmentos 4 texto: empezando por notas
+- datos cancion frases 1 pistaSuave texto: Pon soft y sigue los carriles izquierdos.
+- datos cancion frases 1 pistaSuave segmentos 1 texto: Pon
+- datos cancion frases 1 pistaSuave segmentos 2 texto: soft
+- datos cancion frases 1 pistaSuave segmentos 3 texto: y sigue los carriles izquierdos.
+- datos cancion frases 1 instrumentoDesbloqueado: tambor
+- datos cancion frases 1 notas 1 figura: negra
+- datos cancion frases 1 notas 1 dinamica: suave
+- datos cancion frases 1 notas 2 figura: negra
+- datos cancion frases 1 notas 2 dinamica: suave
+- datos cancion frases 1 notas 3 figura: negra
+- datos cancion frases 1 notas 3 dinamica: suave
+- datos cancion frases 1 notas 4 figura: negra
+- datos cancion frases 1 notas 4 silaba: llo
+- datos cancion frases 1 notas 4 dinamica: suave
+- datos cancion frases 2 consigna texto: Cambia a loud y play subiendo el sonido.
+- datos cancion frases 2 consigna segmentos 1 texto: Cambia a
+- datos cancion frases 2 consigna segmentos 2 texto: loud
+- datos cancion frases 2 consigna segmentos 4 texto: play
+- datos cancion frases 2 consigna segmentos 5 texto: subiendo el sonido.
+- datos cancion frases 2 pistaSuave texto: Toca en loud siguiendo la ficha del carril.
+- datos cancion frases 2 pistaSuave segmentos 1 texto: Toca en
+- datos cancion frases 2 pistaSuave segmentos 2 texto: loud
+- datos cancion frases 2 pistaSuave segmentos 3 texto: siguiendo la ficha del carril.
+- datos cancion frases 2 instrumentoDesbloqueado: maracas
+- datos cancion frases 2 notas 1 figura: negra
+- datos cancion frases 2 notas 1 dinamica: fuerte
+- datos cancion frases 2 notas 2 figura: negra
+- datos cancion frases 2 notas 2 silaba: de
+- datos cancion frases 2 notas 2 dinamica: fuerte
+- datos cancion frases 2 notas 3 figura: blanca
+- datos cancion frases 2 notas 3 dinamica: fuerte
+- datos cancion frases 3 consigna texto: Subimos a notas high! Play alegre en loud.
+- datos cancion frases 3 consigna segmentos 1 texto: Subimos a notas
+- datos cancion frases 3 consigna segmentos 2 texto: high! Play
+- datos cancion frases 3 consigna segmentos 3 texto: alegre en
+- datos cancion frases 3 pistaSuave texto: Las notas high están hacia la derecha del teclado.
+- datos cancion frases 3 pistaSuave segmentos 1 texto: Las notas
+- datos cancion frases 3 pistaSuave segmentos 2 texto: high
+- datos cancion frases 3 pistaSuave segmentos 3 texto: están hacia la derecha del teclado.
+- datos cancion frases 3 instrumentoDesbloqueado: guacharaca
+- datos cancion frases 3 notas 1 figura: corchea
+- datos cancion frases 3 notas 1 dinamica: fuerte
+- datos cancion frases 3 notas 2 figura: corchea
+- datos cancion frases 3 notas 2 silaba: ca
+- datos cancion frases 3 notas 2 dinamica: fuerte
+- datos cancion frases 3 notas 3 figura: corchea
+- datos cancion frases 3 notas 3 silaba: la
+- datos cancion frases 3 notas 3 dinamica: fuerte
+- datos cancion frases 3 notas 4 figura: corchea
+- datos cancion frases 3 notas 4 dinamica: fuerte
+- datos cancion frases 3 notas 5 figura: negra
+- datos cancion frases 3 notas 5 dinamica: fuerte
+- datos cancion frases 3 notas 6 figura: negra
+- datos cancion frases 3 notas 6 silaba: na
+- datos cancion frases 3 notas 6 dinamica: fuerte
+- datos cancion frases 4 consigna texto: Play las campanas en soft para cerrar tu song.
+- datos cancion frases 4 consigna segmentos 1 texto: Play
+- datos cancion frases 4 consigna segmentos 2 texto: las campanas en
+- datos cancion frases 4 consigna segmentos 3 texto: soft
+- datos cancion frases 4 consigna segmentos 4 texto: para cerrar tu
+- datos cancion frases 4 pistaSuave texto: Cambia a soft para que suene dulce.
+- datos cancion frases 4 pistaSuave segmentos 1 texto: Cambia a
+- datos cancion frases 4 pistaSuave segmentos 2 texto: soft
+- datos cancion frases 4 pistaSuave segmentos 3 texto: para que suene dulce.
+- datos cancion frases 4 notas 1 figura: negra
+- datos cancion frases 4 notas 1 dinamica: suave
+- datos cancion frases 4 notas 2 figura: negra
+- datos cancion frases 4 notas 2 dinamica: suave
+- datos cancion frases 4 notas 3 figura: blanca
+- datos cancion frases 4 notas 3 silaba: dan
+- datos cancion frases 4 notas 3 dinamica: suave
+
+### Preguntas del repaso
+- [aparatos/aparatos-1] ¿Cuál es «earphones»? CORRECTA: Earphones. Otras: TV; Computer. Pista: Van en las orejas. Explica: Earphones son los audífonos.
+- [aparatos/aparatos-2] ¿Cuál es «video game»? CORRECTA: Video game. Otras: Cell phone; TV. Pista: Se maneja con un control. Explica: Video game es videojuego.
+- [aparatos/aparatos-3] Completa: escribes la tarea en él. «I use a ___ to do my homework.» CORRECTA: computer. Otras: chair; tree. Pista: Tiene teclado y pantalla. Explica: Computer es el computador.
+- [aparatos/aparatos-4] Completa: llamas a tu abuela. «I call with a ___.» CORRECTA: cell phone. Otras: ruler; video game. Pista: Cabe en el bolsillo. Explica: Cell phone es el celular.
+- [aparatos/aparatos-5] Arma la palabra que significa usar. Orden correcto: u-s-e. Pista: Empieza como «under». Explica: Use es usar.
+- [aparatos/aparatos-6] Ordena: «Uso audífonos para oír música». Orden correcto: I use / earphones / to listen / to music.. Pista: Primero quién, al final para qué. Explica: I use earphones to listen to music.
+- [aparatos/aparatos-7] Une cada aparato con su uso. Earphones = To listen; TV = To watch; Cell phone = To call. Pista: Piensa qué haces con cada uno. Explica: Cada aparato tiene un uso principal.
+- [aparatos/aparatos-8] «Do you have a TV?» Sí tienes. CORRECTA: Yes, I do.. Otras: Yes, I am.; Yes, it can.. Pista: La respuesta usa «do». Explica: Yes, I do responde a Do you.
+- [pantallas/pantallas-1] ¿Cuál es «listen to music»? CORRECTA: Listen to music. Otras: Watch TV; Play video games. Pista: Se hace con los oídos. Explica: Listen to music es escuchar música.
+- [pantallas/pantallas-2] ¿Cuál es «search for information»? CORRECTA: Search for information. Otras: Do homework; Watch TV. Pista: La lupa ayuda a encontrar datos. Explica: Search for information es buscar información.
+- [pantallas/pantallas-3] Completa: ni una sola vez juegas. «I ___ play video games.» CORRECTA: never. Otras: always; every. Pista: Es lo contrario de siempre. Explica: Never significa nunca.
+- [pantallas/pantallas-4] Completa: ves televisión lunes, martes, todos. «I watch TV ___.» CORRECTA: every day. Otras: never; yesterday. Pista: La frase va al final. Explica: Every day significa todos los días.
+- [pantallas/pantallas-5] Arma la palabra que significa día. Orden correcto: d-a-y. Pista: Empieza como «dog». Explica: Day es día.
+- [pantallas/pantallas-6] Ordena: «Siempre hago mi tarea». Orden correcto: I / always / do / my homework.. Pista: La frecuencia va antes de la acción. Explica: I always do my homework.
+- [pantallas/pantallas-7] Une cada expresión con su significado. Never = Nunca; Always = Siempre; Every day = Cada día. Pista: Piensa cuántas veces pasa cada una. Explica: Never nunca, always siempre, every day diario.
+- [pantallas/pantallas-8] ¿Qué hábito cuida tus ojos? CORRECTA: I rest my eyes.. Otras: I watch TV all night.; I never sleep.. Pista: Descansar de la pantalla ayuda. Explica: Demasiada pantalla cansa los ojos.

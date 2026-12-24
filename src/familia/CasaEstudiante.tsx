@@ -55,6 +55,8 @@ import {
   TEXTO_JUEGOS_CERRADOS,
   TITULO_JUEGOS_CERRADOS,
 } from './puenteJuegos';
+import { AvisoPausa, AyudaNino } from './Cuidado';
+import { tocaPausa } from '../tiempoJuego';
 
 const VistaTareas = lazy(() => import('./VistaTareas').then((m) => ({ default: m.VistaTareas })));
 const VistaVideos = lazy(() => import('./VistaVideos').then((m) => ({ default: m.VistaVideos })));
@@ -144,6 +146,9 @@ export function CasaEstudiante({
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [seleccionada, setSeleccionada] = useState<TarjetaClave | null>(null);
   const [avisoJuegosCerrados, setAvisoJuegosCerrados] = useState(false);
+  const [pausa, setPausa] = useState(false);
+  // Se mira al llegar a la casa, es decir, entre un juego y otro.
+  useEffect(() => setPausa(seccion === 'inicio' && tocaPausa(activo)), [activo, seccion]);
   const [tareaCelebrada, setTareaCelebrada] = useState<{ id: string; titulo: string } | null>(null);
   const [tareaMuyProntoInicial, setTareaMuyProntoInicial] = useState<TareaJuego | null>(null);
   const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>(() => leerTareasEnCache(activo) ?? []);
@@ -555,6 +560,8 @@ export function CasaEstudiante({
               </section>
             )}
 
+            {pausa && <AvisoPausa perfil={activo} idioma={idioma} onDescansar={onVolver} onSeguir={() => setPausa(false)} />}
+
             {/* Aviso con Goma cuando los juegos están cerrados (JUEGOS_PUBLICOS = false y sin ?vista-previa=1) */}
             {avisoJuegosCerrados && (
               <section className="casa__aviso-goma" role="status" aria-live="polite">
@@ -891,6 +898,8 @@ export function CasaEstudiante({
                 </p>
               )}
             </section>
+
+            <AyudaNino idioma={idioma} />
           </>
         )}
 

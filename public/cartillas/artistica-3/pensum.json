@@ -5,7 +5,7 @@
  "gradoNombre": "3.°",
  "guia": "Goma",
  "titulo": "El cuaderno de Goma · 3.°",
- "fuente": "Contenidos programáticos de Artística · Versión 1 · 8 de diciembre de 2026",
+ "fuente": "Contenidos programáticos de Artística · Versión 2 · 24 de diciembre de 2026",
  "proposito": "integrar la simetría y las fracciones al diseño plástico y musical, estudiar el paisaje regional mediante la perspectiva inicial y desarrollar la apreciación reflexiva sobre la producción artística propia y colectiva.",
  "dba": [
   {
@@ -24,22 +24,27 @@
     "3": 1
    },
    "temas": [
-    "el mandala digital, la simetría radial, ejes de simetría horizontal y vertical, y la división regular del círculo"
+    "el mandala, la simetría radial, ejes de simetría horizontal y vertical, y la división regular del círculo"
    ],
    "dba": [
     "Doc. 16"
    ],
    "desempenos": [
-    "crea motivos decorativos en pantalla respetando los ejes de simetría radial, divide el espacio circular en sectores equivalentes y utiliza combinaciones cromáticas para resaltar el patrón geométrico"
+    "divide un círculo en partes iguales, repite un motivo alrededor del centro respetando los ejes de simetría y combina colores para resaltar el patrón"
    ],
-   "juegos": "herramienta en el Lienzo Digital con reflejo automático en 4 u 8 ejes de simetría.",
    "analogo": "ficha imprimible opcional con plantillas de círculos divididos para dibujar mandalas a mano.",
-   "proposito": "elaborar composiciones circulares en el lienzo digital mediante ejes de simetría radial, integrando figuras geométricas repetidas.",
+   "proposito": "elaborar composiciones circulares con ejes de simetría radial, integrando figuras geométricas repetidas.",
    "lenguajes": [
     "Plástica"
    ],
    "competencias": "sensibilidad estética hacia el orden y la simetría.",
-   "refuerzaMatematicas": "simetría de múltiples ejes, división circular y fracciones visuales básicas como medios y cuartos."
+   "refuerzaMatematicas": "simetría de múltiples ejes, división circular y fracciones visuales básicas como medios y cuartos.",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "se concentra y disfruta un trabajo tranquilo"
+   }
   },
   {
    "id": "u2",
@@ -56,16 +61,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "ejecuta en la plataforma ritmos donde una figura blanca equivale a dos negras o cuatro corcheas, interpreta esquemas sencillos de partitura y mantiene la regularidad del tiempo"
+    "ejecuta con palmas o percusión ritmos donde una blanca dura lo mismo que dos negras o cuatro corcheas, interpreta esquemas sencillos de partitura y mantiene el pulso"
    ],
-   "juegos": "juego interactivo en la Banda de Goma arrastrando bloques musicales para completar la unidad de tiempo por compás.",
    "analogo": "ficha imprimible opcional con tiras fraccionadas para relacionar duración musical y partes de la unidad.",
-   "proposito": "asociar las figuras musicales de redonda, blanca, negra y corchea con el fraccionamiento matemático de la unidad de tiempo en la Banda de Goma.",
+   "proposito": "relacionar la redonda, la blanca, la negra y la corchea con las partes de una unidad de tiempo.",
    "lenguajes": [
     "Música"
    ],
    "competencias": "lectura y comunicación musical analítica.",
-   "refuerzaMatematicas": "concepto de fracción (un medio, un cuarto) aplicado directamente a la división del tiempo musical."
+   "refuerzaMatematicas": "concepto de fracción (un medio, un cuarto) aplicado directamente a la división del tiempo musical.",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "respeta los silencios y entradas de los demás"
+   }
   },
   {
    "id": "u3",
@@ -82,16 +92,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "memoriza la trayectoria planimétrica de una danza tradicional en el creador visual, se desplaza respetando distancias en el aula y demuestra expresividad corporal"
+    "dibuja y recuerda el recorrido de una danza tradicional, se desplaza respetando las distancias en el aula y baila con expresión corporal"
    ],
-   "juegos": "creador de planimetrías interactivas para trazar y simular las rutas de los bailarines en pantalla.",
    "analogo": "ficha imprimible opcional con diagramas de recorridos coreográficos para practicar en clase.",
    "proposito": "comprender y ejecutar secuencias coreográficas de danzas folclóricas regionales identificando figuras geométricas en la planimetría dancística.",
    "lenguajes": [
     "Danza"
    ],
    "competencias": "apreciación del patrimonio cultural y expresión corporal.",
-   "refuerzaMatematicas": "geometría en el plano, reconocimiento de curvas abiertas y cerradas, y estimación de distancias."
+   "refuerzaMatematicas": "geometría en el plano, reconocimiento de curvas abiertas y cerradas, y estimación de distancias.",
+   "integral": {
+    "competencia": "Competencia histórica",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "cuenta de dónde viene un baile de su departamento"
+   }
   },
   {
    "id": "u4",
@@ -108,17 +123,22 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "diseña una secuencia de láminas digitales con claridad narrativa, narra la historia en sincronía con el cambio de imagen y modula su voz para mantener la atención del público"
+    "dibuja una secuencia de láminas que cuenta una historia con claridad, la narra cambiando la lámina en el momento justo y modula su voz para mantener la atención del público"
    ],
-   "juegos": "visor digital de láminas teatrales con efectos sonoros integrados y cambio de escena táctil.",
    "analogo": "ficha imprimible opcional con tarjetas para ilustrar secuencias de historias en papel.",
-   "proposito": "adaptar relatos locales al formato de teatro digital ilustrado (Kamishibai) construyendo secuencias visuales y libretos cortos en la plataforma.",
+   "proposito": "adaptar relatos locales al teatro de láminas (kamishibai) con una secuencia de dibujos y un libreto corto.",
    "lenguajes": [
     "Teatro",
     "Plástica"
    ],
    "competencias": "comunicación dramática y narrativa plástica.",
-   "refuerzaMatematicas": "ordenación secuencial de acontecimientos y encuadre de superficies bidimensionales."
+   "refuerzaMatematicas": "ordenación secuencial de acontecimientos y encuadre de superficies bidimensionales.",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "arma una obra en equipo y acuerda los papeles"
+   }
   },
   {
    "id": "u5",
@@ -135,16 +155,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "compone un paisaje en el lienzo digital distribuyendo elementos en primer plano y fondo, modifica los tamaños para indicar distancia y utiliza el color para generar profundidad"
+    "compone un paisaje con elementos cercanos y lejanos, cambia los tamaños para mostrar la distancia y usa el color para dar profundidad"
    ],
-   "juegos": "lienzo interactivo dotado de capas ajustables de fondo, término medio y frente.",
    "analogo": "ficha imprimible opcional con guías de horizonte y perspectiva para pintar paisajes sobre papel.",
-   "proposito": "aplicar nociones intuitivas de línea de horizonte y punto de fuga en la representación digital del paisaje natural y urbano de la región.",
+   "proposito": "aplicar nociones intuitivas de línea de horizonte y punto de fuga al dibujar el paisaje natural y urbano de la región.",
    "lenguajes": [
     "Plástica"
    ],
    "competencias": "apreciación del espacio y sensibilidad visual.",
-   "refuerzaMatematicas": "proporciones de escala por distancia y relaciones de posición en el espacio profundo."
+   "refuerzaMatematicas": "proporciones de escala por distancia y relaciones de posición en el espacio profundo.",
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "dibuja un paisaje cercano y dice cómo protegerlo"
+   }
   },
   {
    "id": "u6",
@@ -161,16 +186,21 @@
     "Doc. 16"
    ],
    "desempenos": [
-    "clasifica auditivamente diversos sonidos dentro de tablas interactivas, reconoce instrumentos típicos por su timbre característico y crea composiciones jugando con matices de intensidad"
+    "clasifica en una tabla los sonidos que escucha, reconoce instrumentos típicos por su timbre y crea una secuencia con partes suaves y partes fuertes"
    ],
-   "juegos": "laboratorio de sonido interactivo para experimentar y alterar la frecuencia y amplitud de ondas sonoras.",
    "analogo": "ficha imprimible opcional con tablas de registro para juegos de discriminación auditiva en el salón.",
-   "proposito": "clasificar e identificar los sonidos según sus cualidades físicas de altura, intensidad, timbre y duración utilizando el laboratorio sonoro interactivo.",
+   "proposito": "clasificar e identificar los sonidos según sus cualidades de altura, intensidad, timbre y duración.",
    "lenguajes": [
     "Música"
    ],
    "competencias": "audición analítica y categorización sonora.",
-   "refuerzaMatematicas": "organización y registro de datos en tablas de clasificación basadas en múltiples criterios."
+   "refuerzaMatematicas": "organización y registro de datos en tablas de clasificación basadas en múltiples criterios.",
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "dice qué le hace sentir un sonido fuerte o suave"
+   }
   },
   {
    "id": "u7",
@@ -189,15 +219,20 @@
    "desempenos": [
     "reproduce y compone junto a sus pares figuras geométricas en el espacio, sostiene las posturas requeridas y propone variaciones simétricas creativas"
    ],
-   "juegos": "módulo de retos visuales interactivos donde se analizan las figuras geométricas formadas en pantalla.",
    "analogo": "ficha imprimible opcional con esquemas de figuras geométricas para recrear con el cuerpo en clase.",
-   "proposito": "componer formas e imágenes corporales que evoquen figuras geométricas y simetrías dinámicas apoyándose en retos visuales de la plataforma.",
+   "proposito": "componer con el cuerpo formas que evoquen figuras geométricas y simetrías.",
    "lenguajes": [
     "Expresión corporal",
     "Danza"
    ],
    "competencias": "sensibilidad corporal e integración plástica del cuerpo.",
-   "refuerzaMatematicas": "noción de perímetro visual, ángulos formados por los segmentos corporales y composición espacial."
+   "refuerzaMatematicas": "noción de perímetro visual, ángulos formados por los segmentos corporales y composición espacial.",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "coordina su cuerpo con el de otros sin lastimar"
+   }
   },
   {
    "id": "u8",
@@ -208,23 +243,28 @@
     "3": 3
    },
    "temas": [
-    "la sensación de volumen en el dibujo plano mediante sombras y capas, la organización de trabajos y la exhibición de la galería personal"
+    "la sensación de volumen en el dibujo plano mediante sombras y capas, la organización de los trabajos y la exposición del portafolio"
    ],
    "dba": [
     "Doc. 16"
    ],
    "desempenos": [
-    "dibuja en el lienzo figuras que simulan volumen mediante sombras y perspectiva, selecciona sus mejores producciones del año para el portafolio digital y explica las técnicas aprendidas"
+    "dibuja figuras que parecen tener volumen con sombras y perspectiva, escoge sus mejores trabajos del año para el portafolio y explica las técnicas que aprendió"
    ],
-   "juegos": "galería virtual interactiva para revisar, ordenar y exhibir los trabajos guardados durante el año escolar.",
    "analogo": "ficha imprimible opcional en formato de carpeta de portafolio para organizar los trabajos físicos del estudiante.",
-   "proposito": "dar sensación de volumen a los dibujos con luz, sombra y capas en el lienzo, y consolidar el portafolio artístico digital para la muestra anual en la plataforma.",
+   "proposito": "dar sensación de volumen a los dibujos con luz, sombra y capas, y organizar el portafolio artístico para la muestra del año.",
    "lenguajes": [
     "Plástica",
     "Integración de lenguajes"
    ],
    "competencias": "comunicación artística y valoración estética del proceso personal.",
-   "refuerzaMatematicas": "estimación de superficies bidimensionales y aproximación intuitiva al volumen geométrico."
+   "refuerzaMatematicas": "estimación de superficies bidimensionales y aproximación intuitiva al volumen geométrico.",
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "escoge sus mejores trabajos y explica por qué"
+   }
   }
  ]
 }

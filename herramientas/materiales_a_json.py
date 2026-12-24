@@ -5,7 +5,10 @@ Los textos se editan en los .md; este script produce, en public/cartillas/ingles
   indice.json     temas, tipos del catálogo (con "qué traerá" para los huecos) y estado de cada material
   <tema>.json     los materiales del tema como documentos de bloques (esqueleto §4.1)
 
-Uso:  python3 herramientas/materiales_a_json.py
+Ojo: esos .json se pulieron después a mano y son la fuente al día, así que esto los pisaría. Por eso se niega a correr si
+ya existen; los referentes del MEN se ponen con referentes_a_materiales.py.
+
+Uso:  python3 herramientas/materiales_a_json.py --forzar
 Falla (con el motivo) si una palabra no tiene audio en el índice `voz` de cartilla.json o si una
 imagen nombrada no existe en el paquete. No escribe nada si algo falla.
 """
@@ -623,6 +626,9 @@ def leer_catalogo():
 
 
 def main():
+    if "--forzar" not in sys.argv and (SALIDA / "indice.json").exists():
+        sys.exit("ingles-3 ya tiene materiales pulidos a mano en public/cartillas/ingles-3/materiales/: volver a generarlos borra esa "
+                 "redacción. Edite esos .json, o use --forzar si de verdad quiere volver a la fuente.")
     catalogo = leer_catalogo()
     tipos = {}
     for id_, nombre in {**TIPOS, "juegos": JUEGOS, "cancion": CANCION}.items():

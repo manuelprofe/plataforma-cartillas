@@ -1,4 +1,7 @@
-// Escala nacional de valoración del Decreto 1290 de 2009 (Colombia, notas de 1,0 a 5,0).
+// Niveles de desempeño del Decreto 1290 de 2009 y las notas de 1,0 a 5,0 que les pone cada colegio.
+// El decreto (artículo 5) solo fija los cuatro niveles; los números son del SIEE de cada colegio, así que
+// los rangos por defecto son una sugerencia para empezar. Los textos que ve el docente también están aquí
+// (TEXTOS_ESCALA), porque el Ministerio prepara un decreto nuevo de evaluación y habrá que ajustarlos.
 // Los rangos por defecto viven separados de los componentes y se derivan de tres mínimos
 // (Básico, Alto y Superior) para garantizar que nunca existan huecos ni traslapes.
 // La configuración institucional por colegio vive en `escalas_colegio` (migración 025),
@@ -28,11 +31,22 @@ export interface RangoDesempeno extends Desempeno {
   max: number;
 }
 
-export const ESCALA_DECRETO_1290: Readonly<EscalaDesempeno> = {
+export const ESCALA_SUGERIDA: Readonly<EscalaDesempeno> = {
   minBasico: 3.0,
   minAlto: 4.0,
   minSuperior: 4.6,
 };
+
+const COMPARTIDOS = 'Los cuatro niveles son los mismos en todo el país, pero cada colegio decide en su SIEE a qué notas equivalen.';
+export const TEXTOS_ESCALA = {
+  titulo: 'Niveles de desempeño',
+  propia: 'Escala del colegio',
+  volver: 'Volver a los rangos sugeridos',
+  editar: `${COMPARTIDOS} Al ajustar aquí los mínimos, el cambio queda guardado para todos los docentes del colegio y no altera lo que se copia para Web Colegios.`,
+  sinNube: `${COMPARTIDOS} Por ahora se usan los que hay en este aparato, y los del colegio los ajusta coordinación.`,
+  sugerida: `${COMPARTIDOS} Estos números son una sugerencia mientras coordinación pone los de su colegio.`,
+  delColegio: 'Estos son los rangos que su colegio definió en el SIEE, y si algo cambió los ajusta coordinación.',
+} as const;
 
 const ETIQUETAS: Record<NivelDesempeno, Desempeno['etiqueta']> = {
   superior: 'Superior',
@@ -117,7 +131,7 @@ export function opcionesDecimas(min: number, max: number): number[] {
 }
 
 /** Devuelve los cuatro rangos continuos derivados de la escala (Superior, Alto, Básico y Bajo). */
-export function rangosDeEscala(escala: EscalaDesempeno = ESCALA_DECRETO_1290): RangoDesempeno[] {
+export function rangosDeEscala(escala: EscalaDesempeno = ESCALA_SUGERIDA): RangoDesempeno[] {
   const e = normalizarEscala(escala);
   return [
     {
@@ -147,13 +161,13 @@ export function rangosDeEscala(escala: EscalaDesempeno = ESCALA_DECRETO_1290): R
   ];
 }
 
-/** Indica si la escala coincide exactamente con los rangos por defecto del Decreto 1290. */
-export function esEscalaDecreto(escala: EscalaDesempeno): boolean {
+/** Indica si la escala sigue siendo la sugerida, porque el colegio todavía no puso la suya. */
+export function esEscalaSugerida(escala: EscalaDesempeno): boolean {
   const e = normalizarEscala(escala);
   return (
-    e.minBasico === ESCALA_DECRETO_1290.minBasico &&
-    e.minAlto === ESCALA_DECRETO_1290.minAlto &&
-    e.minSuperior === ESCALA_DECRETO_1290.minSuperior
+    e.minBasico === ESCALA_SUGERIDA.minBasico &&
+    e.minAlto === ESCALA_SUGERIDA.minAlto &&
+    e.minSuperior === ESCALA_SUGERIDA.minSuperior
   );
 }
 
@@ -177,7 +191,7 @@ function leerNotaValida(nota: number | string | null | undefined): number | null
  */
 export function desempenoDe(
   nota: number | string | null | undefined,
-  escala: EscalaDesempeno = ESCALA_DECRETO_1290,
+  escala: EscalaDesempeno = ESCALA_SUGERIDA,
 ): Desempeno | null {
   const valor = leerNotaValida(nota);
   if (valor === null) return null;
@@ -441,14 +455,14 @@ alCerrarSesion(() => {
   }
 });
 
-/** Carga la escala vigente de un colegio (o Decreto 1290 si no tiene cortes personalizados). */
+/** Carga la escala vigente de un colegio (o la sugerida si no tiene cortes propios). */
 export async function cargarEscalaColegio(
   colegioId: string | null | undefined,
 ): Promise<ResultadoEscalaColegio> {
   sincronizarUidEscala(false);
   if (!colegioId) {
     return {
-      escala: { ...ESCALA_DECRETO_1290 },
+      escala: { ...ESCALA_SUGERIDA },
       activoEnNube: !degradadoEscala,
       personalizada: false,
       pendiente: false,
@@ -472,7 +486,7 @@ export async function cargarEscalaColegio(
       return {
         escala: pendiente.escala,
         activoEnNube: true,
-        personalizada: !esEscalaDecreto(pendiente.escala),
+        personalizada: !esEscalaSugerida(pendiente.escala),
         pendiente: true,
         sinRed: !enLineaAhora(),
         actualizadoEn: pendiente.actualizado_en,
@@ -484,18 +498,18 @@ export async function cargarEscalaColegio(
       return {
         escala,
         activoEnNube: true,
-        personalizada: !esEscalaDecreto(escala),
+        personalizada: !esEscalaSugerida(escala),
         pendiente: false,
         sinRed: false,
         actualizadoEn: fila.actualizado_en,
       };
     }
     guardarCacheEscala(uid, colegioId, {
-      escala: { ...ESCALA_DECRETO_1290 },
+      escala: { ...ESCALA_SUGERIDA },
       actualizado_en: null,
     });
     return {
-      escala: { ...ESCALA_DECRETO_1290 },
+      escala: { ...ESCALA_SUGERIDA },
       activoEnNube: true,
       personalizada: false,
       pendiente: false,
@@ -503,14 +517,14 @@ export async function cargarEscalaColegio(
       actualizadoEn: null,
     };
   } catch (e) {
-    const base = pendiente?.escala ?? cache?.escala ?? { ...ESCALA_DECRETO_1290 };
+    const base = pendiente?.escala ?? cache?.escala ?? { ...ESCALA_SUGERIDA };
     if (tablaNoDisponible(e)) {
       degradadoEscala = true;
       emitirEscala();
       return {
         escala: base,
         activoEnNube: false,
-        personalizada: !esEscalaDecreto(base),
+        personalizada: !esEscalaSugerida(base),
         pendiente: false,
         sinRed: false,
         actualizadoEn: cache?.actualizado_en ?? null,
@@ -520,7 +534,7 @@ export async function cargarEscalaColegio(
       return {
         escala: base,
         activoEnNube: true,
-        personalizada: !esEscalaDecreto(base),
+        personalizada: !esEscalaSugerida(base),
         pendiente: Boolean(pendiente),
         sinRed: true,
         actualizadoEn: pendiente?.actualizado_en ?? cache?.actualizado_en ?? null,
@@ -530,7 +544,7 @@ export async function cargarEscalaColegio(
     return {
       escala: base,
       activoEnNube: false,
-      personalizada: !esEscalaDecreto(base),
+      personalizada: !esEscalaSugerida(base),
       pendiente: false,
       sinRed: false,
       actualizadoEn: cache?.actualizado_en ?? null,

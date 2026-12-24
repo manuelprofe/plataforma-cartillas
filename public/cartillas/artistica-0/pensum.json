@@ -5,12 +5,12 @@
  "gradoNombre": "Transición",
  "guia": "Goma",
  "titulo": "El cuaderno de Goma · Transición",
- "fuente": "Contenidos programáticos de Artística · Versión 1 · 8 de diciembre de 2026",
+ "fuente": "Contenidos programáticos de Artística · Versión 2 · 24 de diciembre de 2026",
  "proposito": "propiciar la exploración libre de los lenguajes artísticos a través del juego y el movimiento, afianzando la motricidad fina, la discriminación sensorial y la expresión de vivencias cotidianas.",
  "dba": [
   {
    "id": "Doc. 21",
-   "texto": "El arte en la educación inicial (MEN, 2014), pp. 11–22."
+   "texto": "El arte en la educación inicial (MEN, 2014), pp. 13–57."
   },
   {
    "id": "Bases 2017",
@@ -35,17 +35,22 @@
     "Bases 2017"
    ],
    "desempenos": [
-    "dibuja su cuerpo reconociendo sus partes principales, explora trazos libres en el lienzo digital usando diferentes grosores de pincel y sigue instrucciones de movimiento corporal mediante juegos ritmados"
+    "dibuja su cuerpo reconociendo sus partes principales, explora trazos gruesos y delgados con crayola, tiza o témpera, y sigue instrucciones de movimiento en juegos con ritmo"
    ],
-   "juegos": "lienzo digital con pinceles gruesos y sellos dinámicos.",
    "analogo": "ficha imprimible opcional para trazar contornos a mano alzada sobre papel.",
-   "proposito": "explorar el movimiento corporal y el trazo libre sobre el lienzo digital para afianzar el esquema corporal y la orientación en la pantalla.",
+   "proposito": "explorar el movimiento del cuerpo y el trazo libre sobre papel, piso o arena para afianzar el esquema corporal y la orientación en el espacio.",
    "lenguajes": [
     "Plástica",
     "Expresión corporal"
    ],
    "competencias": "sensibilidad y expresión corporal.",
-   "refuerzaMatematicas": "nociones espaciales como arriba, abajo, dentro y fuera, al igual que la correspondencia entre el propio cuerpo y el plano visual."
+   "refuerzaMatematicas": "nociones espaciales como arriba, abajo, dentro y fuera, al igual que la correspondencia entre el propio cuerpo y el plano visual.",
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "cuenta qué quiso mostrar con su dibujo"
+   }
   },
   {
    "id": "u2",
@@ -63,16 +68,21 @@
     "Bases 2017"
    ],
    "desempenos": [
-    "nombra y selecciona colores para rellenar figuras sencillas en pantalla, agrupa elementos visuales por su tonalidad y expresa agrado al explorar combinaciones de color en su lienzo interactivo"
+    "nombra y escoge colores para rellenar figuras sencillas, agrupa objetos por su color y cuenta cuáles prefiere al mezclarlos y combinarlos"
    ],
-   "juegos": "paleta interactiva de balde de pintura digital para colorear mariposas y frutas regionales.",
    "analogo": "ficha imprimible opcional para colorear con crayolas o agrupar elementos recolectados en el entorno.",
-   "proposito": "identificar y agrupar colores primarios y secundarios presentes en la naturaleza y en los objetos cotidianos dentro del entorno digital.",
+   "proposito": "identificar y agrupar los colores primarios y secundarios que están en la naturaleza y en los objetos de todos los días.",
    "lenguajes": [
     "Plástica"
    ],
    "competencias": "apreciación estética y sensibilidad visual.",
-   "refuerzaMatematicas": "clasificación y aglomeración por atributos visuales como color y forma."
+   "refuerzaMatematicas": "clasificación y aglomeración por atributos visuales como color y forma.",
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "observa los colores de su entorno y lo cuida"
+   }
   },
   {
    "id": "u3",
@@ -90,16 +100,21 @@
     "Bases 2017"
    ],
    "desempenos": [
-    "diferencia sonidos fuertes y suaves, sigue el pulso marcando toques en la pantalla junto con la plataforma y reproduce secuencias rítmicas de dos golpes"
+    "diferencia sonidos fuertes y suaves, sigue el pulso con palmas o golpes en la mesa y repite secuencias de dos golpes"
    ],
-   "juegos": "módulo Banda de Goma con timbres de tambora y maracas.",
    "analogo": "ficha imprimible opcional con esquemas de marcación rítmica para acompañar sonoridades caseras.",
-   "proposito": "percibir, diferenciar y reproducir sonidos del entorno natural junto a ritmos sencillos mediante herramientas digitales de percusión.",
+   "proposito": "percibir, diferenciar y reproducir sonidos del entorno y ritmos sencillos con el cuerpo, la voz y objetos que suenan.",
    "lenguajes": [
     "Música"
    ],
    "competencias": "sensibilidad auditiva y comunicación sonora.",
-   "refuerzaMatematicas": "conteo oral de golpes del 1 al 5 y seriación rítmica elemental."
+   "refuerzaMatematicas": "conteo oral de golpes del 1 al 5 y seriación rítmica elemental.",
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "disfruta los sonidos y ritmos de su región"
+   }
   },
   {
    "id": "u4",
@@ -110,24 +125,29 @@
     "3": 2
    },
    "temas": [
-    "juego de sombras proyectadas en pantalla, gestos faciales, imitación de animales del monte colombiano, así como variaciones entre voces agudas y graves"
+    "juego de sombras con una linterna y una sábana o la pared, gestos de la cara, imitación de animales del monte colombiano, así como variaciones entre voces agudas y graves"
    ],
    "dba": [
     "Doc. 21",
     "Bases 2017"
    ],
    "desempenos": [
-    "representa personajes sencillos mediante gestos e interacción táctil, participa con entusiasmo en dinámicas colectivas de sombras digitales y modula el tono de su voz según el personaje asignado"
+    "representa personajes sencillos con gestos y con la sombra de sus manos, participa en el juego de sombras del grupo y cambia el tono de su voz según el personaje"
    ],
-   "juegos": "teatro digital de sombras interactivo con figuras de la fauna del Catatumbo.",
    "analogo": "ficha imprimible opcional con siluetas para recortar y proyectar manualmente.",
-   "proposito": "explorar la representación del cuerpo y la gestualidad a través del teatro digital de sombras y la simulación de personajes imaginarios.",
+   "proposito": "explorar la representación con el cuerpo y el gesto por medio del teatro de sombras y de personajes imaginarios.",
    "lenguajes": [
     "Teatro",
     "Juego dramático"
    ],
    "competencias": "comunicación dramática y expresión simbólica.",
-   "refuerzaMatematicas": "reconocimiento de siluetas geométricas y comparación de tamaños entre grande y pequeño."
+   "refuerzaMatematicas": "reconocimiento de siluetas geométricas y comparación de tamaños entre grande y pequeño.",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "se pone de acuerdo con otro para mover los personajes"
+   }
   },
   {
    "id": "u5",
@@ -145,17 +165,22 @@
     "Bases 2017"
    ],
    "desempenos": [
-    "se desplaza coordinadamente al ritmo de una ronda tradicional presentada en pantalla, ajusta sus movimientos al ritmo colectivo y sigue secuencias sencillas de movimiento"
+    "se desplaza al ritmo de una ronda tradicional, ajusta sus movimientos a los del grupo y sigue secuencias sencillas de pasos"
    ],
-   "juegos": "animaciones interactivas con Goma marcando los pasos de la ronda.",
    "analogo": "guía impresa opcional con el trazado del camino de la ronda para recorrer en el aula.",
-   "proposito": "coordinar desplazamientos e imitaciones motrices guiados por animaciones interactivas al ritmo de rondas tradicionales de la región.",
+   "proposito": "coordinar desplazamientos e imitaciones al ritmo de rondas tradicionales de la región.",
    "lenguajes": [
     "Danza",
     "Expresión corporal"
    ],
    "competencias": "sensibilidad quinestésica y expresión corporal.",
-   "refuerzaMatematicas": "patrones de movimiento repetitivo como adelante-atrás e izquierda-derecha, reforzando la seriación."
+   "refuerzaMatematicas": "patrones de movimiento repetitivo como adelante-atrás e izquierda-derecha, reforzando la seriación.",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "sigue la ronda sin empujar y espera su turno"
+   }
   },
   {
    "id": "u6",
@@ -166,23 +191,28 @@
     "3": 2
    },
    "temas": [
-    "contrastes visuales entre liso y rugoso, estampado con sellos digitales, mezclas sobre la superficie e integración cromática libre"
+    "contrastes entre liso y rugoso, estampado con dedos, hojas, corchos y sellos caseros, mezclas de color y composición libre"
    ],
    "dba": [
     "Doc. 21",
     "Bases 2017"
    ],
    "desempenos": [
-    "utiliza sellos digitales para crear composiciones visuales, describe las diferencias de textura observadas en pantalla y selecciona herramientas según el efecto que desea lograr"
+    "estampa con dedos, hojas o sellos caseros para componer una imagen, describe lo que siente al tocar texturas distintas y escoge el material según el efecto que busca"
    ],
-   "juegos": "lienzo digital dotado con catálogo de sellos de personajes y elementos regionales.",
    "analogo": "ficha imprimible opcional para estampar huellas o formas simples sobre papel.",
-   "proposito": "experimentar con diversas texturas visuales y estampados digitales para componer creaciones plásticas bidimensionales en la plataforma.",
+   "proposito": "experimentar con texturas y estampados para componer creaciones propias sobre papel.",
    "lenguajes": [
     "Plástica"
    ],
-   "competencias": "apreciación estética y manipulación de herramientas creativas.",
-   "refuerzaMatematicas": "correspondencia uno a uno mediante el sellado y noción de superficie plana."
+   "competencias": "apreciación estética y manejo de materiales.",
+   "refuerzaMatematicas": "correspondencia uno a uno mediante el sellado y noción de superficie plana.",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "se ensucia, prueba y vuelve a empezar sin afán"
+   }
   },
   {
    "id": "u7",
@@ -193,24 +223,29 @@
     "3": 3
    },
    "temas": [
-    "personajes digitales articulados, diálogo entre figuras, escenarios de bahareque y narración oral guiada"
+    "títeres de papel o de media, diálogo entre personajes, escenarios de bahareque y narración oral guiada"
    ],
    "dba": [
     "Doc. 21",
     "Bases 2017"
    ],
    "desempenos": [
-    "sostiene un diálogo utilizando su personaje digital en pantalla, participa en la caracterización visual del escenario y escucha con atención las presentaciones de sus compañeros"
+    "sostiene un diálogo corto con su títere, ayuda a decorar el escenario y escucha con atención las presentaciones de sus compañeros"
    ],
-   "juegos": "escenario teatral interactivo para mover y animar personajes con toques directos.",
    "analogo": "ficha imprimible opcional con títeres de dedo en papel para recortar y armar.",
-   "proposito": "manipular personajes digitales e interconectarlos en pantalla para escenificar relatos cortos inspirados en la narrativa oral de la región.",
+   "proposito": "dar vida a títeres y figuras de papel para contar relatos cortos inspirados en la tradición oral de la región.",
    "lenguajes": [
     "Teatro",
     "Plástica"
    ],
-   "competencias": "comunicación dramática y creación plástica digital.",
-   "refuerzaMatematicas": "secuencia temporal narrativa estructurada en inicio, nudo y desenlace, afianzando nociones de antes y después."
+   "competencias": "comunicación dramática y creación plástica.",
+   "refuerzaMatematicas": "secuencia temporal narrativa estructurada en inicio, nudo y desenlace, afianzando nociones de antes y después.",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "representa a otro y dice cómo se siente"
+   }
   },
   {
    "id": "u8",
@@ -221,24 +256,29 @@
     "3": 3
    },
    "temas": [
-    "composición digital compartida, integración de formas simples y recopilación del portafolio personal en la galería digital"
+    "composición entre todos en un pliego grande, formas sencillas que se combinan y selección de los trabajos del año"
    ],
    "dba": [
     "Doc. 21",
     "Bases 2017"
    ],
    "desempenos": [
-    "realiza composiciones en pantalla agregando elementos propios, aporta sus trazos al lienzo digital del grupo y expresa sus ideas sobre las obras creadas durante el año"
+    "agrega trazos y figuras propias a la obra del grupo, cuida el espacio de los demás y cuenta qué le gusta de los trabajos que hizo en el año"
    ],
-   "juegos": "lienzo interactivo amplio asistido por voz y guardado automático en la galería personal.",
    "analogo": "ficha imprimible opcional en PDF con guía de doblado en papel para integrar a la muestra personal.",
-   "proposito": "consolidar los aprendizajes del año mediante la creación de una gran obra digital colectiva que integre el trazo libre y figuras geométricas ensambladas.",
+   "proposito": "reunir lo aprendido en el año en una gran obra del grupo que integre el trazo libre y las figuras geométricas.",
    "lenguajes": [
     "Plástica",
     "Integración de lenguajes"
    ],
    "competencias": "comunicación y apreciación estética colectiva.",
-   "refuerzaMatematicas": "geometrización básica del espacio visual mediante la identificación de triángulos y rectángulos."
+   "refuerzaMatematicas": "geometrización básica del espacio visual mediante la identificación de triángulos y rectángulos.",
+   "integral": {
+    "competencia": "Convivencia pacífica y reconciliación",
+    "grupo": "Ciudadana",
+    "eje": "Yo con los otros",
+    "seNota": "pinta con todos y respeta lo que hizo cada uno"
+   }
   }
  ]
 }

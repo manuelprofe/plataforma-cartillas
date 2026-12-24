@@ -1,6 +1,6 @@
 # Contenidos programáticos de Matemáticas · Transición a 5.°
 
-**Cuaderno Vivo · cuaderno de Cuadrito** · Versión 1 (borrador para validar) · 24 de noviembre de 2026
+**Cuaderno Vivo · cuaderno de Cuadrito** · Versión 2 (borrador para validar) · 24 de diciembre de 2026
 
 Este documento es la malla de matemáticas que sirve de base a las seis cartillas de Cuadrito
 (transición, 1.°, 2.°, 3.°, 4.° y 5.°). Dice qué se enseña en cada grado y periodo, con qué
@@ -42,8 +42,13 @@ qué plantillas de juego de la plataforma sirven para practicarlo.
 | **Derechos Básicos de Aprendizaje V.2 – Matemáticas** (MEN y Universidad de Antioquia, 2016) | Los aprendizajes estructurantes de cada grado. **Cada unidad de esta malla está amarrada a uno o más DBA** | 1.° a 5.° |
 | **Derechos Básicos de Aprendizaje V.1 – Transición** (MEN y Universidad de Antioquia, 2016) | Tres DBA integrales; el DBA 3 trae los aprendizajes matemáticos de transición (espacio, tiempo y medida; comparar, ordenar, clasificar y patrones; cantidad y juntar/separar) | Transición |
 | **Bases Curriculares para la Educación Inicial y Preescolar** (MEN, 2017) y **Ley 1804 de 2016** (De Cero a Siempre) | En transición no hay "áreas": se aprende por juego, exploración del medio, arte y literatura. Por eso la malla de transición se organiza por experiencias y no por temas escolares | Transición |
-| **Decreto 1290 de 2009** (compilado en el Decreto 1075 de 2015) | La evaluación y el número de periodos los define cada colegio en su SIEE. Por eso la malla funciona con 3 o 4 periodos | Todos |
-| **Pruebas Saber 3.° y 5.°** (ICFES) | Evalúan las competencias de comunicación, razonamiento y resolución de problemas sobre los mismos pensamientos. Las unidades de 3.° y 5.° cierran con situaciones de ese tipo | 3.° y 5.° |
+| **Decreto 1290 de 2009** (compilado en el Decreto 1075 de 2015) | La evaluación y el número de periodos los define cada colegio en su SIEE. Por eso la malla funciona con 3 o 4 periodos. Los niveles son Superior, Alto, Básico y Bajo; el decreto no fija números | 1.° a 5.° |
+| **Decreto 1411 de 2022** (compilado en el Decreto 1075 de 2015, art. 2.3.3.2.2.3.4) | En transición no se reprueban grados ni actividades y el paso a primero es automático: la valoración es cualitativa y se entrega en informes descriptivos | Transición |
+| **Evaluación formativa «Quiero Ser, Quiero Saber»** (MEN, 2026) | En 2026 se aplicó tres veces en 3.°, 5.°, 7.° y 9.°, en Matemáticas, Lenguaje y Desarrollo Socioemocional, para que el docente vea qué reforzar. Las pruebas Saber 3.° y 5.° del ICFES no tienen aplicación anunciada para 2027; sus marcos siguen sirviendo para las competencias de comunicación, razonamiento y resolución de problemas, con las que cierran las unidades de 3.° y 5.° | 3.° y 5.° |
+| **Lineamientos curriculares para la formación ciudadana y el desarrollo socioemocional en educación preescolar, básica y media** (MEN, 2026), **Ley 2491** y **Ley 2503 de 2025** | Cada unidad trae una competencia ciudadana o socioemocional y una señal que se ve en clase, sin nota ni comparación. Están en `formacion-integral.md` | Todos |
+| **Directiva 005 de 2026** (MEN) y **Decreto 1421 de 2017** | Flexibilización curricular, Diseño Universal para el Aprendizaje (DUA) y plan individual de apoyos y ajustes razonables (PIAR). El planeador trae ideas para que todos participen | Todos |
+
+Lo que está vigente, lo que cambia en 2027 y sus fuentes se llevan en un solo lugar: `docs/pedagogia/norma-vigente-2026.md`.
 
 ### 2.2 Decisiones de diseño (y su justificación)
 
@@ -131,7 +136,7 @@ como experiencias y todo se juega **sin saber leer**: voz, imagen y objetos real
 - **Temas:** arriba/abajo, dentro/fuera, delante/detrás, cerca/lejos, encima/debajo, a partir del propio cuerpo; recorridos cortos en el salón.
 - **DBA:** T-3a.
 - **Desempeños:** se ubica y ubica objetos usando arriba, abajo, dentro, fuera, cerca y lejos; sigue una instrucción de posición en una ronda o juego; describe con gestos o palabras dónde está un objeto.
-- **Juegos:** escucha-toca ("toca el pájaro que está **arriba**"); di-brilla (decir dónde está).
+- **Juegos:** escucha-toca ("toca el pájaro que está **arriba**"); di-brilla (dónde está cada cosa).
 - **Análogo:** rondas, caja con objetos, lámina para pegar.
 
 ### U2 · Mirar, comparar y agrupar
@@ -139,7 +144,7 @@ como experiencias y todo se juega **sin saber leer**: voz, imagen y objetos real
 - **Temas:** atributos: color, tamaño (grande/pequeño), forma, textura; igual y diferente; agrupar por un atributo; conteo con percepción global de 1 a 3 (sin contar uno a uno).
 - **DBA:** T-3b, T-3c.
 - **Desempeños:** agrupa objetos por un atributo y dice por qué; encuentra el objeto que no pertenece al grupo; reconoce de un vistazo colecciones de 1, 2 y 3.
-- **Juegos:** escucha-toca ("toca **todos** los rojos"); memoria (parejas iguales).
+- **Juegos:** escucha-toca ("toca **todos** los rojos"); memoria (dibujos iguales).
 - **Análogo:** tapas, botones y semillas para clasificar en cajas de huevos.
 
 ### U3 · Los números del 1 al 10
@@ -147,7 +152,7 @@ como experiencias y todo se juega **sin saber leer**: voz, imagen y objetos real
 - **Temas:** conteo uno a uno hasta 10, correspondencia uno a uno, el último número dicho dice cuántos hay (cardinal), el número en la vida (edad, dedos, puerta), grafía del 1 al 10 como dibujo, no como requisito.
 - **DBA:** T-3c.
 - **Desempeños:** cuenta colecciones hasta 10 señalando cada objeto una vez; muestra con los dedos la cantidad que oye; relaciona el número dicho con su colección.
-- **Juegos:** contar-toca ("toca **4** estrellas"); memoria (número ↔ puntos); di-brilla (contar en voz alta).
+- **Juegos:** contar-toca ("toca **4** estrellas"); memoria (número ↔ puntos); di-brilla (los números del 1 al 10).
 - **Análogo:** tarjetas número-puntos; collar de cuentas.
 
 ### U4 · Formas que me rodean
@@ -165,7 +170,8 @@ como experiencias y todo se juega **sin saber leer**: voz, imagen y objetos real
 - **Desempeños:** cuenta en voz alta hasta 100, de uno en uno y de diez en diez; reconoce que 11 a 19 son "diez y algo más"; compara dos colecciones y dice dónde hay más o menos; continúa un patrón de dos elementos.
 - **Juegos:** contar-toca (grupos de 10); ordenar (las decenas del 10 al 100; continuar el patrón); escucha-atrapa ("atrapa el **17**").
 - **Análogo:** tabla del 100 en la pared; atados de 10 palitos; bingo de cantidades.
-- **Nota:** en transición el 100 se cuenta y se canta; no se exige escribirlo ni operar con números grandes (decisión de Manuel, 25 nov 2026).
+- **Nota:** en transición el 100 se cuenta y se canta; no se exige escribirlo ni operar con números grandes.
+<!-- Decisión tomada el 25 nov 2026; no se muestra al docente. -->
 
 ### U6 · Juntar y quitar
 *4 periodos: P3 · 3 periodos: P2 · Pensamiento N*
@@ -340,8 +346,10 @@ iniciar la multiplicación y el reparto, medir con unidades convencionales y lee
 ## 8. Grado 3.°
 
 **Propósito:** resolver problemas aditivos y multiplicativos, iniciar la división y las fracciones
-comunes, medir y estimar, relacionar área y perímetro, y leer gráficos de barras. **Cierra el grupo
-de grados 1.°–3.° de los Estándares** y es grado evaluado por Saber 3.°. **DBA V.2 de 3.°:** 1 a 11.
+comunes, medir y estimar, relacionar área y perímetro, y leer gráficos de barras; además, cierra el
+grupo de grados 1.°–3.° de los Estándares y es uno de los grados de la evaluación formativa nacional
+«Quiero Ser, Quiero Saber».
+**DBA V.2 de 3.°:** 1 a 11.
 
 ### U1 · Números hasta 9.999
 *4P: P1 · 3P: P1 · N*
@@ -413,7 +421,7 @@ de grados 1.°–3.° de los Estándares** y es grado evaluado por Saber 3.°. *
 
 **Propósito:** operar con naturales grandes, comprender las fracciones en sus cuatro sentidos
 (parte-todo, cociente, razón y operador), pasar a los decimales, medir magnitudes nuevas
-(masa, capacidad, temperatura) y transformar figuras. **Estándares 4.°–5.° (MEN, 2006)**.
+(masa, capacidad, temperatura) y transformar figuras, según los **Estándares 4.°–5.° (MEN, 2006)**.
 **DBA V.2 de 4.°:** 1 a 11.
 
 ### U1 · Naturales y operaciones
@@ -486,7 +494,8 @@ de grados 1.°–3.° de los Estándares** y es grado evaluado por Saber 3.°. *
 
 **Propósito:** cerrar la primaria con números naturales y racionales bien comprendidos,
 potenciación, proporcionalidad, área y volumen, plano cartesiano y estadística con media y
-mediana. **Cierra el grupo de grados 4.°–5.° de los Estándares** y es grado evaluado por Saber 5.°.
+mediana, con lo que se cierra el grupo de grados 4.°–5.° de los Estándares en uno de los grados de la
+evaluación formativa nacional «Quiero Ser, Quiero Saber».
 **DBA V.2 de 5.°:** 1 a 12.
 
 ### U1 · Naturales, potencias y primos
@@ -503,7 +512,7 @@ mediana. **Cierra el grupo de grados 4.°–5.° de los Estándares** y es grado
 - **DBA:** 1, 2.
 - **Desempeños:** resuelve operaciones combinadas respetando el orden; justifica estrategias con propiedades; verifica si un resultado es razonable.
 - **Juegos:** ordenar (pasos de una operación combinada); *[plantilla nueva: completar la operación]*.
-- **Análogo:** fichas de problemas tipo Saber.
+- **Análogo:** fichas con problemas de la vida diaria que piden varias operaciones.
 
 ### U3 · Fracciones y decimales
 *4P: P2 · 3P: P1 · N*
@@ -579,7 +588,9 @@ Citadas por su contenido general (conviene tener el PDF a mano para la revisión
 - Ministerio de Educación Nacional (2017). *Bases Curriculares para la Educación Inicial y Preescolar.* Bogotá: MEN.
 - Congreso de la República. Ley 115 de 1994; Ley 1804 de 2016.
 - Presidencia de la República. Decreto 1290 de 2009; Decreto Único Reglamentario del Sector Educación 1075 de 2015.
-- ICFES. Marcos de referencia de las pruebas Saber 3.°, 5.° y 9.° de matemáticas.
+- ICFES. Marcos de referencia de las pruebas Saber 3.°, 5.° y 9.° de matemáticas (sin aplicación anunciada para 2027).
+- Ministerio de Educación Nacional (2026). *Quiero Ser, Quiero Saber*, evaluación formativa. <https://quieroserquierosaber.edu.co/>
+- Ministerio de Educación Nacional (2026). *Lineamientos curriculares para la formación ciudadana y el desarrollo socioemocional en educación preescolar, básica y media.* Bogotá: MEN. <https://www.mineducacion.gov.co/1780/articles-339975_recurso_16.pdf>
 
 ---
 

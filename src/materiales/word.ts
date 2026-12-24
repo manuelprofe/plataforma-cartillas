@@ -4,7 +4,8 @@
 // .docx (un zip de XML) a mano, sin comprimir, que Word, LibreOffice y Google Docs abren igual.
 import type { IdentidadColegio } from '../adultos/docente';
 import { COLOR_1, COLOR_2, tintaSobre } from '../adultos/Identidad';
-import type { Bloque, Material } from './datos';
+import { apoyosDe, TITULO_APOYOS } from './apoyos';
+import { rotulosReferentes, type Bloque, type Material } from './datos';
 import { fases } from './Planeador';
 
 type Momento = Extract<Bloque, { tipo: 'momento' }>;
@@ -167,6 +168,7 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
   const c1 = d.identidad?.color_1 ?? COLOR_1;
   const c2 = d.identidad?.color_2 ?? COLOR_2;
   const ref = material.referentes ?? {};
+  const rotulos = rotulosReferentes(ref);
   const momentos = material.bloques.filter((b): b is Momento => b.tipo === 'momento');
   const fase = fases(momentos);
   const filas = momentos.map((m, i) => ({ m, fase: fase[i] })).filter(({ m }) => !vacio(m));
@@ -203,7 +205,7 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
 
   const rot = 2600;
   const filaRef = (t: string, contenido: string) => fila(celda({ ancho: rot, fondo: '#EEEEEE', contenido: parrafo(run(t, { negrita: true })) }) + celda({ ancho: ANCHO - rot, contenido }));
-  const referentes = tabla([rot, ANCHO - rot], [filaRef('DBA', lista(ref.dba)), filaRef('Estándares (EBC)', lista(ref.ebc)), filaRef('Desempeños', lista(ref.desempenos))]);
+  const referentes = tabla([rot, ANCHO - rot], [filaRef(rotulos.dba, lista(ref.dba)), filaRef(rotulos.ebc, lista(ref.ebc)), filaRef('Desempeños', lista(ref.desempenos)), ...(ref.integral ? [filaRef('Formación integral', valor(ref.integral))] : [])]);
 
   // Momentos: el nombre de la fase combina sus filas, como en pantalla.
   const col = [1200, 700, 3820, 2200, 1900, 1700];
@@ -216,7 +218,7 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
     return fila(
       celda({ ancho: col[0], fondo: f === 'inicio' ? '#E3EEFB' : f === 'cierre' ? '#E4F3E8' : '#FBE3EA', combinar: nueva ? 'empieza' : 'sigue', contenido: nueva ? parrafo(run(NOMBRE_FASE[f], { negrita: true, tam: 18 })) : vacioP() }) +
         celda({ ancho: col[1], contenido: parrafo(run(`${m.minutos} min`, { negrita: true })) }) +
-        celda({ ancho: col[2], contenido: parrafo(run(titulo, { negrita: true }) + (texto ? run('. ') + runs(texto) : '')) }) +
+        celda({ ancho: col[2], contenido: parrafo(run(titulo, { negrita: true }) + (texto ? run('. ') + runs(texto) : '') + (i === 0 && ref.rutina ? run(' Para empezar: ', { negrita: true }) + run(`“${ref.rutina}”`) : '')) }) +
         celda({ ancho: col[3], contenido: parrafo(runs(recursos)) }) +
         celda({ ancho: col[4], contenido: parrafo(runs(m.observar ?? '')) }) +
         celda({ ancho: col[5], contenido: parrafo(runs(m.sinProyector ?? '', { color: '#333333' })) }),
@@ -226,11 +228,12 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
 
   const observaciones = material.bloques.filter((b): b is Extract<Bloque, { tipo: 'parrafo' }> => b.tipo === 'parrafo');
   const notas = material.bloques.find((b): b is Extract<Bloque, { tipo: 'nota' }> => b.tipo === 'nota');
+  const apoyos = apoyosDe(d.area);
   const pie = tabla(
     [rot, ANCHO - rot],
     [
       ...(observaciones.length ? [filaRef('Observaciones', observaciones.map((o) => parrafo(runs(o.texto))).join(''))] : []),
-      filaRef('Adaptaciones (ritmos y necesidades educativas)', raya()),
+      apoyos.length ? filaRef(TITULO_APOYOS, lista(apoyos) + raya()) : filaRef('Adaptaciones (ritmos y necesidades educativas)', raya()),
       filaRef(notas?.etiqueta ?? 'Notas del docente', raya() + raya()),
       filaRef('Firma del docente', raya()),
     ],

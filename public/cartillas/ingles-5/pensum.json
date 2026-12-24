@@ -5,7 +5,7 @@
  "gradoNombre": "5.°",
  "guia": "Postal",
  "titulo": "El cuaderno de Postal · 5.°",
- "fuente": "Contenidos programáticos de Inglés · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Inglés · Versión 2 · 24 de diciembre de 2026",
  "proposito": "Nivel principiante A1.1.",
  "dba": [
   {
@@ -55,13 +55,57 @@
     "2"
    ],
    "desempenos": [
-    "saber reconoce la hora y vocabulario de rutinas",
-    "saber hacer describe su rutina con horas y dice un límite con respeto",
-    "saber ser se respeta a sí mismo y a los demás."
+    "Saber: reconoce la hora y vocabulario de rutinas",
+    "Saber hacer: describe su rutina con horas y dice un límite con respeto",
+    "Saber ser: se respeta a sí mismo y a los demás"
    ],
-   "juegos": "escucha-toca (relojes con half past / quarter); ordenar (rutina con horas); di-brilla (frases de límite y disculpa); memoria (pronombre posesivo-dibujo).",
+   "actividades": "Escuchar y tocar (relojes con half past / quarter); ordenar (rutina con horas); decir en voz alta (frases de límite y disculpa); unir parejas (pronombre posesivo-dibujo).",
    "analogo": "Body care campaign, folletos de cuidado del cuerpo.",
-   "fuente": "MEN, 2016b, pp. 217-221."
+   "fuente": "MEN, 2016b, pp. 217-221.",
+   "rutina": {
+    "frase": "What's the date today? It's Thursday, March 4th.",
+    "suena": "uáts de déit tudéi? its zérsdei, march forz",
+    "es": "¿Qué fecha es hoy? Es jueves 4 de marzo.",
+    "palabras": [
+     "date",
+     "week",
+     "month",
+     "first",
+     "second",
+     "third"
+    ],
+    "como": "Un niño escribe la fecha en el tablero y el grupo la dice completa."
+   },
+   "gratis": [
+    {
+     "nombre": "Time flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/time-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Daily routines flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/daily-routines-flashcards",
+     "clase": "Tarjetas"
+    }
+   ],
+   "factores": [
+    {
+     "id": "ES8",
+     "nombre": "Escucha",
+     "texto": "Identifico la secuencia de las acciones y las asocio con los momentos del día, cuando alguien describe su rutina diaria."
+    },
+    {
+     "id": "MO8",
+     "nombre": "Monólogos",
+     "texto": "Hablo de las actividades que realizo habitualmente."
+    }
+   ],
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "habla de los cuerpos sin burlas ni apodos"
+   }
   },
   {
    "id": "p2",
@@ -91,13 +135,64 @@
     "4"
    ],
    "desempenos": [
-    "saber reconoce palabras que discriminan y expresiones de rechazo y disculpa",
-    "saber hacer produce un texto corto describiendo a un compañero con respeto",
-    "saber ser valora a todas las personas."
+    "Saber: reconoce palabras que discriminan y expresiones de rechazo y disculpa",
+    "Saber hacer: produce un texto corto describiendo a un compañero con respeto",
+    "Saber ser: valora a todas las personas"
    ],
-   "juegos": "escucha-toca (¿respetuoso o no?); memoria (sinónimos); di-brilla (frases de disculpa); ordenar (diálogo de resolución de un conflicto).",
+   "actividades": "Escuchar y tocar (¿respetuoso o no?); unir parejas (sinónimos); decir en voz alta (frases de disculpa); ordenar (diálogo de resolución de un conflicto).",
    "analogo": "Language for peace, exposición de caricaturas en inglés.",
-   "fuente": "MEN, 2016b, pp. 224-227."
+   "fuente": "MEN, 2016b, pp. 224-227.",
+   "rutina": {
+    "frase": "I don't understand. Can you say it again, please?",
+    "suena": "ái dóunt anderstánd, can yu séi it aguén, plis?",
+    "es": "No entiendo. ¿Lo puede repetir, por favor?",
+    "palabras": [
+     "understand",
+     "mistake",
+     "question",
+     "answer",
+     "example",
+     "again"
+    ],
+    "como": "Diga a propósito una frase larga para que el grupo practique cómo pedir ayuda sin pena."
+   },
+   "reconocer": [
+    "rude",
+    "polite",
+    "impolite",
+    "bullying",
+    "intention"
+   ],
+   "gratis": [
+    {
+     "nombre": "Classroom language flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/classroom-language-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Quiet, please",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/quiet-please",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "EC4",
+     "nombre": "Escritura",
+     "texto": "Describo los rasgos personales de gente de mi entorno."
+    },
+    {
+     "id": "CO5",
+     "nombre": "Conversación",
+     "texto": "Pido y acepto disculpas de forma simple y cortés."
+    }
+   ],
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "cuida sus palabras cuando está de mal genio"
+   }
   },
   {
    "id": "p3",
@@ -126,13 +221,65 @@
     "3"
    ],
    "desempenos": [
-    "saber reconoce comparativos y superlativos",
-    "saber hacer escribe un párrafo corto comparando dos lugares que conoce",
-    "saber ser respeta las diferencias y los contextos sociales."
+    "Saber: reconoce comparativos y superlativos",
+    "Saber hacer: escribe un párrafo corto comparando dos lugares que conoce",
+    "Saber ser: respeta las diferencias y los contextos sociales"
    ],
-   "juegos": "escucha-toca (¿cuál es el más grande?); ordenar (frase comparativa); di-brilla (comparaciones); memoria (adjetivo-contrario).",
+   "actividades": "Escuchar y tocar (¿cuál es el más grande?); ordenar (frase comparativa); decir en voz alta (comparaciones); unir parejas (adjetivo-contrario).",
    "analogo": "folleto turístico \"Mi municipio\" (Los Patios) con comparaciones.",
-   "fuente": "MEN, 2016b, p. 233."
+   "fuente": "MEN, 2016b, p. 233.",
+   "rutina": {
+    "frase": "Where's the station? It's opposite the park.",
+    "suena": "uérs de stéishon? its óposit de park",
+    "es": "¿Dónde está la estación? Está frente al parque.",
+    "palabras": [
+     "opposite",
+     "near",
+     "above",
+     "below",
+     "station",
+     "bus stop",
+     "map"
+    ],
+    "como": "Con un plano sencillo del barrio dibujado en el tablero, uno pregunta y otro guía."
+   },
+   "reconocer": [
+    "urban",
+    "rural",
+    "tourist",
+    "religion",
+    "gender"
+   ],
+   "gratis": [
+    {
+     "nombre": "Directions flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/directions-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Places flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/places-flashcards",
+     "clase": "Tarjetas"
+    }
+   ],
+   "factores": [
+    {
+     "id": "LE2",
+     "nombre": "Lectura",
+     "texto": "Comprendo descripciones cortas sobre personas, lugares y acciones conocidas."
+    },
+    {
+     "id": "MO8",
+     "nombre": "Monólogos",
+     "texto": "Hablo de las actividades que realizo habitualmente."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "defiende el trato igual para todos en el salón"
+   }
   },
   {
    "id": "p4",
@@ -161,13 +308,60 @@
     "4"
    ],
    "desempenos": [
-    "saber reconoce el pasado simple regular y conectores de narración",
-    "saber hacer produce una anécdota corta que responde qué, quién, cuándo y dónde",
-    "saber ser valora la información de distintas fuentes."
+    "Saber: reconoce el pasado simple regular y conectores de narración",
+    "Saber hacer: produce una anécdota corta que responde qué, quién, cuándo y dónde",
+    "Saber ser: valora la información de distintas fuentes"
    ],
-   "juegos": "ordenar (sucesos de un cuento o noticia); escucha-toca (¿quién, dónde, cuándo?); di-brilla (frases en pasado); memoria (presente-pasado del verbo).",
+   "actividades": "Ordenar (sucesos de un cuento o noticia); escuchar y tocar (¿quién, dónde, cuándo?); decir en voz alta (frases en pasado); unir parejas (presente-pasado del verbo).",
    "analogo": "noticiero del curso: cada grupo graba (en clase, no en la plataforma) una noticia del colegio o una historia tradicional de la región, como sugiere el DBA 2.",
-   "fuente": "MEN, 2016a, p. 24; MEN, 2016b, p. 239."
+   "fuente": "MEN, 2016a, p. 24; MEN, 2016b, p. 239.",
+   "rutina": {
+    "frase": "What did you do yesterday? I played with my cousin.",
+    "suena": "uát did yu du yésterdei? ái pléid uíz mái cásin",
+    "es": "¿Qué hiciste ayer? Jugué con mi primo.",
+    "palabras": [
+     "yesterday",
+     "week",
+     "weekend",
+     "trip",
+     "movie",
+     "picnic"
+    ],
+    "como": "Cada niño dice dos cosas, una cierta y una inventada, y el grupo adivina cuál pasó de verdad."
+   },
+   "reconocer": [
+    "documentary"
+   ],
+   "gratis": [
+    {
+     "nombre": "Yesterday",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/worksheets/yesterday",
+     "clase": "Ficha"
+    },
+    {
+     "nombre": "Holidays flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/holidays-flashcards",
+     "clase": "Tarjetas"
+    }
+   ],
+   "factores": [
+    {
+     "id": "LE9",
+     "nombre": "Lectura",
+     "texto": "Reconozco, en un texto narrativo corto, aspectos como qué, quién, cuándo y dónde."
+    },
+    {
+     "id": "EC5",
+     "nombre": "Escritura",
+     "texto": "Enlazo frases y oraciones usando conectores que expresan secuencia y adición."
+    }
+   ],
+   "integral": {
+    "competencia": "Ciudadanía digital y mediática",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "comprueba una información antes de compartirla"
+   }
   }
  ]
 }

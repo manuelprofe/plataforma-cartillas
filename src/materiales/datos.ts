@@ -187,7 +187,7 @@ export type Fase = 'inicio' | 'desarrollo' | 'cierre';
 
 /**
  * Referentes de un planeador (los pone el contenido, con su fuente): área y grado para el
- * encabezado, DBA y estándares (EBC) citados del MEN, y los desempeños de la clase.
+ * encabezado, DBA y estándares (EBC) citados del MEN, los desempeños de la clase y la formación integral.
  */
 export interface Referentes {
   area?: string;
@@ -195,8 +195,16 @@ export interface Referentes {
   dba?: string[];
   ebc?: string[];
   desempenos?: string[];
+  /** Competencia ciudadana o socioemocional que se trabaja con el tema. */
+  integral?: string;
+  /** Inglés: la pregunta y la respuesta con que empieza cada clase del periodo. */
+  rutina?: string;
   fuente?: string;
 }
+
+/** Cómo se llaman las dos primeras filas: Artística no tiene DBA ni Estándares Básicos, sino orientaciones del MEN. */
+export const rotulosReferentes = (r: Pick<Referentes, 'area'>) =>
+  r.area === 'Artística' ? { dba: 'Orientaciones del MEN', ebc: 'Lenguajes y competencias' } : { dba: 'DBA', ebc: 'Estándares (EBC)' };
 
 export interface Impresion {
   nombre: string;

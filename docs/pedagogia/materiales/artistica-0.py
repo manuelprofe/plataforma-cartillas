@@ -70,7 +70,7 @@ TEMAS = [
         },
         "fichas": [
             {"titulo": "Mi cuerpo y mis trazos", "consigna": "Pon tu mano sobre la hoja, bordéala con crayola y llena el fondo con trazos libres", "iconos": ["iconos/270f.svg", "iconos/1f44b.svg"],
-             "imagenes": [{"columnas": 2, "items": [("iconos/1f44b.svg", "mi mano"), ("iconos/1f58d.svg", "trazos gruesos")]}],
+             "imagenes": [{"columnas": 2, "items": [("iconos/270b.svg", "mi mano"), ("iconos/1f58d.svg", "trazos gruesos")]}],
              "guion": "\"Coloca tu mano bien abierta sobre la hoja para que tu compañero te ayude a sostener la crayola y marcar el contorno de tus dedos, y luego llena el espacio alrededor con líneas gruesas y delgadas de muchos colores.\"",
              "clave": "Se evalúa el agarre, la vivencia del movimiento y el intento de bordear la figura de la mano."},
             {"titulo": "Camino de huellas y líneas", "consigna": "Une las huellas del camino dibujando líneas gruesas y delgadas según indique Goma", "iconos": ["iconos/1f44d.svg", "iconos/270f.svg"],
@@ -85,7 +85,7 @@ TEMAS = [
         "prueba": {"intro": "Goma nos invita a mostrar lo que sabemos sobre nuestro cuerpo y los trazos; el docente lee cada consigna dos veces y el niño encierra la opción correcta.",
                    "items": [
                        ("Encierra el dibujo donde hay una línea gruesa", [("iconos/270f.svg", "delgada"), ("iconos/1f58d.svg", "gruesa"), ("iconos/circulo.svg", "círculo")], 2),
-                       ("Encierra la mano que muestra el contorno abierto", [("iconos/1f44b.svg", "mano abierta"), ("iconos/270f.svg", "lápiz"), ("iconos/1f44a.svg", "puño")], 1),
+                       ("Encierra la mano que muestra el contorno abierto", [("iconos/270b.svg", "mano abierta"), ("iconos/270f.svg", "lápiz"), ("iconos/1f44a.svg", "puño")], 1),
                        ("Encierra la imagen que representa un trazo libre y ondulado", [("iconos/rectangulo.svg", "recto"), ("iconos/1f3a8.svg", "ondulado"), ("iconos/cuadrado.svg", "cuadrado")], 2),
                        ("Encierra la huella de la mano", [("iconos/1f590.svg", "huella mano"), ("iconos/1f34e.svg", "manzana"), ("iconos/triangulo.svg", "triángulo")], 1),
                        ("Encierra la crayola que sirve para hacer trazos anchos", [("iconos/270f.svg", "lápiz fino"), ("iconos/1f58d.svg", "crayola gruesa"), ("iconos/1f449.svg", "dedo")], 2),
@@ -221,7 +221,7 @@ TEMAS = [
             "**El semáforo del sonido:** verde es sonar fuerte, amarillo es sonar suave y rojo es silencio absoluto.",
             "**Ecos de la naturaleza:** el docente hace un ritmo breve con la voz o las manos y el grupo lo repite exactamente como un eco."
         ],
-        "laminas": "Una lámina interactiva con instrumentos tradicionales colombianos (tambora, maracas, guacharaca) y símbolos de sonido y silencio.",
+        "laminas": "Una lámina con instrumentos tradicionales colombianos (tambora, maracas, guacharaca) y símbolos de sonido y silencio.",
         "clases": {
             1: {"titulo": "Clase 1: escuchando el pulso de la tierra", "momentos": [
                 (5, "**Saludo rítmico.** Decir el nombre de cada niño dando palmadas por cada sílaba", "hacer", "Voz y palmas", "Si coordina la voz con el golpe motriz", "Igual"),
@@ -259,7 +259,7 @@ TEMAS = [
                        ("Encierra la imagen que representa la tambora tradicional", [("iconos/1f941.svg", "tambora"), ("iconos/270f.svg", "lápiz"), ("iconos/1f34e.svg", "manzana")], 1),
                        ("Encierra el gesto que nos indica hacer silencio", [("iconos/1f941.svg", "tambor"), ("iconos/1f442.svg", "escuchar/silencio"), ("iconos/1f3a8.svg", "pintura")], 2),
                        ("Encierra el objeto que suena suave como una maraca de semillas", [("iconos/maraca.svg", "maracas"), ("iconos/1f941.svg", "tambor grande"), ("iconos/1f466.svg", "niño")], 1),
-                       ("Encierra la imagen donde el niño está marcando el pulso con palmas", [("iconos/1f44b.svg", "palmas"), ("iconos/circulo.svg", "círculo"), ("iconos/270f.svg", "lápiz")], 1),
+                       ("Encierra la imagen donde el niño está marcando el pulso con palmas", [("iconos/270b.svg", "palmas"), ("iconos/circulo.svg", "círculo"), ("iconos/270f.svg", "lápiz")], 1),
                        ("Encierra las notas musicales que representan el sonido que viaja", [("iconos/1f34b.svg", "limón"), ("iconos/1f3b6.svg", "notas"), ("iconos/1f7e1.svg", "sol")], 2),
                        ("Encierra la orejita que sirve para escuchar los sonidos de la tierra", [("iconos/1f442.svg", "oreja"), ("iconos/1f58d.svg", "crayola"), ("iconos/1f449.svg", "dedo")], 1),
                    ],
@@ -347,7 +347,7 @@ TEMAS = [
                        ("Encierra el accesorio que sirve para transformarte en personaje", [("iconos/1f3a9.svg", "máscara/sombrero"), ("iconos/1f34e.svg", "manzana"), ("iconos/1f941.svg", "tambor")], 1),
                        ("Encierra la linterna que ayuda a proyectar sombras en la pared", [("iconos/1f311.svg", "luz/sombra"), ("iconos/1f3a9.svg", "máscara"), ("iconos/1f3b6.svg", "música")], 1),
                        ("Encierra el animalito del bosque para hacer el juego de rol", [("iconos/1f436.svg", "perrito"), ("iconos/circulo.svg", "círculo"), ("iconos/1f534.svg", "rojo")], 1),
-                       ("Encierra el rostro que muestra sorpresa", [("iconos/1f3a9.svg", "cara abierta"), ("iconos/1f440.svg", "ojos normales"), ("iconos/1f44b.svg", "mano")], 1),
+                       ("Encierra el rostro que muestra sorpresa", [("iconos/1f3a9.svg", "cara abierta"), ("iconos/1f440.svg", "ojos normales"), ("iconos/270b.svg", "mano")], 1),
                    ],
                    "hacer": "Pida al estudiante que camine en el espacio haciendo la silueta de las alas de un pajarito y emitiendo un sonido agudo.",
                    "observar": ["1 · Adapta su cuerpo a la figura del personaje", "2 · Emite una inflexión de voz o sonido acorde", "3 · Muestra desinhibición y placer por el juego simbólico"],

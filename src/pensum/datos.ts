@@ -24,18 +24,27 @@ export interface Unidad {
   temas: string[];
   dba: string[];
   desempenos: string[];
-  juegos: string;
+  /** Tipos de actividad que sugiere la malla (en Artística no van: allí se ven solo los juegos que ya existen). */
+  actividades?: string;
+  /** Competencia ciudadana o socioemocional que se trabaja con el tema (docs/pedagogia/pensum/formacion-integral.md). */
+  integral?: { competencia: string; grupo: string; eje: string; seNota: string };
   analogo?: string;
   nota?: string;
   /** Matemáticas: pensamientos de los Estándares. */
   pensamientos?: string[];
-  /** Español: factores de los Estándares, con su enunciado. */
+  /** Estándares Básicos de la unidad, con su enunciado textual: por factor (Español), pensamiento (Matemáticas) o habilidad (Inglés). */
   factores?: { id: string; nombre: string; texto: string }[];
   /** Inglés: el periodo es un módulo del MEN. */
   eje?: string;
   meta?: string;
   funciones?: string[];
   gramatica?: string;
+  /** Inglés: 3 a 5 minutos al empezar, con palabras de todos los días que la malla del MEN no trae (ropa, días, clima…). */
+  rutina?: { frase: string; suena: string; es: string; palabras: string[]; como: string };
+  /** Inglés: palabras del tema que se reconocen con dibujo y voz, sin pedirlas de memoria. */
+  reconocer?: string[];
+  /** Inglés: recursos gratuitos del British Council para el docente (solo el enlace, nada copiado). */
+  gratis?: { nombre: string; ruta: string; clase: string }[];
   fuente?: string;
   /** Artística: propósito de la unidad, lenguajes artísticos, competencias y puente con matemáticas. */
   proposito?: string;
@@ -77,6 +86,27 @@ function pedir<T>(url: string): Promise<T> {
 export const cargarCatalogo = () =>
   pedir<{ cartillas: EntradaCatalogo[] }>(`${import.meta.env.BASE_URL}cartillas/catalogo.json`).then((c) => c.cartillas);
 
+interface Jugable {
+  id: string;
+  nombre: string;
+}
+/** Lo que ya se puede jugar en una unidad: repasos, juegos cortos y juegos 3D (lo arma herramientas/indice_juegos.mjs). */
+export interface JuegosUnidad {
+  repasos: Jugable[];
+  juegos: Jugable[];
+  juegos3d: Jugable[];
+}
+const SIN_JUEGOS: JuegosUnidad = { repasos: [], juegos: [], juegos3d: [] };
+
+/** Los juegos de cada unidad de una cartilla. Sin red devuelve vacío: el pensum se puede leer igual. */
+export const cargarJuegosUnidad = (cartilla: string): Promise<(unidad: string) => JuegosUnidad> =>
+  pedir<Record<string, Record<string, JuegosUnidad>>>(`${import.meta.env.BASE_URL}cartillas/juegos-unidad.json`)
+    .then((j) => (u: string) => j[cartilla]?.[u] ?? SIN_JUEGOS)
+    .catch(() => () => SIN_JUEGOS);
+
+/** «Empatía y reconocimiento del otro. Se nota cuando llama a sus compañeros por su nombre.» */
+export const textoIntegral = (u: Pick<Unidad, 'integral'>) => (u.integral ? `${u.integral.competencia}. Se nota cuando ${u.integral.seNota}.` : undefined);
+
 export const cargarPensum = (id: string) => pedir<Pensum>(`${rutaCartilla(id)}pensum.json`);
 
 export const MATERIAS = ['Matemáticas', 'Español', 'Inglés', 'Artística'] as const;
@@ -96,30 +126,42 @@ export function porPeriodo(p: Pensum): { numero: number; titulo?: string; unidad
 
 const esDba = (id: string) => /^(T-|\d)/.test(id);
 
-/** Las filas de referentes del planeador para una unidad: DBA (o referentes del MEN) con su texto, estándares y desempeños. */
+const oracion = (t: string) => {
+  const s = t.trim().replace(/\.$/, '');
+  return `${s.charAt(0).toUpperCase()}${s.slice(1)}.`;
+};
+
+/**
+ * Las filas de referentes del planeador para una unidad. Dice lo mismo que `referentes_de` en
+ * herramientas/referentes_a_materiales.py, que las escribe en los planeadores de cada tema.
+ */
 export function referentesDe(p: Pensum, u: Unidad): Referentes {
+  const arte = p.materia === 'Artística';
   const dba = u.dba.map((id) => {
-    const d = p.dba.find((x) => x.id === id);
-    const etiqueta = esDba(id) ? `DBA ${id}` : id;
-    return d ? `${etiqueta}. ${d.texto}` : etiqueta;
+    const texto = p.dba.find((x) => x.id === id)?.texto;
+    if (!esDba(id)) return texto ?? id;
+    return texto ? `DBA ${id}. ${texto}` : `DBA ${id}`;
   });
-  const ebc = u.factores?.length
-    ? u.factores.map((f) => `${f.nombre}: ${f.texto}`)
-    : u.pensamientos?.length
-      ? [`Pensamiento ${u.pensamientos.map((x) => x.toLowerCase()).join(', ')}. ${p.ebc}`]
-      : u.lenguajes?.length
-        ? [`Lenguajes: ${u.lenguajes.join(', ')}.${u.competencias ? ` Competencias: ${u.competencias.replace(/\.$/, '')}.` : ''}${p.ebc ? ` ${p.ebc}` : ''}`]
-        : p.ebc
-          ? [p.ebc]
-          : undefined;
-  const tieneDba = p.dba.some((d) => esDba(d.id));
+  const lenguajes = (u.lenguajes ?? []).map((x, i) => (i ? x.charAt(0).toLowerCase() + x.slice(1) : x)).join(', ');
+  const ebc = arte
+    ? [lenguajes && oracion(`Lenguajes: ${lenguajes}`), u.competencias && oracion(`Competencias: ${u.competencias}`)].filter((x): x is string => !!x)
+    : p.grado === 0
+      ? ['Transición no tiene Estándares Básicos de Competencias: se guía por los DBA de transición y las Bases curriculares de la educación inicial (MEN, 2017).']
+      : (u.factores ?? []).map((f) => `${f.nombre}: ${f.texto}`);
+  const fuente = arte
+    ? 'Orientaciones del MEN para la educación artística.'
+    : p.grado === 0
+      ? 'DBA de transición (MEN, 2016).'
+      : 'DBA (MEN, 2016) y Estándares Básicos de Competencias (MEN, 2006).';
   return {
     area: p.materia,
     grado: p.gradoNombre,
     dba,
     ebc,
-    desempenos: u.desempenos,
-    fuente: tieneDba ? `${p.fuente}. DBA del MEN (2016).` : `${p.fuente}. Referentes del MEN.`,
+    desempenos: u.desempenos.map(oracion),
+    integral: textoIntegral(u),
+    fuente: `${p.fuente}. ${fuente}`,
+    ...(u.rutina ? { rutina: u.rutina.frase } : {}),
   };
 }
 

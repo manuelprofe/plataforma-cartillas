@@ -125,7 +125,8 @@ function resumirMomentos(bloques: Bloque[], fase: 'inicio' | 'desarrollo' | 'cie
 function extraerProposito(doc: TemaDoc | undefined, entrada: EntradaTema | undefined): string {
   const planeador = doc?.materiales.find((m) => m.tipo === 'planeador');
   const des = planeador?.referentes?.desempenos;
-  if (des && des.length > 0) return des[0];
+  // En inglés cada desempeño empieza por su saber («Saber hacer: dice…»); aquí se lee solo lo que hace el niño.
+  if (des && des.length > 0) return des[0].replace(/^Saber(?: hacer| ser)?: (.)/, (_, l: string) => l.toUpperCase());
   const dba = planeador?.referentes?.dba;
   if (dba && dba.length > 0) return dba[0];
   const guia = doc?.materiales.find((m) => m.tipo === 'guia');

@@ -17,7 +17,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 5. Baldosas y jardines
     {
         "id": "baldosas", "unidad": "u5", "territorio": "Goma, periodo 3 · Baldosas y jardines de Norte de Santander", "nombre": "Baldosas y jardines", "titulo": "Diseño modular, áreas por cuadrícula y geometrización del espacio",
-        "objetivo": "que el niño calcule y diseñe patrones decorativos para baldosas considerando la medición de áreas y perímetros sobre cuadrículas en el Taller de Cuadrito o en papel, ensamblando jardines y mosaicos modulares.",
+        "objetivo": "que el niño calcule y diseñe patrones decorativos para baldosas considerando la medición de áreas y perímetros sobre cuadrículas en papel, ensamblando jardines y mosaicos modulares.",
         "palabras": [
             ("baldosa modular", "iconos/cuadrado.svg", "Pieza cuadrada decorada que se repite formando un patrón continuo en la superficie"),
             ("área por cuadrícula", "iconos/1f58d.svg", "Medida de la superficie calculada contando los cuadros unitarios cubiertos de color"),
@@ -103,7 +103,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 6. Polirritmia y lectura
     {
         "id": "polirritmia", "unidad": "u6", "territorio": "Goma, periodo 3 · Ritmos e instrumentos de Norte de Santander", "nombre": "Polirritmia y lectura", "titulo": "Capas sonoras, 2 contra 3 y partituras no convencionales",
-        "objetivo": "que el niño interprete esquemas polirrítmicos sencillos superponiendo dos capas de percusión con timbres diferenciados en la Banda de Goma o con instrumentos escolares, leyendo partituras no convencionales.",
+        "objetivo": "que el niño interprete esquemas polirrítmicos sencillos superponiendo dos capas de percusión con timbres diferenciados con instrumentos escolares o percusión corporal, leyendo partituras no convencionales.",
         "palabras": [
             ("polirritmia", "iconos/1f3b6.svg", "Superposición de dos o más ritmos distintos ejecutados al mismo tiempo"),
             ("ritmo de 2 contra 3", "iconos/1f941.svg", "Simultaneidad donde una voz marca 2 pulsos mientras otra marca 3 pulsos en el mismo tiempo"),
@@ -189,7 +189,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 7. Arquitectura espacial
     {
         "id": "arquitectura", "unidad": "u7", "territorio": "Goma, periodo 4 · Arquitectura tradicional de Norte de Santander", "nombre": "Arquitectura espacial", "titulo": "Planos a escala, fachadas tradicionales y desarrollos planos",
-        "objetivo": "que el niño dibuje en el Lienzo Digital o en papel los planos y las fachadas a escala de viviendas tradicionales de bahareque de la región, reconociendo el desarrollo plano de sus cuerpos geométricos.",
+        "objetivo": "que el niño dibuje en papel los planos y las fachadas a escala de viviendas tradicionales de bahareque de la región, reconociendo el desarrollo plano de sus cuerpos geométricos.",
         "palabras": [
             ("desarrollo plano", "iconos/1f4e6.svg", "Plantilla en dos dimensiones que al doblarse por las aristas forma un cuerpo tridimensional"),
             ("fachada a escala", "iconos/1f3e0.svg", "Representación del frente de una casa tradicional respetando las proporciones en cuadrícula"),
@@ -275,7 +275,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 8. Ejes y pliegues modulares
     {
         "id": "origami", "unidad": "u8", "territorio": "Goma, periodo 4 · Geometría y arte modular de Norte de Santander", "nombre": "Ejes y pliegues modulares", "titulo": "Origami modular, simetría rotacional y poliedros estrellados",
-        "objetivo": "que el niño explore composiciones de origami modular siguiendo en pantalla o en guías ilustradas los pasos del ensamble simétrico de varias piezas plegadas, reconociendo poliedros y simetría rotacional.",
+        "objetivo": "que el niño explore composiciones de origami modular siguiendo en guías ilustradas los pasos del ensamble simétrico de varias piezas plegadas, reconociendo poliedros y simetría rotacional.",
         "palabras": [
             ("origami modular", "iconos/2702.svg", "Técnica de plegado que ensambla varios módulos idénticos de papel sin usar pegante"),
             ("módulo de pliegue", "iconos/cuadrado.svg", "Pieza individual doblada que se encaja con otras para construir una figura tridimensional"),
@@ -301,7 +301,7 @@ TEMAS = [
             "Las formaciones cristalinas de la roca y los minerales encontrados en las montañas de Norte de Santander.",
         ],
         "viene": "el tema \"Pliegues y formas geométricas\" de segundo grado (origami sencillo de piezas individuales).",
-        "prepara": "el tema \"Lienzo por capas\" o \"Muestra interactiva\" de quinto (composición artística avanzada y curaduría del portafolio digital).",
+        "prepara": "el tema \"Lienzo por capas\" o \"Muestra interactiva\" de quinto (composición artística avanzada y curaduría del portafolio).",
         "misiones": {},
         "juegosAula": [
             "**La cadena de módulos:** cada estudiante pliega un módulo idéntico en su mesa y luego se unen por parejas para ensamblar.",

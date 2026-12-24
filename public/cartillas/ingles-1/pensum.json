@@ -5,7 +5,7 @@
  "gradoNombre": "1.°",
  "guia": "Postal",
  "titulo": "El cuaderno de Postal · 1.°",
- "fuente": "Contenidos programáticos de Inglés · Versión 1 · 24 de noviembre de 2026",
+ "fuente": "Contenidos programáticos de Inglés · Versión 2 · 24 de diciembre de 2026",
  "proposito": "Nivel preparatorio pre-A1.",
  "dba": [
   {
@@ -60,13 +60,61 @@
     "1"
    ],
    "desempenos": [
-    "saber reconoce palabras de rutinas de higiene y de secuencia",
-    "saber hacer ordena imágenes de su rutina y la cuenta con first, then",
-    "saber ser se preocupa por su aseo personal."
+    "Saber: reconoce palabras de rutinas de higiene y de secuencia",
+    "Saber hacer: ordena imágenes de su rutina y la cuenta con first, then",
+    "Saber ser: se preocupa por su aseo personal"
    ],
-   "juegos": "ordenar (rutina de la mañana con first, then, last); escucha-toca (objetos de aseo, acciones); di-brilla (I brush my teeth); contar-toca (11 a 20); memoria imagen-palabra (primeras palabras escritas, como pre-lectura).",
+   "actividades": "Ordenar (rutina de la mañana con first, then, last); escuchar y tocar (objetos de aseo, acciones); decir en voz alta (I brush my teeth); contar y tocar (11 a 20); unir parejas de imagen y palabra (primeras palabras escritas, como pre-lectura).",
    "analogo": "cartel \"mi rutina\" con dibujos; cuento corto ordenado con imágenes (DBA 3).",
-   "fuente": "MEN, 2016b, pp. 90-91."
+   "fuente": "MEN, 2016b, pp. 90-91.",
+   "rutina": {
+    "frase": "What day is it today? It's Monday.",
+    "suena": "uát dei is it tudéi? its mándei",
+    "es": "¿Qué día es hoy? Es lunes.",
+    "palabras": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "como": "Digan los días con palmadas mientras un niño mueve la ficha en el calendario del salón."
+   },
+   "reconocer": [
+    "before bedtime"
+   ],
+   "gratis": [
+    {
+     "nombre": "Days",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/worksheets/days",
+     "clase": "Ficha"
+    },
+    {
+     "nombre": "Brush bus",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/brush-bus",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "ES11",
+     "nombre": "Escucha",
+     "texto": "Comprendo secuencias relacionadas con hábitos y rutinas."
+    },
+    {
+     "id": "MO4",
+     "nombre": "Monólogos",
+     "texto": "Describo lo que estoy haciendo."
+    }
+   ],
+   "integral": {
+    "competencia": "Toma de decisiones responsables y éticas",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "escoge hábitos que cuidan su cuerpo"
+   }
   },
   {
    "id": "p2",
@@ -95,13 +143,60 @@
     "2"
    ],
    "desempenos": [
-    "saber reconoce his/her y adjetivos de apariencia",
-    "saber hacer presenta a un compañero con This is my friend. He is tall",
-    "saber ser respeta a los demás sin importar sus diferencias físicas o de género."
+    "Saber: reconoce his/her y adjetivos de apariencia",
+    "Saber hacer: presenta a un compañero con This is my friend. He is tall",
+    "Saber ser: respeta a los demás sin importar sus diferencias físicas o de género"
    ],
-   "juegos": "escucha-toca (\"¿quién es?\": tocar al personaje descrito); memoria (adjetivo-dibujo); di-brilla (Be kind); contar-toca (20 a 30).",
+   "actividades": "Escuchar y tocar (\"¿quién es?\": tocar al personaje descrito); unir parejas (adjetivo-dibujo); decir en voz alta (Be kind); contar y tocar (20 a 30).",
    "analogo": "\"adivina quién\" con dibujos de los niños y cartel del curso \"We are different\"; incluye imprimible: fichas de personajes para describir.",
-   "fuente": "MEN, 2016b, pp. 96-97, 251."
+   "fuente": "MEN, 2016b, pp. 96-97, 251.",
+   "rutina": {
+    "frase": "Her jacket is red. His shirt is blue.",
+    "suena": "jer yáket is red, jis shert is blu",
+    "es": "La chaqueta de ella es roja. La camisa de él es azul.",
+    "palabras": [
+     "shirt",
+     "pants",
+     "dress",
+     "skirt",
+     "jacket"
+    ],
+    "como": "Vistan dos muñecos de papel y digan de qué color es cada prenda."
+   },
+   "reconocer": [
+    "respect",
+    "share"
+   ],
+   "gratis": [
+    {
+     "nombre": "Clothes flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/clothes-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Don't put your trousers on your head",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/dont-put-your-trousers-your-head",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "LE3",
+     "nombre": "Lectura",
+     "texto": "Relaciono ilustraciones con oraciones simples."
+    },
+    {
+     "id": "MO8",
+     "nombre": "Monólogos",
+     "texto": "Describo algunas características de mí mismo, de otras personas, de animales, de lugares y del clima."
+    }
+   ],
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "dice algo bueno de un compañero distinto a él"
+   }
   },
   {
    "id": "p3",
@@ -131,13 +226,62 @@
     "2"
    ],
    "desempenos": [
-    "saber reconoce objetos y lugares del colegio",
-    "saber hacer dice dónde está un objeto y cuántos hay",
-    "saber ser cuida y limpia su salón."
+    "Saber: reconoce objetos y lugares del colegio",
+    "Saber hacer: dice dónde está un objeto y cuántos hay",
+    "Saber ser: cuida y limpia su salón"
    ],
-   "juegos": "escucha-toca (útiles y lugares); escucha-atrapa (útiles); contar-toca (There are 15 pencils); memoria (útil-palabra); di-brilla (There is a book on the desk).",
-   "analogo": "campaña de aseo con carteles en inglés y rótulos en inglés para las dependencias del colegio (tarea del MEN); incluye imprimible: rótulos y cartel de normas.",
-   "fuente": "MEN, 2016b, pp. 104-105, 108."
+   "actividades": "Escuchar y tocar (útiles y lugares); escuchar y escoger (útiles); contar y tocar (There are 15 pencils); unir parejas (útil-palabra); decir en voz alta (There is a book on the desk).",
+   "analogo": "campaña de aseo con carteles en inglés y rótulos en inglés para las dependencias del colegio, como proponen las Mallas; incluye imprimible: rótulos y cartel de normas.",
+   "fuente": "MEN, 2016b, pp. 104-105, 108.",
+   "rutina": {
+    "frase": "Where's the book? It's behind the chair.",
+    "suena": "uérs de buk? its bijáind de cher",
+    "es": "¿Dónde está el libro? Está detrás de la silla.",
+    "palabras": [
+     "behind",
+     "between",
+     "next to",
+     "in front of"
+    ],
+    "como": "Un niño pone un útil en algún lugar del salón y el grupo dice dónde quedó."
+   },
+   "reconocer": [
+    "garbage can",
+    "restroom",
+    "reduce",
+    "reuse",
+    "recycle"
+   ],
+   "gratis": [
+    {
+     "nombre": "Prepositions of place flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/prepositions-place-flashcards",
+     "clase": "Tarjetas"
+    },
+    {
+     "nombre": "Classroom objects flashcards",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/flashcards/classroom-objects-flashcards",
+     "clase": "Tarjetas"
+    }
+   ],
+   "factores": [
+    {
+     "id": "LE2",
+     "nombre": "Lectura",
+     "texto": "Reconozco palabras y frases cortas en inglés en libros, objetos, juguetes, propagandas y lugares de mi escuela."
+    },
+    {
+     "id": "CO6",
+     "nombre": "Conversación",
+     "texto": "Respondo a preguntas sobre personas, objetos y lugares de mi entorno."
+    }
+   ],
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "deja limpio y ordenado el lugar que usó"
+   }
   },
   {
    "id": "p4",
@@ -166,13 +310,61 @@
     "3"
    ],
    "desempenos": [
-    "saber reconoce objetos de la casa y acciones de ahorro",
-    "saber hacer dice una lista de cosas para ahorrar en casa",
-    "saber ser practica hábitos de ahorro con su familia."
+    "Saber: reconoce objetos de la casa y acciones de ahorro",
+    "Saber hacer: dice una lista de cosas para ahorrar en casa",
+    "Saber ser: practica hábitos de ahorro con su familia"
    ],
-   "juegos": "escucha-toca (objetos de la casa); ordenar (pasos para ahorrar agua al cepillarse); di-brilla (Turn off the lights); contar-toca (50 a 70, con decenas); escucha-atrapa (objetos).",
+   "actividades": "Escuchar y tocar (objetos de la casa); ordenar (pasos para ahorrar agua al cepillarse); decir en voz alta (Turn off the lights); contar y tocar (50 a 70, con decenas); escuchar y escoger (objetos).",
    "analogo": "\"detectives del ahorro\" en casa con una ficha para la familia; incluye imprimible: ficha de casa con objetos para señalar.",
-   "fuente": "MEN, 2016b, pp. 109-110."
+   "fuente": "MEN, 2016b, pp. 109-110.",
+   "rutina": {
+    "frase": "What's the weather like today? It's cloudy and windy.",
+    "suena": "uáts de uéder láik tudéi? its cláudi an uíndi",
+    "es": "¿Cómo está el clima hoy? Está nublado y con viento.",
+    "palabras": [
+     "cloudy",
+     "windy",
+     "sunny",
+     "sky",
+     "rainbow"
+    ],
+    "como": "Un niño mira por la ventana y el grupo escoge el dibujo para el tablero del clima."
+   },
+   "reconocer": [
+    "tap",
+    "fan",
+    "waste"
+   ],
+   "gratis": [
+    {
+     "nombre": "Weather",
+     "ruta": "https://learnenglishkids.britishcouncil.org/print-make/worksheets/weather",
+     "clase": "Ficha"
+    },
+    {
+     "nombre": "Let's tidy up",
+     "ruta": "https://learnenglishkids.britishcouncil.org/listen-watch/songs/lets-tidy",
+     "clase": "Canción"
+    }
+   ],
+   "factores": [
+    {
+     "id": "ES6",
+     "nombre": "Escucha",
+     "texto": "Comprendo descripciones cortas y sencillas de objetos y lugares conocidos."
+    },
+    {
+     "id": "EC2",
+     "nombre": "Escritura",
+     "texto": "Escribo el nombre de lugares y elementos que reconozco en una ilustración."
+    }
+   ],
+   "integral": {
+    "competencia": "Justicia social y equidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con la sociedad",
+    "seNota": "ayuda en casa y sabe que los oficios son de todos"
+   }
   }
  ]
 }

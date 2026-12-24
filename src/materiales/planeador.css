@@ -85,13 +85,13 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
 }
 
 @media print {
-  .plan-membrete { grid-template-columns: 12mm 1fr; gap: 3mm; padding: 1.2mm 3mm; border-radius: 0; border-width: 0.5mm; border-bottom-width: 1.5mm; }
-  .plan-membrete__escudo { width: 12mm; height: 12mm; }
+  .plan-membrete { grid-template-columns: 11mm 1fr; gap: 3mm; padding: 0.8mm 3mm; border-radius: 0; border-width: 0.5mm; border-bottom-width: 1.5mm; }
+  .plan-membrete__escudo { width: 11mm; height: 11mm; }
   .plan-membrete__escudo--hueco { font-size: 6.5pt; }
   .plan-membrete__colegio { font-size: 11pt; line-height: 1.15; }
   .plan-membrete__titulo { font-size: 9pt; color: #333; }
   .plan-clase thead th { background: var(--plan-color-1) !important; color: var(--plan-tinta-1, #fff) !important; }
-  td.plan-sin { font-size: 7.5pt; color: #333; }
+  td.plan-sin { font-size: 7.5pt; line-height: 1.25; color: #333; }
   .plan-formato { gap: 2.5mm; --plan-borde: 0.25mm solid #444; font-size: 8pt; line-height: 1.25; }
   .plan-cab { grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 0; background: none; }
   .plan-celda { padding: 1mm 1.5mm; }
@@ -101,10 +101,11 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
   .plan-celda__val { min-height: 4mm; }
   .plan-raya { height: 4mm; border-bottom: 0.2mm solid #888; }
   .plan-ref { border-radius: 0; background: none; }
-  .plan-ref th, .plan-ref td, .plan-clase th, .plan-clase td { padding: 0.8mm 1.5mm; }
-  .plan-ref th { background: #eee; color: #000; font-size: 8pt; width: 30mm; }
+  .plan-ref th, .plan-ref td, .plan-clase th, .plan-clase td { padding: 0.6mm 1.5mm; }
+  .plan-ref th { background: #eee; color: #000; font-size: 8pt; line-height: 1.25; width: 30mm; }
+  .plan-ref ul { gap: 0.3mm; }
   .plan-clase { background: none; }
-  .plan-clase caption { font-size: 10pt; padding-bottom: 1mm; }
+  .plan-clase caption { font-size: 10pt; line-height: 1.2; padding-bottom: 0.8mm; }
   .plan-clase thead th { font-size: 7.5pt; }
   .plan-clase tr { break-inside: avoid; }
   .plan-fase { width: 18mm; background: #f3f3f3 !important; color: #000; font-size: 8.5pt; }
@@ -112,10 +113,13 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
   .plan-fuente { font-size: 7pt; color: #333; margin: 0; }
   .plan-pie .plan-raya { height: 3.5mm; }
   .plan-pie th { font-size: 7.5pt; line-height: 1.15; }
-  .plan-formato { gap: 2mm; }
+  .plan-formato, .plan-formato .plan-institucional { gap: 1.5mm; }
+  .mat-hoja:has(.plan-formato) { gap: 1.5mm; }
   .plan-cab .plan-celda__val { font-size: 8pt; }
   .plan-formato .mat-chip { min-height: 0; padding: 0 1.5mm; border: 0.2mm solid #666; font-size: 7.5pt; color: #000; }
-  .plan-formato .mat-chips { margin-top: 1mm; gap: 1mm; }
+  .plan-formato .mat-chips { margin-top: 0; gap: 1mm; }
+  /* El planeador ya dice qué es arriba: sin el pie repetido cabe en una hoja. */
+  .mat-hoja:has(.plan-formato) .mat-hoja__pie { display: none; }
 }
 
 /* ---------- Pestañas de periodo en Temas del año ---------- */

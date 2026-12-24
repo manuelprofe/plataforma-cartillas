@@ -16,7 +16,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 1. Mandalas simétricos
     {
         "id": "mandalas", "unidad": "u1", "nombre": "Mandalas simétricos", "titulo": "Simetría radial, ejes y división circular en mi arte",
-        "objetivo": "que el niño elabore composiciones circulares (mandalas) en el Lienzo Digital o en papel mediante ejes de simetría radial, dividiendo el círculo en sectores equivalentes e integrando figuras geométricas repetidas.",
+        "objetivo": "que el niño elabore composiciones circulares (mandalas) en papel mediante ejes de simetría radial, dividiendo el círculo en sectores equivalentes e integrando figuras geométricas repetidas.",
         "palabras": [
             ("mandala", "iconos/1f33b.svg", "Composición circular organizada alrededor de un centro común"),
             ("simetría radial", "iconos/circulo.svg", "Equilibrio visual que se repite en todas las direcciones desde el centro"),
@@ -102,7 +102,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 2. Fracciones sonoras
     {
         "id": "fracciones", "unidad": "u2", "nombre": "Fracciones sonoras", "titulo": "La unidad de tiempo, redonda, blanca, negra y corcheas",
-        "objetivo": "que el niño asocie las figuras musicales (redonda, blanca, negra, corchea) con el fraccionamiento matemático de la unidad de tiempo en la Banda de Goma, interpretando equivalencias rítmicas.",
+        "objetivo": "que el niño asocie las figuras musicales (redonda, blanca, negra, corchea) con el fraccionamiento matemático de la unidad de tiempo con palmas y percusión, interpretando equivalencias rítmicas.",
         "palabras": [
             ("redonda", "iconos/1f550.svg", "Unidad entera de tiempo que dura 4 pulsos completos"),
             ("blanca", "iconos/1f3b6.svg", "Mitad de la redonda (1/2), que dura 2 pulsos"),
@@ -114,7 +114,7 @@ TEMAS = [
             "\"Una figura blanca dura lo mismo que dos negras juntas: la mitad de una redonda.\"",
             "\"Cuatro negras completan la unidad entera de cuatro tiempos en un compás.\"",
             "\"Las corcheas son rápidas como pasos cortitos: dos corcheas caben en el espacio de una negra.\"",
-            "\"Relacionamos las fracciones matemáticas con la duración de la música en la Banda de Goma.\"",
+            "\"Relacionamos las fracciones matemáticas con la duración de la música.\"",
         ],
         "errores": [
             ("Confunde la duración de la blanca con la de la negra al percutir", "Dificultad para sostener el sonido en el espacio temporal", "Haga sonar una flauta o vocalización larga 'aaah' de 2 tiempos para sentir la blanca."),
@@ -274,7 +274,7 @@ TEMAS = [
     # ------------------------------------------------------------------ 4. Teatro de papel
     {
         "id": "papel", "unidad": "u4", "territorio": "Goma, periodo 2 · Historias del Catatumbo en papel", "nombre": "Teatro de papel", "titulo": "El Kamishibai, láminas secuenciales y leyendas del Catatumbo",
-        "objetivo": "que el niño adapte relatos y leyendas locales (como las del Catatumbo) al formato de teatro digital o físico de láminas (Kamishibai), construyendo secuencias visuales encuadradas y narrando con libretos cortos.",
+        "objetivo": "que el niño adapte relatos y leyendas locales (como las del Catatumbo) al teatro de láminas (kamishibai), construyendo secuencias visuales encuadradas y narrando con libretos cortos.",
         "palabras": [
             ("Kamishibai", "iconos/1f4d6.svg", "Teatro tradicional de papel mediante láminas ilustradas que se deslizan"),
             ("encuadre visual", "iconos/1f5bc.svg", "Delimitar el espacio de la imagen para enfocar la acción principal"),

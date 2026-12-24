@@ -1,0 +1,1157 @@
+# Matemáticas Transición (5 años): todos los textos
+
+## Matemáticas Transición, unidad 1: Mi cuerpo en el espacio (periodo 1)
+
+Se espera que el niño: se ubica y ubica objetos usando arriba, abajo, dentro, fuera, cerca y lejos sigue una instrucción de posición en una ronda o juego describe con gestos o palabras dónde está un objeto
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u1] Pon un zapato en el piso. Párate delante, detrás y a un lado, y di en voz alta dónde estás.
+
+### Palabras del repaso
+- espacio/arriba: En lo más alto. Ejemplo: El pájaro está [arriba] del árbol.
+- espacio/abajo: En lo más bajo, cerca del suelo. Ejemplo: El pájaro está [abajo] del árbol.
+- espacio/encima: Sobre otra cosa, apoyado en ella. Ejemplo: El gato está [encima] de la silla.
+- espacio/debajo: Con otra cosa por encima. Ejemplo: El gato está [debajo] de la silla.
+- espacio/dentro: En la parte interior. Ejemplo: El balón está [dentro] de la caja.
+- espacio/fuera: En la parte exterior. Ejemplo: El balón está [fuera] de la caja.
+- espacio/delante: Se ve primero y tapa lo otro. Ejemplo: El perro está [delante] del árbol.
+- espacio/detrás: Lo otro lo tapa un poquito. Ejemplo: El perro está [detrás] del árbol.
+- espacio/cerca: A pocos pasos. Ejemplo: El perro está [cerca] de la casa.
+- espacio/lejos: A muchos pasos. Ejemplo: El perro está [lejos] de la casa.
+
+### Misión [transicion-n1-mat-cuerpo-espacio]
+- mundoId: matematicas
+- lugar: Parque de Pamplona
+- vecino: Don Gonzalo
+- tema: U1 · Mi cuerpo en el espacio
+- tituloCorto: Mi cuerpo en el espacio
+- subtitulo: Parque de Pamplona · Don Gonzalo
+- historiaVecino: Necesitamos organizar muy bien las herramientas del jardín y ubicar los balones del parque para que ningún niño se tropiece mientras juega al aire libre.
+- vozVecino: ¡Hola! Juguemos a ubicar objetos en el parque.
+- mensajeExito: ¡Qué bien te ubicaste en el espacio! Don Gonzalo está muy feliz porque dejaste todo ordenado en el Parque de Pamplona.
+- datos retos 1 consigna: Escucha con atención y toca el pájaro que está volando arriba en el cielo sobre el árbol.
+- datos retos 1 opciones 1 etiqueta: Pájaro arriba en el cielo
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Pájaro abajo en el pasto
+- datos retos 1 opciones 3 etiqueta: Pájaro dentro del nido
+- datos retos 1 pista: Levanta tu mirada hacia la copa del árbol para encontrar al pajarito que vuela alto.
+- datos retos 2 consigna: Mira con cuidado la caja de juguetes y señala la pelota que quedó guardada dentro de ella.
+- datos retos 2 opciones 1 etiqueta: Pelota afuera sobre la hierba
+- datos retos 2 opciones 2 etiqueta: Pelota dentro de la caja
+- datos retos 2 opciones 2: (es la correcta)
+- datos retos 2 opciones 3 etiqueta: Pelota detrás de la banca
+- datos retos 2 pista: Revisa en el interior de la caja de madera para ver cuál pelota está guardada.
+- datos retos 3 consigna: Ayuda a Don Gonzalo tocando la regadera que se encuentra delante de la mata de flores.
+- datos retos 3 opciones 1 etiqueta: Regadera detrás del arbusto
+- datos retos 3 opciones 2 etiqueta: Regadera delante de las flores
+- datos retos 3 opciones 2: (es la correcta)
+- datos retos 3 opciones 3 etiqueta: Regadera encima del muro
+- datos retos 3 pista: Busca el objeto que está bien al frente, tapando un poquito los pétalos rojos.
+- datos retos 4 consigna: Observa los perritos que juegan en la plaza y selecciona el que está más cerca de la banca.
+- datos retos 4 opciones 1 etiqueta: Perrito lejos junto al portón
+- datos retos 4 opciones 2 etiqueta: Perrito cerca de la banca
+- datos retos 4 opciones 2: (es la correcta)
+- datos retos 4 opciones 3 etiqueta: Perrito debajo del puente
+- datos retos 4 pista: Fíjate en cuál perrito casi alcanza a tocar la madera de la banca con su hocico.
+- datos retos 5 consigna: Ubica el lindo gato del parque y toca únicamente al que se acostó encima de la mesa.
+- datos retos 5 opciones 1 etiqueta: Gato debajo de la mesa
+- datos retos 5 opciones 2 etiqueta: Gato encima de la mesa
+- datos retos 5 opciones 2: (es la correcta)
+- datos retos 5 opciones 3 etiqueta: Gato dentro del balde
+- datos retos 5 pista: Pon tu dedito en la parte alta del tablero de la mesa donde el gato toma el sol.
+
+### Preguntas del repaso
+- [espacio/arriba] ¿Cuál pájaro está arriba del árbol? CORRECTA: (dibujo: El pájaro en la copa). Otras: (dibujo: El pájaro en el suelo); (dibujo: El perro completo). Pista: Busca en las hojas del árbol. Explica: El pájaro está en lo más alto.
+- [espacio/dentro] ¿Cuál balón está dentro de la caja? CORRECTA: (dibujo: El balón guardado). Otras: (dibujo: El balón al lado de la caja); (dibujo: El perro junto a la casa). Pista: Mira si el borde lo rodea. Explica: El balón está metido en la caja.
+- [espacio/debajo] ¿Cuál gato está debajo de la silla? CORRECTA: (dibujo: El gato entre las patas). Otras: (dibujo: El gato sentado en la silla); (dibujo: El pájaro en la copa). Pista: Mira entre las patas de la silla. Explica: La silla queda por encima del gato.
+- [espacio/lejos] ¿Cuál perro está lejos de la casa? CORRECTA: (dibujo: El perro al final del camino). Otras: (dibujo: El perro junto a la casa); (dibujo: El balón guardado). Pista: Mira cuánto camino le falta. Explica: Tiene que caminar mucho para llegar.
+- [espacio/detras] ¿Cuál perro está detrás del árbol? CORRECTA: (dibujo: El perro medio tapado). Otras: (dibujo: El perro completo); (dibujo: El pájaro en el suelo). Pista: Al perro casi no se le ve el cuerpo. Explica: El árbol tapa una parte del perro.
+- [espacio/encima] ¿Cuál gato está encima de la silla? CORRECTA: (dibujo: El gato sentado en la silla). Otras: (dibujo: El gato entre las patas); (dibujo: El balón al lado de la caja). Pista: Busca dónde se sentó. Explica: El gato está sobre la silla.
+- [espacio/fuera] ¿Cuál balón está fuera de la caja? CORRECTA: (dibujo: El balón al lado de la caja). Otras: (dibujo: El balón guardado); (dibujo: El perro al final del camino). Pista: Mira cuál caja quedó vacía. Explica: La caja está vacía y el balón al lado.
+- [espacio/cerca] ¿Cuál perro está cerca de la casa? CORRECTA: (dibujo: El perro junto a la casa). Otras: (dibujo: El perro al final del camino); (dibujo: El perro medio tapado). Pista: Mira cuál llega primero. Explica: El perro está junto a la casa.
+
+## Matemáticas Transición, unidad 2: Mirar, comparar y agrupar (periodo 1)
+
+Se espera que el niño: agrupa objetos por un atributo y dice por qué encuentra el objeto que no pertenece al grupo reconoce de un vistazo colecciones de 1, 2 y 3
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u2] Junta seis medias o cucharas y ponlas en grupos. Cuéntale a alguien por qué las pusiste así.
+
+### Palabras del repaso
+- agrupar/grande: Que ocupa mucho espacio. Ejemplo: El elefante es [grande].
+- agrupar/pequeño: Que ocupa poco espacio. Ejemplo: El ratón es [pequeño].
+- agrupar/iguales: Cosas que se ven lo mismo, sin cambios. Ejemplo: Dos manzanas [iguales].
+- agrupar/diferentes: Cosas que no se ven lo mismo. Ejemplo: Perro y gato son [diferentes].
+- agrupar/rojo: Es el color de los tomates maduros. Ejemplo: El círculo [rojo].
+- agrupar/azul: Es el color del mar y del cielo. Ejemplo: El cuadrado [azul].
+- agrupar/amarillo: Es el color de los pollitos y del banano. Ejemplo: El círculo [amarillo].
+- agrupar/verde: Es el color de las hojas. Ejemplo: La hoja es [verde].
+- agrupar/círculo: Forma redonda, sin puntas. Ejemplo: La galleta es un [círculo].
+- agrupar/cuadrado: Forma de cuatro lados igual de largos. Ejemplo: Este es un [cuadrado].
+- agrupar/triángulo: Forma de tres lados y tres puntas. Ejemplo: Este es un [triángulo].
+- agrupar/rectángulo: Forma de cuatro puntas, con dos lados más largos. Ejemplo: La puerta es un [rectángulo].
+- cuantos/uno: Es cuando algo está solito, sin otro igual. Ejemplo: Solo hay [un] perro.
+- cuantos/dos: Es juntar una cosa con otra para formar pareja. Ejemplo: Hay [dos] manzanas.
+- cuantos/tres: Es una pareja y un objeto más juntos. Ejemplo: Hay [tres] pollitos.
+- cuantos/muchos: Es cuando hay gran cantidad de cosas juntas. Ejemplo: Hay [muchos] globos.
+- cuantos/pocos: Es cuando hay una cantidad muy pequeña de cosas. Ejemplo: Quedan [pocos] carros.
+
+### Misión [transicion-n1-mat-comparar-agrupar]
+- mundoId: matematicas
+- lugar: Mercado de Chinácota
+- vecino: Doña Rosalba
+- tema: U2 · Mirar, comparar y agrupar
+- tituloCorto: Mirar, comparar y agrupar
+- subtitulo: Mercado de Chinácota · Doña Rosalba
+- historiaVecino: En mi puesto de frutas nos gusta clasificar las semillas y los frutos por su color y forma para que todo se vea impecable.
+- vozVecino: ¡Hola! Miremos y agrupemos las frutas del mercado.
+- mensajeExito: ¡Qué buen ojo tienes para clasificar! Doña Rosalba dejó su puesto de frutas del Mercado de Chinácota impecable gracias a ti.
+- tipoMinijuego: emparejar
+- datos retos 1 consigna: Ayuda a Doña Rosalba a unir cada fruta o planta del mercado con su color.
+- datos retos 1 parejas 1 etiquetaIzq: Tomate rojo
+- datos retos 1 parejas 1 iconoIzq: tomate
+- datos retos 1 parejas 1 etiquetaDer: Color rojo
+- datos retos 1 parejas 2 etiquetaIzq: Guineo amarillo
+- datos retos 1 parejas 2 etiquetaDer: Color amarillo
+- datos retos 1 parejas 3 etiquetaIzq: Hoja verde
+- datos retos 1 parejas 3 etiquetaDer: Color verde
+- datos retos 1 pista: Mira el color de cada elemento de la izquierda y únelo con la pintura que se le parece.
+- datos retos 2 consigna: Compara los tamaños y guarda cada pelota en la caja que tiene su mismo tamaño.
+- datos retos 2 parejas 1 etiquetaIzq: Pelota grande
+- datos retos 2 parejas 1 etiquetaDer: Caja grande
+- datos retos 2 parejas 2 etiquetaIzq: Pelota mediana
+- datos retos 2 parejas 2 etiquetaDer: Caja mediana
+- datos retos 2 parejas 3 etiquetaIzq: Pelota pequeña
+- datos retos 2 parejas 3 etiquetaDer: Caja pequeña
+- datos retos 2 pista: Fíjate cuál pelota ocupa más espacio, cuál es mediana y cuál es la más chiquita.
+- datos retos 3 consigna: Agrupa por uso: une cada objeto con la actividad para la que sirve.
+- datos retos 3 parejas 1 etiquetaIzq: Cuchara
+- datos retos 3 parejas 1 iconoIzq: cuchara
+- datos retos 3 parejas 1 etiquetaDer: Comer
+- datos retos 3 parejas 2 etiquetaIzq: Lápiz
+- datos retos 3 parejas 2 etiquetaDer: Dibujar
+- datos retos 3 parejas 3 etiquetaIzq: Escoba
+- datos retos 3 parejas 3 iconoIzq: escoba
+- datos retos 3 parejas 3 etiquetaDer: Barrer
+- datos retos 3 pista: Piensa para qué usamos en casa y en la escuela cada uno de estos objetos.
+- datos retos 4 consigna: Agrupa lo que pertenece a la misma familia natural: hojas con hojas, frutas con frutas y piedras con tierra.
+- datos retos 4 parejas 1 etiquetaIzq: Hoja verde
+- datos retos 4 parejas 1 etiquetaDer: Hoja amarilla
+- datos retos 4 parejas 2 etiquetaIzq: Mango dulce
+- datos retos 4 parejas 2 iconoIzq: mango
+- datos retos 4 parejas 2 etiquetaDer: Piña fresca
+- datos retos 4 parejas 2 iconoDer: pina
+- datos retos 4 parejas 3 etiquetaIzq: Piedra lisa
+- datos retos 4 parejas 3 etiquetaDer: Montón de tierra
+- datos retos 4 pista: Piensa cuáles dos cosas nacen de la misma familia en la huerta y en el camino.
+- datos retos 5 consigna: Mira las canastillas de guayabas y une cada una con el número que tiene la misma cantidad.
+- datos retos 5 parejas 1 etiquetaIzq: Una guayaba
+- datos retos 5 parejas 1 etiquetaDer: Número 1
+- datos retos 5 parejas 2 etiquetaIzq: Tres guayabas
+- datos retos 5 parejas 2 etiquetaDer: Número 3
+- datos retos 5 parejas 3 etiquetaIzq: Cinco guayabas
+- datos retos 5 parejas 3 etiquetaDer: Número 5
+- datos retos 5 pista: Cuenta las guayabas de cada canastilla y únelas con su número igual.
+
+### Preguntas del repaso
+- [agrupar/agrup-1] ¿Cuál es de color rojo? CORRECTA: (dibujo: El círculo rojo). Otras: (dibujo: El círculo azul); (dibujo: El círculo verde). Pista: Piensa en el color de un tomate. Explica: El círculo rojo tiene ese color.
+- [agrupar/agrup-2] ¿Cuál animal es el más grande? CORRECTA: (dibujo: El elefante). Otras: (dibujo: El ratón); (dibujo: La abeja). Pista: Piensa cuál no cabe en tu casa. Explica: El elefante es enorme.
+- [agrupar/agrup-3] ¿Dónde hay dos frutas iguales? CORRECTA: (dibujo: Dos manzanas). Otras: (dibujo: Manzana y banano); (dibujo: Pera y uvas). Pista: Mira si las dos se ven lo mismo. Explica: Las dos son manzanas.
+- [agrupar/agrup-4] ¿En cuál grupo hay uno diferente? CORRECTA: (dibujo: Perro, perro y gato). Otras: (dibujo: Tres perros); (dibujo: Tres gatos). Pista: Busca el que no se parece. Explica: El gato es distinto de los perros.
+- [agrupar/agrup-5] ¿Cuál es un triángulo? CORRECTA: (dibujo: El triángulo). Otras: (dibujo: El cuadrado); (dibujo: El círculo). Pista: Cuenta las puntas: son tres. Explica: El triángulo tiene tres puntas.
+- [agrupar/agrup-6] Une los que tienen el mismo color. El tomate = El círculo rojo; La hoja = El círculo verde; El banano = El círculo amarillo. Pista: Mira el color de cada dibujo. Explica: Van juntos los del mismo color.
+- [agrupar/agrup-7] ¿Cuál grupo es todo azul? CORRECTA: (dibujo: Círculo y cuadrado azules). Otras: (dibujo: Círculo rojo y cuadrado azul); (dibujo: Círculo amarillo y verde). Pista: Todos deben tener el mismo color. Explica: En ese grupo todo es azul.
+- [agrupar/agrup-8] Une las formas parecidas. La galleta = El círculo; La porción de pizza = El triángulo; La puerta = El billete. Pista: Toca el borde y cuenta las puntas. Explica: Cada forma va con su igual.
+- [cuantos/cua1] ¿Dónde hay solo una manzana? CORRECTA: (dibujo: Una manzana). Otras: (dibujo: Dos manzanas); (dibujo: Tres manzanas). Pista: Busca la fruta que está solita. Explica: Ahí hay una manzana solita, sin más.
+- [cuantos/cua2] ¿Dónde ves dos balones? CORRECTA: (dibujo: Dos balones). Otras: (dibujo: Un balón); (dibujo: Tres balones). Pista: Busca el grupo que forma una pareja. Explica: Uno y otro balón forman dos.
+- [cuantos/cua3] ¿Dónde hay tres carros? CORRECTA: (dibujo: Tres carros). Otras: (dibujo: Un carro); (dibujo: Dos carros). Pista: Es una pareja y uno más. Explica: En ese grupo ves tres carros juntos.
+- [cuantos/cua4] Une los grupos con igual cantidad. Un niño = Una manzana; Dos ojos = Dos cerezas; Tres personas = Tres libros. Pista: Fíjate cuántos hay en cada dibujo. Explica: Cada pareja tiene la misma cantidad.
+- [cuantos/cua5] ¿Dónde hay muchos bananos? CORRECTA: (dibujo: Cinco bananos). Otras: (dibujo: Un banano); (dibujo: Dos bananos). Pista: Elige el montón más grande. Explica: Cinco bananos son muchos frente a pocos.
+- [cuantos/cua6] ¿Dónde hay menos globos? CORRECTA: (dibujo: Un globo). Otras: (dibujo: Cuatro globos); (dibujo: Tres globos). Pista: Busca el grupo más pequeño de todos. Explica: Un globo es menos que tres o cuatro.
+- [cuantos/cua7] Elige la misma cantidad que estos gatos. CORRECTA: (dibujo: Tres galletas). Otras: (dibujo: Una galleta); (dibujo: Dos galletas). Pista: Mira de un vistazo cuántos gatos ves. Explica: Son tres gatos, así que eliges tres galletas.
+- [cuantos/cua8] Une cada dibujo con su misma cantidad. Un sol = Una flor; Dos pies = Dos huellas; Tres luces = Tres notas. Pista: Mira de un vistazo cuántos hay ahí. Explica: Unes cada grupo con otro de igual cantidad.
+
+## Matemáticas Transición, unidad 3: Los números del 1 al 10 (periodo 2)
+
+Se espera que el niño: cuenta colecciones hasta 10 señalando cada objeto una vez muestra con los dedos la cantidad que oye relaciona el número dicho con su colección
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u3] Saca cucharas, una por una, hasta tener 10. Quita una y cuéntalas otra vez.
+
+### Palabras del repaso
+- numeros/uno: Es la cantidad de una sola cosa. Ejemplo: Hay [un] perro.
+- numeros/dos: Es uno y otro más. Ejemplo: Hay [dos] gatos.
+- numeros/tres: Es dos y uno más. Ejemplo: Hay [tres] peces.
+- numeros/cuatro: Es tres y uno más. Ejemplo: Hay [cuatro] flores.
+- numeros/cinco: Son los dedos de una mano. Ejemplo: La mano tiene [cinco] dedos.
+- numeros/seis: Es cinco y uno más. Ejemplo: [Seis] dedos arriba.
+- numeros/siete: Es cinco y dos más. Ejemplo: [Siete] dedos arriba.
+- numeros/ocho: Es cinco y tres más. Ejemplo: [Ocho] dedos arriba.
+- numeros/nueve: Es cinco y cuatro más. Ejemplo: [Nueve] dedos arriba.
+- numeros/diez: Son los dedos de las dos manos. Ejemplo: Tengo [diez] dedos.
+
+### Misión [transicion-n2-mat-numeros-1-al-10]
+- mundoId: matematicas
+- lugar: cafetal de Chinácota
+- vecino: Don Gonzalo
+- tema: U3 · Los números del 1 al 10
+- tituloCorto: Contando en el cafetal
+- subtitulo: Cafetal de Chinácota · Don Gonzalo
+- historiaVecino: Soy un agricultor muy querido que necesita contar los canastos y granos de café rojos para llevar el registro exacto de la cosecha de mi finca.
+- vozVecino: ¡Hola! Ayúdame a contar los granos del cafetal.
+- mensajeExito: ¡Qué gran trabajo has hecho en el cafetal! Don Gonzalo está muy feliz porque contaste muy bien toda la cosecha de café.
+- datos rondas 1 consignaEs: Haz rebotar la pelota tantas veces como granos de café hay en esta ramita, contando en voz alta hasta llegar a cuatro.
+- datos rondas 1 palabrasIngles: uno
+- datos rondas 1 palabrasIngles: dos
+- datos rondas 1 palabrasIngles: tres
+- datos rondas 1 palabrasIngles: cuatro
+- datos rondas 1 pista: Mueve tu pelota despacio mientras cuentas uno, dos, tres y cuatro para encontrar la cantidad correcta.
+- datos rondas 1 opcionesVisuales 1 etiqueta: Dibujo de 2 granos
+- datos rondas 1 opcionesVisuales 2 etiqueta: Dibujo de 4 granos
+- datos rondas 1 opcionesVisuales 3 etiqueta: Dibujo de 6 granos
+- datos rondas 2 consignaEs: Mira la tarjeta de puntos de Don Gonzalo y toca el número que corresponde a esa misma cantidad de granos de café.
+- datos rondas 2 palabrasIngles: uno
+- datos rondas 2 palabrasIngles: dos
+- datos rondas 2 palabrasIngles: tres
+- datos rondas 2 palabrasIngles: cuatro
+- datos rondas 2 palabrasIngles: cinco
+- datos rondas 2 palabrasIngles: seis
+- datos rondas 2 pista: Cuenta los seis puntos de la tarjeta señalando uno por uno sin saltarte ninguno.
+- datos rondas 2 opcionesVisuales 1 etiqueta: Número 3
+- datos rondas 2 opcionesVisuales 2 etiqueta: Número 5
+- datos rondas 2 opcionesVisuales 3 etiqueta: Número 6
+- datos rondas 3 consignaEs: Don Gonzalo levantó los dedos de su mano para mostrarte cuántos canastos recolectó hoy, así que toca la imagen de los dedos que muestra exactamente siete.
+- datos rondas 3 palabrasIngles: uno
+- datos rondas 3 palabrasIngles: dos
+- datos rondas 3 palabrasIngles: tres
+- datos rondas 3 palabrasIngles: cuatro
+- datos rondas 3 palabrasIngles: cinco
+- datos rondas 3 palabrasIngles: seis
+- datos rondas 3 palabrasIngles: siete
+- datos rondas 3 pista: Cuenta todos los dedos extendidos de las dos manos hasta llegar al siete.
+- datos rondas 3 opcionesVisuales 1 etiqueta: Dibujo de 4 dedos
+- datos rondas 3 opcionesVisuales 2 etiqueta: Dibujo de 7 dedos
+- datos rondas 3 opcionesVisuales 3 etiqueta: Dibujo de 9 dedos
+- datos rondas 4 consignaEs: Ayuda a organizar la cosecha haciendo rebotar tu pelota para contar los ocho granos rojos recolectados en el canasto.
+- datos rondas 4 palabrasIngles: uno
+- datos rondas 4 palabrasIngles: dos
+- datos rondas 4 palabrasIngles: tres
+- datos rondas 4 palabrasIngles: cuatro
+- datos rondas 4 palabrasIngles: cinco
+- datos rondas 4 palabrasIngles: seis
+- datos rondas 4 palabrasIngles: siete
+- datos rondas 4 palabrasIngles: ocho
+- datos rondas 4 pista: Haz cada rebote suavemente mientras dices los números en orden hasta el ocho.
+- datos rondas 4 opcionesVisuales 1 etiqueta: Dibujo de 5 granos
+- datos rondas 4 opcionesVisuales 2 etiqueta: Dibujo de 8 granos
+- datos rondas 4 opcionesVisuales 3 etiqueta: Dibujo de 10 granos
+- datos rondas 5 consignaEs: Don Gonzalo ha llenado diez canastitos de café en la jornada, de modo que debes tocar el número que representa esa colección completa.
+- datos rondas 5 palabrasIngles: uno
+- datos rondas 5 palabrasIngles: dos
+- datos rondas 5 palabrasIngles: tres
+- datos rondas 5 palabrasIngles: cuatro
+- datos rondas 5 palabrasIngles: cinco
+- datos rondas 5 palabrasIngles: seis
+- datos rondas 5 palabrasIngles: siete
+- datos rondas 5 palabrasIngles: ocho
+- datos rondas 5 palabrasIngles: nueve
+- datos rondas 5 palabrasIngles: diez
+- datos rondas 5 pista: El número diez se forma uniendo el uno con el cero al final de la cuenta.
+- datos rondas 5 opcionesVisuales 1 etiqueta: Número 7
+- datos rondas 5 opcionesVisuales 2 etiqueta: Número 9
+- datos rondas 5 opcionesVisuales 3 etiqueta: Número 10
+
+### Misión [vuelo-mate-p0-transicion]
+- mundoId: matematicas
+- lugar: Hangar del Avioncito
+- vecino: Cuadrito Piloto
+- tema: U3 · Los números del 1 al 10
+- tituloCorto: Contemos del 1 al 5 volando
+- subtitulo: Cuenta los puntitos de cada aro y pasa por la cantidad que pide Cuadrito
+- historiaVecino: ¡Pasa tu avioncito por el aro con los puntitos!
+- vozVecino: ¡Hola! Despeguemos el avioncito por los aros.
+- mensajeExito: ¡Genial! Ganaste la calcomanía del Avioncito del Cuaderno.
+- datos escenarioEtiqueta: Periodo 1 · La escuela
+- datos titulo: Contemos del 1 al 5 volando
+- datos subtitulo: Cuenta los puntitos de cada aro y pasa por la cantidad que pide Cuadrito
+- datos gradoEtiqueta: Transición
+- datos area: matematicas
+- datos guia: cuadrito
+- datos focoPedagogico: Conteo visual 1 al 5
+- datos frases bienvenida texto: ¡Pasa tu avioncito por el aro con los puntitos!
+- datos frases aciertoAro 1 texto: ¡Muy bien! Contaste perfecto.
+- datos frases aciertoAro 2 texto: ¡Bravo! Pasaste por la cantidad exacta.
+- datos frases aciertoAro 3 texto: ¡Qué buen ojo! Sigamos volando.
+- datos frases otroAro 1 texto: Ese aro tenía {opcion}. Tranquilo, volvamos a contar juntos.
+- datos frases otroAro 2 texto: Ahí había {opcion}. Escucha de nuevo y busca los puntitos.
+- datos frases cierreMision texto: ¡Genial! Ganaste la calcomanía del Avioncito del Cuaderno.
+- datos frases etiquetaRepetir: Escuchar pregunta
+- datos frases pistaVuelo: Desliza el dedo para volar
+- datos preguntas 1 consigna texto: Pasa por el aro que tiene tres
+- datos preguntas 1 pistaReintento texto: Cuenta despacio los puntitos de cada aro.
+- datos preguntas 1 textoCorto: Busca tres
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: tres
+- datos preguntas 1 opciones 2 vozOpcion texto: uno
+- datos preguntas 1 opciones 3 vozOpcion texto: cinco
+- datos preguntas 2 consigna texto: Pasa por el aro que tiene dos
+- datos preguntas 2 pistaReintento texto: Cuenta despacio los puntitos de cada aro.
+- datos preguntas 2 textoCorto: Busca dos
+- datos preguntas 2 opciones 1 vozOpcion texto: cuatro
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 vozOpcion texto: dos
+- datos preguntas 2 opciones 3 vozOpcion texto: cinco
+- datos preguntas 3 consigna texto: Pasa por el aro que tiene cuatro
+- datos preguntas 3 pistaReintento texto: Cuenta despacio los puntitos de cada aro hasta cuatro.
+- datos preguntas 3 textoCorto: Busca cuatro
+- datos preguntas 3 opciones 1 vozOpcion texto: dos
+- datos preguntas 3 opciones 2 vozOpcion texto: uno
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 vozOpcion texto: cuatro
+- datos preguntas 4 consigna texto: Pasa por el aro que tiene uno
+- datos preguntas 4 pistaReintento texto: Cuenta los puntitos de cada aro y compara.
+- datos preguntas 4 textoCorto: Busca uno
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 vozOpcion texto: uno
+- datos preguntas 4 opciones 2 vozOpcion texto: tres
+- datos preguntas 4 opciones 3 vozOpcion texto: cuatro
+- datos preguntas 5 consigna texto: Pasa por el aro que tiene cinco
+- datos preguntas 5 pistaReintento texto: Cuenta los puntitos uno por uno hasta cinco.
+- datos preguntas 5 textoCorto: Busca cinco
+- datos preguntas 5 opciones 1 vozOpcion texto: dos
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 vozOpcion texto: cinco
+- datos preguntas 5 opciones 3 vozOpcion texto: tres
+
+### Misión [mat-transicion-bolos-contar-5]
+- mundoId: matematicas
+- lugar: Bolera del Parque
+- vecino: Cuadrito en la Bolera
+- tema: U3 · Los números del 1 al 10
+- tituloCorto: Bolos de puntitos
+- subtitulo: Lanza tu pelota en el patio y cuenta cuántos bolos cayeron.
+- historiaVecino: ¡Juguemos bolos y contemos los puntitos!
+- vozVecino: ¡Hola! Lanza la pelota y cuenta los bolos.
+- mensajeExito: ¡Lo lograste! Ganaste la calcomanía de Bolos del Recreo.
+- datos escenarioEtiqueta: Patio de la escuela
+- datos titulo: Bolos de puntitos
+- datos subtitulo: Lanza tu pelota en el patio y cuenta cuántos bolos cayeron.
+- datos gradoEtiqueta: Transición · Periodo 1
+- datos area: matematicas
+- datos guia: cuadrito
+- datos focoPedagogico: Conteo hasta 5 con puntitos
+- datos modoPregunta: caidos
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: ¡Juguemos bolos y contemos los puntitos!
+- datos frases consignaLanzar texto: Desliza tu pelota hacia arriba para tumbar bolos.
+- datos frases preguntaResultado texto: ¿Cuántos bolos cayeron? Toca la tarjeta igual.
+- datos frases animoContarDeNuevo 1 texto: ¡Buen intento! Contemos los bolos caídos uno por uno.
+- datos frases animoContarDeNuevo 2 texto: Casi. Cuenta despacio los bolos que brillan.
+- datos frases aciertoRespuesta 1 texto: ¡Muy bien! Cayeron {respuesta} bolos.
+- datos frases aciertoRespuesta 2 texto: ¡Eso es! Contaste {respuesta} puntitos súper bien.
+- datos frases aciertoRespuesta 3 texto: ¡Excelente! Fueron {respuesta} bolos.
+- datos frases cierreMision texto: ¡Lo lograste! Ganaste la calcomanía de Bolos del Recreo.
+- datos frases etiquetaRepetir: Repetir la pregunta
+- datos frases pistaLanzamiento: Desliza tu dedo para apuntar y suelta hacia arriba o toca Lanzar
+
+### Misión [mat-transicion-rally-puntitos-5]
+- mundoId: matematicas
+- lugar: Pista de Karts
+- vecino: Capitán Rally
+- tema: U3 · Los números del 1 al 10
+- tituloCorto: Rally de puntitos y figuras
+- subtitulo: Cruza bajo los puntitos o la figura correcta para ganar Turbo y subir al atajo elevado.
+- historiaVecino: ¡A correr!
+- vozVecino: ¡Hola! Sube al kart para correr el rally.
+- mensajeExito: ¡Meta! Ganaste Piloto del Cuaderno.
+- datos escenarioEtiqueta: Camino de la escuela
+- datos titulo: Rally de puntitos y figuras
+- datos subtitulo: Cruza bajo los puntitos o la figura correcta para ganar Turbo y subir al atajo elevado.
+- datos gradoEtiqueta: Transición · 5–6 años
+- datos area: matematicas
+- datos guia: cuadrito
+- datos focoPedagogico: Conteo visual hasta 5 y figuras básicas (banco aleatorio de 21)
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: ¡A correr!
+- datos frases aciertoNitro 3 texto: ¡A volar!
+- datos frases otroPortal 1 texto: {opcion}. ¡Otra vez!
+- datos frases otroPortal 2 texto: ¡Casi! {opcion}.
+- datos frases cierreMision texto: ¡Meta! Ganaste Piloto del Cuaderno.
+- datos frases etiquetaRepetir: Escuchar
+- datos frases pistaConduccion: Desliza tu dedo para girar en las curvas y pisa las flechas de velocidad
+- datos preguntas 1 consigna texto: Un puntito
+- datos preguntas 1 pistaReintento texto: Busca un puntito
+- datos preguntas 1 textoCorto: 1 puntito
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: uno
+- datos preguntas 1 opciones 2 vozOpcion texto: tres
+- datos preguntas 1 opciones 3 vozOpcion texto: cuatro
+- datos preguntas 2 consigna texto: Un puntito
+- datos preguntas 2 pistaReintento texto: Solo uno
+- datos preguntas 2 textoCorto: 1 puntito
+- datos preguntas 2 opciones 1 vozOpcion texto: dos
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 vozOpcion texto: uno
+- datos preguntas 2 opciones 3 vozOpcion texto: cinco
+- datos preguntas 3 consigna texto: Un puntito
+- datos preguntas 3 pistaReintento texto: Cuenta uno
+- datos preguntas 3 textoCorto: 1 puntito
+- datos preguntas 3 opciones 1 vozOpcion texto: cuatro
+- datos preguntas 3 opciones 2 vozOpcion texto: dos
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 vozOpcion texto: uno
+- datos preguntas 4 consigna texto: Dos puntitos
+- datos preguntas 4 pistaReintento texto: Cuenta dos puntitos
+- datos preguntas 4 textoCorto: 2 puntitos
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 vozOpcion texto: dos
+- datos preguntas 4 opciones 2 vozOpcion texto: cuatro
+- datos preguntas 4 opciones 3 vozOpcion texto: uno
+- datos preguntas 5 consigna texto: Dos puntitos
+- datos preguntas 5 pistaReintento texto: Busca dos puntitos
+- datos preguntas 5 textoCorto: 2 puntitos
+- datos preguntas 5 opciones 1 vozOpcion texto: tres
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 vozOpcion texto: dos
+- datos preguntas 5 opciones 3 vozOpcion texto: cinco
+- datos preguntas 6 consigna texto: Dos puntitos
+- datos preguntas 6 pistaReintento texto: Uno y dos
+- datos preguntas 6 textoCorto: 2 puntitos
+- datos preguntas 6 opciones 1 vozOpcion texto: uno
+- datos preguntas 6 opciones 2 vozOpcion texto: tres
+- datos preguntas 6 opciones 3: (es la correcta)
+- datos preguntas 6 opciones 3 vozOpcion texto: dos
+- datos preguntas 7 consigna texto: Tres puntitos
+- datos preguntas 7 pistaReintento texto: Cuenta tres puntitos
+- datos preguntas 7 textoCorto: 3 puntitos
+- datos preguntas 7 opciones 1 vozOpcion texto: dos
+- datos preguntas 7 opciones 2: (es la correcta)
+- datos preguntas 7 opciones 2 vozOpcion texto: tres
+- datos preguntas 7 opciones 3 vozOpcion texto: cinco
+- datos preguntas 8 consigna texto: Tres puntitos
+- datos preguntas 8 pistaReintento texto: Busca tres puntitos
+- datos preguntas 8 textoCorto: 3 puntitos
+- datos preguntas 8 opciones 1: (es la correcta)
+- datos preguntas 8 opciones 1 vozOpcion texto: tres
+- datos preguntas 8 opciones 2 vozOpcion texto: uno
+- datos preguntas 8 opciones 3 vozOpcion texto: cuatro
+- datos preguntas 9 consigna texto: Tres puntitos
+- datos preguntas 9 pistaReintento texto: Uno, dos y tres
+- datos preguntas 9 textoCorto: 3 puntitos
+- datos preguntas 9 opciones 1 vozOpcion texto: cuatro
+- datos preguntas 9 opciones 2 vozOpcion texto: dos
+- datos preguntas 9 opciones 3: (es la correcta)
+- datos preguntas 9 opciones 3 vozOpcion texto: tres
+- datos preguntas 10 consigna texto: Cuatro puntitos
+- datos preguntas 10 pistaReintento texto: Cuenta cuatro puntitos
+- datos preguntas 10 textoCorto: 4 puntitos
+- datos preguntas 10 opciones 1 vozOpcion texto: uno
+- datos preguntas 10 opciones 2 vozOpcion texto: tres
+- datos preguntas 10 opciones 3: (es la correcta)
+- datos preguntas 10 opciones 3 vozOpcion texto: cuatro
+- datos preguntas 11 consigna texto: Cuatro puntitos
+- datos preguntas 11 pistaReintento texto: Busca cuatro puntitos
+- datos preguntas 11 textoCorto: 4 puntitos
+- datos preguntas 11 opciones 1: (es la correcta)
+- datos preguntas 11 opciones 1 vozOpcion texto: cuatro
+- datos preguntas 11 opciones 2 vozOpcion texto: dos
+- datos preguntas 11 opciones 3 vozOpcion texto: cinco
+- datos preguntas 12 consigna texto: Cuatro puntitos
+- datos preguntas 12 pistaReintento texto: Cuenta despacio los puntitos de cada arco
+- datos preguntas 12 textoCorto: 4 puntitos
+- datos preguntas 12 opciones 1 vozOpcion texto: cinco
+- datos preguntas 12 opciones 2: (es la correcta)
+- datos preguntas 12 opciones 2 vozOpcion texto: cuatro
+- datos preguntas 12 opciones 3 vozOpcion texto: tres
+- datos preguntas 13 consigna texto: Cinco puntitos
+- datos preguntas 13 pistaReintento texto: Cuenta cinco puntitos
+- datos preguntas 13 textoCorto: 5 puntitos
+- datos preguntas 13 opciones 1: (es la correcta)
+- datos preguntas 13 opciones 1 vozOpcion texto: cinco
+- datos preguntas 13 opciones 2 vozOpcion texto: dos
+- datos preguntas 13 opciones 3 vozOpcion texto: tres
+- datos preguntas 14 consigna texto: Cinco puntitos
+- datos preguntas 14 pistaReintento texto: Cuenta despacio los puntitos de cada arco
+- datos preguntas 14 textoCorto: 5 puntitos
+- datos preguntas 14 opciones 1 vozOpcion texto: cuatro
+- datos preguntas 14 opciones 2: (es la correcta)
+- datos preguntas 14 opciones 2 vozOpcion texto: cinco
+- datos preguntas 14 opciones 3 vozOpcion texto: uno
+- datos preguntas 15 consigna texto: Cinco puntitos
+- datos preguntas 15 pistaReintento texto: Cuenta todos los puntitos con calma
+- datos preguntas 15 textoCorto: 5 puntitos
+- datos preguntas 15 opciones 1 vozOpcion texto: tres
+- datos preguntas 15 opciones 2 vozOpcion texto: cuatro
+- datos preguntas 15 opciones 3: (es la correcta)
+- datos preguntas 15 opciones 3 vozOpcion texto: cinco
+- datos preguntas 16 consigna texto: Busca el círculo, redondito como una pelota
+- datos preguntas 16 pistaReintento texto: No tiene esquinas, es todo redondo
+- datos preguntas 16 textoCorto: Círculo
+- datos preguntas 16 opciones 1 etiqueta: Círculo
+- datos preguntas 16 opciones 1 formaGeometrica: circulo
+- datos preguntas 16 opciones 1: (es la correcta)
+- datos preguntas 16 opciones 1 vozOpcion texto: círculo
+- datos preguntas 16 opciones 2 etiqueta: Cuadrado
+- datos preguntas 16 opciones 2 formaGeometrica: cuadrado
+- datos preguntas 16 opciones 2 vozOpcion texto: cuadrado
+- datos preguntas 16 opciones 3 etiqueta: Triángulo
+- datos preguntas 16 opciones 3 formaGeometrica: triangulo
+- datos preguntas 16 opciones 3 vozOpcion texto: triángulo
+- datos preguntas 17 consigna texto: Busca el cuadrado, con cuatro lados iguales
+- datos preguntas 17 pistaReintento texto: Tiene cuatro esquinas igualitas
+- datos preguntas 17 textoCorto: Cuadrado
+- datos preguntas 17 opciones 1 etiqueta: Triángulo
+- datos preguntas 17 opciones 1 formaGeometrica: triangulo
+- datos preguntas 17 opciones 1 vozOpcion texto: triángulo
+- datos preguntas 17 opciones 2 etiqueta: Cuadrado
+- datos preguntas 17 opciones 2 formaGeometrica: cuadrado
+- datos preguntas 17 opciones 2: (es la correcta)
+- datos preguntas 17 opciones 2 vozOpcion texto: cuadrado
+- datos preguntas 17 opciones 3 etiqueta: Círculo
+- datos preguntas 17 opciones 3 formaGeometrica: circulo
+- datos preguntas 17 opciones 3 vozOpcion texto: círculo
+- datos preguntas 18 consigna texto: Busca el triángulo, con tres puntas
+- datos preguntas 18 pistaReintento texto: Parece una montaña con tres lados
+- datos preguntas 18 textoCorto: Triángulo
+- datos preguntas 18 opciones 1 etiqueta: Cuadrado
+- datos preguntas 18 opciones 1 formaGeometrica: cuadrado
+- datos preguntas 18 opciones 1 vozOpcion texto: cuadrado
+- datos preguntas 18 opciones 2 etiqueta: Círculo
+- datos preguntas 18 opciones 2 formaGeometrica: circulo
+- datos preguntas 18 opciones 2 vozOpcion texto: círculo
+- datos preguntas 18 opciones 3 etiqueta: Triángulo
+- datos preguntas 18 opciones 3 formaGeometrica: triangulo
+- datos preguntas 18 opciones 3: (es la correcta)
+- datos preguntas 18 opciones 3 vozOpcion texto: triángulo
+- datos preguntas 19 consigna texto: Busca el rectángulo, largo como un cuaderno
+- datos preguntas 19 pistaReintento texto: Tiene dos lados largos y dos cortos
+- datos preguntas 19 textoCorto: Rectángulo
+- datos preguntas 19 opciones 1 etiqueta: Rectángulo
+- datos preguntas 19 opciones 1 formaGeometrica: rectangulo
+- datos preguntas 19 opciones 1: (es la correcta)
+- datos preguntas 19 opciones 1 vozOpcion texto: rectángulo
+- datos preguntas 19 opciones 2 etiqueta: Círculo
+- datos preguntas 19 opciones 2 formaGeometrica: circulo
+- datos preguntas 19 opciones 2 vozOpcion texto: círculo
+- datos preguntas 19 opciones 3 etiqueta: Triángulo
+- datos preguntas 19 opciones 3 formaGeometrica: triangulo
+- datos preguntas 19 opciones 3 vozOpcion texto: triángulo
+- datos preguntas 20 consigna texto: Pasa por el círculo, como una rueda
+- datos preguntas 20 pistaReintento texto: El que rueda sin esquinas
+- datos preguntas 20 textoCorto: Círculo
+- datos preguntas 20 opciones 1 etiqueta: Rectángulo
+- datos preguntas 20 opciones 1 formaGeometrica: rectangulo
+- datos preguntas 20 opciones 1 vozOpcion texto: rectángulo
+- datos preguntas 20 opciones 2 etiqueta: Círculo
+- datos preguntas 20 opciones 2 formaGeometrica: circulo
+- datos preguntas 20 opciones 2: (es la correcta)
+- datos preguntas 20 opciones 2 vozOpcion texto: círculo
+- datos preguntas 20 opciones 3 etiqueta: Cuadrado
+- datos preguntas 20 opciones 3 formaGeometrica: cuadrado
+- datos preguntas 20 opciones 3 vozOpcion texto: cuadrado
+- datos preguntas 21 consigna texto: Elige el triángulo, como el techo de una casita
+- datos preguntas 21 pistaReintento texto: Cuenta tres lados rectos
+- datos preguntas 21 textoCorto: Triángulo
+- datos preguntas 21 opciones 1 etiqueta: Triángulo
+- datos preguntas 21 opciones 1 formaGeometrica: triangulo
+- datos preguntas 21 opciones 1: (es la correcta)
+- datos preguntas 21 opciones 1 vozOpcion texto: triángulo
+- datos preguntas 21 opciones 2 etiqueta: Rectángulo
+- datos preguntas 21 opciones 2 formaGeometrica: rectangulo
+- datos preguntas 21 opciones 2 vozOpcion texto: rectángulo
+- datos preguntas 21 opciones 3 etiqueta: Círculo
+- datos preguntas 21 opciones 3 formaGeometrica: circulo
+- datos preguntas 21 opciones 3 vozOpcion texto: círculo
+
+### Preguntas del repaso
+- [numeros/numer-1] ¿Dónde hay tres balones? CORRECTA: (dibujo: Tres balones). Otras: (dibujo: Dos balones); (dibujo: Cuatro balones). Pista: Toca cada balón una sola vez. Explica: Contamos uno, dos, tres.
+- [numeros/numer-2] ¿Dónde hay cuatro patos? CORRECTA: (dibujo: Cuatro patos). Otras: (dibujo: Cinco patos); (dibujo: Tres patos). Pista: Cuenta despacio tocando cada uno. Explica: El último número que dices es cuatro.
+- [numeros/numer-3] ¿Cuál muestra cinco dedos? CORRECTA: (dibujo: La mano abierta). Otras: (dibujo: Dos dedos); (dibujo: Un dedo). Pista: Cuenta los dedos de cada dibujo. Explica: Una mano abierta tiene cinco dedos.
+- [numeros/numer-4] ¿Cuántas manzanas hay? Elige la mano. CORRECTA: (dibujo: Dos dedos). Otras: (dibujo: Un dedo); (dibujo: Cinco dedos). Pista: Cuenta las manzanas y luego los dedos. Explica: Hay dos manzanas y dos dedos.
+- [numeros/numer-5] ¿Dónde hay siete dedos? CORRECTA: (dibujo: Siete dedos). Otras: (dibujo: Seis dedos); (dibujo: Diez dedos). Pista: Cuenta una mano y sigue contando. Explica: Cinco y dos más son siete.
+- [numeros/numer-6] Une los grupos con igual cantidad. Un sol = Un dedo; Dos ojos = Dos dedos; Cinco dedos = Otra mano abierta. Pista: Cuenta cada grupo antes de unir. Explica: Cada pareja tiene la misma cantidad.
+- [numeros/numer-7] ¿Cuál muestra el número diez? CORRECTA: (dibujo: El número diez). Otras: (dibujo: El número cien); (dibujo: Un dedo). Pista: Son las dos manos abiertas. Explica: El dibujo del diez nombra diez cosas.
+- [numeros/numer-8] ¿Cuántos dedos muestran seis? CORRECTA: (dibujo: Una mano y un dedo). Otras: (dibujo: Una mano y dos dedos); (dibujo: Dos manos). Pista: Cuenta una mano y sigue hasta seis. Explica: Cinco y uno más son seis.
+
+## Matemáticas Transición, unidad 4: Formas que me rodean (periodo 2)
+
+Se espera que el niño: encuentra figuras en objetos de su casa y su salón arma una figura con piezas clasifica por forma
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u4] Busca en tu casa algo redondo y algo con cuatro esquinas. ¿Cuál de los dos rueda?
+
+### Palabras del repaso
+- formas/círculo: Forma redonda que no tiene puntas. Ejemplo: La moneda es un [círculo].
+- formas/cuadrado: Forma con cuatro lados del mismo tamaño. Ejemplo: Este [cuadrado] es azul.
+- formas/triángulo: Forma con tres lados y tres puntas. Ejemplo: Pintamos un [triángulo].
+- formas/rectángulo: Forma alargada de cuatro puntas. Ejemplo: El billete es un [rectángulo].
+- formas/reloj redondo: Aparato de forma circular que dice la hora. Ejemplo: El [reloj redondo] suena.
+- formas/ventana: Hueco en la pared para mirar afuera. Ejemplo: Abro la [ventana].
+- formas/pizza: Comida redonda que se parte en porciones. Ejemplo: Comemos [pizza].
+- formas/puerta: Sirve para entrar y salir de un lugar. Ejemplo: Cierro la [puerta].
+- formas/rueda: Parte redonda que gira y hace andar. Ejemplo: El carro tiene una [rueda].
+- formas/caja: Objeto con tapa para guardar cosas. Ejemplo: Guardo en la [caja].
+
+### Misión [transicion-n2-mat-formas-que-me-rodean]
+- mundoId: matematicas
+- lugar: parque principal de Los Patios
+- vecino: Doña Rosita
+- tema: U4 · Formas que me rodean
+- tituloCorto: Las formas del parque
+- subtitulo: Parque principal de Los Patios · Doña Rosita
+- historiaVecino: Soy la arbolera del parque que cuida los kioscos y bancas, y quiero arreglar los letreros decorativos buscando figuras geométricas en las cosas que nos rodean.
+- vozVecino: ¡Hola! Busquemos las formas bonitas de nuestro parque.
+- mensajeExito: ¡Excelente apreciación espacial! Has ayudado a Doña Rosita a identificar todas las formas geométricas del parque principal.
+- tipoMinijuego: emparejar
+- datos retos 1 consigna: Ayuda a Doña Rosita a unir cada figura geométrica con el objeto del parque que tiene la misma forma.
+- datos retos 1 parejas 1 etiquetaIzq: Círculo
+- datos retos 1 parejas 1 etiquetaDer: Rueda redonda
+- datos retos 1 parejas 2 etiquetaIzq: Cuadrado
+- datos retos 1 parejas 2 etiquetaDer: Ladrillo cuadrado
+- datos retos 1 parejas 2 iconoDer: ladrillo
+- datos retos 1 parejas 3 etiquetaIzq: Triángulo
+- datos retos 1 parejas 3 etiquetaDer: Montaña de tres puntas
+- datos retos 1 pista: Recuerda que el círculo es redondo, el cuadrado tiene cuatro lados iguales y el triángulo tiene tres puntas.
+- datos retos 2 consigna: Une cada figura con el objeto que le corresponde en el kiosco del parque.
+- datos retos 2 parejas 1 etiquetaIzq: Círculo
+- datos retos 2 parejas 1 etiquetaDer: Pelota redonda
+- datos retos 2 parejas 2 etiquetaIzq: Cuadrado
+- datos retos 2 parejas 2 etiquetaDer: Caja cuadrada
+- datos retos 2 parejas 3 etiquetaIzq: Rectángulo
+- datos retos 2 parejas 3 etiquetaDer: Libro alargado
+- datos retos 2 pista: El rectángulo tiene dos lados más largos y dos más cortos, como la portada de un libro.
+- datos retos 3 consigna: Observa los letreros y techos del parque y une cada figura con su objeto.
+- datos retos 3 parejas 1 etiquetaIzq: Rectángulo
+- datos retos 3 parejas 1 etiquetaDer: Letrero del parque
+- datos retos 3 parejas 2 etiquetaIzq: Triángulo
+- datos retos 3 parejas 2 etiquetaDer: Techo de la casita
+- datos retos 3 parejas 2 iconoDer: casa
+- datos retos 3 parejas 3 etiquetaIzq: Círculo
+- datos retos 3 parejas 3 etiquetaDer: Sol redondo
+- datos retos 3 pista: Mira el techo puntiagudo de la casita, el sol redondo y el letrero alargado.
+- datos retos 4 consigna: Doña Rosita decora el parque: une cada forma con el objeto que se le parece.
+- datos retos 4 parejas 1 etiquetaIzq: Rectángulo
+- datos retos 4 parejas 1 etiquetaDer: Puerta del kiosco
+- datos retos 4 parejas 2 etiquetaIzq: Cuadrado
+- datos retos 4 parejas 2 etiquetaDer: Panela cuadrada
+- datos retos 4 parejas 2 iconoDer: panela
+- datos retos 4 parejas 3 etiquetaIzq: Círculo
+- datos retos 4 parejas 3 etiquetaDer: Arepa redonda
+- datos retos 4 parejas 3 iconoDer: arepa
+- datos retos 4 pista: La puerta es un rectángulo alto, la panela es cuadrada y la arepa es redondita.
+- datos retos 5 consigna: Une los objetos que ruedan entre sí y los objetos con esquinas entre sí.
+- datos retos 5 parejas 1 etiquetaIzq: Rueda que rueda
+- datos retos 5 parejas 1 etiquetaDer: Pelota que rueda
+- datos retos 5 parejas 2 etiquetaIzq: Caja con esquinas
+- datos retos 5 parejas 2 etiquetaDer: Ladrillo con esquinas
+- datos retos 5 parejas 2 iconoDer: ladrillo
+- datos retos 5 parejas 3 etiquetaIzq: Triángulo
+- datos retos 5 parejas 3 etiquetaDer: Pico de montaña
+- datos retos 5 pista: Piensa cuáles objetos ruedan suavemente sin esquinas y cuáles tienen esquinas firmes.
+
+### Misión [pesca-valle-conteo-transicion]
+- mundoId: matematicas
+- lugar: Muelle del Río Pamplonita
+- vecino: Don Pescador
+- tema: U4 · Formas que me rodean
+- tituloCorto: Pesca de Puntitos y Formas
+- subtitulo: Cuenta los puntitos o reconoce la forma geométrica y lanza tu anzuelo al pez correcto.
+- historiaVecino: ¡Escucha la pista y pesca el pez correcto!
+- vozVecino: ¡Hola! Lanza la caña y pesca en el río.
+- mensajeExito: ¡Canasta llena! Ganaste tu calcomanía de pez.
+- datos escenarioEtiqueta: Río del Valle
+- datos titulo: Pesca de Puntitos y Formas
+- datos subtitulo: Cuenta los puntitos o reconoce la forma geométrica y lanza tu anzuelo al pez correcto.
+- datos gradoEtiqueta: Transición (5–6 años)
+- datos area: matematicas
+- datos guia: cuadrito
+- datos focoPedagogico: Conteo visual del 1 al 5 y figuras geométricas básicas sin lectura obligatoria
+- datos premioAcierto: gota
+- datos frases bienvenida texto: ¡Escucha la pista y pesca el pez correcto!
+- datos frases aciertoPez 1 texto: ¡Qué gran pesca! Ese pez saltó a tu canasta.
+- datos frases aciertoPez 2 texto: ¡Muy bien! Contaste con mucho ojo.
+- datos frases aciertoPez 3 texto: ¡Bravísimo! Tu pelota celebra cada pez.
+- datos frases otroPez 1 texto: Ese pez era {opcion}. ¡Intenta de nuevo!
+- datos frases otroPez 2 texto: Atrapaste {opcion}. ¡Escucha la pista y lanza otra vez!
+- datos frases cierreMision texto: ¡Canasta llena! Ganaste tu calcomanía de pez.
+- datos frases etiquetaRepetir: Escuchar de nuevo
+- datos frases pistaPesca: Desliza tu dedo o toca el río para apuntar · Pulsa Lanzar y jala cuando pique
+- datos preguntas 1 consigna texto: Pesca el pez que tiene tres puntitos.
+- datos preguntas 1 pistaReintento texto: Cuenta despacio los puntitos de cada pez.
+- datos preguntas 1 textoCorto: 3 puntitos
+- datos preguntas 1 pistaVisual: Cuenta uno por uno
+- datos preguntas 1 opciones 1 etiqueta: tres
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: tres puntitos
+- datos preguntas 1 opciones 2 etiqueta: uno
+- datos preguntas 1 opciones 2 vozOpcion texto: un puntito
+- datos preguntas 1 opciones 3 etiqueta: cinco
+- datos preguntas 1 opciones 3 vozOpcion texto: cinco puntitos
+- datos preguntas 2 consigna texto: Pesca el pez con el círculo redondo.
+- datos preguntas 2 pistaReintento texto: Busca la figura que no tiene esquinas y puede rodar.
+- datos preguntas 2 textoCorto: Círculo
+- datos preguntas 2 pistaVisual: Redondo sin esquinas
+- datos preguntas 2 opciones 1 etiqueta: cuadrado
+- datos preguntas 2 opciones 1 formaGeometrica: cuadrado
+- datos preguntas 2 opciones 1 vozOpcion texto: un cuadrado
+- datos preguntas 2 opciones 2 etiqueta: círculo
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 formaGeometrica: circulo
+- datos preguntas 2 opciones 2 vozOpcion texto: un círculo
+- datos preguntas 2 opciones 3 etiqueta: triángulo
+- datos preguntas 2 opciones 3 formaGeometrica: triangulo
+- datos preguntas 2 opciones 3 vozOpcion texto: un triángulo
+- datos preguntas 3 consigna texto: Pesca el pez que tiene cinco puntitos.
+- datos preguntas 3 pistaReintento texto: Cuenta con calma todos los puntitos de cada pez.
+- datos preguntas 3 textoCorto: 5 puntitos
+- datos preguntas 3 pistaVisual: Cuenta uno por uno
+- datos preguntas 3 opciones 1 etiqueta: dos
+- datos preguntas 3 opciones 1 vozOpcion texto: dos puntitos
+- datos preguntas 3 opciones 2 etiqueta: cuatro
+- datos preguntas 3 opciones 2 vozOpcion texto: cuatro puntitos
+- datos preguntas 3 opciones 3 etiqueta: cinco
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 vozOpcion texto: cinco puntitos
+- datos preguntas 4 consigna texto: Pesca el pez que tiene un triángulo.
+- datos preguntas 4 pistaReintento texto: Busca la figura con tres puntas como un techo.
+- datos preguntas 4 textoCorto: Triángulo
+- datos preguntas 4 pistaVisual: Tres puntas como un techo
+- datos preguntas 4 opciones 1 etiqueta: triángulo
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 formaGeometrica: triangulo
+- datos preguntas 4 opciones 1 vozOpcion texto: un triángulo
+- datos preguntas 4 opciones 2 etiqueta: círculo
+- datos preguntas 4 opciones 2 formaGeometrica: circulo
+- datos preguntas 4 opciones 2 vozOpcion texto: un círculo
+- datos preguntas 4 opciones 3 etiqueta: rectángulo
+- datos preguntas 4 opciones 3 formaGeometrica: rectangulo
+- datos preguntas 4 opciones 3 vozOpcion texto: un rectángulo
+- datos preguntas 5 consigna texto: Pesca el pez que tiene dos puntitos.
+- datos preguntas 5 pistaReintento texto: Cuenta uno por uno los puntitos de cada pez.
+- datos preguntas 5 textoCorto: 2 puntitos
+- datos preguntas 5 pistaVisual: Cuenta uno por uno
+- datos preguntas 5 opciones 1 etiqueta: cuatro
+- datos preguntas 5 opciones 1 vozOpcion texto: cuatro puntitos
+- datos preguntas 5 opciones 2 etiqueta: dos
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 vozOpcion texto: dos puntitos
+- datos preguntas 5 opciones 3 etiqueta: uno
+- datos preguntas 5 opciones 3 vozOpcion texto: un puntito
+- datos preguntas 6 consigna texto: Pesca el pez que lleva un cuadrado.
+- datos preguntas 6 pistaReintento texto: Mira sus cuatro lados: todos son igualitos.
+- datos preguntas 6 textoCorto: Cuadrado
+- datos preguntas 6 pistaVisual: Cuatro lados igualitos
+- datos preguntas 6 opciones 1 etiqueta: círculo
+- datos preguntas 6 opciones 1 formaGeometrica: circulo
+- datos preguntas 6 opciones 1 vozOpcion texto: un círculo
+- datos preguntas 6 opciones 2 etiqueta: triángulo
+- datos preguntas 6 opciones 2 formaGeometrica: triangulo
+- datos preguntas 6 opciones 2 vozOpcion texto: un triángulo
+- datos preguntas 6 opciones 3 etiqueta: cuadrado
+- datos preguntas 6 opciones 3: (es la correcta)
+- datos preguntas 6 opciones 3 formaGeometrica: cuadrado
+- datos preguntas 6 opciones 3 vozOpcion texto: un cuadrado
+- datos preguntas 7 consigna texto: Pesca el pez que tiene cuatro puntitos.
+- datos preguntas 7 pistaReintento texto: Cuenta despacio los puntitos de cada pez uno por uno.
+- datos preguntas 7 textoCorto: 4 puntitos
+- datos preguntas 7 pistaVisual: Cuenta uno por uno
+- datos preguntas 7 opciones 1 etiqueta: cuatro
+- datos preguntas 7 opciones 1: (es la correcta)
+- datos preguntas 7 opciones 1 vozOpcion texto: cuatro puntitos
+- datos preguntas 7 opciones 2 etiqueta: dos
+- datos preguntas 7 opciones 2 vozOpcion texto: dos puntitos
+- datos preguntas 7 opciones 3 etiqueta: tres
+- datos preguntas 7 opciones 3 vozOpcion texto: tres puntitos
+- datos preguntas 8 consigna texto: Pesca el pez que tiene un puntito.
+- datos preguntas 8 pistaReintento texto: Cuenta los puntitos de cada pez con calma.
+- datos preguntas 8 textoCorto: 1 puntito
+- datos preguntas 8 pistaVisual: Cuenta con calma
+- datos preguntas 8 opciones 1 etiqueta: tres
+- datos preguntas 8 opciones 1 vozOpcion texto: tres puntitos
+- datos preguntas 8 opciones 2 etiqueta: uno
+- datos preguntas 8 opciones 2: (es la correcta)
+- datos preguntas 8 opciones 2 vozOpcion texto: un puntito
+- datos preguntas 8 opciones 3 etiqueta: cinco
+- datos preguntas 8 opciones 3 vozOpcion texto: cinco puntitos
+- datos preguntas 9 consigna texto: Pesca el pez con el rectángulo alargado.
+- datos preguntas 9 pistaReintento texto: Tiene dos lados largos y dos lados cortos.
+- datos preguntas 9 textoCorto: Rectángulo
+- datos preguntas 9 pistaVisual: Alargado como un cuaderno
+- datos preguntas 9 opciones 1 etiqueta: rectángulo
+- datos preguntas 9 opciones 1: (es la correcta)
+- datos preguntas 9 opciones 1 formaGeometrica: rectangulo
+- datos preguntas 9 opciones 1 vozOpcion texto: un rectángulo
+- datos preguntas 9 opciones 2 etiqueta: círculo
+- datos preguntas 9 opciones 2 formaGeometrica: circulo
+- datos preguntas 9 opciones 2 vozOpcion texto: un círculo
+- datos preguntas 9 opciones 3 etiqueta: triángulo
+- datos preguntas 9 opciones 3 formaGeometrica: triangulo
+- datos preguntas 9 opciones 3 vozOpcion texto: un triángulo
+- datos preguntas 10 consigna texto: Tienes dos puntitos y llega uno más. ¿Cuántos hay?
+- datos preguntas 10 pistaReintento texto: Cuenta dos dedos y levanta un dedo más.
+- datos preguntas 10 textoCorto: 2 + 1 puntitos
+- datos preguntas 10 pistaVisual: Cuenta dos y suma uno
+- datos preguntas 10 opciones 1 etiqueta: dos
+- datos preguntas 10 opciones 1 vozOpcion texto: dos puntitos
+- datos preguntas 10 opciones 2 etiqueta: tres
+- datos preguntas 10 opciones 2: (es la correcta)
+- datos preguntas 10 opciones 2 vozOpcion texto: tres puntitos
+- datos preguntas 10 opciones 3 etiqueta: cinco
+- datos preguntas 10 opciones 3 vozOpcion texto: cinco puntitos
+- datos preguntas 11 consigna texto: Tienes dos puntitos y sumas dos más. ¿Cuántos hay?
+- datos preguntas 11 pistaReintento texto: Junta dos dedos y otros dos, luego cuenta todos.
+- datos preguntas 11 textoCorto: 2 + 2 puntitos
+- datos preguntas 11 pistaVisual: Dos y dos juntitos
+- datos preguntas 11 opciones 1 etiqueta: uno
+- datos preguntas 11 opciones 1 vozOpcion texto: un puntito
+- datos preguntas 11 opciones 2 etiqueta: tres
+- datos preguntas 11 opciones 2 vozOpcion texto: tres puntitos
+- datos preguntas 11 opciones 3 etiqueta: cuatro
+- datos preguntas 11 opciones 3: (es la correcta)
+- datos preguntas 11 opciones 3 vozOpcion texto: cuatro puntitos
+- datos preguntas 12 consigna texto: Tienes cuatro puntitos y llega uno más. ¿Cuántos hay?
+- datos preguntas 12 pistaReintento texto: Cuenta cuatro y da un saltico más en tus dedos.
+- datos preguntas 12 textoCorto: 4 + 1 puntitos
+- datos preguntas 12 pistaVisual: Cuatro más uno
+- datos preguntas 12 opciones 1 etiqueta: cinco
+- datos preguntas 12 opciones 1: (es la correcta)
+- datos preguntas 12 opciones 1 vozOpcion texto: cinco puntitos
+- datos preguntas 12 opciones 2 etiqueta: tres
+- datos preguntas 12 opciones 2 vozOpcion texto: tres puntitos
+- datos preguntas 12 opciones 3 etiqueta: dos
+- datos preguntas 12 opciones 3 vozOpcion texto: dos puntitos
+
+### Preguntas del repaso
+- [formas/forma-1] ¿Cuál tiene forma de círculo? CORRECTA: (dibujo: La moneda). Otras: (dibujo: La puerta); (dibujo: La caja). Pista: Busca el borde sin puntas. Explica: La moneda es redonda.
+- [formas/forma-2] ¿Cuál tiene puntas como un triángulo? CORRECTA: (dibujo: La porción de pizza). Otras: (dibujo: La pelota); (dibujo: La llanta). Pista: Cuenta tres puntas. Explica: La porción de pizza tiene tres puntas.
+- [formas/forma-3] ¿Cuál puede rodar? CORRECTA: (dibujo: El balón). Otras: (dibujo: La caja); (dibujo: El libro). Pista: Piensa cuál no tiene puntas. Explica: El balón es redondo y rueda.
+- [formas/forma-4] ¿Cuál tiene forma de rectángulo? CORRECTA: (dibujo: La puerta). Otras: (dibujo: El balón); (dibujo: La galleta). Pista: Tiene dos lados largos y dos cortos. Explica: La puerta es un rectángulo.
+- [formas/forma-5] ¿Cuál es un cuadrado? CORRECTA: (dibujo: El cuadrado). Otras: (dibujo: El triángulo); (dibujo: El círculo). Pista: Cuatro lados igual de largos. Explica: El cuadrado tiene lados iguales.
+- [formas/forma-6] Une cada cosa con su forma. La pelota = El círculo; El regalo = El cuadrado; La porción de pizza = El triángulo. Pista: Pasa el dedo por el borde. Explica: Cada cosa tiene una de esas formas.
+- [formas/forma-7] ¿Qué usa el carro para rodar? CORRECTA: (dibujo: La rueda). Otras: (dibujo: La caja); (dibujo: La ventana). Pista: Es redonda y gira. Explica: La rueda gira porque es redonda.
+- [formas/forma-8] Une las cosas de forma parecida. El reloj = La moneda; La puerta = El billete; La caja = El regalo. Pista: Fíjate si tienen puntas o no. Explica: Tienen la misma forma.
+
+## Matemáticas Transición, unidad 5: Las familias del 10 al 100 (periodo 3)
+
+Se espera que el niño: cuenta en voz alta hasta 100, de uno en uno y de diez en diez reconoce que 11 a 19 son "diez y algo más" compara dos colecciones y dice dónde hay más o menos continúa un patrón de dos elementos
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u5] Junta 20 frijoles o tapas y haz montones de 10. ¿Cuántos montones salieron?
+
+### Palabras del repaso
+- familias/decena: Grupo de diez cosas juntas. Ejemplo: Una [decena] de dedos.
+- familias/diez: Número de los dedos de las dos manos. Ejemplo: Cuento [diez] dedos.
+- familias/once: Es diez y uno más. Ejemplo: [Once] es diez y uno.
+- familias/doce: Es diez y dos más. Ejemplo: [Doce] es diez y dos.
+- familias/trece: Es diez y tres más. Ejemplo: [Trece] es diez y tres.
+- familias/veinte: Son dos grupos de diez. Ejemplo: [Veinte] son dos dieces.
+- familias/cien: Son diez grupos de diez. Ejemplo: Conté hasta [cien].
+- comparar/más: Es una cantidad mayor que otra. Ejemplo: Aquí hay [más] globos.
+- comparar/menos: Es una cantidad que no alcanza a la otra. Ejemplo: Hay [menos] peras que manzanas.
+- comparar/igual: Es cuando dos grupos tienen la misma cantidad. Ejemplo: Hay [igual] de gatos y peces.
+- comparar/primero: Es el que va adelante de todos. Ejemplo: El perro va [primero].
+- comparar/segundo: Es el que va después del que encabeza. Ejemplo: El pato va de [segundo].
+- comparar/último: Es el que va al final de la fila. Ejemplo: La tortuga llega de [última].
+- comparar/patrón: Es algo que se repite en orden. Ejemplo: Rojo, azul es un [patrón].
+
+### Misión [transicion-n3-mat-familias-10-100]
+- mundoId: matematicas
+- lugar: Mercado de Pamplona
+- vecino: Don Gonzalo
+- tema: U5 · Las familias del 10 al 100
+- tituloCorto: Los bultos de la plaza
+- subtitulo: Mercado de Pamplona · Don Gonzalo
+- historiaVecino: Soy un campesino de la región que necesita organizar sus cosechas en paquetes de diez para llevarlas ordenadamente al mercado del pueblo.
+- vozVecino: ¡Hola! Contemos los bultos ordenados de la plaza.
+- mensajeExito: ¡Qué bien organizaste las decenas y los patrones! Don Gonzalo ya tiene listos todos sus bultos en el Mercado de Pamplona.
+- datos retos 1 consigna: Cuenta de diez en diez y toca el número que sigue justo después del treinta.
+- datos retos 1 opciones 2: (es la correcta)
+- datos retos 1 pista: Cuenta despacito de diez en diez desde diez y escucha cuál viene justo después de treinta.
+- datos retos 2 consigna: Don Gonzalo armó un atado de diez zanahorias y le quedaron tres sueltas. Toca el total.
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 pista: Empieza contando desde diez y suma las tres zanahorias sueltas una por una.
+- datos retos 3 consigna: Observa las canastas y toca la que tiene más cantidad de papas.
+- datos retos 3 opciones 1 etiqueta: Canasta muy llena
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Canasta mediana
+- datos retos 3 opciones 3 etiqueta: Canasta con poquitas
+- datos retos 3 pista: Compara con tus ojos cuál canasta está más llena que las demás.
+- datos retos 4 consigna: Mira la fila de canastos y toca cuál es el segundo de la hilera.
+- datos retos 4 opciones 1 etiqueta: El primero
+- datos retos 4 opciones 2 etiqueta: El segundo
+- datos retos 4 opciones 2: (es la correcta)
+- datos retos 4 opciones 3 etiqueta: El último
+- datos retos 4 pista: Cuenta desde el principio de la fila para ubicar el lugar que te piden.
+- datos retos 5 consigna: El patrón de la cerca repite atado, bulto, atado, bulto… Toca la figura que sigue.
+- datos retos 5 opciones 1 etiqueta: Atado de leña
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Bulto de papas
+- datos retos 5 opciones 3 etiqueta: Hoja verde
+- datos retos 5 pista: Repite el ritmo del patrón despacio y descubre qué objeto vuelve a comenzar.
+
+### Preguntas del repaso
+- [familias/famil-1] ¿Cuántos dedos hay en dos manos? CORRECTA: (dibujo: Diez). Otras: (dibujo: Un dedo); (dibujo: Cien). Pista: Cuenta una mano y sigue con la otra. Explica: Cinco y cinco son diez.
+- [familias/famil-2] ¿Cuál muestra once? CORRECTA: (dibujo: Diez y uno). Otras: (dibujo: Diez y dos); (dibujo: Diez y cinco). Pista: Once va justo después del diez. Explica: Once es un diez y un dedo.
+- [familias/famil-3] ¿Cuál muestra doce? CORRECTA: (dibujo: Diez y dos). Otras: (dibujo: Diez y uno); (dibujo: Dos dieces). Pista: Doce va dos pasos después del diez. Explica: Doce es un diez y dos dedos.
+- [familias/famil-4] ¿Cuál muestra trece? CORRECTA: (dibujo: Diez y tres). Otras: (dibujo: Diez y dos); (dibujo: Tres dedos). Pista: Cuenta tres pasos después del diez. Explica: Trece es diez, dos y uno.
+- [familias/famil-5] ¿Cuál muestra veinte? CORRECTA: (dibujo: Dos dieces). Otras: (dibujo: Un diez); (dibujo: Tres dieces). Pista: Cuenta: diez, y otro diez. Explica: Dos dieces son veinte.
+- [familias/famil-6] ¿Cuál muestra quince? CORRECTA: (dibujo: Diez y cinco). Otras: (dibujo: Diez y dos); (dibujo: Diez y uno). Pista: Busca un diez con una mano entera. Explica: Quince es un diez y cinco dedos.
+- [familias/famil-7] Diez, veinte… ¿cuál sigue? CORRECTA: (dibujo: Tres dieces). Otras: (dibujo: Un diez); (dibujo: Dos dieces). Pista: Se agrega otro diez. Explica: Después de veinte viene treinta.
+- [familias/famil-8] Une las cantidades iguales. Dos manos = Un diez; Diez dieces = Un cien; Dos dedos = Dos ojos. Pista: Piensa cuántas cosas nombra cada uno. Explica: Dos manos abiertas forman un diez.
+- [comparar/compa-1] ¿Dónde hay más globos? CORRECTA: (dibujo: Cuatro globos). Otras: (dibujo: Dos globos); (dibujo: Un globo). Pista: Pon uno con uno y mira cuál sobra. Explica: Cuatro globos son más que los otros.
+- [comparar/compa-2] ¿Dónde hay menos peces? CORRECTA: (dibujo: Un pez). Otras: (dibujo: Tres peces); (dibujo: Cinco peces). Pista: Busca el grupo más pequeño. Explica: Un pez es la menor cantidad.
+- [comparar/compa-3] ¿Dónde hay igual de perros y gatos? CORRECTA: (dibujo: Dos perros y dos gatos). Otras: (dibujo: Tres perros y un gato); (dibujo: Un perro y tres gatos). Pista: Junta cada perro con un gato. Explica: Dos perros y dos gatos.
+- [comparar/compa-4] Rojo, azul, rojo, azul… ¿qué sigue? CORRECTA: (dibujo: El rojo). Otras: (dibujo: El azul); (dibujo: El verde). Pista: Di los colores en voz alta. Explica: Después de azul vuelve el rojo.
+- [comparar/compa-5] ¿Quién va primero en la fila? CORRECTA: (dibujo: El caracol). Otras: (dibujo: La tortuga); (dibujo: El conejo). Pista: La fila empieza donde está la bandera. Explica: El caracol está junto a la bandera.
+- [comparar/compa-6] Une los grupos con igual cantidad. Una luna = Un sol; Dos cerezas = Dos pies; Tres personas = Tres libros. Pista: Cuenta cada grupo. Explica: Tienen la misma cantidad.
+- [comparar/compa-7] ¿Quién va de último? CORRECTA: (dibujo: El pato). Otras: (dibujo: El perro); (dibujo: El gato). Pista: Mira quién está más lejos de la bandera. Explica: El pato quedó al final de la fila.
+- [comparar/compa-8] ¿Quién va de segundo? CORRECTA: (dibujo: El ratón). Otras: (dibujo: El elefante); (dibujo: La hormiga). Pista: Cuenta desde la bandera: uno y dos. Explica: El ratón está después del elefante.
+
+## Matemáticas Transición, unidad 6: Juntar y quitar (periodo 3)
+
+Se espera que el niño: resuelve con objetos o dibujos situaciones de agregar y quitar explica cómo lo hizo reparte una colección en partes iguales con apoyo
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u6] Pon 5 cucharas en la mesa y tapa algunas con la mano. ¿Cuántas escondiste? Destápalas y cuenta.
+
+### Palabras del repaso
+- juntar/llegan: Vienen más a donde ya había otros. Ejemplo: [Llegan] dos pollitos más.
+- juntar/se van: Salen de donde estaban y quedan menos. Ejemplo: El pato [se va].
+- juntar/juntar: Poner cosas en un mismo grupo. Ejemplo: Voy a [juntar] dos manzanas.
+- juntar/tienda: Lugar donde se compran cosas. Ejemplo: Vamos a la [tienda].
+- juntar/huevos: Los ponen las gallinas y se comen. Ejemplo: La gallina puso [huevos].
+- juntar/pan: Comida de harina que se hornea. Ejemplo: Como [pan] al desayuno.
+- juntar/¿cuántos hay ahora?: Pregunta para saber la cantidad que queda al final. Ejemplo: Llegó otro: [¿cuántos hay ahora?]
+- repartir/repartir: Dar cosas una por una a cada persona. Ejemplo: Voy a [repartir] galletas.
+- repartir/igual: Cuando todos tienen la misma cantidad. Ejemplo: Cada niño recibe [igual].
+- repartir/galleta: Dulce de harina, casi siempre redondo. Ejemplo: Me comí una [galleta].
+- repartir/plato: Sirve para poner la comida. Ejemplo: El pan va en el [plato].
+- repartir/niño: Un muchacho pequeño como tú. Ejemplo: El [niño] come un banano.
+- repartir/niña: Una muchacha pequeña como tú. Ejemplo: La [niña] come una pera.
+- repartir/cuento: Historia que alguien cuenta. Ejemplo: Leo un [cuento] de un dragón.
+
+### Misión [transicion-n3-mat-juntar-quitar]
+- mundoId: matematicas
+- lugar: Parque Principal de Chinácota
+- vecino: Doña Rosalba
+- tema: U6 · Juntar y quitar
+- tituloCorto: La merienda del parque
+- subtitulo: Parque Principal de Chinácota · Doña Rosalba
+- historiaVecino: Soy una abuelita muy cariñosa que comparte galletas y frutas con los niños y las aves que visitan el parque del municipio.
+- vozVecino: ¡Hola! Juguemos a juntar y repartir la merienda.
+- mensajeExito: ¡Qué bien juntaste, quitaste y repartiste! Doña Rosalba y los amiguitos del Parque Principal de Chinácota disfrutan felices su merienda.
+- datos retos 1 consigna: En la banca hay tres palomitas y llegan dos más. Agrega las que llegaron para equilibrar la balanza.
+- datos retos 1 iconoIzquierda: pajaro
+- datos retos 1 nombreIzquierda: palomitas en total
+- datos retos 1 iconoDerecha: pajaro
+- datos retos 1 nombreDerecha: palomita
+- datos retos 1 pistaMenos: Todavía faltan palomitas; cuenta tres y agrega dos más.
+- datos retos 1 pistaMas: Pusiste de más; quita una palomita y vuelve a contar.
+- datos retos 2 consigna: Doña Rosalba sirvió seis galletas y una ardillita se llevó dos. Quita dos galletas para ver cuántas quedan.
+- datos retos 2 iconoIzquierda: arepa
+- datos retos 2 nombreIzquierda: galletas que quedan
+- datos retos 2 iconoDerecha: arepa
+- datos retos 2 nombreDerecha: galleta
+- datos retos 2 pistaMenos: Quitaste demasiadas; agrega una y cuenta cuántas quedan al quitar dos de seis.
+- datos retos 2 pistaMas: Todavía sobran galletas; quita hasta sacar solo las dos que se llevó la ardillita.
+- datos retos 3 consigna: En la canasta hay cuatro mangos dulces y la vecina regala tres más. Agrega los mangos regalados.
+- datos retos 3 iconoIzquierda: mango
+- datos retos 3 nombreIzquierda: mangos dulces
+- datos retos 3 iconoDerecha: mango
+- datos retos 3 nombreDerecha: mango
+- datos retos 3 pistaMenos: Faltan mangos; cuenta desde cuatro y agrega tres más.
+- datos retos 3 pistaMas: Hay demasiados mangos; quita alguno y cuenta con calma.
+- datos retos 4 consigna: Había ocho hojas sobre el pasto y el viento se llevó tres. Quita las tres hojas que volaron.
+- datos retos 4 nombreIzquierda: hojas en el pasto
+- datos retos 4 nombreDerecha: hoja
+- datos retos 4 pistaMenos: Quitaste demasiadas; vuelve a contar cuántas quedan si a ocho le quitas tres.
+- datos retos 4 pistaMas: Aún sobran hojas; quita una más hasta equilibrar.
+- datos retos 5 consigna: Doña Rosalba tiene cuatro arepitas para repartir por igual entre dos niños. Pon en tu plato las que le tocan a cada niño.
+- datos retos 5 iconoIzquierda: arepa
+- datos retos 5 nombreIzquierda: arepitas para un niño
+- datos retos 5 iconoDerecha: arepa
+- datos retos 5 nombreDerecha: arepita
+- datos retos 5 pistaMenos: Todavía falta alguna arepita para repartir cuatro por igual entre dos.
+- datos retos 5 pistaMas: Pusiste de más; reparte cuatro en dos partes iguales.
+
+### Preguntas del repaso
+- [juntar/junta-1] Dos huevos y uno más. ¿Cuántos? CORRECTA: (dibujo: Tres huevos). Otras: (dibujo: Dos huevos); (dibujo: Cuatro huevos). Pista: Junta todos y cuenta uno por uno. Explica: Dos y uno son tres.
+- [juntar/junta-2] Tres patos y llega otro. ¿Cuántos? CORRECTA: (dibujo: Cuatro patos). Otras: (dibujo: Tres patos); (dibujo: Dos patos). Pista: Muestra con dedos los que llegan. Explica: Tres y uno son cuatro.
+- [juntar/junta-3] Tres panes, comes uno. ¿Cuántos quedan? CORRECTA: (dibujo: Dos panes). Otras: (dibujo: Tres panes); (dibujo: Cuatro panes). Pista: Tapa el que te comiste. Explica: Tres menos uno son dos.
+- [juntar/junta-4] Tres peces y llegan dos. ¿Cuántos? CORRECTA: (dibujo: Cinco peces). Otras: (dibujo: Cuatro peces); (dibujo: Tres peces). Pista: Sigue contando desde los primeros. Explica: Tres y dos son cinco.
+- [juntar/junta-5] Une cada cuento con su cantidad. Uno y uno = Dos dedos; Dos y uno = Tres luces; Cinco y cinco = Diez. Pista: Junta con los dedos y cuenta. Explica: Cada cuento junta dos grupos.
+- [juntar/junta-6] Cinco manzanas y se van dos. ¿Cuántas? CORRECTA: (dibujo: Tres manzanas). Otras: (dibujo: Dos manzanas); (dibujo: Cinco manzanas). Pista: Tapa dos y cuenta las otras. Explica: Cinco menos dos son tres.
+- [juntar/junta-7] Dos carros y llegan dos. Elige. CORRECTA: (dibujo: Cuatro carros). Otras: (dibujo: Dos carros); (dibujo: Cinco carros). Pista: Levanta dedos por cada carro. Explica: Dos y dos son cuatro.
+- [juntar/junta-8] Une lo que pasa con su dibujo. Llega el bus = Suben niños; Vuela el pájaro = El nido solo; Compramos pan = La tienda. Pista: Piensa si vienen, salen o se compra. Explica: Cada dibujo muestra lo que pasa.
+- [repartir/repar-1] ¿Dónde cada niño tiene lo mismo? CORRECTA: (dibujo: Una galleta cada uno). Otras: (dibujo: Dos para el niño); (dibujo: Dos para la niña). Pista: Cuenta lo que hay junto a cada niño. Explica: Los dos tienen una galleta.
+- [repartir/repar-2] Dos galletas para dos niños. ¿Cuántas? CORRECTA: (dibujo: Una galleta). Otras: (dibujo: Dos galletas); (dibujo: Tres galletas). Pista: Da una a cada uno, por turnos. Explica: A cada uno le toca una.
+- [repartir/repar-3] Cuatro manzanas para dos. ¿Cuántas cada uno? CORRECTA: (dibujo: Dos manzanas). Otras: (dibujo: Cuatro manzanas); (dibujo: Una manzana). Pista: Una para ti, una para mí. Explica: Cuatro entre dos da dos.
+- [repartir/repar-4] Seis galletas para tres. ¿Cuántas cada uno? CORRECTA: (dibujo: Dos galletas). Otras: (dibujo: Tres galletas); (dibujo: Una galleta). Pista: Reparte de una en una en tres platos. Explica: Seis entre tres da dos.
+- [repartir/repar-5] Tres bananos para tres. ¿Cuántos cada uno? CORRECTA: (dibujo: Un banano). Otras: (dibujo: Tres bananos); (dibujo: Dos bananos). Pista: Entrega uno a cada persona. Explica: A cada uno le toca uno.
+- [repartir/repar-6] Une cada quien con lo suyo. El gato = La leche; El conejo = La zanahoria; El mico = El banano. Pista: Cada animal come una cosa distinta. Explica: A cada uno le damos lo suyo.
+- [repartir/repar-7] Ocho galletas para cuatro. ¿Cuántas cada uno? CORRECTA: (dibujo: Dos galletas). Otras: (dibujo: Cuatro galletas); (dibujo: Tres galletas). Pista: Da vueltas repartiendo hasta acabar. Explica: Ocho entre cuatro da dos.
+- [repartir/repar-8] Une cada reparto con su resultado. Dos panes, dos niños = Uno para cada uno; Seis peras, tres niños = Dos para cada uno; Diez, para dos niños = Cinco cada uno. Pista: Imagina los platos y reparte. Explica: En cada reparto todos reciben igual.
+
+## Matemáticas Transición, unidad 7: Medir y ordenar (periodo 4)
+
+Se espera que el niño: compara dos objetos por su longitud, peso o capacidad mide con una unidad del cuerpo y dice cuántas veces cabe ordena 3 a 5 objetos por tamaño
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u7] Mide la mesa con tus manos, una junto a otra. Luego que la mida un adulto. ¿Les dio igual?
+
+### Palabras del repaso
+- medir/largo: Que mide mucho de una punta a otra. Ejemplo: El tren es [largo].
+- medir/corto: Que mide poco de una punta a otra. Ejemplo: El gusano es [corto].
+- medir/alto: Que llega muy arriba. Ejemplo: El edificio es [alto].
+- medir/bajo: Que no llega muy arriba. Ejemplo: La flor es [baja].
+- medir/pesado: Que cuesta mucho levantarlo. Ejemplo: El elefante es [pesado].
+- medir/liviano: Que se levanta muy fácil. Ejemplo: La pluma es [liviana].
+- medir/lleno: Que no le cabe nada más. Ejemplo: El vaso está [lleno].
+- medir/vacío: Que no tiene nada adentro. Ejemplo: El nido está [vacío].
+- ordenar/paso: Lo que avanzas al mover un pie. Ejemplo: Di un [paso] largo.
+- ordenar/palma: La parte de la mano que mide la mesa. Ejemplo: Mido con mi [palma].
+- ordenar/cuerda: Hilo grueso y largo para amarrar. Ejemplo: Salto con la [cuerda] anudada.
+- ordenar/regla: Tira derecha con rayas para medir. Ejemplo: Uso la [regla] del colegio.
+- ordenar/menor: Lo que es más pequeño que otro. Ejemplo: El ratón es [menor] que el elefante.
+- ordenar/mayor: Lo que es más grande que otro. Ejemplo: El árbol es [mayor] que la flor.
+
+### Misión [transicion-n4-mat-medir-y-ordenar]
+- mundoId: matematicas
+- lugar: Mercado de Pamplona
+- vecino: Doña Carmen
+- tema: U7 · Medir y ordenar
+- tituloCorto: Medir y ordenar
+- subtitulo: Mercado de Pamplona · Doña Carmen
+- historiaVecino: Para que todas las familias reciban el peso exacto de sus alimentos, me gusta organizar las verduras por tamaño y usar la balanza en la plaza.
+- vozVecino: ¡Hola! Ayúdame a medir y ordenar estos objetos.
+- mensajeExito: ¡Excelente trabajo en el mercado! Ahora Doña Carmen puede pesar y ordenar los productos con mucha precisión para atender a todos los vecinos.
+- datos retos 1 consigna: La auyama grande pesa mucho: pesa igual que cuatro tomates. Pon tomates en tu plato hasta equilibrar la balanza.
+- datos retos 1 nombreIzquierda: auyama grande y pesada
+- datos retos 1 iconoDerecha: tomate
+- datos retos 1 nombreDerecha: tomate
+- datos retos 1 pistaMenos: La auyama sigue más pesada; pon otro tomate en tu plato.
+- datos retos 1 pistaMas: Tu plato bajó demasiado; quita un tomate para equilibrar.
+- datos retos 2 consigna: Esta piña pesa igual que tres guineos y ya hay uno en tu plato. Agrega guineos hasta equilibrar los dos platos.
+- datos retos 2 iconoIzquierda: pina
+- datos retos 2 nombreIzquierda: piña fresca
+- datos retos 2 nombreDerecha: guineo
+- datos retos 2 pistaMenos: La piña pesa más todavía; agrega otro guineo.
+- datos retos 2 pistaMas: Tu plato pesa más que la piña; quita un guineo.
+- datos retos 3 consigna: El bultico de café pesa igual que seis panelas, pero pusimos ocho y tu plato pesa de más. Quita panelas hasta equilibrar.
+- datos retos 3 nombreIzquierda: bultico de café
+- datos retos 3 iconoDerecha: panela
+- datos retos 3 nombreDerecha: panela
+- datos retos 3 pistaMenos: Ahora falta peso en tu plato; agrega una panela.
+- datos retos 3 pistaMas: Tu plato pesa demasiado; quita panelas hasta dejar seis.
+- datos retos 4 consigna: El balde lleno de agua pesa lo mismo que cinco mangos. Ya tienes dos en el plato, así que agrega hasta equilibrar.
+- datos retos 4 nombreIzquierda: balde lleno de agua
+- datos retos 4 iconoDerecha: mango
+- datos retos 4 nombreDerecha: mango
+- datos retos 4 pistaMenos: El balde lleno sigue más pesado; agrega más mangos.
+- datos retos 4 pistaMas: Pusiste demasiados mangos; quita uno para equilibrar.
+- datos retos 5 consigna: El racimo grande de uvas pesa lo mismo que siete arepas, pero pusimos nueve. Quita arepas hasta que la balanza quede derecha.
+- datos retos 5 iconoIzquierda: uva
+- datos retos 5 nombreIzquierda: racimo grande de uvas
+- datos retos 5 iconoDerecha: arepa
+- datos retos 5 nombreDerecha: arepa
+- datos retos 5 pistaMenos: Falta una arepa para igualar el peso del racimo.
+- datos retos 5 pistaMas: Tu plato está más pesado; quita arepas hasta dejar siete.
+
+### Preguntas del repaso
+- [medir/medir-1] ¿Cuál es el más pesado? CORRECTA: (dibujo: El elefante). Otras: (dibujo: El gato); (dibujo: La mariposa). Pista: Piensa cuál no podrías cargar. Explica: El elefante pesa muchísimo.
+- [medir/medir-2] ¿Cuál es el más liviano? CORRECTA: (dibujo: La pluma). Otras: (dibujo: El ladrillo); (dibujo: La maleta). Pista: Piensa cuál vuela si soplas. Explica: La pluma casi no pesa.
+- [medir/medir-3] ¿Cuál es el más alto? CORRECTA: (dibujo: La montaña). Otras: (dibujo: La casa); (dibujo: La flor). Pista: Mira hasta dónde llega cada uno. Explica: La montaña llega más arriba.
+- [medir/medir-4] ¿Cuál es el más largo? CORRECTA: (dibujo: El tren). Otras: (dibujo: El carro); (dibujo: La bicicleta). Pista: Piensa de punta a punta. Explica: El tren es muy largo.
+- [medir/medir-5] ¿Cuál es el más corto? CORRECTA: (dibujo: La hormiga). Otras: (dibujo: La culebra); (dibujo: El lagarto). Pista: Busca el que mide menos. Explica: La hormiga mide muy poquito.
+- [medir/medir-6] ¿Cuál está vacío? CORRECTA: (dibujo: El nido). Otras: (dibujo: El vaso de leche); (dibujo: El plato con sopa). Pista: Mira cuál no tiene nada adentro. Explica: Ese nido no tiene huevos.
+- [medir/medir-7] Une cada cosa con su contrario. Pesado = Liviano; Alto = Bajo; Grande = Pequeño. Pista: Compara siempre de a dos. Explica: Cada par es de cosas contrarias.
+- [medir/medir-8] Une las cosas que se parecen. El elefante = La ballena; La pluma = El globo; El tren = La culebra. Pista: Piensa si es pesado, liviano o largo. Explica: Van juntas por su medida.
+- [ordenar/orden-1] ¿Cuál sirve para medir con rayas? CORRECTA: (dibujo: La regla). Otras: (dibujo: La cuchara); (dibujo: El balón). Pista: Es derecha y tiene marcas. Explica: La regla tiene rayas para medir.
+- [ordenar/orden-2] ¿Con qué puedes medir la mesa? CORRECTA: (dibujo: Con la mano). Otras: (dibujo: Con la oreja); (dibujo: Con la boca). Pista: Piensa cuál puedes estirar sobre la mesa. Explica: La palma sirve para medir.
+- [ordenar/orden-3] ¿Con qué mides el salón caminando? CORRECTA: (dibujo: Con pasos). Otras: (dibujo: Con los ojos); (dibujo: Con la nariz). Pista: Piensa en lo que haces al andar. Explica: Los pasos miden distancias largas.
+- [ordenar/orden-4] ¿Cuál es el menor de todos? CORRECTA: (dibujo: El ratón). Otras: (dibujo: El caballo); (dibujo: La ballena). Pista: Busca el que cabe en tu mano. Explica: El ratón es el más pequeño.
+- [ordenar/orden-5] ¿Cuál es el mayor de todos? CORRECTA: (dibujo: La ballena). Otras: (dibujo: El conejo); (dibujo: La abeja). Pista: Busca el que no cabe en tu casa. Explica: La ballena es la más grande.
+- [ordenar/orden-6] ¿Qué fila va de menor a mayor? CORRECTA: (dibujo: Ratón, perro, elefante). Otras: (dibujo: Elefante, perro, ratón); (dibujo: Perro, ratón, elefante). Pista: Primero el más pequeño de todos. Explica: Ratón, perro y elefante van creciendo.
+- [ordenar/orden-7] La mesa mide tres palmas. Elige. CORRECTA: (dibujo: Tres palmas). Otras: (dibujo: Dos palmas); (dibujo: Cinco palmas). Pista: Cuenta una mano por cada vez. Explica: Tres palmas caben en la mesa.
+- [ordenar/orden-8] Une el pequeño con su grande. La mata = El árbol; El pollito = La gallina; La casa = El edificio. Pista: Piensa en la misma clase de cosa. Explica: Cada par va de menor a mayor.
+
+## Matemáticas Transición, unidad 8: El tiempo, patrones y datos (periodo 4)
+
+Se espera que el niño: ordena tres escenas de su día continúa patrones de tres elementos dice cuál grupo tiene más en un pictograma de objetos
+
+### Reto para hacer en casa
+- [casa/transicion/matematicas/u8] Haz una fila así: cuchara, vaso, cuchara, vaso. ¿Qué sigue? Sigue la fila hasta que no quepa.
+
+### Palabras del repaso
+- tiempo/antes: Lo que pasa primero que otra cosa. Ejemplo: [Antes] de comer, me lavo.
+- tiempo/ahora: Lo que está pasando en este momento. Ejemplo: [Ahora] estoy leyendo.
+- tiempo/después: Lo que pasa luego de otra cosa. Ejemplo: [Después] de comer, me cepillo.
+- tiempo/día: Cuando hay sol y luz afuera. Ejemplo: De [día] brilla el sol.
+- tiempo/noche: Cuando está oscuro y sale la luna. Ejemplo: De [noche] sale la luna.
+- tiempo/dormir: Descansar con los ojos cerrados. Ejemplo: Voy a [dormir] en mi cama.
+- tiempo/desayuno: La primera comida de la mañana. Ejemplo: En el [desayuno] como pan.
+- tiempo/calendario: Hoja donde se ven los días y meses. Ejemplo: Miro el [calendario].
+- tiempo/cien: Es diez veces diez. Ejemplo: Van [cien] días de clase.
+- patrones/patrón: Algo que se repite en el mismo orden. Ejemplo: Rojo, verde es un [patrón].
+- patrones/naranja: Fruta redonda para hacer jugo. Ejemplo: Como una [naranja].
+- patrones/mango: Fruta dulce y amarilla con una pepa grande. Ejemplo: Me gusta el [mango].
+- patrones/sandía: Fruta grande, verde por fuera y roja adentro. Ejemplo: Partí una [sandía].
+- patrones/banano: Fruta larga y amarilla que se pela. Ejemplo: El mico come [banano].
+- patrones/más votos: Lo que escogió más gente. Ejemplo: La manzana tiene [más votos].
+
+### Misión [transicion-n4-mat-tiempo-y-patrones]
+- mundoId: matematicas
+- lugar: Parque Santander de Cúcuta
+- vecino: Don José
+- tema: U8 · El tiempo, patrones y datos
+- tituloCorto: El tiempo, patrones y datos
+- subtitulo: Parque Santander de Cúcuta · Don José
+- historiaVecino: Cuido las palmeras e iguanas del parque revisando cada día las rutinas del calendario comunal.
+- vozVecino: ¡Hola! Sigamos patrones y momentos de nuestro día.
+- mensajeExito: ¡Lo has logrado magníficamente! Don José está feliz porque organizaste los datos y el tiempo del parque de forma impecable.
+- tipoMinijuego: ordenar
+- datos retos 1 consigna: Ordena la rutina del día desde que sale el sol: primero despertar, luego almorzar y al final dormir.
+- datos retos 1 itemsEnOrden 1 etiqueta: Despertar en la mañana
+- datos retos 1 itemsEnOrden 2 etiqueta: Almorzar al mediodía
+- datos retos 1 itemsEnOrden 3 etiqueta: Dormir en la noche
+- datos retos 1 pista: Empieza por la mañana cuando abres los ojos, sigue con el almuerzo y termina en la noche.
+- datos retos 2 consigna: Ordena tu día escolar paso a paso: amanece el sol, vas a la escuela, juegas en el parque y te vas a dormir.
+- datos retos 2 itemsEnOrden 1 etiqueta: Sale el sol
+- datos retos 2 itemsEnOrden 2 etiqueta: Ir a la escuela
+- datos retos 2 itemsEnOrden 3 etiqueta: Jugar en el parque
+- datos retos 2 itemsEnOrden 4 etiqueta: Ir a la cama
+- datos retos 2 pista: Piensa en lo que haces desde el amanecer hasta la hora de descansar en la cama.
+- datos retos 3 consigna: Arma el patrón que se repite en el sendero de Don José: flor, hoja, flor, hoja.
+- datos retos 3 itemsEnOrden 1 etiqueta: Flor
+- datos retos 3 itemsEnOrden 2 etiqueta: Hoja
+- datos retos 3 itemsEnOrden 3 etiqueta: Flor
+- datos retos 3 itemsEnOrden 4 etiqueta: Hoja
+- datos retos 3 pista: Alterna siempre una flor y una hoja sin poner dos iguales seguidos.
+- datos retos 4 consigna: Ordena los datos del pictograma de frutas desde la que tiene menos fichas hasta la que tiene más fichas.
+- datos retos 4 itemsEnOrden 1 etiqueta: Banano con 1 ficha
+- datos retos 4 itemsEnOrden 2 etiqueta: Guayaba con 2 fichas
+- datos retos 4 itemsEnOrden 3 etiqueta: Mango con 5 fichas
+- datos retos 4 pista: Pon primero la fruta con una ficha, luego la de dos fichas y al final el mango con cinco.
+- datos retos 5 consigna: Ordena la historia del arbolito del parque: primero la rama sin hojas, luego el árbol con flores y al final el árbol lleno de frutas.
+- datos retos 5 itemsEnOrden 1 etiqueta: Árbol antes de florecer
+- datos retos 5 itemsEnOrden 2 etiqueta: Árbol lleno de flores
+- datos retos 5 itemsEnOrden 3 etiqueta: Árbol con frutos maduros
+- datos retos 5 pista: Primero descansa la rama, luego nacen las flores y después llegan las deliciosas frutas.
+
+### Preguntas del repaso
+- [tiempo/tiemp-1] ¿Cuál se ve de noche? CORRECTA: (dibujo: La luna). Otras: (dibujo: El sol); (dibujo: El arcoíris). Pista: Sale cuando está oscuro. Explica: La luna se ve de noche.
+- [tiempo/tiemp-2] ¿Cuál nos alumbra de día? CORRECTA: (dibujo: El sol). Otras: (dibujo: La luna); (dibujo: La vela). Pista: Calienta mucho por la mañana. Explica: El sol brilla de día.
+- [tiempo/tiemp-3] ¿Qué haces al levantarte? CORRECTA: (dibujo: Desayunar). Otras: (dibujo: Dormir); (dibujo: Ver la luna). Pista: Pasa por la mañana, antes del colegio. Explica: Por la mañana desayunamos.
+- [tiempo/tiemp-4] ¿Qué haces justo antes de dormir? CORRECTA: (dibujo: Cepillarse). Otras: (dibujo: Ir al colegio); (dibujo: Desayunar). Pista: Piensa en algo de la noche. Explica: De noche te lavas los dientes.
+- [tiempo/tiemp-5] ¿Qué fila va en orden? CORRECTA: (dibujo: Desayuno, colegio, cama). Otras: (dibujo: Cama, colegio, desayuno); (dibujo: Colegio, cama, desayuno). Pista: Empieza por la mañana. Explica: Desayuno, colegio y al final dormir.
+- [tiempo/tiemp-6] ¿Dónde miras los días de clase? CORRECTA: (dibujo: El calendario). Otras: (dibujo: El reloj de arena); (dibujo: El teléfono). Pista: Tiene muchos cuadritos con números. Explica: El calendario muestra los días.
+- [tiempo/tiemp-7] Une cada cosa con su momento. De día = Jugar en el parque; De noche = Dormir; De mañana = Desayunar. Pista: Piensa cuándo lo haces o lo ves. Explica: Cada cosa va con su momento.
+- [tiempo/tiemp-8] Une lo de antes con lo siguiente. Mojar las manos = Enjabonarlas; Sembrar = Sale la flor; Huevo = Sale el pollito. Pista: Piensa qué se hace enseguida. Explica: Una cosa sigue a la otra.
+- [patrones/patro-1] Rojo, azul, amarillo, rojo, azul… ¿sigue? CORRECTA: (dibujo: El amarillo). Otras: (dibujo: El rojo); (dibujo: El azul). Pista: Di los tres colores otra vez. Explica: Después del azul va el amarillo.
+- [patrones/patro-2] Banano, banano, manzana, banano, banano… ¿sigue? CORRECTA: (dibujo: La manzana). Otras: (dibujo: El banano); (dibujo: La pera). Pista: Fíjate: dos iguales y luego otra. Explica: Tras dos bananos va manzana.
+- [patrones/patro-3] Perro, gato, pez, perro, gato… ¿sigue? CORRECTA: (dibujo: El pez). Otras: (dibujo: El perro); (dibujo: El gato). Pista: Repite la fila desde el comienzo. Explica: La fila es perro, gato, pez.
+- [patrones/patro-4] Verde, verde, naranja, verde, verde… ¿sigue? CORRECTA: (dibujo: El naranja). Otras: (dibujo: El verde); (dibujo: El morado). Pista: Cuenta cuántos verdes van juntos. Explica: Dos verdes y luego naranja.
+- [patrones/patro-5] ¿Cuál fruta tiene más votos? CORRECTA: (dibujo: El mango). Otras: (dibujo: La sandía); (dibujo: La naranja). Pista: Busca la fila más larga. Explica: Los mangos son cuatro, más que todas.
+- [patrones/patro-6] ¿Cuál fruta tiene menos votos? CORRECTA: (dibujo: La sandía). Otras: (dibujo: El banano); (dibujo: La naranja). Pista: Busca la fila más corta. Explica: Solo hay una sandía.
+- [patrones/patro-7] Une el comienzo con lo que sigue. Flor, hoja, flor = La hoja; Sol, luna, sol = La luna; Carro, bus, carro = El bus. Pista: Escucha la fila y repítela. Explica: Cada fila repite su orden.
+- [patrones/patro-8] ¿Cuáles tienen iguales votos? CORRECTA: (dibujo: Naranja y mango). Otras: (dibujo: Banano y sandía); (dibujo: Mango y banano). Pista: Pon uno con uno y compara. Explica: Tres naranjas y tres mangos.

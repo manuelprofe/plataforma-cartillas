@@ -5,8 +5,8 @@
  "gradoNombre": "Transición",
  "guia": "Renglón",
  "titulo": "El cuaderno de Renglón · Transición",
- "fuente": "Contenidos programáticos de Español · Versión 1 · 24 de noviembre de 2026",
- "proposito": "Que el niño disfrute el lenguaje oral y la literatura, juegue con los sonidos de las palabras y descubra que lo escrito dice algo. Como las Bases Curriculares proponen un currículo por experiencias y no por asignaturas, la cartilla no busca \"enseñar a leer\" en transición: no hay planas ni copia (decisión pedagógica de la cartilla); se escribe con grafías propias, como pide el DBA 10, y se celebra cada intento.",
+ "fuente": "Contenidos programáticos de Español · Versión 2 · 24 de diciembre de 2026",
+ "proposito": "Que el niño disfrute el lenguaje oral y la literatura, juegue con los sonidos de las palabras y descubra que lo escrito dice algo. Como las Bases Curriculares proponen un currículo por experiencias y no por asignaturas, la cartilla no busca \"enseñar a leer\" en transición: no hay planas ni copia, se escribe con grafías propias, como pide el DBA 10, y se celebra cada intento.",
  "dba": [
   {
    "id": "7",
@@ -26,11 +26,11 @@
   },
   {
    "id": "3",
-   "texto": "Propósito 1 de los DBA de transición: reconoce sus emociones (apoyo; ver el texto en el documento del MEN)."
+   "texto": "Identifica y valora las características corporales y emocionales en sí mismo y en los demás."
   },
   {
    "id": "6",
-   "texto": "Propósito 1 de los DBA de transición: escucha a los otros (apoyo; ver el texto en el documento del MEN)."
+   "texto": "Demuestra consideración y respeto al relacionarse con otros."
   }
  ],
  "ebc": "",
@@ -63,7 +63,13 @@
     "Se presenta en voz alta.",
     "Reconoce su nombre escrito entre otros."
    ],
-   "juegos": "di-brilla, memoria (foto y nombre), en el aula"
+   "actividades": "Decir en voz alta, unir parejas (foto y nombre), actividad en el aula",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "llama a sus compañeros por su nombre"
+   }
   },
   {
    "id": "u2",
@@ -85,7 +91,13 @@
    "desempenos": [
     "Asocia un sonido onomatopéyico con el objeto o animal que lo produce."
    ],
-   "juegos": "escucha-toca, escucha-atrapa, memoria (sonido y dibujo)"
+   "actividades": "Escuchar y tocar, escuchar y escoger, unir parejas (sonido y dibujo)",
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "dice qué siente cuando oye un sonido conocido"
+   }
   },
   {
    "id": "u3",
@@ -108,7 +120,13 @@
    "desempenos": [
     "Participa en rondas y aporta gestos o palabras propias."
    ],
-   "juegos": "di-brilla, en el aula (proyectar canciones)"
+   "actividades": "Decir en voz alta, actividad en el aula (proyectar canciones)",
+   "integral": {
+    "competencia": "Reconocimiento y valoración de la diversidad",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "comparte una canción o ronda que le enseñó su familia"
+   }
   },
   {
    "id": "u4",
@@ -129,7 +147,13 @@
     "Identifica dos palabras que riman.",
     "Completa una rima con una palabra."
    ],
-   "juegos": "escucha-atrapa, memoria (parejas que riman), di-brilla"
+   "actividades": "Escuchar y escoger, unir parejas (palabras que riman), decir en voz alta",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "juega con palabras sin burlarse de nadie"
+   }
   },
   {
    "id": "u5",
@@ -150,7 +174,13 @@
    "desempenos": [
     "Separa con palmas palabras de 1 a 4 sílabas."
    ],
-   "juegos": "contar-toca, ordenar (sílabas en dibujo), en el aula"
+   "actividades": "Contar y tocar, ordenar (sílabas en dibujo), actividad en el aula",
+   "integral": {
+    "competencia": "Habilidades de relación y resolución pacífica de conflictos",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "espera su turno para dar las palmas"
+   }
   },
   {
    "id": "u6",
@@ -172,7 +202,13 @@
    "desempenos": [
     "Reconoce palabras que empiezan con el mismo sonido."
    ],
-   "juegos": "escucha-toca, escucha-atrapa"
+   "actividades": "Escuchar y tocar, escuchar y escoger",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "prueba otra vez cuando el sonido no le sale"
+   }
   },
   {
    "id": "u7",
@@ -193,7 +229,13 @@
    "desempenos": [
     "Cuenta lo que pasa mirando las imágenes y hace preguntas."
    ],
-   "juegos": "en el aula (proyectar cuento), escucha-toca (¿quién es?)"
+   "actividades": "Actividad en el aula (proyectar cuento), escuchar y tocar (¿quién es?)",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "dice cómo cree que se siente un personaje del dibujo"
+   }
   },
   {
    "id": "u8",
@@ -215,7 +257,13 @@
    "desempenos": [
     "Ordena 3 escenas de un cuento conocido y lo vuelve a contar."
    ],
-   "juegos": "ordenar, escucha-toca"
+   "actividades": "Ordenar, escuchar y tocar",
+   "integral": {
+    "competencia": "Empatía y reconocimiento del otro",
+    "grupo": "Socioemocional",
+    "eje": "Yo con los otros",
+    "seNota": "explica por qué un personaje actuó así"
+   }
   },
   {
    "id": "u9",
@@ -237,7 +285,13 @@
    "desempenos": [
     "Nombra la emoción de un personaje y la representa con el cuerpo."
    ],
-   "juegos": "escucha-toca (emoción y cara), memoria, en el aula (dramatizar)"
+   "actividades": "Escuchar y tocar (emoción y cara), unir parejas, actividad en el aula (dramatizar)",
+   "integral": {
+    "competencia": "Conciencia emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "nombra lo que siente y lo reconoce en un cuento"
+   }
   },
   {
    "id": "u10",
@@ -258,7 +312,13 @@
    "desempenos": [
     "Identifica letras de su nombre en textos del entorno."
    ],
-   "juegos": "escucha-toca (letra de mi nombre), memoria"
+   "actividades": "Escuchar y tocar (letra de mi nombre), unir parejas",
+   "integral": {
+    "competencia": "Sostenibilidad y cuidado ambiental",
+    "grupo": "Ciudadana",
+    "eje": "Yo con el mundo",
+    "seNota": "reconoce los letreros que ayudan a cuidar su entorno"
+   }
   },
   {
    "id": "u11",
@@ -278,7 +338,13 @@
    "desempenos": [
     "Dice para qué sirve un texto mostrado (una receta sirve para cocinar)."
    ],
-   "juegos": "escucha-toca, en el aula"
+   "actividades": "Escuchar y tocar, actividad en el aula",
+   "integral": {
+    "competencia": "Convivencia pacífica y reconciliación",
+    "grupo": "Ciudadana",
+    "eje": "Yo con los otros",
+    "seNota": "usa un escrito para saludar, agradecer o pedir perdón"
+   }
   },
   {
    "id": "u12",
@@ -300,7 +366,13 @@
     "Produce un mensaje con grafías propias y lo \"lee\" a otros.",
     "Escribe su nombre."
    ],
-   "juegos": "en el aula (ficha imprimible), di-brilla"
+   "actividades": "Actividad en el aula (ficha imprimible), decir en voz alta",
+   "integral": {
+    "competencia": "Regulación emocional",
+    "grupo": "Socioemocional",
+    "eje": "Yo conmigo mismo",
+    "seNota": "muestra su escrito con confianza, aunque apenas empiece"
+   }
   }
  ]
 }

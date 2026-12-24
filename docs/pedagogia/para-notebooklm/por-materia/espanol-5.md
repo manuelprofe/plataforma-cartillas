@@ -1,6 +1,6 @@
 # Español · 5.° · malla por periodos y misiones de los juegos
 
-Cartilla: El cuaderno de Renglón · 5.°. Propósito: Leer críticamente y argumentar: comprender lo explícito y lo implícito, distinguir géneros literarios, opinar con razones y escribir con plan; esto cierra la primaria y lo evalúa Saber 5.°.
+Cartilla: El cuaderno de Renglón · 5.°. Propósito: Leer críticamente y argumentar: comprender lo explícito y lo implícito, distinguir géneros literarios, opinar con razones y escribir con plan; esto cierra la primaria en uno de los grados de la evaluación formativa nacional «Quiero Ser, Quiero Saber».
 
 Este documento reúne la malla (pensum) con sus desempeños por periodo, los juegos de la plataforma y las misiones del mundo 3D, para revisar su coherencia, su corrección conceptual y su adecuación a la edad.
 

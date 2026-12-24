@@ -1,0 +1,1193 @@
+# Inglés Transición (5 años): todos los textos
+
+## Inglés Transición, unidad 1: Juego y aprendo sobre mi cuerpo (periodo 1)
+
+Se espera que el niño: saber reconoce las partes principales del cuerpo cuando las oye saber hacer toca o señala la parte que se nombra y sigue órdenes dichas despacio saber ser cuida su cuerpo y el de los demás en el juego.
+
+### Reto para hacer en casa
+- [casa/transicion/ingles/p1] Toca tu cabeza, tus manos y tus pies, y di cómo se llaman en inglés. Enséñaselo a alguien.
+
+### Palabras del repaso
+- saludo/Hello: Es un saludo para decir hola cuando ves a alguien. Ejemplo: [Hello], friends!
+- saludo/Good morning: Se dice en la mañana para saludar, como buenos días. Ejemplo: [Good morning], teacher!
+- saludo/Goodbye: Es lo que dices al irte, como adiós. Ejemplo: [Goodbye], Mom!
+- saludo/My name is…: Sirve para contar cómo te llamas. Ejemplo: [My name is] Sol.
+- cara/face: Es la cara, la parte de adelante de tu cabeza. Ejemplo: Wash your [face].
+- cara/eyes: Son los ojos, con ellos miras todo. Ejemplo: Close your [eyes].
+- cara/mouth: Es la boca, con ella hablas y comes. Ejemplo: Open your [mouth].
+- cara/nose: Es la nariz, con ella hueles las cosas. Ejemplo: Touch your [nose].
+- cara/head: Es la cabeza, donde están la cara y el pelo. Ejemplo: Touch your [head].
+- cara/shoulders: Son los hombros, donde empiezan tus brazos. Ejemplo: Move your [shoulders].
+- cara/knees: Son las rodillas, con ellas doblas las piernas. Ejemplo: Bend your [knees].
+- cara/toes: Son los dedos de tus pies. Ejemplo: Touch your [toes].
+- colores/red: Es el color rojo, como una manzana madura. Ejemplo: The apple is [red].
+- colores/yellow: Es el color amarillo, como el sol. Ejemplo: The banana is [yellow].
+- colores/blue: Es el color azul, como el mar. Ejemplo: The ball is [blue].
+- numeros/one: Es el número uno, una sola cosa. Ejemplo: I have [one] ball.
+- numeros/two: Es el número dos, una cosa y otra más. Ejemplo: I see [two] cats.
+- numeros/three: Es el número tres, dos cosas y una más. Ejemplo: I see [three] ducks.
+- juguetes/ball: Es una pelota o un balón para jugar. Ejemplo: Kick the [ball].
+- juguetes/doll: Es una muñeca, un juguete con forma de persona. Ejemplo: This is my [doll].
+- juguetes/bike: Es una bicicleta, con dos ruedas y pedales. Ejemplo: Ride your [bike].
+- juguetes/car: Es un carro, con ruedas para andar. Ejemplo: The [car] is red.
+- juguetes/jump: Significa saltar, despegar los pies del piso. Ejemplo: [Jump] like a frog.
+- juguetes/run: Significa correr, ir muy rápido con las piernas. Ejemplo: [Run] to the tree.
+- juguetes/play: Significa jugar y divertirte con algo o alguien. Ejemplo: Let's [play] with the ball.
+- formas/circle: Es un círculo, redondo y sin esquinas. Ejemplo: Draw a [circle].
+- formas/triangle: Es un triángulo, una figura con tres lados. Ejemplo: This is a red [triangle].
+- formas/square: Es un cuadrado, con cuatro lados iguales. Ejemplo: This is a blue [square].
+- formas/big: Significa grande, que ocupa mucho espacio. Ejemplo: The elephant is [big].
+- formas/small: Significa pequeño, que ocupa poquito espacio. Ejemplo: The mouse is [small].
+- formas/round: Significa redondo, sin puntas, como una bola. Ejemplo: The ball is [round].
+
+### Misión [transicion-n1-ing-my-body]
+- mundoId: ingles
+- lugar: Parque Infantil de Ocaña
+- vecino: Miss Clara
+- tema: P1 · Juego y aprendo sobre mi cuerpo
+- tituloCorto: My body
+- subtitulo: Parque Infantil de Ocaña · Miss Clara
+- historiaVecino: ¡Hello, amiguitos! Aprendemos a cuidar nuestro cuerpo nombrando sus partes en inglés mientras jugamos en el parque.
+- vozVecino: ¡Hola! Aprendamos las partes del cuerpo en inglés.
+- mensajeExito: ¡Muy bien! Miss Clara está feliz porque reconociste todas las partes del cuerpo en inglés en el Parque Infantil de Ocaña.
+- datos retos 1 consigna: Mira y escucha a Miss Clara en el parque y repite las dos partes del cuerpo en inglés.
+- datos retos 1 botones 1 etiqueta: Head
+- datos retos 1 botones 1 palabraIngles: Head
+- datos retos 1 botones 2 etiqueta: Nose
+- datos retos 1 botones 2 palabraIngles: Nose
+- datos retos 1 botones 3 etiqueta: Feet
+- datos retos 1 botones 3 palabraIngles: Feet
+- datos retos 1 secuenciaIds: head
+- datos retos 1 secuenciaIds: nose
+- datos retos 1 pista: Mira con calma qué parte del cuerpo brilló primero y cuál brilló después.
+- datos retos 2 consigna: Escucha las dos partes de la cara en inglés y repite el mismo orden.
+- datos retos 2 botones 1 etiqueta: Eyes
+- datos retos 2 botones 1 palabraIngles: Eyes
+- datos retos 2 botones 2 etiqueta: Mouth
+- datos retos 2 botones 2 palabraIngles: Mouth
+- datos retos 2 botones 3 etiqueta: Ears
+- datos retos 2 botones 3 palabraIngles: Ears
+- datos retos 2 secuenciaIds: eyes
+- datos retos 2 secuenciaIds: mouth
+- datos retos 2 pista: Fíjate qué parte de la cara se encendió primero y cuál sonó al final.
+- datos retos 3 consigna: Ahora repite esta secuencia de tres partes del cuerpo en inglés.
+- datos retos 3 botones 1 etiqueta: Head
+- datos retos 3 botones 1 palabraIngles: Head
+- datos retos 3 botones 2 etiqueta: Eyes
+- datos retos 3 botones 2 palabraIngles: Eyes
+- datos retos 3 botones 3 etiqueta: Feet
+- datos retos 3 botones 3 palabraIngles: Feet
+- datos retos 3 secuenciaIds: head
+- datos retos 3 secuenciaIds: eyes
+- datos retos 3 secuenciaIds: feet
+- datos retos 3 pista: Observa de arriba hacia abajo para recordar el orden de los tres pasos.
+- datos retos 4 consigna: Mira qué tres partes del cuerpo enciende Miss Clara y repítelas en inglés.
+- datos retos 4 botones 1 etiqueta: Hands
+- datos retos 4 botones 1 palabraIngles: Hands
+- datos retos 4 botones 2 etiqueta: Nose
+- datos retos 4 botones 2 palabraIngles: Nose
+- datos retos 4 botones 3 etiqueta: Mouth
+- datos retos 4 botones 3 palabraIngles: Mouth
+- datos retos 4 secuenciaIds: hands
+- datos retos 4 secuenciaIds: nose
+- datos retos 4 secuenciaIds: mouth
+- datos retos 4 pista: Escucha cada palabra en inglés y toca los botones en el orden en que brillaron.
+- datos retos 5 consigna: Última ronda del cuerpo con Miss Clara: repite las tres partes en inglés.
+- datos retos 5 botones 1 etiqueta: Head
+- datos retos 5 botones 1 palabraIngles: Head
+- datos retos 5 botones 2 etiqueta: Ears
+- datos retos 5 botones 2 palabraIngles: Ears
+- datos retos 5 botones 3 etiqueta: Hands
+- datos retos 5 botones 3 palabraIngles: Hands
+- datos retos 5 secuenciaIds: head
+- datos retos 5 secuenciaIds: ears
+- datos retos 5 secuenciaIds: hands
+- datos retos 5 pista: Pon atención al sonido y al brillo de cada parte del cuerpo para repetirlas.
+
+### Misión [transicion-n1-ing-toys-colors]
+- mundoId: ingles
+- lugar: Patio de juegos de Tibú
+- vecino: Kevin
+- tema: P1 · Juego y aprendo sobre mi cuerpo
+- tituloCorto: Toys, colors and numbers
+- subtitulo: Patio de juegos de Tibú · Kevin
+- historiaVecino: Nos divierte muchísimo compartir los juguetes con los vecinos mientras contamos y reconocemos los colores brillantes.
+- vozVecino: ¡Hola! Juguemos con juguetes y colores en inglés.
+- mensajeExito: ¡Qué bien jugaste! Kevin está muy contento porque reconociste los juguetes, colores y formas en inglés en el patio de juegos de Tibú.
+- datos retos 1 consigna: Toca el juguete que en inglés se llama «ball».
+- datos retos 1 palabraIngles: Ball
+- datos retos 1 pronunciacion: bol
+- datos retos 1 opciones 1 etiqueta: Pelota colorida
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Muñeca de trapo
+- datos retos 1 opciones 3 etiqueta: Bicicleta roja
+- datos retos 1 pista: Busca el objeto redondo que rebota cuando juegas en el patio.
+- datos retos 2 consigna: Toca el balde del color que en inglés se llama «red».
+- datos retos 2 palabraIngles: Red
+- datos retos 2 pronunciacion: red
+- datos retos 2 opciones 1 etiqueta: Balde rojo brillante
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Balde azul oscuro
+- datos retos 2 opciones 3 etiqueta: Balde amarillo claro
+- datos retos 2 pista: Piensa en el tono de las fresas maduras y los tomates.
+- datos retos 3 consigna: Toca el juguete que en inglés se llama «car».
+- datos retos 3 palabraIngles: Car
+- datos retos 3 pronunciacion: kar
+- datos retos 3 opciones 1 etiqueta: Carrito de juguete
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Tren de madera largo
+- datos retos 3 opciones 3 etiqueta: Avión de papel blanco
+- datos retos 3 pista: Busca el vehículo pequeño de cuatro ruedas para rodar por la pista.
+- datos retos 4 consigna: Toca el grupo que tiene «two» ositos.
+- datos retos 4 palabraIngles: Two
+- datos retos 4 pronunciacion: tu
+- datos retos 4 opciones 1 etiqueta: Colección de 2 ositos
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Colección de 1 osito
+- datos retos 4 opciones 3 etiqueta: Colección de 5 ositos
+- datos retos 4 pista: Cuenta despacio con tu dedo los ositos de cada grupo.
+- datos retos 5 consigna: Toca la figura que en inglés se llama «circle».
+- datos retos 5 palabraIngles: Circle
+- datos retos 5 pronunciacion: sérkl
+- datos retos 5 opciones 1 etiqueta: Círculo azul
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Cuadrado rojo
+- datos retos 5 opciones 3 etiqueta: Triángulo verde
+- datos retos 5 pista: Fíjate cuál forma es redondita y no tiene esquinas.
+
+### Misión [tr-en-colors-numbers]
+- mundoId: ingles
+- lugar: Mirador de las Sílabas
+- vecino: Goma en el Mirador
+- tema: P1 · Juego y aprendo sobre mi cuerpo
+- tituloCorto: Colors & Numbers
+- subtitulo: Atrapa colores y números en inglés
+- historiaVecino: Hello! Atrapa colores y números en inglés. Let's go!
+- vozVecino: ¡Hola! Vamos a atrapar sílabas en el mirador.
+- mensajeExito: Great job! Ganaste la calcomanía del Arcoíris Andino.
+- datos titulo: Colors & Numbers
+- datos subtitulo: Atrapa colores y números en inglés
+- datos gradoEtiqueta: Transición
+- datos area: ingles
+- datos focoPedagogico: Colors & Numbers
+- datos frases bienvenida texto: Hello! Atrapa colores y números en inglés. Let's go!
+- datos frases bienvenida segmentos 2 texto: Atrapa colores y números en inglés.
+- datos frases bienvenida segmentos 3 texto: Let's go!
+- datos frases animoRebote 1 texto: ¡Casi! Try again! Escucha: {pausa}.
+- datos frases animoRebote 1 segmentos 2 texto: Try again!
+- datos frases animoRebote 2 texto: ¡Buen intento! Busquemos {pausa}.
+- datos frases animoRebote 2 segmentos 1 texto: ¡Buen intento! Busquemos
+- datos frases animoRebote 3 texto: ¡Muy cerca! Escucha despacio: {pausa}.
+- datos frases animoRebote 3 segmentos 1 texto: ¡Muy cerca! Escucha despacio:
+- datos frases aciertoPieza 1 texto: Great job!
+- datos frases aciertoPieza 1 segmentos 1 texto: Great job!
+- datos frases celebracionPalabra 1 texto: Great job! Atrapaste {palabra}.
+- datos frases celebracionPalabra 1 segmentos 1 texto: Great job!
+- datos frases celebracionPalabra 1 segmentos 2 texto: Atrapaste
+- datos frases celebracionPalabra 2 texto: Yes! Ese es {palabra}.
+- datos frases celebracionPalabra 2 segmentos 2 texto: Ese es
+- datos frases cierreMision texto: Great job! Ganaste la calcomanía del Arcoíris Andino.
+- datos frases cierreMision segmentos 1 texto: Great job!
+- datos frases cierreMision segmentos 2 texto: Ganaste la calcomanía del Arcoíris Andino.
+- datos frases etiquetaRepetir: Escuchar de nuevo
+- datos frases pistaArrastre: Hala la pelota hacia atrás y suelta
+- datos palabras 1 palabra: red
+- datos palabras 1 piezas: red
+- datos palabras 1 pronunciacionPausada texto: red
+- datos palabras 1 pronunciacionPausada segmentos 1 texto: red
+- datos palabras 1 consigna texto: Atrapa la burbuja de red. Red!
+- datos palabras 1 consigna segmentos 1 texto: Atrapa la burbuja de
+- datos palabras 1 pistaVisual: Escucha el color
+- datos palabras 1 distractores 1 texto: blue
+- datos palabras 1 distractores 2 texto: yellow
+- datos palabras 1 distractores 3 texto: green
+- datos palabras 2 palabra: blue
+- datos palabras 2 piezas: blue
+- datos palabras 2 pronunciacionPausada texto: blue
+- datos palabras 2 pronunciacionPausada segmentos 1 texto: blue
+- datos palabras 2 consigna texto: Atrapa la burbuja de blue. Blue!
+- datos palabras 2 consigna segmentos 1 texto: Atrapa la burbuja de
+- datos palabras 2 pistaVisual: Escucha el color
+- datos palabras 2 distractores 1 texto: red
+- datos palabras 2 distractores 2 texto: orange
+- datos palabras 2 distractores 3 texto: green
+- datos palabras 3 palabra: yellow
+- datos palabras 3 piezas: yellow
+- datos palabras 3 pronunciacionPausada texto: yellow
+- datos palabras 3 pronunciacionPausada segmentos 1 texto: yellow
+- datos palabras 3 consigna texto: Atrapa la burbuja de yellow. Yellow!
+- datos palabras 3 consigna segmentos 1 texto: Atrapa la burbuja de
+- datos palabras 3 pistaVisual: Escucha el color
+- datos palabras 3 distractores 1 texto: purple
+- datos palabras 3 distractores 2 texto: blue
+- datos palabras 3 distractores 3 texto: red
+- datos palabras 4 palabra: green
+- datos palabras 4 piezas: green
+- datos palabras 4 pronunciacionPausada texto: green
+- datos palabras 4 pronunciacionPausada segmentos 1 texto: green
+- datos palabras 4 consigna texto: Atrapa la burbuja de green. Green!
+- datos palabras 4 consigna segmentos 1 texto: Atrapa la burbuja de
+- datos palabras 4 pistaVisual: Escucha el color
+- datos palabras 4 distractores 1 texto: yellow
+- datos palabras 4 distractores 2 texto: orange
+- datos palabras 4 distractores 3 texto: purple
+- datos palabras 5 palabra: one
+- datos palabras 5 piezas: one
+- datos palabras 5 pronunciacionPausada texto: one
+- datos palabras 5 pronunciacionPausada segmentos 1 texto: one
+- datos palabras 5 consigna texto: Atrapa la burbuja de one. One!
+- datos palabras 5 consigna segmentos 1 texto: Atrapa la burbuja de
+- datos palabras 5 pistaVisual: Escucha el número
+- datos palabras 5 distractores 1 texto: two
+- datos palabras 5 distractores 2 texto: three
+- datos palabras 5 distractores 3 texto: four
+- datos palabras 6 palabra: two
+- datos palabras 6 piezas: two
+- datos palabras 6 pronunciacionPausada texto: two
+- datos palabras 6 pronunciacionPausada segmentos 1 texto: two
+- datos palabras 6 consigna texto: Atrapa la burbuja de two. Two!
+- datos palabras 6 consigna segmentos 1 texto: Atrapa la burbuja de
+- datos palabras 6 pistaVisual: Escucha el número
+- datos palabras 6 distractores 1 texto: one
+- datos palabras 6 distractores 2 texto: three
+- datos palabras 6 distractores 3 texto: four
+
+### Misión [surf-caribe-ingles-inicial]
+- mundoId: ingles
+- lugar: Muelle del Río Pamplonita
+- vecino: Goma en el Muelle
+- tema: P1 · Juego y aprendo sobre mi cuerpo
+- tituloCorto: Surf de Colores y Objetos
+- subtitulo: Escucha la palabra en inglés, surfea la boya correcta y haz piruetas en las olas.
+- historiaVecino: ¡Surfea las olas y cruza la boya correcta!
+- vozVecino: ¡Hola! Ven a surfear las olas del río.
+- mensajeExito: ¡Llegaste a la meta! Ganaste tu calcomanía de surf.
+- datos escenarioEtiqueta: Playa Turquesa
+- datos titulo: Surf de Colores y Objetos
+- datos subtitulo: Escucha la palabra en inglés, surfea la boya correcta y haz piruetas en las olas.
+- datos gradoEtiqueta: Transición y 1.° (5–6 años)
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Colores, formas y objetos en inglés con pista visual y sonido claro
+- datos premioAcierto: gota
+- datos frases bienvenida texto: ¡Surfea las olas y cruza la boya correcta!
+- datos frases aciertoOla 1 texto: ¡Qué buena ola agarraste! ¡Bravísimo!
+- datos frases aciertoOla 2 texto: ¡Genial! ¡Tu tabla desliza increíble sobre el mar!
+- datos frases aciertoOla 3 texto: ¡Excelente! ¡Sigue surfeando entre peces y gaviotas!
+- datos frases otraBoya 1 texto: Esa boya era {opcion}. ¡Intenta en la otra ola!
+- datos frases otraBoya 2 texto: Pasaste por {opcion}. ¡Escucha e intenta otra vez!
+- datos frases cierreMision texto: ¡Llegaste a la meta! Ganaste tu calcomanía de surf.
+- datos frases etiquetaRepetir: Escuchar de nuevo
+- datos frases pistaSurf: Desliza tu dedo para girar · Esquiva delfines · Salta olas y haz piruetas
+- datos preguntas 1 consigna texto: Surfea la boya de blue. Blue!
+- datos preguntas 1 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 1 pistaReintento texto: Escucha despacio y busca el color: blue.
+- datos preguntas 1 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 1 textoCorto: BLUE
+- datos preguntas 1 pistaVisual: Busca el color
+- datos preguntas 1 opciones 1 etiqueta: blue
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: blue
+- datos preguntas 1 opciones 2 etiqueta: red
+- datos preguntas 1 opciones 2 vozOpcion texto: red
+- datos preguntas 1 opciones 3 etiqueta: yellow
+- datos preguntas 1 opciones 3 vozOpcion texto: yellow
+- datos preguntas 2 consigna texto: Surfea la boya de yellow. Yellow!
+- datos preguntas 2 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 2 pistaReintento texto: Escucha despacio y busca el color: yellow.
+- datos preguntas 2 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 2 textoCorto: YELLOW
+- datos preguntas 2 pistaVisual: Busca el color
+- datos preguntas 2 opciones 1 etiqueta: green
+- datos preguntas 2 opciones 1 vozOpcion texto: green
+- datos preguntas 2 opciones 2 etiqueta: yellow
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 vozOpcion texto: yellow
+- datos preguntas 2 opciones 3 etiqueta: purple
+- datos preguntas 2 opciones 3 vozOpcion texto: purple
+- datos preguntas 3 consigna texto: Surfea la boya de red. Red!
+- datos preguntas 3 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 3 pistaReintento texto: Escucha despacio y busca el color: red.
+- datos preguntas 3 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 3 textoCorto: RED
+- datos preguntas 3 pistaVisual: Busca el color
+- datos preguntas 3 opciones 1 etiqueta: red
+- datos preguntas 3 opciones 1: (es la correcta)
+- datos preguntas 3 opciones 1 vozOpcion texto: red
+- datos preguntas 3 opciones 2 etiqueta: blue
+- datos preguntas 3 opciones 2 vozOpcion texto: blue
+- datos preguntas 3 opciones 3 etiqueta: green
+- datos preguntas 3 opciones 3 vozOpcion texto: green
+- datos preguntas 4 consigna texto: Surfea la boya de green. Green!
+- datos preguntas 4 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 4 pistaReintento texto: Escucha despacio y busca el color: green.
+- datos preguntas 4 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 4 textoCorto: GREEN
+- datos preguntas 4 pistaVisual: Busca el color
+- datos preguntas 4 opciones 1 etiqueta: orange
+- datos preguntas 4 opciones 1 vozOpcion texto: orange
+- datos preguntas 4 opciones 2 etiqueta: purple
+- datos preguntas 4 opciones 2 vozOpcion texto: purple
+- datos preguntas 4 opciones 3 etiqueta: green
+- datos preguntas 4 opciones 3: (es la correcta)
+- datos preguntas 4 opciones 3 vozOpcion texto: green
+- datos preguntas 5 consigna texto: Surfea la boya de orange. Orange!
+- datos preguntas 5 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 5 pistaReintento texto: Escucha despacio y busca el color: orange.
+- datos preguntas 5 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 5 textoCorto: ORANGE
+- datos preguntas 5 pistaVisual: Busca el color
+- datos preguntas 5 opciones 1 etiqueta: blue
+- datos preguntas 5 opciones 1 vozOpcion texto: blue
+- datos preguntas 5 opciones 2 etiqueta: orange
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 vozOpcion texto: orange
+- datos preguntas 5 opciones 3 etiqueta: yellow
+- datos preguntas 5 opciones 3 vozOpcion texto: yellow
+- datos preguntas 6 consigna texto: Surfea la boya de purple. Purple!
+- datos preguntas 6 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 6 pistaReintento texto: Escucha despacio y busca el color: purple.
+- datos preguntas 6 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 6 textoCorto: PURPLE
+- datos preguntas 6 pistaVisual: Busca el color
+- datos preguntas 6 opciones 1 etiqueta: purple
+- datos preguntas 6 opciones 1: (es la correcta)
+- datos preguntas 6 opciones 1 vozOpcion texto: purple
+- datos preguntas 6 opciones 2 etiqueta: red
+- datos preguntas 6 opciones 2 vozOpcion texto: red
+- datos preguntas 6 opciones 3 etiqueta: green
+- datos preguntas 6 opciones 3 vozOpcion texto: green
+- datos preguntas 7 consigna texto: Surfea la boya de sun. Sun!
+- datos preguntas 7 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 7 pistaReintento texto: Mira los dibujos y busca: sun.
+- datos preguntas 7 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 7 textoCorto: SUN
+- datos preguntas 7 pistaVisual: Busca el dibujo
+- datos preguntas 7 opciones 1 etiqueta: sun
+- datos preguntas 7 opciones 1: (es la correcta)
+- datos preguntas 7 opciones 1 dibujo: sol
+- datos preguntas 7 opciones 1 vozOpcion texto: sun
+- datos preguntas 7 opciones 2 etiqueta: moon
+- datos preguntas 7 opciones 2 dibujo: luna
+- datos preguntas 7 opciones 2 vozOpcion texto: moon
+- datos preguntas 7 opciones 3 etiqueta: cloud
+- datos preguntas 7 opciones 3 dibujo: nube
+- datos preguntas 7 opciones 3 vozOpcion texto: cloud
+- datos preguntas 8 consigna texto: Surfea la boya de moon. Moon!
+- datos preguntas 8 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 8 pistaReintento texto: Mira los dibujos y busca: moon.
+- datos preguntas 8 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 8 textoCorto: MOON
+- datos preguntas 8 pistaVisual: Busca el dibujo
+- datos preguntas 8 opciones 1 etiqueta: sun
+- datos preguntas 8 opciones 1 dibujo: sol
+- datos preguntas 8 opciones 1 vozOpcion texto: sun
+- datos preguntas 8 opciones 2 etiqueta: moon
+- datos preguntas 8 opciones 2: (es la correcta)
+- datos preguntas 8 opciones 2 dibujo: luna
+- datos preguntas 8 opciones 2 vozOpcion texto: moon
+- datos preguntas 8 opciones 3 etiqueta: tree
+- datos preguntas 8 opciones 3 dibujo: arbol
+- datos preguntas 8 opciones 3 vozOpcion texto: tree
+- datos preguntas 9 consigna texto: Surfea la boya de apple. Apple!
+- datos preguntas 9 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 9 pistaReintento texto: Mira los dibujos y busca: apple.
+- datos preguntas 9 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 9 textoCorto: APPLE
+- datos preguntas 9 pistaVisual: Busca el dibujo
+- datos preguntas 9 opciones 1 etiqueta: book
+- datos preguntas 9 opciones 1 dibujo: libro
+- datos preguntas 9 opciones 1 vozOpcion texto: book
+- datos preguntas 9 opciones 2 etiqueta: cup
+- datos preguntas 9 opciones 2 dibujo: taza
+- datos preguntas 9 opciones 2 vozOpcion texto: cup
+- datos preguntas 9 opciones 3 etiqueta: apple
+- datos preguntas 9 opciones 3: (es la correcta)
+- datos preguntas 9 opciones 3 dibujo: manzana
+- datos preguntas 9 opciones 3 vozOpcion texto: apple
+- datos preguntas 10 consigna texto: Surfea la boya de duck. Duck!
+- datos preguntas 10 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 10 pistaReintento texto: Mira los dibujos y busca: duck.
+- datos preguntas 10 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 10 textoCorto: DUCK
+- datos preguntas 10 pistaVisual: Busca el dibujo
+- datos preguntas 10 opciones 1 etiqueta: duck
+- datos preguntas 10 opciones 1: (es la correcta)
+- datos preguntas 10 opciones 1 dibujo: pato
+- datos preguntas 10 opciones 1 vozOpcion texto: duck
+- datos preguntas 10 opciones 2 etiqueta: frog
+- datos preguntas 10 opciones 2 dibujo: sapo
+- datos preguntas 10 opciones 2 vozOpcion texto: frog
+- datos preguntas 10 opciones 3 etiqueta: house
+- datos preguntas 10 opciones 3 dibujo: casa
+- datos preguntas 10 opciones 3 vozOpcion texto: house
+- datos preguntas 11 consigna texto: Surfea la boya de frog. Frog!
+- datos preguntas 11 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 11 pistaReintento texto: Mira los dibujos y busca: frog.
+- datos preguntas 11 pistaReintento segmentos 1 texto: Mira los dibujos y busca:
+- datos preguntas 11 textoCorto: FROG
+- datos preguntas 11 pistaVisual: Busca el dibujo
+- datos preguntas 11 opciones 1 etiqueta: duck
+- datos preguntas 11 opciones 1 dibujo: pato
+- datos preguntas 11 opciones 1 vozOpcion texto: duck
+- datos preguntas 11 opciones 2 etiqueta: frog
+- datos preguntas 11 opciones 2: (es la correcta)
+- datos preguntas 11 opciones 2 dibujo: sapo
+- datos preguntas 11 opciones 2 vozOpcion texto: frog
+- datos preguntas 11 opciones 3 etiqueta: tree
+- datos preguntas 11 opciones 3 dibujo: arbol
+- datos preguntas 11 opciones 3 vozOpcion texto: tree
+- datos preguntas 12 consigna texto: Surfea la boya de three. Three!
+- datos preguntas 12 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 12 pistaReintento texto: Cuenta los puntitos con calma y busca: three.
+- datos preguntas 12 pistaReintento segmentos 1 texto: Cuenta los puntitos con calma y busca:
+- datos preguntas 12 textoCorto: THREE
+- datos preguntas 12 pistaVisual: Cuenta los puntitos
+- datos preguntas 12 opciones 1 etiqueta: two
+- datos preguntas 12 opciones 1 vozOpcion texto: two
+- datos preguntas 12 opciones 2 etiqueta: three
+- datos preguntas 12 opciones 2: (es la correcta)
+- datos preguntas 12 opciones 2 vozOpcion texto: three
+- datos preguntas 12 opciones 3 etiqueta: five
+- datos preguntas 12 opciones 3 vozOpcion texto: five
+- datos preguntas 13 consigna texto: Surfea la boya de circle. Circle!
+- datos preguntas 13 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 13 pistaReintento texto: Mira las figuras y busca: circle.
+- datos preguntas 13 pistaReintento segmentos 1 texto: Mira las figuras y busca:
+- datos preguntas 13 textoCorto: CIRCLE
+- datos preguntas 13 pistaVisual: Busca la figura
+- datos preguntas 13 opciones 1 etiqueta: circle
+- datos preguntas 13 opciones 1: (es la correcta)
+- datos preguntas 13 opciones 1 formaGeometrica: circulo
+- datos preguntas 13 opciones 1 vozOpcion texto: circle
+- datos preguntas 13 opciones 2 etiqueta: square
+- datos preguntas 13 opciones 2 formaGeometrica: cuadrado
+- datos preguntas 13 opciones 2 vozOpcion texto: square
+- datos preguntas 13 opciones 3 etiqueta: triangle
+- datos preguntas 13 opciones 3 formaGeometrica: triangulo
+- datos preguntas 13 opciones 3 vozOpcion texto: triangle
+- datos preguntas 14 consigna texto: Surfea la boya de triangle. Triangle!
+- datos preguntas 14 consigna segmentos 1 texto: Surfea la boya de
+- datos preguntas 14 pistaReintento texto: Mira las figuras y busca: triangle.
+- datos preguntas 14 pistaReintento segmentos 1 texto: Mira las figuras y busca:
+- datos preguntas 14 textoCorto: TRIANGLE
+- datos preguntas 14 pistaVisual: Busca la figura
+- datos preguntas 14 opciones 1 etiqueta: square
+- datos preguntas 14 opciones 1 formaGeometrica: cuadrado
+- datos preguntas 14 opciones 1 vozOpcion texto: square
+- datos preguntas 14 opciones 2 etiqueta: circle
+- datos preguntas 14 opciones 2 formaGeometrica: circulo
+- datos preguntas 14 opciones 2 vozOpcion texto: circle
+- datos preguntas 14 opciones 3 etiqueta: triangle
+- datos preguntas 14 opciones 3: (es la correcta)
+- datos preguntas 14 opciones 3 formaGeometrica: triangulo
+- datos preguntas 14 opciones 3 vozOpcion texto: triangle
+
+### Preguntas del repaso
+- [saludo/saludo-1] ¿Qué dibujo es «Hello»? CORRECTA: (dibujo: Hello). Otras: (dibujo: My name is…); (dibujo: Good night). Pista: Piensa cómo saludas con la mano. Explica: La mano que saluda va con Hello.
+- [saludo/saludo-2] ¿Cuál es «Good morning»? CORRECTA: (dibujo: Good morning). Otras: (dibujo: Good night); (dibujo: Goodbye). Pista: Busca el momento en que sale el sol. Explica: Good morning se dice en la mañana.
+- [saludo/saludo-3] ¿Cuál es «Goodbye»? CORRECTA: (dibujo: Goodbye). Otras: (dibujo: Hello); (dibujo: Good morning). Pista: Piensa en alguien que ya se va. Explica: Goodbye se dice al irte.
+- [saludo/saludo-4] ¿Cuál es «My name is»? CORRECTA: (dibujo: My name is…). Otras: (dibujo: Goodbye); (dibujo: Good morning). Pista: Piensa en la escarapela que te identifica. Explica: My name is sirve para decir tu nombre.
+- [saludo/saludo-5] Une cada saludo con su dibujo. Good morning = The sun; Goodbye = The door; My name is… = The child. Pista: Escucha bien y mira cada lado. Explica: Cada frase tiene su momento.
+- [saludo/saludo-6] La profe dice «Hello!». ¿Qué respondes? CORRECTA: (dibujo: Hello!). Otras: (dibujo: Goodbye!); (dibujo: Good night!). Pista: Devuelve el mismo saludo que oíste. Explica: A un saludo respondes saludando: hello.
+- [saludo/saludo-7] Llegas al colegio por la mañana. ¿Qué dices? CORRECTA: (dibujo: Good morning). Otras: (dibujo: Goodbye); (dibujo: Good night). Pista: El sol apenas está saliendo. Explica: Al llegar en la mañana dices good morning.
+- [saludo/saludo-8] La clase termina. ¿Qué dices? CORRECTA: (dibujo: Goodbye). Otras: (dibujo: Good morning); (dibujo: My name is…). Pista: Vas camino a tu casa. Explica: Al terminar la clase dices goodbye.
+- [cara/cara-1] ¿Dónde está «nose»? CORRECTA: (dibujo: Nose). Otras: (dibujo: Mouth); (dibujo: Eyes). Pista: Piensa con qué hueles una flor. Explica: Nose es la nariz.
+- [cara/cara-2] ¿Dónde están «eyes»? CORRECTA: (dibujo: Eyes). Otras: (dibujo: Ears); (dibujo: Nose). Pista: Piensa con qué miras un cuento. Explica: Eyes son los ojos.
+- [cara/cara-3] ¿Cuál es «mouth»? CORRECTA: (dibujo: Mouth). Otras: (dibujo: Nose); (dibujo: Eyes). Pista: Piensa por dónde comes una manzana. Explica: Mouth es la boca.
+- [cara/cara-4] ¿Cuál es «face»? CORRECTA: (dibujo: Face). Otras: (dibujo: Foot); (dibujo: Hand). Pista: Ahí se ven ojos, nariz y boca. Explica: Face es toda la cara.
+- [cara/cara-5] Une cada parte con lo que hace. Eyes = The book; Nose = The flower; Mouth = The apple. Pista: Piensa para qué usas cada parte. Explica: Miras con eyes, hueles con nose, comes con mouth.
+- [cara/cara-6] Oyes «Touch your head». ¿Qué tocas? CORRECTA: (dibujo: Head). Otras: (dibujo: Toes); (dibujo: Knees). Pista: Está arriba, donde te pones el gorro. Explica: Head es la cabeza.
+- [cara/cara-7] ¿Cuál es «knees»? CORRECTA: (dibujo: Knees). Otras: (dibujo: Shoulders); (dibujo: Head). Pista: Se doblan cuando te sientas. Explica: Knees son las rodillas.
+- [cara/cara-8] Une cada parte con lo que te pones ahí. Head = The hat; Toes = The shoes; Eyes = The glasses. Pista: Canta la canción y toca tu cuerpo. Explica: Cada palabra nombra una parte del cuerpo.
+- [colores/colores-1] ¿Cuál es «red»? CORRECTA: (dibujo: Red). Otras: (dibujo: Blue); (dibujo: Yellow). Pista: Piensa en el color del tomate. Explica: Red es rojo.
+- [colores/colores-2] ¿Cuál es «yellow»? CORRECTA: (dibujo: Yellow). Otras: (dibujo: Red); (dibujo: Blue). Pista: Piensa en el color del pollito. Explica: Yellow es amarillo.
+- [colores/colores-3] ¿Cuál es «blue»? CORRECTA: (dibujo: Blue). Otras: (dibujo: Yellow); (dibujo: Red). Pista: Piensa en el color del mar. Explica: Blue es azul.
+- [colores/colores-4] Show me «red». ¿Cuál señalas? CORRECTA: (dibujo: The apple). Otras: (dibujo: The banana); (dibujo: The leaf). Pista: Busca el color de una fresa. Explica: La manzana es red.
+- [colores/colores-5] ¿Qué cosa es «yellow»? CORRECTA: (dibujo: The banana). Otras: (dibujo: The strawberry); (dibujo: The grapes). Pista: Mira cuál tiene el color del sol. Explica: El banano es yellow.
+- [colores/colores-6] Une cada color con una cosa. Red = The apple; Yellow = The banana; Blue = The blue book. Pista: Mira de qué color es cada cosa. Explica: Cada cosa tiene su color.
+- [colores/colores-7] Une las cosas del mismo color. The red circle = The strawberry; The yellow circle = The chick; The blue circle = The blue square. Pista: Compara los colores uno por uno. Explica: Van juntas las cosas del mismo color.
+- [colores/colores-8] El banano: ¿de qué color es? CORRECTA: (dibujo: Yellow). Otras: (dibujo: Blue); (dibujo: Red). Pista: Mira la fruta antes de escoger. Explica: El banano es yellow.
+- [numeros/numeros-1] ¿Dónde hay «one»? CORRECTA: (dibujo: One apple). Otras: (dibujo: Two apples); (dibujo: Three apples). Pista: Busca lo que está solito. Explica: One es uno.
+- [numeros/numeros-2] ¿Dónde hay «two»? CORRECTA: (dibujo: Two balls). Otras: (dibujo: One ball); (dibujo: Three balls). Pista: Busca una pareja. Explica: Two es dos.
+- [numeros/numeros-3] ¿Dónde hay «three»? CORRECTA: (dibujo: Three cars). Otras: (dibujo: One car); (dibujo: Two cars). Pista: Cuenta tocando cada dibujo una vez. Explica: Three es tres.
+- [numeros/numeros-4] «Show me two». ¿Cuál es? CORRECTA: (dibujo: Two fingers). Otras: (dibujo: One finger); (dibujo: Five fingers). Pista: Cuenta los dedos que se levantan. Explica: La señal con dos dedos es two.
+- [numeros/numeros-5] «Give me three crayons». ¿Cuál das? CORRECTA: (dibujo: Three crayons). Otras: (dibujo: Two crayons); (dibujo: One crayon). Pista: Cuenta los crayones de cada grupo. Explica: Three crayons son tres crayones.
+- [numeros/numeros-6] Une cada número con su grupo. One = The dog; Two = The eyes; Three = The books. Pista: Cuenta cada grupo en voz alta. Explica: One, two, three: uno, dos, tres.
+- [numeros/numeros-7] ¿Cuántos patos ves? CORRECTA: (dibujo: Three). Otras: (dibujo: Two); (dibujo: One). Pista: Toca cada pato una sola vez. Explica: Hay tres patos: three.
+- [numeros/numeros-8] One, two... ¿qué número sigue? CORRECTA: (dibujo: Three). Otras: (dibujo: One); (dibujo: Two). Pista: Cuenta otra vez desde el principio. Explica: Después de two viene three.
+- [juguetes/juguetes-1] ¿Cuál es «ball»? CORRECTA: (dibujo: Ball). Otras: (dibujo: Doll); (dibujo: Car). Pista: Es redondo y se patea. Explica: Ball es el balón.
+- [juguetes/juguetes-2] ¿Cuál es «doll»? CORRECTA: (dibujo: Doll). Otras: (dibujo: Bike); (dibujo: Ball). Pista: Es un juguete con cara. Explica: Doll es la muñeca.
+- [juguetes/juguetes-3] ¿Cuál es «bike»? CORRECTA: (dibujo: Bike). Otras: (dibujo: Car); (dibujo: Doll). Pista: Tiene dos ruedas y pedales. Explica: Bike es la bicicleta.
+- [juguetes/juguetes-4] ¿Cuál es «car»? CORRECTA: (dibujo: Car). Otras: (dibujo: Bike); (dibujo: Ball). Pista: Tiene cuatro ruedas y un timón. Explica: Car es el carro.
+- [juguetes/juguetes-5] Oyes «Run!». ¿Cuál haces? CORRECTA: (dibujo: Run). Otras: (dibujo: Sleep); (dibujo: Sit down). Pista: Mueve las piernas muy rápido. Explica: Run es correr.
+- [juguetes/juguetes-6] Oyes «Jump!». ¿Cuál haces? CORRECTA: (dibujo: Jump). Otras: (dibujo: Sit down); (dibujo: Sleep). Pista: Los pies dejan el piso. Explica: Jump es saltar.
+- [juguetes/juguetes-7] Une cada juguete con lo que va con él. Ball = The foot; Doll = The child; Car = The road. Pista: Escucha cada nombre con calma. Explica: Cada juguete tiene su nombre.
+- [juguetes/juguetes-8] ¿Cuál es «Let's play»? CORRECTA: (dibujo: Let's play). Otras: (dibujo: Let's sleep); (dibujo: Let's eat). Pista: Piensa en niños divirtiéndose juntos. Explica: Play es jugar.
+- [formas/formas-1] ¿Cuál es «circle»? CORRECTA: (dibujo: Circle). Otras: (dibujo: Triangle); (dibujo: Square). Pista: No tiene ninguna esquina. Explica: Circle es el círculo.
+- [formas/formas-2] ¿Cuál es «triangle»? CORRECTA: (dibujo: Triangle). Otras: (dibujo: Square); (dibujo: Circle). Pista: Cuenta las puntas: son tres. Explica: Triangle tiene tres lados.
+- [formas/formas-3] ¿Cuál es «square»? CORRECTA: (dibujo: Square). Otras: (dibujo: Circle); (dibujo: Triangle). Pista: Tiene cuatro lados iguales. Explica: Square es el cuadrado.
+- [formas/formas-4] ¿Cuál animal es «big»? CORRECTA: (dibujo: The elephant). Otras: (dibujo: The mouse); (dibujo: The ant). Pista: Piensa cuál no cabe en tu casa. Explica: El elefante es big.
+- [formas/formas-5] ¿Cuál animal es «small»? CORRECTA: (dibujo: The ant). Otras: (dibujo: The elephant); (dibujo: The cow). Pista: Piensa cuál cabe en tu mano. Explica: La hormiga es small.
+- [formas/formas-6] ¿Qué cosa es «round»? CORRECTA: (dibujo: The ball). Otras: (dibujo: The book); (dibujo: The box). Pista: Busca la que puede rodar. Explica: El balón es round.
+- [formas/formas-7] Une cada figura con su cosa parecida. Circle = The ball; Triangle = The mountain; Square = The window. Pista: Mira la forma de cada cosa. Explica: Se parecen por su forma.
+- [formas/formas-8] Une cada palabra con lo que va con ella. Big = The whale; Small = The snail; Round = The orange. Pista: Compara el tamaño y la forma. Explica: Elephant es big, mouse es small.
+
+## Inglés Transición, unidad 2: Comparto mis emociones (periodo 2)
+
+Se espera que el niño: saber reconoce las palabras de emociones al oírlas saber hacer dice cómo se siente con una frase aprendida y responde How are you? saber ser respeta el espacio y los sentimientos de los demás.
+
+### Reto para hacer en casa
+- [casa/transicion/ingles/p2] Pon una cara feliz y una triste. Dile a alguien de tu casa cómo se dicen en inglés.
+
+### Palabras del repaso
+- emociones/happy: Significa feliz, cuando te sientes contento. Ejemplo: I am [happy].
+- emociones/excited: Significa emocionado, cuando algo te alegra muchísimo. Ejemplo: I am [excited] about the gift.
+- emociones/surprised: Significa sorprendido, cuando pasa algo que no esperabas. Ejemplo: I am [surprised]!
+- emociones/sad: Significa triste, cuando quieres llorar o te sientes mal. Ejemplo: I am [sad].
+- emociones/scared: Significa asustado, cuando algo te da miedo. Ejemplo: I am [scared] of the storm.
+- emociones/tired: Significa cansado, cuando necesitas descansar. Ejemplo: I am [tired].
+- emociones/up: Significa arriba, hacia lo alto. Ejemplo: Hands [up]!
+- emociones/down: Significa abajo, hacia el piso. Ejemplo: Sit [down], please.
+- colores2/green: Es el color verde, como las hojas. Ejemplo: The frog is [green].
+- colores2/orange: Es el color naranja, como una zanahoria. Ejemplo: The carrot is [orange].
+- colores2/purple: Es el color morado, como las uvas. Ejemplo: The grapes are [purple].
+- colores2/paint: Es la pintura con la que das color. Ejemplo: I have blue [paint].
+- colores2/paper: Es el papel donde dibujas, pintas o escribes. Ejemplo: Draw on the [paper].
+- colores2/clay: Es la arcilla o plastilina para moldear figuras. Ejemplo: Make a turtle with [clay].
+- colores2/crayon: Es la crayola para colorear tus dibujos. Ejemplo: I have a green [crayon].
+- colores2/four: Es el número cuatro, tres y uno más. Ejemplo: I have [four] crayons.
+- colores2/five: Es el número cinco, los dedos de una mano. Ejemplo: I have [five] fingers.
+
+### Misión [transicion-n2-ing-comparto-mis-emociones]
+- mundoId: ingles
+- lugar: barrio de Cúcuta
+- vecino: Miss Clara
+- tema: P2 · Comparto mis emociones
+- tituloCorto: Emociones en el parque
+- subtitulo: barrio de Cúcuta · Miss Clara
+- historiaVecino: Una vecina colombo-británica muy alegre que enseña a los niños a reconocer lo que sienten y a respetarse en el parque usando inglés.
+- vozVecino: ¡Hola! Compartamos cómo nos sentimos en el parque.
+- mensajeExito: Great job! Expresaste las emociones y seguiste las indicaciones en inglés excelentemente junto a Miss Clara.
+- datos retos 1 consigna: Miss Clara dice «I am happy». Toca la carita que muestra cómo se siente.
+- datos retos 1 palabraIngles: happy
+- datos retos 1 opciones 1 etiqueta: Carita triste
+- datos retos 1 opciones 2 etiqueta: Carita feliz
+- datos retos 1 opciones 2: (es la correcta)
+- datos retos 1 opciones 3 etiqueta: Carita asustada
+- datos retos 1 pista: Escucha «happy» con calma y mira las expresiones de las caritas.
+- datos retos 2 consigna: Escucha a Miss Clara decir «sad» y toca la carita que corresponde.
+- datos retos 2 palabraIngles: sad
+- datos retos 2 pronunciacion: sad
+- datos retos 2 opciones 1 etiqueta: Carita triste
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Carita feliz
+- datos retos 2 opciones 3 etiqueta: Carita sorprendida
+- datos retos 2 pista: Escucha «sad» con atención y observa qué carita parece necesitar un abrazo.
+- datos retos 3 consigna: Miss Clara dice «Stand up». Toca el dibujo de la acción que escuchas.
+- datos retos 3 palabraIngles: Stand up
+- datos retos 3 pronunciacion: stænd ap
+- datos retos 3 opciones 1 etiqueta: Niño poniéndose de pie
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Niño sentándose
+- datos retos 3 opciones 3 etiqueta: Niño durmiendo
+- datos retos 3 pista: Escucha «Stand up» y mira qué dibujo muestra levantarse hacia arriba.
+- datos retos 4 consigna: Miss Clara pide el color «green». Toca la mancha de pintura correcta.
+- datos retos 4 palabraIngles: green
+- datos retos 4 pronunciacion: grin
+- datos retos 4 opciones 1 etiqueta: Color rojo
+- datos retos 4 opciones 2 etiqueta: Color verde
+- datos retos 4 opciones 2: (es la correcta)
+- datos retos 4 opciones 3 etiqueta: Color azul
+- datos retos 4 pista: Piensa en el tono de las hojas frescas de los árboles del parque.
+- datos retos 5 consigna: Escucha el número «five» y toca la tarjeta con ese número.
+- datos retos 5 palabraIngles: five
+- datos retos 5 pronunciacion: faiv
+- datos retos 5 opciones 1 etiqueta: Número 3
+- datos retos 5 opciones 2 etiqueta: Número 4
+- datos retos 5 opciones 3 etiqueta: Número 5
+- datos retos 5 opciones 3: (es la correcta)
+- datos retos 5 pista: Cuenta en inglés desde one hasta llegar al número que escuchaste.
+
+### Preguntas del repaso
+- [emociones/emociones-1] ¿Cuál cara es «happy»? CORRECTA: (dibujo: Happy). Otras: (dibujo: Sad); (dibujo: Scared). Pista: Busca la cara que sonríe. Explica: Happy es feliz.
+- [emociones/emociones-2] ¿Cuál cara es «sad»? CORRECTA: (dibujo: Sad). Otras: (dibujo: Happy); (dibujo: Surprised). Pista: Busca la cara con una lágrima. Explica: Sad es triste.
+- [emociones/emociones-3] ¿Cuál cara es «scared»? CORRECTA: (dibujo: Scared). Otras: (dibujo: Happy); (dibujo: Tired). Pista: Así te pones cuando algo da miedo. Explica: Scared es asustado.
+- [emociones/emociones-4] ¿Cuál cara es «tired»? CORRECTA: (dibujo: Tired). Otras: (dibujo: Excited); (dibujo: Sad). Pista: Busca quien está bostezando. Explica: Tired es cansado.
+- [emociones/emociones-5] ¿Cuál cara es «surprised»? CORRECTA: (dibujo: Surprised). Otras: (dibujo: Tired); (dibujo: Sad). Pista: Mira quién abre mucho la boca. Explica: Surprised es sorprendido.
+- [emociones/emociones-6] Une cada emoción con su situación. Excited = The gift; Tired = The bed; Scared = The storm. Pista: Piensa cómo te sientes en cada momento. Explica: Cada situación despierta una emoción.
+- [emociones/emociones-7] Oyes «Hands up!». ¿Cuál es? CORRECTA: (dibujo: Hands up). Otras: (dibujo: Sit down); (dibujo: Listen). Pista: Las manos van hacia el cielo. Explica: Up es arriba.
+- [emociones/emociones-8] «How are you?» Estás contento. ¿Cuál es? CORRECTA: (dibujo: I am happy). Otras: (dibujo: I am sad); (dibujo: I am tired). Pista: Responde con la cara que sonríe. Explica: I am happy: estoy feliz.
+- [colores2/colores2-1] ¿Cuál es «green»? CORRECTA: (dibujo: Green). Otras: (dibujo: Orange); (dibujo: Purple). Pista: Piensa en el color del pasto. Explica: Green es verde.
+- [colores2/colores2-2] ¿Cuál es «orange»? CORRECTA: (dibujo: Orange). Otras: (dibujo: Purple); (dibujo: Green). Pista: Piensa en el color de la zanahoria. Explica: Orange es naranja.
+- [colores2/colores2-3] ¿Cuál es «purple»? CORRECTA: (dibujo: Purple). Otras: (dibujo: Green); (dibujo: Orange). Pista: Piensa en el color de las uvas. Explica: Purple es morado.
+- [colores2/colores2-4] ¿Cuál es «paper»? CORRECTA: (dibujo: Paper). Otras: (dibujo: Paint); (dibujo: Crayon). Pista: Es plano y sirve para dibujar. Explica: Paper es el papel.
+- [colores2/colores2-5] ¿Dónde hay «four»? CORRECTA: (dibujo: Four crayons). Otras: (dibujo: Three crayons); (dibujo: Two crayons). Pista: Cuenta cada grupo con el dedo. Explica: Four es cuatro.
+- [colores2/colores2-6] ¿Dónde hay «five»? CORRECTA: (dibujo: Five stars). Otras: (dibujo: Four stars); (dibujo: Three stars). Pista: Son tantos como los dedos de tu mano. Explica: Five es cinco.
+- [colores2/colores2-7] Une cada color con una cosa. Green = The frog; Orange = The carrot; Purple = The grapes. Pista: Recuerda de qué color es cada cosa. Explica: Cada cosa tiene su color.
+- [colores2/colores2-8] «Red and yellow make...» ¿Qué color? CORRECTA: (dibujo: Orange). Otras: (dibujo: Green); (dibujo: Purple). Pista: Es el color de una mandarina. Explica: Rojo con amarillo forman orange.
+
+## Inglés Transición, unidad 3: ¡Puedo cuidar mi mundo! (periodo 3)
+
+Se espera que el niño: saber reconoce de oído animales y elementos de la naturaleza saber hacer dice qué puede o no puede hacer un animal con can / can't saber ser bota la basura en la caneca y trabaja con otros para cuidar el salón.
+
+### Reto para hacer en casa
+- [casa/transicion/ingles/p3] Busca una planta o mira por la ventana. Di en inglés los colores que ves.
+
+### Palabras del repaso
+- animales/dog: Es un perro, el animal que ladra y cuida la casa. Ejemplo: The [dog] can run.
+- animales/cat: Es un gato, el animal que maúlla. Ejemplo: The [cat] is sleeping.
+- animales/cow: Es una vaca, el animal que nos da leche. Ejemplo: The [cow] gives milk.
+- animales/goat: Es una cabra, con cuernos y barbita. Ejemplo: The [goat] eats grass.
+- animales/donkey: Es un burro, de orejas largas, que lleva carga. Ejemplo: The [donkey] carries a box.
+- animales/monkey: Es un mico, el animal que trepa los árboles. Ejemplo: The [monkey] likes bananas.
+- animales/parrot: Es un loro, un ave de colores que puede volar. Ejemplo: The [parrot] is green.
+- animales/snake: Es una culebra, sin patas, que se arrastra. Ejemplo: The [snake] can't fly.
+- animales/jaguar: Es un jaguar, un gato grande con manchas. Ejemplo: The [jaguar] can run fast.
+- animales/turtle: Es una tortuga, que lleva un caparazón y camina despacio. Ejemplo: The [turtle] is slow.
+- cuidar/tree: Es un árbol, grande, con tronco y ramas. Ejemplo: A bird is in the [tree].
+- cuidar/leaf: Es una hoja, la parte verde de las plantas. Ejemplo: The [leaf] is green.
+- cuidar/flower: Es una flor, la parte bonita de la planta. Ejemplo: This [flower] is for Mom.
+- cuidar/fruit: Es la fruta, un alimento dulce y sano. Ejemplo: I eat [fruit].
+- cuidar/sea: Es el mar, con agua salada y olas. Ejemplo: The fish lives in the [sea].
+- cuidar/trash: Es la basura, lo que botas porque no sirve. Ejemplo: Pick up the [trash].
+- cuidar/recycle: Significa reciclar, usar de nuevo los materiales. Ejemplo: We [recycle] paper.
+- cuidar/six: Es el número seis, cinco y uno más. Ejemplo: It is [six] o'clock.
+- cuidar/seven: Es el número siete, seis y uno más. Ejemplo: It is [seven] o'clock.
+- cuidar/eight: Es el número ocho, siete y uno más. Ejemplo: The spider has [eight] legs.
+
+### Misión [transicion-n3-ing-animals-nature]
+- mundoId: ingles
+- lugar: Valle del río Zulia
+- vecino: Don Tiberio
+- tema: P3 · ¡Puedo cuidar mi mundo!
+- tituloCorto: Animals of the forest
+- subtitulo: Valle del río Zulia · Don Tiberio
+- historiaVecino: Un pescador de la región que conoce muy bien la fauna y la flora que viven a las orillas del río Zulia.
+- vozVecino: ¡Hola! Conozcamos animales del bosque hablando en inglés.
+- mensajeExito: ¡Muy bien! Don Tiberio celebra que reconociste en inglés los animales y árboles que habitan el Valle del río Zulia.
+- datos retos 1 consigna: Escucha «A bird can fly» y toca el animal del que habla Don Tiberio.
+- datos retos 1 palabraIngles: A bird can fly
+- datos retos 1 pronunciacion: A berd can flai
+- datos retos 1 opciones 1 etiqueta: Pájaro volando
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Pez nadando
+- datos retos 1 opciones 3 etiqueta: Perro corriendo
+- datos retos 1 pista: Escucha «bird» y «fly», y piensa qué animal tiene alas.
+- datos retos 2 consigna: Escucha «I see a pink dolphin» y toca el animal que vio Don Tiberio en el río.
+- datos retos 2 palabraIngles: I see a pink dolphin
+- datos retos 2 pronunciacion: Ai si a pink dolfin
+- datos retos 2 opciones 1 etiqueta: Tonina o delfín rosado
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Vaca de finca
+- datos retos 2 opciones 3 etiqueta: Mono en árbol
+- datos retos 2 pista: Escucha «pink» y busca el animal acuático de ese color.
+- datos retos 3 consigna: Escucha «The jaguar is wild» y toca el animal que vive libre en la selva.
+- datos retos 3 palabraIngles: The jaguar is wild
+- datos retos 3 pronunciacion: De yaguar is uaild
+- datos retos 3 opciones 1 etiqueta: Jaguar del Catatumbo
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Gato doméstico
+- datos retos 3 opciones 3 etiqueta: Conejo blanco
+- datos retos 3 pista: Fíjate qué animal tiene manchas doradas y camina por la selva.
+- datos retos 4 consigna: Escucha «Touch the green tree» y toca ese elemento natural.
+- datos retos 4 palabraIngles: Touch the green tree
+- datos retos 4 pronunciacion: Tach de grin tri
+- datos retos 4 opciones 1 etiqueta: Árbol verde
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Flor roja
+- datos retos 4 opciones 3 etiqueta: Piedra gris
+- datos retos 4 pista: Recuerda el color «green» y busca el dibujo grande que nos da sombra.
+- datos retos 5 consigna: Escucha «I see seven fish» y toca el grupo que tiene esa cantidad.
+- datos retos 5 palabraIngles: I see seven fish
+- datos retos 5 pronunciacion: Ai si seven fish
+- datos retos 5 opciones 1 etiqueta: Grupo de 7 peces
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Grupo de 3 peces
+- datos retos 5 opciones 3 etiqueta: Grupo de 2 peces
+- datos retos 5 pista: Cuenta con calma en inglés los peces de cada grupo hasta llegar a «seven».
+
+### Misión [transicion-n3-ing-caring-environment]
+- mundoId: ingles
+- lugar: Ecoparque de Los Patios
+- vecino: Lucía
+- tema: P3 · ¡Puedo cuidar mi mundo!
+- tituloCorto: I protect my environment
+- subtitulo: Ecoparque de Los Patios · Lucía
+- historiaVecino: Una joven guardabosques comprometida con enseñar a todos los visitantes a mantener limpio el parque y cuidar las plantas.
+- vozVecino: ¡Hola! Cuidemos juntos la naturaleza hablando en inglés.
+- mensajeExito: ¡Excelente trabajo cuidando la naturaleza! Lucía te agradece por seguir en inglés cada acción para proteger el Ecoparque de Los Patios.
+- datos retos 1 consignaEs: Lucía dice «Pick up the trash». Toca la imagen que muestra esa acción.
+- datos retos 1 palabraIngles: Pick up the trash
+- datos retos 1 pronunciacion: Pik ap de trash
+- datos retos 1 elementoPaisaje: frailejon
+- datos retos 1 opciones 1 nombreEs: Recoger una envoltura del suelo
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 nombreEs: Tirar papeles al agua
+- datos retos 1 opciones 3 nombreEs: Pisar las plantas
+- datos retos 1 pista: Observa en qué dibujo alguien ayuda a dejar limpio el suelo del parque.
+- datos retos 2 consignaEs: Lucía dice «Throw garbage in the can». Toca la imagen correcta.
+- datos retos 2 palabraIngles: Throw garbage in the can
+- datos retos 2 pronunciacion: Zrou garbach in de can
+- datos retos 2 elementoPaisaje: frailejon
+- datos retos 2 opciones 1 nombreEs: Depositar basura en la caneca
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 nombreEs: Tirar empaques al río
+- datos retos 2 opciones 3 nombreEs: Dejar empaques en el pasto
+- datos retos 2 pista: Mira dónde debemos depositar los residuos dentro del parque.
+- datos retos 3 consignaEs: Escucha «A fish can swim» y toca el animal que hace esa acción.
+- datos retos 3 palabraIngles: A fish can swim
+- datos retos 3 pronunciacion: A fish can suim
+- datos retos 3 elementoPaisaje: agua
+- datos retos 3 opciones 1 nombreEs: Pez nadando en el agua
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 nombreEs: Pájaro volando
+- datos retos 3 opciones 3 nombreEs: Mono saltando
+- datos retos 3 pista: Escucha «fish» y piensa qué animal vive y se mueve dentro del agua.
+- datos retos 4 consignaEs: Escucha «I like flowers» y toca lo que le gusta a Lucía en el parque.
+- datos retos 4 palabraIngles: I like flowers
+- datos retos 4 pronunciacion: Ai laik flauers
+- datos retos 4 elementoPaisaje: sol
+- datos retos 4 opciones 1 nombreEs: Una flor muy colorida
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 nombreEs: Una caneca vacía
+- datos retos 4 opciones 3 nombreEs: Un montón de tierra
+- datos retos 4 pista: Escucha «flowers» y busca algo colorido que nace en el jardín.
+- datos retos 5 consignaEs: Escucha «Count eight leaves» y toca el grupo correcto.
+- datos retos 5 palabraIngles: Count eight leaves
+- datos retos 5 pronunciacion: Caunt eit livs
+- datos retos 5 elementoPaisaje: sol
+- datos retos 5 opciones 1 nombreEs: Colección de 8 hojas
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 nombreEs: Colección de 4 hojas
+- datos retos 5 opciones 3 nombreEs: Colección de 2 hojas
+- datos retos 5 pista: Cuenta con calma en inglés las hojas de cada grupo hasta llegar a «eight».
+
+### Misión [ing-transicion-rally-sonidos-colores]
+- mundoId: ingles
+- lugar: Pista de Karts
+- vecino: Capitán Rally
+- tema: P3 · ¡Puedo cuidar mi mundo!
+- tituloCorto: English Sound Rally!
+- subtitulo: Escucha la palabra con Postal y cruza el color o dibujo en inglés para activar Turbo.
+- historiaVecino: Let’s race!
+- vozVecino: ¡Hola! Sube al kart para correr el rally.
+- mensajeExito: You did it! Ganaste el Arcoíris Andino.
+- datos escenarioEtiqueta: Camino de la escuela
+- datos titulo: English Sound Rally!
+- datos subtitulo: Escucha la palabra con Postal y cruza el color o dibujo en inglés para activar Turbo.
+- datos gradoEtiqueta: Transición · 5–6 años
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Vocabulario visual por sonido en inglés (colores y naturaleza, 5–6 años)
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: Let’s race!
+- datos frases bienvenida segmentos 1 texto: Let’s race!
+- datos frases otroPortal 1 texto: {opcion}. Try again!
+- datos frases otroPortal 1 segmentos 2 texto: Try again!
+- datos frases cierreMision texto: You did it! Ganaste el Arcoíris Andino.
+- datos frases cierreMision segmentos 1 texto: You did it!
+- datos frases cierreMision segmentos 2 texto: Ganaste el Arcoíris Andino.
+- datos frases etiquetaRepetir: Escuchar pista
+- datos frases pistaConduccion: Desliza tu dedo para girar hacia el color o dibujo correcto
+- datos preguntas 1 consigna texto: Pasa por el arco de blue. Blue!
+- datos preguntas 1 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 1 pistaReintento texto: Escucha despacio y busca el color: blue.
+- datos preguntas 1 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 1 textoCorto: blue
+- datos preguntas 1 pistaVisual: Busca el color
+- datos preguntas 1 opciones 1 etiqueta: blue
+- datos preguntas 1 opciones 1: (es la correcta)
+- datos preguntas 1 opciones 1 vozOpcion texto: blue
+- datos preguntas 1 opciones 1 vozOpcion segmentos 1 texto: blue
+- datos preguntas 1 opciones 2 etiqueta: red
+- datos preguntas 1 opciones 2 vozOpcion texto: red
+- datos preguntas 1 opciones 2 vozOpcion segmentos 1 texto: red
+- datos preguntas 1 opciones 3 etiqueta: yellow
+- datos preguntas 1 opciones 3 vozOpcion texto: yellow
+- datos preguntas 1 opciones 3 vozOpcion segmentos 1 texto: yellow
+- datos preguntas 2 consigna texto: Pasa por el arco de red. Red!
+- datos preguntas 2 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 2 pistaReintento texto: Escucha despacio y busca el color: red.
+- datos preguntas 2 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 2 textoCorto: red
+- datos preguntas 2 pistaVisual: Busca el color
+- datos preguntas 2 opciones 1 etiqueta: green
+- datos preguntas 2 opciones 1 vozOpcion texto: green
+- datos preguntas 2 opciones 1 vozOpcion segmentos 1 texto: green
+- datos preguntas 2 opciones 2 etiqueta: red
+- datos preguntas 2 opciones 2: (es la correcta)
+- datos preguntas 2 opciones 2 vozOpcion texto: red
+- datos preguntas 2 opciones 2 vozOpcion segmentos 1 texto: red
+- datos preguntas 2 opciones 3 etiqueta: blue
+- datos preguntas 2 opciones 3 vozOpcion texto: blue
+- datos preguntas 2 opciones 3 vozOpcion segmentos 1 texto: blue
+- datos preguntas 3 consigna texto: Pasa por el arco de yellow. Yellow!
+- datos preguntas 3 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 3 pistaReintento texto: Escucha despacio y busca el color: yellow.
+- datos preguntas 3 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 3 textoCorto: yellow
+- datos preguntas 3 pistaVisual: Busca el color
+- datos preguntas 3 opciones 1 etiqueta: purple
+- datos preguntas 3 opciones 1 vozOpcion texto: purple
+- datos preguntas 3 opciones 1 vozOpcion segmentos 1 texto: purple
+- datos preguntas 3 opciones 2 etiqueta: orange
+- datos preguntas 3 opciones 2 vozOpcion texto: orange
+- datos preguntas 3 opciones 2 vozOpcion segmentos 1 texto: orange
+- datos preguntas 3 opciones 3 etiqueta: yellow
+- datos preguntas 3 opciones 3: (es la correcta)
+- datos preguntas 3 opciones 3 vozOpcion texto: yellow
+- datos preguntas 3 opciones 3 vozOpcion segmentos 1 texto: yellow
+- datos preguntas 4 consigna texto: Pasa por el arco de green. Green!
+- datos preguntas 4 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 4 pistaReintento texto: Escucha despacio y busca el color: green.
+- datos preguntas 4 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 4 textoCorto: green
+- datos preguntas 4 pistaVisual: Busca el color
+- datos preguntas 4 opciones 1 etiqueta: green
+- datos preguntas 4 opciones 1: (es la correcta)
+- datos preguntas 4 opciones 1 vozOpcion texto: green
+- datos preguntas 4 opciones 1 vozOpcion segmentos 1 texto: green
+- datos preguntas 4 opciones 2 etiqueta: red
+- datos preguntas 4 opciones 2 vozOpcion texto: red
+- datos preguntas 4 opciones 2 vozOpcion segmentos 1 texto: red
+- datos preguntas 4 opciones 3 etiqueta: purple
+- datos preguntas 4 opciones 3 vozOpcion texto: purple
+- datos preguntas 4 opciones 3 vozOpcion segmentos 1 texto: purple
+- datos preguntas 5 consigna texto: Pasa por el arco de orange. Orange!
+- datos preguntas 5 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 5 pistaReintento texto: Escucha despacio y busca el color: orange.
+- datos preguntas 5 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 5 textoCorto: orange
+- datos preguntas 5 pistaVisual: Busca el color
+- datos preguntas 5 opciones 1 etiqueta: blue
+- datos preguntas 5 opciones 1 vozOpcion texto: blue
+- datos preguntas 5 opciones 1 vozOpcion segmentos 1 texto: blue
+- datos preguntas 5 opciones 2 etiqueta: orange
+- datos preguntas 5 opciones 2: (es la correcta)
+- datos preguntas 5 opciones 2 vozOpcion texto: orange
+- datos preguntas 5 opciones 2 vozOpcion segmentos 1 texto: orange
+- datos preguntas 5 opciones 3 etiqueta: green
+- datos preguntas 5 opciones 3 vozOpcion texto: green
+- datos preguntas 5 opciones 3 vozOpcion segmentos 1 texto: green
+- datos preguntas 6 consigna texto: Pasa por el arco de purple. Purple!
+- datos preguntas 6 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 6 pistaReintento texto: Escucha despacio y busca el color: purple.
+- datos preguntas 6 pistaReintento segmentos 1 texto: Escucha despacio y busca el color:
+- datos preguntas 6 textoCorto: purple
+- datos preguntas 6 pistaVisual: Busca el color
+- datos preguntas 6 opciones 1 etiqueta: yellow
+- datos preguntas 6 opciones 1 vozOpcion texto: yellow
+- datos preguntas 6 opciones 1 vozOpcion segmentos 1 texto: yellow
+- datos preguntas 6 opciones 2 etiqueta: blue
+- datos preguntas 6 opciones 2 vozOpcion texto: blue
+- datos preguntas 6 opciones 2 vozOpcion segmentos 1 texto: blue
+- datos preguntas 6 opciones 3 etiqueta: purple
+- datos preguntas 6 opciones 3: (es la correcta)
+- datos preguntas 6 opciones 3 vozOpcion texto: purple
+- datos preguntas 6 opciones 3 vozOpcion segmentos 1 texto: purple
+- datos preguntas 7 consigna texto: Pasa por el arco de duck. Duck!
+- datos preguntas 7 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 7 pistaReintento texto: Escucha despacio y mira los dibujos: duck.
+- datos preguntas 7 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 7 textoCorto: duck
+- datos preguntas 7 pistaVisual: Busca el dibujo
+- datos preguntas 7 opciones 1 etiqueta: duck
+- datos preguntas 7 opciones 1 dibujo: pato
+- datos preguntas 7 opciones 1: (es la correcta)
+- datos preguntas 7 opciones 1 vozOpcion texto: duck
+- datos preguntas 7 opciones 1 vozOpcion segmentos 1 texto: duck
+- datos preguntas 7 opciones 2 etiqueta: frog
+- datos preguntas 7 opciones 2 dibujo: sapo
+- datos preguntas 7 opciones 2 vozOpcion texto: frog
+- datos preguntas 7 opciones 2 vozOpcion segmentos 1 texto: frog
+- datos preguntas 7 opciones 3 etiqueta: sun
+- datos preguntas 7 opciones 3 dibujo: sol
+- datos preguntas 7 opciones 3 vozOpcion texto: sun
+- datos preguntas 7 opciones 3 vozOpcion segmentos 1 texto: sun
+- datos preguntas 8 consigna texto: Pasa por el arco de frog. Frog!
+- datos preguntas 8 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 8 pistaReintento texto: Escucha despacio y mira los dibujos: frog.
+- datos preguntas 8 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 8 textoCorto: frog
+- datos preguntas 8 pistaVisual: Busca el dibujo
+- datos preguntas 8 opciones 1 etiqueta: duck
+- datos preguntas 8 opciones 1 dibujo: pato
+- datos preguntas 8 opciones 1 vozOpcion texto: duck
+- datos preguntas 8 opciones 1 vozOpcion segmentos 1 texto: duck
+- datos preguntas 8 opciones 2 etiqueta: frog
+- datos preguntas 8 opciones 2 dibujo: sapo
+- datos preguntas 8 opciones 2: (es la correcta)
+- datos preguntas 8 opciones 2 vozOpcion texto: frog
+- datos preguntas 8 opciones 2 vozOpcion segmentos 1 texto: frog
+- datos preguntas 8 opciones 3 etiqueta: parrot
+- datos preguntas 8 opciones 3 dibujo: loro
+- datos preguntas 8 opciones 3 vozOpcion texto: parrot
+- datos preguntas 8 opciones 3 vozOpcion segmentos 1 texto: parrot
+- datos preguntas 9 consigna texto: Pasa por el arco de sun. Sun!
+- datos preguntas 9 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 9 pistaReintento texto: Escucha despacio y mira los dibujos: sun.
+- datos preguntas 9 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 9 textoCorto: sun
+- datos preguntas 9 pistaVisual: Busca el dibujo
+- datos preguntas 9 opciones 1 etiqueta: moon
+- datos preguntas 9 opciones 1 dibujo: luna
+- datos preguntas 9 opciones 1 vozOpcion texto: moon
+- datos preguntas 9 opciones 1 vozOpcion segmentos 1 texto: moon
+- datos preguntas 9 opciones 2 etiqueta: cloud
+- datos preguntas 9 opciones 2 dibujo: nube
+- datos preguntas 9 opciones 2 vozOpcion texto: cloud
+- datos preguntas 9 opciones 2 vozOpcion segmentos 1 texto: cloud
+- datos preguntas 9 opciones 3 etiqueta: sun
+- datos preguntas 9 opciones 3 dibujo: sol
+- datos preguntas 9 opciones 3: (es la correcta)
+- datos preguntas 9 opciones 3 vozOpcion texto: sun
+- datos preguntas 9 opciones 3 vozOpcion segmentos 1 texto: sun
+- datos preguntas 10 consigna texto: Pasa por el arco de moon. Moon!
+- datos preguntas 10 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 10 pistaReintento texto: Escucha despacio y mira los dibujos: moon.
+- datos preguntas 10 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 10 textoCorto: moon
+- datos preguntas 10 pistaVisual: Busca el dibujo
+- datos preguntas 10 opciones 1 etiqueta: moon
+- datos preguntas 10 opciones 1 dibujo: luna
+- datos preguntas 10 opciones 1: (es la correcta)
+- datos preguntas 10 opciones 1 vozOpcion texto: moon
+- datos preguntas 10 opciones 1 vozOpcion segmentos 1 texto: moon
+- datos preguntas 10 opciones 2 etiqueta: sun
+- datos preguntas 10 opciones 2 dibujo: sol
+- datos preguntas 10 opciones 2 vozOpcion texto: sun
+- datos preguntas 10 opciones 2 vozOpcion segmentos 1 texto: sun
+- datos preguntas 10 opciones 3 etiqueta: tree
+- datos preguntas 10 opciones 3 dibujo: arbol
+- datos preguntas 10 opciones 3 vozOpcion texto: tree
+- datos preguntas 10 opciones 3 vozOpcion segmentos 1 texto: tree
+- datos preguntas 11 consigna texto: Pasa por el arco de apple. Apple!
+- datos preguntas 11 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 11 pistaReintento texto: Escucha despacio y mira los dibujos: apple.
+- datos preguntas 11 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 11 textoCorto: apple
+- datos preguntas 11 pistaVisual: Busca el dibujo
+- datos preguntas 11 opciones 1 etiqueta: house
+- datos preguntas 11 opciones 1 dibujo: casa
+- datos preguntas 11 opciones 1 vozOpcion texto: house
+- datos preguntas 11 opciones 1 vozOpcion segmentos 1 texto: house
+- datos preguntas 11 opciones 2 etiqueta: apple
+- datos preguntas 11 opciones 2 dibujo: manzana
+- datos preguntas 11 opciones 2: (es la correcta)
+- datos preguntas 11 opciones 2 vozOpcion texto: apple
+- datos preguntas 11 opciones 2 vozOpcion segmentos 1 texto: apple
+- datos preguntas 11 opciones 3 etiqueta: cup
+- datos preguntas 11 opciones 3 dibujo: taza
+- datos preguntas 11 opciones 3 vozOpcion texto: cup
+- datos preguntas 11 opciones 3 vozOpcion segmentos 1 texto: cup
+- datos preguntas 12 consigna texto: Pasa por el arco de tree. Tree!
+- datos preguntas 12 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 12 pistaReintento texto: Escucha despacio y mira los dibujos: tree.
+- datos preguntas 12 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 12 textoCorto: tree
+- datos preguntas 12 pistaVisual: Busca el dibujo
+- datos preguntas 12 opciones 1 etiqueta: flower
+- datos preguntas 12 opciones 1 dibujo: rosa
+- datos preguntas 12 opciones 1 vozOpcion texto: flower
+- datos preguntas 12 opciones 1 vozOpcion segmentos 1 texto: flower
+- datos preguntas 12 opciones 2 etiqueta: cloud
+- datos preguntas 12 opciones 2 dibujo: nube
+- datos preguntas 12 opciones 2 vozOpcion texto: cloud
+- datos preguntas 12 opciones 2 vozOpcion segmentos 1 texto: cloud
+- datos preguntas 12 opciones 3 etiqueta: tree
+- datos preguntas 12 opciones 3 dibujo: arbol
+- datos preguntas 12 opciones 3: (es la correcta)
+- datos preguntas 12 opciones 3 vozOpcion texto: tree
+- datos preguntas 12 opciones 3 vozOpcion segmentos 1 texto: tree
+- datos preguntas 13 consigna texto: Pasa por el arco de house. House!
+- datos preguntas 13 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 13 pistaReintento texto: Escucha despacio y mira los dibujos: house.
+- datos preguntas 13 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 13 textoCorto: house
+- datos preguntas 13 pistaVisual: Busca el dibujo
+- datos preguntas 13 opciones 1 etiqueta: house
+- datos preguntas 13 opciones 1 dibujo: casa
+- datos preguntas 13 opciones 1: (es la correcta)
+- datos preguntas 13 opciones 1 vozOpcion texto: house
+- datos preguntas 13 opciones 1 vozOpcion segmentos 1 texto: house
+- datos preguntas 13 opciones 2 etiqueta: book
+- datos preguntas 13 opciones 2 dibujo: libro
+- datos preguntas 13 opciones 2 vozOpcion texto: book
+- datos preguntas 13 opciones 2 vozOpcion segmentos 1 texto: book
+- datos preguntas 13 opciones 3 etiqueta: bag
+- datos preguntas 13 opciones 3 dibujo: maleta
+- datos preguntas 13 opciones 3 vozOpcion texto: bag
+- datos preguntas 13 opciones 3 vozOpcion segmentos 1 texto: bag
+- datos preguntas 14 consigna texto: Pasa por el arco de cloud. Cloud!
+- datos preguntas 14 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 14 pistaReintento texto: Escucha despacio y mira los dibujos: cloud.
+- datos preguntas 14 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 14 textoCorto: cloud
+- datos preguntas 14 pistaVisual: Busca el dibujo
+- datos preguntas 14 opciones 1 etiqueta: sun
+- datos preguntas 14 opciones 1 dibujo: sol
+- datos preguntas 14 opciones 1 vozOpcion texto: sun
+- datos preguntas 14 opciones 1 vozOpcion segmentos 1 texto: sun
+- datos preguntas 14 opciones 2 etiqueta: cloud
+- datos preguntas 14 opciones 2 dibujo: nube
+- datos preguntas 14 opciones 2: (es la correcta)
+- datos preguntas 14 opciones 2 vozOpcion texto: cloud
+- datos preguntas 14 opciones 2 vozOpcion segmentos 1 texto: cloud
+- datos preguntas 14 opciones 3 etiqueta: moon
+- datos preguntas 14 opciones 3 dibujo: luna
+- datos preguntas 14 opciones 3 vozOpcion texto: moon
+- datos preguntas 14 opciones 3 vozOpcion segmentos 1 texto: moon
+- datos preguntas 15 consigna texto: Pasa por el arco de flower. Flower!
+- datos preguntas 15 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 15 pistaReintento texto: Escucha despacio y mira los dibujos: flower.
+- datos preguntas 15 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 15 textoCorto: flower
+- datos preguntas 15 pistaVisual: Busca el dibujo
+- datos preguntas 15 opciones 1 etiqueta: apple
+- datos preguntas 15 opciones 1 dibujo: manzana
+- datos preguntas 15 opciones 1 vozOpcion texto: apple
+- datos preguntas 15 opciones 1 vozOpcion segmentos 1 texto: apple
+- datos preguntas 15 opciones 2 etiqueta: tree
+- datos preguntas 15 opciones 2 dibujo: arbol
+- datos preguntas 15 opciones 2 vozOpcion texto: tree
+- datos preguntas 15 opciones 2 vozOpcion segmentos 1 texto: tree
+- datos preguntas 15 opciones 3 etiqueta: flower
+- datos preguntas 15 opciones 3 dibujo: rosa
+- datos preguntas 15 opciones 3: (es la correcta)
+- datos preguntas 15 opciones 3 vozOpcion texto: flower
+- datos preguntas 15 opciones 3 vozOpcion segmentos 1 texto: flower
+- datos preguntas 16 consigna texto: Pasa por el arco de hand. Hand!
+- datos preguntas 16 consigna segmentos 1 texto: Pasa por el arco de
+- datos preguntas 16 pistaReintento texto: Escucha despacio y mira los dibujos: hand.
+- datos preguntas 16 pistaReintento segmentos 1 texto: Escucha despacio y mira los dibujos:
+- datos preguntas 16 textoCorto: hand
+- datos preguntas 16 pistaVisual: Busca el dibujo
+- datos preguntas 16 opciones 1 etiqueta: hand
+- datos preguntas 16 opciones 1 dibujo: mano
+- datos preguntas 16 opciones 1: (es la correcta)
+- datos preguntas 16 opciones 1 vozOpcion texto: hand
+- datos preguntas 16 opciones 1 vozOpcion segmentos 1 texto: hand
+- datos preguntas 16 opciones 2 etiqueta: pencil
+- datos preguntas 16 opciones 2 dibujo: lapiz
+- datos preguntas 16 opciones 2 vozOpcion texto: pencil
+- datos preguntas 16 opciones 2 vozOpcion segmentos 1 texto: pencil
+- datos preguntas 16 opciones 3 etiqueta: duck
+- datos preguntas 16 opciones 3 dibujo: pato
+- datos preguntas 16 opciones 3 vozOpcion texto: duck
+- datos preguntas 16 opciones 3 vozOpcion segmentos 1 texto: duck
+
+### Preguntas del repaso
+- [animales/animales-1] ¿Cuál es «dog»? CORRECTA: (dibujo: Dog). Otras: (dibujo: Cat); (dibujo: Cow). Pista: Es el que hace «woof». Explica: Dog es el perro.
+- [animales/animales-2] ¿Cuál es «cow»? CORRECTA: (dibujo: Cow). Otras: (dibujo: Goat); (dibujo: Donkey). Pista: Es el que hace «moo». Explica: Cow es la vaca.
+- [animales/animales-3] ¿Cuál es «monkey»? CORRECTA: (dibujo: Monkey). Otras: (dibujo: Jaguar); (dibujo: Parrot). Pista: Le encanta trepar y comer bananos. Explica: Monkey es el mico.
+- [animales/animales-4] ¿Cuál es «snake»? CORRECTA: (dibujo: Snake). Otras: (dibujo: Turtle); (dibujo: Cat). Pista: No tiene patas y se arrastra. Explica: Snake es la culebra.
+- [animales/animales-5] ¿Cuál animal «can fly»? CORRECTA: (dibujo: Parrot). Otras: (dibujo: Snake); (dibujo: Turtle). Pista: Busca el que tiene alas. Explica: El loro puede volar.
+- [animales/animales-6] Oyes «Meow!». ¿Quién es? CORRECTA: (dibujo: Cat). Otras: (dibujo: Dog); (dibujo: Cow). Pista: Piensa quién ronronea en la casa. Explica: El gato dice meow.
+- [animales/animales-7] Une cada animal con lo que le gusta. Goat = The leaf; Turtle = The sea; Jaguar = The tree. Pista: Escucha el nombre antes de unir. Explica: Cada animal tiene su nombre.
+- [animales/animales-8] Une cada animal con su comida. Monkey = The banana; Cat = The fish; Cow = The grass. Pista: Piensa qué le gusta comer a cada uno. Explica: Cada animal busca su alimento.
+- [cuidar/cuidar-1] ¿Cuál es «tree»? CORRECTA: (dibujo: Tree). Otras: (dibujo: Flower); (dibujo: Leaf). Pista: Tiene tronco y muchas ramas. Explica: Tree es el árbol.
+- [cuidar/cuidar-2] ¿Cuál es «flower»? CORRECTA: (dibujo: Flower). Otras: (dibujo: Tree); (dibujo: Fruit). Pista: Tiene pétalos y huele rico. Explica: Flower es la flor.
+- [cuidar/cuidar-3] ¿Cuál es «fruit»? CORRECTA: (dibujo: Fruit). Otras: (dibujo: Trash); (dibujo: Flower). Pista: Busca lo que se puede comer. Explica: Fruit es la fruta.
+- [cuidar/cuidar-4] ¿Cuál es «sea»? CORRECTA: (dibujo: Sea). Otras: (dibujo: Tree); (dibujo: Mountain). Pista: Allá hay agua salada y olas. Explica: Sea es el mar.
+- [cuidar/cuidar-5] «Pick up the trash». ¿Qué recoges? CORRECTA: (dibujo: Trash). Otras: (dibujo: Flower); (dibujo: Fruit). Pista: Es lo que va a la caneca. Explica: Trash es la basura.
+- [cuidar/cuidar-6] ¿Dónde hay «six»? CORRECTA: (dibujo: Six leaves). Otras: (dibujo: Five leaves); (dibujo: Three leaves). Pista: Cuenta cada grupo con el dedo. Explica: Six es seis.
+- [cuidar/cuidar-7] Une cada palabra con lo que va con ella. Leaf = The tree; Sea = The fish; Recycle = The paper. Pista: Escucha y mira con atención. Explica: Cada palabra nombra algo del mundo.
+- [cuidar/cuidar-8] ¿Qué se hace para cuidar el salón? CORRECTA: (dibujo: Trash in the can). Otras: (dibujo: Trash on the floor); (dibujo: Trash in the sea). Pista: Piensa dónde debe ir la basura. Explica: Botar la basura en la caneca cuida.
+
+## Inglés Transición, unidad 4: Me reconozco como miembro de una comunidad (periodo 4)
+
+Se espera que el niño: saber reconoce de oído miembros de la familia y oficios saber hacer responde su nombre, edad y qué quiere ser saber ser valora las costumbres de su familia y las de sus compañeros.
+
+### Reto para hacer en casa
+- [casa/transicion/ingles/p4] Saluda en inglés a cada persona de tu casa. ¿Quién te contesta igual?
+
+### Palabras del repaso
+- familia/mom: Es mamá, la mujer que te cuida como madre. Ejemplo: This is my [mom].
+- familia/dad: Es papá, el hombre que te cuida como padre. Ejemplo: My [dad] can cook.
+- familia/sister: Es tu hermana, una niña o mujer de tu familia. Ejemplo: My [sister] plays with me.
+- familia/brother: Es tu hermano, un niño u hombre de tu familia. Ejemplo: My [brother] has a ball.
+- familia/grandmother: Es la abuela, la mamá de tu mamá o papá. Ejemplo: My [grandmother] reads a book.
+- familia/grandfather: Es el abuelo, el papá de tu mamá o papá. Ejemplo: My [grandfather] wears glasses.
+- familia/baby: Es un bebé, una persona recién nacida. Ejemplo: The [baby] is sleeping.
+- familia/birthday: Es el cumpleaños, el día en que cumples un año más. Ejemplo: It's my [birthday]!
+- familia/nine: Es el número nueve, ocho y uno más. Ejemplo: It is [nine] o'clock.
+- familia/ten: Es el número diez, los dedos de ambas manos. Ejemplo: I have [ten] fingers.
+- oficios/teacher: Es quien enseña en la escuela, el profesor o la profesora. Ejemplo: My [teacher] has a book.
+- oficios/farmer: Es quien cultiva la tierra en el campo. Ejemplo: The [farmer] grows corn.
+- oficios/driver: Es quien maneja un carro, un bus o camión. Ejemplo: The [driver] is on the bus.
+- oficios/doctor: Es quien te revisa y cura cuando estás enfermo. Ejemplo: The [doctor] helps me.
+- oficios/nurse: Es quien cuida enfermos y ayuda al médico. Ejemplo: The [nurse] takes care of people.
+- oficios/police officer: Es quien ayuda a cuidar la seguridad del barrio. Ejemplo: The [police officer] helps children.
+- oficios/cook: Es quien prepara la comida. Ejemplo: The [cook] makes soup.
+- oficios/seller: Es quien vende cosas en una tienda. Ejemplo: The [seller] sells apples.
+- oficios/student: Es quien va al colegio a aprender. Ejemplo: I am a [student].
+
+### Misión [transicion-n4-ing-mi-comunidad-y-familia]
+- mundoId: ingles
+- lugar: Casa familiar en Bochalema
+- vecino: Sarah
+- tema: P4 · Me reconozco como miembro de una comunidad
+- tituloCorto: Mi comunidad y familia
+- subtitulo: Casa familiar en Bochalema · Sarah
+- historiaVecino: Una orientadora que enseña a los niños a presentar a su familia y a nombrar los diversos oficios de la comunidad usando el idioma inglés.
+- vozVecino: ¡Hola! Conozcamos la familia y el pueblo en inglés.
+- mensajeExito: ¡Súper bien! Sarah está muy contenta porque ya sabes nombrar a los integrantes de tu familia y a los trabajadores de la comunidad en inglés.
+- datos retos 1 consigna: Sarah dice «This is my mom». Toca la imagen que corresponde.
+- datos retos 1 palabraIngles: This is my mom
+- datos retos 1 pronunciacion: Dis is mai mom
+- datos retos 1 opciones 1 etiqueta: Mamá sonriendo
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Mascota alegre
+- datos retos 1 opciones 3 etiqueta: Automóvil rojo
+- datos retos 1 pista: Escucha «mom» y busca a la integrante de la familia entre los dibujos.
+- datos retos 2 consigna: Sarah dice «She is a doctor». Toca la persona con ese oficio.
+- datos retos 2 palabraIngles: She is a doctor
+- datos retos 2 pronunciacion: Shi is a dóctor
+- datos retos 2 opciones 1 etiqueta: Médica o doctor
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Agricultor del campo
+- datos retos 2 opciones 3 etiqueta: Autobús escolar
+- datos retos 2 pista: Piensa en quién cuida nuestra salud cuando nos sentimos mal.
+- datos retos 3 consigna: Sarah dice «I am five years old». Toca el número que dice su edad.
+- datos retos 3 palabraIngles: I am five years old
+- datos retos 3 pronunciacion: Ai am faiv yíars óuld
+- datos retos 3 opciones 1 etiqueta: Número 5
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Número 2
+- datos retos 3 opciones 3 etiqueta: Número 9
+- datos retos 3 pista: Cuenta en inglés desde one hasta escuchar el número que dijo Sarah.
+- datos retos 4 consigna: Sarah dice «He is a police officer». Toca la imagen de ese oficio.
+- datos retos 4 palabraIngles: He is a police officer
+- datos retos 4 pronunciacion: Ji is a polís ófiser
+- datos retos 4 opciones 1 etiqueta: Agente de policía
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Profesor de escuela
+- datos retos 4 opciones 3 etiqueta: Cocinero del restaurante
+- datos retos 4 pista: Escucha «police» y busca a quien cuida el orden y la tranquilidad del barrio.
+- datos retos 5 consigna: Sarah dice «Happy birthday!». Toca la escena de esa celebración.
+- datos retos 5 palabraIngles: Happy birthday!
+- datos retos 5 pronunciacion: Jápi bérzdei
+- datos retos 5 opciones 1 etiqueta: Fiesta alegre de cumpleaños
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Día regular de clase
+- datos retos 5 opciones 3 etiqueta: Noche tranquila de descanso
+- datos retos 5 pista: Fíjate en qué dibujo hay velitas y celebración especial.
+
+### Preguntas del repaso
+- [familia/familia-1] ¿Cuál es «mom»? CORRECTA: (dibujo: Mom). Otras: (dibujo: Dad); (dibujo: Baby). Pista: Busca a la mujer adulta. Explica: Mom es mamá.
+- [familia/familia-2] ¿Cuál es «brother»? CORRECTA: (dibujo: Brother). Otras: (dibujo: Sister); (dibujo: Grandfather). Pista: Busca a un niño de la casa. Explica: Brother es hermano.
+- [familia/familia-3] ¿Cuál es «grandmother»? CORRECTA: (dibujo: Grandmother). Otras: (dibujo: Grandfather); (dibujo: Sister). Pista: Busca a la mujer mayor. Explica: Grandmother es abuela.
+- [familia/familia-4] ¿Cuál es «sister»? CORRECTA: (dibujo: Sister). Otras: (dibujo: Brother); (dibujo: Grandmother). Pista: Busca a una niña de la casa. Explica: Sister es hermana.
+- [familia/familia-5] Une cada persona con su cosa. Dad = The pot; Grandfather = The glasses; Baby = The bed. Pista: Escucha cada nombre antes de unir. Explica: Cada familiar tiene su nombre.
+- [familia/familia-6] ¿Cuál es «birthday»? CORRECTA: (dibujo: Birthday). Otras: (dibujo: Bedtime); (dibujo: School day). Pista: Hay una torta con velitas. Explica: Birthday es cumpleaños.
+- [familia/familia-7] ¿Dónde hay «ten» dedos? CORRECTA: (dibujo: Ten fingers). Otras: (dibujo: Five fingers); (dibujo: Two fingers). Pista: Abre tus dos manos y cuenta. Explica: Dos manos abiertas tienen ten dedos.
+- [familia/familia-8] ¿Dónde hay «nine»? CORRECTA: (dibujo: Nine stars). Otras: (dibujo: Seven stars); (dibujo: Five stars). Pista: Cuenta una por una sin saltar. Explica: Nine es nueve.
+- [oficios/oficios-1] ¿Cuál es «teacher»? CORRECTA: (dibujo: Teacher). Otras: (dibujo: Farmer); (dibujo: Cook). Pista: Trabaja en el salón con los niños. Explica: Teacher es profesor.
+- [oficios/oficios-2] ¿Cuál es «farmer»? CORRECTA: (dibujo: Farmer). Otras: (dibujo: Police officer); (dibujo: Doctor). Pista: Trabaja sembrando en el campo. Explica: Farmer es agricultor.
+- [oficios/oficios-3] ¿Cuál es «doctor»? CORRECTA: (dibujo: Doctor). Otras: (dibujo: Teacher); (dibujo: Cook). Pista: Usa su aparato para oír tu corazón. Explica: Doctor es médico.
+- [oficios/oficios-4] ¿Quién es «driver»? CORRECTA: (dibujo: Driver). Otras: (dibujo: Seller); (dibujo: Student). Pista: Piensa quién lleva el bus. Explica: Driver es conductor.
+- [oficios/oficios-5] ¿Quién es «cook»? CORRECTA: (dibujo: Cook). Otras: (dibujo: Farmer); (dibujo: Police officer). Pista: Prepara el almuerzo en la cocina. Explica: Cook es cocinero.
+- [oficios/oficios-6] Une cada persona con lo que usa. Doctor = The stethoscope; Teacher = The book; Cook = The pan. Pista: Piensa qué necesita para trabajar. Explica: Cada oficio tiene su herramienta.
+- [oficios/oficios-7] Une cada persona con su lugar. Nurse = The hospital; Seller = The store; Student = The school. Pista: Piensa dónde trabaja cada uno. Explica: Cada persona trabaja en un lugar.
+- [oficios/oficios-8] «I want to be a nurse». ¿Cuál es? CORRECTA: (dibujo: Nurse). Otras: (dibujo: Driver); (dibujo: Farmer). Pista: Piensa quién cuida a los enfermos. Explica: Nurse es enfermera o enfermero.

@@ -1,0 +1,575 @@
+# Inglés 2.° (7 años): todos los textos
+
+## Inglés 2.°, unidad 1: Tengo hábitos sanos (periodo 1)
+
+Se espera que el niño: saber reconoce alimentos y deportes saber hacer dice qué come y qué deporte practica saber ser se preocupa por comer sano y moverse.
+
+### Reto para hacer en casa
+- [casa/segundo/ingles/p1] Di en inglés tres cosas que haces por la mañana, y mañana hazlas mientras las dices.
+
+### Palabras del repaso
+- frutas/apple: Es la manzana, una fruta redonda y crujiente. Ejemplo: I eat an [apple].
+- frutas/banana: Es el banano, una fruta larga y amarilla. Ejemplo: The monkey likes the [banana].
+- frutas/grapes: Son las uvas, frutas pequeñas que vienen en racimo. Ejemplo: I like [grapes].
+- frutas/mango: Es el mango, una fruta dulce y jugosa. Ejemplo: This [mango] is sweet.
+- frutas/tomato: Es el tomate, rojo y muy usado en ensaladas. Ejemplo: The [tomato] is red.
+- frutas/carrot: Es la zanahoria, una verdura naranja y larga. Ejemplo: The rabbit eats a [carrot].
+- frutas/rice: Es el arroz, un alimento de granitos blancos. Ejemplo: We have [rice] for lunch.
+- frutas/juice: Es el jugo, una bebida que sale de las frutas. Ejemplo: I drink orange [juice].
+- deportes/soccer: Es el fútbol, donde se patea un balón. Ejemplo: I play [soccer].
+- deportes/swimming: Es nadar, moverte en el agua. Ejemplo: [Swimming] is fun.
+- deportes/basketball: Es el baloncesto, donde se encesta un balón. Ejemplo: They play [basketball].
+- deportes/cycling: Es montar en bicicleta. Ejemplo: I like [cycling].
+- deportes/walking: Es caminar, dar paseos a pie. Ejemplo: [Walking] to school is healthy.
+- deportes/jogging: Es trotar, correr despacio. Ejemplo: My dad goes [jogging].
+- deportes/water: Es el agua, que necesitas tomar cada día. Ejemplo: Drink [water] after sports.
+
+### Misión [2-n1-ing-alimentos-saludables]
+- mundoId: ingles
+- lugar: Huerto comunitario de Villa del Rosario
+- vecino: Misael
+- tema: P1 · Tengo hábitos sanos
+- tituloCorto: Healthy Food Harvest
+- subtitulo: Frutas, verduras y bebidas sanas en inglés con apoyo en español
+- historiaVecino: Queremos preparar una merienda saludable en la escuela y necesitamos clasificar las frutas y verduras en inglés.
+- vozVecino: ¡Hola! Clasifiquemos frutas y verduras en inglés.
+- mensajeExito: ¡Great job! Misael organizó las frutas y verduras correctamente y ahora todos disfrutan de un refrigerio muy saludable.
+- datos retos 1 consigna: Escucha a Misael y toca la fruta del huerto que corresponde a esta palabra en inglés.
+- datos retos 1 palabraIngles: apple
+- datos retos 1 pronunciacion: ápol
+- datos retos 1 opciones 1 etiqueta: Manzana
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Banano
+- datos retos 1 opciones 3 etiqueta: Uva
+- datos retos 1 pista: Es una fruta dulce, roja o verde, que cruje al morderla.
+- datos retos 2 consigna: ¿Cuál de estos alimentos frescos del huerto corresponde a la palabra en inglés?
+- datos retos 2 palabraIngles: carrot
+- datos retos 2 pronunciacion: cárrot
+- datos retos 2 opciones 1 etiqueta: Zanahoria
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Tomate
+- datos retos 2 opciones 3 etiqueta: Lechuga
+- datos retos 2 pista: Es una verdura alargada y anaranjada que les encanta a los conejos.
+- datos retos 3 consigna: Escucha esta frase en inglés y elige su significado correcto.
+- datos retos 3 palabraIngles: I like mangoes
+- datos retos 3 pronunciacion: ai laik mángos
+- datos retos 3 opciones 1 etiqueta: Me gustan los mangos
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: No me gustan los mangos
+- datos retos 3 opciones 3 etiqueta: Yo siembro mangos
+- datos retos 3 pista: La expresión «I like» se usa cuando queremos decir que algo nos agrada.
+- datos retos 4 consigna: Selecciona la bebida natural que corresponde a esta palabra en inglés.
+- datos retos 4 palabraIngles: water
+- datos retos 4 pronunciacion: uóter
+- datos retos 4 opciones 1 etiqueta: Agua
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Jugo
+- datos retos 4 opciones 3 etiqueta: Leche
+- datos retos 4 pista: Es el líquido natural e incoloro fundamental para hidratarnos bien.
+- datos retos 5 consigna: ¿Qué significa esta recomendación saludable que nos da Misael?
+- datos retos 5 palabraIngles: We need to eat fruits and vegetables
+- datos retos 5 pronunciacion: ui nid tu it fruts and véiyitabols
+- datos retos 5 opciones 1 etiqueta: Comer frutas y verduras
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: No comer frutas
+- datos retos 5 opciones 3 etiqueta: Solo mirar el huerto
+- datos retos 5 pista: La frase «We need to eat» nos invita a comer alimentos frescos para crecer fuertes.
+
+### Misión [2-n1-ing-deportes-y-numeros]
+- mundoId: ingles
+- lugar: Cancha del barrio San Martín en Cúcuta
+- vecino: Entrenadora Xiomara
+- tema: P1 · Tengo hábitos sanos
+- tituloCorto: Sports and Numbers
+- subtitulo: Deportes y puntaje hasta 100 al ritmo de los rebotes
+- historiaVecino: Estamos organizando un torneo deportivo con los niños de la comunidad y necesitamos llevar la cuenta del puntaje en inglés.
+- vozVecino: ¡Hola! Contemos los puntajes del torneo en inglés.
+- mensajeExito: ¡Awesome team work! Con tu excelente conteo y vocabulario deportivo, la entrenadora Xiomara inició el torneo del barrio con gran entusiasmo.
+- datos rondas 1 consignaEs: Escucha los rebotes de Xiomara y toca el deporte que en inglés llamamos «soccer».
+- datos rondas 1 pronunciacion: sóquer
+- datos rondas 1 pista: Es el deporte donde pateamos un balón para hacer goles en la cancha.
+- datos rondas 1 opcionesVisuales 1 etiqueta: Fútbol
+- datos rondas 1 opcionesVisuales 2 etiqueta: Natación
+- datos rondas 1 opcionesVisuales 3 etiqueta: Ciclismo
+- datos rondas 2 consignaEs: Escucha la palabra en inglés «swimming» y toca la actividad deportiva correcta.
+- datos rondas 2 pronunciacion: suíming
+- datos rondas 2 pista: Se practica dentro del agua moviendo brazos y piernas para avanzar.
+- datos rondas 2 opcionesVisuales 1 etiqueta: Natación
+- datos rondas 2 opcionesVisuales 2 etiqueta: Baloncesto
+- datos rondas 2 opcionesVisuales 3 etiqueta: Caminata
+- datos rondas 3 consignaEs: Si Xiomara te pregunta en inglés «Do you like soccer?» y sí te gusta, ¿qué respuesta corta eliges?
+- datos rondas 3 palabrasIngles: Do you
+- datos rondas 3 palabrasIngles: like
+- datos rondas 3 pronunciacion: du iu laik sóquer?
+- datos rondas 3 pista: Usa la respuesta corta afirmativa que empieza con «Yes».
+- datos rondas 3 opcionesVisuales 1 etiqueta: Yes, I do
+- datos rondas 3 opcionesVisuales 2 etiqueta: No, I don't
+- datos rondas 3 opcionesVisuales 3 etiqueta: I am fine
+- datos rondas 4 consignaEs: Sigue los rebotes de diez en diez en inglés y toca el número que corresponde a «eighty».
+- datos rondas 4 palabrasIngles: fifty
+- datos rondas 4 palabrasIngles: sixty
+- datos rondas 4 palabrasIngles: seventy
+- datos rondas 4 pronunciacion: éiti
+- datos rondas 4 pista: Es la decena que sigue justo después del setenta.
+- datos rondas 5 consignaEs: Escucha los últimos rebotes del marcador y toca el número «one hundred».
+- datos rondas 5 palabrasIngles: seventy
+- datos rondas 5 palabrasIngles: eighty
+- datos rondas 5 palabrasIngles: ninety
+- datos rondas 5 palabrasIngles: one hundred!
+- datos rondas 5 pronunciacion: uan jándred
+- datos rondas 5 pista: Es el número que alcanzamos al completar diez decenas enteras.
+
+### Misión [ing-taller-spanglish-bloques]
+- mundoId: ingles
+- lugar: Patio de Bloques
+- vecino: Cuadrito Carpintero
+- tema: P1 · Tengo hábitos sanos
+- tituloCorto: Color & Number Blocks!
+- subtitulo: Escucha a Postal en Spanglish y empuja los bloques de colores y números en inglés.
+- historiaVecino: Hello! Soy Postal. Vamos a empujar bloques en el taller.
+- vozVecino: ¡Hola! Empuja los bloques de madera conmigo.
+- mensajeExito: You did it! Ganaste el Bloque de Cuadrito con Postal.
+- datos escenarioEtiqueta: Taller junto a la escuela
+- datos modoTaller: patrones
+- datos titulo: Color & Number Blocks!
+- datos subtitulo: Escucha a Postal en Spanglish y empuja los bloques de colores y números en inglés.
+- datos gradoEtiqueta: 1.° a 3.° · Inglés
+- datos area: ingles
+- datos guia: postal
+- datos focoPedagogico: Colores y números en inglés en Spanglish (sin traducciones)
+- datos premioAcierto: hojita
+- datos frases bienvenida texto: Hello! Soy Postal. Vamos a empujar bloques en el taller.
+- datos frases bienvenida segmentos 2 texto: Soy Postal. Vamos a empujar bloques en el taller.
+- datos frases aciertoNivel 1 texto: Great job! Quedó súper bien.
+- datos frases aciertoNivel 1 segmentos 1 texto: Great job!
+- datos frases aciertoNivel 1 segmentos 2 texto: Quedó súper bien.
+- datos frases aciertoNivel 2 texto: Awesome! Vamos al siguiente tablero.
+- datos frases aciertoNivel 2 segmentos 2 texto: Vamos al siguiente tablero.
+- datos frases bloqueAtascado texto: Oops! Se pegó a la esquina. Toca Deshacer.
+- datos frases bloqueAtascado segmentos 2 texto: Se pegó a la esquina. Toca Deshacer.
+- datos frases platoPasado texto: Try another block!
+- datos frases platoPasado segmentos 1 texto: Try another block!
+- datos frases cierreMision texto: You did it! Ganaste el Bloque de Cuadrito con Postal.
+- datos frases cierreMision segmentos 1 texto: You did it!
+- datos frases cierreMision segmentos 2 texto: Ganaste el Bloque de Cuadrito con Postal.
+- datos frases etiquetaRepetir: Escuchar en inglés
+- datos frases pistaControl: Desliza tu dedo o toca una casilla · Push the blocks!
+- datos niveles 1 bloques 1 valorClave: red
+- datos niveles 1 bloques 1 vozBloque texto: red
+- datos niveles 1 bloques 1 vozBloque segmentos 1 texto: red
+- datos niveles 1 bloques 2 valorClave: green
+- datos niveles 1 bloques 2 vozBloque texto: green
+- datos niveles 1 bloques 2 vozBloque segmentos 1 texto: green
+- datos niveles 1 bloques 3 valorClave: blue
+- datos niveles 1 bloques 3 vozBloque texto: blue
+- datos niveles 1 bloques 3 vozBloque segmentos 1 texto: blue
+- datos niveles 1 bloques 4 valorClave: yellow
+- datos niveles 1 bloques 4 vozBloque texto: yellow
+- datos niveles 1 bloques 4 vozBloque segmentos 1 texto: yellow
+- datos niveles 1 metas 1 valoresAceptados: blue
+- datos niveles 1 consigna texto: Empuja el bloque blue después del red.
+- datos niveles 1 consigna segmentos 1 texto: Empuja el bloque
+- datos niveles 1 consigna segmentos 2 texto: blue
+- datos niveles 1 consigna segmentos 3 texto: después del
+- datos niveles 1 pistaSuave texto: Escucha despacio y busca el color: blue.
+- datos niveles 1 pistaSuave segmentos 1 texto: Escucha despacio y busca el color:
+- datos niveles 1 textoCorto: blue after red
+- datos niveles 2 bloques 1 valorClave: yellow
+- datos niveles 2 bloques 1 vozBloque texto: yellow
+- datos niveles 2 bloques 1 vozBloque segmentos 1 texto: yellow
+- datos niveles 2 bloques 2 valorClave: purple
+- datos niveles 2 bloques 2 vozBloque texto: purple
+- datos niveles 2 bloques 2 vozBloque segmentos 1 texto: purple
+- datos niveles 2 bloques 3 valorClave: green
+- datos niveles 2 bloques 3 vozBloque texto: green
+- datos niveles 2 bloques 3 vozBloque segmentos 1 texto: green
+- datos niveles 2 bloques 4 valorClave: red
+- datos niveles 2 bloques 4 vozBloque texto: red
+- datos niveles 2 bloques 4 vozBloque segmentos 1 texto: red
+- datos niveles 2 metas 1 valoresAceptados: green
+- datos niveles 2 metas 2 valoresAceptados: red
+- datos niveles 2 consigna texto: Después de yellow, pon green y luego red.
+- datos niveles 2 consigna segmentos 1 texto: Después de
+- datos niveles 2 consigna segmentos 3 texto: pon
+- datos niveles 2 consigna segmentos 4 texto: green
+- datos niveles 2 consigna segmentos 5 texto: y luego
+- datos niveles 2 pistaSuave texto: Escucha el orden: green, y después red.
+- datos niveles 2 pistaSuave segmentos 1 texto: Escucha el orden:
+- datos niveles 2 pistaSuave segmentos 3 texto: y después
+- datos niveles 2 textoCorto: yellow · green · red
+- datos niveles 3 bloques 1 vozBloque texto: one
+- datos niveles 3 bloques 1 vozBloque segmentos 1 texto: one
+- datos niveles 3 bloques 2 vozBloque texto: two
+- datos niveles 3 bloques 2 vozBloque segmentos 1 texto: two
+- datos niveles 3 bloques 3 vozBloque texto: five
+- datos niveles 3 bloques 3 vozBloque segmentos 1 texto: five
+- datos niveles 3 bloques 4 vozBloque texto: three
+- datos niveles 3 bloques 4 vozBloque segmentos 1 texto: three
+- datos niveles 3 bloques 5 vozBloque texto: four
+- datos niveles 3 bloques 5 vozBloque segmentos 1 texto: four
+- datos niveles 3 consigna texto: Empuja three y después four para seguir la fila.
+- datos niveles 3 consigna segmentos 1 texto: Empuja
+- datos niveles 3 consigna segmentos 2 texto: three
+- datos niveles 3 consigna segmentos 3 texto: y después
+- datos niveles 3 consigna segmentos 4 texto: four
+- datos niveles 3 consigna segmentos 5 texto: para seguir la fila.
+- datos niveles 3 pistaSuave texto: Toca un bloque para escucharlo. Busca three y four.
+- datos niveles 3 pistaSuave segmentos 1 texto: Toca un bloque para escucharlo. Busca
+- datos niveles 3 pistaSuave segmentos 2 texto: three
+- datos niveles 3 textoCorto: one · two · three · four
+- datos niveles 4 bloques 1 valorClave: purple
+- datos niveles 4 bloques 1 vozBloque texto: purple
+- datos niveles 4 bloques 1 vozBloque segmentos 1 texto: purple
+- datos niveles 4 bloques 2 vozBloque texto: five
+- datos niveles 4 bloques 2 vozBloque segmentos 1 texto: five
+- datos niveles 4 bloques 3 valorClave: yellow
+- datos niveles 4 bloques 3 vozBloque texto: yellow
+- datos niveles 4 bloques 3 vozBloque segmentos 1 texto: yellow
+- datos niveles 4 bloques 4 vozBloque texto: two
+- datos niveles 4 bloques 4 vozBloque segmentos 1 texto: two
+- datos niveles 4 metas 1 valoresAceptados: yellow
+- datos niveles 4 consigna texto: Junto a purple, pon yellow y luego el número five.
+- datos niveles 4 consigna segmentos 1 texto: Junto a
+- datos niveles 4 consigna segmentos 3 texto: pon
+- datos niveles 4 consigna segmentos 4 texto: yellow
+- datos niveles 4 consigna segmentos 5 texto: y luego el número
+- datos niveles 4 pistaSuave texto: Escucha despacio: primero yellow y luego five.
+- datos niveles 4 pistaSuave segmentos 1 texto: Escucha despacio: primero
+- datos niveles 4 pistaSuave segmentos 2 texto: yellow
+- datos niveles 4 pistaSuave segmentos 3 texto: y luego
+- datos niveles 4 textoCorto: purple · yellow · five
+
+### Preguntas del repaso
+- [frutas/frutas-1] ¿Cuál es «apple»? CORRECTA: Apple. Otras: Mango; Tomato. Pista: Es redonda, puede ser roja o verde. Explica: Apple es manzana.
+- [frutas/frutas-2] ¿Cuál es «carrot»? CORRECTA: Carrot. Otras: Banana; Grapes. Pista: A los conejos les encanta. Explica: Carrot es zanahoria.
+- [frutas/frutas-3] Completa: te encantan las uvas. «I like ___.» CORRECTA: grapes. Otras: carrots; rice. Pista: Vienen juntas en un racimo. Explica: Grapes son las uvas.
+- [frutas/frutas-4] Completa: el mango no te gusta. «I ___ mangoes.» CORRECTA: don't like. Otras: like; eat. Pista: La carita dice que no es feliz. Explica: I don't like significa no me gusta.
+- [frutas/frutas-5] Arma la palabra que significa arroz. Orden correcto: r-i-c-e. Pista: Empieza como «red». Explica: Rice es arroz.
+- [frutas/frutas-6] Ordena: «Me gustan los bananos». Orden correcto: I / like / bananas.. Pista: Primero quién, luego el gusto. Explica: I like bananas.
+- [frutas/frutas-7] Une cada palabra con su significado. Juice = Jugo; Rice = Arroz; Tomato = Tomate. Pista: Recuerda cada alimento con su dibujo. Explica: Juice es jugo, rice arroz, mango mango.
+- [frutas/frutas-8] «Do you like carrots?» No te gustan. CORRECTA: No, I don't.. Otras: Yes, I do.; I am a carrot.. Pista: Contesta con un no amable. Explica: No, I don't significa que no.
+- [deportes/deportes-1] ¿Cuál es «swimming»? CORRECTA: Swimming. Otras: Cycling; Soccer. Pista: Se practica en una piscina. Explica: Swimming es nadar.
+- [deportes/deportes-2] ¿Cuál es «walking»? CORRECTA: Walking. Otras: Swimming; Basketball. Pista: Se hace a pie y sin afán. Explica: Walking es caminar.
+- [deportes/deportes-3] Completa: pateas el balón al arco. «I play ___.» CORRECTA: soccer. Otras: swimming; water. Pista: En ese juego mandan los pies. Explica: Soccer es fútbol.
+- [deportes/deportes-4] Completa: tienes sed después de correr. «I drink ___.» CORRECTA: water. Otras: soccer; jogging. Pista: Es transparente y quita la sed. Explica: Water es agua.
+- [deportes/deportes-5] Arma la palabra que significa caminar. Orden correcto: w-a-l-k. Pista: Empieza como «water». Explica: Walk significa caminar.
+- [deportes/deportes-6] Ordena: «Me gusta nadar». Orden correcto: I / like / swimming.. Pista: Primero quién, después qué le gusta. Explica: I like swimming.
+- [deportes/deportes-7] Une cada deporte con lo que usas. Soccer = Balón; Cycling = Bicicleta; Basketball = Canasta. Pista: Piensa qué se necesita para jugarlo. Explica: Cada deporte usa algo distinto.
+- [deportes/deportes-8] «Do you like soccer?» Sí te gusta. CORRECTA: Yes, I do.. Otras: No, I don't.; I am soccer.. Pista: Contesta con un sí completo. Explica: Yes, I do significa que sí.
+
+## Inglés 2.°, unidad 2: Conozco mis derechos (periodo 2)
+
+Se espera que el niño: saber reconoce palabras de derechos y preguntas wh saber hacer se presenta con nombre, edad y procedencia saber ser respeta los derechos de los demás.
+
+### Reto para hacer en casa
+- [casa/segundo/ingles/p2] Dile a alguien de tu casa, en inglés, tres cosas que necesitan todos los niños.
+
+### Palabras del repaso
+- presento/name: Es el nombre, como te llaman. Ejemplo: My [name] is Sol.
+- presento/classmates: Son los compañeros de clase. Ejemplo: My [classmates] are nice.
+- presento/teacher: Es el profesor o la profesora, quien enseña. Ejemplo: My [teacher] reads a story.
+- presento/principal: Es el rector o la rectora, quien dirige el colegio. Ejemplo: The [principal] is at school.
+- presento/school: Es el colegio o la escuela donde aprendes. Ejemplo: I walk to [school].
+- presento/study: Significa estudiar, aprender leyendo y practicando. Ejemplo: I [study] English.
+- presento/homework: Son las tareas que haces en casa. Ejemplo: I do my [homework].
+- derechos/education: Es la educación, el derecho a aprender en la escuela. Ejemplo: I have the right to [education].
+- derechos/protection: Es la protección, que te cuiden de los peligros. Ejemplo: Children need [protection].
+- derechos/love: Es el amor, el cariño que todos merecen. Ejemplo: My family gives me [love].
+- derechos/play: Significa jugar, algo que todo niño merece. Ejemplo: I can [play] in the park.
+- derechos/health: Es la salud, estar bien del cuerpo y ánimo. Ejemplo: The doctor checks my [health].
+
+### Misión [2-n2-ing-mis-derechos]
+- mundoId: ingles
+- lugar: Parque Principal de Los Patios
+- vecino: Camilo
+- tema: P2 · Conozco mis derechos
+- tituloCorto: Mis datos y mis derechos
+- subtitulo: Presentación personal y derechos en inglés
+- historiaVecino: En nuestro parque compartimos con amigos de todas partes y defendemos el derecho de los niños a crecer felices.
+- vozVecino: ¡Hola! Compartamos nuestros derechos aprendiendo en inglés.
+- mensajeExito: ¡Maravilloso! Expresaste tus datos personales y reconociste tus derechos fundamentales en inglés con mucha claridad.
+- datos preguntas 1 consigna: Camilo te pregunta «Where are you from?» (üer ar iu from?). ¿Qué respondes si vives en Los Patios?
+- datos preguntas 1 opciones: I am from Los Patios
+- datos preguntas 1 opciones: I like apples
+- datos preguntas 1 opciones: Good morning
+- datos preguntas 1 correcta: I am from Los Patios
+- datos preguntas 1 pista: Utiliza la frase que indica tu lugar de origen comenzando con «I am from».
+- datos preguntas 1 expresionTexto: Where are you from?
+- datos preguntas 1 opcionesIconos I am from Los Patios: casa
+- datos preguntas 1 opcionesIconos I like apples: manzana
+- datos preguntas 2 consigna: Todos los niños tienen derecho a ir a la escuela y aprender cada día. ¿Cómo se dice «derecho a la educación»?
+- datos preguntas 2 opciones: Right to education
+- datos preguntas 2 opciones: Right to sleep
+- datos preguntas 2 opciones: Right to eat candy
+- datos preguntas 2 correcta: Right to education
+- datos preguntas 2 pista: Busca la opción que incluye «education», que suena muy parecida al español.
+- datos preguntas 2 expresionTexto: Derecho a la educación
+- datos preguntas 3 consigna: Quieres decir que tienes derecho a jugar alegremente con tus amigos en el parque. ¿Cómo lo dices en inglés?
+- datos preguntas 3 opciones: I have the right to play
+- datos preguntas 3 opciones: I don't like playing
+- datos preguntas 3 opciones: I run home
+- datos preguntas 3 correcta: I have the right to play
+- datos preguntas 3 pista: Recuerda que «play» significa jugar y «right» significa derecho.
+- datos preguntas 3 expresionTexto: Derecho a jugar
+- datos preguntas 4 consigna: Cuando te sientes enfermo, la doctora atiende tu derecho a la salud. ¿Cómo se dice «salud» en inglés?
+- datos preguntas 4 opciones: Health
+- datos preguntas 4 opciones: Homework
+- datos preguntas 4 opciones: House
+- datos preguntas 4 correcta: Health
+- datos preguntas 4 pista: La palabra corta que comienza con «h» y suena «jelz» se refiere a la salud.
+- datos preguntas 4 expresionTexto: Salud (jelz)
+- datos preguntas 4 opcionesIconos House: casa
+- datos preguntas 5 consigna: Deseas decir que todos los niños necesitan recibir amor y protección en su hogar. ¿Cómo se dice en inglés?
+- datos preguntas 5 opciones: Love and protection
+- datos preguntas 5 opciones: Play and run
+- datos preguntas 5 opciones: Book and pencil
+- datos preguntas 5 correcta: Love and protection
+- datos preguntas 5 pista: Amor en inglés se dice «love» y protección suena muy parecido al español.
+- datos preguntas 5 expresionTexto: Amor y protección
+
+### Misión [2-n2-ing-actividades-y-respeto]
+- mundoId: ingles
+- lugar: Escuela rural de Bochalema
+- vecino: Profesora Sara
+- tema: P2 · Conozco mis derechos
+- tituloCorto: Lo que puedo hacer en mi escuela
+- subtitulo: Expresiones con can y vocabulario escolar en inglés
+- historiaVecino: Promovemos el respeto mutuo entre todos los estudiantes para mantener nuestra escuela llena de paz y alegría.
+- vozVecino: ¡Hola! Practiquemos el respeto en la escuela en inglés.
+- mensajeExito: ¡Fantástico trabajo! Usaste la palabra «can» y el vocabulario escolar para compartir tus actividades en inglés.
+- datos preguntas 1 consigna: Le cuentas a tu compañera que tú puedes cumplir tus tareas escolares. ¿Cómo dices «yo puedo hacer la tarea»?
+- datos preguntas 1 opciones: I can do homework
+- datos preguntas 1 opciones: I can't study
+- datos preguntas 1 opciones: I eat soup
+- datos preguntas 1 correcta: I can do homework
+- datos preguntas 1 pista: Usa el verbo «can» para indicar que tienes la capacidad de hacer algo.
+- datos preguntas 1 expresionTexto: Yo puedo hacer la tarea
+- datos preguntas 1 opcionesIconos I eat soup: sopa
+- datos preguntas 2 consigna: Durante el descanso te encanta ir a divertirte a las zonas verdes. ¿Cómo se dice «ir al parque» en inglés?
+- datos preguntas 2 opciones: Go to the park
+- datos preguntas 2 opciones: Go to bed
+- datos preguntas 2 opciones: Go to the kitchen
+- datos preguntas 2 correcta: Go to the park
+- datos preguntas 2 pista: La palabra «park» suena casi igual que parque en español.
+- datos preguntas 2 expresionTexto: Ir al parque
+- datos preguntas 2 opcionesIconos Go to bed: cuna
+- datos preguntas 2 opcionesIconos Go to the kitchen: cocina
+- datos preguntas 3 consigna: En el salón compartes actividades bonitas con tus compañeros de clase. ¿Cómo se dice «compañeros de clase»?
+- datos preguntas 3 opciones: Classmates
+- datos preguntas 3 opciones: Teachers
+- datos preguntas 3 opciones: Animals
+- datos preguntas 3 correcta: Classmates
+- datos preguntas 3 pista: La palabra «classmates» une la clase con los compañeros.
+- datos preguntas 3 expresionTexto: Compañeros de clase
+- datos preguntas 4 consigna: Si alguien pregunta por la persona que guía y enseña en el aula, ¿cómo dices «profesor» o «profesora»?
+- datos preguntas 4 opciones: Teacher
+- datos preguntas 4 opciones: Student
+- datos preguntas 4 opciones: Principal
+- datos preguntas 4 correcta: Teacher
+- datos preguntas 4 pista: Es la palabra familiar que nombra a quien enseña en clase cada día.
+- datos preguntas 4 expresionTexto: Profesor / Profesora
+- datos preguntas 5 consigna: Invitas a tus amigos a compartir un juego tranquilo en el patio. ¿Cómo dices «jugar con amigos» en inglés?
+- datos preguntas 5 opciones: Play with friends
+- datos preguntas 5 opciones: Read alone
+- datos preguntas 5 opciones: Sleep in class
+- datos preguntas 5 correcta: Play with friends
+- datos preguntas 5 pista: Recuerda que «play» es jugar y «friends» significa amigos.
+- datos preguntas 5 expresionTexto: Jugar con amigos
+
+### Preguntas del repaso
+- [presento/presento-1] ¿Cuál es «teacher»? CORRECTA: Teacher. Otras: School; Homework. Pista: Explica la clase en el tablero. Explica: Teacher es profesor.
+- [presento/presento-2] ¿Cuál es «school»? CORRECTA: School. Otras: House; Hospital. Pista: Es el edificio donde aprendes. Explica: School es colegio.
+- [presento/presento-3] Completa para decir cómo te llamas. «My ___ is Ana.» CORRECTA: name. Otras: school; homework. Pista: Es la palabra para «nombre». Explica: My name is significa me llamo.
+- [presento/presento-4] Completa: eres de Los Patios. «I am ___ Los Patios.» CORRECTA: from. Otras: in love; on. Pista: Indica el lugar de origen. Explica: I am from significa soy de.
+- [presento/presento-5] Arma la palabra que significa nombre. Orden correcto: n-a-m-e. Pista: Empieza como «no». Explica: Name es nombre.
+- [presento/presento-6] Ordena: «Soy de Los Patios». Orden correcto: I / am / from / Los Patios.. Pista: Primero quién, al final el lugar. Explica: I am from Los Patios.
+- [presento/presento-7] Une cada palabra con su significado. Classmates = Compañeros; Principal = Rector; Homework = Tareas. Pista: Piensa en las personas del colegio. Explica: Cada palabra nombra algo del colegio.
+- [presento/presento-8] «Where are you from?» ¿Qué contestas? CORRECTA: I am from Los Patios.. Otras: My name is Ana.; I am eight.. Pista: La pregunta pide un lugar. Explica: Where pregunta por el lugar.
+- [derechos/derechos-1] ¿Cuál es «play»? CORRECTA: Play. Otras: Education; Health. Pista: Es lo que haces en el recreo. Explica: Play es jugar.
+- [derechos/derechos-2] ¿Cuál es «love»? CORRECTA: Love. Otras: Protection; Play. Pista: Se dibuja con un corazón. Explica: Love es amor.
+- [derechos/derechos-3] Completa: vas al colegio a aprender. «I have the right to ___.» CORRECTA: education. Otras: hit; litter. Pista: Tiene que ver con estudiar. Explica: Education es educación.
+- [derechos/derechos-4] Completa: sí puedes hacerlo. «I ___ play.» CORRECTA: can. Otras: can't; not. Pista: El pulgar arriba dice que es posible. Explica: I can significa puedo.
+- [derechos/derechos-5] Arma la palabra que significa amor. Orden correcto: l-o-v-e. Pista: Empieza como «lights». Explica: Love es amor.
+- [derechos/derechos-6] Ordena: «Tengo derecho a jugar». Orden correcto: I have / the right / to / play.. Pista: «I have» va al comienzo. Explica: I have the right to play.
+- [derechos/derechos-7] Une cada derecho con su significado. Education = Aprender; Health = Estar sano; Protection = Estar seguro. Pista: Piensa quién ayuda a cumplirlo. Explica: Cada derecho se ve en algo distinto.
+- [derechos/derechos-8] ¿Cuál frase respeta a los demás? CORRECTA: I can't hurt others.. Otras: I can hurt others.; I can't play.. Pista: Lastimar nunca está bien. Explica: I can't hurt others respeta a todos.
+
+## Inglés 2.°, unidad 3: Valoro nuestra biodiversidad (periodo 3)
+
+Se espera que el niño: saber reconoce animales y hábitats saber hacer describe un animal con dos o tres frases saber ser muestra interés por cuidar a los seres vivos.
+
+### Reto para hacer en casa
+- [casa/segundo/ingles/p3] Mira por la ventana o en el patio. Di en inglés los animales y las plantas que encuentres.
+
+### Palabras del repaso
+- animales/dog: Es el perro, un animal que ladra. Ejemplo: The [dog] runs.
+- animales/cat: Es el gato, un animal que maúlla. Ejemplo: The [cat] is small.
+- animales/bird: Es el pájaro, un animal con plumas y alas. Ejemplo: A [bird] can fly.
+- animales/parrot: Es el loro, un ave que imita palabras. Ejemplo: The [parrot] is green.
+- animales/cow: Es la vaca, el animal que da leche. Ejemplo: A [cow] is big.
+- animales/bee: Es la abeja, que hace miel. Ejemplo: The [bee] is on the flower.
+- animales/iguana: Es la iguana, un reptil que toma el sol. Ejemplo: The [iguana] is in the sun.
+- animales/fish: Es el pez, un animal que vive en el agua. Ejemplo: The [fish] lives in water.
+- habitats/forest: Es el bosque, con muchos árboles y animales. Ejemplo: Monkeys live in the [forest].
+- habitats/sea: Es el mar, con agua salada y olas. Ejemplo: The whale lives in the [sea].
+- habitats/river: Es el río, agua dulce que corre. Ejemplo: Fish swim in the [river].
+- habitats/house: Es la casa, donde vives con tu familia. Ejemplo: The cat is in the [house].
+- habitats/fly: Significa volar, moverse por el aire con alas. Ejemplo: Birds can [fly].
+- habitats/swim: Significa nadar, moverse dentro del agua. Ejemplo: A duck can [swim].
+- habitats/run: Significa correr, moverse muy rápido con las patas. Ejemplo: Horses can [run] fast.
+- habitats/jump: Significa saltar, impulsarse para subir del suelo. Ejemplo: Frogs can [jump].
+
+### Misión [2-n3-ing-biodiversidad]
+- mundoId: ingles
+- lugar: Páramo de Santurbán
+- vecino: Guardabosques Fabio
+- tema: P3 · Valoro nuestra biodiversidad
+- tituloCorto: Guardianes de la biodiversidad
+- subtitulo: Animales, hábitats y cuidado del páramo en inglés
+- historiaVecino: ¡Welcome! Ayúdeme a identificar los animales y plantas de nuestro páramo para que los turistas aprendan a cuidarlos en inglés.
+- vozVecino: ¡Hola! Cuidemos la biodiversidad del páramo en inglés.
+- mensajeExito: ¡Great job! Ahora eres un verdadero guardián de la biodiversidad y puedes enseñarle a todo el mundo en inglés.
+- datos retos 1 consigna: Escucha la frase de Fabio y toca el animal que puede volar por el bosque.
+- datos retos 1 palabraIngles: The bird lives in the forest
+- datos retos 1 pronunciacion: de berd livs in de fórest
+- datos retos 1 opciones 1 etiqueta: Pájaro
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Gato
+- datos retos 1 opciones 3 etiqueta: Pez
+- datos retos 1 pista: Busca al animalito con plumas que vuela por el cielo del páramo.
+- datos retos 2 consigna: Escucha dónde vive este animal y toca su hábitat correcto.
+- datos retos 2 palabraIngles: The fish lives in the river
+- datos retos 2 pronunciacion: de fish livs in de ríver
+- datos retos 2 opciones 1 etiqueta: Río
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Bosque
+- datos retos 2 opciones 3 etiqueta: Casa
+- datos retos 2 pista: Los peces necesitan nadar en el agua dulce que baja de nuestras montañas.
+- datos retos 3 consigna: Escucha la pista en inglés y toca el animal grande y con pelaje del páramo.
+- datos retos 3 palabraIngles: The bear is big
+- datos retos 3 pronunciacion: de ber is big
+- datos retos 3 opciones 1 etiqueta: Oso
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: Abeja
+- datos retos 3 opciones 3 etiqueta: Pájaro
+- datos retos 3 pista: Es un animal grande y fuerte, como nuestro querido oso de anteojos.
+- datos retos 4 consigna: Escucha el consejo de Fabio para cuidar el páramo y toca la acción correcta.
+- datos retos 4 palabraIngles: You should protect the plants
+- datos retos 4 pronunciacion: iu shud protéct de plants
+- datos retos 4 opciones 1 etiqueta: Proteger las plantas
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Pisar las plantas
+- datos retos 4 opciones 3 etiqueta: Correr sin mirar
+- datos retos 4 pista: «Protect the plants» nos recuerda cuidar la vegetación para conservar el agua.
+- datos retos 5 consigna: Escucha la oración en inglés y toca el animalito que camina despacio.
+- datos retos 5 palabraIngles: The turtle is very slow
+- datos retos 5 pronunciacion: de tértel is veri slóu
+- datos retos 5 opciones 1 etiqueta: Tortuga
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Jaguar
+- datos retos 5 opciones 3 etiqueta: Pájaro
+- datos retos 5 pista: Es un animal tranquilo que lleva su caparazón a cuestas.
+
+### Preguntas del repaso
+- [animales/animales-1] ¿Cuál es «parrot»? CORRECTA: Parrot. Otras: Iguana; Cow. Pista: Es verde y repite lo que oye. Explica: Parrot es loro.
+- [animales/animales-2] ¿Cuál es «bee»? CORRECTA: Bee. Otras: Bird; Fish. Pista: Zumba y fabrica miel. Explica: Bee es abeja.
+- [animales/animales-3] Completa: dice «woof». «It's a ___. Woof!» CORRECTA: dog. Otras: cat; cow. Pista: Es el que cuida la casa. Explica: Dog es perro.
+- [animales/animales-4] Completa: una abeja no es grande. «A bee is ___.» CORRECTA: small. Otras: big; tall. Pista: Piensa cuánto mide una abeja. Explica: Small significa pequeño.
+- [animales/animales-5] Arma la palabra que significa gato. Orden correcto: c-a-t. Pista: Empieza como «car». Explica: Cat es gato.
+- [animales/animales-6] Ordena: «Es una vaca». Orden correcto: It's / a / cow.. Pista: «It's» va al comienzo. Explica: It's a cow.
+- [animales/animales-7] Une cada animal con su lugar. Fish = In water; Bird = In a nest; Cow = On a farm. Pista: Piensa dónde suele estar cada uno. Explica: Cada animal tiene su lugar favorito.
+- [animales/animales-8] «It has feathers and talks». ¿Cuál es? CORRECTA: A parrot. Otras: A fish; A cat. Pista: Piensa en un ave que habla. Explica: El loro tiene plumas e imita palabras.
+- [habitats/habitats-1] ¿Cuál es «river»? CORRECTA: River. Otras: Forest; House. Pista: Es agua que corre entre orillas. Explica: River es río.
+- [habitats/habitats-2] ¿Cuál es «forest»? CORRECTA: Forest. Otras: Sea; House. Pista: Allí hay árboles por todas partes. Explica: Forest es bosque.
+- [habitats/habitats-3] Completa: ¿qué hace un pez? «A fish can ___.» CORRECTA: swim. Otras: fly; run. Pista: Lo hace con sus aletas. Explica: Swim significa nadar.
+- [habitats/habitats-4] Completa: el perro no tiene alas. «A dog can't ___.» CORRECTA: fly. Otras: run; jump. Pista: Piensa en lo que hacen las aves. Explica: Un perro no puede volar.
+- [habitats/habitats-5] Arma la palabra que significa saltar. Orden correcto: j-u-m-p. Pista: Empieza con la letra de «juice». Explica: Jump es saltar.
+- [habitats/habitats-6] Ordena: «Un pájaro puede volar». Orden correcto: A / bird / can / fly.. Pista: Primero el animal, luego la capacidad. Explica: A bird can fly.
+- [habitats/habitats-7] Une cada animal con su hogar. Whale = Sea; Monkey = Forest; Pet cat = House. Pista: Piensa dónde vive cada uno. Explica: Cada animal tiene su hábitat.
+- [habitats/habitats-8] ¿Qué frase cuida el río? CORRECTA: Don't litter the river.. Otras: Throw trash in it.; Fish can fly.. Pista: La basura daña a los peces. Explica: No botar basura protege el río.
+
+## Inglés 2.°, unidad 4: Reconozco otras culturas (periodo 4)
+
+Se espera que el niño: saber reconoce vocabulario de celebraciones y fechas saber hacer dice qué se celebra y cuándo saber ser valora las tradiciones de distintas comunidades.
+
+### Reto para hacer en casa
+- [casa/segundo/ingles/p4] Pregunta de dónde viene tu familia. Di en inglés una comida y un color de ese lugar.
+
+### Palabras del repaso
+- fiestas/Christmas: Es la Navidad, fiesta de diciembre. Ejemplo: We sing at [Christmas].
+- fiestas/New Year: Es el Año Nuevo, cuando empieza otro año. Ejemplo: Happy [New Year]!
+- fiestas/kite: Es la cometa, que vuela con el viento. Ejemplo: I fly a [kite] in August.
+- fiestas/cake: Es la torta o el ponqué de las fiestas. Ejemplo: The [cake] is delicious.
+- fiestas/candles: Son las velas que se encienden en las fiestas. Ejemplo: There are two [candles].
+- fiestas/music: Es la música que suena y alegra. Ejemplo: I like the [music].
+- fiestas/dance: Significa bailar, o el baile. Ejemplo: They [dance] at the party.
+- fiestas/costume: Es el disfraz que te pones para jugar. Ejemplo: This is my clown [costume].
+- cumple/birthday: Es el cumpleaños, el día en que cumples un año más. Ejemplo: My [birthday] is in June.
+- cumple/calendar: Es el calendario, muestra los días y meses. Ejemplo: Look at the [calendar].
+- cumple/gift: Es el regalo que das o recibes. Ejemplo: This [gift] is for you.
+- cumple/party: Es la fiesta para celebrar con amigos. Ejemplo: Come to my [party]!
+- cumple/balloon: Es el globo, se infla y flota. Ejemplo: I have a red [balloon].
+
+### Misión [2-n4-ing-reconozco-otras-culturas]
+- mundoId: ingles
+- lugar: Plaza principal de Los Patios
+- vecino: Miss Diana
+- tema: P4 · Reconozco otras culturas
+- tituloCorto: Celebrations around the world
+- subtitulo: Festividades, fechas y tradiciones en inglés con apoyo en español
+- historiaVecino: ¡Hola! Vamos a descubrir cómo festejan distintas comunidades en Colombia y el mundo con nuestra actividad «Celebrations around the world».
+- vozVecino: ¡Hola! Conozcamos fiestas del mundo hablando en inglés.
+- mensajeExito: ¡Great job! Has aprendido a hablar sobre tradiciones, fechas y festividades especiales en inglés con mucho respeto y alegría.
+- datos retos 1 consigna: Escucha el nombre de esta festividad en inglés y elige la celebración correcta.
+- datos retos 1 palabraIngles: Christmas
+- datos retos 1 opciones 1 etiqueta: Navidad
+- datos retos 1 opciones 1: (es la correcta)
+- datos retos 1 opciones 2 etiqueta: Año Nuevo
+- datos retos 1 opciones 3 etiqueta: Cumpleaños
+- datos retos 1 pista: Es una celebración alegre de diciembre donde compartimos luces y familia.
+- datos retos 2 consigna: Escucha la frase en inglés e identifica qué acción están haciendo en la fiesta.
+- datos retos 2 palabraIngles: They are dancing
+- datos retos 2 pronunciacion: dei ar dan-sing
+- datos retos 2 opciones 1 etiqueta: Están bailando
+- datos retos 2 opciones 1: (es la correcta)
+- datos retos 2 opciones 2 etiqueta: Están comiendo
+- datos retos 2 opciones 3 etiqueta: Están durmiendo
+- datos retos 2 pista: «Dancing» indica que se mueven alegres al ritmo de la música.
+- datos retos 3 consigna: Completa en inglés la fecha exacta de un cumpleaños: «My birthday is ___ June 30th».
+- datos retos 3 opciones 1 etiqueta: on
+- datos retos 3 opciones 1: (es la correcta)
+- datos retos 3 opciones 2 etiqueta: in
+- datos retos 3 opciones 3 etiqueta: at
+- datos retos 3 pista: Usamos la palabrita «on» antes de mencionar una fecha que incluye el día exacto.
+- datos retos 4 consigna: ¿Cómo preguntas en inglés cuándo es el festival del pueblo?
+- datos retos 4 opciones 1 etiqueta: When is the festival?
+- datos retos 4 opciones 1: (es la correcta)
+- datos retos 4 opciones 2 etiqueta: Where is the festival?
+- datos retos 4 opciones 3 etiqueta: Who is the festival?
+- datos retos 4 pista: La palabra «When» (cuándo) sirve para preguntar por la fecha de un evento.
+- datos retos 5 consigna: Escucha esta palabra en inglés y selecciona el objeto festivo que elevamos en agosto.
+- datos retos 5 palabraIngles: Kite
+- datos retos 5 pronunciacion: kait
+- datos retos 5 opciones 1 etiqueta: Cometa
+- datos retos 5 opciones 1: (es la correcta)
+- datos retos 5 opciones 2 etiqueta: Velas
+- datos retos 5 opciones 3 etiqueta: Pastel
+- datos retos 5 pista: Es un objeto liviano y colorido que vuela con el viento en agosto.
+
+### Preguntas del repaso
+- [fiestas/fiestas-1] ¿Cuál es «kite»? CORRECTA: Kite. Otras: Cake; Candles. Pista: Necesita viento y una cuerda. Explica: Kite es cometa.
+- [fiestas/fiestas-2] ¿Cuál es «Christmas»? CORRECTA: Christmas. Otras: New Year; Music. Pista: Se adorna un pino con luces. Explica: Christmas es Navidad.
+- [fiestas/fiestas-3] Completa: mueven el cuerpo con la música. «They are ___.» CORRECTA: dancing. Otras: eating; sleeping. Pista: Es lo que se hace en una fiesta. Explica: They are dancing: están bailando.
+- [fiestas/fiestas-4] Completa: ella sostiene el hilo. «She is flying a ___.» CORRECTA: kite. Otras: cake; candle. Pista: Sube alto cuando hay viento. Explica: Flying a kite es elevar cometa.
+- [fiestas/fiestas-5] Arma la palabra para «torta». Orden correcto: c-a-k-e. Pista: Empieza como «car». Explica: Cake es torta o ponqué.
+- [fiestas/fiestas-6] Ordena: «Comemos torta en Navidad». Orden correcto: We / eat / cake / at / Christmas.. Pista: Al final va cuándo. Explica: We eat cake at Christmas.
+- [fiestas/fiestas-7] Une cada palabra con su significado. Candles = Velas; Music = Música; New Year = Año Nuevo. Pista: Recuerda qué ves en cada celebración. Explica: Candles velas, costume disfraz, music música.
+- [fiestas/fiestas-8] «Do you fly kites in August?» Sí. CORRECTA: Yes, I do.. Otras: No, I don't.; I am a kite.. Pista: Contesta afirmando con amabilidad. Explica: Yes, I do significa que sí.
+- [cumple/cumple-1] ¿Cuál es «gift»? CORRECTA: Gift. Otras: Balloon; Calendar. Pista: Viene envuelto y con moño. Explica: Gift es regalo.
+- [cumple/cumple-2] ¿Cuál es «calendar»? CORRECTA: Calendar. Otras: Party; Birthday. Pista: Ahí buscas fechas y meses. Explica: Calendar es calendario.
+- [cumple/cumple-3] Completa el saludo para tu amigo. «Happy ___!» CORRECTA: birthday. Otras: calendar; gift. Pista: Es el día en que alguien cumple años. Explica: Happy birthday: feliz cumpleaños.
+- [cumple/cumple-4] Completa: el mes que sigue a mayo. «January... May, ___.» CORRECTA: June. Otras: April; March. Pista: Los meses van en orden. Explica: Después de May viene June.
+- [cumple/cumple-5] Arma la palabra para «regalo». Orden correcto: g-i-f-t. Pista: Empieza como «girl». Explica: Gift es regalo.
+- [cumple/cumple-6] Ordena: «¿Cuándo es tu cumpleaños?». Orden correcto: When / is / your / birthday?. Pista: Las preguntas de fecha empiezan con «When». Explica: When is your birthday?
+- [cumple/cumple-7] Une cada mes con su nombre en español. January = Enero; June = Junio; August = Agosto. Pista: Suenan parecido a los de español. Explica: January enero, June junio, August agosto.
+- [cumple/cumple-8] «When is your birthday?» ¿Qué dices? CORRECTA: My birthday is in June.. Otras: I am at school.; It is a red balloon.. Pista: La respuesta nombra un mes. Explica: My birthday is in June dice cuándo.

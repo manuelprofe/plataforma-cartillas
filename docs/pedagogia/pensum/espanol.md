@@ -1,7 +1,7 @@
 # Contenidos programáticos de Lenguaje (español): transición a 5.°
 
 Base de las cartillas digitales de español del universo **Cuaderno Vivo** (guía: Renglón).
-Versión 1, 24 de noviembre de 2026. Necesita la revisión de Manuel o de un docente de lenguaje antes del piloto.
+Versión 2, 24 de diciembre de 2026. Necesita la revisión de Manuel o de un docente de lenguaje antes del piloto.
 
 ---
 
@@ -37,9 +37,15 @@ Versión 1, 24 de noviembre de 2026. Necesita la revisión de Manuel o de un doc
 | MEN (2017). *Mallas de Aprendizaje de Lenguaje, 1.° a 5.°* | Recurso del MEN para llevar los DBA al aula, grado por grado. Sirve para afinar la secuencia de cada grado (pendiente, ver sección 12). |
 | MEN (2014). *La literatura en la educación inicial* (Documento 23, serie de orientaciones pedagógicas) | La literatura oral (arrullos, rondas, retahílas, adivinanzas) y el libro álbum como puerta al lenguaje escrito. |
 | Decreto 1075 de 2015 (compila el 1850 de 2002) y Decreto 1290 de 2009 | 40 semanas de trabajo académico al año. El colegio define en su SIEE cuántos periodos tiene: por eso la malla se adapta a 3 o 4. |
-| ICFES, pruebas Saber 3.° y 5.° de lenguaje | Evalúan competencia lectora (componentes semántico, sintáctico y pragmático) y escritora. Las unidades de comprensión de 3.° y 5.° preparan esas pruebas sin enseñar "para la prueba". |
+| Decreto 1411 de 2022 (compilado en el Decreto 1075 de 2015, art. 2.3.3.2.2.3.4) | En transición no se reprueban grados ni actividades y el paso a primero es automático: la valoración es cualitativa y se entrega en informes descriptivos. |
+| MEN (2026). Evaluación formativa «Quiero Ser, Quiero Saber» | En 2026 se aplicó tres veces en 3.°, 5.°, 7.° y 9.°, en Lenguaje, Matemáticas y Desarrollo Socioemocional, para que el docente vea qué reforzar. Las pruebas Saber 3.° y 5.° del ICFES no tienen aplicación anunciada para 2027. Las unidades de comprensión de 3.° y 5.° sirven para ambas, sin enseñar "para la prueba". |
+| MEN (2026). *Lineamientos curriculares para la formación ciudadana y el desarrollo socioemocional en educación preescolar, básica y media*; Ley 2491 y Ley 2503 de 2025 | Cada unidad trae una competencia ciudadana o socioemocional y una señal que se ve en clase, sin nota ni comparación. Están en `formacion-integral.md`. |
+| Directiva 005 de 2026 (MEN) y Decreto 1421 de 2017 | Flexibilización curricular, Diseño Universal para el Aprendizaje (DUA) y plan individual de apoyos y ajustes razonables (PIAR). El planeador trae ideas para que todos participen. |
 | Ferreiro, E. y Teberosky, A. (1979). *Los sistemas de escritura en el desarrollo del niño* | Fundamento de la escritura con "grafías propias" en transición (lo pide el DBA 10 de transición) y del paso por hipótesis presilábica, silábica y alfabética en 1.°. |
 | Marco de la tesis (Bruner, Ausubel, Vygotsky, Ryan y Deci, Krashen, Kapp) | Andamiaje con un guía (Renglón), aprendizaje significativo desde lo que el niño sabe, zona de desarrollo próximo, motivación intrínseca y gamificación. Se mantiene para todas las materias. |
+
+Lo que está vigente, lo que cambia en 2027 y sus fuentes se llevan en un solo lugar:
+`docs/pedagogia/norma-vigente-2026.md`.
 
 Enlaces oficiales:
 - Ley 115 de 1994 (texto compilado): https://normograma.dian.gov.co/dian/compilacion/docs/ley_0115_1994.htm
@@ -94,8 +100,8 @@ imagen (regla 2). El texto escrito entra como apoyo y se vuelve protagonista a m
 
 **Propósito del año.** Que el niño disfrute el lenguaje oral y la literatura, juegue con los sonidos de las
 palabras y descubra que lo escrito dice algo. Como las Bases Curriculares proponen un currículo por experiencias y
-no por asignaturas, la cartilla no busca "enseñar a leer" en transición: no hay planas ni copia (decisión pedagógica
-de la cartilla); se escribe con grafías propias, como pide el DBA 10, y se celebra cada intento.
+no por asignaturas, la cartilla no busca "enseñar a leer" en transición: no hay planas ni copia, se escribe con
+grafías propias, como pide el DBA 10, y se celebra cada intento.
 
 **DBA de transición (propósito 2: "Las niñas y los niños son comunicadores activos de sus ideas, sentimientos y emociones; expresan, imaginan y representan su realidad")**
 
@@ -104,7 +110,10 @@ de la cartilla); se escribe con grafías propias, como pide el DBA 10, y se cele
 - **DBA 9.** Establece relaciones e interpreta imágenes, letras, objetos, personajes que encuentra en distintos tipos de textos.
 - **DBA 10.** Expresa ideas, intereses y emociones a través de sus propias grafías y formas semejantes a las letras convencionales en formatos con diferentes intenciones comunicativas.
 
-Se apoyan también en el DBA 3 (reconoce sus emociones) y el DBA 6 (escucha a los otros) del propósito 1.
+Se apoyan también en estos dos, del propósito 1:
+
+- **DBA 3.** Identifica y valora las características corporales y emocionales en sí mismo y en los demás.
+- **DBA 6.** Demuestra consideración y respeto al relacionarse con otros.
 
 | U | Tema y contenidos | DBA | Desempeños | Juegos |
 | --- | --- | --- | --- | --- |
@@ -113,7 +122,7 @@ Se apoyan también en el DBA 3 (reconoce sus emociones) y el DBA 6 (escucha a lo
 | U2 | **Sonidos de mi mundo.** Sonidos del entorno, animales y objetos; onomatopeyas; escuchar en silencio. | 8 | Asocia un sonido onomatopéyico con el objeto o animal que lo produce. | ET, EA, ME (sonido y dibujo) |
 | U3 | **Rondas, arrullos y canciones.** Tradición oral colombiana; seguir el ritmo con el cuerpo; repetir estribillos. | 7, 8 | Participa en rondas y aporta gestos o palabras propias. | DB, Aula (proyectar canciones) |
 | **Periodo 2: Juego con las palabras** |||||
-| U4 | **Palabras que riman.** Rimas, retahílas, adivinanzas sencillas. | 8 | Identifica dos palabras que riman. Completa una rima con una palabra. | EA, ME (parejas que riman), DB |
+| U4 | **Palabras que riman.** Rimas, retahílas, adivinanzas sencillas. | 8 | Identifica dos palabras que riman. Completa una rima con una palabra. | EA, ME (palabras que riman), DB |
 | U5 | **Palmas y sílabas.** Segmentar palabras con palmas o zapateo; palabras largas y cortas. | 8 | Separa con palmas palabras de 1 a 4 sílabas. | CT, OR (sílabas en dibujo), Aula |
 | U6 | **¿Con qué empieza?** Sonido inicial de palabras; vocales como sonidos (a, e, i, o, u) en juegos orales. | 8, 9 | Reconoce palabras que empiezan con el mismo sonido. | ET, EA |
 | **Periodo 3: Leo imágenes y cuentos** |||||
@@ -214,8 +223,8 @@ textos cortos con un propósito y reconocer la estructura de los cuentos.
 ## 8. Tercer grado
 
 **Propósito del año.** Leer y escribir textos con sentido completo: narrar con estructura, comprender lo que no
-está dicho (inferir) y escribir cuidando la gramática y la ortografía. Cierra el ciclo 1.° a 3.° y lo evalúa
-Saber 3.°.
+está dicho (inferir) y escribir cuidando la gramática y la ortografía; esto cierra el ciclo 1.° a 3.° en uno de los
+grados de la evaluación formativa nacional «Quiero Ser, Quiero Saber».
 
 **DBA de 3.° (V.2)**
 1. Comprende las funciones que cumplen los medios de comunicación propios de su contexto.
@@ -293,7 +302,8 @@ y de divulgación, historietas.
 ## 10. Quinto grado
 
 **Propósito del año.** Leer críticamente y argumentar: comprender lo explícito y lo implícito, distinguir géneros
-literarios, opinar con razones y escribir con plan. Cierra la primaria y lo evalúa Saber 5.°.
+literarios, opinar con razones y escribir con plan; esto cierra la primaria en uno de los grados de la evaluación
+formativa nacional «Quiero Ser, Quiero Saber».
 
 **DBA de 5.° (V.2)**
 1. Utiliza la información que recibe de los medios de comunicación para participar en espacios discursivos de opinión.
@@ -312,7 +322,7 @@ literarios, opinar con razones y escribir con plan. Cierra la primaria y lo eval
 | U2 | **Autor, narrador y personajes.** Diferencia entre autor y narrador; tipos de narrador; roles de los personajes y época de la obra. | 3 | F3 | Distingue autor y narrador y explica el papel de un personaje. | ET, OR, Aula |
 | U3 | **El teatro.** Guion, diálogos, acotaciones; montar una escena corta. | 4, 7 | F3, F1 | Lee y representa un guion con entonación y gestos. | DB, OR (escenas), Aula |
 | **Periodo 2: Comprender y organizar** ||||||
-| U4 | **Lo explícito y lo implícito.** Inferencias, intención del autor, propósito del texto; preguntas tipo Saber. | 5, 6 | F2 | Responde preguntas literales, inferenciales y críticas. | ET, Aula |
+| U4 | **Lo explícito y lo implícito.** Inferencias, intención del autor, propósito del texto; preguntas que piden buscar la prueba en el texto. | 5, 6 | F2 | Responde preguntas literales, inferenciales y críticas. | ET, Aula |
 | U5 | **Esquemas y mapas mentales.** Jerarquizar ideas; resumen; fuentes de información. | 6, 8 | F2 | Organiza un texto en un mapa mental y escribe su resumen. | OR (jerarquía), Aula |
 | U6 | **Gramática para escribir mejor.** Clases de palabras completas; oración simple y compuesta; conectores de contraste y conclusión; prefijos y sufijos. | 8 | F1 | Usa conectores y forma palabras con prefijos y sufijos. | ME (prefijo y significado), EA, OR |
 | **Periodo 3: Opinar con razones** ||||||

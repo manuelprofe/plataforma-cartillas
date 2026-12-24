@@ -30,6 +30,7 @@ import {
   WifiSlash,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, sonar } from '../audio';
+import { AyudaFamilia, PausaAcordada } from './Cuidado';
 import { ahoraColombia, fechaHoraCo, fechaEnFrase, fechaLargaCo } from '../horarioEscolar';
 import { quitarPerfil, tareasDe } from '../perfiles';
 import { INVITADO } from '../progreso';
@@ -415,6 +416,8 @@ export function ZonaFamilia({
               </button>
             </section>
 
+            <PausaAcordada key={estudianteId} perfil={estudianteId} apodo={apodo} />
+
             <BloqueTareasImprimir estudianteId={estudianteId} onImprimirTarea={abrirImpresionTarea} />
 
             <div className="zfamilia__resumen-envoltura">{renderProgreso()}</div>
@@ -473,6 +476,8 @@ export function ZonaFamilia({
             />
           </Suspense>
         )}
+
+        <AyudaFamilia onBuzon={() => seleccionarPestana('buzon')} />
 
         <p className="zfamilia__proteccion">
           <LockSimple size={16} weight="duotone" aria-hidden="true" />

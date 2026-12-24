@@ -20,6 +20,7 @@ import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "herramientas"))
+from evaluaciones import repartir  # noqa: E402
 from referentes_a_materiales import items_guia, referentes_de  # noqa: E402
 
 VOZ = "es-CO"
@@ -33,7 +34,7 @@ TIPOS = {
     "guia": {"nombre": "Guía del tema", "trae": ["Objetivo", "palabras clave con imagen", "frases modelo", "errores previsibles", "conexión con el entorno", "DBA", "juegos de la app"], "paraQue": "Que el docente domine el tema antes de clase (Ausubel)"},
     "planeador": {"nombre": "Planeador de clase", "trae": ["Momentos de la clase con minutos, material, qué observar y variante sin proyector", "notas"], "paraQue": "Planear en 5 minutos; de lo concreto a la imagen y al símbolo (Bruner)"},
     "laminas": {"nombre": "Láminas", "trae": ["Una lámina por palabra clave: imagen grande, palabra y voz"], "paraQue": "Mirar antes de hacer"},
-    "fichas": {"nombre": "Fichas de trabajo", "trae": ["Consigna con ícono y voz", "imágenes", "guion del docente", "clave"], "paraQue": "Trabajar en parejas con apoyo del compañero (Vygotsky)"},
+    "fichas": {"nombre": "Fichas de trabajo", "trae": ["Consigna con ícono y voz", "dibujo grande para trabajar", "guion del docente", "clave"], "paraQue": "Trabajar en parejas con apoyo del compañero (Vygotsky)"},
     "decir": {"nombre": "Actividad de decir en parejas", "trae": ["Consigna", "frases modelo", "turnos", "qué hace el docente"], "paraQue": "Explicar con palabras propias, sin exponer a nadie"},
     "prueba": {"nombre": "Prueba del tema", "trae": ["Ítems con imagen", "hoja del niño sin nota", "clave", "variante sin proyector"], "paraQue": "Evidencia para la nota institucional, igual para todos"},
     "caritas": {"nombre": "Hoja de caritas", "trae": ["Tres caritas por pregunta"], "paraQue": "Autoevaluación (Ryan y Deci)"},
@@ -142,7 +143,12 @@ def construir(cart):
                         [{"tipo": "parrafo", "texto": t["laminas"]}, *palabras], impresiones=[{"nombre": "Láminas (una por media hoja)", "incluye": ["palabra"]}]))
         for n, f in enumerate(t["fichas"], 1):
             bl = [{"tipo": "consigna", "iconos": [img(i) for i in f["iconos"]], "texto": f["consigna"], "audio": tts(f["consigna"])}]
-            for g in f["imagenes"]:
+            if f.get("lienzo"):
+                hoja = f"fichas/{t['id']}-{n}.svg"
+                if not (paq / hoja).exists():
+                    errores.append(f"{t['id']}: falta {hoja} (herramientas/fichas_artistica.py)")
+                bl.append({"tipo": "lienzo", "imagen": hoja, "alt": f["lienzo"]})
+            for g in f.get("imagenes", []):
                 bl.append({"tipo": "imagenes", **({"titulo": g["titulo"]} if g.get("titulo") else {}), "columnas": g["columnas"],
                            "items": [{"imagen": img(i[0]), "palabra": i[1]} for i in g["items"]], "etiquetas": g.get("etiquetas", not cart.endswith("-0")), **({"recortable": True} if g.get("recortable") else {})})
             bl += [{"tipo": "guion", "texto": f["guion"]}, {"tipo": "clave", "texto": f["clave"]}]
@@ -158,12 +164,16 @@ def construir(cart):
         p = t["prueba"]
         items = []
         for k, it in enumerate(p["items"]):
+            # (pregunta, opciones, respuesta[, ver]): una opción es (imagen, nombre) o solo el texto que se lee. Desde
+            # 2.° la pregunta va escrita y `ver` dice qué lleva cada opción: "texto", "dibujo" o "ambos".
             items.append({"tipo": "item-prueba", "numero": k + 1, "fila": MARCAS[k], "objetivo": it[0], "audio": tts(it[0]),
-                          "opciones": [{"palabra": o[1], "imagen": img(o[0])} for o in it[1]], "respuesta": it[2]})
-        clave = ", ".join(str(i[2]) for i in p["items"])
+                          "opciones": [{"palabra": o} if isinstance(o, str) else {"palabra": o[1], "imagen": img(o[0])} for o in it[1]],
+                          "respuesta": it[2], **({"ver": it[3]} if len(it) > 3 else {})})
+        repartir(items, f"{cart}/{t['id']}")
+        clave = ", ".join(str(i["respuesta"]) for i in items)
         mats.append(doc(cart, t, "prueba", "prueba", f"El reto de {datos['GUIA']}", f"Prueba del tema · {nombre}", {"proyectar": "todo", "imprimir": "carta", "copias": 1}, [
             {"tipo": "parrafo", "texto": "La hoja del niño **no tiene casilla de nota ni de puntaje**, porque la nota la decide el docente en la escala del colegio, y la prueba no completa misiones ni abre páginas."},
-            {"tipo": "titulo", "texto": f"Mira y encierra: {len(items)} ítems", "nivel": 2},
+            {"tipo": "titulo", "texto": f"{'Lee' if any(i.get('ver') for i in items) else 'Mira'} y encierra: {len(items)} preguntas", "nivel": 2},
             {"tipo": "parrafo", "texto": p["intro"]},
             *items,
             {"tipo": "titulo", "texto": "Hacer: observación", "nivel": 2},

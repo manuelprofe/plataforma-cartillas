@@ -2,14 +2,14 @@
 // datos del colegio ni de Supabase, y no muestra el nombre del docente ni su colegio.
 // Rutas: /proyectar (temas) · /proyectar/:tema (menú) · /proyectar/:tema/:material (pantallas) · /proyectar/fin.
 // Solo se proyectan materiales públicos: un material con datos de niños no tiene ruta aquí.
-import { StrictMode, useCallback, useEffect, useMemo, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { createRoot } from 'react-dom/client';
 import { esIdCartilla } from '../cartillas';
 import { useRuta } from '../navegacion';
 import { NOMBRE } from '../marca';
 import { Boton, Enlace, Hueco } from '../adultos/base';
 import { Icono, type NombreIcono } from '../adultos/Icono';
-import { base, cargarIndice, cargarMaterial, cartillasGruposDocente, elegirCartillaMateriales, indiceDe, useCartillaMateriales, type EntradaTema, type Indice, type ItemImagen, type Material, type Opcion, type Palabra } from '../materiales/datos';
+import { base, cargarIndice, cargarMaterial, cartillasGruposDocente, elegirCartillaMateriales, indiceDe, leePregunta, textoOpcion, useCartillaMateriales, verTexto, type EntradaTema, type Indice, type ItemImagen, type Material, type Opcion, type Palabra, type Ver } from '../materiales/datos';
 import { cargarCatalogo, MATERIAS, nombreCartilla, type EntradaCatalogo } from '../pensum/datos';
 import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
@@ -420,8 +420,9 @@ function Pieza({ cartilla, etiqueta, tema, id }: { cartilla: string; etiqueta: s
 type Diapositiva =
   | { k: 'palabra'; p: Palabra; x?: Explicacion }
   | { k: 'consigna'; iconos: string[]; texto: string; audio?: string }
-  | { k: 'item'; fila: string; objetivo: string; audio: string; opciones: Opcion[]; respuesta: number }
+  | { k: 'item'; fila: string; objetivo: string; audio: string; opciones: Opcion[]; respuesta: number; ver?: Ver; escrita: boolean; leer?: string }
   | { k: 'imagenes'; titulo?: string; columnas: number; items: ItemImagen[]; etiquetas: boolean }
+  | { k: 'lienzo'; imagen: string; alt: string }
   | { k: 'tabla'; columnas: string[]; filas: string[][] }
   | { k: 'titulo'; texto: string };
 
@@ -432,8 +433,9 @@ function diapositivas(m: Material, palabras?: Record<string, Explicacion>): Diap
   for (const b of m.bloques) {
     if (b.solo === 'docente') continue;
     if (b.tipo === 'consigna') res.push({ k: 'consigna', iconos: b.iconos, texto: b.texto, audio: b.audio });
+    else if (b.tipo === 'lienzo') res.push({ k: 'lienzo', imagen: b.imagen, alt: b.alt });
     else if (todo && b.tipo === 'palabra') res.push({ k: 'palabra', p: b, x: palabras?.[b.palabra] });
-    else if (todo && b.tipo === 'item-prueba') res.push({ k: 'item', fila: b.fila, objetivo: b.objetivo, audio: b.audio, opciones: b.opciones, respuesta: b.respuesta });
+    else if (todo && b.tipo === 'item-prueba') res.push({ k: 'item', fila: b.fila, objetivo: b.objetivo, audio: b.audio, opciones: b.opciones, respuesta: b.respuesta, ver: b.ver, escrita: leePregunta(b.ver, m.cartilla), leer: b.leer });
     else if (todo && b.tipo === 'imagenes') res.push({ k: 'imagenes', titulo: b.titulo, columnas: b.columnas, items: b.items, etiquetas: b.etiquetas });
     else if (todo && b.tipo === 'tabla') res.push({ k: 'tabla', columnas: b.columnas, filas: b.filas });
     else if (todo && b.tipo === 'titulo' && m.tipo === 'prueba') res.push({ k: 'titulo', texto: b.texto });
@@ -550,6 +552,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
             </ul>
           </div>
         )}
+        {d.k === 'lienzo' && <img className="deck__lienzo" src={base() + d.imagen} alt={d.alt} width={1200} height={520} />}
         {d.k === 'tabla' && (
           <div className="deck__tabla-wrap">
             <table className="deck__tabla">
@@ -574,19 +577,30 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
         )}
         {d.k === 'item' && (
           <div className="deck__item">
-            <p className="deck__escucha">
-              <Icono nombre="sonido" />
-              {tx('escuchaSenala')}
+            <p className={d.escrita ? 'deck__pregunta' : 'deck__escucha'}>
+              {d.escrita ? (
+                d.objetivo
+              ) : (
+                <>
+                  <Icono nombre="sonido" />
+                  {tx(d.leer ? 'leeSenala' : 'escuchaSenala')}
+                </>
+              )}
             </p>
-            <ol className="deck__opciones">
+            {d.leer && <p className="deck__leer">{d.leer}</p>}
+            <ol
+              className={`deck__opciones${verTexto(d.ver) && d.opciones.some((o) => textoOpcion(o).length > 22) ? ' deck__opciones--largas' : ''}`}
+              style={{ '--n': d.opciones.length } as CSSProperties}
+            >
               {d.opciones.map((o, k) => {
                 const correcta = k + 1 === d.respuesta;
                 const marcada = visto !== null && correcta;
                 return (
                   <li key={k}>
-                    <button type="button" className={`deck__opcion${marcada ? ' deck__opcion--si' : ''}`} onClick={() => setVisto(k)} aria-label={visto !== null && correcta ? `${o.palabra}, la que sonó` : `Opción ${k + 1}`}>
-                      <Visual p={o} tam={200} color />
-                      {marcada && <span className="deck__respuesta">{o.palabra}</span>}
+                    <button type="button" className={`deck__opcion${marcada ? ' deck__opcion--si' : ''}`} onClick={() => setVisto(k)} aria-label={verTexto(d.ver) ? `${textoOpcion(o)}${marcada ? ', la respuesta' : ''}` : marcada ? `${o.palabra}, la que sonó` : `Opción ${k + 1}`}>
+                      {d.ver !== 'texto' && <Visual p={o} tam={200} color />}
+                      {verTexto(d.ver) && <span className={`deck__rotulo${d.ver === 'texto' ? ' deck__rotulo--solo' : ''}`}>{textoOpcion(o)}</span>}
+                      {marcada && !verTexto(d.ver) && <span className="deck__respuesta">{o.palabra}</span>}
                     </button>
                   </li>
                 );

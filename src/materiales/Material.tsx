@@ -2,11 +2,11 @@
 // del docente) y se imprime (carta o media carta, @media print en material.css). El telón de
 // proyectar lee el mismo documento (src/proyectar). El contenido nunca vive aquí: todo sale del
 // documento. Lo que falta se muestra como hueco "Aquí irá…".
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import './material.css';
 import { Boton, Encabezado, Enlace, Hueco, Panel, Fila } from '../adultos/base';
 import { Icono } from '../adultos/Icono';
-import { base, TIPO_NOMBRE, type Bloque, type EntradaTema, type Impresion, type ItemImagen, type Material, type Palabra, type TipoCatalogo } from './datos';
+import { base, leePregunta, textoOpcion, TIPO_NOMBRE, verTexto, type Bloque, type EntradaTema, type Impresion, type ItemImagen, type Material, type Palabra, type TipoCatalogo } from './datos';
 import { sonar } from './sonido';
 import { dibujoPropio } from './dibujosPropios';
 import { rutaDibujo } from '../dibujoColor';
@@ -157,26 +157,36 @@ function CeldaImagen({ it, etiquetas, tam }: { it: ItemImagen; etiquetas: boolea
   );
 }
 
+/**
+ * Una pregunta de la evaluación. Quien aún no lee ve solo dibujos y el docente le lee la pregunta; desde 2.° la hoja
+ * trae escritas la pregunta y las opciones. En inglés la pregunta no se escribe, porque se trata de oírla.
+ */
 function ItemPrueba({ b, ctx }: { b: Extract<Bloque, { tipo: 'item-prueba' }>; ctx: Ctx }) {
-  const verObjetivo = !ctx.oculta.has('objetivo');
+  const docente = !ctx.oculta.has('objetivo');
+  const verObjetivo = docente || leePregunta(b.ver, ctx.material.cartilla);
+  const escrito = docente || verTexto(b.ver);
+  const largo = escrito && b.opciones.some((o) => textoOpcion(o).length > 22);
   const imp = ctx.modo === 'impresion';
   return (
-    <div className="mat-item">
+    <div className={`mat-item${verObjetivo ? ' mat-item--leida' : ''}`}>
       <div className="mat-item__cab">
         <MarcaFila nombre={b.fila} />
         {verObjetivo && (
           <span className="objetivo">
-            <span className="meta">Suena dos veces</span>
+            {docente && b.nota && <span className="mat-item__nota">{b.nota}</span>}
+            {docente && <span className="meta">Suena dos veces</span>}
             <strong>{b.objetivo}</strong>
           </span>
         )}
+        {b.leer && <span className="mat-item__leer">{b.leer}</span>}
         {!imp && <SonidoBoton audio={b.audio} veces={2} etiqueta={`Oír ${b.objetivo} dos veces`} />}
       </div>
-      <ol className="mat-item__opciones">
+      <ol className={`mat-item__opciones${largo ? ' mat-item__opciones--largas' : ''}`} style={{ '--n': b.opciones.length } as CSSProperties}>
         {b.opciones.map((o, i) => (
-          <li key={i} className={imp && verObjetivo && i + 1 === b.respuesta ? 'correcta' : ''}>
-            <Visual p={o} tam={56} />
-            {imp && verObjetivo && i + 1 === b.respuesta && <span className="correcta__marca">Respuesta</span>}
+          <li key={i} className={imp && docente && i + 1 === b.respuesta ? 'correcta' : ''}>
+            {b.ver !== 'texto' && <Visual p={o} tam={56} />}
+            {escrito && <span className={`mat-item__texto${b.ver === 'texto' ? ' mat-item__texto--solo' : ''}`}>{textoOpcion(o)}</span>}
+            {imp && docente && i + 1 === b.respuesta && <span className="correcta__marca">Respuesta</span>}
           </li>
         ))}
       </ol>
@@ -341,6 +351,8 @@ function BloqueUno({ b, ctx }: { b: Bloque; ctx: Ctx }) {
           </ul>
         </div>
       );
+    case 'lienzo':
+      return <img className="mat-lienzo" src={base() + b.imagen} alt={b.alt} width={960} height={416} decoding="async" draggable={false} />;
     case 'guion':
       return (
         <blockquote className="mat-guion">

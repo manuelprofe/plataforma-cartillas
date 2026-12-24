@@ -144,7 +144,17 @@ a.tarjeta-t:active { transform: scale(0.98); }
 .deck__item { display: flex; flex-direction: column; align-items: center; gap: var(--e-5); width: 100%; }
 .deck__escucha { display: flex; align-items: center; gap: var(--e-3); font: 700 clamp(28px, 5.2vh, 44px) var(--f-nino); }
 .deck__escucha .icono { width: 1.2em; height: 1.2em; }
-.deck__opciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-5); width: min(100%, 1100px); }
+.deck__opciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--e-5); width: min(100%, 1100px); }
+.deck__pregunta { font: 400 clamp(28px, 5.6vh, 48px) / 1.25 var(--f-nino); text-align: center; text-wrap: balance; max-width: 1100px; }
+.deck__leer { font: 400 clamp(56px, 14vh, 120px) / 1 var(--f-nino); }
+.deck__rotulo { text-align: center; font: 400 clamp(28px, 4.8vh, 42px) / 1.15 var(--f-nino); overflow-wrap: anywhere; }
+.deck__rotulo--solo { font-size: clamp(32px, 7.4vh, 64px); }
+/* Opciones que son frases: una debajo de otra, a todo el ancho, para leerlas sin partirlas. */
+.deck__opciones--largas { grid-template-columns: minmax(0, 1fr); gap: var(--e-3); }
+.deck__opciones--largas .deck__opcion { flex-direction: row; justify-content: flex-start; gap: var(--e-4); min-height: 13vh; padding: var(--e-2) var(--e-5); text-align: left; }
+.deck__opciones--largas .deck__opcion .mat-visual img { height: 9vh; }
+.deck__opciones--largas .deck__rotulo { text-align: left; }
+.deck__opciones--largas .deck__rotulo--solo { font-size: clamp(28px, 5vh, 44px); }
 .deck__opcion { width: 100%; min-height: 28vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-2); background: #fff; border: 2px solid rgb(31 56 102 / 0.18); border-radius: var(--r-panel); padding: var(--e-3); color: inherit; cursor: pointer; }
 .deck__opcion .mat-visual img { height: 16vh; width: auto; }
 .deck__opcion .mat-estrellas { width: 14vh; }
@@ -158,6 +168,8 @@ a.tarjeta-t:active { transform: scale(0.98); }
 .deck__celda .mat-estrellas { width: clamp(44px, 9vh, 96px); }
 .deck__celda-txt { font: 700 clamp(18px, 3vh, 28px) / 1.15 var(--f-nino); }
 .deck__tabla-wrap { width: min(100%, 1040px); max-height: 100%; overflow: auto; }
+/* El dibujo grande de una ficha: línea negra, así que siempre va sobre papel blanco */
+.deck__lienzo { width: min(100%, 1500px); height: auto; max-height: 100%; object-fit: contain; padding: clamp(8px, 1.6vw, 24px); background: #fff; border-radius: var(--r-tarjeta); }
 .deck__tabla { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--r-panel); overflow: hidden; }
 .deck__tabla th, .deck__tabla td { border: 2px solid rgb(31 56 102 / 0.2); padding: var(--e-3) var(--e-4); text-align: left; font: 600 clamp(18px, 3vh, 26px) / 1.2 var(--f-nino); min-height: 48px; }
 .deck__tabla thead th { background: var(--p-marco); color: #fff; }
@@ -264,6 +276,11 @@ a.tarjeta-t:active { transform: scale(0.98); }
   .deck__btn .icono { width: 24px; height: 24px; }
   .deck__cuenta { position: static; width: 100%; text-align: center; font-size: 16px; }
   .deck__opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); }
+  .deck__opciones--largas { grid-template-columns: minmax(0, 1fr); }
+  .deck__pregunta { font-size: 24px; }
+  .deck__rotulo { font-size: 22px; }
+  .deck__rotulo--solo { font-size: 30px; }
+  .deck__opciones--largas .deck__rotulo { font-size: 20px; }
   .deck__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-2); }
   .deck__opcion { min-height: 18vh; }
   .tarjetas { grid-template-columns: 1fr; }

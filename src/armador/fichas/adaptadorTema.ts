@@ -2,7 +2,7 @@
 // Lee los bloques reales de public/cartillas/<cartilla>/materiales/<tema>.json vía cargarTema()
 // (sin modificar src/materiales/datos.ts) y pensum.json, separando lo docente de lo que ve el niño.
 import { rutaCartilla } from '../../cartillas';
-import { cargarTema, type Bloque, type Material, type TemaDoc } from '../../materiales/datos';
+import { cargarTema, textoOpcion, type Bloque, type Material, type TemaDoc, type Ver } from '../../materiales/datos';
 import type { Unidad } from '../../pensum/datos';
 import { resolverContextoTema, type PaqueteCartillaFichas } from './fuentes';
 import type { ContextoTema, MateriaFicha, NotaCasaGuia, PalabraFuente } from './tipos';
@@ -14,6 +14,8 @@ export interface ItemPruebaAdaptado {
   opciones: { palabra: string; imagen?: string }[];
   /** Índice basado en 1 (1..opciones.length) de la respuesta correcta. */
   respuesta: number;
+  /** Con este campo las opciones van escritas: el tema es para quien ya lee. */
+  ver?: Ver;
 }
 
 /** Ejercicio del repaso del tema: la fuente de unir, completar y verdadero o falso en la evaluación. */
@@ -422,11 +424,12 @@ function extraerPrueba(
     itemsPrueba.push({
       numero: it.numero,
       fila: it.fila,
-      objetivo: limpiarMarkdown(it.objetivo),
+      objetivo: it.leer ? `Escriba «${it.leer}» en el tablero. ${limpiarMarkdown(it.objetivo)}` : limpiarMarkdown(it.objetivo),
       opciones: it.opciones.map((o) => ({
-        palabra: o.palabra,
+        palabra: textoOpcion(o),
         imagen: o.imagen ? baseCartilla + o.imagen : undefined,
       })),
+      ver: it.ver,
       respuesta: resp,
     });
   });

@@ -71,6 +71,7 @@ div.mat-palabra { cursor: default; }
 .mat-imagenes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--e-2); }
 .mat-celda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1); min-height: 88px; padding: var(--e-2); background: var(--a-superficie); border: 1px solid var(--a-linea); border-radius: var(--r-control); font-size: var(--t-meta); color: var(--a-texto-2); }
 .mat-imagenes--recortable .mat-celda { border-style: dashed; }
+.mat-lienzo { display: block; width: 100%; height: auto; background: #fff; border-radius: var(--r-tarjeta); }
 
 /* Prueba */
 .mat-items { display: flex; flex-direction: column; gap: var(--e-3); }
@@ -79,10 +80,20 @@ div.mat-palabra { cursor: default; }
 .mat-item__cab .objetivo { display: flex; flex-direction: column; flex: 1; }
 .mat-item__cab .objetivo strong { font: 600 var(--t-h3) / var(--l-h3) var(--f-marca); color: var(--a-tinta); }
 .mat-marca { width: 32px; height: 32px; color: var(--a-texto-2); flex: none; }
-.mat-item__opciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-2); }
-.mat-item__opciones li { display: grid; place-items: center; min-height: 72px; padding: var(--e-2); border: 1px solid var(--a-linea); border-radius: var(--r-control); }
+.mat-item__opciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--e-2); }
+.mat-item__opciones li { display: grid; place-items: center; align-content: center; gap: var(--e-1); min-height: 72px; padding: var(--e-2); border: 1px solid var(--a-linea); border-radius: var(--r-control); }
 .mat-item__opciones .mat-visual img { width: 40px; }
 .mat-item__opciones .mat-estrellas { width: 44px; }
+.mat-item__texto { font: 400 17px / 1.25 var(--f-nino); color: var(--a-texto); text-align: center; overflow-wrap: anywhere; }
+.mat-item__texto--solo { font-size: 20px; }
+.mat-item__leer { font: 400 32px / 1.1 var(--f-nino); color: var(--a-tinta); }
+.mat-item__nota { font: 600 var(--t-meta) / 1.3 var(--f-texto); color: var(--a-texto-2); }
+@media screen and (max-width: 639px) {
+  .mat-item__opciones--largas { grid-template-columns: minmax(0, 1fr); }
+  .mat-item__opciones--largas li { grid-template-columns: auto minmax(0, 1fr); justify-items: start; min-height: 56px; }
+  .mat-item__opciones--largas li .mat-item__texto { text-align: left; }
+  .mat-item__opciones--largas li .mat-item__texto--solo { grid-column: 1 / -1; }
+}
 
 /* Guion y clave: lo que solo ve el docente */
 .mat-guion { margin: 0; padding: var(--e-2) var(--e-4); border-left: 3px solid var(--a-linea-fuerte); color: var(--a-texto-2); max-width: 68ch; }
@@ -192,9 +203,21 @@ a.mat-chip:hover { background: var(--a-hundido); }
   .mat-item__opciones .mat-visual { gap: 1mm; }
   .mat-item__opciones .mat-visual img { width: 12mm; height: 12mm; }
   .mat-item__opciones .mat-estrellas { width: 14mm; }
+  .mat-item__texto { font: 400 12pt / 1.2 var(--f-nino); color: #000; }
+  .mat-item__texto--solo { font-size: 14pt; }
+  .mat-item__leer { font-size: 20pt; color: #000; }
+  /* La hoja de quien ya lee: la pregunta arriba, a todo el ancho, y las opciones debajo. */
+  .mat-item--leida { flex-direction: column; align-items: stretch; gap: 1.5mm; }
+  .mat-item--leida .mat-item__cab { width: auto; gap: 3mm; }
+  .mat-item--leida .mat-item__cab .objetivo strong { font: 400 13pt / 1.25 var(--f-nino); }
+  .mat-item--leida .mat-marca { width: 8mm; height: 8mm; }
+  .mat-item--leida .mat-item__opciones .mat-visual img { width: 10mm; height: 10mm; }
+  .mat-item__opciones--largas li { justify-items: stretch; }
+  .mat-item__opciones--largas .mat-item__texto { font-size: 11.5pt; }
   .mat-item__opciones li.correcta { border-width: 0.9mm; position: relative; }
   .correcta__marca { position: absolute; bottom: 0.5mm; font-size: 6.5pt; }
 
+  .mat-lienzo { width: 100%; max-height: 90mm; object-fit: contain; border-radius: 0; margin-top: 2mm; break-inside: avoid; }
   .mat-guion { border-left: 0.6mm solid #000; color: #000; padding: 0 3mm; font-size: 9.5pt; }
   .mat-clave { background: none; border: 0.3mm solid #000; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 9.5pt; }
   .mat-etiqueta { font-size: 7.5pt; color: #000; }

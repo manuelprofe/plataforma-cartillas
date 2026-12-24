@@ -146,10 +146,24 @@ export interface Enlace {
 
 export interface Opcion {
   palabra: string;
-  imagen: string;
+  /** Falta cuando la opción solo se lee. */
+  imagen?: string;
   apoyo?: string;
   cantidad?: number;
+  /** Lo que lee el niño cuando no es la palabra misma: un número, una palabra sin su tilde. */
+  texto?: string;
 }
+
+export type Ver = 'dibujo' | 'texto' | 'ambos';
+
+/** Lo escrito en una opción de la evaluación. */
+export const textoOpcion = (o: Opcion) => o.texto ?? o.palabra;
+
+/** Si las opciones llevan escrito lo que son. */
+export const verTexto = (ver: Ver | undefined) => ver === 'texto' || ver === 'ambos';
+
+/** Si la pregunta también se ve escrita: cuando el niño ya lee, menos en inglés, donde se trata de oírla. */
+export const leePregunta = (ver: Ver | undefined, cartilla = '') => Boolean(ver) && !cartilla.startsWith('ingles');
 
 export interface ItemImagen {
   imagen?: string;
@@ -172,8 +186,27 @@ export type Bloque = Comun &
     | { tipo: 'consigna'; iconos: string[]; texto: string; audio?: string }
     | Palabra
     | { tipo: 'momento'; minutos: number; momento: string; ritmo: string; material: string; observar: string; sinProyector: string; enlaces?: Enlace[]; fase?: Fase }
-    | { tipo: 'item-prueba'; numero: number; fila: string; objetivo: string; audio: string; opciones: Opcion[]; respuesta: number }
+    | {
+        tipo: 'item-prueba';
+        numero: number;
+        fila: string;
+        objetivo: string;
+        audio: string;
+        opciones: Opcion[];
+        respuesta: number;
+        /**
+         * Para quien ya lee: la pregunta va escrita y cada opción muestra el dibujo, el texto o los dos. Sin este
+         * campo la hoja lleva solo dibujos y el docente lee la pregunta.
+         */
+        ver?: Ver;
+        /** La palabra que el niño debe leer: se ve escrita en grande y no se dice. */
+        leer?: string;
+        /** Cómo decir la pregunta (con voz brava, despacio). Solo la ve el docente. */
+        nota?: string;
+      }
     | { tipo: 'imagenes'; titulo?: string; columnas: number; items: ItemImagen[]; etiquetas: boolean; recortable?: boolean }
+    /** Dibujo grande de trabajo de una ficha: trae lo que la consigna pide trazar, completar, contar o recortar. */
+    | { tipo: 'lienzo'; imagen: string; alt: string }
     | { tipo: 'guion'; texto: string }
     | { tipo: 'clave'; texto: string }
     | { tipo: 'casillas'; columnas: string[]; filas: string[] }
@@ -219,6 +252,8 @@ export interface Impresion {
 export interface Material {
   id: string;
   tipo: 'guia' | 'planeador' | 'laminas' | 'ficha' | 'decir' | 'prueba' | 'caritas' | 'casa' | 'cancion';
+  /** La traen los materiales de la cartilla; las planeaciones que arma el docente, no. */
+  cartilla?: string;
   tema: string;
   titulo: string;
   subtitulo: string;

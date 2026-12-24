@@ -2,6 +2,8 @@
 // Todo el contenido sale de los bloques reales del tema (incluyendo `item-prueba` y `casillas`
 // cuando existen) y del pensum. Esta evaluación es solo para imprimir y calificar en papel:
 // nunca guarda ni publica notas en la plataforma.
+import { verTexto } from '../../materiales/datos';
+import { dibujoPropio } from '../../materiales/dibujosPropios';
 import type { ContenidoTemaAdaptado, EjercicioRepasoTema, ItemPruebaAdaptado } from './adaptadorTema';
 import { silabas } from './ejercicios';
 import { normalizarGrado } from './estiloFicha';
@@ -274,11 +276,19 @@ function buscarTraduccionEnTema(contexto: ContextoTema, palabra: string): string
 
 // ---------------------------------------------------------------- Constructores de los 5 tipos
 
+/** Si el dibujo se hizo para la cartilla: no es un ícono genérico ni tiene equivalente en nuestros dibujos de línea. */
+const dibujoDeLaPregunta = (ruta: string) => {
+  const icono = ruta.slice(ruta.lastIndexOf('iconos/'));
+  return !/^iconos\/[0-9a-f]{4,5}(?:-[0-9a-f]{4,5})*\.svg$/.test(icono) && !dibujoPropio(icono);
+};
+
 /**
  * Dibujos de las opciones de una pregunta del tema: los de línea negra si todas las palabras tienen el suyo;
  * si falta alguno se dejan las imágenes de la cartilla, para que la distinta no delate la respuesta.
  */
 function imagenesDeOpciones(item: ItemPruebaAdaptado): (string | undefined)[] {
+  // Un compás o la sombra de un perro se dibujaron para esa pregunta: la palabra sola traería otro dibujo.
+  if (item.opciones.some((o) => o.imagen && dibujoDeLaPregunta(o.imagen))) return item.opciones.map((o) => o.imagen);
   const dibujos = item.opciones.map((o) => buscarDibujoParaPalabra(o.palabra, o.palabra)?.ruta);
   const completos = dibujos.every(Boolean) && new Set(dibujos).size === dibujos.length;
   return item.opciones.map((o, i) => (completos ? dibujos[i] : (o.imagen ?? dibujos[i])));
@@ -300,7 +310,8 @@ function convertirItemPrueba(
   } else if (esOralInicial) {
     // Con el dibujo de la respuesta repetido no se puede contestar, y quien aún no lee tampoco puede usar la palabra.
     if (conDibujo.length > 0 && imagenes.filter((img) => img === imagenes[indiceResp]).length > 1) return null;
-  } else if (new Set(conDibujo).size < conDibujo.length) {
+  } else if (verTexto(item.ver) || new Set(conDibujo).size < conDibujo.length) {
+    // Quien ya lee necesita las opciones escritas: un lápiz no dice «el autor».
     imagenes = imagenes.map(() => undefined);
   }
   const opciones: OpcionMultipleEval[] = item.opciones.map((o, idx) => ({

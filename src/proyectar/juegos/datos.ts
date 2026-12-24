@@ -93,7 +93,7 @@ function preguntasDe(doc: TemaDoc): Pregunta[] {
     for (const b of m.bloques) {
       if (b.tipo !== 'item-prueba' || b.opciones.length < 3 || b.respuesta < 1 || b.respuesta > b.opciones.length) continue;
       if (b.opciones.some((o) => !o.imagen || !o.palabra)) continue;
-      res.push({ tema: doc.id, audio: b.audio, opciones: b.opciones.map((o) => ({ palabra: o.palabra, imagen: o.imagen })), respuesta: b.respuesta });
+      res.push({ tema: doc.id, audio: b.audio, opciones: b.opciones.map((o) => ({ palabra: o.palabra, imagen: o.imagen ?? '' })), respuesta: b.respuesta });
     }
   }
   return res;

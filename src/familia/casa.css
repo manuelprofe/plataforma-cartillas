@@ -21,6 +21,7 @@
   color: var(--z-nino-tinta);
   font-family: var(--f-nino);
   touch-action: pan-y;
+  scroll-padding: 92px 0 20px; /* lo que se abre o recibe el foco nunca queda debajo de la barra */
 }
 
 .casa::before {
@@ -70,6 +71,20 @@
   background: var(--papel);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+/* La zona de la familia es para leer: la barra sube con la página y nunca tapa el texto. */
+.zfamilia__barra {
+  position: static;
+}
+
+.zfamilia__volver--pie {
+  align-self: center;
+}
+
+/* En la casa del niño la barra se queda, porque ahí está «Inicio», pero los dibujos ya no se ven por debajo del nombre. */
+.casa__barra {
+  background: rgb(250 247 240 / 0.97);
 }
 
 .casa__barra-int,
@@ -196,12 +211,13 @@
   opacity: 1;
 }
 
-/* Avisos de Goma en la casa del niño (celebración de tarea hecha y juegos cerrados / muy pronto) */
+/* Avisos de Goma en la casa del niño (pausa, tarea hecha, juegos cerrados / muy pronto).
+   La letra va del mismo tamaño que en los avisos del mundo 3D (24 y 20 px): la lee un niño de 5 años. */
 .casa__aviso-goma {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 12px;
   padding: 16px;
   border-radius: 22px;
   background: var(--superficie);
@@ -217,38 +233,49 @@
 }
 
 .casa__aviso-goma-img {
-  width: 64px;
+  width: 80px;
   height: auto;
   flex: none;
 }
 
+/* En el celular Goma queda al lado del título, y el texto y los botones usan todo el ancho. */
 .casa__aviso-goma-txt {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
+  display: contents;
+}
+
+.casa__aviso-goma-txt > * {
+  grid-column: 1 / -1;
+}
+
+.casa__aviso-goma-txt > :first-child {
+  grid-column: 2;
 }
 
 .casa__aviso-goma-txt strong {
-  font: 700 19px / 1.25 var(--f-nino);
+  font: 400 24px / 1.25 var(--f-nino);
   color: var(--z-nino-tinta);
 }
 
 .casa__aviso-goma-txt p {
   margin: 0;
-  font: 400 15px / 1.45 var(--f-nino);
-  color: var(--texto-2);
+  font: 400 20px / 1.38 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.casa__aviso-goma :is(.btn-nino-principal, .btn-nino-suave, .casa__btn-icono) {
+  min-height: 56px;
+  font: 400 20px / 1.15 var(--f-nino);
 }
 
 .casa__sello-celebracion {
-  align-self: flex-start;
-  padding: 4px 12px;
+  align-self: center;
+  justify-self: start;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--z-colegio-suave);
   border: 1.5px solid var(--z-colegio);
   color: var(--z-colegio);
-  font: 700 14px / 1.2 var(--f-nino);
+  font: 400 18px / 1.2 var(--f-nino);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -263,8 +290,15 @@
 
 @media screen and (min-width: 560px) {
   .casa__aviso-goma {
-    flex-direction: row;
-    align-items: center;
+    display: flex;
+    gap: 16px;
+  }
+  .casa__aviso-goma-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
   }
 }
 

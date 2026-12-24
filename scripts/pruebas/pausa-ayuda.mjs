@@ -47,6 +47,8 @@ try {
     comprobar((await p.locator('.casa__tarjeta--jugar').isEnabled()) && !/\d/.test(await p.locator('.casa__pausa').innerText()), `${ancho}: no bloquea el juego ni muestra un reloj`);
     comprobar(await p.evaluate(() => [...document.querySelectorAll('.casa__pausa button')].every((b) => b.getBoundingClientRect().height >= 48)), `${ancho}: los botones de la pausa miden 48 px o más`);
     comprobar(await sinDesborde(p), `${ancho}: la casa con la pausa no se desborda`);
+    const letra = await p.evaluate(() => ['strong', 'p', '.btn-nino-principal', '.btn-nino-suave'].map((s) => parseFloat(getComputedStyle(document.querySelector(`.casa__pausa ${s}`)).fontSize)));
+    comprobar(letra[0] >= 24 && letra.slice(1).every((t) => t >= 20), `${ancho}: la letra de la pausa es del tamaño del mundo 3D (${letra.join(', ')})`);
     await p.waitForTimeout(500); await p.screenshot({ path: `${CAPTURAS}/pausa-casa-${ancho}.png` });
     await p.getByRole('button', { name: 'Seguir un rato más' }).click();
     comprobar(!(await aviso()), `${ancho}: «Seguir un rato más» la cierra`);
@@ -62,6 +64,9 @@ try {
     await ayuda.click();
     comprobar(/adulto en quien confíes/.test(await p.locator('.casa__ayuda-texto').innerText()) && (await p.locator('.casa__ayuda-texto a[href="tel:141"]').count()) === 1, `${ancho}: dice a quién contarle y el 141`);
     comprobar(await sinDesborde(p), `${ancho}: la ayuda no se desborda`);
+    await p.waitForTimeout(200);
+    const visto = await p.locator('.casa__ayuda-texto').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= document.querySelector('.casa__barra').getBoundingClientRect().bottom && r.bottom <= innerHeight; });
+    comprobar(visto, `${ancho}: al tocar, la respuesta queda entera en la pantalla`);
     await p.screenshot({ path: `${CAPTURAS}/ayuda-nino-${ancho}.png` });
 
     // La familia cambia el acuerdo y ve los canales.
@@ -70,7 +75,9 @@ try {
     await p.locator('.zfamilia__ayuda summary').click();
     const canales = await p.locator('.zfamilia__ayuda a').evaluateAll((e) => e.map((a) => [a.href, a.getBoundingClientRect().height]));
     comprobar(['tel:141', 'https://teprotejocolombia.org/', 'mailto:'].every((r) => canales.some(([h]) => h.startsWith(r))) && canales.every(([, h]) => h >= 44), `${ancho}: la familia ve el 141, Te Protejo y el correo`);
-    await p.locator('.zfamilia__ayuda').scrollIntoViewIfNeeded();
+    await p.locator('.zfamilia__ayuda').evaluate((e) => e.scrollIntoView({ block: 'start' }));
+    const tapa = await p.evaluate(() => { const b = document.querySelector('.zfamilia__barra').getBoundingClientRect(); const t = document.querySelector('.zfamilia__ayuda summary').getBoundingClientRect(); return b.bottom > t.top && b.top < t.bottom; });
+    comprobar(!tapa, `${ancho}: al bajar, el título de arriba no tapa el texto`);
     await p.screenshot({ path: `${CAPTURAS}/ayuda-familia-${ancho}.png` });
     await p.getByRole('tab', { name: 'Progreso' }).click();
     comprobar(/Hoy Luna ha jugado 21 minutos/.test(await p.locator('.zfamilia__hoy').innerText()), `${ancho}: la familia ve cuánto jugó hoy`);

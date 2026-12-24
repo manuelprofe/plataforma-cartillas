@@ -479,6 +479,20 @@ export function ZonaFamilia({
 
         <AyudaFamilia onBuzon={() => seleccionarPestana('buzon')} />
 
+        <button
+          type="button"
+          className="zfamilia__volver zfamilia__volver--pie"
+          onClick={() => {
+            activarAudio();
+            callar();
+            sonar('toque');
+            onVolverACasa();
+          }}
+        >
+          <ArrowLeft size={20} weight="duotone" aria-hidden="true" />
+          <span>Volver a la casa</span>
+        </button>
+
         <p className="zfamilia__proteccion">
           <LockSimple size={16} weight="duotone" aria-hidden="true" />
           <span>Por seguridad, esta zona se cierra sola al salir o después de cinco minutos sin tocarla.</span>

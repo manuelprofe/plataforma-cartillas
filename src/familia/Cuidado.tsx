@@ -1,6 +1,6 @@
 // Cuidado del niño: la pausa acordada en familia, a quién pedirle ayuda y dónde reportar.
 // Los canales se comprobaron en sus páginas oficiales el 24 de diciembre de 2026.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChatsCircle, EnvelopeSimple, HandHeart, HourglassMedium, Phone, ShieldCheck, SpeakerHigh } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, sonar } from '../audio';
 import { dibujo } from '../marca';
@@ -9,6 +9,10 @@ import { OPCIONES_PAUSA, acordarPausa, minutosJugadosHoy, pausaAcordada, seguirO
 
 const PAUSA = 'Ya jugaste un buen rato. Estira los brazos, toma agua y mira por la ventana.';
 const AYUDA_NINO = 'Cuéntaselo hoy a un adulto en quien confíes: alguien de tu casa o tu profe. No es tu culpa y te van a ayudar.';
+
+/** Sube la página lo justo para que lo que se acaba de abrir quede a la vista. */
+const mostrar = (e: HTMLElement | null) =>
+  e?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
 /** En la casa del niño, después de un rato seguido de juego. */
 export function AvisoPausa({ perfil, idioma, onDescansar, onSeguir }: { perfil: string; idioma: string; onDescansar: () => void; onSeguir: () => void }) {
@@ -21,7 +25,7 @@ export function AvisoPausa({ perfil, idioma, onDescansar, onSeguir }: { perfil: 
   };
   return (
     <section className="casa__aviso-goma casa__pausa" role="status" aria-live="polite">
-      <img className="casa__aviso-goma-img" src={dibujo('goma-senalar')} alt="" width="64" height="82" />
+      <img className="casa__aviso-goma-img" src={dibujo('goma-senalar')} alt="" width="80" height="103" />
       <div className="casa__aviso-goma-txt">
         <strong>¡Hora de una pausa!</strong>
         <p>{PAUSA}</p>
@@ -44,8 +48,12 @@ export function AvisoPausa({ perfil, idioma, onDescansar, onSeguir }: { perfil: 
 /** Al pie de la casa del niño: qué hacer si algo lo hizo sentir mal. */
 export function AyudaNino({ idioma }: { idioma: string }) {
   const [abierta, setAbierta] = useState(false);
+  const seccion = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (abierta) mostrar(seccion.current);
+  }, [abierta]);
   return (
-    <section className="casa__ayuda" aria-label="Pedir ayuda">
+    <section ref={seccion} className="casa__ayuda" aria-label="Pedir ayuda">
       <button
         type="button"
         className="casa__ayuda-boton"
@@ -123,7 +131,7 @@ export function PausaAcordada({ perfil, apodo }: { perfil: string; apodo: string
 /** Al pie de «Para la familia», en todas las pestañas: a quién llamar y dónde quejarse. */
 export function AyudaFamilia({ onBuzon }: { onBuzon: () => void }) {
   return (
-    <details className="zfamilia__card zfamilia__ayuda">
+    <details className="zfamilia__card zfamilia__ayuda" onToggle={(e) => e.currentTarget.open && mostrar(e.currentTarget)}>
       <summary>
         <ShieldCheck size={24} weight="duotone" aria-hidden="true" />
         <span>Pedir ayuda o reportar</span>

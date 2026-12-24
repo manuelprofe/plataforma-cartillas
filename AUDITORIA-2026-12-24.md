@@ -1,0 +1,59 @@
+# Auditoría del 24 de diciembre de 2026
+
+Rama `claude/auditoria-24-dic` (copia de trabajo `wt-auditoria`), que sale de `0857a96`, es decir, de lo publicado. Nada de esto está publicado.
+
+**Punto de partida:** `claude/pendientes-23-dic` ya está contenida en lo publicado (0 commits propios), tanto en la plataforma como el arreglo del Taller de Cuadrito.
+
+## Avance por tema
+
+| Tema | Estado |
+| --- | --- |
+| 1. Recorrido por rol | hecho; falta la batería completa de pruebas |
+| 2. Seguridad y datos de los niños | hecho; la 033 espera decisión |
+| 3. Fichas, evaluaciones, tareas, repaso y proyección | en curso |
+| 4. Juegos y mundo 3D | pendiente |
+| 5. Velocidad y peso | pendiente |
+| 6. Inclusión | pendiente |
+
+## Hallado y arreglado
+
+Todo en la rama local, comprobado antes y después. «R» = lo encontró `scripts/pruebas/recorrido-roles.mjs`.
+
+### En toda la plataforma
+- **Doble espacio en la letra del niño** («Bienvenido a  El», «Pelota de  Fútbol», también en las fichas impresas). La causa era la propia Didact Gothic, que ensancha el espacio antes de algunas mayúsculas. Se corrigió una copia de la letra (`src/letras/`, la licencia lo permite) y se cambió solo eso.
+
+### Niño y familia
+- La pelota salía cortada por debajo en «¡Hola!» y, con «menos movimiento», quedaba aplastada: ahora se ve entera y redonda.
+- El ejemplo que ve quien entra sin tarjeta tenía fechas fijas (tareas vencidas el 11 de diciembre, «Miércoles, 9 de diciembre»): ahora siempre son de esta semana. También decía «silabas y palabras del salon», sin tildes ni mayúscula.
+- 31 textos medían entre 11 y 13 px (Tarea del día, ¡Nueva!, Cambio importante, contadores): ahora miden 14 px. Los botones «Escuchar» de Videos pasaron de 44 a 48 px (R).
+- `/tarjeta`: las teclas y las casillas casi no se veían sobre el papel; ahora tienen borde. El botón para el código del niño muestra cómo es (SNJ-7K4P), que es el que traen hoy las tarjetas impresas.
+- Un repaso sin contenido le decía al niño «Aquí irá este repaso»; ahora le dice que se está preparando y que juegue otro tema.
+
+### Docente
+- **Informe:** la tarjeta «Avance por materia» ponía 0 % en las materias que ese informe no consulta, y un padre o rector lo leería como que no se trabajó. Se quitó, y «Promedio» ahora se llama «Participación», que es lo que mide. Los títulos ya caben en el celular, y «Estrellas» se llama «Calcomanías», como en el resto.
+- **Armar ficha:** «Transición» se salía de su botón de grado, en celular y en computador (R).
+- **Mi mes:** los enlaces de las clases medían 18 y 25 px de alto en el celular; ahora 44. En tableta, los días también (R).
+- Diez avisos decían al docente «se activa con la migración 024» y parecidos; ahora hablan de «la próxima actualización».
+
+### Pruebas
+- `recorrido-roles.mjs` (nueva) recorre los cinco roles, a cualquier ancho, y avisa de texto cortado, botones chicos o sin nombre, letra chica, imágenes rotas, texto técnico, emojis y errores. A 390 y 1366 pasó de 18 pantallas por mirar a ninguna falla real.
+- `herramientas/prueba_bd.mjs`: en Windows, un archivo ocupado al cerrar tapaba el resultado de la prueba.
+
+## Hallado y necesita decisión de Manuel
+
+**Lo que está bien en seguridad:** todas las tablas tienen reglas por fila; sin sesión no se lee nada (comprobado también en la base real, solo leyendo); un docente no ve grupos ajenos, un coordinador no ve otro colegio, un niño solo ve lo suyo, y nadie puede subirse de rol. `npm audit`: 0 vulnerabilidades.
+
+1. **Migración 033 (redactada y probada en local, SIN aplicar; paso 39 de `supabase/PASOS-MANUEL.md`):**
+   - El dueño de la plataforma puede leer notas con observación, asistencia, excusas (a veces de salud), resultados de tareas y chat de todos los grupos. No hace falta para administrar y va contra los datos mínimos.
+   - El coordinador no puede crear ni pasar grupos a un docente que se registró por enlace: hoy solo sirve para los invitados por correo.
+   - El ánimo del día acepta fechas como 2099.
+   - Un permiso de borrado masivo que no se usa.
+2. **Cambio de docente en un grupo:** el nuevo no ve los ajustes razonables (PIAR), los refuerzos, las dimensiones de transición ni la bitácora que dejó el anterior, y el coordinador tampoco ve los ajustes. Hay que decidir qué se hereda.
+3. **Cambiar solo la clave de un niño** no cierra las sesiones que ya estaban abiertas en otros celulares («Renovar la tarjeta» sí las cierra).
+
+## Falta por revisar
+
+## Propuestas de mejora (docente, coordinador, estudiante y juegos)
+
+## Después de la auditoría (pedido de Manuel, 24 dic)
+- Optimizar la skill de videos: más calidad, menos tiempo de render y animación más fluida. Mirar primero qué usa la sesión «Tareas pendientes del proyecto» para no cambiarle nada antes de las 5:57 p. m.

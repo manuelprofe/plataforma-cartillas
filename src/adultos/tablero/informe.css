@@ -9,12 +9,11 @@
 @media (min-width: 1024px) {
   .informe-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-.informe-barras-mat { display: flex; flex-direction: column; gap: var(--e-3); }
-.informe-barra-fila { display: grid; grid-template-columns: 108px minmax(0, 1fr) 44px; align-items: center; gap: var(--e-3); }
-.informe-barra-fila__nombre { font: 700 14px / 1.2 var(--f-titulo); color: var(--mat-color, var(--a-tinta)); }
-.informe-barra-fila__pista { height: 14px; border-radius: 999px; background: var(--mat-suave, var(--a-hundido)); overflow: hidden; }
-.informe-barra-fila__relleno { display: block; height: 100%; border-radius: 999px; background: var(--mat-color, var(--a-tinta)); transition: width var(--m-medio) var(--m-curva); }
-.informe-barra-fila__valor { text-align: right; font: 700 14px / 1 var(--f-titulo); color: var(--a-texto); font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) {
+  /* Dos por fila: el dibujo va arriba para que quepan «Calcomanías» y «Participación». */
+  .informe-kpis .widget { padding: 14px; }
+  .informe-kpis .widget__cabeza { flex-direction: column; align-items: flex-start; }
+}
 .informe-apagado { opacity: 0.52; filter: grayscale(0.35); pointer-events: none; }
 .informe__controles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); }
 @media (min-width: 1280px) {

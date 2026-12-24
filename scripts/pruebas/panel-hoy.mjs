@@ -543,7 +543,7 @@ try {
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForSelector('[data-cuadricula-hoy="si"] .nino-pelota-card');
-    await p.waitForSelector('text=migración 022');
+    await p.waitForSelector('text=próxima actualización');
     await p.click('.nino-pelota-card:has-text("Andrés")');
     await p.waitForSelector('.hoy-hoja:has-text("Andrés")');
     await p.click('.hoy-animo-btn[data-animo="contento"]');

@@ -2,7 +2,7 @@
 // partes para imprimir: el informe del grupo (sin nombres, para la comisión de evaluación) y una
 // hoja por niño (media carta, solo lo suyo, para la familia). Sin migración: lee lo que ya existe.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Boton, claveMateria, Encabezado, MATERIAS_INFO, Panel, Vacio, Widget, type ClaveMateria } from '../base';
+import { Boton, Encabezado, Panel, Vacio, Widget } from '../base';
 import { Icono } from '../Icono';
 import { Cargado, useCarga, useTitulo } from '../comun';
 import {
@@ -574,37 +574,15 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
 
   const totalEstrellas = l.estrellas.reduce((a, e) => a + e.cantidad, 0);
   const promedioActivos = N > 0 ? Math.round((activos.size / N) * 100) : 0;
-  const matGrupo = claveMateria(l.pensum?.materia ?? cartillaDeGrupo(grupo)) ?? 'matematicas';
-  const barrasMaterias: { clave: ClaveMateria; nombre: string; pct: number }[] = (
-    ['matematicas', 'espanol', 'ingles', 'artistica'] as const
-  ).map((clave) => ({
-    clave,
-    nombre: MATERIAS_INFO[clave].nombre,
-    pct: clave === matGrupo ? promedioActivos : 0,
-  }));
 
   return (
     <div className={`informe-vista informe-vista--${vista}`}>
       <div className="informe-kpis no-imprimir" aria-label="Resumen del periodo">
-        <Widget icono="grupos" titulo="Niños activos" dato={activos.size} linea={`de ${N} en el grupo`} />
+        <Widget icono="grupos" titulo="Niños activos" dato={activos.size} linea={`De ${N} en el grupo`} />
         <Widget icono="juegos" titulo="Juegos jugados" dato={l.progreso.length} linea="Misiones completadas" />
-        <Widget icono="estrella" titulo="Estrellas" dato={totalEstrellas} linea="En este periodo" />
-        <Widget icono="uso" titulo="Promedio" dato={`${promedioActivos}%`} linea="Participación del grupo" />
+        <Widget icono="estrella" titulo="Calcomanías" dato={totalEstrellas} linea="En este periodo" />
+        <Widget icono="uso" titulo="Participación" dato={`${promedioActivos}%`} linea="Niños que practicaron" />
       </div>
-
-      <Widget icono="uso" titulo="Avance por materia" className="no-imprimir">
-        <div className="informe-barras-mat">
-          {barrasMaterias.map((b) => (
-            <div key={b.clave} className="informe-barra-fila" data-materia={b.clave}>
-              <span className="informe-barra-fila__nombre">{b.nombre}</span>
-              <span className="informe-barra-fila__pista" aria-hidden="true">
-                <span className="informe-barra-fila__relleno" style={{ width: `${Math.max(b.pct, b.pct > 0 ? 8 : 0)}%` }} />
-              </span>
-              <span className="informe-barra-fila__valor">{b.pct}%</span>
-            </div>
-          ))}
-        </div>
-      </Widget>
 
       <div className="informe__tabs no-imprimir" role="tablist" aria-label="Partes del informe">
         <button
@@ -870,7 +848,7 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
                       <span className="meta">No se imprime</span>
                     </div>
                     {falta024Bitacora && notasPrivadas.length === 0 ? (
-                      <p className="meta">La bitácora en la nube se activa con la migración 024.</p>
+                      <p className="meta">La bitácora en la nube se activa con la próxima actualización.</p>
                     ) : (
                       <ul className="bitacora__lista">
                         {notasPrivadas.slice(0, 5).map((nota, idx) => (
@@ -1046,7 +1024,7 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
                         </div>
                         {falta024Bitacora && notasPrivadas.length === 0 ? (
                           <p className="meta">
-                            La bitácora en la nube se activa con la migración 024.
+                            La bitácora en la nube se activa con la próxima actualización.
                           </p>
                         ) : (
                           <ul className="bitacora__lista">

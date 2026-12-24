@@ -53,7 +53,7 @@ export function BitacoraNino({
       if (res.falta024) {
         setAviso({
           ok: true,
-          texto: 'Guardada en este aparato (la bitácora en la nube se activa con la migración 024).',
+          texto: 'Guardada en este aparato (la bitácora en la nube se activa con la próxima actualización).',
         });
       } else if (res.enNube) {
         setAviso({ ok: true, texto: 'Observación guardada en su bitácora privada.' });
@@ -85,7 +85,7 @@ export function BitacoraNino({
 
       {falta024 && (
         <p className="meta" role="status">
-          La bitácora en la nube se activa con la migración 024; mientras tanto sus notas quedan en este aparato.
+          La bitácora en la nube se activa con la próxima actualización; mientras tanto sus notas quedan en este aparato.
         </p>
       )}
 

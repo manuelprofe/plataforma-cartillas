@@ -144,7 +144,7 @@ export function TarjetaCodigo({ paquete, inicial, onCaras, onInvitado, onVolver,
       </button>
       {onCodigoNino && (
         <button type="button" className="tarjeta__codigo-nino" onClick={onCodigoNino}>
-          La tarjeta tiene el código del niño
+          El código es como este: SNJ-7K4P
         </button>
       )}
     </main>

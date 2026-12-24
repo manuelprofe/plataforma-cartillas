@@ -330,10 +330,11 @@
 
 .tarjeta__recordado,
 .tarjeta__codigo-nino {
-  min-height: 48px;
+  min-height: 52px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 2px solid #dccfb6;
+  border: 2px solid var(--tinta);
+  background: #fff;
   color: var(--tinta);
   font-size: 1.05rem;
 }
@@ -350,7 +351,8 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: var(--crema);
+  border: 2px solid #a08c6c;
+  background: #fff;
   color: var(--tinta);
   font-size: 2rem;
   font-weight: 800;
@@ -405,7 +407,8 @@
 .teclado-codigo button {
   min-height: 48px;
   border-radius: 12px;
-  background: rgb(255 248 236 / 0.92);
+  border: 2px solid #a08c6c;
+  background: #fff;
   color: var(--tinta);
   font-size: 1.4rem;
   font-weight: 700;
@@ -873,7 +876,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--z-familia);
 }

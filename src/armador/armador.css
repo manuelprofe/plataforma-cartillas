@@ -65,5 +65,5 @@
 .elegir-compacto__grado { border-color: var(--grado-color); }
 .elegir-compacto__grado[aria-pressed='true'] { background: var(--grado-color); color: #fff; }
 .elegir-pensum--compacto .elegir-compacto__fila:first-child { display: grid; grid-template-columns: repeat(2, 1fr); }
-.elegir-pensum--compacto .elegir-compacto__fila:last-child { display: grid; grid-template-columns: 2.4fr repeat(5, 1fr); }
+.elegir-pensum--compacto .elegir-compacto__fila:last-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .elegir-pensum--compacto .elegir-compacto__grado { padding: 4px 2px; }

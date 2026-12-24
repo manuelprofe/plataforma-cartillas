@@ -189,7 +189,8 @@ export function Pelota({
     };
 
     if (!rebotando || sinMovimiento()) {
-      ponerCuadro(0);
+      // Con «menos movimiento» la que iba a rebotar se queda redonda en el aire (el cuadro 0 es el del aplastón).
+      ponerCuadro(rebotando ? 2 : 0);
       return;
     }
 

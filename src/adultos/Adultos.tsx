@@ -6,7 +6,7 @@ import { dibujo, NOMBRE } from '../marca';
 import { lazy, StrictMode, Suspense, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
-import { Boton, Cascaron, Encabezado, Enlace, Fila, MATERIAS_INFO, Panel, TableroWidgets, Widget, type Seccion } from './base';
+import { Boton, Cascaron, Encabezado, Enlace, Fila, Panel, TableroWidgets, Widget, type Seccion } from './base';
 import { aceptarEnlace, cambiarClave, correoDeSesion, correoRecordado, cuentasEnJuego, descartarEnlace, entrar, ErrorCuenta, guardarCorreoRecordado, iniciar, INICIO, limpiarCodigoRegistro, recuperar, salir, tomarEnlace, useCuenta, type Estado, type Falla, type Rol } from './cuenta';
 import { Icono } from './Icono';
 import { DocentesYGrupos, UsoYAvance } from './Colegio';
@@ -877,22 +877,9 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
         <div className="informe-kpis informe-apagado" aria-hidden="true">
           <Widget icono="grupos" titulo="Niños activos" dato={0} linea="En este periodo" />
           <Widget icono="juegos" titulo="Juegos jugados" dato={0} linea="Misiones completadas" />
-          <Widget icono="estrella" titulo="Estrellas" dato={0} linea="Ganadas en el grupo" />
-          <Widget icono="uso" titulo="Promedio" dato="0%" linea="Participación" />
+          <Widget icono="estrella" titulo="Calcomanías" dato={0} linea="Ganadas en el grupo" />
+          <Widget icono="uso" titulo="Participación" dato="0%" linea="Niños que practicaron" />
         </div>
-        <Widget icono="uso" titulo="Avance por materia" className="informe-apagado">
-          <div className="informe-barras-mat" aria-hidden="true">
-            {(['matematicas', 'espanol', 'ingles', 'artistica'] as const).map((clave) => (
-              <div key={clave} className="informe-barra-fila" data-materia={clave}>
-                <span className="informe-barra-fila__nombre">{MATERIAS_INFO[clave].nombre}</span>
-                <span className="informe-barra-fila__pista">
-                  <span className="informe-barra-fila__relleno" style={{ width: '0%' }} />
-                </span>
-                <span className="informe-barra-fila__valor">0%</span>
-              </div>
-            ))}
-          </div>
-        </Widget>
       </div>
     );
   }

@@ -304,7 +304,10 @@ export function VistaMiDiaBuzon({
 // ---------------------------------------------------------------- Mi día
 
 function nombreTema(t: TemaPlaneado, titulos: Record<string, string>): string {
-  return titulos[t.tema_id] ?? t.tema_id.replace(/-/g, ' ');
+  // Los dos temas del ejemplo no están en ninguna cartilla; y si faltara el título de uno real, al menos empieza en mayúscula.
+  const ejemplo: Record<string, string> = { 'sumas-y-restas-en-la-recta': 'Sumas y restas en la recta', 'silabas-y-palabras-del-salon': 'Sílabas y palabras del salón' };
+  const limpio = t.tema_id.replace(/-/g, ' ');
+  return titulos[t.tema_id] ?? ejemplo[t.tema_id] ?? limpio.charAt(0).toUpperCase() + limpio.slice(1);
 }
 
 function MiDiaFamilia({

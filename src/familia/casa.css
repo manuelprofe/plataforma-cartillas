@@ -163,7 +163,7 @@
 .casa__pelota-btn {
   position: relative;
   width: 94px;
-  height: 112px;
+  height: 124px;
   min-width: var(--toque);
   min-height: var(--toque);
   padding: 4px;
@@ -393,7 +393,7 @@
   background: var(--z-nino-oro);
   border: 1.5px solid var(--z-nino-oro-hondo);
   color: #573600;
-  font: 700 13px / 1.2 var(--f-nino);
+  font: 700 14px / 1.2 var(--f-nino);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -497,7 +497,7 @@
   background: var(--z-nino-oro);
   color: #573600;
   border: 1.5px solid var(--z-nino-oro-hondo);
-  font: 700 12px / 1.35 var(--f-nino);
+  font: 700 14px / 1.35 var(--f-nino);
   white-space: nowrap;
 }
 
@@ -510,7 +510,7 @@
   border-radius: 999px;
   background: var(--foco);
   color: #ffffff;
-  font: 700 12px / 1.3 var(--f-nino);
+  font: 700 14px / 1.3 var(--f-nino);
   white-space: nowrap;
 }
 
@@ -541,7 +541,7 @@
 
 .casa__tarjeta-sub {
   max-width: 100%;
-  font: 700 13px / 1.2 var(--f-nino);
+  font: 700 14px / 1.2 var(--f-nino);
   color: #6b4600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -562,7 +562,7 @@
   height: 28px;
   padding: 0 9px;
   border-radius: 999px;
-  font: 700 13px / 28px var(--f-nino);
+  font: 700 14px / 28px var(--f-nino);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -713,7 +713,7 @@
 
 .casa__puerta-familia-sub {
   display: block;
-  font: 500 13.5px / 1.35 var(--f-ui);
+  font: 500 14px / 1.35 var(--f-ui);
   color: var(--texto-3);
   white-space: normal;
   overflow-wrap: break-word;
@@ -818,7 +818,7 @@
   border-radius: 999px;
   background: var(--hundido);
   color: var(--texto-2);
-  font: 700 13px / 1.2 var(--f-nino);
+  font: 700 14px / 1.2 var(--f-nino);
 }
 
 .tarea-card__titulo {
@@ -1260,7 +1260,7 @@
   border-radius: 999px;
   background: var(--goma);
   color: #ffffff;
-  font: 700 11.5px / 1.3 var(--f-nino);
+  font: 700 14px / 1.3 var(--f-nino);
 }
 
 .logros__calco-cuenta {
@@ -1332,8 +1332,8 @@
 }
 
 .videos__voz {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 14px;
   background: var(--goma-suave);
   color: var(--goma-tinta);
@@ -1374,7 +1374,7 @@
 
 .zfamilia__sub-barra {
   margin: 2px 0 0;
-  font: 500 13px / 1.25 var(--f-ui);
+  font: 500 14px / 1.25 var(--f-ui);
   color: var(--texto-3);
 }
 
@@ -1470,7 +1470,7 @@
 }
 
 .semana__kpi-txt {
-  font: 600 13px / 1.2 var(--f-ui);
+  font: 600 14px / 1.2 var(--f-ui);
 }
 
 .semana__rejilla {
@@ -1524,7 +1524,7 @@
 }
 
 .semana__dia-fecha {
-  font: 500 13px / 1.2 var(--f-ui);
+  font: 500 14px / 1.2 var(--f-ui);
   color: var(--texto-3);
 }
 
@@ -1545,7 +1545,7 @@
   border-radius: 10px;
   background: var(--papel);
   border: 1px solid var(--linea);
-  font: 500 13.5px / 1.35 var(--f-ui);
+  font: 500 14px / 1.35 var(--f-ui);
   color: var(--texto-2);
 }
 
@@ -1559,7 +1559,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font: 700 13px / 1.2 var(--f-ui);
+  font: 700 14px / 1.2 var(--f-ui);
 }
 
 .semana__bloque-etiqueta--ok {
@@ -1591,7 +1591,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font: 500 13.5px / 1.35 var(--f-ui);
+  font: 500 14px / 1.35 var(--f-ui);
   color: var(--texto-2);
   overflow-wrap: anywhere;
 }
@@ -1618,12 +1618,12 @@
   border-radius: 999px;
   background: var(--alerta);
   color: #ffffff;
-  font: 700 11.5px / 1.2 var(--f-ui);
+  font: 700 14px / 1.2 var(--f-ui);
 }
 
 .semana__vacio {
   margin: 0;
-  font: 500 13.5px / 1.35 var(--f-ui);
+  font: 500 14px / 1.35 var(--f-ui);
   color: var(--texto-3);
 }
 
@@ -1839,7 +1839,7 @@
 .asistencia__chip {
   padding: 4px 11px;
   border-radius: 999px;
-  font: 700 13px / 1.2 var(--f-ui);
+  font: 700 14px / 1.2 var(--f-ui);
 }
 
 .asistencia__chip--asistio {
@@ -1963,7 +1963,7 @@
 }
 
 .chat__hora {
-  font: 500 13px / 1.2 var(--f-ui);
+  font: 500 14px / 1.2 var(--f-ui);
   color: var(--texto-3);
 }
 
@@ -2272,7 +2272,7 @@
   border-radius: 999px;
   background: var(--m-mate-suave);
   color: var(--m-mate);
-  font: 700 12.5px / 1.2 var(--f-ui);
+  font: 700 14px / 1.2 var(--f-ui);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -2308,7 +2308,7 @@
   border: 1.5px solid var(--z-colegio-borde);
   background: var(--superficie);
   color: var(--z-colegio);
-  font: 700 13.5px / 1.15 var(--f-ui);
+  font: 700 14px / 1.15 var(--f-ui);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2419,7 +2419,7 @@
 }
 
 .hoja-tarea__sello-marca span {
-  font: 600 13px / 1.2 var(--f-ui);
+  font: 600 14px / 1.2 var(--f-ui);
   color: #475569;
 }
 
@@ -2429,7 +2429,7 @@
   border: 1.5px solid #1b5e50;
   background: #f0faf6;
   color: #1b5e50;
-  font: 700 13px / 1.2 var(--f-ui);
+  font: 700 14px / 1.2 var(--f-ui);
 }
 
 .hoja-tarea__datos {
@@ -2551,7 +2551,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  font: 700 13px / 1 var(--f-ui);
+  font: 700 14px / 1 var(--f-ui);
   color: #334155;
 }
 
@@ -2600,7 +2600,7 @@
   padding: 6px 10px;
   border-radius: 8px;
   border: 1.5px dashed #64748b;
-  font: 500 13px / 1.3 var(--f-ui);
+  font: 500 14px / 1.3 var(--f-ui);
   color: #64748b;
   display: flex;
   align-items: flex-end;
@@ -2657,7 +2657,7 @@
 
 .hoja-tarea__pista {
   margin: 0;
-  font: 400 13.5px / 1.3 var(--f-ui);
+  font: 400 14px / 1.3 var(--f-ui);
   color: #475569;
 }
 
@@ -2669,7 +2669,7 @@
   display: grid;
   place-items: end center;
   padding-bottom: 6px;
-  font: 600 12px / 1 var(--f-ui);
+  font: 600 14px / 1 var(--f-ui);
   color: #64748b;
   flex: none;
 }
@@ -2749,7 +2749,7 @@
 
 .aviso-sin-internet__txt span {
   font-weight: 400;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.38;
 }
 
@@ -2808,7 +2808,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font: 500 13.5px / 1.4 var(--f-ui);
+  font: 500 14px / 1.4 var(--f-ui);
   color: var(--texto-3);
   text-align: center;
 }
@@ -2994,7 +2994,7 @@ section[aria-label='Lo que aprendo'] .subvista__encabezado::before { background-
 .vv__buscar { display: flex; align-items: center; gap: 10px; background: #fff; border: 3px solid var(--goma-borde, #c9b8a6); border-radius: 22px; padding: 6px 14px; }
 .vv__buscar input { flex: 1; min-width: 0; border: 0; outline: 0; font: 700 22px/1.3 var(--f-nino); padding: 10px 4px; background: transparent; color: var(--z-nino-tinta); }
 .vv__buscar:focus-within { border-color: #1b5e50; box-shadow: 0 0 0 4px rgba(27,94,80,.18); }
-.vv__borrar, .vv__oir, .vv__cerrar { width: 44px; height: 44px; border-radius: 14px; border: 0; background: var(--goma-suave, #fde8ec); color: var(--goma-tinta, #7a2540); display: grid; place-items: center; cursor: pointer; flex: none; }
+.vv__borrar, .vv__oir, .vv__cerrar { width: 48px; height: 48px; border-radius: 14px; border: 0; background: var(--goma-suave, #fde8ec); color: var(--goma-tinta, #7a2540); display: grid; place-items: center; cursor: pointer; flex: none; }
 .vv__sugerencias, .vv__primeras div, .vv__otros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .vv__sugerencias span { font: 700 16px var(--f-nino); color: var(--z-nino-tinta); }
 .vv__chip { font: 700 18px var(--f-nino); padding: 10px 16px; min-height: 48px; border-radius: 999px; border: 2px solid #1b5e50; background: #fff; color: #1b5e50; cursor: pointer; }

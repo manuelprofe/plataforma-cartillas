@@ -1,0 +1,10 @@
+/* Didact Gothic 400 (OFL), la misma de @fontsource/didact-gothic, con un solo cambio: se quitó el kerning que
+   ensanchaba el espacio antes de algunas mayúsculas («Bienvenido a  El», «Pelota de  Fútbol»), porque parecía un
+   doble espacio en pantalla y en las fichas impresas. El resto del kerning queda igual. */
+@font-face {
+  font-family: 'Didact Gothic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./didact-gothic-latin-400.woff2) format('woff2');
+}

@@ -85,7 +85,7 @@ export function RepasoNino({ cartilla, tema }: { cartilla: string; tema: string 
         <SinRed />
       ) : datos === null ? (
         <main className="telon__cuerpo">
-          <Hueco titulo="Aquí irá este repaso" />
+          <Hueco titulo="Este repaso se está preparando" texto="Mientras tanto puedes jugar con otro tema." />
           {salir}
         </main>
       ) : (

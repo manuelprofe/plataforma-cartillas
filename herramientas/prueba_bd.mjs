@@ -38,6 +38,11 @@ try {
   await c.end();
 } finally {
   await bd.stop();
-  rmSync(dir, { recursive: true, force: true });
+  // En Windows, Postgres tarda un momento en soltar la carpeta: se reintenta y, si sigue ocupada, no se tapa el resultado.
+  try {
+    rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  } catch {
+    console.log(`(queda por borrar ${dir})`);
+  }
 }
 process.exitCode = codigo;

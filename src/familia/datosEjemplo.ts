@@ -94,6 +94,24 @@ export function etiquetaMotor(motor: string): string {
 
 // ---------------------------------------------------------------- Datos de ejemplo
 
+const enIso = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(d);
+
+/**
+ * Día de clase contado desde hoy (0 = hoy, o el viernes si es fin de semana; los negativos ya pasaron), saltándose
+ * sábados y domingos. Así el ejemplo del invitado nunca muestra tareas vencidas ni un «hoy» de otra fecha.
+ */
+export function diaClase(n: number, hora = '', ahora = new Date()): string {
+  const d = new Date(`${enIso(ahora)}T12:00:00Z`);
+  const finde = () => d.getUTCDay() === 0 || d.getUTCDay() === 6;
+  while (finde()) d.setUTCDate(d.getUTCDate() - 1);
+  for (let k = Math.abs(n); k > 0; ) {
+    d.setUTCDate(d.getUTCDate() + Math.sign(n));
+    if (!finde()) k--;
+  }
+  const iso = d.toISOString().slice(0, 10);
+  return hora ? `${iso}T${hora}` : iso;
+}
+
 export const TAREAS_EJEMPLO: readonly TareaJuego[] = [
   {
     id: 'tarea-demo-1',
@@ -103,7 +121,7 @@ export const TAREAS_EJEMPLO: readonly TareaJuego[] = [
     cartilla_id: 'matematicas-1',
     mision_id: null,
     contenido: { motor: 'recta', items: ['3+4', '8-2', '5+3', '9-4'] },
-    hasta: '2026-12-11',
+    hasta: diaClase(2),
     hecha: false,
     hecha_en: null,
     descripcionNino: 'Da saltos con tu pelota para resolver cuatro sumas y restas divertidas.',
@@ -116,7 +134,7 @@ export const TAREAS_EJEMPLO: readonly TareaJuego[] = [
     cartilla_id: 'espanol-1',
     mision_id: null,
     contenido: { motor: 'silabas', items: ['ma-pa', 'me-sa', 'lu-pa', 'so-pa'] },
-    hasta: '2026-12-12',
+    hasta: diaClase(3),
     hecha: false,
     hecha_en: null,
     descripcionNino: 'Escucha cada dibujo y junta sus sílabas en orden.',
@@ -129,9 +147,9 @@ export const TAREAS_EJEMPLO: readonly TareaJuego[] = [
     cartilla_id: 'ingles-3',
     mision_id: null,
     contenido: { motor: 'memoria', items: ['book', 'pencil', 'ruler', 'desk'] },
-    hasta: '2026-12-09',
+    hasta: diaClase(0),
     hecha: true,
-    hecha_en: '2026-12-08T16:15:00-05:00',
+    hecha_en: diaClase(-1, '16:15:00-05:00'),
     descripcionNino: 'Encuentra las parejas de los útiles del salón y repítelos en voz alta.',
   },
   {
@@ -142,9 +160,9 @@ export const TAREAS_EJEMPLO: readonly TareaJuego[] = [
     cartilla_id: 'matematicas-1',
     mision_id: null,
     contenido: { motor: 'bloques', items: ['10+2', '10+5', '10+8'] },
-    hasta: '2026-12-06',
+    hasta: diaClase(-2),
     hecha: true,
-    hecha_en: '2026-12-05T15:40:00-05:00',
+    hecha_en: diaClase(-3, '15:40:00-05:00'),
     descripcionNino: 'Forma grupos de diez para descubrir el número escondido.',
   },
 ];
@@ -191,13 +209,13 @@ export const ASISTENCIA_EJEMPLO: ResumenAsistencia = {
   dias_faltados: 2,
   aviso_hoy_enviado: false,
   registros: [
-    { fecha: '2026-12-09', estado: 'asistio', nota: null },
-    { fecha: '2026-12-08', estado: 'asistio', nota: null },
-    { fecha: '2026-12-07', estado: 'asistio', nota: null },
-    { fecha: '2026-12-04', estado: 'excusa', nota: 'Cita médica reportada por la familia.' },
-    { fecha: '2026-12-03', estado: 'asistio', nota: null },
-    { fecha: '2026-12-02', estado: 'asistio', nota: null },
-    { fecha: '2026-12-01', estado: 'falto', nota: 'Sin reporte previo.' },
+    { fecha: diaClase(0), estado: 'asistio', nota: null },
+    { fecha: diaClase(-1), estado: 'asistio', nota: null },
+    { fecha: diaClase(-2), estado: 'asistio', nota: null },
+    { fecha: diaClase(-3), estado: 'excusa', nota: 'Cita médica reportada por la familia.' },
+    { fecha: diaClase(-4), estado: 'asistio', nota: null },
+    { fecha: diaClase(-5), estado: 'asistio', nota: null },
+    { fecha: diaClase(-6), estado: 'falto', nota: 'Sin reporte previo.' },
   ],
 };
 
@@ -217,7 +235,7 @@ export const NOTAS_EJEMPLO: readonly NotaPublicada[] = [
     desempeno: 'Superior',
     valoracion: 4.7,
     comentario: 'Resuelve sumas y restas apoyándose en la recta numérica y explica cómo llegó al resultado.',
-    publicada_en: '2026-12-05T14:30:00-05:00',
+    publicada_en: diaClase(-3, '14:30:00-05:00'),
   },
   {
     id: 'nota-espa',
@@ -227,7 +245,7 @@ export const NOTAS_EJEMPLO: readonly NotaPublicada[] = [
     desempeno: 'Alto',
     valoracion: 4.3,
     comentario: 'Escucha con atención los cuentos del grupo y ordena con claridad lo que sucede al inicio y al final.',
-    publicada_en: '2026-12-05T14:30:00-05:00',
+    publicada_en: diaClase(-3, '14:30:00-05:00'),
   },
   {
     id: 'nota-ingl',
@@ -237,7 +255,7 @@ export const NOTAS_EJEMPLO: readonly NotaPublicada[] = [
     desempeno: 'Alto',
     valoracion: 4.4,
     comentario: 'Reconoce y pronuncia con entusiasmo el vocabulario de saludos y útiles del salón.',
-    publicada_en: '2026-12-06T10:15:00-05:00',
+    publicada_en: diaClase(-2, '10:15:00-05:00'),
   },
   {
     id: 'nota-arti',
@@ -258,22 +276,22 @@ export const CHAT_GRUPO_EJEMPLO: EstadoChatGrupo = {
       id: 'chat-1',
       rol: 'docente',
       autor_visible: 'El docente',
-      texto: 'Buenas tardes, familias. Recuerden que mañana miércoles es día de sudadera de educación física y conviene traer termo con agua.',
-      creado: '2026-12-08T13:20:00-05:00',
+      texto: 'Buenas tardes, familias. Recuerden que mañana es día de sudadera de educación física y conviene traer termo con agua.',
+      creado: diaClase(-1, '13:20:00-05:00'),
     },
     {
       id: 'chat-2',
       rol: 'familia',
       autor_visible: 'Una familia',
       texto: 'Muchas gracias por el recordatorio, profe. ¿También deben llevar la cartilla de matemáticas?',
-      creado: '2026-12-08T14:05:00-05:00',
+      creado: diaClase(-1, '14:05:00-05:00'),
     },
     {
       id: 'chat-3',
       rol: 'docente',
       autor_visible: 'El docente',
       texto: 'Sí, por favor, porque haremos el taller de saltos en la recta numérica durante la primera hora.',
-      creado: '2026-12-08T14:18:00-05:00',
+      creado: diaClase(-1, '14:18:00-05:00'),
     },
   ],
 };
@@ -287,28 +305,31 @@ export function crearMiDiaEjemplo(cartillaId: string): DatosMiDiaFamilia {
       fuera_horario: false,
       respuesta_automatica: null,
       respuesta: 'Qué alegría saberlo, porque hoy participó con mucha seguridad cuando recordamos la historia en clase.',
-      creado: '2026-12-07T11:15:00-05:00',
-      respondido_en: '2026-12-07T12:10:00-05:00',
+      creado: diaClase(-2, '11:15:00-05:00'),
+      respondido_en: diaClase(-2, '12:10:00-05:00'),
     },
   ];
+  const fecha = diaClase(0);
+  const dia = new Date(`${fecha}T12:00:00Z`).getUTCDay();
+  const calendario: DatosMiDiaFamilia['calendario'] = [
+    { dia_semana: 1, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'diario' },
+    { dia_semana: 2, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'diario' },
+    { dia_semana: 3, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'educacion-fisica' },
+    { dia_semana: 4, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'diario' },
+    { dia_semana: 5, hora_entrada: '07:00', hora_salida: '11:30', uniforme: 'gala' },
+  ];
   return {
-    fecha: '2026-12-09',
-    dia_semana: 3,
+    fecha,
+    dia_semana: dia,
     grupo: '1.° A',
     cartilla_id: cartillaId,
-    calendario: [
-      { dia_semana: 1, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'diario' },
-      { dia_semana: 2, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'diario' },
-      { dia_semana: 3, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'educacion-fisica' },
-      { dia_semana: 4, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'diario' },
-      { dia_semana: 5, hora_entrada: '07:00', hora_salida: '11:30', uniforme: 'gala' },
-    ],
-    hoy: { dia_semana: 3, hora_entrada: '07:00', hora_salida: '12:00', uniforme: 'educacion-fisica' },
+    calendario,
+    hoy: calendario[dia - 1]!,
     temas: [
       {
         cartilla_id: cartillaId,
         tema_id: 'sumas-y-restas-en-la-recta',
-        clase1: '2026-12-09',
+        clase1: diaClase(0),
         clase2: null,
         estado: 'en-curso',
       },
@@ -316,7 +337,7 @@ export function crearMiDiaEjemplo(cartillaId: string): DatosMiDiaFamilia {
         cartilla_id: cartillaId,
         tema_id: 'silabas-y-palabras-del-salon',
         clase1: null,
-        clase2: '2026-12-09',
+        clase2: diaClase(0),
         estado: 'en-curso',
       },
     ],
@@ -325,8 +346,8 @@ export function crearMiDiaEjemplo(cartillaId: string): DatosMiDiaFamilia {
         id: 'nov-demo-1',
         texto: 'El viernes la salida será a las 11:30 a. m. porque tendremos la muestra de cuadernos en el patio.',
         es_cambio: true,
-        fecha: '2026-12-09',
-        creada: '2026-12-09T07:30:00-05:00',
+        fecha: diaClase(0),
+        creada: diaClase(0, '07:30:00-05:00'),
         leida: false,
         leida_en: null,
       },
@@ -334,10 +355,10 @@ export function crearMiDiaEjemplo(cartillaId: string): DatosMiDiaFamilia {
         id: 'nov-demo-2',
         texto: 'Durante esta semana reforzaremos sumas cortas con juegos de la cartilla y material concreto.',
         es_cambio: false,
-        fecha: '2026-12-08',
-        creada: '2026-12-08T08:00:00-05:00',
+        fecha: diaClase(-1),
+        creada: diaClase(-1, '08:00:00-05:00'),
         leida: true,
-        leida_en: '2026-12-08T10:15:00-05:00',
+        leida_en: diaClase(-1, '10:15:00-05:00'),
       },
     ],
     mensajes: mensajesEjemplo,

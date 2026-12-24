@@ -511,7 +511,7 @@ function HoyContenido({
     try {
       const r = await registrarAnimoHoy(grupoActivo.id, nino.id, valor);
       if (r.falta022) {
-        setAvisoAnimo('El registro de ánimo en la nube se activa con la migración 022, así que por ahora se guarda en este aparato durante la jornada.');
+        setAvisoAnimo('El registro de ánimo en la nube se activa con la próxima actualización, así que por ahora se guarda en este aparato durante la jornada.');
       } else {
         setAvisoAnimo(undefined);
       }
@@ -1213,7 +1213,7 @@ function HoyContenido({
                       >
                         {sin022Animo && (
                           <p className="nota" role="status">
-                            El guardado en la nube del ánimo diario y las calcomanías nuevas se activa con la migración 022, pero mientras tanto puede registrar el ánimo de hoy en este aparato sin perder el resto del panel.
+                            El guardado en la nube del ánimo diario y las calcomanías nuevas se activa con la próxima actualización, pero mientras tanto puede registrar el ánimo de hoy en este aparato sin perder el resto del panel.
                           </p>
                         )}
                         {avisoAnimo && !sin022Animo && (
@@ -1270,7 +1270,7 @@ function HoyContenido({
                                 </p>
                                 {falta024Asist && (
                                   <p className="meta">
-                                    La asistencia en la nube se activa con la migración 024; mientras tanto se guarda en este aparato.
+                                    La asistencia en la nube se activa con la próxima actualización; mientras tanto se guarda en este aparato.
                                   </p>
                                 )}
                                 {avisoAsistencia && !falta024Asist && <p className="meta">{avisoAsistencia}</p>}
@@ -1837,7 +1837,7 @@ function HojaModalHoy({
           <>
             {resumen?.buzonPendiente === null ? (
               <p className="sec">
-                El buzón de familias se activa con la migración 021, pero mientras tanto puede seguir usando el resto del panel.
+                El buzón de familias se activa con la próxima actualización, pero mientras tanto puede seguir usando el resto del panel.
               </p>
             ) : !resumen?.buzonPendiente?.length ? (
               <p className="sec">No tiene mensajes pendientes en el buzón de familias hoy.</p>

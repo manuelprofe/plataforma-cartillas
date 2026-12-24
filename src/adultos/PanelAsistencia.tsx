@@ -88,7 +88,7 @@ export function PanelAsistencia({
       if (res.falta024) {
         setAviso({
           ok: true,
-          texto: 'Guardada en este aparato (la nube se activa con la migración 024).',
+          texto: 'Guardada en este aparato (la nube se activa con la próxima actualización).',
         });
       } else if (res.enNube) {
         setAviso({ ok: true, texto: `Asistencia del ${fechaCorta(fechaObjetivo)} guardada.` });
@@ -186,7 +186,7 @@ export function PanelAsistencia({
 
       {falta024 && (
         <p className="nota no-imprimir" role="status">
-          La asistencia en la nube se activa con la migración 024; mientras tanto se guarda en este aparato.
+          La asistencia en la nube se activa con la próxima actualización; mientras tanto se guarda en este aparato.
         </p>
       )}
 

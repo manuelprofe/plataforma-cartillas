@@ -101,7 +101,7 @@ import type {
   TipoFichaId,
   TipoPreguntaEval,
 } from './tipos';
-import '@fontsource/didact-gothic/latin-400.css';
+import '../../letras/didact.css';
 import './fichas.css';
 
 const VOLVER = { ruta: '/docente/planear', etiqueta: 'Planear' };

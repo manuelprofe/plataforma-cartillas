@@ -618,7 +618,7 @@ export function CasaEstudiante({
                   key={`${disenoPelota}-${colorPelota}-${rebote}`}
                   diseno={disenoPelota}
                   color={colorPelota}
-                  tam={74}
+                  tam={66}
                   rebotando
                   sonido={false}
                   mostrarEstela={false}

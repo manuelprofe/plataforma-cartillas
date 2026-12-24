@@ -375,7 +375,7 @@ export function PanelNotas({
       if (res.falta024) {
         setAviso({
           ok: true,
-          texto: 'Notas guardadas en este aparato (la nube se activa con la migración 024).',
+          texto: 'Notas guardadas en este aparato (la nube se activa con la próxima actualización).',
         });
       } else if (res.enNube) {
         setAviso({
@@ -410,7 +410,7 @@ export function PanelNotas({
       if (res.falta024) {
         setAviso({
           ok: false,
-          texto: 'Publicar notas para familias requiere activar la migración 024 en la base de datos.',
+          texto: 'Publicar las notas para las familias estará disponible con la próxima actualización.',
         });
       } else {
         setBorradores((prev) => {
@@ -478,7 +478,7 @@ export function PanelNotas({
 
       {falta024 && (
         <p className="nota no-imprimir" role="status">
-          Las notas en la nube y su publicación para familias se activan con la migración 024; mientras tanto puede llenar la planilla aquí, copiarla para Web Colegios e imprimirla.
+          Las notas en la nube y su publicación para familias se activan con la próxima actualización; mientras tanto puede llenar la planilla aquí, copiarla para Web Colegios e imprimirla.
         </p>
       )}
 

@@ -93,7 +93,7 @@ try {
     await p.waitForSelector('.acceso--estudiante', { timeout: 30000 });
     await p.click('.acceso--estudiante');
     await p.waitForSelector('.teclado-codigo');
-    await p.click('text=La tarjeta tiene el código del niño');
+    await p.click('text=El código es como este: SNJ-7K4P');
     await p.waitForSelector('.tarjeta__casillas--nino');
     comprobar(ruta(p) === '/tarjeta/codigo', 'la pantalla del código del niño tiene su dirección');
     const teclas = async () => (await p.locator('.teclado-codigo button:not(.teclado-codigo__borrar)').allTextContents()).map((t) => t.trim());

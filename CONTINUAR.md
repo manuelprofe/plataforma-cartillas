@@ -1,5 +1,11 @@
 # Cómo continuar
 
+## 24 dic (noche): auditoría y mejoras, seguir por aquí
+- **Todo el detalle está en `Documentos/fabrica-videos/SEGUIR-AUDITORIA.md`** (orden, límites, hojas por generar, correcciones, respuestas de las fichas y decisiones). Lo hallado y arreglado está en `AUDITORIA-2026-12-24.md`.
+- **Dónde:** plataforma en `Documentos/wt-auditoria` (rama local `claude/auditoria-24-dic`) y mundo 3D en `Documentos/wt-consola` (rama local `claude/consola-24-dic`). Nada está publicado y no se tocó la base de datos.
+- **En curso:** los dibujos de Artística se generan en Gemini (pedido de Manuel). Van 2 hojas de 7, con 16 dibujos, y 15 ya salen en las tarjetas. Siguen las hojas 3 a 7, meterlos en las 96 fichas y reescribir la consigna, el guion y la clave de cada una.
+- **Después:** cerrar la norma, voces y sonidos (esperar a que Manuel avise que renovó ElevenLabs), notas de la Revisión 4 del rally, textos por NotebookLM y las vistas de docente, coordinador, administrador y familias.
+
 ## Cierre del 23 dic (noche): videos, en `Documentos/fabrica-videos`
 - **Regla de Manuel:** un solo video a la vez, hasta que el PC sea más potente.
 - **Número 1 de preescolar («El osito de Nina»), `preescolar/01-uno`:** voz definitiva de ElevenLabs en `voz/` (608 créditos, no regenerar), tiempos y mezcla listos, escenas revisadas con la voz nueva. Falta dibujar: hay 38 de 3.412 cuadros en `cuadros/`.

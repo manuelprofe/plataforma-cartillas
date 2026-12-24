@@ -10,7 +10,7 @@ Rama `claude/auditoria-24-dic` (copia de trabajo `wt-auditoria`), que sale de `0
 | --- | --- |
 | 1. Recorrido por rol | hecho; falta la batería completa de pruebas |
 | 2. Seguridad y datos de los niños | hecho; la 033 espera decisión |
-| 3. Fichas, evaluaciones, tareas, repaso y proyección | en curso |
+| 3. Fichas, evaluaciones, tareas, repaso y proyección | evaluaciones hechas; fichas de Artística en curso |
 | 4. Juegos y mundo 3D | pendiente |
 | 5. Velocidad y peso | pendiente |
 | 6. Inclusión | pendiente |
@@ -35,6 +35,28 @@ Todo en la rama local, comprobado antes y después. «R» = lo encontró `script
 - **Mi mes:** los enlaces de las clases medían 18 y 25 px de alto en el celular; ahora 44. En tableta, los días también (R).
 - Diez avisos decían al docente «se activa con la migración 024» y parecidos; ahora hablan de «la próxima actualización».
 
+### Evaluaciones, tarjetas y fichas
+- **Evaluaciones que no se podían contestar:** en matemáticas, español e inglés, 173 preguntas tenían la respuesta correcta igual a otra opción; 67 pruebas la traían en el mismo puesto 4 veces o más, y 48 siempre de primera (45 de Artística). Siete audios de matemáticas de transición decían algo distinto de lo escrito, y las preguntas de inglés las leía una voz en español. Se corrigieron las 1.104 preguntas de esas materias y se escribieron 288 nuevas para Artística. `scripts/pruebas/evaluaciones.mjs` lo comprueba.
+- **Tarjetas de Artística:** muchas mostraban un dibujo que no era lo que decían (la estatua salía como moái, el cóndor como águila). Ahora cada una muestra su palabra.
+- **Fichas de Artística:** pedían trazar, contar o completar algo que la hoja no traía. Ya están hechas 96 hojas de trabajo y el bloque que las muestra en pantalla, papel y proyector; falta conectarlas con sus textos.
+- **Dibujos nuevos:** se generan en Gemini, en línea para imprimir y a color para la pantalla. Van 16.
+
+### Norma colombiana (detalle en `docs/pedagogia/norma-vigente-2026.md`)
+- 42 citas oficiales estaban cambiadas desde el 6 de diciembre: volvieron a ser literales y ahora están selladas (271), así que una prueba avisa si alguien las altera.
+- 23 unidades de matemáticas mostraban «plantilla nueva» y las 48 de Artística prometían herramientas que no existen: se corrigieron los textos y 43 desempeños que dependían de ellas.
+- Transición pedía nota numérica y los textos atribuían los números de la escala al Decreto 1290: ya no.
+- La guía de inglés de 3.° traía una nota interna y un dato falso, visibles en el sitio publicado: arreglado aquí, sin publicar.
+- Los planeadores no decían cuál estándar, mezclaban 45 y 55 minutos y salían apretados en una hoja: corregido.
+- Inglés tenía huecos frente a las listas de Cambridge (de 84 % en transición a 50 % en 4.°): 24 rutinas nuevas los cubren.
+
+### Descanso y ayuda
+- Pausa acordada en la casa del niño, con la misma letra grande del mundo 3D (24 y 20 px), y canales de ayuda para la familia sin que el título tape el texto.
+
+### Rally (copia de trabajo del mundo 3D)
+- Respuestas colgadas del puente y transparentes, carrera más larga con la pregunta anunciada antes, cámara que sigue las curvas, rampas rehechas, carros nuevos y garaje.
+- Los cuatro amigos son los pilotos y nadie se sale del carro ni atraviesa piezas en curvas y saltos.
+- «Compruébalo en casa» sale según el grado y el tema, con cosas que hay en cualquier casa, y la tarjeta descartada se nota sin perder la palabra.
+
 ### Pruebas
 - `recorrido-roles.mjs` (nueva) recorre los cinco roles, a cualquier ancho, y avisa de texto cortado, botones chicos o sin nombre, letra chica, imágenes rotas, texto técnico, emojis y errores. A 390 y 1366 pasó de 18 pantallas por mirar a ninguna falla real.
 - `herramientas/prueba_bd.mjs`: en Windows, un archivo ocupado al cerrar tapaba el resultado de la prueba.
@@ -52,6 +74,11 @@ Todo en la rama local, comprobado antes y después. «R» = lo encontró `script
 3. **Cambiar solo la clave de un niño** no cierra las sesiones que ya estaban abiertas en otros celulares («Renovar la tarjeta» sí las cierra).
 
 ## Falta por revisar
+
+- **Imprescindible para las pruebas con profes:** terminar las fichas de Artística, repetir a solas `contar-ordenar`, `mapa-rio`, `juegos-proyectables`, `golf-tienda-repaso` (posible falla real de la tienda a 390 y 1280), `operacion-silabas-leer` y `uso-anonimo`, y pasar `recorrido-roles` con todo junto.
+- **Puede venir después:** velocidad y peso en celulares sencillos, inclusión en todas las vistas, demás pistas y juegos, y el resto del banco de repasos.
+- **Voces por grabar:** la lista sale de `herramientas/voces/textos.py`; esperan el pago de ElevenLabs. Mientras tanto sigue sonando la voz del aparato donde no hay grabación.
+- **Textos por NotebookLM:** ninguno de los textos nuevos ha pasado todavía por esa revisión.
 
 ## Propuestas de mejora (docente, coordinador, estudiante y juegos)
 

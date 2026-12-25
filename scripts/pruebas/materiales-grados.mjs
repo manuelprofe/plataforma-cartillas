@@ -10,6 +10,9 @@ const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); i
 const url = (r) => new URL(r, URL_APP).href;
 const RANURAS = ['guia', 'planeador-1', 'planeador-2', 'laminas', 'ficha-1', 'ficha-2', 'decir', 'prueba', 'caritas', 'casa'];
 
+// Un dibujo de Gemini basta con su nombre: se muestra a color en pantalla y en línea en papel, sin SVG en la cartilla.
+const [COLOR, LINEA] = ['src/dibujosColor.json', 'src/materiales/dibujosPropios.json'].map((r) => JSON.parse(readFileSync(r, 'utf8')));
+const DIBUJADO = (i) => { const n = i.replace(/^iconos\/|\.svg$/g, ''); return !!(COLOR[n] && LINEA[n]); };
 const todas = readdirSync('public/cartillas').filter((c) => c !== 'ingles-3' && existsSync(`public/cartillas/${c}/materiales/indice.json`));
 const elegidas = process.argv.slice(2).length ? process.argv.slice(2) : todas;
 
@@ -25,7 +28,7 @@ for (const c of elegidas) {
     const d = JSON.parse(readFileSync(PAQ + t.archivo, 'utf8'));
     const ids = d.materiales.map((m) => m.id.replace(`${t.id}-`, ''));
     if (!RANURAS.every((r) => ids.includes(r))) malos.push(`${t.id}: faltan ranuras`);
-    for (const i of new Set(JSON.stringify(d).match(/(?:iconos|personajes)\/[\w.\-]+\.(?:svg|webp)/g) ?? [])) if (!existsSync(PAQ + i)) malos.push(`${t.id}: falta ${i}`);
+    for (const i of new Set(JSON.stringify(d).match(/(?:iconos|personajes)\/[\w.\-]+\.(?:svg|webp)/g) ?? [])) if (!DIBUJADO(i) && !existsSync(PAQ + i)) malos.push(`${t.id}: falta ${i}`);
     if (/Aquí irá/.test(JSON.stringify(d))) malos.push(`${t.id}: dice "Aquí irá"`);
   }
   comprobar(!malos.length, `${c}: cada tema trae sus 10 materiales y sus imágenes ${malos.slice(0, 4).join('; ')}`);

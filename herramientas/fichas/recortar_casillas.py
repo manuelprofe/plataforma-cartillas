@@ -105,7 +105,11 @@ for k, (nombre, (x0, y0, x1, y1)) in enumerate(cajas):
         continue
     limpio = nombre.rstrip("*#!")
     marcas, nombre = nombre[len(limpio):], limpio
-    sub = sueltas[k][1] if k in sueltas else im.crop((x0, y0, x1, y1))
+    if k in sueltas:
+        sub = sueltas[k][1]
+    else:  # una caja puede salirse de la hoja: lo que falta queda blanco
+        sub = Image.new("RGB", (x1 - x0, y1 - y0), "white")
+        sub.paste(im, (-x0, -y0))
     s = np.asarray(sub).astype(int)
     tinta = s.min(2) < 232
     # Las manchas sueltas de un solo punto (ruido del papel) no cuentan para encontrar el borde del dibujo.

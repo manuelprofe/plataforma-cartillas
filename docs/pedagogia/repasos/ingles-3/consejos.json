@@ -69,8 +69,7 @@
    "ejemploEs": "No comas con las manos sucias.",
    "dibujos": [
     "🚫",
-    "✋",
-    "🍽"
+    "iconos/manos-sucias.svg"
    ]
   }
  ],
@@ -166,8 +165,7 @@
    "habilidad": "Aconsejar evitar algo",
    "pregunta": "Completa: las manos están sucias.",
    "dibujos": [
-    "✋",
-    "🍽"
+    "iconos/manos-sucias.svg"
    ],
    "frase": "___ eat with dirty hands.",
    "opciones": [
@@ -230,7 +228,7 @@
     {
      "a": "Dirty hands",
      "b": "Wash them.",
-     "dibujo": "✋"
+     "dibujo": "iconos/manos-sucias.svg"
     },
     {
      "a": "Thirsty",

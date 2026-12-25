@@ -22,7 +22,7 @@ TIDY = ("iconos/1f9f9.svg", "tidy my room"); PARK = ("iconos/1f333.svg", "go to 
 C3 = ("iconos/1f552.svg", "three o'clock"); C330 = ("iconos/1f55e.svg", "half past three"); C6 = ("iconos/1f555.svg", "six o'clock")
 C630 = ("iconos/1f561.svg", "half past six"); C7 = ("iconos/1f556.svg", "seven o'clock"); C730 = ("iconos/1f562.svg", "half past seven")
 UNCLE = ("iconos/1f468.svg", "uncle"); AUNT = ("iconos/1f469.svg", "aunt"); COUSIN = ("iconos/1f9d2.svg", "cousin")
-BESTFRIEND = ("iconos/1f9d1-200d-1f91d-200d-1f9d1.svg", "best friend"); MINE = ("iconos/1f392.svg", "mine")
+BESTFRIEND = ("iconos/1f9d1-200d-1f91d-200d-1f9d1.svg", "best friend"); MINE = ("iconos/morral-propio.svg", "mine")
 STOPIT = ("iconos/270b.svg", "Stop it!"); SORRY = ("iconos/1f614.svg", "I'm sorry"); EXCUSE = ("iconos/1f64b.svg", "Excuse me"); PLEASE = ("iconos/1f64f.svg", "please")
 DONTLIKE = ("iconos/1f645.svg", "I don't like it")
 PRETTY = ("iconos/1f338.svg", "pretty"); SLIM = ("iconos/1f9cd.svg", "slim"); CLEVER = ("iconos/1f9e0.svg", "clever"); KIND = ("iconos/1f917.svg", "kind")
@@ -36,7 +36,7 @@ CULTURE = ("iconos/1f3a8.svg", "culture"); RELIGION = ("iconos/26ea.svg", "relig
 TV = ("iconos/1f4fa.svg", "TV"); RADIO = ("iconos/1f4fb.svg", "radio"); NEWSPAPER = ("iconos/1f4f0.svg", "newspaper"); NEWS = ("iconos/1f5de.svg", "news")
 DOC = ("iconos/1f3ac.svg", "documentary"); CARTOON = ("iconos/1f42d.svg", "cartoon"); WATCH = ("iconos/1f440.svg", "watch"); LISTEN = ("iconos/1f442.svg", "listen")
 ONEDAY = ("iconos/1f4c5.svg", "one day"); THEN = ("iconos/27a1.svg", "then"); FINALLY = ("iconos/1f3c1.svg", "finally"); YOUNGER = ("iconos/1f476.svg", "when I was younger")
-WALKED = ("iconos/1f6b6.svg", "walked"); PLAYED = ("iconos/26bd.svg", "played"); COOKED = ("iconos/1f373.svg", "cooked"); USEDTO = ("iconos/1f474.svg", "used to")
+WALKED = ("iconos/1f6b6.svg", "walked"); PLAYED = ("iconos/26bd.svg", "played"); COOKED = ("iconos/1f373.svg", "cooked"); USEDTO = ("iconos/abuela-foto.svg", "used to")
 
 
 # ---------------------------------------------------------------- ayudas para no repetir estructura
@@ -167,7 +167,7 @@ TEMAS = [
         "palabras": [
             ("uncle", "iconos/1f468.svg", "Un hombre adulto", "tío", "ánkol"), ("aunt", "iconos/1f469.svg", "Una mujer adulta", "tía", "ant"),
             ("cousin", "iconos/1f9d2.svg", "Un niño primo", "primo o prima", "kásin"), ("best friend", "iconos/1f9d1-200d-1f91d-200d-1f9d1.svg", "Dos amigos tomados de la mano", "mejor amigo", "best frend"),
-            ("mine", "iconos/1f392.svg", "Una mochila propia", "mío", "máin"), ("Stop it!", "iconos/270b.svg", "Una mano en señal de alto", "¡Para!", "stop it"),
+            ("mine", "iconos/morral-propio.svg", "Una niña que abraza su propio morral", "mío", "máin"), ("Stop it!", "iconos/270b.svg", "Una mano en señal de alto", "¡Para!", "stop it"),
             ("I'm sorry", "iconos/1f614.svg", "Una cara triste que pide perdón", "lo siento", "áim sóri"), ("Excuse me", "iconos/1f64b.svg", "Una mano levantada para pedir permiso", "con permiso", "iksquíus mi"),
         ],
         "frases": [
@@ -223,7 +223,7 @@ TEMAS = [
             "dibuje las tres opciones de cada fila en el tablero o use las láminas; diga la palabra o la frase dos veces.", DIAG1B),
         "caritas": [("¿Reconozco a mi familia en inglés?", "iconos/1f468.svg"), ("¿Dije un límite o una disculpa?", "iconos/1f64f.svg"), ("¿Ayudé a mi compañero?", "iconos/1f91d.svg")],
         "casa": {"vimos": "Aprendimos los parientes en inglés (uncle, aunt, cousin y best friend), mine y yours, y frases para poner un límite o pedir perdón con respeto: Stop it! I don't like it, I'm sorry y Excuse me.",
-                 "palabras": [("uncle", "iconos/1f468.svg", "tío", "ánkol"), ("cousin", "iconos/1f9d2.svg", "primo o prima", "kásin"), ("mine", "iconos/1f392.svg", "mío", "máin"), ("I'm sorry", "iconos/1f614.svg", "lo siento", "áim sóri")],
+                 "palabras": [("uncle", "iconos/1f468.svg", "tío", "ánkol"), ("cousin", "iconos/1f9d2.svg", "primo o prima", "kásin"), ("mine", "iconos/morral-propio.svg", "mío", "máin"), ("I'm sorry", "iconos/1f614.svg", "lo siento", "áim sóri")],
                  "invitacion": "al mirar fotos de la familia, diga la palabra en inglés (\"uncle\", \"aunt\") y señale. Si el niño pide perdón o dice un límite, celébrelo; si lo dice en español, repita la frase en inglés y siga."},
     },
     # ================================================================== Periodo 2 · Cuido mi lenguaje
@@ -567,7 +567,7 @@ TEMAS = [
             ("one day", "iconos/1f4c5.svg", "Una hoja de calendario", "un día", "uan dei"), ("then", "iconos/27a1.svg", "Una flecha a la derecha", "luego", "den"),
             ("finally", "iconos/1f3c1.svg", "Una bandera de meta", "finalmente", "fáinali"), ("when I was younger", "iconos/1f476.svg", "Un bebé", "cuando era más joven", "juen ai uas yónguer"),
             ("walked", "iconos/1f6b6.svg", "Una persona que camina", "caminó", "uokt"), ("played", "iconos/26bd.svg", "Un balón", "jugó", "pleid"),
-            ("cooked", "iconos/1f373.svg", "Un huevo en la sartén", "cocinó", "kukt"), ("used to", "iconos/1f474.svg", "Un abuelo", "solía", "iust tu"),
+            ("cooked", "iconos/1f373.svg", "Un huevo en la sartén", "cocinó", "kukt"), ("used to", "iconos/abuela-foto.svg", "Una abuela que mira una foto de cuando era niña", "solía", "iust tu"),
         ],
         "frases": [
             "\"**One day**, I **walked** around the park.\" El docente dibuja el parque; el niño repite si quiere.",

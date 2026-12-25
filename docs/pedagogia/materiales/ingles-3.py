@@ -34,7 +34,7 @@ RESPONSIBLE = ("iconos/2705.svg", "responsible"); CAREFUL = ("iconos/26a0.svg", 
 HONEST = ("iconos/1f607.svg", "honest"); HELP = ("iconos/1f91d.svg", "help"); CLEAN = ("iconos/1f9f9.svg", "clean")
 PARK = ("iconos/1f6dd.svg", "park"); RIVER = ("iconos/1f3de.svg", "river"); TREE = ("iconos/1f333.svg", "tree"); STREET = ("iconos/1f6e3.svg", "street")
 SCHOOL = ("iconos/1f3eb.svg", "school"); CHURCH = ("iconos/26ea.svg", "church"); MARKET = ("iconos/1f9fa.svg", "market"); NEIGHBORHOOD = ("iconos/1f3d8.svg", "neighborhood")
-LITTER = ("iconos/1f5d1.svg", "litter"); POLLUTE = ("iconos/1f3ed.svg", "pollute"); CUTTREES = ("iconos/1fa93.svg", "cut trees"); PLASTIC = ("iconos/1f964.svg", "plastic")
+LITTER = ("iconos/basura-al-piso.svg", "litter"); POLLUTE = ("iconos/1f3ed.svg", "pollute"); CUTTREES = ("iconos/1fa93.svg", "cut trees"); PLASTIC = ("iconos/1f964.svg", "plastic")
 RECYCLE = ("iconos/267b.svg", "recycle"); REUSE = ("iconos/1f504.svg", "reuse"); SWEEP = ("iconos/1f9f9.svg", "clean"); PLANT = ("iconos/1f331.svg", "plant trees")
 TV = ("iconos/1f4fa.svg", "TV"); COMPUTER = ("iconos/1f4bb.svg", "computer"); TABLET = ("iconos/1f4f2.svg", "tablet"); PHONE = ("iconos/1f4f1.svg", "cell phone")
 EARPHONES = ("iconos/1f3a7.svg", "earphones"); VIDEOGAME = ("iconos/1f3ae.svg", "video game")
@@ -48,11 +48,11 @@ FOREST = ("iconos/1f333.svg", "forest"); HOUSE = ("iconos/1f3e0.svg", "house"); 
 # Periodo 1 · Cuido mi salud y la de mi familia (síntomas, consejos y centenas)
 SICK = ("iconos/1f912.svg", "sick"); TIRED = ("iconos/1f62a.svg", "tired"); FEVER = ("iconos/1f321.svg", "fever"); COLD = ("iconos/1f927.svg", "cold")
 COUGH = ("iconos/1f637.svg", "cough"); HEADACHE = ("iconos/1f915.svg", "headache"); STOMACHACHE = ("iconos/1f922.svg", "stomachache")
-SORE_THROAT = ("iconos/1f637.svg", "sore throat"); MOSQUITO = ("iconos/1f99f.svg", "mosquito / dengue / zika")
+SORE_THROAT = ("iconos/dolor-de-garganta.svg", "sore throat"); MOSQUITO = ("iconos/1f99f.svg", "mosquito / dengue / zika")
 DENGUE = ("iconos/1f99f.svg", "dengue"); ZIKA = ("iconos/1f99f.svg", "zika")
 SHOULD = ("iconos/1f44d.svg", "you should"); SHOULDNT = ("iconos/1f44e.svg", "you shouldn't")
 WASH_HANDS = ("iconos/1f9fc.svg", "wash your hands"); DRINK_WATER = ("iconos/1f4a7.svg", "drink water")
-REST = ("iconos/1f634.svg", "rest"); DOCTOR = ("iconos/1f3e5.svg", "go to the doctor"); DIRTY_HANDS = ("iconos/1f9f4.svg", "eat with dirty hands")
+REST = ("iconos/1f634.svg", "rest"); DOCTOR = ("iconos/1f3e5.svg", "go to the doctor"); DIRTY_HANDS = ("iconos/manos-sucias.svg", "eat with dirty hands")
 NUM_100 = ("iconos/1f4af.svg", "one hundred (100)"); NUM_200 = ("iconos/1f522.svg", "two hundred (200)"); NUM_300 = ("iconos/1f522.svg", "three hundred (300)")
 NUM_400 = ("iconos/1f522.svg", "four hundred (400)"); NUM_500 = ("iconos/1f522.svg", "five hundred (500)"); NUM_600 = ("iconos/1f522.svg", "six hundred (600)")
 NUM_700 = ("iconos/1f522.svg", "seven hundred (700)"); NUM_800 = ("iconos/1f522.svg", "eight hundred (800)"); NUM_900 = ("iconos/1f522.svg", "nine hundred (900)")
@@ -343,7 +343,7 @@ TEMAS = [
             ("cough", "iconos/1f637.svg", "Una persona tosiendo", "tos", "kof"),
             ("headache", "iconos/1f915.svg", "Una persona tocándose la cabeza", "dolor de cabeza", "jédeik"),
             ("stomachache", "iconos/1f922.svg", "Una persona tocándose la barriga", "dolor de estómago", "stómakeik"),
-            ("sore throat", "iconos/1f637.svg", "Una persona tocándose la garganta", "dolor de garganta", "audio · th: lengua entre los dientes"),
+            ("sore throat", "iconos/dolor-de-garganta.svg", "Un niño con la mano en la garganta porque le duele", "dolor de garganta", "audio · th: lengua entre los dientes"),
             ("dengue", "iconos/1f99f.svg", "Un zancudo al lado de agua estancada", "dengue", ""),
             ("zika", "iconos/1f99f.svg", "Un zancudo volando", "zika", "síka"),
         ],
@@ -457,7 +457,7 @@ TEMAS = [
             ("drink water", "iconos/1f4a7.svg", "Un vaso de agua", "tomar agua", "drink uóter"),
             ("rest", "iconos/1f634.svg", "Una persona durmiendo en cama", "descansar", "rest"),
             ("go to the doctor", "iconos/1f3e5.svg", "Un médico o centro médico", "ir al médico", "góu tu de dóktor"),
-            ("eat with dirty hands", "iconos/1f9f4.svg", "Manos sucias tocando la comida", "comer con manos sucias", "audio · th en with: lengua entre los dientes"),
+            ("eat with dirty hands", "iconos/manos-sucias.svg", "Un niño que come pan con las manos sucias", "comer con manos sucias", "audio · th en with: lengua entre los dientes"),
         ],
         "frases": [
             "\"You **should wash your hands** before eating.\" Con el gesto de lavarse las manos.",
@@ -870,7 +870,7 @@ TEMAS = [
         "nombre": "Take care of the city", "titulo": "Litter, pollute, cut trees, use plastic; recycle, reuse, clean, plant trees; Don't litter",
         "objetivo": "que el niño reconozca de oído cuatro acciones que dañan y cuatro que cuidan, y diga con ayuda Don't litter o We must recycle, apoyado en dibujos y en una causa y su consecuencia.",
         "palabras": [
-            ("litter", "iconos/1f5d1.svg", "Una caneca de basura", "botar basura", "líter"), ("pollute", "iconos/1f3ed.svg", "Una fábrica con humo", "contaminar", "poliút"),
+            ("litter", "iconos/basura-al-piso.svg", "Un niño que bota una cáscara de banano al piso", "botar basura", "líter"), ("pollute", "iconos/1f3ed.svg", "Una fábrica con humo", "contaminar", "poliút"),
             ("cut trees", "iconos/1fa93.svg", "Un hacha", "talar árboles", "cat tris"), ("use plastic", "iconos/1f964.svg", "Un vaso plástico", "usar plástico", "yus plástic"),
             ("recycle", "iconos/267b.svg", "El símbolo de reciclar", "reciclar", "risáicol"), ("reuse", "iconos/1f504.svg", "Dos flechas en círculo", "reutilizar", "riyús"),
             ("clean", "iconos/1f9f9.svg", "Una escoba", "limpiar", "clin"), ("plant trees", "iconos/1f331.svg", "Una plántula", "sembrar árboles", "plant tris"),

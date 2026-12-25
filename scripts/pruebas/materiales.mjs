@@ -10,6 +10,9 @@ const fallos = [];
 const comprobar = (ok, texto) => { console.log(ok ? 'bien ' : 'FALLA', texto); if (!ok) fallos.push(texto); };
 const url = (r) => new URL(r, URL_APP).href;
 const PAQ = 'public/cartillas/ingles-3/';
+// Un dibujo de Gemini basta con su nombre en las dos listas: a color en pantalla y en línea en papel.
+const [COLOR, LINEA] = ['src/dibujosColor.json', 'src/materiales/dibujosPropios.json'].map((r) => JSON.parse(readFileSync(r, 'utf8')));
+const DIBUJADO = (i) => { const n = i.replace(/^iconos\/|\.svg$/g, ''); return !!(COLOR[n] && LINEA[n]); };
 const json = (r) => JSON.parse(readFileSync(PAQ + r, 'utf8'));
 const foto = (p, n) => p.screenshot({ path: `${CAPTURAS}/mat-${n}.png` });
 
@@ -29,7 +32,7 @@ for (const [t, d] of Object.entries(docs)) {
   const palabras = todosLosBloques(d).filter((b) => b.tipo === 'palabra');
   comprobar(palabras.length > 0 && palabras.every((b) => b.audio && Object.values(cartilla.voz.en).includes(b.audio) && existsSync(PAQ + b.audio)), `${t}: toda palabra usa un audio del índice voz de cartilla.json`);
   const imgs = JSON.stringify(d).match(/(?:iconos|materiales)\/[\w.\-]+\.(?:svg|webp)/g) ?? [];
-  comprobar(imgs.every((i) => existsSync(PAQ + i)), `${t}: todas las imágenes nombradas existen (${new Set(imgs).size})`);
+  comprobar(imgs.every((i) => DIBUJADO(i) || existsSync(PAQ + i)), `${t}: todas las imágenes nombradas existen (${new Set(imgs).size})`);
   const items = todosLosBloques(d).filter((b) => b.tipo === 'item-prueba');
   const claveMd = /### Clave del docente[^\n]*\n\n([^.]+)\./.exec(md(t))?.[1];
   comprobar(items.length === 6 && items.map((i) => i.respuesta).join(', ') === claveMd, `${t}: 6 ítems de prueba y la clave coincide con el .md (${claveMd})`);

@@ -9,6 +9,8 @@ import json, pathlib, re, shutil, sys, unicodedata
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PUB, FUENTE, TW = RAIZ / "public/cartillas", RAIZ / "docs/pedagogia/repasos", RAIZ / "herramientas/twemoji"
+# Dibujos de Gemini que están a color y en línea: se muestran por su nombre, sin SVG en la cartilla.
+DIBUJADOS = set.intersection(*(set(json.loads((RAIZ / r).read_text(encoding="utf8"))) for r in ("src/dibujosColor.json", "src/materiales/dibujosPropios.json")))
 ARCHIVOS = {p.stem.replace("_", "-"): p.name for p in TW.glob("*.svg")}
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -81,7 +83,7 @@ def compilar(cart, tema):
             if e.startswith("@") and llano(e[1:]) in propios: res.append(propios[llano(e[1:])]); continue
             if e.startswith("iconos/"): n = e[7:]
             else: n = nombre_emoji(e)
-            exige(n and ((TW / n).exists() or (PUB / cart / "iconos" / n).exists()), f"dibujo {e} no está")
+            exige(n and (n[:-4] in DIBUJADOS or (TW / n).exists() or (PUB / cart / "iconos" / n).exists()), f"dibujo {e} no está")
             usados.add(n); res.append(f"iconos/{n}")
         return res
 
@@ -165,7 +167,7 @@ def compilar(cart, tema):
     if sano:
         (PUB / cart / "repasos").mkdir(exist_ok=True)
         for n in usados:
-            if not (PUB / cart / "iconos" / n).exists(): shutil.copy(TW / n, PUB / cart / "iconos" / n)
+            if n[:-4] not in DIBUJADOS and not (PUB / cart / "iconos" / n).exists(): shutil.copy(TW / n, PUB / cart / "iconos" / n)
         salida = {"tema": tema, "nombre": entrada["nombre"], "estado": "borrador, sujeto a revisión docente", **({"idioma": "en-US"} if ingles else {}), "palabras": palabras, "ejercicios": ejercicios}
         (PUB / cart / f"repasos/{tema}.json").write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return sano, quitados, faltan, len(ejercicios)

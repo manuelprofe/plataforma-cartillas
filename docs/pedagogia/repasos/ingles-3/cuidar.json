@@ -7,7 +7,7 @@
    "ejemplo": "There is [litter] in the park.",
    "ejemploEs": "Hay basura en el parque.",
    "dibujos": [
-    "🗑",
+    "iconos/basura-al-piso.svg",
     "🌳"
    ]
   },
@@ -135,7 +135,7 @@
     {
      "texto": "Litter",
      "dibujos": [
-      "🗑"
+      "iconos/basura-al-piso.svg"
      ]
     }
    ],

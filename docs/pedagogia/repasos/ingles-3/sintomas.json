@@ -83,8 +83,7 @@
    "ejemplo": "I have a [sore throat].",
    "ejemploEs": "Tengo dolor de garganta.",
    "dibujos": [
-    "🤒",
-    "🗣"
+    "iconos/dolor-de-garganta.svg"
    ]
   },
   {
@@ -242,7 +241,7 @@
    "habilidad": "Ordenar cómo te sientes",
    "pregunta": "Ordena: «Tengo dolor de garganta».",
    "dibujos": [
-    "😷"
+    "iconos/dolor-de-garganta.svg"
    ],
    "piezas": [
     "I",

@@ -47,8 +47,7 @@
    "ejemplo": "This backpack is [mine].",
    "ejemploEs": "Esta mochila es mía.",
    "dibujos": [
-    "👉",
-    "🎒"
+    "iconos/morral-propio.svg"
    ]
   },
   {
@@ -140,8 +139,7 @@
    "habilidad": "Decir que es tuyo",
    "pregunta": "Completa: «Esta mochila es mía».",
    "dibujos": [
-    "👉",
-    "🎒"
+    "iconos/morral-propio.svg"
    ],
    "frase": "This backpack is ___.",
    "opciones": [

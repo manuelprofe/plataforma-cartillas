@@ -24,6 +24,7 @@ from evaluaciones import repartir  # noqa: E402
 from referentes_a_materiales import items_guia, referentes_de  # noqa: E402
 
 VOZ = "es-CO"
+DIBUJADOS = set.intersection(*(set(json.loads((RAIZ / r).read_text(encoding="utf8"))) for r in ("src/dibujosColor.json", "src/materiales/dibujosPropios.json")))
 
 RANURAS = ["guia", "planeador-1", "planeador-2", "laminas", "ficha-1", "ficha-2", "decir", "prueba", "caritas", "casa"]
 NOMBRES = {
@@ -206,7 +207,8 @@ def construir(cart):
                          "materiales": [{"id": m["id"], "tipo": m["tipo"], "titulo": m["titulo"], "subtitulo": m["subtitulo"], "estado": "listo", "proyectar": m["formatos"]["proyectar"]} for m in mats]})
 
     for i in sorted(imagenes):
-        if not (paq / i).exists():
+        # Un dibujo de Gemini basta con su nombre en las dos listas: a color en pantalla y en línea en papel.
+        if not (paq / i).exists() and pathlib.PurePath(i).stem not in DIBUJADOS:
             errores.append(f"falta la imagen {i}")
     if errores:
         sys.exit("No se escribió nada:\n  " + "\n  ".join(errores))

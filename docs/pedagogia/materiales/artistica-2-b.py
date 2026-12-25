@@ -71,7 +71,7 @@ TEMAS = [
         "fichas": [
             {"titulo": "Calcula y colorea el páramo", "consigna": "Resuelve cada suma y pinta con el color de su resultado", "iconos": ["iconos/270f.svg", "iconos/1f58d.svg"],
              "lienzo": "Un paisaje con una suma en cada parte y la lista de colores: 5 azul, 8 verde, 10 amarillo y 12 rojo.",
-             "guion": "Resuelvan una suma entre todos y busquen el resultado en la lista de la derecha. Conviene que escriban el resultado bien pequeño antes de pintar y que lo revisen con su pareja.",
+             "guion": "Resuelvan una suma entre todos y busquen el resultado en la lista de abajo. Conviene que escriban el resultado bien pequeño antes de pintar y que lo revisen con su pareja.",
              "clave": "Cielo 2 + 3 = 5 y charco 1 + 4 = 5, azul. Montañas 4 + 4 = 8 y 6 + 2 = 8, y pasto 5 + 3 = 8, verde. Sol 7 + 3 = 10, amarillo. Copa del árbol 9 + 3 = 12, rojo."},
             {"titulo": "El código del paisaje", "consigna": "Resuelve cada resta y pinta con el color de su resultado", "iconos": ["iconos/270f.svg", "iconos/1f58d.svg"],
              "lienzo": "Una flor y una mariposa con una resta en cada parte y la lista de colores: 3 azul, 4 amarillo, 6 rojo y 7 verde.",
@@ -86,7 +86,7 @@ TEMAS = [
                    "items": [
                        ("En el código, el 8 es verde, el 6 es rojo y el 9 es azul. ¿De qué color va la zona de 5 + 3?", ["rojo", "verde", "azul"], 2, "texto"),
                        ("En el código, el 10 es azul. ¿Cuál zona se pinta de azul?", ["la de 5 + 3", "la de 9 + 2", "la de 6 + 4"], 3, "texto"),
-                       ("¿Cuál estrella está bien pintada, completa y sin salirse?", [("iconos/delimitar.svg", "completa y sin salirse"), ("iconos/fuera-del-borde.svg", "por fuera del borde"), ("iconos/medio-pintar.svg", "a medio pintar")], 1, "dibujo"),
+                       ("¿Cuál estrella está bien pintada, completa y sin salirse?", [("iconos/estrella-bien-pintada.svg", "completa y sin salirse"), ("iconos/fuera-del-borde.svg", "por fuera del borde"), ("iconos/medio-pintar.svg", "a medio pintar")], 1, "dibujo"),
                        ("Una zona dice 12 − 4. ¿Cuál número buscas en la paleta?", ["6", "8", "16"], 2, "texto"),
                        ("¿Qué es un campo de color?", ["una zona pintada de un solo color", "un lápiz de color", "una hoja en blanco"], 1, "texto"),
                        ("¿Qué haces primero para saber qué color va?", ["pintar el borde", "escoger el color más bonito", "resolver la operación"], 3, "texto"),

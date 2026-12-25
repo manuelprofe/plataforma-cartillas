@@ -42,7 +42,7 @@ for (const c of readdirSync('public/cartillas').sort()) {
           if (new Set(vista).size < vista.length) falla(d, `dos opciones se ven iguales en ${donde}`);
         }
         if (escrito && new Set(b.opciones.map(texto)).size < b.opciones.length) falla(d, 'dos opciones dicen lo mismo');
-        for (const o of b.opciones) if (b.ver !== 'texto' && !existsSync(`public/cartillas/${c}/${o.imagen}`)) falla(d, `falta la imagen ${o.imagen}`);
+        for (const o of b.opciones) if (b.ver !== 'texto' && !(color[nombre(o.imagen)] && linea[nombre(o.imagen)]) && !existsSync(`public/cartillas/${c}/${o.imagen}`)) falla(d, `falta la imagen ${o.imagen}`);
         if (lector && !b.ver) falla(d, 'no dice qué se ve escrito');
         // Lo que va entre comillas es el texto que se lee: buscar ahí la respuesta sí es comprender.
         const objetivo = llano(b.objetivo.replace(/«[^»]*»|"[^"]*"/g, '«»'));

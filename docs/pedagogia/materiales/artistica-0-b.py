@@ -261,7 +261,7 @@ TEMAS = [
                        ("¿En dónde están escritos los cuentos?", [("iconos/1f4d6.svg", "libro"), ("iconos/1f941.svg", "tambora"), ("iconos/1f45f.svg", "zapato")], 1),
                        ("¿Cuál cuadro cuenta el comienzo de la historia?", [("iconos/vineta-media.svg", "la mitad"), ("iconos/vineta-final.svg", "el final"), ("iconos/vineta-inicial.svg", "el inicio")], 3),
                        ("El conejito encontró a sus amigos y todos se alegraron, ¿qué cara tiene al final?", [("iconos/1f600.svg", "alegría"), ("iconos/1f622.svg", "tristeza"), ("iconos/1f620.svg", "rabia")], 1),
-                       ("¿Qué hacemos mientras los compañeros actúan?", [("iconos/1f4e3.svg", "gritar"), ("iconos/1f92b.svg", "escuchar callados"), ("iconos/1f634.svg", "dormir")], 2),
+                       ("¿Qué hacemos mientras los compañeros actúan?", [("iconos/gritar.svg", "gritar"), ("iconos/1f92b.svg", "escuchar callados"), ("iconos/1f634.svg", "dormir")], 2),
                    ],
                    "hacer": "Pida al estudiante que se ponga su títere de dedo y salude a la clase usando una voz modulada diferente a la suya.",
                    "observar": ["1 · Mantiene el títere erguido en el dedo", "2 · Modula el tono de voz para personificar", "3 · Realiza una frase de saludo comprensible"],

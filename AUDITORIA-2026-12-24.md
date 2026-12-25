@@ -10,8 +10,8 @@ Rama `claude/auditoria-24-dic` (copia de trabajo `wt-auditoria`), que sale de `0
 | --- | --- |
 | 1. Recorrido por rol | hecho; falta la batería completa de pruebas |
 | 2. Seguridad y datos de los niños | hecho; la 033 espera decisión |
-| 3. Fichas, evaluaciones, tareas, repaso y proyección | evaluaciones hechas; fichas de Artística en curso |
-| 4. Juegos y mundo 3D | pendiente |
+| 3. Fichas, evaluaciones, tareas, repaso y proyección | evaluaciones y ayudas al fallar hechas; faltan dibujos de Gemini en Artística |
+| 4. Juegos y mundo 3D | rally y ayudas al fallar hechos; falta el resto |
 | 5. Velocidad y peso | pendiente |
 | 6. Inclusión | pendiente |
 
@@ -38,8 +38,19 @@ Todo en la rama local, comprobado antes y después. «R» = lo encontró `script
 ### Evaluaciones, tarjetas y fichas
 - **Evaluaciones que no se podían contestar:** en matemáticas, español e inglés, 173 preguntas tenían la respuesta correcta igual a otra opción; 67 pruebas la traían en el mismo puesto 4 veces o más, y 48 siempre de primera (45 de Artística). Siete audios de matemáticas de transición decían algo distinto de lo escrito, y las preguntas de inglés las leía una voz en español. Se corrigieron las 1.104 preguntas de esas materias y se escribieron 288 nuevas para Artística. `scripts/pruebas/evaluaciones.mjs` lo comprueba.
 - **Tarjetas de Artística:** muchas mostraban un dibujo que no era lo que decían (la estatua salía como moái, el cóndor como águila). Ahora cada una muestra su palabra.
-- **Fichas de Artística:** pedían trazar, contar o completar algo que la hoja no traía. Ya están hechas 96 hojas de trabajo y el bloque que las muestra en pantalla, papel y proyector; falta conectarlas con sus textos.
-- **Dibujos nuevos:** se generan en Gemini, en línea para imprimir y a color para la pantalla. Van 16.
+- **Fichas de Artística:** pedían trazar, contar o completar algo que la hoja no traía. Las 96 ya tienen su hoja, sus textos y sus 144 preguntas de caritas. En 36, las figuras hechas por código pasaron a ser dibujos de Gemini; las demás esperan 34 hojas por pedir.
+- **Papel:** las 1.392 hojas de las 24 cartillas se miden con `scripts/pruebas/papel.mjs`. Una ficha de inglés de 4.° perdía su última fila, y los dibujos de la evaluación del niño pasaron de 12 a 27 mm.
+- **Dibujos:** hay 718 nombres con dibujo a color y 484 con versión de línea para imprimir.
+- **Una falla sin arreglar:** el dibujo a color de «saltar» muestra un balón, y no un niño que salta. Se ve en rondas de transición y en dos temas de inglés.
+
+### Ayudas al fallar (Revisión 4 del rally)
+- Varias pistas solo repetían la pregunta («Suena la al inicio») o ya decían la respuesta. Ahora cada pregunta tiene dos ayudas distintas: una nueva al primer fallo y otra más concreta al segundo, sin decir la respuesta.
+- **Plataforma:** 1.077 preguntas del repaso con segunda ayuda, 52 primeras reescritas, 72 parejas en cuentos y juegos cortos, y 94 ayudas de palabras. En ordenar y unir brilla la pieza o la pareja. En inglés, la palabra suena en inglés y la ayuda en español.
+- **Juegos 3D:** 144 retos de la vida diaria, 193 preguntas de misiones y 29 palabras en inglés, en rally, vuelo, carrera, surf, linterna, pesca y juego del banco.
+- **La voz decía «metrosás» en lugar de «más»** en el rally y en el resumen de la carrera, porque convertía la «m» en «metros». Arreglado, con control en `verificar-ayudas.ts`.
+- El juego del banco en el 3D mostraba emojis: ahora trae 394 dibujos propios y quedan 43 por dibujar.
+- Pruebas nuevas: `ayudas-al-fallar.mjs` y `verificar-ayudas.ts`. `repaso-todos.mjs` mide cada pantalla también con las dos ayudas.
+- Falta: revisión de NotebookLM, jugar con dos fallos el vuelo, la carrera, el surf, la linterna y la pesca, y dar segunda ayuda a las 1.070 pistas de las misiones de los vecinos.
 
 ### Norma colombiana (detalle en `docs/pedagogia/norma-vigente-2026.md`)
 - 42 citas oficiales estaban cambiadas desde el 6 de diciembre: volvieron a ser literales y ahora están selladas (271), así que una prueba avisa si alguien las altera.
@@ -75,10 +86,11 @@ Todo en la rama local, comprobado antes y después. «R» = lo encontró `script
 
 ## Falta por revisar
 
-- **Imprescindible para las pruebas con profes:** terminar las fichas de Artística, repetir a solas `contar-ordenar`, `mapa-rio`, `juegos-proyectables`, `golf-tienda-repaso` (posible falla real de la tienda a 390 y 1280), `operacion-silabas-leer` y `uso-anonimo`, y pasar `recorrido-roles` con todo junto.
+- **Imprescindible para las pruebas con profes:** terminar los dibujos de las fichas de Artística, traer el mundo 3D nuevo con `npm run mundo`, repetir a solas `gama-baja`, `contar-ordenar`, `mapa-rio`, `juegos-proyectables`, `golf-tienda-repaso` (posible falla real de la tienda a 390 y 1280), `operacion-silabas-leer` y `uso-anonimo`, y pasar `recorrido-roles` con todo junto.
 - **Puede venir después:** velocidad y peso en celulares sencillos, inclusión en todas las vistas, demás pistas y juegos, y el resto del banco de repasos.
 - **Voces por grabar:** la lista sale de `herramientas/voces/textos.py`; esperan el pago de ElevenLabs. Mientras tanto sigue sonando la voz del aparato donde no hay grabación.
-- **Textos por NotebookLM:** ninguno de los textos nuevos ha pasado todavía por esa revisión.
+- **Textos por NotebookLM:** ninguno de los textos nuevos ha pasado todavía por esa revisión. Los 25 archivos están listos en `fabrica-videos/para-notebook/textos/`.
+- **Paso a paso para seguir:** `fabrica-videos/SEGUIR-AUDITORIA.md` y `fabrica-videos/auditoria-herramientas/NOTAS-TECNICAS.md`.
 
 ## Propuestas de mejora (docente, coordinador, estudiante y juegos)
 

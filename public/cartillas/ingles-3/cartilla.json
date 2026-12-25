@@ -243,7 +243,7 @@
        "en": "purple",
        "es": "morado",
        "icono": "iconos/1f7e3.svg",
-       "pronuncia": "pér-pel"
+       "pronuncia": "pér-pol"
       },
       {
        "en": "pink",
@@ -724,7 +724,7 @@
        "en": "thank you",
        "es": "gracias",
        "icono": "iconos/1f64f.svg",
-       "pronuncia": "zénk-iu",
+       "pronuncia": "zánk-yu",
        "aceptar": [
         "thanks"
        ]
@@ -754,7 +754,7 @@
        "en": "mother",
        "es": "mamá",
        "icono": "iconos/1f469.svg",
-       "pronuncia": "mó-der"
+       "pronuncia": "má-der"
       },
       {
        "en": "father",
@@ -772,19 +772,19 @@
        "en": "brother",
        "es": "hermano",
        "icono": "iconos/1f466.svg",
-       "pronuncia": "bró-der"
+       "pronuncia": "brá-der"
       },
       {
        "en": "grandmother",
        "es": "abuela",
        "icono": "iconos/1f475.svg",
-       "pronuncia": "gránd-mo-der"
+       "pronuncia": "grán-ma-der"
       },
       {
        "en": "grandfather",
        "es": "abuelo",
        "icono": "iconos/1f474.svg",
-       "pronuncia": "gránd-fa-der"
+       "pronuncia": "grán-fa-der"
       },
       {
        "en": "baby",
@@ -833,7 +833,7 @@
        "en": "thank you",
        "es": "gracias",
        "icono": "iconos/1f64f.svg",
-       "pronuncia": "zénk-iu",
+       "pronuncia": "zánk-yu",
        "aceptar": [
         "thanks"
        ]
@@ -842,7 +842,7 @@
        "en": "mother",
        "es": "mamá",
        "icono": "iconos/1f469.svg",
-       "pronuncia": "mó-der"
+       "pronuncia": "má-der"
       },
       {
        "en": "father",
@@ -854,7 +854,7 @@
        "en": "grandmother",
        "es": "abuela",
        "icono": "iconos/1f475.svg",
-       "pronuncia": "gránd-mo-der"
+       "pronuncia": "grán-ma-der"
       }
      ],
      "x": 1754,
@@ -1316,7 +1316,7 @@
          "en": "thank you",
          "es": "gracias",
          "icono": "iconos/1f64f.svg",
-         "pronuncia": "zénk-iu",
+         "pronuncia": "zánk-yu",
          "aceptar": [
           "thanks"
          ]

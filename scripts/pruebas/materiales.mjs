@@ -213,7 +213,9 @@ try {
     await p.emulateMedia({ media: 'print' });
     pdf = `${CAPTURAS}/mat-prueba-docente.pdf`;
     await p.pdf({ path: pdf, format: 'Letter', preferCSSPageSize: true });
-    comprobar(/Respuesta/.test(textoPdf(pdf)) && /2, 1, 4, 3, 1, 2/.test(textoPdf(pdf)), 'clave del docente: marca la respuesta y trae 2, 1, 4, 3, 1, 2');
+    const reto = JSON.parse(readFileSync('public/cartillas/ingles-3/materiales/colores.json', 'utf8')).materiales.find((m) => m.tipo === 'prueba');
+    const puestos = reto.bloques.filter((b) => b.tipo === 'item-prueba').map((b) => b.respuesta).join(', ');
+    comprobar(/Respuesta/.test(textoPdf(pdf)) && textoPdf(pdf).includes(puestos), `clave del docente: marca la respuesta y trae ${puestos}`);
     await p.emulateMedia({ media: 'screen' });
 
     // Guía y planeador (carta, varias páginas posibles) y nota para la casa (media carta ×2)

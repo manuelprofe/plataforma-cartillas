@@ -52,7 +52,7 @@
        "en": "good night",
        "es": "buenas noches",
        "icono": "iconos/good-night.svg",
-       "pronuncia": "gud náit",
+       "pronuncia": "gud nait",
        "aceptar": [
         "goodnight"
        ]
@@ -106,7 +106,7 @@
        "en": "good night",
        "es": "buenas noches",
        "icono": "iconos/good-night.svg",
-       "pronuncia": "gud náit",
+       "pronuncia": "gud nait",
        "aceptar": [
         "goodnight"
        ]
@@ -161,7 +161,7 @@
        "en": "good night",
        "es": "buenas noches",
        "icono": "iconos/good-night.svg",
-       "pronuncia": "gud náit",
+       "pronuncia": "gud nait",
        "aceptar": [
         "goodnight"
        ]
@@ -710,19 +710,19 @@
        "en": "bike",
        "es": "bicicleta",
        "icono": "iconos/1f6b2.svg",
-       "pronuncia": "báik"
+       "pronuncia": "baik"
       },
       {
        "en": "car",
        "es": "carro",
        "icono": "iconos/1f697.svg",
-       "pronuncia": "car"
+       "pronuncia": "kar"
       },
       {
        "en": "kite",
        "es": "cometa",
        "icono": "iconos/1fa81.svg",
-       "pronuncia": "káit"
+       "pronuncia": "kait"
       }
      ],
      "x": 1410,
@@ -764,13 +764,13 @@
        "en": "bike",
        "es": "bicicleta",
        "icono": "iconos/1f6b2.svg",
-       "pronuncia": "báik"
+       "pronuncia": "baik"
       },
       {
        "en": "car",
        "es": "carro",
        "icono": "iconos/1f697.svg",
-       "pronuncia": "car"
+       "pronuncia": "kar"
       }
      ],
      "x": 1582,
@@ -817,19 +817,19 @@
        "en": "bike",
        "es": "bicicleta",
        "icono": "iconos/1f6b2.svg",
-       "pronuncia": "báik"
+       "pronuncia": "baik"
       },
       {
        "en": "car",
        "es": "carro",
        "icono": "iconos/1f697.svg",
-       "pronuncia": "car"
+       "pronuncia": "kar"
       },
       {
        "en": "kite",
        "es": "cometa",
        "icono": "iconos/1fa81.svg",
-       "pronuncia": "káit"
+       "pronuncia": "kait"
       }
      ],
      "x": 1754,
@@ -863,7 +863,7 @@
        "en": "square",
        "es": "cuadrado",
        "icono": "iconos/square.svg",
-       "pronuncia": "skuér"
+       "pronuncia": "skuer"
       },
       {
        "en": "triangle",
@@ -914,7 +914,7 @@
        "en": "square",
        "es": "cuadrado",
        "icono": "iconos/square.svg",
-       "pronuncia": "skuér"
+       "pronuncia": "skuer"
       },
       {
        "en": "triangle",
@@ -1079,7 +1079,7 @@
          "en": "good night",
          "es": "buenas noches",
          "icono": "iconos/good-night.svg",
-         "pronuncia": "gud náit",
+         "pronuncia": "gud nait",
          "aceptar": [
           "goodnight"
          ]
@@ -1278,7 +1278,7 @@
          "en": "car",
          "es": "carro",
          "icono": "iconos/1f697.svg",
-         "pronuncia": "car"
+         "pronuncia": "kar"
         },
         {
          "en": "ball",
@@ -1290,7 +1290,7 @@
          "en": "bike",
          "es": "bicicleta",
          "icono": "iconos/1f6b2.svg",
-         "pronuncia": "báik"
+         "pronuncia": "baik"
         }
        ],
        "x": 848,
@@ -4454,7 +4454,7 @@
        "en": "clay",
        "es": "arcilla",
        "icono": "iconos/1f9f1.svg",
-       "pronuncia": "clei"
+       "pronuncia": "klei"
       },
       {
        "en": "paint",
@@ -4478,7 +4478,7 @@
        "en": "crayon",
        "es": "crayola",
        "icono": "iconos/1f58d.svg",
-       "pronuncia": "crei-on",
+       "pronuncia": "krei-on",
        "aceptar": [
         "crayons"
        ]
@@ -4518,7 +4518,7 @@
        "en": "clay",
        "es": "arcilla",
        "icono": "iconos/1f9f1.svg",
-       "pronuncia": "clei"
+       "pronuncia": "klei"
       },
       {
        "en": "paint",
@@ -4572,7 +4572,7 @@
        "en": "clay",
        "es": "arcilla",
        "icono": "iconos/1f9f1.svg",
-       "pronuncia": "clei"
+       "pronuncia": "klei"
       },
       {
        "en": "paint",
@@ -4596,7 +4596,7 @@
        "en": "crayon",
        "es": "crayola",
        "icono": "iconos/1f58d.svg",
-       "pronuncia": "crei-on",
+       "pronuncia": "krei-on",
        "aceptar": [
         "crayons"
        ]
@@ -5060,7 +5060,7 @@
         "en": "clay",
         "es": "arcilla",
         "icono": "iconos/1f9f1.svg",
-        "pronuncia": "clei"
+        "pronuncia": "klei"
        },
        "opciones": [
         {
@@ -5073,7 +5073,7 @@
          "en": "clay",
          "es": "arcilla",
          "icono": "iconos/1f9f1.svg",
-         "pronuncia": "clei"
+         "pronuncia": "klei"
         },
         {
          "en": "paper",

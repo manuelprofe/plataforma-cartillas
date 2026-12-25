@@ -197,7 +197,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** saludar y decir el nombre; nombrar partes del cuerpo; seguir órdenes con el cuerpo; decir su juguete o juego favorito.
 - **Vocabulario:** *face, eyes, mouth, nose; head, shoulders, knees, toes* · colores *red, yellow, blue* · formas *circle, triangle, square* · *big, small, round* · números *1‑3* · juguetes *ball, doll, bike, car* · acciones *jump, run, play, push, pull* · parque *swing, see‑saw, playground*.
 - **Expresiones y gramática en uso:** *Hello! Good morning. My name is… I am a boy / a girl. Touch your… Let's play! Be careful! My favorite toy is… Jump three times.*
-- **Rutina de entrada:** *What's the weather like? It's sunny.* · *sunny, rainy, hot, cold* · Miren por la ventana y hagan el gesto del día: brazos arriba para el sol, dedos que bajan para la lluvia, abanico para el calor y abrazo para el frío. · Suena: uáts de uéder láik? its sáni · Quiere decir: ¿Cómo está el clima? Está soleado.
+- **Rutina de entrada:** *What's the weather like? It's sunny.* · *sunny, rainy, hot, cold* · Miren por la ventana y hagan el gesto del día: brazos arriba para el sol, dedos que bajan para la lluvia, abanico para el calor y abrazo para el frío. · Suena: uats de uéder laik? its sáni · Quiere decir: ¿Cómo está el clima? Está soleado.
 - **Para reconocer:** triangle, see-saw.
 - **Gratis para el docente:** [Weather flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/weather-flashcards) · [The hokey cokey](https://learnenglishkids.britishcouncil.org/listen-watch/songs/hokey-cokey)
 - **DBA:** 1, 3, 4.
@@ -212,7 +212,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** decir cómo se siente; preguntar a otro cómo está; seguir instrucciones del salón.
 - **Vocabulario:** *happy, excited, surprised, sad, scared, tired* · colores nuevos *green, orange, purple* (repaso *red, yellow, blue*) · números *4‑5* · *up, down* · materiales *playdough, clay, paint, paper*.
 - **Expresiones y gramática en uso:** *How are you? I am happy. How do you feel today? I feel sad. Are you tired? Yes, I am / No, I'm not.* Órdenes del salón: *Stand up, sit down, color, listen, look.*
-- **Rutina de entrada:** *Where are the shoes? Here!* · *shoes, socks, T-shirt, hat* · Nombre una prenda para que los niños la señalen en un títere o en un dibujo, nunca en la ropa de un compañero, y así nadie queda expuesto. · Suena: uér ar de shus? jíer · Quiere decir: ¿Dónde están los zapatos? ¡Aquí!
+- **Rutina de entrada:** *Where are the shoes? Here!* · *shoes, socks, T-shirt, hat* · Nombre una prenda para que los niños la señalen en un títere o en un dibujo, nunca en la ropa de un compañero, y así nadie queda expuesto. · Suena: uer ar de shus? jíer · Quiere decir: ¿Dónde están los zapatos? ¡Aquí!
 - **Para reconocer:** playdough, clay.
 - **Gratis para el docente:** [Clothes flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/clothes-flashcards) · [If you're happy and you know it](https://learnenglishkids.britishcouncil.org/listen-watch/songs/if-youre-happy-you-know-it)
 - **DBA:** 1, 3.
@@ -227,7 +227,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** nombrar animales y lo que pueden hacer; nombrar partes de la casa y lugares del colegio; decir lo que le gusta; decir lo que ve.
 - **Vocabulario:** animales domésticos *dog, cat, rabbit, fish, turtle, cow, bull, goat, donkey* y salvajes *jaguar, snake, pink dolphin, monkey, parrot, bird* (el MEN pide usar los del entorno: agregar los de Norte de Santander) · *wild, domestic* · naturaleza *tree, leaf, flower, fruit, sea* · casa *living room, kitchen, bedroom, bathroom* · colegio *classroom, patio, office, playground* · *left, right* · acciones *jump, fly, crawl, eat, swim, grow* · números *6‑8*.
 - **Expresiones y gramática en uso:** *A bird can fly. I can't swim. What's that? I like… / I don't like… I see two dogs. Pick up the trash. Throw garbage in the can.*
-- **Rutina de entrada:** *What's this? It's a bus.* · *bus, truck, plane, boat* · Haga el sonido o el movimiento de un vehículo para que los niños lo imiten y digan cuál es. · Suena: uáts dis? its a bas · Quiere decir: ¿Qué es esto? Es un bus.
+- **Rutina de entrada:** *What's this? It's a bus.* · *bus, truck, plane, boat* · Haga el sonido o el movimiento de un vehículo para que los niños lo imiten y digan cuál es. · Suena: uats dis? its a bas · Quiere decir: ¿Qué es esto? Es un bus.
 - **Para reconocer:** wild, domestic, bull, crawl.
 - **Gratis para el docente:** [Transport flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/transport-flashcards) · [Old MacDonald had a farm](https://learnenglishkids.britishcouncil.org/listen-watch/songs/old-macdonald-had-farm)
 - **DBA:** 2, 3.
@@ -242,7 +242,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** presentar a su familia; decir su edad; decir qué quiere ser; nombrar celebraciones; decir el mes de su cumpleaños.
 - **Vocabulario:** familia *grandfather, grandmother, mom, dad, sister, brother* · oficios *teacher, farmer, driver, doctor, nurse, police officer, cook, seller, student* (ver ajuste 2) · celebraciones *birthday, Christmas, music, party, dinner* (agregar las de la región) · meses *January‑December* · números *9‑10*.
 - **Expresiones y gramática en uso:** *This is my mom. How old are you? I am 5 years old. I want to be a doctor. I am a student. My birthday is in November. My family likes Christmas.*
-- **Rutina de entrada:** *Good morning! Good afternoon! Good night!* · *morning, afternoon, evening, night* · Muestre el dibujo del sol que sale, del sol alto o de la luna, para que el grupo conteste con el saludo que corresponde. · Suena: gud mórnin, gud áfternun, gud náit · Quiere decir: ¡Buenos días! ¡Buenas tardes! ¡Buenas noches!
+- **Rutina de entrada:** *Good morning! Good afternoon! Good night!* · *morning, afternoon, evening, night* · Muestre el dibujo del sol que sale, del sol alto o de la luna, para que el grupo conteste con el saludo que corresponde. · Suena: gud mórnin, gud áfternun, gud nait · Quiere decir: ¡Buenos días! ¡Buenas tardes! ¡Buenas noches!
 - **Para reconocer:** seller; los doce meses, solo como canción.
 - **Gratis para el docente:** [Family flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/family-flashcards) · [Hello, hello, hello](https://learnenglishkids.britishcouncil.org/listen-watch/songs/hello-hello-hello)
 - **DBA:** 4, 2.
@@ -271,7 +271,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** contar su rutina de aseo en orden; dar información personal; preguntar *what, who, how old*.
 - **Vocabulario:** repaso del cuerpo y la familia (transición) · rutina *take a shower, brush my teeth, wash my hands, have breakfast, get dressed* · *in the morning, at night, before bedtime* · secuencia *first, then, next, last* · números *1‑20*.
 - **Gramática en uso:** pronombres *I, you, he, she, it, they*; *my, your*; *to be* (*I am, you are, she is*). *I brush my teeth before bedtime. My sister is 8 years old. This is my father.*
-- **Rutina de entrada:** *What day is it today? It's Monday.* · *Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday* · Digan los días con palmadas mientras un niño mueve la ficha en el calendario del salón. · Suena: uát dei is it tudéi? its mándei · Quiere decir: ¿Qué día es hoy? Es lunes.
+- **Rutina de entrada:** *What day is it today? It's Monday.* · *Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday* · Digan los días con palmadas mientras un niño mueve la ficha en el calendario del salón. · Suena: uat dei is it tudéi? its mándei · Quiere decir: ¿Qué día es hoy? Es lunes.
 - **Para reconocer:** before bedtime.
 - **Gratis para el docente:** [Days](https://learnenglishkids.britishcouncil.org/print-make/worksheets/days) · [Brush bus](https://learnenglishkids.britishcouncil.org/listen-watch/songs/brush-bus)
 - **DBA:** 4, 3, 1.
@@ -301,7 +301,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** describir el salón con *there is / there are*; preguntar y decir dónde está algo; dar normas de cuidado.
 - **Vocabulario:** objetos *desk, chair, table, board* · útiles *notebook, book, pencil, colored pencil, eraser, pen, pencil case, paint* · lugares *classroom, office, library, patio, restroom* · cuidado *garbage, garbage can, paper, pick up, throw*; *reduce, reuse, recycle* · números *30‑50*.
 - **Gramática en uso:** *There is / there are*; *in, on, under*; *Is the book under the chair? Yes, it is / No, it's not.* Órdenes *Keep your classroom clean. Raise your hand. Don't throw garbage on the floor.*
-- **Rutina de entrada:** *Where's the book? It's behind the chair.* · *behind, between, next to, in front of* · Un niño pone un útil en algún lugar del salón y el grupo dice dónde quedó. · Suena: uérs de buk? its bijáind de cher · Quiere decir: ¿Dónde está el libro? Está detrás de la silla.
+- **Rutina de entrada:** *Where's the book? It's behind the chair.* · *behind, between, next to, in front of* · Un niño pone un útil en algún lugar del salón y el grupo dice dónde quedó. · Suena: uers de buk? its bijáind de cher · Quiere decir: ¿Dónde está el libro? Está detrás de la silla.
 - **Para reconocer:** garbage can, restroom, reduce, reuse, recycle.
 - **Gratis para el docente:** [Prepositions of place flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/prepositions-place-flashcards) · [Classroom objects flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/classroom-objects-flashcards)
 - **DBA:** 1, 2.
@@ -316,7 +316,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** nombrar objetos de la casa y decir dónde están; dar consejos de ahorro de agua y energía.
 - **Vocabulario:** repaso de partes de la casa (transición) · objetos *lights, tap, TV, radio, fridge, fan, lamp, bed, table, shower, sofa* · verbos *turn on, turn off, save, waste, close* · números *50‑70*.
 - **Gramática en uso:** *There is / there are* (repaso); imperativos. *There is a bed in my bedroom. Turn off the TV. Close the tap. Don't leave the lights on. Save water!*
-- **Rutina de entrada:** *What's the weather like today? It's cloudy and windy.* · *cloudy, windy, sunny, sky, rainbow* · Un niño mira por la ventana y el grupo escoge el dibujo para el tablero del clima. · Suena: uáts de uéder láik tudéi? its cláudi an uíndi · Quiere decir: ¿Cómo está el clima hoy? Está nublado y con viento.
+- **Rutina de entrada:** *What's the weather like today? It's cloudy and windy.* · *cloudy, windy, sunny, sky, rainbow* · Un niño mira por la ventana y el grupo escoge el dibujo para el tablero del clima. · Suena: uats de uéder laik tudéi? its kláudi an uíndi · Quiere decir: ¿Cómo está el clima hoy? Está nublado y con viento.
 - **Para reconocer:** tap, fan, waste.
 - **Gratis para el docente:** [Weather](https://learnenglishkids.britishcouncil.org/print-make/worksheets/weather) · [Let's tidy up](https://learnenglishkids.britishcouncil.org/listen-watch/songs/lets-tidy)
 - **DBA:** 2, 1, 3.
@@ -344,7 +344,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** decir alimentos y deportes que le gustan; describir su dieta; preguntar por gustos.
 - **Vocabulario:** frutas *apple, pear, grapes, mango, plum, guava, banana, passion fruit, blackberry* · verduras *tomato, onion, pepper, beans, cucumber, lettuce, cabbage, carrot* · comidas *rice, soup, meat, chicken, fish, juice, water* · deportes *soccer, swimming, basketball, volleyball, cycling* · *walking, jogging* · números *71‑100*.
 - **Gramática en uso:** presente simple con *I* y *we*; *like / don't like*; *have to / need to*. *I like mangoes. I don't like lettuce. I drink passion fruit juice. We need to eat fruits and vegetables. What is your favorite food? Do you like soccer?*
-- **Rutina de entrada:** *What do you like for breakfast? I like eggs.* · *egg, bread, potato, pineapple, watermelon, lemonade* · Pregunte por lo que les gusta y no por lo que comieron en la casa, para que nadie quede expuesto. · Suena: uát du yu láik for brékfast? ái láik egs · Quiere decir: ¿Qué te gusta desayunar? Me gustan los huevos.
+- **Rutina de entrada:** *What do you like for breakfast? I like eggs.* · *egg, bread, potato, pineapple, watermelon, lemonade* · Pregunte por lo que les gusta y no por lo que comieron en la casa, para que nadie quede expuesto. · Suena: uat du yu laik for brékfast? ai laik egs · Quiere decir: ¿Qué te gusta desayunar? Me gustan los huevos.
 - **Para reconocer:** guava, passion fruit, blackberry, plum, cucumber, lettuce, cabbage, jogging.
 - **Gratis para el docente:** [Food flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/food-flashcards) · [Snack time](https://learnenglishkids.britishcouncil.org/listen-watch/songs/snack-time)
 - **DBA:** 1, 3.
@@ -359,7 +359,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** decir información personal (nombre, edad, de dónde es); decir lo que puede y no puede hacer; nombrar sus derechos.
 - **Vocabulario:** *classmates, teacher, principal, study, do homework* · ocio *go to the park, go to the river, play with friends* · repaso de adjetivos de apariencia · *what, who, where* · derechos *education, protection, love, play, health*.
 - **Gramática en uso:** *can / can't*; preguntas *wh*. *Where are you from? I am from Los Patios. I have the right to education. I can play. I like to play with my toys.*
-- **Rutina de entrada:** *What do you do on Saturday? I ride my bike.* · *weekend, Saturday, Sunday, draw, sing, ride a bike* · Un niño hace la mímica de algo que le gusta y el grupo la adivina en inglés. · Suena: uát du yu du on sáturdei? ái ráid mái báik · Quiere decir: ¿Qué haces el sábado? Monto en bicicleta.
+- **Rutina de entrada:** *What do you do on Saturday? I ride my bike.* · *weekend, Saturday, Sunday, draw, sing, ride a bike* · Un niño hace la mímica de algo que le gusta y el grupo la adivina en inglés. · Suena: uat du yu du on sáturdei? ai raid mai baik · Quiere decir: ¿Qué haces el sábado? Monto en bicicleta.
 - **Para reconocer:** principal, education, protection, health.
 - **Gratis para el docente:** [Free time activities flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/free-time-activities-flashcards) · [Can I play with you?](https://learnenglishkids.britishcouncil.org/listen-watch/songs/can-i-play-you)
 - **DBA:** 3, 1.
@@ -374,7 +374,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** describir animales (tamaño, dónde viven, qué pueden hacer); dar instrucciones de cuidado.
 - **Vocabulario:** animales *cat, dog, bird, parrot, iguana, bee, fish, cow, bat, tiger, lion, giraffe* (más los de la región) · *wild, domestic, water, land* · hábitats *forest, sea, river, savannah, house* · verbos *fly, jump, run, swim, hunt, protect* · *fast, slow, big, small, endangered*.
 - **Gramática en uso:** *can / can't* (repaso), presente simple con *they* y *should / shouldn't*: *Can a fish swim? Yes, it can. Parrots live in the forest. They shouldn't live in houses. Take care of animals.*
-- **Rutina de entrada:** *Does it have a tail? Yes, it does.* · *tail, sheep, crocodile, shark, penguin, zebra* · Juegue a la adivinanza del día: tres pistas, un animal y todos lo imitan cuando lo descubren. · Suena: das it jav a téil? yes, it das · Quiere decir: ¿Tiene cola? Sí, tiene.
+- **Rutina de entrada:** *Does it have a tail? Yes, it does.* · *tail, sheep, crocodile, shark, penguin, zebra* · Juegue a la adivinanza del día: tres pistas, un animal y todos lo imitan cuando lo descubren. · Suena: das it jav a teil? yes, it das · Quiere decir: ¿Tiene cola? Sí, tiene.
 - **Para reconocer:** savannah, hunt, endangered, wild, domestic.
 - **Gratis para el docente:** [Animal body parts flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/animal-body-parts-flashcards) · [Can a flea climb a tree?](https://learnenglishkids.britishcouncil.org/listen-watch/songs/can-flea-climb-tree)
 - **DBA:** 1, 2.
@@ -389,7 +389,7 @@ Todo es oral y visual; no se exige leer ni escribir (MEN, 2016b, pp. 30, 45).
 - **Funciones:** nombrar celebraciones; decir fechas; describir lo que otros están haciendo.
 - **Vocabulario:** celebraciones de Colombia *Christmas, New Year, Holy Week, carnival, festival* (agregar las de la región) · *candles, kite, cake, food, music, dance, parade, costume* · meses y fechas · *when*.
 - **Gramática en uso:** presente continuo; preguntas con *do / does*; *in / on* para fechas. *They are dancing. She is flying a kite. When is your birthday? It's on June 30th. Do you fly kites in August? Yes, we do.*
-- **Rutina de entrada:** *What is she wearing? She's wearing boots.* · *boots, hat, jacket, jeans, shorts* · Vistan un muñeco de papel para una fiesta de la región y digan qué lleva puesto. · Suena: uát is shi uérin? shis uérin buts · Quiere decir: ¿Qué lleva puesto ella? Lleva botas.
+- **Rutina de entrada:** *What is she wearing? She's wearing boots.* · *boots, hat, jacket, jeans, shorts* · Vistan un muñeco de papel para una fiesta de la región y digan qué lleva puesto. · Suena: uat is shi uérin? shis uérin buts · Quiere decir: ¿Qué lleva puesto ella? Lleva botas.
 - **Para reconocer:** Holy Week, carnival, parade, candles.
 - **Gratis para el docente:** [International festivals flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/international-festivals-flashcards) · [Clothes](https://learnenglishkids.britishcouncil.org/print-make/worksheets/clothes)
 - **DBA:** 4, 1.
@@ -418,7 +418,7 @@ Aquí empieza la lectura de textos cortos con apoyo de imagen.
 - **Funciones:** decir cómo se siente y qué le duele; describir síntomas; dar consejos sencillos.
 - **Vocabulario:** repaso del cuerpo (1.°) y hábitos sanos (2.°) · *cold, flu, fever, cough, headache, stomachache, sore throat, dengue, zika* (muy pertinentes en Norte de Santander) · *sick, tired* · números *100‑1000*.
 - **Gramática en uso:** *should / shouldn't*; *a / an*; *I have a…* *I'm sick. I have a headache and a fever. You should wash your hands. You shouldn't eat with dirty hands.*
-- **Rutina de entrada:** *What's the matter? I have a toothache.* · *fine, matter, toothache, earache, temperature, dentist* · Un niño saca una tarjeta y la actúa mientras otro le pregunta; se usan tarjetas y nunca las enfermedades reales de los niños. · Suena: uáts de máter? ái jav a túzeik · Quiere decir: ¿Qué te pasa? Me duele una muela.
+- **Rutina de entrada:** *What's the matter? I have a toothache.* · *fine, matter, toothache, earache, temperature, dentist* · Un niño saca una tarjeta y la actúa mientras otro le pregunta; se usan tarjetas y nunca las enfermedades reales de los niños. · Suena: uats de máter? ai jav a túzeik · Quiere decir: ¿Qué te pasa? Me duele una muela.
 - **Para reconocer:** flu, fever, sore throat, dengue, zika.
 - **Gratis para el docente:** [Health flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/health-flashcards) · [Tooth family](https://learnenglishkids.britishcouncil.org/listen-watch/songs/tooth-family)
 - **DBA:** 1, 4.
@@ -433,7 +433,7 @@ Aquí empieza la lectura de textos cortos con apoyo de imagen.
 - **Funciones:** decir sus deberes en casa, colegio y comunidad; preguntar y decir la hora; preguntar qué hace alguien y a qué hora.
 - **Vocabulario:** *duties, responsibilities* · normas *raise your hand, do your homework, respect others, tell the truth, don't litter* · la hora en punto *seven o'clock* · *responsible, careful, nice, respectful, honest*.
 - **Gramática en uso:** *our, their*; preguntas en presente *What do you do at 7 o'clock? Where do you study? When do you do homework?* *I have the right to education, but I have the responsibility to do my homework.*
-- **Rutina de entrada:** *What day is it today? It's Thursday. We have music.* · *lesson, music, art, English, sports, Thursday* · Una pareja arma en el tablero el horario del día con tarjetas y lo lee en voz alta. · Suena: uát dei is it tudéi? its zérsdei, uí jav miúsik · Quiere decir: ¿Qué día es hoy? Es jueves. Tenemos música.
+- **Rutina de entrada:** *What day is it today? It's Thursday. We have music.* · *lesson, music, art, English, sports, Thursday* · Una pareja arma en el tablero el horario del día con tarjetas y lo lee en voz alta. · Suena: uat dei is it tudéi? its zérsdei, ui jav miúsik · Quiere decir: ¿Qué día es hoy? Es jueves. Tenemos música.
 - **Para reconocer:** duties, responsibilities, responsible, respectful, honest.
 - **Gratis para el docente:** [School subjects flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/school-subjects-flashcards) · [Do your best](https://learnenglishkids.britishcouncil.org/listen-watch/songs/do-your-best)
 - **DBA:** 3, 2.
@@ -448,7 +448,7 @@ Aquí empieza la lectura de textos cortos con apoyo de imagen.
 - **Funciones:** describir su barrio; decir causas y consecuencias con imágenes; dar advertencias.
 - **Vocabulario:** repaso de animales y hábitats (2.°) · *park, river, tree, street, school, church, market* · acciones negativas *littering, polluting, cutting trees, using plastic* · positivas *recycling, reusing, cleaning, planting trees*.
 - **Gramática en uso:** presente simple; *There is / there are* (repaso); *have to / must*; imperativos de advertencia. *This is my neighborhood. There is a park and a river. People litter. Animals die because they eat plastic. Don't use plastic. We must recycle.*
-- **Rutina de entrada:** *How do you go to school? I walk.* · *walk, bus, bike, truck, bus stop, supermarket* · Hagan con palitos un gráfico de las respuestas y léanlo en inglés: Ten children walk. · Suena: jáu du yu gou tu skul? ái uók · Quiere decir: ¿Cómo vas al colegio? Voy a pie.
+- **Rutina de entrada:** *How do you go to school? I walk.* · *walk, bus, bike, truck, bus stop, supermarket* · Hagan con palitos un gráfico de las respuestas y léanlo en inglés: Ten children walk. · Suena: jau du yu gou tu skul? ai uok · Quiere decir: ¿Cómo vas al colegio? Voy a pie.
 - **Para reconocer:** littering, polluting, reusing, church.
 - **Gratis para el docente:** [Transport flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/transport-flashcards) · [Stop! Look! Listen! Think!](https://learnenglishkids.britishcouncil.org/listen-watch/songs/stop-look-listen-think)
 - **DBA:** 4, 1.
@@ -463,7 +463,7 @@ Aquí empieza la lectura de textos cortos con apoyo de imagen.
 - **Funciones:** nombrar aparatos y para qué los usa; decir con qué frecuencia; dar una opinión sencilla.
 - **Vocabulario:** repaso de objetos de la casa (1.°) · *TV, computer, tablet, cell phone, earphones, video game* · *watch TV, listen to music, play video games, do homework, search for information* · *every day, once a day, twice a day, two hours a day* · *never, sometimes, often, always*.
 - **Gramática en uso:** *How often…?*; adverbios de frecuencia; *to* + verbo para propósito y *can* de posibilidad: *I use a tablet to do my homework. I watch TV two hours every day. Screens can be bad for your eyes.*
-- **Rutina de entrada:** *How often do you draw? I always draw on Sunday.* · *draw, skate, play the guitar, fishing, comic, take a photo* · Cada niño dice algo que le gusta hacer sin pantalla y el grupo lo imita. · Suena: jáu ófen du yu dro? ái ólueis dro on sándei · Quiere decir: ¿Cada cuánto dibujas? Siempre dibujo el domingo.
+- **Rutina de entrada:** *How often do you draw? I always draw on Sunday.* · *draw, skate, play the guitar, fishing, comic, take a photo* · Cada niño dice algo que le gusta hacer sin pantalla y el grupo lo imita. · Suena: jau ófen du yu dro? ai ólueis dro on sándei · Quiere decir: ¿Cada cuánto dibujas? Siempre dibujo el domingo.
 - **Para reconocer:** earphones, search for information.
 - **Gratis para el docente:** [Technology flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/technology-flashcards) · [Digital citizenship](https://learnenglishkids.britishcouncil.org/print-make/worksheets/digital-citizenship)
 - **DBA:** 3, 2, 1.
@@ -492,7 +492,7 @@ Ruta de **proyectos** (MEN, 2016b).
 - **Funciones:** explicar causas y efectos; recomendar; deletrear palabras.
 - **Vocabulario:** repaso de alimentos sanos (2.°) y causa‑consecuencia (3.°) · *sugar, salt, fat, candy, fast food, sausage, soda, fried food, caffeine* · *headache, obesity, diabetes, heart problems* · el alfabeto y el deletreo *How do you spell…?*
 - **Gramática en uso:** *must, should, have to*; conectores *and, but, because*. *Sugar is bad for your health because it can cause diabetes. You must not drink too many sodas. You should eat more fruit.*
-- **Rutina de entrada:** *Would you like some cheese? Yes, please. No, thank you.* · *cheese, sandwich, pasta, potato, bowl, cup, bottle* · Jueguen a la tienda con empaques vacíos: uno ofrece y el otro acepta o rechaza con cortesía. · Suena: uúd yu láik sam chiis? yes, plis; nou, zénkiu · Quiere decir: ¿Quieres queso? Sí, por favor. No, gracias.
+- **Rutina de entrada:** *Would you like some cheese? Yes, please. No, thank you.* · *cheese, sandwich, pasta, potato, bowl, cup, bottle* · Jueguen a la tienda con empaques vacíos: uno ofrece y el otro acepta o rechaza con cortesía. · Suena: uud yu laik sam chiis? yes, plis; nou, zánkiu · Quiere decir: ¿Quieres queso? Sí, por favor. No, gracias.
 - **Para reconocer:** caffeine, obesity, diabetes, heart problems, fried food.
 - **Gratis para el docente:** [Cooking flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/cooking-flashcards) · [Food flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/food-flashcards)
 - **DBA:** 1, 2.
@@ -507,7 +507,7 @@ Ruta de **proyectos** (MEN, 2016b).
 - **Funciones:** dar y pedir opinión; estar de acuerdo o no; pedir disculpas; describir personalidad.
 - **Vocabulario:** apariencia *tall, short, slim, curly, straight* (ver ajuste 1) · personalidad *nice, clever, friendly, outgoing, shy, hardworking, easygoing* · cortesía *please, thank you, excuse me, sorry, May I have…?*
 - **Gramática en uso:** preguntas *What do you think about…? What is he like?*; *I think that…, In my opinion…, I agree / I disagree*. *Luis is nice and clever. I think she is a very good friend. Sorry, I think this is mine.*
-- **Rutina de entrada:** *Who is it? She's wearing a green sweater and she's funny.* · *sweater, scarf, coat, young, old, funny, kind* · Jueguen a adivinar quién es con personajes de un cuento, nunca con un compañero. · Suena: jú is it? shis uérin a grin suéter an shis fáni · Quiere decir: ¿Quién es? Lleva un suéter verde y es divertida.
+- **Rutina de entrada:** *Who is it? She's wearing a green sweater and she's funny.* · *sweater, scarf, coat, young, old, funny, kind* · Jueguen a adivinar quién es con personajes de un cuento, nunca con un compañero. · Suena: ju is it? shis uérin a grin suéter an shis fáni · Quiere decir: ¿Quién es? Lleva un suéter verde y es divertida.
 - **Para reconocer:** outgoing, easygoing, hardworking, shy, slim.
 - **Gratis para el docente:** [Describing flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/describing-flashcards) · [Friends](https://learnenglishkids.britishcouncil.org/print-make/worksheets/friends)
 - **DBA:** 3, 4.
@@ -522,7 +522,7 @@ Ruta de **proyectos** (MEN, 2016b).
 - **Funciones:** comparar; proponer soluciones; expresar preocupación.
 - **Vocabulario:** repaso de consumo sostenible (1.°) y medio ambiente (3.°) · *habitat, ecosystem, plants, clouds, pollution, smog, ozone layer* · *worried, scared, disappointed, hopeful*.
 - **Gramática en uso:** comparativos de una sílaba (*bigger, cleaner than*); *should / shouldn't*; *Let's…*; oraciones con *when*. *This river is cleaner than that one. Let's reuse plastic bottles. We should close the tap when we brush our teeth. I am worried about the animals.*
-- **Rutina de entrada:** *What can you see? I can see a lake and a waterfall.* · *lake, waterfall, field, island, rock, countryside, sky* · Miren una foto o un dibujo de un lugar de la región y nombren lo que ven. · Suena: uát can yu si? ái can si a léik an a uóterfol · Quiere decir: ¿Qué ves? Veo un lago y una cascada.
+- **Rutina de entrada:** *What can you see? I can see a lake and a waterfall.* · *lake, waterfall, field, island, rock, countryside, sky* · Miren una foto o un dibujo de un lugar de la región y nombren lo que ven. · Suena: uat kan yu si? ai kan si a leik an a uóterfol · Quiere decir: ¿Qué ves? Veo un lago y una cascada.
 - **Para reconocer:** habitat, ecosystem, smog, ozone layer, disappointed, hopeful.
 - **Gratis para el docente:** [Nature flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/nature-flashcards) · [It's up to me and you!](https://learnenglishkids.britishcouncil.org/listen-watch/songs/its-me-you)
 - **DBA:** 4, 3.
@@ -537,7 +537,7 @@ Ruta de **proyectos** (MEN, 2016b).
 - **Funciones:** describir lo que la gente está haciendo; decir causas y consecuencias; dar opinión sobre acciones de otros.
 - **Vocabulario:** repaso de causa‑consecuencia · *sweep, clean, dust, throw away, study* · *global village, connection, affect, neighbor, community*.
 - **Gramática en uso:** presente continuo afirmativo, negativo y pregunta; conectores *and, but, because*. *What are you doing? I am sweeping the classroom. This man is cleaning the river. My garbage affects my neighbors.*
-- **Rutina de entrada:** *What are they doing? They're shopping.* · *shopping, cooking, painting, skating, sailing, helping* · Hagan mímica por equipos: uno actúa, otro pregunta y otro contesta. · Suena: uát ar dei dúin? der shópin · Quiere decir: ¿Qué están haciendo? Están haciendo compras.
+- **Rutina de entrada:** *What are they doing? They're shopping.* · *shopping, cooking, painting, skating, sailing, helping* · Hagan mímica por equipos: uno actúa, otro pregunta y otro contesta. · Suena: uat ar dei dúin? der shópin · Quiere decir: ¿Qué están haciendo? Están haciendo compras.
 - **Para reconocer:** global village, connection, affect, community, sweep, dust.
 - **Gratis para el docente:** [Chores flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/chores-flashcards) · [One small world](https://learnenglishkids.britishcouncil.org/listen-watch/songs/one-small-world)
 - **DBA:** 2, 4, 1.
@@ -566,7 +566,7 @@ Ruta de **proyectos**.
 - **Funciones:** describir su rutina y pasatiempos; decir la hora completa; poner límites y pedir disculpas.
 - **Vocabulario:** repaso de la hora en punto (3.°) y del cuerpo · rutina *wake up, have a bath, brush my teeth, tidy my room, go to the park* · la hora *half past, a quarter past, a quarter to* · relaciones *uncle, aunt, cousin, best friend* · límites *Stop it! I don't like it. I'm sorry. Excuse me.*
 - **Gramática en uso:** pronombres posesivos *mine, yours, his, hers, ours, theirs*; preguntas *what, where, who*; adverbios de frecuencia y *have to* (repaso). *What time do you wake up? I always wake up at half past six. We have to wash our hands before we eat. This is mine. Stop it, I don't like it.*
-- **Rutina de entrada:** *What's the date today? It's Thursday, March 4th.* · *date, week, month, first, second, third* · Un niño escribe la fecha en el tablero y el grupo la dice completa. · Suena: uáts de déit tudéi? its zérsdei, march forz · Quiere decir: ¿Qué fecha es hoy? Es jueves 4 de marzo.
+- **Rutina de entrada:** *What's the date today? It's Thursday, March 4th.* · *date, week, month, first, second, third* · Un niño escribe la fecha en el tablero y el grupo la dice completa. · Suena: uats de deit tudéi? its zérsdei, march forz · Quiere decir: ¿Qué fecha es hoy? Es jueves 4 de marzo.
 - **Gratis para el docente:** [Time flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/time-flashcards) · [Daily routines flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/daily-routines-flashcards)
 - **DBA:** 3, 2.
 - **Desempeños:** *saber* reconoce la hora y vocabulario de rutinas; *saber hacer* describe su rutina con horas y dice un límite con respeto; *saber ser* se respeta a sí mismo y a los demás.
@@ -580,7 +580,7 @@ Ruta de **proyectos**.
 - **Funciones:** describir personas con respeto; rechazar el maltrato; pedir disculpas; dar opinión.
 - **Vocabulario:** repaso de descripciones (4.°) · sinónimos y contrarios *pretty = beautiful, thin = slim, clever = smart, kind / rude, polite / impolite* · rechazo *Stop it! Cut it out. That's not funny. That's bullying.* · disculpa *It was not my intention. Sorry if I offended you. You are right, sorry.*
 - **Gramática en uso:** plurales irregulares *man / men, woman / women, child / children*; presente simple (repaso). *In my opinion, that was not funny. Hey Marcela, that's not funny.*
-- **Rutina de entrada:** *I don't understand. Can you say it again, please?* · *understand, mistake, question, answer, example, again* · Diga a propósito una frase larga para que el grupo practique cómo pedir ayuda sin pena. · Suena: ái dóunt anderstánd, can yu séi it aguén, plis? · Quiere decir: No entiendo. ¿Lo puede repetir, por favor?
+- **Rutina de entrada:** *I don't understand. Can you say it again, please?* · *understand, mistake, question, answer, example, again* · Diga a propósito una frase larga para que el grupo practique cómo pedir ayuda sin pena. · Suena: ai dount anderstánd, kan yu sei it aguén, plis? · Quiere decir: No entiendo. ¿Lo puede repetir, por favor?
 - **Para reconocer:** rude, polite, impolite, bullying, intention.
 - **Gratis para el docente:** [Classroom language flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/classroom-language-flashcards) · [Quiet, please](https://learnenglishkids.britishcouncil.org/listen-watch/songs/quiet-please)
 - **DBA:** 3, 4.
@@ -595,7 +595,7 @@ Ruta de **proyectos**.
 - **Funciones:** comparar lugares y comunidades; hablar de pasatiempos; dar opiniones.
 - **Vocabulario:** *city, country, town, urban, rural, tourist* · *big, small, clean, dirty, old, modern, quiet, noisy* · *culture, religion, gender* · pasatiempos *What do you do in your free time?*
 - **Gramática en uso:** comparativos y superlativos, también de dos sílabas e irregulares (*better, the best, the worst*). *Cúcuta is bigger than Los Patios. The country is quieter than the city. It is the most modern building in town.*
-- **Rutina de entrada:** *Where's the station? It's opposite the park.* · *opposite, near, above, below, station, bus stop, map* · Con un plano sencillo del barrio dibujado en el tablero, uno pregunta y otro guía. · Suena: uérs de stéishon? its óposit de park · Quiere decir: ¿Dónde está la estación? Está frente al parque.
+- **Rutina de entrada:** *Where's the station? It's opposite the park.* · *opposite, near, above, below, station, bus stop, map* · Con un plano sencillo del barrio dibujado en el tablero, uno pregunta y otro guía. · Suena: uers de stéishon? its óposit de park · Quiere decir: ¿Dónde está la estación? Está frente al parque.
 - **Para reconocer:** urban, rural, tourist, religion, gender.
 - **Gratis para el docente:** [Directions flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/directions-flashcards) · [Places flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/places-flashcards)
 - **DBA:** 4, 3.
@@ -610,7 +610,7 @@ Ruta de **proyectos**.
 - **Funciones:** narrar un hecho pasado; contar cómo era antes; decir preferencias de medios.
 - **Vocabulario:** repaso de *first, then, next, last* (1.°) y tecnología (3.°) · medios *TV, radio, newspaper, news, documentary, cartoon* · para narrar *One day…, When I was younger…, Then…, Finally…*
 - **Gramática en uso:** pasado simple de verbos regulares; *used to*; preguntas con *did*. *What did you do last Saturday? I walked around the park. My grandparents did not have computers; they listened to the radio.*
-- **Rutina de entrada:** *What did you do yesterday? I played with my cousin.* · *yesterday, week, weekend, trip, movie, picnic* · Cada niño dice dos cosas, una cierta y una inventada, y el grupo adivina cuál pasó de verdad. · Suena: uát did yu du yésterdei? ái pléid uíz mái cásin · Quiere decir: ¿Qué hiciste ayer? Jugué con mi primo.
+- **Rutina de entrada:** *What did you do yesterday? I played with my cousin.* · *yesterday, week, weekend, trip, movie, picnic* · Cada niño dice dos cosas, una cierta y una inventada, y el grupo adivina cuál pasó de verdad. · Suena: uat did yu du yésterdei? ai pleid uiz mai kásin · Quiere decir: ¿Qué hiciste ayer? Jugué con mi primo.
 - **Para reconocer:** documentary.
 - **Gratis para el docente:** [Yesterday](https://learnenglishkids.britishcouncil.org/print-make/worksheets/yesterday) · [Holidays flashcards](https://learnenglishkids.britishcouncil.org/print-make/flashcards/holidays-flashcards)
 - **DBA:** 1, 2, 4.

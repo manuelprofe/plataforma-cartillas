@@ -27,6 +27,7 @@ for (const c of readdirSync('public/cartillas').sort()) {
       const puestos = items.map((b) => b.respuesta);
       if (Math.max(...puestos.map((p) => puestos.filter((q) => q === p).length)) > items.length / 2) falla(`${c}/${m.tema}`, `la respuesta cae casi siempre en el mismo puesto (${puestos.join(', ')})`);
       const clave = m.bloques.find((b) => b.tipo === 'clave')?.texto ?? '';
+      if (puestos.length === 6 && puestos.slice(0, 3).join() === puestos.slice(3).join()) falla(`${c}/${m.tema}`, `el orden de las respuestas se repite y se adivina (${puestos.join(', ')})`);
       if (!clave.startsWith(`${puestos.join(', ')}.`)) falla(`${c}/${m.tema}`, `la clave no coincide: ${clave.slice(0, 24)}`);
       for (const b of items) {
         preguntas++;

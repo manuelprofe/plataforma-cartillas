@@ -17,7 +17,7 @@ import sys
 from math import cos, pi, sin
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 import dibujos_artistica as da
 from dibujos_artistica import D, POSES, RAIZ, T, C, G, L, P, R, estrella, flecha, n, nino
@@ -47,18 +47,36 @@ def I(nombre, x, y, s=36, blanco=True):
     return G(f"translate({n(x)} {n(y)}) scale({n(s / 36)})", W(f) if blanco else f)
 
 
-def O(nombre, x, y, s=36):
-    """Un dibujo de línea de public/fichas/dibujos, recortado y centrado en un cuadro de lado s."""
-    r = next(p for p in (RAIZ / f"public/fichas/dibujos/{c}/{nombre}.webp" for c in ("objetos", "materiales")) if p.exists())
-    im = Image.open(r).convert("L")
-    im = im.crop(ImageChops.invert(im).point(lambda v: 255 if v > 24 else 0).getbbox())
-    k = s / max(im.size)
+_DIBUJOS = {}
+
+
+def recorte(nombre):
+    """El dibujo de línea, recortado y con lo de afuera transparente: por dentro queda blanco y tapa lo que tenga detrás."""
+    if nombre not in _DIBUJOS:
+        r = next(p for p in (RAIZ / f"public/fichas/dibujos/{c}/{nombre}.webp" for c in ("objetos", "materiales")) if p.exists())
+        im = ImageOps.expand(Image.open(r).convert("L"), 6, 255)
+        im = im.crop(ImageChops.invert(im).point(lambda v: 255 if v > 24 else 0).getbbox())
+        borde = ImageOps.expand(im.point(lambda v: 255 if v > 150 else 0), 1, 255)
+        ImageDraw.floodfill(borde, (0, 0), 128)
+        fuera = borde.crop((1, 1, borde.width - 1, borde.height - 1)).point(lambda v: 255 if v == 128 else 0)
+        alfa = ImageChops.lighter(ImageChops.invert(fuera), ImageChops.invert(im))  # el borde suave de la línea se conserva
+        _DIBUJOS[nombre] = Image.merge("LA", (im, alfa))
+    return _DIBUJOS[nombre]
+
+
+def O(nombre, x, y, s=36, espejo=False, alto=None):
+    """Un dibujo de línea de public/fichas/dibujos centrado en un cuadro de lado s; con alto=h mide h y se apoya en y."""
+    im = recorte(nombre)
+    if espejo:
+        im = ImageOps.mirror(im)
+    k = alto / im.height if alto else s / max(im.size)
     a, h = im.width * k, im.height * k
-    im.thumbnail((min(480, round(s * 7)),) * 2)
+    px, py = (x - a / 2, y - h) if alto else (x + (s - a) / 2, y + (s - h) / 2)
+    im = im.copy()
+    im.thumbnail((min(480, round(max(a, h) * 7)),) * 2, Image.LANCZOS)
     b = io.BytesIO()
-    im.save(b, "WEBP", quality=72, method=6)
-    return (f'<image x="{n(x + (s - a) / 2)}" y="{n(y + (s - h) / 2)}" width="{n(a)}" height="{n(h)}" style="mix-blend-mode:multiply" '
-            f'href="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"/>')
+    im.convert("RGBA").save(b, "WEBP", quality=72, method=6)
+    return f'<image x="{n(px)}" y="{n(py)}" width="{n(a)}" height="{n(h)}" href="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"/>'
 
 
 def t(x, y, texto, s=7, ancla="m", c=T):

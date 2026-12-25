@@ -77,7 +77,7 @@ try {
     comprobar((await p.locator('.plan-membrete img').count()) >= 1, `${ancho}: el planeador muestra el escudo del colegio`);
     const fondo = await p.locator('.plan-clase thead th').first().evaluate((e) => getComputedStyle(e).backgroundColor).catch(() => '');
     comprobar(ancho < 720 || fondo === 'rgb(11, 110, 79)', `${ancho}: la tabla lleva el color del colegio (${fondo || 'oculta en celular'})`);
-    comprobar((await p.locator('.plan-pie th', { hasText: 'Firma del docente' }).count()) >= 1 && (await p.locator('.plan-pie th', { hasText: 'Adaptaciones' }).count()) >= 1, `${ancho}: el pie trae adaptaciones y firma`);
+    comprobar((await p.locator('.plan-pie th', { hasText: 'Firma del docente' }).count()) >= 1 && (await p.locator('.plan-pie th', { hasText: /Adaptaciones|Para que todos participen/ }).count()) >= 1, `${ancho}: el pie trae adaptaciones y firma`);
     comprobar((await p.locator('td[data-etiqueta="Sin proyector"]').count()) > 3, `${ancho}: columna Sin proyector`);
     comprobar(await sinDesborde(p), `${ancho}: planeador sin desborde`);
     await p.screenshot({ path: `${CAPTURAS}/planeador-colegio-${ancho}.png` });

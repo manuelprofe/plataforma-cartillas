@@ -49,7 +49,7 @@
 /* Imágenes y palabras */
 .mat-visual { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1); }
 .mat-visual img { max-width: 100%; height: auto; display: block; }
-.mat-estrellas { width: 60px; height: auto; }
+.mat-estrellas { width: 96px; max-width: 100%; height: auto; }
 
 .mat-palabras { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--e-3); }
 .mat-palabra { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--e-1); min-height: var(--toque); padding: var(--e-3) var(--e-2); background: var(--a-superficie); border: 1px solid var(--a-linea); border-radius: var(--r-tarjeta); font: inherit; color: inherit; text-align: center; cursor: pointer; }
@@ -71,7 +71,7 @@ div.mat-palabra { cursor: default; }
 .mat-imagenes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--e-2); }
 .mat-celda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1); min-height: 88px; padding: var(--e-2); background: var(--a-superficie); border: 1px solid var(--a-linea); border-radius: var(--r-control); font-size: var(--t-meta); color: var(--a-texto-2); }
 .mat-imagenes--recortable .mat-celda { border-style: dashed; }
-.mat-lienzo { display: block; width: 100%; height: auto; background: #fff; border-radius: var(--r-tarjeta); }
+.mat-lienzo { display: block; width: 100%; height: auto; padding: var(--e-2); background: #fff; border-radius: var(--r-tarjeta); }
 
 /* Prueba */
 .mat-items { display: flex; flex-direction: column; gap: var(--e-3); }
@@ -83,7 +83,7 @@ div.mat-palabra { cursor: default; }
 .mat-item__opciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--e-2); }
 .mat-item__opciones li { display: grid; place-items: center; align-content: center; gap: var(--e-1); min-height: 72px; padding: var(--e-2); border: 1px solid var(--a-linea); border-radius: var(--r-control); }
 .mat-item__opciones .mat-visual img { width: 40px; }
-.mat-item__opciones .mat-estrellas { width: 44px; }
+.mat-item__opciones .mat-estrellas { width: 76px; }
 .mat-item__texto { font: 400 17px / 1.25 var(--f-nino); color: var(--a-texto); text-align: center; overflow-wrap: anywhere; }
 .mat-item__texto--solo { font-size: 20px; }
 .mat-item__leer { font: 400 32px / 1.1 var(--f-nino); color: var(--a-tinta); }
@@ -154,14 +154,14 @@ a.mat-chip:hover { background: var(--a-hundido); }
   .mat-casillas td { width: 28mm; }
 
   .mat-consigna { background: none; border: 0.3mm solid #000; border-radius: 2mm; padding: 2mm 3mm; gap: 3mm; break-inside: avoid; }
-  .mat-consigna p { font: 600 12pt / 1.2 var(--f-marca); }
+  .mat-consigna p { font: 400 14.5pt / 1.2 var(--f-nino); text-wrap: balance; }
   .mat-consigna__iconos img { width: 9mm; height: 9mm; }
 
   .mat-palabras { grid-template-columns: repeat(5, 1fr); gap: 2mm; }
   .mat-palabra { border: 0.3mm solid #000; border-radius: 2mm; padding: 2mm; break-inside: avoid; }
   .mat-palabra:not(.mat-palabra--lamina) .mat-visual { flex-direction: row; gap: 1mm; }
   .mat-palabra .mat-visual img { width: 11mm; height: 11mm; }
-  .mat-palabra:not(.mat-palabra--lamina) .mat-estrellas { width: 11mm; }
+  .mat-palabra:not(.mat-palabra--lamina) .mat-estrellas { width: 18mm; }
   .mat-palabra { padding: 1.5mm; gap: 0; }
   .mat-palabra__en { font: 600 11pt var(--f-marca); color: #000; }
   .mat-palabra__suena, .mat-palabra__es { font-size: 8pt; color: #000; }
@@ -170,23 +170,26 @@ a.mat-chip:hover { background: var(--a-hundido); }
   .mat-palabra--lamina { border: 0; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8mm; padding: 0; min-height: 0; }
   .mat-palabra--lamina .mat-visual { flex-direction: row; gap: 6mm; }
   .mat-palabra--lamina .mat-visual img { width: 42mm; height: 42mm; }
-  .mat-palabra--lamina .mat-estrellas { width: 34mm; }
-  .mat-palabra--lamina .mat-palabra__en { font-size: 38pt; line-height: 1.1; flex-basis: 100%; }
+  .mat-palabra--lamina .mat-estrellas { width: 56mm; }
+  .mat-palabra--lamina .mat-palabra__en { font: 400 40pt / 1.1 var(--f-nino); flex-basis: 100%; }
   .mat-palabra--lamina .mat-palabra__suena { font-size: 14pt; flex-basis: 100%; }
 
   .mat-imagenes-grupo { display: flex; gap: 6mm; align-items: flex-start; }
   .mat-imagenes-grupo > .mat-imagenes { flex: 1; }
   .mat-imagenes__tit { font: 600 9pt var(--f-texto); margin-bottom: 1mm; }
   .mat-imagenes ul { gap: 1.5mm; }
-  .mat-celda { border: 0.3mm solid #000; border-radius: 1.5mm; min-height: 0; padding: 1mm; font-size: 8pt; color: #000; break-inside: avoid; }
+  .mat-celda { border: 0.3mm solid #000; border-radius: 1.5mm; min-height: 0; padding: 1mm; font: 400 11.5pt / 1.1 var(--f-nino); color: #000; break-inside: avoid; }
   .mat-celda .mat-visual img { width: 17mm; height: 17mm; }
-  .mat-celda .mat-estrellas { width: 15mm; }
+  .mat-celda .mat-estrellas { width: 22mm; }
   .mat-imagenes:not(.mat-imagenes--recortable) .mat-celda { min-height: 28mm; }
   .mat-imp--media-carta .mat-imagenes:not(.mat-imagenes--recortable):not(.mat-imagenes-grupo *) .mat-celda { min-height: 36mm; }
   .mat-imp--media-carta .mat-imagenes:not(.mat-imagenes--recortable):not(.mat-imagenes-grupo *) .mat-celda .mat-visual img { width: 26mm; height: 26mm; }
-  .mat-imp--media-carta .mat-imagenes:not(.mat-imagenes--recortable):not(.mat-imagenes-grupo *) .mat-celda .mat-estrellas { width: 20mm; }
+  .mat-imp--media-carta .mat-imagenes:not(.mat-imagenes--recortable):not(.mat-imagenes-grupo *) .mat-celda .mat-estrellas { width: 30mm; }
+  /* Tres filas en media hoja: más bajas, para que la última no quede debajo del pie. */
+  .mat-imp--media-carta .mat-imagenes--tres-filas:not(.mat-imagenes--recortable):not(.mat-imagenes-grupo *) .mat-celda { min-height: 29mm; }
+  .mat-imp--media-carta .mat-imagenes--tres-filas:not(.mat-imagenes--recortable):not(.mat-imagenes-grupo *) .mat-celda .mat-visual img { width: 20mm; height: 20mm; }
   .mat-imagenes--recortable .mat-celda { border-style: dashed; min-height: 34mm; }
-  .mat-imp .mat-imagenes-grupo .mat-imagenes .mat-celda { min-height: 0; padding: 0.8mm; }
+  .mat-imp .mat-imagenes-grupo .mat-imagenes .mat-celda { min-height: 0; padding: 0.8mm; font-size: 9.5pt; }
   .mat-imp .mat-imagenes-grupo .mat-imagenes .mat-celda .mat-visual img { width: 10.5mm; height: 10.5mm; }
   .mat-imp .mat-imagenes-grupo .mat-imagenes .mat-celda .mat-visual { gap: 0.6mm; }
   .mat-imp .mat-imagenes-grupo .mat-imagenes .mat-celda .mat-estrellas { width: 14mm; }
@@ -202,7 +205,7 @@ a.mat-chip:hover { background: var(--a-hundido); }
   .mat-item__opciones li { min-height: 0; padding: 1.5mm; border: 0.35mm solid #000; border-radius: 2mm; }
   .mat-item__opciones .mat-visual { gap: 1mm; }
   .mat-item__opciones .mat-visual img { width: 12mm; height: 12mm; }
-  .mat-item__opciones .mat-estrellas { width: 14mm; }
+  .mat-item__opciones .mat-estrellas { width: 22mm; }
   .mat-item__texto { font: 400 12pt / 1.2 var(--f-nino); color: #000; }
   .mat-item__texto--solo { font-size: 14pt; }
   .mat-item__leer { font-size: 20pt; color: #000; }
@@ -215,9 +218,30 @@ a.mat-chip:hover { background: var(--a-hundido); }
   .mat-item__opciones--largas li { justify-items: stretch; }
   .mat-item__opciones--largas .mat-item__texto { font-size: 11.5pt; }
   .mat-item__opciones li.correcta { border-width: 0.9mm; position: relative; }
-  .correcta__marca { position: absolute; bottom: 0.5mm; font-size: 6.5pt; }
+  .correcta__marca { font: 600 7pt / 1 var(--f-texto); }
+  /* La hoja del niño trae seis preguntas: los dibujos y la letra ocupan la página entera. */
+  .mat-hoja--nino .mat-items { gap: 5mm; }
+  .mat-hoja--nino .mat-item__cab { width: 14mm; }
+  .mat-hoja--nino .mat-marca { width: 11mm; height: 11mm; }
+  .mat-hoja--nino .mat-item__opciones li { padding: 2mm; }
+  .mat-hoja--nino .mat-item__opciones .mat-visual img { width: 27mm; height: 27mm; }
+  .mat-hoja--nino .mat-item__opciones .mat-visual:has(img + img) { flex-direction: row; gap: 1mm; }
+  .mat-hoja--nino .mat-item__opciones .mat-visual:has(img + img) img { width: 17mm; height: 17mm; }
+  .mat-hoja--nino .mat-item__opciones .mat-visual:has(.mat-estrellas) img { width: 15mm; height: 15mm; }
+  .mat-hoja--nino .mat-item__opciones .mat-estrellas { width: 33mm; }
+  .mat-hoja--nino .mat-item__texto { font-size: 14pt; }
+  .mat-hoja--nino .mat-item__texto--solo { font-size: 17pt; }
+  .mat-hoja--nino .mat-item--leida { gap: 2.5mm; }
+  .mat-hoja--nino .mat-item--leida .mat-item__cab { width: auto; }
+  .mat-hoja--nino .mat-item--leida .mat-marca { width: 8mm; height: 8mm; }
+  .mat-hoja--nino .mat-item--leida .mat-item__cab .objetivo strong { font-size: 15.5pt; }
+  .mat-hoja--nino .mat-item--leida .mat-item__opciones .mat-visual img { width: 17mm; height: 17mm; }
+  .mat-hoja--nino .mat-item__opciones--largas .mat-item__texto { font-size: 13.5pt; }
+  /* Dibujo y palabra juntos: uno al lado del otro, para que las seis preguntas quepan en una hoja. */
+  .mat-hoja--nino .mat-item--leida .mat-item__opciones li:has(.mat-visual + .mat-item__texto) { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 2.5mm; text-align: left; }
+  .mat-hoja--nino .mat-item--leida .mat-item__opciones .mat-visual { flex: none; }
 
-  .mat-lienzo { width: 100%; max-height: 90mm; object-fit: contain; border-radius: 0; margin-top: 2mm; break-inside: avoid; }
+  .mat-lienzo { width: 100%; max-height: 82mm; object-fit: contain; padding: 0; border-radius: 0; margin-top: 2mm; break-inside: avoid; }
   .mat-guion { border-left: 0.6mm solid #000; color: #000; padding: 0 3mm; font-size: 9.5pt; }
   .mat-clave { background: none; border: 0.3mm solid #000; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 9.5pt; }
   .mat-etiqueta { font-size: 7.5pt; color: #000; }

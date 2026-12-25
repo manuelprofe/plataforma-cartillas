@@ -26,24 +26,15 @@ export function Texto({ t }: { t: string }) {
   );
 }
 
-const ESTRELLA = (() => {
-  const pts: string[] = [];
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    const r = i % 2 ? 4.5 : 10;
-    pts.push(`${(10 + r * Math.cos(a)).toFixed(1)},${(10.5 + r * Math.sin(a)).toFixed(1)}`);
-  }
-  return pts.join(' ');
-})();
-
-/** N estrellas en filas de cinco: la cantidad que acompaña al numeral. */
-export function Estrellas({ n }: { n: number }) {
-  const filas = Math.ceil(n / 5);
-  const ancho = Math.min(n, 5) * 24;
+/** N estrellas del mismo tamaño, en filas de cinco: la cantidad que acompaña al numeral. */
+export function Estrellas({ n, color }: { n: number; color?: boolean }) {
+  const una = 'iconos/estrella.svg';
+  const dibujo = color ? rutaDibujo(base(), una) : dibujoPropio(una) ?? rutaDibujo(base(), una);
+  const margen = n < 5 ? (5 - n) * 12 : 0; // una sola fila incompleta va centrada
   return (
-    <svg className="mat-estrellas" viewBox={`0 0 ${ancho} ${filas * 24}`} role="img" aria-label={`${n} estrellas`}>
+    <svg className="mat-estrellas" viewBox={`0 0 120 ${Math.ceil(n / 5) * 24}`} role="img" aria-label={n === 1 ? 'Una estrella' : `${n} estrellas`}>
       {Array.from({ length: n }, (_, i) => (
-        <polygon key={i} points={ESTRELLA} transform={`translate(${(i % 5) * 24} ${Math.floor(i / 5) * 24})`} fill="#ffd23f" stroke="#4a2a14" strokeWidth="1.4" strokeLinejoin="round" />
+        <image key={i} href={dibujo} x={margen + (i % 5) * 24} y={Math.floor(i / 5) * 24} width="24" height="24" />
       ))}
     </svg>
   );
@@ -58,7 +49,7 @@ export function Visual({ p, tam, color }: { p: { imagen?: string; apoyo?: string
   return (
     <span className="mat-visual">
       {p.imagen && <Img src={p.imagen} tam={tam} alt={p.alt ?? ''} color={color} />}
-      {p.cantidad ? <Estrellas n={p.cantidad} /> : null}
+      {p.cantidad ? <Estrellas n={p.cantidad} color={color} /> : null}
       {p.apoyo && <Img src={p.apoyo} tam={tam} color={color} />}
     </span>
   );
@@ -342,7 +333,7 @@ function BloqueUno({ b, ctx }: { b: Bloque; ctx: Ctx }) {
       return <ItemPrueba b={b} ctx={ctx} />;
     case 'imagenes':
       return (
-        <div className={`mat-imagenes${b.recortable ? ' mat-imagenes--recortable' : ''}`}>
+        <div className={`mat-imagenes${b.recortable ? ' mat-imagenes--recortable' : ''}${b.items.length > b.columnas * 2 ? ' mat-imagenes--tres-filas' : ''}`}>
           {b.titulo && <h3 className="mat-imagenes__tit">{b.titulo}</h3>}
           <ul style={{ ['--cols' as string]: b.columnas }}>
             {b.items.map((it, i) => (
@@ -520,13 +511,13 @@ function Hoja({ material, impresion, nombreTema, copia, bloques, firmaEnPie }: {
   const nino = oculta.size > 0;
   const ctx: Ctx = { modo: 'impresion', material, oculta, abrirMomentos: true };
   return (
-    <section className="mat-hoja" data-copia={copia}>
+    <section className={`mat-hoja${nino ? ' mat-hoja--nino' : ''}`} data-copia={copia}>
       <header className="mat-hoja__cab">
         <span>{NOMBRE} · {nombreTema}</span>
         {nino && <span className="mat-hoja__nombre">Nombre:</span>}
       </header>
       {material.tipo !== 'planeador' && material.tipo !== 'ficha' && material.tipo !== 'laminas' && <h1 className="mat-hoja__titulo">{material.titulo}</h1>}
-      {material.avisoColor && <p className="mat-hoja__aviso">{material.avisoColor}</p>}
+      {material.avisoColor && !nino && <p className="mat-hoja__aviso">{material.avisoColor}</p>}
       <div className="mat-hoja__cuerpo">
         {material.tipo === 'planeador' ? <FormatoPlaneador material={material} nombreTema={nombreTema} impreso /> : <Bloques bloques={bloques} ctx={ctx} />}
       </div>

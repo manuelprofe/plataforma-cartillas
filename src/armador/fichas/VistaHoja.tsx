@@ -282,7 +282,7 @@ export function VistaEvaluacion({
   const etiquetaPie =
     vistaSegura === 'docente'
       ? `Hoja del docente (guion y clave) · ${nombreFormato(formato)}`
-      : `${evaluacion.versionesAB ? `Versión ${versionActual.version} (${versionActual.codigo}) · ` : `Cod. ${versionActual.codigo} · `}Página ${paginaSegura} de ${totalPaginasVista} · ${nombreFormato(formato)}`;
+      : `${evaluacion.versionesAB ? `Versión ${versionActual.version} (${versionActual.codigo}) · ` : `Cód. ${versionActual.codigo} · `}Página ${paginaSegura} de ${totalPaginasVista} · ${nombreFormato(formato)}`;
 
   return (
     <figure className="ficha-vista" data-orientacion="vertical" data-zoom={zoom}>

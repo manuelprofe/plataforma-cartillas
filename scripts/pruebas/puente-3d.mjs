@@ -123,7 +123,7 @@ try {
   // 1a. Un minijuego con parámetros: desde > hasta y fuera de rango se rechazan sin llamar a la base.
   await filtro(d.p, 'grado').selectOption('1');
   await filtro(d.p, 'periodo').selectOption('');
-  await tarjeta(d.p, 'Rally del Cuaderno 3D').locator('button:has-text("Dejar de tarea")').click();
+  await tarjeta(d.p, 'Rally del cuaderno 3D').locator('button:has-text("Dejar de tarea")').click();
   await d.p.waitForSelector('.sala-hoja[role="dialog"]');
   comprobar(await d.p.inputValue('#tarea3d-p-desde') === '1' && await d.p.inputValue('#tarea3d-p-hasta') === '20' && await d.p.inputValue('#tarea3d-p-retos') === '8', 'el formulario sale de los parámetros del catálogo, con sus valores por defecto');
   await d.p.fill('#tarea3d-p-desde', '30');
@@ -145,7 +145,7 @@ try {
   await d.p.waitForSelector('text=quedó de tarea');
   const a1 = bd.asignadas[0];
   comprobar(
-    a1 && a1.p_grupo === 'g1' && a1.p_titulo === 'Rally del Cuaderno 3D' && a1.p_hasta === '2099-12-31' &&
+    a1 && a1.p_grupo === 'g1' && a1.p_titulo === 'Rally del cuaderno 3D' && a1.p_hasta === '2099-12-31' &&
       JSON.stringify(a1.p_contenido) === JSON.stringify({ motor: 'juego3d', juegoId: 'minijuego:rally_cuaderno', parametros: { desde: 1, hasta: 20, retos: 5, operacion: 'sumas' }, mensaje: '¡Con calma, tú puedes!' }),
     `carga exacta a asignar_tarea_juego3d (${JSON.stringify(a1)})`,
   );

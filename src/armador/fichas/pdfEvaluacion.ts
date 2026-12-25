@@ -142,7 +142,7 @@ function dibujarFranjaContinuacionEval(
   const etiqueta = 'Nombre:';
   ctx.fillText(etiqueta, marco.xIzq, y + alto * 0.48);
   const wEt = ctx.measureText(etiqueta).width + mmADiseno(2, esc);
-  const codTxt = `Cod. ${codigo}`;
+  const codTxt = `Cód. ${codigo}`;
   const wCod = ctx.measureText(codTxt).width + mmADiseno(4, esc);
 
   const xLin0 = marco.xIzq + wEt;
@@ -941,7 +941,7 @@ function pintarPaginaEstudianteEval(
     sello,
     mostrarDatos: numPagina === 1,
     conAutoevaluacion: false,
-    etiquetaPagina: `Cod. ${version.codigo} · Página ${numPagina} de ${version.totalPaginas}`,
+    etiquetaPagina: `Cód. ${version.codigo} · Página ${numPagina} de ${version.totalPaginas}`,
     firmaImg,
   };
 

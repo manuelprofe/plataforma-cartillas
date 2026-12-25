@@ -257,7 +257,7 @@ function Pregunta({ pregunta, props, base, idiomaVoz, imagenGuia, alFallar, alTe
                 type="button"
                 className={`cuento__escena${puesto >= 0 ? ' cuento__escena--puesta' : ''}${bien ? ' cuento__opcion--bien' : ''}${fallos >= 2 && !bien && puesto < 0 && i === orden.length ? ' cuento__opcion--pista' : ''}`}
                 onClick={() => tocarParaOrdenar(i)}
-                aria-label={puesto >= 0 ? `Puesta en el lugar ${puesto + 1}` : 'Escena del cuento'}
+                aria-label={puesto >= 0 ? `Escena en el lugar ${puesto + 1}` : 'Escena del cuento'}
               >
                 <img src={rutaDibujo(base, pregunta.imagenes[i])} alt="" draggable={false} />
                 {puesto >= 0 && <span className="cuento__numero">{puesto + 1}</span>}

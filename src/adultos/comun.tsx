@@ -20,7 +20,7 @@ export function textoAccion(e: unknown): string {
   if (e instanceof ErrorCuenta) {
     if (e.falla === 'red') return 'No hay conexión, así que intente de nuevo cuando vuelva la señal.';
     if (e.falla === 'credenciales') return 'Su sesión venció, así que salga y vuelva a entrar.';
-    if (e.falla === 'sin-config') return 'Esta copia de la plataforma no está conectada a Supabase.';
+    if (e.falla === 'sin-config') return 'Esta copia de la plataforma no tiene conexión con las cuentas, así que no se puede entrar desde aquí.';
     if (e.falla === 'otro' && e.message && e.message !== 'otro' && !/^HTTP \d+$/.test(e.message)) return e.message;
   }
   return 'No se pudo completar, así que intente de nuevo en un momento.';

@@ -863,7 +863,7 @@ export function CasaEstudiante({
             </section>
 
             {/* Tarjeta sostenida "Para la familia" (zona de adultos) */}
-            <section className="casa__familia-caja" aria-label="Acceso para adultos">
+            <section className="casa__familia-caja" aria-label="Para la familia">
               <BotonSostenido
                 ms={MS_PUERTA_FAMILIA}
                 className="casa__puerta-familia"
@@ -894,7 +894,7 @@ export function CasaEstudiante({
               </BotonSostenido>
               {pistaFamilia && (
                 <p className="casa__pista-familia" role="status">
-                  Mantenga presionado 2 segundos para abrir la zona de adultos.
+                  Mantenga presionado 2 segundos para abrir la zona Para la familia.
                 </p>
               )}
             </section>

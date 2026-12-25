@@ -1522,7 +1522,7 @@ export function pintarCuerpoFichaEnRegion(
         ctx.strokeRect(MARGEN, y, anchoUtil, altoMarco);
         ctx.setLineDash([]);
         ctx.fillStyle = '#555555';
-        const avisoLam = 'Esta lámina no está disponible en este paquete.';
+        const avisoLam = 'Esta lámina no está disponible en este tema.';
         const fs = ajustarFuente(ctx, avisoLam, 400, FUENTE_FICHA, 26, anchoUtil - 48, 16);
         ctx.font = `400 ${fs}px ${FUENTE_FICHA}`;
         ctx.textAlign = 'center';

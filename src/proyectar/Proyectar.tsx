@@ -294,7 +294,7 @@ function MenuTema({ cartilla, etiqueta, tema }: { cartilla: string; etiqueta: st
         <Cargando />
       ) : !e ? (
         <main className="telon__cuerpo">
-          <Hueco titulo="Ese tema no existe" />
+          <Hueco titulo="No encontramos ese tema" texto="Toque «Elegir tema» y escoja otro." />
         </main>
       ) : (
         <main className="telon__cuerpo telon__menu">

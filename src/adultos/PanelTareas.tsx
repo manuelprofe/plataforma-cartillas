@@ -40,7 +40,7 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
   if (tareas.datos === null)
     return (
       <Panel titulo="Tareas para casa">
-        <p className="meta">Las tareas se activan cuando se actualice la base de datos de la plataforma.</p>
+        <p className="meta">Las tareas se activan con la próxima actualización de la plataforma.</p>
       </Panel>
     );
 

@@ -151,7 +151,7 @@ export function VistaTareas({
 
   // Vista amable "Muy pronto" con voz de Goma cuando el juego 3D aún no está publicado
   if (tareaMuyPronto) {
-    const mensajeGoma = `Muy pronto podrás jugar «${tareaMuyPronto.titulo}» (${etiquetaMotor(tareaMuyPronto.contenido.motor)}). Goma y sus amigos están terminando este minijuego para que lo juegues con tu pelota.`;
+    const mensajeGoma = `Muy pronto podrás jugar «${tareaMuyPronto.titulo}» (${etiquetaMotor(tareaMuyPronto.contenido.motor)}). Goma y sus amigos están terminando este juego para que lo juegues con tu pelota.`;
     return (
       <section aria-label="Tarea muy pronto" className="tarea-pronto">
         <div className="casa__aviso-goma">

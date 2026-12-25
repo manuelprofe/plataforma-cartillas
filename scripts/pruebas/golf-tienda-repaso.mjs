@@ -148,7 +148,7 @@ async function repaso() {
 
 const tienda = (ancho, alto) => async () => {
   const { p, errores } = await abrir(ancho, alto, 2, { cuaderno_goma_garaje_kart_v1: { monedas: 65 } });
-  const armario = () => p.getByRole('button', { name: 'Abrir Armario de la Pelota' }).click();
+  const armario = () => p.getByRole('button', { name: 'Abrir el armario de tu pelota' }).click();
   await armario();
   await foto(p, `armario-${ancho}`);
   await p.getByRole('button', { name: 'Tienda', exact: true }).click();

@@ -433,7 +433,7 @@ function HojaDejar3D({
         {estado.sinGrupo && <p className="mensaje mensaje--error" role="alert">{estado.sinGrupo}</p>}
         {estado.sinBase && (
           <p className="mensaje" role="alert">
-            Las tareas con juegos 3D todavía no están activas en esta base de datos, así que no se guardó nada. Pida a quien administra la plataforma que las active.
+            Las tareas con juegos 3D todavía no están activas aquí, así que no se guardó nada. Pida a quien administra la plataforma que las active.
           </p>
         )}
         {estado.error && <p className="mensaje mensaje--error" role="alert">{estado.error}</p>}

@@ -35,7 +35,7 @@ function problema(cuerpo) {
   return null;
 }
 
-const servidor = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PUERTO), '--strictPort'], { stdio: 'ignore', env: { VITE_SUPABASE_URL: 'https://prueba.invalid', VITE_SUPABASE_CLAVE_PUBLICA: 'clave-de-prueba', ...process.env, VITE_USO_ANONIMO_PRUEBA: '1' } });
+const servidor = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PUERTO), '--strictPort'], { stdio: 'ignore', env: { SIN_VIGILAR: '1', VITE_SUPABASE_URL: 'https://prueba.invalid', VITE_SUPABASE_CLAVE_PUBLICA: 'clave-de-prueba', ...process.env, VITE_USO_ANONIMO_PRUEBA: '1' } });
 for (let i = 0; i < 80; i++) { try { if ((await fetch(BASE)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 250)); }
 const navegador = await chromium.launch();
 try {
@@ -149,7 +149,7 @@ try {
         comprobar(/Dibujos que faltan por tema/.test(texto) && /Láminas sin internet/.test(texto), `${ancho}: están los indicadores`);
       }
       if (modo === 'vacio') comprobar(texto.includes('Todavía no hay conteos') && !/\d+ %/.test(texto), `${ancho}: estado vacío claro y sin cifras inventadas`);
-      if (modo === 'sin031') comprobar(texto.includes('Falta aplicar la migración 031'), `${ancho}: avisa que falta la 031`);
+      if (modo === 'sin031') comprobar(texto.includes('Los conteos todavía no están encendidos'), `${ancho}: avisa que falta la 031`);
       comprobar(Object.keys(JSON.parse(cuerpoLectura || '{}')).join() === 'p_desde', `${ancho}/${modo}: la lectura solo manda p_desde`);
       comprobar(!(await q.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)), `${ancho}/${modo}: sin desborde horizontal`);
       comprobar(errs.length === 0, `${ancho}/${modo}: sin errores ${errs.join(' | ')}`);

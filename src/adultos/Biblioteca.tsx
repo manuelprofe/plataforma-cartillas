@@ -426,7 +426,7 @@ function Inicio() {
         <Widget
           cols={2}
           icono="reproducir"
-          titulo="Continúa donde ibas"
+          titulo="Continúe donde iba"
           linea={lineaContinuar}
           ruta={rutaContinuar}
         />

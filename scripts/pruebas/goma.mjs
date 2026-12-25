@@ -1,4 +1,4 @@
-// Goma acompaña: frase del día en Inicio y "Pregúntale a Goma" (árbol de preguntas, buscador,
+// Goma acompaña: frase del día en Inicio y "Pregúntele a Goma" (árbol de preguntas, buscador,
 // sugerencias de la pantalla), a 390 y 1280. Uso: `npm run build`, luego `node scripts/pruebas/goma.mjs`.
 import { readFileSync } from 'node:fs';
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
@@ -35,14 +35,14 @@ try {
     await btn.waitFor({ state: 'visible' });
     const flotante = (await p.locator('.goma-boton:visible').count()) > 0;
     const lado = await btn.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), label: el.getAttribute('aria-label') }; });
-    comprobar(lado.w >= 44 && lado.h >= 44 && lado.label === 'Pregúntale a Goma', `${ancho}: botón de Goma de toque grande con etiqueta accesible (${JSON.stringify(lado)})`);
+    comprobar(lado.w >= 44 && lado.h >= 44 && lado.label === 'Pregúntele a Goma', `${ancho}: botón de Goma de toque grande con etiqueta accesible (${JSON.stringify(lado)})`);
     if (flotante) {
     const infoBtn = await btn.evaluate((el) => {
       const r = el.getBoundingClientRect();
       const s = getComputedStyle(el);
       return { w: Math.round(r.width), h: Math.round(r.height), label: el.getAttribute('aria-label'), radio: parseFloat(s.borderTopLeftRadius) };
     });
-    comprobar(infoBtn.w === 56 && infoBtn.h === 56 && infoBtn.label === 'Pregúntale a Goma' && infoBtn.radio >= 28, `${ancho}: botón de Goma redondo 56 px con etiqueta accesible (${JSON.stringify(infoBtn)})`);
+    comprobar(infoBtn.w === 56 && infoBtn.h === 56 && infoBtn.label === 'Pregúntele a Goma' && infoBtn.radio >= 28, `${ancho}: botón de Goma redondo 56 px con etiqueta accesible (${JSON.stringify(infoBtn)})`);
 
     const box0 = await btn.boundingBox();
     // Arrastrar hacia el borde izquierdo y abajo (en celular no debe tapar la barra de pestañas).

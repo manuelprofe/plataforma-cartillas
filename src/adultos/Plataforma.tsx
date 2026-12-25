@@ -355,7 +355,7 @@ function Cartillas({ sinRed }: { sinRed: boolean }) {
             <Panel filas>
               {cartillas.length === 0 ? (
                 <div style={{ padding: 'var(--e-4)' }}>
-                  <Vacio titulo="Todavía no hay cartillas" texto="Una cartilla aparece aquí cuando su paquete se carga en la base de datos." />
+                  <Vacio titulo="Todavía no hay cartillas" texto="Una cartilla aparece aquí cuando su contenido se carga en la plataforma." />
                 </div>
               ) : (
                 cartillas.map((k) => {

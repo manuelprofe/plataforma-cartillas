@@ -511,7 +511,7 @@ export function ZonaFamilia({
               <>
                 <h2 id="titulo-quitar-nino">¿Quitar a {apodo} de este celular?</h2>
                 <p>
-                  Se olvidará su sesión únicamente en este aparato para que nadie más entre sin su tarjeta y PIN, mientras que sus juegos, tareas y calcomanías siguen guardados sin perderse en su cuenta del colegio.
+                  Se olvidará su sesión únicamente en este aparato para que nadie más entre sin su tarjeta y su clave, mientras que sus juegos, tareas y calcomanías siguen guardados sin perderse en su cuenta del colegio.
                 </p>
                 <div className="zfamilia__modal-acciones">
                   <button
@@ -634,7 +634,7 @@ function BloqueTareasImprimir({
         <p className="fmidia__sub">Cargando las tareas del grupo…</p>
       ) : tareas.length === 0 ? (
         <p className="nota__pendiente">
-          Por ahora no hay tareas juego asignadas, así que cuando el docente deje una podrá imprimirla aquí en formato de hoja de cuaderno.
+          Por ahora no hay tareas con juegos, pero cuando el docente deje una podrá imprimirla aquí como hoja de cuaderno.
         </p>
       ) : (
         <ul className="tareas-imp__lista">

@@ -77,11 +77,11 @@ export function UsoAnonimo() {
       <Cargado carga={carga}>
         {({ filas, titulos, falta031 }) => {
           if (falta031)
-            return <Panel><Vacio titulo="Falta aplicar la migración 031" texto="Cuando la aplique en Supabase (pasos en supabase/PASOS-MANUEL.md) y se publique el párrafo de la política, aquí empezarán a verse los conteos." /></Panel>;
+            return <Panel><Vacio titulo="Los conteos todavía no están encendidos" texto="Aquí empezarán a verse cuando se active el conteo y la política de privacidad publique el párrafo de estadísticas." /></Panel>;
           if (!filas.length)
             return (
               <Panel>
-                <Vacio titulo="Todavía no hay conteos" texto={USO_ANONIMO_ACTIVO ? 'Cuando los docentes usen sus herramientas, aquí verá las cifras. No se muestra nada inventado.' : 'El conteo está apagado en esta versión de la plataforma (USO_ANONIMO_ACTIVO). Se enciende cuando la política de privacidad incluya el párrafo de estadísticas.'} />
+                <Vacio titulo="Todavía no hay conteos" texto={USO_ANONIMO_ACTIVO ? 'Cuando los docentes usen sus herramientas, aquí verá las cifras. No se muestra nada inventado.' : 'El conteo está apagado por ahora. Se enciende cuando la política de privacidad incluya el párrafo de estadísticas.'} />
               </Panel>
             );
           const cart = (id: string) => titulos[id] ?? id;

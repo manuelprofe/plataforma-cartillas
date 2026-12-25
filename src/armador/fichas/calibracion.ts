@@ -138,8 +138,8 @@ function pintarCeldaCalibracion(
     titulo: dosPorHoja ? 'Calibración · Media carta (2/hoja)' : 'Hoja de calibración · Carta (1/hoja)',
     tituloTema: dosPorHoja ? 'Media carta 2/hoja' : 'Carta 1/hoja',
     consigna: dosPorHoja
-      ? 'Mide la regla de 5 cm, los márgenes de 9 y 10 mm y la firma de 24 mm.'
-      : 'Mide con regla los márgenes, la barra de 10 cm, las casillas y la firma al pie.',
+      ? 'Mida la regla de 5 cm, los márgenes de 9 y 10 mm y la firma de 24 mm.'
+      : 'Mida con regla los márgenes, la barra de 10 cm, las casillas y la firma al pie.',
     iconoAccion: 'lapiz',
     encabezado,
     imagenCabecera: logoImg,

@@ -154,8 +154,8 @@ export function BotonGomaBarra({ abierta, alAlternar }: { abierta: boolean; alAl
     <button
       type="button"
       className="goma-barra-btn no-imprimir"
-      aria-label="Pregúntale a Goma"
-      title="Pregúntale a Goma"
+      aria-label="Pregúntele a Goma"
+      title="Pregúntele a Goma"
       aria-expanded={abierta}
       aria-controls="goma-guia"
       onClick={alAlternar}
@@ -268,8 +268,8 @@ export function GomaGuia({
         type="button"
         className={`goma-boton no-imprimir${arrastrando ? ' goma-boton--arrastrando' : ''}`}
         style={{ left: `${coords.x}px`, top: `${coords.y}px` }}
-        aria-label="Pregúntale a Goma"
-        title="Pregúntale a Goma"
+        aria-label="Pregúntele a Goma"
+        title="Pregúntele a Goma"
         aria-expanded={abierta}
         aria-controls="goma-guia"
         data-goma-lado={guardada.lado}
@@ -344,11 +344,11 @@ function Ventana({ lado, cerrar }: { lado: 'izq' | 'der'; cerrar: () => void }) 
   const nodo = actual && g ? g.nodos[actual] : undefined;
   const temaActual = g?.temas.find((t) => t.id === tema);
   return (
-    <div className={`goma-guia${lado === 'izq' ? ' goma-guia--izq' : ''}`} id="goma-guia" role="dialog" aria-modal="false" aria-label="Pregúntale a Goma" tabIndex={-1} ref={caja}>
+    <div className={`goma-guia${lado === 'izq' ? ' goma-guia--izq' : ''}`} id="goma-guia" role="dialog" aria-modal="false" aria-label="Pregúntele a Goma" tabIndex={-1} ref={caja}>
       <div className="goma-guia__cabeza">
         <img src={dibujo('goma-pensar')} alt="" width="40" height="50" />
         <div>
-          <p className="goma-guia__titulo">Pregúntale a Goma</p>
+          <p className="goma-guia__titulo">Pregúntele a Goma</p>
           <p className="meta">Dudas de la plataforma y consejos para la clase</p>
         </div>
         <button type="button" className="boton boton--texto goma-guia__cerrar" onClick={cerrar} aria-label="Cerrar">

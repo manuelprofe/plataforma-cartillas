@@ -1131,7 +1131,7 @@ function HoyContenido({
                           <span className="hoy-herramienta__ico" aria-hidden="true">
                             {ilustracionTarjeta('ruido') ? <img src={ilustracionTarjeta('ruido')!} alt="" width={52} height={52} loading="lazy" decoding="async" /> : <Icono nombre="microfono" tam={28} />}
                           </span>
-                          <span>Semáforo de ruido</span>
+                          <span>Medidor de ruido</span>
                         </button>
                         <button
                           type="button"
@@ -1806,7 +1806,7 @@ function HojaModalHoy({
           <>
             {resumen?.tareasAbiertas === null ? (
               <p className="sec">
-                Las tareas para casa todavía no están activas en esta base de datos, pero el resto del panel funciona con normalidad.
+                Las tareas para casa todavía no están activas aquí, pero el resto del panel funciona con normalidad.
               </p>
             ) : !resumen?.tareasAbiertas?.length ? (
               <p className="sec">No hay tareas pendientes en este momento, así que puede dejar una nueva desde Grupo.</p>

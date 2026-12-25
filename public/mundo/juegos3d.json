@@ -131,7 +131,7 @@
       "grado": 0,
       "periodo": 3,
       "tema": "U6 · Juntar y quitar",
-      "descripcion": "Parque Principal de Chinácota · Doña Rosalba.",
+      "descripcion": "Parque principal de Chinácota · Doña Rosalba.",
       "icono": "mercado_balanza",
       "parametros": [
         {
@@ -516,7 +516,7 @@
       "grado": 0,
       "periodo": 2,
       "tema": "P2 · Comparto mis emociones",
-      "descripcion": "barrio de Cúcuta · Miss Clara.",
+      "descripcion": "Barrio de Cúcuta · Miss Clara.",
       "icono": "escucha_y_toca",
       "parametros": [
         {
@@ -612,7 +612,7 @@
       "grado": 0,
       "periodo": 2,
       "tema": "U3 · Sonidos y ritmos de la tierra",
-      "descripcion": "páramo de Santurbán · El sabio Don Jacinto.",
+      "descripcion": "Páramo de Santurbán · El sabio Don Jacinto.",
       "icono": "simon_dice",
       "parametros": [
         {
@@ -633,7 +633,7 @@
       "grado": 0,
       "periodo": 2,
       "tema": "U4 · Sombras y personajes",
-      "descripcion": "selva del Catatumbo · La narradora Soraya.",
+      "descripcion": "Selva del Catatumbo · La narradora Soraya.",
       "icono": "emparejar",
       "parametros": [
         {
@@ -4824,7 +4824,7 @@
       "grado": 4,
       "periodo": 1,
       "tema": "U1 · Naturales y operaciones",
-      "descripcion": "Divide exactamente sobre Santurbán mirando cuántos caben en cada grupo.",
+      "descripcion": "Divide por una y por dos cifras volando sobre el páramo de Santurbán.",
       "icono": "avion_papel",
       "parametros": [
         {
@@ -6161,7 +6161,7 @@
       "grado": 3,
       "periodo": 4,
       "tema": "P4 · Uso apropiadamente la tecnología",
-      "descripcion": "Toca en Spanglish jugando con play, high, low, loud y soft junto a Postal.",
+      "descripcion": "Aprende play, high, low, loud y soft tocando con Postal.",
       "icono": "piano_goma",
       "parametros": [
         {
@@ -8259,7 +8259,7 @@
     {
       "id": "minijuego:rally_cuaderno",
       "tipo": "minijuego",
-      "titulo": "Rally del Cuaderno 3D",
+      "titulo": "Rally del cuaderno 3D",
       "materia": "Matemáticas",
       "grado": 1,
       "tema": "Cálculo y agilidad en pista",
@@ -8319,7 +8319,7 @@
     {
       "id": "minijuego:vuelo_aros",
       "tipo": "minijuego",
-      "titulo": "Vuelo de Aros 3D",
+      "titulo": "Avioncito del cuaderno 3D",
       "materia": "Matemáticas",
       "grado": 2,
       "tema": "Operaciones y vocabulario en vuelo",
@@ -8371,7 +8371,7 @@
     {
       "id": "minijuego:golf_cuaderno",
       "tipo": "minijuego",
-      "titulo": "Golf del Cuaderno 3D",
+      "titulo": "Golf del cuaderno 3D",
       "materia": "Matemáticas",
       "grado": 1,
       "tema": "Operaciones y recta numérica",
@@ -8407,7 +8407,7 @@
     {
       "id": "minijuego:bolos_recreo",
       "tipo": "minijuego",
-      "titulo": "Bolos del Recreo 3D",
+      "titulo": "Bolos del recreo 3D",
       "materia": "Matemáticas",
       "grado": 0,
       "tema": "Conteo y cálculo derribando bolos",
@@ -8435,7 +8435,7 @@
     {
       "id": "minijuego:atrapa_silaba",
       "tipo": "minijuego",
-      "titulo": "Atrapa la Sílaba 3D",
+      "titulo": "Atrapa la sílaba 3D",
       "materia": "Español",
       "grado": 0,
       "tema": "Lectoescritura y sílabas en 3D",
@@ -8463,7 +8463,7 @@
     {
       "id": "minijuego:surf_cuaderno",
       "tipo": "minijuego",
-      "titulo": "Surf del Río 3D",
+      "titulo": "Surf del cuaderno 3D",
       "materia": "Español",
       "grado": 2,
       "tema": "Comprensión y ortografía sobre olas",
@@ -8491,7 +8491,7 @@
     {
       "id": "minijuego:pesca_rio",
       "tipo": "minijuego",
-      "titulo": "Pesca en el Río 3D",
+      "titulo": "Pesca en el río 3D",
       "materia": "Inglés",
       "grado": 1,
       "tema": "Vocabulario y escucha activa",
@@ -8519,7 +8519,7 @@
     {
       "id": "minijuego:linterna_bosque",
       "tipo": "minijuego",
-      "titulo": "Linterna del Bosque 3D",
+      "titulo": "Linterna del bosque 3D",
       "materia": "Inglés",
       "grado": 1,
       "tema": "Descubrimiento de vocabulario en escena",
@@ -8547,7 +8547,7 @@
     {
       "id": "minijuego:taller_bloques",
       "tipo": "minijuego",
-      "titulo": "Taller de Bloques 3D",
+      "titulo": "Taller de bloques 3D",
       "materia": "Matemáticas",
       "grado": 1,
       "tema": "Construcción, medidas y lógica espacial",
@@ -8603,7 +8603,7 @@
     {
       "id": "minijuego:saltar_respuesta",
       "tipo": "minijuego",
-      "titulo": "Salto a la Respuesta",
+      "titulo": "Salto a la respuesta",
       "materia": "Matemáticas",
       "grado": 0,
       "tema": "Operaciones y selección con la pelota",
@@ -8639,7 +8639,7 @@
     {
       "id": "minijuego:mercado_balanza",
       "tipo": "minijuego",
-      "titulo": "Mercado de la Balanza",
+      "titulo": "Mercado de la balanza",
       "materia": "Matemáticas",
       "grado": 1,
       "tema": "Equivalencias, conteo y peso",
@@ -8675,7 +8675,7 @@
     {
       "id": "minijuego:armar_palabra_vocal",
       "tipo": "minijuego",
-      "titulo": "Armar Palabras y Lectura",
+      "titulo": "Armar palabras y lectura",
       "materia": "Español",
       "grado": 0,
       "tema": "Vocales, sílabas y comprensión corta",
@@ -8695,7 +8695,7 @@
     {
       "id": "minijuego:bosque_sonidos",
       "tipo": "minijuego",
-      "titulo": "Bosque de los Sonidos",
+      "titulo": "Bosque de los sonidos",
       "materia": "Artística",
       "grado": 0,
       "tema": "Memoria auditiva y secuencias rítmicas",
@@ -8715,7 +8715,7 @@
     {
       "id": "minijuego:guardian_entorno",
       "tipo": "minijuego",
-      "titulo": "Guardián del Páramo",
+      "titulo": "Guardián del páramo",
       "materia": "Inglés",
       "grado": 0,
       "tema": "Colores y cuidado del paisaje",
@@ -8725,7 +8725,7 @@
     {
       "id": "minijuego:contar_rebotes",
       "tipo": "minijuego",
-      "titulo": "Contar Rebotes",
+      "titulo": "Contar rebotes",
       "materia": "Inglés",
       "grado": 0,
       "tema": "Números y conteo auditivo en inglés",
@@ -8761,7 +8761,7 @@
     {
       "id": "minijuego:mural_simetria",
       "tipo": "minijuego",
-      "titulo": "Mural de Simetría",
+      "titulo": "Mural de simetría",
       "materia": "Artística",
       "grado": 2,
       "tema": "Simetría y mosaicos de color",
@@ -8771,7 +8771,7 @@
     {
       "id": "minijuego:mezcla_colores",
       "tipo": "minijuego",
-      "titulo": "Taller de Mezcla de Colores",
+      "titulo": "Taller de mezcla de colores",
       "materia": "Artística",
       "grado": 1,
       "tema": "Colores primarios y secundarios",
@@ -8781,7 +8781,7 @@
     {
       "id": "minijuego:reciclaje_colores",
       "tipo": "minijuego",
-      "titulo": "Canecas de Colores",
+      "titulo": "Canecas de colores",
       "materia": "Artística",
       "grado": 0,
       "tema": "Clasificación por color y cuidado ambiental",
@@ -8811,7 +8811,7 @@
     {
       "id": "minijuego:escucha_y_toca",
       "tipo": "minijuego",
-      "titulo": "Escucha y Toca",
+      "titulo": "Escucha y toca",
       "materia": "Español",
       "grado": 1,
       "tema": "Comprensión oral y asociación visual",
@@ -8831,7 +8831,7 @@
     {
       "id": "minijuego:emparejar",
       "tipo": "minijuego",
-      "titulo": "Emparejar Tarjetas",
+      "titulo": "Emparejar tarjetas",
       "materia": "Inglés",
       "grado": 1,
       "tema": "Asociación de conceptos y vocabulario",
@@ -8851,7 +8851,7 @@
     {
       "id": "minijuego:ordenar",
       "tipo": "minijuego",
-      "titulo": "Ordenar Secuencias",
+      "titulo": "Ordenar secuencias",
       "materia": "Español",
       "grado": 1,
       "tema": "Secuencias lógicas y patrones",
@@ -8861,7 +8861,7 @@
     {
       "id": "minijuego:simon_dice",
       "tipo": "minijuego",
-      "titulo": "Simón Dice en la Ciudad",
+      "titulo": "Simón dice en la ciudad",
       "materia": "Artística",
       "grado": 0,
       "tema": "Atención, ritmo y secuencias de color",

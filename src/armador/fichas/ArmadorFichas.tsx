@@ -2151,7 +2151,7 @@ export function ArmadorFichas() {
                             valores={['suma', 'resta', 'mixta', 'multiplicacion', 'division']}
                             valor={opciones.operacion}
                             elegir={(v) => cambiarOpcion('operacion', v)}
-                            texto={(v) => (v === 'suma' ? 'Sumas' : v === 'resta' ? 'Restas' : v === 'multiplicacion' ? 'Multiplicar' : v === 'division' ? 'Dividir' : 'Sumas y restas')}
+                            texto={(v) => (v === 'suma' ? 'Sumas' : v === 'resta' ? 'Restas' : v === 'multiplicacion' ? 'Multiplicaciones' : v === 'division' ? 'Divisiones' : 'Sumas y restas')}
                           />
                         </div>
                         <div className="fichas-grupo">

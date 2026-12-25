@@ -6,7 +6,7 @@
 //   3. Cuadrícula de pelotas sincronizadas desde estudiantes.pelota; hoja rápida (<= 2 toques) con caritas
 //      de ánimo privadas (Contento, Tranquilo, Necesita apoyo) y las 4 estelas (Buen compañero, Superación,
 //      Participar y Colaborar) con deshacer de 5 segundos.
-//   4. Tres herramientas de aula en modo avión (Temporizador con Goma, Equipos al azar, Semáforo de ruido).
+//   4. Tres herramientas de aula en modo avión (Temporizador con Goma, Equipos al azar, Medidor de ruido).
 //   5. Vista al proyectar (desde "Abrir clase" -> "Proyectar"): pelotas con apodos y estelas del día,
 //      NUNCA caritas ni alertas, y cortina al terminar.
 //   6. Recordar correo al entrar (nunca la contraseña) y sincronización de pelota desde el aparato del niño.
@@ -318,7 +318,7 @@ try {
     comprobar((await p.locator('.hoy-equipo').count()) === 2 && (await p.locator('.hoy-equipo__pill').count()) === 4, 'armador de equipos reparte al grupo en modo avión');
     await p.click('.hoy-hoja__cerrar');
 
-    await p.click('.hoy-herramienta:has-text("Semáforo de ruido")');
+    await p.click('.hoy-herramienta:has-text("Medidor de ruido")');
     await p.waitForSelector('[data-herramienta="ruido"]');
     const notaRuido = await p.locator('.hoy-nota-privacidad').innerText();
     comprobar(notaRuido.includes('nunca graba') && notaRuido.includes('ni envía'), 'medidor de ruido explica que nunca graba ni envía audio');

@@ -46,7 +46,7 @@ function MiDiaSinGrupos() {
           ilustracion="mi-dia"
           icono="buzon"
           arteGrande
-          titulo="Activa Mi día y buzón"
+          titulo="Active Mi día y buzón"
           linea="Cree su grupo para definir horario, uniformes y mensajes."
           pie={
             <Boton variante="primario" icono="crear" ruta="/docente/grupos">

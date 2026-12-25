@@ -143,4 +143,10 @@ export default defineConfig({
   // /docente/grupos/assets/. El sitio se publica en la raíz del dominio (ver netlify.toml).
   base: '/',
   plugins: [react(), adelantarEstudiante(), sinConexion()],
+  // Solo para el servidor de desarrollo: sin esto recorre también el mundo 3D ya compilado de public/mundo
+  // y los bocetos de docs, y la primera página tarda más.
+  optimizeDeps: { entries: ['index.html'] },
+  // Las pruebas no cambian archivos: con SIN_VIGILAR=1 no se vigilan los miles de audios y dibujos de public,
+  // que en Windows atrasan la primera página unos 15 segundos.
+  server: process.env.SIN_VIGILAR ? { watch: null } : {},
 });

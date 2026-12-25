@@ -111,7 +111,11 @@ function parrafo(contenido: string, opciones: { antes?: number; despues?: number
   return `<w:p><w:pPr><w:spacing w:before="${opciones.antes ?? 0}" w:after="${opciones.despues ?? 40}"/>${opciones.alinear ? `<w:jc w:val="${opciones.alinear}"/>` : ''}</w:pPr>${contenido}</w:p>`;
 }
 const vacioP = () => parrafo('', { despues: 0 });
-const raya = () => `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="888888"/></w:pBdr><w:spacing w:before="200" w:after="0"/></w:pPr></w:p>`;
+/** Aire entre dos tablas: medio renglón, para que una clase quepa en una hoja. */
+const aire = () => '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="exact"/></w:pPr></w:p>';
+/** Renglón para escribir a mano. `between` separa los renglones seguidos: sin él, Word los junta en uno solo. */
+const borde = (lado: string) => `<w:${lado} w:val="single" w:sz="4" w:space="1" w:color="888888"/>`;
+const raya = () => `<w:p><w:pPr><w:pBdr>${borde('bottom')}${borde('between')}</w:pBdr><w:spacing w:before="60" w:after="0" w:line="300" w:lineRule="exact"/></w:pPr></w:p>`;
 
 interface Celda {
   contenido: string; // párrafos ya armados
@@ -134,13 +138,15 @@ const fila = (celdas: string, encabezado = false) => `<w:tr><w:trPr><w:cantSplit
 
 // ---------------------------------------------------------------- El planeador
 
-const ANCHO = 11520; // carta con márgenes de 1,27 cm: 8,5 in − 2 × 0,5 in, en twips
+const ANCHO = 11520; // carta con márgenes de 0,64 cm a los lados: 8,5 in − 2 × 0,25 in, en twips
 const NOMBRE_FASE = { inicio: 'Inicio', desarrollo: 'Desarrollo', cierre: 'Cierre' } as const;
 
 function partes(m: Momento) {
   const r = /^\*\*(.+?)\*\*\s*(.*)$/.exec(m.momento);
   return r ? { titulo: r[1].replace(/[.:]$/, ''), cuerpo: r[2] } : { titulo: m.momento, cuerpo: '' };
 }
+/** Lo que sigue al título empieza con mayúscula, igual que en pantalla. */
+const enMayuscula = (t: string) => t.replace(/^[\s:;,.]+/, '').replace(/^(\**)(\p{Ll})/u, (_, n: string, l: string) => n + l.toUpperCase());
 const vacio = (m: Momento) => !partes(m).cuerpo && !m.material && !m.observar && !m.sinProyector;
 
 /** Ancho y alto del PNG (cabecera IHDR). */
@@ -156,7 +162,7 @@ function base64(data: string): Uint8Array {
 }
 
 function imagen(ancho: number, alto: number): string {
-  const lado = 640080; // 1,78 cm en EMU
+  const lado = 500000; // 1,39 cm en EMU
   const k = lado / Math.max(ancho, alto);
   const cx = Math.round(ancho * k);
   const cy = Math.round(alto * k);
@@ -184,12 +190,12 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
     [
       fila(
         celda({ ancho: 1300, contenido: escudo ? parrafo(imagen(...medidasPng(escudo)), { alinear: 'center' }) : parrafo(run('Escudo', { color: '#888888' }), { alinear: 'center' }) }) +
-          celda({ ancho: ANCHO - 1300, contenido: parrafo(run(d.colegio || 'Institución educativa', { negrita: true, color: c1, tam: 28 }), { antes: 60 }) + parrafo(run('Planeador de clase', { negrita: true, tam: 20, color: '#444444' })) }),
+          celda({ ancho: ANCHO - 1300, contenido: parrafo(run(d.colegio || 'Institución educativa', { negrita: true, color: c1, tam: 28 }), { antes: 30, despues: 20 }) + parrafo(run('Planeador de clase', { negrita: true, tam: 20, color: '#444444' })) }),
       ),
     ],
     { sinBordes: true },
   );
-  const franja = `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="24" w:space="1" w:color="${hex(c2)}"/></w:pBdr><w:spacing w:before="0" w:after="120"/></w:pPr></w:p>`;
+  const franja = `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="24" w:space="1" w:color="${hex(c2)}"/></w:pBdr><w:spacing w:before="0" w:after="100" w:line="80" w:lineRule="exact"/></w:pPr></w:p>`;
 
   const q = ANCHO / 4;
   const cab = (pares: [string, string | undefined | null][]) => pares.map(([e, v]) => celda({ ancho: q, contenido: etiqueta(e) + valor(v) })).join('');
@@ -208,17 +214,20 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
   const referentes = tabla([rot, ANCHO - rot], [filaRef(rotulos.dba, lista(ref.dba)), filaRef(rotulos.ebc, lista(ref.ebc)), filaRef('Desempeños', lista(ref.desempenos)), ...(ref.integral ? [filaRef('Formación integral', valor(ref.integral))] : [])]);
 
   // Momentos: el nombre de la fase combina sus filas, como en pantalla.
-  const col = [1200, 700, 3820, 2200, 1900, 1700];
+  const col = [1200, 840, 3780, 2100, 1900, 1700];
   const tinta = tintaSobre(c1);
   const cabeza = fila(['Momento', 'Tiempo', 'Actividades', 'Recursos', 'Evaluación: qué observar', 'Sin proyector'].map((t, i) => celda({ ancho: col[i], fondo: c1, contenido: parrafo(run(t, { negrita: true, color: tinta, tam: 16 })) })).join(''), true);
   const cuerpo = filas.map(({ m, fase: f }, i) => {
     const nueva = i === 0 || filas[i - 1].fase !== f;
     const { titulo, cuerpo: texto } = partes(m);
-    const recursos = [...(m.enlaces ?? []).map((e) => `[${e.texto}]`), m.material].filter(Boolean).join(' ');
+    // El recurso se nombra una vez: si el texto ya lo dice («Ficha 1; 5 crayolas»), el enlace sobra en papel.
+    const dicho = (m.material ?? '').toLowerCase();
+    const aparte = (m.enlaces ?? []).map((e) => e.texto).filter((t) => !dicho.includes(t.toLowerCase()));
+    const recursos = [...new Set(aparte), m.material].filter(Boolean).join('. ');
     return fila(
       celda({ ancho: col[0], fondo: f === 'inicio' ? '#E3EEFB' : f === 'cierre' ? '#E4F3E8' : '#FBE3EA', combinar: nueva ? 'empieza' : 'sigue', contenido: nueva ? parrafo(run(NOMBRE_FASE[f], { negrita: true, tam: 18 })) : vacioP() }) +
         celda({ ancho: col[1], contenido: parrafo(run(`${m.minutos} min`, { negrita: true })) }) +
-        celda({ ancho: col[2], contenido: parrafo(run(titulo, { negrita: true }) + (texto ? run('. ') + runs(texto) : '') + (i === 0 && ref.rutina ? run(' Para empezar: ', { negrita: true }) + run(`“${ref.rutina}”`) : '')) }) +
+        celda({ ancho: col[2], contenido: parrafo(run(titulo, { negrita: true }) + (texto ? run(/^\(/.test(texto) ? ' ' : '. ') + runs(enMayuscula(texto)) : '') + (i === 0 && ref.rutina ? run(' Para empezar: ', { negrita: true }) + run(`«${ref.rutina}»`) : '')) }) +
         celda({ ancho: col[3], contenido: parrafo(runs(recursos)) }) +
         celda({ ancho: col[4], contenido: parrafo(runs(m.observar ?? '')) }) +
         celda({ ancho: col[5], contenido: parrafo(runs(m.sinProyector ?? '', { color: '#333333' })) }),
@@ -239,10 +248,10 @@ export function documentoPlaneador(d: DatosWord, escudo: Uint8Array | null): str
     ],
   );
 
-  const titulo = (t: string) => parrafo(run(t, { negrita: true, tam: 22, color: c1 }), { antes: 160, despues: 60 });
+  const titulo = (t: string) => parrafo(run(t, { negrita: true, tam: 22, color: c1 }), { antes: 100, despues: 50 });
   const fuente = ref.fuente ? parrafo(run(`Fuente: ${ref.fuente}`, { tam: 14, color: '#555555' })) : '';
-  const cuerpoDoc = [membrete, franja, encabezado, vacioP(), referentes, fuente, titulo('Momentos de la clase'), clase, vacioP(), pie].join('');
-  const seccion = `<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="720" w:right="360" w:bottom="720" w:left="360" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr>`;
+  const cuerpoDoc = [membrete, franja, encabezado, aire(), referentes, fuente, titulo('Momentos de la clase'), clase, aire(), pie].join('');
+  const seccion = `<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="500" w:right="360" w:bottom="460" w:left="360" w:header="300" w:footer="300" w:gutter="0"/></w:sectPr>`;
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${cuerpoDoc}${seccion}</w:body></w:document>`;
 }
 

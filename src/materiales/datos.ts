@@ -3,6 +3,7 @@
 // herramientas/materiales_a_json.py desde docs/pedagogia/materiales/*.md). No tocan el
 // almacenamiento ni Supabase: solo leen el paquete. Los usan el docente y el telón de proyectar.
 
+import { jsonConComillas } from '../comillas';
 import { useSyncExternalStore } from 'react';
 import { CARTILLA_PREDETERMINADA, esIdCartilla, rutaCartilla } from '../cartillas';
 import { actividadPorId, armarHojaActividad, parsearIdHojaActividad } from '../armador/hojaActividad';
@@ -322,7 +323,7 @@ const cacheIndice = new Map<string, Promise<Indice>>();
 async function pedir<T>(ruta: string, cartilla: string = actual): Promise<T> {
   const r = await fetch(rutaCartilla(cartilla) + ruta);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return (await r.json()) as T;
+  return jsonConComillas<T>(r);
 }
 
 export function cargarIndice(cartilla: string = actual): Promise<Indice> {

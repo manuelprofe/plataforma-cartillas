@@ -2,6 +2,7 @@
 // Las estrategias transversales viven en public/biblioteca/estrategias.json y el resto en el paquete
 // de la cartilla elegida. Se mantienen las rutas anteriores (/historia, /actividades, /doc/*) para
 // no romper enlaces ni marcadores.
+import { jsonConComillas } from '../comillas';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Boton,
@@ -218,7 +219,7 @@ function pedir<T>(archivo: string): Promise<T> {
   if (!p) {
     p = fetch(url).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
+      return jsonConComillas<T>(r);
     });
     p.catch(() => cache.delete(url));
     cache.set(url, p);

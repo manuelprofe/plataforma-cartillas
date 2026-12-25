@@ -1,5 +1,6 @@
 // Repaso corto de un tema: ejercicios que llegan como datos del paquete de la cartilla
 // (public/cartillas/<id>/repasos/<tema>.json). El motor no sabe de grados ni de materias.
+import { jsonConComillas } from '../comillas';
 import { rutaCartilla } from '../cartillas';
 
 const ES = 'es-CO';
@@ -149,5 +150,5 @@ export const vistaRepaso = (cartilla: string, tema: string) => `repaso-${cartill
 export async function cargarRepaso(cartilla: string, tema: string): Promise<Repaso | null> {
   if (!(await temasConRepaso(cartilla)).includes(tema)) return null;
   const r = await fetch(`${rutaCartilla(cartilla)}repasos/${tema}.json`);
-  return r.ok ? ((await r.json()) as Repaso) : null;
+  return r.ok ? jsonConComillas<Repaso>(r) : null;
 }

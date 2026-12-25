@@ -1,6 +1,7 @@
 // Pensum de cada cartilla (public/cartillas/<id>/pensum.json) y el catálogo de todas
 // (public/cartillas/catalogo.json). Los genera herramientas/pensum_a_json.py desde las mallas de
 // docs/pedagogia/pensum/*.md; aquí solo se leen. Los usan el armador y la Biblioteca del docente.
+import { jsonConComillas } from '../comillas';
 import { useSyncExternalStore } from 'react';
 import { esIdCartilla, rutaCartilla } from '../cartillas';
 import type { Referentes } from '../materiales/datos';
@@ -75,7 +76,7 @@ function pedir<T>(url: string): Promise<T> {
   if (!p) {
     p = fetch(url).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
+      return jsonConComillas<T>(r);
     });
     p.catch(() => cache.delete(url));
     cache.set(url, p);

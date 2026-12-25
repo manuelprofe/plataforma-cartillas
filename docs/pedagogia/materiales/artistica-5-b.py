@@ -330,7 +330,7 @@ TEMAS = [
              "guion": "Cada niño escoge una obra de su carpeta y se la cuenta a su pareja antes de escribir. Para «Quise contar», ayude con preguntas: \"¿En qué pensabas cuando la hiciste? ¿Qué te gustaría que sintiera quien la vea?\"",
              "clave": "Están completos los cinco datos, y la frase «Quise contar» dice algo propio del niño, no solo lo que se ve en el dibujo."},
             {"titulo": "Estadística del portafolio", "consigna": "Cuenta los trabajos de tu carpeta y pinta un cuadro por cada uno", "iconos": ["iconos/1f440.svg", "iconos/1f58d.svg"],
-             "lienzo": "Una gráfica de barras vacía con Plástica, Música, Danza y Teatro, y los números del 0 al 8.",
+             "lienzo": "Una gráfica de barras vacía con Plástica, Música, Danza y Teatro, y los números del 0 al 9.",
              "guion": "Primero separan los trabajos en cuatro montones: plástica, música, danza y teatro. Cuentan cada montón y pintan esa misma cantidad de cuadros. Pregunte: \"¿De cuál tienes más? ¿De cuál quisieras hacer más el otro año?\"",
              "clave": "Cada barra empieza en el cero y tiene tantos cuadros como trabajos hay en la carpeta. Las respuestas cambian de un niño a otro."},
         ],

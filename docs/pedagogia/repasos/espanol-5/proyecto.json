@@ -195,19 +195,19 @@
    "frase": "Después del borrador, debes ___ las tildes.",
    "opciones": [
     {
-     "texto": "esconder"
+     "texto": "borrar"
     },
     {
      "texto": "revisar"
     },
     {
-     "texto": "romper"
+     "texto": "copiar"
     }
    ],
    "correcta": 1,
    "pista": "Lees con cuidado para encontrar qué mejorar.",
    "explica": "Revisar permite detectar errores antes de pasar en limpio.",
-   "pista2": "Si lo escondes o lo rompes, no lo puedes mejorar."
+   "pista2": "Si las borras o solo las copias, los errores se quedan."
   },
   {
    "id": "pro5",

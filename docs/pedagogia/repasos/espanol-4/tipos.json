@@ -233,16 +233,16 @@
      "texto": "hechos reales"
     },
     {
-     "texto": "pasos mágicos"
+     "texto": "cuentos inventados"
     },
     {
-     "texto": "juegos viejos"
+     "texto": "pasos de una receta"
     }
    ],
    "correcta": 0,
    "pista": "Piensa si los datos del periódico suceden.",
    "explica": "Los textos informativos comunican sucesos reales y comprobables.",
-   "pista2": "La noticia no inventa ni explica juegos. ¿Qué cuenta entonces?"
+   "pista2": "La noticia no inventa ni enseña a cocinar. ¿Qué cuenta entonces?"
   },
   {
    "id": "tipos-8",

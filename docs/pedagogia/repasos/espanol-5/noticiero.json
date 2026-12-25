@@ -233,19 +233,19 @@
    "frase": "Quinto ganó el torneo escolar de baloncesto.",
    "opciones": [
     {
-     "texto": "Un día muy largo"
+     "texto": "El torneo de baloncesto"
     },
     {
      "texto": "Quinto gana el torneo"
     },
     {
-     "texto": "Hola, amigos míos"
+     "texto": "Deporte en el colegio"
     }
    ],
    "correcta": 1,
    "pista": "Debe ser corto y contar el hecho principal.",
    "explica": "Resume de forma breve qué ocurrió en el colegio.",
-   "pista2": "Los otros no dicen quién ganó ni qué ganó."
+   "pista2": "Los otros dicen el tema, pero no dicen quién ganó."
   },
   {
    "id": "not7",

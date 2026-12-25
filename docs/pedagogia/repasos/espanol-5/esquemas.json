@@ -149,7 +149,7 @@
      "texto": "El agua es vital"
     },
     {
-     "texto": "Hay flores rojas"
+     "texto": "El agua es transparente"
     },
     {
      "texto": "Solo sirve para regar"
@@ -158,7 +158,7 @@
    "correcta": 0,
    "pista": "Elige la frase que abarca todo.",
    "explica": "Las demás frases son ejemplos de cómo da vida.",
-   "pista2": "Regar es solo una parte. ¿Cuál frase incluye también beber y vivir?"
+   "pista2": "Regar es solo una parte, y el texto no habla de su color."
   },
   {
    "id": "esq_4",
@@ -189,23 +189,23 @@
    "id": "esq_5",
    "tipo": "completar",
    "habilidad": "Citar la fuente",
-   "pregunta": "Completa cómo indicar la fuente.",
+   "pregunta": "Completa con el nombre del libro de mapas.",
    "frase": "Saqué los datos del ___ de geografía.",
    "opciones": [
     {
-     "texto": "borrador"
+     "texto": "diccionario"
     },
     {
-     "texto": "morral"
+     "texto": "cuento"
     },
     {
      "texto": "atlas"
     }
    ],
    "correcta": 2,
-   "pista": "Elige el libro donde consultas mapas.",
+   "pista": "En ese libro buscas países, ríos y montañas.",
    "explica": "El atlas es la fuente que guarda los mapas.",
-   "pista2": "En el morral cargas cosas y con el borrador corriges."
+   "pista2": "El diccionario explica palabras y el cuento narra una historia."
   },
   {
    "id": "esq_6",
@@ -250,7 +250,7 @@
      "texto": "Ave grande de los Andes"
     },
     {
-     "texto": "El cóndor es un pez"
+     "texto": "El cóndor come mucho"
     },
     {
      "texto": "Los Andes tienen nieve"
@@ -259,7 +259,7 @@
    "correcta": 0,
    "pista": "Conserva lo esencial del animal y lugar.",
    "explica": "Un buen resumen guarda lo clave con menos palabras.",
-   "pista2": "El texto no habla de peces ni de nieve."
+   "pista2": "El texto no dice qué come ni habla de la nieve."
   }
  ]
 }

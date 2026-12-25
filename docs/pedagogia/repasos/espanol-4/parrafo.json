@@ -138,16 +138,16 @@
      "texto": "Juega con su pelota."
     },
     {
-     "texto": "La sopa lleva papa."
+     "texto": "El gato duerme mucho."
     },
     {
-     "texto": "El bus llega temprano."
+     "texto": "El parque queda lejos."
     }
    ],
    "correcta": 0,
    "pista": "Elige la oración que habla del mismo animal.",
    "explica": "Un párrafo mantiene todas sus oraciones en un tema.",
-   "pista2": "La idea es el perro, no la sopa ni el bus."
+   "pista2": "La idea es el perro, no el gato ni el parque."
   },
   {
    "id": "par-4",

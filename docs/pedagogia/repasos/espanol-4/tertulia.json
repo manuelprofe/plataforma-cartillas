@@ -299,7 +299,7 @@
      ]
     },
     {
-     "texto": "Para mascotas",
+     "texto": "Para el alcalde",
      "dibujos": [
       "🐕"
      ]
@@ -314,7 +314,7 @@
    "correcta": 2,
    "pista": "Piensa quién quiere viajar y conocer el municipio.",
    "explica": "El folleto turístico se escribe pensando en los visitantes.",
-   "pista2": "Tú ya conoces los parques, y las mascotas no leen."
+   "pista2": "Tú y el alcalde ya conocen los parques. ¿Quién viene de lejos?"
   }
  ]
 }

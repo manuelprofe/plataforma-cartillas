@@ -155,13 +155,13 @@
      ]
     },
     {
-     "texto": "En una semilla",
+     "texto": "En el título",
      "dibujos": [
       "🌱"
      ]
     },
     {
-     "texto": "En un mapa",
+     "texto": "Fuera del cuadro",
      "dibujos": [
       "🗺"
      ]
@@ -186,13 +186,13 @@
      "texto": "Un afiche"
     },
     {
-     "texto": "Un diccionario"
+     "texto": "Un poema"
     }
    ],
    "correcta": 1,
    "pista": "Se pega en la pared para informar a todos.",
    "explica": "El afiche usa título, imagen y mensaje corto para avisar.",
-   "pista2": "La canción se oye y el diccionario trae muchas palabras."
+   "pista2": "La canción se canta y el poema tiene versos. ¿Cuál se pega?"
   },
   {
    "id": "img-4",

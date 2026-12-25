@@ -258,7 +258,7 @@
    "frase": "¡Cierra la llave y ahorra agua hoy!",
    "opciones": [
     {
-     "texto": "Contar un chiste"
+     "texto": "Contar cómo está el clima"
     },
     {
      "texto": "Narrar un viaje"
@@ -270,7 +270,7 @@
    "correcta": 2,
    "pista": "Mira qué acción pide hacer al lector.",
    "explica": "El aviso busca convencer al lector de cuidar agua.",
-   "pista2": "No cuenta un chiste ni un viaje: te pide que hagas algo."
+   "pista2": "No cuenta el clima ni un viaje: te pide que hagas algo."
   }
  ]
 }

@@ -284,13 +284,13 @@
      "texto": "pido la palabra"
     },
     {
-     "texto": "me voy del salón"
+     "texto": "hablo encima de otro"
     }
    ],
    "correcta": 1,
    "pista": "Alzas la mano y esperas tu turno.",
    "explica": "Pedir la palabra permite que todos hablen y escuchen.",
-   "pista2": "Gritar o irse no ayuda. ¿Qué haces para que te den el turno?"
+   "pista2": "Gritar o hablar encima no ayuda. ¿Qué haces para que te den el turno?"
   }
  ]
 }

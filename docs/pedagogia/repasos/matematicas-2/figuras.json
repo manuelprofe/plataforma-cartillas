@@ -120,7 +120,8 @@
    ],
    "correcta": 0,
    "pista": "Pasa el dedo por cada borde.",
-   "explica": "El triángulo tiene tres lados."
+   "explica": "El triángulo tiene tres lados.",
+   "pista2": "«Tri» quiere decir la misma cantidad que las ruedas de un triciclo."
   },
   {
    "id": "figur-2",
@@ -144,7 +145,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta las esquinas una por una.",
-   "explica": "El cuadrado tiene cuatro vértices."
+   "explica": "El cuadrado tiene cuatro vértices.",
+   "pista2": "Son tantas como las patas de una silla."
   },
   {
    "id": "figur-3",
@@ -180,7 +182,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el que no tiene caras planas.",
-   "explica": "La esfera es redonda por todas partes."
+   "explica": "La esfera es redonda por todas partes.",
+   "pista2": "El cubo y el prisma se quedan quietos porque tienen caras planas."
   },
   {
    "id": "figur-5",
@@ -245,7 +248,8 @@
    ],
    "correcta": 1,
    "pista": "Mira una cara de un dado.",
-   "explica": "Cada cara del cubo es un cuadrado."
+   "explica": "Cada cara del cubo es un cuadrado.",
+   "pista2": "Cada cara tiene cuatro lados del mismo largo."
   },
   {
    "id": "figur-8",

@@ -137,7 +137,8 @@
    ],
    "correcta": 1,
    "pista": "Mira quiénes caminan dentro del dibujo amarillo.",
-   "explica": "Esta señal previene para cuidar a los niños."
+   "explica": "Esta señal previene para cuidar a los niños.",
+   "pista2": "El dibujo no tiene carros ni camas: tiene niños."
   },
   {
    "id": "sen-2",
@@ -178,7 +179,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa si puedes pasar o debes detenerte.",
-   "explica": "Pare prohíbe seguir porque el carro debe detenerse."
+   "explica": "Pare prohíbe seguir porque el carro debe detenerse.",
+   "pista2": "Es roja, y el carro no puede seguir. ¿Qué palabra dice «no se puede»?"
   },
   {
    "id": "sen-4",
@@ -235,7 +237,8 @@
    ],
    "correcta": 0,
    "pista": "Indica que el material se puede volver a usar.",
-   "explica": "Ese símbolo informa que el empaque se puede reciclar."
+   "explica": "Ese símbolo informa que el empaque se puede reciclar.",
+   "pista2": "Tiene tres flechas que dan la vuelta."
   },
   {
    "id": "sen-6",
@@ -293,7 +296,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa si vas a ubicar un lugar seguro.",
-   "explica": "Las señales de información indican dónde queda cada lugar."
+   "explica": "Las señales de información indican dónde queda cada lugar.",
+   "pista2": "No quieres detener a nadie ni avisar un peligro: quieres decir dónde queda."
   }
  ]
 }

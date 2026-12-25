@@ -144,7 +144,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en la señal respetuosa que todos ven.",
-   "explica": "Levantar la mano avisa tu turno sin interrumpir."
+   "explica": "Levantar la mano avisa tu turno sin interrumpir.",
+   "pista2": "Gritar o interrumpir irrespeta. ¿Qué se ve sin hacer ruido?"
   },
   {
    "id": "deb2",
@@ -169,7 +170,8 @@
    ],
    "correcta": 1,
    "pista": "Los invitados especialistas exponen el tema al grupo.",
-   "explica": "En el panel los expertos explican un tema."
+   "explica": "En el panel los expertos explican un tema.",
+   "pista2": "En el debate se discute y en la mesa redonda todos opinan."
   },
   {
    "id": "deb3",
@@ -214,7 +216,8 @@
    ],
    "correcta": 2,
    "pista": "Significa dar paso al siguiente compañero para hablar.",
-   "explica": "Ceder la palabra permite que otros también participen."
+   "explica": "Ceder la palabra permite que otros también participen.",
+   "pista2": "Es lo que haces en el bus cuando le das tu silla a alguien."
   },
   {
    "id": "deb5",
@@ -264,7 +267,8 @@
    ],
    "correcta": 1,
    "pista": "Siempre se discute la idea, nunca a la persona.",
-   "explica": "Expresar desacuerdo con razones cuida el respeto mutuo."
+   "explica": "Expresar desacuerdo con razones cuida el respeto mutuo.",
+   "pista2": "Dos respuestas atacan a la persona. ¿Cuál explica una idea?"
   },
   {
    "id": "deb7",

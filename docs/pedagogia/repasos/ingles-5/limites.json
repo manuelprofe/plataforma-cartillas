@@ -101,7 +101,8 @@
    ],
    "correcta": 2,
    "pista": "Se dice con la mano en alto.",
-   "explica": "Stop it! frena algo que molesta."
+   "explica": "Stop it! frena algo que molesta.",
+   "pista2": "«Thank you» agradece y «good morning» saluda."
   },
   {
    "id": "limites-2",
@@ -130,7 +131,8 @@
    ],
    "correcta": 1,
    "pista": "Es hombre y es familiar de papá.",
-   "explica": "El hermano de papá es el uncle."
+   "explica": "El hermano de papá es el uncle.",
+   "pista2": "«Aunt» es la tía y «cousin» es el primo."
   },
   {
    "id": "limites-3",
@@ -155,7 +157,8 @@
    ],
    "correcta": 0,
    "pista": "Hablas de algo que te pertenece.",
-   "explica": "Mine significa mío."
+   "explica": "Mine significa mío.",
+   "pista2": "«Yours» es tuyo, y «my» siempre va antes de la cosa."
   },
   {
    "id": "limites-4",
@@ -180,7 +183,8 @@
    ],
    "correcta": 2,
    "pista": "Es la frase para pedir permiso.",
-   "explica": "Excuse me sirve para pedir paso."
+   "explica": "Excuse me sirve para pedir paso.",
+   "pista2": "«Stop it» es para que alguien pare y «mine» es mío."
   },
   {
    "id": "limites-5",
@@ -264,7 +268,8 @@
    ],
    "correcta": 1,
    "pista": "Reconoce tu error con amabilidad.",
-   "explica": "I'm sorry sirve para disculparte."
+   "explica": "I'm sorry sirve para disculparte.",
+   "pista2": "«It's mine» es eso es mío, y «stop it» es para que alguien pare."
   }
  ]
 }

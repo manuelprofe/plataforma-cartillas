@@ -75,7 +75,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta las rayas del borde.",
-   "explica": "El triángulo tiene tres lados."
+   "explica": "El triángulo tiene tres lados.",
+   "pista2": "El cuadrado tiene cuatro lados y el círculo no tiene ninguno."
   },
   {
    "id": "mascar-2",
@@ -104,7 +105,8 @@
    ],
    "correcta": 2,
    "pista": "No debe tener puntas.",
-   "explica": "El círculo es redondo como un ojo."
+   "explica": "El círculo es redondo como un ojo.",
+   "pista2": "El triángulo tiene tres puntas y el cuadrado tiene cuatro."
   },
   {
    "id": "mascar-3",
@@ -128,7 +130,8 @@
    ],
    "correcta": 0,
    "pista": "Cuéntalos con el dedo.",
-   "explica": "Un cuadrado tiene cuatro lados iguales."
+   "explica": "Un cuadrado tiene cuatro lados iguales.",
+   "pista2": "Son tantos como las patas de una silla."
   },
   {
    "id": "mascar-4",
@@ -148,7 +151,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en la voz de un abuelo.",
-   "explica": "La voz ayuda a mostrar el personaje."
+   "explica": "La voz ayuda a mostrar el personaje.",
+   "pista2": "El bebé habla delgadito, y si no dice nada, nadie lo oye."
   },
   {
    "id": "mascar-5",

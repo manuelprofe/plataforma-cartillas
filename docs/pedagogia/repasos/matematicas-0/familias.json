@@ -97,7 +97,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta una mano y sigue con la otra.",
-   "explica": "Cinco y cinco son diez."
+   "explica": "Cinco y cinco son diez.",
+   "pista2": "Una mano tiene cinco. Sigue: seis, siete, ocho…"
   },
   {
    "id": "famil-2",
@@ -129,7 +130,8 @@
    ],
    "correcta": 0,
    "pista": "Once va justo después del diez.",
-   "explica": "Once es un diez y un dedo."
+   "explica": "Once es un diez y un dedo.",
+   "pista2": "Diez y dos son doce. ¿Cuál es uno menos?"
   },
   {
    "id": "famil-3",
@@ -161,7 +163,8 @@
    ],
    "correcta": 2,
    "pista": "Doce va dos pasos después del diez.",
-   "explica": "Doce es un diez y dos dedos."
+   "explica": "Doce es un diez y dos dedos.",
+   "pista2": "Diez y uno son once. ¿Cuál es uno más?"
   },
   {
    "id": "famil-4",
@@ -194,7 +197,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta tres pasos después del diez.",
-   "explica": "Trece es diez, dos y uno."
+   "explica": "Trece es diez, dos y uno.",
+   "pista2": "Diez y dos son doce. Y tres dedos solos no llegan a diez."
   },
   {
    "id": "famil-5",
@@ -226,7 +230,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta: diez, y otro diez.",
-   "explica": "Dos dieces son veinte."
+   "explica": "Dos dieces son veinte.",
+   "pista2": "Un diez solo es diez, y tres dieces son treinta."
   },
   {
    "id": "famil-6",
@@ -258,7 +263,8 @@
    ],
    "correcta": 1,
    "pista": "Busca un diez con una mano entera.",
-   "explica": "Quince es un diez y cinco dedos."
+   "explica": "Quince es un diez y cinco dedos.",
+   "pista2": "Después de diez: once, doce, trece, catorce, quince. ¿Cuántos pasos diste?"
   },
   {
    "id": "famil-7",
@@ -294,7 +300,8 @@
    ],
    "correcta": 2,
    "pista": "Se agrega otro diez.",
-   "explica": "Después de veinte viene treinta."
+   "explica": "Después de veinte viene treinta.",
+   "pista2": "Un diez, dos dieces… ¿Cuántos dieces vienen ahora?"
   },
   {
    "id": "famil-8",

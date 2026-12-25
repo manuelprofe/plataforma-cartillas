@@ -110,7 +110,8 @@
    ],
    "correcta": 1,
    "pista": "Di el nombre despacio y escucha el principio.",
-   "explica": "Nube empieza con la letra n y vocal u."
+   "explica": "Nube empieza con la letra n y vocal u.",
+   "pista2": "Es blanca, está en el cielo y a veces trae lluvia. Di su nombre."
   },
   {
    "id": "tnd2",
@@ -133,7 +134,8 @@
    ],
    "correcta": 2,
    "pista": "Fíjate bien en la primera vocal que suena.",
-   "explica": "Dado empieza con da y sirve para jugar."
+   "explica": "Dado empieza con da y sirve para jugar.",
+   "pista2": "Dedo lleva e y duda lleva u. Este nombre lleva a."
   },
   {
    "id": "tnd3",
@@ -179,7 +181,8 @@
    ],
    "correcta": 0,
    "pista": "Solo cambia una vocal entre dos opciones.",
-   "explica": "Mono lleva o al principio y es un animal."
+   "explica": "Mono lleva o al principio y es un animal.",
+   "pista2": "Es un animal que trepa y come banano. El nido no salta."
   },
   {
    "id": "tnd5",
@@ -234,7 +237,8 @@
    ],
    "correcta": 1,
    "pista": "Cambia una letra entre el ave y la madera.",
-   "explica": "Pato lleva t y es el ave que nada."
+   "explica": "Pato lleva t y es el ave que nada.",
+   "pista2": "Tiene plumas y pico, y dice cuac."
   },
   {
    "id": "tnd8",

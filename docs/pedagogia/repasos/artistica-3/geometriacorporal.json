@@ -64,8 +64,9 @@
     }
    ],
    "correcta": 0,
-   "pista": "Una por cada esquina.",
-   "explica": "El triángulo tiene tres vértices."
+   "pista": "Cuenta las esquinas que tiene un triángulo.",
+   "explica": "El triángulo tiene tres vértices.",
+   "pista2": "En cada esquina se para una persona. Dos no alcanzan a formarlo."
   },
   {
    "id": "geomet-2",
@@ -88,7 +89,8 @@
    ],
    "correcta": 1,
    "pista": "Se parece a la esquina de un libro.",
-   "explica": "Noventa grados forman una esquina recta."
+   "explica": "Noventa grados forman una esquina recta.",
+   "pista2": "Estirado queda como una línea, y cerrado casi no se abre."
   },
   {
    "id": "geomet-3",
@@ -109,7 +111,8 @@
    ],
    "correcta": 2,
    "pista": "Los músculos deben estar firmes.",
-   "explica": "La tensión ayuda a sostener la postura."
+   "explica": "La tensión ayuda a sostener la postura.",
+   "pista2": "Si las aflojas o las cruzas, te caes."
   },
   {
    "id": "geomet-4",
@@ -132,7 +135,8 @@
    ],
    "correcta": 0,
    "pista": "En el espejo cambian los lados.",
-   "explica": "El espejo refleja el lado contrario."
+   "explica": "El espejo refleja el lado contrario.",
+   "pista2": "Tú y tu pareja se miran de frente. ¿Qué mano le queda al lado?"
   },
   {
    "id": "geomet-5",

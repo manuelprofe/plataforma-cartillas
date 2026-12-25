@@ -107,7 +107,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa con qué hueles una flor.",
-   "explica": "Nose es la nariz."
+   "explica": "Nose es la nariz.",
+   "pista2": "Está en la mitad de la cara, y por ahí respiras."
   },
   {
    "id": "cara-2",
@@ -136,7 +137,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa con qué miras un cuento.",
-   "explica": "Eyes son los ojos."
+   "explica": "Eyes son los ojos.",
+   "pista2": "Son dos, y los cierras para dormir."
   },
   {
    "id": "cara-3",
@@ -165,7 +167,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa por dónde comes una manzana.",
-   "explica": "Mouth es la boca."
+   "explica": "Mouth es la boca.",
+   "pista2": "Adentro están los dientes y la lengua."
   },
   {
    "id": "cara-4",
@@ -194,7 +197,8 @@
    ],
    "correcta": 2,
    "pista": "Ahí se ven ojos, nariz y boca.",
-   "explica": "Face es toda la cara."
+   "explica": "Face es toda la cara.",
+   "pista2": "Es lo que te lavas al levantarte y miras en el espejo."
   },
   {
    "id": "cara-5",
@@ -254,7 +258,8 @@
    ],
    "correcta": 2,
    "pista": "Está arriba, donde te pones el gorro.",
-   "explica": "Head es la cabeza."
+   "explica": "Head es la cabeza.",
+   "pista2": "Ahí te crece el pelo."
   },
   {
    "id": "cara-7",
@@ -283,7 +288,8 @@
    ],
    "correcta": 1,
    "pista": "Se doblan cuando te sientas.",
-   "explica": "Knees son las rodillas."
+   "explica": "Knees son las rodillas.",
+   "pista2": "Están en la mitad de las piernas."
   },
   {
    "id": "cara-8",

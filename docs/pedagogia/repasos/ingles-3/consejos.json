@@ -102,7 +102,8 @@
    ],
    "correcta": 0,
    "pista": "Se hace cuando hay sed.",
-   "explica": "Drink water es tomar agua."
+   "explica": "Drink water es tomar agua.",
+   "pista2": "«Rest» es descansar, y las manos se lavan, no se beben."
   },
   {
    "id": "consejos-2",
@@ -131,7 +132,8 @@
    ],
    "correcta": 2,
    "pista": "Se hace cuando el cuerpo está agotado.",
-   "explica": "Rest es descansar."
+   "explica": "Rest es descansar.",
+   "pista2": "«Run» es correr y «eat» es comer."
   },
   {
    "id": "consejos-3",
@@ -155,7 +157,8 @@
    ],
    "correcta": 1,
    "pista": "Estás recomendando hacerlo.",
-   "explica": "You should recomienda algo bueno."
+   "explica": "You should recomienda algo bueno.",
+   "pista2": "«Shouldn't» es para lo que no conviene hacer."
   },
   {
    "id": "consejos-4",
@@ -180,7 +183,8 @@
    ],
    "correcta": 0,
    "pista": "Estás aconsejando no hacerlo.",
-   "explica": "You shouldn't recomienda evitar algo."
+   "explica": "You shouldn't recomienda evitar algo.",
+   "pista2": "«Should» y «can» dicen que sí, y aquí es mejor que no."
   },
   {
    "id": "consejos-5",
@@ -214,7 +218,7 @@
     "to the",
     "doctor."
    ],
-   "pista": "Primero «tú deberías», luego la acción.",
+   "pista": "Primero va el consejo y después la acción.",
    "explica": "You should go to the doctor."
   },
   {
@@ -264,7 +268,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué ayuda a recuperarse.",
-   "explica": "Con fiebre conviene descansar."
+   "explica": "Con fiebre conviene descansar.",
+   "pista2": "Correr con fiebre cansa más, y sí conviene beber agua."
   }
  ]
 }

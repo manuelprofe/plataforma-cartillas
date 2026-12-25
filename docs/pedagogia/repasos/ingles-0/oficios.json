@@ -119,7 +119,8 @@
    ],
    "correcta": 2,
    "pista": "Trabaja en el salón con los niños.",
-   "explica": "Teacher es profesor."
+   "explica": "Teacher es profesor.",
+   "pista2": "Enseña a leer y escribe en el tablero."
   },
   {
    "id": "oficios-2",
@@ -148,7 +149,8 @@
    ],
    "correcta": 1,
    "pista": "Trabaja sembrando en el campo.",
-   "explica": "Farmer es agricultor."
+   "explica": "Farmer es agricultor.",
+   "pista2": "Cultiva papa y maíz, y madruga a cuidar los animales."
   },
   {
    "id": "oficios-3",
@@ -177,7 +179,8 @@
    ],
    "correcta": 0,
    "pista": "Usa su aparato para oír tu corazón.",
-   "explica": "Doctor es médico."
+   "explica": "Doctor es médico.",
+   "pista2": "Te revisa cuando estás enfermo."
   },
   {
    "id": "oficios-4",
@@ -206,7 +209,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa quién lleva el bus.",
-   "explica": "Driver es conductor."
+   "explica": "Driver es conductor.",
+   "pista2": "Va sentado adelante y mueve el timón."
   },
   {
    "id": "oficios-5",
@@ -235,7 +239,8 @@
    ],
    "correcta": 1,
    "pista": "Prepara el almuerzo en la cocina.",
-   "explica": "Cook es cocinero."
+   "explica": "Cook es cocinero.",
+   "pista2": "Usa ollas, cuchara grande y gorro blanco."
   },
   {
    "id": "oficios-6",
@@ -322,7 +327,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa quién cuida a los enfermos.",
-   "explica": "Nurse es enfermera o enfermero."
+   "explica": "Nurse es enfermera o enfermero.",
+   "pista2": "Trabaja en el hospital y pone las vacunas."
   }
  ]
 }

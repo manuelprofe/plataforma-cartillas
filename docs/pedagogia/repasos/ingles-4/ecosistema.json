@@ -104,7 +104,8 @@
    ],
    "correcta": 2,
    "pista": "Flotan en el cielo.",
-   "explica": "Clouds son las nubes."
+   "explica": "Clouds son las nubes.",
+   "pista2": "Son blancas o grises, y traen la lluvia."
   },
   {
    "id": "ecosistema-2",
@@ -134,7 +135,8 @@
    ],
    "correcta": 1,
    "pista": "Nacen de semillas y son verdes.",
-   "explica": "Plants son las plantas."
+   "explica": "Plants son las plantas.",
+   "pista2": "«Pollution» es la contaminación y «clouds» son las nubes."
   },
   {
    "id": "ecosistema-3",
@@ -158,7 +160,8 @@
    ],
    "correcta": 0,
    "pista": "Después de «cleaner» viene una palabra fija.",
-   "explica": "Cleaner than compara: más limpio que."
+   "explica": "Cleaner than compara: más limpio que.",
+   "pista2": "«That» señala algo lejos y «then» quiere decir luego."
   },
   {
    "id": "ecosistema-4",
@@ -183,7 +186,8 @@
    ],
    "correcta": 2,
    "pista": "Es lo que les echas con la regadera.",
-   "explica": "Las plantas necesitan water."
+   "explica": "Las plantas necesitan water.",
+   "pista2": "«Smog» es humo y «litter» es basura."
   },
   {
    "id": "ecosistema-5",
@@ -264,7 +268,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué ensucia el agua.",
-   "explica": "La basura en el río daña peces."
+   "explica": "La basura en el río daña peces.",
+   "pista2": "«Planting» es sembrar y «saving» es ahorrar."
   }
  ]
 }

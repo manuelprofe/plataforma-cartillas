@@ -132,7 +132,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en el sitio adonde vas a estudiar.",
-   "explica": "La escuela es un lugar donde los niños estudian."
+   "explica": "La escuela es un lugar donde los niños estudian.",
+   "pista2": "La pelota es una cosa y el perro es un animal."
   },
   {
    "id": "nom2",
@@ -172,7 +173,8 @@
    ],
    "correcta": 0,
    "pista": "El nombre de tu mascota lleva mayúscula inicial.",
-   "explica": "Los nombres propios siempre empiezan con letra mayúscula."
+   "explica": "Los nombres propios siempre empiezan con letra mayúscula.",
+   "pista2": "Solo el nombre propio lleva mayúscula: «gata» va en minúscula."
   },
   {
    "id": "nom4",
@@ -238,7 +240,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la palabra que significa ir sin prisa.",
-   "explica": "Quien camina despacio se describe con la palabra lenta."
+   "explica": "Quien camina despacio se describe con la palabra lenta.",
+   "pista2": "«Rápida» es lo contrario de despacio, y «fría» no habla de caminar."
   },
   {
    "id": "nom7",
@@ -262,7 +265,8 @@
    ],
    "correcta": 2,
    "pista": "Necesitas una cualidad, no un lugar ni un objeto.",
-   "explica": "Juguetón dice cómo es el perro; los otros son nombres."
+   "explica": "Juguetón dice cómo es el perro; los otros son nombres.",
+   "pista2": "La escuela es un lugar y la pelota es una cosa. ¿Cómo es tu perro?"
   },
   {
    "id": "nom8",

@@ -56,6 +56,16 @@ def exige(ok, motivo):
     if not ok: raise Malo(motivo)
 
 
+def dice_la_respuesta(ayuda, opciones, correcta, visto):
+    """Si la ayuda trae la respuesta, entera o partida en sílabas («pa-to»). No cuenta si ya estaba en la pregunta."""
+    textos = [o.get("texto") or o["voz"] for o in opciones]
+    # Cuando las opciones solo cambian en la tilde, lo que no se puede escribir es la forma bien tildada.
+    igual = (lambda t: re.sub(r"[^\w]+", " ", t.lower()).strip()) if len({llano(t) for t in textos}) < len(textos) else llano
+    buena = igual(textos[correcta])
+    hay = lambda t: re.search(rf"(^|\s){re.escape(buena)}($|\s)", igual(t))
+    return bool(buena) and not hay(visto) and bool(hay(ayuda) or hay(re.sub(r"(?<=\w)-(?=\w)", "", ayuda)))
+
+
 def compilar(cart, tema):
     d = json.loads((FUENTE / cart / f"{tema}.json").read_text(encoding="utf-8"))
     mat = json.loads((PUB / cart / f"materiales/{tema}.json").read_text(encoding="utf-8"))
@@ -95,8 +105,12 @@ def compilar(cart, tema):
             exige(2 <= len(ops) <= 4 and 0 <= e["correcta"] < len(ops), "opciones")
             exige(len({json.dumps([o.get("texto"), o.get("dibujos") if not o.get("texto") else 0]) for o in ops}) == len(ops), "opciones repetidas")
             exige(grado > 0 or all(o.get("dibujos") for o in ops), "Transición sin dibujo")
-            buena = llano(ops[e["correcta"]].get("texto") or ops[e["correcta"]]["voz"])
-            exige(not (len(buena) > 2 and re.search(rf"(^|\s){re.escape(buena)}($|\s)", llano(e["pista"]))), "la pista dice la respuesta")
+            # Primera ayuda al fallar y otra más concreta si vuelve a fallar. En ordenar y unir la segunda la arma el juego.
+            exige(e.get("pista2"), "falta la segunda ayuda")
+            exige(llano(e["pista2"]) not in (llano(e["pista"]), llano(e["pregunta"])), "la segunda ayuda repite")
+            exige(len(e["pista2"].split()) <= 17, "segunda ayuda larga")
+            for k in ("pista", "pista2"):
+                exige(not dice_la_respuesta(e[k], ops, e["correcta"], f"{e['pregunta']} {e.get('frase', '')}"), f"{k} dice la respuesta")
             if e["tipo"] == "completar":
                 exige(e["frase"].count("___") == 1, "hueco"); exige(all(o.get("texto") for o in ops), "completar sin texto")
             s.update(opciones=ops, correcta=e["correcta"])
@@ -122,8 +136,13 @@ def compilar(cart, tema):
             s["parejas"] = ps
         else: raise Malo("tipo")
         s["pista"], s["explica"] = e["pista"], e.get("explica", "¡Muy bien!")
-        for k in ("pregunta", "pista", "explica"):
+        if e["tipo"] in ("escoger", "completar"): s["pista2"] = e["pista2"]
+        for k in ("pregunta", "pista", "pista2", "explica"):
+            if k not in s: continue
             m = re.search(r"\w", s[k]); exige(m and (m[0].isupper() or m[0].isdigit()), f"minúscula en {k}")
+            # En inglés, lo que va entre «» se dice con voz en inglés, menos el significado de «Arma…», «Ordena…» y «Completa: …».
+            if ingles and not re.match(r"Arma|Ordena|Completa:", s[k]):
+                exige(not re.search(r"«[^»]*[áéíóúñ¿¡]", s[k]), f"español entre «» en {k}")
         return s
 
     ejercicios, vistos = [], set()

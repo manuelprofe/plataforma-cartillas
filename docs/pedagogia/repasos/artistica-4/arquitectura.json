@@ -67,7 +67,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta tapa, base y lados.",
-   "explica": "El prisma rectangular tiene seis caras."
+   "explica": "El prisma rectangular tiene seis caras.",
+   "pista2": "Una arriba, una abajo y cuatro alrededor."
   },
   {
    "id": "arquit-2",
@@ -90,7 +91,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta arriba y abajo por separado.",
-   "explica": "Cuatro arriba y cuatro abajo."
+   "explica": "Cuatro arriba y cuatro abajo.",
+   "pista2": "Arriba hay cuatro y abajo hay otras cuatro."
   },
   {
    "id": "arquit-3",
@@ -114,7 +116,8 @@
    ],
    "correcta": 1,
    "pista": "Cada centímetro representa un metro.",
-   "explica": "Tres centímetros representan tres metros."
+   "explica": "Tres centímetros representan tres metros.",
+   "pista2": "1 cm vale 1 m y 2 cm valen 2 m. Sigue tú."
   },
   {
    "id": "arquit-4",
@@ -134,7 +137,8 @@
    ],
    "correcta": 2,
    "pista": "Recuerda cuántas caras tiene.",
-   "explica": "Seis caras por cuatro da veinticuatro."
+   "explica": "Seis caras por cuatro da veinticuatro.",
+   "pista2": "Son seis caras de 4. Con tres caras ya van 12."
   },
   {
    "id": "arquit-5",

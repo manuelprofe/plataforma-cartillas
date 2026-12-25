@@ -102,7 +102,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa cuál rueda por todos lados.",
-   "explica": "El balón es redondo y rueda por todos lados."
+   "explica": "El balón es redondo y rueda por todos lados.",
+   "pista2": "La caja tiene caras planas y la lata tiene dos tapas planas."
   },
   {
    "id": "cuerpos_2",
@@ -173,7 +174,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta los bordes derechos de cada figura.",
-   "explica": "El triángulo tiene tres lados rectos y tres puntas."
+   "explica": "El triángulo tiene tres lados rectos y tres puntas.",
+   "pista2": "El círculo no tiene lados rectos y el cuadrado tiene cuatro."
   },
   {
    "id": "cuerpos_5",
@@ -197,7 +199,8 @@
    ],
    "correcta": 2,
    "pista": "Mira si su borde tiene esquinas o no.",
-   "explica": "El círculo no tiene esquinas porque su borde es curvo."
+   "explica": "El círculo no tiene esquinas porque su borde es curvo.",
+   "pista2": "Pasa el dedo por una moneda: nunca encuentras una esquina."
   },
   {
    "id": "cuerpos_6",
@@ -256,7 +259,8 @@
    ],
    "correcta": 0,
    "pista": "Recuerda cómo se llama lo que tiene volumen.",
-   "explica": "La caja ocupa espacio y puedes agarrarla, es un sólido."
+   "explica": "La caja ocupa espacio y puedes agarrarla, es un sólido.",
+   "pista2": "El dibujo en el papel es plano. ¿Y lo que puedes agarrar?"
   }
  ]
 }

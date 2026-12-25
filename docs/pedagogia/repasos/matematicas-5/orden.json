@@ -102,7 +102,8 @@
    ],
    "correcta": 2,
    "pista": "La multiplicación va antes de la suma.",
-   "explica": "3 por 2 es 6; 6 más 6."
+   "explica": "3 por 2 es 6; 6 más 6.",
+   "pista2": "3 × 2 da 6. Ahora súmale el otro 6."
   },
   {
    "id": "orden-2",
@@ -122,7 +123,8 @@
    ],
    "correcta": 1,
    "pista": "Haz primero lo que está encerrado.",
-   "explica": "9 por 2 son 18."
+   "explica": "9 por 2 son 18.",
+   "pista2": "6 + 3 da 9. Ahora multiplícalo por 2."
   },
   {
    "id": "orden-3",
@@ -143,7 +145,8 @@
    ],
    "correcta": 0,
    "pista": "Divide antes de restar.",
-   "explica": "8 ÷ 2 es 4; 20 − 4."
+   "explica": "8 ÷ 2 es 4; 20 − 4.",
+   "pista2": "8 ÷ 2 da 4. Ahora quítalo de 20."
   },
   {
    "id": "orden-4",
@@ -163,7 +166,8 @@
    ],
    "correcta": 1,
    "pista": "Redondea cada número a miles cercanos.",
-   "explica": "5.000 más 3.000 son 8.000."
+   "explica": "5.000 más 3.000 son 8.000.",
+   "pista2": "4.987 está cerca de 5.000 y 3.012 está cerca de 3.000."
   },
   {
    "id": "orden-5",
@@ -181,7 +185,7 @@
     "te",
     "sis"
    ],
-   "pista": "Con ellos se encierra lo urgente.",
+   "pista": "Encierran lo que se calcula primero.",
    "explica": "Lo encerrado se calcula antes."
   },
   {

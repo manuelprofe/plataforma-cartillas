@@ -102,7 +102,8 @@
    ],
    "correcta": 0,
    "pista": "Va en la caneca.",
-   "explica": "Garbage es la basura."
+   "explica": "Garbage es la basura.",
+   "pista2": "«World» es el mundo y «neighbor» es el vecino."
   },
   {
    "id": "aldea-2",
@@ -131,7 +132,8 @@
    ],
    "correcta": 2,
    "pista": "Es el planeta donde estamos todos.",
-   "explica": "World es el mundo."
+   "explica": "World es el mundo.",
+   "pista2": "Se dibuja como una bola azul y verde."
   },
   {
    "id": "aldea-3",
@@ -156,7 +158,8 @@
    ],
    "correcta": 1,
    "pista": "Une el hecho con su causa.",
-   "explica": "Because significa porque."
+   "explica": "Because significa porque.",
+   "pista2": "«But» es pero y «or» es o."
   },
   {
    "id": "aldea-4",
@@ -181,7 +184,8 @@
    ],
    "correcta": 0,
    "pista": "Es quien vive al lado.",
-   "explica": "Neighbors son los vecinos."
+   "explica": "Neighbors son los vecinos.",
+   "pista2": "«Pencil» es el lápiz y «shoes» son los zapatos."
   },
   {
    "id": "aldea-5",
@@ -214,7 +218,7 @@
     "is",
     "connected."
    ],
-   "pista": "Primero «todo», después cómo está.",
+   "pista": "Primero va de qué hablas y después cómo está.",
    "explica": "Everything is connected."
   },
   {
@@ -264,7 +268,8 @@
    ],
    "correcta": 2,
    "pista": "Elige la opinión que valora su ayuda.",
-   "explica": "Limpiar el parque ayuda a la comunidad."
+   "explica": "Limpiar el parque ayuda a la comunidad.",
+   "pista2": "«Hurts» es hacer daño y «throws» es botar."
   }
  ]
 }

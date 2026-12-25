@@ -101,7 +101,8 @@
    ],
    "correcta": 0,
    "pista": "Multiplica el número por sí mismo.",
-   "explica": "4 por 4 es 16."
+   "explica": "4 por 4 es 16.",
+   "pista2": "Son 4 filas con 4 cuadritos cada una."
   },
   {
    "id": "poten-2",
@@ -124,7 +125,8 @@
    ],
    "correcta": 2,
    "pista": "Multiplica tres veces el mismo número.",
-   "explica": "2 × 2 × 2 es 8."
+   "explica": "2 × 2 × 2 es 8.",
+   "pista2": "2 × 2 da 4. Multiplica otra vez por 2."
   },
   {
    "id": "poten-3",
@@ -144,7 +146,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el que solo tiene dos divisores.",
-   "explica": "13 solo se divide por 1 y 13."
+   "explica": "13 solo se divide por 1 y 13.",
+   "pista2": "15 se puede repartir entre 3, y 21 también."
   },
   {
    "id": "poten-4",
@@ -165,7 +168,8 @@
    ],
    "correcta": 2,
    "pista": "Todos los factores deben ser primos.",
-   "explica": "2 × 2 × 3 da 12."
+   "explica": "2 × 2 × 3 da 12.",
+   "pista2": "El 6 y el 4 todavía se pueden partir en factores más pequeños."
   },
   {
    "id": "poten-5",

@@ -95,7 +95,8 @@
    ],
    "correcta": 2,
    "pista": "Multiplica arriba y abajo por igual.",
-   "explica": "1/2 por 2 es 2/4."
+   "explica": "1/2 por 2 es 2/4.",
+   "pista2": "Parte media pizza en dos pedazos: cada pedazo es un cuarto."
   },
   {
    "id": "equiv-2",
@@ -115,7 +116,8 @@
    ],
    "correcta": 1,
    "pista": "Todas parten igual: compara arriba.",
-   "explica": "7/8 tiene más partes tomadas."
+   "explica": "7/8 tiene más partes tomadas.",
+   "pista2": "Con pedazos del mismo tamaño, hay más donde tomas más pedazos."
   },
   {
    "id": "equiv-3",
@@ -136,7 +138,8 @@
    ],
    "correcta": 2,
    "pista": "Solo suma los números de arriba.",
-   "explica": "2 más 3 son 5 séptimos."
+   "explica": "2 más 3 son 5 séptimos.",
+   "pista2": "Los séptimos no cambian: junta 2 pedazos con 3 pedazos."
   },
   {
    "id": "equiv-4",
@@ -156,7 +159,8 @@
    ],
    "correcta": 1,
    "pista": "Cambia el medio a cuartos.",
-   "explica": "1/2 es 2/4; 3/4 − 2/4 = 1/4."
+   "explica": "1/2 es 2/4; 3/4 − 2/4 = 1/4.",
+   "pista2": "Un medio son dos cuartos. Quítalos de tres cuartos."
   },
   {
    "id": "equiv-5",

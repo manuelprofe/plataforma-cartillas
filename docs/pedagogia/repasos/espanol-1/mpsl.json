@@ -114,7 +114,8 @@
    ],
    "correcta": 0,
    "pista": "Di el nombre despacio y escucha el inicio.",
-   "explica": "Luna empieza con la letra l y vocal u."
+   "explica": "Luna empieza con la letra l y vocal u.",
+   "pista2": "Es lo que brilla de noche en el cielo. Di su nombre por partes."
   },
   {
    "id": "mpsl2",
@@ -143,7 +144,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la palabra que inicia con sonido mmm.",
-   "explica": "Mesa empieza con la letra m y vocal e."
+   "explica": "Mesa empieza con la letra m y vocal e.",
+   "pista2": "Junta los labios: mmm. Sopa empieza con s y lupa empieza con l."
   },
   {
    "id": "mpsl3",
@@ -189,7 +191,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué se toma con cuchara en un plato.",
-   "explica": "La sopa es una comida caliente que se toma."
+   "explica": "La sopa es una comida caliente que se toma.",
+   "pista2": "La lupa y el mapa no se comen."
   },
   {
    "id": "mpsl5",
@@ -243,7 +246,8 @@
    ],
    "correcta": 1,
    "pista": "Da dos palmas y escucha el último sonido.",
-   "explica": "Mesa tiene dos sílabas y termina en sa."
+   "explica": "Mesa tiene dos sílabas y termina en sa.",
+   "pista2": "La primera palma es «me». ¿Qué suena en la segunda?"
   },
   {
    "id": "mpsl8",

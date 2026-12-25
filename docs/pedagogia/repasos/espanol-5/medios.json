@@ -143,7 +143,8 @@
    ],
    "correcta": 1,
    "pista": "Observa la sonrisa y los ojos tranquilos.",
-   "explica": "La sonrisa expresa alegría y buen ánimo."
+   "explica": "La sonrisa expresa alegría y buen ánimo.",
+   "pista2": "Quien está enojado arruga la frente y quien se asusta abre la boca."
   },
   {
    "id": "med2",
@@ -210,7 +211,8 @@
    ],
    "correcta": 0,
    "pista": "Este texto profundiza un tema con entrevistas.",
-   "explica": "El reportaje investiga un tema con testimonios."
+   "explica": "El reportaje investiga un tema con testimonios.",
+   "pista2": "El anuncio vende y el emoticón es una carita."
   },
   {
    "id": "med5",
@@ -253,7 +255,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el dato exacto escrito en el cartel.",
-   "explica": "El precio está dicho de forma clara y literal."
+   "explica": "El precio está dicho de forma clara y literal.",
+   "pista2": "El cartel no habla de amigos. ¿Qué número está escrito?"
   },
   {
    "id": "med7",
@@ -295,7 +298,8 @@
    ],
    "correcta": 2,
    "pista": "Mira la emoción de los niños en el anuncio.",
-   "explica": "Sugiere alegría sin decirlo con palabras directas."
+   "explica": "Sugiere alegría sin decirlo con palabras directas.",
+   "pista2": "No dice el precio, y la naranja no es fresa. ¿Cómo están los niños?"
   }
  ]
 }

@@ -105,7 +105,8 @@
    ],
    "correcta": 2,
    "pista": "Quieres comparar grupos separados.",
-   "explica": "Las barras comparan cantidades de grupos."
+   "explica": "Las barras comparan cantidades de grupos.",
+   "pista2": "Las líneas muestran cómo cambia algo cuando pasa el tiempo."
   },
   {
    "id": "datos-2",
@@ -126,7 +127,8 @@
    ],
    "correcta": 1,
    "pista": "Suma todos y divide entre tres.",
-   "explica": "12 entre 3 es 4."
+   "explica": "12 entre 3 es 4.",
+   "pista2": "2 + 4 + 6 da 12. Ahora repártelo entre 3."
   },
   {
    "id": "datos-3",
@@ -147,7 +149,8 @@
    ],
    "correcta": 0,
    "pista": "Primero ordena los datos.",
-   "explica": "Ordenados: 1, 3, 5, 7, 9."
+   "explica": "Ordenados: 1, 3, 5, 7, 9.",
+   "pista2": "En orden quedan 1, 3, 5, 7 y 9. ¿Cuál está en la mitad?"
   },
   {
    "id": "datos-4",
@@ -185,7 +188,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta favorables sobre posibles.",
-   "explica": "Un caso de seis posibles."
+   "explica": "Un caso de seis posibles.",
+   "pista2": "El dado tiene seis caras, y el 3 está en una sola."
   },
   {
    "id": "datos-6",

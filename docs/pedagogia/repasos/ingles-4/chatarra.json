@@ -114,7 +114,8 @@
    ],
    "correcta": 0,
    "pista": "Viene en vaso con pitillo y burbujas.",
-   "explica": "Soda es gaseosa."
+   "explica": "Soda es gaseosa.",
+   "pista2": "«Salt» es la sal y «sausage» es la salchicha."
   },
   {
    "id": "chatarra-2",
@@ -143,7 +144,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el que nace en una planta.",
-   "explica": "La fruta es sana para cada día."
+   "explica": "La fruta es sana para cada día.",
+   "pista2": "«Candy» son los dulces y «soda» es la gaseosa."
   },
   {
    "id": "chatarra-3",
@@ -168,7 +170,8 @@
    ],
    "correcta": 1,
    "pista": "Es un consejo para hacer algo.",
-   "explica": "You should recomienda algo bueno."
+   "explica": "You should recomienda algo bueno.",
+   "pista2": "«Must not» y «don't» dicen que no lo hagas."
   },
   {
    "id": "chatarra-4",
@@ -193,7 +196,8 @@
    ],
    "correcta": 0,
    "pista": "Aquí el consejo es frenar.",
-   "explica": "Must not significa que no debes."
+   "explica": "Must not significa que no debes.",
+   "pista2": "«Should» y «can» dicen que sí."
   },
   {
    "id": "chatarra-5",
@@ -253,7 +257,7 @@
      "dibujo": "☕"
     }
    ],
-   "pista": "Recuerda la forma de cada uno.",
+   "pista": "Dos suenan parecido a su nombre en español.",
    "explica": "Sausage salchicha, candy dulces, fat grasa."
   },
   {
@@ -274,7 +278,8 @@
    ],
    "correcta": 2,
    "pista": "Descarta los grupos con fruta o verdura.",
-   "explica": "Los tres abusan de grasa o azúcar."
+   "explica": "Los tres abusan de grasa o azúcar.",
+   "pista2": "«Rice» es arroz, «carrot» es zanahoria y «milk» es leche."
   }
  ]
 }

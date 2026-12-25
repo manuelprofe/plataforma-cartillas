@@ -16,6 +16,8 @@ export interface Palabra {
   aceptar?: string[];
   /** Frase completa con que se presenta la palabra ("It's three o'clock."). Opcional. */
   frase?: string;
+  /** Segunda ayuda para encontrar su dibujo, sin nombrarlo. */
+  pista?: string;
   /** Tema del que viene, en los juegos que repasan varios. */
   grupo?: string;
   /** La misma palabra en cifras, como se ve en un celular ("3:00"). Se muestra al presentarla. Opcional. */
@@ -234,7 +236,7 @@ export interface PreguntaSaltar {
 }
 
 export type PreguntaCuento =
-  | { tipo: 'elegir'; dice: string; opciones: { imagen: string; texto?: string }[]; correcta: number; bien?: string }
+  | { tipo: 'elegir'; dice: string; opciones: { imagen: string; texto?: string }[]; correcta: number; bien?: string; pistas?: [string, string] }
   /** Ordenar: las imágenes llegan en el orden del cuento y el juego las revuelve. */
   | { tipo: 'ordenar'; dice: string; imagenes: string[]; bien?: string };
 
@@ -249,6 +251,8 @@ export interface RetoPuerta {
   correcta: number;
   /** Lo que dice la voz al acertar. */
   bien?: string;
+  /** Ayuda al primer fallo y otra más concreta al segundo. */
+  pistas?: [string, string];
 }
 
 export interface PropsJuego {

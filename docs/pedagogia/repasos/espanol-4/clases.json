@@ -97,7 +97,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el nombre especial de una persona.",
-   "explica": "Mateo nombra a una persona específica con mayúscula."
+   "explica": "Mateo nombra a una persona específica con mayúscula.",
+   "pista2": "«Niño» y «esfero» nombran a cualquiera, y se escriben con minúscula."
   },
   {
    "id": "cla2",
@@ -135,7 +136,8 @@
    ],
    "correcta": 0,
    "pista": "Reemplaza el nombre de una persona.",
-   "explica": "Ella ocupa el lugar del nombre propio."
+   "explica": "Ella ocupa el lugar del nombre propio.",
+   "pista2": "El tiple es un instrumento y la alegría es un sentimiento."
   },
   {
    "id": "cla4",
@@ -181,7 +183,8 @@
    ],
    "correcta": 2,
    "pista": "La palabra ayer indica que ya ocurrió.",
-   "explica": "Comió está en pasado y concuerda con ayer."
+   "explica": "Comió está en pasado y concuerda con ayer.",
+   "pista2": "«Comerá» es mañana y «come» es ahora."
   },
   {
    "id": "cla6",
@@ -213,7 +216,7 @@
     "du",
     "men"
    ],
-   "pista": "Nombra en singular a un grupo marino.",
+   "pista": "Empieza como «carta».",
    "explica": "Es un sustantivo colectivo que agrupa peces."
   },
   {
@@ -235,7 +238,8 @@
    ],
    "correcta": 1,
    "pista": "La palabra mañana anuncia lo que vendrá.",
-   "explica": "Escribirás está en futuro y concuerda con mañana."
+   "explica": "Escribirás está en futuro y concuerda con mañana.",
+   "pista2": "«Escribiste» ya pasó y «escribes» es ahora."
   }
  ]
 }

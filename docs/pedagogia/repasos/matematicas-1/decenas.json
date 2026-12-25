@@ -108,7 +108,8 @@
    ],
    "correcta": 1,
    "pista": "Escribe primero los dieces y luego los unos.",
-   "explica": "3 dieces son 30 y con 4 unos forman 34."
+   "explica": "3 dieces son 30 y con 4 unos forman 34.",
+   "pista2": "Tres dieces son treinta. Ahora súmale los 4 unos."
   },
   {
    "id": "dec-2",
@@ -146,7 +147,8 @@
    ],
    "correcta": 2,
    "pista": "Suma una decena más después de treinta.",
-   "explica": "Al sumar 10 a 30 llegas a 40."
+   "explica": "Al sumar 10 a 30 llegas a 40.",
+   "pista2": "Todos los números de la serie terminan en cero."
   },
   {
    "id": "dec-4",
@@ -184,7 +186,8 @@
    ],
    "correcta": 0,
    "pista": "Agrega una mano de cinco a treinta y cinco.",
-   "explica": "De 5 en 5, después de 35 sigue 40."
+   "explica": "De 5 en 5, después de 35 sigue 40.",
+   "pista2": "Todos los números terminan en 0 o en 5, y va después de 35."
   },
   {
    "id": "dec-6",
@@ -229,7 +232,8 @@
    ],
    "correcta": 2,
    "pista": "Compara primero cuál número tiene más dieces.",
-   "explica": "51 tiene 5 dieces, más que los 4 de 47."
+   "explica": "51 tiene 5 dieces, más que los 4 de 47.",
+   "pista2": "47 tiene 4 dieces. ¿Cuál número tiene más de 4?"
   },
   {
    "id": "dec-8",

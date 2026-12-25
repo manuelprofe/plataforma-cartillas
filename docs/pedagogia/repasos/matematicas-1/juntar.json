@@ -104,7 +104,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta tres pasos más desde el cuatro.",
-   "explica": "Al juntar 4 y 3 obtienes 7 manzanas."
+   "explica": "Al juntar 4 y 3 obtienes 7 manzanas.",
+   "pista2": "Empieza en 4 y sigue: cinco, seis…"
   },
   {
    "id": "jun-2",
@@ -146,7 +147,8 @@
    ],
    "correcta": 0,
    "pista": "A nueve quítale cuatro contando hacia atrás.",
-   "explica": "Si a 9 le quitas 4, quedan 5."
+   "explica": "Si a 9 le quitas 4, quedan 5.",
+   "pista2": "Volaron, así que quedan menos de nueve. Ocho, siete, seis…"
   },
   {
    "id": "jun-4",
@@ -212,7 +214,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta desde ocho hasta llegar a trece.",
-   "explica": "De 8 hasta 13 faltan exactamente 5 carros."
+   "explica": "De 8 hasta 13 faltan exactamente 5 carros.",
+   "pista2": "Pasa por diez: de 8 a 10 van dos. ¿Y de 10 a 13?"
   },
   {
    "id": "jun-7",
@@ -252,7 +255,8 @@
    ],
    "correcta": 0,
    "pista": "Resta seis a quince contando hacia atrás.",
-   "explica": "Al quitar 6 de 15 te quedan 9 esferos."
+   "explica": "Al quitar 6 de 15 te quedan 9 esferos.",
+   "pista2": "Quita 5 y llegas a 10. Todavía falta quitar 1."
   }
  ]
 }

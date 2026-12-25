@@ -129,7 +129,8 @@
    ],
    "correcta": 0,
    "pista": "Toca cada balón una sola vez.",
-   "explica": "Contamos uno, dos, tres."
+   "explica": "Contamos uno, dos, tres.",
+   "pista2": "Cuenta cada grupo en voz alta y para en el que diga «tres»."
   },
   {
    "id": "numer-2",
@@ -167,7 +168,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta despacio tocando cada uno.",
-   "explica": "El último número que dices es cuatro."
+   "explica": "El último número que dices es cuatro.",
+   "pista2": "Cuenta con los dedos: uno, dos, tres, cuatro. Ahí debes parar."
   },
   {
    "id": "numer-3",
@@ -196,7 +198,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta los dedos de cada dibujo.",
-   "explica": "Una mano abierta tiene cinco dedos."
+   "explica": "Una mano abierta tiene cinco dedos.",
+   "pista2": "Uno y dos son muy pocos. ¿Dónde están todos los dedos de una mano?"
   },
   {
    "id": "numer-4",
@@ -229,7 +232,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta las manzanas y luego los dedos.",
-   "explica": "Hay dos manzanas y dos dedos."
+   "explica": "Hay dos manzanas y dos dedos.",
+   "pista2": "Levanta un dedo por cada manzana que tocas."
   },
   {
    "id": "numer-5",
@@ -261,7 +265,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta una mano y sigue contando.",
-   "explica": "Cinco y dos más son siete."
+   "explica": "Cinco y dos más son siete.",
+   "pista2": "Una mano son cinco. Sigue: seis, siete. Ahí debes parar."
   },
   {
    "id": "numer-6",
@@ -322,7 +327,8 @@
    ],
    "correcta": 1,
    "pista": "Son las dos manos abiertas.",
-   "explica": "El dibujo del diez nombra diez cosas."
+   "explica": "El dibujo del diez nombra diez cosas.",
+   "pista2": "Una mano tiene cinco dedos. Junta las dos."
   },
   {
    "id": "numer-8",
@@ -354,7 +360,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta una mano y sigue hasta seis.",
-   "explica": "Cinco y uno más son seis."
+   "explica": "Cinco y uno más son seis.",
+   "pista2": "Una mano son cinco. ¿Cuántos dedos faltan para llegar a seis?"
   }
  ]
 }

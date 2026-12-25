@@ -105,7 +105,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en la palabra amable para pedir algo.",
-   "explica": "Please se usa para pedir algo con amabilidad."
+   "explica": "Please se usa para pedir algo con amabilidad.",
+   "pista2": "«Sorry» es para pedir perdón y «I agree», para estar de acuerdo."
   },
   {
    "id": "cor-2",
@@ -172,7 +173,8 @@
    ],
    "correcta": 1,
    "pista": "La usas antes de hablar para pedir permiso.",
-   "explica": "Excuse me sirve para pedir atención con educación."
+   "explica": "Excuse me sirve para pedir atención con educación.",
+   "pista2": "«Thank you» es gracias y «I disagree» es no estoy de acuerdo."
   },
   {
    "id": "cor-5",
@@ -196,7 +198,8 @@
    ],
    "correcta": 2,
    "pista": "Busca la palabra para pedir disculpas por un error.",
-   "explica": "Sorry se dice cuando te equivocas o causas molestia."
+   "explica": "Sorry se dice cuando te equivocas o causas molestia.",
+   "pista2": "«I agree» es estoy de acuerdo y «thank you» es gracias."
   },
   {
    "id": "cor-6",
@@ -221,7 +224,8 @@
    ],
    "correcta": 0,
    "pista": "Elige la frase que presenta lo que piensas.",
-   "explica": "In my opinion introduce tu punto de vista personal."
+   "explica": "In my opinion introduce tu punto de vista personal.",
+   "pista2": "«Excuse me» es disculpe y «thank you» es gracias."
   },
   {
    "id": "cor-7",
@@ -264,7 +268,8 @@
    ],
    "correcta": 1,
    "pista": "Si piensas igual que otra persona, muestras acuerdo.",
-   "explica": "I agree muestra que compartes la misma opinión."
+   "explica": "I agree muestra que compartes la misma opinión.",
+   "pista2": "«Disagree» es no estar de acuerdo, y ellos sí lo están."
   }
  ]
 }

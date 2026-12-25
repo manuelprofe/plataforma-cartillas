@@ -71,7 +71,8 @@
    ],
    "correcta": 2,
    "pista": "Se dobla con facilidad.",
-   "explica": "El origami se hace doblando papel."
+   "explica": "El origami se hace doblando papel.",
+   "pista2": "El barro se amasa y la tela se cose."
   },
   {
    "id": "pliegu-2",
@@ -94,7 +95,8 @@
    ],
    "correcta": 0,
    "pista": "Recorre las esquinas con el dedo.",
-   "explica": "El cuadrado tiene cuatro vértices."
+   "explica": "El cuadrado tiene cuatro vértices.",
+   "pista2": "El triángulo tiene tres puntas, y el cuadrado tiene una más."
   },
   {
    "id": "pliegu-3",
@@ -118,7 +120,8 @@
    ],
    "correcta": 1,
    "pista": "Es la marca que dejas al doblar.",
-   "explica": "El doblez deja una línea marcada."
+   "explica": "El doblez deja una línea marcada.",
+   "pista2": "Pasa el dedo por el doblez: no es un color ni suena."
   },
   {
    "id": "pliegu-4",
@@ -141,7 +144,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta arriba, abajo y los lados.",
-   "explica": "Un cubo tiene seis caras."
+   "explica": "Un cubo tiene seis caras.",
+   "pista2": "Una arriba, una abajo y cuatro alrededor."
   },
   {
    "id": "pliegu-5",

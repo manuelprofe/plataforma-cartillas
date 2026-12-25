@@ -128,7 +128,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en el color de un tomate.",
-   "explica": "El círculo rojo tiene ese color."
+   "explica": "El círculo rojo tiene ese color.",
+   "pista2": "El cielo es azul y las hojas son verdes. ¿De qué color es la fresa?"
   },
   {
    "id": "agrup-2",
@@ -157,7 +158,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuál no cabe en tu casa.",
-   "explica": "El elefante es enorme."
+   "explica": "El elefante es enorme.",
+   "pista2": "El ratón cabe en tu mano y la abeja, en una flor."
   },
   {
    "id": "agrup-3",
@@ -189,7 +191,8 @@
    ],
    "correcta": 0,
    "pista": "Mira si las dos se ven lo mismo.",
-   "explica": "Las dos son manzanas."
+   "explica": "Las dos son manzanas.",
+   "pista2": "La manzana y el banano son distintos. ¿Cuáles son del mismo tipo?"
   },
   {
    "id": "agrup-4",
@@ -224,7 +227,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el que no se parece.",
-   "explica": "El gato es distinto de los perros."
+   "explica": "El gato es distinto de los perros.",
+   "pista2": "En los otros grupos todos hacen el mismo sonido."
   },
   {
    "id": "agrup-5",
@@ -253,7 +257,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta las puntas: son tres.",
-   "explica": "El triángulo tiene tres puntas."
+   "explica": "El triángulo tiene tres puntas.",
+   "pista2": "El cuadrado tiene cuatro puntas y el círculo no tiene ninguna."
   },
   {
    "id": "agrup-6",
@@ -313,7 +318,8 @@
    ],
    "correcta": 1,
    "pista": "Todos deben tener el mismo color.",
-   "explica": "En ese grupo todo es azul."
+   "explica": "En ese grupo todo es azul.",
+   "pista2": "Descarta los grupos donde veas rojo, amarillo o verde."
   },
   {
    "id": "agrup-8",

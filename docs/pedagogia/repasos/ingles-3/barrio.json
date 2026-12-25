@@ -108,7 +108,8 @@
    ],
    "correcta": 1,
    "pista": "Suele tener campanas y una cruz.",
-   "explica": "Church es iglesia."
+   "explica": "Church es iglesia.",
+   "pista2": "La gente va allí los domingos a misa."
   },
   {
    "id": "barrio-2",
@@ -137,7 +138,8 @@
    ],
    "correcta": 0,
    "pista": "Es agua que corre.",
-   "explica": "River es río."
+   "explica": "River es río.",
+   "pista2": "En la calle hay carros y en el parque hay columpios."
   },
   {
    "id": "barrio-3",
@@ -161,7 +163,8 @@
    ],
    "correcta": 2,
    "pista": "Fíjate que hablas de uno solo.",
-   "explica": "There is se usa para una cosa."
+   "explica": "There is se usa para una cosa.",
+   "pista2": "«There are» es para varios, y aquí hay uno solo."
   },
   {
    "id": "barrio-4",
@@ -186,7 +189,8 @@
    ],
    "correcta": 1,
    "pista": "Ahora hablas de más de uno.",
-   "explica": "There are se usa para varias cosas."
+   "explica": "There are se usa para varias cosas.",
+   "pista2": "«There is» es para uno solo, y aquí hay dos."
   },
   {
    "id": "barrio-5",
@@ -220,7 +224,7 @@
     "a",
     "school."
    ],
-   "pista": "«There» va al comienzo.",
+   "pista": "El lugar va al final.",
    "explica": "There is a school."
   },
   {
@@ -269,7 +273,8 @@
    ],
    "correcta": 0,
    "pista": "Es donde venden comida fresca.",
-   "explica": "En el market se compran alimentos."
+   "explica": "En el market se compran alimentos.",
+   "pista2": "A la iglesia se va a rezar, y en el río no venden nada."
   }
  ]
 }

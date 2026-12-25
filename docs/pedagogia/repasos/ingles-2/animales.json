@@ -107,7 +107,8 @@
    ],
    "correcta": 0,
    "pista": "Es verde y repite lo que oye.",
-   "explica": "Parrot es loro."
+   "explica": "Parrot es loro.",
+   "pista2": "Tiene pico y plumas de colores, y aprende palabras."
   },
   {
    "id": "animales-2",
@@ -136,7 +137,8 @@
    ],
    "correcta": 2,
    "pista": "Zumba y fabrica miel.",
-   "explica": "Bee es abeja."
+   "explica": "Bee es abeja.",
+   "pista2": "Tiene rayas amarillas y negras, y visita las flores."
   },
   {
    "id": "animales-3",
@@ -161,7 +163,8 @@
    ],
    "correcta": 1,
    "pista": "Es el que cuida la casa.",
-   "explica": "Dog es perro."
+   "explica": "Dog es perro.",
+   "pista2": "El gato dice «meow» y la vaca dice «moo»."
   },
   {
    "id": "animales-4",
@@ -185,7 +188,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa cuánto mide una abeja.",
-   "explica": "Small significa pequeño."
+   "explica": "Small significa pequeño.",
+   "pista2": "«Big» es grande y «tall» es alto."
   },
   {
    "id": "animales-5",
@@ -217,7 +221,7 @@
     "a",
     "cow."
    ],
-   "pista": "«It's» va al comienzo.",
+   "pista": "Primero dices que es algo y después qué animal.",
    "explica": "It's a cow."
   },
   {
@@ -267,7 +271,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en un ave que habla.",
-   "explica": "El loro tiene plumas e imita palabras."
+   "explica": "El loro tiene plumas e imita palabras.",
+   "pista2": "«Feathers» son plumas. Ni el pez ni el gato las tienen."
   }
  ]
 }

@@ -101,7 +101,8 @@
    ],
    "correcta": 1,
    "pista": "Pon uno con uno y mira cuál sobra.",
-   "explica": "Cuatro globos son más que los otros."
+   "explica": "Cuatro globos son más que los otros.",
+   "pista2": "Cuenta cada grupo: uno, dos, tres… ¿En cuál llegas más lejos?"
   },
   {
    "id": "compa-2",
@@ -136,7 +137,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el grupo más pequeño.",
-   "explica": "Un pez es la menor cantidad."
+   "explica": "Un pez es la menor cantidad.",
+   "pista2": "Cuenta cada grupo. ¿En cuál terminas primero?"
   },
   {
    "id": "compa-3",
@@ -174,7 +176,8 @@
    ],
    "correcta": 2,
    "pista": "Junta cada perro con un gato.",
-   "explica": "Dos perros y dos gatos."
+   "explica": "Dos perros y dos gatos.",
+   "pista2": "Si juntas un perro con un gato, no debe sobrar ninguno."
   },
   {
    "id": "compa-4",
@@ -209,7 +212,8 @@
    ],
    "correcta": 0,
    "pista": "Di los colores en voz alta.",
-   "explica": "Después de azul vuelve el rojo."
+   "explica": "Después de azul vuelve el rojo.",
+   "pista2": "Después de un azul siempre vuelve el otro color."
   },
   {
    "id": "compa-5",
@@ -244,7 +248,8 @@
    ],
    "correcta": 2,
    "pista": "La fila empieza donde está la bandera.",
-   "explica": "El caracol está junto a la bandera."
+   "explica": "El caracol está junto a la bandera.",
+   "pista2": "Pon el dedo en la bandera. ¿Cuál animal tocas primero?"
   },
   {
    "id": "compa-6",
@@ -271,7 +276,7 @@
      "dibujoB": "📚"
     }
    ],
-   "pista": "Cuenta cada grupo.",
+   "pista": "Cuenta un grupo y busca otro con la misma cantidad.",
    "explica": "Tienen la misma cantidad."
   },
   {
@@ -307,7 +312,8 @@
    ],
    "correcta": 2,
    "pista": "Mira quién está más lejos de la bandera.",
-   "explica": "El pato quedó al final de la fila."
+   "explica": "El pato quedó al final de la fila.",
+   "pista2": "El perro está junto a la bandera, así que va de primero."
   },
   {
    "id": "compa-8",
@@ -342,7 +348,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta desde la bandera: uno y dos.",
-   "explica": "El ratón está después del elefante."
+   "explica": "El ratón está después del elefante.",
+   "pista2": "El elefante es el primero. ¿Quién viene después?"
   }
  ]
 }

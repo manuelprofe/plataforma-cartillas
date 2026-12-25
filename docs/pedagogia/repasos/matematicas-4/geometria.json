@@ -105,7 +105,8 @@
    ],
    "correcta": 0,
    "pista": "Es como la esquina de un cuaderno.",
-   "explica": "Noventa grados forman un ángulo recto."
+   "explica": "Noventa grados forman un ángulo recto.",
+   "pista2": "Uno agudo mide menos de 90° y uno obtuso mide más."
   },
   {
    "id": "geome-2",
@@ -125,7 +126,8 @@
    ],
    "correcta": 2,
    "pista": "Compara 120 con 90 y 180.",
-   "explica": "Pasa de 90 sin llegar a 180."
+   "explica": "Pasa de 90 sin llegar a 180.",
+   "pista2": "Uno agudo mide menos de 90° y uno recto mide justo 90°."
   },
   {
    "id": "geome-3",
@@ -148,7 +150,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en los rieles del tren.",
-   "explica": "Siempre van a la misma distancia."
+   "explica": "Siempre van a la misma distancia.",
+   "pista2": "Guardan siempre la misma distancia, por más que las alargues."
   },
   {
    "id": "geome-4",
@@ -172,7 +175,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta las caras de un dado.",
-   "explica": "Un cubo tiene seis caras."
+   "explica": "Un cubo tiene seis caras.",
+   "pista2": "Hay una cara arriba, una abajo y cuatro alrededor."
   },
   {
    "id": "geome-5",
@@ -248,7 +252,7 @@
     "Obtuso",
     "Llano"
    ],
-   "pista": "Agudo queda antes de los noventa.",
+   "pista": "El recto es como la esquina de un cuaderno.",
    "explica": "Van 30, 90, 120 y 180 grados."
   }
  ]

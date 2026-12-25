@@ -132,7 +132,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuál se puede verificar sin dudas.",
-   "explica": "Es verdadero y todos lo pueden comprobar."
+   "explica": "Es verdadero y todos lo pueden comprobar.",
+   "pista2": "«Riquísimo» y «más bonito» dependen del gusto de cada uno."
   },
   {
    "id": "op2",
@@ -157,7 +158,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la parte que explica el motivo.",
-   "explica": "La razón explica por qué se defiende la idea."
+   "explica": "La razón explica por qué se defiende la idea.",
+   "pista2": "La razón responde a la pregunta: ¿por qué ayuda leer?"
   },
   {
    "id": "op3",
@@ -200,7 +202,8 @@
    ],
    "correcta": 0,
    "pista": "La segunda parte da el motivo del cuidado.",
-   "explica": "El conector porque introduce la razón de la tesis."
+   "explica": "El conector porque introduce la razón de la tesis.",
+   "pista2": "«Por eso» trae el resultado y «además» agrega algo."
   },
   {
    "id": "op5",
@@ -250,7 +253,8 @@
    ],
    "correcta": 1,
    "pista": "Necesitas una expresión que anuncie la conclusión final.",
-   "explica": "Por eso presenta el cierre que retoma la idea."
+   "explica": "Por eso presenta el cierre que retoma la idea.",
+   "pista2": "Primero va la causa, la sombra, y después lo que debemos hacer."
   },
   {
    "id": "op7",

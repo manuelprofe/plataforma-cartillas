@@ -91,7 +91,8 @@
    ],
    "correcta": 1,
    "pista": "Di los tres colores otra vez.",
-   "explica": "Después del azul va el amarillo."
+   "explica": "Después del azul va el amarillo.",
+   "pista2": "Rojo, azul… Mira qué color venía después la primera vez."
   },
   {
    "id": "patro-2",
@@ -127,7 +128,8 @@
    ],
    "correcta": 0,
    "pista": "Fíjate: dos iguales y luego otra.",
-   "explica": "Tras dos bananos va manzana."
+   "explica": "Tras dos bananos va manzana.",
+   "pista2": "Ya salieron dos bananos. Mira qué venía después la primera vez."
   },
   {
    "id": "patro-3",
@@ -163,7 +165,8 @@
    ],
    "correcta": 2,
    "pista": "Repite la fila desde el comienzo.",
-   "explica": "La fila es perro, gato, pez."
+   "explica": "La fila es perro, gato, pez.",
+   "pista2": "Perro, gato… Mira quién venía después la primera vez."
   },
   {
    "id": "patro-4",
@@ -199,7 +202,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta cuántos verdes van juntos.",
-   "explica": "Dos verdes y luego naranja."
+   "explica": "Dos verdes y luego naranja.",
+   "pista2": "Ya salieron dos verdes. Mira qué color venía después."
   },
   {
    "id": "patro-5",
@@ -232,7 +236,8 @@
    ],
    "correcta": 2,
    "pista": "Busca la fila más larga.",
-   "explica": "Los mangos son cuatro, más que todas."
+   "explica": "Los mangos son cuatro, más que todas.",
+   "pista2": "Pon el dedo al final de cada fila. ¿Cuál llega más lejos?"
   },
   {
    "id": "patro-6",
@@ -266,7 +271,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la fila más corta.",
-   "explica": "Solo hay una sandía."
+   "explica": "Solo hay una sandía.",
+   "pista2": "Pon el dedo al final de cada fila. ¿Cuál termina primero?"
   },
   {
    "id": "patro-7",
@@ -293,7 +299,7 @@
      "dibujoB": "🚌"
     }
    ],
-   "pista": "Escucha la fila y repítela.",
+   "pista": "Di la fila en voz alta: lo que salió vuelve.",
    "explica": "Cada fila repite su orden."
   },
   {
@@ -335,7 +341,8 @@
    ],
    "correcta": 1,
    "pista": "Pon uno con uno y compara.",
-   "explica": "Tres naranjas y tres mangos."
+   "explica": "Tres naranjas y tres mangos.",
+   "pista2": "Mira dónde termina cada fila. ¿Cuáles dos terminan parejas?"
   }
  ]
 }

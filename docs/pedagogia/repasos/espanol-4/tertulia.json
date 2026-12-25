@@ -172,7 +172,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la señal amable para esperar tu momento.",
-   "explica": "Levantar la mano permite esperar tu turno con orden."
+   "explica": "Levantar la mano permite esperar tu turno con orden.",
+   "pista2": "Gritar o interrumpir molesta. ¿Qué señal se ve sin hacer ruido?"
   },
   {
    "id": "ter-3",
@@ -193,7 +194,8 @@
    ],
    "correcta": 2,
    "pista": "Elige palabras amables que no ofendan a nadie.",
-   "explica": "Puedes expresar otra idea siempre con trato amable."
+   "explica": "Puedes expresar otra idea siempre con trato amable.",
+   "pista2": "Puedes pensar distinto sin decirle al otro que se calle."
   },
   {
    "id": "ter-4",
@@ -218,7 +220,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa cómo muestras interés por las ideas ajenas.",
-   "explica": "Escuchar con atención ayuda a entender al otro."
+   "explica": "Escuchar con atención ayuda a entender al otro.",
+   "pista2": "Si hablas al tiempo, no entiendes lo que dice."
   },
   {
    "id": "ter-5",
@@ -310,7 +313,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa quién quiere viajar y conocer el municipio.",
-   "explica": "El folleto turístico se escribe pensando en los visitantes."
+   "explica": "El folleto turístico se escribe pensando en los visitantes.",
+   "pista2": "Tú ya conoces los parques, y las mascotas no leen."
   }
  ]
 }

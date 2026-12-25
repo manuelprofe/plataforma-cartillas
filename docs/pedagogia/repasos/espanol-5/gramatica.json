@@ -105,7 +105,8 @@
    ],
    "correcta": 2,
    "pista": "Busca lo que hace el animal.",
-   "explica": "Salta es un verbo porque expresa una acción."
+   "explica": "Salta es un verbo porque expresa una acción.",
+   "pista2": "«Caballo» dice quién y «café» dice de qué color es."
   },
   {
    "id": "gra_2",
@@ -168,7 +169,8 @@
    ],
    "correcta": 0,
    "pista": "Elige la palabra que opone dos ideas.",
-   "explica": "Pero une dos ideas opuestas en la oración."
+   "explica": "Pero une dos ideas opuestas en la oración.",
+   "pista2": "«Además» suma y «porque» explica. ¿Cuál dice lo contrario?"
   },
   {
    "id": "gra_5",
@@ -189,7 +191,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la frase que anuncia un resultado.",
-   "explica": "Por lo tanto introduce la consecuencia de entrenar."
+   "explica": "Por lo tanto introduce la consecuencia de entrenar.",
+   "pista2": "«Aunque» y «sin embargo» van en contra. ¿Cuál dice «como resultado»?"
   },
   {
    "id": "gra_6",
@@ -242,7 +245,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta cuál tiene dos verbos conjugados.",
-   "explica": "Es compuesta porque tiene dos verbos: leo y escribo."
+   "explica": "Es compuesta porque tiene dos verbos: leo y escribo.",
+   "pista2": "«Escribe» es una sola acción, y «duerme» también. Busca dos."
   }
  ]
 }

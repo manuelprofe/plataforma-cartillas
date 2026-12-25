@@ -125,7 +125,8 @@
    ],
    "correcta": 1,
    "pista": "Busca donde veas más de un animal.",
-   "explica": "Los perros está en plural porque hay más de uno."
+   "explica": "Los perros está en plural porque hay más de uno.",
+   "pista2": "«Un» y «el» hablan de uno solo. ¿Qué palabra habla de varios?"
   },
   {
    "id": "con2",
@@ -162,7 +163,8 @@
    ],
    "correcta": 2,
    "pista": "Mira si el artículo y el nombre coinciden.",
-   "explica": "Abuela es femenino, por eso lleva el artículo la."
+   "explica": "Abuela es femenino, por eso lleva el artículo la.",
+   "pista2": "«Abuela» termina en a, así que pide «la» y no «el»."
   },
   {
    "id": "con4",
@@ -203,7 +205,8 @@
    ],
    "correcta": 0,
    "pista": "Como hablamos de una niña, busca la forma femenina.",
-   "explica": "Niña es femenino y singular, por eso decimos alta."
+   "explica": "Niña es femenino y singular, por eso decimos alta.",
+   "pista2": "«Altos» es para varios y «alto» es para un niño."
   },
   {
    "id": "con6",
@@ -254,7 +257,8 @@
    ],
    "correcta": 1,
    "pista": "Son varios animales, así que la acción cambia.",
-   "explica": "Con varios animales en plural usamos la forma cantan."
+   "explica": "Con varios animales en plural usamos la forma cantan.",
+   "pista2": "Uno solo canta. Cuando son varios, la palabra termina en n."
   },
   {
    "id": "con8",

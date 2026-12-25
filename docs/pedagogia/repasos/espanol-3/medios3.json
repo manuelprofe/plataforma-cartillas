@@ -154,7 +154,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en el medio que tiene hojas impresas.",
-   "explica": "El periódico trae noticias escritas y fotos en papel."
+   "explica": "El periódico trae noticias escritas y fotos en papel.",
+   "pista2": "La radio se oye y el noticiero se ve en la pantalla."
   },
   {
    "id": "med2",
@@ -197,7 +198,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué hace un medio cuando quiere vender.",
-   "explica": "Las vallas sirven para anunciar productos o eventos."
+   "explica": "Las vallas sirven para anunciar productos o eventos.",
+   "pista2": "No quiere hacerte reír ni preguntarte algo: quiere que compres."
   },
   {
    "id": "med4",
@@ -248,7 +250,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué puedes ver en una hoja impresa.",
-   "explica": "El periódico muestra fotos y texto; la radio solo sonido."
+   "explica": "El periódico muestra fotos y texto; la radio solo sonido.",
+   "pista2": "La voz y la música se oyen. ¿Qué se puede ver en el papel?"
   },
   {
    "id": "med6",
@@ -312,7 +315,8 @@
    ],
    "correcta": 2,
    "pista": "Comprueba quién lo dice y busca otra fuente.",
-   "explica": "Verificar en varios medios evita creer noticias falsas."
+   "explica": "Verificar en varios medios evita creer noticias falsas.",
+   "pista2": "Si lo envías sin revisar, puedes engañar a otros."
   }
  ]
 }

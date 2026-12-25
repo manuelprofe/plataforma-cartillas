@@ -65,7 +65,8 @@
    ],
    "correcta": 2,
    "pista": "Cambias de lugar sin voltearte.",
-   "explica": "Te mueves conservando la orientación."
+   "explica": "Te mueves conservando la orientación.",
+   "pista2": "Girar es rotar, y doblar el papel es reflejar."
   },
   {
    "id": "simetr-2",
@@ -88,7 +89,8 @@
    ],
    "correcta": 0,
    "pista": "Imagina que ves un espejo.",
-   "explica": "El reflejo cambia de lado."
+   "explica": "El reflejo cambia de lado.",
+   "pista2": "Están de frente, así que tu mano queda del otro lado."
   },
   {
    "id": "simetr-3",
@@ -112,7 +114,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en cómo se mueve un trompo.",
-   "explica": "Girar sobre un punto es rotar."
+   "explica": "Girar sobre un punto es rotar.",
+   "pista2": "La traslación es cambiar de lugar, y la venia es un saludo."
   },
   {
    "id": "simetr-4",
@@ -132,7 +135,8 @@
    ],
    "correcta": 2,
    "pista": "Cada cuarto es una parte igual.",
-   "explica": "Cuatro cuartos forman una vuelta entera."
+   "explica": "Cuatro cuartos forman una vuelta entera.",
+   "pista2": "Con dos cuartos llegas a la mitad de la vuelta."
   },
   {
    "id": "simetr-5",

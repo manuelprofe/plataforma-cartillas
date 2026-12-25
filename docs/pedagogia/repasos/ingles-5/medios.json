@@ -109,7 +109,8 @@
    ],
    "correcta": 1,
    "pista": "Está hecho de papel y se lee.",
-   "explica": "Newspaper es periódico."
+   "explica": "Newspaper es periódico.",
+   "pista2": "El radio se oye y el televisor se mira."
   },
   {
    "id": "medios-2",
@@ -138,7 +139,8 @@
    ],
    "correcta": 0,
    "pista": "No tiene pantalla.",
-   "explica": "La radio solo se oye."
+   "explica": "La radio solo se oye.",
+   "pista2": "El televisor tiene imágenes y el periódico se lee."
   },
   {
    "id": "medios-3",
@@ -163,7 +165,8 @@
    ],
    "correcta": 2,
    "pista": "Acción propia de las orejas.",
-   "explica": "Listen to the radio: escuchar radio."
+   "explica": "Listen to the radio: escuchar radio.",
+   "pista2": "«Watch» es mirar y «read» es leer."
   },
   {
    "id": "medios-4",
@@ -188,7 +191,8 @@
    ],
    "correcta": 1,
    "pista": "Acción propia de los ojos.",
-   "explica": "Watch se usa con la televisión."
+   "explica": "Watch se usa con la televisión.",
+   "pista2": "«Listen» es escuchar y «drink» es beber."
   },
   {
    "id": "medios-5",
@@ -273,7 +277,8 @@
    ],
    "correcta": 0,
    "pista": "Busca un programa sobre hechos reales.",
-   "explica": "Un documental informa sobre animales reales."
+   "explica": "Un documental informa sobre animales reales.",
+   "pista2": "«Cartoon» son los dibujos animados y «song» es una canción."
   }
  ]
 }

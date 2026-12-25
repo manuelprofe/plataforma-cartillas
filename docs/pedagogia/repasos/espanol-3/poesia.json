@@ -154,7 +154,8 @@
    ],
    "correcta": 1,
    "pista": "Escucha cómo termina el sonido de cada palabra.",
-   "explica": "Luna y cuna terminan con el mismo sonido: una."
+   "explica": "Luna y cuna terminan con el mismo sonido: una.",
+   "pista2": "Luna termina en «una». ¿Cuál otra palabra termina en «una»?"
   },
   {
    "id": "poe2",
@@ -196,7 +197,8 @@
    ],
    "correcta": 0,
    "pista": "Busca una palabra que termine igual que mar.",
-   "explica": "Mar y soñar riman porque terminan en ar."
+   "explica": "Mar y soñar riman porque terminan en ar.",
+   "pista2": "Mar termina en «ar». Comer termina en «er» y subir, en «ir»."
   },
   {
    "id": "poe4",
@@ -247,7 +249,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta cada línea separada por la barra.",
-   "explica": "Hay dos líneas, así que tiene dos versos."
+   "explica": "Hay dos líneas, así que tiene dos versos.",
+   "pista2": "La barra parte la estrofa. Cuenta un pedazo antes y otro después."
   },
   {
    "id": "poe6",
@@ -308,7 +311,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa cómo entienden mejor quienes te escuchan.",
-   "explica": "Declamar requiere voz clara, pausas y buen sentimiento."
+   "explica": "Declamar requiere voz clara, pausas y buen sentimiento.",
+   "pista2": "Si vas muy rápido o muy bajo, nadie entiende el poema."
   }
  ]
 }

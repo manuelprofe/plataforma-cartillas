@@ -123,7 +123,8 @@
    ],
    "correcta": 0,
    "pista": "Escucha cuáles dos palabras terminan igual.",
-   "explica": "Gato y pato riman porque terminan en ato."
+   "explica": "Gato y pato riman porque terminan en ato.",
+   "pista2": "Gato termina en «ato». ¿Cuál otra palabra termina en «ato»?"
   },
   {
    "id": "rim2",
@@ -164,7 +165,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la palabra que suena igual al final.",
-   "explica": "Luna y cuna riman porque terminan en una."
+   "explica": "Luna y cuna riman porque terminan en una.",
+   "pista2": "Luna termina en «una», y allí duerme un bebé."
   },
   {
    "id": "rim4",
@@ -196,7 +198,8 @@
    ],
    "correcta": 2,
    "pista": "Di cada palabra despacio y escucha el final.",
-   "explica": "Sol y caracol terminan con el mismo sonido ol."
+   "explica": "Sol y caracol terminan con el mismo sonido ol.",
+   "pista2": "Sol termina en «ol». Rana y manzana terminan en «a»."
   },
   {
    "id": "rim5",
@@ -268,7 +271,8 @@
    ],
    "correcta": 1,
    "pista": "Lo ves en el cielo cuando hace calor.",
-   "explica": "El sol es redondo, amarillo y brilla de día."
+   "explica": "El sol es redondo, amarillo y brilla de día.",
+   "pista2": "La luna sale de noche. ¿Qué brilla de día?"
   },
   {
    "id": "rim8",

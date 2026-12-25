@@ -109,7 +109,8 @@
    ],
    "correcta": 1,
    "pista": "Junta lo que tenía con lo nuevo.",
-   "explica": "1.200 más 800 son 2.000."
+   "explica": "1.200 más 800 son 2.000.",
+   "pista2": "800 y 200 dan 1.000. Todavía falta sumar los otros 1.000."
   },
   {
    "id": "aditi-2",
@@ -145,7 +146,8 @@
    ],
    "correcta": 2,
    "pista": "Halla la diferencia entre los dos.",
-   "explica": "3.450 menos 2.980 da 470."
+   "explica": "3.450 menos 2.980 da 470.",
+   "pista2": "De 2.980 a 3.000 van 20. ¿Cuánto falta para llegar a 3.450?"
   },
   {
    "id": "aditi-4",
@@ -166,7 +168,8 @@
    ],
    "correcta": 0,
    "pista": "Si gastas, te queda menos.",
-   "explica": "Se quita lo gastado al total."
+   "explica": "Se quita lo gastado al total.",
+   "pista2": "El signo más es para cuando te dan plata, y aquí la gastaste."
   },
   {
    "id": "aditi-5",
@@ -219,7 +222,8 @@
    ],
    "correcta": 2,
    "pista": "La suma deshace lo que hizo la resta.",
-   "explica": "2.250 más 1.200 vuelve a 3.450."
+   "explica": "2.250 más 1.200 vuelve a 3.450.",
+   "pista2": "2.250 + 1.000 da 3.250. Todavía falta sumar 200."
   },
   {
    "id": "aditi-8",

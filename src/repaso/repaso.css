@@ -79,6 +79,8 @@
 .rep__lado { flex: 1; min-height: clamp(72px, 14vh, 130px); display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 12px; border: 3px solid var(--p-control); border-radius: 20px; background: #fff; color: var(--p-texto); font-size: clamp(21px, 5.4vh, 50px); line-height: 1.1; box-shadow: 0 6px 0 rgb(31 56 102 / 0.4); }
 .rep__lado img { width: auto; height: clamp(40px, 10vh, 92px); }
 .rep__lado--elegido { background: #ffe9a8; border-color: #b45309; }
+/* La que se enseña en la segunda ayuda: borde grueso y halo, para que se note también sin color. */
+.rep__brilla:not(:disabled) { border-color: #b45309; background: #fff6da; box-shadow: 0 0 0 5px #ffc93c, 0 6px 18px 4px rgb(255 190 40 / 0.65); animation: rep-brilla 1100ms ease-in-out 3; }
 .rep__lado--hecho { border-color: transparent; box-shadow: none; color: #fff; animation: rep-entra 260ms var(--m-curva); }
 .rep__lado--hecho img { background: #fff; border-radius: 14px; padding: 4px; }
 .rep__lado--sol { background: var(--sol); } .rep__lado--hoja { background: var(--hoja); }
@@ -135,6 +137,7 @@
   .rep__btn { min-height: 56px; }
 }
 
+@keyframes rep-brilla { 50% { transform: scale(1.06); } }
 @keyframes rep-entra { from { transform: scale(0.7); opacity: 0; } }
 @keyframes rep-si { 40% { transform: scale(1.06); } }
 @keyframes rep-no { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }

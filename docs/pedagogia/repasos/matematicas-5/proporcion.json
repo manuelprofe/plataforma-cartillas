@@ -115,7 +115,8 @@
    ],
    "correcta": 2,
    "pista": "El doble de panes, ¿cuánto cuesta?",
-   "explica": "6 es el doble: 6.000 pesos."
+   "explica": "6 es el doble: 6.000 pesos.",
+   "pista2": "Si 3 panes cuestan $3.000, cada pan cuesta $1.000."
   },
   {
    "id": "propo-2",
@@ -139,7 +140,8 @@
    ],
    "correcta": 0,
    "pista": "Multiplica los centímetros por cinco.",
-   "explica": "4 por 5 son 20 metros."
+   "explica": "4 por 5 son 20 metros.",
+   "pista2": "1 cm son 5 m y 2 cm son 10 m. Sigue hasta 4 cm."
   },
   {
    "id": "propo-3",
@@ -159,7 +161,8 @@
    ],
    "correcta": 2,
    "pista": "Es la cuarta parte del total.",
-   "explica": "80 entre 4 da 20."
+   "explica": "80 entre 4 da 20.",
+   "pista2": "La mitad de 80 es 40. Ahora saca la mitad de 40."
   },
   {
    "id": "propo-4",
@@ -182,7 +185,8 @@
    ],
    "correcta": 1,
    "pista": "Más manos terminan antes la obra.",
-   "explica": "Con el doble de obreros, la mitad."
+   "explica": "Con el doble de obreros, la mitad.",
+   "pista2": "Con el doble de obreros, los días se parten por la mitad."
   },
   {
    "id": "propo-5",

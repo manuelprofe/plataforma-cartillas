@@ -18,11 +18,11 @@
    ]
   },
   {
-   "palabra": "capas digitales",
-   "que": "Hojas separadas en el computador para dibujar encima.",
-   "ejemplo": "Uso [capas digitales] en mi dibujo.",
+   "palabra": "capas",
+   "que": "Partes de un dibujo puestas unas encima de otras.",
+   "ejemplo": "Pongo tres [capas] de papel, una sobre otra.",
    "dibujos": [
-    "💻"
+    "@capas"
    ]
   },
   {
@@ -65,7 +65,8 @@
    ],
    "correcta": 1,
    "pista": "Queda al lado contrario de la luz.",
-   "explica": "La sombra aparece opuesta a la luz."
+   "explica": "La sombra aparece opuesta a la luz.",
+   "pista2": "Párate debajo de un bombillo y mira el piso."
   },
   {
    "id": "volume-2",
@@ -88,7 +89,8 @@
    ],
    "correcta": 2,
    "pista": "Necesitas partes claras y oscuras.",
-   "explica": "El sombreado crea sensación de cuerpo."
+   "explica": "El sombreado crea sensación de cuerpo.",
+   "pista2": "Con un solo color se ve plano, como una moneda."
   },
   {
    "id": "volume-3",
@@ -109,7 +111,8 @@
    ],
    "correcta": 0,
    "pista": "Es como poner un papel encima.",
-   "explica": "Las capas de arriba cubren las otras."
+   "explica": "Las capas de arriba cubren las otras.",
+   "pista2": "Borrar es quitar. Lo de abajo sigue ahí, pero no se ve."
   },
   {
    "id": "volume-4",
@@ -132,7 +135,8 @@
    ],
    "correcta": 1,
    "pista": "Debe hablar de tu trabajo.",
-   "explica": "La ficha dice autor, título y técnica."
+   "explica": "La ficha dice autor, título y técnica.",
+   "pista2": "El bus y el recreo no cuentan cómo hiciste la obra."
   },
   {
    "id": "volume-5",

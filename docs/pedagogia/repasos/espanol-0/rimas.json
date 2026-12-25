@@ -123,7 +123,8 @@
    ],
    "correcta": 0,
    "pista": "Oye cómo termina cada nombre.",
-   "explica": "Gato y pato terminan igual: en ato."
+   "explica": "Gato y pato terminan igual: en ato.",
+   "pista2": "Gato termina en «ato». Perro termina en «erro», así que no es."
   },
   {
    "id": "rimas-2",
@@ -155,7 +156,8 @@
    ],
    "correcta": 1,
    "pista": "Di sol despacio y oye el final.",
-   "explica": "Sol y caracol terminan con el sonido ol."
+   "explica": "Sol y caracol terminan con el sonido ol.",
+   "pista2": "Sol termina en «ol». ¿Cuál otro nombre termina en «ol»?"
   },
   {
    "id": "rimas-3",
@@ -187,7 +189,8 @@
    ],
    "correcta": 2,
    "pista": "Di rana despacio y escucha el final.",
-   "explica": "Rana y campana terminan igual: en ana."
+   "explica": "Rana y campana terminan igual: en ana.",
+   "pista2": "Rana termina en «ana». ¿Cuál otro nombre termina en «ana»?"
   },
   {
    "id": "rimas-4",
@@ -219,7 +222,8 @@
    ],
    "correcta": 1,
    "pista": "Escucha el sonido fuerte al final.",
-   "explica": "Ratón y camión terminan igual: en ón."
+   "explica": "Ratón y camión terminan igual: en ón.",
+   "pista2": "Ratón termina en «ón». ¿Cuál otro nombre termina en «ón»?"
   },
   {
    "id": "rimas-5",
@@ -279,7 +283,8 @@
    ],
    "correcta": 2,
    "pista": "Busca un animal que rime con camión.",
-   "explica": "Camión y ratón terminan igual: en ón."
+   "explica": "Camión y ratón terminan igual: en ón.",
+   "pista2": "Camión termina en «ón». Ni pollo ni burro terminan así."
   },
   {
    "id": "rimas-7",
@@ -308,7 +313,8 @@
    ],
    "correcta": 0,
    "pista": "Es un animalito suave que da saltos.",
-   "explica": "El conejo tiene orejas largas y salta."
+   "explica": "El conejo tiene orejas largas y salta.",
+   "pista2": "Tiene la cola como una motica y los dientes de adelante grandes."
   },
   {
    "id": "rimas-8",

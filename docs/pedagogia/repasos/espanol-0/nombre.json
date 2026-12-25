@@ -104,7 +104,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en el sol cuando recién te levantas.",
-   "explica": "Al llegar por la mañana saludamos diciendo buenos días."
+   "explica": "Al llegar por la mañana saludamos diciendo buenos días.",
+   "pista2": "Es de mañana. Las buenas noches se dan cuando ya está oscuro."
   },
   {
    "id": "nom2",
@@ -136,7 +137,8 @@
    ],
    "correcta": 1,
    "pista": "Al saludar mueves una parte de tu cuerpo.",
-   "explica": "Movemos la mano con una sonrisa para decir hola."
+   "explica": "Movemos la mano con una sonrisa para decir hola.",
+   "pista2": "Levanta el brazo y agítalo, como cuando ves a un amigo."
   },
   {
    "id": "nom3",
@@ -171,7 +173,8 @@
    ],
    "correcta": 2,
    "pista": "Al descansar, el cielo está oscuro y salen estrellas.",
-   "explica": "Antes de dormir nos despedimos diciendo buenas noches."
+   "explica": "Antes de dormir nos despedimos diciendo buenas noches.",
+   "pista2": "Buenos días se dice en la mañana, y ahora ya está oscuro."
   },
   {
    "id": "nom4",
@@ -207,7 +210,8 @@
    ],
    "correcta": 0,
    "pista": "Usas una palabra amable cuando recibes algo bonito.",
-   "explica": "Cuando alguien te da algo, dices gracias con cariño."
+   "explica": "Cuando alguien te da algo, dices gracias con cariño.",
+   "pista2": "Empieza con «gra» y se dice con una sonrisa."
   },
   {
    "id": "nom5",
@@ -271,7 +275,8 @@
    ],
    "correcta": 1,
    "pista": "Es la palabra que usas cuando te vas.",
-   "explica": "Al salir y despedirnos de los amigos decimos adiós."
+   "explica": "Al salir y despedirnos de los amigos decimos adiós.",
+   "pista2": "Hola se dice al llegar, y tú ya te vas."
   },
   {
    "id": "nom7",
@@ -301,7 +306,8 @@
    ],
    "correcta": 2,
    "pista": "Sirve para marcar tu maleta o tu silla.",
-   "explica": "La etiqueta tiene tu nombre para identificar tus cosas."
+   "explica": "La etiqueta tiene tu nombre para identificar tus cosas.",
+   "pista2": "Es un papelito con letras que se pega en tus cosas."
   },
   {
    "id": "nom8",

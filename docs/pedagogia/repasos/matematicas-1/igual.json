@@ -107,7 +107,8 @@
    ],
    "correcta": 0,
    "pista": "Calcula 5 + 3 y busca el mismo valor.",
-   "explica": "Los dos lados suman 8, por eso son iguales."
+   "explica": "Los dos lados suman 8, por eso son iguales.",
+   "pista2": "5 + 3 da 8. Suma cada pareja hasta encontrar otro 8."
   },
   {
    "id": "igual_2",
@@ -173,7 +174,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuánto le sumas a 2 para 7.",
-   "explica": "5 más 2 vale 7, así ambos lados son iguales."
+   "explica": "5 más 2 vale 7, así ambos lados son iguales.",
+   "pista2": "Tapa el 2: empieza en dos y cuenta hasta siete con los dedos."
   },
   {
    "id": "igual_5",
@@ -196,7 +198,8 @@
    ],
    "correcta": 2,
    "pista": "Suma los dos lados para ver si coinciden.",
-   "explica": "En esa opción ambos lados suman 7 y quedan iguales."
+   "explica": "En esa opción ambos lados suman 7 y quedan iguales.",
+   "pista2": "3 + 4 da 7 y 5 + 3 da 8. Esa no queda en equilibrio."
   },
   {
    "id": "igual_6",
@@ -259,7 +262,8 @@
    ],
    "correcta": 2,
    "pista": "Primero suma 3 + 6 para saber el total.",
-   "explica": "Ambos lados deben sumar 9, por eso falta 5."
+   "explica": "Ambos lados deben sumar 9, por eso falta 5.",
+   "pista2": "3 + 6 da 9. Empieza en 4 y cuenta hasta 9."
   }
  ]
 }

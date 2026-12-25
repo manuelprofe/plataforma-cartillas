@@ -113,7 +113,8 @@
    ],
    "correcta": 2,
    "pista": "Mira dónde apunta la manecilla corta.",
-   "explica": "Three o'clock son las tres."
+   "explica": "Three o'clock son las tres.",
+   "pista2": "«Three» es el número que va después de dos."
   },
   {
    "id": "hora-2",
@@ -142,7 +143,8 @@
    ],
    "correcta": 1,
    "pista": "Las dos manecillas apuntan arriba.",
-   "explica": "Twelve o'clock son las doce."
+   "explica": "Twelve o'clock son las doce.",
+   "pista2": "«Twelve» es doce, la hora del mediodía."
   },
   {
    "id": "hora-3",
@@ -166,7 +168,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta a qué número apunta.",
-   "explica": "El reloj marca las siete."
+   "explica": "El reloj marca las siete.",
+   "pista2": "«Six» es seis y «nine» es nueve. ¿Dónde está la manecilla?"
   },
   {
    "id": "hora-4",
@@ -190,7 +193,8 @@
    ],
    "correcta": 2,
    "pista": "Es el momento oscuro del día.",
-   "explica": "At night es en la noche."
+   "explica": "At night es en la noche.",
+   "pista2": "«Morning» es la mañana y «clock» es el reloj."
   },
   {
    "id": "hora-5",
@@ -226,7 +230,7 @@
     "is",
     "it?"
    ],
-   "pista": "Empieza con «What».",
+   "pista": "Primero va la palabra que pregunta.",
    "explica": "What time is it? pregunta la hora."
   },
   {
@@ -275,7 +279,8 @@
    ],
    "correcta": 1,
    "pista": "La respuesta empieza con «It's».",
-   "explica": "It's six o'clock: son las seis."
+   "explica": "It's six o'clock: son las seis.",
+   "pista2": "«Sick» es enfermo, y «I am six» es tengo seis años."
   }
  ]
 }

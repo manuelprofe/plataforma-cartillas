@@ -108,7 +108,8 @@
    ],
    "correcta": 1,
    "pista": "Es redonda, puede ser roja o verde.",
-   "explica": "Apple es manzana."
+   "explica": "Apple es manzana.",
+   "pista2": "Por dentro es blanca, y hace ruido al morderla."
   },
   {
    "id": "frutas-2",
@@ -137,7 +138,8 @@
    ],
    "correcta": 0,
    "pista": "A los conejos les encanta.",
-   "explica": "Carrot es zanahoria."
+   "explica": "Carrot es zanahoria.",
+   "pista2": "Es anaranjada y crece debajo de la tierra."
   },
   {
    "id": "frutas-3",
@@ -162,7 +164,8 @@
    ],
    "correcta": 2,
    "pista": "Vienen juntas en un racimo.",
-   "explica": "Grapes son las uvas."
+   "explica": "Grapes son las uvas.",
+   "pista2": "Son bolitas moradas o verdes."
   },
   {
    "id": "frutas-4",
@@ -187,7 +190,8 @@
    ],
    "correcta": 1,
    "pista": "La carita dice que no es feliz.",
-   "explica": "I don't like significa no me gusta."
+   "explica": "I don't like significa no me gusta.",
+   "pista2": "«Don't» quiere decir que no."
   },
   {
    "id": "frutas-5",
@@ -246,7 +250,7 @@
      "dibujo": "🍅"
     }
    ],
-   "pista": "Recuerda cada alimento con su dibujo.",
+   "pista": "Una se parece mucho a la palabra en español.",
    "explica": "Juice es jugo, rice arroz, mango mango."
   },
   {
@@ -271,7 +275,8 @@
    ],
    "correcta": 0,
    "pista": "Contesta con un no amable.",
-   "explica": "No, I don't significa que no."
+   "explica": "No, I don't significa que no.",
+   "pista2": "«Yes, I do» es para decir que sí."
   }
  ]
 }

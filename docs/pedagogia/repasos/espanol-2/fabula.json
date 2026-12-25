@@ -129,7 +129,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa cuál de esas opciones cuenta una historia.",
-   "explica": "Las fábulas tienen animales que hablan y enseñan."
+   "explica": "Las fábulas tienen animales que hablan y enseñan.",
+   "pista2": "En la fábula hablan los animales y al final dejan una enseñanza."
   },
   {
    "id": "fa-2",
@@ -170,7 +171,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué hace la hormiga para guardar comida.",
-   "explica": "Al opinar, das una razón real del personaje."
+   "explica": "Al opinar, das una razón real del personaje.",
+   "pista2": "La hormiga carga hojas y migas todo el día."
   },
   {
    "id": "fa-4",
@@ -195,7 +197,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué enseña lo que hizo el ratón.",
-   "explica": "Muestra que alguien pequeño también puede ayudar."
+   "explica": "Muestra que alguien pequeño también puede ayudar.",
+   "pista2": "El ratón es muy chiquito, y aun así salvó al león."
   },
   {
    "id": "fa-5",
@@ -282,7 +285,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué faltó para terminar la carrera.",
-   "explica": "Seguir sin confiarse ayuda a llegar a la meta."
+   "explica": "Seguir sin confiarse ayuda a llegar a la meta.",
+   "pista2": "La liebre paró antes de llegar. ¿Qué debía hacer hasta el final?"
   }
  ]
 }

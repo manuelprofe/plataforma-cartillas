@@ -73,7 +73,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué moja a una persona.",
-   "explica": "La lluvia causa que se moje."
+   "explica": "La lluvia causa que se moje.",
+   "pista2": "Comer y leer no mojan. ¿Qué cae del cielo?"
   },
   {
    "id": "histor-2",
@@ -97,7 +98,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué necesita una planta.",
-   "explica": "El agua ayuda a la planta a crecer."
+   "explica": "El agua ayuda a la planta a crecer.",
+   "pista2": "El agua no quema ni apaga el sol."
   },
   {
    "id": "histor-3",
@@ -118,7 +120,8 @@
    ],
    "correcta": 1,
    "pista": "Es cuando empieza el cuento.",
-   "explica": "La historia arranca presentando a quienes actúan."
+   "explica": "La historia arranca presentando a quienes actúan.",
+   "pista2": "Al final ya los conoces. ¿Cuándo los ves por primera vez?"
   },
   {
    "id": "histor-4",
@@ -141,7 +144,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa cómo suenas al asustarte.",
-   "explica": "La voz debe mostrar la emoción."
+   "explica": "La voz debe mostrar la emoción.",
+   "pista2": "Dormido o tranquilo no se habla cuando algo te asusta."
   },
   {
    "id": "histor-5",

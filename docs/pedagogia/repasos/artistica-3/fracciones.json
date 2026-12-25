@@ -71,7 +71,8 @@
    ],
    "correcta": 1,
    "pista": "Es la unidad completa.",
-   "explica": "La redonda dura cuatro tiempos."
+   "explica": "La redonda dura cuatro tiempos.",
+   "pista2": "La negra dura uno y la blanca dura dos. ¿Cuál dura cuatro?"
   },
   {
    "id": "fracci-2",
@@ -91,7 +92,8 @@
    ],
    "correcta": 2,
    "pista": "La blanca vale la mitad de cuatro.",
-   "explica": "Cada blanca equivale a dos negras."
+   "explica": "Cada blanca equivale a dos negras.",
+   "pista2": "La negra dura un tiempo y la blanca dura uno más."
   },
   {
    "id": "fracci-3",
@@ -112,7 +114,8 @@
    ],
    "correcta": 0,
    "pista": "Cada corchea dura medio tiempo.",
-   "explica": "Medio más medio hacen un tiempo."
+   "explica": "Medio más medio hacen un tiempo.",
+   "pista2": "Medio tiempo y medio tiempo, ¿cuánto suman?"
   },
   {
    "id": "fracci-4",
@@ -132,7 +135,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta cuántas negras caben en la redonda.",
-   "explica": "Cuatro negras completan la redonda."
+   "explica": "Cuatro negras completan la redonda.",
+   "pista2": "La redonda dura cuatro tiempos y la negra dura uno."
   },
   {
    "id": "fracci-5",

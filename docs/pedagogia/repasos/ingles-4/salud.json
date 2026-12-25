@@ -112,7 +112,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en lo que va en la ensalada.",
-   "explica": "Vegetables son las verduras."
+   "explica": "Vegetables son las verduras.",
+   "pista2": "«Fruit» es fruta y «water» es agua."
   },
   {
    "id": "salud-2",
@@ -141,7 +142,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el órgano que late.",
-   "explica": "Heart significa corazón."
+   "explica": "Heart significa corazón.",
+   "pista2": "«Headache» es dolor de cabeza y «exercise» es ejercicio."
   },
   {
    "id": "salud-3",
@@ -162,7 +164,8 @@
    ],
    "correcta": 1,
    "pista": "Une el efecto con su motivo.",
-   "explica": "Because significa porque."
+   "explica": "Because significa porque.",
+   "pista2": "«But» es pero y «or» es o."
   },
   {
    "id": "salud-4",
@@ -186,7 +189,8 @@
    ],
    "correcta": 0,
    "pista": "Di la palabra despacio y escucha.",
-   "explica": "Water se deletrea W-A-T-E-R."
+   "explica": "Water se deletrea W-A-T-E-R.",
+   "pista2": "Escribe «water» en tu mente: w, a… ¿Cuál sigue?"
   },
   {
    "id": "salud-5",
@@ -220,7 +224,7 @@
     "spell",
     "water?"
    ],
-   "pista": "Las preguntas de modo empiezan con «How».",
+   "pista": "Primero va la palabra que pregunta de qué modo.",
    "explica": "How do you spell water?"
   },
   {
@@ -270,7 +274,8 @@
    ],
    "correcta": 2,
    "pista": "Elige la bebida más sana.",
-   "explica": "El agua es mejor que la gaseosa."
+   "explica": "El agua es mejor que la gaseosa.",
+   "pista2": "Más gaseosa o más dulces te harían sentir peor."
   }
  ]
 }

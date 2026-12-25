@@ -63,7 +63,8 @@
    ],
    "correcta": 2,
    "pista": "Busca lo que está solito.",
-   "explica": "One es uno."
+   "explica": "One es uno.",
+   "pista2": "Di «one» y toca una sola cosa. No debe sobrar ninguna."
   },
   {
    "id": "numeros-2",
@@ -95,7 +96,8 @@
    ],
    "correcta": 1,
    "pista": "Busca una pareja.",
-   "explica": "Two es dos."
+   "explica": "Two es dos.",
+   "pista2": "Di: one, two. Ahí debes parar."
   },
   {
    "id": "numeros-3",
@@ -127,7 +129,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta tocando cada dibujo una vez.",
-   "explica": "Three es tres."
+   "explica": "Three es tres.",
+   "pista2": "Di: one, two, three. Ahí debes parar."
   },
   {
    "id": "numeros-4",
@@ -156,7 +159,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta los dedos que se levantan.",
-   "explica": "La señal con dos dedos es two."
+   "explica": "La señal con dos dedos es two.",
+   "pista2": "Di: one, two. Levanta un dedo con cada palabra."
   },
   {
    "id": "numeros-5",
@@ -188,7 +192,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta los crayones de cada grupo.",
-   "explica": "Three crayons son tres crayones."
+   "explica": "Three crayons son tres crayones.",
+   "pista2": "«Crayons» son crayones. Cuéntalos: one, two, three."
   },
   {
    "id": "numeros-6",
@@ -253,7 +258,8 @@
    ],
    "correcta": 1,
    "pista": "Toca cada pato una sola vez.",
-   "explica": "Hay tres patos: three."
+   "explica": "Hay tres patos: three.",
+   "pista2": "Señala cada pato y di: one, two… y falta el último."
   },
   {
    "id": "numeros-8",
@@ -285,7 +291,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta otra vez desde el principio.",
-   "explica": "Después de two viene three."
+   "explica": "Después de two viene three.",
+   "pista2": "Ya salieron una y dos flores. Ahora va una más."
   }
  ]
 }

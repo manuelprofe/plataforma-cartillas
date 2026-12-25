@@ -64,7 +64,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en un bus que se aleja.",
-   "explica": "Lo lejano se ve más pequeño."
+   "explica": "Lo lejano se ve más pequeño.",
+   "pista2": "Lo que está cerca se ve grande."
   },
   {
    "id": "paisaj-2",
@@ -87,7 +88,8 @@
    ],
    "correcta": 0,
    "pista": "Es lo que queda muy atrás.",
-   "explica": "El fondo tiene lo más distante."
+   "explica": "El fondo tiene lo más distante.",
+   "pista2": "La flor gigante y los zapatos están cerca de ti."
   },
   {
    "id": "paisaj-3",
@@ -111,7 +113,8 @@
    ],
    "correcta": 1,
    "pista": "Las montañas se ven con niebla.",
-   "explica": "El aire les da un tono azul."
+   "explica": "El aire les da un tono azul.",
+   "pista2": "El aire hace que las montañas se parezcan al color del cielo."
   },
   {
    "id": "paisaj-4",
@@ -134,8 +137,9 @@
     }
    ],
    "correcta": 2,
-   "pista": "Quien tapa está más cerca.",
-   "explica": "Lo que cubre queda adelante."
+   "pista": "Fíjate cuál se ve completo: el monte o la casa.",
+   "explica": "Lo que cubre queda adelante.",
+   "pista2": "Si estuviera detrás, el monte la taparía."
   },
   {
    "id": "paisaj-5",

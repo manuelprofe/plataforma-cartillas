@@ -111,7 +111,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el borde sin puntas.",
-   "explica": "La moneda es redonda."
+   "explica": "La moneda es redonda.",
+   "pista2": "La puerta y la caja tienen esquinas. ¿Cuál es redonda?"
   },
   {
    "id": "forma-2",
@@ -140,7 +141,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta tres puntas.",
-   "explica": "La porción de pizza tiene tres puntas."
+   "explica": "La porción de pizza tiene tres puntas.",
+   "pista2": "La pelota y la llanta son redondas y no tienen puntas."
   },
   {
    "id": "forma-3",
@@ -169,7 +171,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuál no tiene puntas.",
-   "explica": "El balón es redondo y rueda."
+   "explica": "El balón es redondo y rueda.",
+   "pista2": "La caja y el libro se quedan quietos si los empujas."
   },
   {
    "id": "forma-4",
@@ -198,7 +201,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene dos lados largos y dos cortos.",
-   "explica": "La puerta es un rectángulo."
+   "explica": "La puerta es un rectángulo.",
+   "pista2": "El balón y la galleta son redondos. ¿Cuál tiene esquinas?"
   },
   {
    "id": "forma-5",
@@ -227,7 +231,8 @@
    ],
    "correcta": 2,
    "pista": "Cuatro lados igual de largos.",
-   "explica": "El cuadrado tiene lados iguales."
+   "explica": "El cuadrado tiene lados iguales.",
+   "pista2": "Uno tiene tres lados y otro es redondo."
   },
   {
    "id": "forma-6",
@@ -287,7 +292,8 @@
    ],
    "correcta": 2,
    "pista": "Es redonda y gira.",
-   "explica": "La rueda gira porque es redonda."
+   "explica": "La rueda gira porque es redonda.",
+   "pista2": "La caja y la ventana tienen esquinas y no ruedan."
   },
   {
    "id": "forma-8",

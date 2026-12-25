@@ -80,7 +80,8 @@
    ],
    "correcta": 1,
    "pista": "Viene envuelto y con moño.",
-   "explica": "Gift es regalo."
+   "explica": "Gift es regalo.",
+   "pista2": "El globo flota y el calendario tiene números."
   },
   {
    "id": "cumple-2",
@@ -109,7 +110,8 @@
    ],
    "correcta": 0,
    "pista": "Ahí buscas fechas y meses.",
-   "explica": "Calendar es calendario."
+   "explica": "Calendar es calendario.",
+   "pista2": "Está colgado en la pared y tiene cuadritos con números."
   },
   {
    "id": "cumple-3",
@@ -134,7 +136,8 @@
    ],
    "correcta": 2,
    "pista": "Es el día en que alguien cumple años.",
-   "explica": "Happy birthday: feliz cumpleaños."
+   "explica": "Happy birthday: feliz cumpleaños.",
+   "pista2": "Ese día cantan, y soplas las velas de la torta."
   },
   {
    "id": "cumple-4",
@@ -158,7 +161,8 @@
    ],
    "correcta": 1,
    "pista": "Los meses van en orden.",
-   "explica": "Después de May viene June."
+   "explica": "Después de May viene June.",
+   "pista2": "«March» y «April» van antes de «May»."
   },
   {
    "id": "cumple-5",
@@ -193,7 +197,7 @@
     "your",
     "birthday?"
    ],
-   "pista": "Las preguntas de fecha empiezan con «When».",
+   "pista": "Primero va la palabra que pregunta por una fecha.",
    "explica": "When is your birthday?"
   },
   {
@@ -242,7 +246,8 @@
    ],
    "correcta": 0,
    "pista": "La respuesta nombra un mes.",
-   "explica": "My birthday is in June dice cuándo."
+   "explica": "My birthday is in June dice cuándo.",
+   "pista2": "Una respuesta dice dónde estás y otra habla de un globo."
   }
  ]
 }

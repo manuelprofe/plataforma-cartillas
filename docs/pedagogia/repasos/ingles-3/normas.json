@@ -110,7 +110,8 @@
    ],
    "correcta": 1,
    "pista": "Lo haces antes de hablar.",
-   "explica": "Raise your hand es levantar la mano."
+   "explica": "Raise your hand es levantar la mano.",
+   "pista2": "Es la señal que haces con el brazo para pedir la palabra."
   },
   {
    "id": "normas-2",
@@ -139,7 +140,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene que ver con el reloj.",
-   "explica": "Be on time es llegar a tiempo."
+   "explica": "Be on time es llegar a tiempo.",
+   "pista2": "Es llegar cuando empieza la clase, y no después."
   },
   {
    "id": "normas-3",
@@ -163,7 +165,8 @@
    ],
    "correcta": 2,
    "pista": "La norma prohíbe botar basura.",
-   "explica": "Don't litter: no botes basura."
+   "explica": "Don't litter: no botes basura.",
+   "pista2": "Escuchar es una buena norma, y «run» es correr."
   },
   {
    "id": "normas-4",
@@ -187,7 +190,8 @@
    ],
    "correcta": 1,
    "pista": "Usas los oídos para esto.",
-   "explica": "Listen significa escuchar."
+   "explica": "Listen significa escuchar.",
+   "pista2": "«Sleep» es dormir y «litter» es botar basura."
   },
   {
    "id": "normas-5",
@@ -271,7 +275,8 @@
    ],
    "correcta": 0,
    "pista": "Hay que pedir turno.",
-   "explica": "Levantar la mano pide el turno."
+   "explica": "Levantar la mano pide el turno.",
+   "pista2": "«Shout» es gritar y «litter» es botar basura."
   }
  ]
 }

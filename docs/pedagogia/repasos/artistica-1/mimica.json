@@ -73,7 +73,8 @@
    ],
    "correcta": 1,
    "pista": "Mira hacia dónde va la boca.",
-   "explica": "La boca hacia arriba muestra alegría."
+   "explica": "La boca hacia arriba muestra alegría.",
+   "pista2": "En la triste, la boca baja, y en la brava, se aprietan los dientes."
   },
   {
    "id": "mimica-2",
@@ -96,7 +97,8 @@
    ],
    "correcta": 2,
    "pista": "Con arcilla se hacen ollas.",
-   "explica": "Quien trabaja el barro es alfarero."
+   "explica": "Quien trabaja el barro es alfarero.",
+   "pista2": "El pescador usa una caña y el conductor usa un timón."
   },
   {
    "id": "mimica-3",
@@ -120,7 +122,8 @@
    ],
    "correcta": 0,
    "pista": "Se hace con la boca cerrada.",
-   "explica": "La mímica es actuar en silencio."
+   "explica": "La mímica es actuar en silencio.",
+   "pista2": "La cara y las manos sí se mueven para contar la historia."
   },
   {
    "id": "mimica-4",
@@ -143,7 +146,8 @@
    ],
    "correcta": 1,
    "pista": "Prueba poner cara brava.",
-   "explica": "Con rabia las cejas se arrugan."
+   "explica": "Con rabia las cejas se arrugan.",
+   "pista2": "Levantadas son de sorpresa y quietas son de calma."
   },
   {
    "id": "mimica-5",

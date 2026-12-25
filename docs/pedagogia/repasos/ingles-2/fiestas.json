@@ -110,7 +110,8 @@
    ],
    "correcta": 2,
    "pista": "Necesita viento y una cuerda.",
-   "explica": "Kite es cometa."
+   "explica": "Kite es cometa.",
+   "pista2": "En agosto la ves volar muy alto."
   },
   {
    "id": "fiestas-2",
@@ -139,7 +140,8 @@
    ],
    "correcta": 1,
    "pista": "Se adorna un pino con luces.",
-   "explica": "Christmas es Navidad."
+   "explica": "Christmas es Navidad.",
+   "pista2": "Es en diciembre, con novenas, natilla y buñuelos."
   },
   {
    "id": "fiestas-3",
@@ -164,7 +166,8 @@
    ],
    "correcta": 0,
    "pista": "Es lo que se hace en una fiesta.",
-   "explica": "They are dancing: están bailando."
+   "explica": "They are dancing: están bailando.",
+   "pista2": "«Eating» es comer y «sleeping» es dormir."
   },
   {
    "id": "fiestas-4",
@@ -189,7 +192,8 @@
    ],
    "correcta": 2,
    "pista": "Sube alto cuando hay viento.",
-   "explica": "Flying a kite es elevar cometa."
+   "explica": "Flying a kite es elevar cometa.",
+   "pista2": "«Cake» es la torta y «candle» es la vela."
   },
   {
    "id": "fiestas-5",
@@ -275,7 +279,8 @@
    ],
    "correcta": 1,
    "pista": "Contesta afirmando con amabilidad.",
-   "explica": "Yes, I do significa que sí."
+   "explica": "Yes, I do significa que sí.",
+   "pista2": "«No, I don't» es para decir que no."
   }
  ]
 }

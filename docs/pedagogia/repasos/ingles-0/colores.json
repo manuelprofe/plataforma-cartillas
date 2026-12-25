@@ -59,7 +59,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en el color del tomate.",
-   "explica": "Red es rojo."
+   "explica": "Red es rojo.",
+   "pista2": "Es el color de la fresa y de la luz que dice pare."
   },
   {
    "id": "colores-2",
@@ -88,7 +89,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en el color del pollito.",
-   "explica": "Yellow es amarillo."
+   "explica": "Yellow es amarillo.",
+   "pista2": "Es el color del sol y del banano maduro."
   },
   {
    "id": "colores-3",
@@ -117,7 +119,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en el color del mar.",
-   "explica": "Blue es azul."
+   "explica": "Blue es azul.",
+   "pista2": "Es el color del cielo cuando no hay nubes."
   },
   {
    "id": "colores-4",
@@ -146,7 +149,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el color de una fresa.",
-   "explica": "La manzana es red."
+   "explica": "La manzana es red.",
+   "pista2": "El banano es amarillo y la hoja es verde."
   },
   {
    "id": "colores-5",
@@ -175,7 +179,8 @@
    ],
    "correcta": 1,
    "pista": "Mira cuál tiene el color del sol.",
-   "explica": "El banano es yellow."
+   "explica": "El banano es yellow.",
+   "pista2": "La fresa es roja y las uvas son moradas."
   },
   {
    "id": "colores-6",
@@ -263,7 +268,8 @@
    ],
    "correcta": 2,
    "pista": "Mira la fruta antes de escoger.",
-   "explica": "El banano es yellow."
+   "explica": "El banano es yellow.",
+   "pista2": "No es el color del cielo ni el de la fresa."
   }
  ]
 }

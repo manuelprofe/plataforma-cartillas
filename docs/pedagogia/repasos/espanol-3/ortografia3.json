@@ -151,7 +151,8 @@
    ],
    "correcta": 1,
    "pista": "Recuerda cómo se escribe el sonido antes de e.",
-   "explica": "Con e o i, ese sonido va con qu."
+   "explica": "Con e o i, ese sonido va con qu.",
+   "pista2": "Ese sonido se escribe con q y u antes de e, como en «quemar»."
   },
   {
    "id": "ort3",
@@ -193,7 +194,8 @@
    ],
    "correcta": 0,
    "pista": "Antes de e nunca se escribe la letra z.",
-   "explica": "Cebolla se escribe con c, no con s ni z."
+   "explica": "Cebolla se escribe con c, no con s ni z.",
+   "pista2": "Se escribe con c, como «cena» y «cepillo»."
   },
   {
    "id": "ort5",
@@ -222,7 +224,8 @@
    ],
    "correcta": 2,
    "pista": "Pronuncia cada palabra y oye cómo suena la g.",
-   "explica": "Antes de i, la g suena fuerte como j."
+   "explica": "Antes de i, la g suena fuerte como j.",
+   "pista2": "Gato suena suave: ga. Y «jugo» se escribe con j."
   },
   {
    "id": "ort6",
@@ -247,7 +250,8 @@
    ],
    "correcta": 1,
    "pista": "Los nombres de países empiezan con letra grande.",
-   "explica": "Los nombres propios siempre empiezan con mayúscula."
+   "explica": "Los nombres propios siempre empiezan con mayúscula.",
+   "pista2": "La mayúscula va solo en la primera letra, no en la segunda."
   },
   {
    "id": "ort7",

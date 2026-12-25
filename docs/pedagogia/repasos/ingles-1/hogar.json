@@ -89,7 +89,8 @@
    ],
    "correcta": 0,
    "pista": "Allí duermes toda la noche.",
-   "explica": "Bed es la cama."
+   "explica": "Bed es la cama.",
+   "pista2": "El sofá está en la sala y la ducha está en el baño."
   },
   {
    "id": "hogar-2",
@@ -118,7 +119,8 @@
    ],
    "correcta": 2,
    "pista": "Se oye, pero no muestra imágenes.",
-   "explica": "Radio es el radio."
+   "explica": "Radio es el radio.",
+   "pista2": "«TV» es el televisor y «lights» son las luces."
   },
   {
    "id": "hogar-3",
@@ -143,7 +145,8 @@
    ],
    "correcta": 1,
    "pista": "De ahí cae agua para bañarte.",
-   "explica": "Shower es la ducha."
+   "explica": "Shower es la ducha.",
+   "pista2": "El sofá y el radio se dañan si se mojan."
   },
   {
    "id": "hogar-4",
@@ -167,7 +170,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene almohada y cobija.",
-   "explica": "Bed es la cama."
+   "explica": "Bed es la cama.",
+   "pista2": "El carro está en la calle y la ducha está en el baño."
   },
   {
    "id": "hogar-5",
@@ -200,7 +204,7 @@
     "in my",
     "bedroom."
    ],
-   "pista": "«Hay una» va al comienzo.",
+   "pista": "Primero di que hay algo y después dónde está.",
    "explica": "There is a bed in my bedroom."
   },
   {
@@ -246,7 +250,8 @@
    ],
    "correcta": 2,
    "pista": "Es donde la familia se sienta junta.",
-   "explica": "El televisor suele estar en la sala."
+   "explica": "El televisor suele estar en la sala.",
+   "pista2": "En la ducha se moja, y debajo de la cama no se ve."
   }
  ]
 }

@@ -107,7 +107,8 @@
    ],
    "correcta": 1,
    "pista": "Sale cuando está oscuro.",
-   "explica": "La luna se ve de noche."
+   "explica": "La luna se ve de noche.",
+   "pista2": "El sol sale de día, y el arcoíris, cuando llueve y hace sol."
   },
   {
    "id": "tiemp-2",
@@ -136,7 +137,8 @@
    ],
    "correcta": 0,
    "pista": "Calienta mucho por la mañana.",
-   "explica": "El sol brilla de día."
+   "explica": "El sol brilla de día.",
+   "pista2": "La vela alumbra un cuarto. ¿Qué alumbra toda la calle?"
   },
   {
    "id": "tiemp-3",
@@ -168,7 +170,8 @@
    ],
    "correcta": 1,
    "pista": "Pasa por la mañana, antes del colegio.",
-   "explica": "Por la mañana desayunamos."
+   "explica": "Por la mañana desayunamos.",
+   "pista2": "Tienes hambre después de dormir toda la noche."
   },
   {
    "id": "tiemp-4",
@@ -199,7 +202,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en algo de la noche.",
-   "explica": "De noche te lavas los dientes."
+   "explica": "De noche te lavas los dientes.",
+   "pista2": "Ya comiste y tienes puesta la pijama. Falta algo en el baño."
   },
   {
    "id": "tiemp-5",
@@ -234,7 +238,8 @@
    ],
    "correcta": 2,
    "pista": "Empieza por la mañana.",
-   "explica": "Desayuno, colegio y al final dormir."
+   "explica": "Desayuno, colegio y al final dormir.",
+   "pista2": "La cama va al final, porque ya es de noche."
   },
   {
    "id": "tiemp-6",
@@ -263,7 +268,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene muchos cuadritos con números.",
-   "explica": "El calendario muestra los días."
+   "explica": "El calendario muestra los días.",
+   "pista2": "El teléfono sirve para llamar. ¿Cuál cuelga en el salón?"
   },
   {
    "id": "tiemp-7",

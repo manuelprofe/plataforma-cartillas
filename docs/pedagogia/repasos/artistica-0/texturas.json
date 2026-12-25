@@ -77,7 +77,8 @@
    ],
    "correcta": 0,
    "pista": "Pasa la mano por encima con la imaginación.",
-   "explica": "La cáscara de la piña es áspera."
+   "explica": "La cáscara de la piña es áspera.",
+   "pista2": "El espejo y el globo son lisos."
   },
   {
    "id": "textur-2",
@@ -106,7 +107,8 @@
    ],
    "correcta": 1,
    "pista": "Tu dedo resbala sin tropezar.",
-   "explica": "El espejo no tiene bultos."
+   "explica": "El espejo no tiene bultos.",
+   "pista2": "La piña y el ladrillo raspan los dedos."
   },
   {
    "id": "textur-3",
@@ -135,7 +137,8 @@
    ],
    "correcta": 2,
    "pista": "Debes poder untarla y presionarla.",
-   "explica": "La hoja untada deja su forma marcada."
+   "explica": "La hoja untada deja su forma marcada.",
+   "pista2": "El agua se riega y el fuego quema."
   },
   {
    "id": "textur-4",
@@ -175,7 +178,8 @@
    ],
    "correcta": 0,
    "pista": "Pon una huella por cada fruta.",
-   "explica": "Una huella para cada una de las tres."
+   "explica": "Una huella para cada una de las tres.",
+   "pista2": "Cuenta las manzanas: uno, dos, tres. Busca la misma cantidad."
   },
   {
    "id": "textur-5",
@@ -238,7 +242,8 @@
    ],
    "correcta": 1,
    "pista": "Mira con cuál empezó el estampado.",
-   "explica": "El estampado se repite: flor y hoja."
+   "explica": "El estampado se repite: flor y hoja.",
+   "pista2": "Después de una hoja siempre viene la otra."
   },
   {
    "id": "textur-7",
@@ -268,7 +273,8 @@
    ],
    "correcta": 2,
    "pista": "Puedes dejar tus propias huellas.",
-   "explica": "Los dedos untados dejan huellas de color."
+   "explica": "Los dedos untados dejan huellas de color.",
+   "pista2": "El teléfono y la llave se dañan con pintura."
   },
   {
    "id": "textur-8",

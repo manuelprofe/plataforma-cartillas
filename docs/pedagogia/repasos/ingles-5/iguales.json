@@ -111,7 +111,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa dónde hay más sonido.",
-   "explica": "Noisy es ruidoso."
+   "explica": "Noisy es ruidoso.",
+   "pista2": "«Quiet» es tranquilo y «old» es antiguo."
   },
   {
    "id": "iguales-2",
@@ -140,7 +141,8 @@
    ],
    "correcta": 1,
    "pista": "Lleva muchos años.",
-   "explica": "Old es viejo o antiguo."
+   "explica": "Old es viejo o antiguo.",
+   "pista2": "Moderno es «modern» y ruidoso es «noisy»."
   },
   {
    "id": "iguales-3",
@@ -165,7 +167,8 @@
    ],
    "correcta": 0,
    "pista": "Es lo contrario de noisy.",
-   "explica": "Quiet significa silencioso."
+   "explica": "Quiet significa silencioso.",
+   "pista2": "«Noisy» es con ruido y «old» es antiguo."
   },
   {
    "id": "iguales-4",
@@ -189,7 +192,8 @@
    ],
    "correcta": 2,
    "pista": "Antes del superlativo va «the».",
-   "explica": "The best significa el mejor."
+   "explica": "The best significa el mejor.",
+   "pista2": "«Better» compara a dos. ¿Cuál dice que gana entre todos?"
   },
   {
    "id": "iguales-5",
@@ -271,7 +275,8 @@
    ],
    "correcta": 1,
    "pista": "Todos merecen el mismo trato.",
-   "explica": "Diferentes, pero con los mismos derechos."
+   "explica": "Diferentes, pero con los mismos derechos.",
+   "pista2": "«Only my» es solo la mía, y «can't» dice que alguien no puede."
   }
  ]
 }

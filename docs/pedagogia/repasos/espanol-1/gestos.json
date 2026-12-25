@@ -110,7 +110,8 @@
    ],
    "correcta": 0,
    "pista": "Pon el dedo en tu boca y piensa.",
-   "explica": "El dedo en la boca pide no hablar."
+   "explica": "El dedo en la boca pide no hablar.",
+   "pista2": "Es lo que se pide cuando hay un bebé dormido."
   },
   {
    "id": "gest-2",
@@ -139,7 +140,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la señal donde caminan dos pequeños.",
-   "explica": "Esa señal alerta a carros cerca del colegio."
+   "explica": "Esa señal alerta a carros cerca del colegio.",
+   "pista2": "La ponen cerca de los colegios y tiene dos figuras caminando."
   },
   {
    "id": "gest-3",
@@ -164,7 +166,8 @@
    ],
    "correcta": 1,
    "pista": "El rojo detiene y el verde deja avanzar.",
-   "explica": "La luz verde avisa que ya puedes cruzar."
+   "explica": "La luz verde avisa que ya puedes cruzar.",
+   "pista2": "En rojo esperas y en verde sigues. ¿Qué palabra se parece a «seguir»?"
   },
   {
    "id": "gest-4",
@@ -214,7 +217,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué haces cuando quieres responder en clase.",
-   "explica": "En el salón, alzar la mano pide turno."
+   "explica": "En el salón, alzar la mano pide turno.",
+   "pista2": "Esperas a que la profe te mire para poder hablar."
   },
   {
    "id": "gest-6",

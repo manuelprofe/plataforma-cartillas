@@ -108,7 +108,8 @@
    ],
    "correcta": 2,
    "pista": "Una parte de dos partes iguales.",
-   "explica": "Arriba va 1 y abajo 2."
+   "explica": "Arriba va 1 y abajo 2.",
+   "pista2": "Abajo va en cuántas partes se partió, y arriba, cuántas tomas."
   },
   {
    "id": "fracc-2",
@@ -128,7 +129,8 @@
    ],
    "correcta": 0,
    "pista": "El de arriba cuenta las partes tomadas.",
-   "explica": "Tres partes de cuatro iguales."
+   "explica": "Tres partes de cuatro iguales.",
+   "pista2": "«Cuartos» dice que se partió en 4 partes, y ese número va abajo."
   },
   {
    "id": "fracc-3",
@@ -149,7 +151,8 @@
    ],
    "correcta": 2,
    "pista": "Reparte las diez en dos grupos iguales.",
-   "explica": "5 y 5 forman 10."
+   "explica": "5 y 5 forman 10.",
+   "pista2": "Busca el número que sumado con él mismo da 10."
   },
   {
    "id": "fracc-4",
@@ -174,7 +177,8 @@
    ],
    "correcta": 1,
    "pista": "Entre menos partes, más grande cada una.",
-   "explica": "Un medio es la parte más grande."
+   "explica": "Un medio es la parte más grande.",
+   "pista2": "Una pizza partida en 8 da pedazos chiquitos. ¿Y si la partes en 2?"
   },
   {
    "id": "fracc-5",

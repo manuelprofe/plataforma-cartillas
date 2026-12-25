@@ -74,7 +74,8 @@
    ],
    "correcta": 2,
    "pista": "Con ellas entran las palabras.",
-   "explica": "Escuchamos la historia con las orejas."
+   "explica": "Escuchamos la historia con las orejas.",
+   "pista2": "Los zapatos van en los pies y con la nariz hueles."
   },
   {
    "id": "histor-2",
@@ -103,7 +104,8 @@
    ],
    "correcta": 0,
    "pista": "Es lo primero antes de desayunar.",
-   "explica": "La mañana empieza cuando sale el sol."
+   "explica": "La mañana empieza cuando sale el sol.",
+   "pista2": "La luna sale cuando ya es de noche."
   },
   {
    "id": "histor-3",
@@ -133,7 +135,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué queda cuando todos comieron.",
-   "explica": "Al final ya no queda pastel."
+   "explica": "Al final ya no queda pastel.",
+   "pista2": "El pastel está entero al comienzo. ¿Y cuando ya se lo comieron?"
   },
   {
    "id": "histor-4",
@@ -162,7 +165,8 @@
    ],
    "correcta": 2,
    "pista": "Busca un ser que camine y salte.",
-   "explica": "El conejo puede actuar en el cuento."
+   "explica": "El conejo puede actuar en el cuento.",
+   "pista2": "La puerta y la silla no están vivas."
   },
   {
    "id": "histor-5",
@@ -224,7 +228,8 @@
    ],
    "correcta": 0,
    "pista": "La semilla necesita algo para crecer.",
-   "explica": "Después de sembrar toca regar."
+   "explica": "Después de sembrar toca regar.",
+   "pista2": "Para comer la fruta hay que esperar mucho. ¿Qué le das primero?"
   },
   {
    "id": "histor-7",
@@ -253,7 +258,8 @@
    ],
    "correcta": 1,
    "pista": "Haz lo mismo que hizo contigo.",
-   "explica": "Un saludo se responde saludando."
+   "explica": "Un saludo se responde saludando.",
+   "pista2": "Levanta el brazo, como cuando ves a un amigo."
   },
   {
    "id": "histor-8",

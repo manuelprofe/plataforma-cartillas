@@ -139,7 +139,8 @@
    ],
    "correcta": 1,
    "pista": "Busca las palabras que nombran un sitio.",
-   "explica": "La huerta indica el lugar del suceso."
+   "explica": "La huerta indica el lugar del suceso.",
+   "pista2": "«Ayer» dice cuándo y «sembró flores» dice qué pasó."
   },
   {
    "id": "not2",
@@ -202,7 +203,8 @@
    ],
    "correcta": 0,
    "pista": "Practicar en voz alta mejora tu presentación.",
-   "explica": "Ensayar ayuda a hablar con seguridad y ritmo."
+   "explica": "Ensayar ayuda a hablar con seguridad y ritmo.",
+   "pista2": "Borrar u olvidar el guion no ayuda. ¿Qué hacen los actores antes?"
   },
   {
    "id": "not5",
@@ -242,7 +244,8 @@
    ],
    "correcta": 1,
    "pista": "Debe ser corto y contar el hecho principal.",
-   "explica": "Resume de forma breve qué ocurrió en el colegio."
+   "explica": "Resume de forma breve qué ocurrió en el colegio.",
+   "pista2": "Los otros no dicen quién ganó ni qué ganó."
   },
   {
    "id": "not7",
@@ -276,7 +279,8 @@
    ],
    "correcta": 2,
    "pista": "Recuerda cómo mueves los labios al pronunciar.",
-   "explica": "Abrir la boca permite pronunciar cada sonido claro."
+   "explica": "Abrir la boca permite pronunciar cada sonido claro.",
+   "pista2": "Si corres o miras al piso, las palabras no se entienden."
   }
  ]
 }

@@ -132,7 +132,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta cada grupo despacio.",
-   "explica": "Four es cuatro."
+   "explica": "Four es cuatro.",
+   "pista2": "Di: one, two, three, four. Ahí debes parar."
   },
   {
    "id": "numeros-2",
@@ -152,7 +153,8 @@
    ],
    "correcta": 1,
    "pista": "Va entre el seis y el ocho.",
-   "explica": "Seven es 7."
+   "explica": "Seven es 7.",
+   "pista2": "Cuenta: five, six… ¿Cuál sigue?"
   },
   {
    "id": "numeros-3",
@@ -173,7 +175,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta con los dedos desde uno.",
-   "explica": "Después de three viene four."
+   "explica": "Después de three viene four.",
+   "pista2": "«Two» ya salió y «five» va después del que falta."
   },
   {
    "id": "numeros-4",
@@ -201,7 +204,8 @@
    ],
    "correcta": 2,
    "pista": "Toca cada balón una vez.",
-   "explica": "Hay cinco balones: five."
+   "explica": "Hay cinco balones: five.",
+   "pista2": "Di: one, two, three, four… y falta el último."
   },
   {
    "id": "numeros-5",
@@ -284,7 +288,8 @@
    ],
    "correcta": 1,
    "pista": "Junta las dos cantidades y cuenta.",
-   "explica": "Dos y uno son three."
+   "explica": "Dos y uno son three.",
+   "pista2": "«Two» es dos. Di el número que sigue."
   }
  ]
 }

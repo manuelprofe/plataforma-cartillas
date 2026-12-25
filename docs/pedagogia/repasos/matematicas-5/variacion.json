@@ -102,7 +102,8 @@
    ],
    "correcta": 0,
    "pista": "Mira cómo pasa de uno al otro.",
-   "explica": "Cada número es el doble: 48."
+   "explica": "Cada número es el doble: 48.",
+   "pista2": "Cada número es el doble del anterior."
   },
   {
    "id": "varia-2",
@@ -123,7 +124,8 @@
    ],
    "correcta": 2,
    "pista": "Prueba la regla con las dos entradas.",
-   "explica": "3×2+4=10 y 5×2+4=14."
+   "explica": "3×2+4=10 y 5×2+4=14.",
+   "pista2": "Con «más 7», el 5 saldría en 12. Con «por 3 más 1», en 16."
   },
   {
    "id": "varia-3",
@@ -144,7 +146,8 @@
    ],
    "correcta": 0,
    "pista": "Reemplaza las letras por los números.",
-   "explica": "4 + 3 + 1 es 8."
+   "explica": "4 + 3 + 1 es 8.",
+   "pista2": "Suma los dos números y al final agrega 1."
   },
   {
    "id": "varia-4",
@@ -165,7 +168,8 @@
    ],
    "correcta": 2,
    "pista": "Usa la operación contraria.",
-   "explica": "17 − 9 es 8."
+   "explica": "17 − 9 es 8.",
+   "pista2": "Empieza en 9 y cuenta hasta llegar a 17."
   },
   {
    "id": "varia-5",

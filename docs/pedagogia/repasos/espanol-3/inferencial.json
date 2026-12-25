@@ -129,7 +129,8 @@
    ],
    "correcta": 1,
    "pista": "Une estar mojado y tener el paraguas roto.",
-   "explica": "El agua y el paraguas roto indican lluvia fuerte."
+   "explica": "El agua y el paraguas roto indican lluvia fuerte.",
+   "pista2": "El sol no moja. ¿Qué cae del cielo y qué dobla los paraguas?"
   },
   {
    "id": "inf3",
@@ -150,7 +151,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué sientes cuando bostezas varias veces.",
-   "explica": "El texto no dice sueño, pero sus pistas sí."
+   "explica": "El texto no dice sueño, pero sus pistas sí.",
+   "pista2": "El hambre suena en la barriga y el frío hace temblar."
   },
   {
    "id": "inf4",
@@ -228,7 +230,8 @@
    ],
    "correcta": 0,
    "pista": "Lee las palabras después de los dos puntos.",
-   "explica": "Caminar sin ruido muestra que sigiloso es silencioso."
+   "explica": "Caminar sin ruido muestra que sigiloso es silencioso.",
+   "pista2": "Después de los dos puntos dice «sin ruido»."
   },
   {
    "id": "inf8",
@@ -249,7 +252,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la idea que abarca todo lo dicho.",
-   "explica": "La idea principal reúne comer bien y dormir."
+   "explica": "La idea principal reúne comer bien y dormir.",
+   "pista2": "Comer bien y dormir son dos maneras de hacer algo por ti."
   }
  ]
 }

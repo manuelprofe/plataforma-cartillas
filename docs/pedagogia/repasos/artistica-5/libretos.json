@@ -67,7 +67,8 @@
    ],
    "correcta": 2,
    "pista": "Describe la acción, no se dice.",
-   "explica": "Va entre paréntesis y orienta al actor."
+   "explica": "Va entre paréntesis y orienta al actor.",
+   "pista2": "PEPE dice algo, y la arepa es una cosa."
   },
   {
    "id": "libret-2",
@@ -87,7 +88,8 @@
    ],
    "correcta": 0,
    "pista": "El actor debe hallar su turno.",
-   "explica": "El nombre antecede al diálogo."
+   "explica": "El nombre antecede al diálogo.",
+   "pista2": "Si va al final, el actor se entera tarde de que era su turno."
   },
   {
    "id": "libret-3",
@@ -111,7 +113,8 @@
    ],
    "correcta": 1,
    "pista": "Es un silencio muy corto.",
-   "explica": "La pausa prepara la sorpresa."
+   "explica": "La pausa prepara la sorpresa.",
+   "pista2": "No es dormir ni correr: es callar un momentico."
   },
   {
    "id": "libret-4",
@@ -131,7 +134,8 @@
    ],
    "correcta": 2,
    "pista": "Muestra la vida de todos los días.",
-   "explica": "Retrata costumbres de la gente."
+   "explica": "Retrata costumbres de la gente.",
+   "pista2": "Las galaxias y los dragones no pasan en tu barrio."
   },
   {
    "id": "libret-5",

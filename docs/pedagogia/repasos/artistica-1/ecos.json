@@ -76,7 +76,8 @@
    ],
    "correcta": 1,
    "pista": "El eco repite igual, sin cambiar.",
-   "explica": "El eco tiene los mismos golpes."
+   "explica": "El eco tiene los mismos golpes.",
+   "pista2": "Oíste clap, clap. Repite igual, sin agregar ni quitar."
   },
   {
    "id": "ecos-2",
@@ -103,7 +104,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta primero dos y sigue contando tres.",
-   "explica": "Dos más tres son cinco golpes."
+   "explica": "Dos más tres son cinco golpes.",
+   "pista2": "Empieza en dos y sigue: tres, cuatro… y falta el último."
   },
   {
    "id": "ecos-3",
@@ -127,7 +129,8 @@
    ],
    "correcta": 0,
    "pista": "Usa tus dedos para contar.",
-   "explica": "Uno más tres son cuatro golpes."
+   "explica": "Uno más tres son cuatro golpes.",
+   "pista2": "Levanta un dedo y después otros tres. Cuéntalos."
   },
   {
    "id": "ecos-4",
@@ -147,7 +150,8 @@
    ],
    "correcta": 1,
    "pista": "Sin oír no sabes qué repetir.",
-   "explica": "Primero se escucha y después se repite."
+   "explica": "Primero se escucha y después se repite.",
+   "pista2": "Si hablas o corres, no oyes el golpe que debes repetir."
   },
   {
    "id": "ecos-5",

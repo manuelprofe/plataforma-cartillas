@@ -139,7 +139,8 @@
    ],
    "correcta": 1,
    "pista": "Sirve para decir qué celebras, cuándo y dónde.",
-   "explica": "La invitación avisa a tus amigos sobre la fiesta."
+   "explica": "La invitación avisa a tus amigos sobre la fiesta.",
+   "pista2": "El autorretrato habla de ti y la descripción dice cómo es algo."
   },
   {
    "id": "tex-2",
@@ -177,7 +178,8 @@
    ],
    "correcta": 0,
    "pista": "Son la parte de la cara para mirar.",
-   "explica": "El autorretrato cuenta cómo eres por fuera y tus gustos."
+   "explica": "El autorretrato cuenta cómo eres por fuera y tus gustos.",
+   "pista2": "Son dos, están en la cara y los cierras para dormir."
   },
   {
    "id": "tex-4",
@@ -247,7 +249,8 @@
    ],
    "correcta": 2,
    "pista": "Pregúntate a dónde deben llegar los invitados.",
-   "explica": "Toda invitación necesita decir qué, cuándo y dónde."
+   "explica": "Toda invitación necesita decir qué, cuándo y dónde.",
+   "pista2": "Ya dice sábado y las 3. ¿Qué no sabe todavía el invitado?"
   },
   {
    "id": "tex-7",
@@ -286,7 +289,8 @@
    ],
    "correcta": 1,
    "pista": "Alzas la mano y esperas tu turno.",
-   "explica": "Pedir la palabra permite que todos hablen y escuchen."
+   "explica": "Pedir la palabra permite que todos hablen y escuchen.",
+   "pista2": "Gritar o irse no ayuda. ¿Qué haces para que te den el turno?"
   }
  ]
 }

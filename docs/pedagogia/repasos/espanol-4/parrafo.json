@@ -120,7 +120,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la palabra que explica el motivo.",
-   "explica": "Porque une el hecho con su causa."
+   "explica": "Porque une el hecho con su causa.",
+   "pista2": "«Primero» y «finalmente» dicen el orden. ¿Cuál dice por qué?"
   },
   {
    "id": "par-3",
@@ -145,7 +146,8 @@
    ],
    "correcta": 0,
    "pista": "Elige la oración que habla del mismo animal.",
-   "explica": "Un párrafo mantiene todas sus oraciones en un tema."
+   "explica": "Un párrafo mantiene todas sus oraciones en un tema.",
+   "pista2": "La idea es el perro, no la sopa ni el bus."
   },
   {
    "id": "par-4",
@@ -195,7 +197,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el conector que marca el último paso.",
-   "explica": "Finalmente anuncia la acción con que todo termina."
+   "explica": "Finalmente anuncia la acción con que todo termina.",
+   "pista2": "«Primero» y «luego» ya salieron. ¿Cuál cierra la lista?"
   },
   {
    "id": "par-6",
@@ -237,7 +240,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa de qué trata toda la rutina.",
-   "explica": "Ambas acciones explican cómo cuidar la boca."
+   "explica": "Ambas acciones explican cómo cuidar la boca.",
+   "pista2": "Cepillar y enjuagar son pasos. ¿Para hacer qué?"
   },
   {
    "id": "par-8",

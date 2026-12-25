@@ -88,7 +88,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en cuándo sale la luna.",
-   "explica": "At night es en la noche."
+   "explica": "At night es en la noche.",
+   "pista2": "«Morning» es la mañana y «noon» es el mediodía."
   },
   {
    "id": "secuencia-2",
@@ -111,7 +112,8 @@
    ],
    "correcta": 0,
    "pista": "Es la del paso número uno.",
-   "explica": "First significa primero."
+   "explica": "First significa primero.",
+   "pista2": "«Last» es de último y «then» es después."
   },
   {
    "id": "secuencia-3",
@@ -132,7 +134,8 @@
    ],
    "correcta": 2,
    "pista": "No viene nada más después.",
-   "explica": "Last se usa para el final."
+   "explica": "Last se usa para el final.",
+   "pista2": "«First» ya salió al comienzo. ¿Cuál cierra la lista?"
   },
   {
    "id": "secuencia-4",
@@ -229,7 +232,8 @@
    ],
    "correcta": 2,
    "pista": "Justo después te vas a la cama.",
-   "explica": "Antes de dormir te cepillas los dientes."
+   "explica": "Antes de dormir te cepillas los dientes.",
+   "pista2": "Ya es de noche: no es hora del colegio ni del almuerzo."
   }
  ]
 }

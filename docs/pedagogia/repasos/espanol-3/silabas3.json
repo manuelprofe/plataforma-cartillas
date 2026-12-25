@@ -155,7 +155,8 @@
    ],
    "correcta": 0,
    "pista": "Da una palmada por cada golpe de voz.",
-   "explica": "Pia-no tiene dos golpes de voz."
+   "explica": "Pia-no tiene dos golpes de voz.",
+   "pista2": "Cuaderno tiene tres golpes y sol tiene uno solo."
   },
   {
    "id": "sil3",
@@ -197,7 +198,8 @@
    ],
    "correcta": 1,
    "pista": "Pronuncia despacio y separa las vocales e y o.",
-   "explica": "Le-o-na tiene tres sílabas porque e y o se separan."
+   "explica": "Le-o-na tiene tres sílabas porque e y o se separan.",
+   "pista2": "Dilo así: le-o-na. Levanta un dedo por cada parte."
   },
   {
    "id": "sil5",
@@ -220,7 +222,8 @@
    ],
    "correcta": 1,
    "pista": "Dila en voz alta y oye dónde suena fuerte.",
-   "explica": "En ciu-dad, el golpe más fuerte es dad."
+   "explica": "En ciu-dad, el golpe más fuerte es dad.",
+   "pista2": "Prueba en voz alta: CIU-dad o ciu-DAD. ¿Cuál suena bien?"
   },
   {
    "id": "sil6",
@@ -244,7 +247,8 @@
    ],
    "correcta": 2,
    "pista": "Fíjate si las dos vocales van juntas o separadas.",
-   "explica": "En ma-íz la tilde separa las vocales en hiato."
+   "explica": "En ma-íz la tilde separa las vocales en hiato.",
+   "pista2": "Se dice ma-íz, con las dos vocales separadas. ¿Cómo se llama eso?"
   },
   {
    "id": "sil7",

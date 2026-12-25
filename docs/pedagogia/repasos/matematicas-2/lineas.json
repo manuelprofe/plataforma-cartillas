@@ -126,7 +126,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en algo acostado.",
-   "explica": "El piso va acostado, es horizontal."
+   "explica": "El piso va acostado, es horizontal.",
+   "pista2": "Así queda tu cuerpo cuando te acuestas en la cama."
   },
   {
    "id": "linea-2",
@@ -147,7 +148,8 @@
    ],
    "correcta": 0,
    "pista": "Mira si está parado o acostado.",
-   "explica": "El poste sube derecho desde el suelo."
+   "explica": "El poste sube derecho desde el suelo.",
+   "pista2": "Va de abajo hacia arriba, como tu cuerpo cuando estás de pie."
   },
   {
    "id": "linea-3",
@@ -186,7 +188,8 @@
    ],
    "correcta": 0,
    "pista": "Fíjate si se llegan a cruzar.",
-   "explica": "Los rieles nunca se juntan."
+   "explica": "Los rieles nunca se juntan.",
+   "pista2": "Siempre van a la misma distancia y nunca se tocan."
   },
   {
    "id": "linea-5",
@@ -252,7 +255,8 @@
    ],
    "correcta": 2,
    "pista": "Junta los pasos de los dos tramos.",
-   "explica": "2 pasos más 3 pasos son 5."
+   "explica": "2 pasos más 3 pasos son 5.",
+   "pista2": "Empieza en 2 y cuenta tres pasos más."
   },
   {
    "id": "linea-8",

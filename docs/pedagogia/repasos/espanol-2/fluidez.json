@@ -113,7 +113,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué le pasa a quien llega tarde.",
-   "explica": "Llegar tarde anuncia una historia sobre demorarse."
+   "explica": "Llegar tarde anuncia una historia sobre demorarse.",
+   "pista2": "El título dice «tarde». El caracol no vuela ni cocina allí."
   },
   {
    "id": "fl-2",
@@ -151,7 +152,8 @@
    ],
    "correcta": 1,
    "pista": "Sirve para tomar aire antes de seguir.",
-   "explica": "El punto marca un descanso corto al leer."
+   "explica": "El punto marca un descanso corto al leer.",
+   "pista2": "No es correr ni reír: es parar un poquito para respirar."
   },
   {
    "id": "fl-4",
@@ -171,7 +173,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué ayuda a que todos te entiendan.",
-   "explica": "Leer claro y con pausas permite entender el texto."
+   "explica": "Leer claro y con pausas permite entender el texto.",
+   "pista2": "Si corres o susurras, nadie entiende. ¿Cómo lees entonces?"
   },
   {
    "id": "fl-5",
@@ -257,7 +260,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué hace la gente en una fiesta.",
-   "explica": "Una fiesta del pueblo trata de vecinos que celebran."
+   "explica": "Una fiesta del pueblo trata de vecinos que celebran.",
+   "pista2": "En la fiesta de un pueblo hay música y mucha gente reunida."
   }
  ]
 }

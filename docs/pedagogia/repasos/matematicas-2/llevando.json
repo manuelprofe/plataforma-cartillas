@@ -128,7 +128,8 @@
    ],
    "correcta": 1,
    "pista": "Redondea 49 a 50 y 29 a 30.",
-   "explica": "50 más 30 da 80, muy cerca de 78."
+   "explica": "50 más 30 da 80, muy cerca de 78.",
+   "pista2": "50 y 30, ¿cuánto suman?"
   },
   {
    "id": "lle-3",
@@ -149,7 +150,8 @@
    ],
    "correcta": 0,
    "pista": "Recuerda cuánto vale un grupo de diez.",
-   "explica": "Diez unidades siempre forman una decena nueva."
+   "explica": "Diez unidades siempre forman una decena nueva.",
+   "pista2": "Diez unidades sueltas caben en un solo grupo. ¿Cómo se llama?"
   },
   {
    "id": "lle-4",
@@ -231,7 +233,8 @@
    ],
    "correcta": 2,
    "pista": "Cambia una decena por diez unidades para restar.",
-   "explica": "Al restar 52 menos 18 quedan 34 dulces."
+   "explica": "Al restar 52 menos 18 quedan 34 dulces.",
+   "pista2": "52 menos 10 da 42. Todavía falta quitar 8."
   },
   {
    "id": "lle-8",
@@ -255,7 +258,8 @@
    ],
    "correcta": 1,
    "pista": "Para hallar cuántos más, resta el número menor.",
-   "explica": "Al restar 45 menos 28 obtienes 17."
+   "explica": "Al restar 45 menos 28 obtienes 17.",
+   "pista2": "De 28 a 30 van 2. Ahora cuenta de 30 a 45."
   }
  ]
 }

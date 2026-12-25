@@ -102,7 +102,8 @@
    ],
    "correcta": 0,
    "pista": "Son crías amarillas y pequeñas de la gallina.",
-   "explica": "La canción dice que los pollitos hacen pío, pío."
+   "explica": "La canción dice que los pollitos hacen pío, pío.",
+   "pista2": "Los perros ladran y los peces no hacen ruido."
   },
   {
    "id": "ron2",
@@ -134,7 +135,8 @@
    ],
    "correcta": 1,
    "pista": "Habla del agua que cae de las nubes.",
-   "explica": "Esa ronda llama a la lluvia que cae del cielo."
+   "explica": "Esa ronda llama a la lluvia que cae del cielo.",
+   "pista2": "Cuando llueve, ¿qué cae del cielo? La canción habla de eso."
   },
   {
    "id": "ron3",
@@ -166,7 +168,8 @@
    ],
    "correcta": 2,
    "pista": "Tiene el nombre de un postre blanco y dulce.",
-   "explica": "La ronda empieza diciendo: arroz con leche, me quiero casar."
+   "explica": "La ronda empieza diciendo: arroz con leche, me quiero casar.",
+   "pista2": "Se come con cuchara y lleva canela."
   },
   {
    "id": "ron4",
@@ -195,7 +198,8 @@
    ],
    "correcta": 0,
    "pista": "Chocas tus dos manos al compás de la música.",
-   "explica": "Con las palmas seguimos el ritmo de las canciones."
+   "explica": "Con las palmas seguimos el ritmo de las canciones.",
+   "pista2": "Las abres y las juntas para aplaudir."
   },
   {
    "id": "ron5",
@@ -254,7 +258,8 @@
    ],
    "correcta": 1,
    "pista": "El agua que cae deja el suelo húmedo.",
-   "explica": "La ronda dice: cuando llueve, se moja como los demás."
+   "explica": "La ronda dice: cuando llueve, se moja como los demás.",
+   "pista2": "Si sales sin paraguas, ¿cómo queda tu ropa?"
   },
   {
    "id": "ron7",
@@ -284,7 +289,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué hace tu cuerpo cuando sientes frío.",
-   "explica": "Abrazarnos muestra con el cuerpo que los pollitos tienen frío."
+   "explica": "Abrazarnos muestra con el cuerpo que los pollitos tienen frío.",
+   "pista2": "Cruza los brazos y apriétate para calentarte."
   },
   {
    "id": "ron8",

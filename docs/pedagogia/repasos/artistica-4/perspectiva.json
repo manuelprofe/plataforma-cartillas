@@ -63,7 +63,8 @@
    ],
    "correcta": 0,
    "pista": "Coincide con la altura de los ojos.",
-   "explica": "Se ubica en la línea de horizonte."
+   "explica": "Se ubica en la línea de horizonte.",
+   "pista2": "Está donde se juntan el cielo y la tierra."
   },
   {
    "id": "perspe-2",
@@ -86,7 +87,8 @@
    ],
    "correcta": 1,
    "pista": "Mira los rieles hasta el fondo.",
-   "explica": "Parecen encontrarse en un punto."
+   "explica": "Parecen encontrarse en un punto.",
+   "pista2": "Al fondo, los rieles parecen juntarse en un punto."
   },
   {
    "id": "perspe-3",
@@ -107,7 +109,8 @@
    ],
    "correcta": 2,
    "pista": "Compara un bus cercano con uno lejano.",
-   "explica": "La distancia reduce el tamaño aparente."
+   "explica": "La distancia reduce el tamaño aparente.",
+   "pista2": "Un bus lejano se ve como de juguete."
   },
   {
    "id": "perspe-4",
@@ -131,7 +134,8 @@
    ],
    "correcta": 0,
    "pista": "La mitad es dividir entre dos.",
-   "explica": "La mitad de ocho son cuatro."
+   "explica": "La mitad de ocho son cuatro.",
+   "pista2": "Parte 8 en dos grupos iguales."
   },
   {
    "id": "perspe-5",

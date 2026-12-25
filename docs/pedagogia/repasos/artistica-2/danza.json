@@ -72,7 +72,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta un paso por cada número.",
-   "explica": "La secuencia se forma con cuatro pasos."
+   "explica": "La secuencia se forma con cuatro pasos.",
+   "pista2": "Camina y cuenta: a cada número le toca un paso."
   },
   {
    "id": "danza-2",
@@ -100,8 +101,9 @@
     }
    ],
    "correcta": 0,
-   "pista": "Es el lado contrario de la izquierda.",
-   "explica": "La punta señala hacia la derecha."
+   "pista": "Es el lado contrario a tu corazón.",
+   "explica": "La punta señala hacia la derecha.",
+   "pista2": "Descarta la que señala arriba y la que señala al otro lado."
   },
   {
    "id": "danza-3",
@@ -122,7 +124,8 @@
    ],
    "correcta": 1,
    "pista": "Es una inclinación elegante.",
-   "explica": "La venia es un saludo respetuoso."
+   "explica": "La venia es un saludo respetuoso.",
+   "pista2": "No es un golpe ni es dormir: es doblar un poco el cuerpo."
   },
   {
    "id": "danza-4",
@@ -145,7 +148,8 @@
    ],
    "correcta": 2,
    "pista": "Terminas mirando hacia donde empezaste.",
-   "explica": "Un giro completo vuelve al mismo frente."
+   "explica": "Un giro completo vuelve al mismo frente.",
+   "pista2": "Si caminas, cambias de sitio, y si saltas, miras al mismo lado."
   },
   {
    "id": "danza-5",

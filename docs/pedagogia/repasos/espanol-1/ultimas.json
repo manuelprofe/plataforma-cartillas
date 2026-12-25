@@ -139,7 +139,8 @@
    ],
    "correcta": 0,
    "pista": "Di cada nombre despacio y escucha el inicio.",
-   "explica": "Gato empieza con ga, la g con la a."
+   "explica": "Gato empieza con ga, la g con la a.",
+   "pista2": "Perro empieza con pe y pato empieza con pa."
   },
   {
    "id": "ult-2",
@@ -168,7 +169,8 @@
    ],
    "correcta": 1,
    "pista": "Pronuncia el inicio de cada dibujo en voz alta.",
-   "explica": "Queso empieza con que, que se escribe con qu."
+   "explica": "Queso empieza con que, que se escribe con qu.",
+   "pista2": "Se hace con leche y se come con la arepa."
   },
   {
    "id": "ult-3",
@@ -209,7 +211,8 @@
    ],
    "correcta": 2,
    "pista": "Empieza con una letra que no suena.",
-   "explica": "Huevo lleva h al principio aunque no suene."
+   "explica": "Huevo lleva h al principio aunque no suene.",
+   "pista2": "La letra que no suena es la hache. ¿Cuál palabra la tiene?"
   },
   {
    "id": "ult-5",
@@ -251,7 +254,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en el objeto que gira en la cerradura.",
-   "explica": "La llave abre y cierra la puerta."
+   "explica": "La llave abre y cierra la puerta.",
+   "pista2": "La lluvia cae del cielo y la piña se come."
   },
   {
    "id": "ult-7",

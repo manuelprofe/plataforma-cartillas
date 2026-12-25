@@ -104,7 +104,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta lo que hay junto a cada niño.",
-   "explica": "Los dos tienen una galleta."
+   "explica": "Los dos tienen una galleta.",
+   "pista2": "Si uno tiene dos y el otro no tiene, no es justo."
   },
   {
    "id": "repar-2",
@@ -141,7 +142,8 @@
    ],
    "correcta": 0,
    "pista": "Da una a cada uno, por turnos.",
-   "explica": "A cada uno le toca una."
+   "explica": "A cada uno le toca una.",
+   "pista2": "Reparte con el dedo: esta para un niño y esta para el otro. ¿Sobró alguna?"
   },
   {
    "id": "repar-3",
@@ -181,7 +183,8 @@
    ],
    "correcta": 2,
    "pista": "Una para ti, una para mí.",
-   "explica": "Cuatro entre dos da dos."
+   "explica": "Cuatro entre dos da dos.",
+   "pista2": "Da una a cada uno. Todavía sobran, así que da otra vuelta."
   },
   {
    "id": "repar-4",
@@ -218,7 +221,8 @@
    ],
    "correcta": 0,
    "pista": "Reparte de una en una en tres platos.",
-   "explica": "Seis entre tres da dos."
+   "explica": "Seis entre tres da dos.",
+   "pista2": "Pon una en cada plato. Quedan tres, así que da otra vuelta."
   },
   {
    "id": "repar-5",
@@ -255,7 +259,8 @@
    ],
    "correcta": 2,
    "pista": "Entrega uno a cada persona.",
-   "explica": "A cada uno le toca uno."
+   "explica": "A cada uno le toca uno.",
+   "pista2": "Hay tantos bananos como niños. ¿Cuántas vueltas alcanzas a dar?"
   },
   {
    "id": "repar-6",
@@ -324,7 +329,8 @@
    ],
    "correcta": 2,
    "pista": "Da vueltas repartiendo hasta acabar.",
-   "explica": "Ocho entre cuatro da dos."
+   "explica": "Ocho entre cuatro da dos.",
+   "pista2": "Da una a cada niño. Quedan cuatro, así que da otra vuelta."
   },
   {
    "id": "repar-8",

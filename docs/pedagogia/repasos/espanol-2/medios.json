@@ -129,7 +129,8 @@
    ],
    "correcta": 0,
    "pista": "Ahí un locutor cuenta todo con su voz.",
-   "explica": "La radio transmite sonidos y voces, sin pantalla."
+   "explica": "La radio transmite sonidos y voces, sin pantalla.",
+   "pista2": "El periódico se lee y la televisión se ve. ¿Cuál queda?"
   },
   {
    "id": "med-2",
@@ -192,7 +193,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en el día o la hora del hecho.",
-   "explica": "Toda noticia informa qué pasó, dónde y cuándo."
+   "explica": "Toda noticia informa qué pasó, dónde y cuándo.",
+   "pista2": "Ya dice qué y dónde. Falta decir el momento en que pasó."
   },
   {
    "id": "med-5",
@@ -250,7 +252,8 @@
    ],
    "correcta": 1,
    "pista": "Recuerda que en papel no hay sonido ni movimiento.",
-   "explica": "El periódico usa texto y fotos para contar noticias."
+   "explica": "El periódico usa texto y fotos para contar noticias.",
+   "pista2": "El papel no suena ni se mueve, pero trae letras grandes y una imagen."
   },
   {
    "id": "med-8",
@@ -274,7 +277,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué sentido usas al mirar una pantalla.",
-   "explica": "La televisión combina sonido e imágenes en movimiento."
+   "explica": "La televisión combina sonido e imágenes en movimiento.",
+   "pista2": "Doblar y recortar se hacen con el papel, no con la pantalla."
   }
  ]
 }

@@ -115,7 +115,8 @@
    ],
    "correcta": 1,
    "pista": "Da una palma por cada golpe al decirla.",
-   "explica": "Se dice pe-lo-ta: son tres golpes de voz."
+   "explica": "Se dice pe-lo-ta: son tres golpes de voz.",
+   "pista2": "Dilo así: pe-lo-ta. Levanta un dedo por cada parte."
   },
   {
    "id": "ac-2",
@@ -181,7 +182,8 @@
    ],
    "correcta": 1,
    "pista": "Di la palabra despacio y nota dónde golpea.",
-   "explica": "Al decir ca-MI-sa, la voz sube en mi."
+   "explica": "Al decir ca-MI-sa, la voz sube en mi.",
+   "pista2": "Prueba en voz alta: CA-misa, ca-MI-sa, cami-SA. ¿Cuál suena bien?"
   },
   {
    "id": "ac-5",
@@ -210,7 +212,8 @@
    ],
    "correcta": 0,
    "pista": "Di cada nombre despacio y oye el último golpe.",
-   "explica": "En re-LOJ la fuerza está en la última sílaba."
+   "explica": "En re-LOJ la fuerza está en la última sílaba.",
+   "pista2": "En pelota y zapato, el golpe fuerte va en la mitad: pe-LO-ta, za-PA-to."
   },
   {
    "id": "ac-6",
@@ -274,7 +277,8 @@
    ],
    "correcta": 2,
    "pista": "Pronuncia cada una y escucha el primer golpe.",
-   "explica": "En CA-sa la fuerza está en la primera sílaba."
+   "explica": "En CA-sa la fuerza está en la primera sílaba.",
+   "pista2": "Papel suena fuerte al final y tomate, en la mitad. ¿Cuál queda?"
   }
  ]
 }

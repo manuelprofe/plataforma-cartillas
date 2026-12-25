@@ -113,7 +113,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el objeto con tapa de color.",
-   "explica": "La portada es la tapa del libro cerrado."
+   "explica": "La portada es la tapa del libro cerrado.",
+   "pista2": "Tiene tapa, hojas por dentro y un título. ¿Cuál es?"
   },
   {
    "id": "alb-2",
@@ -146,7 +147,8 @@
    ],
    "correcta": 1,
    "pista": "Usas tus ojos para ver imágenes pintadas.",
-   "explica": "Los dibujos cuentan la historia del libro."
+   "explica": "Los dibujos cuentan la historia del libro.",
+   "pista2": "En cada página hay algo pintado con colores, y eso cuenta la historia."
   },
   {
    "id": "alb-3",
@@ -179,7 +181,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué animal nada dentro del agua.",
-   "explica": "La portada con mar anuncia animales del agua."
+   "explica": "La portada con mar anuncia animales del agua.",
+   "pista2": "El león corre y el pollo camina. ¿Quién vive en el mar?"
   },
   {
    "id": "alb-4",
@@ -240,7 +243,8 @@
    ],
    "correcta": 0,
    "pista": "Busca algo que te cubre del agua.",
-   "explica": "Cuando llueve abrimos algo para no mojarnos."
+   "explica": "Cuando llueve abrimos algo para no mojarnos.",
+   "pista2": "Se abre encima de la cabeza y la lluvia resbala."
   },
   {
    "id": "alb-6",
@@ -273,7 +277,8 @@
    ],
    "correcta": 1,
    "pista": "Usa tu dedo para ver la hoja siguiente.",
-   "explica": "Al voltear la hoja sigue la historia."
+   "explica": "Al voltear la hoja sigue la historia.",
+   "pista2": "El cuento sigue al otro lado de la hoja."
   },
   {
    "id": "alb-7",
@@ -308,7 +313,8 @@
    ],
    "correcta": 2,
    "pista": "Cuando tienes sueño en la noche descansas.",
-   "explica": "De noche y con sueño toca descansar."
+   "explica": "De noche y con sueño toca descansar.",
+   "pista2": "Coco tiene sueño, así que busca su cama."
   },
   {
    "id": "alb-8",

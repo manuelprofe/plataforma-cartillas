@@ -137,7 +137,8 @@
    ],
    "correcta": 1,
    "pista": "Pronuncia despacio la f junto con la r.",
-   "explica": "Fresa empieza con la sílaba trabada fre."
+   "explica": "Fresa empieza con la sílaba trabada fre.",
+   "pista2": "Flor empieza con fl y foca empieza con fo."
   },
   {
    "id": "tra2",
@@ -175,7 +176,8 @@
    ],
    "correcta": 2,
    "pista": "Escucha juntas la b y la r al empezar.",
-   "explica": "Se escribe brazo con b y r juntas."
+   "explica": "Se escribe brazo con b y r juntas.",
+   "pista2": "La b y la r van pegadas, sin ninguna letra en medio."
   },
   {
    "id": "tra4",
@@ -241,7 +243,8 @@
    ],
    "correcta": 0,
    "pista": "Escucha la t pegada a la r.",
-   "explica": "Estrella lleva la sílaba trabada tre en medio."
+   "explica": "Estrella lleva la sílaba trabada tre en medio.",
+   "pista2": "Di es-tre-lla. En la mitad suenan juntas la t y la r."
   },
   {
    "id": "tra7",
@@ -265,7 +268,8 @@
    ],
    "correcta": 1,
    "pista": "Empieza con el sonido de g junto con r.",
-   "explica": "Grillo se escribe con g y r juntas."
+   "explica": "Grillo se escribe con g y r juntas.",
+   "pista2": "La g y la r van pegadas: grrr, como en «grande»."
   },
   {
    "id": "tra8",

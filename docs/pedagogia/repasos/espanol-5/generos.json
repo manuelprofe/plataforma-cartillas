@@ -132,7 +132,8 @@
    ],
    "correcta": 1,
    "pista": "Fíjate si tiene versos que expresan belleza.",
-   "explica": "Es lírico porque usa versos para expresar sentimientos."
+   "explica": "Es lírico porque usa versos para expresar sentimientos.",
+   "pista2": "No hay acciones ni diálogos. Hay versos y una comparación bonita."
   },
   {
    "id": "gen3",
@@ -157,7 +158,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa si alguien cuenta hechos que pasaron.",
-   "explica": "Es narrativo porque un narrador cuenta hechos que ocurrieron."
+   "explica": "Es narrativo porque un narrador cuenta hechos que ocurrieron.",
+   "pista2": "Hay un «ayer», un personaje y algo que pasó."
   },
   {
    "id": "gen4",
@@ -200,7 +202,8 @@
    ],
    "correcta": 2,
    "pista": "Trae el nombre del personaje y cómo actúa.",
-   "explica": "Es dramático porque usa diálogos y gestos para actuar."
+   "explica": "Es dramático porque usa diálogos y gestos para actuar.",
+   "pista2": "«ANA:» y «(riendo)» son para actuarlo en un escenario."
   },
   {
    "id": "gen6",
@@ -267,7 +270,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué indicaciones guían los gestos en escena.",
-   "explica": "Las obras incluyen acotaciones para indicar gestos y movimientos."
+   "explica": "Las obras incluyen acotaciones para indicar gestos y movimientos.",
+   "pista2": "La rima y la emoción también están en el poema."
   }
  ]
 }

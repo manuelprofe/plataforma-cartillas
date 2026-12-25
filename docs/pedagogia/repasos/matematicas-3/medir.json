@@ -108,7 +108,8 @@
    ],
    "correcta": 2,
    "pista": "Es pequeño y cabe en la mano.",
-   "explica": "Un lápiz se mide en centímetros."
+   "explica": "Un lápiz se mide en centímetros.",
+   "pista2": "El kilogramo mide el peso y el litro mide los líquidos."
   },
   {
    "id": "medir-2",
@@ -131,7 +132,8 @@
    ],
    "correcta": 1,
    "pista": "Es algo pesado, no líquido.",
-   "explica": "Los pesos grandes van en kilogramos."
+   "explica": "Los pesos grandes van en kilogramos.",
+   "pista2": "El litro es para líquidos y el milímetro, para cosas muy delgadas."
   },
   {
    "id": "medir-3",
@@ -152,7 +154,8 @@
    ],
    "correcta": 0,
    "pista": "Es la marca final de una regla grande.",
-   "explica": "Un metro son cien centímetros."
+   "explica": "Un metro son cien centímetros.",
+   "pista2": "Son diez veces diez centímetros."
   },
   {
    "id": "medir-4",
@@ -175,7 +178,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta de cinco en cinco hasta llegar.",
-   "explica": "De 15 a 45 hay 30 minutos."
+   "explica": "De 15 a 45 hay 30 minutos.",
+   "pista2": "De 7:15 a 7:30 van 15 minutos. ¿Cuántos más hasta las 7:45?"
   },
   {
    "id": "medir-5",

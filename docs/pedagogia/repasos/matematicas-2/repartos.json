@@ -146,7 +146,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta de cuatro en cuatro seis veces.",
-   "explica": "Seis por cuatro es igual a veinticuatro."
+   "explica": "Seis por cuatro es igual a veinticuatro.",
+   "pista2": "Tres cajas tienen 12. Las otras tres tienen lo mismo."
   },
   {
    "id": "rep_2",
@@ -186,7 +187,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta desde cinco hasta llegar a doce.",
-   "explica": "Siete más cinco da doce en total."
+   "explica": "Siete más cinco da doce en total.",
+   "pista2": "Levanta un dedo por cada número desde 6 hasta 12."
   },
   {
    "id": "rep_4",
@@ -213,7 +215,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué número por tres da doce.",
-   "explica": "Tres grupos de cuatro galletas suman doce."
+   "explica": "Tres grupos de cuatro galletas suman doce.",
+   "pista2": "Da una a cada niño: gastas 3. ¿Cuántas vueltas alcanzas a dar?"
   },
   {
    "id": "rep_5",
@@ -276,7 +279,8 @@
    ],
    "correcta": 2,
    "pista": "Prueba sumar, restar o repetir cuatro tres veces.",
-   "explica": "Cuatro veces tres es igual a doce."
+   "explica": "Cuatro veces tres es igual a doce.",
+   "pista2": "4 + 3 da 7 y 4 menos 3 da 1. Ninguna llega a 12."
   },
   {
    "id": "rep_8",

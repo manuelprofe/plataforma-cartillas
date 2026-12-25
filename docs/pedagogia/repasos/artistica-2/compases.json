@@ -68,7 +68,8 @@
    ],
    "correcta": 2,
    "pista": "Binario empieza como «bicicleta».",
-   "explica": "El compás binario tiene dos tiempos."
+   "explica": "El compás binario tiene dos tiempos.",
+   "pista2": "«Bi» quiere decir la cantidad de ruedas de una bicicleta."
   },
   {
    "id": "compas-2",
@@ -88,7 +89,8 @@
    ],
    "correcta": 0,
    "pista": "Es donde arranca cada grupo.",
-   "explica": "El acento marca el comienzo del compás."
+   "explica": "El acento marca el comienzo del compás.",
+   "pista2": "Cuenta duro y suave: UNO, dos, UNO, dos. ¿Cuál suena duro?"
   },
   {
    "id": "compas-3",
@@ -114,7 +116,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta tres y sigue tres más.",
-   "explica": "Tres más tres son seis."
+   "explica": "Tres más tres son seis.",
+   "pista2": "Levanta tres dedos en cada mano y cuéntalos todos."
   },
   {
    "id": "compas-4",
@@ -134,7 +137,8 @@
    ],
    "correcta": 2,
    "pista": "Suma el dos cuatro veces.",
-   "explica": "Dos más dos más dos más dos: ocho."
+   "explica": "Dos más dos más dos más dos: ocho.",
+   "pista2": "2 y 2 son 4, y todavía faltan dos compases."
   },
   {
    "id": "compas-5",

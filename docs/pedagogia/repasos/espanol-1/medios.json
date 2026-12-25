@@ -126,7 +126,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en el aparato que solo se escucha.",
-   "explica": "En la radio oyes voces y música sin pantalla."
+   "explica": "En la radio oyes voces y música sin pantalla.",
+   "pista2": "El periódico se lee y la televisión se ve."
   },
   {
    "id": "med-2",
@@ -158,7 +159,8 @@
    ],
    "correcta": 0,
    "pista": "Es un cartel grande pegado en la pared.",
-   "explica": "El afiche avisa ofertas o fiestas a mucha gente."
+   "explica": "El afiche avisa ofertas o fiestas a mucha gente.",
+   "pista2": "Con el teléfono se llama y con el micrófono se habla más duro."
   },
   {
    "id": "med-3",
@@ -196,7 +198,8 @@
    ],
    "correcta": 1,
    "pista": "Tiene hojas impresas con letras y fotos.",
-   "explica": "El periódico trae las noticias escritas en papel."
+   "explica": "El periódico trae las noticias escritas en papel.",
+   "pista2": "El televisor tiene pantalla. ¿Cuál es de papel y sale cada día?"
   },
   {
    "id": "med-5",
@@ -238,7 +241,8 @@
    ],
    "correcta": 2,
    "pista": "Es la persona que habla y cuenta noticias.",
-   "explica": "El locutor informa con su voz por la radio."
+   "explica": "El locutor informa con su voz por la radio.",
+   "pista2": "El cartel y el periódico no hablan. ¿Quién sí?"
   },
   {
    "id": "med-7",

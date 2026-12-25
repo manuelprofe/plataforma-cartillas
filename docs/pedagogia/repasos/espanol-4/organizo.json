@@ -121,7 +121,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa de qué habla toda la oración.",
-   "explica": "Todo el texto explica cómo alimenta el maíz."
+   "explica": "Todo el texto explica cómo alimenta el maíz.",
+   "pista2": "Arepas y sopas son ejemplos. ¿Qué dicen todos juntos del maíz?"
   },
   {
    "id": "org-3",
@@ -146,7 +147,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la palabra que inicia una secuencia.",
-   "explica": "Primero indica el paso con que todo empieza."
+   "explica": "Primero indica el paso con que todo empieza.",
+   "pista2": "La semilla se pone antes de regar. ¿Qué palabra abre la fila?"
   },
   {
    "id": "org-4",
@@ -197,7 +199,8 @@
    ],
    "correcta": 2,
    "pista": "Escoge la opción que junta ambos beneficios.",
-   "explica": "Resume lo esencial sin añadir datos falsos."
+   "explica": "Resume lo esencial sin añadir datos falsos.",
+   "pista2": "La frase no habla de piedras ni de si el pueblo es antiguo."
   },
   {
    "id": "org-6",
@@ -240,7 +243,8 @@
    ],
    "correcta": 0,
    "pista": "Elige la expresión que marca el último paso.",
-   "explica": "Al final indica el cierre de los hechos."
+   "explica": "Al final indica el cierre de los hechos.",
+   "pista2": "Cosechar es lo que se hace de último."
   },
   {
    "id": "org-8",

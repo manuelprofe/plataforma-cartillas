@@ -72,7 +72,8 @@
    ],
    "correcta": 0,
    "pista": "Se tocan con los dedos o una uña.",
-   "explica": "El tiple suena al rasguear sus cuerdas."
+   "explica": "El tiple suena al rasguear sus cuerdas.",
+   "pista2": "El tambor se golpea y la trompeta se sopla."
   },
   {
    "id": "pulso-2",
@@ -92,7 +93,8 @@
    ],
    "correcta": 1,
    "pista": "Pasas un peine por sus rayas.",
-   "explica": "La guacharaca suena al rasparla."
+   "explica": "La guacharaca suena al rasparla.",
+   "pista2": "No se sopla ni tiene cuerdas. ¿Qué haces con el peine?"
   },
   {
    "id": "pulso-3",
@@ -111,8 +113,9 @@
     }
    ],
    "correcta": 2,
-   "pista": "Binario empieza como la palabra «bicicleta».",
-   "explica": "El ritmo binario agrupa los pulsos de dos."
+   "pista": "Binario empieza como «bicicleta», que tiene dos ruedas.",
+   "explica": "El ritmo binario agrupa los pulsos de dos.",
+   "pista2": "Da un paso con cada pie y vuelve a empezar la cuenta."
   },
   {
    "id": "pulso-4",
@@ -133,7 +136,8 @@
    ],
    "correcta": 0,
    "pista": "Es el primero de cada pareja.",
-   "explica": "El acento cae al comienzo del grupo."
+   "explica": "El acento cae al comienzo del grupo.",
+   "pista2": "Marcha en el puesto: el pie con el que arrancas suena más duro."
   },
   {
    "id": "pulso-5",

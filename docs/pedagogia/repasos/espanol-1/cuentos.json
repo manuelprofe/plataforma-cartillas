@@ -122,7 +122,8 @@
    ],
    "correcta": 0,
    "pista": "Busca qué animal se nombra en la frase.",
-   "explica": "Pipo el pollito es de quien habla la frase."
+   "explica": "Pipo el pollito es de quien habla la frase.",
+   "pista2": "Se llama Pipo y es hijo de la gallina."
   },
   {
    "id": "cue2",
@@ -151,8 +152,9 @@
     }
    ],
    "correcta": 1,
-   "pista": "Lee las últimas tres palabras de la frase.",
-   "explica": "La frase dice que se metió bajo una hoja."
+   "pista": "Vuelve a leer la frase y busca dónde se metió.",
+   "explica": "La frase dice que se metió bajo una hoja.",
+   "pista2": "Mira las últimas tres palabras de la frase."
   },
   {
    "id": "cue3",
@@ -215,7 +217,8 @@
    ],
    "correcta": 2,
    "pista": "Aparece en el cielo cuando deja de llover.",
-   "explica": "El arcoíris tiene colores y sale tras la lluvia."
+   "explica": "El arcoíris tiene colores y sale tras la lluvia.",
+   "pista2": "Es curvo y tiene rojo, amarillo, verde y azul."
   },
   {
    "id": "cue6",
@@ -253,7 +256,8 @@
    ],
    "correcta": 1,
    "pista": "Si algo te gusta, eliges una cualidad buena.",
-   "explica": "Decir que fue bonito explica por qué te gustó."
+   "explica": "Decir que fue bonito explica por qué te gustó.",
+   "pista2": "Aburrido y malo se dicen de algo que no gusta."
   },
   {
    "id": "cue8",

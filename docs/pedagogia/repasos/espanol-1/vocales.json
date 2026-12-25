@@ -119,7 +119,8 @@
    ],
    "correcta": 1,
    "pista": "Alarga el primer sonido con la boca grande.",
-   "explica": "Árbol empieza con el sonido abierto de la a."
+   "explica": "Árbol empieza con el sonido abierto de la a.",
+   "pista2": "Oso empieza con o y uva empieza con u."
   },
   {
    "id": "voc2",
@@ -160,7 +161,8 @@
    ],
    "correcta": 0,
    "pista": "Mira la primera letra mayúscula del nombre.",
-   "explica": "Ana comienza con la vocal A mayúscula."
+   "explica": "Ana comienza con la vocal A mayúscula.",
+   "pista2": "Di el nombre despacio, con la boca bien abierta: aaa-na."
   },
   {
    "id": "voc4",
@@ -184,7 +186,8 @@
    ],
    "correcta": 2,
    "pista": "La minúscula lleva un puntico arriba.",
-   "explica": "I mayúscula e i minúscula son la misma vocal."
+   "explica": "I mayúscula e i minúscula son la misma vocal.",
+   "pista2": "Las dos letras se llaman igual, y una es grande y la otra pequeña."
   },
   {
    "id": "voc5",
@@ -251,7 +254,8 @@
    ],
    "correcta": 1,
    "pista": "Su forma parece un círculo pequeño.",
-   "explica": "Para pronunciar la o hacemos un círculo con los labios."
+   "explica": "Para pronunciar la o hacemos un círculo con los labios.",
+   "pista2": "Con la i sonríes y con la e estiras los labios."
   },
   {
    "id": "voc8",

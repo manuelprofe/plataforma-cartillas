@@ -111,7 +111,8 @@
    ],
    "correcta": 0,
    "pista": "Es agua que corre entre orillas.",
-   "explica": "River es río."
+   "explica": "River es río.",
+   "pista2": "Por ahí baja el agua, y se cruza por un puente."
   },
   {
    "id": "habitats-2",
@@ -142,7 +143,8 @@
    ],
    "correcta": 2,
    "pista": "Allí hay árboles por todas partes.",
-   "explica": "Forest es bosque."
+   "explica": "Forest es bosque.",
+   "pista2": "El mar tiene olas y la casa tiene techo."
   },
   {
    "id": "habitats-3",
@@ -166,7 +168,8 @@
    ],
    "correcta": 1,
    "pista": "Lo hace con sus aletas.",
-   "explica": "Swim significa nadar."
+   "explica": "Swim significa nadar.",
+   "pista2": "«Fly» es volar y «run» es correr."
   },
   {
    "id": "habitats-4",
@@ -190,7 +193,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en lo que hacen las aves.",
-   "explica": "Un perro no puede volar."
+   "explica": "Un perro no puede volar.",
+   "pista2": "El perro sí corre y sí salta. ¿Qué no puede hacer?"
   },
   {
    "id": "habitats-5",
@@ -274,7 +278,8 @@
    ],
    "correcta": 2,
    "pista": "La basura daña a los peces.",
-   "explica": "No botar basura protege el río."
+   "explica": "No botar basura protege el río.",
+   "pista2": "«Litter» es botar basura, y «don't» quiere decir que no."
   }
  ]
 }

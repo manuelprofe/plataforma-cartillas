@@ -98,7 +98,8 @@
    ],
    "correcta": 0,
    "pista": "Se hace con una escoba.",
-   "explica": "Sweep es barrer."
+   "explica": "Sweep es barrer.",
+   "pista2": "«Cook» es cocinar y «study» es estudiar."
   },
   {
    "id": "quehaces-2",
@@ -127,7 +128,8 @@
    ],
    "correcta": 2,
    "pista": "Se hace en la estufa.",
-   "explica": "Cook es cocinar."
+   "explica": "Cook es cocinar.",
+   "pista2": "«Dust» es sacudir el polvo y «throw away» es botar."
   },
   {
    "id": "quehaces-3",
@@ -151,7 +153,8 @@
    ],
    "correcta": 1,
    "pista": "La acción en curso termina en «ing».",
-   "explica": "I am sweeping: estoy barriendo."
+   "explica": "I am sweeping: estoy barriendo.",
+   "pista2": "Después de «I am», la palabra termina en «ing»."
   },
   {
    "id": "quehaces-4",
@@ -176,7 +179,8 @@
    ],
    "correcta": 0,
    "pista": "Con «he» va una forma especial.",
-   "explica": "Con he se usa is."
+   "explica": "Con he se usa is.",
+   "pista2": "«Am» va con «I» y «are» va con «you»."
   },
   {
    "id": "quehaces-5",
@@ -261,7 +265,8 @@
    ],
    "correcta": 2,
    "pista": "La respuesta usa el mismo verbo «to be».",
-   "explica": "Yes, I am responde a Are you."
+   "explica": "Yes, I am responde a Are you.",
+   "pista2": "La pregunta empieza con «Are you». Responde con «I…»."
   }
  ]
 }

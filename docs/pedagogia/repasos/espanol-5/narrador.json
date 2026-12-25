@@ -137,7 +137,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en la persona real que redactó el libro.",
-   "explica": "Es el autor porque es la persona real que escribió."
+   "explica": "Es el autor porque es la persona real que escribió.",
+   "pista2": "El narrador es una voz dentro del cuento. ¿Quién lo escribió de verdad?"
   },
   {
    "id": "nar3",
@@ -161,7 +162,8 @@
    ],
    "correcta": 0,
    "pista": "El verbo abrí indica que habla quien actúa.",
-   "explica": "Usas yo cuando el narrador cuenta lo que vive."
+   "explica": "Usas yo cuando el narrador cuenta lo que vive.",
+   "pista2": "Con «ella» o «él» se diría «abrió», no «abrí»."
   },
   {
    "id": "nar4",
@@ -187,7 +189,8 @@
    ],
    "correcta": 1,
    "pista": "Fíjate si la voz participa o mira desde afuera.",
-   "explica": "Es tercera persona porque cuenta desde afuera usando ella."
+   "explica": "Es tercera persona porque cuenta desde afuera usando ella.",
+   "pista2": "Si fuera en primera persona, diría «yo encontré»."
   },
   {
    "id": "nar5",
@@ -276,7 +279,8 @@
    ],
    "correcta": 1,
    "pista": "Fíjate en los objetos que usaba cada día.",
-   "explica": "El caballo y la vela muestran una época pasada."
+   "explica": "El caballo y la vela muestran una época pasada.",
+   "pista2": "Hoy hay carros y bombillos. ¿Cuándo no los había?"
   }
  ]
 }

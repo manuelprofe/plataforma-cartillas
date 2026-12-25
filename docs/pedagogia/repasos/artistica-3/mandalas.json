@@ -71,7 +71,8 @@
    ],
    "correcta": 0,
    "pista": "Busca pétalos que salen de un punto.",
-   "explica": "Los pétalos giran alrededor del centro."
+   "explica": "Los pétalos giran alrededor del centro.",
+   "pista2": "El ladrillo y la escalera no tienen nada en la mitad."
   },
   {
    "id": "mandal-2",
@@ -94,7 +95,8 @@
    ],
    "correcta": 1,
    "pista": "La palabra cuarto da la clave.",
-   "explica": "Cuartos son cuatro partes iguales."
+   "explica": "Cuartos son cuatro partes iguales.",
+   "pista2": "Corta por la mitad y otra vez por la mitad."
   },
   {
    "id": "mandal-3",
@@ -115,7 +117,8 @@
    ],
    "correcta": 2,
    "pista": "Imagina que doblas por la línea.",
-   "explica": "Al doblar por el eje coinciden."
+   "explica": "Al doblar por el eje coinciden.",
+   "pista2": "Si doblas por el eje, un lado cae justo encima del otro."
   },
   {
    "id": "mandal-4",
@@ -138,7 +141,8 @@
    ],
    "correcta": 0,
    "pista": "Suma tres en cada una de cuatro.",
-   "explica": "Cuatro por tres es doce."
+   "explica": "Cuatro por tres es doce.",
+   "pista2": "3 + 3 da 6. Todavía faltan dos cuartos."
   },
   {
    "id": "mandal-5",

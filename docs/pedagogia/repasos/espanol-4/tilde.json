@@ -106,7 +106,8 @@
    ],
    "correcta": 1,
    "pista": "Pronúnciala despacio y escucha cuál suena fuerte.",
-   "explica": "En tor-tu-ga la sílaba tónica es tu."
+   "explica": "En tor-tu-ga la sílaba tónica es tu.",
+   "pista2": "Prueba en voz alta: TOR-tuga, tor-TU-ga, tortu-GA. ¿Cuál suena bien?"
   },
   {
    "id": "til2",
@@ -146,7 +147,8 @@
    ],
    "correcta": 0,
    "pista": "Recuerda cómo se llama el acento final.",
-   "explica": "Su sílaba tónica es la última."
+   "explica": "Su sílaba tónica es la última.",
+   "pista2": "Grave es cuando suena fuerte la penúltima. Aquí es la última."
   },
   {
    "id": "til4",
@@ -192,7 +194,8 @@
    ],
    "correcta": 2,
    "pista": "Suena fuerte al final y termina en ese.",
-   "explica": "Es aguda terminada en ese y lleva tilde."
+   "explica": "Es aguda terminada en ese y lleva tilde.",
+   "pista2": "Dilo despacio: au-to-BUS. La tilde va en lo que suena fuerte."
   },
   {
    "id": "til6",
@@ -244,7 +247,8 @@
    ],
    "correcta": 1,
    "pista": "Suena fuerte en la penúltima y acaba en eme.",
-   "explica": "Es grave terminada en eme y lleva tilde."
+   "explica": "Es grave terminada en eme y lleva tilde.",
+   "pista2": "Dilo despacio: AL-bum. La tilde va en lo que suena fuerte."
   }
  ]
 }

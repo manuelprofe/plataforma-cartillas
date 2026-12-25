@@ -86,7 +86,8 @@
    ],
    "correcta": 0,
    "pista": "Van en las orejas.",
-   "explica": "Earphones son los audífonos."
+   "explica": "Earphones son los audífonos.",
+   "pista2": "Los usas para oír música sin que los demás la oigan."
   },
   {
    "id": "aparatos-2",
@@ -115,7 +116,8 @@
    ],
    "correcta": 2,
    "pista": "Se maneja con un control.",
-   "explica": "Video game es videojuego."
+   "explica": "Video game es videojuego.",
+   "pista2": "Lo conectas, coges el control y juegas."
   },
   {
    "id": "aparatos-3",
@@ -140,7 +142,8 @@
    ],
    "correcta": 1,
    "pista": "Tiene teclado y pantalla.",
-   "explica": "Computer es el computador."
+   "explica": "Computer es el computador.",
+   "pista2": "«Chair» es la silla y «tree» es el árbol."
   },
   {
    "id": "aparatos-4",
@@ -165,7 +168,8 @@
    ],
    "correcta": 0,
    "pista": "Cabe en el bolsillo.",
-   "explica": "Cell phone es el celular."
+   "explica": "Cell phone es el celular.",
+   "pista2": "«Ruler» es la regla, y con el videojuego no se llama."
   },
   {
    "id": "aparatos-5",
@@ -181,7 +185,7 @@
     "e"
    ],
    "junto": true,
-   "pista": "Empieza como «under».",
+   "pista": "Empieza con la primera letra de «under».",
    "explica": "Use es usar."
   },
   {
@@ -249,7 +253,8 @@
    ],
    "correcta": 2,
    "pista": "La respuesta usa «do».",
-   "explica": "Yes, I do responde a Do you."
+   "explica": "Yes, I do responde a Do you.",
+   "pista2": "La pregunta empieza con «Do», así que la respuesta termina igual."
   }
  ]
 }

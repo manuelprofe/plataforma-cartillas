@@ -68,7 +68,8 @@
    ],
    "correcta": 0,
    "pista": "Suma lo que ya tienes hasta cuatro.",
-   "explica": "2 más 1 son 3 y falta 1."
+   "explica": "2 más 1 son 3 y falta 1.",
+   "pista2": "La blanca dura 2 y la negra dura 1. Van 3."
   },
   {
    "id": "compos-2",
@@ -88,7 +89,8 @@
    ],
    "correcta": 1,
    "pista": "La negra dura un tiempo.",
-   "explica": "Cuatro por un tiempo dan cuatro."
+   "explica": "Cuatro por un tiempo dan cuatro.",
+   "pista2": "Tres blancas duran 6 y tres negras duran 3."
   },
   {
    "id": "compos-3",
@@ -109,7 +111,8 @@
    ],
    "correcta": 2,
    "pista": "Cambia algo para hacer contraste.",
-   "explica": "B presenta una parte nueva."
+   "explica": "B presenta una parte nueva.",
+   "pista2": "Si fuera igual, se llamaría A-A."
   },
   {
    "id": "compos-4",
@@ -133,7 +136,8 @@
    ],
    "correcta": 0,
    "pista": "Cada blanca dura dos.",
-   "explica": "2 más 2 son 4 tiempos."
+   "explica": "2 más 2 son 4 tiempos.",
+   "pista2": "2 tiempos y 2 tiempos, ¿cuánto suman?"
   },
   {
    "id": "compos-5",

@@ -28,13 +28,15 @@
        "es": "arriba",
        "icono": "iconos/arriba.svg",
        "frase": "El pájaro está arriba.",
-       "en": "arriba"
+       "en": "arriba",
+       "pista": "Busca el pájaro que está más cerca del cielo."
       },
       {
        "es": "abajo",
        "icono": "iconos/abajo.svg",
        "frase": "El pájaro está abajo.",
-       "en": "abajo"
+       "en": "abajo",
+       "pista": "Busca el pájaro que está más cerca del piso."
       }
      ],
      "x": 619,
@@ -153,7 +155,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡La grande!"
+         "bien": "¡La grande!",
+         "pistas": [
+          "Mira cuál ocupa más espacio.",
+          "La otra cabe dentro de esta."
+         ]
         }
        ]
       }
@@ -181,19 +187,22 @@
        "es": "dentro",
        "icono": "iconos/dentro.svg",
        "frase": "La pelota está dentro de la caja.",
-       "en": "dentro"
+       "en": "dentro",
+       "pista": "La caja tapa una parte de la pelota."
       },
       {
        "es": "fuera",
        "icono": "iconos/fuera.svg",
        "frase": "La pelota está fuera de la caja.",
-       "en": "fuera"
+       "en": "fuera",
+       "pista": "La pelota se ve completa, al lado de la caja."
       },
       {
        "es": "delante",
        "icono": "iconos/delante.svg",
        "frase": "El perro está delante del árbol.",
-       "en": "delante"
+       "en": "delante",
+       "pista": "El perro se ve completo y tapa un pedazo del árbol."
       },
       {
        "es": "detrás",
@@ -202,19 +211,22 @@
        "aceptar": [
         "detras"
        ],
-       "en": "detrás"
+       "en": "detrás",
+       "pista": "El árbol tapa una parte del perro."
       },
       {
        "es": "cerca",
        "icono": "iconos/cerca.svg",
        "frase": "El perro está cerca de la casa.",
-       "en": "cerca"
+       "en": "cerca",
+       "pista": "El perro llega a la casa con pocos pasos."
       },
       {
        "es": "lejos",
        "icono": "iconos/lejos.svg",
        "frase": "El perro está lejos de la casa.",
-       "en": "lejos"
+       "en": "lejos",
+       "pista": "El perro tendría que caminar mucho."
       }
      ],
      "x": 527,
@@ -251,7 +263,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Dentro!"
+         "bien": "¡Dentro!",
+         "pistas": [
+          "Piensa dónde queda un juguete cuando lo guardas.",
+          "La caja tapa una parte de la pelota."
+         ]
         }
        ]
       },
@@ -275,7 +291,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Delante!"
+         "bien": "¡Delante!",
+         "pistas": [
+          "Mira a quién se le ve todo el cuerpo.",
+          "El perro tapa un pedazo del árbol."
+         ]
         }
        ]
       },
@@ -299,7 +319,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Cerca!"
+         "bien": "¡Cerca!",
+         "pistas": [
+          "Imagina cuántos pasos tendría que dar el perro.",
+          "Llegaría a la casa con pocos pasos."
+         ]
         }
        ]
       },
@@ -335,22 +359,26 @@
       {
        "es": "rojo",
        "icono": "iconos/1f534.svg",
-       "en": "rojo"
+       "en": "rojo",
+       "pista": "Es el color de la fresa."
       },
       {
        "es": "azul",
        "icono": "iconos/1f535.svg",
-       "en": "azul"
+       "en": "azul",
+       "pista": "Es el color del mar."
       },
       {
        "es": "amarillo",
        "icono": "iconos/1f7e1.svg",
-       "en": "amarillo"
+       "en": "amarillo",
+       "pista": "Es el color del banano maduro."
       },
       {
        "es": "verde",
        "icono": "iconos/1f7e2.svg",
-       "en": "verde"
+       "en": "verde",
+       "pista": "Es el color de las hojas."
       }
      ],
      "x": 780,
@@ -390,7 +418,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Rojo!"
+         "bien": "¡Rojo!",
+         "pistas": [
+          "Es el color de la fresa.",
+          "Es la luz del semáforo que dice pare."
+         ]
         },
         {
          "dice": "Toca el amarillo.",
@@ -403,7 +435,11 @@
           }
          ],
          "correcta": 0,
-         "bien": "¡Amarillo!"
+         "bien": "¡Amarillo!",
+         "pistas": [
+          "Es el color del pollito.",
+          "Es el color del banano maduro."
+         ]
         }
        ]
       },
@@ -430,7 +466,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡Azul!"
+         "bien": "¡Azul!",
+         "pistas": [
+          "Es el color del cielo de día.",
+          "Es el color del mar."
+         ]
         }
        ]
       },
@@ -454,7 +494,11 @@
           }
          ],
          "correcta": 0,
-         "bien": "¡Verde!"
+         "bien": "¡Verde!",
+         "pistas": [
+          "Es el color de las hojas.",
+          "Es el color de la rana."
+         ]
         }
        ]
       },
@@ -481,7 +525,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Aquí hay más!"
+         "bien": "¡Aquí hay más!",
+         "pistas": [
+          "Cuenta las flores de cada lado.",
+          "Haz parejas de una y una: en un lado sobran flores."
+         ]
         }
        ]
       }
@@ -509,7 +557,8 @@
        "es": "grande",
        "icono": "iconos/grande.svg",
        "frase": "La manzana grande.",
-       "en": "grande"
+       "en": "grande",
+       "pista": "Es la que ocupa más espacio."
       },
       {
        "es": "pequeño",
@@ -521,7 +570,8 @@
         "chiquito",
         "chiquita"
        ],
-       "en": "pequeño"
+       "en": "pequeño",
+       "pista": "Es la que ocupa menos espacio."
       },
       {
        "es": "iguales",
@@ -530,7 +580,8 @@
        "aceptar": [
         "igual"
        ],
-       "en": "iguales"
+       "en": "iguales",
+       "pista": "No cambia nada entre las dos."
       },
       {
        "es": "diferentes",
@@ -541,7 +592,8 @@
         "distintas",
         "distinto"
        ],
-       "en": "diferentes"
+       "en": "diferentes",
+       "pista": "Algo cambia entre las dos."
       }
      ],
      "x": 1651,
@@ -580,7 +632,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡La pequeña!"
+         "bien": "¡La pequeña!",
+         "pistas": [
+          "Mira cuál ocupa menos espacio.",
+          "Es la que cabe dentro de la otra."
+         ]
         }
        ]
       },
@@ -605,7 +661,11 @@
           }
          ],
          "correcta": 0,
-         "bien": "¡Iguales!"
+         "bien": "¡Iguales!",
+         "pistas": [
+          "Mira el tamaño, el color y la forma.",
+          "En el otro lado, algo cambia entre las dos."
+         ]
         }
        ]
       },
@@ -655,7 +715,8 @@
         "1",
         "una"
        ],
-       "en": "uno"
+       "en": "uno",
+       "pista": "Es el primero que dices cuando cuentas."
       },
       {
        "es": "dos",
@@ -664,7 +725,8 @@
        "aceptar": [
         "2"
        ],
-       "en": "dos"
+       "en": "dos",
+       "pista": "Hay tantas como tus ojos."
       },
       {
        "es": "tres",
@@ -673,7 +735,8 @@
        "aceptar": [
         "3"
        ],
-       "en": "tres"
+       "en": "tres",
+       "pista": "Hay una más que tus ojos."
       }
      ],
      "x": 1410,
@@ -750,7 +813,8 @@
         "1",
         "una"
        ],
-       "en": "uno"
+       "en": "uno",
+       "pista": "Es el primero que dices cuando cuentas."
       },
       {
        "es": "dos",
@@ -759,7 +823,8 @@
        "aceptar": [
         "2"
        ],
-       "en": "dos"
+       "en": "dos",
+       "pista": "Hay tantas como tus ojos."
       },
       {
        "es": "tres",
@@ -768,7 +833,8 @@
        "aceptar": [
         "3"
        ],
-       "en": "tres"
+       "en": "tres",
+       "pista": "Hay una más que tus ojos."
       }
      ],
      "x": 1582,
@@ -923,7 +989,11 @@
           }
          ],
          "correcta": 0,
-         "bien": "¡Cinco!"
+         "bien": "¡Cinco!",
+         "pistas": [
+          "Cuenta desde uno levantando los dedos.",
+          "Son todos los dedos de una mano."
+         ]
         }
        ]
       }
@@ -953,12 +1023,14 @@
        "aceptar": [
         "circulo"
        ],
-       "en": "círculo"
+       "en": "círculo",
+       "pista": "No tiene puntas."
       },
       {
        "es": "cuadrado",
        "icono": "iconos/cuadrado.svg",
-       "en": "cuadrado"
+       "en": "cuadrado",
+       "pista": "Tiene cuatro lados iguales."
       },
       {
        "es": "triángulo",
@@ -966,7 +1038,8 @@
        "aceptar": [
         "triangulo"
        ],
-       "en": "triángulo"
+       "en": "triángulo",
+       "pista": "Tiene tres puntas."
       },
       {
        "es": "rectángulo",
@@ -974,7 +1047,8 @@
        "aceptar": [
         "rectangulo"
        ],
-       "en": "rectángulo"
+       "en": "rectángulo",
+       "pista": "Se parece a una puerta."
       }
      ],
      "x": 757,
@@ -1014,7 +1088,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡El círculo!"
+         "bien": "¡El círculo!",
+         "pistas": [
+          "Es redondo, como una moneda.",
+          "No tiene ninguna punta."
+         ]
         },
         {
          "dice": "Toca el triángulo.",
@@ -1027,7 +1105,11 @@
           }
          ],
          "correcta": 0,
-         "bien": "¡El triángulo!"
+         "bien": "¡El triángulo!",
+         "pistas": [
+          "Se parece a un pedazo de pizza.",
+          "Tiene tres puntas."
+         ]
         }
        ]
       },
@@ -1051,7 +1133,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡El cuadrado!"
+         "bien": "¡El cuadrado!",
+         "pistas": [
+          "Pasa el dedo por el borde: tiene cuatro lados.",
+          "Tiene puntas, como una ventana."
+         ]
         }
        ]
       },
@@ -1078,7 +1164,11 @@
           }
          ],
          "correcta": 0,
-         "bien": "¡El rectángulo!"
+         "bien": "¡El rectángulo!",
+         "pistas": [
+          "Se parece a una puerta.",
+          "Tiene cuatro puntas y dos lados más largos."
+         ]
         }
        ]
       },
@@ -1105,7 +1195,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡El triángulo tiene tres lados!"
+         "bien": "¡El triángulo tiene tres lados!",
+         "pistas": [
+          "Pasa el dedo por el borde y cuenta.",
+          "Se parece a un pedazo de pizza."
+         ]
         }
        ]
       }
@@ -1175,7 +1269,8 @@
         "1",
         "una"
        ],
-       "en": "uno"
+       "en": "uno",
+       "pista": "Es el primero que dices cuando cuentas."
       },
       {
        "es": "dos",
@@ -1184,7 +1279,8 @@
        "aceptar": [
         "2"
        ],
-       "en": "dos"
+       "en": "dos",
+       "pista": "Hay tantas como tus ojos."
       },
       {
        "es": "tres",
@@ -1193,7 +1289,8 @@
        "aceptar": [
         "3"
        ],
-       "en": "tres"
+       "en": "tres",
+       "pista": "Hay una más que tus ojos."
       }
      ],
      "x": 1257,
@@ -4047,7 +4144,8 @@
        "aceptar": [
         "7"
        ],
-       "en": "siete"
+       "en": "siete",
+       "pista": "Va después del seis."
       },
       {
        "es": "ocho",
@@ -4056,7 +4154,8 @@
        "aceptar": [
         "8"
        ],
-       "en": "ocho"
+       "en": "ocho",
+       "pista": "Va después del siete."
       },
       {
        "es": "nueve",
@@ -4065,7 +4164,8 @@
        "aceptar": [
         "9"
        ],
-       "en": "nueve"
+       "en": "nueve",
+       "pista": "Va después del ocho."
       },
       {
        "es": "diez",
@@ -4074,13 +4174,15 @@
        "aceptar": [
         "10"
        ],
-       "en": "diez"
+       "en": "diez",
+       "pista": "Son los dedos de las dos manos."
       },
       {
        "es": "mango",
        "icono": "iconos/1f96d.svg",
        "frase": "El mango está maduro.",
-       "en": "mango"
+       "en": "mango",
+       "pista": "Es una fruta dulce y amarilla."
       }
      ],
      "x": 0,
@@ -4266,7 +4368,8 @@
        "aceptar": [
         "5"
        ],
-       "en": "cinco"
+       "en": "cinco",
+       "pista": "Son los dedos de una mano."
       },
       {
        "es": "seis",
@@ -4377,7 +4480,8 @@
         "1",
         "una"
        ],
-       "en": "uno"
+       "en": "uno",
+       "pista": "Es el primero que dices cuando cuentas."
       },
       {
        "es": "cinco",
@@ -4386,7 +4490,8 @@
        "aceptar": [
         "5"
        ],
-       "en": "cinco"
+       "en": "cinco",
+       "pista": "Son los dedos de una mano."
       },
       {
        "es": "nueve",
@@ -4395,7 +4500,8 @@
        "aceptar": [
         "9"
        ],
-       "en": "nueve"
+       "en": "nueve",
+       "pista": "Va después del ocho."
       }
      ],
      "x": 0,
@@ -4472,7 +4578,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡Ocho!"
+         "bien": "¡Ocho!",
+         "pistas": [
+          "Cuenta desde uno y no te detengas en siete.",
+          "Es una mano completa y tres dedos más."
+         ]
         }
        ]
       },
@@ -4547,7 +4657,8 @@
         "1",
         "una"
        ],
-       "en": "uno"
+       "en": "uno",
+       "pista": "Es el primero que dices cuando cuentas."
       },
       {
        "es": "cinco",
@@ -4556,7 +4667,8 @@
        "aceptar": [
         "5"
        ],
-       "en": "cinco"
+       "en": "cinco",
+       "pista": "Son los dedos de una mano."
       },
       {
        "es": "diez",
@@ -4565,7 +4677,8 @@
        "aceptar": [
         "10"
        ],
-       "en": "diez"
+       "en": "diez",
+       "pista": "Son los dedos de las dos manos."
       }
      ],
      "x": 0,
@@ -4772,7 +4885,8 @@
        "aceptar": [
         "8"
        ],
-       "en": "ocho"
+       "en": "ocho",
+       "pista": "Va después del siete."
       },
       {
        "es": "nueve",
@@ -4781,7 +4895,8 @@
        "aceptar": [
         "9"
        ],
-       "en": "nueve"
+       "en": "nueve",
+       "pista": "Va después del ocho."
       },
       {
        "es": "diez",
@@ -4790,7 +4905,8 @@
        "aceptar": [
         "10"
        ],
-       "en": "diez"
+       "en": "diez",
+       "pista": "Son los dedos de las dos manos."
       }
      ],
      "x": 0,
@@ -4872,12 +4988,14 @@
        "aceptar": [
         "circulo"
        ],
-       "en": "círculo"
+       "en": "círculo",
+       "pista": "No tiene puntas."
       },
       {
        "es": "cuadrado",
        "icono": "iconos/cuadrado.svg",
-       "en": "cuadrado"
+       "en": "cuadrado",
+       "pista": "Tiene cuatro lados iguales."
       },
       {
        "es": "triángulo",
@@ -4885,7 +5003,8 @@
        "aceptar": [
         "triangulo"
        ],
-       "en": "triángulo"
+       "en": "triángulo",
+       "pista": "Tiene tres puntas."
       },
       {
        "es": "rectángulo",
@@ -4893,7 +5012,8 @@
        "aceptar": [
         "rectangulo"
        ],
-       "en": "rectángulo"
+       "en": "rectángulo",
+       "pista": "Se parece a una puerta."
       }
      ],
      "x": 0,
@@ -4933,7 +5053,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡El círculo es redondo!"
+         "bien": "¡El círculo es redondo!",
+         "pistas": [
+          "Rueda y no tiene puntas.",
+          "Se parece a una moneda."
+         ]
         },
         {
          "dice": "Toca la forma que tiene tres puntas.",
@@ -4952,7 +5076,11 @@
           }
          ],
          "correcta": 3,
-         "bien": "¡El triángulo!"
+         "bien": "¡El triángulo!",
+         "pistas": [
+          "Pon un dedo en cada punta y cuenta.",
+          "Se parece a un pedazo de pizza."
+         ]
         },
         {
          "dice": "Toca lo que tiene forma de círculo.",
@@ -4971,7 +5099,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡La rueda es un círculo!"
+         "bien": "¡La rueda es un círculo!",
+         "pistas": [
+          "Busca algo redondo, sin puntas.",
+          "Los carros llevan cuatro."
+         ]
         }
        ]
       },
@@ -5002,7 +5134,11 @@
          "ver": {
           "imagen": "iconos/1f6aa.svg",
           "cantidad": 1
-         }
+         },
+         "pistas": [
+          "Cuenta las puntas de la puerta.",
+          "Es más alta que ancha y tiene cuatro puntas."
+         ]
         },
         {
          "dice": "¿Qué forma tiene la ventana?",
@@ -5025,7 +5161,11 @@
          "ver": {
           "imagen": "iconos/1fa9f.svg",
           "cantidad": 1
-         }
+         },
+         "pistas": [
+          "Cuenta sus puntas y mira sus lados.",
+          "Todos sus lados miden lo mismo."
+         ]
         }
        ]
       },
@@ -5056,7 +5196,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡Cuadrado y triángulo! Sale una casita."
+         "bien": "¡Cuadrado y triángulo! Sale una casita.",
+         "pistas": [
+          "La pared tiene cuatro puntas y el techo tiene tres.",
+          "Busca dos piezas que no se parezcan."
+         ]
         },
         {
          "dice": "¿Cuántos cuadrados hay?",
@@ -5109,7 +5253,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡El cuadrado!"
+         "bien": "¡El cuadrado!",
+         "pistas": [
+          "Pasa el dedo por el borde y cuenta los lados.",
+          "El otro de cuatro lados tiene dos más largos."
+         ]
         },
         {
          "dice": "Toca el rectángulo.",
@@ -5125,7 +5273,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡El rectángulo!"
+         "bien": "¡El rectángulo!",
+         "pistas": [
+          "Se parece a una puerta.",
+          "Tiene dos lados largos y dos cortos."
+         ]
         }
        ]
       }
@@ -5153,13 +5305,15 @@
        "es": "rueda",
        "icono": "iconos/1f6de.svg",
        "frase": "La rueda rueda.",
-       "en": "rueda"
+       "en": "rueda",
+       "pista": "Es redonda y la llevan los carros."
       },
       {
        "es": "caja",
        "icono": "iconos/1f4e6.svg",
        "frase": "La caja no rueda.",
-       "en": "caja"
+       "en": "caja",
+       "pista": "Sirve para guardar cosas."
       }
      ],
      "x": 0,
@@ -5200,7 +5354,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡La rueda rueda!"
+         "bien": "¡La rueda rueda!",
+         "pistas": [
+          "Imagina que empujas cada cosa en el piso.",
+          "Es redonda y la llevan los carros."
+         ]
         },
         {
          "dice": "Toca lo que no rueda.",
@@ -5215,11 +5373,15 @@
            "imagen": "iconos/1f4e6.svg"
           },
           {
-           "imagen": "iconos/1f3b2.svg"
+           "imagen": "iconos/1f34a.svg"
           }
          ],
          "correcta": 2,
-         "bien": "¡La caja no rueda!"
+         "bien": "¡La caja no rueda!",
+         "pistas": [
+          "Imagina que empujas cada cosa en el piso.",
+          "Tiene caras planas y se queda quieta."
+         ]
         }
        ]
       },
@@ -5249,7 +5411,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡La pelota rueda!"
+         "bien": "¡La pelota rueda!",
+         "pistas": [
+          "Busca algo redondo por todos lados.",
+          "Se patea para meter un gol."
+         ]
         },
         {
          "dice": "¿Qué lleva un carro para rodar?",
@@ -5265,7 +5431,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡Las ruedas!"
+         "bien": "¡Las ruedas!",
+         "pistas": [
+          "Están debajo del carro y giran.",
+          "Son redondas y negras."
+         ]
         }
        ]
       },
@@ -5293,7 +5463,11 @@
           }
          ],
          "correcta": 2,
-         "bien": "¡La caja se apila!"
+         "bien": "¡La caja se apila!",
+         "pistas": [
+          "Imagina que haces una torre.",
+          "Tiene caras planas arriba y abajo."
+         ]
         }
        ]
       },
@@ -5323,7 +5497,11 @@
           }
          ],
          "correcta": 3,
-         "bien": "¡La rueda!"
+         "bien": "¡La rueda!",
+         "pistas": [
+          "Busca algo sin esquinas.",
+          "Es redonda y la llevan los carros."
+         ]
         },
         {
          "dice": "¿Cuántas ruedas hay?",
@@ -5374,7 +5552,8 @@
        "es": "botella",
        "icono": "iconos/botella.svg",
        "frase": "La botella vacía va a la caneca.",
-       "en": "botella"
+       "en": "botella",
+       "pista": "En ella se guarda el agua."
       },
       {
        "es": "caneca",
@@ -5383,7 +5562,8 @@
        "aceptar": [
         "caneca de reciclaje"
        ],
-       "en": "caneca"
+       "en": "caneca",
+       "pista": "Tiene flechas que dan la vuelta."
       },
       {
        "es": "río",
@@ -5392,7 +5572,8 @@
        "aceptar": [
         "rio"
        ],
-       "en": "río"
+       "en": "río",
+       "pista": "Lleva agua y en él viven los peces."
       }
      ],
      "x": 0,
@@ -5452,7 +5633,11 @@
           }
          ],
          "correcta": 1,
-         "bien": "¡En la caneca de reciclaje!"
+         "bien": "¡En la caneca de reciclaje!",
+         "pistas": [
+          "En el agua y junto al árbol se vuelve basura.",
+          "Tiene flechas que dan la vuelta, para usarla otra vez."
+         ]
         },
         {
          "dice": "Cuidemos el agua, ¿cuántas gotas hay?",
@@ -5572,7 +5757,8 @@
        "aceptar": [
         "5"
        ],
-       "en": "cinco"
+       "en": "cinco",
+       "pista": "Son los dedos de una mano."
       },
       {
        "es": "diez",
@@ -5581,7 +5767,8 @@
        "aceptar": [
         "10"
        ],
-       "en": "diez"
+       "en": "diez",
+       "pista": "Son los dedos de las dos manos."
       }
      ],
      "x": 0,

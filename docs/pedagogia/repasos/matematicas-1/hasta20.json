@@ -112,7 +112,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta cinco pasos después del diez.",
-   "explica": "Quince se escribe con un 1 y un 5."
+   "explica": "Quince se escribe con un 1 y un 5.",
+   "pista2": "Primero va el 1 del diez, y después los unos que sobran."
   },
   {
    "id": "h20-2",
@@ -150,7 +151,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta un paso más después del once.",
-   "explica": "Al contar uno más que 11 llegas a 12."
+   "explica": "Al contar uno más que 11 llegas a 12.",
+   "pista2": "Después del 11 y antes del 13."
   },
   {
    "id": "h20-4",
@@ -171,7 +173,8 @@
    ],
    "correcta": 2,
    "pista": "Da un paso hacia atrás desde catorce.",
-   "explica": "En la recta, 13 va justo antes de 14."
+   "explica": "En la recta, 13 va justo antes de 14.",
+   "pista2": "Cuenta: once, doce… ¿Quién sigue antes de llegar a catorce?"
   },
   {
    "id": "h20-5",
@@ -208,7 +211,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el que está más adelante contando.",
-   "explica": "19 es mayor porque va después de 16."
+   "explica": "19 es mayor porque va después de 16.",
+   "pista2": "Cuenta desde 16: diecisiete, dieciocho… ¿Cuál de los tres aparece?"
   },
   {
    "id": "h20-7",

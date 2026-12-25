@@ -104,7 +104,8 @@
    ],
    "correcta": 1,
    "pista": "Junta todos y cuenta uno por uno.",
-   "explica": "Dos y uno son tres."
+   "explica": "Dos y uno son tres.",
+   "pista2": "Ya tienes dos. Di el número que sigue."
   },
   {
    "id": "junta-2",
@@ -146,7 +147,8 @@
    ],
    "correcta": 0,
    "pista": "Muestra con dedos los que llegan.",
-   "explica": "Tres y uno son cuatro."
+   "explica": "Tres y uno son cuatro.",
+   "pista2": "Ya hay tres. Di el número que sigue."
   },
   {
    "id": "junta-3",
@@ -186,7 +188,8 @@
    ],
    "correcta": 1,
    "pista": "Tapa el que te comiste.",
-   "explica": "Tres menos uno son dos."
+   "explica": "Tres menos uno son dos.",
+   "pista2": "Tenías tres y falta uno. Cuenta los que no te comiste."
   },
   {
    "id": "junta-4",
@@ -227,7 +230,8 @@
    ],
    "correcta": 0,
    "pista": "Sigue contando desde los primeros.",
-   "explica": "Tres y dos son cinco."
+   "explica": "Tres y dos son cinco.",
+   "pista2": "Di «tres» y levanta dos dedos: sigue contando con cada dedo."
   },
   {
    "id": "junta-5",
@@ -298,7 +302,8 @@
    ],
    "correcta": 0,
    "pista": "Tapa dos y cuenta las otras.",
-   "explica": "Cinco menos dos son tres."
+   "explica": "Cinco menos dos son tres.",
+   "pista2": "Levanta cinco dedos y baja dos. ¿Cuántos quedan arriba?"
   },
   {
    "id": "junta-7",
@@ -342,7 +347,8 @@
    ],
    "correcta": 2,
    "pista": "Levanta dedos por cada carro.",
-   "explica": "Dos y dos son cuatro."
+   "explica": "Dos y dos son cuatro.",
+   "pista2": "Pon dos dedos en una mano y dos en la otra. Cuéntalos todos."
   },
   {
    "id": "junta-8",

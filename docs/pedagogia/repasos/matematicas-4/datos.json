@@ -96,7 +96,8 @@
    ],
    "correcta": 2,
    "pista": "Cada minuto añade dos litros.",
-   "explica": "2 por 3 son 6 litros."
+   "explica": "2 por 3 son 6 litros.",
+   "pista2": "Al primer minuto van 2 litros y al segundo van 4."
   },
   {
    "id": "datos-2",
@@ -117,7 +118,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el dato que más veces aparece.",
-   "explica": "El 4 aparece tres veces."
+   "explica": "El 4 aparece tres veces.",
+   "pista2": "El 7, el 9 y el 6 aparecen una sola vez."
   },
   {
    "id": "datos-3",
@@ -138,7 +140,8 @@
    ],
    "correcta": 0,
    "pista": "Resta el menor del mayor.",
-   "explica": "9 menos 4 da 5."
+   "explica": "9 menos 4 da 5.",
+   "pista2": "El dato mayor es 9 y el menor es 4."
   },
   {
    "id": "datos-4",
@@ -161,7 +164,8 @@
    ],
    "correcta": 1,
    "pista": "Quieres ver cómo cambia con las horas.",
-   "explica": "La línea une los cambios del tiempo."
+   "explica": "La línea une los cambios del tiempo.",
+   "pista2": "Las barras comparan grupos y el pastel reparte un total."
   },
   {
    "id": "datos-5",
@@ -176,7 +180,7 @@
     "da",
     "do"
    ],
-   "pista": "Sirve en juegos donde no sabes.",
+   "pista": "Lo lanzas en los juegos y tiene puntos.",
    "explica": "Es un cubo que se lanza."
   },
   {

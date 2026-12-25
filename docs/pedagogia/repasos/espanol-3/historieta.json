@@ -151,7 +151,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en la figura que señala la boca.",
-   "explica": "El globo muestra las palabras que habla el personaje."
+   "explica": "El globo muestra las palabras que habla el personaje.",
+   "pista2": "En la nube va lo que piensa. ¿Dónde va lo que habla?"
   },
   {
    "id": "his2",
@@ -192,7 +193,8 @@
    ],
    "correcta": 1,
    "pista": "Escoge la palabra que imita un golpe fuerte.",
-   "explica": "¡Pum! es una onomatopeya que escribe el sonido."
+   "explica": "¡Pum! es una onomatopeya que escribe el sonido.",
+   "pista2": "«Hola» y «gracias» las dice una persona. ¿Cuál suena como un golpe?"
   },
   {
    "id": "his4",
@@ -241,7 +243,8 @@
    ],
    "correcta": 2,
    "pista": "El cartel debe avisar rápido con pocas palabras.",
-   "explica": "El afiche usa letras grandes y mensajes breves."
+   "explica": "El afiche usa letras grandes y mensajes breves.",
+   "pista2": "Se lee caminando por la calle, así que debe ser corto e invitar."
   },
   {
    "id": "his6",
@@ -304,7 +307,8 @@
    ],
    "correcta": 0,
    "pista": "Lee la nube y mira qué observa el gato.",
-   "explica": "El dibujo y el texto juntos muestran que quiere comer."
+   "explica": "El dibujo y el texto juntos muestran que quiere comer.",
+   "pista2": "Tiene hambre y mira el pez. ¿Qué querrá hacer?"
   }
  ]
 }

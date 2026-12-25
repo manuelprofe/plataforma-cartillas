@@ -81,7 +81,8 @@
    ],
    "correcta": 2,
    "pista": "Busca bordes rectos que encajen.",
-   "explica": "Los lados rectos del cuadrado encajan perfecto."
+   "explica": "Los lados rectos del cuadrado encajan perfecto.",
+   "pista2": "Los círculos y los corazones dejan espacios entre ellos."
   },
   {
    "id": "mosaic-2",
@@ -110,7 +111,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en las llamas de una fogata.",
-   "explica": "El rojo recuerda el calor del fuego."
+   "explica": "El rojo recuerda el calor del fuego.",
+   "pista2": "El azul es del agua y el verde es de las hojas."
   },
   {
    "id": "mosaic-3",
@@ -137,7 +139,8 @@
    ],
    "correcta": 1,
    "pista": "Mira con cuál color empezó.",
-   "explica": "El patrón alterna dos colores."
+   "explica": "El patrón alterna dos colores.",
+   "pista2": "Después de un azul siempre viene el otro color."
   },
   {
    "id": "mosaic-4",
@@ -169,7 +172,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en el agua y el bosque.",
-   "explica": "Azul y verde dan sensación fresca."
+   "explica": "Azul y verde dan sensación fresca.",
+   "pista2": "El rojo, el naranja y el amarillo son del fuego y del sol."
   },
   {
    "id": "mosaic-5",

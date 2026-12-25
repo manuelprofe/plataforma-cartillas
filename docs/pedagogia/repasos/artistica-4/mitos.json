@@ -68,7 +68,8 @@
    ],
    "correcta": 2,
    "pista": "El público participa activamente.",
-   "explica": "El público puede cambiar la escena."
+   "explica": "El público puede cambiar la escena.",
+   "pista2": "Aquí el público no se queda callado en la silla."
   },
   {
    "id": "mitos-2",
@@ -91,7 +92,8 @@
    ],
    "correcta": 0,
    "pista": "Debe obligar a escoger y pensar.",
-   "explica": "Hay dos caminos con consecuencias."
+   "explica": "Hay dos caminos con consecuencias.",
+   "pista2": "Peinarse no es un problema, y que el cielo sea azul no se escoge."
   },
   {
    "id": "mitos-3",
@@ -115,7 +117,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en cómo se cuentan.",
-   "explica": "Pasan hablando de unos a otros."
+   "explica": "Pasan hablando de unos a otros.",
+   "pista2": "El abuelo la cuenta y el nieto la oye. ¿Qué usan los dos?"
   },
   {
    "id": "mitos-4",
@@ -138,7 +141,8 @@
    ],
    "correcta": 2,
    "pista": "Busca que ambos se escuchen.",
-   "explica": "El diálogo permite acuerdos justos."
+   "explica": "El diálogo permite acuerdos justos.",
+   "pista2": "Gritar o esconder el agua aumenta la pelea."
   },
   {
    "id": "mitos-5",

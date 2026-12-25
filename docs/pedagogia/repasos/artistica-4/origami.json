@@ -64,7 +64,8 @@
    ],
    "correcta": 1,
    "pista": "Entran unas en otras.",
-   "explica": "Las solapas entran en los bolsillos."
+   "explica": "Las solapas entran en los bolsillos.",
+   "pista2": "En el origami no se usan metales: solo papel doblado."
   },
   {
    "id": "origam-2",
@@ -84,7 +85,8 @@
    ],
    "correcta": 2,
    "pista": "Así encajan sin problema.",
-   "explica": "Las piezas iguales ensamblan bien."
+   "explica": "Las piezas iguales ensamblan bien.",
+   "pista2": "Si uno es distinto o más grande, la estrella queda torcida."
   },
   {
    "id": "origam-3",
@@ -108,7 +110,8 @@
    ],
    "correcta": 0,
    "pista": "Divide 360 entre ocho.",
-   "explica": "360 dividido 8 es 45."
+   "explica": "360 dividido 8 es 45.",
+   "pista2": "La mitad de 360 es 180, y la mitad de 180 es 90. Falta una vez."
   },
   {
    "id": "origam-4",
@@ -132,7 +135,8 @@
    ],
    "correcta": 1,
    "pista": "Gira de cuarto en cuarto.",
-   "explica": "Coincide en cada cuarto de vuelta."
+   "explica": "Coincide en cada cuarto de vuelta.",
+   "pista2": "Coincide una vez con cada punta que gira."
   },
   {
    "id": "origam-5",

@@ -127,7 +127,8 @@
    ],
    "correcta": 1,
    "pista": "Busca quién vive la historia en esa frase.",
-   "explica": "Teo es el protagonista con nombre y cualidad."
+   "explica": "Teo es el protagonista con nombre y cualidad.",
+   "pista2": "La plaza es un lugar y perder el perro es lo que pasa."
   },
   {
    "id": "esc3",
@@ -148,7 +149,8 @@
    ],
    "correcta": 0,
    "pista": "Elige la palabra que dice cómo es Ana.",
-   "explica": "Valiente describe cómo actúa y es el personaje."
+   "explica": "Valiente describe cómo actúa y es el personaje.",
+   "pista2": "«Escuela» y «cuaderno» son cosas, no dicen cómo es alguien."
   },
   {
    "id": "esc4",
@@ -227,7 +229,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué acción ayuda a resolver el lío.",
-   "explica": "Buscarlo con vecinos resuelve el problema de Leo."
+   "explica": "Buscarlo con vecinos resuelve el problema de Leo.",
+   "pista2": "Dormir no hace volver al perro. ¿Quién ayudó a encontrarlo?"
   },
   {
    "id": "esc8",
@@ -248,7 +251,8 @@
    ],
    "correcta": 2,
    "pista": "El nombre debe anunciar de qué trata todo.",
-   "explica": "El título resume al personaje y su gran viaje."
+   "explica": "El título resume al personaje y su gran viaje.",
+   "pista2": "El título debe nombrar al animal que viajó en bus."
   }
  ]
 }

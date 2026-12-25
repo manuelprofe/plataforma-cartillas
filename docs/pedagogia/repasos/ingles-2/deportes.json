@@ -100,7 +100,8 @@
    ],
    "correcta": 0,
    "pista": "Se practica en una piscina.",
-   "explica": "Swimming es nadar."
+   "explica": "Swimming es nadar.",
+   "pista2": "Mueves los brazos y las piernas dentro del agua."
   },
   {
    "id": "deportes-2",
@@ -129,7 +130,8 @@
    ],
    "correcta": 2,
    "pista": "Se hace a pie y sin afán.",
-   "explica": "Walking es caminar."
+   "explica": "Walking es caminar.",
+   "pista2": "Es lo que haces, paso a paso, para ir al colegio."
   },
   {
    "id": "deportes-3",
@@ -154,7 +156,8 @@
    ],
    "correcta": 1,
    "pista": "En ese juego mandan los pies.",
-   "explica": "Soccer es fútbol."
+   "explica": "Soccer es fútbol.",
+   "pista2": "Es el deporte de la Selección Colombia."
   },
   {
    "id": "deportes-4",
@@ -179,7 +182,8 @@
    ],
    "correcta": 0,
    "pista": "Es transparente y quita la sed.",
-   "explica": "Water es agua."
+   "explica": "Water es agua.",
+   "pista2": "«Soccer» y «jogging» se practican, no se beben."
   },
   {
    "id": "deportes-5",
@@ -263,7 +267,8 @@
    ],
    "correcta": 2,
    "pista": "Contesta con un sí completo.",
-   "explica": "Yes, I do significa que sí."
+   "explica": "Yes, I do significa que sí.",
+   "pista2": "«No, I don't» es para decir que no."
   }
  ]
 }

@@ -74,7 +74,8 @@
    ],
    "correcta": 2,
    "pista": "Se termina apenas empieza.",
-   "explica": "La palmada se acaba enseguida."
+   "explica": "La palmada se acaba enseguida.",
+   "pista2": "La sirena y el río siguen sonando mucho rato."
   },
   {
    "id": "duraci-2",
@@ -94,7 +95,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta los tiempos de cada una.",
-   "explica": "La blanca dura dos y negra uno."
+   "explica": "La blanca dura dos y negra uno.",
+   "pista2": "La negra dura un tiempo y la otra dura dos."
   },
   {
    "id": "duraci-3",
@@ -119,7 +121,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la figura de dos tiempos.",
-   "explica": "Uno más uno son dos tiempos."
+   "explica": "Uno más uno son dos tiempos.",
+   "pista2": "La redonda dura cuatro tiempos y la corchea, solo medio."
   },
   {
    "id": "duraci-4",
@@ -139,7 +142,8 @@
    ],
    "correcta": 2,
    "pista": "La música también necesita descansos.",
-   "explica": "En el silencio se cuenta sin sonar."
+   "explica": "En el silencio se cuenta sin sonar.",
+   "pista2": "Tocar o cantar hace sonido. ¿Qué haces para que no suene nada?"
   },
   {
    "id": "duraci-5",

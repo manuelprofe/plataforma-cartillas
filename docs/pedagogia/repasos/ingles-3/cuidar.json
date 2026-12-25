@@ -111,7 +111,8 @@
    ],
    "correcta": 1,
    "pista": "Las flechas forman un triángulo.",
-   "explica": "Recycle es reciclar."
+   "explica": "Recycle es reciclar.",
+   "pista2": "«Pollute» es contaminar y «cut trees» es cortar árboles."
   },
   {
    "id": "cuidar-2",
@@ -140,7 +141,8 @@
    ],
    "correcta": 0,
    "pista": "Empieza con una matica pequeña.",
-   "explica": "Plant trees es sembrar árboles."
+   "explica": "Plant trees es sembrar árboles.",
+   "pista2": "«Cut» es cortar y «litter» es botar basura."
   },
   {
    "id": "cuidar-3",
@@ -164,7 +166,8 @@
    ],
    "correcta": 2,
    "pista": "La norma prohíbe tirar cosas.",
-   "explica": "Don't litter: no botes basura."
+   "explica": "Don't litter: no botes basura.",
+   "pista2": "Reciclar y sembrar sí se deben hacer."
   },
   {
    "id": "cuidar-4",
@@ -189,7 +192,8 @@
    ],
    "correcta": 1,
    "pista": "Elige la acción que cuida.",
-   "explica": "We must recycle: debemos reciclar."
+   "explica": "We must recycle: debemos reciclar.",
+   "pista2": "«Pollute» es contaminar y «litter» es botar basura."
   },
   {
    "id": "cuidar-5",
@@ -273,7 +277,8 @@
    ],
    "correcta": 0,
    "pista": "Busca la que ayuda al planeta.",
-   "explica": "Reutilizar produce menos basura."
+   "explica": "Reutilizar produce menos basura.",
+   "pista2": "«Burn» es quemar y «cut» es cortar. ¿Cuál habla de volver a usar?"
   }
  ]
 }

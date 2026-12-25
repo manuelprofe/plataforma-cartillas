@@ -127,7 +127,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene dos ceros y empieza en uno.",
-   "explica": "One hundred es 100."
+   "explica": "One hundred es 100.",
+   "pista2": "«One» es uno y «hundred» es cien."
   },
   {
    "id": "numeros1000-2",
@@ -147,7 +148,8 @@
    ],
    "correcta": 2,
    "pista": "Primero mira cuántas centenas son.",
-   "explica": "Five hundred es 500."
+   "explica": "Five hundred es 500.",
+   "pista2": "«Five» es cinco. ¿Cuál empieza en cinco y tiene dos ceros?"
   },
   {
    "id": "numeros1000-3",
@@ -168,7 +170,8 @@
    ],
    "correcta": 1,
    "pista": "Sigue el orden de uno, dos, tres.",
-   "explica": "Después de two hundred viene three hundred."
+   "explica": "Después de two hundred viene three hundred.",
+   "pista2": "«Five hundred» es muy lejos y «thirty» es treinta."
   },
   {
    "id": "numeros1000-4",
@@ -192,7 +195,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el nombre del siete.",
-   "explica": "Seven hundred es 700."
+   "explica": "Seven hundred es 700.",
+   "pista2": "«Six» es seis, y «seventy» es setenta."
   },
   {
    "id": "numeros1000-5",
@@ -269,7 +273,8 @@
    ],
    "correcta": 2,
    "pista": "Fíjate en el signo que va después.",
-   "explica": "100 % es one hundred per cent."
+   "explica": "100 % es one hundred per cent.",
+   "pista2": "«Pesos» es dinero y «thousand» es mil. ¿Cuál habla del signo %?"
   }
  ]
 }

@@ -99,7 +99,8 @@
    ],
    "correcta": 1,
    "pista": "Fíjate en el lugar al que llega.",
-   "explica": "El río es el lugar donde ocurre."
+   "explica": "El río es el lugar donde ocurre.",
+   "pista2": "«De noche» dice cuándo, y a la casa no llegó."
   },
   {
    "id": "nar2",
@@ -138,7 +139,8 @@
    ],
    "correcta": 1,
    "pista": "Escoge la opción que indica un momento.",
-   "explica": "En la mañana señala cuándo ocurre la escena."
+   "explica": "En la mañana señala cuándo ocurre la escena.",
+   "pista2": "«En el parque» es un lugar y «el granjero» es una persona."
   },
   {
    "id": "nar4",
@@ -184,7 +186,8 @@
    ],
    "correcta": 2,
    "pista": "No es quien camina, sino quien relata.",
-   "explica": "El narrador cuenta lo que hace la niña."
+   "explica": "El narrador cuenta lo que hace la niña.",
+   "pista2": "La niña camina, no cuenta. ¿Quién dice «una niña caminaba»?"
   },
   {
    "id": "nar6",
@@ -239,7 +242,8 @@
    ],
    "correcta": 0,
    "pista": "Busca palabras que el pez pueda decir.",
-   "explica": "El personaje habla directamente con su propia voz."
+   "explica": "El personaje habla directamente con su propia voz.",
+   "pista2": "Lo que dice un personaje va entre comillas."
   }
  ]
 }

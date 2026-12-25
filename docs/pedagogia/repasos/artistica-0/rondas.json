@@ -74,7 +74,8 @@
    ],
    "correcta": 0,
    "pista": "Los niños giran como una rueda.",
-   "explica": "En la ronda todos forman un círculo."
+   "explica": "En la ronda todos forman un círculo.",
+   "pista2": "El cuadrado y el triángulo tienen esquinas."
   },
   {
    "id": "rondas-2",
@@ -103,7 +104,8 @@
    ],
    "correcta": 1,
    "pista": "Puede rodar por el piso.",
-   "explica": "El balón es redondo y rueda."
+   "explica": "El balón es redondo y rueda.",
+   "pista2": "La caja y el libro tienen esquinas."
   },
   {
    "id": "rondas-3",
@@ -132,7 +134,8 @@
    ],
    "correcta": 2,
    "pista": "Así nadie se sale del juego.",
-   "explica": "Las manos unidas forman la ronda."
+   "explica": "Las manos unidas forman la ronda.",
+   "pista2": "Si uno duerme o lee, la ronda no gira."
   },
   {
    "id": "rondas-4",
@@ -166,7 +169,8 @@
    ],
    "correcta": 0,
    "pista": "Mira qué va después de cada salto.",
-   "explica": "Después del salto siempre viene la palmada."
+   "explica": "Después del salto siempre viene la palmada.",
+   "pista2": "Primero salto y después… Mira cuál venía la primera vez."
   },
   {
    "id": "rondas-5",
@@ -223,7 +227,8 @@
    ],
    "correcta": 1,
    "pista": "Señala el cielo con tu dedo.",
-   "explica": "Esa flecha apunta hacia el cielo."
+   "explica": "Esa flecha apunta hacia el cielo.",
+   "pista2": "Una señala el piso y otra señala la pared."
   },
   {
    "id": "rondas-7",
@@ -255,7 +260,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta los pies con tu dedo.",
-   "explica": "Dos pies marcan dos pasos."
+   "explica": "Dos pies marcan dos pasos.",
+   "pista2": "Di uno y dos con el dedo. Ahí debes parar."
   },
   {
    "id": "rondas-8",

@@ -105,7 +105,8 @@
    ],
    "correcta": 1,
    "pista": "Usa una frase firme y tranquila.",
-   "explica": "Stop it! pide que paren."
+   "explica": "Stop it! pide que paren.",
+   "pista2": "«Very good» felicita y «hello» saluda. ¿Cuál dice que pare?"
   },
   {
    "id": "disculpas-2",
@@ -125,7 +126,8 @@
    ],
    "correcta": 0,
    "pista": "Reconoce un error propio.",
-   "explica": "I'm sorry es una disculpa."
+   "explica": "I'm sorry es una disculpa.",
+   "pista2": "«Cut it out» es ya basta, y otra dice que no da risa."
   },
   {
    "id": "disculpas-3",
@@ -149,7 +151,8 @@
    ],
    "correcta": 2,
    "pista": "Significa lo que querías lograr.",
-   "explica": "It was not my intention: no quise."
+   "explica": "It was not my intention: no quise.",
+   "pista2": "«Friend» es amigo y «book» es libro."
   },
   {
    "id": "disculpas-4",
@@ -172,8 +175,9 @@
     }
    ],
    "correcta": 1,
-   "pista": "Es la palabra para «gracioso».",
-   "explica": "Funny significa gracioso."
+   "pista": "Se dice de algo que da risa.",
+   "explica": "Funny significa gracioso.",
+   "pista2": "«Sorry» es perdón y «blue» es azul."
   },
   {
    "id": "disculpas-5",
@@ -257,7 +261,8 @@
    ],
    "correcta": 0,
    "pista": "B quiere reparar el daño.",
-   "explica": "Pedir perdón resuelve el conflicto."
+   "explica": "Pedir perdón resuelve el conflicto.",
+   "pista2": "«Go away» es vete, y otra dice que sí da risa."
   }
  ]
 }

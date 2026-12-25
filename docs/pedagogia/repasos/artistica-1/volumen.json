@@ -75,7 +75,8 @@
    ],
    "correcta": 1,
    "pista": "Se usan tijeras y pegante.",
-   "explica": "El collage se arma pegando recortes."
+   "explica": "El collage se arma pegando recortes.",
+   "pista2": "Con el agua te lavas y la canción se oye."
   },
   {
    "id": "volume-2",
@@ -95,7 +96,8 @@
    ],
    "correcta": 2,
    "pista": "Lo de atrás sirve de base.",
-   "explica": "La pieza grande sostiene a las demás."
+   "explica": "La pieza grande sostiene a las demás.",
+   "pista2": "El botón y el punto son chiquitos y quedarían escondidos."
   },
   {
    "id": "volume-3",
@@ -116,7 +118,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué pasa al poner tu mano.",
-   "explica": "La pieza de arriba cubre a la otra."
+   "explica": "La pieza de arriba cubre a la otra.",
+   "pista2": "Borrar es quitar, y lo de abajo sigue ahí, pero no se ve."
   },
   {
    "id": "volume-4",
@@ -140,7 +143,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta otra vez sus lados.",
-   "explica": "Al girar no cambia la forma."
+   "explica": "Al girar no cambia la forma.",
+   "pista2": "Al girarlo no le quitas ni le pones lados. Sigue teniendo cuatro."
   },
   {
    "id": "volume-5",

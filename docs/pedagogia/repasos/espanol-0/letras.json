@@ -115,7 +115,8 @@
      ]
     }
    ],
-   "correcta": 0
+   "correcta": 0,
+   "pista2": "Está en las esquinas de las calles y tiene letras blancas."
   },
   {
    "id": "let2",
@@ -147,7 +148,8 @@
      ]
     }
    ],
-   "correcta": 1
+   "correcta": 1,
+   "pista2": "Es un papelito pegado con el nombre de lo que hay adentro."
   },
   {
    "id": "let3",
@@ -177,7 +179,8 @@
      ]
     }
    ],
-   "correcta": 2
+   "correcta": 2,
+   "pista2": "El tendero te atiende y tú le pagas lo que llevas."
   },
   {
    "id": "let4",
@@ -206,7 +209,8 @@
      ]
     }
    ],
-   "correcta": 0
+   "correcta": 0,
+   "pista2": "Es redonda, tiene mango y se pone cerca de la letra."
   },
   {
    "id": "let5",
@@ -263,7 +267,8 @@
      ]
     }
    ],
-   "correcta": 1
+   "correcta": 1,
+   "pista2": "Tiene muchas sillas y recoge gente en cada parada."
   },
   {
    "id": "let7",
@@ -293,7 +298,8 @@
      ]
     }
    ],
-   "correcta": 2
+   "correcta": 2,
+   "pista2": "Piensa en lo que llevas al colegio con tus cuadernos."
   },
   {
    "id": "let8",

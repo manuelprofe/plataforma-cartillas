@@ -141,7 +141,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en lo que dices apenas llegas.",
-   "explica": "Todo diálogo inicia con un saludo amable."
+   "explica": "Todo diálogo inicia con un saludo amable.",
+   "pista2": "«Hasta mañana» se dice al irte y «gracias por escuchar», al terminar."
   },
   {
    "id": "pub2",
@@ -191,7 +192,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cómo llega tu voz hasta el fondo.",
-   "explica": "Usas volumen alto para que todos te escuchen."
+   "explica": "Usas volumen alto para que todos te escuchen.",
+   "pista2": "Si susurras o te callas, los de atrás no oyen nada."
   },
   {
    "id": "pub4",
@@ -268,7 +270,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la palabra que explica el motivo.",
-   "explica": "Con porque explicas el motivo del problema."
+   "explica": "Con porque explicas el motivo del problema.",
+   "pista2": "«Gracias» es para agradecer y «propongo» es para dar una idea."
   },
   {
    "id": "pub8",
@@ -298,7 +301,8 @@
    ],
    "correcta": 2,
    "pista": "Elige la acción que arregla ese problema.",
-   "explica": "Poner canecas ayuda a mantener limpio el patio."
+   "explica": "Poner canecas ayuda a mantener limpio el patio.",
+   "pista2": "El problema es la basura. ¿Dónde se debe echar?"
   }
  ]
 }

@@ -74,7 +74,8 @@
    ],
    "correcta": 2,
    "pista": "El techo termina en punta.",
-   "explica": "El triángulo tiene la punta del techo."
+   "explica": "El triángulo tiene la punta del techo.",
+   "pista2": "El cuadrado sirve para las paredes y el círculo no tiene puntas."
   },
   {
    "id": "pasos-2",
@@ -97,7 +98,8 @@
    ],
    "correcta": 0,
    "pista": "Mira las paredes y el techo.",
-   "explica": "Paredes cuadradas y techo triangular."
+   "explica": "Paredes cuadradas y techo triangular.",
+   "pista2": "Las paredes tienen cuatro lados y el techo tiene tres."
   },
   {
    "id": "pasos-3",
@@ -118,7 +120,8 @@
    ],
    "correcta": 1,
    "pista": "Es lo que dice qué va antes.",
-   "explica": "Seguir el orden ayuda a no perderse."
+   "explica": "Seguir el orden ayuda a no perderse.",
+   "pista2": "Primero uno, luego dos, después tres. ¿Cómo se llama eso?"
   },
   {
    "id": "pasos-4",
@@ -138,7 +141,8 @@
    ],
    "correcta": 2,
    "pista": "Los errores ayudan a mejorar.",
-   "explica": "Ajustar con calma mejora el dibujo."
+   "explica": "Ajustar con calma mejora el dibujo.",
+   "pista2": "Si rompes la hoja, tienes que empezar de nuevo."
   },
   {
    "id": "pasos-5",

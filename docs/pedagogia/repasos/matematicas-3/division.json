@@ -114,7 +114,8 @@
    ],
    "correcta": 1,
    "pista": "Reparte de una en una entre cuatro.",
-   "explica": "12 entre 4 da 3."
+   "explica": "12 entre 4 da 3.",
+   "pista2": "Da una a cada niño y gastas 4. ¿Cuántas vueltas alcanzas a dar?"
   },
   {
    "id": "divis-2",
@@ -138,7 +139,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta de cinco en cinco hasta quince.",
-   "explica": "15 entre 5 son 3 cajas."
+   "explica": "15 entre 5 son 3 cajas.",
+   "pista2": "5, 10, 15. ¿Cuántos números dijiste?"
   },
   {
    "id": "divis-3",
@@ -159,7 +161,8 @@
    ],
    "correcta": 2,
    "pista": "Reparte y mira cuántas no alcanzan.",
-   "explica": "4 por 3 es 12 y sobra 1."
+   "explica": "4 por 3 es 12 y sobra 1.",
+   "pista2": "A cada niño le tocan 3, y así se gastan 12."
   },
   {
    "id": "divis-4",
@@ -179,7 +182,8 @@
    ],
    "correcta": 0,
    "pista": "Multiplica el resultado por el divisor.",
-   "explica": "4 por 6 da 24."
+   "explica": "4 por 6 da 24.",
+   "pista2": "Si partes 24 en grupos, al juntar los grupos vuelves a tener 24."
   },
   {
    "id": "divis-5",

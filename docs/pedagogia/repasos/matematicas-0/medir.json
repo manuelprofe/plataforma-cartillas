@@ -94,7 +94,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa cuál no podrías cargar.",
-   "explica": "El elefante pesa muchísimo."
+   "explica": "El elefante pesa muchísimo.",
+   "pista2": "A la mariposa la cargas en un dedo y al gato, en los brazos."
   },
   {
    "id": "medir-2",
@@ -123,7 +124,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuál vuela si soplas.",
-   "explica": "La pluma casi no pesa."
+   "explica": "La pluma casi no pesa.",
+   "pista2": "El ladrillo y la maleta caen rápido. ¿Cuál cae despacito?"
   },
   {
    "id": "medir-3",
@@ -152,7 +154,8 @@
    ],
    "correcta": 0,
    "pista": "Mira hasta dónde llega cada uno.",
-   "explica": "La montaña llega más arriba."
+   "explica": "La montaña llega más arriba.",
+   "pista2": "La flor te llega a la rodilla. ¿Qué es más alto que la casa?"
   },
   {
    "id": "medir-4",
@@ -181,7 +184,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa de punta a punta.",
-   "explica": "El tren es muy largo."
+   "explica": "El tren es muy largo.",
+   "pista2": "Tiene muchos vagones, uno detrás de otro."
   },
   {
    "id": "medir-5",
@@ -210,7 +214,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el que mide menos.",
-   "explica": "La hormiga mide muy poquito."
+   "explica": "La hormiga mide muy poquito.",
+   "pista2": "La culebra y el lagarto tienen cola larga."
   },
   {
    "id": "medir-6",
@@ -239,7 +244,8 @@
    ],
    "correcta": 2,
    "pista": "Mira cuál no tiene nada adentro.",
-   "explica": "Ese nido no tiene huevos."
+   "explica": "Ese nido no tiene huevos.",
+   "pista2": "El vaso tiene leche y el plato tiene sopa."
   },
   {
    "id": "medir-7",

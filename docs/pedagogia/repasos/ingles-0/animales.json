@@ -128,7 +128,8 @@
    ],
    "correcta": 0,
    "pista": "Es el que hace «woof».",
-   "explica": "Dog es el perro."
+   "explica": "Dog es el perro.",
+   "pista2": "Mueve la cola cuando llegas a la casa."
   },
   {
    "id": "animales-2",
@@ -157,7 +158,8 @@
    ],
    "correcta": 2,
    "pista": "Es el que hace «moo».",
-   "explica": "Cow es la vaca."
+   "explica": "Cow es la vaca.",
+   "pista2": "Come pasto y nos da la leche."
   },
   {
    "id": "animales-3",
@@ -186,7 +188,8 @@
    ],
    "correcta": 1,
    "pista": "Le encanta trepar y comer bananos.",
-   "explica": "Monkey es el mico."
+   "explica": "Monkey es el mico.",
+   "pista2": "Tiene la cola larga y se cuelga de las ramas."
   },
   {
    "id": "animales-4",
@@ -215,7 +218,8 @@
    ],
    "correcta": 0,
    "pista": "No tiene patas y se arrastra.",
-   "explica": "Snake es la culebra."
+   "explica": "Snake es la culebra.",
+   "pista2": "Es larga, delgada y saca la lengua."
   },
   {
    "id": "animales-5",
@@ -244,7 +248,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el que tiene alas.",
-   "explica": "El loro puede volar."
+   "explica": "El loro puede volar.",
+   "pista2": "«Fly» es volar. Uno se arrastra y otro camina despacio."
   },
   {
    "id": "animales-6",
@@ -273,7 +278,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa quién ronronea en la casa.",
-   "explica": "El gato dice meow."
+   "explica": "El gato dice meow.",
+   "pista2": "El perro hace «woof» y la vaca hace «moo»."
   },
   {
    "id": "animales-7",
@@ -300,7 +306,7 @@
      "dibujoB": "🌳"
     }
    ],
-   "pista": "Escucha el nombre antes de unir.",
+   "pista": "Piensa dónde vive cada uno y qué le gusta comer.",
    "explica": "Cada animal tiene su nombre."
   },
   {

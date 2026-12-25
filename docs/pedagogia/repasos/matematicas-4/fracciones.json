@@ -109,7 +109,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta las comidas sobre el total.",
-   "explica": "3 de 8 porciones son 3/8."
+   "explica": "3 de 8 porciones son 3/8.",
+   "pista2": "El total va abajo, y la pizza tenía 8 porciones."
   },
   {
    "id": "fracc-2",
@@ -134,7 +135,8 @@
    ],
    "correcta": 0,
    "pista": "Divide los panes entre los niños.",
-   "explica": "3 panes entre 4 es 3/4."
+   "explica": "3 panes entre 4 es 3/4.",
+   "pista2": "Parte cada pan en 4. A cada niño le toca un pedazo de cada pan."
   },
   {
    "id": "fracc-3",
@@ -155,7 +157,8 @@
    ],
    "correcta": 2,
    "pista": "Pon primero quienes usan gorra.",
-   "explica": "3 con gorra por cada 5 niños."
+   "explica": "3 con gorra por cada 5 niños.",
+   "pista2": "El 5 es el total, y el total va de segundo."
   },
   {
    "id": "fracc-4",
@@ -175,7 +178,8 @@
    ],
    "correcta": 1,
    "pista": "Busca cuántos enteros caben ahí.",
-   "explica": "7/4 son 1 entero y 3/4."
+   "explica": "7/4 son 1 entero y 3/4.",
+   "pista2": "Con 4 cuartos armas un entero. ¿Cuántos cuartos te sobran?"
   },
   {
    "id": "fracc-5",

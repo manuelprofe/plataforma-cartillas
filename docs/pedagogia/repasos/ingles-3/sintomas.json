@@ -135,7 +135,8 @@
    ],
    "correcta": 0,
    "pista": "Se mide con un termómetro.",
-   "explica": "Fever es fiebre."
+   "explica": "Fever es fiebre.",
+   "pista2": "El cuerpo se pone caliente y la frente arde."
   },
   {
    "id": "sintomas-2",
@@ -164,7 +165,8 @@
    ],
    "correcta": 2,
    "pista": "Fíjate en la venda de arriba.",
-   "explica": "Headache es dolor de cabeza."
+   "explica": "Headache es dolor de cabeza.",
+   "pista2": "«Head» es la cabeza y «stomach» es la barriga."
   },
   {
    "id": "sintomas-3",
@@ -188,7 +190,8 @@
    ],
    "correcta": 1,
    "pista": "Es lo que suena en el pecho.",
-   "explica": "Cough es tos."
+   "explica": "Cough es tos.",
+   "pista2": "«Tired» es cansado y «sick» es enfermo."
   },
   {
    "id": "sintomas-4",
@@ -212,7 +215,8 @@
    ],
    "correcta": 0,
    "pista": "Los bostezos te delatan.",
-   "explica": "I am tired: estoy cansado."
+   "explica": "I am tired: estoy cansado.",
+   "pista2": "«Fever» es fiebre y «cough» es tos."
   },
   {
    "id": "sintomas-5",
@@ -296,7 +300,8 @@
    ],
    "correcta": 2,
    "pista": "Los zancudos nacen en agua quieta.",
-   "explica": "Sin agua quieta nacen menos zancudos."
+   "explica": "Sin agua quieta nacen menos zancudos.",
+   "pista2": "«Keep» es guardar y «feed» es alimentar. ¿Cuál las deja sin agua?"
   }
  ]
 }

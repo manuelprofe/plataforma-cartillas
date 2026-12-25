@@ -67,7 +67,8 @@
    ],
    "correcta": 2,
    "pista": "El primero va de lado.",
-   "explica": "El primer número corresponde a X."
+   "explica": "El primer número corresponde a X.",
+   "pista2": "El segundo número, el 2, es el que dice cuánto subes."
   },
   {
    "id": "esceno-2",
@@ -87,7 +88,8 @@
    ],
    "correcta": 0,
    "pista": "Primero horizontal y luego vertical.",
-   "explica": "Se escribe (X, Y): tres, uno."
+   "explica": "Se escribe (X, Y): tres, uno.",
+   "pista2": "El 3 va primero, porque es lo que avanzas de lado."
   },
   {
    "id": "esceno-3",
@@ -111,7 +113,8 @@
    ],
    "correcta": 1,
    "pista": "Resta los primeros números.",
-   "explica": "5 menos 1 son 4."
+   "explica": "5 menos 1 son 4.",
+   "pista2": "Cuenta los pasos desde 1 hasta 5: el 1 no se cuenta."
   },
   {
    "id": "esceno-4",
@@ -131,7 +134,8 @@
    ],
    "correcta": 2,
    "pista": "Compara número por número.",
-   "explica": "X sigue en 2 y cambia Y."
+   "explica": "X sigue en 2 y cambia Y.",
+   "pista2": "El primer número sigue siendo 2. ¿Cuál cambió?"
   },
   {
    "id": "esceno-5",

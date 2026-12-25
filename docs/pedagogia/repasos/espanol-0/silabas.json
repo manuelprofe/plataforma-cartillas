@@ -105,7 +105,8 @@
    ],
    "correcta": 0,
    "pista": "Aplaude cada palabra y busca la corta.",
-   "explica": "Sol se dice con una sola palma."
+   "explica": "Sol se dice con una sola palma.",
+   "pista2": "Pelota tiene tres palmas: pe-lo-ta. Busca la que se dice de un golpe."
   },
   {
    "id": "silabas-2",
@@ -138,7 +139,8 @@
    ],
    "correcta": 1,
    "pista": "Aplaude despacio cada nombre y cuenta.",
-   "explica": "Ga-to se parte en dos palmas."
+   "explica": "Ga-to se parte en dos palmas.",
+   "pista2": "Pan tiene una sola palma y elefante tiene cuatro."
   },
   {
    "id": "silabas-3",
@@ -174,7 +176,8 @@
    ],
    "correcta": 1,
    "pista": "Di la palabra despacio y aplaude.",
-   "explica": "Ca-sa tiene dos palmas al decirla."
+   "explica": "Ca-sa tiene dos palmas al decirla.",
+   "pista2": "Dilo así: ca-sa. Levanta un dedo por cada parte."
   },
   {
    "id": "silabas-4",
@@ -208,7 +211,8 @@
    ],
    "correcta": 2,
    "pista": "Da una palma por cada partecita.",
-   "explica": "Co-ne-jo se dice con tres palmas."
+   "explica": "Co-ne-jo se dice con tres palmas.",
+   "pista2": "Flor tiene una palma y luna tiene dos: lu-na."
   },
   {
    "id": "silabas-5",
@@ -237,7 +241,8 @@
    ],
    "correcta": 2,
    "pista": "No mires su tamaño: cuenta las palmas.",
-   "explica": "Ma-ri-po-sa suena con cuatro palmas."
+   "explica": "Ma-ri-po-sa suena con cuatro palmas.",
+   "pista2": "Tren tiene una palma y pato tiene dos: pa-to."
   },
   {
    "id": "silabas-6",
@@ -303,7 +308,8 @@
    ],
    "correcta": 2,
    "pista": "Aplaude despacio cada sonido de la palabra.",
-   "explica": "E-le-fan-te suena con cuatro palmas."
+   "explica": "E-le-fan-te suena con cuatro palmas.",
+   "pista2": "Dilo así: e-le-fan-te. Levanta un dedo por cada parte."
   },
   {
    "id": "silabas-8",

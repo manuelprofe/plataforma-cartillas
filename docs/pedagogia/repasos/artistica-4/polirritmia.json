@@ -65,7 +65,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el primer número de ambas tablas.",
-   "explica": "Seis está en la del 2 y 3."
+   "explica": "Seis está en la del 2 y 3.",
+   "pista2": "Tabla del 2: 2, 4… Tabla del 3: 3… Sigue hasta que coincidan."
   },
   {
    "id": "polirr-2",
@@ -85,7 +86,8 @@
    ],
    "correcta": 1,
    "pista": "Suma lo que da cada mano.",
-   "explica": "Dos golpes más tres son cinco."
+   "explica": "Dos golpes más tres son cinco.",
+   "pista2": "Una mano da 2 golpes y la otra da 3."
   },
   {
    "id": "polirr-3",
@@ -106,7 +108,8 @@
    ],
    "correcta": 2,
    "pista": "Las dos manos no esperan turno.",
-   "explica": "Las capas suenan a la vez."
+   "explica": "Las capas suenan a la vez.",
+   "pista2": "No suena uno después del otro: suenan juntos."
   },
   {
    "id": "polirr-4",
@@ -126,7 +129,8 @@
    ],
    "correcta": 0,
    "pista": "Ambas manos arrancan juntas.",
-   "explica": "Solo el primer golpe suena junto."
+   "explica": "Solo el primer golpe suena junto.",
+   "pista2": "Después de arrancar, cada mano lleva su propio paso."
   },
   {
    "id": "polirr-5",

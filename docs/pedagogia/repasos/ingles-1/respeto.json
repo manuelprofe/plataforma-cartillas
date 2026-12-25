@@ -91,7 +91,8 @@
    ],
    "correcta": 2,
    "pista": "Dos personas disfrutan la misma cosa.",
-   "explica": "Share es compartir."
+   "explica": "Share es compartir.",
+   "pista2": "«Sleep» es dormir y «run» es correr."
   },
   {
    "id": "respeto-2",
@@ -120,7 +121,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en algo muy gracioso.",
-   "explica": "Laugh es reírse."
+   "explica": "Laugh es reírse.",
+   "pista2": "«Cry» es llorar. ¿Cuál es lo contrario?"
   },
   {
    "id": "respeto-3",
@@ -145,7 +147,8 @@
    ],
    "correcta": 0,
    "pista": "La carita muestra que es rico.",
-   "explica": "I like significa me gusta."
+   "explica": "I like significa me gusta.",
+   "pista2": "«Don't» dice que no y «help» es ayudar."
   },
   {
    "id": "respeto-4",
@@ -170,7 +173,8 @@
    ],
    "correcta": 2,
    "pista": "La carita no está contenta.",
-   "explica": "I don't like significa no me gusta."
+   "explica": "I don't like significa no me gusta.",
+   "pista2": "«Don't» quiere decir que no."
   },
   {
    "id": "respeto-5",
@@ -251,7 +255,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué haría alguien generoso.",
-   "explica": "Compartir es ser amable."
+   "explica": "Compartir es ser amable.",
+   "pista2": "«Go away» es vete, y «laugh at you» es burlarse de ti."
   }
  ]
 }

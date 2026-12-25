@@ -110,7 +110,8 @@
      ]
     }
    ],
-   "correcta": 0
+   "correcta": 0,
+   "pista2": "Es delgado, de madera, y le sacas punta."
   },
   {
    "id": "esc2",
@@ -140,7 +141,8 @@
      ]
     }
    ],
-   "correcta": 1
+   "correcta": 1,
+   "pista2": "Se la das a tus amigos para que vengan a celebrar."
   },
   {
    "id": "esc3",
@@ -170,7 +172,8 @@
      ]
     }
    ],
-   "correcta": 2
+   "correcta": 2,
+   "pista2": "Escribes una cosa debajo de otra: pan, leche y huevos."
   },
   {
    "id": "esc4",
@@ -199,7 +202,8 @@
      ]
     }
    ],
-   "correcta": 0
+   "correcta": 0,
+   "pista2": "La metes en un sobre y el correo se la lleva."
   },
   {
    "id": "esc5",
@@ -260,7 +264,8 @@
      ]
     }
    ],
-   "correcta": 1
+   "correcta": 1,
+   "pista2": "Es la palabra con la que todos te llaman."
   },
   {
    "id": "esc7",
@@ -292,7 +297,8 @@
      ]
     }
    ],
-   "correcta": 2
+   "correcta": 2,
+   "pista2": "Si escondes la hoja, nadie conoce tu cuento. ¿Cómo lo oyen todos?"
   },
   {
    "id": "esc8",

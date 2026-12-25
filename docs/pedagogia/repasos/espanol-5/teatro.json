@@ -134,7 +134,8 @@
    ],
    "correcta": 0,
    "pista": "Busca las palabras del personaje, fuera del paréntesis.",
-   "explica": "Solo el diálogo se dice en voz alta al actuar."
+   "explica": "Solo el diálogo se dice en voz alta al actuar.",
+   "pista2": "El nombre dice quién habla, y el paréntesis dice cómo lo hace."
   },
   {
    "id": "tea3",
@@ -159,7 +160,8 @@
    ],
    "correcta": 1,
    "pista": "Lee lo que indica el texto entre paréntesis.",
-   "explica": "La acotación pide usar voz temblorosa y gesto de susto."
+   "explica": "La acotación pide usar voz temblorosa y gesto de susto.",
+   "pista2": "¿Cómo hablas tú cuando algo te da miedo?"
   },
   {
    "id": "tea4",
@@ -205,7 +207,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa qué gesto combina con celebrar un premio.",
-   "explica": "La acotación entre paréntesis debe coincidir con la emoción."
+   "explica": "La acotación entre paréntesis debe coincidir con la emoción.",
+   "pista2": "Con una buena noticia nadie llora ni bosteza."
   },
   {
    "id": "tea6",
@@ -274,7 +277,8 @@
    ],
    "correcta": 1,
    "pista": "Recuerda si los paréntesis se dicen o se hacen.",
-   "explica": "La acotación nunca se lee; se representa con gestos."
+   "explica": "La acotación nunca se lee; se representa con gestos.",
+   "pista2": "Lo del paréntesis no lo oye el público. ¿Cómo sabe que está enojada?"
   }
  ]
 }

@@ -124,7 +124,8 @@
    ],
    "correcta": 1,
    "pista": "Dice qué se celebra, cuándo y dónde es.",
-   "explica": "La invitación avisa a tus amigos sobre la fiesta."
+   "explica": "La invitación avisa a tus amigos sobre la fiesta.",
+   "pista2": "La lista es para las compras y el cuento es para leer."
   },
   {
    "id": "inv-2",
@@ -156,7 +157,8 @@
    ],
    "correcta": 0,
    "pista": "Anotas uno debajo de otro: pan, leche, arroz.",
-   "explica": "La lista ayuda a recordar lo que necesitas comprar."
+   "explica": "La lista ayuda a recordar lo que necesitas comprar.",
+   "pista2": "La tarjeta se regala y la canción se canta."
   },
   {
    "id": "inv-3",
@@ -194,7 +196,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el dato que dice el día y mes.",
-   "explica": "Ocho de mayo dice cuándo será la fiesta."
+   "explica": "Ocho de mayo dice cuándo será la fiesta.",
+   "pista2": "Tiene un número y el nombre de un mes."
   },
   {
    "id": "inv-5",
@@ -236,7 +239,8 @@
    ],
    "correcta": 1,
    "pista": "Escribe la palabra que dice quién envía la tarjeta.",
-   "explica": "De indica el nombre de quien escribe la tarjeta."
+   "explica": "De indica el nombre de quien escribe la tarjeta.",
+   "pista2": "«Para» dice quién la recibe. ¿Qué palabra corta dice quién la envía?"
   },
   {
    "id": "inv-7",

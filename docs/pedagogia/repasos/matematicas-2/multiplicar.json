@@ -150,7 +150,8 @@
    ],
    "correcta": 1,
    "pista": "Suma cuatro tres veces: 4 + 4 + 4.",
-   "explica": "Tres grupos de 4 dan 12 manzanas."
+   "explica": "Tres grupos de 4 dan 12 manzanas.",
+   "pista2": "4 + 4 da 8. Falta sumar una canasta más."
   },
   {
    "id": "mul-3",
@@ -171,7 +172,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta cuántas veces se repite el dos.",
-   "explica": "El 2 se suma cinco veces: 5 × 2."
+   "explica": "El 2 se suma cinco veces: 5 × 2.",
+   "pista2": "El dos está escrito cinco veces."
   },
   {
    "id": "mul-4",
@@ -252,7 +254,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta de cinco en cinco tres veces.",
-   "explica": "3 filas de 5 son 3 × 5 = 15."
+   "explica": "3 filas de 5 son 3 × 5 = 15.",
+   "pista2": "5 + 5 da 10. Falta sumar una fila más."
   },
   {
    "id": "mul-8",
@@ -273,7 +276,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cómo acaba el resultado de dos por cinco.",
-   "explica": "Los resultados siempre terminan en 5 o en 0."
+   "explica": "Los resultados siempre terminan en 5 o en 0.",
+   "pista2": "Di la tabla: 5, 10, 15, 20… Mira el último número."
   }
  ]
 }

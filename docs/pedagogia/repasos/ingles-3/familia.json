@@ -119,7 +119,8 @@
    ],
    "correcta": 2,
    "pista": "Es el hombre adulto de la casa.",
-   "explica": "Father es padre."
+   "explica": "Father es padre.",
+   "pista2": "«Mother» es la mamá y «baby» es el bebé."
   },
   {
    "id": "familia-2",
@@ -148,7 +149,8 @@
    ],
    "correcta": 1,
    "pista": "Es el papá de tu mamá o papá.",
-   "explica": "Grandfather es abuelo."
+   "explica": "Grandfather es abuelo.",
+   "pista2": "«Brother» es el hermano. ¿Cuál es un señor mayor?"
   },
   {
    "id": "familia-3",
@@ -172,8 +174,9 @@
     }
    ],
    "correcta": 0,
-   "pista": "Es la palabra para «madre».",
-   "explica": "Mother es madre."
+   "pista": "Empieza con la misma letra que mamá.",
+   "explica": "Mother es madre.",
+   "pista2": "«Father» es el papá y «brother» es el hermano."
   },
   {
    "id": "familia-4",
@@ -197,7 +200,8 @@
    ],
    "correcta": 2,
    "pista": "Hablas de una niña de tu casa.",
-   "explica": "Sister es hermana."
+   "explica": "Sister es hermana.",
+   "pista2": "«Grandfather» es el abuelo y «house» es la casa."
   },
   {
    "id": "familia-5",
@@ -231,7 +235,7 @@
     "my",
     "family."
    ],
-   "pista": "Señala primero con «esta».",
+   "pista": "Comienza con la palabra para señalar algo cerca.",
    "explica": "This is my family."
   },
   {
@@ -280,7 +284,8 @@
    ],
    "correcta": 1,
    "pista": "La mamá de tu mamá, ¿quién es?",
-   "explica": "La mamá de mamá es la abuela."
+   "explica": "La mamá de mamá es la abuela.",
+   "pista2": "La hermana es una niña y el bebé apenas nació."
   }
  ]
 }

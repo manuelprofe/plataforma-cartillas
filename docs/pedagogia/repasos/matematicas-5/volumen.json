@@ -104,7 +104,8 @@
    ],
    "correcta": 0,
    "pista": "Multiplica el largo por el ancho.",
-   "explica": "5 por 3 son 15 cm²."
+   "explica": "5 por 3 son 15 cm².",
+   "pista2": "Son 3 filas de 5 cuadritos: 5 + 5 + 5."
   },
   {
    "id": "volum-2",
@@ -125,7 +126,8 @@
    ],
    "correcta": 1,
    "pista": "Suma los cuatro lados iguales.",
-   "explica": "5 por 4 lados son 20."
+   "explica": "5 por 4 lados son 20.",
+   "pista2": "5 + 5 da 10. Todavía faltan otros dos lados."
   },
   {
    "id": "volum-3",
@@ -146,7 +148,8 @@
    ],
    "correcta": 0,
    "pista": "Es la mitad de un rectángulo.",
-   "explica": "6 por 4 es 24; la mitad, 12."
+   "explica": "6 por 4 es 24; la mitad, 12.",
+   "pista2": "El rectángulo mide 6 × 4, que da 24. Pártelo en dos."
   },
   {
    "id": "volum-4",
@@ -167,7 +170,8 @@
    ],
    "correcta": 2,
    "pista": "Multiplica las tres medidas.",
-   "explica": "4 × 2 × 3 son 24."
+   "explica": "4 × 2 × 3 son 24.",
+   "pista2": "Cada piso tiene 4 × 2 cubitos, y hay 3 pisos."
   },
   {
    "id": "volum-5",

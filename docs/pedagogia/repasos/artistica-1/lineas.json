@@ -71,7 +71,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el que no tiene esquinas.",
-   "explica": "El arcoíris dibuja un arco suave."
+   "explica": "El arcoíris dibuja un arco suave.",
+   "pista2": "La regla y la caja tienen bordes derechos."
   },
   {
    "id": "lineas-2",
@@ -100,7 +101,8 @@
    ],
    "correcta": 2,
    "pista": "Sube y baja haciendo puntas.",
-   "explica": "El rayo cambia de dirección en puntas."
+   "explica": "El rayo cambia de dirección en puntas.",
+   "pista2": "El arco es curvo y la regla es derecha."
   },
   {
    "id": "lineas-3",
@@ -124,7 +126,8 @@
    ],
    "correcta": 0,
    "pista": "Mira si se dobla o va derecha.",
-   "explica": "La regla no se dobla nunca."
+   "explica": "La regla no se dobla nunca.",
+   "pista2": "Curva es como una media luna, y en zigzag tiene puntas."
   },
   {
    "id": "lineas-4",
@@ -169,7 +172,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en llenar la superficie.",
-   "explica": "Muchos puntos juntos forman textura."
+   "explica": "Muchos puntos juntos forman textura.",
+   "pista2": "Una raya o un círculo vacío se ven lisos."
   },
   {
    "id": "lineas-6",

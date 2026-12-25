@@ -148,7 +148,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en quién dice las palabras primero.",
-   "explica": "La profe habla y envía el mensaje."
+   "explica": "La profe habla y envía el mensaje.",
+   "pista2": "Juan escucha y el libro no habla. ¿Quién dice «guarda»?"
   },
   {
    "id": "com-3",
@@ -184,7 +185,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en quién recibe esas palabras.",
-   "explica": "Sofía escucha el mensaje que dice mamá."
+   "explica": "Sofía escucha el mensaje que dice mamá.",
+   "pista2": "Mamá habla y la comida espera. ¿A quién llaman por su nombre?"
   },
   {
    "id": "com-4",
@@ -209,7 +211,8 @@
    ],
    "correcta": 2,
    "pista": "Sirve para advertir un cuidado en el piso.",
-   "explica": "El cartel informa un peligro para avisar."
+   "explica": "El cartel informa un peligro para avisar.",
+   "pista2": "Nadie saluda con ese cartel. Lo ponen para que no te resbales."
   },
   {
    "id": "com-5",
@@ -256,7 +259,8 @@
    ],
    "correcta": 1,
    "pista": "Fíjate en el tono y a quién saluda.",
-   "explica": "La voz gruesa y el saludo muestran al abuelo."
+   "explica": "La voz gruesa y el saludo muestran al abuelo.",
+   "pista2": "El bebé no habla y la niña no tiene nietos."
   },
   {
    "id": "com-7",

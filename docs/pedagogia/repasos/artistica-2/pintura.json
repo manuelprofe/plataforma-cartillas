@@ -75,7 +75,8 @@
    ],
    "correcta": 1,
    "pista": "Haz primero la suma.",
-   "explica": "5 más 3 es 8, verde."
+   "explica": "5 más 3 es 8, verde.",
+   "pista2": "5 + 3 da 8. Busca qué color tiene el 8."
   },
   {
    "id": "pintur-2",
@@ -95,7 +96,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta hacia atrás desde diez.",
-   "explica": "Diez menos cuatro son seis."
+   "explica": "Diez menos cuatro son seis.",
+   "pista2": "Levanta diez dedos y baja cuatro. ¿Cuántos quedan?"
   },
   {
    "id": "pintur-3",
@@ -119,7 +121,8 @@
    ],
    "correcta": 0,
    "pista": "Completa primero hasta diez.",
-   "explica": "7 más 8 son 15."
+   "explica": "7 más 8 son 15.",
+   "pista2": "7 y 3 son 10. De los 8 quedan 5 por sumar."
   },
   {
    "id": "pintur-4",
@@ -139,7 +142,8 @@
    ],
    "correcta": 1,
    "pista": "La línea marca dónde parar.",
-   "explica": "El borde separa un color del otro."
+   "explica": "El borde separa un color del otro.",
+   "pista2": "Si pintas encima de todo, la figura ya no se ve."
   },
   {
    "id": "pintur-5",
@@ -163,7 +167,7 @@
      "b": "16"
     }
    ],
-   "pista": "Haz cada cuenta con calma.",
+   "pista": "Primero llega hasta diez y después suma lo que falta.",
    "explica": "Cada operación tiene un solo resultado."
   },
   {

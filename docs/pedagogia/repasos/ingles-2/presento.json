@@ -100,7 +100,8 @@
    ],
    "correcta": 0,
    "pista": "Explica la clase en el tablero.",
-   "explica": "Teacher es profesor."
+   "explica": "Teacher es profesor.",
+   "pista2": "La tarea se hace y el colegio es un edificio."
   },
   {
    "id": "presento-2",
@@ -129,7 +130,8 @@
    ],
    "correcta": 2,
    "pista": "Es el edificio donde aprendes.",
-   "explica": "School es colegio."
+   "explica": "School es colegio.",
+   "pista2": "En el hospital curan y en la casa vives."
   },
   {
    "id": "presento-3",
@@ -152,8 +154,9 @@
     }
    ],
    "correcta": 1,
-   "pista": "Es la palabra para «nombre».",
-   "explica": "My name is significa me llamo."
+   "pista": "Se parece mucho a como se dice en español.",
+   "explica": "My name is significa me llamo.",
+   "pista2": "El colegio y la tarea no se llaman Ana."
   },
   {
    "id": "presento-4",
@@ -177,7 +180,8 @@
    ],
    "correcta": 0,
    "pista": "Indica el lugar de origen.",
-   "explica": "I am from significa soy de."
+   "explica": "I am from significa soy de.",
+   "pista2": "«On» es encima, y «in love» es estar enamorado."
   },
   {
    "id": "presento-5",
@@ -260,7 +264,8 @@
    ],
    "correcta": 2,
    "pista": "La pregunta pide un lugar.",
-   "explica": "Where pregunta por el lugar."
+   "explica": "Where pregunta por el lugar.",
+   "pista2": "Una respuesta dice tu nombre y otra dice tu edad."
   }
  ]
 }

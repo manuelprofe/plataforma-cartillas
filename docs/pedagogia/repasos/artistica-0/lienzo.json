@@ -79,8 +79,9 @@
     }
    ],
    "correcta": 1,
-   "pista": "El sol es redondo.",
-   "explica": "El círculo es redondo como el sol."
+   "pista": "Dibuja el sol en el aire. ¿Tiene puntas?",
+   "explica": "El círculo es redondo como el sol.",
+   "pista2": "El cuadrado y el triángulo tienen puntas."
   },
   {
    "id": "lienzo-2",
@@ -109,7 +110,8 @@
    ],
    "correcta": 2,
    "pista": "Es un lugar para cuidarlos.",
-   "explica": "El portafolio guarda y cuida tus trabajos."
+   "explica": "El portafolio guarda y cuida tus trabajos.",
+   "pista2": "En la caneca va la basura, y en el plato, la comida."
   },
   {
    "id": "lienzo-3",
@@ -141,7 +143,8 @@
    ],
    "correcta": 0,
    "pista": "La copa termina en punta.",
-   "explica": "El triángulo tiene una punta arriba."
+   "explica": "El triángulo tiene una punta arriba.",
+   "pista2": "Es angosta arriba y ancha abajo, como un pedazo de pizza."
   },
   {
    "id": "lienzo-4",
@@ -174,7 +177,8 @@
    ],
    "correcta": 1,
    "pista": "El mural se hace en equipo.",
-   "explica": "En el mural colectivo participan varios."
+   "explica": "En el mural colectivo participan varios.",
+   "pista2": "Dormir y comer se hacen sin pinceles. ¿Dónde hay un equipo?"
   },
   {
    "id": "lienzo-5",
@@ -235,7 +239,8 @@
    ],
    "correcta": 2,
    "pista": "Mira la forma y luego cuenta.",
-   "explica": "Hay exactamente dos figuras redondas."
+   "explica": "Hay exactamente dos figuras redondas.",
+   "pista2": "En uno hay puntas y en otro hay tres. ¿Cuál queda?"
   },
   {
    "id": "lienzo-7",
@@ -265,7 +270,8 @@
    ],
    "correcta": 0,
    "pista": "Todos deben poder mirarlas.",
-   "explica": "En la galería las obras se exhiben."
+   "explica": "En la galería las obras se exhiben.",
+   "pista2": "En el morral y bajo la cama nadie las ve."
   },
   {
    "id": "lienzo-8",

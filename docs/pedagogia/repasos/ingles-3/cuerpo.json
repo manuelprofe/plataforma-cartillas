@@ -126,7 +126,8 @@
    ],
    "correcta": 1,
    "pista": "Sirven para escuchar música.",
-   "explica": "Ears son las orejas."
+   "explica": "Ears son las orejas.",
+   "pista2": "Con los ojos miras y con los dientes masticas."
   },
   {
    "id": "cuerpo-2",
@@ -155,7 +156,8 @@
    ],
    "correcta": 0,
    "pista": "Ahí te pones el zapato.",
-   "explica": "Foot es el pie."
+   "explica": "Foot es el pie.",
+   "pista2": "La mano y el brazo están arriba. ¿Cuál pisa el suelo?"
   },
   {
    "id": "cuerpo-3",
@@ -179,7 +181,8 @@
    ],
    "correcta": 2,
    "pista": "Está en la mitad de la cara.",
-   "explica": "Nose es la nariz."
+   "explica": "Nose es la nariz.",
+   "pista2": "Con «ears» oyes y con «foot» caminas."
   },
   {
    "id": "cuerpo-4",
@@ -203,7 +206,8 @@
    ],
    "correcta": 1,
    "pista": "Son blancos y están en la boca.",
-   "explica": "Teeth son los dientes."
+   "explica": "Teeth son los dientes.",
+   "pista2": "«Eyes» son los ojos y «legs» son las piernas."
   },
   {
    "id": "cuerpo-5",
@@ -283,7 +287,8 @@
    ],
    "correcta": 0,
    "pista": "Recuerda qué parte es y úsala.",
-   "explica": "Con la boca, mouth, comes y hablas."
+   "explica": "Con la boca, mouth, comes y hablas.",
+   "pista2": "«Mouth» es la boca. «Hear» es oír y «see» es ver."
   }
  ]
 }

@@ -158,7 +158,8 @@
    ],
    "correcta": 1,
    "pista": "Escucha el sonido final de cada palabra.",
-   "explica": "Canción y corazón terminan con el mismo sonido."
+   "explica": "Canción y corazón terminan con el mismo sonido.",
+   "pista2": "Canción termina en «ón». ¿Cuál otra palabra termina en «ón»?"
   },
   {
    "id": "poe-3",
@@ -182,7 +183,8 @@
    ],
    "correcta": 2,
    "pista": "Busca un animal que termine como gato.",
-   "explica": "Gato y pato riman porque terminan en ato."
+   "explica": "Gato y pato riman porque terminan en ato.",
+   "pista2": "Gato termina en «ato». Conejo termina en «ejo» y perro, en «erro»."
   },
   {
    "id": "poe-4",
@@ -250,7 +252,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en cómo se acomodan los versos.",
-   "explica": "Las palabras del caligrama dibujan el objeto elegido."
+   "explica": "Las palabras del caligrama dibujan el objeto elegido.",
+   "pista2": "En un caligrama, las palabras hacen la figura de lo que nombran."
   },
   {
    "id": "poe-7",
@@ -293,7 +296,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa cómo suena tu voz cuando estás feliz.",
-   "explica": "La alegría se declama con ritmo rápido y energía."
+   "explica": "La alegría se declama con ritmo rápido y energía.",
+   "pista2": "Nadie baila con miedo ni medio dormido."
   }
  ]
 }

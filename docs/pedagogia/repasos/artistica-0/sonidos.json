@@ -73,7 +73,8 @@
    ],
    "correcta": 0,
    "pista": "Es redondo y suena pum pum.",
-   "explica": "La tambora se golpea para que suene."
+   "explica": "La tambora se golpea para que suene.",
+   "pista2": "La trompeta se sopla y la guitarra tiene cuerdas."
   },
   {
    "id": "sonido-2",
@@ -102,7 +103,8 @@
    ],
    "correcta": 1,
    "pista": "Busca quien no quiere ruido.",
-   "explica": "El dedo en la boca pide callar."
+   "explica": "El dedo en la boca pide callar.",
+   "pista2": "Uno se ríe y otro habla. ¿Quién hace «shhh»?"
   },
   {
    "id": "sonido-3",
@@ -131,7 +133,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa cuál te haría tapar las orejas.",
-   "explica": "El trueno es un ruido muy fuerte."
+   "explica": "El trueno es un ruido muy fuerte.",
+   "pista2": "La pluma y la mariposa casi no suenan."
   },
   {
    "id": "sonido-4",
@@ -160,7 +163,8 @@
    ],
    "correcta": 0,
    "pista": "Casi no se puede oír.",
-   "explica": "La mariposa vuela casi sin ruido."
+   "explica": "La mariposa vuela casi sin ruido.",
+   "pista2": "El tambor y la trompeta suenan duro."
   },
   {
    "id": "sonido-5",
@@ -223,7 +227,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta las manos una por una.",
-   "explica": "Hay tres palmadas, una tras otra."
+   "explica": "Hay tres palmadas, una tras otra.",
+   "pista2": "Cuenta: uno, dos, tres. Ahí debes parar."
   },
   {
    "id": "sonido-7",
@@ -252,7 +257,8 @@
    ],
    "correcta": 2,
    "pista": "Tápalas y todo se oye bajito.",
-   "explica": "Con las orejas escuchamos."
+   "explica": "Con las orejas escuchamos.",
+   "pista2": "Con los ojos miras y con los pies caminas."
   },
   {
    "id": "sonido-8",

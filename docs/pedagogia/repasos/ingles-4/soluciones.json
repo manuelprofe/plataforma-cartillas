@@ -111,7 +111,8 @@
    ],
    "correcta": 2,
    "pista": "La cara muestra inquietud.",
-   "explica": "Worried es preocupado."
+   "explica": "Worried es preocupado.",
+   "pista2": "«Hopeful» es con esperanza y «scared» es con miedo."
   },
   {
    "id": "soluciones-2",
@@ -140,7 +141,8 @@
    ],
    "correcta": 1,
    "pista": "Se cruzan los dedos deseando algo bueno.",
-   "explica": "Hopeful es esperanzado."
+   "explica": "Hopeful es esperanzado.",
+   "pista2": "«Disappointed» es desilusionado y «worried» es preocupado."
   },
   {
    "id": "soluciones-3",
@@ -163,8 +165,9 @@
     }
    ],
    "correcta": 0,
-   "pista": "Es una forma de decir «hagamos algo».",
-   "explica": "Let's propone hacer algo juntos."
+   "pista": "Es una invitación para hacerlo entre todos.",
+   "explica": "Let's propone hacer algo juntos.",
+   "pista2": "«Don't» y «never» dicen que no lo hagas."
   },
   {
    "id": "soluciones-4",
@@ -189,7 +192,8 @@
    ],
    "correcta": 2,
    "pista": "La palabra termina en «er».",
-   "explica": "Bigger than significa más grande que."
+   "explica": "Bigger than significa más grande que.",
+   "pista2": "«Cleaner» es más limpio, y a «big» le falta algo para comparar."
   },
   {
    "id": "soluciones-5",
@@ -272,7 +276,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la propuesta que arregla el problema.",
-   "explica": "Recoger la basura limpia el parque."
+   "explica": "Recoger la basura limpia el parque.",
+   "pista2": "«Throw» es botar y «cut» es cortar."
   }
  ]
 }

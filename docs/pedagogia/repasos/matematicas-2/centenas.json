@@ -143,7 +143,8 @@
    ],
    "correcta": 1,
    "pista": "Escribe primero las centenas y al final unidades.",
-   "explica": "400 más 20 más 5 forman 425."
+   "explica": "400 más 20 más 5 forman 425.",
+   "pista2": "4 centenas son 400 y 2 decenas son 20. Faltan las unidades."
   },
   {
    "id": "cen-3",
@@ -167,7 +168,8 @@
    ],
    "correcta": 1,
    "pista": "Suma una centena más al número trescientos.",
-   "explica": "Al sumar 100 a 300 llegas a 400."
+   "explica": "Al sumar 100 a 300 llegas a 400.",
+   "pista2": "Todos los números de la serie terminan en dos ceros."
   },
   {
    "id": "cen-4",
@@ -243,7 +245,8 @@
    ],
    "correcta": 0,
    "pista": "Todos tienen cinco centenas; compara ahora las decenas.",
-   "explica": "584 tiene 8 decenas, más que 4 decenas."
+   "explica": "584 tiene 8 decenas, más que 4 decenas.",
+   "pista2": "548 y 542 tienen 4 decenas. ¿Cuál tiene más?"
   },
   {
    "id": "cen-8",
@@ -267,7 +270,8 @@
    ],
    "correcta": 2,
    "pista": "Suma cinco al número setenta para avanzar.",
-   "explica": "Al sumar 5 a 70 obtienes 75."
+   "explica": "Al sumar 5 a 70 obtienes 75.",
+   "pista2": "Todos los números terminan en 0 o en 5, y va después de 70."
   }
  ]
 }

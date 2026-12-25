@@ -98,7 +98,8 @@
    ],
    "correcta": 0,
    "pista": "Es redondo y se patea.",
-   "explica": "Ball es el balón."
+   "explica": "Ball es el balón.",
+   "pista2": "Rebota cuando cae al piso."
   },
   {
    "id": "juguetes-2",
@@ -127,7 +128,8 @@
    ],
    "correcta": 2,
    "pista": "Es un juguete con cara.",
-   "explica": "Doll es la muñeca."
+   "explica": "Doll es la muñeca.",
+   "pista2": "La peinas y le cambias la ropa."
   },
   {
    "id": "juguetes-3",
@@ -156,7 +158,8 @@
    ],
    "correcta": 1,
    "pista": "Tiene dos ruedas y pedales.",
-   "explica": "Bike es la bicicleta."
+   "explica": "Bike es la bicicleta.",
+   "pista2": "Te subes y mueves los pies para avanzar."
   },
   {
    "id": "juguetes-4",
@@ -185,7 +188,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene cuatro ruedas y un timón.",
-   "explica": "Car es el carro."
+   "explica": "Car es el carro.",
+   "pista2": "Va por la calle y lleva a la familia sentada."
   },
   {
    "id": "juguetes-5",
@@ -214,7 +218,8 @@
    ],
    "correcta": 2,
    "pista": "Mueve las piernas muy rápido.",
-   "explica": "Run es correr."
+   "explica": "Run es correr.",
+   "pista2": "Es más rápido que caminar, como en una carrera."
   },
   {
    "id": "juguetes-6",
@@ -243,7 +248,8 @@
    ],
    "correcta": 1,
    "pista": "Los pies dejan el piso.",
-   "explica": "Jump es saltar."
+   "explica": "Jump es saltar.",
+   "pista2": "Es lo que hace el sapo, y tú también con la cuerda."
   },
   {
    "id": "juguetes-7",
@@ -270,7 +276,7 @@
      "dibujoB": "🛣"
     }
    ],
-   "pista": "Escucha cada nombre con calma.",
+   "pista": "Piensa con qué se patea y por dónde se rueda.",
    "explica": "Cada juguete tiene su nombre."
   },
   {
@@ -304,7 +310,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en niños divirtiéndose juntos.",
-   "explica": "Play es jugar."
+   "explica": "Play es jugar.",
+   "pista2": "No es dormir ni comer: es lo que haces en el recreo."
   }
  ]
 }

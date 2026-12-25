@@ -127,7 +127,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en algo con rayitas y números.",
-   "explica": "La regla marca los centímetros."
+   "explica": "La regla marca los centímetros.",
+   "pista2": "La balanza mide el peso y el reloj mide el tiempo."
   },
   {
    "id": "medir-2",
@@ -148,7 +149,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en lo que se sirve en vaso.",
-   "explica": "Los líquidos se miden en litros."
+   "explica": "Los líquidos se miden en litros.",
+   "pista2": "Los metros miden el largo y los kilogramos miden el peso."
   },
   {
    "id": "medir-3",
@@ -188,7 +190,8 @@
    ],
    "correcta": 1,
    "pista": "La aguja larga está abajo, en el seis.",
-   "explica": "Son las tres y treinta minutos."
+   "explica": "Son las tres y treinta minutos.",
+   "pista2": "Ya pasaron las tres y todavía no son las cuatro."
   },
   {
    "id": "medir-5",
@@ -213,7 +216,8 @@
    ],
    "correcta": 0,
    "pista": "Quita el precio a lo que pagas.",
-   "explica": "1.000 menos 600 son 400 pesos."
+   "explica": "1.000 menos 600 son 400 pesos.",
+   "pista2": "Empieza en 600 y cuenta de cien en cien hasta 1.000."
   },
   {
    "id": "medir-6",

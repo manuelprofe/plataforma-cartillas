@@ -72,7 +72,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el color del sol.",
-   "explica": "El banano maduro es amarillo."
+   "explica": "El banano maduro es amarillo.",
+   "pista2": "La fresa es roja y las uvas son moradas."
   },
   {
    "id": "colore-2",
@@ -101,7 +102,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en el color de la fresa.",
-   "explica": "Esta manzana es roja."
+   "explica": "Esta manzana es roja.",
+   "pista2": "La hoja es verde y el limón es amarillo."
   },
   {
    "id": "colore-3",
@@ -130,7 +132,8 @@
    ],
    "correcta": 0,
    "pista": "Es del color del cielo despejado.",
-   "explica": "Ese círculo tiene el color del cielo."
+   "explica": "Ese círculo tiene el color del cielo.",
+   "pista2": "Uno es del color de la fresa y otro es del color del sol."
   },
   {
    "id": "colore-4",
@@ -162,7 +165,8 @@
    ],
    "correcta": 1,
    "pista": "Fíjate en el color del tomate.",
-   "explica": "La fresa y el tomate son rojos."
+   "explica": "La fresa y el tomate son rojos.",
+   "pista2": "El banano es amarillo y el brócoli es verde."
   },
   {
    "id": "colore-5",
@@ -223,7 +227,8 @@
    ],
    "correcta": 2,
    "pista": "Es el color de las hojas.",
-   "explica": "Amarillo con azul forman verde."
+   "explica": "Amarillo con azul forman verde.",
+   "pista2": "También es el color del pasto y del loro."
   },
   {
    "id": "colore-7",
@@ -256,7 +261,8 @@
    ],
    "correcta": 0,
    "pista": "Es el color de la zanahoria.",
-   "explica": "Rojo con amarillo forman naranja."
+   "explica": "Rojo con amarillo forman naranja.",
+   "pista2": "También es el nombre de una fruta con la que haces jugo."
   },
   {
    "id": "colore-8",

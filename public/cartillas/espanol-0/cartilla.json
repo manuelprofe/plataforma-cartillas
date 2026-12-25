@@ -28,7 +28,8 @@
        "es": "hola",
        "icono": "iconos/1f44b.svg",
        "frase": "¡Hola! Así saludo al llegar.",
-       "en": "hola"
+       "en": "hola",
+       "pista": "Se dice al llegar, con la mano levantada."
       }
      ],
      "x": 619,
@@ -86,7 +87,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Sí! Pío, el pollito."
+        "bien": "¡Sí! Pío, el pollito.",
+        "pistas": [
+         "Llamó muy fuerte: ¡pío, pío!",
+         "Su mamá es una gallina."
+        ]
        },
        {
         "tipo": "elegir",
@@ -106,7 +111,11 @@
          }
         ],
         "correcta": 2,
-        "bien": "¡Una mariposa!"
+        "bien": "¡Una mariposa!",
+        "pistas": [
+         "Iba volando por el jardín.",
+         "Tiene alas de colores y se posa en las flores."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -136,7 +145,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Feliz! Por eso se abrazaron."
+        "bien": "¡Feliz! Por eso se abrazaron.",
+        "pistas": [
+         "Piensa en la cara que pones cuando te abrazan.",
+         "Ya no estaba solo ni tenía miedo."
+        ]
        }
       ]
      }
@@ -151,7 +164,8 @@
        "es": "hola",
        "icono": "iconos/1f44b.svg",
        "frase": "¡Hola! Así saludo al llegar.",
-       "en": "hola"
+       "en": "hola",
+       "pista": "Se dice al llegar, con la mano levantada."
       },
       {
        "es": "adiós",
@@ -162,7 +176,8 @@
         "chao",
         "chau"
        ],
-       "en": "adiós"
+       "en": "adiós",
+       "pista": "Se dice al irse, moviendo la mano."
       },
       {
        "es": "buenos días",
@@ -172,19 +187,22 @@
         "buen día",
         "buenos dias"
        ],
-       "en": "buenos días"
+       "en": "buenos días",
+       "pista": "Se dice temprano, cuando sale el sol."
       },
       {
        "es": "buenas noches",
        "icono": "iconos/buenas-noches.svg",
        "frase": "Buenas noches: así me despido antes de dormir.",
-       "en": "buenas noches"
+       "en": "buenas noches",
+       "pista": "Se dice antes de ir a dormir."
       },
       {
        "es": "gracias",
        "icono": "iconos/1f64f.svg",
        "frase": "Gracias: así digo cuando me ayudan.",
-       "en": "gracias"
+       "en": "gracias",
+       "pista": "Se dice cuando alguien te ayuda."
       }
      ],
      "x": 768,
@@ -212,7 +230,8 @@
        "es": "hola",
        "icono": "iconos/1f44b.svg",
        "frase": "¡Hola! Así saludo al llegar.",
-       "en": "hola"
+       "en": "hola",
+       "pista": "Se dice al llegar, con la mano levantada."
       },
       {
        "es": "adiós",
@@ -223,7 +242,8 @@
         "chao",
         "chau"
        ],
-       "en": "adiós"
+       "en": "adiós",
+       "pista": "Se dice al irse, moviendo la mano."
       },
       {
        "es": "buenos días",
@@ -233,13 +253,15 @@
         "buen día",
         "buenos dias"
        ],
-       "en": "buenos días"
+       "en": "buenos días",
+       "pista": "Se dice temprano, cuando sale el sol."
       },
       {
        "es": "gracias",
        "icono": "iconos/1f64f.svg",
        "frase": "Gracias: así digo cuando me ayudan.",
-       "en": "gracias"
+       "en": "gracias",
+       "pista": "Se dice cuando alguien te ayuda."
       }
      ],
      "x": 917,
@@ -276,7 +298,8 @@
         "wow wow",
         "wow"
        ],
-       "en": "guau guau"
+       "en": "guau guau",
+       "pista": "Es un animal que mueve la cola y cuida la casa."
       },
       {
        "es": "miau",
@@ -286,7 +309,8 @@
         "miau miau",
         "mia"
        ],
-       "en": "miau"
+       "en": "miau",
+       "pista": "Es un animal con bigotes al que le gusta la leche."
       },
       {
        "es": "muu",
@@ -296,7 +320,8 @@
         "mu",
         "muuu"
        ],
-       "en": "muu"
+       "en": "muu",
+       "pista": "Es un animal grande que nos da leche."
       },
       {
        "es": "cuac cuac",
@@ -307,7 +332,8 @@
         "cuá cuá",
         "quack"
        ],
-       "en": "cuac cuac"
+       "en": "cuac cuac",
+       "pista": "Es un ave que nada en la laguna."
       },
       {
        "es": "pío pío",
@@ -317,7 +343,8 @@
         "pio pio",
         "pío"
        ],
-       "en": "pío pío"
+       "en": "pío pío",
+       "pista": "Es amarillo y salió de un huevo."
       },
       {
        "es": "quiquiriquí",
@@ -327,7 +354,8 @@
         "quiquiriqui",
         "kikiriki"
        ],
-       "en": "quiquiriquí"
+       "en": "quiquiriquí",
+       "pista": "Nos despierta en la finca y tiene cresta."
       }
      ],
      "x": 527,
@@ -359,7 +387,8 @@
         "wow wow",
         "wow"
        ],
-       "en": "guau guau"
+       "en": "guau guau",
+       "pista": "Es un animal que mueve la cola y cuida la casa."
       },
       {
        "es": "miau",
@@ -369,7 +398,8 @@
         "miau miau",
         "mia"
        ],
-       "en": "miau"
+       "en": "miau",
+       "pista": "Es un animal con bigotes al que le gusta la leche."
       }
      ],
      "x": 734,
@@ -428,7 +458,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡El grillo! Cri, cri."
+        "bien": "¡El grillo! Cri, cri.",
+        "pistas": [
+         "Estaba en la ventana y decía cri, cri.",
+         "Es muy pequeño, vive en el pasto y canta de noche."
+        ]
        },
        {
         "tipo": "elegir",
@@ -448,7 +482,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Tomaba leche!"
+        "bien": "¡Tomaba leche!",
+        "pistas": [
+         "El que dormía era el perro.",
+         "Tenía hambre y estaba frente a su plato."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -474,7 +512,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡De noche! Por eso Lola quería dormir."
+        "bien": "¡De noche! Por eso Lola quería dormir.",
+        "pistas": [
+         "Piensa qué quería hacer Lola.",
+         "Lola ya estaba en la cama y todo se veía oscuro."
+        ]
        }
       ]
      }
@@ -494,7 +536,8 @@
         "wow wow",
         "wow"
        ],
-       "en": "guau guau"
+       "en": "guau guau",
+       "pista": "Es un animal que mueve la cola y cuida la casa."
       },
       {
        "es": "miau",
@@ -504,7 +547,8 @@
         "miau miau",
         "mia"
        ],
-       "en": "miau"
+       "en": "miau",
+       "pista": "Es un animal con bigotes al que le gusta la leche."
       },
       {
        "es": "muu",
@@ -514,7 +558,8 @@
         "mu",
         "muuu"
        ],
-       "en": "muu"
+       "en": "muu",
+       "pista": "Es un animal grande que nos da leche."
       },
       {
        "es": "cuac cuac",
@@ -525,7 +570,8 @@
         "cuá cuá",
         "quack"
        ],
-       "en": "cuac cuac"
+       "en": "cuac cuac",
+       "pista": "Es un ave que nada en la laguna."
       },
       {
        "es": "pío pío",
@@ -535,7 +581,8 @@
         "pio pio",
         "pío"
        ],
-       "en": "pío pío"
+       "en": "pío pío",
+       "pista": "Es amarillo y salió de un huevo."
       },
       {
        "es": "quiquiriquí",
@@ -545,7 +592,8 @@
         "quiquiriqui",
         "kikiriki"
        ],
-       "en": "quiquiriquí"
+       "en": "quiquiriquí",
+       "pista": "Nos despierta en la finca y tiene cresta."
       }
      ],
      "x": 929,
@@ -577,7 +625,8 @@
         "ring ring",
         "rin"
        ],
-       "en": "rin rin"
+       "en": "rin rin",
+       "pista": "Sirve para hablar con alguien que está lejos."
       },
       {
        "es": "tic tac",
@@ -587,7 +636,8 @@
         "tic tac tic tac",
         "tictac"
        ],
-       "en": "tic tac"
+       "en": "tic tac",
+       "pista": "Nos dice la hora."
       },
       {
        "es": "din don",
@@ -597,7 +647,8 @@
         "ding dong",
         "din dón"
        ],
-       "en": "din don"
+       "en": "din don",
+       "pista": "Suena en la iglesia y en el colegio."
       },
       {
        "es": "pum pum",
@@ -607,7 +658,8 @@
         "pum",
         "bum bum"
        ],
-       "en": "pum pum"
+       "en": "pum pum",
+       "pista": "Es un instrumento que suena con golpes."
       },
       {
        "es": "plas plas",
@@ -617,7 +669,8 @@
         "plas",
         "plaz plaz"
        ],
-       "en": "plas plas"
+       "en": "plas plas",
+       "pista": "Lo haces cuando algo te gusta mucho."
       },
       {
        "es": "pi pi",
@@ -628,7 +681,8 @@
         "pii pii",
         "bip bip"
        ],
-       "en": "pi pi"
+       "en": "pi pi",
+       "pista": "Tiene ruedas y va por la calle."
       }
      ],
      "x": 780,
@@ -659,7 +713,8 @@
         "ring ring",
         "rin"
        ],
-       "en": "rin rin"
+       "en": "rin rin",
+       "pista": "Sirve para hablar con alguien que está lejos."
       },
       {
        "es": "tic tac",
@@ -669,7 +724,8 @@
         "tic tac tic tac",
         "tictac"
        ],
-       "en": "tic tac"
+       "en": "tic tac",
+       "pista": "Nos dice la hora."
       },
       {
        "es": "din don",
@@ -679,7 +735,8 @@
         "ding dong",
         "din dón"
        ],
-       "en": "din don"
+       "en": "din don",
+       "pista": "Suena en la iglesia y en el colegio."
       },
       {
        "es": "pum pum",
@@ -689,7 +746,8 @@
         "pum",
         "bum bum"
        ],
-       "en": "pum pum"
+       "en": "pum pum",
+       "pista": "Es un instrumento que suena con golpes."
       }
      ],
      "x": 986,
@@ -725,7 +783,8 @@
         "tic tac tic tac",
         "tictac"
        ],
-       "en": "tic tac"
+       "en": "tic tac",
+       "pista": "Nos dice la hora."
       },
       {
        "es": "din don",
@@ -735,7 +794,8 @@
         "ding dong",
         "din dón"
        ],
-       "en": "din don"
+       "en": "din don",
+       "pista": "Suena en la iglesia y en el colegio."
       }
      ],
      "x": 1169,
@@ -794,7 +854,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡El reloj!"
+        "bien": "¡El reloj!",
+        "pistas": [
+         "La campana hace din, don, y el tambor, pum, pum.",
+         "Tiene números y nos dice la hora."
+        ]
        },
        {
         "tipo": "elegir",
@@ -814,7 +878,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Una pila nueva!"
+        "bien": "¡Una pila nueva!",
+        "pistas": [
+         "Se había quedado sin energía.",
+         "También la usan los juguetes y el control del televisor."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -840,7 +908,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Sí! Sin el tic, tac no supo la hora."
+        "bien": "¡Sí! Sin el tic, tac no supo la hora.",
+        "pistas": [
+         "Piensa qué no pudo oír esa mañana.",
+         "Nadie le avisó qué hora era."
+        ]
        }
       ]
      }
@@ -855,25 +927,29 @@
        "es": "los pollitos",
        "icono": "iconos/1f425.svg",
        "frase": "Los pollitos dicen pío, pío, pío.",
-       "en": "los pollitos"
+       "en": "los pollitos",
+       "pista": "Son amarillos y su mamá es la gallina."
       },
       {
        "es": "arroz con leche",
        "icono": "iconos/1f35a.svg",
        "frase": "Arroz con leche, me quiero casar.",
-       "en": "arroz con leche"
+       "en": "arroz con leche",
+       "pista": "Se sirve en un plato."
       },
       {
        "es": "el patio de mi casa",
        "icono": "iconos/1f3e1.svg",
        "frase": "El patio de mi casa es particular.",
-       "en": "el patio de mi casa"
+       "en": "el patio de mi casa",
+       "pista": "Es el lugar donde vives."
       },
       {
        "es": "que llueva",
        "icono": "iconos/2614.svg",
        "frase": "Que llueva, que llueva, la vieja está en la cueva.",
-       "en": "que llueva"
+       "en": "que llueva",
+       "pista": "Te tapa cuando caen gotas."
       },
       {
        "es": "aserrín, aserrán",
@@ -883,7 +959,8 @@
         "aserrín aserrán",
         "aserrin aserran"
        ],
-       "en": "aserrín, aserrán"
+       "en": "aserrín, aserrán",
+       "pista": "Sale de los árboles."
       }
      ],
      "x": 1651,
@@ -910,25 +987,29 @@
        "es": "los pollitos",
        "icono": "iconos/1f425.svg",
        "frase": "Los pollitos dicen pío, pío, pío.",
-       "en": "los pollitos"
+       "en": "los pollitos",
+       "pista": "Son amarillos y su mamá es la gallina."
       },
       {
        "es": "arroz con leche",
        "icono": "iconos/1f35a.svg",
        "frase": "Arroz con leche, me quiero casar.",
-       "en": "arroz con leche"
+       "en": "arroz con leche",
+       "pista": "Se sirve en un plato."
       },
       {
        "es": "el patio de mi casa",
        "icono": "iconos/1f3e1.svg",
        "frase": "El patio de mi casa es particular.",
-       "en": "el patio de mi casa"
+       "en": "el patio de mi casa",
+       "pista": "Es el lugar donde vives."
       },
       {
        "es": "que llueva",
        "icono": "iconos/2614.svg",
        "frase": "Que llueva, que llueva, la vieja está en la cueva.",
-       "en": "que llueva"
+       "en": "que llueva",
+       "pista": "Te tapa cuando caen gotas."
       },
       {
        "es": "aserrín, aserrán",
@@ -938,7 +1019,8 @@
         "aserrín aserrán",
         "aserrin aserran"
        ],
-       "en": "aserrín, aserrán"
+       "en": "aserrín, aserrán",
+       "pista": "Sale de los árboles."
       }
      ],
      "x": 1811,
@@ -966,7 +1048,8 @@
        "es": "los pollitos",
        "icono": "iconos/1f425.svg",
        "frase": "Los pollitos dicen pío, pío, pío.",
-       "en": "los pollitos"
+       "en": "los pollitos",
+       "pista": "Son amarillos y su mamá es la gallina."
       }
      ],
      "x": 1949,
@@ -1025,7 +1108,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Maíz y trigo!"
+        "bien": "¡Maíz y trigo!",
+        "pistas": [
+         "Es lo que comen sus pollitos.",
+         "Son granos amarillos."
+        ]
        },
        {
         "tipo": "elegir",
@@ -1041,7 +1128,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Frío y hambre!"
+        "bien": "¡Frío y hambre!",
+        "pistas": [
+         "La gallina les prestó abrigo.",
+         "Por eso se taparon con las alas de su mamá."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -1067,7 +1158,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Bajo sus alas, calientitos!"
+        "bien": "¡Bajo sus alas, calientitos!",
+        "pistas": [
+         "Buscan un lugar calientito.",
+         "Se quedan muy juntos a su mamá."
+        ]
        }
       ]
      }
@@ -1082,7 +1177,8 @@
        "es": "Tito",
        "icono": "personajes/vecino-1.webp",
        "frase": "Él es Tito.",
-       "en": "Tito"
+       "en": "Tito",
+       "pista": "Lleva un sombrero rojo con puntos blancos."
       },
       {
        "es": "Púa",
@@ -1091,13 +1187,15 @@
        "aceptar": [
         "pua"
        ],
-       "en": "Púa"
+       "en": "Púa",
+       "pista": "Tiene espinas y una bufanda roja."
       },
       {
        "es": "Abu",
        "icono": "personajes/vecino-3.webp",
        "frase": "Él es Abu.",
-       "en": "Abu"
+       "en": "Abu",
+       "pista": "Camina despacio y usa gafas."
       },
       {
        "es": "Nuez",
@@ -1106,19 +1204,22 @@
        "aceptar": [
         "nues"
        ],
-       "en": "Nuez"
+       "en": "Nuez",
+       "pista": "Usa gorro de cocina."
       },
       {
        "es": "Caro",
        "icono": "personajes/vecino-5.webp",
        "frase": "Ella es Caro.",
-       "en": "Caro"
+       "en": "Caro",
+       "pista": "Carga su casita en la espalda."
       },
       {
        "es": "Rayo",
        "icono": "personajes/vecino-6.webp",
        "frase": "Él es Rayo.",
-       "en": "Rayo"
+       "en": "Rayo",
+       "pista": "Lleva una gorra azul y reparte cartas."
       }
      ],
      "x": 1410,
@@ -1145,7 +1246,8 @@
        "es": "Tito",
        "icono": "personajes/vecino-1.webp",
        "frase": "Él es Tito.",
-       "en": "Tito"
+       "en": "Tito",
+       "pista": "Lleva un sombrero rojo con puntos blancos."
       },
       {
        "es": "Púa",
@@ -1154,19 +1256,22 @@
        "aceptar": [
         "pua"
        ],
-       "en": "Púa"
+       "en": "Púa",
+       "pista": "Tiene espinas y una bufanda roja."
       },
       {
        "es": "Abu",
        "icono": "personajes/vecino-3.webp",
        "frase": "Él es Abu.",
-       "en": "Abu"
+       "en": "Abu",
+       "pista": "Camina despacio y usa gafas."
       },
       {
        "es": "Caro",
        "icono": "personajes/vecino-5.webp",
        "frase": "Ella es Caro.",
-       "en": "Caro"
+       "en": "Caro",
+       "pista": "Carga su casita en la espalda."
       }
      ],
      "x": 1582,
@@ -1198,7 +1303,8 @@
        "es": "Tito",
        "icono": "personajes/vecino-1.webp",
        "frase": "Él es Tito.",
-       "en": "Tito"
+       "en": "Tito",
+       "pista": "Lleva un sombrero rojo con puntos blancos."
       },
       {
        "es": "Púa",
@@ -1207,7 +1313,8 @@
        "aceptar": [
         "pua"
        ],
-       "en": "Púa"
+       "en": "Púa",
+       "pista": "Tiene espinas y una bufanda roja."
       }
      ],
      "x": 1754,
@@ -1266,7 +1373,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Con Púa!"
+        "bien": "¡Con Púa!",
+        "pistas": [
+         "Es la amiga que abrió la puerta.",
+         "Su nombre es cortico y empieza con p."
+        ]
        },
        {
         "tipo": "elegir",
@@ -1286,7 +1397,11 @@
          }
         ],
         "correcta": 2,
-        "bien": "¡A la pelota!"
+        "bien": "¡A la pelota!",
+        "pistas": [
+         "Se juega corriendo entre dos amigos.",
+         "Es redonda y rebota."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -1312,7 +1427,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Adiós, Púa!"
+        "bien": "¡Adiós, Púa!",
+        "pistas": [
+         "Ya era de noche y se iba para su casa.",
+         "Se dice moviendo la mano cuando uno se va."
+        ]
        }
       ]
      }
@@ -1331,7 +1450,8 @@
         "plic",
         "plip plip"
        ],
-       "en": "plic plic"
+       "en": "plic plic",
+       "pista": "Cae de las nubes y moja."
       },
       {
        "es": "bzz",
@@ -1342,7 +1462,8 @@
         "zzz",
         "bss"
        ],
-       "en": "bzz"
+       "en": "bzz",
+       "pista": "Vuela entre las flores y hace miel."
       },
       {
        "es": "croac",
@@ -1352,7 +1473,8 @@
         "croac croac",
         "croá"
        ],
-       "en": "croac"
+       "en": "croac",
+       "pista": "Es verde y salta en la laguna."
       },
       {
        "es": "uh uh",
@@ -1362,7 +1484,8 @@
         "uh",
         "uu uu"
        ],
-       "en": "uh uh"
+       "en": "uh uh",
+       "pista": "Es un ave de ojos grandes que vuela de noche."
       },
       {
        "es": "fiu fiu",
@@ -1372,7 +1495,8 @@
         "fiu",
         "shhh"
        ],
-       "en": "fiu fiu"
+       "en": "fiu fiu",
+       "pista": "No se ve, pero mueve las hojas."
       }
      ],
      "x": 757,
@@ -1403,7 +1527,8 @@
         "plic",
         "plip plip"
        ],
-       "en": "plic plic"
+       "en": "plic plic",
+       "pista": "Cae de las nubes y moja."
       },
       {
        "es": "bzz",
@@ -1414,7 +1539,8 @@
         "zzz",
         "bss"
        ],
-       "en": "bzz"
+       "en": "bzz",
+       "pista": "Vuela entre las flores y hace miel."
       },
       {
        "es": "croac",
@@ -1424,7 +1550,8 @@
         "croac croac",
         "croá"
        ],
-       "en": "croac"
+       "en": "croac",
+       "pista": "Es verde y salta en la laguna."
       },
       {
        "es": "uh uh",
@@ -1434,7 +1561,8 @@
         "uh",
         "uu uu"
        ],
-       "en": "uh uh"
+       "en": "uh uh",
+       "pista": "Es un ave de ojos grandes que vuela de noche."
       },
       {
        "es": "fiu fiu",
@@ -1444,7 +1572,8 @@
         "fiu",
         "shhh"
        ],
-       "en": "fiu fiu"
+       "en": "fiu fiu",
+       "pista": "No se ve, pero mueve las hojas."
       }
      ],
      "x": 929,
@@ -1476,7 +1605,8 @@
         "plic",
         "plip plip"
        ],
-       "en": "plic plic"
+       "en": "plic plic",
+       "pista": "Cae de las nubes y moja."
       },
       {
        "es": "croac",
@@ -1486,7 +1616,8 @@
         "croac croac",
         "croá"
        ],
-       "en": "croac"
+       "en": "croac",
+       "pista": "Es verde y salta en la laguna."
       },
       {
        "es": "bzz",
@@ -1497,7 +1628,8 @@
         "zzz",
         "bss"
        ],
-       "en": "bzz"
+       "en": "bzz",
+       "pista": "Vuela entre las flores y hace miel."
       }
      ],
      "x": 929,
@@ -1556,7 +1688,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Plic, plic, plic!"
+        "bien": "¡Plic, plic, plic!",
+        "pistas": [
+         "Son gotas que caen una tras otra.",
+         "El perro dice guau, guau, y la campana, din, don."
+        ]
        },
        {
         "tipo": "elegir",
@@ -1576,7 +1712,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡La rana! Croac, croac."
+        "bien": "¡La rana! Croac, croac.",
+        "pistas": [
+         "Le encanta mojarse.",
+         "Es verde y dice croac, croac."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -1602,7 +1742,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡El arcoíris!"
+        "bien": "¡El arcoíris!",
+        "pistas": [
+         "Salió el sol después de la lluvia.",
+         "Tiene muchos colores en el cielo."
+        ]
        }
       ]
      }
@@ -4389,7 +4533,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Río y frío suenan igual al final! Riman."
+        "bien": "¡Río y frío suenan igual al final! Riman.",
+        "pistas": [
+         "Di la palabra río y alarga el final: ííío.",
+         "Es lo que sientes cuando no tienes saco."
+        ]
        },
        {
         "tipo": "elegir",
@@ -4413,7 +4561,11 @@
          }
         ],
         "correcta": 2,
-        "bien": "¡Rana y manzana riman!"
+        "bien": "¡Rana y manzana riman!",
+        "pistas": [
+         "Busca otra que termine en ana.",
+         "Es una fruta roja."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -4448,7 +4600,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡En la caneca! Así el río queda limpio."
+        "bien": "¡En la caneca! Así el río queda limpio.",
+        "pistas": [
+         "El vaso ya no quedó en el agua.",
+         "Ahí va la basura."
+        ]
        }
       ]
      }
@@ -4463,37 +4619,43 @@
        "es": "gato, pato",
        "icono": "iconos/rima-gato-pato.svg",
        "frase": "Gato y pato suenan igual al final: riman.",
-       "en": "gato, pato"
+       "en": "gato, pato",
+       "pista": "Busca un animal con bigotes y otro con pico."
       },
       {
        "es": "rana, campana",
        "icono": "iconos/rima-rana-campana.svg",
        "frase": "Rana y campana suenan igual al final: riman.",
-       "en": "rana, campana"
+       "en": "rana, campana",
+       "pista": "Busca un animal que salta y algo que suena."
       },
       {
        "es": "sol, caracol",
        "icono": "iconos/rima-sol-caracol.svg",
        "frase": "Sol y caracol suenan igual al final: riman.",
-       "en": "sol, caracol"
+       "en": "sol, caracol",
+       "pista": "Uno brilla en el cielo y el otro va despacio."
       },
       {
        "es": "foca, boca",
        "icono": "iconos/rima-foca-boca.svg",
        "frase": "Foca y boca suenan igual al final: riman.",
-       "en": "foca, boca"
+       "en": "foca, boca",
+       "pista": "Busca un animal del mar y una parte de la cara."
       },
       {
        "es": "ratón, camión",
        "icono": "iconos/rima-raton-camion.svg",
        "frase": "Ratón y camión suenan igual al final: riman.",
-       "en": "ratón, camión"
+       "en": "ratón, camión",
+       "pista": "Busca un animal pequeño y un carro grande."
       },
       {
        "es": "flor, color",
        "icono": "iconos/rima-flor-color.svg",
        "frase": "Flor y color suenan igual al final: riman.",
-       "en": "flor, color"
+       "en": "flor, color",
+       "pista": "Una nace en el jardín y el otro sale de la pintura."
       }
      ],
      "x": 0,
@@ -4521,25 +4683,29 @@
        "es": "ave, llave",
        "icono": "iconos/rima-ave-llave.svg",
        "frase": "Ave y llave suenan igual al final: riman.",
-       "en": "ave, llave"
+       "en": "ave, llave",
+       "pista": "Una vuela y la otra abre puertas."
       },
       {
        "es": "casa, taza",
        "icono": "iconos/rima-casa-taza.svg",
        "frase": "Casa y taza suenan igual al final: riman.",
-       "en": "casa, taza"
+       "en": "casa, taza",
+       "pista": "En una vives y en la otra tomas chocolate."
       },
       {
        "es": "sapo, mapa",
        "icono": "iconos/rima-sapo-mapa.svg",
        "frase": "Sapo y mapa suenan igual al final: riman.",
-       "en": "sapo, mapa"
+       "en": "sapo, mapa",
+       "pista": "Uno salta y el otro muestra caminos."
       },
       {
        "es": "ojo, rojo",
        "icono": "iconos/rima-ojo-rojo.svg",
        "frase": "Ojo y rojo suenan igual al final: riman.",
-       "en": "ojo, rojo"
+       "en": "ojo, rojo",
+       "pista": "Con uno ves, y el otro es un color."
       }
      ],
      "x": 0,
@@ -4649,7 +4815,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Niño y cariño riman!"
+        "bien": "¡Niño y cariño riman!",
+        "pistas": [
+         "Busca otra que termine en iño.",
+         "Es lo que das con un abrazo."
+        ]
        },
        {
         "tipo": "elegir",
@@ -4669,7 +4839,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Sembró un árbol, con cariño!"
+        "bien": "¡Sembró un árbol, con cariño!",
+        "pistas": [
+         "Sale de una semilla.",
+         "Tiene tronco, ramas y hojas."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -4703,7 +4877,11 @@
          }
         ],
         "correcta": 2,
-        "bien": "¡La vaca! Y el río estaba limpio."
+        "bien": "¡La vaca! Y el río estaba limpio.",
+        "pistas": [
+         "Es un animal grande.",
+         "Dice muuu y nos da leche."
+        ]
        }
       ]
      }
@@ -4797,7 +4975,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡La garza! Qué bien adivinaste."
+        "bien": "¡La garza! Qué bien adivinaste.",
+        "pistas": [
+         "Tiene pico, así que es un ave.",
+         "Pesca parada en el río."
+        ]
        },
        {
         "tipo": "elegir",
@@ -4821,7 +5003,11 @@
          }
         ],
         "correcta": 3,
-        "bien": "¡El mango! Dulce y jugoso."
+        "bien": "¡El mango! Dulce y jugoso.",
+        "pistas": [
+         "Se come cuando está maduro.",
+         "Es una fruta amarilla."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -4851,7 +5037,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Con su abuelo!"
+        "bien": "¡Con su abuelo!",
+        "pistas": [
+         "Era alguien que le decía adivinanzas.",
+         "Es el papá de su mamá o de su papá."
+        ]
        }
       ]
      }
@@ -5117,7 +5307,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Ra-na: dos palmas!"
+        "bien": "¡Ra-na: dos palmas!",
+        "pistas": [
+         "Dila despacio y da una palma en cada parte.",
+         "Primero suena ra y después suena na."
+        ]
        },
        {
         "tipo": "elegir",
@@ -5141,7 +5335,11 @@
          }
         ],
         "correcta": 3,
-        "bien": "¡Ma-ri-po-sa: cuatro palmas!"
+        "bien": "¡Ma-ri-po-sa: cuatro palmas!",
+        "pistas": [
+         "Es larga: dila despacio dando palmas.",
+         "Suena ma, ri, po y sa. Da una palma por cada una."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -5176,7 +5374,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Pez: una sola palma!"
+        "bien": "¡Pez: una sola palma!",
+        "pistas": [
+         "Busca la palabra más cortica.",
+         "Nombra un animal que nada."
+        ]
        }
       ]
      }
@@ -5450,7 +5652,11 @@
          }
         ],
         "correcta": 3,
-        "bien": "¡Mariposa, con cuatro palmas!"
+        "bien": "¡Mariposa, con cuatro palmas!",
+        "pistas": [
+         "Da una palma por cada parte y compara.",
+         "Tiene cuatro palmas y nombra un animal que vuela."
+        ]
        },
        {
         "tipo": "elegir",
@@ -5474,7 +5680,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Pez, con una sola palma!"
+        "bien": "¡Pez, con una sola palma!",
+        "pistas": [
+         "Busca la que se dice de un solo golpe.",
+         "Nombra un animal del agua que tiene escamas."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -5509,7 +5719,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Recogieron la basura de la orilla!"
+        "bien": "¡Recogieron la basura de la orilla!",
+        "pistas": [
+         "Había papeles y hojas secas en la orilla.",
+         "Después los echaron a la caneca."
+        ]
        }
       ]
      }
@@ -5524,37 +5738,43 @@
        "es": "abeja",
        "icono": "iconos/1f41d.svg",
        "frase": "Abeja empieza con a.",
-       "en": "abeja"
+       "en": "abeja",
+       "pista": "Vuela entre las flores y hace miel."
       },
       {
        "es": "escalera",
        "icono": "iconos/1fa9c.svg",
        "frase": "Escalera empieza con e.",
-       "en": "escalera"
+       "en": "escalera",
+       "pista": "Sirve para subir."
       },
       {
        "es": "iguana",
        "icono": "iconos/1f98e.svg",
        "frase": "Iguana empieza con i.",
-       "en": "iguana"
+       "en": "iguana",
+       "pista": "Es verde, tiene cola larga y toma el sol."
       },
       {
        "es": "ojo",
        "icono": "iconos/1f441.svg",
        "frase": "Ojo empieza con o.",
-       "en": "ojo"
+       "en": "ojo",
+       "pista": "Lo usas para ver."
       },
       {
        "es": "uva",
        "icono": "iconos/1f347.svg",
        "frase": "Uva empieza con u.",
-       "en": "uva"
+       "en": "uva",
+       "pista": "Es una fruta pequeña que crece en racimo."
       },
       {
        "es": "avión",
        "icono": "iconos/2708.svg",
        "frase": "Avión empieza con a.",
-       "en": "avión"
+       "en": "avión",
+       "pista": "Vuela y lleva personas."
       }
      ],
      "x": 0,
@@ -5586,7 +5806,8 @@
         "araña",
         "a de la araña"
        ],
-       "en": "a de araña"
+       "en": "a de araña",
+       "pista": "Tiene ocho patas y teje una red."
       },
       {
        "es": "e de elefante",
@@ -5597,7 +5818,8 @@
         "elefante",
         "e de el elefante"
        ],
-       "en": "e de elefante"
+       "en": "e de elefante",
+       "pista": "Es muy grande y tiene trompa."
       },
       {
        "es": "i de iglesia",
@@ -5608,7 +5830,8 @@
         "iglesia",
         "i de la iglesia"
        ],
-       "en": "i de iglesia"
+       "en": "i de iglesia",
+       "pista": "Allí suenan las campanas."
       },
       {
        "es": "o de oso",
@@ -5619,7 +5842,8 @@
         "oso",
         "o de el oso"
        ],
-       "en": "o de oso"
+       "en": "o de oso",
+       "pista": "Es grande, peludo y le gusta la miel."
       },
       {
        "es": "u de uva",
@@ -5630,7 +5854,8 @@
         "uva",
         "u de la uva"
        ],
-       "en": "u de uva"
+       "en": "u de uva",
+       "pista": "Es una fruta pequeña que crece en racimo."
       }
      ],
      "x": 0,
@@ -5737,7 +5962,11 @@
          }
         ],
         "correcta": 1,
-        "bien": "¡Oso y ojo empiezan con o!"
+        "bien": "¡Oso y ojo empiezan con o!",
+        "pistas": [
+         "Alarga el primer sonido: ooooso.",
+         "Lo usas para ver."
+        ]
        },
        {
         "tipo": "elegir",
@@ -5761,7 +5990,11 @@
          }
         ],
         "correcta": 3,
-        "bien": "¡Abeja y araña empiezan con a!"
+        "bien": "¡Abeja y araña empiezan con a!",
+        "pistas": [
+         "Alarga el primer sonido: aaaabeja.",
+         "Tiene ocho patas y teje una red."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -5796,7 +6029,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Uva y unicornio empiezan con u!"
+        "bien": "¡Uva y unicornio empiezan con u!",
+        "pistas": [
+         "Alarga el primer sonido: uuuuva.",
+         "Parece un caballo con un cuerno."
+        ]
        }
       ]
      }
@@ -5816,7 +6053,8 @@
         "araña",
         "a de la araña"
        ],
-       "en": "a de araña"
+       "en": "a de araña",
+       "pista": "Tiene ocho patas y teje una red."
       },
       {
        "es": "e de elefante",
@@ -5827,7 +6065,8 @@
         "elefante",
         "e de el elefante"
        ],
-       "en": "e de elefante"
+       "en": "e de elefante",
+       "pista": "Es muy grande y tiene trompa."
       },
       {
        "es": "i de iglesia",
@@ -5838,7 +6077,8 @@
         "iglesia",
         "i de la iglesia"
        ],
-       "en": "i de iglesia"
+       "en": "i de iglesia",
+       "pista": "Allí suenan las campanas."
       },
       {
        "es": "o de oso",
@@ -5849,7 +6089,8 @@
         "oso",
         "o de el oso"
        ],
-       "en": "o de oso"
+       "en": "o de oso",
+       "pista": "Es grande, peludo y le gusta la miel."
       }
      ],
      "x": 0,
@@ -5880,37 +6121,43 @@
        "es": "mango, mariposa",
        "icono": "iconos/ini-mango-mariposa.svg",
        "frase": "Mango y mariposa empiezan con el mismo sonido.",
-       "en": "mango, mariposa"
+       "en": "mango, mariposa",
+       "pista": "Busca una fruta amarilla y un animal con alas."
       },
       {
        "es": "pato, pelota",
        "icono": "iconos/ini-pato-pelota.svg",
        "frase": "Pato y pelota empiezan con el mismo sonido.",
-       "en": "pato, pelota"
+       "en": "pato, pelota",
+       "pista": "Busca un animal que nada y un juguete redondo."
       },
       {
        "es": "sol, sapo",
        "icono": "iconos/ini-sol-sapo.svg",
        "frase": "Sol y sapo empiezan con el mismo sonido.",
-       "en": "sol, sapo"
+       "en": "sol, sapo",
+       "pista": "Uno da calor y el otro salta."
       },
       {
        "es": "gato, gallo",
        "icono": "iconos/ini-gato-gallo.svg",
        "frase": "Gato y gallo empiezan con el mismo sonido.",
-       "en": "gato, gallo"
+       "en": "gato, gallo",
+       "pista": "Busca un animal con bigotes y otro con cresta."
       },
       {
        "es": "casa, caracol",
        "icono": "iconos/ini-casa-caracol.svg",
        "frase": "Casa y caracol empiezan con el mismo sonido.",
-       "en": "casa, caracol"
+       "en": "casa, caracol",
+       "pista": "En una vives, y el otro carga la suya."
       },
       {
        "es": "luna, lápiz",
        "icono": "iconos/ini-luna-lapiz.svg",
        "frase": "Luna y lápiz empiezan con el mismo sonido.",
-       "en": "luna, lápiz"
+       "en": "luna, lápiz",
+       "pista": "Una sale de noche y el otro sirve para escribir."
       }
      ],
      "x": 0,
@@ -6017,7 +6264,11 @@
          }
         ],
         "correcta": 0,
-        "bien": "¡Ana y avión empiezan con a!"
+        "bien": "¡Ana y avión empiezan con a!",
+        "pistas": [
+         "Alarga el primer sonido: aaaana.",
+         "Vuela con alas muy grandes y lleva personas."
+        ]
        },
        {
         "tipo": "elegir",
@@ -6041,7 +6292,11 @@
          }
         ],
         "correcta": 2,
-        "bien": "¡Eva y escalera empiezan con e!"
+        "bien": "¡Eva y escalera empiezan con e!",
+        "pistas": [
+         "Alarga el primer sonido: eeeeva.",
+         "Sirve para subir."
+        ]
        },
        {
         "tipo": "ordenar",
@@ -6076,7 +6331,11 @@
          }
         ],
         "correcta": 3,
-        "bien": "¡Olga y ola empiezan con o!"
+        "bien": "¡Olga y ola empiezan con o!",
+        "pistas": [
+         "Alarga el primer sonido: oooolga.",
+         "Se mueve en el mar y en el río."
+        ]
        }
       ]
      }

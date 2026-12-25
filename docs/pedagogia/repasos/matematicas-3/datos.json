@@ -107,7 +107,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta los bordes de cada una.",
-   "explica": "El triángulo tiene tres lados."
+   "explica": "El triángulo tiene tres lados.",
+   "pista2": "El cuadrado tiene cuatro lados y el círculo no tiene ninguno."
   },
   {
    "id": "datos-2",
@@ -128,7 +129,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta los lados de una ventana.",
-   "explica": "Un cuadrilátero tiene cuatro lados."
+   "explica": "Un cuadrilátero tiene cuatro lados.",
+   "pista2": "«Cuadri» quiere decir la misma cantidad que las patas de un perro."
   },
   {
    "id": "datos-3",
@@ -148,7 +150,8 @@
    ],
    "correcta": 0,
    "pista": "Mira cuánto sube cada vez.",
-   "explica": "Sube de dos en dos: sigue 10."
+   "explica": "Sube de dos en dos: sigue 10.",
+   "pista2": "De 2 a 4 sube dos, y de 4 a 6 también sube dos."
   },
   {
    "id": "datos-4",
@@ -174,7 +177,8 @@
    ],
    "correcta": 1,
    "pista": "Hay muchas más de un color.",
-   "explica": "Hay más bolas rojas que azules."
+   "explica": "Hay más bolas rojas que azules.",
+   "pista2": "Cuenta: de un color hay tres bolas, y del otro hay una sola."
   },
   {
    "id": "datos-5",

@@ -69,7 +69,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en cómo se mueve una culebra.",
-   "explica": "La serpentina ondula de lado a lado."
+   "explica": "La serpentina ondula de lado a lado.",
+   "pista2": "Con una línea recta o un cuadrado no se hacen eses."
   },
   {
    "id": "bailes-2",
@@ -89,7 +90,8 @@
    ],
    "correcta": 2,
    "pista": "Son dos líneas que se encuentran.",
-   "explica": "Dos diagonales que se cortan forman una X."
+   "explica": "Dos diagonales que se cortan forman una X.",
+   "pista2": "La O es redonda, y las líneas de la L no se cruzan."
   },
   {
    "id": "bailes-3",
@@ -113,7 +115,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en un mapa del salón.",
-   "explica": "Es como un mapa del baile."
+   "explica": "Es como un mapa del baile.",
+   "pista2": "Así ve la pista un pájaro que pasa volando."
   },
   {
    "id": "bailes-4",
@@ -133,7 +136,8 @@
    ],
    "correcta": 1,
    "pista": "Para pasar debes saber dónde está.",
-   "explica": "Calcular la distancia evita choques."
+   "explica": "Calcular la distancia evita choques.",
+   "pista2": "Con los ojos cerrados o corriendo es fácil chocar."
   },
   {
    "id": "bailes-5",

@@ -99,7 +99,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuál corre dando saltos muy veloces.",
-   "explica": "El conejo corre mucho más rápido que ellos."
+   "explica": "El conejo corre mucho más rápido que ellos.",
+   "pista2": "La tortuga y el caracol caminan muy despacio."
   },
   {
    "id": "med-2",
@@ -127,8 +128,9 @@
     }
    ],
    "correcta": 2,
-   "pista": "Busca la aguja corta mirando hacia el tres.",
-   "explica": "A las tres la aguja corta señala el tres."
+   "pista": "La aguja corta dice la hora; la larga, los minutos.",
+   "explica": "A las tres la aguja corta señala el tres.",
+   "pista2": "En punto, la aguja larga apunta arriba, al 12."
   },
   {
    "id": "med-3",
@@ -169,7 +171,8 @@
    ],
    "correcta": 0,
    "pista": "Mira la primera rayita al borde de la regla.",
-   "explica": "Siempre alineamos el objeto desde el número cero."
+   "explica": "Siempre alineamos el objeto desde el número cero.",
+   "pista2": "Es el número que va antes del uno."
   },
   {
    "id": "med-5",
@@ -220,7 +223,8 @@
    ],
    "correcta": 1,
    "pista": "Suma lo de un frasco más otro igual.",
-   "explica": "Cinco más cinco da diez tazas en total."
+   "explica": "Cinco más cinco da diez tazas en total.",
+   "pista2": "Un frasco llena 5. Pon otros 5 y cuéntalos todos."
   },
   {
    "id": "med-7",

@@ -100,7 +100,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en la palabra para saludar al llegar.",
-   "explica": "Decimos hola para saludar cuando llegamos a un lugar."
+   "explica": "Decimos hola para saludar cuando llegamos a un lugar.",
+   "pista2": "Adiós se dice al irse, y tú apenas llegas."
   },
   {
    "id": "conv2",
@@ -142,7 +143,8 @@
    ],
    "correcta": 1,
    "pista": "Usa las palabras para decir tu nombre.",
-   "explica": "Decimos me llamo antes de decir nuestro nombre."
+   "explica": "Decimos me llamo antes de decir nuestro nombre.",
+   "pista2": "Gracias se dice al recibir algo, y bajito es hablar suave."
   },
   {
    "id": "conv4",
@@ -177,7 +179,8 @@
    ],
    "correcta": 2,
    "pista": "Allí nadie quiere ruido mientras lee.",
-   "explica": "En lugares tranquilos hablamos con voz suave y bajita."
+   "explica": "En lugares tranquilos hablamos con voz suave y bajita.",
+   "pista2": "Si gritas, los que leen se distraen. ¿Cómo hablas entonces?"
   },
   {
    "id": "conv5",
@@ -244,7 +247,8 @@
    ],
    "correcta": 0,
    "pista": "Úsala cuando te gusta lo mismo que a ella.",
-   "explica": "Decimos también para contar que tenemos el mismo gusto."
+   "explica": "Decimos también para contar que tenemos el mismo gusto.",
+   "pista2": "Prueba cada palabra en el espacio. ¿Cuál dice «yo igual que tú»?"
   },
   {
    "id": "conv8",

@@ -107,7 +107,8 @@
    ],
    "correcta": 0,
    "pista": "Cada kilo tiene mil gramos.",
-   "explica": "Dos veces mil gramos."
+   "explica": "Dos veces mil gramos.",
+   "pista2": "Suma mil gramos y otros mil gramos."
   },
   {
    "id": "medid-2",
@@ -130,7 +131,8 @@
    ],
    "correcta": 1,
    "pista": "Sube cuando hace calor.",
-   "explica": "El termómetro marca el calor."
+   "explica": "El termómetro marca el calor.",
+   "pista2": "La balanza mide el peso y la regla mide el largo."
   },
   {
    "id": "medid-3",
@@ -151,7 +153,8 @@
    ],
    "correcta": 0,
    "pista": "Un litro tiene mil mililitros.",
-   "explica": "3 por 1.000 son 3.000."
+   "explica": "3 por 1.000 son 3.000.",
+   "pista2": "Suma mil mililitros tres veces."
   },
   {
    "id": "medid-4",
@@ -172,7 +175,8 @@
    ],
    "correcta": 2,
    "pista": "Multiplica el largo por el ancho.",
-   "explica": "6 por 4 son 24 cm²."
+   "explica": "6 por 4 son 24 cm².",
+   "pista2": "Son 4 filas de 6 cuadritos: 6 + 6 + 6 + 6."
   },
   {
    "id": "medid-5",
@@ -204,7 +208,7 @@
     "ga",
     "lón"
    ],
-   "pista": "Es una medida grande para gasolina.",
+   "pista": "En la bomba venden la gasolina con esta medida.",
    "explica": "Casi son cuatro litros."
   },
   {

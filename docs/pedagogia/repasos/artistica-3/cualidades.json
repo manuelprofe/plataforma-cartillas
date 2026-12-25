@@ -72,7 +72,8 @@
    ],
    "correcta": 2,
    "pista": "Grave es como una voz gruesa.",
-   "explica": "El mugido es un sonido grave."
+   "explica": "El mugido es un sonido grave.",
+   "pista2": "El pajarito y el ratón hacen sonidos delgaditos."
   },
   {
    "id": "cualid-2",
@@ -96,7 +97,8 @@
    ],
    "correcta": 0,
    "pista": "Se reconoce cada instrumento sin verlo.",
-   "explica": "Cada fuente sonora tiene su timbre."
+   "explica": "Cada fuente sonora tiene su timbre.",
+   "pista2": "La duración dice si es largo o corto. ¿Cuál dice quién suena?"
   },
   {
    "id": "cualid-3",
@@ -120,7 +122,8 @@
    ],
    "correcta": 1,
    "pista": "Cambia el volumen.",
-   "explica": "Más fuerza produce más intensidad."
+   "explica": "Más fuerza produce más intensidad.",
+   "pista2": "Agudo es delgadito y corto es que dura poco."
   },
   {
    "id": "cualid-4",
@@ -140,7 +143,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en una voz finita.",
-   "explica": "Los pitos pequeños suenan agudos."
+   "explica": "Los pitos pequeños suenan agudos.",
+   "pista2": "Grave es grueso, como un tambor grande."
   },
   {
    "id": "cualid-5",
@@ -164,7 +168,7 @@
      "b": "Largo o corto"
     }
    ],
-   "pista": "Cada una describe algo diferente.",
+   "pista": "Duración habla de tiempo e intensidad habla de volumen.",
    "explica": "Las cualidades se oyen en parejas opuestas."
   },
   {

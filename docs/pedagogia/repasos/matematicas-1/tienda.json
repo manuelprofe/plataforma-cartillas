@@ -105,7 +105,8 @@
    ],
    "correcta": 1,
    "pista": "Suma 8 más 8 para hallar el resultado.",
-   "explica": "8 más 8 da 16, ese es el doble."
+   "explica": "8 más 8 da 16, ese es el doble.",
+   "pista2": "8 y 2 son 10. Todavía faltan 6 por sumar."
   },
   {
    "id": "tienda_2",
@@ -143,7 +144,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta desde 26 hasta llegar a 30.",
-   "explica": "26 más 4 da 30, así completas la decena."
+   "explica": "26 más 4 da 30, así completas la decena.",
+   "pista2": "Levanta un dedo por cada número: 27, 28, 29, 30."
   },
   {
    "id": "tienda_4",
@@ -193,7 +195,8 @@
    ],
    "correcta": 2,
    "pista": "Suma 20 más 10, y luego 3 más 4.",
-   "explica": "20 más 10 son 30, más 7 dan 37."
+   "explica": "20 más 10 son 30, más 7 dan 37.",
+   "pista2": "20 + 10 da 30, y 3 + 4 da 7. Júntalos."
   },
   {
    "id": "tienda_6",
@@ -252,7 +255,8 @@
    ],
    "correcta": 0,
    "pista": "Quita 2 dieces y luego quita 5 unos.",
-   "explica": "A 58 le quitas 20 y 5, quedan 33."
+   "explica": "A 58 le quitas 20 y 5, quedan 33.",
+   "pista2": "58 menos 20 da 38. Todavía falta quitar 5."
   }
  ]
 }

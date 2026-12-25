@@ -88,7 +88,8 @@
    ],
    "correcta": 1,
    "pista": "Busca al niño, no a un adulto.",
-   "explica": "Boy es niño."
+   "explica": "Boy es niño.",
+   "pista2": "«Girl» es una niña y «grandmother» es una abuela."
   },
   {
    "id": "amigos-2",
@@ -117,7 +118,8 @@
    ],
    "correcta": 0,
    "pista": "Se ponen sobre los ojos.",
-   "explica": "Glasses son las gafas."
+   "explica": "Glasses son las gafas.",
+   "pista2": "Tienen dos vidrios y ayudan a ver mejor."
   },
   {
    "id": "amigos-3",
@@ -141,7 +143,8 @@
    ],
    "correcta": 2,
    "pista": "Recuerda que hablas de una niña.",
-   "explica": "She se usa para una niña."
+   "explica": "She se usa para una niña.",
+   "pista2": "«Boy» es un niño y «dad» es un papá."
   },
   {
    "id": "amigos-4",
@@ -166,7 +169,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en alguien pequeño de estatura.",
-   "explica": "El bebé es short, no tall."
+   "explica": "El bebé es short, no tall.",
+   "pista2": "«Tall» es alto y «curly» es crespo."
   },
   {
    "id": "amigos-5",
@@ -201,7 +205,7 @@
     "my",
     "friend."
    ],
-   "pista": "Comienza señalando con «esta».",
+   "pista": "Comienza con la palabra para señalar algo cerca.",
    "explica": "This is my friend presenta a alguien."
   },
   {
@@ -260,7 +264,8 @@
    ],
    "correcta": 0,
    "pista": "Fíjate si habla de él o ella.",
-   "explica": "She is a girl habla de una niña."
+   "explica": "She is a girl habla de una niña.",
+   "pista2": "«She» habla de una niña, y «glasses» son las gafas."
   }
  ]
 }

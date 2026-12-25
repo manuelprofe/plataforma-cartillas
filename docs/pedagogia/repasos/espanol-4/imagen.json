@@ -169,7 +169,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene forma de nube sobre quien habla.",
-   "explica": "El globo guarda las palabras que pronuncia cada personaje."
+   "explica": "El globo guarda las palabras que pronuncia cada personaje.",
+   "pista2": "En las historietas, la voz sale en una figura redonda con una punta."
   },
   {
    "id": "img-3",
@@ -190,7 +191,8 @@
    ],
    "correcta": 1,
    "pista": "Se pega en la pared para informar a todos.",
-   "explica": "El afiche usa título, imagen y mensaje corto para avisar."
+   "explica": "El afiche usa título, imagen y mensaje corto para avisar.",
+   "pista2": "La canción se oye y el diccionario trae muchas palabras."
   },
   {
    "id": "img-4",
@@ -215,7 +217,8 @@
    ],
    "correcta": 2,
    "pista": "Son las palabras escritas que puedes cantar.",
-   "explica": "La letra reúne las palabras que acompañan la música."
+   "explica": "La letra reúne las palabras que acompañan la música.",
+   "pista2": "La viñeta es de la historieta y la cámara toma fotos."
   },
   {
    "id": "img-5",

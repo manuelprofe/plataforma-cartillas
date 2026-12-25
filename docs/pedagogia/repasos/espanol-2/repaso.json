@@ -133,7 +133,8 @@
    ],
    "correcta": 1,
    "pista": "Deja igual el final y pon la p adelante.",
-   "explica": "Cambiar g por p convierte gato en pato."
+   "explica": "Cambiar g por p convierte gato en pato.",
+   "pista2": "Cambia solo el primer sonido de «gato»: es un animal que nada."
   },
   {
    "id": "rep2",
@@ -175,7 +176,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en qué objeto sirve para beber.",
-   "explica": "Usamos una taza para servir y tomar leche."
+   "explica": "Usamos una taza para servir y tomar leche.",
+   "pista2": "En la casa se vive y la masa se amasa. ¿En qué se toma la leche?"
   },
   {
    "id": "rep4",
@@ -241,7 +243,8 @@
    ],
    "correcta": 0,
    "pista": "Al decir su nombre, la r suena fuerte.",
-   "explica": "Perro lleva doble r para sonar fuerte."
+   "explica": "Perro lleva doble r para sonar fuerte.",
+   "pista2": "La pera es una fruta y «pero» no nombra ningún animal."
   },
   {
    "id": "rep7",
@@ -265,7 +268,8 @@
    ],
    "correcta": 1,
    "pista": "El hogar donde vivimos se escribe con s.",
-   "explica": "Casa con s significa hogar donde vivimos."
+   "explica": "Casa con s significa hogar donde vivimos.",
+   "pista2": "La caza es atrapar animales y en la taza se toma chocolate."
   },
   {
    "id": "rep8",

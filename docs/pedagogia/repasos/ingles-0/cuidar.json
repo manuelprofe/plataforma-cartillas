@@ -128,7 +128,8 @@
    ],
    "correcta": 1,
    "pista": "Tiene tronco y muchas ramas.",
-   "explica": "Tree es el árbol."
+   "explica": "Tree es el árbol.",
+   "pista2": "Es muy alto, y ahí hacen su nido los pájaros."
   },
   {
    "id": "cuidar-2",
@@ -157,7 +158,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene pétalos y huele rico.",
-   "explica": "Flower es la flor."
+   "explica": "Flower es la flor.",
+   "pista2": "Las abejas la visitan, y se regala en un ramo."
   },
   {
    "id": "cuidar-3",
@@ -187,7 +189,8 @@
    ],
    "correcta": 2,
    "pista": "Busca lo que se puede comer.",
-   "explica": "Fruit es la fruta."
+   "explica": "Fruit es la fruta.",
+   "pista2": "Crece en los árboles y sirve para hacer jugo."
   },
   {
    "id": "cuidar-4",
@@ -216,7 +219,8 @@
    ],
    "correcta": 1,
    "pista": "Allá hay agua salada y olas.",
-   "explica": "Sea es el mar."
+   "explica": "Sea es el mar.",
+   "pista2": "Ahí viven muchos peces, y la gente juega en la playa."
   },
   {
    "id": "cuidar-5",
@@ -248,7 +252,8 @@
    ],
    "correcta": 0,
    "pista": "Es lo que va a la caneca.",
-   "explica": "Trash es la basura."
+   "explica": "Trash es la basura.",
+   "pista2": "La flor se cuida y la fruta se come. ¿Qué ya no sirve?"
   },
   {
    "id": "cuidar-6",
@@ -288,7 +293,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta cada grupo con el dedo.",
-   "explica": "Six es seis."
+   "explica": "Six es seis.",
+   "pista2": "Di: one, two, three, four, five, six. Ahí debes parar."
   },
   {
    "id": "cuidar-7",
@@ -315,7 +321,7 @@
      "dibujoB": "📄"
     }
    ],
-   "pista": "Escucha y mira con atención.",
+   "pista": "Piensa de dónde cae la hoja y quién nada.",
    "explica": "Cada palabra nombra algo del mundo."
   },
   {
@@ -347,7 +353,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa dónde debe ir la basura.",
-   "explica": "Botar la basura en la caneca cuida."
+   "explica": "Botar la basura en la caneca cuida.",
+   "pista2": "En el piso y en el mar no debe quedar nada botado."
   }
  ]
 }

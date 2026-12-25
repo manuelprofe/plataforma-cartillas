@@ -125,7 +125,8 @@
    ],
    "correcta": 2,
    "pista": "Es como algunas uvas.",
-   "explica": "Purple es morado."
+   "explica": "Purple es morado.",
+   "pista2": "Sale cuando mezclas rojo con azul."
   },
   {
    "id": "colores-2",
@@ -154,7 +155,8 @@
    ],
    "correcta": 1,
    "pista": "Es como la noche sin luna.",
-   "explica": "Black es negro."
+   "explica": "Black es negro.",
+   "pista2": "Es el color de las llantas y de la noche oscura."
   },
   {
    "id": "colores-3",
@@ -178,7 +180,8 @@
    ],
    "correcta": 0,
    "pista": "Es como las nubes de un día claro.",
-   "explica": "La leche es white."
+   "explica": "La leche es white.",
+   "pista2": "«Black» es negro y «green» es verde."
   },
   {
    "id": "colores-4",
@@ -202,7 +205,8 @@
    ],
    "correcta": 2,
    "pista": "Es como el pasto.",
-   "explica": "Las hojas son green."
+   "explica": "Las hojas son green.",
+   "pista2": "«Pink» es rosado y «blue» es azul."
   },
   {
    "id": "colores-5",
@@ -261,7 +265,7 @@
      "dibujo": "🔵"
     }
    ],
-   "pista": "Recuerda el color de cada cosa.",
+   "pista": "Recuerda el color de un pollito y una fresa.",
    "explica": "Cada cosa tiene su color típico."
   },
   {
@@ -285,7 +289,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en la verdura de los conejos.",
-   "explica": "La zanahoria es naranja."
+   "explica": "La zanahoria es naranja.",
+   "pista2": "«Purple» es morado y «white» es blanco."
   }
  ]
 }

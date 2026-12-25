@@ -128,7 +128,8 @@
    ],
    "correcta": 2,
    "pista": "Busca a la mujer adulta.",
-   "explica": "Mom es mamá."
+   "explica": "Mom es mamá.",
+   "pista2": "El papá es un hombre y el bebé es chiquito."
   },
   {
    "id": "familia-2",
@@ -157,7 +158,8 @@
    ],
    "correcta": 1,
    "pista": "Busca a un niño de la casa.",
-   "explica": "Brother es hermano."
+   "explica": "Brother es hermano.",
+   "pista2": "El abuelo es mayor y la otra es una niña."
   },
   {
    "id": "familia-3",
@@ -186,7 +188,8 @@
    ],
    "correcta": 0,
    "pista": "Busca a la mujer mayor.",
-   "explica": "Grandmother es abuela."
+   "explica": "Grandmother es abuela.",
+   "pista2": "Es la mamá de tu mamá o la mamá de tu papá."
   },
   {
    "id": "familia-4",
@@ -215,7 +218,8 @@
    ],
    "correcta": 2,
    "pista": "Busca a una niña de la casa.",
-   "explica": "Sister es hermana."
+   "explica": "Sister es hermana.",
+   "pista2": "Uno es un niño y la otra ya tiene el pelo blanco."
   },
   {
    "id": "familia-5",
@@ -242,7 +246,7 @@
      "dibujoB": "🛏"
     }
    ],
-   "pista": "Escucha cada nombre antes de unir.",
+   "pista": "Piensa quién cocina, quién lee y quién duerme más.",
    "explica": "Cada familiar tiene su nombre."
   },
   {
@@ -275,7 +279,8 @@
    ],
    "correcta": 2,
    "pista": "Hay una torta con velitas.",
-   "explica": "Birthday es cumpleaños."
+   "explica": "Birthday es cumpleaños.",
+   "pista2": "Ese día te cantan y te dan regalos."
   },
   {
    "id": "familia-7",
@@ -305,7 +310,8 @@
    ],
    "correcta": 1,
    "pista": "Abre tus dos manos y cuenta.",
-   "explica": "Dos manos abiertas tienen ten dedos."
+   "explica": "Dos manos abiertas tienen ten dedos.",
+   "pista2": "En una mano hay cinco. ¿Y si juntas las dos?"
   },
   {
    "id": "familia-8",
@@ -352,7 +358,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta una por una sin saltar.",
-   "explica": "Nine es nueve."
+   "explica": "Nine es nueve.",
+   "pista2": "Di: six, seven, eight, nine. Ahí debes parar."
   }
  ]
 }

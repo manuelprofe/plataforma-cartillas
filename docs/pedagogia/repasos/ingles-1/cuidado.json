@@ -90,7 +90,8 @@
    ],
    "correcta": 2,
    "pista": "Allí va lo que ya no sirve.",
-   "explica": "Garbage can es la caneca."
+   "explica": "Garbage can es la caneca.",
+   "pista2": "En la biblioteca hay libros y en el papel se escribe."
   },
   {
    "id": "cuidado-2",
@@ -119,7 +120,8 @@
    ],
    "correcta": 1,
    "pista": "Las flechas muestran que vuelve a usarse.",
-   "explica": "Recycle es reciclar."
+   "explica": "Recycle es reciclar.",
+   "pista2": "«Stop» es parar y «water» es agua."
   },
   {
    "id": "cuidado-3",
@@ -144,7 +146,8 @@
    ],
    "correcta": 0,
    "pista": "Es delgado y sirve para escribir.",
-   "explica": "Paper es el papel."
+   "explica": "Paper es el papel.",
+   "pista2": "El patio y la biblioteca no caben en la mano."
   },
   {
    "id": "cuidado-4",
@@ -168,7 +171,8 @@
    ],
    "correcta": 2,
    "pista": "Es un lugar para leer en silencio.",
-   "explica": "Library es la biblioteca."
+   "explica": "Library es la biblioteca.",
+   "pista2": "En la caneca se bota la basura, y ahí nadie lee."
   },
   {
    "id": "cuidado-5",
@@ -250,7 +254,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cómo queda limpio el colegio.",
-   "explica": "La basura va en la caneca."
+   "explica": "La basura va en la caneca.",
+   "pista2": "En el piso o entre un libro, la basura sigue ahí."
   }
  ]
 }

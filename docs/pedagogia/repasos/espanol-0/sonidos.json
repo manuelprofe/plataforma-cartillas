@@ -119,7 +119,8 @@
    ],
    "correcta": 0,
    "pista": "Es un animal grande que nos da leche.",
-   "explica": "La vaca hace muu cuando muge en el campo."
+   "explica": "La vaca hace muu cuando muge en el campo.",
+   "pista2": "El pato hace cuac y la rana hace croac."
   },
   {
    "id": "son2",
@@ -148,7 +149,8 @@
    ],
    "correcta": 1,
    "pista": "Es una mascota fiel que mueve la cola.",
-   "explica": "El perro ladra diciendo guau guau."
+   "explica": "El perro ladra diciendo guau guau.",
+   "pista2": "El gato hace miau y el gallo hace quiquiriquí."
   },
   {
    "id": "son3",
@@ -177,7 +179,8 @@
    ],
    "correcta": 2,
    "pista": "Sirve para saber qué hora es.",
-   "explica": "El reloj hace tic tac mientras pasa el tiempo."
+   "explica": "El reloj hace tic tac mientras pasa el tiempo.",
+   "pista2": "Tiene números y dos agujas que dan vueltas."
   },
   {
    "id": "son4",
@@ -206,7 +209,8 @@
    ],
    "correcta": 0,
    "pista": "Es verde y le encanta vivir cerca del agua.",
-   "explica": "La rana croa haciendo croac junto al agua."
+   "explica": "La rana croa haciendo croac junto al agua.",
+   "pista2": "La gallina cacarea y el cerdo gruñe. ¿Quién queda?"
   },
   {
    "id": "son5",
@@ -266,7 +270,8 @@
    ],
    "correcta": 1,
    "pista": "Si haces mucho ruido, no puedes oír bien.",
-   "explica": "Al guardar silencio tus oídos descubren sonidos suaves."
+   "explica": "Al guardar silencio tus oídos descubren sonidos suaves.",
+   "pista2": "Cierra la boca, quédate quieto y pon atención con los oídos."
   },
   {
    "id": "son7",
@@ -297,7 +302,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en el plic plic pequeño de la lluvia.",
-   "explica": "Las gotas suenan suave, mientras el trueno y tambor retumban."
+   "explica": "Las gotas suenan suave, mientras el trueno y tambor retumban.",
+   "pista2": "El trueno y el tambor retumban duro. ¿Cuál casi no se oye?"
   },
   {
    "id": "son8",

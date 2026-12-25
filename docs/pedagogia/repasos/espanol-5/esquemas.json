@@ -117,7 +117,8 @@
    ],
    "correcta": 1,
    "pista": "Busca el grupo que reúne a todos.",
-   "explica": "El tema central agrupa todas las ramas del mapa."
+   "explica": "El tema central agrupa todas las ramas del mapa.",
+   "pista2": "Perro, gato, conejo y loro viven con las personas en la casa."
   },
   {
    "id": "esq_2",
@@ -156,7 +157,8 @@
    ],
    "correcta": 0,
    "pista": "Elige la frase que abarca todo.",
-   "explica": "Las demás frases son ejemplos de cómo da vida."
+   "explica": "Las demás frases son ejemplos de cómo da vida.",
+   "pista2": "Regar es solo una parte. ¿Cuál frase incluye también beber y vivir?"
   },
   {
    "id": "esq_4",
@@ -202,7 +204,8 @@
    ],
    "correcta": 2,
    "pista": "Elige el libro donde consultas mapas.",
-   "explica": "El atlas es la fuente que guarda los mapas."
+   "explica": "El atlas es la fuente que guarda los mapas.",
+   "pista2": "En el morral cargas cosas y con el borrador corriges."
   },
   {
    "id": "esq_6",
@@ -255,7 +258,8 @@
    ],
    "correcta": 0,
    "pista": "Conserva lo esencial del animal y lugar.",
-   "explica": "Un buen resumen guarda lo clave con menos palabras."
+   "explica": "Un buen resumen guarda lo clave con menos palabras.",
+   "pista2": "El texto no habla de peces ni de nieve."
   }
  ]
 }

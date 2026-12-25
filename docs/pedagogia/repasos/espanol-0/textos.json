@@ -109,7 +109,8 @@
      ]
     }
    ],
-   "correcta": 1
+   "correcta": 1,
+   "pista2": "Dice cuántos huevos y cuánta harina lleva la torta."
   },
   {
    "id": "tex2",
@@ -142,7 +143,8 @@
      ]
     }
    ],
-   "correcta": 0
+   "correcta": 0,
+   "pista2": "Allá hay torta, globos y juegos. ¿A dónde vas?"
   },
   {
    "id": "tex3",
@@ -175,7 +177,8 @@
      ]
     }
    ],
-   "correcta": 2
+   "correcta": 2,
+   "pista2": "Se la escribes a alguien que está lejos para contarle algo."
   },
   {
    "id": "tex4",
@@ -208,7 +211,8 @@
      ]
     }
    ],
-   "correcta": 0
+   "correcta": 0,
+   "pista2": "Dice pan, leche y huevos, y la lees en la tienda."
   },
   {
    "id": "tex5",
@@ -265,7 +269,8 @@
      ]
     }
    ],
-   "correcta": 1
+   "correcta": 1,
+   "pista2": "Su nombre se parece a la palabra «canción»."
   },
   {
    "id": "tex7",
@@ -294,7 +299,8 @@
      ]
     }
    ],
-   "correcta": 2
+   "correcta": 2,
+   "pista2": "Lo abres, pasas las páginas y miras los dibujos."
   },
   {
    "id": "tex8",

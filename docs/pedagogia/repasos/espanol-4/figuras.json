@@ -158,7 +158,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el verso que compara dos elementos.",
-   "explica": "Compara la velocidad con un rayo usando como."
+   "explica": "Compara la velocidad con un rayo usando como.",
+   "pista2": "El símil usa la palabra «como» para comparar."
   },
   {
    "id": "fig-3",
@@ -183,7 +184,8 @@
    ],
    "correcta": 1,
    "pista": "Usa la palabra que sirve para comparar.",
-   "explica": "La palabra como une las dos cosas comparadas."
+   "explica": "La palabra como une las dos cosas comparadas.",
+   "pista2": "Prueba cada palabra en la frase. ¿Con cuál se parece la voz a la miel?"
   },
   {
    "id": "fig-4",
@@ -245,7 +247,8 @@
    ],
    "correcta": 2,
    "pista": "Busca un objeto haciendo algo de personas.",
-   "explica": "Bostezar cansado es una acción propia de personas."
+   "explica": "Bostezar cansado es una acción propia de personas.",
+   "pista2": "¿Quién bosteza de verdad, una persona o una cosa?"
   },
   {
    "id": "fig-7",
@@ -284,7 +287,8 @@
    ],
    "correcta": 1,
    "pista": "Elige un objeto diferente sin usar comparaciones.",
-   "explica": "Llama sombrillas a los árboles sin usar como."
+   "explica": "Llama sombrillas a los árboles sin usar como.",
+   "pista2": "«Como gigantes» trae la palabra «como», y «muy altos» no los cambia por nada."
   }
  ]
 }

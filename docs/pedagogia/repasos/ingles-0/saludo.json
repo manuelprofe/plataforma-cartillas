@@ -71,7 +71,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cómo saludas con la mano.",
-   "explica": "La mano que saluda va con Hello."
+   "explica": "La mano que saluda va con Hello.",
+   "pista2": "Es lo primero que dices cuando ves a un amigo."
   },
   {
    "id": "saludo-2",
@@ -102,7 +103,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el momento en que sale el sol.",
-   "explica": "Good morning se dice en la mañana."
+   "explica": "Good morning se dice en la mañana.",
+   "pista2": "«Night» es noche. ¿Cuál dice que es de mañana?"
   },
   {
    "id": "saludo-3",
@@ -133,7 +135,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en alguien que ya se va.",
-   "explica": "Goodbye se dice al irte."
+   "explica": "Goodbye se dice al irte.",
+   "pista2": "«Hello» es para llegar. ¿Cuál es para irse?"
   },
   {
    "id": "saludo-4",
@@ -163,7 +166,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en la escarapela que te identifica.",
-   "explica": "My name is sirve para decir tu nombre."
+   "explica": "My name is sirve para decir tu nombre.",
+   "pista2": "Después de esa frase dices cómo te llamas."
   },
   {
    "id": "saludo-5",
@@ -190,7 +194,7 @@
      "dibujoB": "🧒"
     }
    ],
-   "pista": "Escucha bien y mira cada lado.",
+   "pista": "Uno es para llegar temprano y otro es para irse.",
    "explica": "Cada frase tiene su momento."
   },
   {
@@ -227,7 +231,8 @@
    ],
    "correcta": 1,
    "pista": "Devuelve el mismo saludo que oíste.",
-   "explica": "A un saludo respondes saludando: hello."
+   "explica": "A un saludo respondes saludando: hello.",
+   "pista2": "«Goodbye» es para irse y «good night» es para dormir."
   },
   {
    "id": "saludo-7",
@@ -263,7 +268,8 @@
    ],
    "correcta": 0,
    "pista": "El sol apenas está saliendo.",
-   "explica": "Al llegar en la mañana dices good morning."
+   "explica": "Al llegar en la mañana dices good morning.",
+   "pista2": "«Goodbye» es para irse, y tú apenas llegas."
   },
   {
    "id": "saludo-8",
@@ -299,7 +305,8 @@
    ],
    "correcta": 2,
    "pista": "Vas camino a tu casa.",
-   "explica": "Al terminar la clase dices goodbye."
+   "explica": "Al terminar la clase dices goodbye.",
+   "pista2": "«Good morning» es para llegar, y tú ya te vas."
   }
  ]
 }

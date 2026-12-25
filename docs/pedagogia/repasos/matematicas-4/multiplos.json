@@ -85,7 +85,8 @@
    ],
    "correcta": 0,
    "pista": "Repasa la tabla del siete.",
-   "explica": "7 por 6 es 42."
+   "explica": "7 por 6 es 42.",
+   "pista2": "7 × 5 da 35. ¿Cuánto da 7 × 6?"
   },
   {
    "id": "multi-2",
@@ -105,7 +106,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el que reparte sin dejar sobrante.",
-   "explica": "18 entre 6 es 3, exacto."
+   "explica": "18 entre 6 es 3, exacto.",
+   "pista2": "Si repartes 18 entre 4 te sobran 2, y entre 5 te sobran 3."
   },
   {
    "id": "multi-3",
@@ -125,7 +127,8 @@
    ],
    "correcta": 0,
    "pista": "Suma las cifras de cada uno.",
-   "explica": "1 + 2 + 3 = 6, múltiplo de 3."
+   "explica": "1 + 2 + 3 = 6, múltiplo de 3.",
+   "pista2": "Si las cifras suman 3, 6 o 9, el número sí se puede dividir."
   },
   {
    "id": "multi-4",
@@ -146,7 +149,8 @@
    ],
    "correcta": 2,
    "pista": "Fíjate cuánto aumenta cada vez.",
-   "explica": "Suma 4: 17 más 4 da 21."
+   "explica": "Suma 4: 17 más 4 da 21.",
+   "pista2": "De 5 a 9 sube cuatro, y de 9 a 13 también sube cuatro."
   },
   {
    "id": "multi-5",

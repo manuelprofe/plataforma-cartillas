@@ -71,7 +71,8 @@
    ],
    "correcta": 1,
    "pista": "Busca quien se arrastra por el suelo.",
-   "explica": "La serpiente va pegada al piso."
+   "explica": "La serpiente va pegada al piso.",
+   "pista2": "La jirafa es muy alta y el pájaro va por el aire."
   },
   {
    "id": "cuerpo-2",
@@ -91,7 +92,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa en tocar las nubes.",
-   "explica": "Estirado hacia arriba es nivel alto."
+   "explica": "Estirado hacia arriba es nivel alto.",
+   "pista2": "Acostado o en cuclillas quedas cerca del piso."
   },
   {
    "id": "cuerpo-3",
@@ -115,7 +117,8 @@
    ],
    "correcta": 0,
    "pista": "Una piedra no camina.",
-   "explica": "Una estatua no se mueve."
+   "explica": "Una estatua no se mueve.",
+   "pista2": "Correr y saltar es moverse, y la estatua no se mueve."
   },
   {
    "id": "cuerpo-4",
@@ -160,7 +163,8 @@
    ],
    "correcta": 1,
    "pista": "Es el camino más corto y sin giros.",
-   "explica": "Ir derecho no tiene curvas ni puntas."
+   "explica": "Ir derecho no tiene curvas ni puntas.",
+   "pista2": "En círculo das la vuelta y en zigzag vas de lado a lado."
   },
   {
    "id": "cuerpo-6",

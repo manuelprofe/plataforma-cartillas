@@ -66,7 +66,8 @@
    ],
    "correcta": 0,
    "pista": "Multiplica por el factor.",
-   "explica": "3 por 2 son 6 centímetros."
+   "explica": "3 por 2 son 6 centímetros.",
+   "pista2": "Al doble es dos veces: 3 cm y otros 3 cm."
   },
   {
    "id": "escala-2",
@@ -89,7 +90,8 @@
    ],
    "correcta": 1,
    "pista": "Reducir a la mitad es dividir.",
-   "explica": "10 dividido 2 da 5."
+   "explica": "10 dividido 2 da 5.",
+   "pista2": "Parte los 10 cm en dos pedazos iguales."
   },
   {
    "id": "escala-3",
@@ -110,7 +112,8 @@
    ],
    "correcta": 2,
    "pista": "Las letras suelen ir arriba, de lado a lado.",
-   "explica": "La letra da la columna y el número, fila."
+   "explica": "La letra da la columna y el número, fila.",
+   "pista2": "El 3 indica la fila, así que la letra indica lo otro."
   },
   {
    "id": "escala-4",
@@ -130,7 +133,8 @@
    ],
    "correcta": 0,
    "pista": "Las dos medidas cambian igual.",
-   "explica": "Ambas se multiplican por dos."
+   "explica": "Ambas se multiplican por dos.",
+   "pista2": "El doble de 2 es 4. ¿Y el doble de 4?"
   },
   {
    "id": "escala-5",

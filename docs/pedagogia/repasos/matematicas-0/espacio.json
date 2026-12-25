@@ -110,7 +110,8 @@
    ],
    "correcta": 0,
    "pista": "Busca en las hojas del árbol.",
-   "explica": "El pájaro está en lo más alto."
+   "explica": "El pájaro está en lo más alto.",
+   "pista2": "Uno está abajo, en el suelo. ¿Cuál está más cerca del cielo?"
   },
   {
    "id": "dentro",
@@ -139,7 +140,8 @@
    ],
    "correcta": 1,
    "pista": "Mira si el borde lo rodea.",
-   "explica": "El balón está metido en la caja."
+   "explica": "El balón está metido en la caja.",
+   "pista2": "Imagina que cierras la tapa. ¿Cuál no se saldría?"
   },
   {
    "id": "debajo",
@@ -168,7 +170,8 @@
    ],
    "correcta": 2,
    "pista": "Mira entre las patas de la silla.",
-   "explica": "La silla queda por encima del gato."
+   "explica": "La silla queda por encima del gato.",
+   "pista2": "Uno está sentado sobre la silla. ¿Cuál no tocaría la lluvia?"
   },
   {
    "id": "lejos",
@@ -197,7 +200,8 @@
    ],
    "correcta": 1,
    "pista": "Mira cuánto camino le falta.",
-   "explica": "Tiene que caminar mucho para llegar."
+   "explica": "Tiene que caminar mucho para llegar.",
+   "pista2": "Uno está al lado de la puerta. ¿Cuál tendría que caminar más?"
   },
   {
    "id": "detras",
@@ -226,7 +230,8 @@
    ],
    "correcta": 2,
    "pista": "Al perro casi no se le ve el cuerpo.",
-   "explica": "El árbol tapa una parte del perro."
+   "explica": "El árbol tapa una parte del perro.",
+   "pista2": "El árbol lo tapa y solo se le ve un pedacito."
   },
   {
    "id": "encima",
@@ -255,7 +260,8 @@
    ],
    "correcta": 1,
    "pista": "Busca dónde se sentó.",
-   "explica": "El gato está sobre la silla."
+   "explica": "El gato está sobre la silla.",
+   "pista2": "Uno está abajo, entre las patas. ¿Cuál está arriba?"
   },
   {
    "id": "fuera",
@@ -284,7 +290,8 @@
    ],
    "correcta": 0,
    "pista": "Mira cuál caja quedó vacía.",
-   "explica": "La caja está vacía y el balón al lado."
+   "explica": "La caja está vacía y el balón al lado.",
+   "pista2": "Uno está guardado. ¿Cuál puedes coger sin meter la mano en la caja?"
   },
   {
    "id": "cerca",
@@ -313,7 +320,8 @@
    ],
    "correcta": 1,
    "pista": "Mira cuál llega primero.",
-   "explica": "El perro está junto a la casa."
+   "explica": "El perro está junto a la casa.",
+   "pista2": "Uno está al final del camino. ¿Cuál puede tocar la puerta?"
   }
  ]
 }

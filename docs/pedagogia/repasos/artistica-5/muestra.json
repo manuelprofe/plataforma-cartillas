@@ -68,7 +68,8 @@
    ],
    "correcta": 2,
    "pista": "Describe lo que creaste.",
-   "explica": "El título identifica la obra."
+   "explica": "El título identifica la obra.",
+   "pista2": "Los zapatos y el mercado no hablan de tu dibujo."
   },
   {
    "id": "muestr-2",
@@ -91,7 +92,8 @@
    ],
    "correcta": 0,
    "pista": "Junta las tres cantidades.",
-   "explica": "4 más 2 más 1 son 7."
+   "explica": "4 más 2 más 1 son 7.",
+   "pista2": "4 y 2 son 6. Todavía falta una."
   },
   {
    "id": "muestr-3",
@@ -112,7 +114,8 @@
    ],
    "correcta": 1,
    "pista": "La curaduría consiste en elegir.",
-   "explica": "Curar es escoger y organizar."
+   "explica": "Curar es escoger y organizar.",
+   "pista2": "Si las escondes o las rompes, nadie las puede ver."
   },
   {
    "id": "muestr-4",
@@ -132,7 +135,8 @@
    ],
    "correcta": 2,
    "pista": "Nombra algo que notaste.",
-   "explica": "Valorar el esfuerzo anima a crear."
+   "explica": "Valorar el esfuerzo anima a crear.",
+   "pista2": "Dos respuestas hacen sentir mal. ¿Cuál dice algo bueno?"
   },
   {
    "id": "muestr-5",

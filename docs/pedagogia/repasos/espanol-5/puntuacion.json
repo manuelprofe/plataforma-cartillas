@@ -142,7 +142,8 @@
    ],
    "correcta": 0,
    "pista": "Separa los elementos y no pongas antes de y.",
-   "explica": "La coma separa la lista sin ir antes de y."
+   "explica": "La coma separa la lista sin ir antes de y.",
+   "pista2": "Entre los dos primeros va coma y antes de «y» no va."
   },
   {
    "id": "pun2",
@@ -167,7 +168,8 @@
    ],
    "correcta": 1,
    "pista": "Cuando nombra la infusión caliente, lleva tilde.",
-   "explica": "Té con tilde nombra la bebida; te sin tilde, no."
+   "explica": "Té con tilde nombra la bebida; te sin tilde, no.",
+   "pista2": "Una opción es para hablarle a alguien y otra nombra varias tazas."
   },
   {
    "id": "pun3",
@@ -212,7 +214,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el signo que presenta una enumeración.",
-   "explica": "Los dos puntos se escriben justo antes de una lista."
+   "explica": "Los dos puntos se escriben justo antes de una lista.",
+   "pista2": "La coma separa y el punto y coma hace una pausa larga. ¿Cuál anuncia?"
   },
   {
    "id": "pun5",
@@ -262,7 +265,8 @@
    ],
    "correcta": 0,
    "pista": "La vocal cerrada i suena fuerte y se separa.",
-   "explica": "La tilde en la i rompe el diptongo por hiato."
+   "explica": "La tilde en la i rompe el diptongo por hiato.",
+   "pista2": "Dilo en dos golpes: pa-IS. La tilde va en la vocal fuerte."
   },
   {
    "id": "pun7",

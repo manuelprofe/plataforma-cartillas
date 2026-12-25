@@ -85,7 +85,8 @@
    ],
    "correcta": 1,
    "pista": "No tiene ninguna esquina.",
-   "explica": "Circle es el círculo."
+   "explica": "Circle es el círculo.",
+   "pista2": "Es redondo, como una moneda."
   },
   {
    "id": "formas-2",
@@ -114,7 +115,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta las puntas: son tres.",
-   "explica": "Triangle tiene tres lados."
+   "explica": "Triangle tiene tres lados.",
+   "pista2": "Se parece a un pedazo de pizza."
   },
   {
    "id": "formas-3",
@@ -143,7 +145,8 @@
    ],
    "correcta": 2,
    "pista": "Tiene cuatro lados iguales.",
-   "explica": "Square es el cuadrado."
+   "explica": "Square es el cuadrado.",
+   "pista2": "Se parece a la cara de un dado."
   },
   {
    "id": "formas-4",
@@ -172,7 +175,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuál no cabe en tu casa.",
-   "explica": "El elefante es big."
+   "explica": "El elefante es big.",
+   "pista2": "«Big» es grande. El ratón y la hormiga son chiquitos."
   },
   {
    "id": "formas-5",
@@ -201,7 +205,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa cuál cabe en tu mano.",
-   "explica": "La hormiga es small."
+   "explica": "La hormiga es small.",
+   "pista2": "«Small» es pequeño. La vaca y el elefante son enormes."
   },
   {
    "id": "formas-6",
@@ -230,7 +235,8 @@
    ],
    "correcta": 2,
    "pista": "Busca la que puede rodar.",
-   "explica": "El balón es round."
+   "explica": "El balón es round.",
+   "pista2": "El libro y la caja tienen esquinas."
   },
   {
    "id": "formas-7",

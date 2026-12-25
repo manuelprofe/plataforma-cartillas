@@ -8,7 +8,7 @@ import { Icono } from '../adultos/Icono';
 import { activarAudio, sonar as efecto } from '../audio';
 import { detener, sonar as decir, sonarSeguido } from '../materiales/sonido';
 import { mezclar } from '../juegos/mezclar';
-import { dibujosDe, resumir, traerDibujos, type Ejercicio, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
+import { dibujosDe, porIdiomas, resumir, traerDibujos, type Ejercicio, type Frase, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
 import { useCabe } from './useCabe';
 import './repaso.css';
 import { rutaDibujo } from '../dibujoColor';
@@ -16,7 +16,7 @@ import { rutaDibujo } from '../dibujoColor';
 const ES = 'es-CO';
 /** Dice una frase tras otra. Los juegos ponen la suya, que usa las voces grabadas de la cartilla. */
 export interface Hablar {
-  decir: (frases: [texto: string, idioma: string][]) => void;
+  decir: (frases: Frase[]) => void;
   callar: () => void;
 }
 const VOZ_APARATO: Hablar = {
@@ -41,6 +41,12 @@ const completa = (ej: Ejercicio): string => {
   if (ej.tipo === 'escoger') return ej.opciones[ej.correcta].texto ?? ej.opciones[ej.correcta].voz ?? '';
   return '';
 };
+
+/** Lo que se lee en el pie y cómo se dice. */
+interface Ayuda {
+  ver: string;
+  decir: Frase[];
+}
 
 export interface MarcoProps {
   alTecla: (e: KeyboardEvent) => void;
@@ -96,7 +102,11 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
   const [resultados, setResultados] = useState<ResultadoEjercicio[]>([]);
   const [acertado, setAcertado] = useState(false);
   const [fallos, setFallos] = useState(0);
-  const [pista, setPista] = useState(false);
+  const [pidio, setPidio] = useState(false);
+  /** La ayuda que se ve y cuántas van: primero la pista, después una más concreta. */
+  const [ayuda, setAyuda] = useState('');
+  const [ayudas, setAyudas] = useState(0);
+  const concreta = useRef<(() => Ayuda) | null>(null);
   const elegir = useRef<((n: number) => void) | null>(null);
   const avisado = useRef(false);
   const ej = cola[i] as Ejercicio | undefined;
@@ -115,7 +125,7 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
     if (!ej) return;
     activarAudio();
     const frase = ej.oye ?? ('frase' in ej && ej.frase && !ej.mudaFrase ? ej.frase.replace('___', ', mmm, ') : '');
-    hablar.decir([[ej.pregunta, ES], ...(frase ? [[frase, idioma] as [string, string]] : [])]);
+    hablar.decir([...porIdiomas(ej.pregunta, idioma), ...(frase ? [[frase, idioma] as Frase] : [])]);
   }, [ej, idioma, hablar]);
 
   useEffect(() => {
@@ -130,10 +140,19 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
     alTerminar?.(resumir(resultados));
   }, [fin, alTerminar, resultados]);
 
-  const fallar = useCallback(() => {
+  const ayudar = () => {
+    if (!ej) return;
+    const a: Ayuda = ayudas && concreta.current ? concreta.current() : { ver: ej.pista, decir: porIdiomas(ej.pista, idioma) };
+    setAyudas((n) => n + 1);
+    setAyuda(a.ver);
+    hablar.decir(a.decir);
+  };
+
+  const fallar = () => {
     efecto('intenta');
     setFallos((f) => f + 1);
-  }, []);
+    ayudar();
+  };
 
   const acertar = useCallback(() => {
     if (!ej) return;
@@ -147,20 +166,22 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
     if (!ej || !resuelto) return;
     const primeraVuelta = i < total;
     if (primeraVuelta && !pagina) {
-      setResultados((r) => [...r, { id: ej.id, habilidad: ej.habilidad, aLaPrimera: fallos === 0 && !pista, fallos, pidioPista: pista }]);
+      setResultados((r) => [...r, { id: ej.id, habilidad: ej.habilidad, aLaPrimera: fallos === 0 && !pidio, fallos, pidioPista: pidio }]);
       if (fallos > 0) setCola((c) => [...c, ej]);
     }
     setAcertado(false);
     setFallos(0);
-    setPista(false);
+    setPidio(false);
+    setAyuda('');
+    setAyudas(0);
     setI((n) => n + 1);
   };
 
   const pedirPista = () => {
-    if (!ej) return;
+    if (!ej || resuelto) return;
     activarAudio();
-    setPista(true);
-    voz(ej.pista);
+    setPidio(true);
+    ayudar();
   };
 
   const alTecla = (e: KeyboardEvent) => {
@@ -223,7 +244,7 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
             })}
           </div>
         )}
-        <Cuerpo key={`${ej.id}-${i}`} ej={ej} base={base} idioma={idioma} resuelto={resuelto} fallar={fallar} acertar={acertar} elegir={elegir} voz={voz} />
+        <Cuerpo key={`${ej.id}-${i}`} ej={ej} base={base} idioma={idioma} resuelto={resuelto} fallar={fallar} acertar={acertar} elegir={elegir} concreta={concreta} voz={voz} />
       </main>
       <footer className={`rep__pie${acertado ? ' rep__pie--bien' : ''}`}>
         <p className="rep__mensaje" role="status">
@@ -232,12 +253,8 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
               <Icono nombre="guardado" />
               {ej.explica ?? '¡Muy bien!'}
             </>
-          ) : pista ? (
-            ej.pista
-          ) : fallos > 0 ? (
-            'Casi. Prueba otra vez.'
           ) : (
-            ''
+            ayuda
           )}
         </p>
         {resuelto ? (
@@ -268,6 +285,8 @@ interface CuerpoProps<T extends Ejercicio['tipo']> {
   voz: (texto: string, idioma?: string) => void;
   /** Lo que hace la tecla 1, 2, 3… en este ejercicio. */
   elegir: { current: ((n: number) => void) | null };
+  /** Arma la segunda ayuda con lo que el niño lleva hecho. */
+  concreta: { current: (() => Ayuda) | null };
 }
 
 function Cuerpo(p: CuerpoProps<Ejercicio['tipo']>) {
@@ -283,7 +302,7 @@ function Cuerpo(p: CuerpoProps<Ejercicio['tipo']>) {
   }
 }
 
-function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'escoger' | 'completar'>) {
+function Escoger({ ej, base, idioma, resuelto, fallar, acertar, elegir, concreta }: CuerpoProps<'escoger' | 'completar'>) {
   const orden = useMemo(() => mezclar(ej.opciones.map((_, k) => k)), [ej]);
   const [fuera, setFuera] = useState<number[]>([]);
   const tocar = (k: number) => {
@@ -296,6 +315,8 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
     }
   };
   elegir.current = (n) => tocar(orden[n]);
+  const segunda = ej.pista2 ?? ej.pista;
+  concreta.current = () => ({ ver: segunda, decir: porIdiomas(segunda, idioma) });
   const partes = ej.tipo === 'completar' ? ej.frase.split('___') : null;
   // Texto largo: en renglones si va solo; con dibujo, en columnas y con la letra un poco menor.
   const larga = ej.opciones.some((o) => (o.texto?.length ?? 0) > 14);
@@ -335,7 +356,7 @@ function Escoger({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'e
   );
 }
 
-function Ordenar({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'ordenar'>) {
+function Ordenar({ ej, base, idioma, resuelto, fallar, acertar, elegir, concreta }: CuerpoProps<'ordenar'>) {
   const orden = useMemo(() => {
     const natural = [...ej.piezas, ...(ej.sobran ?? [])].map((_, k) => k);
     let m = mezclar(natural);
@@ -356,11 +377,14 @@ function Ordenar({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'o
   };
   const [puestas, setPuestas] = useState<number[]>([]);
   const [error, setError] = useState(false);
+  /** La pieza que sigue, cuando ya hizo falta la segunda ayuda. */
+  const [brilla, setBrilla] = useState<number | null>(null);
 
   const poner = (k: number) => {
     if (resuelto || k === undefined || puestas.includes(k)) return;
     activarAudio();
     setError(false);
+    setBrilla(null);
     const nueva = [...puestas, k];
     if (nueva.length < ej.piezas.length) {
       efecto('toque');
@@ -379,6 +403,18 @@ function Ordenar({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'o
     }
   };
   elegir.current = (n) => poner(orden[n]);
+  concreta.current = () => {
+    const mala = puestas.findIndex((p, n) => nombre(p) !== ej.piezas[n]);
+    const bien = mala < 0 ? puestas : puestas.slice(0, mala);
+    const sigue = orden.find((k) => !bien.includes(k) && nombre(k) === ej.piezas[bien.length]) ?? 0;
+    setPuestas(bien);
+    setBrilla(sigue);
+    const inicio = bien.length ? 'Ahora va' : 'Empieza con';
+    const c = ej.caras?.[sigue];
+    if (c?.dibujo && !c.texto) return { ver: `${inicio} el dibujo que brilla.`, decir: [[`${inicio} el dibujo que brilla.`, ES]] };
+    const pieza = nombre(sigue).replace(/[.,;:]$/, '');
+    return { ver: `${inicio} «${pieza}».`, decir: [[inicio, ES], [pieza, idioma]] };
+  };
 
   return (
     <>
@@ -395,7 +431,7 @@ function Ordenar({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'o
       </div>
       <div className="rep__piezas">
         {orden.map((k) => (
-          <button key={k} type="button" data-pieza={k} className="rep__pieza" disabled={resuelto || puestas.includes(k)} onClick={() => poner(k)} aria-label={nombre(k)}>
+          <button key={k} type="button" data-pieza={k} className={`rep__pieza${brilla === k ? ' rep__brilla' : ''}`} disabled={resuelto || puestas.includes(k)} onClick={() => poner(k)} aria-label={nombre(k)}>
             {cara(k)}
           </button>
         ))}
@@ -404,7 +440,7 @@ function Ordenar({ ej, base, resuelto, fallar, acertar, elegir }: CuerpoProps<'o
   );
 }
 
-function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir, voz }: CuerpoProps<'unir'>) {
+function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir, concreta, voz }: CuerpoProps<'unir'>) {
   const derecha = useMemo(() => {
     const natural = ej.parejas.map((_, k) => k);
     let m = mezclar(natural);
@@ -414,6 +450,9 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir, voz }: Cuer
   const [a, setA] = useState<number | null>(null);
   const [b, setB] = useState<number | null>(null);
   const [hechas, setHechas] = useState<number[]>([]);
+  /** La pareja que se enseña en la segunda ayuda: nunca la que acaba de fallar, que se descubre por descarte. */
+  const [brilla, setBrilla] = useState<number | null>(null);
+  const fallida = useRef<number | null>(null);
 
   const soloDibujo = ej.parejas.every((p) => p.dibujo && p.dibujoB);
   const probar = (izq: number | null, der: number | null) => {
@@ -429,7 +468,11 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir, voz }: Cuer
     }
     setA(null);
     setB(null);
-    if (izq !== der) return fallar();
+    if (izq !== der) {
+      fallida.current = izq;
+      return fallar();
+    }
+    if (brilla === izq) setBrilla(null);
     const listas = [...hechas, izq];
     setHechas(listas);
     if (listas.length === ej.parejas.length) acertar();
@@ -439,12 +482,18 @@ function Unir({ ej, base, idioma, resuelto, fallar, acertar, elegir, voz }: Cuer
     }
   };
   const n = ej.parejas.length;
+  concreta.current = () => {
+    const libres = ej.parejas.map((_, k) => k).filter((k) => !hechas.includes(k));
+    const k = libres.find((x) => x !== fallida.current) ?? libres[0];
+    setBrilla(k);
+    return { ver: `«${ej.parejas[k].a}» va con la tarjeta que brilla.`, decir: [[ej.parejas[k].a, idioma], ['va con la tarjeta que brilla.', ES]] };
+  };
   // Teclas: 1 a n es la columna izquierda; de n+1 en adelante, la derecha.
   elegir.current = (t) => {
     if (t < n && !hechas.includes(t)) probar(t, b);
     else if (t >= n && t < 2 * n && !hechas.includes(derecha[t - n])) probar(a, derecha[t - n]);
   };
-  const clase = (k: number, elegida: boolean) => `rep__lado${elegida ? ' rep__lado--elegido' : ''}${hechas.includes(k) ? ` rep__lado--hecho rep__lado--${MARCAS[hechas.indexOf(k) % 4].nombre}` : ''}`;
+  const clase = (k: number, elegida: boolean) => `rep__lado${elegida ? ' rep__lado--elegido' : ''}${brilla === k ? ' rep__brilla' : ''}${hechas.includes(k) ? ` rep__lado--hecho rep__lado--${MARCAS[hechas.indexOf(k) % 4].nombre}` : ''}`;
   return (
     <div className="rep__unir">
       <div>

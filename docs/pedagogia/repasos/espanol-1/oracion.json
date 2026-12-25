@@ -115,7 +115,8 @@
    ],
    "correcta": 2,
    "pista": "Cuenta cada palabra separada con tus dedos.",
-   "explica": "El, perro, come y pan son cuatro."
+   "explica": "El, perro, come y pan son cuatro.",
+   "pista2": "El, perro, come, pan. Levanta un dedo con cada una."
   },
   {
    "id": "orac-2",
@@ -135,7 +136,8 @@
    ],
    "correcta": 1,
    "pista": "Deja un espacio entre cada palabra.",
-   "explica": "Cada palabra necesita un espacio para leerse bien."
+   "explica": "Cada palabra necesita un espacio para leerse bien.",
+   "pista2": "Son tres palabras, así que debe haber dos espacios."
   },
   {
    "id": "orac-3",
@@ -160,7 +162,8 @@
    ],
    "correcta": 0,
    "pista": "La primera letra debe ir grande.",
-   "explica": "Toda oración comienza siempre con letra mayúscula."
+   "explica": "Toda oración comienza siempre con letra mayúscula.",
+   "pista2": "Solo la primera letra va grande, y la segunda va pequeña."
   },
   {
    "id": "orac-4",
@@ -185,7 +188,8 @@
    ],
    "correcta": 1,
    "pista": "Fíjate en el signo que cierra la idea.",
-   "explica": "La oración termina siempre con un punto final."
+   "explica": "La oración termina siempre con un punto final.",
+   "pista2": "La oración termina en punto, y esa palabra va en minúscula."
   },
   {
    "id": "orac-5",

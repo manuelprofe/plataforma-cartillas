@@ -70,7 +70,8 @@
    ],
    "correcta": 0,
    "pista": "Son hojas con dibujos.",
-   "explica": "El relato avanza cambiando de lámina."
+   "explica": "El relato avanza cambiando de lámina.",
+   "pista2": "En el Kamishibai no hay muñecos ni luces: hay dibujos."
   },
   {
    "id": "papel-2",
@@ -93,7 +94,8 @@
    ],
    "correcta": 1,
    "pista": "Debe verse bien la expresión.",
-   "explica": "Un primer acercamiento muestra la emoción."
+   "explica": "Un primer acercamiento muestra la emoción.",
+   "pista2": "En una montaña lejana o en una lámina vacía no se ve el miedo."
   },
   {
    "id": "papel-3",
@@ -117,7 +119,8 @@
    ],
    "correcta": 2,
    "pista": "Son personas que las escuchan y repiten.",
-   "explica": "Se transmiten de generación en generación."
+   "explica": "Se transmiten de generación en generación.",
+   "pista2": "Son los hijos de los hijos."
   },
   {
    "id": "papel-4",
@@ -137,7 +140,8 @@
    ],
    "correcta": 0,
    "pista": "La emoción se oye.",
-   "explica": "El tono ayuda a sentir el nudo."
+   "explica": "El tono ayuda a sentir el nudo.",
+   "pista2": "Si suena todo igual, nadie siente la emoción."
   },
   {
    "id": "papel-5",

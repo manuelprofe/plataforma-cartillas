@@ -111,8 +111,9 @@
     }
    ],
    "correcta": 0,
-   "pista": "Lee la oración desde el comienzo.",
-   "explica": "La gallina es el sujeto."
+   "pista": "Pregúntate quién picotea.",
+   "explica": "La gallina es el sujeto.",
+   "pista2": "El maíz no picotea: es lo que se come. En la frase no hay ningún perro."
   },
   {
    "id": "concordar-juegan",
@@ -138,7 +139,8 @@
    ],
    "correcta": 0,
    "pista": "Fíjate cuántos niños hay.",
-   "explica": "Son varios niños: juegan."
+   "explica": "Son varios niños: juegan.",
+   "pista2": "Uno solo juega. Cuando son varios, la palabra termina en n."
   },
   {
    "id": "ordenar-tortuga",
@@ -204,8 +206,9 @@
     }
    ],
    "correcta": 1,
-   "pista": "Busca la acción.",
-   "explica": "Lee es el verbo."
+   "pista": "Busca la palabra que dice una acción.",
+   "explica": "Lee es el verbo.",
+   "pista2": "La niña es quien lo hace y el libro es la cosa."
   },
   {
    "id": "sustantivo-girasol",
@@ -246,7 +249,8 @@
    ],
    "correcta": 0,
    "pista": "Busca la palabra que dice cómo es.",
-   "explica": "Grande es un adjetivo: dice cómo es."
+   "explica": "Grande es un adjetivo: dice cómo es.",
+   "pista2": "«Camina» es una acción y «casa» es una cosa."
   },
   {
    "id": "bien-escrita",
@@ -269,8 +273,9 @@
     }
    ],
    "correcta": 0,
-   "pista": "Mira cómo empieza y cómo termina.",
-   "explica": "Tiene mayúscula, punto y el verbo concuerda."
+   "pista": "Mira la mayúscula, el punto y cuántas gallinas son.",
+   "explica": "Tiene mayúscula, punto y el verbo concuerda.",
+   "pista2": "Son varias gallinas, empieza con mayúscula y termina en punto."
   },
   {
    "id": "concordar-cantan",
@@ -295,7 +300,8 @@
    ],
    "correcta": 0,
    "pista": "Fíjate cuántas niñas hay.",
-   "explica": "Es una sola niña: canta."
+   "explica": "Es una sola niña: canta.",
+   "pista2": "Es una sola niña. Si fueran varias, la palabra terminaría en n."
   },
   {
    "id": "ordenar-caballo",

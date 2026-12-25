@@ -66,7 +66,8 @@
    ],
    "correcta": 2,
    "pista": "Mira si los números van subiendo.",
-   "explica": "Cada grupo tiene un golpe más."
+   "explica": "Cada grupo tiene un golpe más.",
+   "pista2": "En una los golpes bajan y en otra se quedan iguales."
   },
   {
    "id": "ritmos-2",
@@ -86,7 +87,8 @@
    ],
    "correcta": 0,
    "pista": "Suma dos cada vez.",
-   "explica": "Se agregan dos golpes por grupo."
+   "explica": "Se agregan dos golpes por grupo.",
+   "pista2": "De 2 a 4 sube dos, y de 4 a 6 también sube dos."
   },
   {
    "id": "ritmos-3",
@@ -110,7 +112,8 @@
    ],
    "correcta": 1,
    "pista": "La palabra suena a «tardar».",
-   "explica": "Ritardando quiere decir ir frenando."
+   "explica": "Ritardando quiere decir ir frenando.",
+   "pista2": "«Acelerando» es cada vez más rápido."
   },
   {
    "id": "ritmos-4",
@@ -133,7 +136,8 @@
    ],
    "correcta": 2,
    "pista": "Junta los cuatro grupos.",
-   "explica": "4+3+2+1 da diez golpes."
+   "explica": "4+3+2+1 da diez golpes.",
+   "pista2": "4 y 3 son 7. Todavía faltan 2 y 1."
   },
   {
    "id": "ritmos-5",

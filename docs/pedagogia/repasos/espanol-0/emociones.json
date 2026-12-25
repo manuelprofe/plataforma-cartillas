@@ -108,7 +108,8 @@
    ],
    "correcta": 0,
    "pista": "Busca la cara que tiene una gran sonrisa.",
-   "explica": "Los abrazos nos llenan de alegría."
+   "explica": "Los abrazos nos llenan de alegría.",
+   "pista2": "El abrazo de un amigo te pone contento. ¿Cuál cara es?"
   },
   {
    "id": "emo-2",
@@ -141,7 +142,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la cara que tiene una lágrima.",
-   "explica": "Cuando se va un globo da tristeza."
+   "explica": "Cuando se va un globo da tristeza.",
+   "pista2": "Se fue algo que Coco quería mucho, y por eso llora."
   },
   {
    "id": "emo-3",
@@ -175,7 +177,8 @@
    ],
    "correcta": 2,
    "pista": "Mira la cara asustada con boca abierta.",
-   "explica": "Los ruidos fuertes pueden dar miedo."
+   "explica": "Los ruidos fuertes pueden dar miedo.",
+   "pista2": "El trueno suena tan duro que dan ganas de esconderse."
   },
   {
    "id": "emo-4",
@@ -208,7 +211,8 @@
    ],
    "correcta": 0,
    "pista": "Busca las cejas abajo y boca seria.",
-   "explica": "Cuando algo no sale puede dar rabia."
+   "explica": "Cuando algo no sale puede dar rabia.",
+   "pista2": "Quería volarla y no pudo, así que frunce la frente y aprieta los puños."
   },
   {
    "id": "emo-5",
@@ -269,7 +273,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en un gesto de mucho cariño.",
-   "explica": "Un abrazo acompaña y calma la tristeza."
+   "explica": "Un abrazo acompaña y calma la tristeza.",
+   "pista2": "Gritarle o dejarlo solo lo pone más triste. ¿Qué lo consuela?"
   },
   {
    "id": "emo-7",
@@ -301,7 +306,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el cuerpo quieto que toma aire.",
-   "explica": "Respirar despacio ayuda a pensar con calma."
+   "explica": "Respirar despacio ayuda a pensar con calma.",
+   "pista2": "Haz como si olieras una flor y después soplaras una vela."
   },
   {
    "id": "emo-8",

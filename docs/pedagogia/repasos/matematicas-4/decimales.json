@@ -94,7 +94,8 @@
    ],
    "correcta": 0,
    "pista": "Diez partes: una sola cifra decimal.",
-   "explica": "Tres décimas se escribe 0,3."
+   "explica": "Tres décimas se escribe 0,3.",
+   "pista2": "3,0 son tres enteros y 0,03 son tres centésimas."
   },
   {
    "id": "decim-2",
@@ -114,7 +115,8 @@
    ],
    "correcta": 2,
    "pista": "Iguala las cifras con un cero.",
-   "explica": "0,50 es más que 0,45."
+   "explica": "0,50 es más que 0,45.",
+   "pista2": "Escríbelos todos con dos cifras: 0,45, 0,09 y 0,50."
   },
   {
    "id": "decim-3",
@@ -135,7 +137,8 @@
    ],
    "correcta": 0,
    "pista": "Alinea las comas antes de sumar.",
-   "explica": "1,25 más 2,50 da 3,75."
+   "explica": "1,25 más 2,50 da 3,75.",
+   "pista2": "Escribe 2,5 como 2,50 y pon coma debajo de coma."
   },
   {
    "id": "decim-4",
@@ -156,7 +159,8 @@
    ],
    "correcta": 2,
    "pista": "Resta un entero y conserva las décimas.",
-   "explica": "2,5 menos 1 son 1,5."
+   "explica": "2,5 menos 1 son 1,5.",
+   "pista2": "Son dos metros y medio, y quitas un metro completo."
   },
   {
    "id": "decim-5",

@@ -80,7 +80,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la fruta que está solita.",
-   "explica": "Ahí hay una manzana solita, sin más."
+   "explica": "Ahí hay una manzana solita, sin más.",
+   "pista2": "Señala con un dedo y di «uno». No debe quedar ninguna más."
   },
   {
    "id": "cua2",
@@ -112,7 +113,8 @@
    ],
    "correcta": 0,
    "pista": "Busca el grupo que forma una pareja.",
-   "explica": "Uno y otro balón forman dos."
+   "explica": "Uno y otro balón forman dos.",
+   "pista2": "Cuenta: uno, dos. Ahí debes parar."
   },
   {
    "id": "cua3",
@@ -144,7 +146,8 @@
    ],
    "correcta": 2,
    "pista": "Es una pareja y uno más.",
-   "explica": "En ese grupo ves tres carros juntos."
+   "explica": "En ese grupo ves tres carros juntos.",
+   "pista2": "Cuenta: uno, dos, tres. Ahí debes parar."
   },
   {
    "id": "cua4",
@@ -206,7 +209,8 @@
    ],
    "correcta": 1,
    "pista": "Elige el montón más grande.",
-   "explica": "Cinco bananos son muchos frente a pocos."
+   "explica": "Cinco bananos son muchos frente a pocos.",
+   "pista2": "Un banano o dos son pocos. ¿Dónde hay un montón?"
   },
   {
    "id": "cua6",
@@ -240,7 +244,8 @@
    ],
    "correcta": 2,
    "pista": "Busca el grupo más pequeño de todos.",
-   "explica": "Un globo es menos que tres o cuatro."
+   "explica": "Un globo es menos que tres o cuatro.",
+   "pista2": "Cuenta cada grupo. ¿En cuál dices solo «uno»?"
   },
   {
    "id": "cua7",
@@ -277,7 +282,8 @@
    ],
    "correcta": 0,
    "pista": "Mira de un vistazo cuántos gatos ves.",
-   "explica": "Son tres gatos, así que eliges tres galletas."
+   "explica": "Son tres gatos, así que eliges tres galletas.",
+   "pista2": "Pon una galleta frente a cada gato, sin que sobre ninguna."
   },
   {
    "id": "cua8",

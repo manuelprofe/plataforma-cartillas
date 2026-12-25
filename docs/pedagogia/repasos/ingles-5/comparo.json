@@ -107,7 +107,8 @@
    ],
    "correcta": 2,
    "pista": "Tiene muchos edificios altos.",
-   "explica": "City es ciudad."
+   "explica": "City es ciudad.",
+   "pista2": "«Country» es el campo y «tourist» es el turista."
   },
   {
    "id": "comparo-2",
@@ -136,7 +137,8 @@
    ],
    "correcta": 1,
    "pista": "Es lo contrario de clean.",
-   "explica": "Dirty es sucio."
+   "explica": "Dirty es sucio.",
+   "pista2": "«Clean» es limpio y «big» habla de tamaño."
   },
   {
    "id": "comparo-3",
@@ -161,7 +163,8 @@
    ],
    "correcta": 0,
    "pista": "A «big» se le dobla la última letra.",
-   "explica": "Bigger than: más grande que."
+   "explica": "Bigger than: más grande que.",
+   "pista2": "Para comparar termina en «er», y la letra g va dos veces."
   },
   {
    "id": "comparo-4",
@@ -186,7 +189,8 @@
    ],
    "correcta": 2,
    "pista": "El adjetivo corto termina en «er».",
-   "explica": "Cleaner than: más limpio que."
+   "explica": "Cleaner than: más limpio que.",
+   "pista2": "Con palabras cortas no se usa «more»: se pega «er»."
   },
   {
    "id": "comparo-5",
@@ -271,7 +275,8 @@
    ],
    "correcta": 1,
    "pista": "Imagina los dos animales juntos.",
-   "explica": "El elefante es más grande que el gato."
+   "explica": "El elefante es más grande que el gato.",
+   "pista2": "«Same size» es del mismo tamaño. ¿Caben los dos en tu cama?"
   }
  ]
 }

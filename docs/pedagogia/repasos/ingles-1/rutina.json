@@ -81,7 +81,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en dónde cae agua sobre ti.",
-   "explica": "Take a shower es bañarse en la ducha."
+   "explica": "Take a shower es bañarse en la ducha.",
+   "pista2": "Lo haces en el baño, con jabón y champú."
   },
   {
    "id": "rutina-2",
@@ -104,7 +105,8 @@
    ],
    "correcta": 0,
    "pista": "El cepillo pequeño limpia la boca.",
-   "explica": "Con ese cepillo te cepillas los dientes."
+   "explica": "Con ese cepillo te cepillas los dientes.",
+   "pista2": "«Hands» son las manos. ¿Qué limpias con ese cepillo?"
   },
   {
    "id": "rutina-3",
@@ -129,7 +131,8 @@
    ],
    "correcta": 2,
    "pista": "Con ellas agarras la cuchara.",
-   "explica": "Las manos son hands."
+   "explica": "Las manos son hands.",
+   "pista2": "«Teeth» son los dientes, y esos se cepillan después."
   },
   {
    "id": "rutina-4",
@@ -154,7 +157,8 @@
    ],
    "correcta": 1,
    "pista": "Es la primera comida del día.",
-   "explica": "Have breakfast significa desayunar."
+   "explica": "Have breakfast significa desayunar.",
+   "pista2": "«Shower» es la ducha y «dressed» es vestido."
   },
   {
    "id": "rutina-5",
@@ -240,7 +244,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué limpia esa parte.",
-   "explica": "Las manos sucias se lavan."
+   "explica": "Las manos sucias se lavan.",
+   "pista2": "«Teeth» son los dientes y «breakfast» es el desayuno."
   }
  ]
 }

@@ -14,6 +14,10 @@ const PISTA_CONTAR = 'Señala cada dibujo mientras cuentas despacio.';
 const PISTA_OIR = 'Escucha otra vez y mira cada dibujo con calma.';
 const PISTA_MIRAR = 'Mira los dibujos uno por uno antes de escoger.';
 const PISTA_NUMEROS = 'Empieza por el número menor y sigue contando.';
+// Segundas ayudas de los juegos que no traen la suya.
+const CONTAR_2 = 'Toca uno por uno y cuenta. El último número que digas es cuántos hay.';
+const GRUPO_2 = 'Levanta esa cantidad de dedos y dale un dibujo a cada dedo.';
+const MIRAR_2 = 'Compara los que quedan: ¿en qué se diferencian?';
 
 const veces = (dibujo: string, n: number) => Array<string>(n).fill(dibujo);
 /** Tres números seguidos donde está el correcto, sin bajar de uno. */
@@ -22,7 +26,7 @@ const numeros = (n: number) => {
   const lista = cercanos(n);
   return { opciones: lista.map((x) => ({ texto: String(x) })), correcta: lista.indexOf(n) };
 };
-const cuantos = (dibujo: string, n: number, pregunta: string): Suelto => ({ tipo: 'escoger', pregunta, dibujos: veces(dibujo, n), ...numeros(n), pista: PISTA_CONTAR });
+const cuantos = (dibujo: string, n: number, pregunta: string): Suelto => ({ tipo: 'escoger', pregunta, dibujos: veces(dibujo, n), ...numeros(n), pista: PISTA_CONTAR, pista2: CONTAR_2 });
 
 export function juegoARepaso(m: Mision, { cartilla, idiomaVoz, grado }: { cartilla: string; idiomaVoz: string; grado: number }): Repaso | null {
   const ingles = !idiomaVoz.startsWith('es');
@@ -37,13 +41,25 @@ export function juegoARepaso(m: Mision, { cartilla, idiomaVoz, grado }: { cartil
     return { opciones: lista.map(cara), correcta: 0 };
   };
   const explica = (p: Palabra) => (ingles ? `«${p.en}» es ${p.es}.` : p.frase);
+  /** La ayuda propia de la palabra; en inglés, con qué letra empieza en español. */
+  const sentido = (p: Palabra) => {
+    if (p.pista || !ingles) return p.pista ?? 'Di el nombre de cada dibujo y busca el que suena igual.';
+    const letra = /\p{L}/u.exec(p.es)?.[0].toLowerCase();
+    return letra ? `En español empieza con la letra ${letra}.` : MIRAR_2;
+  };
+  /** Cuántas letras tiene y en cuál termina. */
+  const final = (p: Palabra) => {
+    const letras = p.en.match(/\p{L}/gu) ?? [];
+    const palabras = p.en.trim().split(/\s+/).length;
+    return `${palabras > 1 ? `Son ${palabras} palabras` : `Tiene ${letras.length} letras`} y termina con la letra ${letras[letras.length - 1]?.toLowerCase()}.`;
+  };
   /** Se oye y se lee la palabra, y se escoge su dibujo. */
   const buscarDibujo = (p: Palabra): Suelto => ({
-    tipo: 'escoger', pregunta: 'Escucha y escoge el dibujo.', frase: p.en, ...entre(p, (x) => ({ dibujos: [x.icono], voz: x.en })), pista: PISTA_OIR, explica: explica(p),
+    tipo: 'escoger', pregunta: 'Escucha y escoge el dibujo.', frase: p.en, ...entre(p, (x) => ({ dibujos: [x.icono], voz: x.en })), pista: PISTA_OIR, pista2: sentido(p), explica: explica(p),
   });
   /** Se ve el dibujo y se escoge la palabra: solo para quien ya lee. */
   const buscarPalabra = (p: Palabra): Suelto => ({
-    tipo: 'escoger', pregunta: ingles ? '¿Cómo se dice en inglés?' : '¿Cómo se llama?', dibujos: [p.icono], ...entre(p, (x) => ({ texto: x.en })), pista: `Empieza con la letra ${p.en[0]}.`, explica: explica(p),
+    tipo: 'escoger', pregunta: ingles ? '¿Cómo se dice en inglés?' : '¿Cómo se llama?', dibujos: [p.icono], ...entre(p, (x) => ({ texto: x.en })), pista: `Empieza con la letra ${p.en[0].toLowerCase()}.`, pista2: final(p), explica: explica(p),
   });
   const parejas = (lista: Palabra[]): Suelto => ({
     tipo: 'unir', oir: true, pregunta: 'Une cada palabra con su dibujo.', parejas: lista.map((p) => ({ a: p.en, b: p.en, dibujoB: p.icono })), pista: 'Toca una palabra para escucharla.',
@@ -84,6 +100,7 @@ export function juegoARepaso(m: Mision, { cartilla, idiomaVoz, grado }: { cartil
           opciones: grupos.map((n) => ({ dibujos: veces(r.objeto, n), voz: String(n) })),
           correcta: grupos.indexOf(r.cantidad),
           pista: PISTA_CONTAR,
+          pista2: GRUPO_2,
           mudo: true,
         });
       }
@@ -106,7 +123,8 @@ export function juegoARepaso(m: Mision, { cartilla, idiomaVoz, grado }: { cartil
           tipo: 'escoger', pregunta: r.cuenta.historia, frase: `${r.a} ${suma ? '+' : '−'} ${r.b}`, mudaFrase: true,
           dibujos: veces(r.cuenta.dibujo, suma ? r.a + r.b : r.a), ...(suma ? { corte: r.a } : { tachados: r.b }),
           opciones: r.opciones.map((x) => ({ texto: String(x) })), correcta: r.opciones.indexOf(r.respuesta),
-          pista: suma ? PISTA_CONTAR : 'Cuenta solo los que quedaron sin tachar.', explica: `${r.a} ${suma ? '+' : '−'} ${r.b} = ${r.respuesta}`,
+          pista: suma ? PISTA_CONTAR : 'Cuenta solo los que quedaron sin tachar.',
+          pista2: suma ? `Empieza en ${Math.max(r.a, r.b)} y cuenta ${Math.min(r.a, r.b)} más.` : `Empieza en ${r.a} y cuenta ${r.b} hacia atrás.`, explica: `${r.a} ${suma ? '+' : '−'} ${r.b} = ${r.respuesta}`,
         });
       }
       break;
@@ -114,7 +132,7 @@ export function juegoARepaso(m: Mision, { cartilla, idiomaVoz, grado }: { cartil
       const textos = new Map(m.cuento?.paginas.map((p) => [p.imagen, p.texto]));
       for (const p of m.cuento?.paginas ?? []) lista.push({ tipo: 'pagina', pregunta: p.texto, dibujos: [p.imagen], pista: '' });
       for (const q of m.cuento?.preguntas ?? []) {
-        if (q.tipo === 'elegir') lista.push({ tipo: 'escoger', pregunta: q.dice, opciones: q.opciones.map((o) => ({ texto: o.texto, dibujos: [o.imagen] })), correcta: q.correcta, pista: 'Recuerda qué pasó en el cuento.', explica: q.bien, mudo: !q.opciones[q.correcta].texto });
+        if (q.tipo === 'elegir') lista.push({ tipo: 'escoger', pregunta: q.dice, opciones: q.opciones.map((o) => ({ texto: o.texto, dibujos: [o.imagen] })), correcta: q.correcta, pista: q.pistas?.[0] ?? 'Recuerda qué pasó en el cuento.', pista2: q.pistas?.[1] ?? 'Descarta lo que no salió en el cuento.', explica: q.bien, mudo: !q.opciones[q.correcta].texto });
         else lista.push({ tipo: 'ordenar', pregunta: q.dice, piezas: q.imagenes.map((i, k) => textos.get(i) ?? `Dibujo ${k + 1}`), caras: q.imagenes.map((dibujo) => ({ dibujo })), mudo: true, pista: 'Piensa qué pasó de primero.', explica: q.bien });
       }
       break;
@@ -130,7 +148,7 @@ export function juegoARepaso(m: Mision, { cartilla, idiomaVoz, grado }: { cartil
           lista.push({
             tipo: 'escoger', pregunta: r.dice, ...(r.ver ? { dibujos: veces(r.ver.imagen, r.ver.cantidad) } : {}),
             opciones: r.opciones.map((o, k) => ({ texto: o.texto, tam: o.tam, ...(o.imagen ? { dibujos: veces(o.imagen, o.cantidad ?? 1) } : {}), voz: `Tarjeta ${k + 1}` })),
-            correcta: r.correcta, pista: r.ver && r.ver.cantidad > 1 ? PISTA_CONTAR : PISTA_MIRAR, explica: r.bien, mudo: !r.opciones[r.correcta].texto,
+            correcta: r.correcta, pista: r.pistas?.[0] ?? (r.ver && r.ver.cantidad > 1 ? PISTA_CONTAR : PISTA_MIRAR), pista2: r.pistas?.[1] ?? (r.ver ? CONTAR_2 : MIRAR_2), explica: r.bien, mudo: !r.opciones[r.correcta].texto,
           });
         }
       }

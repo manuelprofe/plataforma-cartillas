@@ -150,7 +150,8 @@
    ],
    "correcta": 2,
    "pista": "Busca los signos que sirven para consultar algo.",
-   "explica": "Los signos ¿ y ? indican que alguien pregunta."
+   "explica": "Los signos ¿ y ? indican que alguien pregunta.",
+   "pista2": "Los signos de admiración son para la emoción. ¿Cuáles son para preguntar?"
   },
   {
    "id": "ton-3",
@@ -175,7 +176,8 @@
    ],
    "correcta": 0,
    "pista": "Mira el signo que cierra la oración.",
-   "explica": "Esta oración expresa emoción y abre con ¡."
+   "explica": "Esta oración expresa emoción y abre con ¡.",
+   "pista2": "La oración cierra con admiración, así que abre con el mismo signo al revés."
   },
   {
    "id": "ton-4",
@@ -239,7 +241,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué emoción causa pausas y voz temblorosa.",
-   "explica": "Las pausas cortas muestran duda y miedo al hablar."
+   "explica": "Las pausas cortas muestran duda y miedo al hablar.",
+   "pista2": "Los puntos suspensivos muestran que le tiembla la voz."
   },
   {
    "id": "ton-7",
@@ -277,7 +280,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en el volumen cuando sientes rabia.",
-   "explica": "El enojo suele expresarse con volumen alto y fuerza."
+   "explica": "El enojo suele expresarse con volumen alto y fuerza.",
+   "pista2": "Quien está bravo no habla como quien va a dormir."
   }
  ]
 }

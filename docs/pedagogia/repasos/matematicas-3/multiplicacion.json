@@ -113,7 +113,8 @@
    ],
    "correcta": 2,
    "pista": "Suma seis cuatro veces.",
-   "explica": "4 por 6 es 24."
+   "explica": "4 por 6 es 24.",
+   "pista2": "Dos cajas tienen 12 huevos. Las otras dos tienen lo mismo."
   },
   {
    "id": "multi-2",
@@ -133,7 +134,8 @@
    ],
    "correcta": 1,
    "pista": "El primer número cuenta los grupos.",
-   "explica": "Siete grupos de cinco."
+   "explica": "Siete grupos de cinco.",
+   "pista2": "Es sumar el 5 siete veces. ¿Qué signo sirve para repetir?"
   },
   {
    "id": "multi-3",
@@ -154,7 +156,8 @@
    ],
    "correcta": 0,
    "pista": "Parte de 8 por 5 y suma 8.",
-   "explica": "8 por 5 es 40, más 8."
+   "explica": "8 por 5 es 40, más 8.",
+   "pista2": "8 × 5 da 40. Todavía falta sumar un 8."
   },
   {
    "id": "multi-4",
@@ -174,7 +177,8 @@
    ],
    "correcta": 1,
    "pista": "Separa en 20 y 3 y multiplica.",
-   "explica": "80 más 12 son 92."
+   "explica": "80 más 12 son 92.",
+   "pista2": "20 × 4 da 80 y 3 × 4 da 12. Júntalos."
   },
   {
    "id": "multi-5",

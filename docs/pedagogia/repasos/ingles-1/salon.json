@@ -85,7 +85,8 @@
    ],
    "correcta": 0,
    "pista": "Sirve para sentarse en clase.",
-   "explica": "Chair es la silla."
+   "explica": "Chair es la silla.",
+   "pista2": "Tiene cuatro patas y un espaldar."
   },
   {
    "id": "salon-2",
@@ -114,7 +115,8 @@
    ],
    "correcta": 2,
    "pista": "Ahí escribes las tareas.",
-   "explica": "Notebook es el cuaderno."
+   "explica": "Notebook es el cuaderno.",
+   "pista2": "Tiene hojas con renglones, y lo llevas en el morral."
   },
   {
    "id": "salon-3",
@@ -138,7 +140,8 @@
    ],
    "correcta": 1,
    "pista": "Tiene muchas páginas con cuentos.",
-   "explica": "Book es el libro."
+   "explica": "Book es el libro.",
+   "pista2": "La puerta también se abre, pero no se lee."
   },
   {
    "id": "salon-4",
@@ -237,7 +240,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la palabra que significa debajo.",
-   "explica": "Under significa debajo de."
+   "explica": "Under significa debajo de.",
+   "pista2": "«On» es encima e «in» es adentro."
   }
  ]
 }

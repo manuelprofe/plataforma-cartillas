@@ -150,7 +150,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta de dos en dos por cada estrella.",
-   "explica": "Cuatro estrellas por dos son ocho puntos."
+   "explica": "Cuatro estrellas por dos son ocho puntos.",
+   "pista2": "Señala cada estrella y di: dos, cuatro, seis…"
   },
   {
    "id": "dat_2",
@@ -196,7 +197,8 @@
    ],
    "correcta": 0,
    "pista": "Todas las fichas dentro son del mismo color.",
-   "explica": "Como todas son rojas, siempre saldrá una roja."
+   "explica": "Como todas son rojas, siempre saldrá una roja.",
+   "pista2": "Si metes la mano, ¿puede salir una ficha de otro color?"
   },
   {
    "id": "dat_4",
@@ -222,7 +224,8 @@
    ],
    "correcta": 1,
    "pista": "Cuenta de cinco en cinco tres veces.",
-   "explica": "Tres dibujos por cinco votos dan quince."
+   "explica": "Tres dibujos por cinco votos dan quince.",
+   "pista2": "Señala cada banano y di: cinco, diez…"
   },
   {
    "id": "dat_5",
@@ -293,7 +296,8 @@
    ],
    "correcta": 0,
    "pista": "Resta las marcas del gato a las del perro.",
-   "explica": "Diez menos seis es igual a cuatro marcas."
+   "explica": "Diez menos seis es igual a cuatro marcas.",
+   "pista2": "Empieza en 6 y cuenta con los dedos hasta 10."
   },
   {
    "id": "dat_8",

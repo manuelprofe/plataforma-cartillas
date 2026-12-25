@@ -110,7 +110,8 @@
    ],
    "correcta": 2,
    "pista": "Se hace dentro de una tina.",
-   "explica": "Have a bath es bañarse."
+   "explica": "Have a bath es bañarse.",
+   "pista2": "«Wake up» es despertarse, y la otra es ir al parque."
   },
   {
    "id": "rutinahora-2",
@@ -139,7 +140,8 @@
    ],
    "correcta": 1,
    "pista": "«Half» es la mitad de una hora.",
-   "explica": "Half past six son las 6:30."
+   "explica": "Half past six son las 6:30.",
+   "pista2": "Ya pasaron las seis, y todavía falta media hora para las siete."
   },
   {
    "id": "rutinahora-3",
@@ -164,7 +166,8 @@
    ],
    "correcta": 0,
    "pista": "Significa organizar tus cosas.",
-   "explica": "Tidy my room es ordenar mi cuarto."
+   "explica": "Tidy my room es ordenar mi cuarto.",
+   "pista2": "«Brush» es cepillar y «wake» es despertar."
   },
   {
    "id": "rutinahora-4",
@@ -188,7 +191,8 @@
    ],
    "correcta": 2,
    "pista": "Los quince minutos ya pasaron.",
-   "explica": "«Past» indica minutos después de la hora."
+   "explica": "«Past» indica minutos después de la hora.",
+   "pista2": "«To» es para lo que falta, y a las siete ya les pasaron 15."
   },
   {
    "id": "rutinahora-5",
@@ -266,7 +270,8 @@
    ],
    "correcta": 1,
    "pista": "Faltan quince minutos para las ocho.",
-   "explica": "Quarter to eight son las 7:45."
+   "explica": "Quarter to eight son las 7:45.",
+   "pista2": "Todavía no son las ocho, así que empieza en siete."
   }
  ]
 }

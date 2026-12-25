@@ -103,7 +103,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa en quien trata mal a otros.",
-   "explica": "Rude es grosero."
+   "explica": "Rude es grosero.",
+   "pista2": "«Kind» es amable y «polite» es educado."
   },
   {
    "id": "describo-2",
@@ -134,7 +135,8 @@
    ],
    "correcta": 2,
    "pista": "Son varios y son pequeños.",
-   "explica": "Children son los niños."
+   "explica": "Children son los niños.",
+   "pista2": "«Women» son mujeres y «man» es un hombre."
   },
   {
    "id": "describo-3",
@@ -159,7 +161,8 @@
    ],
    "correcta": 1,
    "pista": "Este plural cambia una vocal.",
-   "explica": "Woman en plural es women."
+   "explica": "Woman en plural es women.",
+   "pista2": "«Woman» es una sola, y nunca se le agrega «s»."
   },
   {
    "id": "describo-4",
@@ -185,7 +188,8 @@
    ],
    "correcta": 0,
    "pista": "Este plural no termina en «s».",
-   "explica": "Child en plural es children."
+   "explica": "Child en plural es children.",
+   "pista2": "«Child» es uno solo, y nunca se le agrega «s»."
   },
   {
    "id": "describo-5",
@@ -219,7 +223,7 @@
     "and",
     "clever."
    ],
-   "pista": "La palabra para «y» va en medio.",
+   "pista": "La palabra que une dos cualidades va en medio.",
    "explica": "She is kind and clever."
   },
   {
@@ -268,7 +272,8 @@
    ],
    "correcta": 2,
    "pista": "Busca la que no hace sentir mal.",
-   "explica": "Hablar de sus cualidades es respetuoso."
+   "explica": "Hablar de sus cualidades es respetuoso.",
+   "pista2": "«Rude» es grosero, «ugly» es feo y «weird» es raro."
   }
  ]
 }

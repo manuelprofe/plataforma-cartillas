@@ -103,7 +103,8 @@
    ],
    "correcta": 2,
    "pista": "Cero decenas: ocupa ese lugar con cero.",
-   "explica": "Son 400 más 5, sin decenas."
+   "explica": "Son 400 más 5, sin decenas.",
+   "pista2": "4 centenas son 400. Ahora súmale 5 unidades, no 5 decenas."
   },
   {
    "id": "miles-2",
@@ -124,7 +125,8 @@
    ],
    "correcta": 1,
    "pista": "Coloca cada cifra en su lugar.",
-   "explica": "3.000 más 600 más 20 da 3.620."
+   "explica": "3.000 más 600 más 20 da 3.620.",
+   "pista2": "3.000 y 600 dan 3.600. Todavía faltan las 2 decenas."
   },
   {
    "id": "miles-3",
@@ -161,7 +163,8 @@
    ],
    "correcta": 1,
    "pista": "Empieza por las unidades de mil.",
-   "explica": "5.108 tiene más unidades de mil."
+   "explica": "5.108 tiene más unidades de mil.",
+   "pista2": "Dos de ellos no alcanzan a llegar a 5.000."
   },
   {
    "id": "miles-5",
@@ -182,7 +185,8 @@
    ],
    "correcta": 0,
    "pista": "Cuenta de cien en cien hasta diez.",
-   "explica": "Diez veces cien es mil."
+   "explica": "Diez veces cien es mil.",
+   "pista2": "Cuenta: 700, 800, 900… ¿Qué número sigue?"
   },
   {
    "id": "miles-6",

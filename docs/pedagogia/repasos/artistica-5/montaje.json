@@ -70,7 +70,8 @@
    ],
    "correcta": 1,
    "pista": "Multiplica filas por personas.",
-   "explica": "3 por 4 son 12 bailarines."
+   "explica": "3 por 4 son 12 bailarines.",
+   "pista2": "Son 4 + 4 + 4 bailarines."
   },
   {
    "id": "montaj-2",
@@ -93,7 +94,8 @@
    ],
    "correcta": 2,
    "pista": "Una vuelta completa son 360.",
-   "explica": "360 dividido 4 son 90."
+   "explica": "360 dividido 4 son 90.",
+   "pista2": "360 partido en dos da 180. Pártelo otra vez en dos."
   },
   {
    "id": "montaj-3",
@@ -114,7 +116,8 @@
    ],
    "correcta": 0,
    "pista": "Es media vuelta.",
-   "explica": "Media vuelta deja al grupo mirando atrás."
+   "explica": "Media vuelta deja al grupo mirando atrás.",
+   "pista2": "Párate, da media vuelta y mira dónde quedó el tablero."
   },
   {
    "id": "montaj-4",
@@ -134,7 +137,8 @@
    ],
    "correcta": 1,
    "pista": "Cambia la forma del grupo.",
-   "explica": "La transición une dos formaciones."
+   "explica": "La transición une dos formaciones.",
+   "pista2": "Quedarse quieto no cambia la figura, y los zapatos tampoco."
   },
   {
    "id": "montaj-5",

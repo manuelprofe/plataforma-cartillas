@@ -100,7 +100,8 @@
    ],
    "correcta": 0,
    "pista": "Indica que algo ocurrió una vez.",
-   "explica": "One day abre el relato."
+   "explica": "One day abre el relato.",
+   "pista2": "«Finally» es al final y «then» es después."
   },
   {
    "id": "narro-2",
@@ -120,7 +121,8 @@
    ],
    "correcta": 2,
    "pista": "Mira cómo termina el verbo.",
-   "explica": "La terminación «ed» indica pasado."
+   "explica": "La terminación «ed» indica pasado.",
+   "pista2": "«Will» habla de lo que harás mañana."
   },
   {
    "id": "narro-3",
@@ -144,7 +146,8 @@
    ],
    "correcta": 1,
    "pista": "Al verbo se le agrega «ed».",
-   "explica": "Yesterday pide el pasado: played."
+   "explica": "Yesterday pide el pasado: played.",
+   "pista2": "«Yesterday» es ayer, así que la acción ya pasó."
   },
   {
    "id": "narro-4",
@@ -169,7 +172,8 @@
    ],
    "correcta": 0,
    "pista": "Habla de una costumbre antigua.",
-   "explica": "Used to significa solía."
+   "explica": "Used to significa solía.",
+   "pista2": "«Is to» no sirve para el pasado, y a otra le falta la «d»."
   },
   {
    "id": "narro-5",
@@ -204,7 +208,7 @@
     "around",
     "the park."
    ],
-   "pista": "El «cuándo» va al comienzo.",
+   "pista": "Primero va el día y después lo que hiciste.",
    "explica": "One day, I walked around the park."
   },
   {
@@ -253,7 +257,8 @@
    ],
    "correcta": 2,
    "pista": "Es lo último que se cuenta.",
-   "explica": "Finally cierra el relato."
+   "explica": "Finally cierra el relato.",
+   "pista2": "«One day» es para empezar y «then» es para seguir."
   }
  ]
 }

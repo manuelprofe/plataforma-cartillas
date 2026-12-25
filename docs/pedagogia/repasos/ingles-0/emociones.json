@@ -106,7 +106,8 @@
    ],
    "correcta": 1,
    "pista": "Busca la cara que sonríe.",
-   "explica": "Happy es feliz."
+   "explica": "Happy es feliz.",
+   "pista2": "Es la cara que pones cuando juegas con tus amigos."
   },
   {
    "id": "emociones-2",
@@ -135,7 +136,8 @@
    ],
    "correcta": 0,
    "pista": "Busca la cara con una lágrima.",
-   "explica": "Sad es triste."
+   "explica": "Sad es triste.",
+   "pista2": "Es la cara que pones cuando se pierde algo que quieres."
   },
   {
    "id": "emociones-3",
@@ -164,7 +166,8 @@
    ],
    "correcta": 2,
    "pista": "Así te pones cuando algo da miedo.",
-   "explica": "Scared es asustado."
+   "explica": "Scared es asustado.",
+   "pista2": "Es la cara de quien oye un trueno muy fuerte."
   },
   {
    "id": "emociones-4",
@@ -193,7 +196,8 @@
    ],
    "correcta": 1,
    "pista": "Busca quien está bostezando.",
-   "explica": "Tired es cansado."
+   "explica": "Tired es cansado.",
+   "pista2": "Es la cara de quien ya quiere irse a la cama."
   },
   {
    "id": "emociones-5",
@@ -222,7 +226,8 @@
    ],
    "correcta": 0,
    "pista": "Mira quién abre mucho la boca.",
-   "explica": "Surprised es sorprendido."
+   "explica": "Surprised es sorprendido.",
+   "pista2": "Es la cara de quien recibe un regalo que no esperaba."
   },
   {
    "id": "emociones-6",
@@ -281,7 +286,8 @@
    ],
    "correcta": 0,
    "pista": "Las manos van hacia el cielo.",
-   "explica": "Up es arriba."
+   "explica": "Up es arriba.",
+   "pista2": "«Sit down» es sentarse y «listen» es escuchar."
   },
   {
    "id": "emociones-8",
@@ -313,7 +319,8 @@
    ],
    "correcta": 2,
    "pista": "Responde con la cara que sonríe.",
-   "explica": "I am happy: estoy feliz."
+   "explica": "I am happy: estoy feliz.",
+   "pista2": "Triste se dice «sad» y cansado se dice «tired»."
   }
  ]
 }

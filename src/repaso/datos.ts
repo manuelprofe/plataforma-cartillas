@@ -2,6 +2,22 @@
 // (public/cartillas/<id>/repasos/<tema>.json). El motor no sabe de grados ni de materias.
 import { rutaCartilla } from '../cartillas';
 
+const ES = 'es-CO';
+/** Lo que se dice: el texto y el idioma de la voz. */
+export type Frase = [texto: string, idioma: string];
+
+/**
+ * Parte una frase para que cada voz diga lo suyo. En las cartillas de inglés, lo que va entre «» suena en inglés;
+ * si la pregunta pide armar, ordenar o completar, esas comillas traen el significado y se quedan en español.
+ */
+export function porIdiomas(texto: string, idioma = ES): Frase[] {
+  if (idioma.startsWith('es') || !texto.includes('«') || /^(Arma|Ordena|Completa:)/.test(texto)) return [[texto, ES]];
+  return texto
+    .split(/[«»]/)
+    .map((t, k): Frase => [t.trim(), k % 2 ? idioma : ES])
+    .filter(([t]) => /[\p{L}\d]/u.test(t));
+}
+
 export interface OpcionRepaso {
   /** Sin texto, la tarjeta es solo dibujo (para quien todavía no lee) y `voz` dice qué es. */
   texto?: string;
@@ -17,8 +33,10 @@ interface Comun {
   habilidad: string;
   pregunta: string;
   dibujos?: string[];
-  /** Ayuda que nunca dice la respuesta. */
+  /** Primera ayuda, al fallar o al pedirla. Nunca dice la respuesta. */
   pista: string;
+  /** Ayuda más concreta si vuelve a fallar. En ordenar y unir la arma el juego, según lo que lleve el niño. */
+  pista2?: string;
   explica?: string;
   /** Se dice después de la pregunta, sin mostrarse escrito. */
   oye?: string;

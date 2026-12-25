@@ -168,7 +168,8 @@
    ],
    "correcta": 1,
    "pista": "Busca a las personas que hicieron la acción.",
-   "explica": "La pregunta quién siempre busca a las personas protagonistas."
+   "explica": "La pregunta quién siempre busca a las personas protagonistas.",
+   "pista2": "«El lunes» dice cuándo y «un jardín» es lo que sembraron."
   },
   {
    "id": "not-3",
@@ -195,7 +196,8 @@
    ],
    "correcta": 0,
    "pista": "Fíjate en el sitio exacto donde sucedió todo.",
-   "explica": "Dónde pregunta por el lugar en el que pasa algo."
+   "explica": "Dónde pregunta por el lugar en el que pasa algo.",
+   "pista2": "«La banda» dice quién y «ayer» dice cuándo."
   },
   {
    "id": "not-4",
@@ -220,7 +222,8 @@
    ],
    "correcta": 2,
    "pista": "La respuesta indica un día de la semana.",
-   "explica": "Cuándo sirve para preguntar por el día o la hora."
+   "explica": "Cuándo sirve para preguntar por el día o la hora.",
+   "pista2": "«Dónde» pide un lugar y «quién» pide una persona."
   },
   {
    "id": "not-5",
@@ -314,7 +317,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en el aparato que oyes sin pantalla.",
-   "explica": "La radio informa con voz y sonidos, sin pantalla."
+   "explica": "La radio informa con voz y sonidos, sin pantalla.",
+   "pista2": "El periódico se lee y la televisión se ve."
   }
  ]
 }

@@ -132,7 +132,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cuál animal existe en la naturaleza.",
-   "explica": "Las ranas existen de verdad en la naturaleza."
+   "explica": "Las ranas existen de verdad en la naturaleza.",
+   "pista2": "Ni los dragones ni los unicornios existen. ¿Cuál has visto de verdad?"
   },
   {
    "id": "mit3",
@@ -153,7 +154,8 @@
    ],
    "correcta": 2,
    "pista": "Busca lo que no puede pasar de verdad.",
-   "explica": "Los dragones son inventados, pero pueblos y lagunas existen."
+   "explica": "Los dragones son inventados, pero pueblos y lagunas existen.",
+   "pista2": "Una laguna y un pueblo sí existen. ¿Qué no existe?"
   },
   {
    "id": "mit4",
@@ -196,7 +198,8 @@
    ],
    "correcta": 0,
    "pista": "Recuerda qué relato explica cómo nació algo.",
-   "explica": "El mito explica cómo empezó algo del mundo."
+   "explica": "El mito explica cómo empezó algo del mundo.",
+   "pista2": "La noticia cuenta algo de hoy y la leyenda habla de un lugar conocido."
   },
   {
    "id": "mit6",
@@ -221,7 +224,8 @@
    ],
    "correcta": 1,
    "pista": "La leyenda une un lugar real con magia.",
-   "explica": "Una leyenda tiene algo fantástico en un lugar real."
+   "explica": "Una leyenda tiene algo fantástico en un lugar real.",
+   "pista2": "Comprar y lavar pasa todos los días. ¿Cuál no puede pasar de verdad?"
   },
   {
    "id": "mit7",

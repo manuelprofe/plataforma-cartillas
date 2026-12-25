@@ -1,4 +1,5 @@
-// Recorre TODOS los repasos y láminas explicadas en el tamaño pedido y mide que nada se corte ni obligue a bajar.
+// Recorre TODOS los repasos y láminas explicadas en el tamaño pedido y mide que nada se corte ni obligue a bajar,
+// también con las dos ayudas a la vista.
 // Uso: `npm run build`, luego `PUERTO=43xx node scripts/pruebas/repaso-todos.mjs <ancho> <alto> [parte/partes] [cartilla/tema]`.
 import { readFileSync } from 'node:fs';
 import { chromium, servir, URL_APP, CAPTURAS } from './comun.mjs';
@@ -24,6 +25,7 @@ const medir = (caja, donde) => (p) => p.evaluate(([caja, donde]) => {
     chicos: b.filter((x) => !x.disabled && (x.offsetHeight < 48 || x.offsetWidth < 44)).length,
     textos: b.filter((x) => x.scrollWidth > x.clientWidth + 2 || x.scrollHeight > x.clientHeight + 2).length,
     imagen: [...document.querySelectorAll(`${caja} img`)].filter((i) => i.complete && !i.naturalWidth).length,
+    pie: [...document.querySelectorAll('.rep__pie, .rep__mensaje')].filter((x) => { const c = x.getBoundingClientRect(); return c.bottom > innerHeight + 1 || c.right > innerWidth + 1 || x.scrollHeight > x.clientHeight + 2; }).length,
   };
   return Object.values(q).some(Boolean) ? { donde, ...q } : null;
 }, [caja, donde]);
@@ -47,6 +49,16 @@ async function obrero() {
       for (const e of ejercicios) {
         await pagina.waitForFunction((q) => document.querySelector('.rep h2')?.textContent === q && !document.querySelector('.rep__pie--bien'), e.pregunta, { timeout: 8000 });
         await nota('.rep', e.id);
+        const leer = () => pagina.evaluate(() => [document.querySelector('.rep__mensaje')?.textContent ?? '', document.querySelectorAll('.rep__brilla').length]);
+        const pedir = () => pagina.evaluate(() => document.querySelector('.rep__pie .rep__btn')?.click());
+        await pedir();
+        await nota('.rep', `${e.id} (primera ayuda)`);
+        const [una] = await leer();
+        await pedir();
+        await nota('.rep', `${e.id} (segunda ayuda)`);
+        const [dos, brillan] = await leer();
+        const bien = una === e.pista && dos && dos !== una && (e.opciones ? dos === e.pista2 : brillan === (e.piezas ? 1 : 2));
+        if (!bien) malos.push({ donde: `${aqui} ${e.id}`, ayudas: [una, dos, brillan] });
         // Toques directos: aquí se miden las pantallas; los toques de verdad los prueba repaso.mjs.
         const toca = (s) => pagina.evaluate((s) => document.querySelector(s)?.click(), s);
         if (e.opciones) await toca(`[data-op="${e.correcta}"]`);

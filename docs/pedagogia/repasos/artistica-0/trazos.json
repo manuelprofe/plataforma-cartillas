@@ -74,7 +74,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa en sus patas sobre el barro.",
-   "explica": "Las patas dejan marcas en el piso."
+   "explica": "Las patas dejan marcas en el piso.",
+   "pista2": "El perro tiene cuatro. ¿Qué queda pintado en el piso?"
   },
   {
    "id": "trazos-2",
@@ -103,7 +104,8 @@
    ],
    "correcta": 2,
    "pista": "Aplaude y mira lo que se mueve.",
-   "explica": "Al aplaudir chocan las dos manos."
+   "explica": "Al aplaudir chocan las dos manos.",
+   "pista2": "Son dos, y tienen cinco dedos cada una."
   },
   {
    "id": "trazos-3",
@@ -132,7 +134,8 @@
    ],
    "correcta": 0,
    "pista": "Busca la punta más ancha.",
-   "explica": "La crayola tiene punta ancha y gorda."
+   "explica": "La crayola tiene punta ancha y gorda.",
+   "pista2": "El lápiz y el esfero tienen la punta delgadita."
   },
   {
    "id": "trazos-4",
@@ -161,7 +164,8 @@
    ],
    "correcta": 1,
    "pista": "Mueve tu brazo como el mar.",
-   "explica": "Las olas suben y bajan en curvas."
+   "explica": "Las olas suben y bajan en curvas.",
+   "pista2": "La regla y la caja tienen líneas derechas."
   },
   {
    "id": "trazos-5",
@@ -223,7 +227,8 @@
    ],
    "correcta": 2,
    "pista": "Los árboles crecen hacia el cielo.",
-   "explica": "Con brazos arriba tu cuerpo se ve alto."
+   "explica": "Con brazos arriba tu cuerpo se ve alto.",
+   "pista2": "Sentado o acostado quedas bajito. ¿Cómo quedas alto?"
   },
   {
    "id": "trazos-7",
@@ -252,7 +257,8 @@
    ],
    "correcta": 0,
    "pista": "Busca los cinco dedos separados.",
-   "explica": "La mano abierta muestra sus cinco dedos."
+   "explica": "La mano abierta muestra sus cinco dedos.",
+   "pista2": "En el puño los dedos están doblados, y con el pie caminas."
   },
   {
    "id": "trazos-8",

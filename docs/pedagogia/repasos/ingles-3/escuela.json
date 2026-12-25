@@ -125,7 +125,8 @@
    ],
    "correcta": 2,
    "pista": "Sirven para cortar.",
-   "explica": "Scissors son las tijeras."
+   "explica": "Scissors son las tijeras.",
+   "pista2": "Tienen dos cuchillas y dos huecos para los dedos."
   },
   {
    "id": "escuela-2",
@@ -154,7 +155,8 @@
    ],
    "correcta": 1,
    "pista": "La llevas en la espalda.",
-   "explica": "Backpack es la mochila."
+   "explica": "Backpack es la mochila.",
+   "pista2": "Ahí guardas los cuadernos para ir al colegio."
   },
   {
    "id": "escuela-3",
@@ -178,7 +180,8 @@
    ],
    "correcta": 0,
    "pista": "Tiene numeritos en el borde.",
-   "explica": "La regla se llama ruler."
+   "explica": "La regla se llama ruler.",
+   "pista2": "Con el crayón se pinta y en la silla te sientas."
   },
   {
    "id": "escuela-4",
@@ -203,7 +206,8 @@
    ],
    "correcta": 2,
    "pista": "Es pequeño y limpia la hoja.",
-   "explica": "Eraser es el borrador."
+   "explica": "Eraser es el borrador.",
+   "pista2": "Se frota sobre el papel y se lleva lo escrito."
   },
   {
    "id": "escuela-5",
@@ -238,7 +242,7 @@
     "use",
     "your pen?"
    ],
-   "pista": "Las preguntas de permiso empiezan con «Can».",
+   "pista": "Primero va la palabra para pedir permiso.",
    "explica": "Can I use your pen? pide prestado."
   },
   {
@@ -287,7 +291,8 @@
    ],
    "correcta": 1,
    "pista": "La respuesta nombra lo que ves.",
-   "explica": "It's a notebook dice que es cuaderno."
+   "explica": "It's a notebook dice que es cuaderno.",
+   "pista2": "«Ruler» es la regla y «chair» es la silla."
   }
  ]
 }

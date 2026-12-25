@@ -123,7 +123,8 @@
    ],
    "correcta": 0,
    "pista": "Fíjate en las acciones que indican pasos.",
-   "explica": "Da pasos claros para preparar una masa."
+   "explica": "Da pasos claros para preparar una masa.",
+   "pista2": "«Mezcla» y «amasa» te dicen qué hacer, paso a paso."
   },
   {
    "id": "tipos-3",
@@ -147,7 +148,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa qué hace el autor con un relato.",
-   "explica": "El texto narrativo relata hechos de personajes."
+   "explica": "El texto narrativo relata hechos de personajes.",
+   "pista2": "Se mide con una regla y se dibuja con un lápiz."
   },
   {
    "id": "tipos-4",
@@ -196,7 +198,8 @@
    ],
    "correcta": 2,
    "pista": "Mira que dice cualidades y rasgos físicos.",
-   "explica": "Muestra cómo es el perro usando cualidades."
+   "explica": "Muestra cómo es el perro usando cualidades.",
+   "pista2": "No da pasos ni noticias: dice cómo es el perro."
   },
   {
    "id": "tipos-6",
@@ -238,7 +241,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa si los datos del periódico suceden.",
-   "explica": "Los textos informativos comunican sucesos reales y comprobables."
+   "explica": "Los textos informativos comunican sucesos reales y comprobables.",
+   "pista2": "La noticia no inventa ni explica juegos. ¿Qué cuenta entonces?"
   },
   {
    "id": "tipos-8",

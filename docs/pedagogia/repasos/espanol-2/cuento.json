@@ -103,7 +103,8 @@
    ],
    "correcta": 1,
    "pista": "Busca quién vive lo que pasa allí.",
-   "explica": "La rana es el ser que actúa en la historia."
+   "explica": "La rana es el ser que actúa en la historia.",
+   "pista2": "El bosque es el lugar y la corona es lo que se perdió."
   },
   {
    "id": "cue2",
@@ -146,7 +147,8 @@
    ],
    "correcta": 2,
    "pista": "Piensa dónde estaban buscando al pollito.",
-   "explica": "El patio es el sitio donde sucede todo."
+   "explica": "El patio es el sitio donde sucede todo.",
+   "pista2": "La gallina y el pollito son personajes. ¿Cuál es el sitio?"
   },
   {
    "id": "cue4",
@@ -170,7 +172,8 @@
    ],
    "correcta": 0,
    "pista": "Así llamamos la parte donde surge el problema.",
-   "explica": "El nudo muestra el problema que deben resolver."
+   "explica": "El nudo muestra el problema que deben resolver.",
+   "pista2": "El título va arriba y el desenlace es el final. ¿Cuál es el problema?"
   },
   {
    "id": "cue5",
@@ -240,7 +243,8 @@
    ],
    "correcta": 1,
    "pista": "El nombre debe tratar sobre lo que leíste.",
-   "explica": "Habla de las gafas perdidas del búho."
+   "explica": "Habla de las gafas perdidas del búho.",
+   "pista2": "En este cuento no hay mar ni tortas. ¿Qué se perdió?"
   },
   {
    "id": "cue8",

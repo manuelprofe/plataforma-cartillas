@@ -128,7 +128,8 @@
    ],
    "correcta": 1,
    "pista": "Recuerda qué letra va siempre antes de p.",
-   "explica": "Antes de la letra p siempre se escribe m."
+   "explica": "Antes de la letra p siempre se escribe m.",
+   "pista2": "Antes de p siempre va m, como en «lámpara»."
   },
   {
    "id": "ort2",
@@ -168,7 +169,8 @@
    ],
    "correcta": 2,
    "pista": "Escucha si suena fuerte entre dos vocales.",
-   "explica": "Entre vocales el sonido fuerte se escribe con doble r."
+   "explica": "Entre vocales el sonido fuerte se escribe con doble r.",
+   "pista2": "Entre dos vocales, el sonido fuerte se escribe con doble r."
   },
   {
    "id": "ort4",
@@ -210,7 +212,8 @@
    ],
    "correcta": 0,
    "pista": "Piensa qué letra va siempre antes de b.",
-   "explica": "Antes de la letra b siempre se escribe m."
+   "explica": "Antes de la letra b siempre se escribe m.",
+   "pista2": "Antes de b siempre va m, como en «sombrero»."
   },
   {
    "id": "ort6",
@@ -259,7 +262,8 @@
    ],
    "correcta": 1,
    "pista": "Busca un sinónimo que diga lo mismo que bonito.",
-   "explica": "Bonito y lindo son sinónimos porque significan lo mismo."
+   "explica": "Bonito y lindo son sinónimos porque significan lo mismo.",
+   "pista2": "«Feo» es lo contrario. ¿Cuál otra palabra dice que algo gusta?"
   },
   {
    "id": "ort8",

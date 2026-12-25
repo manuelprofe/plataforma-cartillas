@@ -71,7 +71,8 @@
    ],
    "correcta": 1,
    "pista": "Es lo que se ve lejos.",
-   "explica": "Lo lejano queda detrás de todo."
+   "explica": "Lo lejano queda detrás de todo.",
+   "pista2": "El niño habla adelante y la flor está cerca."
   },
   {
    "id": "escena-2",
@@ -100,7 +101,8 @@
    ],
    "correcta": 2,
    "pista": "Debe oírlo y verlo el público.",
-   "explica": "Los personajes hablan en el primer plano."
+   "explica": "Los personajes hablan en el primer plano.",
+   "pista2": "La montaña y el cielo no hablan."
   },
   {
    "id": "escena-3",
@@ -124,7 +126,8 @@
    ],
    "correcta": 0,
    "pista": "Es tierra mojada que se amasa.",
-   "explica": "El barro cubre la estructura de caña."
+   "explica": "El barro cubre la estructura de caña.",
+   "pista2": "El vidrio se rompe y el hielo se derrite."
   },
   {
    "id": "escena-4",
@@ -148,7 +151,8 @@
    ],
    "correcta": 1,
    "pista": "Piensa cómo entras a tu casa.",
-   "explica": "La persona debe poder pasar por ella."
+   "explica": "La persona debe poder pasar por ella.",
+   "pista2": "Por una puerta como un zapato no cabe nadie."
   },
   {
    "id": "escena-5",

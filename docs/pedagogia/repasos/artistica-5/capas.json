@@ -62,7 +62,8 @@
    ],
    "correcta": 2,
    "pista": "Es el valor más alto.",
-   "explica": "Con 100 % la capa es opaca."
+   "explica": "Con 100 % la capa es opaca.",
+   "pista2": "Al 0 % es invisible, y al 50 % se ve a medias."
   },
   {
    "id": "capas-2",
@@ -85,7 +86,8 @@
    ],
    "correcta": 0,
    "pista": "Debe dejar ver lo de atrás.",
-   "explica": "Menos opacidad da transparencia."
+   "explica": "Menos opacidad da transparencia.",
+   "pista2": "De negro no parece neblina, y sin fondo no hay nada que ver."
   },
   {
    "id": "capas-3",
@@ -106,7 +108,8 @@
    ],
    "correcta": 1,
    "pista": "Las demás la tapan en parte.",
-   "explica": "El fondo es la capa inferior."
+   "explica": "El fondo es la capa inferior.",
+   "pista2": "Si fuera encima, taparía a los personajes."
   },
   {
    "id": "capas-4",
@@ -130,7 +133,8 @@
    ],
    "correcta": 2,
    "pista": "Lo de arriba tapa lo de abajo.",
-   "explica": "La capa superior se ve al frente."
+   "explica": "La capa superior se ve al frente.",
+   "pista2": "Tapar no es borrar: la casa sigue ahí."
   },
   {
    "id": "capas-5",

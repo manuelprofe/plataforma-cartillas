@@ -120,7 +120,8 @@
    ],
    "correcta": 0,
    "pista": "Abre grande la boca al decirlo.",
-   "explica": "Abeja empieza con el sonido a."
+   "explica": "Abeja empieza con el sonido a.",
+   "pista2": "Oso empieza con ooo, y uvas, con uuu. ¿Cuál queda?"
   },
   {
    "id": "inicio-2",
@@ -149,7 +150,8 @@
    ],
    "correcta": 1,
    "pista": "Haz un círculo con tu boca.",
-   "explica": "Oso empieza con el sonido o."
+   "explica": "Oso empieza con el sonido o.",
+   "pista2": "Avión empieza con aaa, e isla, con iii. ¿Cuál queda?"
   },
   {
    "id": "inicio-3",
@@ -178,7 +180,8 @@
    ],
    "correcta": 2,
    "pista": "Alarga el primer sonido de cada dibujo.",
-   "explica": "Elefante empieza con el sonido e."
+   "explica": "Elefante empieza con el sonido e.",
+   "pista2": "Uvas empieza con uuu, y ojo, con ooo. ¿Cuál queda?"
   },
   {
    "id": "inicio-4",
@@ -207,7 +210,8 @@
    ],
    "correcta": 1,
    "pista": "Pon tus labios como un tubito.",
-   "explica": "Uvas empieza con el sonido u."
+   "explica": "Uvas empieza con el sonido u.",
+   "pista2": "Estrella empieza con eee, e iglesia, con iii. ¿Cuál queda?"
   },
   {
    "id": "inicio-5",
@@ -236,7 +240,8 @@
    ],
    "correcta": 0,
    "pista": "Sonríe un poco y oye el inicio.",
-   "explica": "Isla empieza con el sonido i."
+   "explica": "Isla empieza con el sonido i.",
+   "pista2": "Árbol empieza con aaa, y oreja, con ooo. ¿Cuál queda?"
   },
   {
    "id": "inicio-6",
@@ -296,7 +301,8 @@
    ],
    "correcta": 1,
    "pista": "Escucha cómo suena el inicio de abeja.",
-   "explica": "Abeja y árbol empiezan con el sonido a."
+   "explica": "Abeja y árbol empiezan con el sonido a.",
+   "pista2": "Abeja empieza con aaa. Escoba empieza con eee, así que esa no es."
   },
   {
    "id": "inicio-8",

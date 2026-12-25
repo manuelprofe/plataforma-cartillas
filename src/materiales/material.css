@@ -170,8 +170,9 @@ a.mat-chip:hover { background: var(--a-hundido); }
   .mat-palabra--lamina { border: 0; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8mm; padding: 0; min-height: 0; }
   .mat-palabra--lamina .mat-visual { flex-direction: row; gap: 6mm; }
   .mat-palabra--lamina .mat-visual img { width: 42mm; height: 42mm; }
+  .mat-palabra--lamina .mat-visual img:only-child { width: 64mm; height: 64mm; }
   .mat-palabra--lamina .mat-estrellas { width: 56mm; }
-  .mat-palabra--lamina .mat-palabra__en { font: 400 40pt / 1.1 var(--f-nino); flex-basis: 100%; }
+  .mat-palabra--lamina .mat-palabra__en { font: 400 48pt / 1.1 var(--f-nino); flex-basis: 100%; }
   .mat-palabra--lamina .mat-palabra__suena { font-size: 14pt; flex-basis: 100%; }
 
   .mat-imagenes-grupo { display: flex; gap: 6mm; align-items: flex-start; }

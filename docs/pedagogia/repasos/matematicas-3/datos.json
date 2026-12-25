@@ -202,6 +202,7 @@
    "junto": true,
    "habilidad": "Armar palabra de tablas",
    "pregunta": "Arma la palabra que falta.",
+   "frase": "Anoto los datos en las filas y columnas de una…",
    "dibujos": [
     "📋"
    ],
@@ -209,7 +210,7 @@
     "ta",
     "bla"
    ],
-   "pista": "Es un cuadro con filas y columnas.",
+   "pista": "Es un cuadro donde cada dato tiene su casilla.",
    "explica": "Sirve para anotar los datos."
   },
   {

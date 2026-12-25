@@ -185,6 +185,7 @@
    "junto": true,
    "habilidad": "Armar palabra de dinero",
    "pregunta": "Arma la palabra que falta.",
+   "frase": "Con billetes y monedas cuento el…",
    "dibujos": [
     "💵"
    ],
@@ -193,7 +194,7 @@
     "ne",
     "ro"
    ],
-   "pista": "Son los billetes y las monedas.",
+   "pista": "Con esto pagas en la tienda.",
    "explica": "Con eso pagas en la tienda."
   },
   {

@@ -265,19 +265,19 @@
    ],
    "opciones": [
     {
-     "texto": "Let's throw more trash."
+     "texto": "Let's go home."
     },
     {
      "texto": "Let's pick up the trash."
     },
     {
-     "texto": "Let's cut the trees."
+     "texto": "Let's play soccer."
     }
    ],
    "correcta": 1,
    "pista": "Busca la propuesta que arregla el problema.",
    "explica": "Recoger la basura limpia el parque.",
-   "pista2": "«Throw» es botar y «cut» es cortar."
+   "pista2": "«Go home» es ir a casa y «play soccer» es jugar fútbol."
   }
  ]
 }

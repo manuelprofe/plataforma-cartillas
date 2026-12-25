@@ -455,7 +455,7 @@ TEMAS_B = [
         "nombre": "Hablo en público", "titulo": "El diálogo, la exposición corta y la carta de opinión",
         "objetivo": "que el niño dialogue con saludo, tema, desarrollo y despedida, presente una exposición corta ajustando volumen y gestos, y escriba una carta de opinión sobre un problema de su entorno con problema, causa y propuesta.",
         "palabras": [
-            ("saludo", I("1f44b"), "Una mano que saluda"), ("tema", I("1f4cc"), "Una chincheta que marca el tema"), ("desarrollo", I("1f4ac"), "Un globo de conversación"), ("despedida", I("270b"), "Una mano que se despide"),
+            ("saludo", I("1f44b"), "Una mano que saluda"), ("tema", I("1f4cc"), "Una nota pegada en el tablero con una chincheta"), ("desarrollo", I("1f4ac"), "Un globo de conversación"), ("despedida", I("270b"), "Una mano que se despide"),
             ("volumen alto", I("1f4e2"), "Un megáfono: hablo fuerte"), ("volumen bajo", I("1f92b"), "Hablo bajito"), ("mirar al público", I("1f440"), "Unos ojos que miran"), ("gesto", I("1f64c"), "Manos que acompañan lo que digo"),
             ("exposición", I("1f4ca"), "Un cartel de exposición"), ("carta", I("2709"), "Una carta"), ("problema", I("26a0"), "Un aviso de problema"), ("solución", I("1f4a1"), "Una idea para resolverlo"),
         ],

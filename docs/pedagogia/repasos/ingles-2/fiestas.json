@@ -255,7 +255,7 @@
     }
    ],
    "pista": "Recuerda qué ves en cada celebración.",
-   "explica": "Candles velas, costume disfraz, music música."
+   "explica": "Candles son velas, music es música y New Year es Año Nuevo."
   },
   {
    "id": "fiestas-8",
@@ -274,13 +274,13 @@
      "texto": "Yes, I do."
     },
     {
-     "texto": "I am a kite."
+     "texto": "It is a red kite."
     }
    ],
    "correcta": 1,
    "pista": "Contesta afirmando con amabilidad.",
    "explica": "Yes, I do significa que sí.",
-   "pista2": "«No, I don't» es para decir que no."
+   "pista2": "«No, I don't» dice que no, y «red kite» es una cometa roja."
   }
  ]
 }

@@ -276,7 +276,7 @@ TEMAS_B = [
         "nombre": "Leo los medios y los anuncios", "titulo": "Noticia, reportaje, publicidad y mensajes indirectos",
         "objetivo": "que el niño distinga la noticia del reportaje, analice un anuncio para decir su mensaje directo e indirecto, e interprete emoticones, gestos y símbolos de las redes.",
         "palabras": [
-            ("noticia", I("1f4f0"), "Un periódico"), ("reportaje", I("1f4f7"), "Una cámara que investiga a fondo"), ("anuncio", I("1f4e3"), "Un megáfono que llama la atención"),
+            ("noticia", I("1f4f0"), "Un periódico"), ("reportaje", I("1f4f7"), "Una cámara que investiga a fondo"), ("anuncio", I("1f4e3"), "Un afiche pegado en la pared"),
             ("publicidad", I("1f6d2"), "Un carrito de compras"), ("mensaje directo", I("1f4ac"), "Lo que el texto dice claramente"), ("mensaje indirecto", I("1f914"), "Lo que sugiere sin decirlo"),
             ("emoticón", I("1f600"), "Una cara sonriente"), ("símbolo", I("1f44d"), "Un pulgar que significa de acuerdo"), ("gesto", I("1f44b"), "Una mano que saluda"),
             ("red social", I("1f4f1"), "Un celular"), ("convencer", I("1f3af"), "Una diana: lo que busca el anuncio"), ("fuente", I("1f50d"), "Una lupa: de dónde viene la información"),
@@ -458,7 +458,7 @@ TEMAS_B = [
             ("plan", I("1f4cb"), "Un tablero con pasos"), ("propósito", I("1f3af"), "Una diana: para qué escribo"), ("público", I("1f465"), "Las personas que lo van a leer"),
             ("borrador", I("1f4c3"), "Una hoja con tachones"), ("revisar", I("1f50d"), "Una lupa"), ("corregir", I("270f"), "Un lápiz"),
             ("versión final", I("1f4d5"), "Un libro cerrado y terminado"), ("antología", I("1f4da"), "Varios libros reunidos"), ("periódico del curso", I("1f4f0"), "Un periódico"),
-            ("tipo de texto", I("1f5c2"), "Carpetas de distintos tipos"), ("idea", I("1f4a1"), "Un bombillo"), ("compartir", I("1f91d"), "Un apretón de manos"),
+            ("tipo de texto", I("1f5c2"), "Un esquema con una idea arriba y tres abajo"), ("idea", I("1f4a1"), "Un bombillo"), ("compartir", I("1f91d"), "Un apretón de manos"),
         ],
         "frases": [
             "\"Primero decido el **tipo de texto**, el **propósito** (para qué) y el **público** (para quién).\"",

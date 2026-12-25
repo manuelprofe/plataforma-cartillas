@@ -263,10 +263,10 @@
    ],
    "opciones": [
     {
-     "texto": "Drink more soda."
+     "texto": "You should drink more soda."
     },
     {
-     "texto": "You should eat candy."
+     "texto": "You should go to school."
     },
     {
      "texto": "You should drink water."
@@ -275,7 +275,7 @@
    "correcta": 2,
    "pista": "Elige la bebida más sana.",
    "explica": "El agua es mejor que la gaseosa.",
-   "pista2": "Más gaseosa o más dulces te harían sentir peor."
+   "pista2": "«Soda» es la gaseosa, y con dolor es mejor no ir a estudiar."
   }
  ]
 }

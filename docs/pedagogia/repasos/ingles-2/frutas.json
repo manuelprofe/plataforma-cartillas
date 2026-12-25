@@ -251,7 +251,7 @@
     }
    ],
    "pista": "Una se parece mucho a la palabra en español.",
-   "explica": "Juice es jugo, rice arroz, mango mango."
+   "explica": "Juice es jugo, rice es arroz y tomato es tomate."
   },
   {
    "id": "frutas-8",
@@ -270,13 +270,13 @@
      "texto": "Yes, I do."
     },
     {
-     "texto": "I am a carrot."
+     "texto": "I like rice."
     }
    ],
    "correcta": 0,
    "pista": "Contesta con un no amable.",
    "explica": "No, I don't significa que no.",
-   "pista2": "«Yes, I do» es para decir que sí."
+   "pista2": "«Yes, I do» dice que sí, y «rice» es arroz."
   }
  ]
 }

@@ -67,8 +67,8 @@
   },
   {
    "palabra": "sólido",
-   "que": "Objeto con cuerpo y volumen que puedes agarrar.",
-   "ejemplo": "La [caja] ocupa espacio y tiene volumen.",
+   "que": "Es algo que puedes agarrar y mirar por todos sus lados.",
+   "ejemplo": "La [caja] tiene lados, puntas y se puede agarrar.",
    "dibujos": [
     "📦"
    ]

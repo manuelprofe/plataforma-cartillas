@@ -200,7 +200,7 @@ ficha("1/ecos/1", *[O("tambor", 4 + 80 * i, 4, 30) + golpes(42 + 80 * i, 13 if k
 ficha("1/ecos/2", *[caja(4, y, 80, 46) + O("tambor", 8, y + 8, 30) + golpes(48, y + 17, a, 4.4, 13, 3 if a < 4 else 2) + t(95, y + 29, "+", 20) + caja(106, y, 80, 46) + O("tambor", 110, y + 8, 30) + golpes(150, y + 17, b, 4.4, 13, 3) + t(197, y + 29, "=", 20) + casilla(207, y + 8, 30) for y, a, b in ((2, 2, 3), (56, 4, 2))])
 ficha("1/lineas/1", escena("fachada-casona", 1.5, 10, 237, 83.4, marco=False))
 ficha("1/lineas/2", escena("camino-casa", 2, 2, 236, 100, (.17, 0, 1, 1)), guia("M6 52L26 18 42 44 62 14 80 48", 1.8), punto(80, 48, 2))
-ficha("1/mascaras/1", P([(32, 18), (48, 14), (36, 1)]), P([(98, 14), (114, 18), (110, 1)]), L("M30 18Q73 8 116 18 126 66 73 102 20 66 30 18z", T, 1.6, "#fff"), C(55, 38, 10), C(91, 38, 10), C(22, 62, 7), C(124, 62, 7), P([(73, 46), (64, 62), (82, 62)]), R(62.5, 72, 10, 10, rx=.4), R(73.5, 72, 10, 10, rx=.4),
+ficha("1/mascaras/1", caja(2, 2, 138, 100), O("mascara-figuras", 11, -10, 120),
       C(166, 19, 11), P([(166, 42), (155, 62), (177, 62)]), R(156, 77, 20, 20, rx=.4), *[t(191, y, "=", 14) + casilla(206, y - 14, 20) for y in (24, 58, 92)])
 ficha("1/mascaras/2", escena("escenario-bosque", 2, 9.5, 236, 84.8))
 ficha("1/mimica/1", *[O(a, 18 + 80 * i, 0, 46) + punto(41 + 80 * i, 53, 2) for i, a in enumerate(("feliz", "enojado", "asustado"))], *[punto(41 + 80 * i, 68, 2) + caja(6 + 80 * i, 74, 70, 26, 6) + t(41 + 80 * i, 91, a, 13) for i, a in enumerate(("susto", "alegría", "rabia"))])
@@ -210,12 +210,7 @@ ficha("1/mimica/2", *[caja(3 + 80 * i, 2, 74, 80) + casilla(32 + 80 * i, 86, 16)
 ficha("1/pasos/1", *[caja(3 + 59.5 * i, 2, 55, 100) for i in range(4)], *[O(f"frailejon-{i + 1}", 30.5 + 59.5 * i, 97, alto=recorte(f"frailejon-{i + 1}").height * 50 / recorte("frailejon-3").width) + t(11 + 59.5 * i, 15, str(i + 1), 12) for i in range(3)], L("M186 92h45", T, 1.1), O("lapiz", 184, 5, 14))
 
 
-def condor(x, y, s, alas=True):
-    a = P([(5, -8), (40, -26), (9, 8)], w=1.3) + G("scale(-1 1)", P([(5, -8), (40, -26), (9, 8)], w=1.3)) if alas else ""
-    return G(f"translate({n(x)} {n(y)}) scale({n(s)})", a, P([(0, 12), (-9, 30), (9, 30)], w=1.3), E(0, 2, 9, 15, w=1.3), C(0, -18, 7, w=1.3), P([(-2.4, -17), (2.4, -17), (0, -10)], w=1), ojos(0, -20, 2.6, .9))
-
-
-ficha("1/pasos/2", caja(3, 12, 82, 70), condor(44, 44, .84), t(44, 98, "Así", 9), condor(164, 50, 1.4, False), punto(171, 39, 2), punto(177, 61, 2), punto(157, 39, 2), punto(151, 61, 2), L("M92 101h146", SUAVE, 1.2))
+ficha("1/pasos/2", caja(3, 6, 88, 80), O("condor-alas", 47, 82, alto=66), t(47, 98, "Así", 9), O("condor-sin-alas", 166, 100, alto=96), punto(151, 45, 2), punto(148.5, 58, 2), punto(181, 45, 2), punto(183.5, 58, 2), L("M102 102h134", SUAVE, 1.2))
 ficha("1/pulso/1", guia("M4 101" + "q15-28 30 0q13-14 26 0q2 0 4 0" * 4, 1.4), *[(O("pie", 1 + 60 * i, 4, 33) + t(19 + 60 * i, 66, "1", 24) + O("aplaudir", 35 + 60 * i, 12, 25) + t(47 + 60 * i, 64, "2", 15)) for i in range(4)])
 ficha("1/pulso/2", O("guitarra", 0, 2, 46), R(56, 10, 180, 30, rx=15), punto(68, 25, 2), punto(224, 25, 2), O("guacharaca", 0, 56, 46), R(56, 64, 180, 30, rx=15), L("M70 74v10M79 74v10", GUIA, 1.8))
 ficha("1/volumen/1", corte("M6 30h66v66H6z"), corte("M80 82L122 22 164 82z"), corte("M172 48h20v40h-20z"), O("tijeras", 78, 2, 22), caja(198, 26, 41, 54), O("casa-modelo", 202, 32, 33), t(218.5, 75, "Así", 9))
@@ -266,7 +261,7 @@ tarima = lambda x, y=2, a=74, h=80: caja(x, y, a, h, 4, 1.4)  # noqa: E731
 ficha("3/bailes/1", *[tarima(3 + 80 * i) + t(40 + 80 * i, 97, a, 11) for i, a in enumerate(("Círculo", "Serpentina", "Cruce"))], f'<circle cx="40" cy="42" r="28" fill="none" stroke="{GUIA}" stroke-width="2" stroke-dasharray="4 3.4"/>', C(40, 14, 3.6, T), guia("M120 76C86 66 88 54 120 48S154 28 120 12", 2), C(120, 76, 3.6, T), guia("M174 12L226 72M226 12L174 72", 2), C(174, 12, 3.6, T), C(226, 12, 3.6, T))
 ficha("3/bailes/2", *[tarima(3 + 80 * i) + raya(8 + 80 * i, 98, 64) for i in range(3)], *[C(40 + 27 * sin(i * pi / 4), 42 - 27 * cos(i * pi / 4), 3.6) for i in range(8)], *[C(92 + 14 * i, 70 - 14 * i, 3.6) for i in range(5)], *[C(200 + 26 * a, 42 + 26 * b, 3.6) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
 ficha("3/cualidades/1", tabla(2, 2, [56] + [30] * 6, 20.5, 4, 18), *[t(73 + 30 * i, 14.5, a, 8.5) for i, a in enumerate(("grave", "agudo", "fuerte", "suave", "largo", "corto"))], t(30, 14.5, "¿Cómo suena?", 7.5), *[t(30, 34 + 20.5 * i, f"Sonido {i + 1}", 9) for i in range(4)])
-ficha("3/cualidades/2", O("tambor", 24, 0, 33), O("maraca", 24, 36, 33), O("guacharaca", 24, 71, 33), *[punto(72, y, 2) + punto(166, y, 2) for y in (17, 52, 87)], O("grillo", 182, 0, 33), I("relampago-catatumbo", 180, 34, 36), O("lluvia", 182, 71, 33))
+ficha("3/cualidades/2", O("tambor", 24, 0, 33), O("maraca", 24, 36, 33), O("guacharaca", 24, 71, 33), *[punto(72, y, 2) + punto(166, y, 2) for y in (17, 52, 87)], O("grillo", 182, 0, 33), O("relampago-dia", 181, 34, 36), O("lluvia", 182, 71, 33))
 cuatro = lambda x, y, k: "".join(R(x + 19 * i, y, 19, 18, "#d9dee5" if i < k else "#fff", 0, w=1.1) for i in range(4))  # noqa: E731
 ficha("3/fracciones/1", O("nota-blanca", 14, 1, 31), O("nota-negra", 14, 36, 31), O("nota-redonda", 18, 75, 24), *[punto(58, y, 2) + punto(100, y, 2) for y in (17, 52, 87)], cuatro(110, 8, 1), t(192, 21, "1 tiempo", 10, "i"), cuatro(110, 43, 4), t(192, 56, "4 tiempos", 10, "i"), cuatro(110, 78, 2), t(192, 91, "2 tiempos", 10, "i"))
 NOTA = lambda x, y, vacia=False: O("nota-blanca" if vacia else "nota-negra", x, y + 5, alto=31)  # noqa: E731
@@ -298,7 +293,7 @@ ficha("4/mitos/1", caja(2, 2, 78, 100), t(41, 15, "El problema", 10), *[raya(8, 
 ficha("4/mitos/2", t(39, 11, "Así terminaba", 10), caja(2, 17, 74, 58), flecha(80, 46, 94, 46, w=2.2, p=5), t(168, 11, "Así termina ahora", 10), caja(98, 17, 140, 66), t(2, 99, "La idea fue:", 9.5, "i"), raya(56, 100, 182))
 ficha("4/origami/1", *[caja(3 + 59.5 * i, 4, 55, 72) + casilla(22.5 + 59.5 * i, 82, 16) + O(f"modulo-{e}", 6.5 + 59.5 * i, 16, 48) for i, e in enumerate((2, 4, 1, 3))])
 punta = lambda r, a, k: P([(0, 0), (r * a * sin(pi / k), -r * a * cos(pi / k)), (0, -r), (-r * a * sin(pi / k), -r * a * cos(pi / k))], w=1.4) + L(f"M0 0V{-r}", T, .9)  # noqa: E731
-ficha("4/origami/2", *[G(f"translate(62 52) rotate({45 * i})", punta(50, .52, 8)) for i in range(8)], *[G(f"translate(180 52) rotate({60 * i})", punta(50, .62, 6)) for i in range(6)])
+ficha("4/origami/2", O("estrella-papel-8", 9, 0, 104), *[G(f"translate(180 52) rotate({60 * i})", punta(50, .62, 6)) for i in range(6)])
 ficha("4/perspectiva/1", L("M2 46h236", GUIA, 1.2), C(120, 46, 2.4, T), t(120, 38, "punto de fuga", 8), L("M14 6V98M226 6V98", T, 1.8), *[punto(x, y, 2) for x in (14, 226) for y in (6, 24, 72, 98)], punto(78, 101, 2), punto(162, 101, 2), t(20, 18, "techo", 8, "i"), t(20, 92, "andén", 8, "i"), t(220, 18, "techo", 8, "d"), t(220, 92, "andén", 8, "d"))
 ficha("4/perspectiva/2", escena("montanas-lisas", 156, 14, 82, 26, (.04, .05, .96, .92), False), L("M2 40h236", T, 1.2), L("M150 40L92 102M150 40L212 102", T, 1.5), guia("M150 40L150 52M150 60L150 74M150 84L150 101", 2), guia("M150 40L10 2M150 40L10 96", 1.2), *[punto(x, 40 + (150 - x) * .4, 2) for x in (34, 84, 116)])
 capa = lambda y, cada: L(f"M14 {y}h220", T, 1.2) + "".join(C(24 + 18 * i, y, 6.4 if i % cada == 0 else 1.4, "#fff" if i % cada == 0 else T, w=1.2) for i in range(12))  # noqa: E731
@@ -312,7 +307,7 @@ ficha("4/simetria/2", *[caja(2 + 59.7 * i, 2, 57, 78) + casilla(22.5 + 59.7 * i,
       O("giro", 149.9, 56, alto=51), gira(149.9, 67, 6.6, 2.2), O("paso-adelante", 209.6, 58, alto=53, espejo=True), flecha(225, 69, 194, 69, w=2.4, p=5.4))
 # ------------------------------------------------------------------ Quinto
 ficha("5/acustica/1", *[O(f"vaso-{a}-agua", x, 62, alto=60) + punto(x, 68, 2) + punto(x, 78, 2) for x, a in ((34, "poca"), (120, "mucha"), (206, "media"))], *[caja(x - 32, 83, 64, 19, 6) + t(x, 96.6, a, 11) for x, a in ((34, "más grave"), (120, "más agudo"), (206, "intermedio"))])
-ficha("5/acustica/2", *[O(f"vaso-{a}", 32 + 58.7 * i, 77, alto=75) + casilla(24 + 58.7 * i, 83, 16) for i, a in enumerate(("media-agua", "mucha-agua", "cuarto", "tres-cuartos"))])
+ficha("5/acustica/2", *[O(f"vaso-{a}", 32 + 58.7 * i, 77, alto=75) + casilla(24 + 58.7 * i, 83, 16) for i, a in enumerate(("media-agua", "lleno-marcas", "cuarto", "tres-cuartos"))])
 ficha("5/capas/1", escena("paisaje-planos", 2, 1, 236, 76.6), casilla(126, 14, 15), casilla(203, 5, 13), casilla(76, 34, 15), casilla(22, 40, 15), casilla(199, 58, 15), t(120, 97, "1 al fondo      2 en la mitad      3 cerca", 12))
 ficha("5/capas/2", R(2, 2, 160, 100, "#fff", 2, w=1.6), escena("montanas-lisas", 3, 34, 158, 50, (.05, 0, .95, 1), False), guia("M2 62q12-9 26 0t26 0 26 0 26 0 26 0 30-2M2 80q12-9 26 0t26 0 26 0 26 0 26 0 30-2", 1.4), t(202, 13, "Más suave cada vez", 7.6), *[R(172, 19 + 21 * i, 24, 17, rx=1.5, w=1.1) + t(202, 31.5 + 21 * i, a, 10, "i") for i, a in enumerate(("100 %", "75 %", "50 %", "25 %"))])
 ficha("5/composicion/1", *[compas(4 + 59 * i, 54, 52) + "".join(R(7 + 59 * i + 12 * k, 78, 12, 8, rx=0, w=.8) for k in range(4)) for i in range(4)], NOTA(14, 52, True), NOTA(73, 52), NOTA(87, 52), NOTA(132, 52, True), NOTA(156, 52), CORCH(193, 52), NOTA(223, 52), t(120, 16, "Cada compás suma 4 tiempos", 11))

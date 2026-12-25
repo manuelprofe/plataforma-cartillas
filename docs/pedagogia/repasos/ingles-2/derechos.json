@@ -125,19 +125,19 @@
    "frase": "I have the right to ___.",
    "opciones": [
     {
-     "texto": "hit"
+     "texto": "breakfast"
     },
     {
      "texto": "education"
     },
     {
-     "texto": "litter"
+     "texto": "water"
     }
    ],
    "correcta": 1,
    "pista": "Tiene que ver con estudiar.",
    "explica": "Education es educación.",
-   "pista2": "«Hit» es golpear y «litter» es botar basura."
+   "pista2": "«Breakfast» es desayuno y «water» es agua. ¿Cuál es estudiar?"
   },
   {
    "id": "derechos-4",

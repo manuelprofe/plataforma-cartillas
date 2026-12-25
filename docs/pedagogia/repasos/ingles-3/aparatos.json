@@ -137,13 +137,13 @@
      "texto": "computer"
     },
     {
-     "texto": "tree"
+     "texto": "fridge"
     }
    ],
    "correcta": 1,
    "pista": "Tiene teclado y pantalla.",
    "explica": "Computer es el computador.",
-   "pista2": "«Chair» es la silla y «tree» es el árbol."
+   "pista2": "«Chair» es la silla y «fridge» es la nevera."
   },
   {
    "id": "aparatos-4",

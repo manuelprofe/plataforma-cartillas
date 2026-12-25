@@ -23,7 +23,7 @@
   },
   {
    "palabra": "decena",
-   "que": "Es un grupo cerrado de diez cosas contadas juntas.",
+   "que": "Es un grupo de diez cosas contadas juntas.",
    "ejemplo": "Una [decena] reúne diez lápices en una caja.",
    "dibujos": [
     "📦",
@@ -125,7 +125,7 @@
     "ce",
     "na"
    ],
-   "pista": "Es un grupo cerrado de diez elementos.",
+   "pista": "Es un grupo de diez cosas. Empieza como «dedo».",
    "explica": "Una decena agrupa exactamente diez unidades."
   },
   {

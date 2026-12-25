@@ -172,7 +172,7 @@
      "texto": "from"
     },
     {
-     "texto": "in love"
+     "texto": "under"
     },
     {
      "texto": "on"
@@ -181,7 +181,7 @@
    "correcta": 0,
    "pista": "Indica el lugar de origen.",
    "explica": "I am from significa soy de.",
-   "pista2": "«On» es encima, y «in love» es estar enamorado."
+   "pista2": "«On» es encima y «under» es debajo."
   },
   {
    "id": "presento-5",

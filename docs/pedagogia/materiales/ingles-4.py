@@ -366,7 +366,7 @@ TEMAS = [
         "palabras": [
             ("habitat", "iconos/1f3de.svg", "Un río entre montañas", "hábitat", "jábitat"), ("ecosystem", "iconos/1f30e.svg", "El planeta Tierra", "ecosistema", "ícosistem"),
             ("plants", "iconos/1f331.svg", "Una planta pequeña que brota", "plantas", "plants"), ("clouds", "iconos/2601.svg", "Una nube", "nubes", "klauds"),
-            ("pollution", "iconos/1f3ed.svg", "Una fábrica con humo", "contaminación", "poliúshon"), ("smog", "iconos/1f32b.svg", "Niebla espesa", "esmog", "smog"),
+            ("pollution", "iconos/1f3ed.svg", "Una fábrica con humo", "contaminación", "poliúshon"), ("smog", "iconos/1f32b.svg", "Una ciudad con humo de buses y chimeneas", "esmog", "smog"),
             ("ozone layer", "iconos/2600.svg", "El sol", "capa de ozono", "óuzoun léier"),
         ],
         "frases": [

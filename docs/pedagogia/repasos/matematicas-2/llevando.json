@@ -46,7 +46,7 @@
   {
    "palabra": "cuántos más",
    "que": "Pregunta que compara dos cantidades para hallar la diferencia.",
-   "ejemplo": "Luis tiene 9 carros, Ana 5: [¿cuántos más?]",
+   "ejemplo": "Luis tiene 9 carros y Ana tiene 5. [¿Cuántos más] tiene Luis?",
    "dibujos": [
     "👦",
     "🚗",

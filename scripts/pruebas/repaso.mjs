@@ -9,6 +9,9 @@ const json = (r) => JSON.parse(readFileSync(r, 'utf8'));
 
 // ---------------------------------------------------------------- Datos
 const catalogo = json('public/cartillas/repasos.json');
+// Un dibujo vale si está su archivo o si ya tiene versión propia a color, que es la que se muestra
+const aColor = json('src/dibujosColor.json');
+const hayDibujo = (paq, d) => existsSync(paq + d) || existsSync(`public/fichas/dibujos/color/${aColor[d.replace(/^.*\//, '').replace(/\.\w+$/, '')]}.webp`);
 for (const [cartilla, temas] of Object.entries(catalogo)) for (const tema of temas) {
   const paq = `public/cartillas/${cartilla}/`;
   const { ejercicios } = json(`${paq}repasos/${tema}.json`);
@@ -16,7 +19,7 @@ for (const [cartilla, temas] of Object.entries(catalogo)) for (const tema of tem
   const malos = ejercicios.filter((e) => {
     const dibujos = [...(e.dibujos ?? []), ...(e.opciones ?? []).flatMap((o) => o.dibujos ?? []), ...(e.parejas ?? []).flatMap((p) => [p.dibujo, p.dibujoB])].filter(Boolean);
     const opciones = !e.opciones || (e.opciones.length >= 2 && e.opciones.length <= 4 && e.opciones[e.correcta] && e.opciones.every((o) => o.texto || (o.dibujos && o.voz)));
-    return !(opciones && dibujos.every((d) => existsSync(paq + d)) && palabras(e.pregunta) <= 10 && palabras(e.pista) <= 10 && e.habilidad && (e.tipo !== 'completar' || e.frase.split('___').length === 2));
+    return !(opciones && dibujos.every((d) => hayDibujo(paq, d)) && palabras(e.pregunta) <= 10 && palabras(e.pista) <= 10 && e.habilidad && (e.tipo !== 'completar' || e.frase.split('___').length === 2));
   });
   comprobar(new Set(ejercicios.map((e) => e.id)).size === ejercicios.length && malos.length === 0, `${cartilla}/${tema}: ${ejercicios.length} ejercicios bien armados ${malos.map((e) => e.id)}`);
 }

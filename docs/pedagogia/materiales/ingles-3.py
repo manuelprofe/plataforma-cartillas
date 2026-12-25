@@ -743,7 +743,7 @@ TEMAS = [
         "palabras": [
             ("responsible", "iconos/2705.svg", "Una marca de verificación", "responsable", "risponsibol"), ("careful", "iconos/26a0.svg", "Una señal de cuidado", "cuidadoso", "kérful"),
             ("nice", "iconos/1f60a.svg", "Una cara sonriente", "amable", "nais"), ("respectful", "iconos/1f64f.svg", "Dos manos juntas", "respetuoso", "rispéktful"),
-            ("honest", "iconos/1f607.svg", "Una cara con aureola", "honesto", "ónest"), ("homework", "iconos/1f4dd.svg", "Una hoja de tarea", "tarea", "jóumuerk"),
+            ("honest", "iconos/1f607.svg", "Un niño que devuelve una billetera a su dueña", "honesto", "ónest"), ("homework", "iconos/1f4dd.svg", "Una hoja de tarea", "tarea", "jóumuerk"),
             ("help", "iconos/1f91d.svg", "Dos manos que ayudan", "ayudar", "jelp"), ("clean", "iconos/1f9f9.svg", "Una escoba", "limpiar", "clin"),
         ],
         "frases": [
@@ -1001,7 +1001,7 @@ TEMAS = [
             ("watch TV", "iconos/1f4fa.svg", "Un televisor", "ver televisión", "uach ti vi"), ("listen to music", "iconos/1f3b5.svg", "Una nota musical", "escuchar música", "lísen tu miúsic"),
             ("play video games", "iconos/1f3ae.svg", "Un control de videojuego", "jugar videojuegos", "plei vídeo gueimz"), ("do homework", "iconos/1f4dd.svg", "Una hoja de tarea", "hacer la tarea", "du jóumuerk"),
             ("search for information", "iconos/1f50d.svg", "Una lupa", "buscar información", "serch for infermeishon"), ("every day", "iconos/1f4c5.svg", "Un calendario", "todos los días", "évri dei"),
-            ("never", "iconos/1f6ab.svg", "Una señal de prohibido", "nunca", "néver"), ("always", "iconos/267e.svg", "El símbolo de infinito", "siempre", "ólueis"),
+            ("never", "iconos/1f6ab.svg", "Una señal de prohibido", "nunca", "néver"), ("always", "iconos/267e.svg", "Una niña que se cepilla los dientes todos los días del mes", "siempre", "ólueis"),
         ],
         "frases": [
             "\"I **watch TV** every day.\" El docente la dice mostrando el dibujo; el niño señala cuántas veces.",

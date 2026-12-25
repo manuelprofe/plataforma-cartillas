@@ -22,8 +22,8 @@
   },
   {
    "palabra": "quince",
-   "que": "Es la cantidad que juntan tres manos abiertas.",
-   "ejemplo": "Tres manos abiertas muestran [quince] dedos.",
+   "que": "Es lo que juntan tus dos manos y una de un amigo.",
+   "ejemplo": "Con mis dos manos y una tuya hay [quince] dedos.",
    "dibujos": [
     "🖐",
     "🖐",
@@ -32,8 +32,8 @@
   },
   {
    "palabra": "veinte",
-   "que": "Es la cantidad que juntan cuatro manos abiertas.",
-   "ejemplo": "Cuatro manos abiertas muestran [veinte] dedos.",
+   "que": "Es lo que juntan tus dos manos y las dos de un amigo.",
+   "ejemplo": "Con mis dos manos y las dos tuyas hay [veinte] dedos.",
    "dibujos": [
     "🖐",
     "🖐",

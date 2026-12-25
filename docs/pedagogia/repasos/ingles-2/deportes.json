@@ -259,7 +259,7 @@
      "texto": "No, I don't."
     },
     {
-     "texto": "I am soccer."
+     "texto": "I play basketball."
     },
     {
      "texto": "Yes, I do."
@@ -268,7 +268,7 @@
    "correcta": 2,
    "pista": "Contesta con un sí completo.",
    "explica": "Yes, I do significa que sí.",
-   "pista2": "«No, I don't» es para decir que no."
+   "pista2": "«No, I don't» dice que no, y «basketball» es otro deporte."
   }
  ]
 }

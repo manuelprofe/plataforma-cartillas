@@ -147,10 +147,10 @@
    "dibujos": [
     "📅"
    ],
-   "frase": "January... May, ___.",
+   "frase": "April, May, ___.",
    "opciones": [
     {
-     "texto": "April"
+     "texto": "July"
     },
     {
      "texto": "June"
@@ -162,7 +162,7 @@
    "correcta": 1,
    "pista": "Los meses van en orden.",
    "explica": "Después de May viene June.",
-   "pista2": "«March» y «April» van antes de «May»."
+   "pista2": "Mayo es el mes cinco, y «July» es el mes siete."
   },
   {
    "id": "cumple-5",

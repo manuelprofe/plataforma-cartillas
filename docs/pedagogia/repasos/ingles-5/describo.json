@@ -261,10 +261,10 @@
    ],
    "opciones": [
     {
-     "texto": "You are rude and ugly."
+     "texto": "You are rude."
     },
     {
-     "texto": "You are so weird."
+     "texto": "You are boring."
     },
     {
      "texto": "You are very clever."
@@ -273,7 +273,7 @@
    "correcta": 2,
    "pista": "Busca la que no hace sentir mal.",
    "explica": "Hablar de sus cualidades es respetuoso.",
-   "pista2": "«Rude» es grosero, «ugly» es feo y «weird» es raro."
+   "pista2": "«Rude» es grosero y «boring» es aburrido."
   }
  ]
 }

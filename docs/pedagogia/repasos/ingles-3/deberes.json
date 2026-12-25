@@ -156,16 +156,16 @@
      "texto": "homework"
     },
     {
-     "texto": "nose"
+     "texto": "breakfast"
     },
     {
-     "texto": "river"
+     "texto": "bed"
     }
    ],
    "correcta": 0,
    "pista": "Es lo que el profe deja.",
    "explica": "Homework es la tarea.",
-   "pista2": "«Nose» es la nariz y «river» es el río."
+   "pista2": "«Breakfast» es el desayuno y «bed» es la cama."
   },
   {
    "id": "deberes-4",

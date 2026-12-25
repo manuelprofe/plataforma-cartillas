@@ -3,7 +3,7 @@
 En esta carpeta hay 24 documentos, uno por materia y grado (`matematicas-0.md` a `matematicas-5.md`, y lo mismo para `espanol`, `ingles` y `artistica`, donde 0 es Transición). Cada uno trae la malla dividida por periodos (temas y desempeños de cada unidad), los juegos de la plataforma y las misiones del mundo 3D con su historia, sus preguntas, sus respuestas correctas y sus pistas.
 
 ## Cómo cargarlos
-Crea una libreta nueva por materia (o una sola con los 24 archivos; NotebookLM admite hasta 50 fuentes). Agrega también los PDF del MEN (Documento 16, Documento 21 y Bases Curriculares 2017) y, para Matemáticas y Español, los Estándares Básicos de Competencias y los DBA si los tienes.
+Crea una libreta nueva por materia (o una sola con los 24 archivos; NotebookLM admite hasta 50 fuentes). Agrega también `docs/pedagogia/vision-pedagogica.md` y los PDF del MEN (Documento 16, Documento 21 y Bases Curriculares 2017) y, para Matemáticas y Español, los Estándares Básicos de Competencias y los DBA si los tienes.
 
 ## Prompt (pégalo cambiando la materia y el grado)
 
@@ -15,6 +15,7 @@ Eres revisor pedagógico de primaria en Colombia. Revisa SOLO el documento de [M
 4. **Periodos.** ¿Los temas están en un orden y un periodo razonables, sin saltos ni repeticiones, y con progresión respecto al grado anterior y al siguiente?
 5. **Estándares y DBA.** ¿Los desempeños se alinean con los estándares y los DBA del MEN? Cita la página cuando lo afirmes.
 6. **Lenguaje.** Marca cualquier mensaje que castigue al niño (por ejemplo «perdiste»), y cualquier texto que mencione marcas o personajes ajenos.
+7. **Enfoque y visión.** Compara la misión con `vision-pedagogica.md`: ¿el niño tiene que pensar, o puede acertar por el dibujo, por el tamaño del texto o porque la ayuda le dice el resultado?, ¿la ayuda enseña una forma de llegar a la respuesta?, ¿la situación podría pasarle a un niño de Norte de Santander?, ¿un docente podría proyectarla, imprimirla y conversarla con el grupo?
 
 Responde con una tabla: **Dónde** (unidad y misión) · **Hallazgo** · **Gravedad** (alta, media o baja) · **Cómo corregirlo**. Al final, el top 5 de lo que más urge cambiar. Separa claramente los errores comprobables (cuentas mal hechas, respuestas equivocadas, erratas) de las opiniones pedagógicas.
 

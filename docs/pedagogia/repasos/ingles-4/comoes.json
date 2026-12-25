@@ -270,13 +270,13 @@
      "texto": "Sara is tall."
     },
     {
-     "texto": "Sara is curly."
+     "texto": "Sara has curly hair."
     }
    ],
    "correcta": 0,
    "pista": "Busca lo que describe a quien calla.",
    "explica": "Shy describe a quien habla poco.",
-   "pista2": "«Tall» es alta y «curly» es crespa."
+   "pista2": "«Tall» es alta y «curly hair» es pelo crespo."
   }
  ]
 }

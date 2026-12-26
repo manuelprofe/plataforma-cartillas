@@ -89,19 +89,19 @@
    "pregunta": "¿Cuál es «clean»?",
    "opciones": [
     {
-     "texto": "Homework",
+     "voz": "Homework",
      "dibujos": [
       "📝"
      ]
     },
     {
-     "texto": "Sleep",
+     "voz": "Sleep",
      "dibujos": [
       "😴"
      ]
     },
     {
-     "texto": "Clean",
+     "voz": "Clean",
      "dibujos": [
       "🧽"
      ]
@@ -119,19 +119,19 @@
    "pregunta": "¿Cuál es «help»?",
    "opciones": [
     {
-     "texto": "Run",
+     "voz": "Run",
      "dibujos": [
       "🏃"
      ]
     },
     {
-     "texto": "Help",
+     "voz": "Help",
      "dibujos": [
       "🤝"
      ]
     },
     {
-     "texto": "Eat",
+     "voz": "Eat",
      "dibujos": [
       "🍽"
      ]

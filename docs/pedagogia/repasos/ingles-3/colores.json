@@ -105,19 +105,19 @@
    "pregunta": "¿Cuál es «purple»?",
    "opciones": [
     {
-     "texto": "Green",
+     "voz": "Green",
      "dibujos": [
       "🟢"
      ]
     },
     {
-     "texto": "Orange",
+     "voz": "Orange",
      "dibujos": [
       "🟠"
      ]
     },
     {
-     "texto": "Purple",
+     "voz": "Purple",
      "dibujos": [
       "🟣"
      ]
@@ -135,19 +135,19 @@
    "pregunta": "¿Cuál es «black»?",
    "opciones": [
     {
-     "texto": "Blue",
+     "voz": "Blue",
      "dibujos": [
       "🔵"
      ]
     },
     {
-     "texto": "Black",
+     "voz": "Black",
      "dibujos": [
       "⚫"
      ]
     },
     {
-     "texto": "Red",
+     "voz": "Red",
      "dibujos": [
       "🔴"
      ]

@@ -65,19 +65,19 @@
    "pregunta": "¿Cuál es «chair»?",
    "opciones": [
     {
-     "texto": "Chair",
+     "voz": "Chair",
      "dibujos": [
       "🪑"
      ]
     },
     {
-     "texto": "Book",
+     "voz": "Book",
      "dibujos": [
       "📖"
      ]
     },
     {
-     "texto": "Pencil",
+     "voz": "Pencil",
      "dibujos": [
       "✏"
      ]
@@ -95,19 +95,19 @@
    "pregunta": "¿Cuál es «notebook»?",
    "opciones": [
     {
-     "texto": "Chair",
+     "voz": "Chair",
      "dibujos": [
       "🪑"
      ]
     },
     {
-     "texto": "Pen",
+     "voz": "Pen",
      "dibujos": [
       "@pen"
      ]
     },
     {
-     "texto": "Notebook",
+     "voz": "Notebook",
      "dibujos": [
       "📓"
      ]

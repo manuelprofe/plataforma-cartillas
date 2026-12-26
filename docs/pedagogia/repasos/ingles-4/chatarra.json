@@ -94,19 +94,19 @@
    "pregunta": "¿Cuál es «soda»?",
    "opciones": [
     {
-     "texto": "Soda",
+     "voz": "Soda",
      "dibujos": [
       "🥤"
      ]
     },
     {
-     "texto": "Sausage",
+     "voz": "Sausage",
      "dibujos": [
       "🌭"
      ]
     },
     {
-     "texto": "Salt",
+     "voz": "Salt",
      "dibujos": [
       "🧂"
      ]

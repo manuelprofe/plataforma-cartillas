@@ -78,19 +78,19 @@
    "pregunta": "¿Cuál es «sweep»?",
    "opciones": [
     {
-     "texto": "Sweep",
+     "voz": "Sweep",
      "dibujos": [
       "🧹"
      ]
     },
     {
-     "texto": "Cook",
+     "voz": "Cook",
      "dibujos": [
       "🍳"
      ]
     },
     {
-     "texto": "Study",
+     "voz": "Study",
      "dibujos": [
       "📚"
      ]
@@ -108,19 +108,19 @@
    "pregunta": "¿Cuál es «cook»?",
    "opciones": [
     {
-     "texto": "Dust",
+     "voz": "Dust",
      "dibujos": [
       "🧽"
      ]
     },
     {
-     "texto": "Throw away",
+     "voz": "Throw away",
      "dibujos": [
       "🗑"
      ]
     },
     {
-     "texto": "Cook",
+     "voz": "Cook",
      "dibujos": [
       "🍳"
      ]

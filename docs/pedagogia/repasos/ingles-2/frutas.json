@@ -88,19 +88,19 @@
    "pregunta": "¿Cuál es «apple»?",
    "opciones": [
     {
-     "texto": "Mango",
+     "voz": "Mango",
      "dibujos": [
       "🥭"
      ]
     },
     {
-     "texto": "Apple",
+     "voz": "Apple",
      "dibujos": [
       "🍎"
      ]
     },
     {
-     "texto": "Tomato",
+     "voz": "Tomato",
      "dibujos": [
       "🍅"
      ]
@@ -118,19 +118,19 @@
    "pregunta": "¿Cuál es «carrot»?",
    "opciones": [
     {
-     "texto": "Carrot",
+     "voz": "Carrot",
      "dibujos": [
       "🥕"
      ]
     },
     {
-     "texto": "Banana",
+     "voz": "Banana",
      "dibujos": [
       "🍌"
      ]
     },
     {
-     "texto": "Grapes",
+     "voz": "Grapes",
      "dibujos": [
       "🍇"
      ]

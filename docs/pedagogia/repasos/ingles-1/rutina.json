@@ -61,19 +61,19 @@
    "pregunta": "¿Cuál es «take a shower»?",
    "opciones": [
     {
-     "texto": "Have breakfast",
+     "voz": "Have breakfast",
      "dibujos": [
       "🥣"
      ]
     },
     {
-     "texto": "Take a shower",
+     "voz": "Take a shower",
      "dibujos": [
       "🚿"
      ]
     },
     {
-     "texto": "Get dressed",
+     "voz": "Get dressed",
      "dibujos": [
       "👕"
      ]

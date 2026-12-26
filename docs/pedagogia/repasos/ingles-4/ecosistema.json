@@ -83,20 +83,20 @@
    "pregunta": "¿Cuál es «clouds»?",
    "opciones": [
     {
-     "texto": "Plants",
+     "voz": "Plants",
      "dibujos": [
       "🌱"
      ]
     },
     {
-     "texto": "Smog",
+     "voz": "Smog",
      "dibujos": [
       "🏭",
       "🌫"
      ]
     },
     {
-     "texto": "Clouds",
+     "voz": "Clouds",
      "dibujos": [
       "☁"
      ]
@@ -114,20 +114,20 @@
    "pregunta": "¿Cuál es «plants»?",
    "opciones": [
     {
-     "texto": "Clouds",
+     "voz": "Clouds",
      "dibujos": [
       "☁"
      ]
     },
     {
-     "texto": "Plants",
+     "voz": "Plants",
      "dibujos": [
       "🌱",
       "🌿"
      ]
     },
     {
-     "texto": "Pollution",
+     "voz": "Pollution",
      "dibujos": [
       "🏭"
      ]

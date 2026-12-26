@@ -90,19 +90,19 @@
    "pregunta": "¿Cuál es «have a bath»?",
    "opciones": [
     {
-     "texto": "Wake up",
+     "voz": "Wake up",
      "dibujos": [
       "⏰"
      ]
     },
     {
-     "texto": "Go to the park",
+     "voz": "Go to the park",
      "dibujos": [
       "🛝"
      ]
     },
     {
-     "texto": "Have a bath",
+     "voz": "Have a bath",
      "dibujos": [
       "🛁"
      ]

@@ -106,19 +106,19 @@
    "pregunta": "¿Cuál es «ears»?",
    "opciones": [
     {
-     "texto": "Eyes",
+     "voz": "Eyes",
      "dibujos": [
       "👀"
      ]
     },
     {
-     "texto": "Ears",
+     "voz": "Ears",
      "dibujos": [
       "👂"
      ]
     },
     {
-     "texto": "Teeth",
+     "voz": "Teeth",
      "dibujos": [
       "🦷"
      ]
@@ -136,19 +136,19 @@
    "pregunta": "¿Cuál es «foot»?",
    "opciones": [
     {
-     "texto": "Foot",
+     "voz": "Foot",
      "dibujos": [
       "🦶"
      ]
     },
     {
-     "texto": "Hand",
+     "voz": "Hand",
      "dibujos": [
       "✋"
      ]
     },
     {
-     "texto": "Arm",
+     "voz": "Arm",
      "dibujos": [
       "💪"
      ]

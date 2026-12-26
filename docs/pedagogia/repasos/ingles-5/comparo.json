@@ -87,19 +87,19 @@
    "pregunta": "¿Cuál es «city»?",
    "opciones": [
     {
-     "texto": "Country",
+     "voz": "Country",
      "dibujos": [
       "🏞"
      ]
     },
     {
-     "texto": "Tourist",
+     "voz": "Tourist",
      "dibujos": [
       "🧳"
      ]
     },
     {
-     "texto": "City",
+     "voz": "City",
      "dibujos": [
       "🏙"
      ]

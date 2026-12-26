@@ -70,19 +70,19 @@
    "pregunta": "¿Cuál es «share»?",
    "opciones": [
     {
-     "texto": "Sleep",
+     "voz": "Sleep",
      "dibujos": [
       "😴"
      ]
     },
     {
-     "texto": "Run",
+     "voz": "Run",
      "dibujos": [
       "🏃"
      ]
     },
     {
-     "texto": "Share",
+     "voz": "Share",
      "dibujos": [
       "🤝",
       "🍪"
@@ -101,19 +101,19 @@
    "pregunta": "¿Cuál es «laugh»?",
    "opciones": [
     {
-     "texto": "Cry",
+     "voz": "Cry",
      "dibujos": [
       "😢"
      ]
     },
     {
-     "texto": "Laugh",
+     "voz": "Laugh",
      "dibujos": [
       "😂"
      ]
     },
     {
-     "texto": "Sleep",
+     "voz": "Sleep",
      "dibujos": [
       "😴"
      ]

@@ -88,7 +88,7 @@
    "id": "soluciones-1",
    "tipo": "escoger",
    "habilidad": "Reconocer la preocupación",
-   "pregunta": "¿Cuál es «worried»?",
+   "pregunta": "¿Cómo se dice «preocupada»?",
    "opciones": [
     {
      "texto": "Hopeful",
@@ -121,19 +121,19 @@
    "pregunta": "¿Cuál es «hopeful»?",
    "opciones": [
     {
-     "texto": "Disappointed",
+     "voz": "Disappointed",
      "dibujos": [
       "😞"
      ]
     },
     {
-     "texto": "Hopeful",
+     "voz": "Hopeful",
      "dibujos": [
       "🤞"
      ]
     },
     {
-     "texto": "Worried",
+     "voz": "Worried",
      "dibujos": [
       "😟"
      ]

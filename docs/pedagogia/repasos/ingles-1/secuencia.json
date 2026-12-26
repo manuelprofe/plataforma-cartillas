@@ -68,19 +68,19 @@
    "pregunta": "¿Cuál dibujo es «at night»?",
    "opciones": [
     {
-     "texto": "In the morning",
+     "voz": "In the morning",
      "dibujos": [
       "🌅"
      ]
     },
     {
-     "texto": "At night",
+     "voz": "At night",
      "dibujos": [
       "🌙"
      ]
     },
     {
-     "texto": "At noon",
+     "voz": "At noon",
      "dibujos": [
       "☀"
      ]

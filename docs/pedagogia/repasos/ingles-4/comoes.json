@@ -88,19 +88,19 @@
    "pregunta": "¿Cuál es «clever»?",
    "opciones": [
     {
-     "texto": "Shy",
+     "voz": "Shy",
      "dibujos": [
       "🙈"
      ]
     },
     {
-     "texto": "Clever",
+     "voz": "Clever",
      "dibujos": [
       "🧠"
      ]
     },
     {
-     "texto": "Curly",
+     "voz": "Curly",
      "dibujos": [
       "🦱"
      ]
@@ -118,19 +118,19 @@
    "pregunta": "¿Cuál es «shy»?",
    "opciones": [
     {
-     "texto": "Shy",
+     "voz": "Shy",
      "dibujos": [
       "🙈"
      ]
     },
     {
-     "texto": "Friendly",
+     "voz": "Friendly",
      "dibujos": [
       "👋"
      ]
     },
     {
-     "texto": "Hardworking",
+     "voz": "Hardworking",
      "dibujos": [
       "💪"
      ]

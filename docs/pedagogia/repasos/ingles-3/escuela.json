@@ -105,19 +105,19 @@
    "pregunta": "¿Cuál es «scissors»?",
    "opciones": [
     {
-     "texto": "Ruler",
+     "voz": "Ruler",
      "dibujos": [
       "📏"
      ]
     },
     {
-     "texto": "Pencil",
+     "voz": "Pencil",
      "dibujos": [
       "✏"
      ]
     },
     {
-     "texto": "Scissors",
+     "voz": "Scissors",
      "dibujos": [
       "✂"
      ]
@@ -135,19 +135,19 @@
    "pregunta": "¿Cuál es «backpack»?",
    "opciones": [
     {
-     "texto": "Book",
+     "voz": "Book",
      "dibujos": [
       "📘"
      ]
     },
     {
-     "texto": "Backpack",
+     "voz": "Backpack",
      "dibujos": [
       "🎒"
      ]
     },
     {
-     "texto": "Chair",
+     "voz": "Chair",
      "dibujos": [
       "🪑"
      ]

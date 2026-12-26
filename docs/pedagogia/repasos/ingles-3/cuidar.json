@@ -91,19 +91,19 @@
    "pregunta": "¿Cuál es «recycle»?",
    "opciones": [
     {
-     "texto": "Pollute",
+     "voz": "Pollute",
      "dibujos": [
       "🏭"
      ]
     },
     {
-     "texto": "Recycle",
+     "voz": "Recycle",
      "dibujos": [
       "♻"
      ]
     },
     {
-     "texto": "Cut trees",
+     "voz": "Cut trees",
      "dibujos": [
       "🪓"
      ]
@@ -121,19 +121,19 @@
    "pregunta": "¿Cuál es «plant trees»?",
    "opciones": [
     {
-     "texto": "Plant trees",
+     "voz": "Plant trees",
      "dibujos": [
       "🌱"
      ]
     },
     {
-     "texto": "Cut trees",
+     "voz": "Cut trees",
      "dibujos": [
       "🪓"
      ]
     },
     {
-     "texto": "Litter",
+     "voz": "Litter",
      "dibujos": [
       "iconos/basura-al-piso.svg"
      ]

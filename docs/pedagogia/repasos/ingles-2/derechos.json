@@ -60,19 +60,19 @@
    "pregunta": "¿Cuál es «play»?",
    "opciones": [
     {
-     "texto": "Play",
+     "voz": "Play",
      "dibujos": [
       "🛝"
      ]
     },
     {
-     "texto": "Education",
+     "voz": "Education",
      "dibujos": [
       "📚"
      ]
     },
     {
-     "texto": "Health",
+     "voz": "Health",
      "dibujos": [
       "🩺"
      ]
@@ -90,19 +90,19 @@
    "pregunta": "¿Cuál es «love»?",
    "opciones": [
     {
-     "texto": "Protection",
+     "voz": "Protection",
      "dibujos": [
       "🛡"
      ]
     },
     {
-     "texto": "Play",
+     "voz": "Play",
      "dibujos": [
       "⚽"
      ]
     },
     {
-     "texto": "Love",
+     "voz": "Love",
      "dibujos": [
       "❤"
      ]

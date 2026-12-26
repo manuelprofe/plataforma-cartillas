@@ -114,19 +114,19 @@
    "pregunta": "¿Cuál es «fever»?",
    "opciones": [
     {
-     "texto": "Fever",
+     "voz": "Fever",
      "dibujos": [
       "🌡"
      ]
     },
     {
-     "texto": "Cough",
+     "voz": "Cough",
      "dibujos": [
       "😷"
      ]
     },
     {
-     "texto": "Tired",
+     "voz": "Tired",
      "dibujos": [
       "🥱"
      ]
@@ -144,19 +144,19 @@
    "pregunta": "¿Cuál es «headache»?",
    "opciones": [
     {
-     "texto": "Stomachache",
+     "voz": "Stomachache",
      "dibujos": [
       "🤢"
      ]
     },
     {
-     "texto": "Cold",
+     "voz": "Cold",
      "dibujos": [
       "🤧"
      ]
     },
     {
-     "texto": "Headache",
+     "voz": "Headache",
      "dibujos": [
       "🤕"
      ]

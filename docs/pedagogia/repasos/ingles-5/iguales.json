@@ -89,20 +89,20 @@
    "pregunta": "¿Cuál lugar es «noisy»?",
    "opciones": [
     {
-     "texto": "Quiet",
+     "voz": "Quiet",
      "dibujos": [
       "🤫",
       "📚"
      ]
     },
     {
-     "texto": "Old",
+     "voz": "Old",
      "dibujos": [
       "⛪"
      ]
     },
     {
-     "texto": "Noisy",
+     "voz": "Noisy",
      "dibujos": [
       "📢",
       "🏪"

@@ -90,19 +90,19 @@
    "pregunta": "¿Cuál es «raise your hand»?",
    "opciones": [
     {
-     "texto": "Listen",
+     "voz": "Listen",
      "dibujos": [
       "👂"
      ]
     },
     {
-     "texto": "Raise your hand",
+     "voz": "Raise your hand",
      "dibujos": [
       "🙋"
      ]
     },
     {
-     "texto": "Don't litter",
+     "voz": "Don't litter",
      "dibujos": [
       "🚯"
      ]
@@ -120,19 +120,19 @@
    "pregunta": "¿Cuál es «be on time»?",
    "opciones": [
     {
-     "texto": "Be on time",
+     "voz": "Be on time",
      "dibujos": [
       "⏰"
      ]
     },
     {
-     "texto": "Do your homework",
+     "voz": "Do your homework",
      "dibujos": [
       "📝"
      ]
     },
     {
-     "texto": "Respect others",
+     "voz": "Respect others",
      "dibujos": [
       "🤝"
      ]

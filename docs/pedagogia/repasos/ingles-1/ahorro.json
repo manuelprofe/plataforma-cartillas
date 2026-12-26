@@ -70,19 +70,19 @@
    "pregunta": "¿Cuál es «tap»?",
    "opciones": [
     {
-     "texto": "Lights",
+     "voz": "Lights",
      "dibujos": [
       "💡"
      ]
     },
     {
-     "texto": "Tap",
+     "voz": "Tap",
      "dibujos": [
       "🚰"
      ]
     },
     {
-     "texto": "Door",
+     "voz": "Door",
      "dibujos": [
       "🚪"
      ]
@@ -100,19 +100,19 @@
    "pregunta": "¿Cuál es «lights»?",
    "opciones": [
     {
-     "texto": "Lights",
+     "voz": "Lights",
      "dibujos": [
       "💡"
      ]
     },
     {
-     "texto": "Tap",
+     "voz": "Tap",
      "dibujos": [
       "🚰"
      ]
     },
     {
-     "texto": "Radio",
+     "voz": "Radio",
      "dibujos": [
       "📻"
      ]

@@ -93,19 +93,19 @@
    "pregunta": "¿Cuál reloj marca «three o'clock»?",
    "opciones": [
     {
-     "texto": "Six o'clock",
+     "voz": "Six o'clock",
      "dibujos": [
       "🕕"
      ]
     },
     {
-     "texto": "Nine o'clock",
+     "voz": "Nine o'clock",
      "dibujos": [
       "🕘"
      ]
     },
     {
-     "texto": "Three o'clock",
+     "voz": "Three o'clock",
      "dibujos": [
       "🕒"
      ]
@@ -123,19 +123,19 @@
    "pregunta": "¿Cuál reloj marca «twelve o'clock»?",
    "opciones": [
     {
-     "texto": "One o'clock",
+     "voz": "One o'clock",
      "dibujos": [
       "🕐"
      ]
     },
     {
-     "texto": "Twelve o'clock",
+     "voz": "Twelve o'clock",
      "dibujos": [
       "🕛"
      ]
     },
     {
-     "texto": "Seven o'clock",
+     "voz": "Seven o'clock",
      "dibujos": [
       "🕖"
      ]

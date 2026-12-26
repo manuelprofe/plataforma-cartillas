@@ -90,21 +90,21 @@
    "pregunta": "¿Cuál es «vegetables»?",
    "opciones": [
     {
-     "texto": "Vegetables",
+     "voz": "Vegetables",
      "dibujos": [
       "🥕",
       "🥦"
      ]
     },
     {
-     "texto": "Fruit",
+     "voz": "Fruit",
      "dibujos": [
       "🍎",
       "🍌"
      ]
     },
     {
-     "texto": "Water",
+     "voz": "Water",
      "dibujos": [
       "💧"
      ]
@@ -122,19 +122,19 @@
    "pregunta": "¿Cuál es «heart problems»?",
    "opciones": [
     {
-     "texto": "Headache",
+     "voz": "Headache",
      "dibujos": [
       "🤕"
      ]
     },
     {
-     "texto": "Exercise",
+     "voz": "Exercise",
      "dibujos": [
       "🤸"
      ]
     },
     {
-     "texto": "Heart problems",
+     "voz": "Heart problems",
      "dibujos": [
       "🫀"
      ]

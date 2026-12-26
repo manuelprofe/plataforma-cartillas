@@ -88,19 +88,19 @@
    "pregunta": "¿Cuál es «church»?",
    "opciones": [
     {
-     "texto": "School",
+     "voz": "School",
      "dibujos": [
       "🏫"
      ]
     },
     {
-     "texto": "Church",
+     "voz": "Church",
      "dibujos": [
       "⛪"
      ]
     },
     {
-     "texto": "Market",
+     "voz": "Market",
      "dibujos": [
       "🏪"
      ]
@@ -118,19 +118,19 @@
    "pregunta": "¿Cuál es «river»?",
    "opciones": [
     {
-     "texto": "River",
+     "voz": "River",
      "dibujos": [
       "🏞"
      ]
     },
     {
-     "texto": "Park",
+     "voz": "Park",
      "dibujos": [
       "🛝"
      ]
     },
     {
-     "texto": "Street",
+     "voz": "Street",
      "dibujos": [
       "🛣"
      ]

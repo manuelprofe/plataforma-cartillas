@@ -90,20 +90,20 @@
    "pregunta": "¿Cuál es «river»?",
    "opciones": [
     {
-     "texto": "River",
+     "voz": "River",
      "dibujos": [
       "🏞"
      ]
     },
     {
-     "texto": "Forest",
+     "voz": "Forest",
      "dibujos": [
       "🌳",
       "🌳"
      ]
     },
     {
-     "texto": "House",
+     "voz": "House",
      "dibujos": [
       "🏠"
      ]
@@ -121,19 +121,19 @@
    "pregunta": "¿Cuál es «forest»?",
    "opciones": [
     {
-     "texto": "Sea",
+     "voz": "Sea",
      "dibujos": [
       "🌊"
      ]
     },
     {
-     "texto": "House",
+     "voz": "House",
      "dibujos": [
       "🏠"
      ]
     },
     {
-     "texto": "Forest",
+     "voz": "Forest",
      "dibujos": [
       "🌳",
       "🌳",

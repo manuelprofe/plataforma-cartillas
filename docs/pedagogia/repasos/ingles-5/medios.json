@@ -89,19 +89,19 @@
    "pregunta": "¿Cuál es «newspaper»?",
    "opciones": [
     {
-     "texto": "Radio",
+     "voz": "Radio",
      "dibujos": [
       "📻"
      ]
     },
     {
-     "texto": "Newspaper",
+     "voz": "Newspaper",
      "dibujos": [
       "📰"
      ]
     },
     {
-     "texto": "TV",
+     "voz": "TV",
      "dibujos": [
       "📺"
      ]

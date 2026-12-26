@@ -90,19 +90,19 @@
    "pregunta": "¿Cuál es «kite»?",
    "opciones": [
     {
-     "texto": "Cake",
+     "voz": "Cake",
      "dibujos": [
       "🍰"
      ]
     },
     {
-     "texto": "Candles",
+     "voz": "Candles",
      "dibujos": [
       "🕯"
      ]
     },
     {
-     "texto": "Kite",
+     "voz": "Kite",
      "dibujos": [
       "🪁"
      ]
@@ -120,19 +120,19 @@
    "pregunta": "¿Cuál es «Christmas»?",
    "opciones": [
     {
-     "texto": "New Year",
+     "voz": "New Year",
      "dibujos": [
       "🎆"
      ]
     },
     {
-     "texto": "Christmas",
+     "voz": "Christmas",
      "dibujos": [
       "🎄"
      ]
     },
     {
-     "texto": "Music",
+     "voz": "Music",
      "dibujos": [
       "🎵"
      ]

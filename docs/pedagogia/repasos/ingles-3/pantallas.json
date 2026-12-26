@@ -90,19 +90,19 @@
    "pregunta": "¿Cuál es «listen to music»?",
    "opciones": [
     {
-     "texto": "Watch TV",
+     "voz": "Watch TV",
      "dibujos": [
       "📺"
      ]
     },
     {
-     "texto": "Listen to music",
+     "voz": "Listen to music",
      "dibujos": [
       "🎧"
      ]
     },
     {
-     "texto": "Play video games",
+     "voz": "Play video games",
      "dibujos": [
       "🎮"
      ]
@@ -120,20 +120,20 @@
    "pregunta": "¿Cuál es «search for information»?",
    "opciones": [
     {
-     "texto": "Search for information",
+     "voz": "Search for information",
      "dibujos": [
       "🔎",
       "💻"
      ]
     },
     {
-     "texto": "Do homework",
+     "voz": "Do homework",
      "dibujos": [
       "📝"
      ]
     },
     {
-     "texto": "Watch TV",
+     "voz": "Watch TV",
      "dibujos": [
       "📺"
      ]

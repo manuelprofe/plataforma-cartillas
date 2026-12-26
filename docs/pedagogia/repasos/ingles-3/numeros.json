@@ -103,7 +103,7 @@
    "pregunta": "¿Dónde hay «four»?",
    "opciones": [
     {
-     "texto": "Three",
+     "voz": "Three",
      "dibujos": [
       "⭐",
       "⭐",
@@ -111,7 +111,7 @@
      ]
     },
     {
-     "texto": "Five",
+     "voz": "Five",
      "dibujos": [
       "⭐",
       "⭐",
@@ -121,7 +121,7 @@
      ]
     },
     {
-     "texto": "Four",
+     "voz": "Four",
      "dibujos": [
       "⭐",
       "⭐",

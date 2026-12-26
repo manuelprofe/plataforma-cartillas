@@ -81,19 +81,19 @@
    "pregunta": "¿Cuál es «garbage»?",
    "opciones": [
     {
-     "texto": "Garbage",
+     "voz": "Garbage",
      "dibujos": [
       "🗑"
      ]
     },
     {
-     "texto": "World",
+     "voz": "World",
      "dibujos": [
       "🌍"
      ]
     },
     {
-     "texto": "Neighbor",
+     "voz": "Neighbor",
      "dibujos": [
       "🏠",
       "👋"
@@ -112,19 +112,19 @@
    "pregunta": "¿Cuál es «world»?",
    "opciones": [
     {
-     "texto": "Garbage",
+     "voz": "Garbage",
      "dibujos": [
       "🗑"
      ]
     },
     {
-     "texto": "Connection",
+     "voz": "Connection",
      "dibujos": [
       "🔗"
      ]
     },
     {
-     "texto": "World",
+     "voz": "World",
      "dibujos": [
       "🌎"
      ]

@@ -66,19 +66,19 @@
    "pregunta": "¿Cuál es «earphones»?",
    "opciones": [
     {
-     "texto": "Earphones",
+     "voz": "Earphones",
      "dibujos": [
       "🎧"
      ]
     },
     {
-     "texto": "TV",
+     "voz": "TV",
      "dibujos": [
       "📺"
      ]
     },
     {
-     "texto": "Computer",
+     "voz": "Computer",
      "dibujos": [
       "💻"
      ]
@@ -96,19 +96,19 @@
    "pregunta": "¿Cuál es «video game»?",
    "opciones": [
     {
-     "texto": "Cell phone",
+     "voz": "Cell phone",
      "dibujos": [
       "📱"
      ]
     },
     {
-     "texto": "TV",
+     "voz": "TV",
      "dibujos": [
       "📺"
      ]
     },
     {
-     "texto": "Video game",
+     "voz": "Video game",
      "dibujos": [
       "🎮"
      ]

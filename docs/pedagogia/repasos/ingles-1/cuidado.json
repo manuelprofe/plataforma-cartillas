@@ -70,19 +70,19 @@
    "pregunta": "¿Cuál es «garbage can»?",
    "opciones": [
     {
-     "texto": "Library",
+     "voz": "Library",
      "dibujos": [
       "📚"
      ]
     },
     {
-     "texto": "Paper",
+     "voz": "Paper",
      "dibujos": [
       "📄"
      ]
     },
     {
-     "texto": "Garbage can",
+     "voz": "Garbage can",
      "dibujos": [
       "🚮"
      ]
@@ -100,19 +100,19 @@
    "pregunta": "¿Cuál es «recycle»?",
    "opciones": [
     {
-     "texto": "Stop",
+     "voz": "Stop",
      "dibujos": [
       "🛑"
      ]
     },
     {
-     "texto": "Recycle",
+     "voz": "Recycle",
      "dibujos": [
       "♻"
      ]
     },
     {
-     "texto": "Water",
+     "voz": "Water",
      "dibujos": [
       "💧"
      ]

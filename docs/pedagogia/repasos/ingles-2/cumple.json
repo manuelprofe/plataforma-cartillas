@@ -60,19 +60,19 @@
    "pregunta": "¿Cuál es «gift»?",
    "opciones": [
     {
-     "texto": "Balloon",
+     "voz": "Balloon",
      "dibujos": [
       "🎈"
      ]
     },
     {
-     "texto": "Gift",
+     "voz": "Gift",
      "dibujos": [
       "🎁"
      ]
     },
     {
-     "texto": "Calendar",
+     "voz": "Calendar",
      "dibujos": [
       "📅"
      ]
@@ -90,19 +90,19 @@
    "pregunta": "¿Cuál es «calendar»?",
    "opciones": [
     {
-     "texto": "Calendar",
+     "voz": "Calendar",
      "dibujos": [
       "📅"
      ]
     },
     {
-     "texto": "Party",
+     "voz": "Party",
      "dibujos": [
       "🎉"
      ]
     },
     {
-     "texto": "Birthday",
+     "voz": "Birthday",
      "dibujos": [
       "🎂"
      ]

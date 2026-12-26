@@ -69,19 +69,19 @@
    "pregunta": "¿Cuál es «bed»?",
    "opciones": [
     {
-     "texto": "Bed",
+     "voz": "Bed",
      "dibujos": [
       "🛏"
      ]
     },
     {
-     "texto": "Sofa",
+     "voz": "Sofa",
      "dibujos": [
       "🛋"
      ]
     },
     {
-     "texto": "Shower",
+     "voz": "Shower",
      "dibujos": [
       "🚿"
      ]
@@ -99,19 +99,19 @@
    "pregunta": "¿Cuál es «radio»?",
    "opciones": [
     {
-     "texto": "TV",
+     "voz": "TV",
      "dibujos": [
       "📺"
      ]
     },
     {
-     "texto": "Lights",
+     "voz": "Lights",
      "dibujos": [
       "💡"
      ]
     },
     {
-     "texto": "Radio",
+     "voz": "Radio",
      "dibujos": [
       "📻"
      ]

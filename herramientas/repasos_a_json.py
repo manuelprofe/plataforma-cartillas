@@ -115,6 +115,10 @@ def compilar(cart, tema):
                 exige(not dice_la_respuesta(e[k], ops, e["correcta"], f"{e['pregunta']} {e.get('frase', '')}"), f"{k} dice la respuesta")
             if e["tipo"] == "completar":
                 exige(e["frase"].count("___") == 1, "hueco"); exige(all(o.get("texto") for o in ops), "completar sin texto")
+            # Con dibujo en todas las opciones, la palabra que nombra la pregunta no va escrita: se contestaría copiando.
+            buena = llano(ops[e["correcta"]].get("texto", ""))
+            nombradas = [llano(x) for x in re.findall("«([^»]+)»", f"{e['pregunta']} {e.get('frase', '')}")]
+            exige(not (buena and buena in nombradas and all(o.get("dibujos") for o in ops)), "la respuesta está escrita en la pregunta")
             s.update(opciones=ops, correcta=e["correcta"])
         elif e["tipo"] == "ordenar":
             s["piezas"] = [str(p) for p in e["piezas"]]

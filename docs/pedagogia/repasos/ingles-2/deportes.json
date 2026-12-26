@@ -80,19 +80,19 @@
    "pregunta": "¿Cuál es «swimming»?",
    "opciones": [
     {
-     "texto": "Swimming",
+     "voz": "Swimming",
      "dibujos": [
       "🏊"
      ]
     },
     {
-     "texto": "Cycling",
+     "voz": "Cycling",
      "dibujos": [
       "🚴"
      ]
     },
     {
-     "texto": "Soccer",
+     "voz": "Soccer",
      "dibujos": [
       "⚽"
      ]
@@ -110,19 +110,19 @@
    "pregunta": "¿Cuál es «walking»?",
    "opciones": [
     {
-     "texto": "Swimming",
+     "voz": "Swimming",
      "dibujos": [
       "🏊"
      ]
     },
     {
-     "texto": "Basketball",
+     "voz": "Basketball",
      "dibujos": [
       "🏀"
      ]
     },
     {
-     "texto": "Walking",
+     "voz": "Walking",
      "dibujos": [
       "🚶"
      ]

@@ -87,19 +87,19 @@
    "pregunta": "¿Cuál es «parrot»?",
    "opciones": [
     {
-     "texto": "Parrot",
+     "voz": "Parrot",
      "dibujos": [
       "🦜"
      ]
     },
     {
-     "texto": "Iguana",
+     "voz": "Iguana",
      "dibujos": [
       "🦎"
      ]
     },
     {
-     "texto": "Cow",
+     "voz": "Cow",
      "dibujos": [
       "🐄"
      ]
@@ -117,19 +117,19 @@
    "pregunta": "¿Cuál es «bee»?",
    "opciones": [
     {
-     "texto": "Bird",
+     "voz": "Bird",
      "dibujos": [
       "🐦"
      ]
     },
     {
-     "texto": "Fish",
+     "voz": "Fish",
      "dibujos": [
       "🐟"
      ]
     },
     {
-     "texto": "Bee",
+     "voz": "Bee",
      "dibujos": [
       "🐝"
      ]

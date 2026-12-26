@@ -81,19 +81,19 @@
    "pregunta": "¿Cuál es «drink water»?",
    "opciones": [
     {
-     "texto": "Drink water",
+     "voz": "Drink water",
      "dibujos": [
       "💧"
      ]
     },
     {
-     "texto": "Rest",
+     "voz": "Rest",
      "dibujos": [
       "🛏"
      ]
     },
     {
-     "texto": "Wash your hands",
+     "voz": "Wash your hands",
      "dibujos": [
       "🧼"
      ]
@@ -111,19 +111,19 @@
    "pregunta": "¿Cuál es «rest»?",
    "opciones": [
     {
-     "texto": "Run",
+     "voz": "Run",
      "dibujos": [
       "🏃"
      ]
     },
     {
-     "texto": "Eat",
+     "voz": "Eat",
      "dibujos": [
       "🍽"
      ]
     },
     {
-     "texto": "Rest",
+     "voz": "Rest",
      "dibujos": [
       "😴"
      ]

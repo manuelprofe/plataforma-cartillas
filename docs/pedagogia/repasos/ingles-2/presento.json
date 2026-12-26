@@ -80,19 +80,19 @@
    "pregunta": "¿Cuál es «teacher»?",
    "opciones": [
     {
-     "texto": "Teacher",
+     "voz": "Teacher",
      "dibujos": [
       "🧑‍🏫"
      ]
     },
     {
-     "texto": "School",
+     "voz": "School",
      "dibujos": [
       "🏫"
      ]
     },
     {
-     "texto": "Homework",
+     "voz": "Homework",
      "dibujos": [
       "📝"
      ]
@@ -110,19 +110,19 @@
    "pregunta": "¿Cuál es «school»?",
    "opciones": [
     {
-     "texto": "House",
+     "voz": "House",
      "dibujos": [
       "🏠"
      ]
     },
     {
-     "texto": "Hospital",
+     "voz": "Hospital",
      "dibujos": [
       "🏥"
      ]
     },
     {
-     "texto": "School",
+     "voz": "School",
      "dibujos": [
       "🏫"
      ]

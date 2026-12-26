@@ -68,19 +68,19 @@
    "pregunta": "¿Cuál es «boy»?",
    "opciones": [
     {
-     "texto": "Girl",
+     "voz": "Girl",
      "dibujos": [
       "👧"
      ]
     },
     {
-     "texto": "Boy",
+     "voz": "Boy",
      "dibujos": [
       "👦"
      ]
     },
     {
-     "texto": "Grandmother",
+     "voz": "Grandmother",
      "dibujos": [
       "👵"
      ]
@@ -98,19 +98,19 @@
    "pregunta": "¿Cuál es «glasses»?",
    "opciones": [
     {
-     "texto": "Glasses",
+     "voz": "Glasses",
      "dibujos": [
       "👓"
      ]
     },
     {
-     "texto": "Hat",
+     "voz": "Hat",
      "dibujos": [
       "🎩"
      ]
     },
     {
-     "texto": "Shoes",
+     "voz": "Shoes",
      "dibujos": [
       "👟"
      ]

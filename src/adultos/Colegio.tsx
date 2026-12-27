@@ -222,7 +222,7 @@ export function DocentesYGrupos({ sinRed }: { sinRed: boolean }) {
                   <Panel titulo="Docentes" filas>
                     {docentes.length === 0 ? (
                       <div style={{ padding: 'var(--e-4)' }}>
-                        <Vacio titulo="Todavía no hay docentes" texto="Invite a su primer docente con su correo y, cuando acepte, aparece aquí." />
+                        <Vacio titulo="Todavía no hay docentes" texto="Invite a su primer docente por correo y, cuando acepte, aparecerá aquí." />
                       </div>
                     ) : (
                       <ListaPersonas items={docentes} sinRed={sinRed} alCambiar={carga.recargar} puedeCambiar={() => true} />

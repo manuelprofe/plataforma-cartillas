@@ -124,11 +124,27 @@ const INVITACIONES = [
   { id: 'i2', correo: 'pedro@x.co', nombre: 'Pedro Docente', rol: 'docente', colegio_id: 'c1', creado: hace(2), aceptada: null, del_dueno: false },
 ];
 
+// Con las formas que devuelven las migraciones 029 y 031.
+const ENLACES = [
+  { id: 'e1', colegio_id: 'c1', codigo: 'ABCDEFGH2345', creado: hace(3), vence: hace(-27), cupo: 20, usados: 4, activo: true, vigente: true },
+  { id: 'e2', colegio_id: 'c1', codigo: 'JKMNPQRS6789', creado: hace(40), vence: hace(10), cupo: 5, usados: 5, activo: true, vigente: false },
+];
+const uso = (evento, cartilla, tema, opcion, total) => ({ evento, cartilla, tema, opcion, total, oculto: total === null });
+const USO = [
+  uso('ficha_dibujos_faltantes', 'matematicas-3', 'fracciones', '', 18), uso('ficha_dibujos_faltantes', 'ingles-4', 'chatarra', '', 9),
+  uso('juego_abierto', 'ingles-3', '', 'base', 41), uso('juego_abierto', 'ingles-3', '', 'propio', 12), uso('juego_abierto', 'matematicas-1', '', 'base', 27),
+  uso('ficha_embudo', '', '', 'abierta', 60), uso('ficha_embudo', '', '', 'descargada', 38),
+  uso('ficha_descarga', '', '', 'ahorrar_tinta', 14), uso('ficha_descarga', '', '', 'dos_por_hoja', 9), uso('ficha_descarga', '', '', 'ambas', null), uso('ficha_descarga', '', '', 'ninguna', 10),
+  uso('lamina_uso', '', '', 'con_internet', 80), uso('lamina_uso', '', '', 'sin_internet', 20),
+];
+
 export function datos(vacio) {
   return (u) => {
     const p = u.pathname;
     if (p === '/rest/v1/rpc/cifras_grupos') return { json: vacio ? [] : CIFRAS };
     if (p === '/rest/v1/entregas_planeacion') return { json: vacio ? [] : ENTREGAS };
+    if (p === '/rest/v1/rpc/lista_enlaces_registro') return { json: vacio ? [] : ENLACES };
+    if (p === '/rest/v1/rpc/uso_resumen') return { json: vacio ? [] : USO };
     if (p === '/rest/v1/rpc/lista_invitaciones') return { json: vacio ? [] : INVITACIONES };
     if (p === '/rest/v1/colegios') return { json: [{ id: 'c1', nombre: 'I.E. Prueba', municipio: 'Los Patios', convenio: null }] };
     return null;

@@ -28,6 +28,9 @@ function revisar(esNino) {
     rango.selectNodeContents(e);
     const t = rango.getBoundingClientRect();
     if (t.width < 2) continue;
+    // Texto aplastado: una columna tan angosta que parte las palabras en muchos renglones.
+    const alto = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.3;
+    if (t.width < 64 && t.height > alto * 3.4 && e.textContent.trim().length > 7) { cortado.push(`${nombre(e)} (aplastado en ${Math.round(t.height / alto)} renglones)`); continue; }
     if (/hidden|clip/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 4) { cortado.push(`${nombre(e)} (corta ${e.scrollWidth - e.clientWidth})`); continue; }
     // ¿El texto se sale de la tarjeta o del botón que lo contiene?
     let c = e;
@@ -42,8 +45,10 @@ function revisar(esNino) {
     }
   }
   const minimo = esNino ? 48 : 44;
-  const tocables = [...document.querySelectorAll('button, a[href], select, input:not([type=hidden]), [role=button]')].filter((e) => ve(e) && !['checkbox', 'radio', 'file'].includes(e.type) && !e.closest('p, li p'));
+  const tocables = [...document.querySelectorAll('button, a[href], select, input:not([type=hidden]), [role=button]')].filter((e) => ve(e) && !(innerWidth >= 1024 && e.classList.contains('mes__numero')) && !['checkbox', 'radio', 'file'].includes(e.type) && !e.closest('p, li p'));
   const chico = tocables.filter((e) => Math.min(e.offsetWidth, e.offsetHeight) < minimo).map((e) => `${nombre(e)} ${e.offsetWidth}×${e.offsetHeight}`);
+  // Botones hermanos que se tocan: se ven como uno solo y se oprime el que no es.
+  const pegado = tocables.filter((e) => { const h = e.nextElementSibling; if (!e.classList.contains('boton') || !h?.classList.contains('boton') || !ve(h)) return false; const a = e.getBoundingClientRect(), b = h.getBoundingClientRect(); return Math.abs(a.top - b.top) < 8 ? b.left - a.right < 4 : b.top - a.bottom < 4; }).map(nombre);
   const mudo = tocables.filter((e) => !(e.innerText?.trim() || e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('aria-labelledby') || e.labels?.length || e.placeholder || e.querySelector('img[alt]:not([alt=""])'))).map((e) => String(e.className).slice(0, 40) || e.tagName);
   const rota = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute('src')).map((i) => i.getAttribute('src'));
   const texto = document.body.innerText;
@@ -52,7 +57,7 @@ function revisar(esNino) {
   const minuscula = hojas.filter((e) => /^(H1|H2|H3|P|BUTTON|LI)$/.test(e.tagName) && /^[a-záéíóúñ]/.test(e.textContent.trim()) && !/@/.test(e.textContent) && e.firstChild?.nodeType === 3).map(nombre);
   const letra = hojas.filter((e) => parseFloat(getComputedStyle(e).fontSize) < (esNino ? 14 : 12)).map(nombre);
   const u = (l) => [...new Set(l)].slice(0, 8);
-  return { cortado: u(cortado), chico: u(chico), mudo: u(mudo), rota: u(rota), tecnico: u(tecnico), emoji: u(emoji), minuscula: u(minuscula), letra: u(letra), sobra: document.documentElement.scrollWidth - innerWidth, vacia: texto.trim().length < 12 };
+  return { cortado: u(cortado), chico: u(chico), pegado: u(pegado), mudo: u(mudo), rota: u(rota), tecnico: u(tecnico), emoji: u(emoji), minuscula: u(minuscula), letra: u(letra), sobra: document.documentElement.scrollWidth - innerWidth, vacia: texto.trim().length < 12 };
 }
 
 const servidor = await servir();

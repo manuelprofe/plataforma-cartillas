@@ -110,29 +110,52 @@ def _signos(t):
 SILABAS = re.compile(r'^[a-záéíóúñ]{1,4}(?:-[a-záéíóúñ]{1,4})+$')
 
 
-def para_voz(texto, idioma):
+DIBUJOS = {'⭐': 'estrella', '★': 'estrella', '🍌': 'banano', '😢': 'una carita con una lágrima'}
+
+
+def _guion(t):
+    """Lo escrito como libreto, cuadrícula o conteo, dicho como lo diría la profe."""
+    nombre = r'\b([A-ZÁÉÍÓÚÑ]{3,}):'
+    t = re.sub(nombre + r'\s*\(([^)]*)\)\s*', lambda m: f'{m.group(1).title()}, {m.group(2)}: ', t)    # «LUIS: (susurrando) Ven»
+    t = re.sub(nombre, lambda m: f'{m.group(1).title()}:', t)
+    t = t.replace('DOÑA ROSA', 'doña Rosa')
+    t = re.sub(r'\b([A-Z])(\d)\b', r'\1 \2', t)                                                       # «B3», de una cuadrícula
+    t = re.sub(r'\((\d+),\s*(\d+)\)(,?)', lambda m: f'{m.group(1)}, {m.group(2)}' + (';' if m.group(3) else ''), t)
+    t = re.sub(r'(rayitas):\s*(?:\|\s*){2,}', r'\1. ', t)
+    t = re.sub(r'(?:\|\s*){2,}', 'estas rayitas', t)
+    t = re.sub(r',?\s+/\s+(?=[a-záéíóúñ])', ', ', t)                                                    # versos: «la luna, / duerme»
+    t = re.sub(r'\s*\(([^)]*)\)', r', \1, ', t)
+    return re.sub(r'^\s*,\s*', '', t)
+
+
+def para_voz(texto, idioma, sigue=False):
+    """`sigue`: es un pedazo y después viene otro («¿Cuál es» + «dog»), así que la voz queda en suspenso."""
     t = texto.strip()
-    t = t.replace('⭐', 'estrella').replace('★', 'estrella')
+    for d, dicho in DIBUJOS.items():
+        t = t.replace(d, dicho)
     t = re.sub('[\U0001F000-\U0001FAFF☀-➿️]', '', t)
     if SILABAS.match(t):                                   # «ma-ri-po-sa»: una sílaba a la vez
         t = ', '.join(t.split('-'))
     if idioma == 'es':
         t = re.sub(r'\b3D\b', 'tres de', t)
+        t = _guion(t)
         t = re.sub(r'(?<=[a-záéíóúñ])\s*/\s*(?=[a-záéíóúñA-Z])', ' o ', t)
         t = re.sub(r'\s*\|\s*', ', ', t)
         t = _signos(t)
-        t = re.sub(r'(^|[\s(])(\d)\.\s+(?=[A-ZÁÉÍÓÚ])', lambda m: f'{m.group(1)}{UNI[int(m.group(2))]}, ', t)
+        if re.match(r'\d\.\s', t):                             # solo si es una lista: «3 de cada 5. Razón» no lo es
+            t = re.sub(r'(^|[\s(])(\d)\.\s+(?=[A-ZÁÉÍÓÚ])', lambda m: f'{m.group(1)}{UNI[int(m.group(2))]}, ', t)
         t = _numeros(t)
     t = re.sub(r'\s*(_{2,}|□)\s*', ' , mmm, ', t)
     t = re.sub(r'^\s*,\s*', '', t)
     t = re.sub(r',\s*,', ',', re.sub(r'\s+([,.;:?!])', r'\1', t))
-    t = re.sub(r',\s*([.;:?!])', r'\1', t)
+    t = re.sub(r'([.:;?!])\s*,\s*', r'\1 ', re.sub(r',\s*([.;:?!])', r'\1', t))
     t = re.sub(r'\s*[—–]\s*', ', ', t)
     t = re.sub(r'[«»“”"]', '', t)
-    t = re.sub(r'^(\.{3}|…)\s*', '', t)
-    t = re.sub(r'\s{2,}', ' ', t).strip()
+    t = re.sub(r'^(\.{3}|…|[.,;:?!])\s*', '', t)
+    t = re.sub(r'([?!…])\.(?!\.)', r'\1', t)                # «¿Cómo es Luis?».
+    t = re.sub(r'\s{2,}', ' ', t).strip().rstrip(',')
     if t and t[-1] not in '.!?…':
-        t += '.'
+        t += '...' if sigue else '.'
     k = next((i for i, c in enumerate(t) if c.isalpha()), 0)
     return t[:k] + t[k].upper() + t[k + 1:] if t else t
 
@@ -147,7 +170,21 @@ CASOS = {
     'Hay 21 manzanas y 1 pera.': 'Hay veintiuna manzanas y una pera.',
     'Tengo 21 libros y 1 lápiz.': 'Tengo veintiún libros y un lápiz.',
     'Hay 200 hojas.': 'Hay doscientas hojas.',
-    'De (1, 3) a (5, 3) avanza ___ unidades.': 'De (uno, tres) a (cinco, tres) avanza, mmm, unidades.',
+    'De (1, 3) a (5, 3) avanza ___ unidades.': 'De uno, tres a cinco, tres avanza, mmm, unidades.',
+    '(1, 1), 2 derecha y 3 arriba: ___.': 'Uno, uno; dos derecha y tres arriba: mmm.',
+    '(4 + 1) × 3': 'Cuatro más uno, por tres.',
+    'En B3 (columna y fila), la letra B indica la ___.': 'En B tres, columna y fila, la letra B indica la, mmm.',
+    'En la tabla hay | | | |: son ___ votos.': 'En la tabla hay estas rayitas: son, mmm, votos.',
+    'Cuenta las rayitas: | | | ¿Cuántas hay?': 'Cuenta las rayitas. ¿Cuántas hay?',
+    'Brilla la luna, / duerme la cuna.': 'Brilla la luna, duerme la cuna.',
+    'LUIS: (susurrando) Esconde el mapa.': 'Luis, susurrando: Esconde el mapa.',
+    'ANA: ___ ¡Ganamos!': 'Ana: mmm, ¡Ganamos!',
+    'Con gorra: 3 de cada 5. Razón: ___.': 'Con gorra: tres de cada cinco. Razón: mmm.',
+    '8 × 6 = ___': 'Ocho por seis es igual a, mmm.',
+    'Te quiero mucho. ___: Ana.': 'Te quiero mucho. mmm: Ana.',
+    'Ordena: «¿Cómo es Luis?».': 'Ordena: ¿Cómo es Luis?',
+    'Cada 🍌 vale 5 votos.': 'Cada banano vale cinco votos.',
+    '. ¿Quién es?': '¿Quién es?',
     '___ + 5 = 12': 'Mmm, más cinco es igual a doce.',
     '¿Un ángulo de 90° es…?': '¿Un ángulo de noventa grados es…?',
     '¿Cuánto es 4 ★ 3?': '¿Cuánto es cuatro estrella tres?',

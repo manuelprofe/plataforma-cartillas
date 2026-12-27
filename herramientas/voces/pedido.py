@@ -34,8 +34,9 @@ DE_GRUPO = {1: 1, 3: 2, 5: 3, 6: 4, 4: 5, 2: 9}
 def por_idiomas(texto, ingles):
     """Igual que `porIdiomas` de src/repaso/datos.ts: en inglés, lo que va entre «» lo dice la voz inglesa."""
     if not ingles or '«' not in texto or re.match(r'(Arma|Ordena|Completa:)', texto):
-        return [(texto, 'es')]
-    return [(t.strip(), 'en' if k % 2 else 'es') for k, t in enumerate(re.split('[«»]', texto)) if re.search(r'[^\W_]', t)]
+        return [(texto, 'es', False)]
+    trozos = [(t.strip(), 'en' if k % 2 else 'es') for k, t in enumerate(re.split('[«»]', texto)) if re.search(r'[^\W_]', t)]
+    return [(t, i, k < len(trozos) - 1) for k, (t, i) in enumerate(trozos)]
 
 
 def main():
@@ -48,7 +49,7 @@ def main():
         hay |= {clave(t, i) for t in d}
     todo = collections.OrderedDict()
 
-    def poner(texto, idioma, prioridad, grado, semilla, paquete):
+    def poner(texto, idioma, prioridad, grado, semilla, paquete, leer=None, sigue=False):
         texto = (texto or '').strip()
         if not re.search(r'[^\W_]', norma(texto)):
             return
@@ -57,7 +58,7 @@ def main():
         if x is None:
             pool = POOL_EN if idioma == 'en' else POOL_ES
             voz = pool[int(hashlib.sha1(semilla.encode()).hexdigest(), 16) % len(pool)]
-            x = todo[k] = {'clave': k, 'idioma': idioma, 'texto': texto, 'dicho': para_voz(texto, idioma), 'voz': voz,
+            x = todo[k] = {'clave': k, 'idioma': idioma, 'texto': texto, 'dicho': para_voz(leer or texto, idioma, sigue), 'voz': voz,
                            'prioridad': prioridad, 'grado': grado, 'paquetes': []}
         if (prioridad, grado) < (x['prioridad'], x['grado']):
             x['prioridad'], x['grado'] = prioridad, grado
@@ -67,9 +68,9 @@ def main():
     for x in reunir():
         grado = min(int(p.split('/')[0][-1]) for p in x['paquetes'])
         pr = DE_GRUPO.get(x['grupo']) or (6 if grado < 2 else 8)
-        trozos = por_idiomas(x['texto'], x['mixto']) if x['grupo'] in (5, 9) else [(x['texto'], x['idioma'])]
-        for t, i in trozos:
-            poner(t, i, pr, grado, x['voz'] + x['paquetes'][0] if x['grupo'] > 2 else x['voz'], x['paquetes'][0])
+        partido = x['grupo'] in (5, 9) and x['idioma'] == 'es'     # las frases en inglés ya las dice la voz inglesa
+        for t, i, sigue in por_idiomas(x['texto'], x['mixto']) if partido else [(x['texto'], x['idioma'], False)]:
+            poner(t, i, pr, grado, x['voz'] + x['paquetes'][0] if x['grupo'] > 2 else x['voz'], x['paquetes'][0], x.get('leer'), sigue)
     for f in sorted(glob.glob(str(RAIZ / 'public/cartillas/*/cartilla.json'))):
         c = json.load(open(f, encoding='utf8'))
         if c.get('voz'):

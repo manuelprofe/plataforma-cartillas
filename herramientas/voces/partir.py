@@ -62,7 +62,7 @@ guardado = Path(audio).with_suffix('.oido.json')       # oír tarda; si ya se oy
 if guardado.exists():
     oidas = json.load(open(guardado, encoding='utf8'))
 else:
-    w = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=3, download_root='modelos')
+    w = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4, download_root='modelos')
     segs, _ = w.transcribe(onda, language=idioma, word_timestamps=True, condition_on_previous_text=False)
     oidas = [(p, (x.start + x.end) / 2) for g in segs for x in (g.words or []) for p in palabras(x.word)]
     guardado.write_text(json.dumps(oidas), encoding='utf8')

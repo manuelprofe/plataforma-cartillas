@@ -47,7 +47,8 @@ class Lista:
     def __init__(self):
         self.todo = collections.OrderedDict()
 
-    def poner(self, grupo, texto, idioma, paquete, semilla=None, mixto=False):
+    def poner(self, grupo, texto, idioma, paquete, semilla=None, mixto=False, leer=None):
+        """`leer`: cómo se dice, si no es tal cual está escrito."""
         texto = (texto or '').strip()
         if not re.search(r'\w', texto):
             return
@@ -56,8 +57,8 @@ class Lista:
         x = self.todo.get(k)
         if x is None:
             voz = elegir(POOL_EN if idioma == 'en' else POOL_ES, semilla or texto)
-            x = self.todo[k] = {'grupo': grupo, 'idioma': idioma, 'texto': texto, 'dicho': para_voz(texto, idioma),
-                                'voz': voz, 'mixto': mixto, 'paquetes': []}
+            x = self.todo[k] = {'grupo': grupo, 'idioma': idioma, 'texto': texto, 'dicho': para_voz(leer or texto, idioma),
+                                'voz': voz, 'mixto': mixto, 'leer': leer, 'paquetes': []}
         x['grupo'] = min(x['grupo'], grupo)
         if paquete not in x['paquetes']:
             x['paquetes'].append(paquete)
@@ -111,7 +112,7 @@ def reunir():
             if e['tipo'] == 'unir':
                 for p in e['parejas']:
                     if propio.startswith('es') and not e.get('oir'):
-                        li.poner(6, f"{p['a']} {p['b']}", propio, rp, quien)
+                        li.poner(6, f"{p['a']} {p['b']}", propio, rp, quien, leer=f"{p['a']}, {p['b']}")
                     else:
                         li.poner(6, p['a'], propio, rp, quien)
                     if all(q.get('dibujo') and q.get('dibujoB') for q in e['parejas']):

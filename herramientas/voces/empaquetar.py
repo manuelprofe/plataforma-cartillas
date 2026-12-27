@@ -6,6 +6,7 @@ Lee los cortes de `../voces-libres/tomas/es-*/<carpeta>-informe.json`, los agrup
 """
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,11 @@ SALIDA = RAIZ / 'public' / 'voz-es'
 PAQUETES = SALIDA / 'p'
 # Tope por paquete para que una frase baje rápido incluso con señal floja.
 TOPE_PAQUETE = 90_000
+
+
+def llano(t):
+    """Solo las palabras: un cambio de coma no obliga a grabar otra vez."""
+    return re.sub(r'[\W_]+', ' ', t.lower()).strip()
 
 
 def leer_grabaciones(pedido):
@@ -31,7 +37,7 @@ def leer_grabaciones(pedido):
         with open(informe, encoding='utf8') as f:
             entradas = json.load(f)
         for x in entradas:
-            if debe.get(x['clave']) != x['dicho']:
+            if llano(debe.get(x['clave'], '')) != llano(x['dicho']):
                 sys.exit(f"«{x['dicho']}» no es lo que pide su clave: {informe}")
             corte = carpeta / f"{x['clave']}.mp3"
             if not corte.is_file():

@@ -4,7 +4,7 @@
 import { chromium, servir, URL_APP, adultoPorRuta } from './comun.mjs';
 
 const DETALLE = process.argv.includes('--detalle');
-const RUTAS = ['/adultos', '/docente', '/docente/grupos', '/docente/planear', '/docente/calendario', '/docente/juegos',
+const RUTAS = ['/adultos', '/docente', '/docente/grupos', '/docente/notas', '/docente/planear', '/docente/calendario', '/docente/juegos',
   '/docente/biblioteca', '/docente/ayuda', '/docente/cuenta', '/colegio', '/colegio/docentes', '/colegio/planeaciones',
   '/colegio/cierre', '/plataforma', '/plataforma/tablero', '/plataforma/cartillas'];
 

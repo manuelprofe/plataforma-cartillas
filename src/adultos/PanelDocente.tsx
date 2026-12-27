@@ -482,7 +482,12 @@ function Grupo({
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/asistencia')} icono="asistencia" titulo="Asistencia" detalle="Historial y periodo" />
         {/* En transición no hay notas: el avance va descrito en el informe. */}
         {!soloTransicion(grupo, mapaMulti) && (
-          <TarjetaNav ruta={rutaGrupo(grupo.id, '/notas')} icono="registro" titulo="Notas" detalle="Planilla Web Colegios" />
+          <TarjetaNav
+            ruta={soloLectura ? rutaGrupo(grupo.id, '/notas') : `/docente/notas/${encodeURIComponent(grupo.id)}`}
+            icono="registro"
+            titulo="Notas"
+            detalle={soloLectura ? 'Planilla Web Colegios' : 'Por materia y periodo'}
+          />
         )}
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/avance')} icono="uso" titulo="Avance" detalle="Progreso y Excel" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} icono="documento" titulo="Informe" detalle="Periodo y familias" />

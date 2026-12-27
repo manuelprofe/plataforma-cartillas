@@ -4,7 +4,7 @@
 // siempre las mismas cifras que se ven y sirve de respaldo para los gráficos históricos.
 
 type Celda = string | number;
-interface Hoja {
+export interface Hoja {
   nombre: string;
   filas: Celda[][];
 }
@@ -159,7 +159,11 @@ export function zip(archivos: [string, string][]): Blob {
 export function descargarTablero(nombre: string, desde?: Element | null) {
   const raiz = (desde?.closest('.tablero') ?? document.querySelector('.tablero')) as HTMLElement | null;
   if (!raiz) return;
-  const hojas = hojasDe(raiz);
+  descargarHojas(nombre, hojasDe(raiz));
+}
+
+/** Descarga un .xlsx con las hojas que se le pasan. */
+export function descargarHojas(nombre: string, hojas: Hoja[]) {
   if (!hojas.length) return;
   const fecha = new Date().toLocaleDateString('sv-SE');
   const a = document.createElement('a');

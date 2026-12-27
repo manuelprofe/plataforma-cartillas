@@ -117,9 +117,20 @@ const volverDe = (grupo: GrupoDoc, soloLectura?: boolean) =>
 function PlanillaNotas({ grupo, ninos, paquete, docente, sinRed, soloLectura = false, recordatorio }: PropsNotas & { recordatorio?: ReactNode }) {
   const hoy = hoyCo();
   const periodos = useMemo(() => leerPeriodos(Number(hoy.slice(0, 4))), [hoy]);
-  const [periodo, setPeriodo] = useState<number>(() => periodoActual(periodos, hoy));
-  const [materiaBase, setMateriaBase] = useState<string>(() => materiaPorCartilla(cartillaDeGrupo(grupo)));
-  const [otraMateria, setOtraMateria] = useState('');
+  const [periodo, setPeriodo] = useState<number>(() => {
+    const pedido = Number(new URLSearchParams(location.search).get('periodo'));
+    return Number.isInteger(pedido) && pedido >= 1 && pedido <= 4 ? pedido : periodoActual(periodos, hoy);
+  });
+  const [materiaBase, setMateriaBase] = useState<string>(() => {
+    const pedida = new URLSearchParams(location.search).get('materia')?.trim();
+    if (!pedida) return materiaPorCartilla(cartillaDeGrupo(grupo));
+    return (MATERIAS_SUGERIDAS as readonly string[]).includes(pedida) ? pedida : '__otra__';
+  });
+  const [otraMateria, setOtraMateria] = useState(() => {
+    const pedida = new URLSearchParams(location.search).get('materia')?.trim();
+    if (!pedida || (MATERIAS_SUGERIDAS as readonly string[]).includes(pedida)) return '';
+    return pedida;
+  });
   const materia = materiaBase === '__otra__' ? otraMateria.trim() || 'Otra materia' : materiaBase;
 
   const [filtro, setFiltro] = useState<'todos' | 'faltan' | 'sin-publicar'>('todos');

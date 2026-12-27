@@ -153,6 +153,7 @@ const LLAVE_COLA_NOTAS = 'pc_cola_notas_v1';
 const LLAVE_CACHE_ASIST = 'pc_cache_asistencia_v1';
 const LLAVE_CACHE_BITAC = 'pc_cache_bitacora_v1';
 const LLAVE_CACHE_NOTAS = 'pc_cache_notas_v1';
+const LLAVE_CACHE_ANO = 'pc_cache_notas_ano_v1';
 const REINTENTO_MS = 15000;
 
 interface PendienteAsistencia {
@@ -307,7 +308,7 @@ export async function subirRegistro(): Promise<void> {
           p_marcas: item.marcas,
         });
         if (uid !== uidActual) break;
-        colaAsist = colaAsist.slice(1);
+        colaAsist = colaAsist.filter((x) => x !== item);
         guardarPorUid(LLAVE_COLA_ASIST, uid, colaAsist);
         emitir();
       } catch (e) {
@@ -329,7 +330,7 @@ export async function subirRegistro(): Promise<void> {
           p_etiqueta: item.etiqueta,
         });
         if (uid !== uidActual) break;
-        colaBitac = colaBitac.slice(1);
+        colaBitac = colaBitac.filter((x) => x !== item);
         guardarPorUid(LLAVE_COLA_BITAC, uid, colaBitac);
         emitir();
       } catch (e) {
@@ -352,7 +353,7 @@ export async function subirRegistro(): Promise<void> {
           p_notas: item.notas,
         });
         if (uid !== uidActual) break;
-        colaNotas = colaNotas.slice(1);
+        colaNotas = colaNotas.filter((x) => x !== item);
         guardarPorUid(LLAVE_COLA_NOTAS, uid, colaNotas);
         emitir();
       } catch (e) {
@@ -398,6 +399,7 @@ alCerrarSesion(() => {
     localStorage.removeItem(LLAVE_CACHE_ASIST);
     localStorage.removeItem(LLAVE_CACHE_BITAC);
     localStorage.removeItem(LLAVE_CACHE_NOTAS);
+    localStorage.removeItem(LLAVE_CACHE_ANO);
   } catch {
     // Nada que borrar.
   }
@@ -424,13 +426,24 @@ function fusionarAsistencia(grupoId: string, base: FilaAsistencia[]): FilaAsiste
   return [...mapa.values()];
 }
 
+/** La nube entrega máximo 1.000 filas por consulta, y un grupo de 30 niños las pasa en siete semanas. */
+async function leerTodas<T>(tabla: string, consulta: string): Promise<T[]> {
+  const filas: T[] = [];
+  for (let desde = 0; desde < 40_000; desde += 1000) {
+    const pagina = await leer<T>(tabla, `${consulta}&limit=1000&offset=${desde}`);
+    filas.push(...pagina);
+    if (pagina.length < 1000) break;
+  }
+  return filas;
+}
+
 /** Lee la asistencia del grupo desde una fecha dada (YYYY-MM-DD), fusionada con pendientes sin señal. */
 export async function cargarAsistencia(grupoId: string, desde: string): Promise<ResultadoAsistencia> {
   const cache = leerCacheMapa<FilaAsistencia[]>(LLAVE_CACHE_ASIST)[grupoId] ?? [];
   try {
-    const filas = await leer<FilaAsistencia>(
+    const filas = await leerTodas<FilaAsistencia>(
       'asistencia',
-      `select=estudiante_id,fecha,estado&grupo_id=eq.${encodeURIComponent(grupoId)}&fecha=gte.${encodeURIComponent(desde)}&order=fecha.desc`,
+      `select=estudiante_id,fecha,estado&grupo_id=eq.${encodeURIComponent(grupoId)}&fecha=gte.${encodeURIComponent(desde)}&order=fecha.desc,estudiante_id.asc`,
     );
     const combinadas = fusionarAsistencia(grupoId, filas);
     guardarCacheMapa(LLAVE_CACHE_ASIST, grupoId, combinadas);
@@ -703,6 +716,45 @@ export async function cargarNotasPeriodo(
   }
 }
 
+export interface ResultadoNotasAno extends ResultadoNotasPeriodo {
+  /** true si es la última copia guardada en el aparato, porque no hay señal. */
+  deCopia: boolean;
+}
+
+/** Todas las notas del año de un grupo: todas las materias y los cuatro periodos. Solo lee. */
+export async function cargarNotasAno(grupoId: string): Promise<ResultadoNotasAno> {
+  const clave = (n: Pick<FilaNotaPeriodo, 'estudiante_id' | 'periodo' | 'materia'>) => `${n.estudiante_id}|${n.periodo}|${n.materia}`;
+  const conPendientes = (base: FilaNotaPeriodo[]) => {
+    sincronizarUid();
+    const mapa = new Map(base.map((n) => [clave(n), n]));
+    for (const p of colaNotas) {
+      if (p.grupoId !== grupoId) continue;
+      for (const n of fusionarNotas(grupoId, p.periodo, p.materia, [])) mapa.set(clave(n), n);
+    }
+    return [...mapa.values()];
+  };
+  try {
+    const filas = await leerTodas<Omit<FilaNotaPeriodo, 'valor'> & { valor: number | string | null }>(
+      'notas_periodo',
+      `select=estudiante_id,periodo,materia,valor,observacion,publicada,actualizado_en&grupo_id=eq.${encodeURIComponent(grupoId)}&order=estudiante_id.asc,periodo.asc,materia.asc`,
+    );
+    // Una fila sin valor es una nota que falta, nunca un cero.
+    const notas = filas.filter((f) => f.valor !== null).map((f) => ({ ...f, valor: Number(f.valor) }));
+    guardarCacheMapa(LLAVE_CACHE_ANO, grupoId, notas);
+    return { activoEnNube: true, deCopia: false, notas: conPendientes(notas) };
+  } catch (e) {
+    const falta = faltaMigracion024(e);
+    if (!falta && !esFallaRed(e)) throw e;
+    // Sin señal: la copia del año, más lo que se haya guardado después desde la planilla.
+    const mapa = new Map((leerCacheMapa<FilaNotaPeriodo[]>(LLAVE_CACHE_ANO)[grupoId] ?? []).map((n) => [clave(n), n]));
+    for (const [llave, lista] of Object.entries(leerCacheMapa<FilaNotaPeriodo[]>(LLAVE_CACHE_NOTAS))) {
+      if (!llave.startsWith(`${grupoId}|`)) continue;
+      for (const n of lista) if (n.actualizado_en > (mapa.get(clave(n))?.actualizado_en ?? '')) mapa.set(clave(n), n);
+    }
+    return { activoEnNube: !falta, deCopia: true, notas: conPendientes([...mapa.values()]) };
+  }
+}
+
 /** Guarda notas del periodo (1.0 a 5.0). Cambiar una nota ya publicada la deja sin publicar. */
 export async function guardarNotasPeriodo(
   grupoId: string,
@@ -738,12 +790,13 @@ export async function guardarNotasPeriodo(
   }
 
   const encolarNotas = () => {
-    const sinAnterior = colaNotas.filter(
-      (x) => !(x.grupoId === grupoId && x.periodo === periodo && x.materia === materia),
-    );
+    // Lo que ya esperaba señal de otros niños se conserva: el consolidado corrige de a una nota.
+    const mismo = (x: PendienteNotas) => x.grupoId === grupoId && x.periodo === periodo && x.materia === materia;
+    const juntas = new Map(colaNotas.filter(mismo).flatMap((x) => x.notas).map((n) => [n.estudiante, n]));
+    for (const n of notas) juntas.set(n.estudiante, n);
     colaNotas = [
-      ...sinAnterior,
-      { id: clave, grupoId, periodo, materia, notas, creado: Date.now() },
+      ...colaNotas.filter((x) => !mismo(x)),
+      { id: clave, grupoId, periodo, materia, notas: [...juntas.values()], creado: Date.now() },
     ];
     guardarPorUid(LLAVE_COLA_NOTAS, uidActual, colaNotas);
     emitir();
@@ -762,11 +815,12 @@ export async function guardarNotasPeriodo(
       p_materia: materia,
       p_notas: notas,
     });
-    const filtrada = colaNotas.filter(
-      (x) => !(x.grupoId === grupoId && x.periodo === periodo && x.materia === materia),
-    );
-    if (filtrada.length !== colaNotas.length) {
-      colaNotas = filtrada;
+    const subidas = new Set(notas.map((n) => n.estudiante));
+    const toca = (x: PendienteNotas) => x.grupoId === grupoId && x.periodo === periodo && x.materia === materia;
+    if (colaNotas.some(toca)) {
+      colaNotas = colaNotas
+        .map((x) => (toca(x) ? { ...x, notas: x.notas.filter((n) => !subidas.has(n.estudiante)) } : x))
+        .filter((x) => x.notas.length > 0);
       guardarPorUid(LLAVE_COLA_NOTAS, uidActual, colaNotas);
       emitir();
     }

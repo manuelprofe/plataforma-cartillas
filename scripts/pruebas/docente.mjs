@@ -314,8 +314,10 @@ try {
 
     // Tanda 3 (024): Asistencia y Notas del grupo abren a 390 sin desborde y con toques de 48 px o más.
     const rutaG = new URL(p.url()).pathname;
-    for (const [sub, titulo] of [['asistencia', 'Asistencia'], ['notas', 'Notas']]) {
-      await p.click(`main a[href="${rutaG}/${sub}"]`);
+    // La tarjeta «Notas» abre el consolidado; la planilla sigue en su dirección de siempre.
+    for (const [sub, titulo] of [['asistencia', 'Asistencia'], ['consolidado', 'Notas'], ['notas', 'Notas']]) {
+      if (sub === 'notas') await p.evaluate((r) => { history.pushState(null, '', r); dispatchEvent(new PopStateEvent('popstate')); }, `${rutaG}/notas`); // sin recargar: los PIN viven en memoria
+      else await p.click(`main a[href="${sub === 'consolidado' ? rutaG.replace('/grupos/', '/notas/') : `${rutaG}/${sub}`}"]`);
       await p.waitForSelector(`h1:has-text("${titulo}")`);
       await p.waitForTimeout(400);
       const ms = await medir(p);

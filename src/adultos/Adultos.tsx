@@ -15,6 +15,7 @@ import { Campo, Cargado, correoValido, useCarga, useTitulo } from './comun';
 import { PaginaDueno } from './Plataforma';
 import { FormRegistro, useFaseRegistro } from './RegistroEnlace';
 import { MisGrupos, PaginaGrupo } from './PanelDocente';
+import { ConsolidadoNotas } from './ConsolidadoNotas';
 import { PanelHoy } from './PanelHoy';
 import { AyudaDocente } from './AyudaDocente';
 import { AyudaColegio } from './AyudaColegio';
@@ -703,6 +704,7 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
 const DOCENTE: Seccion[] = [
   { ruta: '/docente', etiqueta: 'Hoy', icono: 'inicio', zona: 'hoy' },
   { ruta: '/docente/grupos', etiqueta: 'Grupo', icono: 'grupos', zona: 'grupo' },
+  { ruta: '/docente/notas', etiqueta: 'Notas', icono: 'registro', solo: 'computador' },
   { ruta: '/docente/planear', etiqueta: 'Planear', icono: 'materiales', zona: 'cartillas', activaEn: ['/docente/temas'] },
   { ruta: RUTA_FICHAS, etiqueta: 'Armar ficha', icono: 'imprimir', solo: 'computador' },
   { ruta: '/docente/mi-dia', etiqueta: 'Mi día y buzón', icono: 'buzon', solo: 'computador' },
@@ -719,7 +721,7 @@ const DOCENTE: Seccion[] = [
     icono: 'mas',
     zona: 'mas',
     solo: 'celular',
-    activaEn: ['/docente/fichas', '/docente/mi-dia', '/docente/calendario', '/docente/juegos', '/docente/biblioteca', '/docente/informe', '/docente/ayuda', '/docente/cuenta'],
+    activaEn: ['/docente/notas', '/docente/fichas', '/docente/mi-dia', '/docente/calendario', '/docente/juegos', '/docente/biblioteca', '/docente/informe', '/docente/ayuda', '/docente/cuenta'],
   },
 ];
 
@@ -728,7 +730,7 @@ const SIN_RED_LECTURA = 'No hay conexión, así que ve lo último que se cargó,
 
 function zonaDocente(seccion: string): 'hoy' | 'grupo' | 'cartillas' | 'mas' {
   if (seccion === '') return 'hoy';
-  if (seccion === 'grupos') return 'grupo';
+  if (seccion === 'grupos' || seccion === 'notas') return 'grupo';
   if (seccion === 'planear' || seccion === 'temas') return 'cartillas';
   return 'mas';
 }
@@ -808,6 +810,8 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
       return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />;
     case 'grupos':
       return mas[0] ? <PaginaGrupo resto={mas} sinRed={sinRed} colegioId={cuenta.perfil.colegio_id} docente={cuenta.perfil.nombre} /> : <MisGrupos sinRed={sinRed} />;
+    case 'notas':
+      return <ConsolidadoNotas resto={mas} docente={cuenta.perfil.nombre} />;
     case 'planear':
       if (mas[0] === 'tema') return <TemaPensum cartilla={mas[1] ?? ''} unidad={mas[2] ?? ''} />;
       if (mas[0] === 'armar') return mas[1] ? <PlaneacionArmada id={mas[1]} /> : <Armador />;
@@ -909,6 +913,7 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
 function DocenteMas() {
   useTitulo('Más');
   const accesos: { ruta: string; icono: Seccion['icono']; titulo: string }[] = [
+    { ruta: '/docente/notas', icono: 'registro', titulo: 'Notas' },
     { ruta: RUTA_FICHAS, icono: 'imprimir', titulo: 'Armar ficha' },
     { ruta: '/docente/mi-dia', icono: 'buzon', titulo: 'Mi día' },
     { ruta: '/docente/calendario', icono: 'calendario', titulo: 'Mi mes' },

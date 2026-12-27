@@ -118,7 +118,7 @@ export function SinRed({ alReintentar }: { alReintentar?: () => void }) {
  * Texto que se achica solo hasta caber en una línea del ancho disponible: así las palabras largas y los títulos
  * no se cortan a 390 px ni en el proyector.
  */
-export function TextoQueCabe({ texto, className, varias = false }: { texto: string; className: string; varias?: boolean }) {
+export function TextoQueCabe({ texto, className, varias = false, children }: { texto: string; className: string; varias?: boolean; children?: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -146,7 +146,7 @@ export function TextoQueCabe({ texto, className, varias = false }: { texto: stri
   }, [texto, varias]);
   return (
     <span ref={ref} className={className} style={{ display: 'block', maxWidth: '100%', whiteSpace: varias ? 'normal' : 'nowrap', textAlign: varias ? 'center' : undefined }}>
-      {texto}
+      {children ?? texto}
     </span>
   );
 }

@@ -1,0 +1,2 @@
+/* Las letras que están sonando: amarillo de resaltador y raya debajo, para que también se note en blanco y negro. No mueve el texto. */
+.suena-ahora { background: #ffe08a; color: inherit; border-radius: 0.12em; box-shadow: 0 0.09em 0 #d97706; }

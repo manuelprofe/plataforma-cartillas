@@ -7,6 +7,7 @@ import { rutaCartilla } from '../cartillas';
 import { Icono } from '../adultos/Icono';
 import { activarAudio, sonar as efecto } from '../audio';
 import { BotonDespacio } from '../materiales/BotonDespacio';
+import { PalabraQueSuena } from '../materiales/PalabraQueSuena';
 import { decirDespacio, detener, sonar as decir, sonarSeguido } from '../materiales/sonido';
 import { mezclar } from '../juegos/mezclar';
 import { dibujosDe, porIdiomas, resumir, traerDibujos, type Ejercicio, type Frase, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
@@ -238,7 +239,9 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
             <Icono nombre="sonido" />
           </button>
           <BotonDespacio clase="rep__oir rep__oir--tortuga" alTocar={() => escuchar(true)} />
-          <h2>{ej.pregunta}</h2>
+          <h2>
+            <PalabraQueSuena texto={ej.pregunta} />
+          </h2>
         </div>
         {ej.dibujos && (
           <div className={`rep__dibujos${pagina ? ' rep__dibujos--pagina' : ''}${ej.dibujos.length > 5 ? ' rep__dibujos--muchos' : ''}`}>
@@ -301,7 +304,7 @@ interface CuerpoProps<T extends Ejercicio['tipo']> {
 function Cuerpo(p: CuerpoProps<Ejercicio['tipo']>) {
   switch (p.ej.tipo) {
     case 'pagina':
-      return p.ej.frase ? <p className="rep__frase">{p.ej.frase}</p> : null;
+      return p.ej.frase ? <p className="rep__frase"><PalabraQueSuena texto={p.ej.frase} /></p> : null;
     case 'ordenar':
       return <Ordenar {...(p as CuerpoProps<'ordenar'>)} />;
     case 'unir':
@@ -339,7 +342,7 @@ function Escoger({ ej, base, idioma, resuelto, fallar, acertar, elegir, concreta
           {partes[1]}
         </p>
       ) : (
-        ej.frase && <p className="rep__frase">{ej.frase}</p>
+        ej.frase && <p className="rep__frase"><PalabraQueSuena texto={ej.frase} /></p>
       )}
       <div className={`rep__tarjetas${forma}`} style={{ ['--n' as string]: ej.opciones.length }}>
         {orden.map((k, puesto) => {

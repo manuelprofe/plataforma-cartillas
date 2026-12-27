@@ -1,13 +1,21 @@
 // Reproduce el audio de una palabra del paquete (voz nativa en inglés). Una sola voz a la vez:
 // tocar otra cosa corta la anterior. No guarda nada; solo suena.
+import { claveVoz } from '../claveVoz';
 import { enPartes } from '../despacio';
 import { frase } from '../vozAparato';
 import { base } from './datos';
+import { lugares, marcaEn, marcar } from './marca';
+import lentas from './vozLenta.json';
 
 /** Pausa entre pedazo y pedazo cuando se dice despacio. */
 const MS_PAUSA = 260;
 /** En inglés no se baja más: estirar la voz la distorsiona, y ahí lo que importa es la pronunciación. */
 const velocidadLenta = (idioma: string) => (idioma.startsWith('en') ? 0.88 : 0.75);
+
+/** Las grabaciones lentas ya vienen despacio; se bajan apenas un poco más (Manuel, 26 dic 2026), sin que se distorsionen. */
+const VELOCIDAD_GRABADA_LENTA = 0.92;
+const tiemposLentos = lentas.tiempos as Record<string, number[][]>;
+type Lenta = { clave: string; veces: number; texto: string };
 
 let actual: HTMLAudioElement | null = null;
 let temporizador = 0;
@@ -15,6 +23,7 @@ let turno = 0;
 
 export function detener() {
   turno += 1;
+  marcar(null);
   window.clearTimeout(temporizador);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (actual) {
@@ -28,6 +37,18 @@ export function detener() {
 export function sonar(ruta: string | undefined, { veces = 1, despacio = false }: { veces?: number; despacio?: boolean } = {}) {
   detener();
   if (!ruta) return;
+  const lenta = despacio && lentaDeRuta(ruta);
+  if (lenta) return sonarLenta(lenta, () => sinGrabacionLenta(ruta, veces));
+  sonarRuta(ruta, veces, despacio);
+}
+
+/** La grabación lenta no llegó (sin red, por ejemplo): se dice como antes de que existiera. */
+function sinGrabacionLenta(ruta: string, veces: number) {
+  detener();
+  sonarRuta(ruta, veces, true);
+}
+
+function sonarRuta(ruta: string, veces: number, despacio: boolean) {
   // Cartillas sin audio grabado (matemáticas, español): "tts:es-CO:arriba" lo dice la voz del aparato.
   if (ruta.startsWith('tts:')) return hablar(ruta, veces, despacio);
   const audio = new Audio(base() + ruta);
@@ -91,13 +112,67 @@ function hablar(ruta: string, veces: number, despacio: boolean) {
   una();
 }
 
+/** Grabación de una profe diciéndolo despacio, si la hay. */
+function lentaDe(texto: string, idioma: string): Lenta | undefined {
+  if (!idioma.startsWith('en')) return undefined;
+  const clave = claveVoz(texto, 'en');
+  // Una palabra suelta se oye dos veces; una frase, una.
+  return tiemposLentos[clave] ? { clave, texto, veces: texto.trim().split(/\s+/).length <= 2 ? 2 : 1 } : undefined;
+}
+
+function lentaDeRuta(ruta: string) {
+  if (ruta.startsWith('tts:')) {
+    const [, idioma, ...resto] = ruta.split(':');
+    return lentaDe(resto.join(':'), idioma);
+  }
+  const texto = (lentas.rutas as Record<string, string>)[ruta];
+  return texto ? lentaDe(texto, 'en') : undefined;
+}
+
+function sonarLenta({ clave, veces, texto }: Lenta, siFalla: () => void, alTerminar?: () => void) {
+  const mio = turno;
+  const audio = new Audio(`${import.meta.env.BASE_URL}voz-lenta/en/${clave}.mp3`);
+  actual = audio;
+  let faltan = veces;
+  const una = () => {
+    if (mio !== turno) return;
+    audio.playbackRate = VELOCIDAD_GRABADA_LENTA;
+    audio.currentTime = 0;
+    audio.play().catch(() => {
+      // Si no cargó, responde `onerror`; si el navegador pidió un toque, la palabra está escrita en pantalla.
+    });
+  };
+  const pinta = () => {
+    if (mio !== turno || audio.ended || audio.error) return;
+    marcar(marcaEn(texto, tiemposLentos[clave], audio.currentTime));
+    requestAnimationFrame(pinta);
+  };
+  audio.onplaying = pinta;
+  audio.onerror = () => {
+    if (mio === turno) siFalla();
+  };
+  audio.onended = () => {
+    if (mio !== turno) return;
+    marcar(null);
+    faltan -= 1;
+    if (faltan > 0) temporizador = window.setTimeout(una, 600);
+    else alTerminar?.();
+  };
+  una();
+}
+
 /** Dice cada pedazo y espera un momento antes del siguiente. */
 function porPartes(texto: string, idioma: string, alTerminar?: () => void) {
   const mio = turno;
   const partes = enPartes(texto, idioma);
+  const donde = lugares(texto, partes);
   const paso = (k: number) => {
     if (mio !== turno) return;
-    if (k >= partes.length) return alTerminar?.();
+    if (k >= partes.length) {
+      marcar(null);
+      return alTerminar?.();
+    }
+    marcar({ texto, desde: donde[k][0], hasta: donde[k][1] });
     const u = frase(partes[k], idioma, velocidadLenta(idioma));
     u.onend = () => {
       if (mio === turno) temporizador = window.setTimeout(() => paso(k + 1), MS_PAUSA);
@@ -110,11 +185,17 @@ function porPartes(texto: string, idioma: string, alTerminar?: () => void) {
 /** Dice despacio una o varias frases seguidas, cada una con su idioma. */
 export function decirDespacio(frases: [texto: string, idioma: string][]) {
   detener();
-  if (!('speechSynthesis' in window)) return;
   const mio = turno;
   const paso = (k: number) => {
     if (mio !== turno || !frases[k]) return;
-    porPartes(frases[k][0], frases[k][1], () => (temporizador = window.setTimeout(() => paso(k + 1), MS_PAUSA)));
+    const [texto, idioma] = frases[k];
+    const sigue = () => {
+      temporizador = window.setTimeout(() => paso(k + 1), MS_PAUSA);
+    };
+    const conAparato = () => ('speechSynthesis' in window ? porPartes(texto, idioma, sigue) : sigue());
+    const lenta = lentaDe(texto, idioma);
+    if (lenta) sonarLenta(lenta, conAparato, sigue);
+    else conAparato();
   };
   paso(0);
 }

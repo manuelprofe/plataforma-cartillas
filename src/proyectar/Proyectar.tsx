@@ -15,6 +15,7 @@ import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
 import { detener, sonar, sonarSeguido } from '../materiales/sonido';
 import { BotonDespacio } from '../materiales/BotonDespacio';
+import { PalabraQueSuena } from '../materiales/PalabraQueSuena';
 import { RepasoNino, RepasoTelon } from '../repaso/PantallasRepaso';
 import { useCabe } from '../repaso/useCabe';
 import { cargarRepaso, temasConRepaso, traerDibujos, type Explicacion } from '../repaso/datos';
@@ -450,7 +451,7 @@ function LaminaExplicada({ p, x, oir }: { p: Palabra; x: Explicacion; oir: () =>
   const [antes, parte, despues] = x.ejemplo.includes('[') ? x.ejemplo.split(/[[\]]/) : [x.ejemplo, '', ''];
   return (
     <button type="button" ref={caja} className="lamx" onClick={oir} aria-label={`Oír ${p.palabra}`}>
-      <span className="lamx__palabra">{p.palabra.charAt(0).toUpperCase() + p.palabra.slice(1)}</span>
+      <span className="lamx__palabra"><PalabraQueSuena texto={p.palabra.charAt(0).toUpperCase() + p.palabra.slice(1)} /></span>
       {p.suena && <span className="deck__suena">{tx('suena', { suena: p.suena })}</span>}
       <span className="lamx__que">{x.que}</span>
       <span className="lamx__ejemplo">
@@ -522,7 +523,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
           <button type="button" className="deck__lamina" onClick={() => oir(false)} aria-label={`Oír ${d.p.palabra}`}>
             <Visual p={d.p} tam={400} color />
             <span className="deck__texto">
-              <TextoQueCabe className="deck__palabra" texto={d.p.palabra} />
+              <TextoQueCabe className="deck__palabra" texto={d.p.palabra}><PalabraQueSuena texto={d.p.palabra} /></TextoQueCabe>
               {d.p.suena && <span className="deck__suena">{tx('suena', { suena: d.p.suena })}</span>}
             </span>
           </button>

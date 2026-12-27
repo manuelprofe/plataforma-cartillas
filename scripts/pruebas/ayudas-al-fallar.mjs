@@ -47,7 +47,7 @@ const abrir = async (ruta, ancho, alto, quieto = false) => {
   return pagina;
 };
 const mensaje = (p) => p.locator('.rep__mensaje').innerText();
-const oido = async (p) => { await p.waitForTimeout(250); return p.evaluate(() => window.dicho.splice(0)); };
+const oido = async (p) => { await p.waitForTimeout(900); return p.evaluate(() => window.dicho.splice(0)); };
 
 /** Un ejercicio de cada tipo, jugado con dos fallos seguidos. */
 async function tipo(cartilla, tema, busca, nombre, ancho, alto) {

@@ -337,6 +337,13 @@ a {
     white-space: nowrap;
     color: var(--a-texto-2);
   }
+  /* En pantallas bajas (portátil de 768) las trece secciones caben completas; si no, la barra se desliza. */
+  .pestanas { overflow-y: auto; scrollbar-width: thin; }
+  .pestanas__item { flex-shrink: 0; }
+  @media (max-height: 900px) {
+    .pestanas { padding-block: var(--e-2); gap: 2px; }
+    .pestanas__item { min-height: 44px; }
+  }
   .barra__solo-pc { display: inline-flex; align-items: center; }
   .pestanas { background: rgba(255, 255, 255, 0.96); box-shadow: none; }
   .pestanas__item:hover { background: var(--a-hundido); }

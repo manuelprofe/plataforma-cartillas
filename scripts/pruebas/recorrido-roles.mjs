@@ -55,6 +55,9 @@ function revisar(esNino) {
   const tecnico = texto.match(/\bundefined\b|\bnull\b|\bNaN\b|\[object|\{\{|migraci[oó]n|Invalid Date/gi) ?? [];
   const emoji = texto.match(/[\u{1F300}-\u{1FAFF}\u2B50\u2605]/gu) ?? [];
   const minuscula = hojas.filter((e) => /^(H1|H2|H3|P|BUTTON|LI)$/.test(e.tagName) && /^[a-záéíóúñ]/.test(e.textContent.trim()) && !/@/.test(e.textContent) && e.firstChild?.nodeType === 3).map(nombre);
+  // El menú de la izquierda no puede dejar secciones por fuera de su barra.
+  const menu = document.querySelector('nav.pestanas');
+  if (menu && innerWidth >= 1024 && menu.scrollHeight > menu.clientHeight + 1) cortado.push(`Menú de la izquierda (faltan ${menu.scrollHeight - menu.clientHeight})`);
   const letra = hojas.filter((e) => parseFloat(getComputedStyle(e).fontSize) < (esNino ? 14 : 12)).map(nombre);
   const u = (l) => [...new Set(l)].slice(0, 8);
   return { cortado: u(cortado), chico: u(chico), pegado: u(pegado), mudo: u(mudo), rota: u(rota), tecnico: u(tecnico), emoji: u(emoji), minuscula: u(minuscula), letra: u(letra), sobra: document.documentElement.scrollWidth - innerWidth, vacia: texto.trim().length < 12 };

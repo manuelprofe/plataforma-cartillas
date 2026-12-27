@@ -5826,6 +5826,258 @@
       ]
     },
     {
+      "id": "mision:agua-transicion",
+      "tipo": "mision",
+      "titulo": "Medir y ordenar",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 4,
+      "tema": "U7 · Medir y ordenar",
+      "descripcion": "Lleva el agua del páramo hasta el pueblo.",
+      "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:agua-primero",
+      "tipo": "mision",
+      "titulo": "g, j, ñ, ll, y, ch, h, qu",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 4,
+      "tema": "U10 · g, j, ñ, ll, y, ch, h, qu",
+      "descripcion": "Lleva el agua del páramo hasta el pueblo.",
+      "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:agua-segundo",
+      "tipo": "mision",
+      "titulo": "Más tablas y repartos",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 4,
+      "tema": "U7 · Más tablas y repartos",
+      "descripcion": "Lleva el agua del páramo hasta el pueblo.",
+      "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:agua-tercero",
+      "tipo": "mision",
+      "titulo": "La historieta y el afiche",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 4,
+      "tema": "U10 · La historieta y el afiche",
+      "descripcion": "Lleva el agua del páramo hasta el pueblo.",
+      "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:agua-cuarto",
+      "tipo": "mision",
+      "titulo": "Geometría y movimientos",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 4,
+      "tema": "U7 · Geometría y movimientos",
+      "descripcion": "Lleva el agua del páramo hasta el pueblo.",
+      "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:agua-quinto",
+      "tipo": "mision",
+      "titulo": "Medios y publicidad",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 4,
+      "tema": "U10 · Medios y publicidad",
+      "descripcion": "Lleva el agua del páramo hasta el pueblo.",
+      "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:bolos-transicion",
+      "tipo": "mision",
+      "titulo": "Bolos cuesta abajo",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U2 · Mirar, comparar y agrupar",
+      "descripcion": "Rueda por la calle y tumba los bolos.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:bolos-primero",
+      "tipo": "mision",
+      "titulo": "Bolos cuesta abajo",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U3 · Rimas, retahílas y adivinanzas",
+      "descripcion": "Rueda por la calle y tumba los bolos.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:bolos-segundo",
+      "tipo": "mision",
+      "titulo": "Bolos cuesta abajo",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U2 · Sumas y restas llevando",
+      "descripcion": "Rueda por la calle y tumba los bolos.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:bolos-tercero",
+      "tipo": "mision",
+      "titulo": "Bolos cuesta abajo",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U3 · Escribo cuentos",
+      "descripcion": "Rueda por la calle y tumba los bolos.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:bolos-cuarto",
+      "tipo": "mision",
+      "titulo": "Bolos cuesta abajo",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U2 · Múltiplos, divisores y secuencias",
+      "descripcion": "Rueda por la calle y tumba los bolos.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:bolos-quinto",
+      "tipo": "mision",
+      "titulo": "Bolos cuesta abajo",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U3 · El teatro",
+      "descripcion": "Rueda por la calle y tumba los bolos.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
       "id": "mision:surf-caribe-ingles-inicial",
       "tipo": "mision",
       "titulo": "Surf de Colores y Objetos",
@@ -8604,6 +8856,46 @@
           "tipo": "numero",
           "min": 3,
           "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "minijuego:agua_paramo",
+      "tipo": "minijuego",
+      "titulo": "El agua del páramo",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "tema": "Lógica y repaso del cuarto periodo",
+      "descripcion": "Gira las guaduas, responde y lleva el agua al pueblo.",
+      "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "minijuego:bolos_bajada",
+      "tipo": "minijuego",
+      "titulo": "Bolos cuesta abajo",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "tema": "Repaso del primer periodo cuesta abajo",
+      "descripcion": "Rueda por la calle, tumba cajas y derriba los bolos con la respuesta.",
+      "icono": "bolos_recreo",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
           "valorPorDefecto": 6
         }
       ]

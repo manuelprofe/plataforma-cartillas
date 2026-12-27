@@ -283,7 +283,7 @@ try {
     });
     await p.goto(url('/proyectar'));
     await p.waitForSelector('.tarjeta-t');
-    comprobar((await p.locator('.tarjeta-t').count()) === 15, `${nombre}: /proyectar sin sesión lista los 15 temas`);
+    comprobar((await p.locator('.tarjeta-t:not(.nv__acceso)').count()) === 15, `${nombre}: /proyectar sin sesión lista los 15 temas`);
     await foto(p, `${nombre}-temas`);
     await p.goto(url('/proyectar/colores'));
     await p.waitForSelector('.tarjeta-t');

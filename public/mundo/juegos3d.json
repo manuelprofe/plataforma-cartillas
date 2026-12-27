@@ -4559,7 +4559,7 @@
       "grado": 1,
       "periodo": 1,
       "tema": "U2 · Juntar, quitar y completar",
-      "descripcion": "Vuela tu avioncito de papel por los aros de sumas hasta 10.",
+      "descripcion": "Vuela tu avioneta por los aros de sumas hasta 10.",
       "icono": "avion_papel",
       "parametros": [
         {
@@ -4914,7 +4914,7 @@
       "grado": 1,
       "periodo": 1,
       "tema": "U2 · Juntar, quitar y completar",
-      "descripcion": "Suma, elige la bandera y golpea la pelota.",
+      "descripcion": "Suma y manda la pelota a su puerta.",
       "icono": "golf_cuaderno",
       "parametros": [
         {
@@ -4951,7 +4951,7 @@
       "grado": 2,
       "periodo": 1,
       "tema": "U2 · Sumas y restas llevando",
-      "descripcion": "Resta, elige la bandera y esquiva el borrador.",
+      "descripcion": "Resta y esquiva el borrador hasta la puerta.",
       "icono": "golf_cuaderno",
       "parametros": [
         {
@@ -5574,6 +5574,258 @@
       ]
     },
     {
+      "id": "mision:cabalgata-transicion-numeros",
+      "tipo": "mision",
+      "titulo": "Rebaño de números",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 3,
+      "tema": "U5 · Las familias del 10 al 100",
+      "descripcion": "Cuenta puntitos y reconoce figuras mientras reúnes tu rebaño.",
+      "icono": "cabalgata",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:cabalgata-primero-sumas",
+      "tipo": "mision",
+      "titulo": "Sumas en la finca",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 3,
+      "tema": "U5 · Sumas y restas con dos cifras",
+      "descripcion": "Suma con calma y enlaza la vaca con el resultado correcto.",
+      "icono": "cabalgata",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:cabalgata-segundo-restas",
+      "tipo": "mision",
+      "titulo": "Restas en el camino",
+      "materia": "Matemáticas",
+      "grado": 2,
+      "periodo": 3,
+      "tema": "U5 · Medir y el dinero",
+      "descripcion": "Calcula cada resta y lleva tu rebaño hasta el corral.",
+      "icono": "cabalgata",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:cabalgata-tercero-animals",
+      "tipo": "mision",
+      "titulo": "Animals on the farm",
+      "materia": "Inglés",
+      "grado": 3,
+      "periodo": 3,
+      "tema": "P3 · Cuido mi ciudad",
+      "descripcion": "Escucha la frase en inglés y enlaza la vaca con el animal.",
+      "icono": "cabalgata",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:cabalgata-cuarto-tablas",
+      "tipo": "mision",
+      "titulo": "Tablas del rebaño",
+      "materia": "Matemáticas",
+      "grado": 4,
+      "periodo": 3,
+      "tema": "U5 · Decimales",
+      "descripcion": "Multiplica con agilidad y guía a todas las vacas al corral.",
+      "icono": "cabalgata",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:cabalgata-quinto-fracciones",
+      "tipo": "mision",
+      "titulo": "Fracciones de la finca",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 3,
+      "tema": "U5 · Perímetro, área y volumen",
+      "descripcion": "Resuelve fracciones en el camino y lleva tu rebaño al corral.",
+      "icono": "cabalgata",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:pista-transicion-grupos",
+      "tipo": "mision",
+      "titulo": "Cada cosa en su grupo",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U2 · Mirar, comparar y agrupar",
+      "descripcion": "Mira, compara y arma tu pista de carreras.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:pista-primero-rimas",
+      "tipo": "mision",
+      "titulo": "Rimas y adivinanzas",
+      "materia": "Español",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U3 · Rimas, retahílas y adivinanzas",
+      "descripcion": "Encuentra la rima, adivina y arma tu pista.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:pista-segundo-trabadas",
+      "tipo": "mision",
+      "titulo": "La sílaba perdida",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U2 · Sílabas trabadas",
+      "descripcion": "Completa cada palabra y arma tu pista.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:pista-tercero-cuento",
+      "tipo": "mision",
+      "titulo": "El cuento del carrito",
+      "materia": "Español",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U2 · El narrador y la estructura del cuento",
+      "descripcion": "Descubre las partes del cuento y arma tu pista.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:pista-cuarto-conectores",
+      "tipo": "mision",
+      "titulo": "Une las ideas",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U3 · El párrafo y los conectores",
+      "descripcion": "Escoge el conector y une las piezas de tu pista.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:pista-quinto-generos",
+      "tipo": "mision",
+      "titulo": "Los tres géneros",
+      "materia": "Español",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U1 · Narrativo, lírico y dramático",
+      "descripcion": "Reconoce el género de cada texto y arma tu pista.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
       "id": "mision:surf-caribe-ingles-inicial",
       "tipo": "mision",
       "titulo": "Surf de Colores y Objetos",
@@ -5581,7 +5833,7 @@
       "grado": 0,
       "periodo": 1,
       "tema": "P1 · Juego y aprendo sobre mi cuerpo",
-      "descripcion": "Escucha la palabra en inglés, surfea la boya correcta y haz piruetas en las olas.",
+      "descripcion": "Escucha la palabra en inglés, surfea por el arco correcto y haz piruetas en las olas.",
       "icono": "tabla_surf",
       "parametros": [
         {
@@ -8317,13 +8569,53 @@
       ]
     },
     {
+      "id": "minijuego:cabalgata",
+      "tipo": "minijuego",
+      "titulo": "La cabalgata",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "tema": "Cálculo y vocabulario a caballo",
+      "descripcion": "Galopa por el valle, salta cercas y enlaza la vaca con la respuesta correcta.",
+      "icono": "cabalgata",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 12,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "minijuego:pista_loca",
+      "tipo": "minijuego",
+      "titulo": "La pista loca",
+      "materia": "Español",
+      "grado": 3,
+      "tema": "Palabras, frases y textos con carritos",
+      "descripcion": "Gana una pieza con cada respuesta, arma la pista gigante y corre la vuelta final.",
+      "icono": "rally_cuaderno",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 6,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
       "id": "minijuego:vuelo_aros",
       "tipo": "minijuego",
-      "titulo": "Avioncito del cuaderno 3D",
+      "titulo": "La avioneta",
       "materia": "Matemáticas",
       "grado": 2,
       "tema": "Operaciones y vocabulario en vuelo",
-      "descripcion": "Pilota el avioncito de papel atravesando los aros con la respuesta correcta.",
+      "descripcion": "Vuela con las corrientes de viento y cruza el aro del globo con la respuesta correcta.",
       "icono": "avion_papel",
       "parametros": [
         {
@@ -8467,7 +8759,7 @@
       "materia": "Español",
       "grado": 2,
       "tema": "Comprensión y ortografía sobre olas",
-      "descripcion": "Surfea las olas del río eligiendo la boya que completa correctamente cada reto.",
+      "descripcion": "Surfea las olas del mar con los delfines y cruza el arco que completa cada reto.",
       "icono": "tabla_surf",
       "parametros": [
         {

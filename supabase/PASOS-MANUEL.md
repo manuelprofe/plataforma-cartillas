@@ -194,7 +194,7 @@ y el docente no escribe nada. Queda `SNJ-7K4P`: la sigla del colegio y 4 símbol
 Sin probar contra tu Supabase real (solo con Postgres local): el paso 36 en tu base, fijar siglas y dar códigos con tu sesión real, y el ingreso con el QR de
 la tarjeta (`/t/SNJ-7K4P`), que necesita tu proyecto y un celular.
 
-## Migración 033 (los datos de cada niño, solo para quien trabaja con él) — SIN APLICAR, espera su decisión
+## Migración 033 (los datos de cada niño, solo para quien trabaja con él) — APLICADA el 26 dic 2026 (Manuel la autorizó; comprobación final: 0)
 
 Salió de la auditoría del 24 dic 2026 (`AUDITORIA-2026-12-24.md`). Hace cuatro cosas: el dueño de la plataforma deja de leer
 notas, asistencia, excusas, resultados de tareas y chat de cada niño (los ven el docente del grupo y el coordinador del

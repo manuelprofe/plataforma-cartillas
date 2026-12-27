@@ -111,7 +111,7 @@ async function repasoNino() {
 
 async function repaso() {
   const banco = new Map();
-  for (const e of Object.values(JSON.parse(readFileSync('../wt-juego3d/src/data/banco/tercero.json', 'utf8'))).flat()) banco.set(e.id, e);
+  for (const e of Object.values(JSON.parse(readFileSync('../wt-consola/src/data/banco/tercero.json', 'utf8'))).flat()) banco.set(e.id, e);
   const { p, errores } = await abrir(390, 844, 3);
   await p.getByRole('button', { name: CUADERNO }).click();
   await foto(p, 'repaso-hoy');

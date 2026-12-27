@@ -163,7 +163,7 @@ async function tropiezos() {
 async function sinInternet() {
   const { p } = await abrir(390, 844, 1, HECHAS_P1);
   await enMapa(p, 'pueblo');
-  await p.route(/mapaRio/, (x) => x.abort());
+  await p.route(/ribera-/, (x) => x.abort());
   await p.getByRole('button', { name: /Cuaderno/ }).first().click();
   await p.getByText('Lugares', { exact: true }).click();
   await p.getByRole('button', { name: 'Ir al Río Pamplonita' }).click();

@@ -748,14 +748,14 @@ function HoyContenido({
     pendientesHoy.push({
       id: 'tareas',
       icono: 'mochila',
-      texto: totalTareasSinHacer === 1 ? '1 tarea sin hacer' : `${totalTareasSinHacer} tareas sin hacer`,
+      texto: totalTareasSinHacer === 1 ? '1 tarea sin entregar' : `${totalTareasSinHacer} tareas sin entregar`,
       alTocar: () => setHoja({ tipo: 'tareas' }),
     });
   if (sinAnimoCount > 0)
     pendientesHoy.push({
       id: 'animo',
       icono: 'animo',
-      texto: sinAnimoCount === 1 ? '1 niño sin ánimo' : `${sinAnimoCount} niños sin ánimo`,
+      texto: sinAnimoCount === 1 ? '1 niño sin registro de ánimo' : `${sinAnimoCount} niños sin registro de ánimo`,
       alTocar: () => {
         setModoCuadricula('normal');
         setFiltro('sin-animo');

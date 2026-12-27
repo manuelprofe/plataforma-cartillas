@@ -47,7 +47,7 @@ export function DiaRapido({
           ? 'Faltó 1'
           : `Faltaron ${faltaron}`;
   return (
-    <section className="hoy-rapido" aria-label="Lo de todos los días">
+    <section className="hoy-rapido" aria-label="Actividades de hoy">
       <div className="hoy-rapido__botones">
         <button type="button" className="hoy-rapido__boton" disabled={!ninos} onClick={alAsistencia}>
           <span className="hoy-rapido__ico" data-tono="asistencia" data-hecho={asistenciaTomada || undefined} aria-hidden="true"><Icono nombre={asistenciaTomada ? 'marca' : 'asistencia'} tam={30} /></span>
@@ -57,7 +57,7 @@ export function DiaRapido({
         <Enlace className="hoy-rapido__boton" ruta={rutaNotas}>
           <span className="hoy-rapido__ico" data-tono="notas" aria-hidden="true"><Icono nombre="registro" tam={30} /></span>
           <strong>Notas</strong>
-          <span className="hoy-rapido__detalle">Ver y llenar</span>
+          <span className="hoy-rapido__detalle">Ver y registrar</span>
         </Enlace>
         <Enlace className="hoy-rapido__boton" ruta={rutaTareas}>
           <span className="hoy-rapido__ico" data-tono="tareas" aria-hidden="true"><Icono nombre="mochila" tam={30} /></span>
@@ -72,8 +72,8 @@ export function DiaRapido({
       </div>
 
       {pendientes && (
-        <div className="hoy-pendientes" role="group" aria-label="Falta por hacer">
-          <h2 className="hoy-pendientes__titulo">Falta por hacer</h2>
+        <div className="hoy-pendientes" role="group" aria-label="Pendientes de hoy">
+          <h2 className="hoy-pendientes__titulo">Pendientes de hoy</h2>
           {pendientes.length === 0 ? (
             <p className="hoy-pendientes__listo">
               <Icono nombre="marca" tam={20} /> Todo al día
@@ -159,7 +159,7 @@ export function HojaAsistenciaHoy({
       </Boton>
       <div className="hoy-lista-asist__pie">
         <Boton variante="primario" icono="marca" ancho onClick={listo}>
-          {faltan === 0 ? 'Todos vinieron' : faltan === 1 ? 'Listo, faltó 1' : `Listo, faltaron ${faltan}`}
+          {faltan === 0 ? 'Guardar: todos vinieron' : faltan === 1 ? 'Guardar: faltó 1' : `Guardar: faltaron ${faltan}`}
         </Boton>
       </div>
     </HojaLateral>

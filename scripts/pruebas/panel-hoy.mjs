@@ -228,7 +228,7 @@ try {
     await p.waitForSelector('.hoy-pendientes__item[data-pendiente="tareas"]');
     const rapidoTxt = (await p.locator('.hoy-rapido').innerText()).replace(/\s+/g, ' ');
     comprobar(
-      ['Asistencia', 'Notas', 'Tareas', 'Proyectar', 'Falta por hacer', '1 mensaje por responder', '3 tareas sin hacer', '3 niños sin ánimo'].every((x) => rapidoTxt.includes(x)),
+      ['Asistencia', 'Notas', 'Tareas', 'Proyectar', 'Pendientes de hoy', '1 mensaje por responder', '3 tareas sin entregar', '3 niños sin registro de ánimo'].every((x) => rapidoTxt.includes(x)),
       `botones diarios y pendientes con cifras (${rapidoTxt})`,
     );
     const diaSemana = new Date(`${hoyCo}T12:00:00Z`).getUTCDay();
@@ -244,7 +244,7 @@ try {
     await p.click('.hoy-rapido__boton:has-text("Asistencia")');
     await p.waitForSelector('.hoja-lateral:has-text("Asistencia de hoy")');
     await foto(p, '01b-asistencia-390');
-    await p.click('.hoja-lateral button:has-text("Todos vinieron")');
+    await p.click('.hoja-lateral button:has-text("Guardar: todos vinieron")');
     await p.waitForSelector('.hoy-rapido__boton:has-text("Vinieron todos")');
     await p.waitForTimeout(200);
     comprobar(base.asistencias.length === 1 && base.asistencias[0].length === 4 && base.asistencias[0].every((x) => x.estado === 'presente'), 'dos toques guardan a los 4 como presentes');
@@ -253,7 +253,7 @@ try {
     await p.click('.hoy-lista-asist__nino:has-text("Andrés")');
     await p.click('.hoy-lista-asist__nino:has-text("Camila")');
     await p.click('.hoy-lista-asist__nino:has-text("Camila")');
-    comprobar((await p.locator('.hoy-lista-asist__pie').innerText()).includes('Listo, faltaron 2'), 'el botón dice cuántos faltaron');
+    comprobar((await p.locator('.hoy-lista-asist__pie').innerText()).includes('Guardar: faltaron 2'), 'el botón dice cuántos faltaron');
     await p.keyboard.press('Escape');
     await p.waitForSelector('.hoy-rapido__boton:has-text("Faltaron 2")');
     await p.waitForTimeout(200);
@@ -268,7 +268,7 @@ try {
     await p.click('.hoy-lista-asist__nino:has-text("Andrés")');
     await p.click('.hoy-lista-asist__nino:has-text("Andrés")');
     await p.click('.hoy-lista-asist__nino:has-text("Camila")');
-    await p.click('.hoja-lateral button:has-text("Todos vinieron")');
+    await p.click('.hoja-lateral button:has-text("Guardar: todos vinieron")');
     await p.waitForSelector('.hoy-rapido__boton:has-text("Vinieron todos")');
 
     // Tareas sin hacer y buzón, a un toque desde lo pendiente.
@@ -378,7 +378,7 @@ try {
       !proyTxt.includes('Contento') &&
       !proyTxt.includes('Tranquilo') &&
       !proyTxt.includes('Necesita apoyo') &&
-      !proyTxt.includes('Falta por hacer') &&
+      !proyTxt.includes('Pendientes de hoy') &&
       !proyTxt.includes('Tareas sin hacer') &&
       !proyTxt.includes('Familia de Isabela') &&
       !proyTxt.includes('Tres tiempos de la clase'),

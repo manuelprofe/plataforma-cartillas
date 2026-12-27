@@ -145,6 +145,9 @@ def para_voz(texto, idioma, sigue=False):
         if re.match(r'\d\.\s', t):                             # solo si es una lista: «3 de cada 5. Razón» no lo es
             t = re.sub(r'(^|[\s(])(\d)\.\s+(?=[A-ZÁÉÍÓÚ])', lambda m: f'{m.group(1)}{UNI[int(m.group(2))]}, ', t)
         t = _numeros(t)
+    # «___ mL»: el hueco va antes de la unidad, que se dice completa; «¿___ llegó…?» empieza por el hueco
+    t = re.sub(r'((?:_{2,}|□)\s*)(cm²|m²|cm³|m³|cm|mm|km|kg|mL|ml|min|m|g|L|l|h)\b(?!\w)', lambda m: m.group(1) + UNIDADES[m.group(2)][1], t)
+    t = re.sub(r'¿\s*(?:_{2,}|□)\s*', '¿Mmm, ', t)
     t = re.sub(r'\s*(_{2,}|□)\s*', ' , mmm, ', t)
     t = re.sub(r'^\s*,\s*', '', t)
     t = re.sub(r',\s*,', ',', re.sub(r'\s+([,.;:?!])', r'\1', t))
@@ -182,6 +185,8 @@ CASOS = {
     'Con gorra: 3 de cada 5. Razón: ___.': 'Con gorra: tres de cada cinco. Razón: mmm.',
     '8 × 6 = ___': 'Ocho por seis es igual a, mmm.',
     'Te quiero mucho. ___: Ana.': 'Te quiero mucho. mmm: Ana.',
+    '3 litros son ___ mL.': 'Tres litros son, mmm, mililitros.',
+    '¿___ llegó el circo? El domingo.': '¿Mmm, llegó el circo? El domingo.',
     'Ordena: «¿Cómo es Luis?».': 'Ordena: ¿Cómo es Luis?',
     'Cada 🍌 vale 5 votos.': 'Cada banano vale cinco votos.',
     '. ¿Quién es?': '¿Quién es?',

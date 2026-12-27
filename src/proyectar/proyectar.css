@@ -272,6 +272,8 @@ a.tarjeta-t:active { transform: scale(0.98); }
    nada se sale de la pantalla. */
 @media (max-aspect-ratio: 1/1), (max-width: 600px) {
   .deck__ctl { flex-wrap: wrap; gap: var(--e-2); padding: var(--e-2) var(--e-3) var(--e-3); min-height: 0; }
+  .deck__btn--tortuga { padding: 0 10px; gap: 6px; }
+  .deck__btn--tortuga img { width: 28px; height: 28px; }
   /* Las flechas y los dos botones de voz van en una sola fila; la cuenta queda debajo. */
   .deck__btn { flex: 1 1 0; min-width: 0; height: 56px; padding: 0 6px; font-size: 16px; gap: 6px; white-space: nowrap; }
   .deck__btn[aria-label='Anterior'], .deck__btn[aria-label='Siguiente'], .deck__btn[aria-label^='Línea'] { flex: 0 0 56px; }

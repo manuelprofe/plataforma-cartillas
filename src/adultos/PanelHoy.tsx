@@ -37,7 +37,6 @@ import { existePlaneacionDia, type PlaneacionDia } from './planeacionHoy';
 import {
   DetalleClaseSheet,
   EditorHorarioSheet,
-  FaltaPorHacerSheet,
   rangoHoraCorto,
   VistaPlaneacionSheet,
   type DatosDetalleClase,
@@ -93,6 +92,7 @@ import {
 } from './registro';
 import { etiquetaGradoCorta, gradoANumero, useGradosGrupo } from './gradosGrupo';
 import { ClaseMultigradoHoy } from './Multigrado';
+import { DiaRapido, HojaAsistenciaHoy, type PendienteHoy } from './DiaRapido';
 import { CierreTema } from './CierreTema';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
@@ -268,7 +268,7 @@ type HojaActiva =
   | { tipo: 'buzon' }
   | { tipo: 'goma'; nodo: NodoGuia }
   | { tipo: 'horario' }
-  | { tipo: 'falta' }
+  | { tipo: 'asistencia' }
   | { tipo: 'clase'; datos: DatosDetalleClase }
   | { tipo: 'planeacion'; plan: PlaneacionDia };
 
@@ -358,6 +358,7 @@ function HoyContenido({
   const [elegidos, setElegidos] = useState<string[]>([]);
   const [ausentes, setAusentes] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_AUSENTES, grupoActivo.id) : []));
   const [asistenciaHoy, setAsistenciaHoy] = useState<Record<string, EstadoAsistencia>>({});
+  const [asistenciaTomada, setAsistenciaTomada] = useState(false);
   const [avisoAsistencia, setAvisoAsistencia] = useState<string | null>(null);
   const [falta024Asist, setFalta024Asist] = useState(false);
   const [pasaronTurno, setPasaronTurno] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_TURNO, grupoActivo.id) : []));
@@ -412,6 +413,7 @@ function HoyContenido({
     const localAus = grupoActivo ? leerListaDia(LLAVE_AUSENTES, grupoActivo.id) : [];
     setAusentes(localAus);
     setAsistenciaHoy(Object.fromEntries(localAus.map((id) => [id, 'ausente' as const])));
+    setAsistenciaTomada(localAus.length > 0);
     setPasaronTurno(grupoActivo ? leerListaDia(LLAVE_TURNO, grupoActivo.id) : []);
 
     if (!grupoActivo) return;
@@ -422,6 +424,7 @@ function HoyContenido({
         setFalta024Asist(!res.activoEnNube);
         if (Object.keys(res.porNino).length > 0) {
           setAsistenciaHoy(res.porNino);
+          setAsistenciaTomada(true);
           const faltaron = Object.entries(res.porNino)
             .filter(([, est]) => est === 'ausente' || est === 'excusa')
             .map(([id]) => id);
@@ -540,8 +543,14 @@ function HoyContenido({
     const actual: EstadoAsistencia = asistenciaHoy[id] ?? (ausentesSet.has(id) ? 'ausente' : 'presente');
     const siguiente: EstadoAsistencia =
       actual === 'presente' ? 'ausente' : actual === 'ausente' ? 'excusa' : 'presente';
-    const nuevoMapa: Record<string, EstadoAsistencia> = { ...asistenciaHoy, [id]: siguiente };
+    guardarAsistenciaHoy({ ...asistenciaHoy, [id]: siguiente });
+    setElegidos((prev) => prev.filter((x) => x !== id));
+  };
+
+  const guardarAsistenciaHoy = (nuevoMapa: Record<string, EstadoAsistencia>) => {
+    if (!grupoActivo) return;
     setAsistenciaHoy(nuevoMapa);
+    setAsistenciaTomada(true);
 
     const faltaron = ninos
       .filter((n) => {
@@ -551,7 +560,6 @@ function HoyContenido({
       .map((n) => n.id);
     setAusentes(faltaron);
     guardarListaDia(LLAVE_AUSENTES, grupoActivo.id, faltaron);
-    setElegidos((prev) => prev.filter((x) => x !== id));
 
     const marcas: MarcaAsistencia[] = ninos.map((n) => ({
       estudiante: n.id,
@@ -725,7 +733,35 @@ function HoyContenido({
     });
   };
 
-  const totalFaltaPorHacer = sinAnimoCount + totalBuzonPendiente + totalTareasSinHacer;
+  // Lo que falta por hacer, del más urgente al que puede esperar; cada uno se abre con un toque.
+  const pendientesHoy: PendienteHoy[] = [];
+  if (ninos.length > 0 && !asistenciaTomada && ahoraCo.diaSemana >= 1 && ahoraCo.diaSemana <= 5)
+    pendientesHoy.push({ id: 'asistencia', icono: 'asistencia', texto: 'Tomar asistencia', alTocar: () => setHoja({ tipo: 'asistencia' }) });
+  if (totalBuzonPendiente > 0)
+    pendientesHoy.push({
+      id: 'buzon',
+      icono: 'buzon',
+      texto: totalBuzonPendiente === 1 ? '1 mensaje por responder' : `${totalBuzonPendiente} mensajes por responder`,
+      alTocar: () => setHoja({ tipo: 'buzon' }),
+    });
+  if (totalTareasSinHacer > 0)
+    pendientesHoy.push({
+      id: 'tareas',
+      icono: 'mochila',
+      texto: totalTareasSinHacer === 1 ? '1 tarea sin hacer' : `${totalTareasSinHacer} tareas sin hacer`,
+      alTocar: () => setHoja({ tipo: 'tareas' }),
+    });
+  if (sinAnimoCount > 0)
+    pendientesHoy.push({
+      id: 'animo',
+      icono: 'animo',
+      texto: sinAnimoCount === 1 ? '1 niño sin ánimo' : `${sinAnimoCount} niños sin ánimo`,
+      alTocar: () => {
+        setModoCuadricula('normal');
+        setFiltro('sin-animo');
+        cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
+      },
+    });
   const materiaHero: ClaveMateria =
     bloqueActual?.materia ?? clase?.materiaClave ?? (grupoActivo ? claveMateria(cartillaDeGrupo(grupoActivo)) : undefined) ?? 'matematicas';
   const grupoHeroNombre = bloqueActual?.grupoNombre ?? grupoActivo?.nombre ?? 'Mi grupo';
@@ -839,6 +875,20 @@ function HoyContenido({
         </div>
       )}
 
+      {/* Lo de todos los días y lo pendiente, antes que todo lo demás */}
+      {grupoActivo && (
+        <DiaRapido
+          ninos={ninos.length}
+          faltaron={ausentes.length}
+          asistenciaTomada={asistenciaTomada}
+          rutaNotas={`/docente/notas/${encodeURIComponent(grupoActivo.id)}`}
+          rutaTareas={rutaGrupo(grupoActivo.id, '/tareas')}
+          pendientes={resumen ? pendientesHoy : null}
+          alAsistencia={() => setHoja({ tipo: 'asistencia' })}
+          alProyectar={() => abrirProyector('clase')}
+        />
+      )}
+
       {/* Buscador único compacto sin internet */}
       <div className="hoy-buscador">
         <div className="hoy-buscador__caja">
@@ -894,7 +944,7 @@ function HoyContenido({
 
       <div className={sinGrupos ? 'hoy-tablero hoy-tablero--sin-grupos' : 'hoy-tablero'}>
         {!sinGrupos && (
-          <aside className="hoy-dia" aria-label="Su día">
+          <aside className={bloquesHoy.length ? 'hoy-dia' : 'hoy-dia hoy-dia--sin-horario'} aria-label="Su día">
             <div className="hoy-dia__cabeza">
               <div>
                 <h2 className="h3">Su día</h2>
@@ -1043,24 +1093,10 @@ function HoyContenido({
                       </Panel>
                     )}
 
-                    {/* 2. Dos widgets cuadrados lado a lado: Falta por hacer y Mi grupo */}
+                    {/* 2. Mi grupo (lo pendiente va arriba, en DiaRapido) */}
                     <TableroWidgets label="Resumen del grupo">
                       <Widget
-                        cols={3}
-                        icono="registro"
-                        ilustracion="tareas"
-                        titulo="Falta por hacer"
-                        dato={totalFaltaPorHacer}
-                        linea={
-                          totalFaltaPorHacer === 0
-                            ? 'Todo al día en este grupo'
-                            : 'Toque para ver ánimo, buzón, tareas y fichas'
-                        }
-                        alTocar={() => setHoja({ tipo: 'falta' })}
-                      />
-
-                      <Widget
-                        cols={3}
+                        cols={6}
                         icono="grupos"
                         ilustracion="grupo"
                         titulo="Mi grupo"
@@ -1488,19 +1524,14 @@ function HoyContenido({
         />
       )}
 
-      {hoja?.tipo === 'falta' && (
-        <FaltaPorHacerSheet
-          sinAnimoCount={sinAnimoCount}
-          buzonCount={totalBuzonPendiente}
-          tareasCount={totalTareasSinHacer}
-          alIrAnimo={() => {
-            setHoja(null);
-            setModoCuadricula('normal');
-            setFiltro('sin-animo');
-            cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
-          }}
-          alAbrirBuzon={() => setHoja({ tipo: 'buzon' })}
-          alAbrirTareas={() => setHoja({ tipo: 'tareas' })}
+      {hoja?.tipo === 'asistencia' && grupoActivo && (
+        <HojaAsistenciaHoy
+          grupo={grupoActivo.nombre}
+          ninos={ninos}
+          inicial={asistenciaHoy}
+          tomada={asistenciaTomada}
+          rutaHistorial={rutaGrupo(grupoActivo.id, '/asistencia')}
+          alGuardar={guardarAsistenciaHoy}
           alCerrar={() => setHoja(null)}
         />
       )}
@@ -1538,7 +1569,7 @@ function HoyContenido({
       {/* Hojas modales existentes (niño, herramientas, tareas, buzón, goma) */}
       {hoja &&
         hoja.tipo !== 'horario' &&
-        hoja.tipo !== 'falta' &&
+        hoja.tipo !== 'asistencia' &&
         hoja.tipo !== 'clase' &&
         hoja.tipo !== 'planeacion' && (
           <HojaModalHoy
@@ -1589,7 +1620,7 @@ function HoyContenido({
 
 type HojaModalSimple = Exclude<
   Exclude<HojaActiva, null>,
-  { tipo: 'horario' } | { tipo: 'falta' } | { tipo: 'clase' } | { tipo: 'planeacion' }
+  { tipo: 'horario' } | { tipo: 'asistencia' } | { tipo: 'clase' } | { tipo: 'planeacion' }
 >;
 
 // ---------------------------------------------------------------- Hoja modal unificada

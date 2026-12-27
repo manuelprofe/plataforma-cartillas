@@ -2,7 +2,7 @@
 // Comprueba a 390 px, 1280 px y 1440 px sin salir a la red (Supabase simulado):
 //   1. Botones fijos abajo en celular (Hoy, Grupo, Planear, Más) y en PC menú lateral + "Su día" a la izquierda.
 //   2. Buscador único sin internet (niño, herramienta, guía de Goma), tarjeta "Sigue ahora" con hoja de clase,
-//      widgets de resumen ("Falta por hacer" con hoja lateral y "Mi grupo") y "Tres tiempos de la clase".
+//      botones diarios (asistencia, notas, tareas, proyectar), lo pendiente a un toque, "Mi grupo" y "Tres tiempos de la clase".
 //   3. Cuadrícula de pelotas sincronizadas desde estudiantes.pelota; hoja rápida (<= 2 toques) con caritas
 //      de ánimo privadas (Contento, Tranquilo, Necesita apoyo) y las 4 estelas (Buen compañero, Superación,
 //      Participar y Colaborar) con deshacer de 5 segundos.
@@ -15,8 +15,8 @@
 //   - La tarjeta desplegable/lateral "Brújula del profe" (`summary.hoy-brujula-desplegable__resumen` / `.hoy-brujula`)
 //     y el "consejo diario de Goma con aviso de buzón pendiente" fueron reemplazados por la sección
 //     "Tres tiempos de la clase" (1. Inicio, 2. Desarrollo, 3. Cierre) y el panel lateral izquierdo "Su día" (`.hoy-dia`).
-//   - Las 4 tarjetas KPI (`.hoy-kpis`) fueron reemplazadas por los 2 widgets de resumen ("Falta por hacer" y "Mi grupo");
-//     las hojas de Tareas sin hacer y Buzón de familias se abren desde la hoja lateral de "Falta por hacer".
+//   - Las 4 tarjetas KPI (`.hoy-kpis`) fueron reemplazadas por la fila "Falta por hacer" (27 dic: arriba, con un toque por
+//     pendiente; ya no hay hoja lateral intermedia) y el widget "Mi grupo".
 //   - "Proyectar" pasó de `.hoy-clase-panel` a la hoja lateral de "Abrir clase" (`.hoy-sigue__tarjeta` -> "Proyectar").
 //   - En la pantalla "Más" de celular, "Mi día y buzón" pasó a llamarse "Mi día".
 // Uso: `npm run build`, luego `node scripts/pruebas/panel-hoy.mjs`.
@@ -70,6 +70,7 @@ function nuevaBase({ sin022 = false } = {}) {
     animos: [{ estudiante_id: 's1', grupo_id: 'g1', fecha: hoyCo, animo: 'contento' }],
     estrellas: [{ estudiante_id: 's2', motivo: 'buen_companero', cantidad: 1, creado: hoyCo }],
     llamadas: [],
+    asistencias: [],
     pelotasGuardadas: [],
   };
 }
@@ -120,6 +121,11 @@ function atender(base) {
       return { status: 204 };
     }
 
+    if (p === '/rest/v1/asistencia') return { json: [] };
+    if (p === '/rest/v1/rpc/guardar_asistencia') {
+      base.asistencias.push(cuerpo.p_marcas ?? Object.values(cuerpo).find(Array.isArray));
+      return { json: base.ninos.length };
+    }
     if (p === '/rest/v1/estrellas') {
       return { json: base.estrellas };
     }
@@ -218,34 +224,58 @@ try {
     await p.click('.hoja-lateral__cerrar');
     await p.waitForSelector('.hoja-lateral', { state: 'detached' });
 
-    // Widgets de resumen: "Falta por hacer" (3 ánimos + 1 buzón + 3 tareas = 7) y "Mi grupo" (4 niños).
-    await p.waitForSelector('[aria-label="Resumen del grupo"]:has-text("7")');
-    const resumenTxt = await p.locator('[aria-label="Resumen del grupo"]').innerText();
+    // Lo de todos los días y lo pendiente, arriba y a un toque (3 ánimos, 1 mensaje y 3 tareas).
+    await p.waitForSelector('.hoy-pendientes__item[data-pendiente="tareas"]');
+    const rapidoTxt = (await p.locator('.hoy-rapido').innerText()).replace(/\s+/g, ' ');
     comprobar(
-      resumenTxt.includes('Falta por hacer') &&
-      resumenTxt.includes('7') &&
-      resumenTxt.includes('Mi grupo') &&
-      resumenTxt.includes('4 niños'),
-      `widgets de resumen con cifras (${resumenTxt.replace(/\s+/g, ' ')})`,
+      ['Asistencia', 'Notas', 'Tareas', 'Proyectar', 'Falta por hacer', '1 mensaje por responder', '3 tareas sin hacer', '3 niños sin ánimo'].every((x) => rapidoTxt.includes(x)),
+      `botones diarios y pendientes con cifras (${rapidoTxt})`,
     );
+    const diaSemana = new Date(`${hoyCo}T12:00:00Z`).getUTCDay();
+    const avisaAsistencia = (await p.locator('[data-pendiente="asistencia"]').count()) === 1;
+    comprobar(avisaAsistencia === (diaSemana >= 1 && diaSemana <= 5), 'recuerda tomar asistencia solo de lunes a viernes');
+    const yRapido = (await p.locator('.hoy-rapido').boundingBox()).y;
+    comprobar(yRapido < (await p.locator('.hoy-buscador').boundingBox()).y && yRapido < (await p.locator('.hoy-dia').boundingBox()).y, 'los botones diarios van antes del buscador y del horario');
+    const medRapido = await medir(p, '.hoy-rapido button, .hoy-rapido a');
+    comprobar(!medRapido.desborde && medRapido.toque >= 48, `botones diarios: sin desborde, toque mínimo ${Math.round(medRapido.toque)} px`);
+    comprobar((await p.locator('[aria-label="Resumen del grupo"]').innerText()).includes('4 niños'), 'widget «Mi grupo» con 4 niños');
 
-    // Abrir hoja de Tareas sin hacer y de Buzón de familias desde "Falta por hacer".
-    await p.click('button.widget:has-text("Falta por hacer")');
-    await p.waitForSelector('.hoja-lateral:has-text("Falta por hacer")');
-    const faltaTxt = await p.locator('.hoja-lateral').innerText();
-    comprobar(
-      faltaTxt.includes('3 niños pendientes') &&
-      faltaTxt.includes('1 mensaje por responder') &&
-      faltaTxt.includes('3 entregas pendientes'),
-      `hoja "Falta por hacer" detalla ánimo, buzón y tareas (${faltaTxt.replace(/\s+/g, ' ')})`,
-    );
-    await p.click('.hoja-lateral button:has-text("Tareas por revisar")');
+    // Asistencia en dos toques: si nadie faltó, el día también queda guardado.
+    await p.click('.hoy-rapido__boton:has-text("Asistencia")');
+    await p.waitForSelector('.hoja-lateral:has-text("Asistencia de hoy")');
+    await foto(p, '01b-asistencia-390');
+    await p.click('.hoja-lateral button:has-text("Todos vinieron")');
+    await p.waitForSelector('.hoy-rapido__boton:has-text("Vinieron todos")');
+    await p.waitForTimeout(200);
+    comprobar(base.asistencias.length === 1 && base.asistencias[0].length === 4 && base.asistencias[0].every((x) => x.estado === 'presente'), 'dos toques guardan a los 4 como presentes');
+    // Uno falta y otro tiene excusa; cerrar con Escape no pierde lo marcado.
+    await p.click('.hoy-rapido__boton:has-text("Asistencia")');
+    await p.click('.hoy-lista-asist__nino:has-text("Andrés")');
+    await p.click('.hoy-lista-asist__nino:has-text("Camila")');
+    await p.click('.hoy-lista-asist__nino:has-text("Camila")');
+    comprobar((await p.locator('.hoy-lista-asist__pie').innerText()).includes('Listo, faltaron 2'), 'el botón dice cuántos faltaron');
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.hoy-rapido__boton:has-text("Faltaron 2")');
+    await p.waitForTimeout(200);
+    const ultima = Object.fromEntries(base.asistencias.at(-1).map((x) => [x.estudiante, x.estado]));
+    comprobar(base.asistencias.length === 2 && ultima.s1 === 'ausente' && ultima.s2 === 'excusa' && ultima.s3 === 'presente', `cerrar con Escape guarda una sola vez lo marcado (${JSON.stringify(ultima)})`);
+    // Abrir y cerrar sin tocar nada no guarda; luego todos vuelven a presentes para lo que sigue.
+    await p.click('.hoy-rapido__boton:has-text("Asistencia")');
+    await p.click('.hoja-lateral__cerrar');
+    await p.waitForTimeout(200);
+    comprobar(base.asistencias.length === 2, 'mirar la hoja sin cambiar nada no vuelve a guardar');
+    await p.click('.hoy-rapido__boton:has-text("Asistencia")');
+    await p.click('.hoy-lista-asist__nino:has-text("Andrés")');
+    await p.click('.hoy-lista-asist__nino:has-text("Andrés")');
+    await p.click('.hoy-lista-asist__nino:has-text("Camila")');
+    await p.click('.hoja-lateral button:has-text("Todos vinieron")');
+    await p.waitForSelector('.hoy-rapido__boton:has-text("Vinieron todos")');
+
+    // Tareas sin hacer y buzón, a un toque desde lo pendiente.
+    await p.click('[data-pendiente="tareas"]');
     await p.waitForSelector('.hoy-hoja:has-text("Tareas sin hacer")');
     await p.click('.hoy-hoja__cerrar');
-
-    await p.click('button.widget:has-text("Falta por hacer")');
-    await p.waitForSelector('.hoja-lateral:has-text("Falta por hacer")');
-    await p.click('.hoja-lateral button:has-text("Buzón de familias")');
+    await p.click('[data-pendiente="buzon"]');
     await p.waitForSelector('.hoy-hoja:has-text("Familia de Isabela")');
     await p.click('.hoy-hoja__cerrar');
 
@@ -409,7 +439,7 @@ try {
     const anchoHoy = await p.evaluate(() => {
       const main = document.querySelector('main.contenido');
       const resumen = [...document.querySelectorAll('[aria-label="Resumen del grupo"] .widget')].map((el) => Math.round(el.getBoundingClientRect().top));
-      const unaFilaResumen = resumen.length === 2 && Math.max(...resumen) - Math.min(...resumen) <= 4;
+      const unaFilaResumen = resumen.length === 1 && Math.max(...resumen) - Math.min(...resumen) <= 4;
       const tiempos = [...document.querySelectorAll('section[aria-label="Tres tiempos de la clase"] .widget')].map((el) => Math.round(el.getBoundingClientRect().top));
       const unaFilaTiempos = tiempos.length === 3 && Math.max(...tiempos) - Math.min(...tiempos) <= 4;
       const rect = main ? main.getBoundingClientRect() : null;
@@ -421,7 +451,7 @@ try {
       };
     });
     comprobar(!anchoHoy.desborde && anchoHoy.pct >= 85, `Hoy a 1440 px usa ${anchoHoy.pct.toFixed(1)} % del ancho (>= 85 %) sin desborde`);
-    comprobar(anchoHoy.unaFilaResumen && anchoHoy.unaFilaTiempos, 'Hoy a 1440 px: los widgets de resumen (2) y de "Tres tiempos de la clase" (3) quedan en una sola fila cada uno');
+    comprobar(anchoHoy.unaFilaResumen && anchoHoy.unaFilaTiempos, 'Hoy a 1440 px: el widget de resumen (1) y los de "Tres tiempos de la clase" (3) quedan en una sola fila cada uno');
     await p.screenshot({ path: `${CAPTURAS_REPO}/hoy-1440.png` });
 
     // Grupo a 1440 px

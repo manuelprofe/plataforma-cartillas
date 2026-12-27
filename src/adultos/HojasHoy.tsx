@@ -1,5 +1,4 @@
-// Hojas laterales de la pantalla Hoy: horario semanal, detalle de clase, planeación de una página
-// y resumen de "Falta por hacer".
+// Hojas laterales de la pantalla Hoy: horario semanal, detalle de clase y planeación de una página.
 import { FirmaHoja } from '../marca/FirmaHoja';
 import { useState } from 'react';
 import { DIAS_ESCOLARES, formatearHoraCo } from '../horarioEscolar';
@@ -516,87 +515,6 @@ export function VistaPlaneacionSheet({
         <Boton icono="proyectar" onClick={alProyectar}>
           Abrir en proyector
         </Boton>
-      </div>
-    </HojaLateral>
-  );
-}
-
-// ---------------------------------------------------------------- Detalle de "Falta por hacer"
-
-export function FaltaPorHacerSheet({
-  sinAnimoCount,
-  buzonCount,
-  tareasCount,
-  alIrAnimo,
-  alAbrirBuzon,
-  alAbrirTareas,
-  alCerrar,
-}: {
-  sinAnimoCount: number;
-  buzonCount: number;
-  tareasCount: number;
-  alIrAnimo: () => void;
-  alAbrirBuzon: () => void;
-  alAbrirTareas: () => void;
-  alCerrar: () => void;
-}) {
-  return (
-    <HojaLateral
-      titulo="Falta por hacer"
-      subtitulo="Pendientes del día en este grupo"
-      alCerrar={alCerrar}
-    >
-      <div className="hoy-pendientes-lista">
-        <button type="button" className="hoy-recurso-btn" onClick={alIrAnimo}>
-          <Icono nombre="animo" tam={24} />
-          <span>
-            <strong>Ánimo sin marcar</strong>
-            <span className="meta">
-              {sinAnimoCount === 0
-                ? 'Todo el grupo tiene su carita de hoy'
-                : `${sinAnimoCount} ${sinAnimoCount === 1 ? 'niño pendiente' : 'niños pendientes'}`}
-            </span>
-          </span>
-        </button>
-
-        <button type="button" className="hoy-recurso-btn" onClick={alAbrirBuzon}>
-          <Icono nombre="buzon" tam={24} />
-          <span>
-            <strong>Buzón de familias</strong>
-            <span className="meta">
-              {buzonCount === 0
-                ? 'Sin mensajes pendientes'
-                : `${buzonCount} ${buzonCount === 1 ? 'mensaje por responder' : 'mensajes por responder'}`}
-            </span>
-          </span>
-        </button>
-
-        <button type="button" className="hoy-recurso-btn" onClick={alAbrirTareas}>
-          <Icono nombre="mochila" tam={24} />
-          <span>
-            <strong>Tareas por revisar</strong>
-            <span className="meta">
-              {tareasCount === 0
-                ? 'Sin entregas pendientes'
-                : `${tareasCount} ${tareasCount === 1 ? 'entrega pendiente' : 'entregas pendientes'}`}
-            </span>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          className="hoy-recurso-btn"
-          onClick={() => {
-            alCerrar();
-            navegar(RUTA_FICHAS);
-          }}
-        >
-          <Icono nombre="imprimir" tam={24} />
-          <span>
-            <strong>Fichas por imprimir</strong>
-            <span className="meta">Abrir el armador de fichas listas para el salón</span>
-          </span>
-        </button>
       </div>
     </HojaLateral>
   );

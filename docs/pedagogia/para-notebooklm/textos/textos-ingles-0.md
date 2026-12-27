@@ -503,7 +503,7 @@ Se espera que el niño: saber reconoce las partes principales del cuerpo cuando 
 - [colores/colores-1] ¿Cuál es «red»? CORRECTA: (dibujo: Red). Otras: (dibujo: Blue); (dibujo: Yellow). Pista: Piensa en el color del tomate. Explica: Red es rojo.
 - [colores/colores-2] ¿Cuál es «yellow»? CORRECTA: (dibujo: Yellow). Otras: (dibujo: Red); (dibujo: Blue). Pista: Piensa en el color del pollito. Explica: Yellow es amarillo.
 - [colores/colores-3] ¿Cuál es «blue»? CORRECTA: (dibujo: Blue). Otras: (dibujo: Yellow); (dibujo: Red). Pista: Piensa en el color del mar. Explica: Blue es azul.
-- [colores/colores-4] Show me «red». ¿Cuál señalas? CORRECTA: (dibujo: The apple). Otras: (dibujo: The banana); (dibujo: The leaf). Pista: Busca el color de una fresa. Explica: La manzana es red.
+- [colores/colores-4] «Show me red». ¿Cuál señalas? CORRECTA: (dibujo: The apple). Otras: (dibujo: The banana); (dibujo: The leaf). Pista: Busca el color de una fresa. Explica: La manzana es red.
 - [colores/colores-5] ¿Qué cosa es «yellow»? CORRECTA: (dibujo: The banana). Otras: (dibujo: The strawberry); (dibujo: The grapes). Pista: Mira cuál tiene el color del sol. Explica: El banano es yellow.
 - [colores/colores-6] Une cada color con una cosa. Red = The apple; Yellow = The banana; Blue = The blue book. Pista: Mira de qué color es cada cosa. Explica: Cada cosa tiene su color.
 - [colores/colores-7] Une las cosas del mismo color. The red circle = The strawberry; The yellow circle = The chick; The blue circle = The blue square. Pista: Compara los colores uno por uno. Explica: Van juntas las cosas del mismo color.

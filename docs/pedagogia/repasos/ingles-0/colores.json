@@ -126,7 +126,7 @@
    "id": "colores-4",
    "tipo": "escoger",
    "habilidad": "Buscar algo rojo",
-   "pregunta": "Show me «red». ¿Cuál señalas?",
+   "pregunta": "«Show me red». ¿Cuál señalas?",
    "opciones": [
     {
      "voz": "The banana",

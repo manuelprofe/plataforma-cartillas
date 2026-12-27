@@ -5,8 +5,8 @@
 
 El paquete es [{"clave": "...", "dicho": "..."}] en el mismo orden en que se grabó. El transcriptor corre en este PC
 (faster-whisper, dentro de voces-libres/.venv). Se corta solo en silencios: se escoge el reparto en que cada pedazo se parece más
-a su frase por lo que se oye y por lo que dura. Prueba
-varias pausas mínimas, porque en tandas largas la voz pega unas palabras con otras, y se queda con la que mejor separa. Deja un mp3 por clave y `<paquete>-informe.json`.
+a su frase por lo que se oye y por lo que dura. Prueba varias pausas mínimas, porque en tandas largas la voz pega unas palabras
+con otras, y se queda con la que mejor separa. Deja un mp3 por clave y `<paquete>-informe.json`.
 """
 import difflib
 import json

@@ -1,11 +1,11 @@
 # Cómo continuar
 
-## 26 dic 2026, 11:40 p. m. — SIGUE AQUÍ
+## 27 dic 2026 — SIGUE AQUÍ
 
 La guía viva está fuera del repo: `Documentos\fabrica-videos\SEGUIR-AUDITORIA.md`, sección «TRASPASO AL PROYECTO DE CARTILLAS». Lo que sigue más abajo en este archivo es anterior y quedó como historia.
 
-- Publicado: `2b88108e`. En la rama local `claude/auditoria-24-dic` (carpeta `wt-auditoria`) hay trabajo probado y sin publicar: sonidos reales, «Despacio» por sílabas y el programa para grabar voces. Para publicar se le pregunta a Manuel.
-- Primero sigue el «Despacio» en inglés con voz grabada, clarísima y sin distorsión; después, las voces en español. Cómo se graba: `herramientas/voces/LEEME.md`.
+- Publicado: `2b88108e`. En la rama local `claude/auditoria-24-dic` (carpeta `wt-auditoria`) hay trabajo probado y sin publicar: sonidos reales, «Despacio» por sílabas, el inglés despacio grabado (429 frases) con las letras que se van marcando y la voz grabada en español de las láminas. Para publicar se le pregunta a Manuel.
+- Siguen las voces en español que faltan, en el orden de `pedido.py`. Cómo se graban y se ponen: `herramientas/voces/LEEME.md`.
 
 ## 25 dic (madrugada): auditoría y mejoras, seguir por aquí
 - **Para retomar:** decir «Sigue con SEGUIR-AUDITORIA.md». Está en `Documentos/fabrica-videos/` y dice qué sigue, en orden, con los límites y las decisiones pendientes; el detalle técnico está en `fabrica-videos/auditoria-herramientas/NOTAS-TECNICAS.md`. Lo hallado y arreglado está en `AUDITORIA-2026-12-24.md`.

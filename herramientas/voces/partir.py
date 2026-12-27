@@ -8,8 +8,10 @@ El paquete es [{"clave": "...", "dicho": "..."}] en el mismo orden en que se gra
 a su frase por lo que se oye y por lo que dura. Prueba varias pausas mínimas, porque en tandas largas la voz pega unas palabras
 con otras, y se queda con la que mejor separa. Deja un mp3 por clave y `<paquete>-informe.json`.
 """
+import ctypes
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -18,6 +20,9 @@ from pathlib import Path
 
 import numpy as np
 from faster_whisper import WhisperModel
+
+if sys.platform == 'win32':     # cede el procesador a los videos y a lo que Manuel tenga abierto
+    ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.OpenProcess(0x0200, False, os.getpid()), 0x4000)
 
 audio, lista, salida, idioma = sys.argv[1:5]
 frases = json.load(open(lista, encoding='utf8'))
@@ -57,7 +62,7 @@ guardado = Path(audio).with_suffix('.oido.json')       # oír tarda; si ya se oy
 if guardado.exists():
     oidas = json.load(open(guardado, encoding='utf8'))
 else:
-    w = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=6, download_root='modelos')
+    w = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=3, download_root='modelos')
     segs, _ = w.transcribe(onda, language=idioma, word_timestamps=True, condition_on_previous_text=False)
     oidas = [(p, (x.start + x.end) / 2) for g in segs for x in (g.words or []) for p in palabras(x.word)]
     guardado.write_text(json.dumps(oidas), encoding='utf8')

@@ -130,7 +130,7 @@
    "tipo": "escoger",
    "habilidad": "Leer pictograma de dos",
    "pregunta": "¿Cuántos puntos representan cuatro estrellas?",
-   "frase": "Cada ⭐ vale 2. Hay 4 estrellas.",
+   "frase": "Cada estrella vale 2. Hay 4 estrellas.",
    "dibujos": [
     "⭐",
     "⭐",
@@ -205,7 +205,7 @@
    "tipo": "escoger",
    "habilidad": "Leer pictograma de cinco",
    "pregunta": "¿Cuántos niños votaron por el banano?",
-   "frase": "Cada 🍌 vale 5 votos. Hay 3 bananos.",
+   "frase": "Cada banano vale 5 votos. Hay 3 bananos.",
    "dibujos": [
     "🍌",
     "🍌",

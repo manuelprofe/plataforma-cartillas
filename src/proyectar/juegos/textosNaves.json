@@ -1,0 +1,23 @@
+{
+  "titulo": "Carrera de naves",
+  "para": "Todos los equipos responden y sus naves vuelan hasta Marte.",
+  "materia": "Materia",
+  "tema": "Tema",
+  "equipos": "Equipos",
+  "volar": "¡A volar!",
+  "naves": ["Nave roja", "Nave azul", "Nave verde", "Nave morada"],
+  "marcas": ["sol", "hoja", "gota"],
+  "escojan": "Escojan su respuesta.",
+  "ayuda": "Una ayuda para todos",
+  "pueden": "Pueden cambiar su respuesta.",
+  "revisar": "Revisar",
+  "despegar": "¡Despegar!",
+  "oir": "Oír otra vez",
+  "cualVa": "¿Cuál corresponde?",
+  "noEs": "Descartamos «{x}». Comparen las otras dos.",
+  "gano": "¡La {nave} llegó primero a Marte!",
+  "ganaron": "¡Llegaron juntas a Marte!",
+  "todas": "¡Todas las naves aterrizaron!",
+  "otra": "Otra carrera",
+  "cambiar": "Cambiar de tema"
+}

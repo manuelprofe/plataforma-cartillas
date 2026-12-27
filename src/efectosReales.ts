@@ -14,8 +14,11 @@ export const EFECTOS = [
   'globo-inflar',
   'glup',
   'gota',
+  'impulso',
   'madera',
+  'ninos-celebran',
   'pajaros',
+  'pasa',
   'viento',
 ] as const;
 

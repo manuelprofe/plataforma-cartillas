@@ -22,6 +22,8 @@ import { cargarRepaso, temasConRepaso, traerDibujos, type Explicacion } from '..
 import TEXTOS from './textos.json';
 import { Cargando, SinRed, TextoQueCabe, Telon } from './Telon';
 import { JuegoProyectable, TarjetasJuegos } from './juegos/Juegos';
+import { CarreraNaves } from './juegos/CarreraNaves';
+import TEXTOS_NAVES from './juegos/textosNaves.json';
 import './proyectar.css';
 import { rutaDibujo } from '../dibujoColor';
 import { Jugar } from '../sala/Jugar';
@@ -107,6 +109,7 @@ function Proyectar() {
   }, [etiqueta]);
 
   if (tema === 'fin') return <Fin />;
+  if (tema === 'carrera-naves') return <CarreraNaves />;
   if (!tema) return <Temas cartilla={cartilla} etiqueta={etiqueta} catalogo={catalogo} />;
   if (!material) return <MenuTema cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} />;
   if (material === 'repaso') return <RepasoTelon cartilla={cartilla} etiqueta={etiqueta} tema={decodeURIComponent(tema)} />;
@@ -236,6 +239,13 @@ function Temas({
     <Telon titulo={etiqueta} sub="Elegir tema">
       <main className="telon__cuerpo">
         <SelectorCartilla catalogo={catalogo} valor={cartilla} elegir={elegirCartillaMateriales} />
+        <Enlace ruta="/proyectar/carrera-naves" className="tarjeta-t nv__acceso">
+          <img className="nv__acceso-img" src={`${import.meta.env.BASE_URL}marca/juegos/portadas/naves.webp`} alt="" width="96" height="96" />
+          <span className="nv__acceso-txt">
+            <span className="tarjeta-t__titulo">{TEXTOS_NAVES.titulo}</span>
+            <span className="tarjeta-t__sub">{TEXTOS_NAVES.para}</span>
+          </span>
+        </Enlace>
         {error ? (
           <Hueco titulo="No se pudo abrir el tema" texto="Hace falta señal la primera vez, pero las láminas impresas sostienen la clase.">
             <div>

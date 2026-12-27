@@ -169,7 +169,7 @@
    "habilidad": "Armar con sílabas",
    "pregunta": "Arma la palabra.",
    "dibujos": [
-    "🌑"
+    "iconos/luz-sombra.svg"
    ],
    "piezas": [
     "som",

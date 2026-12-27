@@ -30,7 +30,7 @@
    "que": "Quedarse quieto como una figura sin moverse.",
    "ejemplo": "Juego a ser [estatua de piedra].",
    "dibujos": [
-    "🗿"
+    "iconos/estatua.svg"
    ]
   },
   {
@@ -102,7 +102,7 @@
    "pregunta": "Completa la frase.",
    "frase": "La estatua de piedra se queda ___.",
    "dibujos": [
-    "🗿"
+    "iconos/estatua.svg"
    ],
    "opciones": [
     {
@@ -188,7 +188,7 @@
    "habilidad": "Armar con sílabas",
    "pregunta": "Arma el nombre del dibujo.",
    "dibujos": [
-    "🗿"
+    "iconos/estatua.svg"
    ],
    "piezas": [
     "es",

@@ -3,6 +3,8 @@
 // El medidor de ruido usa el micrófono en tiempo real solo dentro del aparato: nunca graba ni envía audio.
 // Al proyectar nunca aparecen caritas de ánimo ni alertas individuales de tareas o buzón.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { activarAudio, obtenerContextoAudio } from '../audio';
+import { tocarEfecto } from '../efectosReales';
 import { dibujo, type Personaje } from '../marca';
 import { elegirCartillaMateriales } from '../materiales/datos';
 import { navegar } from '../navegacion';
@@ -23,24 +25,9 @@ function fmtTiempo(seg: number): string {
 
 function sonarCampanaSuave() {
   try {
-    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!Ctx) return;
-    const ctx = new Ctx();
-    const ahora = ctx.currentTime;
-    [523.25, 659.25, 783.99].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.001, ahora + i * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.14, ahora + i * 0.14 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, ahora + i * 0.14 + 0.45);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ahora + i * 0.14);
-      osc.stop(ahora + i * 0.14 + 0.48);
-    });
-    window.setTimeout(() => void ctx.close().catch(() => undefined), 1200);
+    const ctx = obtenerContextoAudio();
+    if (!ctx) return;
+    tocarEfecto(ctx, 'campana-escuela', { volumen: 0.35, dura: 1.8 });
   } catch {
     // Audio bloqueado por el navegador: el aviso visual igual funciona.
   }
@@ -104,6 +91,7 @@ export function useTemporizador(inicial = 180): EstadoTimer {
       if (corriendo) {
         setCorriendo(false);
       } else {
+        activarAudio();
         setRestante((r) => (r <= 0 ? total : r));
         setCorriendo(true);
       }

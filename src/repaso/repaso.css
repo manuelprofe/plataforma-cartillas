@@ -25,6 +25,8 @@
 .rep__pregunta { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
 .rep__oir { flex: none; width: clamp(56px, 9vh, 80px); height: clamp(56px, 9vh, 80px); display: grid; place-items: center; border: 0; border-radius: 20px; background: var(--p-control); color: #fff; box-shadow: 0 5px 0 rgb(0 0 0 / 0.3); }
 .rep__oir .icono { width: 55%; height: 55%; }
+.rep__oir--tortuga { margin-left: calc(-1 * clamp(0px, 1vw, 12px)); background: #fff; box-shadow: 0 5px 0 rgb(0 0 0 / 0.2); }
+.rep__oir--tortuga img { width: 78%; height: 78%; object-fit: contain; }
 /* Lo largo se encoge solo hasta caber (useCabe). */
 .rep > :not(.rep__arriba) { zoom: var(--z, 1); }
 .rep__dibujos { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 2vw, 28px); }

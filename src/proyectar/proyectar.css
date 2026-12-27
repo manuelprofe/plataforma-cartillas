@@ -177,6 +177,7 @@ a.tarjeta-t:active { transform: scale(0.98); }
 .deck__ctl { min-height: 112px; display: flex; align-items: center; justify-content: center; gap: var(--e-4); padding: var(--e-3) var(--e-6); background: rgba(255, 248, 236, 0.94); border-top: 2px solid var(--p-marco); position: relative; }
 .deck__btn { min-width: 72px; height: 72px; padding: 0 var(--e-5); display: inline-flex; align-items: center; justify-content: center; gap: var(--e-3); background: #fff; border: 1.5px solid rgb(36 18 63 / 0.2); border-radius: 16px; color: var(--p-control); font: 600 clamp(20px, 3vh, 26px) var(--f-marca); cursor: pointer; }
 .deck__btn .icono { width: 28px; height: 28px; }
+.deck__btn--tortuga img { width: 44px; height: 44px; object-fit: contain; }
 .deck__btn--primario { background: var(--p-control); color: #fff; border-color: transparent; }
 .deck__btn { box-shadow: 0 5px 0 rgb(36 18 63 / 0.28); }
 .deck__btn--primario { box-shadow: 0 5px 0 rgb(0 0 0 / 0.35); }
@@ -204,6 +205,8 @@ a.tarjeta-t:active { transform: scale(0.98); }
   .telon__teclas { display: none; }
   .deck__ctl { min-height: 72px; padding: var(--e-2) var(--e-4); }
   .deck__btn { height: 56px; min-width: 56px; padding: 0 var(--e-4); }
+  .deck__btn--tortuga { padding: 0 var(--e-3); gap: var(--e-2); }
+  .deck__btn--tortuga img { width: 30px; height: 30px; }
   .tarjeta-t { min-height: 120px; padding: var(--e-4); }
   .telon__guia { display: none; }
   .deck__escucha { font-size: 24px; }

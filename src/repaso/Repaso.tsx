@@ -6,7 +6,8 @@ import { Drop, Flower, Leaf, Sun, X, type Icon } from '@phosphor-icons/react';
 import { rutaCartilla } from '../cartillas';
 import { Icono } from '../adultos/Icono';
 import { activarAudio, sonar as efecto } from '../audio';
-import { detener, sonar as decir, sonarSeguido } from '../materiales/sonido';
+import { BotonDespacio } from '../materiales/BotonDespacio';
+import { decirDespacio, detener, sonar as decir, sonarSeguido } from '../materiales/sonido';
 import { mezclar } from '../juegos/mezclar';
 import { dibujosDe, porIdiomas, resumir, traerDibujos, type Ejercicio, type Frase, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
 import { useCabe } from './useCabe';
@@ -121,16 +122,22 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
     traerDibujos([GOMA_FIN, ...datos.ejercicios.flatMap(dibujosDe).map((d) => d && rutaDibujo(base, d))]);
   }, [datos, base]);
 
-  const escuchar = useCallback(() => {
+  const escuchar = useCallback((lento = false) => {
     if (!ej) return;
     activarAudio();
     const frase = ej.oye ?? ('frase' in ej && ej.frase && !ej.mudaFrase ? ej.frase.replace('___', ', mmm, ') : '');
-    hablar.decir([...porIdiomas(ej.pregunta, idioma), ...(frase ? [[frase, idioma] as Frase] : [])]);
+    const dicho = [...porIdiomas(ej.pregunta, idioma), ...(frase ? [[frase, idioma] as Frase] : [])];
+    hablar.callar();
+    if (lento) decirDespacio(dicho);
+    else hablar.decir(dicho);
   }, [ej, idioma, hablar]);
 
   useEffect(() => {
     escuchar();
-    return hablar.callar;
+    return () => {
+      hablar.callar();
+      detener();
+    };
   }, [escuchar, hablar]);
 
   useEffect(() => {
@@ -187,6 +194,7 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
   const alTecla = (e: KeyboardEvent) => {
     if (fin) return;
     if (e.key === ' ') escuchar();
+    else if (e.key === 'd' || e.key === 'D') escuchar(true);
     else if (e.key === 'ArrowRight' || e.key === 'PageDown') siguiente();
     else if (e.key === 'p' || e.key === 'P') pedirPista();
     else if (/^[1-9]$/.test(e.key) && !resuelto) elegir.current?.(Number(e.key) - 1);
@@ -226,9 +234,10 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
           </div>
         </div>
         <div className="rep__pregunta">
-          <button type="button" className="rep__oir" onClick={escuchar} aria-label="Escuchar la pregunta">
+          <button type="button" className="rep__oir" onClick={() => escuchar()} aria-label="Escuchar la pregunta">
             <Icono nombre="sonido" />
           </button>
+          <BotonDespacio clase="rep__oir rep__oir--tortuga" alTocar={() => escuchar(true)} />
           <h2>{ej.pregunta}</h2>
         </div>
         {ej.dibujos && (

@@ -1,6 +1,13 @@
 // Reproduce el audio de una palabra del paquete (voz nativa en inglés). Una sola voz a la vez:
 // tocar otra cosa corta la anterior. No guarda nada; solo suena.
+import { enPartes } from '../despacio';
+import { frase } from '../vozAparato';
 import { base } from './datos';
+
+/** Pausa entre pedazo y pedazo cuando se dice despacio. */
+const MS_PAUSA = 260;
+/** En inglés no se baja más: estirar la voz la distorsiona, y ahí lo que importa es la pronunciación. */
+const velocidadLenta = (idioma: string) => (idioma.startsWith('en') ? 0.88 : 0.75);
 
 let actual: HTMLAudioElement | null = null;
 let temporizador = 0;
@@ -17,14 +24,14 @@ export function detener() {
   }
 }
 
-/** Suena `veces` veces seguidas; `despacio` baja la velocidad (el tono se conserva). */
+/** Suena `veces` veces seguidas; `despacio` la baja apenas (el tono se conserva): más que eso distorsiona la grabación. */
 export function sonar(ruta: string | undefined, { veces = 1, despacio = false }: { veces?: number; despacio?: boolean } = {}) {
   detener();
   if (!ruta) return;
   // Cartillas sin audio grabado (matemáticas, español): "tts:es-CO:arriba" lo dice la voz del aparato.
   if (ruta.startsWith('tts:')) return hablar(ruta, veces, despacio);
   const audio = new Audio(base() + ruta);
-  audio.playbackRate = despacio ? 0.7 : 1;
+  audio.playbackRate = despacio ? 0.88 : 1;
   actual = audio;
   let faltan = veces;
   const una = () => {
@@ -53,9 +60,7 @@ export function sonarSeguido(rutas: string[]) {
     if (ruta.startsWith('tts:')) {
       if (!('speechSynthesis' in window)) return;
       const [, idioma, ...resto] = ruta.split(':');
-      const u = new SpeechSynthesisUtterance(resto.join(':'));
-      u.lang = idioma || 'es-CO';
-      u.rate = 0.9;
+      const u = frase(resto.join(':'), idioma || 'es-CO', 0.9);
       u.onend = sigue;
       window.speechSynthesis.speak(u);
     } else {
@@ -73,11 +78,10 @@ function hablar(ruta: string, veces: number, despacio: boolean) {
   if (!('speechSynthesis' in window)) return;
   const [, idioma, ...resto] = ruta.split(':');
   const texto = resto.join(':');
+  if (despacio) return porPartes(texto, idioma || 'es-CO');
   let faltan = veces;
   const una = () => {
-    const u = new SpeechSynthesisUtterance(texto);
-    u.lang = idioma || 'es-CO';
-    u.rate = despacio ? 0.7 : 0.9;
+    const u = frase(texto, idioma || 'es-CO', 0.9);
     u.onend = () => {
       faltan -= 1;
       if (faltan > 0) temporizador = window.setTimeout(una, 600);
@@ -85,4 +89,32 @@ function hablar(ruta: string, veces: number, despacio: boolean) {
     window.speechSynthesis.speak(u);
   };
   una();
+}
+
+/** Dice cada pedazo y espera un momento antes del siguiente. */
+function porPartes(texto: string, idioma: string, alTerminar?: () => void) {
+  const mio = turno;
+  const partes = enPartes(texto, idioma);
+  const paso = (k: number) => {
+    if (mio !== turno) return;
+    if (k >= partes.length) return alTerminar?.();
+    const u = frase(partes[k], idioma, velocidadLenta(idioma));
+    u.onend = () => {
+      if (mio === turno) temporizador = window.setTimeout(() => paso(k + 1), MS_PAUSA);
+    };
+    window.speechSynthesis.speak(u);
+  };
+  paso(0);
+}
+
+/** Dice despacio una o varias frases seguidas, cada una con su idioma. */
+export function decirDespacio(frases: [texto: string, idioma: string][]) {
+  detener();
+  if (!('speechSynthesis' in window)) return;
+  const mio = turno;
+  const paso = (k: number) => {
+    if (mio !== turno || !frases[k]) return;
+    porPartes(frases[k][0], frases[k][1], () => (temporizador = window.setTimeout(() => paso(k + 1), MS_PAUSA)));
+  };
+  paso(0);
 }

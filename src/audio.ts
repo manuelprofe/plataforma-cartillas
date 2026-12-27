@@ -1,6 +1,8 @@
 // Voz y efectos de sonido.
 // La voz viene grabada en el paquete de la cartilla; la síntesis del navegador queda de respaldo.
+import { mejorVoz } from './vozAparato';
 import { useSyncExternalStore } from 'react';
+import { cargarEfecto, precargarEfectos, tocarEfecto } from './efectosReales';
 import { AUDIO_BUM } from './pelotas';
 
 const CLAVE_SONIDO = 'pc_sonido_v1';
@@ -55,10 +57,21 @@ export function activarAudio() {
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();
+    if (!silenciado) {
+      void precargarEfectos(ctx);
+      void cargarBum(ctx);
+    }
   } catch {
     ctx = null;
   }
   if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+}
+
+/** Devuelve el contexto de audio compartido de la plataforma, activándolo si hace falta. */
+export function obtenerContextoAudio(): AudioContext | null {
+  if (!ctx) activarAudio();
+  else if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
+  return ctx;
 }
 
 function cargarBum(c: AudioContext): Promise<AudioBuffer | null> {
@@ -77,22 +90,6 @@ function cargarBum(c: AudioContext): Promise<AudioBuffer | null> {
       });
   }
   return bumCargando;
-}
-
-/** Respaldo ligero sintetizado por si bum.mp3 todavía está cargando en el primer rebote. */
-function bumSintetizado(c: AudioContext) {
-  const t = c.currentTime;
-  const osc = c.createOscillator();
-  const gan = c.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(165, t);
-  osc.frequency.exponentialRampToValueAtTime(55, t + 0.16);
-  gan.gain.setValueAtTime(0.0001, t);
-  gan.gain.exponentialRampToValueAtTime(0.24, t + 0.012);
-  gan.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-  osc.connect(gan).connect(c.destination);
-  osc.start(t);
-  osc.stop(t + 0.22);
 }
 
 /**
@@ -116,97 +113,66 @@ export function sonarBum() {
     fuente.start();
     return;
   }
+  // Si todavía está cargando la grabación real, la pide y no suena nada artificial.
   void cargarBum(c);
-  bumSintetizado(c);
-}
-
-function tono(frec: number, inicio: number, dur: number, tipo: OscillatorType = 'sine', vol = 0.14) {
-  if (!ctx || silenciado) return;
-  const osc = ctx.createOscillator();
-  const gan = ctx.createGain();
-  const t = ctx.currentTime + inicio;
-  osc.type = tipo;
-  osc.frequency.setValueAtTime(frec, t);
-  gan.gain.setValueAtTime(0.0001, t);
-  gan.gain.exponentialRampToValueAtTime(vol, t + 0.02);
-  gan.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  osc.connect(gan).connect(ctx.destination);
-  osc.start(t);
-  osc.stop(t + dur + 0.02);
 }
 
 export type Efecto = 'toque' | 'acierto' | 'intenta' | 'salto' | 'estrella' | 'fiesta' | 'girar' | 'volver' | 'pareja' | 'atrapar' | 'frasco';
 
 export function sonar(efecto: Efecto) {
   if (silenciado) return;
+  if (!ctx) activarAudio();
+  const c = ctx;
+  if (!c) return;
   switch (efecto) {
     case 'toque':
-      tono(520, 0, 0.08, 'triangle', 0.08);
+      tocarEfecto(c, 'madera', { volumen: 0.22, tono: 1.25 });
       break;
     case 'acierto':
-      tono(660, 0, 0.12, 'triangle');
-      tono(880, 0.1, 0.18, 'triangle');
+      tocarEfecto(c, 'cuatro-do', { tono: 1, volumen: 0.5, dura: 0.5 });
+      tocarEfecto(c, 'cuatro-do', { tono: 1.5, volumen: 0.5, dura: 0.5, retraso: 0.11 });
       break;
     case 'intenta':
-      tono(300, 0, 0.14, 'sine', 0.09);
-      tono(260, 0.1, 0.16, 'sine', 0.07);
+      // Suave y amable: nunca debe sonar a error ni a regaño.
+      tocarEfecto(c, 'madera', { tono: 0.75, volumen: 0.2 });
+      tocarEfecto(c, 'madera', { tono: 0.65, volumen: 0.2, retraso: 0.11 });
       break;
     case 'salto':
-      tono(420, 0, 0.1, 'sine', 0.07);
-      tono(560, 0.07, 0.1, 'sine', 0.06);
+      tocarEfecto(c, 'globo-inflar', { tono: 1.6, dura: 0.25, volumen: 0.3 });
       break;
     case 'estrella':
-      tono(988, 0, 0.1, 'triangle', 0.1);
-      tono(1319, 0.08, 0.2, 'triangle', 0.1);
+      tocarEfecto(c, 'calcomania', { volumen: 0.4 });
+      tocarEfecto(c, 'cuatro-do', { tono: 2, volumen: 0.4 });
       break;
     case 'fiesta':
-      [523, 659, 784, 1047].forEach((f, i) => tono(f, i * 0.11, 0.22, 'triangle'));
+      tocarEfecto(c, 'cuatro-rasgueo', { volumen: 0.5 });
+      tocarEfecto(c, 'celebran-1', { volumen: 0.5 });
       break;
     case 'girar':
-      tono(740, 0, 0.06, 'triangle', 0.06);
-      tono(980, 0.04, 0.06, 'triangle', 0.05);
+      tocarEfecto(c, 'crayola', { dura: 0.15, volumen: 0.3 });
       break;
     case 'volver':
       // Muy bajo: las cartas que vuelven no suenan a error.
-      tono(500, 0, 0.06, 'sine', 0.04);
+      tocarEfecto(c, 'crayola', { tono: 0.8, dura: 0.12, volumen: 0.12 });
       break;
     case 'pareja':
-      tono(660, 0, 0.1, 'triangle');
-      tono(880, 0.08, 0.1, 'triangle');
-      tono(1175, 0.16, 0.18, 'triangle', 0.09);
+      tocarEfecto(c, 'bloque-encaja');
+      tocarEfecto(c, 'cuatro-do', { tono: 1.5, retraso: 0.12 });
       break;
     case 'atrapar':
-      tono(880, 0, 0.08, 'triangle');
-      tono(1320, 0.06, 0.12, 'triangle', 0.08);
+      tocarEfecto(c, 'glup', { tono: 1.2 });
       break;
     case 'frasco':
-      tono(523, 0, 0.25, 'sine', 0.08);
-      tono(784, 0.05, 0.3, 'sine', 0.06);
+      tocarEfecto(c, 'gota');
       break;
   }
 }
 
 // ---------- Sonido de ambiente ----------
-// Por ahora se sintetiza en el dispositivo (no pesa nada). Cuando haya audio
-// definitivo, cada ambiente pasará a ser un archivo del paquete de la cartilla.
+// Grabaciones reales mezcladas a volumen bajito para acompañar sin estorbar la voz.
 
 let ambiente: { nivel: GainNode; parar: () => void } | null = null;
 const NIVEL_AMBIENTE = 0.9;
-
-function nota(salida: AudioNode, frec: number, inicio: number, dur: number, vol: number, hasta = frec) {
-  if (!ctx) return;
-  const osc = ctx.createOscillator();
-  const gan = ctx.createGain();
-  const t = ctx.currentTime + inicio;
-  osc.frequency.setValueAtTime(frec, t);
-  osc.frequency.linearRampToValueAtTime(hasta, t + dur);
-  gan.gain.setValueAtTime(0.0001, t);
-  gan.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.03, dur / 3));
-  gan.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  osc.connect(gan).connect(salida);
-  osc.start(t);
-  osc.stop(t + dur + 0.02);
-}
 
 /** Enciende el sonido de fondo de un territorio. Requiere que el audio ya esté activado. */
 export function iniciarAmbiente(tipo: 'bosque-noche') {
@@ -218,51 +184,63 @@ export function iniciarAmbiente(tipo: 'bosque-noche') {
   nivel.gain.exponentialRampToValueAtTime(NIVEL_AMBIENTE, c.currentTime + 2);
   nivel.connect(c.destination);
 
-  // Brisa: ruido filtrado que sube y baja despacio.
-  const muestras = c.sampleRate * 2;
-  const bufer = c.createBuffer(1, muestras, c.sampleRate);
-  const datos = bufer.getChannelData(0);
-  for (let i = 0; i < muestras; i++) datos[i] = Math.random() * 2 - 1;
-  const ruido = c.createBufferSource();
-  ruido.buffer = bufer;
-  ruido.loop = true;
-  const filtro = c.createBiquadFilter();
-  filtro.type = 'lowpass';
-  filtro.frequency.value = 420;
-  const brisa = c.createGain();
-  brisa.gain.value = 0.05;
-  const vaiven = c.createOscillator();
-  vaiven.frequency.value = 0.07;
-  const cuanto = c.createGain();
-  cuanto.gain.value = 0.03;
-  vaiven.connect(cuanto).connect(brisa.gain);
-  ruido.connect(filtro).connect(brisa).connect(nivel);
-  ruido.start();
-  vaiven.start();
+  let activo = true;
+  let fuenteViento: AudioBufferSourceNode | null = null;
 
-  // Grillos: ráfagas cortas y agudas. Búho: dos notas graves de vez en cuando.
-  const grillos = window.setInterval(() => {
-    if (c.state !== 'running' || Math.random() < 0.35) return;
-    const tono = 3900 + Math.random() * 700;
-    const pulsos = 3 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < pulsos; i++) nota(nivel, tono, i * 0.075, 0.05, 0.012);
-  }, 900);
-  const buho = window.setInterval(() => {
-    if (c.state !== 'running' || Math.random() < 0.4) return;
-    nota(nivel, 392, 0, 0.32, 0.03, 370);
-    nota(nivel, 392, 0.45, 0.6, 0.035, 330);
-  }, 13000);
+  // Viento muy bajo en bucle continuo.
+  void cargarEfecto(c, 'viento').then((bufer) => {
+    if (!activo || !bufer || c.state === 'closed') return;
+    try {
+      const fuente = c.createBufferSource();
+      fuente.buffer = bufer;
+      fuente.loop = true;
+      const ganViento = c.createGain();
+      ganViento.gain.value = 0.12;
+      fuente.connect(ganViento).connect(nivel);
+      fuente.start();
+      fuenteViento = fuente;
+    } catch {
+      // Si el contexto se cerró o falló, el ambiente queda en silencio.
+    }
+  });
+
+  // Gotas y pájaros de vez en cuando sobre el mismo bus de ambiente.
+  const gotas = window.setInterval(() => {
+    if (!activo || c.state !== 'running' || Math.random() < 0.45) return;
+    tocarEfecto(c, 'gota', {
+      volumen: 0.14 + Math.random() * 0.06,
+      tono: 0.85 + Math.random() * 0.3,
+      destino: nivel,
+    });
+  }, 4500);
+
+  const pajaros = window.setInterval(() => {
+    if (!activo || c.state !== 'running' || Math.random() < 0.4) return;
+    tocarEfecto(c, 'pajaros', {
+      volumen: 0.12 + Math.random() * 0.05,
+      tono: 0.9 + Math.random() * 0.15,
+      dura: 2.2,
+      destino: nivel,
+    });
+  }, 11000);
 
   ambiente = {
     nivel,
     parar: () => {
-      clearInterval(grillos);
-      clearInterval(buho);
+      activo = false;
+      clearInterval(gotas);
+      clearInterval(pajaros);
       nivel.gain.cancelScheduledValues(c.currentTime);
       nivel.gain.setTargetAtTime(0.0001, c.currentTime, 0.2);
       window.setTimeout(() => {
-        ruido.stop();
-        vaiven.stop();
+        if (fuenteViento) {
+          try {
+            fuenteViento.stop();
+          } catch {
+            // Ya se había detenido.
+          }
+          fuenteViento = null;
+        }
         nivel.disconnect();
       }, 900);
     },
@@ -415,7 +393,7 @@ function decirConNavegador(texto: string, idioma: string, turno: number, alTermi
   }
   const sint = window.speechSynthesis;
   const frase = new SpeechSynthesisUtterance(texto);
-  const vozNavegador = sint.getVoices().find((v) => v.lang.replace('_', '-').startsWith(idioma.slice(0, 2)));
+  const vozNavegador = mejorVoz(idioma);
   if (vozNavegador) frase.voice = vozNavegador;
   frase.lang = idioma;
   frase.rate = 0.82;

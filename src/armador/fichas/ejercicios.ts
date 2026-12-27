@@ -1,5 +1,6 @@
 // Ejercicios de texto del armador: comparar, descomponer, incógnitas, dobles y mitades, sílabas, mayúsculas y vocabulario.
 // Se dibujan con un solo pintor (pdf.ts) y salen del tema y del grado: el rango y la dificultad suben con el grado.
+import { silabas } from '../../silabas';
 import dibujosJson from './dibujos.json';
 import type { ContextoTema, FichaEjercicios, ItemEjercicio, OpcionesFicha } from './tipos';
 
@@ -14,11 +15,6 @@ const mezclar = <T,>(l: readonly T[], az: Azar): T[] => {
   return r;
 };
 
-// ---------------------------------------------------------------- Sílabas (español)
-const FUERTES = 'aeoáéóíúàèò';
-const esVocal = (c: string) => /[aeiouáéíóúü]/i.test(c);
-const INSEPARABLES = new Set(['pl', 'pr', 'bl', 'br', 'tr', 'dr', 'cl', 'cr', 'gl', 'gr', 'fl', 'fr', 'kl', 'kr', 'ch', 'll', 'rr', 'qu', 'gu']); // «qu» y «gu» con u muda no se separan: blo-ques
-
 /** El número más alto que nombra el título del tema («hasta 999», «hasta 9.999», «del 1 al 10»), o null. Solo el título:
  * los detalles del pensum citan otros números («de diez en diez hasta 100») que no son el rango de la ficha. */
 export function topeDelTema(contexto: ContextoTema): number | null {
@@ -27,54 +23,6 @@ export function topeDelTema(contexto: ContextoTema): number | null {
   if (!m) return null;
   const n = Number(m[1].replace(/\D/g, ''));
   return n >= 5 ? Math.min(9999, n) : null;
-}
-
-/** Separa en sílabas una palabra en español (reglas generales; sirve para las palabras del tema). */
-export function silabas(palabra: string): string[] {
-  const w = palabra.toLowerCase();
-  // Marca qué letras son vocales: la «u» de qu/gue/gui no cuenta; la «y» solo al final.
-  const voc = [...w].map((c, i) => {
-    if (c === 'u' && (w[i - 1] === 'q' || (w[i - 1] === 'g' && /[ei]/.test(w[i + 1] ?? '')))) return false;
-    if (c === 'y') return i === w.length - 1;
-    return esVocal(c);
-  });
-  // Núcleos: vocales juntas forman diptongo salvo hiato (fuerte+fuerte o débil acentuada).
-  const nucleos: [number, number][] = [];
-  let i = 0;
-  while (i < w.length) {
-    if (!voc[i]) { i++; continue; }
-    let j = i;
-    while (j + 1 < w.length && voc[j + 1]) {
-      const a = w[j], b = w[j + 1];
-      const aFuerte = FUERTES.includes(a) && !'íú'.includes(a);
-      const bFuerte = FUERTES.includes(b) && !'íú'.includes(b);
-      const hiato = (aFuerte && bFuerte) || 'íú'.includes(a) || 'íú'.includes(b);
-      if (hiato) break;
-      j++;
-    }
-    nucleos.push([i, j]);
-    i = j + 1;
-  }
-  if (nucleos.length <= 1) return [palabra];
-  const cortes: number[] = [];
-  for (let k = 0; k < nucleos.length - 1; k++) {
-    const fin = nucleos[k][1];
-    const ini = nucleos[k + 1][0];
-    const n = ini - fin - 1; // consonantes entre núcleos
-    if (n === 0) cortes.push(ini);
-    else if (n === 1) cortes.push(fin + 1);
-    else {
-      const ultimas = w.slice(ini - 2, ini);
-      if (n === 2) cortes.push(INSEPARABLES.has(ultimas) ? ini - 2 : fin + 2);
-      else if (n === 3) cortes.push(INSEPARABLES.has(ultimas) ? ini - 2 : fin + 3);
-      else cortes.push(fin + 3);
-    }
-  }
-  const partes: string[] = [];
-  let desde = 0;
-  for (const c of cortes) { partes.push(palabra.slice(desde, c)); desde = c; }
-  partes.push(palabra.slice(desde));
-  return partes;
 }
 
 // ---------------------------------------------------------------- Palabras del tema
@@ -400,3 +348,5 @@ export function generarEjercicios(
     conRecuadroDibujo: conRecuadroDibujo || undefined,
   };
 }
+
+export { silabas };

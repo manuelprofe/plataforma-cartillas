@@ -14,6 +14,7 @@ import { cargarCatalogo, MATERIAS, nombreCartilla, type EntradaCatalogo } from '
 import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
 import { detener, sonar, sonarSeguido } from '../materiales/sonido';
+import { BotonDespacio } from '../materiales/BotonDespacio';
 import { RepasoNino, RepasoTelon } from '../repaso/PantallasRepaso';
 import { useCabe } from '../repaso/useCabe';
 import { cargarRepaso, temasConRepaso, traerDibujos, type Explicacion } from '../repaso/datos';
@@ -617,10 +618,7 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
           <Icono nombre="sonido" />
           Otra vez
         </button>
-        <button type="button" className="deck__btn" onClick={() => oir(true)}>
-          <Icono nombre="despacio" />
-          Despacio
-        </button>
+        <BotonDespacio clase="deck__btn deck__btn--tortuga" alTocar={() => oir(true)} rotulo />
         <button type="button" className="deck__btn" onClick={() => pasar(1)} disabled={i === n - 1} aria-label="Siguiente">
           <Icono nombre="siguiente" />
         </button>

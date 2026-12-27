@@ -1,6 +1,7 @@
 // Voz y efectos de sonido.
 // La voz viene grabada en el paquete de la cartilla; la síntesis del navegador queda de respaldo.
 import { mejorVoz } from './vozAparato';
+import { traerGrabada } from './vozGrabada';
 import { useSyncExternalStore } from 'react';
 import { cargarEfecto, precargarEfectos, tocarEfecto } from './efectosReales';
 import { AUDIO_BUM } from './pelotas';
@@ -326,47 +327,35 @@ function pararGrabacion() {
   sonando = null;
 }
 
-/**
- * Dice un texto. `alTerminar` se llama cuando termina de sonar, solo si nada lo interrumpió
- * (si no hay voz disponible, se llama enseguida para no trancar el juego).
- */
-export function decir(texto: string, idioma: string, alTerminar?: () => void) {
-  const turno = ++turnoVoz;
-  pararGrabacion();
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  if (silenciado) {
-    if (alTerminar) window.setTimeout(() => turno === turnoVoz && alTerminar(), 0);
-    return;
-  }
-  // Pantallas a las que se llega sin pasar por "Jugar" (la de la familia): se intenta aquí.
-  if (!ctx) activarAudio();
-  const clave = texto.trim();
-  let base = voz?.base ?? '';
-  let archivo = voz?.indice[idioma.slice(0, 2)]?.[clave];
-  if (!archivo) {
-    archivo = vozUi?.[idioma.slice(0, 2)]?.[clave];
-    if (archivo) base = `${import.meta.env.BASE_URL}voz-ui/`;
-  }
-  const c = ctx;
+/** Decodifica y suena unos datos de audio en `c`; si no llegan a tiempo o fallan, corre `respaldo`. */
+function sonarDatos(
+  datosPromesa: Promise<ArrayBuffer | null>,
+  c: AudioContext,
+  turno: number,
+  respaldo: () => void,
+  alTerminar?: () => void,
+) {
   let resuelto = false;
-  const respaldo = () => {
+  const alFallar = () => {
     if (resuelto || turno !== turnoVoz) return;
     resuelto = true;
-    decirConNavegador(texto, idioma, turno, alTerminar);
-  };
-  if (!archivo || !c) {
     respaldo();
-    return;
-  }
-  const plazo = window.setTimeout(respaldo, MS_ESPERA_GRABACION);
-  Promise.all([grabacion(base + archivo), c.state === 'running' ? null : c.resume()])
+  };
+  const plazo = window.setTimeout(alFallar, MS_ESPERA_GRABACION);
+  // Se intenta reanudar en paralelo mientras llegan los datos para no perder el gesto del usuario.
+  const reanudar = c.state === 'running' ? null : c.resume().catch(() => undefined);
+  datosPromesa
+    .then((datos) => {
+      if (!datos) return Promise.reject(new Error('sin datos'));
+      return Promise.all([datos, reanudar]);
+    })
     // decodeAudioData se queda con los datos que recibe: se le pasa una copia.
     .then(([datos]) => c.decodeAudioData(datos.slice(0)))
     .then((bufer) => {
       clearTimeout(plazo);
       if (resuelto || turno !== turnoVoz) return;
       if (c.state !== 'running') {
-        respaldo();
+        alFallar();
         return;
       }
       resuelto = true;
@@ -382,8 +371,44 @@ export function decir(texto: string, idioma: string, alTerminar?: () => void) {
     })
     .catch(() => {
       clearTimeout(plazo);
-      respaldo();
+      alFallar();
     });
+}
+
+/**
+ * Dice un texto. `alTerminar` se llama cuando termina de sonar, solo si nada lo interrumpió
+ * (si no hay voz disponible, se llama enseguida para no trancar el juego).
+ */
+export function decir(texto: string, idioma: string, alTerminar?: () => void) {
+  const turno = ++turnoVoz;
+  pararGrabacion();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (silenciado) {
+    if (alTerminar) window.setTimeout(() => turno === turnoVoz && alTerminar(), 0);
+    return;
+  }
+  // Pantallas a las que se llega sin pasar por "Jugar" (la de la familia): se intenta aquí.
+  if (!ctx) activarAudio();
+  const c = ctx;
+  const respaldo = () => {
+    if (turno !== turnoVoz) return;
+    decirConNavegador(texto, idioma, turno, alTerminar);
+  };
+  if (!c) {
+    respaldo();
+    return;
+  }
+  const clave = texto.trim();
+  let base = voz?.base ?? '';
+  let archivo = voz?.indice[idioma.slice(0, 2)]?.[clave];
+  if (!archivo) {
+    archivo = vozUi?.[idioma.slice(0, 2)]?.[clave];
+    if (archivo) base = `${import.meta.env.BASE_URL}voz-ui/`;
+  }
+  const datosPromesa: Promise<ArrayBuffer | null> = archivo
+    ? grabacion(base + archivo)
+    : traerGrabada(texto, idioma).then((blob) => (blob ? blob.arrayBuffer() : null));
+  sonarDatos(datosPromesa, c, turno, respaldo, alTerminar);
 }
 
 function decirConNavegador(texto: string, idioma: string, turno: number, alTerminar?: () => void) {

@@ -17,6 +17,11 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+[[headers]]
+  for = "/voz-es/p/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # El manifiesto con su tipo propio, para que el celular ofrezca instalar la app.
 [[headers]]
   for = "/manifest.webmanifest"

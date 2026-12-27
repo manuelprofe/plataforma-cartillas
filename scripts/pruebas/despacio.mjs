@@ -10,8 +10,8 @@ const servidor = await servir();
 const navegador = await chromium.launch();
 
 /** La voz del aparato se cambia por una que solo anota lo que le piden, y termina enseguida. */
-async function abrir(ruta, ancho, alto) {
-  const p = await navegador.newPage({ viewport: { width: ancho, height: alto }, hasTouch: true });
+async function abrir(ruta, ancho, alto, conGrabadas = false) {
+  const p = await navegador.newPage({ viewport: { width: ancho, height: alto }, hasTouch: true, serviceWorkers: 'block' });
   p.on('pageerror', (e) => comprobar(false, `${ruta}: ${e.message}`));
   await p.addInitScript(() => {
     window.__dicho = [];
@@ -19,7 +19,11 @@ async function abrir(ruta, ancho, alto) {
     let va = 0;
     S.speak = (u) => { const n = va; window.__dicho.push([u.text, u.rate]); setTimeout(() => n === va && u.onend?.(new Event('end')), 30); };
     S.cancel = () => { va++; };
+    // Se cuenta desde el toque mismo: lo que venía sonando de antes no es respuesta a ese botón.
+    for (const e of ['click', 'keydown']) window.addEventListener(e, () => { window.__dicho = []; }, true);
   });
+  // Sin las voces grabadas en español se comprueba el respaldo; con ellas, que suenen en vez de la voz del aparato.
+  if (!conGrabadas) await p.route('**/voz-es/**', (r) => r.abort());
   await p.goto(new URL(ruta, URL_APP).href);
   return p;
 }
@@ -126,6 +130,41 @@ const ingles = async (conRed) => {
   } else comprobar(dicho.length > 0, 'inglés sin red: la dice la voz del aparato');
   await p.close();
 };
+// Español con la voz grabada de una profe: el altavoz la pone en vez de la voz del aparato, y la tortuga termina con ella.
+const grabadasEspanol = async () => {
+  const p = await abrir('/proyectar/oracion?cartilla=espanol-3', 390, 844, true);
+  await p.evaluate(() => {
+    const pone = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { if (this.src.startsWith('blob:')) { const a = { dura: 0 }; window.__blobs.push(a); this.addEventListener('ended', () => { a.dura = this.duration; }, { once: true }); } return pone.call(this); };
+    window.__blobs = [];
+  });
+  await p.locator('a.tarjeta-t', { hasText: 'Láminas' }).click();
+  await p.locator('.deck__btn--tortuga').waitFor();
+  await p.waitForTimeout(1500);
+  const probar = async (boton, ms) => {
+    await p.evaluate(() => { window.__blobs = []; });
+    const dicho = await oir(p, () => p.locator(boton).click(), ms);
+    return { dicho: dicho.map(([t]) => t), blobs: await p.evaluate(() => window.__blobs.map((b) => b.dura)) };
+  };
+  let conVoz = 0, vistas = 0, tortuga;
+  for (let k = 0; k < 8; k++) {
+    const palabra = await p.locator('.deck__palabra, .lamx__palabra').first().textContent({ timeout: 800 }).catch(() => '');
+    if (palabra) {
+      const n = await probar('.deck__btn--primario', 1700);
+      vistas += 1;
+      if (n.blobs.length && !n.dicho.includes(palabra)) conVoz += 1;
+      console.log('   grabada:', palabra, JSON.stringify(n));
+      if (!tortuga && n.blobs.length) tortuga = { palabra, ...(await probar('.deck__btn--tortuga', 4500)) };
+    }
+    const sigue = p.locator('.deck__btn[aria-label="Siguiente"]');
+    if (await sigue.isDisabled()) break;
+    await sigue.click();
+  }
+  console.log('   tortuga:', JSON.stringify(tortuga));
+  comprobar(vistas > 0 && conVoz === vistas, `español: ${conVoz} de ${vistas} palabras suenan con la voz grabada`);
+  comprobar(tortuga?.blobs.length === 1 && tortuga.blobs[0] > 0.3 && !tortuga.dicho.includes(tortuga.palabra), 'español: la tortuga dice las sílabas y termina con la palabra grabada');
+  await p.close();
+};
 // El repaso en inglés mezcla los dos idiomas en la pregunta: lo que va entre comillas se marca ahí.
 const repasoIngles = async () => {
   const p = await abrir('/proyectar/iguales/repaso?cartilla=ingles-5', 390, 844);
@@ -139,7 +178,7 @@ const repasoIngles = async () => {
   await p.screenshot({ path: `${CAPTURAS}/despacio-repaso-ingles-marca.png` });
   await p.close();
 };
-await Promise.all([repasoIngles(), espanol([1280, 720]), espanol([390, 844]), ingles(true), ingles(false)]);
+await Promise.all([repasoIngles(), grabadasEspanol(), espanol([1280, 720]), espanol([390, 844]), ingles(true), ingles(false)]);
 await navegador.close();
 servidor.kill?.();
 console.log(fallos.length ? `\nFallas: ${fallos.length}` : '\nDespacio: todo bien');

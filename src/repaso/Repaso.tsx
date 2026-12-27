@@ -8,7 +8,7 @@ import { Icono } from '../adultos/Icono';
 import { activarAudio, sonar as efecto } from '../audio';
 import { BotonDespacio } from '../materiales/BotonDespacio';
 import { PalabraQueSuena } from '../materiales/PalabraQueSuena';
-import { decirDespacio, detener, sonar as decir, sonarSeguido } from '../materiales/sonido';
+import { adelantar, decirDespacio, detener, sonar as decir, sonarSeguido } from '../materiales/sonido';
 import { mezclar } from '../juegos/mezclar';
 import { dibujosDe, porIdiomas, resumir, traerDibujos, type Ejercicio, type Frase, type Repaso as Datos, type ResultadoEjercicio, type ResultadoRepaso } from './datos';
 import { useCabe } from './useCabe';
@@ -35,6 +35,12 @@ const MARCAS: { nombre: string; Marca: Icon }[] = [
   { nombre: 'gota', Marca: Drop },
   { nombre: 'flor', Marca: Flower },
 ];
+
+/** Lo que se oye al llegar a un ejercicio. */
+const pregunta = (ej: Ejercicio, idioma: string): Frase[] => {
+  const frase = ej.oye ?? ('frase' in ej && ej.frase && !ej.mudaFrase ? ej.frase.replace('___', ', mmm, ') : '');
+  return [...porIdiomas(ej.pregunta, idioma), ...(frase ? [[frase, idioma] as Frase] : [])];
+};
 
 const completa = (ej: Ejercicio): string => {
   if (ej.mudo) return '';
@@ -126,12 +132,16 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
   const escuchar = useCallback((lento = false) => {
     if (!ej) return;
     activarAudio();
-    const frase = ej.oye ?? ('frase' in ej && ej.frase && !ej.mudaFrase ? ej.frase.replace('___', ', mmm, ') : '');
-    const dicho = [...porIdiomas(ej.pregunta, idioma), ...(frase ? [[frase, idioma] as Frase] : [])];
+    const dicho = pregunta(ej, idioma);
     hablar.callar();
     if (lento) decirDespacio(dicho);
     else hablar.decir(dicho);
   }, [ej, idioma, hablar]);
+
+  // Las voces de esta pregunta y de la que sigue se van trayendo.
+  useEffect(() => {
+    adelantar(cola.slice(i, i + 2).flatMap((e) => pregunta(e, idioma)).map(([t, l]) => `tts:${l}:${t}`));
+  }, [cola, i, idioma]);
 
   useEffect(() => {
     escuchar();

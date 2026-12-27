@@ -13,7 +13,7 @@ import { base, cargarIndice, cargarMaterial, cartillasGruposDocente, elegirCarti
 import { cargarCatalogo, MATERIAS, nombreCartilla, type EntradaCatalogo } from '../pensum/datos';
 import { Visual } from '../materiales/Material';
 import { resaltar, useCancion } from '../materiales/Cancion';
-import { detener, sonar, sonarSeguido } from '../materiales/sonido';
+import { adelantar, detener, sonar, sonarSeguido } from '../materiales/sonido';
 import { BotonDespacio } from '../materiales/BotonDespacio';
 import { PalabraQueSuena } from '../materiales/PalabraQueSuena';
 import { RepasoNino, RepasoTelon } from '../repaso/PantallasRepaso';
@@ -471,6 +471,16 @@ function LaminaExplicada({ p, x, oir }: { p: Palabra; x: Explicacion; oir: () =>
   );
 }
 
+/** Lo que dice una pantalla, en orden. */
+function vocesDe(d: ReturnType<typeof diapositivas>[number]): string[] {
+  if (d.k === 'palabra' && d.x) {
+    const idioma = d.p.audio?.startsWith('tts:es') ? 'es-CO' : 'en-US';
+    return [d.p.audio ?? `tts:${idioma}:${d.p.palabra}`, `tts:es-CO:${d.x.que}`, `tts:${idioma}:${d.x.ejemplo.replace(/[[\]]/g, '')}`];
+  }
+  const audio = d.k === 'palabra' ? d.p.audio : d.k === 'item' || d.k === 'consigna' ? d.audio : undefined;
+  return audio ? [audio] : [];
+}
+
 function Pantallas({ material, palabras, titulo, sub, menu }: { material: Material; palabras?: Record<string, Explicacion>; titulo: string; sub: string; menu: string }) {
   const slides = useMemo(() => diapositivas(material, palabras), [material, palabras]);
   const [i, setI] = useState(0);
@@ -482,10 +492,8 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
   const oir = useCallback(
     (lento: boolean) => {
       if (!d) return;
-      if (d.k === 'palabra' && d.x && !lento) {
-        const idioma = d.p.audio?.startsWith('tts:es') ? 'es-CO' : 'en-US';
-        sonarSeguido([d.p.audio ?? `tts:${idioma}:${d.p.palabra}`, `tts:es-CO:${d.x.que}`, `tts:${idioma}:${d.x.ejemplo.replace(/[[\]]/g, '')}`]);
-      } else if (d.k === 'palabra') sonar(d.p.audio, { despacio: lento });
+      if (d.k === 'palabra' && d.x && !lento) sonarSeguido(vocesDe(d));
+      else if (d.k === 'palabra') sonar(d.p.audio, { despacio: lento });
       else if (d.k === 'item') sonar(d.audio, { veces: 2, despacio: lento });
       else if (d.k === 'consigna') sonar(d.audio, { despacio: lento });
     },
@@ -495,6 +503,8 @@ function Pantallas({ material, palabras, titulo, sub, menu }: { material: Materi
   useEffect(() => {
     setVisto(null);
     oir(false);
+    // La que sigue se va trayendo mientras miran esta.
+    adelantar(slides.slice(i, i + 3).flatMap(vocesDe));
     return detener;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i]);

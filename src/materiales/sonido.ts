@@ -3,6 +3,7 @@
 import { claveVoz } from '../claveVoz';
 import { enPartes } from '../despacio';
 import { frase } from '../vozAparato';
+import { adelantarGrabadas, traerGrabada } from '../vozGrabada';
 import { base } from './datos';
 import { lugares, marcaEn, marcar } from './marca';
 import lentas from './vozLenta.json';
@@ -18,8 +19,15 @@ const tiemposLentos = lentas.tiempos as Record<string, number[][]>;
 type Lenta = { clave: string; veces: number; texto: string };
 
 let actual: HTMLAudioElement | null = null;
+let urlActual: string | null = null;
 let temporizador = 0;
 let turno = 0;
+
+function soltarUrlActual() {
+  if (!urlActual) return;
+  URL.revokeObjectURL(urlActual);
+  urlActual = null;
+}
 
 export function detener() {
   turno += 1;
@@ -28,9 +36,12 @@ export function detener() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (actual) {
     actual.onended = null;
+    actual.onerror = null;
+    actual.onplaying = null;
     actual.pause();
     actual = null;
   }
+  soltarUrlActual();
 }
 
 /** Suena `veces` veces seguidas; `despacio` la baja apenas (el tono se conserva): más que eso distorsiona la grabación. */
@@ -68,6 +79,63 @@ function sonarRuta(ruta: string, veces: number, despacio: boolean) {
   una();
 }
 
+/** Suena un Blob `veces` veces y libera su URL al terminar, fallar o ser interrumpido. */
+function sonarBlob(blob: Blob, veces: number, mio: number, siFalla: () => void, alTerminar?: () => void) {
+  if (mio !== turno) return;
+  soltarUrlActual();
+  const url = URL.createObjectURL(blob);
+  const audio = new Audio(url);
+  actual = audio;
+  urlActual = url;
+  let faltan = veces;
+  let cerrado = false;
+  const liberar = () => {
+    if (cerrado) return;
+    cerrado = true;
+    audio.onended = null;
+    audio.onerror = null;
+    if (actual === audio) actual = null;
+    if (urlActual === url) urlActual = null;
+    URL.revokeObjectURL(url);
+  };
+  const fallar = () => {
+    if (cerrado) return;
+    liberar();
+    if (mio === turno) siFalla();
+  };
+  const una = () => {
+    if (mio !== turno) {
+      liberar();
+      return;
+    }
+    audio.currentTime = 0;
+    audio.play().catch(fallar);
+  };
+  audio.onerror = fallar;
+  audio.onended = () => {
+    if (mio !== turno) {
+      liberar();
+      return;
+    }
+    faltan -= 1;
+    if (faltan > 0) {
+      temporizador = window.setTimeout(una, 600);
+    } else {
+      liberar();
+      alTerminar?.();
+    }
+  };
+  una();
+}
+
+/** Trae desde ya lo que sonará pronto, para que la voz grabada salga con el toque y no después. */
+export function adelantar(rutas: (string | undefined)[]) {
+  adelantarGrabadas(rutas.filter((r): r is string => !!r?.startsWith('tts:')).map((r) => {
+    const [, idioma, ...resto] = r.split(':');
+    return [resto.join(':'), idioma || 'es-CO'];
+  }));
+}
+
 /** Dice una tras otra; si algo la interrumpe, no sigue con la que faltaba. */
 export function sonarSeguido(rutas: string[]) {
   detener();
@@ -79,11 +147,21 @@ export function sonarSeguido(rutas: string[]) {
       if (mio === turno) temporizador = window.setTimeout(() => paso(k + 1), 250);
     };
     if (ruta.startsWith('tts:')) {
-      if (!('speechSynthesis' in window)) return;
-      const [, idioma, ...resto] = ruta.split(':');
-      const u = frase(resto.join(':'), idioma || 'es-CO', 0.9);
-      u.onend = sigue;
-      window.speechSynthesis.speak(u);
+      const [, idiomaCrudo, ...resto] = ruta.split(':');
+      const idioma = idiomaCrudo || 'es-CO';
+      const texto = resto.join(':');
+      const conAparato = () => {
+        if (mio !== turno) return;
+        if (!('speechSynthesis' in window)) return sigue();
+        const u = frase(texto, idioma, 0.9);
+        u.onend = sigue;
+        window.speechSynthesis.speak(u);
+      };
+      void traerGrabada(texto, idioma).then((blob) => {
+        if (mio !== turno) return;
+        if (blob) sonarBlob(blob, 1, mio, conAparato, sigue);
+        else conAparato();
+      });
     } else {
       const audio = new Audio(base() + ruta);
       actual = audio;
@@ -94,16 +172,29 @@ export function sonarSeguido(rutas: string[]) {
   paso(0);
 }
 
-/** Dice con la voz del aparato un texto escrito como "tts:<idioma>:<texto>". Sin voz, no suena. */
+/** Dice un texto "tts:<idioma>:<texto>": primero con grabación, si la hay; si no, con la voz del aparato. */
 function hablar(ruta: string, veces: number, despacio: boolean) {
-  if (!('speechSynthesis' in window)) return;
-  const [, idioma, ...resto] = ruta.split(':');
+  const [, idiomaCrudo, ...resto] = ruta.split(':');
+  const idioma = idiomaCrudo || 'es-CO';
   const texto = resto.join(':');
-  if (despacio) return porPartes(texto, idioma || 'es-CO');
+  if (despacio) return porPartes(texto, idioma);
+  const mio = turno;
+  const conAparato = () => hablarConAparato(texto, idioma, veces, mio);
+  void traerGrabada(texto, idioma).then((blob) => {
+    if (mio !== turno) return;
+    if (blob) sonarBlob(blob, veces, mio, conAparato);
+    else conAparato();
+  });
+}
+
+function hablarConAparato(texto: string, idioma: string, veces: number, mio: number) {
+  if (mio !== turno || !('speechSynthesis' in window)) return;
   let faltan = veces;
   const una = () => {
-    const u = frase(texto, idioma || 'es-CO', 0.9);
+    if (mio !== turno) return;
+    const u = frase(texto, idioma, 0.9);
     u.onend = () => {
+      if (mio !== turno) return;
       faltan -= 1;
       if (faltan > 0) temporizador = window.setTimeout(una, 600);
     };
@@ -166,18 +257,39 @@ function porPartes(texto: string, idioma: string, alTerminar?: () => void) {
   const mio = turno;
   const partes = enPartes(texto, idioma);
   const donde = lugares(texto, partes);
+  const tieneCompletaFinal = partes.length > 1 && partes[partes.length - 1] === texto.trim();
+  // Se adelanta mientras suenan las sílabas para que la palabra completa salga sin pausa extra.
+  if (tieneCompletaFinal) adelantarGrabadas([[texto, idioma]]);
   const paso = (k: number) => {
     if (mio !== turno) return;
     if (k >= partes.length) {
       marcar(null);
       return alTerminar?.();
     }
-    marcar({ texto, desde: donde[k][0], hasta: donde[k][1] });
-    const u = frase(partes[k], idioma, velocidadLenta(idioma));
-    u.onend = () => {
+    const sigue = () => {
       if (mio === turno) temporizador = window.setTimeout(() => paso(k + 1), MS_PAUSA);
     };
-    window.speechSynthesis.speak(u);
+    const conAparato = () => {
+      if (mio !== turno) return;
+      if (!('speechSynthesis' in window)) return paso(k + 1);
+      marcar({ texto, desde: donde[k][0], hasta: donde[k][1] });
+      const u = frase(partes[k], idioma, velocidadLenta(idioma));
+      u.onend = sigue;
+      window.speechSynthesis.speak(u);
+    };
+    if (tieneCompletaFinal && k === partes.length - 1) {
+      void traerGrabada(texto, idioma).then((blob) => {
+        if (mio !== turno) return;
+        if (blob) {
+          marcar({ texto, desde: donde[k][0], hasta: donde[k][1] });
+          sonarBlob(blob, 1, mio, conAparato, sigue);
+        } else {
+          conAparato();
+        }
+      });
+      return;
+    }
+    conAparato();
   };
   paso(0);
 }
@@ -192,7 +304,7 @@ export function decirDespacio(frases: [texto: string, idioma: string][]) {
     const sigue = () => {
       temporizador = window.setTimeout(() => paso(k + 1), MS_PAUSA);
     };
-    const conAparato = () => ('speechSynthesis' in window ? porPartes(texto, idioma, sigue) : sigue());
+    const conAparato = () => porPartes(texto, idioma, sigue);
     const lenta = lentaDe(texto, idioma);
     if (lenta) sonarLenta(lenta, conAparato, sigue);
     else conAparato();

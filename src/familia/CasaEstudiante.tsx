@@ -268,26 +268,31 @@ export function CasaEstudiante({
     decir(saludoRegreso.frase, idioma);
   }, [seccion, tareasCargadas, tareaCelebrada, activo, primeraPendiente?.id, saludoRegreso.frase, idioma]);
 
+  const esInvitado = activo === INVITADO;
+  const usarEjemploCalcomanias = esInvitado && progreso.registro.length === 0;
+
   const totalCalcomanias = useMemo(() => {
-    if (progreso.registro.length > 0) return progreso.estrellas;
+    if (!usarEjemploCalcomanias) return progreso.estrellas;
     return Object.values(CALCOMANIAS_EJEMPLO).reduce((acc, n) => acc + (n ?? 0), 0);
-  }, [progreso.estrellas, progreso.registro.length]);
+  }, [usarEjemploCalcomanias, progreso.estrellas]);
 
   const hayCalcomaniaNueva = useMemo(() => {
-    const usarEjemplo = progreso.registro.length === 0;
     const actuales: ConteoCalcomanias = {};
     for (const c of CONDUCTAS_CASA) {
-      actuales[c] = usarEjemplo
+      actuales[c] = usarEjemploCalcomanias
         ? (CALCOMANIAS_EJEMPLO[c] ?? 0)
         : progreso.registro.filter((e) => e.conducta === c).length;
     }
     const vistas = leerCalcomaniasVistas(activo);
-    return detectarCalcomaniasNuevas(actuales, vistas, usarEjemplo).length > 0;
+    return detectarCalcomaniasNuevas(actuales, vistas, usarEjemploCalcomanias).length > 0;
     // versionTareas también se incrementa al volver desde Mis logros para refrescar el estado visto.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activo, progreso.registro, versionTareas]);
+  }, [activo, progreso.registro, usarEjemploCalcomanias, versionTareas]);
 
-  const datosMiDiaEjemplo = useMemo(() => crearMiDiaEjemplo(cartilla.id), [cartilla.id]);
+  const datosMiDiaEjemplo = useMemo(
+    () => (esInvitado ? crearMiDiaEjemplo(cartilla.id) : undefined),
+    [esInvitado, cartilla.id],
+  );
 
   const cambiarNino = (id: string) => {
     activarAudio();

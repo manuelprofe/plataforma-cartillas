@@ -568,11 +568,23 @@ try {
       await p.waitForSelector('h1:has-text("Hoy")');
       const textoHoySinGrupo = await p.locator('main').innerText();
       const btnPrimerGrupo = p.locator('main a:has-text("Cree su primer grupo"), main button:has-text("Cree su primer grupo")').first();
+      const pasosSinGrupo = [
+        'Cree su grupo',
+        'Agregue a sus niños y marque las autorizaciones',
+        'Imprima las tarjetas',
+        'Prepare su primera clase',
+      ];
+      const sinBuscadorSinGrupo = (await p.locator('.hoy-buscador').count()) === 0;
       const veComoEmpezar =
         textoHoySinGrupo.includes('Cree su primer grupo') &&
         textoHoySinGrupo.includes('Cómo empezar') &&
+        pasosSinGrupo.every((paso) => textoHoySinGrupo.includes(paso)) &&
+        sinBuscadorSinGrupo &&
         (await btnPrimerGrupo.isVisible());
-      comprobar(veComoEmpezar, `${tam} paso 1: al entrar sin grupos ve cómo empezar y el botón para crear grupo`);
+      comprobar(
+        veComoEmpezar,
+        `${tam} paso 1 (punto 4): al entrar sin grupos ve los 4 pasos para empezar, sin buscador y con el botón para crear grupo`,
+      );
       await revisarPantalla(p, `${tam} paso 1 (Hoy sin grupos)`, errores);
 
       await btnPrimerGrupo.click();
@@ -628,6 +640,27 @@ try {
       toques[1] += 1;
 
       await p.waitForFunction(() => document.querySelectorAll('.nino').length === 3, null, { timeout: 10000 });
+
+      // Punto 1 (autorización) y punto 2 (aviso de PIN sin imprimir) en la pantalla del grupo.
+      const textoGrupoAntes = (await p.locator('main').innerText()).replace(/\s+/g, ' ');
+      const avisosFilaAntes = await p.locator('.nino .meta--aviso').allInnerTexts();
+      const textoPanelCodigo = (await p.locator('.panel:has-text("Código del grupo")').innerText()).replace(/\s+/g, ' ');
+      const sinBotonMarcarTodas =
+        (await p.locator('button:has-text("Marcar todas"), button:has-text("Autorizar todos")').count()) === 0;
+      comprobar(
+        textoGrupoAntes.includes('3 niños no pueden entrar todavía. Marque su autorización cuando la familia la firme.') &&
+          avisosFilaAntes.length === 3 &&
+          avisosFilaAntes.every((t) => t.trim() === 'No puede entrar: falta la autorización') &&
+          textoPanelCodigo.includes('3 niños no pueden entrar todavía con este código: falta la autorización.') &&
+          sinBotonMarcarTodas,
+        `${tam} paso 1 (punto 1): avisa arriba, en cada fila y junto al código que falta la autorización, sin botón masivo`,
+      );
+      comprobar(
+        textoGrupoAntes.includes('Imprima hoy las tarjetas: el PIN no se vuelve a mostrar.') &&
+          (await p.locator('main a:has-text("Imprimir tarjetas")').first().isVisible()),
+        `${tam} paso 1 (punto 2): muestra el aviso de imprimir hoy las tarjetas con su botón`,
+      );
+
       // Autorización de Sara para que pueda aparecer con el código del grupo en el paso 6.
       const casillaSara = p.locator('input[aria-label="Autorización recibida de Sara"]');
       if (await casillaSara.count()) {
@@ -635,6 +668,22 @@ try {
         toques[1] += 1;
         await p.waitForSelector('.nino:has-text("Sara"):has-text("Autorización:")', { timeout: 5000 }).catch(() => {});
       }
+
+      // Botón que filtra a los niños sin autorización (quedan Ana y Leo).
+      const btnFiltrarSinAut = p.locator('button:has-text("Ver sin autorización (2)")').first();
+      comprobar(await btnFiltrarSinAut.isVisible(), `${tam} paso 1 (punto 1): botón para filtrar a los 2 niños sin autorización`);
+      await btnFiltrarSinAut.click();
+      await p.waitForFunction(() => document.querySelectorAll('.nino').length === 2, null, { timeout: 5000 });
+      const apodosFiltrados = await p.$$eval('.nino__apodo', (els) => els.map((e) => (e.textContent ?? '').trim()));
+      comprobar(
+        apodosFiltrados.length === 2 &&
+          apodosFiltrados.includes('Ana') &&
+          apodosFiltrados.includes('Leo') &&
+          !apodosFiltrados.includes('Sara'),
+        `${tam} paso 1 (punto 1): el filtro deja solo a los niños sin autorización (${apodosFiltrados.join(', ')})`,
+      );
+      await p.locator('button:has-text("Ver todos")').first().click();
+      await p.waitForFunction(() => document.querySelectorAll('.nino').length === 3, null, { timeout: 5000 });
 
       const apodosEnLista = await p.$$eval('.nino__apodo', (els) => els.map((e) => (e.textContent ?? '').trim()));
       comprobar(
@@ -678,8 +727,33 @@ try {
           barraOcultaImpreso,
         `${tam} paso 2 (${toques[2]} toques): ve las 3 tarjetas con código y PIN listo para imprimir (tarjetas=${totalTarjetas}, pinImpreso=${pinVisibleImpreso})`,
       );
+      comprobar(
+        textoTarjetas.includes('Imprima hoy las tarjetas: el PIN no se vuelve a mostrar.') &&
+          textoTarjetas.includes('2 niños no pueden entrar todavía: falta la autorización') &&
+          textoTarjetas.includes('Ana') &&
+          textoTarjetas.includes('Leo'),
+        `${tam} paso 2 (puntos 1 y 2): la hoja de tarjetas avisa que imprima hoy y quiénes no pueden entrar por falta de autorización`,
+      );
       await revisarPantalla(p, `${tam} paso 2 (tarjetas)`, errores);
       await foto(p, '2', ancho);
+
+      // Al recargar sin haber impreso, no hay PIN guardados y la hoja explica cómo poner un PIN nuevo.
+      await p.reload();
+      await p.waitForSelector('h1:has-text("Tarjetas de entrada")', { timeout: 10000 });
+      await esperarListo(p);
+      const tarjetasTrasRecarga = await p.locator('.tarjeta').count();
+      const textoTrasRecarga = (await p.locator('main').innerText()).replace(/\s+/g, ' ');
+      comprobar(
+        tarjetasTrasRecarga === 0 &&
+          textoTrasRecarga.includes('PIN nuevo') &&
+          textoTrasRecarga.includes('Generar PIN nuevos para 3 niños') &&
+          textoTrasRecarga.includes('Cambiar PIN') &&
+          textoTrasRecarga.includes('2 niños no pueden entrar todavía: falta la autorización'),
+        `${tam} paso 2 (punto 2): al recargar sin imprimir no guarda los PIN y explica cómo poner uno nuevo`,
+      );
+      await p.locator('button:has-text("Generar PIN nuevos para 3 niños")').first().click();
+      await p.locator('button:has-text("Sí, generar")').first().click();
+      await p.waitForFunction(() => document.querySelectorAll('.tarjeta').length === 3, null, { timeout: 10000 });
 
       // ================================================================ Paso 3
       // En Preparar abre una ficha del tema y se ve la hoja lista para imprimir.
@@ -774,7 +848,7 @@ try {
 
       const textoProyeccion = (await p.locator('body').innerText()).replace(/\s+/g, ' ').trim();
       const sinDatosPrivados =
-        !textoProyeccion.includes('Falta la autorización') && !textoProyeccion.includes('Bitácora privada');
+        !textoProyeccion.toLowerCase().includes('falta la autorización') && !textoProyeccion.includes('Bitácora privada');
       comprobar(
         textoProyeccion.length > 20 && sinDatosPrivados,
         `${tam} paso 4: proyecta sin datos privados (${ruta(p)})`,
@@ -828,6 +902,21 @@ try {
       await p.waitForFunction(() => /^\/docente\/grupos\/[^/]+\/tareas$/.test(location.pathname), null, { timeout: 10000 });
       await p.waitForSelector('#dejar-tarea', { timeout: 10000 });
       await esperarListo(p);
+
+      // Punto 5: texto claro en Tareas, sin «mochila» ni «camino» y con distinción entre repaso y juego.
+      await p.waitForSelector('button.tarea-chip:has-text("Juego de la cartilla")', { timeout: 10000 });
+      const textoFormRepaso = (await p.locator('#dejar-tarea').innerText()).replace(/\s+/g, ' ');
+      await p.locator('button.tarea-chip:has-text("Juego de la cartilla")').first().click();
+      const textoFormJuego = (await p.locator('#dejar-tarea').innerText()).replace(/\s+/g, ' ');
+      comprobar(
+        textoFormRepaso.includes('Repaso de un tema: preguntas cortas') &&
+          textoFormRepaso.includes('Juego de la cartilla: un juego del tema') &&
+          textoFormJuego.includes('Al entrar, los niños de 3B verán esta tarea y podrán jugarla de una vez.') &&
+          !/mochila|camino/i.test(textoFormRepaso) &&
+          !/mochila|camino/i.test(textoFormJuego),
+        `${tam} paso 5 (punto 5): distingue repaso y juego, usa el texto claro para el juego y no dice mochila ni camino`,
+      );
+      await p.locator('button.tarea-chip:has-text("Repaso de un tema")').first().click();
 
       let tituloTareaCreada = '';
       // Espera a que carguen las opciones de repaso o pasa a «Juego de la cartilla».
@@ -900,7 +989,11 @@ try {
         await pNino.goto(url(`/t/${codigoGrupo}`));
         await pNino.waitForSelector('.nino--caras', { timeout: 25000 });
         const caraSara = pNino.locator('.cara:has-text("Sara")').first();
-        comprobar(await caraSara.isVisible(), `${tam} paso 6: con el código ${codigoGrupo} aparece la cara de Sara`);
+        const totalCaras = await pNino.locator('.cara').count();
+        comprobar(
+          totalCaras === 1 && (await caraSara.isVisible()),
+          `${tam} paso 6 (punto 1): con el código ${codigoGrupo} solo aparece Sara (autorizada), no los niños sin autorización`,
+        );
         await caraSara.click();
         toques[6] += 1;
 
@@ -911,6 +1004,46 @@ try {
         await pNino.waitForSelector('.casa', { timeout: 20000 });
         await pNino.waitForSelector('.casa__tarjeta--jugar', { timeout: 15000 });
         await pNino.waitForSelector('.casa__tarea-dia, .casa__tarjeta--tareas .casa__tarjeta-sello', { timeout: 10000 }).catch(() => {});
+
+        // Punto 3: niña con tarjeta y sin actividades ve 0 calcomanías, sin «¡Nueva!», ni ejemplos en Mis logros ni Mi día.
+        const textoTarjetaLogros = (await pNino.locator('.casa__tarjeta--logros').innerText()).replace(/\s+/g, ' ');
+        const selloLogros = (await pNino.locator('.casa__tarjeta--logros .casa__tarjeta-sello').innerText()).trim();
+        const textoCasaNino = (await pNino.locator('.casa').innerText()).replace(/\s+/g, ' ');
+        comprobar(
+          selloLogros === '0' &&
+            !textoTarjetaLogros.includes('¡Nueva!') &&
+            !textoCasaNino.includes('muestra de cuadernos') &&
+            !textoCasaNino.includes('1.° A'),
+          `${tam} paso 6 (punto 3): Sara ve 0 calcomanías, sin «¡Nueva!» y sin datos de ejemplo en su casa`,
+        );
+
+        await pNino.locator('.casa__tarjeta--logros').click();
+        await pNino.waitForSelector('.logros__calcomanias', { timeout: 10000 });
+        const textoLogros = (await pNino.locator('.casa').innerText()).replace(/\s+/g, ' ');
+        const fiestaCount = await pNino.locator('.logros__fiesta').count();
+        const tagsNuevaCount = await pNino.locator('.logros__calco-nueva-tag').count();
+        const cuentasCalco = await pNino.locator('.logros__calco-cuenta').allInnerTexts();
+        comprobar(
+          textoLogros.includes('Llevas 0 calcomanías') &&
+            fiestaCount === 0 &&
+            tagsNuevaCount === 0 &&
+            cuentasCalco.length > 0 &&
+            cuentasCalco.every((x) => x.trim() === '0'),
+          `${tam} paso 6 (punto 3): en «Mis logros» Sara ve 0 calcomanías y sin «¡Nueva!» ni fiesta`,
+        );
+        await pNino.locator('.casa__barra button:has-text("Casa")').first().click();
+        await pNino.waitForSelector('.casa__tarjeta--jugar', { timeout: 10000 });
+
+        await pNino.locator('.casa__puerta-familia').click();
+        await pNino.waitForSelector('.zfamilia', { timeout: 10000 });
+        await pNino.waitForTimeout(400);
+        const textoMiDiaFamilia = (await pNino.locator('.zfamilia').innerText()).replace(/\s+/g, ' ');
+        comprobar(
+          !textoMiDiaFamilia.includes('muestra de cuadernos') && !textoMiDiaFamilia.includes('1.° A'),
+          `${tam} paso 6 (punto 3): en «Mi día» de Sara no salen horarios ni novedades de ejemplo`,
+        );
+        await pNino.locator('.zfamilia__volver').first().click();
+        await pNino.waitForSelector('.casa__tarjeta--jugar', { timeout: 10000 });
 
         let veSuTarea = (await pNino.locator('.casa').innerText())
           .toLowerCase()
@@ -987,6 +1120,17 @@ try {
       );
       await revisarPantalla(p, `${tam} paso 7 (asistencia)`, errores);
       await foto(p, '7', ancho);
+
+      const navHoy7 = p.locator('nav a[href="/docente"]:visible').first();
+      if (await navHoy7.isVisible().catch(() => false)) {
+        await navHoy7.click();
+        await p.waitForSelector('h1:has-text("Hoy")', { timeout: 10000 });
+        await esperarListo(p);
+        comprobar(
+          await p.locator('.hoy-buscador').isVisible(),
+          `${tam} paso 7 (punto 4): cuando ya hay un grupo, el buscador sí aparece en Hoy`,
+        );
+      }
 
       const totalToques = Object.values(toques).reduce((acc, n) => acc + n, 0);
       comprobar(

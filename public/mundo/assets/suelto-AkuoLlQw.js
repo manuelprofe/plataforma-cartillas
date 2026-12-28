@@ -1,1 +1,0 @@
-import{a as e}from"./particulas-q63Wj0iw.js";function t(){let t=e({rumbo:()=>0,alto:()=>0}),n=-126;return t.uniforms.uCurva.value.forEach((e,t)=>e.set(0,0,-(n+t*4),0)),t.uniforms.uCurva0.value=n,t}export{t};

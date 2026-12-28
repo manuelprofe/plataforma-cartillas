@@ -287,12 +287,20 @@ function gruposTemas(temas: { id: string; unidad?: string; nombre: string; terri
   return [...mapa.entries()];
 }
 
+type FamiliaFicha = 'hoja' | 'guia' | 'evaluacion';
+
+/** Lee el tipo de material pedido en la dirección (?familia=hoja|guia|evaluacion). */
+function familiaDesdeUrl(): FamiliaFicha | null {
+  const valor = new URLSearchParams(location.search).get('familia');
+  return valor === 'hoja' || valor === 'guia' || valor === 'evaluacion' ? valor : null;
+}
+
 export function ArmadorFichas() {
   useTitulo('Armar una ficha');
   const cartilla = usePensumElegido(cartillaMateriales());
   const carga = useCarga<PaqueteCartillaFichas>(() => cargarPaqueteFichas(cartilla), `fichas-paquete-${cartilla}`);
 
-  const [familia, setFamilia] = useState<'hoja' | 'guia' | 'evaluacion'>('hoja');
+  const [familia, setFamilia] = useState<FamiliaFicha>(() => familiaDesdeUrl() ?? 'hoja');
   const [pestanaMovil, setPestanaMovil] = useState<'opciones' | 'previa'>('opciones');
   const [pasoActivo, setPasoActivo] = useState<1 | 2 | 3>(1);
   const [tipoEnFoco, setTipoEnFoco] = useState<TipoFichaId | null>(null);
@@ -349,6 +357,27 @@ export function ArmadorFichas() {
   const [descargandoPdf, setDescargandoPdf] = useState(false);
   const [preparandoImpresion, setPreparandoImpresion] = useState(false);
   const [aviso, setAviso] = useState('');
+
+  // Si el docente cambia entre Ficha y Evaluación desde «Crear» estando ya en el armador, sincroniza el parámetro ?familia=.
+  useEffect(() => {
+    const sincronizar = () => {
+      const pedida = familiaDesdeUrl();
+      if (!pedida) return;
+      setFamilia(pedida);
+      setAviso('');
+      if (pedida === 'guia') setPaginaGuia(0);
+      if (pedida === 'evaluacion') {
+        setVistaEval('A');
+        setPaginaEval(1);
+      }
+    };
+    window.addEventListener('pc-ruta', sincronizar);
+    window.addEventListener('popstate', sincronizar);
+    return () => {
+      window.removeEventListener('pc-ruta', sincronizar);
+      window.removeEventListener('popstate', sincronizar);
+    };
+  }, []);
 
   // Al cambiar de cartilla, se selecciona automáticamente su primera unidad (o el tema pendiente) y su primer tipo.
   const cartillaPrevia = useRef(cartilla);

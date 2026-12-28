@@ -103,7 +103,7 @@ try {
     }
     await p.screenshot({ path: `${CAPTURAS}/bib-${ancho}-doc.png` });
 
-    await ir('/docente');
+    await ir('/docente/planear'); // En Hoy no hay barra en celular: los cuadros ya llevan a los mismos sitios.
     const tabs = (await p.locator('nav.pestanas a:visible').allInnerTexts()).map((t) => t.trim()).join(',');
     comprobar(tabs === (ancho < 1024 ? 'Hoy,Planear,Preparar,Clase,Revisar' : 'Hoy,Planear,Preparar,Clase,Revisar,Mi grupo,Más'), `${ancho}: los mismos sitios en el menú (${tabs})`);
     comprobar(errores.length === 0, `${ancho}: sin errores (${errores.join(' | ')})`);

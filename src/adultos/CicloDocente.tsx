@@ -1,14 +1,16 @@
 // Los pasos del docente (pedido de Manuel, 27 dic): Planear, Preparar, Dar clase y Revisar, y lo que quedó
 // pendiente vuelve a Planear. Planear vive en Materiales.tsx y Dar clase es PanelHoy con vista «clase».
+import { useEffect, useState, type MouseEvent } from 'react';
 import './ciclo.css';
 import './hoy.css';
-import { abrirFichasConTema } from '../armador/fichas/ruta';
+import { CARTILLA_PREDETERMINADA } from '../cartillas';
 import { cargarIndice, elegirCartillaMateriales, type EntradaTema } from '../materiales/datos';
 import { navegar } from '../navegacion';
 import { useRefuerzosAbiertosGrupo } from './apoyoEscolar';
 import { Boton, Enlace, Panel, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
 import { Cuadro, Cuadros, ElegirGrupo, Titulo } from './Cuadros';
+import { alCerrarSesion } from './cuenta';
 import { cargarGrupos, cargarNinos, cartillaDeGrupo, hoyCo, type GrupoDoc } from './docente';
 import { gradoANumero, soloTransicion, useMapaMultigrado } from './gradosGrupo';
 import { useGrupoElegido, usarCartilla } from './grupoElegido';
@@ -34,22 +36,235 @@ function SinGrupos() {
 
 // ---------------------------------------------------------------- Preparar
 
+const LLAVE_PREPARAR_SIN_GRUPO = 'pc_docente_preparar_sin_grupo_v1';
+
+const GRADOS_PREPARAR = [
+  { valor: '0', etiqueta: 'Transición' },
+  { valor: '1', etiqueta: '1.°' },
+  { valor: '2', etiqueta: '2.°' },
+  { valor: '3', etiqueta: '3.°' },
+  { valor: '4', etiqueta: '4.°' },
+  { valor: '5', etiqueta: '5.°' },
+] as const;
+
+const MATERIAS_PREPARAR = [
+  { clave: 'matematicas', nombre: 'Matemáticas' },
+  { clave: 'espanol', nombre: 'Español' },
+  { clave: 'ingles', nombre: 'Inglés' },
+  { clave: 'artistica', nombre: 'Artística' },
+] as const;
+
+type GradoPreparar = (typeof GRADOS_PREPARAR)[number]['valor'];
+type MateriaPreparar = (typeof MATERIAS_PREPARAR)[number]['clave'];
+interface EleccionPreparar {
+  grado: GradoPreparar;
+  materia: MateriaPreparar;
+}
+
+const ELECCION_INICIAL: EleccionPreparar = (() => {
+  const [m, g] = CARTILLA_PREDETERMINADA.split('-');
+  return {
+    materia: MATERIAS_PREPARAR.some((x) => x.clave === m) ? (m as MateriaPreparar) : 'ingles',
+    grado: GRADOS_PREPARAR.some((x) => x.valor === g) ? (g as GradoPreparar) : '3',
+  };
+})();
+
+function parsearCartillaPreparar(id?: string | null): EleccionPreparar | null {
+  if (!id) return null;
+  const [m, g] = id.split('-');
+  if (!MATERIAS_PREPARAR.some((x) => x.clave === m) || !GRADOS_PREPARAR.some((x) => x.valor === g)) return null;
+  return { materia: m as MateriaPreparar, grado: g as GradoPreparar };
+}
+
+function leerEleccionPreparar(): EleccionPreparar {
+  try {
+    return parsearCartillaPreparar(sessionStorage.getItem(LLAVE_PREPARAR_SIN_GRUPO)) ?? ELECCION_INICIAL;
+  } catch {
+    return ELECCION_INICIAL;
+  }
+}
+
+function guardarEleccionPreparar(e: EleccionPreparar) {
+  try {
+    sessionStorage.setItem(LLAVE_PREPARAR_SIN_GRUPO, `${e.materia}-${e.grado}`);
+  } catch {
+    // Sin almacenamiento vale mientras dure la pestaña.
+  }
+}
+
+alCerrarSesion(() => {
+  try {
+    sessionStorage.removeItem(LLAVE_PREPARAR_SIN_GRUPO);
+  } catch {
+    // Nada que borrar.
+  }
+});
+
+interface TemaPreparar {
+  id: string;
+  nombre: string;
+  unidad?: string;
+  cartilla: string;
+  proxima: unknown;
+}
+
+/** Tarjeta del tema activo y los seis cuadros de Preparar; se comparte con y sin grupo. */
+function ContenidoPreparar({
+  c,
+  tema,
+  esElegido,
+  rutaTarea,
+}: {
+  c: TemaPreparar;
+  tema?: EntradaTema;
+  esElegido: boolean;
+  rutaTarea: string;
+}) {
+  const abrir = (tipo: string) => {
+    const m = tema?.materiales.find((x) => x.tipo === tipo);
+    usarCartilla(c.cartilla);
+    navegar(m ? rutaMaterial(c.id, m.id) : `/docente/temas/${encodeURIComponent(c.id)}`);
+  };
+  const alCambiarTema = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    usarCartilla(c.cartilla);
+    navegar('/docente/planear');
+  };
+  return (
+    <>
+      <a href="/docente/planear" className="ciclo-tema" onClick={alCambiarTema}>
+        <span className="ciclo-tema__texto">
+          <span className="meta">{esElegido ? 'Tema elegido' : c.proxima ? 'Su próxima clase' : 'Tema sugerido'}</span>
+          <strong>{c.nombre}</strong>
+        </span>
+        <span className="ciclo-tema__cambiar">
+          Cambiar
+          <Icono nombre="siguiente" tam={20} />
+        </span>
+      </a>
+      <Cuadros nombre="Preparar la clase" seis>
+        <Cuadro
+          icono="planear"
+          titulo="Guía"
+          alTocar={() => {
+            usarCartilla(c.cartilla);
+            navegar(`/docente/planear/${encodeURIComponent(c.id)}`);
+          }}
+        />
+        <Cuadro icono="cartillas" titulo="Láminas" alTocar={() => abrir('laminas')} />
+        <Cuadro icono="imprimir" titulo="Fichas" alTocar={() => abrir('ficha')} />
+        <Cuadro icono="juegos" titulo="Juegos" ruta="/docente/juegos" />
+        <Cuadro icono="meta" titulo="Evaluación" alTocar={() => abrir('prueba')} />
+        <Cuadro icono="mochila" titulo="Tarea" ruta={rutaTarea} />
+      </Cuadros>
+    </>
+  );
+}
+
 /** Todo lo de un tema en seis cuadros: ya viene hecho y se abre con un toque. Desde Planear llega con su tema puesto. */
 export function Preparar({ cartilla, temaId }: { cartilla?: string; temaId?: string }) {
   useTitulo('Preparar');
-  const grupos = useCarga(cargarGrupos, 'grupos');
+  // Si falla la red al pedir los grupos, se comporta como sin grupo para no bloquear la preparación.
+  const grupos = useCarga(() => cargarGrupos().catch(() => [] as GrupoDoc[]), 'grupos-preparar');
   const grupo = useGrupoElegido(grupos.datos ?? []);
+  const [eleccion, setEleccion] = useState<EleccionPreparar>(() => parsearCartillaPreparar(cartilla) ?? leerEleccionPreparar());
+  const [temaUrl, setTemaUrl] = useState<string | undefined>(temaId);
+
+  useEffect(() => {
+    const desdeUrl = parsearCartillaPreparar(cartilla);
+    if (desdeUrl) {
+      setEleccion(desdeUrl);
+      guardarEleccionPreparar(desdeUrl);
+    }
+    setTemaUrl(temaId);
+  }, [cartilla, temaId]);
+
+  const elegirSinGrupo = (grado: GradoPreparar, materia: MateriaPreparar) => {
+    const siguiente: EleccionPreparar = { grado, materia };
+    setEleccion(siguiente);
+    setTemaUrl(undefined);
+    guardarEleccionPreparar(siguiente);
+  };
+
   const clase = useCarga(() => (grupo ? proximaDelGrupo(grupo) : Promise.resolve(null)), `preparar-${grupo?.id ?? 'ninguno'}`);
-  const cartillaTema = cartilla ?? (grupo ? cartillaDeGrupo(grupo) : undefined);
-  const indice = useCarga(() => (cartillaTema ? cargarIndice(cartillaTema) : Promise.resolve(null)), `preparar-indice-${cartillaTema ?? 'ninguno'}`);
-  const elegido = temaId ? indice.datos?.temas.find((t) => t.id === temaId) : undefined;
+  const cartillaSinGrupo = `${eleccion.materia}-${eleccion.grado}`;
+  const cartillaTema = grupo ? (cartilla ?? cartillaDeGrupo(grupo)) : cartillaSinGrupo;
+  const indice = useCarga(
+    () => (cartillaTema ? cargarIndice(cartillaTema).catch(() => null) : Promise.resolve(null)),
+    `preparar-indice-${cartillaTema ?? 'ninguno'}`,
+  );
+  const elegido = temaUrl ? indice.datos?.temas.find((t) => t.id === temaUrl) : undefined;
   return (
     <>
       <Titulo titulo="Preparar" />
       <Cargado carga={grupos}>
         {(lista) =>
           !grupo ? (
-            <SinGrupos />
+            <>
+              <section className="preparar-selector" aria-label="Elegir grado y materia">
+                <div className="preparar-selector__fila">
+                  <span className="preparar-selector__etiqueta">Grado</span>
+                  <div className="ciclo-grupos" role="group" aria-label="Grado">
+                    {GRADOS_PREPARAR.map((g) => (
+                      <button
+                        key={g.valor}
+                        type="button"
+                        className="hoy-chip"
+                        aria-pressed={eleccion.grado === g.valor}
+                        onClick={() => elegirSinGrupo(g.valor, eleccion.materia)}
+                      >
+                        {g.etiqueta}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="preparar-selector__fila">
+                  <span className="preparar-selector__etiqueta">Materia</span>
+                  <div className="ciclo-grupos" role="group" aria-label="Materia">
+                    {MATERIAS_PREPARAR.map((m) => (
+                      <button
+                        key={m.clave}
+                        type="button"
+                        className="hoy-chip"
+                        aria-pressed={eleccion.materia === m.clave}
+                        onClick={() => elegirSinGrupo(eleccion.grado, m.clave)}
+                      >
+                        {m.nombre}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+              <Cargado carga={indice}>
+                {(datosIndice) => {
+                  const primero = elegido ?? datosIndice?.temas[0];
+                  if (!primero) {
+                    return (
+                      <Vacio
+                        titulo="Este grado aún no tiene temas"
+                        texto="Elija otro grado o materia para ver sus materiales."
+                      />
+                    );
+                  }
+                  const c: TemaPreparar = {
+                    id: primero.id,
+                    nombre: primero.nombre,
+                    unidad: primero.unidad,
+                    cartilla: datosIndice?.cartilla || cartillaSinGrupo,
+                    proxima: null,
+                  };
+                  return (
+                    <ContenidoPreparar
+                      c={c}
+                      tema={primero}
+                      esElegido={Boolean(elegido)}
+                      rutaTarea="/docente/grupos"
+                    />
+                  );
+                }}
+              </Cargado>
+            </>
           ) : (
             <>
               <ElegirGrupo grupos={lista} actual={grupo} />
@@ -58,47 +273,13 @@ export function Preparar({ cartilla, temaId }: { cartilla?: string; temaId?: str
                   const c = elegido && cartillaTema ? { id: elegido.id, nombre: elegido.nombre, unidad: elegido.unidad, cartilla: cartillaTema, proxima: null } : sigue;
                   const tema = c && c.cartilla === cartillaTema ? indice.datos?.temas.find((t) => t.id === c.id) : undefined;
                   if (!c) return <Vacio titulo="Este grado aún no tiene temas" texto="Elija otro grupo para ver sus materiales." />;
-                  const abrir = (tipo: string) => {
-                    const m = tema?.materiales.find((x) => x.tipo === tipo);
-                    usarCartilla(c.cartilla);
-                    navegar(m ? rutaMaterial(c.id, m.id) : `/docente/temas/${encodeURIComponent(c.id)}`);
-                  };
                   return (
-                    <>
-                      <Enlace ruta="/docente/planear" className="ciclo-tema">
-                        <span className="ciclo-tema__texto">
-                          <span className="meta">{elegido ? 'Tema elegido' : c.proxima ? 'Su próxima clase' : 'Tema sugerido'}</span>
-                          <strong>{c.nombre}</strong>
-                        </span>
-                        <span className="ciclo-tema__cambiar">
-                          Cambiar
-                          <Icono nombre="siguiente" tam={20} />
-                        </span>
-                      </Enlace>
-                      <Cuadros nombre="Preparar la clase" seis>
-                        <Cuadro
-                          icono="planear"
-                          titulo="Guía"
-                          alTocar={() => {
-                            usarCartilla(c.cartilla);
-                            navegar(`/docente/planear/${encodeURIComponent(c.id)}`);
-                          }}
-                        />
-                        <Cuadro icono="cartillas" titulo="Láminas" alTocar={() => abrir('laminas')} />
-                        <Cuadro icono="imprimir" titulo="Fichas" alTocar={() => abrir('ficha')} />
-                        <Cuadro icono="juegos" titulo="Juegos" ruta="/docente/juegos" />
-                        <Cuadro icono="meta" titulo="Evaluación" alTocar={() => abrir('prueba')} />
-                        <Cuadro icono="mochila" titulo="Tarea" ruta={rutaGrupo(grupo.id, '/tareas')} />
-                      </Cuadros>
-                      <div className="ciclo-fila">
-                        <Boton icono="imprimir" onClick={() => abrirFichasConTema(c.cartilla, c.unidad ?? '')}>
-                          Armar ficha
-                        </Boton>
-                        <Boton icono="juegos" ruta="/docente/juegos/armar">
-                          Armar juego
-                        </Boton>
-                      </div>
-                    </>
+                    <ContenidoPreparar
+                      c={c}
+                      tema={tema}
+                      esElegido={Boolean(elegido)}
+                      rutaTarea={rutaGrupo(grupo.id, '/tareas')}
+                    />
                   );
                 }}
               </Cargado>

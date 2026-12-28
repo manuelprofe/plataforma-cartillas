@@ -120,7 +120,7 @@ async function llegada() {
   const { p, errores } = await abrir(390, 844, antes.periodo, antes.hechas);
   await enMapa(p, antes.mapa);
   await p.evaluate((l) => window.motor.goToBuilding(l, true), antes.lugar);
-  await p.getByRole('button', { name: /^Jugar / }).first().click();
+  // Al llegar a un lugar con una sola misión, se abre sola.
   const completar = () => {
     const raiz = document.getElementById('root');
     const cola = [raiz[Object.keys(raiz).find((k) => k.startsWith('__reactContainer'))].stateNode.current];

@@ -1,6 +1,6 @@
 // Pantallas de la familia: "Mi día" y "Buzón de familias" (ficha docs/fichas/mi-dia-y-buzon.md).
 // Se cargan bajo demanda desde Familia.tsx para no sumar peso a la portada del niño.
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { SpeakerHigh, WifiSlash } from '@phosphor-icons/react';
 import './miDia.css';
 import { activarAudio, callar, decir, sonar } from '../audio';
@@ -100,6 +100,7 @@ export function VistaMiDiaBuzon({
   datosEjemplo,
   ocultarAvisoOffline = false,
   modoNino = false,
+  entre,
 }: {
   vista: 'mi-dia' | 'buzon';
   estudianteId: string;
@@ -112,6 +113,8 @@ export function VistaMiDiaBuzon({
   ocultarAvisoOffline?: boolean;
   /** Cuando se abre desde la Casa del niño: usa tono infantil y oculta acciones de adultos. */
   modoNino?: boolean;
+  /** Lo que va justo debajo del uniforme (en la familia, las tareas). */
+  entre?: ReactNode;
 }) {
   const sinTarjeta = estudianteId === INVITADO;
   const conexion = useEstadoConexion(estudianteId);
@@ -190,7 +193,7 @@ export function VistaMiDiaBuzon({
           });
           return;
         }
-        if (datosEjemplo) {
+        if (datosEjemplo && (sinTarjeta || !hayNube)) {
           setEstado({
             cargando: false,
             datos: datosEjemplo,
@@ -257,6 +260,7 @@ export function VistaMiDiaBuzon({
         error={estado.error}
         titulos={titulos}
         modoNino={modoNino}
+        entre={entre}
         alReintentar={() => setVersion((v) => v + 1)}
         alMarcarLeida={(id) =>
           alActualizarDatos((d) => ({
@@ -321,6 +325,7 @@ function MiDiaFamilia({
   error,
   titulos,
   modoNino = false,
+  entre,
   alReintentar,
   alMarcarLeida,
 }: {
@@ -334,6 +339,7 @@ function MiDiaFamilia({
   error: string;
   titulos: Record<string, string>;
   modoNino?: boolean;
+  entre?: ReactNode;
   alReintentar: () => void;
   alMarcarLeida: (id: string) => void;
 }) {
@@ -558,6 +564,8 @@ function MiDiaFamilia({
             )}
           </div>
 
+          {entre}
+
           {datos.temas.length > 0 && (
             <div className="fmidia__tarjeta">
               <h2>{modoNino ? 'Lo que vemos en clase' : 'Temas de clase'}</h2>
@@ -673,6 +681,7 @@ function MiDiaFamilia({
           </div>
         </>
       ) : null}
+      {!datos && entre}
     </section>
   );
 }

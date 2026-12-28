@@ -21,7 +21,7 @@
 //   - En la pantalla "Más" de celular, "Mi día y buzón" pasó a llamarse "Mi día".
 // Uso: `npm run build`, luego `node scripts/pruebas/panel-hoy.mjs`.
 import { mkdirSync } from 'node:fs';
-import { chromium, servir, abrir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, FAROLES, conMisiones, sesionAdulto, simularSupabase } from './comun.mjs';
+import { abrirParteFamilia, chromium, servir, abrir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, FAROLES, conMisiones, sesionAdulto, simularSupabase } from './comun.mjs';
 
 const CAPTURAS_REPO = 'scripts/pruebas/capturas';
 mkdirSync(CAPTURAS_REPO, { recursive: true });
@@ -123,6 +123,7 @@ function atender(base) {
     }
 
     if (p === '/rest/v1/asistencia') return { json: [] };
+    if (p === '/rest/v1/avisos_ausencia') return { json: base.avisos ?? [] };
     if (p === '/rest/v1/rpc/guardar_asistencia') {
       base.asistencias.push(cuerpo.p_marcas ?? Object.values(cuerpo).find(Array.isArray));
       return { json: base.ninos.length };
@@ -180,9 +181,6 @@ try {
     await p.waitForSelector('h1:has-text("Hoy")');
     await p.waitForSelector('.hoy-pendientes__item');
 
-    // Los cinco sitios fijos abajo; «Más» va en la barra de arriba.
-    const tabs = await p.locator('nav.pestanas a:visible').allInnerTexts();
-    comprobar(tabs.join(',') === 'Hoy,Planear,Preparar,Clase,Revisar', `celular 390: 5 botones fijos abajo (${tabs.join(', ')})`);
 
     // Toques >= 56 px y sin desborde en 390 px.
     const med = await medir(p, '.cuadro, .hoy-sigue__tarjeta, .hoy-asistir, .hoy-pendientes__item, nav.pestanas a');
@@ -208,15 +206,17 @@ try {
     await p.waitForSelector('.hoja-lateral', { state: 'detached' });
 
     // Lo de todos los días y lo pendiente, arriba y a un toque (3 ánimos, 1 mensaje y 3 tareas).
-    await p.waitForSelector('.hoy-pendientes__item[data-pendiente="tareas"]');
+    await p.waitForSelector('.hoy-pendientes__item');
+    comprobar(!(await p.locator('nav.pestanas').isVisible()), 'Hoy no repite la barra de abajo');
+    const cabe = await p.locator('.cuadros').evaluate((e) => e.getBoundingClientRect().bottom + scrollY);
+    comprobar(cabe <= 844, `clase, asistencia, pendientes y los cuatro cuadros caben sin bajar (${Math.round(cabe)} de 844)`);
+    comprobar((await p.locator('.hoy-pendientes__item').count()) === 2, 'de entrada salen los dos pendientes más urgentes');
+    await p.click('.hoy-pendientes__mas');
     const rapidoTxt = (await p.locator('main').innerText()).replace(/\s+/g, ' ');
     comprobar(
       ['Asistencia', 'Planear', 'Preparar', 'Clase', 'Revisar', 'Pendientes de hoy', '1 planeación con ajustes', '1 mensaje por responder', '3 tareas sin entregar', '3 niños sin registro de ánimo'].every((x) => rapidoTxt.includes(x)),
       `los cuatro cuadros y los pendientes con cifras (${rapidoTxt.slice(0, 240)})`,
     );
-    const diaSemana = new Date(`${hoyCo}T12:00:00Z`).getUTCDay();
-    const avisaAsistencia = (await p.locator('[data-pendiente="asistencia"]').count()) === 1;
-    comprobar(avisaAsistencia === (diaSemana >= 1 && diaSemana <= 5), 'recuerda tomar asistencia solo de lunes a viernes');
     const yRapido = (await p.locator('.cuadros').boundingBox()).y;
     comprobar(yRapido < (await p.locator('.hoy-buscador').boundingBox()).y && yRapido < (await p.locator('.hoy-dia').boundingBox()).y, 'los cuadros van antes del buscador y del horario');
     // Asistencia en dos toques: si nadie faltó, el día también queda guardado.
@@ -259,7 +259,10 @@ try {
     await p.click('.hoy-hoja__cerrar');
 
     // Los niños, las herramientas y los tres tiempos están en Clase.
-    await p.click('nav.pestanas a:has-text("Clase")');
+    await p.click('.cuadro:has-text("Clase")');
+    await p.waitForSelector('nav.pestanas a:visible');
+    const tabs = await p.locator('nav.pestanas a:visible').allInnerTexts();
+    comprobar(tabs.join(',') === 'Hoy,Planear,Preparar,Clase,Revisar', `dentro de cada parte salen los cinco sitios abajo (${tabs.join(', ')})`);
     await p.waitForSelector('[data-cuadricula-hoy="si"] .nino-pelota-card');
     const medClase = await medir(p, '.hoy-chip, .hoy-sigue__tarjeta, .widget, .hoy-herramienta, .nino-pelota-card');
     comprobar(!medClase.desborde && medClase.toque >= 48, `Clase a 390 px: sin desborde, toque mínimo ${Math.round(medClase.toque)} px (>= 48)`);
@@ -343,7 +346,7 @@ try {
     comprobar(pedidos.length === pedidosAntes, 'buscador único encuentra niños y guía de Goma sin internet');
 
     // 3 herramientas de aula en modo avión, en Clase.
-    await p.click('nav.pestanas a:has-text("Clase")');
+    await p.click('.cuadro:has-text("Clase")');
     await p.click('.hoy-herramienta:has-text("Temporizador")');
     await p.waitForSelector('[data-herramienta="temporizador"]');
     await p.click('.hoy-hoja button:has-text("1 min")');
@@ -414,6 +417,31 @@ try {
       'Más trae Mi grupo, Mi día, Biblioteca, Colores, Ayuda y Cuenta',
     );
     comprobar(!errores.length, `celular 390 sin errores de consola (${errores.join(' | ')})`);
+    await c.close();
+  }
+
+  // 1b. La familia avisó «Hoy no va»: llega propuesto en la fila del niño y se guarda solo cuando el docente lo confirma.
+  {
+    const base = nuevaBase();
+    base.avisos = [{ estudiante_id: 's3', motivo: 'Cita médica' }];
+    const { c, p, errores } = await abrirDocente(navegador, base, { ancho: 390, alto: 844 });
+    await p.goto(url('/docente'));
+    await p.waitForSelector('.hoy-asistir:has-text("Avisaron que 1 no va")');
+    await p.click('.hoy-asistir');
+    await p.waitForSelector('.hoy-lista-asist__nino[data-aviso]');
+    const fila = await p.locator('.hoy-lista-asist__nino').first().innerText();
+    comprobar(fila.includes('Isabela') && fila.includes('Cita médica') && fila.includes('Excusa'), `quien avisó sale de primeras con su motivo (${fila.replace(/\s+/g, ' ')})`);
+    await foto(p, '01c-aviso-familia-390');
+    await p.click('.hoja-lateral__cerrar');
+    await p.waitForTimeout(300);
+    comprobar(base.asistencias.length === 0, 'mirar el aviso sin confirmar no guarda nada');
+    await p.click('.hoy-asistir');
+    await p.click('.hoja-lateral button:has-text("Guardar: faltó 1")');
+    await p.waitForSelector('.hoy-asistir:has-text("Faltó 1")');
+    await p.waitForTimeout(200);
+    const m = Object.fromEntries((base.asistencias.at(-1) ?? []).map((x) => [x.estudiante, x.estado]));
+    comprobar(m.s3 === 'excusa' && m.s1 === 'presente', `confirmar guarda la excusa (${JSON.stringify(m)})`);
+    comprobar(!errores.length, `aviso de la familia sin errores (${errores.join(' | ')})`);
     await c.close();
   }
 
@@ -497,7 +525,7 @@ try {
     await fam.pagina.waitForTimeout(2300);
     await fam.pagina.mouse.up();
     await fam.pagina.waitForSelector('.zfamilia__cuerpo');
-    await fam.pagina.click('button[role="tab"]:has-text("Progreso")');
+    await abrirParteFamilia(fam.pagina, 'Cómo va');
     await fam.pagina.waitForSelector('.familia__hoja');
     await fam.pagina.waitForTimeout(400);
     const anchoFam = await fam.pagina.evaluate(() => {

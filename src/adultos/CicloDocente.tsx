@@ -34,13 +34,15 @@ function SinGrupos() {
 
 // ---------------------------------------------------------------- Preparar
 
-/** Todo lo de un tema en seis cuadros: ya viene hecho y se abre con un toque. */
-export function Preparar() {
+/** Todo lo de un tema en seis cuadros: ya viene hecho y se abre con un toque. Desde Planear llega con su tema puesto. */
+export function Preparar({ cartilla, temaId }: { cartilla?: string; temaId?: string }) {
   useTitulo('Preparar');
   const grupos = useCarga(cargarGrupos, 'grupos');
   const grupo = useGrupoElegido(grupos.datos ?? []);
   const clase = useCarga(() => (grupo ? proximaDelGrupo(grupo) : Promise.resolve(null)), `preparar-${grupo?.id ?? 'ninguno'}`);
-  const indice = useCarga(() => (grupo ? cargarIndice(cartillaDeGrupo(grupo)) : Promise.resolve(null)), `preparar-indice-${grupo?.id ?? 'ninguno'}`);
+  const cartillaTema = cartilla ?? (grupo ? cartillaDeGrupo(grupo) : undefined);
+  const indice = useCarga(() => (cartillaTema ? cargarIndice(cartillaTema) : Promise.resolve(null)), `preparar-indice-${cartillaTema ?? 'ninguno'}`);
+  const elegido = temaId ? indice.datos?.temas.find((t) => t.id === temaId) : undefined;
   return (
     <>
       <Titulo titulo="Preparar" />
@@ -52,8 +54,9 @@ export function Preparar() {
             <>
               <ElegirGrupo grupos={lista} actual={grupo} />
               <Cargado carga={clase}>
-                {(c) => {
-                  const tema = c && c.cartilla === cartillaDeGrupo(grupo) ? indice.datos?.temas.find((t) => t.id === c.id) : undefined;
+                {(sigue) => {
+                  const c = elegido && cartillaTema ? { id: elegido.id, nombre: elegido.nombre, unidad: elegido.unidad, cartilla: cartillaTema, proxima: null } : sigue;
+                  const tema = c && c.cartilla === cartillaTema ? indice.datos?.temas.find((t) => t.id === c.id) : undefined;
                   if (!c) return <Vacio titulo="Este grado aún no tiene temas" texto="Elija otro grupo para ver sus materiales." />;
                   const abrir = (tipo: string) => {
                     const m = tema?.materiales.find((x) => x.tipo === tipo);
@@ -64,7 +67,7 @@ export function Preparar() {
                     <>
                       <Enlace ruta="/docente/planear" className="ciclo-tema">
                         <span className="ciclo-tema__texto">
-                          <span className="meta">{c.proxima ? 'Su próxima clase' : 'Tema sugerido'}</span>
+                          <span className="meta">{elegido ? 'Tema elegido' : c.proxima ? 'Su próxima clase' : 'Tema sugerido'}</span>
                           <strong>{c.nombre}</strong>
                         </span>
                         <span className="ciclo-tema__cambiar">

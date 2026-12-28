@@ -3,7 +3,7 @@
 // que abre la zona "Para la familia" en "Mi semana", a 390 px y 1280 px, sin errores,
 // sin desborde y sin Supabase en la primera carga.
 // Uso: `npm run build`, luego `node scripts/pruebas/casa-familia.mjs`.
-import { chromium, servir, URL_APP, CAPTURAS } from './comun.mjs';
+import { abrirParteFamilia, chromium, servir, URL_APP, CAPTURAS } from './comun.mjs';
 
 const servidor = await servir();
 const navegador = await chromium.launch();
@@ -32,7 +32,7 @@ try {
     await p.goto(URL_APP);
     await p.waitForSelector('.acceso--estudiante');
     comprobar(!pedidos.some((u) => /supabase|datosFamilia/.test(u)), `${ancho}: la primera carga no trae Supabase`);
-    comprobar((await p.locator('.acceso__titulo').allTextContents()).join() === 'Estudiante,Familia,Docente,Coordinación', `${ancho}: el inicio tiene las cuatro puertas`);
+    comprobar((await p.locator('.acceso__titulo').allTextContents()).join() === 'Estudiante,Familia,Colegio', `${ancho}: el inicio tiene las tres puertas`);
     comprobar(!(await desborde(p)), `${ancho}: inicio sin desborde`);
     await p.screenshot({ path: `${CAPTURAS}/casa-bienvenida-${ancho}.png` });
 
@@ -44,23 +44,36 @@ try {
     await p.waitForSelector('.casa__puerta-familia');
     await p.locator('.casa__puerta-familia').scrollIntoViewIfNeeded();
     await p.click('.casa__puerta-familia');
-    await p.waitForTimeout(500);
-    comprobar(!(await p.locator('[class*="zfamilia"]').count()), `${ancho}: un toque corto en "Para la familia" no abre la zona`);
-    await p.locator('.casa__puerta-familia').scrollIntoViewIfNeeded();
-    await sostener(p, '.casa__puerta-familia', 2600);
     await p.waitForSelector('[class*="zfamilia"]', { timeout: 10000 });
     await p.waitForTimeout(1200);
     const texto = await p.locator('body').textContent();
-    comprobar(texto.includes('Mi semana'), `${ancho}: "Para la familia" sostenido abre "Para la familia" en "Mi semana"`);
+    comprobar(['Semana', 'Cómo va', 'Mensajes', 'no va'].every((t) => texto.includes(t)), `${ancho}: "Para la familia" abre de un toque en la semana`);
     comprobar(!/migración|base de datos/i.test(texto), `${ancho}: sin textos técnicos para el acudiente`);
     comprobar(!(await desborde(p)), `${ancho}: zona de la familia sin desborde`);
     await p.screenshot({ path: `${CAPTURAS}/casa-familia-${ancho}.png` });
+
+    // Lo privado y los avisos piden un adulto, una sola vez.
+    await p.click('.hoy-no-va');
+    await p.waitForSelector('.puerta-adulto[open]');
+    comprobar(!(await p.locator('#puerta-adulto-ano').getAttribute('placeholder')), `${ancho}: el candado no muestra un año de ejemplo`);
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.puerta-adulto', { state: 'detached' });
+    await abrirParteFamilia(p, 'Cómo va');
+    await p.waitForSelector('.familia__hoja');
+    await p.click('.zfamilia__pestanas [role="tab"]:has-text("Mensajes")');
+    await p.waitForSelector('#buzon-buscar, .buzon__subtabs');
+    comprobar(!(await p.locator('.puerta-adulto').count()), `${ancho}: el candado se abre una sola vez por visita`);
+    await p.click('.zfamilia__pestanas [role="tab"]:has-text("Semana")');
+    await p.click('.hoy-no-va');
+    await p.waitForSelector('form');
+    comprobar(!(await desborde(p)), `${ancho}: el aviso de que no va cabe`);
+    await p.screenshot({ path: `${CAPTURAS}/casa-hoy-no-va-${ancho}.png` });
 
     // Casa del niño (invitado): tarjetas y "Jugar" abre el mundo.
     await p.goto(new URL('/familia', URL_APP).href);
     await p.waitForSelector('.casa__tarjeta--jugar');
     const casa = await p.locator('.casa').textContent();
-    comprobar(['Jugar', 'Tareas', 'Mis logros', 'Mi día', 'Lo que aprendo', 'Videos', 'Para la familia'].every((t) => casa.includes(t)), `${ancho}: la casa tiene sus tarjetas y "Para la familia"`);
+    comprobar(['Jugar', 'Tareas', 'Mis logros', 'Repasar', 'niforme', 'Para la familia'].every((t) => casa.includes(t)), `${ancho}: la casa tiene sus tarjetas y "Para la familia"`);
     comprobar(!/[\u{1F300}-\u{1FAFF}⭐★]/u.test(casa), `${ancho}: sin emojis ni estrellas`);
     comprobar(!(await desborde(p)), `${ancho}: casa sin desborde`);
     const menor = await p.evaluate(() => Math.min(...[...document.querySelectorAll('.casa button')].filter((b) => b.offsetParent).map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })));

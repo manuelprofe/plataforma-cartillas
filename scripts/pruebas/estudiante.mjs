@@ -4,7 +4,7 @@
 // "pídele ayuda a tu profe"; en modo avión un perfil ya usado entra con su PIN; lo jugado sin red sube
 // una sola vez al volver la red; botones del niño de 72 px o más; familia con reto y entrada de adultos.
 // Uso: `npm run build`, luego `node scripts/pruebas/estudiante.mjs`.
-import { chromium, servir, URL_APP, CAPTURAS, CLAVE, conMisiones, cerrarCharla, entrarAMision, jugarEscuchaToca } from './comun.mjs';
+import { abrirParteFamilia, chromium, servir, URL_APP, CAPTURAS, CLAVE, conMisiones, cerrarCharla, entrarAMision, jugarEscuchaToca } from './comun.mjs';
 
 const url = (r) => new URL(r, URL_APP).href;
 const ruta = (p) => new URL(p.url()).pathname;
@@ -61,7 +61,7 @@ async function simular(contexto) {
     // Endpoints de la zona familia que la app consulta y el simulador del esqueleto no cubre.
     if (u.pathname === '/rest/v1/rpc/mis_tareas_juego') return responder([]);
     if (u.pathname === '/rest/v1/rpc/asistencia_familia') return responder([]);
-    if (u.pathname === '/rest/v1/rpc/mi_dia_familia') return responder({ json: { fecha: '2026-12-07', dia_semana: 1, grupo: '3B', cartilla_id: 'ingles-3', calendario: [], hoy: null, temas: [], novedades: [], mensajes: [] } });
+    if (u.pathname === '/rest/v1/rpc/mi_dia_familia') return responder({ fecha: '2026-12-07', dia_semana: 1, grupo: '3B', cartilla_id: 'ingles-3', calendario: null, hoy: null, temas: null, novedades: [], mensajes: [] });
     // Sara jugó "colors" en otro celular: su cuenta lo trae.
     const sara = u.searchParams.get('estudiante_id') === 'eq.s1';
     if (u.pathname === '/rest/v1/progreso_misiones') return responder(sara ? [{ mision_id: 'bosque-colors-2', veces: 1, mejor_errores: 0, autoeval: null }] : []);
@@ -103,7 +103,7 @@ try {
   await p.waitForSelector('.jugar-invitado');
   await p.waitForTimeout(500);
   comprobar(!pedidos.some((r) => /nube|supabase/.test(r)), 'la primera carga de / no trae el cliente de Supabase');
-  comprobar((await p.locator('text=Probar sin tarjeta').count()) === 1 && (await p.locator('.acceso').count()) === 4, 'sin niños con tarjeta: las cuatro puertas y "Probar sin tarjeta"');
+  comprobar((await p.locator('text=Probar sin tarjeta').count()) === 1 && (await p.locator('.acceso').count()) === 3, 'sin niños con tarjeta: las tres puertas y "Probar sin tarjeta"');
   await medir(p, 'vacío');
   await foto(p, '01-vacio-390');
 
@@ -240,25 +240,18 @@ try {
   await p.click('.casa button:has-text("Inicio")');
   await p.waitForSelector('.nino--quien .cara');
 
-  // 8. Invitado aparte: "Probar sin tarjeta" entra a la casa del invitado (su avance ya se sumó a Sara).
-  await p.click('.jugar-invitado');
-  await p.waitForSelector('.casa');
-  comprobar(ruta(p) === '/familia', 'probar sin tarjeta entra a la casa del invitado');
-  await p.goBack();
-  await p.waitForSelector('.nino--quien');
-  await p.waitForSelector('.cortina', { state: 'detached' });
+  // 8. Con un niño guardado ya no se ofrece probar sin tarjeta: el avance se perdería.
+  comprobar(!(await p.locator('.jugar-invitado').count()), 'con un niño guardado no sale "Probar sin tarjeta"');
   await c.setOffline(false);
 
-  // 9. Familia: sostener 3 s la puerta "Familia" abre el modo acudiente; elegir un niño abre su zona Para la familia.
+  // 9. Familia: un toque en "Familia" abre el modo acudiente; elegir un niño abre su zona Para la familia.
   await p.locator('.acceso--familia').scrollIntoViewIfNeeded();
   await foto(p, '11b-quien-tres-390');
-  const pie = await p.locator('.acceso--familia').boundingBox();
-  await p.mouse.move(pie.x + pie.width / 2, pie.y + pie.height / 2);
-  await p.mouse.down(); await p.waitForTimeout(3300); await p.mouse.up();
-  await p.waitForSelector('.quien__acudiente-aviso');
-  await p.click('.bienvenida__cara:has-text("Sara")');
+  await p.click('.acceso--familia');
+  await p.waitForSelector('.quien__acudiente-aviso, .zfamilia');
+  if (await p.locator('.quien__acudiente-aviso').count()) await p.click('.bienvenida__cara:has-text("Sara")');
   await p.waitForSelector('.zfamilia');
-  await p.click('[role="tab"]:has-text("Progreso")');
+  await abrirParteFamilia(p, 'Cómo va');
   await p.waitForSelector('.familia__hoja');
   await p.click('text=¿Es docente o directivo? Entrar');
   await p.waitForSelector('h1:has-text("Entrar")');

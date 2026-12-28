@@ -237,3 +237,14 @@ export function aPdf(carpeta, archivo) {
 
 /** Python del sistema (python3 en Linux, python en Windows). */
 export const PYTHON = process.platform === 'win32' ? 'python' : 'python3';
+
+/** Abre una parte de la zona de la familia; si pide un adulto, escribe un año de nacimiento de adulto. */
+export const abrirParteFamilia = async (p, nombre) => {
+  await p.click(`.zfamilia__pestanas [role="tab"]:has-text("${nombre}")`);
+  await p.waitForTimeout(250);
+  if (await p.locator('.puerta-adulto[open]').count()) {
+    await p.fill('#puerta-adulto-ano', '1980');
+    await p.click('.puerta-adulto__entrar');
+    await p.waitForSelector('.puerta-adulto', { state: 'detached' });
+  }
+};

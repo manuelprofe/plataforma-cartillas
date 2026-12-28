@@ -1,28 +1,25 @@
 // Entrada unificada del estudiante y la familia: la casa del niño.
 // Aspecto infantil (Didact Gothic en títulos y textos, colores alegres sobre crema, tarjetas grandes
 // tipo miniatura de video que dicen su nombre en voz alta al tocarlas y pelota rebotando sin
-// accesorios). Abajo vive la puerta sostenida "Para la familia" hacia la zona sobria de adultos.
+// accesorios). Abajo vive la puerta "Para la familia" hacia la zona sobria de adultos.
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
   CalendarBlank,
-  CalendarDots,
   ClipboardText,
   CloudCheck,
-  FilmStrip,
   GameController,
-  LockSimple,
   Medal,
   Play,
   SealCheck,
   SpeakerHigh,
   SpeakerSlash,
+  UsersThree,
   WifiSlash,
   X,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, fijarSilencio, sonar, sonarBum, useSilencio } from '../audio';
-import { BotonSostenido } from '../BotonSostenido';
 import { olvidarMundo } from '../estadoMundo';
 import { fechaEnFrase } from '../horarioEscolar';
 import { dibujo } from '../marca';
@@ -46,6 +43,7 @@ import {
   type ConteoCalcomanias,
   type TareaJuego,
 } from './datosFamilia';
+import { FranjaUniforme, useUniforme } from './UniformeHoy';
 import {
   abrirJuegoOContinuar,
   abrirTareaJuego,
@@ -74,7 +72,6 @@ const aprendoInicial = () => new URLSearchParams(location.search).get('aprendo')
 type SeccionNino = 'inicio' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 type TarjetaClave = 'tarea-dia' | 'jugar' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 
-const MS_PUERTA_FAMILIA = 2200;
 
 const CONDUCTAS_CASA: readonly ConductaCalcomania[] = [
   'participar',
@@ -141,7 +138,6 @@ export function CasaEstudiante({
   const silenciado = useSilencio();
   const [seccion, setSeccion] = useState<SeccionNino>(() => (aprendoInicial() ? 'aprendo' : 'inicio'));
   const [volverA] = useState(aprendoInicial);
-  const [pistaFamilia, setPistaFamilia] = useState(false);
   const [rebote, setRebote] = useState(0);
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [seleccionada, setSeleccionada] = useState<TarjetaClave | null>(null);
@@ -256,6 +252,7 @@ export function CasaEstudiante({
     () => misionParaContinuar(activo, cartilla.id, territorio.misiones, progreso),
     [activo, cartilla.id, territorio.misiones, progreso],
   );
+  const uniforme = useUniforme(activo, cartilla.id);
   const saludoRegreso = useMemo(
     () => construirSaludoRegreso(apodo, primeraPendiente, misionAContinuar),
     [apodo, primeraPendiente, misionAContinuar],
@@ -429,9 +426,7 @@ export function CasaEstudiante({
           ? 'Mis logros'
           : seccion === 'mi-dia'
             ? 'Mi día'
-            : seccion === 'aprendo'
-              ? 'Lo que aprendo'
-              : 'Videos para repasar';
+            : 'Repasar';
 
   return (
     <div className="casa">
@@ -625,7 +620,7 @@ export function CasaEstudiante({
                   key={`${disenoPelota}-${colorPelota}-${rebote}`}
                   diseno={disenoPelota}
                   color={colorPelota}
-                  tam={66}
+                  tam={44}
                   rebotando
                   sonido={false}
                   mostrarEstela={false}
@@ -635,19 +630,6 @@ export function CasaEstudiante({
                 <div className="casa__saludo-cabeza">
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <h2 className="casa__saludo-titulo">{apodo ? `¡Hola, ${apodo}!` : '¡Hola!'}</h2>
-                    <p className="casa__saludo-goma">
-                      <img
-                        className="casa__saludo-goma-ico"
-                        src={dibujo('goma-saludar')}
-                        alt=""
-                        width="28"
-                        height="35"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                      <span>{saludoRegreso.frase}</span>
-                    </p>
                   </div>
                   <button
                     type="button"
@@ -684,6 +666,14 @@ export function CasaEstudiante({
                 )}
               </div>
             </section>
+
+            <FranjaUniforme
+              toca={uniforme}
+              elegida={seleccionada === 'mi-dia'}
+              onClick={() =>
+                manejarTarjeta('mi-dia', uniforme ? `${uniforme.cuando} toca ${uniforme.nombre.toLowerCase()}` : 'Mi día', () => setSeccion('mi-dia'))
+              }
+            />
 
             {/* Tarea del día compacta arriba de la cuadrícula cuando hay al menos una pendiente */}
             {primeraPendiente && (
@@ -745,7 +735,7 @@ export function CasaEstudiante({
               </section>
             )}
 
-            {/* Cuadrícula de 6 tarjetas del niño */}
+            {/* Cuatro tarjetas parejas, sin bajar la pantalla. */}
             <section className="casa__rejilla" aria-label="Tarjetas del estudiante">
               <button
                 type="button"
@@ -821,82 +811,34 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className={`casa__tarjeta casa__tarjeta--midia${seleccionada === 'mi-dia' ? ' casa__tarjeta--seleccionada' : ''}`}
-                onClick={() => manejarTarjeta('mi-dia', 'Mi día', () => setSeccion('mi-dia'))}
-              >
-                {seleccionada === 'mi-dia' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
-                <span className="casa__tarjeta-ico" aria-hidden="true">
-                  <CalendarDots size={48} weight="duotone" />
-                </span>
-                <span className="casa__tarjeta-nombre">Mi día</span>
-              </button>
-
-              <button
-                type="button"
                 className={`casa__tarjeta casa__tarjeta--aprendo${seleccionada === 'aprendo' ? ' casa__tarjeta--seleccionada' : ''}`}
-                onClick={() => manejarTarjeta('aprendo', 'Lo que aprendo', () => setSeccion('aprendo'))}
+                onClick={() => manejarTarjeta('aprendo', 'Repasar. Aquí están tus temas y tus videos.', () => setSeccion('aprendo'))}
               >
                 {seleccionada === 'aprendo' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <BookOpen size={48} weight="duotone" />
                 </span>
-                <span className="casa__tarjeta-nombre">Lo que aprendo</span>
-              </button>
-
-              <button
-                type="button"
-                className={`casa__tarjeta casa__tarjeta--videos${seleccionada === 'videos' ? ' casa__tarjeta--seleccionada' : ''}`}
-                onClick={() =>
-                  manejarTarjeta(
-                    'videos',
-                    'Videos. Aquí puedes repasar cada tema.',
-                    () => setSeccion('videos'),
-                  )
-                }
-              >
-                {seleccionada === 'videos' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
-                <span className="casa__tarjeta-ico" aria-hidden="true">
-                  <FilmStrip size={48} weight="duotone" />
-                </span>
-                <span className="casa__tarjeta-nombre">Videos</span>
+                <span className="casa__tarjeta-nombre">Repasar</span>
               </button>
             </section>
 
-            {/* Tarjeta sostenida "Para la familia" (zona de adultos) */}
+            {/* Para la familia: la semana se mira libre; lo privado y los avisos piden un adulto adentro. */}
             <section className="casa__familia-caja" aria-label="Para la familia">
-              <BotonSostenido
-                ms={MS_PUERTA_FAMILIA}
+              <button
+                type="button"
                 className="casa__puerta-familia"
-                onListo={() => {
+                onClick={() => {
                   activarAudio();
-                  sonar('acierto');
-                  setPistaFamilia(false);
+                  sonar('toque');
                   setSeleccionada(null);
                   onAbrirFamilia();
                 }}
-                onCorto={() => {
-                  activarAudio();
-                  sonar('toque');
-                  setPistaFamilia(true);
-                }}
               >
-                <span className="casa__puerta-familia-izq">
-                  <span className="casa__puerta-familia-ico" aria-hidden="true">
-                    <LockSimple size={24} weight="duotone" />
-                  </span>
-                  <span className="casa__puerta-familia-textos">
-                    <span className="casa__puerta-familia-titulo">Para la familia</span>
-                    <span className="casa__puerta-familia-sub">
-                      Mi semana, progreso, asistencia, notas y buzón
-                    </span>
-                  </span>
+                <span className="casa__puerta-familia-ico" aria-hidden="true">
+                  <UsersThree size={24} weight="duotone" />
                 </span>
-              </BotonSostenido>
-              {pistaFamilia && (
-                <p className="casa__pista-familia" role="status">
-                  Mantenga presionado 2 segundos para abrir la zona Para la familia.
-                </p>
-              )}
+                <span className="casa__puerta-familia-titulo">Para la familia</span>
+              </button>
             </section>
 
             <AyudaNino idioma={idioma} />
@@ -938,6 +880,27 @@ export function CasaEstudiante({
               modoNino
             />
           </Suspense>
+        )}
+
+        {(seccion === 'aprendo' || seccion === 'videos') && (
+          <div className="casa__cambio" role="tablist" aria-label="Repasar">
+            {(['aprendo', 'videos'] as const).map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="tab"
+                aria-selected={seccion === s}
+                onClick={() => {
+                  activarAudio();
+                  sonar('toque');
+                  decir(s === 'aprendo' ? 'Temas' : 'Videos', idioma);
+                  setSeccion(s);
+                }}
+              >
+                {s === 'aprendo' ? 'Temas' : 'Videos'}
+              </button>
+            ))}
+          </div>
         )}
 
         {seccion === 'aprendo' && (

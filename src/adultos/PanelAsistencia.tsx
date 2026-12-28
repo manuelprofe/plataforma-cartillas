@@ -11,6 +11,7 @@ import { Icono } from './Icono';
 import { AvisoColaRegistro } from './AvisoColaRegistro';
 import {
   cargarAsistencia,
+  cargarAvisosAusencia,
   guardarAsistenciaDia,
   leerPeriodos,
   periodoActual,
@@ -73,6 +74,16 @@ export function PanelAsistencia({
   const volver = soloLectura
     ? { ruta: '/docente/grupos', etiqueta: 'Mis grupos' }
     : { ruta: `/docente/grupos/${encodeURIComponent(grupo.id)}`, etiqueta: `Grupo ${grupo.nombre}` };
+
+  const [avisos, setAvisos] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let vivo = true;
+    setAvisos({});
+    void cargarAvisosAusencia(grupo.id, fecha).then((a) => vivo && setAvisos(a));
+    return () => {
+      vivo = false;
+    };
+  }, [grupo.id, fecha]);
 
   const estadoDe = (id: string): EstadoAsistencia => borrador[id] ?? 'presente';
 
@@ -328,7 +339,10 @@ export function PanelAsistencia({
                           <li key={n.id} className="asist-fila">
                             <span className="asist-fila__quien">
                               <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
-                              <span className="nino__apodo">{n.apodo}</span>
+                              <span className="nino__apodo">
+                                {n.apodo}
+                                {avisos[n.id] && <span className="hoy-lista-asist__aviso">Avisó la familia: {avisos[n.id]}</span>}
+                              </span>
                             </span>
                             <div className="asist-opciones" role="group" aria-label={`Asistencia de ${n.apodo}`}>
                               {(['presente', 'ausente', 'excusa'] as const).map((est) => (

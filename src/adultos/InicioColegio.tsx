@@ -229,38 +229,21 @@ function ParaAtenderHoy({
     });
   }
 
-  if (vencidas.length > 0) {
+  if (invDocentes.length > 0) {
+    const n = vencidas.length + pendientes.length;
     avisos.push({
-      clave: 'vencidas',
+      clave: 'invitaciones',
       ruta: '/colegio/docentes',
-      icono: 'buzon',
-      aviso: true,
-      titulo:
-        vencidas.length === 1
-          ? '1 invitación de docente vencida'
-          : `${vencidas.length} invitaciones de docentes vencidas`,
-      detalle:
-        vencidas.length === 1
-          ? vencidas[0].del_dueno
-            ? `${vencidas[0].nombre}: su enlace venció; revíselo en Docentes.`
-            : `${vencidas[0].nombre}: superó los 14 días; reenvíelo en Docentes.`
-          : `${resumenLista(vencidas.map((i) => i.nombre))}: enlaces vencidos en Docentes.`,
-    });
-  }
-
-  if (pendientes.length > 0) {
-    avisos.push({
-      clave: 'pendientes',
-      ruta: '/colegio/docentes',
-      icono: 'companero',
-      titulo:
-        pendientes.length === 1
-          ? '1 invitación de docente pendiente'
-          : `${pendientes.length} invitaciones de docentes pendientes`,
-      detalle:
-        pendientes.length === 1
-          ? `${pendientes[0].nombre} todavía no ha aceptado su correo de acceso.`
-          : `${resumenLista(pendientes.map((i) => i.nombre))} aún no han aceptado su invitación.`,
+      icono: vencidas.length > 0 ? 'buzon' : 'companero',
+      aviso: vencidas.length > 0,
+      titulo: n === 1 ? '1 docente sin entrar' : `${n} docentes sin entrar`,
+      detalle: `${resumenLista([...vencidas, ...pendientes].map((i) => i.nombre))}: ${
+        vencidas.length === 0
+          ? 'falta aceptar la invitación.'
+          : vencidas.length === 1
+            ? '1 invitación venció, reenvíela en Docentes.'
+            : `${vencidas.length} invitaciones vencieron, reenvíelas en Docentes.`
+      }`,
     });
   }
 

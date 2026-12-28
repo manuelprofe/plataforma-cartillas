@@ -207,7 +207,7 @@ try {
     // Lista de colegios y cuentas.
     await p.goto(url('/plataforma'));
     await p.waitForSelector('a.fila:has-text("I.E. Jorge Barco Mora")');
-    comprobar((await p.locator('a.fila').textContent()).includes('1 cartilla') && (await p.locator('a.fila').textContent()).includes('Los Patios'), 'la lista muestra municipio y cuántas cartillas tiene');
+    comprobar((await p.locator('a.fila').textContent()).includes('1 cartilla') && (await p.locator('a.fila').textContent()).includes('Sin docentes'), 'la lista dice cuántas cartillas tiene el colegio y qué le falta');
     // Cartillas: publicar la de matemáticas y habilitarla en el colegio.
     await p.goto(url('/plataforma/cartillas'));
     await p.waitForSelector('.fila:has-text("Matemáticas")');

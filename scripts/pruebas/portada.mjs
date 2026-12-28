@@ -1,4 +1,4 @@
-// La pantalla de inicio (`/`), la única: cuatro puertas siempre a la vista, con y sin niños guardados, en
+// La pantalla de inicio (`/`), la única: tres puertas siempre a la vista, con y sin niños guardados, en
 // celular chico, celular y PC. Uso: `npm run build`, luego `node scripts/pruebas/portada.mjs`.
 import { chromium, servir, URL_APP, CAPTURAS, CLAVE, BASE_JUGADO } from './comun.mjs';
 
@@ -18,25 +18,26 @@ const abrir = async (opciones = {}, guardado = {}) => {
   await p.waitForSelector('.acceso');
   return { c, p, errores };
 };
-const TITULOS = 'Estudiante,Familia,Docente,Coordinación';
+const TITULOS = 'Estudiante,Familia,Colegio';
+const TITULOS_CON = '¿No eres tú?,Familia,Colegio';
 const titulos = async (p) => (await p.locator('.acceso__titulo').allTextContents()).join();
 const donde = (p) => { const u = new URL(p.url()); return u.pathname + u.search; };
 try {
   for (const [ancho, alto] of [[360, 640], [390, 844], [1280, 800]]) for (const con of [false, true]) {
     const n = `${ancho}${con ? ' con niños' : ''}`;
     const { c, p, errores } = await abrir({ viewport: { width: ancho, height: alto } }, con ? { pc_perfiles_v1: NINOS } : {});
-    comprobar((await titulos(p)) === TITULOS, `${n}: las cuatro puertas`);
+    comprobar((await titulos(p)) === (con ? TITULOS_CON : TITULOS), `${n}: las tres puertas`);
     comprobar((await p.locator('.bienvenida__cara').count()) === (con ? 2 : 0), `${n}: las pelotas de los niños guardados`);
     comprobar(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${n}: sin desborde`);
     const menor = await p.evaluate(() => Math.min(...[...document.querySelectorAll('.bienvenida button, .bienvenida a')].map((b) => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); })));
     comprobar(menor >= 48, `${n}: toques de 48 px o más (${Math.round(menor)})`);
-    comprobar(await p.evaluate(() => [...document.querySelectorAll('.acceso')].every((b) => b.getBoundingClientRect().bottom <= innerHeight)), `${n}: las cuatro puertas se ven sin bajar`);
+    comprobar(await p.evaluate(() => [...document.querySelectorAll('.acceso')].every((b) => b.getBoundingClientRect().bottom <= innerHeight)), `${n}: las tres puertas se ven sin bajar`);
     await p.waitForTimeout(700);
     await p.screenshot({ path: `${CAPTURAS}/inicio-${n.replace(' ', '-')}.png` });
     comprobar(!errores.length, `${n}: sin errores (${errores.join(' | ')})`);
     await c.close();
   }
-  for (const [puerta, destino, h1] of [['docente', '/adultos?para=docente', 'Docente'], ['coordinacion', '/adultos?para=coordinacion', 'Coordinación']]) {
+  for (const [puerta, destino, h1] of [['docente', '/adultos?para=colegio', 'Docentes y directivos']]) {
     const { c, p } = await abrir();
     await p.click(`.acceso--${puerta}`);
     await p.waitForSelector(`h1:has-text("${h1}")`);
@@ -61,13 +62,9 @@ try {
   }
   {
     const { c, p } = await abrir({}, { pc_perfiles_v1: NINOS });
-    const caja = await p.locator('.acceso--familia').boundingBox();
-    await p.mouse.move(caja.x + 40, caja.y + 40);
-    await p.mouse.down(); await p.waitForTimeout(300); await p.mouse.up();
-    comprobar(await p.locator('.quien__pista-acudiente').isVisible(), '"Familia" con niños: un toque corto solo muestra cómo abrir');
-    await p.mouse.down(); await p.waitForTimeout(2300); await p.mouse.up();
+    await p.click('.acceso--familia');
     await p.waitForSelector('.quien__acudiente-aviso');
-    comprobar(!(await p.locator('.acceso').count()), '"Familia" sostenida pregunta de qué niño');
+    comprobar(!(await p.locator('.acceso').count()), '"Familia" pregunta de qué niño con un toque');
     await c.close();
   }
   {

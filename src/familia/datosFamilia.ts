@@ -494,7 +494,9 @@ export function leerTareasEnCache(estudianteId: string): TareaJuego[] | null {
 }
 
 export function leerMiDiaEnCache(estudianteId: string): EntradaCacheFamilia<DatosMiDiaFamilia> | null {
-  return leerCacheFamilia<DatosMiDiaFamilia>(claveCache('miDia', estudianteId));
+  const enCache = leerCacheFamilia<DatosMiDiaFamilia>(claveCache('miDia', estudianteId));
+  // Un ejemplo guardado antes no vale para un niño con tarjeta.
+  return enCache?.esEjemplo && !esInvitadoOSinNube(estudianteId) ? null : enCache;
 }
 
 export function actualizarCacheMiDia(
@@ -1033,6 +1035,12 @@ export async function enviarChat(
 
 // ---------------------------------------------------------------- Mi día y Mi semana para la familia
 
+/** Un niño con tarjeta nunca ve un horario de ejemplo: podría ir con el uniforme equivocado. Sin datos, se dice que faltan. */
+function miDiaVacio(): DatosMiDiaFamilia {
+  const { fechaIso, diaSemana } = ahoraColombia();
+  return { fecha: fechaIso, dia_semana: diaSemana, grupo: '', cartilla_id: null, calendario: [], hoy: null, temas: [], novedades: [], mensajes: [] };
+}
+
 export async function miDia(
   estudianteId: string,
   cartillaId: string,
@@ -1040,8 +1048,9 @@ export async function miDia(
   const k = claveCache('miDia', estudianteId);
 
   if (estaSinInternet()) {
-    const enCache = leerCacheFamilia<DatosMiDiaFamilia>(k);
+    const enCache = leerMiDiaEnCache(estudianteId);
     if (enCache) return { datos: enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+    if (!esInvitadoOSinNube(estudianteId)) return { datos: miDiaVacio(), esEjemplo: false, desdeCache: true };
     const respaldo = crearMiDiaEjemplo(cartillaId);
     guardarCacheFamilia(k, respaldo, true);
     return { datos: respaldo, esEjemplo: true, desdeCache: true };
@@ -1055,23 +1064,17 @@ export async function miDia(
   try {
     const nube = await import('../nube');
     const res = await nube.miDiaFamilia(estudianteId);
-    if (res === null) {
-      const ejemplo = crearMiDiaEjemplo(cartillaId);
-      guardarCacheFamilia(k, ejemplo, true);
-      return { datos: ejemplo, esEjemplo: true, desdeCache: false };
-    }
-    guardarCacheFamilia(k, res, false);
-    return { datos: res, esEjemplo: false, desdeCache: false };
+    const datos = { ...miDiaVacio(), ...Object.fromEntries(Object.entries(res ?? {}).filter(([, v]) => v != null)) };
+    guardarCacheFamilia(k, datos, false);
+    return { datos, esEjemplo: false, desdeCache: false };
   } catch (e) {
     if (esErrorRed(e)) {
-      const enCache = leerCacheFamilia<DatosMiDiaFamilia>(k);
+      const enCache = leerMiDiaEnCache(estudianteId);
       if (enCache) return { datos: enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
-      return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true, desdeCache: true };
+      return { datos: miDiaVacio(), esEjemplo: false, desdeCache: true };
     }
     if (usarRespaldoPorError(e)) {
-      const ejemplo = crearMiDiaEjemplo(cartillaId);
-      guardarCacheFamilia(k, ejemplo, true);
-      return { datos: ejemplo, esEjemplo: true, desdeCache: false };
+      return { datos: miDiaVacio(), esEjemplo: false, desdeCache: false };
     }
     throw e;
   }

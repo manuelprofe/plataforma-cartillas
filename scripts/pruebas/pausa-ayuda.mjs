@@ -1,7 +1,7 @@
 // Pausa de juego acordada en familia y canales de ayuda (Decreto 769 de 2026): se propone entre un juego y otro, nunca
 // bloquea, la familia la cambia, sin tarjeta no se cuenta, y el niño y su familia ven a quién pedirle ayuda.
 // Uso: `npm run build`, luego `node scripts/pruebas/pausa-ayuda.mjs`.
-import { chromium, servir, URL_APP, CAPTURAS, simularSupabase } from './comun.mjs';
+import { abrirParteFamilia, chromium, servir, URL_APP, CAPTURAS, simularSupabase } from './comun.mjs';
 
 const servidor = await servir();
 const navegador = await chromium.launch();
@@ -79,7 +79,8 @@ try {
     const tapa = await p.evaluate(() => { const b = document.querySelector('.zfamilia__barra').getBoundingClientRect(); const t = document.querySelector('.zfamilia__ayuda summary').getBoundingClientRect(); return b.bottom > t.top && b.top < t.bottom; });
     comprobar(!tapa, `${ancho}: al bajar, el título de arriba no tapa el texto`);
     await p.screenshot({ path: `${CAPTURAS}/ayuda-familia-${ancho}.png` });
-    await p.getByRole('tab', { name: 'Progreso' }).click();
+    await abrirParteFamilia(p, 'Cómo va');
+    await p.locator('.zfamilia__plegable summary').click();
     comprobar(/Hoy Luna ha jugado 21 minutos/.test(await p.locator('.zfamilia__hoy').innerText()), `${ancho}: la familia ve cuánto jugó hoy`);
     await p.getByRole('button', { name: '20 minutos' }).click();
     comprobar((await p.getByRole('button', { name: '20 minutos' }).getAttribute('aria-pressed')) === 'true', `${ancho}: la familia escoge cada 20 minutos`);

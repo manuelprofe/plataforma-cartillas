@@ -2,7 +2,7 @@
 // invitaciones (esqueleto §3.2).
 import { IdentidadColegio } from './Identidad';
 import { TarjetaEnlaceRegistro } from './RegistroEnlace';
-import { TableroDueno } from './tablero/TableroDueno';
+import { leerTablero, problemasDe, TableroDueno } from './tablero/TableroDueno';
 import { UsoAnonimo } from './tablero/UsoAnonimo';
 import { personajeDeMateria } from '../marca';
 import { useState, type FormEvent } from 'react';
@@ -27,20 +27,20 @@ const detalleColegio = (c: Colegio) => [c.municipio, c.convenio].filter(Boolean)
 
 function Colegios() {
   useTitulo('Colegios');
-  const carga = useCarga(() => Promise.all([listarColegios(), listarHabilitadas()]), 'colegios');
+  const carga = useCarga(leerTablero, 'tablero-dueno');
   return (
     <>
       <div className="cabeza-pagina">
-        <Encabezado titulo="Colegios" meta={carga.datos && carga.datos[0].length > 0 ? `${carga.datos[0].length} ${carga.datos[0].length === 1 ? 'colegio' : 'colegios'}` : undefined} />
-        {carga.datos && carga.datos[0].length > 0 && (
+        <Encabezado titulo="Colegios" meta={carga.datos && carga.datos.length > 0 ? `${carga.datos.length} ${carga.datos.length === 1 ? 'colegio' : 'colegios'}` : undefined} />
+        {carga.datos && carga.datos.length > 0 && (
           <Boton variante="primario" icono="crear" ruta="/plataforma/colegios/nuevo">
             Crear colegio
           </Boton>
         )}
       </div>
       <Cargado carga={carga}>
-        {([colegios, habilitadas]) =>
-          colegios.length === 0 ? (
+        {(filas) =>
+          filas.length === 0 ? (
             <Panel>
               <Vacio titulo="Todavía no hay colegios" texto="Cree el primero, y después podrá habilitarle la cartilla e invitar a su coordinador por correo.">
                 <Boton variante="primario" icono="crear" ruta="/plataforma/colegios/nuevo">
@@ -50,9 +50,20 @@ function Colegios() {
             </Panel>
           ) : (
             <Panel filas>
-              {colegios.map((c) => {
-                const n = habilitadas.filter((x) => x.colegio_id === c.id).length;
-                return <Fila key={c.id} ruta={`/plataforma/colegios/${c.id}`} icono="colegio" titulo={c.nombre} detalle={detalleColegio(c) || undefined} fin={<span className="meta">{c.activo === false ? 'Desactivado' : n === 0 ? 'Sin cartilla' : n === 1 ? '1 cartilla' : `${n} cartillas`}</span>} />;
+              {/* Primero los que necesitan algo, con lo que les falta escrito. */}
+              {[...filas].sort((a, b) => Number(problemasDe(b).length > 0) - Number(problemasDe(a).length > 0)).map((f) => {
+                const falta = problemasDe(f).map((x) => x.titulo).join(', ');
+                const n = f.cartillas;
+                return (
+                  <Fila
+                    key={f.c.id}
+                    ruta={`/plataforma/colegios/${f.c.id}`}
+                    icono="colegio"
+                    titulo={f.c.nombre}
+                    detalle={falta ? <span className="t-falta">{falta.charAt(0).toUpperCase() + falta.slice(1)}</span> : detalleColegio(f.c) || undefined}
+                    fin={<span className="meta">{n === 0 ? 'Sin cartilla' : n === 1 ? '1 cartilla' : `${n} cartillas`}</span>}
+                  />
+                );
               })}
             </Panel>
           )

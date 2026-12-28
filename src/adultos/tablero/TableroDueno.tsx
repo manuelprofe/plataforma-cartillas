@@ -8,19 +8,42 @@ import { Alertas, Barras, Cifra as CifraGrande, Cifras, type Dato } from './graf
 import { totales } from './ResumenColegio';
 import { porciento, useEnVivo } from './vivo';
 
-interface Fila { c: Colegio; grupos: Cifra[]; docentes: number; cartillas: number; t: ReturnType<typeof totales> }
+export interface FilaColegio { c: Colegio; grupos: Cifra[]; /** No se pudieron leer sus cifras: no se dice nada de sus grupos. */ sinCifras: boolean; docentes: number; cartillas: number; t: ReturnType<typeof totales> }
 
-async function leerTablero(): Promise<Fila[]> {
+export async function leerTablero(): Promise<FilaColegio[]> {
   const [colegios, personas, habilitadas] = await Promise.all([listarColegios(), listarPersonas(), listarHabilitadas()]);
-  const cifras = await Promise.all(colegios.map((c) => cifrasGrupos(c.id).catch(() => [] as Cifra[])));
+  const cifras = await Promise.all(colegios.map((c) => cifrasGrupos(c.id).catch(() => null)));
   return colegios.map((c, i) => ({
     // Un colegio desactivado sigue contando (sus datos quedan), marcado como tal.
     c: c.activo === false ? { ...c, nombre: `${c.nombre} (desactivado)` } : c,
-    grupos: cifras[i],
+    grupos: cifras[i] ?? [],
+    sinCifras: cifras[i] === null,
     docentes: personas.filter((p) => p.colegio_id === c.id && p.rol === 'docente' && p.activo !== false).length,
     cartillas: habilitadas.filter((h) => h.colegio_id === c.id).length,
-    t: totales(cifras[i]),
+    t: totales(cifras[i] ?? []),
   }));
+}
+
+/** Lo que le falta a un colegio para andar; vacío si va bien o está desactivado. */
+export function problemasDe(f: FilaColegio): { titulo: string; detalle?: string }[] {
+  if (f.c.activo === false) return [];
+  const a: { titulo: string; detalle?: string }[] = [];
+  if (!f.cartillas) a.push({ titulo: 'sin cartilla habilitada' });
+  if (!f.docentes) a.push({ titulo: 'sin docentes', detalle: 'Invite al coordinador o a los docentes desde la ficha del colegio.' });
+  else if (f.sinCifras) return a;
+  else if (!f.grupos.length) a.push({ titulo: 'sin grupos', detalle: `${f.docentes} ${f.docentes === 1 ? 'docente' : 'docentes'}, ningún grupo creado.` });
+  else if (f.t.conCuenta && !f.t.semana) a.push({ titulo: 'sin actividad esta semana' });
+  return a;
+}
+
+/** Tablero y Uso son una sola parte con dos vistas. */
+export function VistasTablero({ activa }: { activa: 'tablero' | 'uso' }) {
+  return (
+    <nav className="t-vistas no-imprimir" aria-label="Vistas del tablero">
+      <Enlace ruta="/plataforma/tablero" actual={activa === 'tablero'}>Colegios</Enlace>
+      <Enlace ruta="/plataforma/uso" actual={activa === 'uso'}>Herramientas</Enlace>
+    </nav>
+  );
 }
 
 const fmt = (n: number) => n.toLocaleString('es-CO');
@@ -38,6 +61,7 @@ export function TableroDueno() {
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
         </div>
       </div>
+      <VistasTablero activa="tablero" />
       <Cargado carga={carga}>
         {(filas) => {
           if (!filas.length)
@@ -53,14 +77,7 @@ export function TableroDueno() {
           const activos: Dato[] = filas
             .filter((f) => f.t.conCuenta)
             .map((f) => ({ etiqueta: f.c.nombre, nombre: f.c.nombre, valor: Math.round((f.t.semana / f.t.conCuenta) * 100), texto: porciento(f.t.semana, f.t.conCuenta) }));
-          const alertas = filas.filter((f) => f.c.activo !== false).flatMap((f) => {
-            const a: { titulo: string; detalle?: string }[] = [];
-            if (!f.cartillas) a.push({ titulo: `${f.c.nombre}: sin cartilla habilitada` });
-            if (!f.docentes) a.push({ titulo: `${f.c.nombre}: sin docentes`, detalle: 'Invite al coordinador o a los docentes desde la ficha del colegio.' });
-            else if (!f.grupos.length) a.push({ titulo: `${f.c.nombre}: sin grupos`, detalle: `${f.docentes} ${f.docentes === 1 ? 'docente' : 'docentes'}, ningún grupo creado.` });
-            else if (f.t.conCuenta && !f.t.semana) a.push({ titulo: `${f.c.nombre}: sin actividad esta semana` });
-            return a;
-          });
+          const alertas = filas.flatMap((f) => problemasDe(f).map((x) => ({ titulo: `${f.c.nombre}: ${x.titulo}`, detalle: x.detalle })));
           return (
             <>
               <Cifras>
@@ -78,7 +95,7 @@ export function TableroDueno() {
               </Panel>
               <Panel titulo="Cada colegio">
                 <div className="t-tabla-caja">
-                  <table className="t-tabla">
+                  <table className="t-tabla t-tabla--lista">
                     <thead>
                       <tr>
                         <th scope="col">Colegio</th>
@@ -97,13 +114,13 @@ export function TableroDueno() {
                           <th scope="row">
                             <Enlace ruta={`/plataforma/colegios/${f.c.id}`} className="enlace">{f.c.nombre}</Enlace>
                           </th>
-                          <td>{fmt(f.docentes)}</td>
-                          <td>{fmt(f.t.grupos)}</td>
-                          <td>{fmt(f.t.conCuenta)}</td>
-                          <td>{fmt(f.t.semana)}</td>
-                          <td>{fmt(f.t.mes)}</td>
-                          <td>{fmt(f.t.misiones)}</td>
-                          <td>{fmt(f.t.temasHechos)}</td>
+                          <td data-t="Docentes">{fmt(f.docentes)}</td>
+                          <td data-t="Grupos">{fmt(f.t.grupos)}</td>
+                          <td data-t="Con cuenta">{fmt(f.t.conCuenta)}</td>
+                          <td data-t="Activos semana">{fmt(f.t.semana)}</td>
+                          <td data-t="Activos mes">{fmt(f.t.mes)}</td>
+                          <td data-t="Misiones">{fmt(f.t.misiones)}</td>
+                          <td data-t="Temas dados">{fmt(f.t.temasHechos)}</td>
                         </tr>
                       ))}
                     </tbody>

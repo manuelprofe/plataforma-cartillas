@@ -85,6 +85,7 @@ import { Icono } from './Icono';
 import { BitacoraNino } from './BitacoraNino';
 import {
   cargarAsistenciaDia,
+  cargarAvisosAusencia,
   guardarAsistenciaDia,
   type EstadoAsistencia,
   type MarcaAsistencia,
@@ -296,6 +297,7 @@ function HoyContenido({
   const [ausentes, setAusentes] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_AUSENTES, grupoActivo.id) : []));
   const [asistenciaHoy, setAsistenciaHoy] = useState<Record<string, EstadoAsistencia>>({});
   const [asistenciaTomada, setAsistenciaTomada] = useState(false);
+  const [avisosAusencia, setAvisosAusencia] = useState<Record<string, string>>({});
   const [avisoAsistencia, setAvisoAsistencia] = useState<string | null>(null);
   const [falta024Asist, setFalta024Asist] = useState(false);
   const [pasaronTurno, setPasaronTurno] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_TURNO, grupoActivo.id) : []));
@@ -353,9 +355,11 @@ function HoyContenido({
     setAsistenciaHoy(Object.fromEntries(localAus.map((id) => [id, 'ausente' as const])));
     setAsistenciaTomada(localAus.length > 0);
     setPasaronTurno(grupoActivo ? leerListaDia(LLAVE_TURNO, grupoActivo.id) : []);
+    setAvisosAusencia({});
 
     if (!grupoActivo) return;
     let vivo = true;
+    void cargarAvisosAusencia(grupoActivo.id).then((a) => vivo && setAvisosAusencia(a));
     cargarAsistenciaDia(grupoActivo.id)
       .then((res) => {
         if (!vivo) return;
@@ -676,10 +680,8 @@ function HoyContenido({
     });
   };
 
-  // Lo que falta por hacer, del más urgente al que puede esperar; cada uno se abre con un toque.
+  // Lo que falta por hacer, del más urgente al que puede esperar (la asistencia ya tiene su botón arriba).
   const pendientesHoy: PendienteHoy[] = [];
-  if (ninos.length > 0 && !asistenciaTomada && ahoraCo.diaSemana >= 1 && ahoraCo.diaSemana <= 5)
-    pendientesHoy.push({ id: 'asistencia', icono: 'asistencia', texto: 'Tomar asistencia', alTocar: () => setHoja({ tipo: 'asistencia' }) });
   const ajustes = ajustesCarga.datos ?? [];
   if (ajustes.length > 0)
     pendientesHoy.push({
@@ -855,7 +857,7 @@ function HoyContenido({
                       )}
                     </section>
           {vista === 'hoy' ? (
-            <BotonAsistencia ninos={ninos.length} faltaron={ausentes.length} tomada={asistenciaTomada} alTocar={() => setHoja({ tipo: 'asistencia' })} />
+            <BotonAsistencia ninos={ninos.length} faltaron={ausentes.length} tomada={asistenciaTomada} avisos={ninos.filter((n) => avisosAusencia[n.id]).length} alTocar={() => setHoja({ tipo: 'asistencia' })} />
           ) : (
             <Enlace ruta="/proyectar" className="hoy-asistir">
               <span className="hoy-rapido__ico" aria-hidden="true">
@@ -872,13 +874,13 @@ function HoyContenido({
 
       {vista === 'hoy' && grupoActivo && (
         <>
+          <PendientesHoy pendientes={resumen ? pendientesHoy : null} />
           <Cuadros nombre="Los pasos del docente">
             <Cuadro icono="planear" titulo="Planear" ruta="/docente/planear" />
             <Cuadro icono="materiales" titulo="Preparar" ruta="/docente/preparar" />
             <Cuadro icono="proyectar" titulo="Clase" ruta="/docente/clase" />
             <Cuadro icono="registro" titulo="Revisar" ruta="/docente/revisar" />
           </Cuadros>
-          <PendientesHoy pendientes={resumen ? pendientesHoy : null} />
         </>
       )}
 
@@ -1480,6 +1482,7 @@ function HoyContenido({
           ninos={ninos}
           inicial={asistenciaHoy}
           tomada={asistenciaTomada}
+          avisos={avisosAusencia}
           rutaHistorial={rutaGrupo(grupoActivo.id, '/asistencia')}
           alGuardar={guardarAsistenciaHoy}
           alCerrar={() => setHoja(null)}

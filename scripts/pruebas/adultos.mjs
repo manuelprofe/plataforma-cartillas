@@ -105,7 +105,7 @@ try {
       comprobar(ruta(p) === inicio, `${rol} que abre /docente vuelve a ${inicio}`);
       await p.screenshot({ path: `${CAPTURAS}/adultos-${rol}-390.png` });
       if (rol === 'coordinador') {
-        await p.click('nav >> text=Cuenta');
+        await p.click('nav >> text=Mi colegio');
         await p.click('main button:has-text("Salir")');
       } else {
         await p.click('header button:has-text("Salir")');
@@ -127,8 +127,8 @@ try {
     await p.fill('#clave', 'bien');
     await p.click('button:has-text("Entrar")');
     await p.waitForSelector('h1:has-text("Hoy en el colegio")');
-    await p.click('nav >> text=Cuenta');
-    await p.waitForSelector('h1:has-text("Cuenta")');
+    await p.click('nav >> text=Mi colegio');
+    await p.waitForSelector('h1:has-text("Mi colegio")');
     comprobar(await p.locator('text=coordinador@prueba.co').count() === 1, 'la cuenta muestra el correo');
     await p.screenshot({ path: `${CAPTURAS}/adultos-cuenta-1280.png` });
     await c.close();

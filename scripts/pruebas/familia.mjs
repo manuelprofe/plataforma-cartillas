@@ -1,7 +1,7 @@
 // Resumen para la familia: puerta del adulto, estados vacío y con datos, impresión y "Empezar de nuevo".
 // La puerta del adulto ya no es un reto numérico: se abre sosteniendo "Para la familia" en la casa del niño y se accede al
 // resumen desde la pestaña Progreso de la zona Para la familia.
-import { chromium, servir, abrir, foto, guardado, menorToque, conMisiones, FAROLES, CAPTURAS, BASE_JUGADO } from './comun.mjs';
+import { abrirParteFamilia, chromium, servir, abrir, foto, guardado, menorToque, conMisiones, FAROLES, CAPTURAS, BASE_JUGADO } from './comun.mjs';
 const servidor = await servir();
 const navegador = await chromium.launch();
 const sostener = async (pagina, selector, ms) => {
@@ -9,7 +9,7 @@ const sostener = async (pagina, selector, ms) => {
   await pagina.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
   await pagina.mouse.down(); await pagina.waitForTimeout(ms); await pagina.mouse.up();
 };
-/** Abre la zona Para la familia desde la casa del niño y sitúa el resumen (pestaña Progreso). */
+/** Abre la zona Para la familia desde la casa del niño y sitúa el resumen (Cómo va, Avance). */
 const entrarFamilia = async (pagina) => {
   if (!(await pagina.locator('.casa__puerta-familia').count())) await pagina.click('.jugar-invitado');
   await pagina.waitForSelector('.casa__puerta-familia');
@@ -17,7 +17,7 @@ const entrarFamilia = async (pagina) => {
   await pagina.locator('.casa__puerta-familia').scrollIntoViewIfNeeded();
   await sostener(pagina, '.casa__puerta-familia', 3300);
   await pagina.waitForSelector('.zfamilia');
-  await pagina.click('[role="tab"]:has-text("Progreso")');
+  await abrirParteFamilia(pagina, 'Cómo va');
   await pagina.waitForSelector('.familia__hoja');
   await pagina.waitForTimeout(900);
 };
@@ -28,9 +28,6 @@ try {
   await pagina.click('.jugar-invitado');
   await pagina.waitForSelector('.casa__puerta-familia');
   await pagina.waitForSelector('.cortina', { state: 'detached' });
-  await pagina.click('.casa__puerta-familia');
-  await pagina.waitForTimeout(900);
-  console.log('toque corto: pista visible', await pagina.locator('.casa__pista-familia').count(), '| pista:', await pagina.locator('.casa__pista-familia').textContent());
   await foto(pagina, 'familia-portada-390');
   await entrarFamilia(pagina);
   await foto(pagina, 'familia-vacio-390');

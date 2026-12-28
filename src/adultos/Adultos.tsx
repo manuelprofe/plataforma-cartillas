@@ -273,7 +273,7 @@ function Entrada({ cuenta, puerta }: { cuenta: Estado; puerta: 'colegio' | 'admi
   };
 
   return (
-    <CajaEntrada titulo={puerta === 'administrador' ? 'Administración' : para === 'coordinacion' ? 'Coordinación' : para === 'docente' ? 'Docente' : 'Entrar'} texto={puerta === 'administrador' ? 'Entrada del administrador de la plataforma.' : 'Entre con el correo que registró su colegio.'} alEnviar={alEnviar}>
+    <CajaEntrada titulo={puerta === 'administrador' ? 'Administración' : para === 'coordinacion' ? 'Coordinación' : para === 'docente' ? 'Docente' : para === 'colegio' ? 'Docentes y directivos' : 'Entrar'} texto={puerta === 'administrador' ? 'Entrada del administrador de la plataforma.' : 'Entre con el correo que registró su colegio.'} alEnviar={alEnviar}>
       {avisoSalida && (
         <p className="nota" role="status">
           {avisoSalida}
@@ -642,8 +642,8 @@ function inicialesNombre(nombre: string): string {
 }
 
 /** Cuenta del adulto: Perfil, Entrar más rápido y Sesión en tablero de widgets. */
-function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string; etiqueta: string } }) {
-  useTitulo('Cuenta');
+function MiCuenta({ cuenta, volver, titulo = 'Cuenta' }: { cuenta: Dentro; titulo?: string; volver?: { ruta: string; etiqueta: string } }) {
+  useTitulo(titulo);
   const [recordar, setRecordar] = useState(() => Boolean(correoRecordado()));
   const alternarRecordar = (activo: boolean) => {
     setRecordar(activo);
@@ -653,7 +653,7 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
   const cols = mostrarRapido ? 2 : 3;
   return (
     <>
-      <Encabezado titulo="Cuenta" volver={volver} ilustracion="cuenta" />
+      <Encabezado titulo={titulo} volver={volver} ilustracion="cuenta" />
       <Panel titulo="Colores">
         <ElegirColores />
       </Panel>
@@ -773,6 +773,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
     <Cascaron
       inicio="/docente"
       zona="mas"
+      esInicio={seccion === ''}
       antesEstado={
         seccion !== 'ayuda' ? (
           <BotonGomaBarra abierta={gomaAbierta} alAlternar={() => setGomaAbierta((v) => !v)} />
@@ -802,7 +803,7 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
     case '':
       return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />;
     case 'preparar':
-      return <Preparar />;
+      return <Preparar cartilla={mas[0]} temaId={mas[1]} />;
     case 'colores':
       return <PaginaColores />;
     case 'clase':
@@ -939,7 +940,7 @@ const COLEGIO: Seccion[] = [
   { ruta: '/colegio/docentes', etiqueta: 'Docentes', icono: 'grupos' },
   { ruta: '/colegio/planeaciones', etiqueta: 'Planeaciones', icono: 'planear' },
   { ruta: '/colegio/ayuda', etiqueta: 'Ayuda', icono: 'ayuda', solo: 'computador' },
-  { ruta: '/colegio/cuenta', etiqueta: 'Cuenta', icono: 'cuenta', activaEn: ['/colegio/ayuda'] },
+  { ruta: '/colegio/cuenta', etiqueta: 'Mi colegio', icono: 'colegio', activaEn: ['/colegio/ayuda'] },
 ];
 
 /** Salir, a la derecha de la barra (en colegio solo se muestra en computador; en celular vive en Cuenta). */
@@ -1007,7 +1008,7 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
     case 'cuenta':
       pagina = (
         <>
-          <MiCuenta cuenta={cuenta} />
+          <MiCuenta cuenta={cuenta} titulo="Mi colegio" />
           <Panel titulo="Ayuda" filas>
             <Fila
               ruta="/colegio/ayuda"
@@ -1035,8 +1036,7 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
 
 const PLATAFORMA: Seccion[] = [
   { ruta: '/plataforma', etiqueta: 'Colegios', icono: 'colegio' },
-  { ruta: '/plataforma/tablero', etiqueta: 'Tablero', icono: 'uso' },
-  { ruta: '/plataforma/uso', etiqueta: 'Uso', icono: 'buscar' },
+  { ruta: '/plataforma/tablero', etiqueta: 'Tablero', icono: 'uso', activaEn: ['/plataforma/uso'] },
   { ruta: '/plataforma/cartillas', etiqueta: 'Cartillas', icono: 'cartillas' },
   { ruta: '/plataforma/cuentas', etiqueta: 'Cuentas', icono: 'cuenta' },
 ];

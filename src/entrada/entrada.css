@@ -805,8 +805,8 @@
   gap: 8px;
   border-radius: 22px;
   background: var(--superficie);
-  border: 2px solid #e7cfa0;
-  box-shadow: 0 4px 0 rgb(31 56 102 / 0.1);
+  border: 1px solid rgb(17 24 39 / 0.12);
+  box-shadow: 0 2px 8px rgb(17 24 39 / 0.07);
   justify-content: center;
 }
 
@@ -834,13 +834,6 @@
 /* Botón secundario más discreto: "Probar sin tarjeta" */
 
 
-.quien__pista-acudiente {
-  margin: 6px 0 2px;
-  max-width: 34ch;
-  font: 600 0.88rem / 1.35 var(--f-ui);
-  color: var(--z-familia);
-  text-align: center;
-}
 
 .bienvenida__voz:focus-visible,
 .bienvenida__cara:focus-visible,
@@ -1026,22 +1019,26 @@ html.gama-baja .bienvenida__goma {
 .nino.bienvenida .bienvenida__marco { filter: drop-shadow(0 8px 18px rgb(31 36 51 / 0.12)); }
 
 .quien__pie-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; }
-/* Las cuatro puertas del inicio: mismo tamaño, un color por zona, dos por fila también en celular. */
+/* Las puertas del inicio: la del niño, grande y de color; familia y colegio, más calladas y juntas. */
 .accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.acceso { position: relative; overflow: hidden; min-height: 148px; padding: 14px 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 2px solid var(--p-borde); border-radius: 24px; background: var(--superficie); color: var(--p-tinta); font-family: var(--f-nino); text-align: center; box-shadow: 0 5px 0 var(--p-borde); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 140ms var(--curva); }
-.acceso:active { transform: translateY(3px); }
+.acceso { position: relative; overflow: hidden; min-height: 148px; padding: 14px 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid rgb(17 24 39 / 0.12); border-radius: 20px; background: var(--superficie); color: var(--p-tinta); font-family: var(--f-nino); text-align: center; box-shadow: 0 2px 8px rgb(17 24 39 / 0.07); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 140ms var(--curva); }
+.acceso:active { transform: scale(0.98); }
 .acceso:focus-visible, .pie-enlace:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 .acceso .sostenido__texto { display: contents; }
 .acceso .sostenido__barra { background: rgb(118 68 150 / 0.22); }
 .acceso__ico { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: var(--p-suave); }
 .acceso__titulo { font-size: 1.32rem; line-height: 1.15; }
 .acceso__sub { font-size: 0.95rem; line-height: 1.2; color: var(--texto-2); }
-.acceso--estudiante { --p-borde: #f0c238; --p-suave: var(--z-nino-oro); --p-tinta: var(--z-nino-tinta); background: #fffaf0; }
+.acceso--estudiante { --p-borde: #f0c238; --p-suave: var(--z-nino-oro); --p-tinta: var(--z-nino-tinta); grid-column: 1 / -1; background: var(--z-nino-oro); }
+.acceso--estudiante .acceso__ico { width: 76px; height: 76px; background: var(--superficie); }
+.acceso--estudiante .acceso__titulo { font-size: 1.6rem; }
+.acceso--estudiante .acceso__sub { font-size: 1.05rem; color: inherit; }
 .acceso--familia { --p-borde: var(--z-familia-borde); --p-suave: var(--z-familia-suave); --p-tinta: var(--z-familia); }
 .acceso--docente { --p-borde: var(--z-profe-borde); --p-suave: var(--z-profe-suave); --p-tinta: var(--z-profe); }
-.acceso--coordinacion { --p-borde: var(--z-colegio-borde); --p-suave: var(--z-colegio-suave); --p-tinta: var(--z-colegio); }
 .pie-enlace { min-height: var(--toque); padding: 0 12px; display: inline-flex; align-items: center; border: 0; background: none; color: var(--z-profe); font: 400 1rem / 1.2 var(--f-nino); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .bienvenida--con-ninos .acceso { min-height: 112px; padding: 10px 6px; }
+.bienvenida--con-ninos .acceso--otro { min-height: 52px; justify-self: center; width: auto; padding: 0 28px; background: var(--superficie); }
+.bienvenida--con-ninos .acceso--otro .acceso__titulo { font-size: 1.15rem; }
 .bienvenida--con-ninos .acceso__ico { width: 46px; height: 46px; }
 .bienvenida--con-ninos .acceso__ico img, .bienvenida--con-ninos .acceso__ico svg { width: 32px; height: 32px; }
 @media (max-width: 899px) and (max-height: 700px) {

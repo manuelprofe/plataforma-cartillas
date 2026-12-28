@@ -1,6 +1,7 @@
 // Uso de las herramientas del docente (/plataforma/uso): solo conteos sumados que no identifican a nadie
 // (migración 031). Cada cifra dice qué significa y qué decisión ayuda a tomar. Las cifras menores de 5 no se
 // muestran («menos de 5»), y sin datos no se inventa nada.
+import { VistasTablero } from './TableroDueno';
 import { useState, type ReactNode } from 'react';
 import { Boton, Encabezado, Panel, Vacio } from '../base';
 import { Cargado, useCarga, useTitulo } from '../comun';
@@ -74,6 +75,7 @@ export function UsoAnonimo() {
           ))}
         </div>
       </div>
+      <VistasTablero activa="uso" />
       <Cargado carga={carga}>
         {({ filas, titulos, falta031 }) => {
           if (falta031)

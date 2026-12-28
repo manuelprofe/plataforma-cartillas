@@ -1,21 +1,19 @@
-// La única pantalla de inicio de la plataforma (`/`): cuatro puertas (estudiante, familia, docente y
-// coordinación), siempre las mismas y siempre a la vista. Si el celular ya recuerda niños, sus pelotas
-// salen encima para entrar sin PIN. La puerta de la familia se sostiene 2 segundos cuando hay niños
-// guardados (la instrucción solo la entiende quien lee); si no hay, pide la tarjeta del niño.
+// La única pantalla de inicio de la plataforma (`/`): tres puertas (estudiante, familia y
+// colegio), siempre las mismas y siempre a la vista. Si el celular ya recuerda niños, sus pelotas
+// salen encima para entrar sin PIN. La familia entra de un toque a ver la semana;
+// adentro, lo privado y los avisos piden un adulto.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Buildings, Chalkboard, LockSimple, SpeakerHigh, UsersThree, X } from '@phosphor-icons/react';
+import { Chalkboard, LockSimple, SpeakerHigh, UsersThree, X } from '@phosphor-icons/react';
 import { activarAudio, decir, sonar } from '../audio';
-import { BotonSostenido } from '../BotonSostenido';
 import { dibujo } from '../marca';
 import type { PerfilNino } from '../perfiles';
 import { progresoDe } from '../progreso';
-import { colorPelotaDe, iconoPelota, pelotaDe, type ColorPelota, type DisenoPelota } from '../pelotas';
+import { colorPelotaDe, DISENOS_PELOTA, iconoPelota, pelotaDe, type ColorPelota, type DisenoPelota } from '../pelotas';
 import { Disco, type Paquete } from './comun';
 import './entrada.css';
 
 const BIENVENIDA = '¡Hola! Bienvenido a El Cuaderno de Goma';
 const MS_ELEGIR = 320;
-const MS_ACUDIENTE = 2000;
 
 // Juegos cerrados al público mientras se terminan los mapas y juegos nuevos (decisión de Manuel, 8 dic). Para
 // probarlos se abre una vez el sitio con `?vista-previa=1` (o una vista previa `?cartilla=`), que queda en el
@@ -34,11 +32,11 @@ export function juegosAbiertos(): boolean {
   }
 }
 
-/** Docentes y coordinación tienen la misma entrada con cuenta; `para` solo cambia el título. */
-const irAAdultos = (para: 'docente' | 'coordinacion') => {
+/** Docentes y directivos entran por la misma puerta: el correo decide qué ve cada uno. */
+const irAAdultos = () => {
   activarAudio();
   sonar('toque');
-  location.assign(`/adultos?para=${para}`);
+  location.assign('/adultos?para=colegio');
 };
 
 function Contenido({ icono, titulo, sub }: { icono: ReactNode; titulo: string; sub: string }) {
@@ -82,7 +80,6 @@ export function Quien({
 }: Props) {
   const [elegido, setElegido] = useState<string | null>(null);
   const [modoAcudiente, setModoAcudiente] = useState(false);
-  const [pistaAcudiente, setPistaAcudiente] = useState(false);
   const [gomaSrc, setGomaSrc] = useState(paquete.base + paquete.presentador);
   const [gomaFiestaSrc, setGomaFiestaSrc] = useState(paquete.base + paquete.presentadorFiesta);
   const [sinGomaImg, setSinGomaImg] = useState(false);
@@ -115,7 +112,6 @@ export function Quien({
   const abrirComoAcudiente = () => {
     if (elegido) return;
     activarAudio();
-    setPistaAcudiente(false);
     if (perfiles.length === 1) {
       sonar('acierto');
       onAcudiente(perfiles[0]);
@@ -183,9 +179,9 @@ export function Quien({
                   <LockSimple size={18} weight="duotone" aria-hidden="true" />
                   <span>Para la familia</span>
                 </span>
-                <h2 className="quien__acudiente-titulo">¿De qué niño quiere abrir la zona para la familia?</h2>
+                <h2 className="quien__acudiente-titulo">¿De qué niño?</h2>
                 <p className="quien__acudiente-sub">
-                  Toque su pelota para consultar su progreso, asistencia, notas y buzón.
+                  Toque su pelota.
                 </p>
               </div>
               <button
@@ -211,8 +207,10 @@ export function Quien({
               <div
                 className={`rejilla bienvenida__pelotas${perfiles.length === 1 ? ' bienvenida__pelotas--uno' : ''}${elegido ? ' rejilla--eligiendo' : ''}`}
               >
-                {perfiles.map((p) => {
+                {perfiles.map((p, i) => {
                   const prog = progresoDe(p.id);
+                  // Mientras el niño no escoja la suya, cada uno sale con una pelota distinta: así no se confunden los hermanos.
+                  const pelota = prog.pelota ? pelotaDe(prog.pelota) : DISENOS_PELOTA[i % DISENOS_PELOTA.length].id;
                   return (
                     <button
                       key={p.id}
@@ -231,7 +229,7 @@ export function Quien({
                       <Disco
                         paquete={paquete}
                         avatar={p.avatar}
-                        pelota={pelotaDe(prog.pelota)}
+                        pelota={pelota}
                         colorPelota={colorPelotaDe(prog.colorPelota)}
                       />
                       <span className="cara__apodo">{p.apodo}</span>
@@ -247,58 +245,40 @@ export function Quien({
               <nav className="accesos" aria-label="¿Quién entra?">
                 <button
                   type="button"
-                  className="acceso acceso--estudiante"
+                  className={`acceso acceso--estudiante${hayPerfiles ? ' acceso--otro' : ''}`}
                   onClick={() => {
                     activarAudio();
                     sonar('acierto');
                     onTarjeta();
                   }}
                 >
-                  <Contenido icono={<img src={iconoPelota('futbol')} alt="" width="48" height="48" draggable={false} />} titulo="Estudiante" sub={hayPerfiles ? 'Otra tarjeta' : 'Con tu tarjeta'} />
+                  {hayPerfiles ? (
+                    <span className="acceso__titulo">¿No eres tú?</span>
+                  ) : (
+                    <Contenido icono={<img src={iconoPelota('futbol')} alt="" width="64" height="64" draggable={false} />} titulo="Estudiante" sub="Con tu tarjeta" />
+                  )}
                 </button>
-                {hayPerfiles ? (
-                  <BotonSostenido
-                    ms={MS_ACUDIENTE}
-                    className="acceso acceso--familia"
-                    onListo={abrirComoAcudiente}
-                    onCorto={() => {
-                      activarAudio();
-                      sonar('toque');
-                      setPistaAcudiente(true);
-                    }}
-                  >
-                    <Contenido icono={<UsersThree size={34} weight="duotone" />} titulo="Familia" sub="Mantenga presionado" />
-                  </BotonSostenido>
-                ) : (
-                  <button
-                    type="button"
-                    className="acceso acceso--familia"
-                    onClick={() => {
-                      activarAudio();
-                      sonar('toque');
-                      onFamilia();
-                    }}
-                  >
-                    <Contenido icono={<UsersThree size={34} weight="duotone" />} titulo="Familia" sub="Con la tarjeta del niño" />
-                  </button>
-                )}
-                <button type="button" className="acceso acceso--docente" onClick={() => irAAdultos('docente')}>
-                  <Contenido icono={<Chalkboard size={34} weight="duotone" />} titulo="Docente" sub="Con su correo" />
+                <button
+                  type="button"
+                  className="acceso acceso--familia"
+                  onClick={() => {
+                    if (hayPerfiles) return abrirComoAcudiente();
+                    activarAudio();
+                    sonar('toque');
+                    onFamilia();
+                  }}
+                >
+                  <Contenido icono={<UsersThree size={34} weight="duotone" />} titulo="Familia" sub={hayPerfiles ? 'Semana, notas y mensajes' : 'Con la tarjeta del niño'} />
                 </button>
-                <button type="button" className="acceso acceso--coordinacion" onClick={() => irAAdultos('coordinacion')}>
-                  <Contenido icono={<Buildings size={34} weight="duotone" />} titulo="Coordinación" sub="Con su correo" />
+                <button type="button" className="acceso acceso--docente" onClick={irAAdultos}>
+                  <Contenido icono={<Chalkboard size={34} weight="duotone" />} titulo="Colegio" sub="Docentes y directivos" />
                 </button>
               </nav>
-              {pistaAcudiente && hayPerfiles && (
-                <p className="quien__pista-acudiente" role="status">
-                  Mantenga presionado 2 segundos para abrir la zona Para la familia.
-                </p>
-              )}
             </>
           )}
 
           <footer className="quien__pie-enlaces">
-            {!modoAcudiente && (
+            {!modoAcudiente && !hayPerfiles && (
               <button
                 type="button"
                 className="pie-enlace jugar-invitado"

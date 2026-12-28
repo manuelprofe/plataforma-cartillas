@@ -71,12 +71,8 @@ try {
     await d.p.goto(url('/docente'));
     await d.p.waitForSelector('h1:has-text("Hoy")');
     const pestanas = await d.p.locator('nav.pestanas a:visible').allInnerTexts();
-    comprobar(
-      ancho < 1024
-        ? pestanas.length === 4 && pestanas.join(',') === 'Hoy,Grupo,Planear,Más'
-        : !pestanas.some((t) => t.includes('Más')) && pestanas.some((t) => t.includes('Biblioteca')) && pestanas.some((t) => t.includes('Ayuda')),
-      `${ancho}: menú ${ancho < 1024 ? `del celular con 4 botones (${pestanas.join(', ')})` : `lateral con Biblioteca y Ayuda, sin Más (${pestanas.join(', ')})`}`,
-    );
+    const quiere = ancho < 1024 ? '' : 'Hoy,Planear,Preparar,Clase,Revisar,Mi grupo,Más';
+    comprobar(pestanas.map((x) => x.trim()).join(',') === quiere, `${ancho}: ${ancho < 1024 ? 'Hoy no repite la barra de abajo' : 'menú lateral completo'} (${pestanas.join(', ')})`);
     // El avance del grupo vive en /docente/grupos/:id/avance (desde el rediseño de «Grupo»).
     await d.p.goto(url('/docente/grupos/g1/avance'));
     await d.p.waitForSelector('.t-cifras');

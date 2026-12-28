@@ -17,7 +17,7 @@
 //     Buzón, Novedades) que abren cada sección en `.hoja-lateral`.
 //   - El aviso docente sin migración 021 pasó a "Aún no está activo".
 // Uso: `npm run build`, luego `node scripts/pruebas/mi-dia.mjs`.
-import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, sesionAdulto, simularSupabase } from './comun.mjs';
+import { abrirParteFamilia, chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, BASE_JUGADO, CLAVE, sesionAdulto, simularSupabase } from './comun.mjs';
 
 const url = (r) => new URL(r, URL_APP).href;
 const fallos = [];
@@ -333,7 +333,6 @@ try {
     await pDia.waitForSelector('.acceso--familia');
     await sostener(pDia, '.acceso--familia', 3300);
     await pDia.waitForSelector('.zfamilia');
-    await pDia.click('[role="tab"]:has-text("Mi día")');
     await pDia.waitForSelector('.fmidia__rutina');
 
     const uniformeLunes = await pDia.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
@@ -375,7 +374,7 @@ try {
     await pBuzon.waitForSelector('.acceso--familia');
     await sostener(pBuzon, '.acceso--familia', 3300);
     await pBuzon.waitForSelector('.zfamilia');
-    await pBuzon.click('[role="tab"]:has-text("Buzón")');
+    await abrirParteFamilia(pBuzon, 'Mensajes');
     await pBuzon.waitForSelector('#buzon-buscar');
     const pedidosAntes = pedidos.length;
     await pBuzon.fill('#buzon-buscar', 'uniforme');
@@ -407,7 +406,7 @@ try {
     await p.goto(url('/'));
     await p.waitForSelector('.acceso--familia');
     await entrarFamilia(p);
-    await p.click('.casa__tarjeta--midia');
+    await p.click('.casa__midia');
     await p.waitForSelector('.fmidia__rutina');
     const uni = await p.locator('.fmidia__uniforme-caja svg').getAttribute('data-uniforme');
     comprobar(uni === 'educacion-fisica', `el martes arranca automáticamente con el dibujo de educación física (${uni})`);
@@ -465,8 +464,9 @@ try {
     await f.p.goto(url('/'));
     await f.p.waitForSelector('.acceso--familia');
     await entrarFamilia(f.p);
-    await f.p.click('.casa__tarjeta--midia');
-    await f.p.waitForSelector('.fmidia__rutina');
+    await f.p.click('.casa__midia');
+    await f.p.waitForSelector('.fmidia:has-text("Apenas tu profe guarde el horario")');
+    comprobar(!(await f.p.locator('.fmidia__rutina').count()), 'sin horario del colegio no se inventa un uniforme');
     comprobar(!f.errores.length, `familia sin migración 021 avisa con amabilidad, Goma sigue respondiendo y sin errores (${f.errores.join(' | ')})`);
     await f.c.close();
   }

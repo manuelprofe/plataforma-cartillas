@@ -228,7 +228,6 @@
 
 .casa__aviso-goma--fiesta {
   border-color: var(--z-colegio-borde);
-  border-top-color: var(--z-colegio);
   background: linear-gradient(165deg, #f3fcf8 0%, #ffffff 70%);
 }
 
@@ -606,8 +605,6 @@
 /* Paleta alegre por tarjeta infantil */
 .casa__tarjeta--jugar {
   background: linear-gradient(165deg, #fffdf4 0%, #fff2c2 100%);
-  border-color: var(--z-nino-oro-hondo);
-  box-shadow: 0 5px 0 rgb(229 156 0 / 0.35);
 }
 .casa__tarjeta--jugar .casa__tarjeta-ico {
   background: var(--z-nino-oro);
@@ -616,8 +613,6 @@
 
 .casa__tarjeta--tareas {
   background: linear-gradient(165deg, #f8fbff 0%, #e4f0ff 100%);
-  border-color: var(--m-mate);
-  box-shadow: 0 5px 0 rgb(29 100 184 / 0.28);
 }
 .casa__tarjeta--tareas .casa__tarjeta-ico {
   background: #d2e6ff;
@@ -630,8 +625,6 @@
 
 .casa__tarjeta--logros {
   background: linear-gradient(165deg, #fffaf2 0%, #ffebd1 100%);
-  border-color: #c97312;
-  box-shadow: 0 5px 0 rgb(201 115 18 / 0.28);
 }
 .casa__tarjeta--logros .casa__tarjeta-ico {
   background: #ffe0b5;
@@ -644,8 +637,6 @@
 
 .casa__tarjeta--midia {
   background: linear-gradient(165deg, #f9f6ff 0%, #ece4ff 100%);
-  border-color: var(--z-familia);
-  box-shadow: 0 5px 0 rgb(91 62 150 / 0.26);
 }
 .casa__tarjeta--midia .casa__tarjeta-ico {
   background: #dfd2fa;
@@ -654,26 +645,10 @@
 
 .casa__tarjeta--aprendo {
   background: linear-gradient(165deg, #f5fcf9 0%, #dff5ec 100%);
-  border-color: var(--z-colegio);
-  box-shadow: 0 5px 0 rgb(27 94 80 / 0.28);
 }
 .casa__tarjeta--aprendo .casa__tarjeta-ico {
   background: #c7ecdf;
   color: var(--z-colegio);
-}
-
-.casa__tarjeta--videos {
-  background: linear-gradient(165deg, #fff7f9 0%, #fce5ec 100%);
-  border-color: var(--goma);
-  box-shadow: 0 5px 0 rgb(178 60 94 / 0.24);
-}
-.casa__tarjeta--videos .casa__tarjeta-ico {
-  background: #fad4e0;
-  color: var(--goma-tinta);
-}
-.casa__tarjeta--videos .casa__tarjeta-sello {
-  background: var(--goma);
-  color: #ffffff;
 }
 
 /* Tarjeta sostenida "Para la familia" al pie de la casa */
@@ -850,7 +825,6 @@
 }
 
 .tarea-card--hecha {
-  border-top-color: var(--z-colegio);
   background: linear-gradient(180deg, #f6fdf9 0%, #ffffff 60%);
 }
 
@@ -1427,9 +1401,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   background:
-    linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
-    var(--papel);
+    #eef1f5;
   color: var(--texto);
   font-family: var(--f-ui);
   touch-action: pan-y;
@@ -1562,7 +1534,6 @@
   border-radius: var(--r-panel);
   background: var(--superficie);
   border: 1.5px solid var(--z-familia-borde);
-  border-top: 4px solid var(--z-familia-borde);
   box-shadow: var(--capa-1);
   display: flex;
   flex-direction: column;
@@ -1571,7 +1542,6 @@
 
 .semana__dia--hoy {
   border-color: var(--z-colegio);
-  border-top-color: var(--z-colegio);
   background: linear-gradient(180deg, #f3fbf7 0%, #ffffff 42%);
 }
 
@@ -1716,17 +1686,11 @@
   padding: 18px;
   border-radius: var(--r-panel);
   background: var(--superficie);
-  border: 1.5px solid var(--z-familia-borde);
-  border-top: 4px solid var(--z-familia);
-  box-shadow: var(--capa-1);
+  border: 1px solid rgb(17 24 39 / 0.12);
+  box-shadow: 0 2px 6px rgb(17 24 39 / 0.05);
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.zfamilia__card--colegio {
-  border-color: var(--z-colegio-borde);
-  border-top-color: var(--z-colegio);
 }
 
 .zfamilia__card h2 {
@@ -3072,7 +3036,6 @@
 .casa__tarjeta--logros .casa__tarjeta-ico { background-image: url('/marca/ui/casa-logros.webp') !important; }
 .casa__tarjeta--midia .casa__tarjeta-ico { background-image: url('/marca/ui/casa-midia.webp') !important; }
 .casa__tarjeta--aprendo .casa__tarjeta-ico { background-image: url('/marca/ui/casa-aprendo.webp') !important; }
-.casa__tarjeta--videos .casa__tarjeta-ico { background-image: url('/marca/ui/casa-videos.webp') !important; }
 /* "Jugar" es la tarjeta principal: ocupa toda la fila, más grande. */
 .casa__tarjeta--jugar { grid-column: 1 / -1; min-height: 150px; padding-top: 16px; flex-direction: row; justify-content: flex-start; gap: 18px; padding-left: 170px; }
 .casa__tarjeta--jugar .casa__tarjeta-ico { left: 18px; top: 50%; margin: -80px 0 0 0; width: 150px; height: 150px; }
@@ -3139,3 +3102,57 @@ section[aria-label='Lo que aprendo'] .subvista__encabezado::before { background-
 .vv__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vv__externo { font: 700 16px var(--f-nino); color: #1b5e50; }
 @media (min-width: 900px) { .vv__encabezado { padding-left: 130px; min-height: 112px; } .vv__encabezado::before { width: 108px; height: 108px; left: 14px; } }
+
+/* Las tarjetas del niño, sin borde grueso ni sombra dura: el dibujo y el color suave bastan. */
+.casa__tarjeta { border-width: 1px; border-color: rgb(17 24 39 / 0.12); box-shadow: 0 2px 8px rgb(17 24 39 / 0.07); }
+/* Repasar: temas o videos */
+.casa__cambio { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 18px; background: rgb(17 24 39 / 0.08); }
+.casa__cambio button { min-height: 52px; border: 0; border-radius: 14px; background: none; color: var(--z-nino-tinta); font: 400 20px / 1.1 var(--f-nino); cursor: pointer; }
+.casa__cambio button[aria-selected='true'] { background: var(--superficie); box-shadow: 0 1px 4px rgb(17 24 39 / 0.18); }
+.casa__cambio button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* ---------- Acuerdo de la mesa (27 dic): franja del uniforme, cuatro cuadros y tres pestañas abajo ---------- */
+.casa__saludo { padding: 8px 12px; }
+.casa__pelota-btn { width: 64px; height: 72px; border-radius: 18px; }
+.casa__cuerpo { gap: 12px; }
+.casa__midia {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 10px 16px; text-align: left; cursor: pointer;
+  color: var(--z-nino-tinta); font-family: var(--f-nino); background: var(--superficie); border: 1.5px solid rgb(17 24 39 / 0.12); border-radius: 22px; box-shadow: var(--capa-1);
+}
+.casa__midia-ico { flex: none; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; background: #eef4fb; }
+.casa__midia-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.casa__midia-cuando { font-size: 17px; line-height: 1.15; color: var(--texto-2); }
+.casa__midia-nombre { font-size: 23px; line-height: 1.15; }
+.casa__midia:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+/* «Jugar» es un cuadro más: los cuatro caben sin bajar. */
+.casa__tarjeta--jugar { grid-column: auto; min-height: 146px; padding: 16px 12px 14px; flex-direction: column; justify-content: center; gap: 4px; }
+.casa__tarjeta--jugar .casa__tarjeta-ico { left: 50%; top: -34px; margin: 0 0 0 -52px; width: 104px; height: 104px; }
+.casa__puerta-familia { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 8px 16px; border-width: 1.5px; }
+
+.zfamilia__pestanas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.zfamilia__cambio { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 1fr; }
+.zfamilia__cambio button { font: 600 17px / 1.1 var(--f-ui); color: var(--texto); }
+.zfamilia__plegable > summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font: 700 18px / 1.25 var(--f-ui); color: var(--z-familia); }
+.zfamilia__plegable[open] > summary { margin-bottom: 12px; }
+.hoy-no-va { width: 100%; justify-content: center; }
+@media (min-width: 900px) {
+  .zfamilia__pestanas { max-width: 640px; }
+  .hoy-no-va { width: fit-content; padding-inline: 32px; }
+  .casa__rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .zfamilia__cuerpo { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .zfamilia__pestanas {
+    position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; gap: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--superficie); border-top: 1px solid var(--z-familia-borde);
+  }
+  .zfamilia__pestana { flex-direction: column; gap: 3px; min-height: 60px; padding: 6px 4px; border: 0; border-radius: 14px; background: none; color: var(--texto-2); }
+  .zfamilia__pestana[aria-selected='true'] { background: var(--z-familia-suave); color: var(--z-familia); box-shadow: none; }
+}
+/* En el celular los cuatro cuadros del niño caben con la tarea a la vista. */
+@media (max-width: 599px) {
+  .casa__rejilla { row-gap: 34px; padding-top: 24px; }
+  .casa__tarjeta, .casa__tarjeta--jugar { min-height: 122px; padding-top: 62px; padding-bottom: 10px; }
+  .casa__tarjeta .casa__tarjeta-ico, .casa__tarjeta--jugar .casa__tarjeta-ico { top: -22px; width: 100px; height: 100px; margin: 0 0 0 -50px; }
+}
+.casa__tarjeta .casa__tarjeta-nombre, .casa__tarjeta--jugar .casa__tarjeta-nombre { font-size: 23px; margin-top: 12px; }

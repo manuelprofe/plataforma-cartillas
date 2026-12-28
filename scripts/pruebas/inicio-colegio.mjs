@@ -61,13 +61,13 @@ try {
     comprobar(/Buen(os|as) (días|tardes|noches)/.test(texto), `${ancho}: saluda según la hora`);
     comprobar(texto.includes('1 planeación por revisar'), `${ancho}: planeaciones por revisar`);
     comprobar(/\/colegio\/planeaciones\/[^/]+\/[^/]+$/.test(await p.locator('a:has-text("1 planeación por revisar")').first().getAttribute('href')), `${ancho}: la única por revisar se abre de un toque`);
-    comprobar(texto.includes('1 invitación de docente vencida') && texto.includes('1 invitación de docente pendiente'), `${ancho}: invitaciones vencida y pendiente`);
+    comprobar(texto.includes('2 docentes sin entrar') && texto.includes('venció'), `${ancho}: las invitaciones vencida y pendiente van en una sola tarjeta`);
     comprobar(texto.includes('2 grupos sin práctica esta semana'), `${ancho}: grupos sin práctica agrupados`);
     comprobar(texto.includes('1 grupo con menos de 5 autorizaciones'), `${ancho}: grupo sin autorizaciones`);
     comprobar(!/Ana\b(?! Docente)|Beto/.test(texto), `${ancho}: sin nombres de niños`);
     const resumen = await p.locator('a.inicio-resumen[href="/colegio/avance"]').innerText();
     comprobar(resumen.includes('12 de 60') && resumen.includes('Ver el tablero completo en Avance'), `${ancho}: resumen semanal enlaza a Avance`);
-    for (const t of ['Inicio', 'Avance', 'Docentes', 'Planeaciones', 'Cuenta']) comprobar(await p.locator(`nav.pestanas >> text=${t}`).count() > 0, `${ancho}: navegación ${t}`);
+    for (const t of ['Inicio', 'Avance', 'Docentes', 'Planeaciones', 'Mi colegio']) comprobar(await p.locator(`nav.pestanas >> text=${t}`).count() > 0, `${ancho}: navegación ${t}`);
     comprobar(!(await desborda(p)), `${ancho}: sin desborde en el inicio`);
     const chicos = await p.evaluate(() => [...document.querySelectorAll('main a, main button, main summary')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent.trim().slice(0, 30)));
     comprobar(chicos.length === 0, `${ancho}: toques de 44 px o más (${chicos.join(' | ')})`);

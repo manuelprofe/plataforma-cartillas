@@ -2,7 +2,7 @@
 // cortado o que se sale de su caja, desborde de la página, botones chicos o sin nombre, imágenes rotas, archivos que
 // no existen, texto técnico a la vista, emojis donde deben ir dibujos y errores de JavaScript.
 // Uso: `npm run build`, luego `node scripts/pruebas/recorrido-roles.mjs <ancho> [rol]`. Con PUERTO distinto, varios a la vez.
-import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
+import { abrirParteFamilia, chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
 import { atender, datos, nuevaBase } from './datosRoles.mjs';
 
 const ancho = Number(process.argv[2] ?? 390);
@@ -97,15 +97,18 @@ try {
         await p.mouse.down(); await p.waitForTimeout(2600); await p.mouse.up();
         await p.waitForSelector('[class*="zfamilia"]', { timeout: 8000 });
         await p.waitForTimeout(800);
-        for (const t of ['Mi semana', 'Progreso', 'Asistencia', 'Notas', 'Buzón']) {
-          const b = p.locator('[class*="zfamilia"] button', { hasText: new RegExp(`^${t}$`) }).first();
-          if (await b.count()) { await b.click(); await p.waitForTimeout(500); await mirar(`/${t}`); } else console.log(`FALTA la pestaña ${t}`);
+        await mirar('/Semana');
+        await abrirParteFamilia(p, 'Cómo va'); await p.waitForTimeout(500); await mirar('/Avance');
+        for (const t of ['Asistencia', 'Notas']) {
+          const b = p.locator('.zfamilia__cambio button', { hasText: new RegExp(`^${t}$`) });
+          if (await b.count()) { await b.click(); await p.waitForTimeout(500); await mirar(`/${t}`); } else console.log(`FALTA la vista ${t}`);
         }
+        await abrirParteFamilia(p, 'Mensajes'); await p.waitForTimeout(500); await mirar('/Mensajes');
       } else {
         await mirar(r);
       }
       if (rol === 'nino' && r === '/familia') {
-        for (const t of ['Tareas', 'Mis logros', 'Mi día', 'Lo que aprendo', 'Videos']) {
+        for (const t of ['Tareas', 'Mis logros', 'niforme', 'Repasar']) {
           await p.goto(new URL('/familia', URL_APP).href);
           await p.waitForSelector('.casa');
           await p.locator('.casa button', { hasText: t }).first().click();

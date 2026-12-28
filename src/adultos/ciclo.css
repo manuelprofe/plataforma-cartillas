@@ -92,3 +92,16 @@
 }
 .hoy-asistir { text-decoration: none; }
 .hoy-rapido__ico:not([data-tono]) { background: var(--a-tinta-suave); color: var(--c-trazo); }
+/* Hoy es la pantalla de inicio: sus cuadros son la navegación y la barra de abajo aparece dentro de cada parte. */
+@media (max-width: 1023px) {
+  .cascaron[data-inicio] .pestanas { display: none; }
+  .cascaron[data-inicio] .contenido { padding-bottom: calc(var(--e-6) + env(safe-area-inset-bottom)); }
+}
+.hoy-pendientes__mas { min-height: 48px; padding: 0 12px; cursor: pointer; font: 600 16px / 1.2 var(--f-texto); color: var(--a-tinta); background: none; border: 0; }
+.hoy-lista-asist__nino[data-aviso] { grid-column: 1 / -1; }
+.hoy-lista-asist__aviso { display: block; font-size: 14px; font-weight: 500; color: var(--a-aviso); }
+@media (max-width: 1023px) {
+  .cascaron[data-inicio] .cuadros .cuadro { min-height: 118px; padding-block: 10px; }
+  .cascaron[data-inicio] .hoy-pendientes { gap: 8px; }
+  .cascaron[data-inicio] .hoy-pendientes__titulo { width: 100%; }
+}

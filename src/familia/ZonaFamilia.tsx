@@ -6,7 +6,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowLeft,
-  CalendarCheck,
   CalendarDots,
   ChartBar,
   ChatsCircle,
@@ -14,7 +13,6 @@ import {
   ClipboardText,
   CloudCheck,
   EnvelopeSimple,
-  GraduationCap,
   HandTap,
   LockSimple,
   Megaphone,
@@ -25,11 +23,11 @@ import {
   SignOut,
   SpeakerHigh,
   Stop,
-  Sun,
   Users,
   WifiSlash,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, sonar } from '../audio';
+import { PuertaAdulto } from '../PuertaAdulto';
 import { AyudaFamilia, PausaAcordada } from './Cuidado';
 import { ahoraColombia, fechaHoraCo, fechaEnFrase, fechaLargaCo } from '../horarioEscolar';
 import { quitarPerfil, tareasDe } from '../perfiles';
@@ -66,7 +64,7 @@ const VistaMiDiaBuzon = lazy(() =>
   import('./VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
 );
 
-export type PestanaAdulto = 'semana' | 'progreso' | 'asistencia' | 'notas' | 'buzon' | 'mi-dia';
+export type PestanaAdulto = 'semana' | 'progreso' | 'asistencia' | 'notas' | 'buzon';
 
 const PERIODOS = [1, 2, 3, 4] as const;
 /** La zona de adultos se cierra sola tras 5 minutos sin tocarla para proteger notas, asistencia y buzón. */
@@ -100,6 +98,8 @@ export function ZonaFamilia({
   // Sin tarjeta no hay nombre: las frases dicen «su niño» en vez de tratar «Sin tarjeta» como un apodo.
   const apodo = apodoDeTarjeta === 'Sin tarjeta' ? 'su niño' : apodoDeTarjeta;
   const [pestana, setPestana] = useState<PestanaAdulto>('semana');
+  const [candado, setCandado] = useState<{ titulo: string; seguir: () => void } | null>(null);
+  const adultoRef = useRef(false);
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [tareaAImprimir, setTareaAImprimir] = useState<TareaJuego | null>(null);
   const [pasoQuitar, setPasoQuitar] = useState<'cerrado' | 'confirmar' | 'pendiente'>('cerrado');
@@ -232,6 +232,17 @@ export function ZonaFamilia({
     setPestana(nueva);
   };
 
+  const enComoVa = pestana === 'progreso' || pestana === 'asistencia' || pestana === 'notas';
+
+  /** Notas, mensajes y avisos son de la familia: piden un adulto una sola vez mientras la zona siga abierta. */
+  const conAdulto = (titulo: string, seguir: () => void) => {
+    if (adultoRef.current) return seguir();
+    activarAudio();
+    callar();
+    sonar('toque');
+    setCandado({ titulo, seguir });
+  };
+
   const alternarDobleToque = () => {
     const siguiente = !dobleToque;
     activarAudio();
@@ -318,84 +329,71 @@ export function ZonaFamilia({
           </div>
         )}
 
-        <div className="zfamilia__pestanas zfamilia__pestanas--seis" role="tablist" aria-label="Secciones para la familia">
-          <button
-            type="button"
-            role="tab"
-            className="zfamilia__pestana zfamilia__pestana--destacada"
-            aria-selected={pestana === 'semana'}
-            onClick={() => seleccionarPestana('semana')}
-          >
-            <CalendarDots size={22} weight="duotone" aria-hidden="true" />
-            <span>Mi semana</span>
+        <div className="zfamilia__pestanas" role="tablist" aria-label="Secciones para la familia">
+          <button type="button" role="tab" className="zfamilia__pestana" aria-selected={pestana === 'semana'} onClick={() => seleccionarPestana('semana')}>
+            <CalendarDots size={28} weight="duotone" aria-hidden="true" />
+            <span>Semana</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            className="zfamilia__pestana"
-            aria-selected={pestana === 'progreso'}
-            onClick={() => seleccionarPestana('progreso')}
-          >
-            <ChartBar size={22} weight="duotone" aria-hidden="true" />
-            <span>Progreso</span>
+          <button type="button" role="tab" className="zfamilia__pestana" aria-selected={enComoVa} onClick={() => conAdulto('Cómo va', () => seleccionarPestana('progreso'))}>
+            <ChartBar size={28} weight="duotone" aria-hidden="true" />
+            <span>Cómo va</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            className="zfamilia__pestana"
-            aria-selected={pestana === 'asistencia'}
-            onClick={() => seleccionarPestana('asistencia')}
-          >
-            <CalendarCheck size={22} weight="duotone" aria-hidden="true" />
-            <span>Asistencia</span>
-          </button>
-          {/* En transición no se publican notas: su informe es descriptivo y lo entrega el docente. */}
-          {!cartillaId.endsWith('-0') && (
-            <button
-              type="button"
-              role="tab"
-              className="zfamilia__pestana"
-              aria-selected={pestana === 'notas'}
-              onClick={() => seleccionarPestana('notas')}
-            >
-              <GraduationCap size={22} weight="duotone" aria-hidden="true" />
-              <span>Notas</span>
-            </button>
-          )}
-          <button
-            type="button"
-            role="tab"
-            className="zfamilia__pestana"
-            aria-selected={pestana === 'mi-dia'}
-            onClick={() => seleccionarPestana('mi-dia')}
-          >
-            <Sun size={22} weight="duotone" aria-hidden="true" />
-            <span>Mi día</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            className="zfamilia__pestana"
-            aria-selected={pestana === 'buzon'}
-            onClick={() => seleccionarPestana('buzon')}
-          >
-            <ChatsCircle size={22} weight="duotone" aria-hidden="true" />
-            <span>Buzón</span>
+          <button type="button" role="tab" className="zfamilia__pestana" aria-selected={pestana === 'buzon'} onClick={() => conAdulto('Mensajes', () => seleccionarPestana('buzon'))}>
+            <ChatsCircle size={28} weight="duotone" aria-hidden="true" />
+            <span>Mensajes</span>
           </button>
         </div>
 
+        {enComoVa && (
+          <div className="casa__cambio zfamilia__cambio" role="tablist" aria-label="Cómo va">
+            {(
+              [
+                ['progreso', 'Avance'],
+                ['asistencia', 'Asistencia'],
+                // En transición no se publican notas: su informe es descriptivo y lo entrega el docente.
+                ...(cartillaId.endsWith('-0') ? [] : [['notas', 'Notas']]),
+              ] as [PestanaAdulto, string][]
+            ).map(([id, texto]) => (
+              <button key={id} type="button" role="tab" aria-selected={pestana === id} onClick={() => seleccionarPestana(id)}>
+                {texto}
+              </button>
+            ))}
+          </div>
+        )}
+
         {pestana === 'semana' && (
-          <VistaMiSemana
-            estudianteId={estudianteId}
-            apodo={apodo}
-            cartillaId={cartillaId}
-            idioma={idioma}
-            onImprimirTarea={abrirImpresionTarea}
-            onImprimirPagina={lanzarImpresion}
-          />
+          <>
+            <HoyNoVa key={estudianteId} estudianteId={estudianteId} apodo={apodo} conAdulto={conAdulto} />
+            <Suspense fallback={<p>Cargando el uniforme y el horario…</p>}>
+              <VistaMiDiaBuzon
+                vista="mi-dia"
+                estudianteId={estudianteId}
+                apodo={apodo}
+                cartillaId={cartillaId}
+                idiomaVoz={idioma}
+                ocultarAvisoOffline
+                entre={<BloqueTareasImprimir estudianteId={estudianteId} onImprimirTarea={abrirImpresionTarea} />}
+              />
+            </Suspense>
+            <details className="zfamilia__card zfamilia__plegable">
+              <summary>Día por día</summary>
+              <VistaMiSemana
+                estudianteId={estudianteId}
+                apodo={apodo}
+                cartillaId={cartillaId}
+                idioma={idioma}
+                onImprimirTarea={abrirImpresionTarea}
+                onImprimirPagina={lanzarImpresion}
+              />
+            </details>
+          </>
         )}
         {pestana === 'progreso' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div className="zfamilia__resumen-envoltura">{renderProgreso()}</div>
+
+            <details className="zfamilia__card zfamilia__plegable">
+              <summary>Ajustes de este celular</summary>
             <section className="zfamilia__card zfamilia__preferencia" aria-label="Modo de entrada para niños pequeños">
               <div className="zfamilia__preferencia-info">
                 <span className="zfamilia__preferencia-ico" aria-hidden="true">
@@ -421,10 +419,6 @@ export function ZonaFamilia({
 
             <PausaAcordada key={estudianteId} perfil={estudianteId} apodo={apodo} />
 
-            <BloqueTareasImprimir estudianteId={estudianteId} onImprimirTarea={abrirImpresionTarea} />
-
-            <div className="zfamilia__resumen-envoltura">{renderProgreso()}</div>
-
             {estudianteId !== INVITADO && (
               <section className="zfamilia__card zfamilia__dispositivo" aria-label="Sesión de este niño en este celular">
                 <div className="zfamilia__dispositivo-txt">
@@ -447,6 +441,7 @@ export function ZonaFamilia({
                 </button>
               </section>
             )}
+            </details>
           </div>
         )}
         {pestana === 'asistencia' && (
@@ -468,19 +463,7 @@ export function ZonaFamilia({
             idioma={idioma}
           />
         )}
-        {pestana === 'mi-dia' && (
-          <Suspense fallback={<p>Cargando Mi día…</p>}>
-            <VistaMiDiaBuzon
-              vista="mi-dia"
-              estudianteId={estudianteId}
-              apodo={apodo}
-              cartillaId={cartillaId}
-              idiomaVoz={idioma}
-            />
-          </Suspense>
-        )}
-
-        <AyudaFamilia onBuzon={() => seleccionarPestana('buzon')} />
+        <AyudaFamilia onBuzon={() => conAdulto('Mensajes', () => seleccionarPestana('buzon'))} />
 
         <button
           type="button"
@@ -575,6 +558,18 @@ export function ZonaFamilia({
         </div>
       )}
 
+      {candado && (
+        <PuertaAdulto
+          titulo={candado.titulo}
+          onCerrar={() => setCandado(null)}
+          onListo={() => {
+            adultoRef.current = true;
+            setCandado(null);
+            candado.seguir();
+          }}
+        />
+      )}
+
       {tareaAImprimir && (
         <HojaTareaImprimir
           tarea={tareaAImprimir}
@@ -626,9 +621,9 @@ function BloqueTareasImprimir({
     <section className="zfamilia__card zfamilia__card--colegio" aria-label="Tareas para imprimir en hoja de cuaderno">
       <div className="nota__cabeza" style={{ flexWrap: 'wrap' }}>
         <div>
-          <h2>Tareas para imprimir en cuaderno</h2>
+          <h2>Tareas</h2>
           <p>
-            Si en casa no hay celular disponible para jugar, puede imprimir cada tarea como una hoja de cuaderno para resolver con lápiz y llevar al colegio.
+            Si no hay celular para jugar, imprima la hoja y la resuelve con lápiz.
           </p>
         </div>
       </div>
@@ -818,10 +813,6 @@ function VistaMiSemana({
           </div>
         </div>
 
-        <p>
-          Aquí puede ver en una sola pantalla cómo va la semana de {apodo}, reuniendo la asistencia, las tareas hechas y las novedades que comparte el docente de lunes a viernes.
-        </p>
-
         {resumen && (
           <div className="semana__kpis" aria-label="Totales de la semana">
             <div className="semana__kpi semana__kpi--ok">
@@ -994,6 +985,131 @@ function VistaMiSemana({
 
 // ---------------------------------------------------------------- Asistencia
 
+/** Avisar que no va: lo primero de la semana. Al docente le llega marcado en su lista para que lo confirme. */
+function HoyNoVa({ estudianteId, apodo, conAdulto }: { estudianteId: string; apodo: string; conAdulto: (titulo: string, seguir: () => void) => void }) {
+  // En fin de semana el aviso es para el lunes.
+  const { fecha, cuando } = useMemo(() => {
+    const { fechaIso, diaSemana } = ahoraColombia();
+    const faltan = diaSemana === 6 ? 2 : diaSemana === 0 || diaSemana === 7 ? 1 : 0;
+    const d = new Date(`${fechaIso}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + faltan);
+    return { fecha: d.toISOString().slice(0, 10), cuando: faltan ? 'El lunes' : 'Hoy' };
+  }, []);
+  const [mostrarForm, setMostrarForm] = useState(false);
+  const [motivo, setMotivo] = useState(MOTIVOS_INASISTENCIA[0]);
+  const [nota, setNota] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const deEjemplo = estudianteId === INVITADO;
+  const [avisado, setAvisado] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (cuando !== 'Hoy') return;
+    let vivo = true;
+    cargarAsistencia(estudianteId)
+      .then((res) => vivo && !res.esEjemplo && setAvisado(Boolean(res.aviso_hoy_enviado)))
+      .catch(() => undefined);
+    return () => {
+      vivo = false;
+    };
+  }, [estudianteId, cuando]);
+
+  const enviarAviso = async (e: FormEvent) => {
+    e.preventDefault();
+    activarAudio();
+    setEnviando(true);
+    setError('');
+    try {
+      const res = await avisarAusencia(estudianteId, fecha, motivo, nota.trim());
+      // Si no llegó al colegio no se dice que sí: el docente seguiría esperando al niño.
+      if (res.esEjemplo && !deEjemplo) throw new Error('sin enviar');
+      sonar('acierto');
+      setMostrarForm(false);
+      setNota('');
+      setAvisado(true);
+    } catch {
+      sonar('intenta');
+      setError('No se pudo enviar el aviso. Revise la conexión e intente de nuevo.');
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  if (avisado)
+    return (
+      <div className="zfamilia__exito" role="status">
+        <CheckCircle size={24} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+        <span>{deEjemplo ? 'Es una prueba: con la tarjeta del niño, el aviso le llega al docente.' : `El docente ya sabe que ${apodo} no va ${cuando.toLowerCase()}.`}</span>
+      </div>
+    );
+  if (!mostrarForm)
+    return (
+      <button type="button" className="zfamilia__boton-colegio hoy-no-va" onClick={() => conAdulto(`${cuando} no va`, () => setMostrarForm(true))}>
+        <PaperPlaneTilt size={24} weight="duotone" aria-hidden="true" />
+        <span>{cuando} no va</span>
+      </button>
+    );
+  return (
+    <div className="zfamilia__card">
+      <h2>{cuando} no va</h2>
+      {error && (
+        <p className="fbuzon__error" role="alert">
+          {error}
+        </p>
+      )}
+      <form onSubmit={(e) => void enviarAviso(e)} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="asistencia__motivos" role="group" aria-label="Motivo de la inasistencia">
+          {MOTIVOS_INASISTENCIA.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className="asistencia__motivo-btn"
+              aria-pressed={motivo === m}
+              onClick={() => {
+                activarAudio();
+                sonar('toque');
+                setMotivo(m);
+              }}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+
+        <div className="fbuzon__campo">
+          <label htmlFor="asistencia-nota">Nota breve para el docente (opcional)</label>
+          <textarea
+            id="asistencia-nota"
+            rows={3}
+            maxLength={240}
+            value={nota}
+            onChange={(e) => setNota(e.target.value)}
+            placeholder="Por ejemplo: tiene cita médica en la mañana y regresa mañana a clase."
+          />
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <button type="submit" className="zfamilia__boton-colegio" style={{ flex: 1 }} disabled={enviando}>
+            <PaperPlaneTilt size={20} weight="duotone" aria-hidden="true" />
+            <span>{enviando ? 'Enviando aviso…' : 'Enviar aviso al docente'}</span>
+          </button>
+          <button
+            type="button"
+            className="zfamilia__volver"
+            onClick={() => {
+              activarAudio();
+              sonar('toque');
+              setMostrarForm(false);
+            }}
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 function VistaAsistencia({
   estudianteId,
   apodo,
@@ -1003,16 +1119,10 @@ function VistaAsistencia({
   apodo: string;
   idioma: string;
 }) {
-  const hoyIso = useMemo(() => ahoraColombia().fechaIso, []);
   const [periodo, setPeriodo] = useState<number>(1);
   const [asistencia, setAsistencia] = useState<(ResumenAsistencia & { esEjemplo: boolean }) | null>(null);
   const [cargando, setCargando] = useState(true);
   const [errorCarga, setErrorCarga] = useState('');
-  const [mostrarForm, setMostrarForm] = useState(false);
-  const [motivo, setMotivo] = useState(MOTIVOS_INASISTENCIA[0]);
-  const [nota, setNota] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  const [confirmado, setConfirmado] = useState(false);
   const [leyendo, setLeyendo] = useState(false);
 
   useEffect(() => callar, []);
@@ -1021,8 +1131,6 @@ function VistaAsistencia({
     let vivo = true;
     setCargando(true);
     setErrorCarga('');
-    setConfirmado(false);
-    setMostrarForm(false);
     setLeyendo(false);
     void cargarAsistencia(estudianteId, undefined, undefined, periodo)
       .then((res) => {
@@ -1040,26 +1148,6 @@ function VistaAsistencia({
     };
   }, [estudianteId, periodo]);
 
-  const enviarAviso = async (e: FormEvent) => {
-    e.preventDefault();
-    activarAudio();
-    setEnviando(true);
-    setErrorCarga('');
-    try {
-      const actualizado = await avisarAusencia(estudianteId, hoyIso, motivo, nota.trim(), periodo);
-      sonar('acierto');
-      setAsistencia(actualizado);
-      setMostrarForm(false);
-      setNota('');
-      setConfirmado(true);
-    } catch {
-      sonar('intenta');
-      setErrorCarga('No se pudo registrar el aviso de inasistencia, así que revise su conexión e intente de nuevo.');
-    } finally {
-      setEnviando(false);
-    }
-  };
-
   const leerResumen = () => {
     if (!asistencia) return;
     activarAudio();
@@ -1073,8 +1161,6 @@ function VistaAsistencia({
     setLeyendo(true);
     decir(frase, idioma, () => setLeyendo(false));
   };
-
-  const esPeriodoActivo = periodo === 1;
 
   return (
     <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }} aria-label="Asistencia del periodo">
@@ -1127,11 +1213,6 @@ function VistaAsistencia({
               </button>
             </div>
 
-            <p>
-              Aquí puede consultar los días de clase registrados para {apodo} durante el periodo {periodo}
-              {esPeriodoActivo ? ' y avisar al docente si hoy no podrá asistir.' : '.'}
-            </p>
-
             <div className="asistencia__resumen">
               <div className="asistencia__kpi asistencia__kpi--ok">
                 <span className="asistencia__num">{asistencia.dias_asistidos}</span>
@@ -1146,84 +1227,6 @@ function VistaAsistencia({
             {errorCarga && (
               <p className="fbuzon__error" role="alert">
                 {errorCarga}
-              </p>
-            )}
-
-            {esPeriodoActivo ? (
-              asistencia.aviso_hoy_enviado || confirmado ? (
-                <div className="zfamilia__exito" role="status">
-                  <CheckCircle size={24} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
-                  <span>
-                    Ya registramos el aviso de inasistencia para hoy ({fechaEnFrase(hoyIso)}), de modo que el docente recibirá la novedad sin necesidad de escribir de nuevo.
-                  </span>
-                </div>
-              ) : !mostrarForm ? (
-                <button
-                  type="button"
-                  className="zfamilia__boton-colegio"
-                  onClick={() => {
-                    activarAudio();
-                    sonar('toque');
-                    setMostrarForm(true);
-                  }}
-                >
-                  <PaperPlaneTilt size={20} weight="duotone" aria-hidden="true" />
-                  <span>Avisar que hoy no va</span>
-                </button>
-              ) : (
-                <form onSubmit={(e) => void enviarAviso(e)} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <div className="asistencia__motivos" role="group" aria-label="Motivo de la inasistencia">
-                    {MOTIVOS_INASISTENCIA.map((m) => (
-                      <button
-                        key={m}
-                        type="button"
-                        className="asistencia__motivo-btn"
-                        aria-pressed={motivo === m}
-                        onClick={() => {
-                          activarAudio();
-                          sonar('toque');
-                          setMotivo(m);
-                        }}
-                      >
-                        {m}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="fbuzon__campo">
-                    <label htmlFor="asistencia-nota">Nota breve para el docente (opcional)</label>
-                    <textarea
-                      id="asistencia-nota"
-                      rows={3}
-                      maxLength={240}
-                      value={nota}
-                      onChange={(e) => setNota(e.target.value)}
-                      placeholder="Por ejemplo: tiene cita médica en la mañana y regresa mañana a clase."
-                    />
-                  </div>
-
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    <button type="submit" className="zfamilia__boton-colegio" style={{ flex: 1 }} disabled={enviando}>
-                      <PaperPlaneTilt size={20} weight="duotone" aria-hidden="true" />
-                      <span>{enviando ? 'Enviando aviso…' : 'Enviar aviso al docente'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="zfamilia__volver"
-                      onClick={() => {
-                        activarAudio();
-                        sonar('toque');
-                        setMostrarForm(false);
-                      }}
-                    >
-                      Cancelar
-                    </button>
-                  </div>
-                </form>
-              )
-            ) : (
-              <p className="fmidia__sub">
-                El aviso «hoy no va» se registra desde el periodo activo (Periodo 1).
               </p>
             )}
 

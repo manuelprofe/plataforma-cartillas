@@ -462,6 +462,19 @@ export async function cargarAsistencia(grupoId: string, desde: string): Promise<
   }
 }
 
+/** Lo que avisaron las familias («Hoy no va») para un día: niño y motivo. Sin señal no hay avisos y la lista funciona igual. */
+export async function cargarAvisosAusencia(grupoId: string, fecha = hoyCo()): Promise<Record<string, string>> {
+  try {
+    const filas = await leer<{ estudiante_id: string; motivo: string | null }>(
+      'avisos_ausencia',
+      `select=estudiante_id,motivo&grupo_id=eq.${encodeURIComponent(grupoId)}&fecha=eq.${encodeURIComponent(fecha)}`,
+    );
+    return Object.fromEntries(filas.map((f) => [f.estudiante_id, f.motivo?.trim() || 'No va hoy']));
+  } catch {
+    return {};
+  }
+}
+
 /** Mapa de asistencia de un solo día (por defecto hoy) para un grupo. */
 export async function cargarAsistenciaDia(
   grupoId: string,

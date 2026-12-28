@@ -241,6 +241,9 @@ export function Planear() {
 }
 
 /** Ficha de un tema del pensum: qué se ve, DBA y desempeños, y el atajo para armar su clase. */
+/** De planear a preparar en un toque, con el mismo tema puesto. */
+const rutaPreparar = (cartilla: string, tema: string) => `/docente/preparar/${encodeURIComponent(cartilla)}/${encodeURIComponent(tema)}`;
+
 export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: string }) {
   const carga = useCarga(() => Promise.all([cargarPensum(cartilla), indiceDe(cartilla), cargarJuegosUnidad(cartilla)]).then(([p, i, juegosDe]) => ({ ...p, indice: i, juegosDe })), `pensum-mat-${cartilla}`);
   const u = carga.datos?.unidades.find((x) => x.id === unidad);
@@ -259,6 +262,11 @@ export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: str
               <Boton variante="primario" icono="planear" onClick={() => armarConTema(p.cartilla, un.id)}>
                 Armar la clase de este tema
               </Boton>
+              {temas[0] && (
+                <Boton icono="materiales" ruta={rutaPreparar(p.cartilla, temas[0].id)}>
+                  Preparar esta clase
+                </Boton>
+              )}
               <Boton icono="imprimir" onClick={() => abrirFichasConTema(p.cartilla, un.id)}>
                 Fichas del tema
               </Boton>
@@ -347,6 +355,9 @@ export function PlanTema({ tema }: { tema: string }) {
                 <div className="mat-acciones">
                   <Boton variante="primario" icono="proyectar" ruta={`/proyectar/${entrada.id}`}>
                     Proyectar {entrada.nombre.toLowerCase()}
+                  </Boton>
+                  <Boton icono="materiales" ruta={rutaPreparar(cartillaMateriales(), entrada.id)}>
+                    Preparar esta clase
                   </Boton>
                   <Boton icono="documento" ruta={rutaTema(entrada.id)}>
                     Materiales del tema

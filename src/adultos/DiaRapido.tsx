@@ -17,8 +17,8 @@ export interface PendienteHoy {
 }
 
 /** La asistencia, siempre al lado de la clase que sigue. */
-export function BotonAsistencia({ ninos, faltaron, tomada, alTocar }: { ninos: number; faltaron: number; tomada: boolean; alTocar: () => void }) {
-  const detalle = !ninos ? 'Sin niños aún' : !tomada ? 'Por tomar' : faltaron === 0 ? 'Vinieron todos' : faltaron === 1 ? 'Faltó 1' : `Faltaron ${faltaron}`;
+export function BotonAsistencia({ ninos, faltaron, tomada, avisos, alTocar }: { ninos: number; faltaron: number; tomada: boolean; avisos: number; alTocar: () => void }) {
+  const detalle = !ninos ? 'Sin niños aún' : !tomada ? (avisos === 0 ? 'Por tomar' : avisos === 1 ? 'Avisaron que 1 no va' : `Avisaron que ${avisos} no van`) : faltaron === 0 ? 'Vinieron todos' : faltaron === 1 ? 'Faltó 1' : `Faltaron ${faltaron}`;
   return (
     <button type="button" className="hoy-asistir" disabled={!ninos} onClick={alTocar}>
       <span className="hoy-rapido__ico" data-tono="asistencia" data-hecho={tomada || undefined} aria-hidden="true">
@@ -34,7 +34,9 @@ export function BotonAsistencia({ ninos, faltaron, tomada, alTocar }: { ninos: n
 
 /** Lo que falta por hacer hoy, a un toque; `null` mientras cargan los datos del grupo. */
 export function PendientesHoy({ pendientes }: { pendientes: PendienteHoy[] | null }) {
+  const [todos, setTodos] = useState(false);
   if (!pendientes) return null;
+  const visibles = todos ? pendientes : pendientes.slice(0, 2);
   return (
     <div className="hoy-pendientes" role="group" aria-label="Pendientes de hoy">
       <h2 className="hoy-pendientes__titulo">Pendientes de hoy</h2>
@@ -43,12 +45,17 @@ export function PendientesHoy({ pendientes }: { pendientes: PendienteHoy[] | nul
           <Icono nombre="marca" tam={20} /> Todo al día
         </p>
       ) : (
-        pendientes.map((x) => (
+        visibles.map((x) => (
           <button key={x.id} type="button" className="hoy-pendientes__item" data-pendiente={x.id} onClick={x.alTocar}>
             <Icono nombre={x.icono} tam={22} />
             {x.texto}
           </button>
         ))
+      )}
+      {pendientes.length > visibles.length && (
+        <button type="button" className="hoy-pendientes__mas" onClick={() => setTodos(true)}>
+          Ver {pendientes.length - visibles.length} más
+        </button>
       )}
     </div>
   );
@@ -62,6 +69,7 @@ export function HojaAsistenciaHoy({
   ninos,
   inicial,
   tomada,
+  avisos,
   rutaHistorial,
   alGuardar,
   alCerrar,
@@ -70,11 +78,18 @@ export function HojaAsistenciaHoy({
   ninos: Nino[];
   inicial: Record<string, EstadoAsistencia>;
   tomada: boolean;
+  /** Lo que avisaron las familias: niño y motivo. */
+  avisos: Record<string, string>;
   rutaHistorial: string;
   alGuardar: (mapa: Record<string, EstadoAsistencia>) => void;
   alCerrar: () => void;
 }) {
-  const [mapa, setMapa] = useState(inicial);
+  // Quien avisó llega propuesto con excusa; mirar y cerrar no guarda nada: el docente confirma al guardar.
+  const [mapa, setMapa] = useState(() => ({
+    ...(tomada ? {} : Object.fromEntries(ninos.filter((n) => avisos[n.id]).map((n) => [n.id, 'excusa' as const]))),
+    ...inicial,
+  }));
+  const lista = [...ninos].sort((a, b) => Number(Boolean(avisos[b.id])) - Number(Boolean(avisos[a.id])));
   const [cambio, setCambio] = useState(false);
   const faltan = ninos.filter((n) => (mapa[n.id] ?? 'presente') !== 'presente').length;
   // Si ya marcó a alguien, cerrar la hoja (con la X, afuera o con Escape) también guarda: lo tocado no se pierde.
@@ -94,7 +109,7 @@ export function HojaAsistenciaHoy({
       alCerrar={alCerrar}
     >
       <div className="hoy-lista-asist">
-        {ninos.map((n) => {
+        {lista.map((n) => {
           const estado = mapa[n.id] ?? 'presente';
           return (
             <button
@@ -102,14 +117,18 @@ export function HojaAsistenciaHoy({
               type="button"
               className="hoy-lista-asist__nino"
               data-estado={estado}
-              aria-label={`${n.apodo}: ${PALABRA[estado]}. Tocar para cambiar`}
+              data-aviso={avisos[n.id] ? '' : undefined}
+              aria-label={`${n.apodo}: ${PALABRA[estado]}. ${avisos[n.id] ? `La familia avisó: ${avisos[n.id]}. ` : ''}Tocar para cambiar`}
               onClick={() => {
                 setMapa((m) => ({ ...m, [n.id]: SIGUIENTE[m[n.id] ?? 'presente'] }));
                 setCambio(true);
               }}
             >
               <img src={iconoPelota(pelotaDe(n.pelota))} alt="" width="36" height="36" />
-              <span className="hoy-lista-asist__nombre">{n.apodo}</span>
+              <span className="hoy-lista-asist__nombre">
+                {n.apodo}
+                {avisos[n.id] && <span className="hoy-lista-asist__aviso">Avisó la familia: {avisos[n.id]}</span>}
+              </span>
               <span className="hoy-lista-asist__estado">{PALABRA[estado]}</span>
             </button>
           );

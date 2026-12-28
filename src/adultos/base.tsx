@@ -81,10 +81,10 @@ export function Pestanas({ secciones, activa, nombre }: { secciones: Seccion[]; 
 }
 
 /** Cascarón de una pantalla de adultos: barra, pestañas, un aviso opcional y el contenido. */
-export function Cascaron(props: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; bien?: boolean; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; zona?: string; children: ReactNode }) {
+export function Cascaron(props: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; bien?: boolean; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; zona?: string; /** Pantalla de inicio con sus propios cuadros: en el celular no repite la barra de abajo. */ esInicio?: boolean; children: ReactNode }) {
   useApariencia();
   return (
-    <div className="cascaron" data-zona={props.zona}>
+    <div className="cascaron" data-zona={props.zona} data-inicio={props.esInicio || undefined}>
       <Barra inicio={props.inicio} antesEstado={props.antesEstado} estado={props.estado} bien={props.bien} fin={props.fin} />
       <Pestanas secciones={props.secciones} activa={props.activa} nombre={props.nombre} />
       <main className="contenido">

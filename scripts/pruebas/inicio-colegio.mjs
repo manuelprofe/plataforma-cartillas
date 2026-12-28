@@ -60,6 +60,7 @@ try {
     const texto = await p.locator('main').innerText();
     comprobar(/Buen(os|as) (días|tardes|noches)/.test(texto), `${ancho}: saluda según la hora`);
     comprobar(texto.includes('1 planeación por revisar'), `${ancho}: planeaciones por revisar`);
+    comprobar(/\/colegio\/planeaciones\/[^/]+\/[^/]+$/.test(await p.locator('a:has-text("1 planeación por revisar")').first().getAttribute('href')), `${ancho}: la única por revisar se abre de un toque`);
     comprobar(texto.includes('1 invitación de docente vencida') && texto.includes('1 invitación de docente pendiente'), `${ancho}: invitaciones vencida y pendiente`);
     comprobar(texto.includes('2 grupos sin práctica esta semana'), `${ancho}: grupos sin práctica agrupados`);
     comprobar(texto.includes('1 grupo con menos de 5 autorizaciones'), `${ancho}: grupo sin autorizaciones`);

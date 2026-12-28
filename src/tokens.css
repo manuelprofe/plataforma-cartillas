@@ -2,7 +2,8 @@
  * Identidad visual aprobada de El Cuaderno de Goma (docs/fichas/identidad-visual.md).
  * Fuente única de colores por zona, fondo crema cálido, tipografías, tamaños y radios.
  */
-:root {
+:root,
+.papel {
   /* Papel y tinta base (toda la plataforma, incluida Zona Colegio) */
   --papel: #faf7f0;
   --papel-nino: #fbf6ec;

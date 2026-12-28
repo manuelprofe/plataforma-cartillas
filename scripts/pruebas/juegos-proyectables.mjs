@@ -168,7 +168,7 @@ const porTema = async ([cartilla, tema]) => {
   await c.close();
 };
 
-// El docente en su celular: de «Más» a Proyectar y a un juego, a 390 px.
+// El docente en su celular: de «Clase» a Proyectar y a un juego, a 390 px.
 const enCelular = async () => {
   const c = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
   const sesion = sesionAdulto('docente', { vence: Date.parse('2099-01-01'), perfil: { rol: 'docente', nombre: 'Profe', colegio_id: 'c1' } });
@@ -180,11 +180,11 @@ const enCelular = async () => {
   const p = await c.newPage();
   p.on('pageerror', (e) => fallos.push(`error de página: ${e}`));
   await p.goto(url('/docente'));
-  await p.click('.pestanas >> text=Más');
-  await p.waitForSelector('h1:has-text("Más")');
+  await p.click('.pestanas >> text=Clase');
+  await p.waitForSelector('h1:has-text("Clase")');
   await p.locator('main a[href="/proyectar"]').click();
   await p.waitForURL('**/proyectar');
-  comprobar(true, 'celular: de Hoy a Proyectar en dos toques (Más → Proyectar)');
+  comprobar(true, 'celular: de Hoy a Proyectar en dos toques (Clase → Proyectar)');
   await p.goto(url('/proyectar?cartilla=ingles-3'));
   await p.goto(url('/proyectar/escuela'));
   await p.waitForSelector('a.tarjeta-t--juego');

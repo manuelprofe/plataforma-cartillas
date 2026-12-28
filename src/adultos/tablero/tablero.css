@@ -15,11 +15,11 @@
 .t-barra__texto { grid-area: texto; text-align: right; font-weight: 700; color: var(--a-texto); font-variant-numeric: tabular-nums; }
 .t-barra__pista { grid-area: pista; display: flex; gap: 2px; height: 12px; border-radius: 4px; background: var(--a-hundido); overflow: hidden; }
 .t-barra__valor { height: 100%; border-radius: 0 4px 4px 0; background: var(--a-tinta); transition: width var(--m-entrada) var(--m-curva); }
-.t-barra__resto { height: 100%; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--a-tinta) 42%, #ffffff); }
+.t-barra__resto { height: 100%; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--a-tinta) 42%, var(--a-superficie)); }
 .t-leyenda { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); font-size: var(--t-meta); color: var(--a-texto-2); }
 .t-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
 .t-muestra { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--a-tinta); }
-.t-muestra--resto { background: color-mix(in srgb, var(--a-tinta) 42%, #ffffff); }
+.t-muestra--resto { background: color-mix(in srgb, var(--a-tinta) 42%, var(--a-superficie)); }
 
 .t-columnas { margin: 0; }
 .t-columnas ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--e-2); align-items: end; height: 168px; }

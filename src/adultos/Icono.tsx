@@ -30,6 +30,8 @@ import {
   ListBullets,
   MagnifyingGlass,
   Microphone,
+  Moon,
+  PaintBrush,
   Pause,
   Play,
   Plus,
@@ -43,6 +45,8 @@ import {
   SpeakerHigh,
   Stack,
   Star,
+  Sun,
+  DeviceMobile,
   Target,
   Timer,
   UserCheck,
@@ -105,6 +109,10 @@ const ICONOS = {
   companero: UserPlus,
   brujula: Compass,
   marcador: BookmarkSimple,
+  sol: Sun,
+  luna: Moon,
+  aparato: DeviceMobile,
+  colores: PaintBrush,
 } satisfies Record<string, PhosphorIcon>;
 
 export type NombreIcono = keyof typeof ICONOS;

@@ -6,17 +6,16 @@
 // Brújula del profe a la derecha.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './hoy.css';
-import { personajeDeMateria, type Personaje } from '../marca';
 import { navegar } from '../navegacion';
 import { iconoPelota, pelotaDe } from '../pelotas';
 import { marcarProyectando, minutosDesdeProyeccion, terminarClase } from '../proyectando';
 import { ahoraColombia, normalizarTexto } from '../horarioEscolar';
-import { cargarIndice, cargarTema, elegirCartillaMateriales, type EntradaTema } from '../materiales/datos';
+import { cargarIndice, elegirCartillaMateriales, type EntradaTema } from '../materiales/datos';
 import {
   Boton,
   claveMateria,
   Cortina,
-  Encabezado,
+  Enlace,
   EtiquetaMateria,
   Fila,
   MATERIAS_INFO,
@@ -42,6 +41,7 @@ import {
   type DatosDetalleClase,
 } from './HojasHoy';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
+import { misAjustes } from './entregas';
 import {
   cargarGrupos,
   cargarNinos,
@@ -60,7 +60,7 @@ import {
   useCola,
   type Motivo,
 } from './estrellas';
-import { cargarPlan, diaDeClase, estadoPorFechas, guardarPlan, proximaClase, type PlanTema } from './planGrupo';
+import { diaDeClase, estadoPorFechas, guardarPlan, type PlanTema } from './planGrupo';
 import { cargarSala } from '../sala/Sala';
 import { buscar as buscarGuia, cargarGuia, type Guia, type NodoGuia } from './goma/Goma';
 import { responderMensaje } from './miDia';
@@ -82,7 +82,6 @@ import {
   type TabProyectorHoy,
 } from './HerramientasHoy';
 import { Icono } from './Icono';
-import { ilustracionTarjeta } from './tarjetas';
 import { BitacoraNino } from './BitacoraNino';
 import {
   cargarAsistenciaDia,
@@ -92,7 +91,10 @@ import {
 } from './registro';
 import { etiquetaGradoCorta, gradoANumero, useGradosGrupo } from './gradosGrupo';
 import { ClaseMultigradoHoy } from './Multigrado';
-import { DiaRapido, HojaAsistenciaHoy, type PendienteHoy } from './DiaRapido';
+import { BotonAsistencia, HojaAsistenciaHoy, PendientesHoy, type PendienteHoy } from './DiaRapido';
+import { Cuadro, Cuadros, ElegirGrupo, Titulo } from './Cuadros';
+import { useGrupoElegido } from './grupoElegido';
+import { proximaDelGrupo } from './proximaClaseGrupo';
 import { CierreTema } from './CierreTema';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
@@ -161,70 +163,6 @@ function otrasMateriasDelGrado(grupo: GrupoDoc): { id: string; nombre: string }[
   );
 }
 
-interface InfoClaseHoy {
-  id: string;
-  cartilla: string;
-  unidad?: string;
-  nombre: string;
-  titulo: string;
-  materia: string;
-  materiaClave: ClaveMateria;
-  proxima: ReturnType<typeof proximaClase>;
-  fila: PlanTema | undefined;
-  clases: string[];
-  juego: { id: string; titulo: string } | null;
-  ficha: { id: string; titulo: string } | null;
-  personaje: Personaje;
-}
-
-async function proximaDelGrupo(g: GrupoDoc): Promise<InfoClaseHoy | null> {
-  const cartilla = cartillaDeGrupo(g);
-  const [indice, plan] = await Promise.all([
-    cargarIndice(cartilla),
-    cargarPlan(g.id, cartilla).catch(() => [] as PlanTema[]),
-  ]);
-  const proxima = proximaClase(plan);
-  const e = (proxima && indice.temas.find((t) => t.id === proxima.tema)) || indice.temas.find((t) => t.estado === 'listo');
-  if (!e) return null;
-  const doc = e.estado === 'listo' ? await cargarTema(e, cartilla).catch(() => undefined) : undefined;
-  const clases = doc?.materiales.filter((m) => m.tipo === 'planeador').map((m) => m.titulo) ?? [];
-  const materia = indice.cartilla.startsWith('matematicas')
-    ? 'Matemáticas'
-    : indice.cartilla.startsWith('espanol')
-      ? 'Español'
-      : 'Inglés';
-  const materiaClave = claveMateria(materia) ?? 'matematicas';
-  const juego = e.misiones?.[0]
-    ? { id: e.misiones[0].id, titulo: e.misiones[0].titulo }
-    : doc?.juegos?.[0]
-      ? { id: doc.juegos[0], titulo: doc.juegos[0].replace(/[-_]+/g, ' ') }
-      : null;
-  const fichaMat = doc?.materiales.find((m) => m.tipo === 'ficha');
-  const ficha = fichaMat ? { id: fichaMat.id, titulo: fichaMat.titulo } : null;
-  return {
-    id: e.id,
-    cartilla,
-    unidad: e.unidad,
-    nombre: e.nombre,
-    titulo: e.titulo,
-    materia,
-    materiaClave,
-    proxima: proxima && proxima.tema === e.id ? proxima : null,
-    fila: plan.find((p) => p.tema_id === e.id),
-    clases,
-    juego,
-    ficha,
-    personaje: personajeDeMateria(materia),
-  };
-}
-
-function inicialesApodo(apodo: string): string {
-  const partes = apodo.trim().split(/\s+/).filter(Boolean);
-  if (partes.length === 0) return 'N';
-  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
-  return `${partes[0][0]}${partes[1][0]}`.toUpperCase();
-}
-
 /** Ilustración SVG propia de cada carita de ánimo (sin emojis ni archivos externos). */
 function CaritaAnimo({ tipo, tam = 22 }: { tipo: TipoAnimo; tam?: number }) {
   if (tipo === 'contento') {
@@ -272,19 +210,18 @@ type HojaActiva =
   | { tipo: 'clase'; datos: DatosDetalleClase }
   | { tipo: 'planeacion'; plan: PlaneacionDia };
 
-export function PanelHoy({ colegioId, sinRed }: { colegioId: string | null; sinRed: boolean }) {
-  useTitulo('Hoy');
+/** «hoy» es el inicio con los cuatro pasos; «clase» es el paso Dar clase, con las herramientas y los niños. */
+export type VistaHoy = 'hoy' | 'clase';
+
+export function PanelHoy({ colegioId, sinRed, vista = 'hoy' }: { colegioId: string | null; sinRed: boolean; vista?: VistaHoy }) {
+  useTitulo(vista === 'clase' ? 'Clase' : 'Hoy');
   const grupos = useCarga(cargarGrupos, 'grupos');
   const colegio = useCarga(() => nombreColegio(colegioId).catch(() => null), `colegio-${colegioId ?? ''}`);
-  const [grupoSelId, setGrupoSelId] = useState<string | null>(null);
   const [minutosCortina, setMinutosCortina] = useState(minutosDesdeProyeccion);
   const [mostrarTrasCortina, setMostrarTrasCortina] = useState(false);
 
   const listaGrupos = grupos.datos ?? [];
-  const grupoActivo = useMemo(
-    () => listaGrupos.find((g) => g.id === grupoSelId) ?? listaGrupos[0] ?? null,
-    [listaGrupos, grupoSelId],
-  );
+  const grupoActivo = useGrupoElegido(listaGrupos);
 
   const ninosCarga = useCarga(
     () => (grupoActivo ? cargarNinos(grupoActivo.id) : Promise.resolve([] as Nino[])),
@@ -321,7 +258,7 @@ export function PanelHoy({ colegioId, sinRed }: { colegioId: string | null; sinR
       grupos={grupos}
       grupoActivo={grupoActivo}
       ninos={ninosActivos}
-      alElegirGrupo={setGrupoSelId}
+      vista={vista}
       sinRed={sinRed}
     />
   );
@@ -332,14 +269,14 @@ function HoyContenido({
   grupos,
   grupoActivo,
   ninos,
-  alElegirGrupo,
+  vista,
   sinRed,
 }: {
   colegio: string | null;
   grupos: ReturnType<typeof useCarga<GrupoDoc[]>>;
   grupoActivo: GrupoDoc | null;
   ninos: Nino[];
-  alElegirGrupo: (id: string) => void;
+  vista: VistaHoy;
   sinRed: boolean;
 }) {
   const cola = useCola();
@@ -349,7 +286,7 @@ function HoyContenido({
 
   const [hoja, setHoja] = useState<HojaActiva>(null);
   const [proyectorTab, setProyectorTab] = useState<TabProyectorHoy | null>(null);
-  const [filtro, setFiltro] = useState<'todos' | 'sin-animo' | 'apoyo'>('todos');
+  const [filtro, setFiltro] = useState<'todos' | 'sin-animo' | 'apoyo'>(() => (vista === 'clase' && location.search.includes('animo') ? 'sin-animo' : 'todos'));
   const [animarNino, setAnimarNino] = useState<string | null>(null);
   const [avisoAnimo, setAvisoAnimo] = useState<string>();
   const [busqueda, setBusqueda] = useState('');
@@ -389,6 +326,7 @@ function HoyContenido({
     };
   }, []);
 
+  const ajustesCarga = useCarga(() => misAjustes().catch(() => []), 'mis-ajustes');
   const claseCarga = useCarga(
     () => (grupoActivo ? proximaDelGrupo(grupoActivo).catch(() => null) : Promise.resolve(null)),
     `hoy-clase-${grupoActivo?.id ?? 'ninguno'}`,
@@ -405,7 +343,7 @@ function HoyContenido({
     setAvisoAnimo(undefined);
     setAvisoAsistencia(null);
     setFalta024Asist(false);
-    setFiltro('todos');
+    setFiltro(vista === 'clase' && location.search.includes('animo') ? 'sin-animo' : 'todos');
     setModoCuadricula('normal');
     setElegidos([]);
     setEquiposRecientes([]);
@@ -437,6 +375,11 @@ function HoyContenido({
       vivo = false;
     };
   }, [grupoActivo?.id]);
+
+  // Desde lo pendiente de Hoy se llega a los niños sin registro de ánimo.
+  useEffect(() => {
+    if (vista === 'clase' && ninos.length > 0 && location.search.includes('animo')) cuadriculaRef.current?.scrollIntoView();
+  }, [vista, ninos.length]);
 
   // Cierra hoja modal con Escape.
   useEffect(() => {
@@ -737,6 +680,14 @@ function HoyContenido({
   const pendientesHoy: PendienteHoy[] = [];
   if (ninos.length > 0 && !asistenciaTomada && ahoraCo.diaSemana >= 1 && ahoraCo.diaSemana <= 5)
     pendientesHoy.push({ id: 'asistencia', icono: 'asistencia', texto: 'Tomar asistencia', alTocar: () => setHoja({ tipo: 'asistencia' }) });
+  const ajustes = ajustesCarga.datos ?? [];
+  if (ajustes.length > 0)
+    pendientesHoy.push({
+      id: 'ajustes',
+      icono: 'planear',
+      texto: ajustes.length === 1 ? '1 planeación con ajustes' : `${ajustes.length} planeaciones con ajustes`,
+      alTocar: () => navegar(ajustes.length === 1 ? `/docente/planear/armar/${ajustes[0].planeacion_id}` : '/docente/planear/armar'),
+    });
   if (totalBuzonPendiente > 0)
     pendientesHoy.push({
       id: 'buzon',
@@ -756,11 +707,7 @@ function HoyContenido({
       id: 'animo',
       icono: 'animo',
       texto: sinAnimoCount === 1 ? '1 niño sin registro de ánimo' : `${sinAnimoCount} niños sin registro de ánimo`,
-      alTocar: () => {
-        setModoCuadricula('normal');
-        setFiltro('sin-animo');
-        cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' });
-      },
+      alTocar: () => navegar('/docente/clase?animo=1'),
     });
   const materiaHero: ClaveMateria =
     bloqueActual?.materia ?? clase?.materiaClave ?? (grupoActivo ? claveMateria(cartillaDeGrupo(grupoActivo)) : undefined) ?? 'matematicas';
@@ -850,100 +797,155 @@ function HoyContenido({
 
   return (
     <>
-      <div className="hoy-cabeza">
-        <Encabezado titulo="Hoy" meta={colegio ? `${hoyEscrito()} · ${colegio}` : hoyEscrito()} />
-        {grupoActivo && (
-          <div className="hoy-cabeza__fin">
-            <span className="hoy-etiqueta">{grupoActivo.nombre}</span>
-          </div>
-        )}
-      </div>
+      <Titulo
+        titulo={vista === 'clase' ? 'Clase' : 'Hoy'}
+        sobre={vista === 'clase' ? undefined : colegio ? `${hoyEscrito()} · ${colegio}` : hoyEscrito()}
+        fin={
+          grupoActivo && listaGrupos.length === 1 ? (
+            <Enlace ruta={rutaGrupo(grupoActivo.id)} className="titulo__fin">
+              <Icono nombre="grupos" tam={22} />
+              {grupoActivo.nombre}
+            </Enlace>
+          ) : undefined
+        }
+      />
 
-      {listaGrupos.length > 1 && (
-        <div className="hoy-grupos-bar" role="group" aria-label="Elegir grupo activo">
-          {listaGrupos.map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              className="hoy-chip"
-              aria-pressed={grupoActivo?.id === g.id}
-              onClick={() => alElegirGrupo(g.id)}
-            >
-              {g.nombre}
-            </button>
-          ))}
+      <ElegirGrupo grupos={listaGrupos} actual={grupoActivo} />
+
+      {/* La clase que sigue y la asistencia: lo primero en Hoy y en Dar clase */}
+      {grupoActivo && (
+        <div className="hoy-ahora">
+          <section
+                      className="hoy-sigue"
+                      data-materia={materiaHero}
+                      aria-label="Sigue ahora"
+                    >
+                      <button
+                        type="button"
+                        className="hoy-sigue__tarjeta"
+                        onClick={abrirDetalleSiguiente}
+                      >
+                        <div className="hoy-sigue__izq">
+                          <span className="hoy-sigue__etiqueta">Sigue ahora</span>
+                          <div className="hoy-sigue__meta">
+                            <strong className="hoy-sigue__grupo">{grupoHeroNombre}</strong>
+                            <EtiquetaMateria materia={materiaHero} />
+                          </div>
+                          <p className="hoy-sigue__hora">{horaHeroTexto}</p>
+                        </div>
+                        <span className="hoy-sigue__cta">
+                          <span className="boton boton--primario hoy-sigue__btn">
+                            <Icono nombre="proyectar" />
+                            Abrir clase
+                          </span>
+                        </span>
+                      </button>
+                      {avisoClase && (
+                        <p
+                          className={`mensaje ${avisoClase.error ? 'mensaje--error' : 'mensaje--ok'}`}
+                          role={avisoClase.error ? 'alert' : 'status'}
+                        >
+                          {avisoClase.texto}{' '}
+                          {avisoClase.anterior && !sinRed && (
+                            <Boton variante="texto" onClick={() => void deshacerClaseDada(avisoClase.anterior!)}>
+                              Deshacer
+                            </Boton>
+                          )}
+                        </p>
+                      )}
+                    </section>
+          {vista === 'hoy' ? (
+            <BotonAsistencia ninos={ninos.length} faltaron={ausentes.length} tomada={asistenciaTomada} alTocar={() => setHoja({ tipo: 'asistencia' })} />
+          ) : (
+            <Enlace ruta="/proyectar" className="hoy-asistir">
+              <span className="hoy-rapido__ico" aria-hidden="true">
+                <Icono nombre="proyectar" tam={30} />
+              </span>
+              <span>
+                <strong>Proyectar</strong>
+                <span className="hoy-rapido__detalle">Cualquier tema</span>
+              </span>
+            </Enlace>
+          )}
         </div>
       )}
 
-      {/* Lo de todos los días y lo pendiente, antes que todo lo demás */}
-      {grupoActivo && (
-        <DiaRapido
-          ninos={ninos.length}
-          faltaron={ausentes.length}
-          asistenciaTomada={asistenciaTomada}
-          rutaNotas={`/docente/notas/${encodeURIComponent(grupoActivo.id)}`}
-          rutaTareas={rutaGrupo(grupoActivo.id, '/tareas')}
-          pendientes={resumen ? pendientesHoy : null}
-          alAsistencia={() => setHoja({ tipo: 'asistencia' })}
-          alProyectar={() => abrirProyector('clase')}
-        />
+      {vista === 'hoy' && grupoActivo && (
+        <>
+          <Cuadros nombre="Los pasos del docente">
+            <Cuadro icono="planear" titulo="Planear" ruta="/docente/planear" />
+            <Cuadro icono="materiales" titulo="Preparar" ruta="/docente/preparar" />
+            <Cuadro icono="proyectar" titulo="Clase" ruta="/docente/clase" />
+            <Cuadro icono="registro" titulo="Revisar" ruta="/docente/revisar" />
+          </Cuadros>
+          <PendientesHoy pendientes={resumen ? pendientesHoy : null} />
+        </>
       )}
 
       {/* Buscador único compacto sin internet */}
-      <div className="hoy-buscador">
-        <div className="hoy-buscador__caja">
-          <Icono nombre="buscar" />
-          <input
-            type="search"
-            className="hoy-buscador__input"
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Buscar niño, tema, herramienta o duda…"
-            aria-label="Buscador único de niños, temas, herramientas o guía de Goma"
-          />
-          {busqueda && (
-            <button
-              type="button"
-              className="hoy-buscador__limpiar"
-              aria-label="Borrar búsqueda"
-              onClick={() => setBusqueda('')}
-            >
-              <Icono nombre="cerrar" tam={18} />
-            </button>
-          )}
-        </div>
-        {busqueda.trim() && (
-          <div className="hoy-buscador__resultados" role="listbox" aria-label="Resultados de búsqueda">
-            {resultadosBusqueda.length === 0 ? (
-              <p className="hoy-buscador__vacio">
-                No encontramos resultados para «{busqueda.trim()}», así que pruebe con el primer nombre de un niño, un tema o la palabra «equipos».
-              </p>
-            ) : (
-              resultadosBusqueda.map((it) => (
-                <button
-                  key={`${it.tipo}-${it.id}`}
-                  type="button"
-                  className="hoy-buscador__item"
-                  onClick={() => {
-                    setBusqueda('');
-                    if (it.tipo === 'nino') setHoja({ tipo: 'nino', id: it.id });
-                    else if (it.tipo === 'herr') setHoja({ tipo: it.id });
-                    else if (it.tipo === 'tema') navegar(`/docente/planear/${encodeURIComponent(it.id)}`);
-                    else setHoja({ tipo: 'goma', nodo: it.nodo });
-                  }}
-                >
-                  {it.tipo === 'nino' && <img src={it.pelota} alt="" width="30" height="30" />}
-                  <span>{it.titulo}</span>
-                  <span className="hoy-buscador__tag">{it.tag}</span>
-                </button>
-              ))
+      {vista === 'hoy' && (
+        <div className="hoy-buscador">
+          <div className="hoy-buscador__caja">
+            <Icono nombre="buscar" />
+            <input
+              type="search"
+              className="hoy-buscador__input"
+              value={busqueda}
+              onChange={(e) => setBusqueda(e.target.value)}
+              placeholder="Buscar niño, tema, herramienta o duda…"
+              aria-label="Buscador único de niños, temas, herramientas o guía de Goma"
+            />
+            {busqueda && (
+              <button
+                type="button"
+                className="hoy-buscador__limpiar"
+                aria-label="Borrar búsqueda"
+                onClick={() => setBusqueda('')}
+              >
+                <Icono nombre="cerrar" tam={18} />
+              </button>
             )}
           </div>
-        )}
-      </div>
+          {busqueda.trim() && (
+            <div className="hoy-buscador__resultados" role="listbox" aria-label="Resultados de búsqueda">
+              {resultadosBusqueda.length === 0 ? (
+                <p className="hoy-buscador__vacio">
+                  No encontramos resultados para «{busqueda.trim()}», así que pruebe con el primer nombre de un niño, un tema o la palabra «equipos».
+                </p>
+              ) : (
+                resultadosBusqueda.map((it) => (
+                  <button
+                    key={`${it.tipo}-${it.id}`}
+                    type="button"
+                    className="hoy-buscador__item"
+                    onClick={() => {
+                      setBusqueda('');
+                      if (it.tipo === 'nino') setHoja({ tipo: 'nino', id: it.id });
+                      else if (it.tipo === 'herr') setHoja({ tipo: it.id });
+                      else if (it.tipo === 'tema') navegar(`/docente/planear/${encodeURIComponent(it.id)}`);
+                      else setHoja({ tipo: 'goma', nodo: it.nodo });
+                    }}
+                  >
+                    {it.tipo === 'nino' && <img src={it.pelota} alt="" width="30" height="30" />}
+                    <span>{it.titulo}</span>
+                    <span className="hoy-buscador__tag">{it.tag}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
-      <div className={sinGrupos ? 'hoy-tablero hoy-tablero--sin-grupos' : 'hoy-tablero'}>
-        {!sinGrupos && (
+      {sinGrupos && vista === 'clase' && (
+        <Cuadros nombre="Sin grupo todavía">
+          <Cuadro icono="proyectar" titulo="Proyectar" ruta="/proyectar" />
+          <Cuadro icono="grupos" titulo="Crear grupo" ruta="/docente/grupos" />
+        </Cuadros>
+      )}
+
+      <div className={sinGrupos || vista === 'clase' ? 'hoy-tablero hoy-tablero--sin-grupos' : 'hoy-tablero'}>
+        {!sinGrupos && vista === 'hoy' && (
           <aside className={bloquesHoy.length ? 'hoy-dia' : 'hoy-dia hoy-dia--sin-horario'} aria-label="Su día">
             <div className="hoy-dia__cabeza">
               <div>
@@ -1023,7 +1025,7 @@ function HoyContenido({
                       <li><strong>1.</strong> Cree el grupo y elija su grado.</li>
                       <li><strong>2.</strong> Agregue los nombres o apodos de los niños.</li>
                       <li><strong>3.</strong> Organice su horario semanal en «Mi día».</li>
-                      <li><strong>4.</strong> Proyecte la clase o arme una ficha desde «Más», en «Armar ficha».</li>
+                      <li><strong>4.</strong> Abra «Clase» para proyectar, o «Preparar» para imprimir una ficha.</li>
                     </ol>
                     <div className="widget__pie">
                       <Boton variante="secundario" icono="ayuda" ruta="/docente/ayuda">
@@ -1035,50 +1037,9 @@ function HoyContenido({
               ) : (
                 grupoActivo && (
                   <>
-                    <CierreTema key={grupoActivo.id} grupo={grupoActivo} horario={horarioBloques} version={clase} alCambiar={claseCarga.recargar} />
+                    {vista === 'hoy' && <CierreTema key={grupoActivo.id} grupo={grupoActivo} horario={horarioBloques} version={clase} alCambiar={claseCarga.recargar} />}
 
-                    {/* 1. Sigue ahora (muy poca información; el detalle se abre al tocar) */}
-                    <section
-                      className="hoy-sigue"
-                      data-materia={materiaHero}
-                      aria-label="Sigue ahora"
-                    >
-                      <button
-                        type="button"
-                        className="hoy-sigue__tarjeta"
-                        onClick={abrirDetalleSiguiente}
-                      >
-                        <div className="hoy-sigue__izq">
-                          <span className="hoy-sigue__etiqueta">Sigue ahora</span>
-                          <div className="hoy-sigue__meta">
-                            <strong className="hoy-sigue__grupo">{grupoHeroNombre}</strong>
-                            <EtiquetaMateria materia={materiaHero} />
-                          </div>
-                          <p className="hoy-sigue__hora">{horaHeroTexto}</p>
-                        </div>
-                        <span className="hoy-sigue__cta">
-                          <span className="boton boton--primario hoy-sigue__btn">
-                            <Icono nombre="proyectar" />
-                            Abrir clase
-                          </span>
-                        </span>
-                      </button>
-                      {avisoClase && (
-                        <p
-                          className={`mensaje ${avisoClase.error ? 'mensaje--error' : 'mensaje--ok'}`}
-                          role={avisoClase.error ? 'alert' : 'status'}
-                        >
-                          {avisoClase.texto}{' '}
-                          {avisoClase.anterior && !sinRed && (
-                            <Boton variante="texto" onClick={() => void deshacerClaseDada(avisoClase.anterior!)}>
-                              Deshacer
-                            </Boton>
-                          )}
-                        </p>
-                      )}
-                    </section>
-
-                    {esMulti && (
+                    {vista === 'clase' && esMulti && (
                       <Panel titulo={`Multigrado · ${gradosGrupo.length} grados`}>
                         <ClaseMultigradoHoy
                           grupo={grupoActivo}
@@ -1093,31 +1054,16 @@ function HoyContenido({
                       </Panel>
                     )}
 
-                    {/* 2. Mi grupo (lo pendiente va arriba, en DiaRapido) */}
-                    <TableroWidgets label="Resumen del grupo">
-                      <Widget
-                        cols={6}
-                        icono="grupos"
-                        ilustracion="grupo"
-                        titulo="Mi grupo"
-                        dato={`${ninos.length} ${ninos.length === 1 ? 'niño' : 'niños'}`}
-                        linea={`${ninosPresentes.length} presentes hoy en ${grupoActivo.nombre}`}
-                        alTocar={() => cuadriculaRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                      >
-                        {ninos.length > 0 && (
-                          <div className="hoy-avatares" aria-hidden="true">
-                            {ninos.slice(0, 6).map((n) => (
-                              <span key={n.id} className="hoy-avatar" title={n.apodo}>
-                                {inicialesApodo(n.apodo)}
-                              </span>
-                            ))}
-                            {ninos.length > 6 && (
-                              <span className="hoy-avatar hoy-avatar--mas">+{ninos.length - 6}</span>
-                            )}
-                          </div>
-                        )}
-                      </Widget>
-                    </TableroWidgets>
+                    {vista === 'hoy' && (
+                      <div className="ciclo-fila">
+                        <Boton icono="grupos" ruta={rutaGrupo(grupoActivo.id)}>
+                          Mi grupo
+                        </Boton>
+                        <Boton icono="buzon" ruta="/docente/mi-dia">
+                          Mensajes
+                        </Boton>
+                      </div>
+                    )}
 
                     {cola.porSubir > 0 && (
                       <Panel filas>
@@ -1138,6 +1084,8 @@ function HoyContenido({
                       </p>
                     )}
 
+                    {vista === 'clase' && (
+                    <>
                     {/* 3. Herramientas de aula como fila de íconos grandes */}
                     <section className="hoy-seccion" aria-label="Herramientas de aula">
                       <div className="hoy-seccion__cabeza">
@@ -1147,13 +1095,13 @@ function HoyContenido({
                       <div className="hoy-herramientas-fila">
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'timer' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            {ilustracionTarjeta('temporizador') ? <img src={ilustracionTarjeta('temporizador')!} alt="" width={52} height={52} loading="lazy" decoding="async" /> : <Icono nombre="reloj" tam={28} />}
+                            <Icono nombre="reloj" tam={28} />
                           </span>
                           <span>Temporizador</span>
                         </button>
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'equipos' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            {ilustracionTarjeta('equipos') ? <img src={ilustracionTarjeta('equipos')!} alt="" width={52} height={52} loading="lazy" decoding="async" /> : <Icono nombre="grupos" tam={28} />}
+                            <Icono nombre="grupos" tam={28} />
                           </span>
                           <span>Equipos</span>
                         </button>
@@ -1165,7 +1113,7 @@ function HoyContenido({
                         </button>
                         <button type="button" className="hoy-herramienta" onClick={() => setHoja({ tipo: 'ruido' })}>
                           <span className="hoy-herramienta__ico" aria-hidden="true">
-                            {ilustracionTarjeta('ruido') ? <img src={ilustracionTarjeta('ruido')!} alt="" width={52} height={52} loading="lazy" decoding="async" /> : <Icono nombre="microfono" tam={28} />}
+                            <Icono nombre="microfono" tam={28} />
                           </span>
                           <span>Medidor de ruido</span>
                         </button>
@@ -1486,6 +1434,8 @@ function HoyContenido({
                         )}
                       </Panel>
                     </div>
+                    </>
+                    )}
                   </>
                 )
               )

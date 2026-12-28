@@ -14,7 +14,7 @@ import {
   type Cifra,
   type Invitacion,
 } from './datos';
-import { entregasColegio, type Entrega } from './entregas';
+import { entregasColegio, rutaEntrega, type Entrega } from './entregas';
 import { Icono, type NombreIcono } from './Icono';
 import { alertasDeGrupos, totales } from './tablero/ResumenColegio';
 import { ilustracionTarjeta } from './tarjetas';
@@ -217,7 +217,8 @@ function ParaAtenderHoy({
   if (porRevisar > 0) {
     avisos.push({
       clave: 'por-revisar',
-      ruta: '/colegio/planeaciones',
+      // Con una sola, se abre ella misma: revisar y aprobar queda a un toque.
+      ruta: porRevisar === 1 ? rutaEntrega(entregas!.find((e) => e.estado === 'por-revisar')!) : '/colegio/planeaciones',
       icono: 'planear',
       prioritaria: true,
       titulo: porRevisar === 1 ? '1 planeación por revisar' : `${porRevisar} planeaciones por revisar`,

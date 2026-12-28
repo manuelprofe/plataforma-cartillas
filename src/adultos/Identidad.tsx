@@ -3,6 +3,7 @@
 // máximo, para que quepa en la base y en el Word que se descarga. El modo estudiante no la usa.
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { Boton, Panel } from './base';
+import { traerColores } from './apariencia';
 import { textoAccion } from './comun';
 import { guardarIdentidad, identidadColegio } from './docente';
 
@@ -111,7 +112,7 @@ export function EncabezadoColegio({ colegioId }: { colegioId: string | null }) {
   );
 }
 
-export function IdentidadColegio({ colegioId, sinRed }: { colegioId: string; sinRed: boolean }) {
+export function IdentidadColegio({ colegioId, sinRed, propio = false }: { colegioId: string; sinRed: boolean; propio?: boolean }) {
   const [nombre, setNombre] = useState('');
   const [escudo, setEscudo] = useState<string | null>(null);
   const [color1, setColor1] = useState(COLOR_1);
@@ -152,6 +153,7 @@ export function IdentidadColegio({ colegioId, sinRed }: { colegioId: string; sin
     setEstado(undefined);
     try {
       await guardarIdentidad(colegioId, { escudo, color_1: color1, color_2: color2 });
+      if (propio) traerColores(colegioId);
       setEstado({ tipo: 'ok', texto: 'Guardado, de modo que las planeaciones ya salen así.' });
     } catch (falla) {
       setEstado({ tipo: 'error', texto: textoAccion(falla) });

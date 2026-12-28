@@ -70,7 +70,7 @@ try {
       await p.waitForSelector('h1:has-text("Hoy")');
       comprobar(ruta(p) === '/docente', `docente que abre ${ajena} vuelve a /docente`);
     }
-    await p.click('nav >> text=Más');
+    await p.click('[aria-label="Más"]');
     await p.click('main a:has-text("Cuenta")');
     await p.click('main button:has-text("Salir")');
     await p.waitForSelector('h1:has-text("Entrar")');

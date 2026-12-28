@@ -26,15 +26,11 @@ try {
     const ir = async (r) => { await p.goto(new URL(r, URL_APP).href); await p.waitForLoadState('networkidle'); };
 
     await ir('/docente');
-    if (ancho < 1024) {
-      await p.locator('nav.pestanas a:has-text("Más")').click();
-      await p.waitForSelector('h1:has-text("Más")');
-      await p.locator('main').getByRole('link', { name: /^Biblioteca/ }).first().click();
-    } else {
-      await p.locator('nav.pestanas').getByRole('link', { name: /^Biblioteca/ }).first().click();
-    }
+    await p.locator(ancho < 1024 ? '.barra__mas' : 'nav.pestanas a:has-text("Más")').click();
+    await p.waitForSelector('h1:has-text("Más")');
+    await p.locator('main').getByRole('link', { name: /^Biblioteca/ }).first().click();
     await p.waitForURL(/\/docente\/biblioteca$/);
-    comprobar(true, `${ancho}: acceso a la biblioteca desde ${ancho < 1024 ? 'Más' : 'el menú lateral'}`);
+    comprobar(true, `${ancho}: acceso a la biblioteca desde Más`);
     await p.waitForSelector('a[href$="/docente/biblioteca/doc/fundamentacion"]');
     const enlacesPortada = await p.locator('main a').evaluateAll((l) => l.map((x) => x.getAttribute('href')));
     comprobar(['/docente/biblioteca/pensum', '/docente/biblioteca/recursos', '/docente/biblioteca/laminas', '/docente/biblioteca/estrategias', '/docente/biblioteca/doc/fundamentacion'].every((h) => enlacesPortada.includes(h)), `${ancho}: la portada es un tablero con Pensum, Recursos, Láminas, Estrategias y Fundamentación`);
@@ -108,12 +104,8 @@ try {
     await p.screenshot({ path: `${CAPTURAS}/bib-${ancho}-doc.png` });
 
     await ir('/docente');
-    if (ancho < 1024) {
-      const tabs = await p.locator('nav.pestanas a:visible').allInnerTexts();
-      comprobar(tabs.join(',') === 'Hoy,Grupo,Planear,Más', `${ancho}: 4 botones fijos abajo en celular (${tabs.join(', ')})`);
-    } else {
-      comprobar(await p.locator('nav.pestanas').getByRole('link', { name: /Biblioteca/ }).isVisible(), `${ancho}: Biblioteca está en el menú lateral`);
-    }
+    const tabs = (await p.locator('nav.pestanas a:visible').allInnerTexts()).map((t) => t.trim()).join(',');
+    comprobar(tabs === (ancho < 1024 ? 'Hoy,Planear,Preparar,Clase,Revisar' : 'Hoy,Planear,Preparar,Clase,Revisar,Mi grupo,Más'), `${ancho}: los mismos sitios en el menú (${tabs})`);
     comprobar(errores.length === 0, `${ancho}: sin errores (${errores.join(' | ')})`);
     await c.close();
   }

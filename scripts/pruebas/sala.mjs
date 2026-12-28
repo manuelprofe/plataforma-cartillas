@@ -32,10 +32,10 @@ try {
   p.on('pageerror', (e) => errores.push(String(e)));
   p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|ERR_FAILED/.test(m.text()) && errores.push(m.text()));
 
-  // 1. En celular a 390 px, Más lleva a Juegos y abre la sala (rediseñada: tarjetas, filtros rápidos y bloques).
+  // 1. En celular a 390 px, Preparar lleva a Juegos y abre la sala (rediseñada: tarjetas, filtros rápidos y bloques).
   await p.goto(url('/docente'));
-  await p.click('.pestanas >> text=Más');
-  await p.waitForSelector('h1:has-text("Más")');
+  await p.click('.pestanas >> text=Preparar');
+  await p.waitForSelector('h1:has-text("Preparar")');
   await p.locator('main a[href="/docente/juegos"]').click();
   await p.waitForSelector('.ruta__tema');
   // Los grupos del docente llegan un momento después que la ruta: se espera a que marque su grado.

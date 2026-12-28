@@ -31,7 +31,7 @@
 .informe__membrete img, .informe__escudo-hueco { width: 48px; height: 48px; object-fit: contain; flex: none; }
 .informe__escudo-hueco { border-radius: 50%; background: var(--c2); opacity: .25; }
 .informe__membrete p { margin: 0; }
-.informe__colegio { font-weight: 700; color: var(--c1); font-size: 16px; }
+.informe__colegio { font-weight: 700; color: var(--a-tinta); font-size: 16px; }
 .informe__titulo { color: var(--a-texto-2); font-size: 14px; }
 .informe__datos { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; font-size: 14px; }
 .informe__dos { display: grid; gap: var(--e-4); }
@@ -86,7 +86,7 @@
 }
 .informe__tab--activa {
   background: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 @media screen {
   .informe-vista--grupo .hojas-ninos,
@@ -125,7 +125,7 @@
 .informe__filtro-chip--activo {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 .hojas-ninos__completo {
   grid-column: 1 / -1;
@@ -288,7 +288,7 @@
 .dim-selector__btn--activa {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 .dim-selector__btn--activa:hover {
   background: var(--a-tinta-activa);
@@ -308,7 +308,7 @@
   color: var(--a-ok);
 }
 .dim-selector__btn--activa .dim-selector__marca {
-  color: #fff;
+  color: var(--a-sobre);
 }
 .dim-panel {
   display: flex;
@@ -379,7 +379,7 @@
 }
 .dim-frase--elegida .dim-frase__icono {
   background: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 .dim-frase__texto {
   flex: 1 1 auto;
@@ -524,3 +524,5 @@
   .hoja-transicion__nota { font-size: 8.5px !important; color: #555; }
   .hoja-nino--transicion .hoja-nino__firma { margin-top: 0 !important; padding-top: 0; font-size: 9.5px !important; }
 }
+
+@media print { .informe__colegio { color: var(--c1); } }

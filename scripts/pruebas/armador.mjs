@@ -25,7 +25,7 @@ try {
     const p = await c.newPage();
     p.on('pageerror', (e) => errores.push(String(e)));
     await p.goto(url('/docente/planear'));
-    await p.getByRole('link', { name: 'Armar', exact: true }).click();
+    await p.getByRole('link', { name: 'Armar planeación', exact: true }).first().click();
     await p.waitForSelector('text=1. Duración de la clase');
     const medir = () => p.evaluate(() => ({
       desborde: document.documentElement.scrollWidth > innerWidth + 1,

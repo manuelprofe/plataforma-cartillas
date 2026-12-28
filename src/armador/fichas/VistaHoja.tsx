@@ -63,7 +63,7 @@ export function VistaHoja({
         <button type="button" className="boton boton--secundario" aria-pressed={zoom === 'ancho'} onClick={() => setZoom('ancho')}>Grande</button>
         <button type="button" className="boton boton--secundario" aria-pressed={zoom === 'ajustar'} onClick={() => setZoom('ajustar')}>Ver toda la hoja</button>
       </div>
-      <div className="ficha-vista__hoja" ref={contenedor} aria-busy={estado === 'dibujando'} />
+      <div className="ficha-vista__hoja papel" ref={contenedor} aria-busy={estado === 'dibujando'} />
       {estado === 'dibujando' && <p className="sec" role="status">Dibujando la hoja…</p>}
       {estado === 'error' && <p className="mensaje mensaje--error" role="alert">No se pudo dibujar la vista previa. Intente de nuevo.</p>}
       <figcaption className="meta ficha-vista__pie">
@@ -187,7 +187,7 @@ export function VistaGuia({
         </button>
       </nav>
 
-      <div className="ficha-vista__hoja" ref={contenedor} aria-busy={estado === 'dibujando'} />
+      <div className="ficha-vista__hoja papel" ref={contenedor} aria-busy={estado === 'dibujando'} />
       {estado === 'dibujando' && <p className="sec" role="status">Dibujando la página de la guía…</p>}
       {estado === 'error' && <p className="mensaje mensaje--error" role="alert">No se pudo dibujar esta página. Intente de nuevo.</p>}
       <figcaption className="meta ficha-vista__pie">
@@ -353,7 +353,7 @@ export function VistaEvaluacion({
         )}
       </nav>
 
-      <div className="ficha-vista__hoja" ref={contenedor} aria-busy={estado === 'dibujando'} />
+      <div className="ficha-vista__hoja papel" ref={contenedor} aria-busy={estado === 'dibujando'} />
       {estado === 'dibujando' && <p className="sec" role="status">Dibujando la evaluación…</p>}
       {estado === 'error' && <p className="mensaje mensaje--error" role="alert">No se pudo dibujar la evaluación. Intente de nuevo.</p>}
       <figcaption className="meta ficha-vista__pie">{etiquetaPie}</figcaption>

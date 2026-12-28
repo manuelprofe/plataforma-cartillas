@@ -713,7 +713,7 @@ export function ProyectorHoy({
 
   return (
     <>
-      <section className="proyector-hoy" data-proyector-hoy="si" aria-label="Vista al proyectar en el salón">
+      <section className="proyector-hoy papel" data-proyector-hoy="si" aria-label="Vista al proyectar en el salón">
         <header className="proyector-hoy__cabeza">
           <span className="proyector-hoy__seguro">
             <Icono nombre="escudo" />
@@ -866,7 +866,7 @@ export function ProyectorHoy({
       </section>
 
       {cortina && (
-        <div className="cortina-hoy" role="dialog" aria-modal="true" aria-labelledby="cortina-hoy-titulo">
+        <div className="cortina-hoy papel" role="dialog" aria-modal="true" aria-labelledby="cortina-hoy-titulo">
           <div className="cortina-hoy__caja">
             <Icono nombre="ojoTachado" />
             <h2 id="cortina-hoy-titulo">¿Su pantalla sigue en el proyector?</h2>

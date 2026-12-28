@@ -116,7 +116,7 @@
 .multi-grado-btn[aria-pressed='true'] {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .multi-grado-btn--base:disabled {
@@ -331,7 +331,7 @@
 .multi-chip--activo {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .multi-chip:focus-visible {

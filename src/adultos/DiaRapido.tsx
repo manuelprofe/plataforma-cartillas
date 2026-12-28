@@ -1,8 +1,7 @@
-// Arranque del panel «Hoy»: lo de todos los días a un toque (asistencia, notas, tareas y
-// proyectar) y, debajo, lo que falta por hacer. La asistencia se toma en una hoja donde todos
+// Piezas del panel «Hoy»: la asistencia a un toque y lo que falta por hacer. La asistencia se toma en una hoja donde todos
 // empiezan presentes: si nadie faltó, son dos toques.
 import { useEffect, useRef, useState } from 'react';
-import { Boton, Enlace, HojaLateral } from './base';
+import { Boton, HojaLateral } from './base';
 import { Icono } from './Icono';
 import { iconoPelota, pelotaDe } from '../pelotas';
 import type { Nino } from './docente';
@@ -17,78 +16,41 @@ export interface PendienteHoy {
   alTocar: () => void;
 }
 
-export function DiaRapido({
-  ninos,
-  faltaron,
-  asistenciaTomada,
-  rutaNotas,
-  rutaTareas,
-  pendientes,
-  alAsistencia,
-  alProyectar,
-}: {
-  ninos: number;
-  faltaron: number;
-  asistenciaTomada: boolean;
-  rutaNotas: string;
-  rutaTareas: string;
-  /** null mientras cargan los datos del grupo. */
-  pendientes: PendienteHoy[] | null;
-  alAsistencia: () => void;
-  alProyectar: () => void;
-}) {
-  const detalleAsistencia = !ninos
-    ? 'Sin niños aún'
-    : !asistenciaTomada
-      ? 'Por tomar'
-      : faltaron === 0
-        ? 'Vinieron todos'
-        : faltaron === 1
-          ? 'Faltó 1'
-          : `Faltaron ${faltaron}`;
+/** La asistencia, siempre al lado de la clase que sigue. */
+export function BotonAsistencia({ ninos, faltaron, tomada, alTocar }: { ninos: number; faltaron: number; tomada: boolean; alTocar: () => void }) {
+  const detalle = !ninos ? 'Sin niños aún' : !tomada ? 'Por tomar' : faltaron === 0 ? 'Vinieron todos' : faltaron === 1 ? 'Faltó 1' : `Faltaron ${faltaron}`;
   return (
-    <section className="hoy-rapido" aria-label="Actividades de hoy">
-      <div className="hoy-rapido__botones">
-        <button type="button" className="hoy-rapido__boton" disabled={!ninos} onClick={alAsistencia}>
-          <span className="hoy-rapido__ico" data-tono="asistencia" data-hecho={asistenciaTomada || undefined} aria-hidden="true"><Icono nombre={asistenciaTomada ? 'marca' : 'asistencia'} tam={30} /></span>
-          <strong>Asistencia</strong>
-          <span className="hoy-rapido__detalle">{detalleAsistencia}</span>
-        </button>
-        <Enlace className="hoy-rapido__boton" ruta={rutaNotas}>
-          <span className="hoy-rapido__ico" data-tono="notas" aria-hidden="true"><Icono nombre="registro" tam={30} /></span>
-          <strong>Notas</strong>
-          <span className="hoy-rapido__detalle">Ver y registrar</span>
-        </Enlace>
-        <Enlace className="hoy-rapido__boton" ruta={rutaTareas}>
-          <span className="hoy-rapido__ico" data-tono="tareas" aria-hidden="true"><Icono nombre="mochila" tam={30} /></span>
-          <strong>Tareas</strong>
-          <span className="hoy-rapido__detalle">Dejar y revisar</span>
-        </Enlace>
-        <button type="button" className="hoy-rapido__boton" onClick={alProyectar}>
-          <span className="hoy-rapido__ico" data-tono="proyectar" aria-hidden="true"><Icono nombre="proyectar" tam={30} /></span>
-          <strong>Proyectar</strong>
-          <span className="hoy-rapido__detalle">La clase de hoy</span>
-        </button>
-      </div>
+    <button type="button" className="hoy-asistir" disabled={!ninos} onClick={alTocar}>
+      <span className="hoy-rapido__ico" data-tono="asistencia" data-hecho={tomada || undefined} aria-hidden="true">
+        <Icono nombre={tomada ? 'marca' : 'asistencia'} tam={30} />
+      </span>
+      <span>
+        <strong>Asistencia</strong>
+        <span className="hoy-rapido__detalle">{detalle}</span>
+      </span>
+    </button>
+  );
+}
 
-      {pendientes && (
-        <div className="hoy-pendientes" role="group" aria-label="Pendientes de hoy">
-          <h2 className="hoy-pendientes__titulo">Pendientes de hoy</h2>
-          {pendientes.length === 0 ? (
-            <p className="hoy-pendientes__listo">
-              <Icono nombre="marca" tam={20} /> Todo al día
-            </p>
-          ) : (
-            pendientes.map((x) => (
-              <button key={x.id} type="button" className="hoy-pendientes__item" data-pendiente={x.id} onClick={x.alTocar}>
-                <Icono nombre={x.icono} tam={22} />
-                {x.texto}
-              </button>
-            ))
-          )}
-        </div>
+/** Lo que falta por hacer hoy, a un toque; `null` mientras cargan los datos del grupo. */
+export function PendientesHoy({ pendientes }: { pendientes: PendienteHoy[] | null }) {
+  if (!pendientes) return null;
+  return (
+    <div className="hoy-pendientes" role="group" aria-label="Pendientes de hoy">
+      <h2 className="hoy-pendientes__titulo">Pendientes de hoy</h2>
+      {pendientes.length === 0 ? (
+        <p className="hoy-pendientes__listo">
+          <Icono nombre="marca" tam={20} /> Todo al día
+        </p>
+      ) : (
+        pendientes.map((x) => (
+          <button key={x.id} type="button" className="hoy-pendientes__item" data-pendiente={x.id} onClick={x.alTocar}>
+            <Icono nombre={x.icono} tam={22} />
+            {x.texto}
+          </button>
+        ))
       )}
-    </section>
+    </div>
   );
 }
 

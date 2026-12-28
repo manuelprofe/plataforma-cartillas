@@ -63,7 +63,7 @@ try {
     if (ancho >= 1024) {
       comprobar(await p.locator('.mes__festivo:has-text("Inmaculada")').isVisible(), `${ancho}: festivo del 8 de diciembre`);
       comprobar((await p.locator('.mes-item').count()) === 2, `${ancho}: las dos clases del plan en el mes (${await p.locator('.mes-item').count()}: ${(await p.locator('.mes-item').allInnerTexts()).join(' · ')})`);
-      comprobar(await p.locator('nav.pestanas a:visible', { hasText: 'Mi mes' }).count() === 1, `${ancho}: Mi mes en el menú lateral`);
+      comprobar(await p.locator('nav.pestanas a[aria-current="page"]:visible', { hasText: 'Planear' }).count() === 1, `${ancho}: Mi mes vive dentro de Planear`);
     } else {
       comprobar((await p.locator('.mes__puntos:visible').count()) === 2, `${ancho}: puntos en los días con clase`);
     }

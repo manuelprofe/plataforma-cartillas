@@ -44,6 +44,13 @@ export async function miEntrega(id: string): Promise<Entrega | null> {
   return filas[0] ?? null;
 }
 
+/** Las planeaciones propias que la coordinación devolvió con ajustes. */
+export async function misAjustes(): Promise<Pick<Entrega, 'planeacion_id' | 'titulo'>[]> {
+  const yo = miId();
+  if (!yo) return [];
+  return leer<Pick<Entrega, 'planeacion_id' | 'titulo'>>('entregas_planeacion', `select=planeacion_id,titulo&docente_id=eq.${encodeURIComponent(yo)}&estado=eq.ajustar&order=revisada.desc`);
+}
+
 /** Todas las entregas del colegio (el coordinador); lo más reciente primero. */
 export function entregasColegio(): Promise<Entrega[]> {
   return leer<Entrega>('entregas_planeacion', 'select=docente_id,planeacion_id,docente_nombre,titulo,datos,entregada,estado,comentario,revisada&order=entregada.desc');
@@ -52,3 +59,5 @@ export function entregasColegio(): Promise<Entrega[]> {
 export async function revisarEntrega(e: Pick<Entrega, 'docente_id' | 'planeacion_id'>, estado: Exclude<EstadoEntrega, 'por-revisar'>, comentario: string): Promise<void> {
   await rpc('revisar_planeacion', { p_docente: e.docente_id, p_id: e.planeacion_id, p_estado: estado, p_comentario: comentario });
 }
+
+export const rutaEntrega = (e: Pick<Entrega, 'docente_id' | 'planeacion_id'>) => `/colegio/planeaciones/${encodeURIComponent(e.docente_id)}/${encodeURIComponent(e.planeacion_id)}`;

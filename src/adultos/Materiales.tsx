@@ -2,18 +2,22 @@
 // (src/materiales); no hay datos de niños, así que estas pantallas no llevan cortina.
 // El plan por grupo (fechas de la clase 1 y 2 y su estado) vive en FechasPlan.tsx.
 import { useEffect, useState, type FormEvent } from 'react';
-import { Boton, claveMateria, Encabezado, Fila, MATERIAS_INFO, Panel, Vacio, Widget } from './base';
+import { Boton, Encabezado, Fila, Panel, Vacio } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
-import { hoyCo } from './docente';
+import { cargarGrupos, cartillaDeGrupo, hoyCo } from './docente';
+import { cargarPlan } from './planGrupo';
+import { LoPendiente } from './CicloDocente';
+import { ElegirGrupo } from './Cuadros';
+import { useGrupoElegido, usarCartilla } from './grupoElegido';
 import { Icono } from './Icono';
 import { cargarIndice, cargarMaterial, cargarTema, cartillaMateriales, elegirCartillaMateriales, indiceDe, RANURAS, type EntradaTema, type Indice, type Material } from '../materiales/datos';
 import { navegar } from '../navegacion';
 import { armarConTema, MisPlaneaciones, RUTA_ARMAR } from '../armador/Armador';
-import { abrirFichasConTema, RUTA_FICHAS } from '../armador/fichas/ruta';
+import { abrirFichasConTema } from '../armador/fichas/ruta';
 import { idHojaActividad, PLANTILLAS_ACTIVIDAD } from '../armador/hojaActividad';
-import { cargarCatalogo, cargarJuegosUnidad, cargarPensum, elegirPensum, MATERIAS, nombreCartilla, nombreUnidad, porPeriodo, usePensumElegido } from '../pensum/datos';
-import { UnidadVista } from '../pensum/PaginaPensum';
-import { Faroles, FechasDelTema, usePlanes } from './FechasPlan';
+import { cargarJuegosUnidad, cargarPensum, nombreCartilla } from '../pensum/datos';
+import { PaginaPensum, UnidadVista } from '../pensum/PaginaPensum';
+import { FechasDelTema } from './FechasPlan';
 import { PlanearMultigrado } from './Multigrado';
 import { CuerpoMaterial, MaterialHueco, MaterialPantalla } from '../materiales/Material';
 
@@ -197,254 +201,44 @@ function periodoActualCo(): number {
   return 4;
 }
 
-function EsqueletoPlanear() {
-  return (
-    <div className="esqueleto-pila" aria-busy="true" aria-label="Cargando temas">
-      <div className="esqueleto-rejilla">
-        <div className="esqueleto esqueleto--tarjeta" />
-        <div className="esqueleto esqueleto--tarjeta" />
-      </div>
-    </div>
-  );
-}
-
 // ---------------------------------------------------------------- Planear (lista única de temas)
 
+/** La cartilla que el docente abrió a mano en Planear, para respetarla mientras siga en ese grupo. */
+let abiertaAqui: { grupo: string; cartilla: string } | null = null;
+
+/** La pantalla del pensum, con lo que quedó pendiente primero y las fechas del grupo en cada tema. */
 export function Planear() {
-  useTitulo('Planear');
+  const grupos = useCarga(cargarGrupos, 'grupos');
+  const grupo = useGrupoElegido(grupos.datos ?? []);
+  const cartilla = grupo ? cartillaDeGrupo(grupo) : '';
+  // Abre siempre en la cartilla del grupo, aunque antes se haya mirado otra en la Biblioteca o en «¿Cómo llegan?».
+  const abrirEn = abiertaAqui && abiertaAqui.grupo === grupo?.id ? abiertaAqui.cartilla : cartilla;
+  useEffect(() => {
+    if (abrirEn) usarCartilla(abrirEn);
+  }, [abrirEn]);
+  const plan = useCarga(() => (grupo ? cargarPlan(grupo.id, cartilla) : Promise.resolve([])).catch(() => []), `planear-${grupo?.id ?? ''}-${cartilla}`);
   return (
-    <>
-      <Encabezado titulo="Planear" ilustracion="cartillas" />
-      <PlanearMultigrado />
-      <div className="plan-tablero">
-        <div className="plan-tablero__principal">
-          <TemasDelAno />
-        </div>
-        <aside className="plan-tablero__lateral" aria-label="Herramientas de planeación">
-          <Widget
-            icono="planear"
-            titulo="Armar planeación"
-            pie={
-              <Boton variante="primario" ruta={RUTA_ARMAR} ancho>
-                Armar
-              </Boton>
-            }
-          />
-          <Widget
-            icono="imprimir"
-            titulo="Armar ficha"
-            pie={
-              <Boton variante="secundario" ruta={RUTA_FICHAS} ancho>
-                Abrir
-              </Boton>
-            }
-          />
-          <MisPlaneaciones />
-        </aside>
-      </div>
-    </>
-  );
-}
-
-/** Selectores visuales (materia, grado, periodo) y cuadrícula de tarjetas de temas. */
-function TemasDelAno() {
-  const cartilla = usePensumElegido(cartillaMateriales());
-  const carga = useCarga(
-    () => Promise.all([cargarCatalogo(), cargarPensum(cartilla), indiceDe(cartilla).catch(() => null)]),
-    `temas-unificados-${cartilla}`,
-  );
-  const planesCarga = usePlanes(cartilla);
-  const [periodoSel, setPeriodoSel] = useState<number>(periodoActualCo);
-  const [grupoSelId, setGrupoSelId] = useState<string>('');
-
-  const seleccionarCartilla = (id: string) => {
-    elegirPensum(id);
-    elegirCartillaMateriales(id);
-    setGrupoSelId('');
-  };
-
-  return (
-    <Cargado carga={carga} esqueleto={<EsqueletoPlanear />}>
-      {([catalogo, p, indice]) => {
-        const actual = catalogo.find((c) => c.id === cartilla) ?? catalogo[0];
-        const materias = MATERIAS.filter((m) => catalogo.some((c) => c.materia === m));
-        const grados = catalogo.filter((c) => c.materia === actual?.materia).sort((a, b) => a.grado - b.grado);
-        const matActual = claveMateria(actual?.materia ?? p.materia);
-        const irMateria = (materia: string) => {
-          const g = actual?.grado ?? 1;
-          const c = catalogo.find((x) => x.materia === materia && x.grado === g) ?? catalogo.find((x) => x.materia === materia);
-          if (c) seleccionarCartilla(c.id);
-        };
-
-        const periodos = porPeriodo(p);
-        const activo = periodos.find((per) => per.numero === periodoSel) ?? periodos[0];
-        const listaPlanes = planesCarga.datos ?? [];
-        const planGrupoActivo = listaPlanes.find((x) => x.grupo.id === grupoSelId) ?? listaPlanes[0] ?? null;
-
-        const periodoDeTema = (t: EntradaTema): number => {
-          if (!t.unidad) return 1;
-          const u = p.unidades.find((x) => x.id === t.unidad);
-          return u?.periodo['4'] ?? 1;
-        };
-
-        const temasIndice = indice?.temas ?? [];
-        const temasPeriodo =
-          temasIndice.length > 0
-            ? activo
-              ? temasIndice.filter((t) => periodoDeTema(t) === activo.numero)
-              : temasIndice
-            : [];
-        const unidadesVisibles = activo ? activo.unidades : p.unidades;
-
-        return (
-          <div className="plan-contenido">
-            <section className="plan-selectores" aria-label="Filtrar temas">
-              <div className="plan-materias" role="group" aria-label="Materia">
-                {materias.map((m) => {
-                  const clave = claveMateria(m);
-                  const info = clave ? MATERIAS_INFO[clave] : undefined;
-                  const activa = actual?.materia === m;
-                  return (
-                    <button
-                      key={m}
-                      type="button"
-                      className={`plan-materia-ficha${activa ? ' plan-materia-ficha--activa' : ''}`}
-                      data-materia={clave}
-                      aria-pressed={activa}
-                      onClick={() => irMateria(m)}
-                    >
-                      <span className="plan-materia-ficha__icono" aria-hidden="true">
-                        <Icono nombre={info?.icono ?? 'materiales'} tam={26} />
-                      </span>
-                      <span className="plan-materia-ficha__nombre">{m}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="plan-grados" role="group" aria-label="Grado">
-                {grados.map((c) => {
-                  const activoGrado = actual?.id === c.id;
-                  const corto = c.grado === 0 ? 'T' : String(c.grado);
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      className={`plan-grado-btn${activoGrado ? ' plan-grado-btn--activo' : ''}`}
-                      data-materia={matActual}
-                      aria-pressed={activoGrado}
-                      aria-label={c.gradoNombre}
-                      onClick={() => seleccionarCartilla(c.id)}
-                    >
-                      {corto}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {periodos.length > 1 && (
-                <div className="plan-periodos-fichas" role="tablist" aria-label="Periodo">
-                  {periodos.map((per) => {
-                    const seleccionado = activo?.numero === per.numero;
-                    return (
-                      <button
-                        key={per.numero}
-                        type="button"
-                        role="tab"
-                        aria-selected={seleccionado}
-                        className={`plan-periodo-ficha${seleccionado ? ' plan-periodo-ficha--activo' : ''}`}
-                        data-materia={matActual}
-                        onClick={() => setPeriodoSel(per.numero)}
-                      >
-                        Periodo {per.numero}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {listaPlanes.length > 1 && (
-                <div className="plan-grupos-chips" role="group" aria-label="Grupo">
-                  {listaPlanes.map(({ grupo }) => (
-                    <button
-                      key={grupo.id}
-                      type="button"
-                      className={`plan-grupo-chip${planGrupoActivo?.grupo.id === grupo.id ? ' plan-grupo-chip--activo' : ''}`}
-                      aria-pressed={planGrupoActivo?.grupo.id === grupo.id}
-                      onClick={() => setGrupoSelId(grupo.id)}
-                    >
-                      {grupo.nombre}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </section>
-
-            <section className="plan-temas-seccion" aria-label="Temas del periodo">
-              <div className="plan-temas-rejilla">
-                {temasPeriodo.length > 0
-                  ? temasPeriodo.map((t) => {
-                      const planTema = planGrupoActivo?.plan.find((x) => x.tema_id === t.id);
-                      const listo = t.estado === 'listo';
-                      return (
-                        <button
-                          key={t.id}
-                          type="button"
-                          className={`plan-tema-tarjeta${!listo ? ' plan-tema-tarjeta--tenue' : ''}`}
-                          data-materia={matActual}
-                          onClick={() => {
-                            elegirCartillaMateriales(p.cartilla);
-                            navegar(listo ? rutaPlan(t.id) : rutaTema(t.id));
-                          }}
-                        >
-                          <span className="plan-tema-tarjeta__cabeza">
-                            <span className="plan-tema-tarjeta__icono" aria-hidden="true">
-                              <Icono nombre="planear" tam={24} />
-                            </span>
-                            {listo && planGrupoActivo && <Faroles p={planTema} />}
-                          </span>
-                          <span className="plan-tema-tarjeta__nombre">{t.nombre}</span>
-                          <span className="plan-tema-tarjeta__meta">{listo ? '2 clases' : 'En camino'}</span>
-                        </button>
-                      );
-                    })
-                  : unidadesVisibles.map((u) => (
-                      <button
-                        key={u.id}
-                        type="button"
-                        className="plan-tema-tarjeta"
-                        data-materia={matActual}
-                        onClick={() => navegar(rutaTemaPensum(p.cartilla, u.id))}
-                      >
-                        <span className="plan-tema-tarjeta__cabeza">
-                          <span className="plan-tema-tarjeta__icono" aria-hidden="true">
-                            <Icono nombre="documento" tam={24} />
-                          </span>
-                        </span>
-                        <span className="plan-tema-tarjeta__nombre">{u.eje ? u.titulo : nombreUnidad(u)}</span>
-                        <span className="plan-tema-tarjeta__meta">2 clases</span>
-                      </button>
-                    ))}
-              </div>
-
-              {temasPeriodo.length > 0 && unidadesVisibles.length > 0 && (
-                <div className="plan-pensum-atajos">
-                  {unidadesVisibles.map((u) => (
-                    <Boton key={u.id} variante="texto" icono="documento" ruta={rutaTemaPensum(p.cartilla, u.id)}>
-                      Pensum · {u.eje ? u.titulo : nombreUnidad(u)}
-                    </Boton>
-                  ))}
-                </div>
-              )}
-            </section>
-          </div>
-        );
+    <PaginaPensum
+      planear={{
+        arriba: (
+          <>
+            <ElegirGrupo grupos={grupos.datos ?? []} actual={grupo} />
+            {grupo && <LoPendiente grupo={grupo} conLlegada />}
+            <PlanearMultigrado />
+          </>
+        ),
+        abajo: <MisPlaneaciones />,
+        cartilla,
+        elegir: (id) => {
+          if (grupo) abiertaAqui = { grupo: grupo.id, cartilla: id };
+          usarCartilla(id);
+        },
+        plan: plan.datos ?? [],
+        periodo: periodoActualCo(),
       }}
-    </Cargado>
+    />
   );
 }
-
-const rutaTemaPensum = (cartilla: string, unidad: string) => `/docente/planear/tema/${encodeURIComponent(cartilla)}/${encodeURIComponent(unidad)}`;
 
 /** Ficha de un tema del pensum: qué se ve, DBA y desempeños, y el atajo para armar su clase. */
 export function TemaPensum({ cartilla, unidad }: { cartilla: string; unidad: string }) {

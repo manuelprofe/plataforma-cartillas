@@ -172,7 +172,7 @@
   height: 32px;
   border-radius: 50%;
   background: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
   font: 800 15px / 1 var(--f-titulo);
   display: grid;
   place-items: center;
@@ -304,7 +304,7 @@
 .ayuda-tema[aria-pressed='true'] {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .ayuda-faq {

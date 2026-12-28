@@ -70,6 +70,32 @@ async function abrirHojaClase(p, textoEsperado) {
   return p.locator('.hoja-lateral').innerText();
 }
 
+const texto = (p) => p.locator('main').innerText();
+
+/** Busca en las tarjetas del periodo 1 la que trae la clase de ese tema y la deja abierta. */
+async function abrirTema(p, nombre) {
+  await p.goto(url('/docente/planear'));
+  await p.click('button[aria-label^="Periodo 1"]');
+  await p.waitForSelector('.pensum__lista .pensum__tarjeta');
+  if (await p.locator(`.pensum__clase:has-text("${nombre}")`).count()) return;
+  const n = await p.locator('.pensum__lista .pensum__tarjeta').count();
+  for (let i = 0; i < n; i += 1) {
+    await p.locator('.pensum__lista .pensum__tarjeta').nth(i).click();
+    await p.waitForSelector('.pensum__cuatro');
+    if (await p.locator(`.pensum__clase:has-text("${nombre}")`).count()) return;
+    await p.click('.pensum__atras');
+  }
+  throw new Error(`Ningún tema del periodo 1 trae la clase ${nombre}`);
+}
+
+async function faroles(p, nombre) {
+  await abrirTema(p, nombre);
+  const fila = p.locator(`.pensum__clase:has-text("${nombre}")`);
+  await fila.locator('.farol').first().waitFor();
+  const de = (que) => fila.locator(`.farol--${que}`).count();
+  return { encendido: await de('encendido'), medio: await de('medio'), apagado: await de('apagado') };
+}
+
 async function cerrarHoja(p) {
   await p.click('.hoja-lateral__cerrar');
   await p.waitForSelector('.hoja-lateral', { state: 'detached' });
@@ -101,24 +127,18 @@ try {
   await foto(p, '01-inicio-sin-plan-390');
   await cerrarHoja(p);
 
-  // 2. Planear muestra los temas del periodo 1 de 3B con faroles apagados y la columna del armador.
+  // 2. Planear abre en la cartilla de 3B; cada tema del periodo 1 lleva a su clase con los faroles apagados.
   await p.goto(url('/docente/planear'));
   await p.waitForSelector('h1:has-text("Planear")');
-  await p.waitForSelector('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
-  await p.click('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
-  await p.waitForSelector('.plan-tema-tarjeta:has-text("Útiles escolares") .faroles');
-  const rejilla = await p.locator('.plan-temas-rejilla').innerText();
-  const lateral = await p.locator('.plan-tablero__lateral').innerText();
-  const farolesEscuela0 = await p.locator('.plan-tema-tarjeta:has-text("Útiles escolares") .farol--apagado').count();
-  comprobar(
-    /Útiles escolares/.test(rejilla) && /Colores/.test(rejilla) && /Números/.test(rejilla) && farolesEscuela0 === 2,
-    'Planear: temas listos del periodo 1 visibles con faroles apagados (sin fecha)',
-  );
-  comprobar(lateral.includes('Armar planeación') && lateral.includes('Armar ficha'), 'Planear: muestra los widgets del armador');
+  await p.click('button[aria-label^="Periodo 1"]');
+  comprobar((await p.locator('.ciclo-tema').innerText()).includes('Inglés') && (await p.locator('.pensum__clase').count()) === 3, 'Planear: abre en la cartilla de 3B, con los temas de entrada en el periodo 1');
+  comprobar((await texto(p)).includes('Armar planeación') && (await texto(p)).includes('Mi mes'), 'Planear: Armar planeación y Mi mes a un toque');
   comprobar(await sinDesborde(p), 'Planear sin desborde a 390');
+  comprobar((await faroles(p, 'Útiles escolares')).apagado === 2, 'Planear: el tema sin fecha tiene los dos faroles apagados');
 
   // 3. Fechas de Colores (abriendo desde Planear): la clase 2 antes de la 1 no se guarda.
-  await p.click('.plan-tema-tarjeta:has-text("Colores")');
+  await abrirTema(p, 'Colores');
+  await p.click('.pensum__clase:has-text("Colores")');
   await p.waitForSelector('text=Fechas de 3B');
   await p.fill('#fechas-g1-1', masDias(5));
   await p.fill('#fechas-g1-2', masDias(2));
@@ -186,17 +206,12 @@ try {
   await cerrarHoja(p);
 
   // 6. Planear refleja los faroles actualizados de cada tema.
-  await p.goto(url('/docente/planear'));
-  await p.waitForSelector('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
-  await p.click('.plan-periodos-fichas button[role="tab"]:has-text("Periodo 1")');
-  await p.waitForSelector('.plan-tema-tarjeta:has-text("Útiles escolares") .farol--encendido');
-  const farolesDado = await p.locator('.plan-tema-tarjeta:has-text("Útiles escolares") .farol--encendido').count();
-  const farolMedioColores = await p.locator('.plan-tema-tarjeta:has-text("Colores") .farol--medio').count();
-  const farolApagadoColores = await p.locator('.plan-tema-tarjeta:has-text("Colores") .farol--apagado').count();
-  const farolesSinFecha = await p.locator('.plan-tema-tarjeta:has-text("Números") .farol--apagado').count();
+  const deUtiles = await faroles(p, 'Útiles escolares');
+  const deColores = await faroles(p, 'Colores');
+  const deNumeros = await faroles(p, 'Números');
   comprobar(
-    farolesDado === 2 && farolMedioColores === 1 && farolApagadoColores === 1 && farolesSinFecha === 2,
-    `Planear: faroles actualizados (Útiles ${farolesDado} encendidos; Colores ${farolMedioColores} medio y ${farolApagadoColores} apagado; Números ${farolesSinFecha} apagados)`,
+    deUtiles.encendido === 2 && deColores.medio === 1 && deColores.apagado === 1 && deNumeros.apagado === 2,
+    `Planear: faroles actualizados (Útiles ${JSON.stringify(deUtiles)}; Colores ${JSON.stringify(deColores)}; Números ${JSON.stringify(deNumeros)})`,
   );
   comprobar(await sinDesborde(p), 'Planear con fechas sin desborde a 390');
   await foto(p, '04-planear-plan-390');

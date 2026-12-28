@@ -6,18 +6,16 @@ import { jsonConComillas } from '../comillas';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Boton,
-  claveMateria,
   Encabezado,
-  EtiquetaMateria,
   Panel,
-  TableroWidgets,
   Vacio,
-  Widget,
 } from './base';
 import { Cargado, useCarga, useTitulo } from './comun';
-import { cargarCatalogo, elegirPensum } from '../pensum/datos';
+import { cargarCatalogo } from '../pensum/datos';
 import { Icono } from './Icono';
-import { base, cargarIndice, cartillaMateriales, elegirCartillaMateriales, useCartillaMateriales } from '../materiales/datos';
+import { Cuadro, Cuadros, Titulo } from './Cuadros';
+import { usarCartilla } from './grupoElegido';
+import { base, cargarIndice, cartillaMateriales, useCartillaMateriales } from '../materiales/datos';
 import { navegar } from '../navegacion';
 import { PaginaPensum } from '../pensum/PaginaPensum';
 import { ElegirPensum } from '../pensum/ElegirPensum';
@@ -256,7 +254,7 @@ function SeccionGuardados() {
   const { guardados, quitar } = useGuardados();
   return (
     <Panel
-      titulo="5. Guardados"
+      titulo="Guardados"
       fin={guardados.length > 0 ? <span className="meta">{guardados.length}</span> : undefined}
     >
       {guardados.length === 0 ? (
@@ -292,178 +290,32 @@ function SeccionGuardados() {
   );
 }
 
-function periodoActualTexto(): string {
-  const mes = new Date().getMonth() + 1;
-  if (mes <= 3) return 'Periodo 1';
-  if (mes <= 6) return 'Periodo 2';
-  if (mes <= 9) return 'Periodo 3';
-  return 'Periodo 4';
-}
-
-function nombreCartilla(id: string): string {
-  const m = /^([a-z]+)-(\d+)$/.exec(id);
-  if (!m) return id;
-  const mat = { matematicas: 'Matemáticas', espanol: 'Español', ingles: 'Inglés', artistica: 'Artística' }[m[1]] ?? m[1];
-  return `${mat} ${m[2] === '0' ? 'Transición' : `${m[2]}.°`}`;
-}
-
-function etiquetaGradoCartilla(cartillaId: string): string {
-  const m = /-(\d+)$/.exec(cartillaId);
-  if (!m) return 'Transición a 5.°';
-  const n = Number(m[1]);
-  return n === 0 ? 'Preescolar' : `Grado ${n}.°`;
-}
-
-/** El estante: todas las cartillas (materia y grado). Al abrir una, la Biblioteca muestra sus recursos. */
-function EstanteBiblioteca() {
+/** Cambiar de cartilla desde cualquier parte de la Biblioteca, sin devolverse a la portada. */
+export function CambiarCartilla() {
   const actual = useCartillaMateriales();
   const carga = useCarga(() => cargarCatalogo(), 'bib-catalogo-estante');
-  const abrir = (id: string) => {
-    elegirCartillaMateriales(id);
-    elegirPensum(id);
-  };
-  const c = carga.datos?.find((x) => x.id === actual);
-  return (
-    <Panel titulo="Estante de cartillas" fin={c ? <span className="meta">Abierta: {c.materia} · {c.gradoNombre}</span> : undefined}>
-      <p className="sec">Elija la materia y el grado: al abrir una cartilla verá abajo sus recursos, videos, láminas y fichas.</p>
-      <Cargado carga={carga}>{(catalogo) => <ElegirPensum catalogo={catalogo} valor={actual} elegir={abrir} />}</Cargado>
-    </Panel>
-  );
+  return <Cargado carga={carga}>{(catalogo) => <ElegirPensum catalogo={catalogo} valor={actual} elegir={usarCartilla} compacto />}</Cargado>;
 }
 
 function Inicio() {
   useTitulo('Biblioteca');
-  const cartillaActual = useCartillaMateriales();
-  const indiceCarga = useCarga(() => cargarIndice().catch(() => null), `bib-indice-resumen-${cartillaActual}`);
-  const recursosCarga = useCarga(() => pedir<Recursos>('recursos.json').catch(() => recursosDesdeIndice()).catch(() => null), `bib-recursos-resumen-${cartillaActual}`);
-  const estrategiasCarga = useCarga(pedirEstrategias, 'bib-estrategias-resumen');
   const { guardados } = useGuardados();
-
-  const temasListos = (indiceCarga.datos?.temas ?? []).filter((t) => t.estado === 'listo');
-  const primerTema = temasListos[0] ?? indiceCarga.datos?.temas[0];
-  const totalRecursos = recursosCarga.datos?.recursos.length ?? 0;
-  const totalEstrategias = estrategiasCarga.datos?.estrategias.length ?? 0;
-  const materiaClave = claveMateria(cartillaActual);
-  const gradoTxt = etiquetaGradoCartilla(cartillaActual);
-  const periodoTxt = periodoActualTexto();
-
-  const ultimoGuardado = guardados[0];
-  const rutaContinuar = ultimoGuardado
-    ? ultimoGuardado.ruta
-    : primerTema
-      ? `/docente/planear/${encodeURIComponent(primerTema.id)}`
-      : '/docente/biblioteca/pensum';
-  const lineaContinuar = ultimoGuardado
-    ? ultimoGuardado.titulo
-    : primerTema
-      ? primerTema.nombre
-      : 'Abra el pensum para elegir un tema';
-
   return (
     <div className="bib-pagina">
-      <Encabezado
-        titulo="Biblioteca"
-        meta="Pensum, recursos, estrategias, fichas y sus materiales guardados"
-        ilustracion="biblioteca"
-      />
-      <EstanteBiblioteca />
-
-      {/* Tablero de widgets de distinto tamaño (6 columnas en PC, 4 en tablet, 1 en celular) */}
-      <TableroWidgets label="Tablero de Biblioteca" className="bib-tablero">
-        {/* Pensum del año grande (2x2) */}
-        <Widget
-          cols={4}
-          filas={2}
-          materia={materiaClave}
-          suave
-          ilustracion="pensum"
-          icono="cartillas"
-          arteGrande
-          etiqueta={<EtiquetaMateria materia={materiaClave} texto={`${gradoTxt} · ${periodoTxt}`} />}
-          titulo="Pensum del año"
-          dato={`${temasListos.length} ${temasListos.length === 1 ? 'tema' : 'temas'} con material`}
-          linea="Temas por periodo, DBA, desempeños y materiales listos para proyectar o imprimir."
-          pie={
-            <Boton variante="primario" icono="cartillas" ruta="/docente/biblioteca/pensum">
-              Abrir pensum
-            </Boton>
-          }
-        />
-
-        {/* Recursos (pequeño con número) */}
-        <Widget
-          cols={2}
-          ilustracion="recursos"
-          icono="descargar"
-          titulo="Recursos"
-          dato={totalRecursos > 0 ? totalRecursos : '—'}
-          linea="Fichas, canciones y videos por tema"
-          ruta="/docente/biblioteca/recursos"
-        />
-
-        {/* Láminas y fichas listas (Canva) */}
-        <Widget
-          cols={2}
-          ilustracion="recursos"
-          icono="imprimir"
-          titulo="Láminas y fichas"
-          linea="Listas para imprimir, por materia"
-          ruta="/docente/biblioteca/laminas"
-        />
-
-        {/* Estrategias (pequeño con número) */}
-        <Widget
-          cols={2}
-          ilustracion="actividades"
-          icono="lista"
-          titulo="Estrategias"
-          dato={totalEstrategias > 0 ? totalEstrategias : '—'}
-          linea="Ideas para cualquier materia"
-          ruta="/docente/biblioteca/estrategias"
-        />
-
-        {/* Continúa donde ibas */}
-        <Widget
-          cols={2}
-          icono="reproducir"
-          titulo="Continúe donde iba"
-          linea={lineaContinuar}
-          ruta={rutaContinuar}
-        />
-
-        {/* Armar ficha */}
-        <Widget
-          cols={2}
-          icono="imprimir"
-          titulo="Armar ficha"
-          linea="Cree una ficha lista para imprimir"
-          ruta={RUTA_FICHAS}
-        />
-
-        {/* Guardados */}
-        <Widget
-          cols={2}
-          icono="marcador"
-          titulo="Guardados"
-          dato={guardados.length}
-          linea={guardados.length === 0 ? 'Guarde recursos para verlos sin red' : 'Materiales guardados en este aparato'}
-          alTocar={() => document.getElementById('bib-seccion-guardados')?.scrollIntoView({ behavior: 'smooth' })}
-        />
-
-        {/* Fundamentación y referencias (conserva el acceso sin dejar vacío) */}
-        <Widget
-          cols={6}
-          ilustracion="fundamentos"
-          icono="documento"
-          titulo="Fundamentación y referencias"
-          linea="Enfoque pedagógico, propósitos de la cartilla y fuentes de consulta."
-          ruta="/docente/biblioteca/doc/fundamentacion"
-        />
-      </TableroWidgets>
-
-      <div id="bib-seccion-guardados">
-        <SeccionGuardados />
-      </div>
+      <Titulo titulo="Biblioteca" />
+      <Cuadros nombre="Secciones de la Biblioteca" seis>
+        <Cuadro icono="descargar" titulo="Recursos" detalle="Videos y canciones" ruta="/docente/biblioteca/recursos" />
+        <Cuadro icono="imprimir" titulo="Láminas" detalle="Listas para imprimir" ruta="/docente/biblioteca/laminas" />
+        <Cuadro icono="lista" titulo="Estrategias" detalle="Ideas para clase" ruta="/docente/biblioteca/estrategias" />
+        <Cuadro icono="materiales" titulo="Pensum" detalle="Todo el año" ruta="/docente/biblioteca/pensum" />
+        <Cuadro icono="reproducir" titulo="Cuento" detalle="Goma y sus amigos" ruta="/docente/biblioteca/historia" />
+        <Cuadro icono="documento" titulo="Documentos" detalle="Fundamentación" ruta="/docente/biblioteca/doc/fundamentacion" />
+      </Cuadros>
+      {guardados.length > 0 && (
+        <div id="bib-seccion-guardados">
+          <SeccionGuardados />
+        </div>
+      )}
     </div>
   );
 }
@@ -555,7 +407,7 @@ function Telon({ h, idioma, n, ir }: { h: Historia; idioma: Idioma; n: number; i
     ir(null);
   };
   return (
-    <div className="bib-telon">
+    <div className="bib-telon papel">
       <div className="bib-telon__escena">
         <Arte e={e} />
         <div>
@@ -673,10 +525,7 @@ function PaginaRecursos({ destacar }: { destacar?: string }) {
   return (
     <>
       <Encabezado titulo="Recursos por tema" meta="Fichas, videos y canciones de Goma, minijuegos para proyectar y cuentos" volver={VOLVER} />
-      <p className="sec">
-        Cartilla abierta: <strong>{nombreCartilla(cartillaActualRec)}</strong> ·{' '}
-        <a href="/docente/biblioteca" onClick={(e) => { e.preventDefault(); navegar('/docente/biblioteca'); }}>Cambiar de cartilla</a>
-      </p>
+      <CambiarCartilla />
       <div className="bib-buscar no-imprimir">
         <Icono nombre="buscar" tam={18} />
         <input

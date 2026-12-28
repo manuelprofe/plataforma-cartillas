@@ -1,0 +1,94 @@
+/* Las pantallas del docente con el estilo del pensum: título liviano y cuadros grandes de un ícono y una palabra.
+   Los colores (--c-*) salen de apariencia.ts: los del colegio o los que elija cada quien. */
+.titulo { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.titulo__texto { flex: 1; min-width: 0; }
+.titulo h1 { font: 600 28px / 1.15 var(--f-titulo); letter-spacing: -0.01em; color: var(--a-texto); }
+.titulo__sobre { font-size: 15px; line-height: 1.3; color: var(--a-texto-2); }
+.titulo__volver { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--a-superficie); border: 1px solid var(--a-tarjeta-borde); color: var(--a-tinta); }
+.titulo__fin { flex: none; min-height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 24px; font-weight: 600; text-decoration: none; color: var(--a-tinta); background: var(--a-tinta-suave); border: 0; }
+.ciclo-grupos { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.cuadros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.cuadro {
+  min-width: 0; min-height: 140px; padding: 16px 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  font: inherit; color: var(--a-texto); background: var(--a-superficie);
+  border: 1px solid var(--a-tarjeta-borde); border-radius: 18px; box-shadow: var(--a-tarjeta-sombra);
+  transition: transform var(--m-rapido) var(--m-curva), background var(--m-rapido) var(--m-curva);
+}
+.cuadro:hover { background: var(--a-tinta-suave); }
+.cuadro:active { transform: scale(0.98); background: var(--a-tinta-suave); }
+/* Solo el ícono lleva los colores del colegio: el trazo en uno y el relleno en el otro. */
+.cuadro__disco { display: grid; place-items: center; margin-bottom: 8px; color: var(--c-trazo); filter: var(--c-brillo); }
+.cuadro__disco .icono { width: 48px; height: 48px; }
+.cuadro__disco .icono [opacity], .pensum__disco .icono [opacity] { fill: var(--c-borde); opacity: var(--c-relleno); }
+.cuadro__titulo { font: 500 19px / 1.2 var(--f-titulo); overflow-wrap: anywhere; }
+.cuadro__detalle { font-size: 15px; line-height: 1.25; color: var(--a-texto-3); }
+@media (min-width: 720px) {
+  .cuadros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .cuadros--seis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cuadro { min-height: 168px; }
+  .cuadro__disco .icono { width: 56px; height: 56px; }
+  .cuadro__titulo { font-size: 20px; }
+}
+
+/* El tema con el que se trabaja: siempre a la vista y se cambia con un toque. */
+.ciclo-tema {
+  width: 100%; min-height: 72px; padding: 10px 18px; display: flex; align-items: center; gap: 14px;
+  color: var(--a-texto); text-decoration: none; background: var(--a-superficie);
+  border: 1px solid var(--a-tarjeta-borde); border-radius: 16px; box-shadow: var(--a-tarjeta-sombra);
+}
+.ciclo-tema__texto { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ciclo-tema__texto strong { font: 500 20px / 1.2 var(--f-titulo); overflow-wrap: anywhere; }
+.ciclo-tema__cambiar { flex: none; min-height: 44px; padding: 0 10px 0 16px; display: flex; align-items: center; gap: 4px; border-radius: 22px; font: 600 16px / 1 var(--f-titulo); color: var(--a-tinta); background: var(--a-tinta-suave); }
+.ciclo-tema { text-align: left; font: inherit; cursor: pointer; }
+
+.ciclo-fila { display: flex; flex-wrap: wrap; gap: 10px; }
+.ciclo-fila .boton { flex: 1 1 150px; min-height: 56px; }
+
+/* Lo que quedó pendiente abre Planear: es el lazo que devuelve lo revisado al próximo plan. */
+.ciclo-pendiente { display: grid; gap: 10px; padding: 16px; background: var(--a-superficie); border: 1px solid var(--a-tarjeta-borde); border-radius: 16px; box-shadow: var(--a-tarjeta-sombra); }
+.ciclo-pendiente h2 { font: 600 17px / 1.2 var(--f-titulo); color: var(--a-texto); }
+.ciclo-pendiente__item {
+  width: 100%; min-height: 60px; padding: 8px 14px; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+  font: inherit; color: var(--a-texto); text-decoration: none; background: var(--aviso-suave); border: 0; border-radius: 12px;
+}
+.ciclo-pendiente__item > span { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; }
+.ciclo-pendiente__item .icono { flex: none; width: 26px; height: 26px; color: var(--a-aviso); }
+.ciclo-pendiente__lista { display: grid; gap: 10px; }
+
+/* Hoy: la clase que sigue y la asistencia, en una sola mirada. */
+.hoy-ahora { display: grid; gap: 10px; }
+.hoy-ahora .hoy-sigue__tarjeta { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--a-tarjeta-borde); border-radius: 16px; background: var(--a-superficie); box-shadow: var(--a-tarjeta-sombra); }
+.hoy-ahora .hoy-sigue__izq { flex: 1; gap: 2px; }
+.hoy-ahora .hoy-sigue__etiqueta { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--a-texto-3); }
+.hoy-ahora .hoy-sigue__grupo { font-weight: 500; font-size: 22px; }
+.hoy-ahora .hoy-sigue__btn { width: auto; min-height: 52px; padding: 0 18px; }
+.hoy-asistir {
+  min-height: 60px; padding: 6px 14px; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; touch-action: manipulation;
+  font: inherit; color: var(--a-texto); background: var(--a-superficie); border: 1px solid var(--a-tarjeta-borde); border-radius: 16px; box-shadow: var(--a-tarjeta-sombra);
+}
+.hoy-asistir:disabled { cursor: default; opacity: 0.6; }
+.hoy-asistir > span:last-child { display: grid; }
+.hoy-asistir strong { font: 500 19px / 1.2 var(--f-titulo); }
+@media (min-width: 720px) { .hoy-ahora { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; } .hoy-ahora > .hoy-sigue { display: grid; } }
+
+.barra__mas { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: var(--a-tinta); }
+.barra__mas .icono { width: 28px; height: 28px; }
+@media (min-width: 1024px) { .barra__mas { display: none; } }
+@media (max-width: 1023px) { .pestanas__item { font-size: 13px; } }
+.ciclo-llegada { display: grid; gap: var(--e-4); }
+@media (min-width: 900px) { .ciclo-llegada { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+/* En el celular la barra queda en lo necesario: Goma, lo que falte por subir y «Más» (ahí están los colores y la noche). */
+@media (max-width: 1023px) {
+  .barra:has(.barra__mas) .barra__noche, .barra:has(.barra__mas) .barra__estado--bien { display: none; }
+  .barra:has(.goma-barra-btn) .barra__marca { display: none; }
+  .barra:has(.goma-barra-btn) .barra__antes-estado { margin-left: 0; }
+  .barra:has(.barra__mas) .barra__estado { margin-left: auto; min-height: 32px; padding: 0 12px; border-radius: 16px; color: var(--a-aviso); background: var(--aviso-suave); }
+  .barra:has(.barra__mas) .barra__estado .icono { color: inherit; }
+  .barra:has(.barra__mas) .barra__fin { margin-left: auto; }
+  .barra:has(.barra__mas) .barra__estado:not(.barra__estado--bien) + .barra__fin { margin-left: 0; }
+}
+.hoy-asistir { text-decoration: none; }
+.hoy-rapido__ico:not([data-tono]) { background: var(--a-tinta-suave); color: var(--c-trazo); }

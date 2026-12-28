@@ -421,9 +421,9 @@ try {
     const { c, p, errores } = await contextoDocente(navegador, base);
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
-    await p.click('nav.pestanas a:has-text("Más")');
+    await p.click('[aria-label="Más"]');
     await p.waitForSelector('h1:has-text("Más")');
-    await p.click('.mas-tile:has-text("Mi día")');
+    await p.click('.cuadro:has-text("Mi día")');
     await p.waitForSelector('h1:has-text("Mi día · 3B")');
     await p.waitForSelector('button.widget:has-text("Novedades")');
 

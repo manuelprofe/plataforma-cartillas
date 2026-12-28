@@ -1,24 +1,43 @@
 // Pensum del año en la Biblioteca: por materia y grado, los periodos con sus unidades, temas, DBA
 // con su texto, desempeños, juegos y material para imprimir. Se lee, se imprime y lleva al armador.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Boton, Enlace, MATERIAS_INFO, claveMateria } from '../adultos/base';
 import { Icono, type NombreIcono } from '../adultos/Icono';
+import { Titulo } from '../adultos/Cuadros';
 import { FirmaHoja } from '../marca/FirmaHoja';
 import { Cargado, useCarga, useTitulo } from '../adultos/comun';
-import { cartillaMateriales } from '../materiales/datos';
+import { Faroles } from '../adultos/FechasPlan';
+import type { PlanTema } from '../adultos/planGrupo';
+import { cartillaMateriales, elegirCartillaMateriales, indiceDe, type EntradaTema } from '../materiales/datos';
+import { navegar } from '../navegacion';
 import { sonar } from '../materiales/sonido';
 import { cargarCatalogo, cargarJuegosUnidad, cargarPensum, elegirPensum, nombreCartilla, nombreUnidad, porPeriodo, textoIntegral, usePensumElegido, type EntradaCatalogo, type JuegosUnidad, type Pensum, type Unidad } from './datos';
 import { ElegirPensum } from './ElegirPensum';
 import './pensum.css';
 
-export function PaginaPensum() {
-  useTitulo('Pensum del año');
+/** Lo que añade Planear a esta pantalla: lo pendiente, el plan del grupo y el periodo en que va el año. */
+export interface EnPlanear {
+  arriba: ReactNode;
+  abajo: ReactNode;
+  cartilla: string;
+  elegir: (cartilla: string) => void;
+  plan: PlanTema[];
+  periodo: number;
+}
+
+/** El último periodo abierto, para volver al mismo sitio después de mirar un tema. */
+let ultimoPeriodo: number | null = null;
+/** Si está cambiando de materia o de grado; fuera del componente porque al cambiar la cartilla la página se rehace. */
+let eligiendoCartilla = false;
+
+export function PaginaPensum({ planear }: { planear?: EnPlanear }) {
+  useTitulo(planear ? 'Planear' : 'Pensum del año');
   const cartilla = usePensumElegido(cartillaMateriales());
-  const carga = useCarga(() => Promise.all([cargarCatalogo(), cargarPensum(cartilla), cargarJuegosUnidad(cartilla)]), `pensum-${cartilla}`);
+  const carga = useCarga(() => Promise.all([cargarCatalogo(), cargarPensum(cartilla), cargarJuegosUnidad(cartilla), indiceDe(cartilla).catch(() => null)]), `pensum-${cartilla}`);
   return (
     <div className="pensum">
       <Cargado carga={carga}>
-        {([catalogo, p, juegosDe]) => <Pantallas catalogo={catalogo} p={p} cartilla={cartilla} juegosDe={juegosDe} />}
+        {([catalogo, p, juegosDe, indice]) => <Pantallas catalogo={catalogo} p={p} cartilla={cartilla} juegosDe={juegosDe} temas={indice?.temas ?? []} planear={planear} />}
       </Cargado>
     </div>
   );
@@ -27,22 +46,22 @@ export function PaginaPensum() {
 /** Regla de Manuel: toda oración o frase empieza en mayúscula, también la que viene de los datos. */
 const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-const COLOR_PERIODO = ['#e0457b', '#12a594', '#c98f00', '#7c4dd6'];
 
 /** Dos pantallas como en los bocetos 4 y 5: las unidades del periodo y, al tocar una, su tema con cuatro tarjetas. */
 type JuegosDe = (unidad: string) => JuegosUnidad;
 
-function Pantallas({ catalogo, p, cartilla, juegosDe }: { catalogo: EntradaCatalogo[]; p: Pensum; cartilla: string; juegosDe: JuegosDe }) {
-  const [periodo, setPeriodo] = useState(1);
+function Pantallas({ catalogo, p, cartilla, juegosDe, temas, planear }: { catalogo: EntradaCatalogo[]; p: Pensum; cartilla: string; juegosDe: JuegosDe; temas: EntradaTema[]; planear?: EnPlanear }) {
+  const [periodo, setPeriodo] = useState(planear ? (ultimoPeriodo ?? planear.periodo) : 1);
+  const temasDe = (u: Unidad) => temas.filter((t) => t.unidad === u.id && t.estado === 'listo');
   const [abierta, setAbierta] = useState<string | null>(null);
   const unidad = p.unidades.find((u) => u.id === abierta);
   return (
     <>
       <div className="no-imprimir">
         {unidad ? (
-          <Tema p={p} u={unidad} cartilla={cartilla} juegos={juegosDe(unidad.id)} volver={() => setAbierta(null)} />
+          <Tema p={p} u={unidad} cartilla={cartilla} juegos={juegosDe(unidad.id)} temas={temasDe(unidad)} planear={planear} volver={() => setAbierta(null)} />
         ) : (
-          <Unidades catalogo={catalogo} p={p} cartilla={cartilla} periodo={periodo} setPeriodo={setPeriodo} abrir={setAbierta} />
+          <Unidades catalogo={catalogo} p={p} cartilla={cartilla} periodo={periodo} setPeriodo={(n) => { ultimoPeriodo = n; setPeriodo(n); }} abrir={setAbierta} planear={planear} sueltos={planear ? temas.filter((t) => t.estado === 'listo' && !p.unidades.some((u) => u.id === t.unidad)) : []} />
         )}
       </div>
       <Documento p={p} juegosDe={juegosDe} />
@@ -50,26 +69,61 @@ function Pantallas({ catalogo, p, cartilla, juegosDe }: { catalogo: EntradaCatal
   );
 }
 
-function Unidades({ catalogo, p, cartilla, periodo, setPeriodo, abrir }: { catalogo: EntradaCatalogo[]; p: Pensum; cartilla: string; periodo: number; setPeriodo: (n: number) => void; abrir: (id: string) => void }) {
+function Unidades({ catalogo, p, cartilla, periodo, setPeriodo, abrir, planear, sueltos }: { planear?: EnPlanear; sueltos: EntradaTema[]; catalogo: EntradaCatalogo[]; p: Pensum; cartilla: string; periodo: number; setPeriodo: (n: number) => void; abrir: (id: string) => void }) {
+  const [eligiendo, setEligiendo] = useState(eligiendoCartilla);
   const grupos = porPeriodo(p);
   const actual = grupos.find((g) => g.numero === periodo) ?? grupos[0];
   const clave = claveMateria(p.materia);
   const icono: NombreIcono = clave ? MATERIAS_INFO[clave].icono : 'materiales';
   return (
     <section className="pensum__pantalla">
-      <Enlace ruta="/docente/biblioteca" className="boton boton--texto pensum__volver">
-        <Icono nombre="volver" />
-        Biblioteca
-      </Enlace>
-      <h1 className="pensum__titulo">Pensum del año</h1>
-      <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={elegirPensum} compacto />
+      {planear ? (
+        <>
+          <Titulo
+            titulo="Planear"
+            fin={
+              <Enlace ruta="/docente/calendario" className="titulo__fin">
+                <Icono nombre="calendario" tam={22} />
+                Mi mes
+              </Enlace>
+            }
+          />
+          {planear.arriba}
+        </>
+      ) : (
+        <>
+          <Enlace ruta="/docente/biblioteca" className="boton boton--texto pensum__volver">
+            <Icono nombre="volver" />
+            Biblioteca
+          </Enlace>
+          <h1 className="pensum__titulo">Pensum del año</h1>
+        </>
+      )}
+      {planear && (
+        <button
+          type="button"
+          className="ciclo-tema"
+          aria-expanded={eligiendo}
+          onClick={() => {
+            eligiendoCartilla = !eligiendo;
+            setEligiendo(!eligiendo);
+          }}
+        >
+          <Icono nombre={icono} tam={28} />
+          <span className="ciclo-tema__texto"><strong>{nombreCartilla(p)}</strong></span>
+          <span className="ciclo-tema__cambiar">
+            {eligiendo ? 'Listo' : 'Cambiar'}
+            <Icono nombre={eligiendo ? 'marca' : 'siguiente'} tam={20} />
+          </span>
+        </button>
+      )}
+      {(!planear || eligiendo) && <ElegirPensum catalogo={catalogo} valor={cartilla} elegir={planear ? planear.elegir : elegirPensum} compacto />}
       <div className="pensum__periodos" role="group" aria-label="Periodo">
         {grupos.map((g) => (
           <button
             key={g.numero}
             type="button"
             className="pensum__periodo-btn"
-            style={{ ['--color' as string]: COLOR_PERIODO[(g.numero - 1) % 4] }}
             aria-pressed={actual?.numero === g.numero}
             aria-label={`Periodo ${g.numero}${g.titulo ? `: ${g.titulo}` : ''}`}
             onClick={() => setPeriodo(g.numero)}
@@ -80,6 +134,8 @@ function Unidades({ catalogo, p, cartilla, periodo, setPeriodo, abrir }: { catal
       </div>
       {actual?.titulo && <p className="pensum__subtitulo">Periodo {actual.numero} · {actual.titulo}</p>}
       <ul className="pensum__lista">
+        {/* Temas de entrada que no son de ninguna unidad: abren el año, así que van primero en el periodo 1. */}
+        {actual?.numero === 1 && sueltos.length > 0 && <li><ClasesDelTema temas={sueltos} cartilla={cartilla} planear={planear} /></li>}
         {actual?.unidades.map((u) => (
           <li key={u.id}>
             <button type="button" className="pensum__tarjeta" onClick={() => abrir(u.id)}>
@@ -94,13 +150,41 @@ function Unidades({ catalogo, p, cartilla, periodo, setPeriodo, abrir }: { catal
         <Boton variante="primario" icono="planear" ruta="/docente/planear/armar">Armar planeación</Boton>
         <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
       </div>
+      {planear?.abajo}
     </section>
   );
 }
 
 type Parte = 'aprenden' | 'metas' | 'juegos' | 'imprimir';
 
-function Tema({ p, u, cartilla, juegos, volver }: { p: Pensum; u: Unidad; cartilla: string; juegos: JuegosUnidad; volver: () => void }) {
+/** Un botón por clase lista: abre sus fechas y materiales sin pasar por otra lista. */
+function ClasesDelTema({ temas, cartilla, planear }: { temas: EntradaTema[]; cartilla: string; planear?: EnPlanear }) {
+  return (
+    <ul className="pensum__lista" aria-label="Clases de este tema">
+      {temas.map((t) => (
+        <li key={t.id}>
+          <button
+            type="button"
+            className="pensum__clase"
+            onClick={() => {
+              elegirCartillaMateriales(cartilla);
+              navegar(`/docente/planear/${encodeURIComponent(t.id)}`);
+            }}
+          >
+            <span className="pensum__clase-texto">
+              <span>Planear</span>
+              <strong>{t.nombre}</strong>
+            </span>
+            {planear?.cartilla === cartilla && <Faroles p={planear.plan.find((x) => x.tema_id === t.id)} />}
+            <Icono nombre="siguiente" tam={26} />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Tema({ p, u, cartilla, juegos, temas, planear, volver }: { temas: EntradaTema[]; planear?: EnPlanear; p: Pensum; u: Unidad; cartilla: string; juegos: JuegosUnidad; volver: () => void }) {
   const [parte, setParte] = useState<Parte | null>(null);
   const dba = (id: string) => p.dba.find((d) => d.id === id)?.texto;
   const sala = `/docente/juegos?materia=${encodeURIComponent(p.materia)}&grado=${p.grado}`;
@@ -213,7 +297,11 @@ function Tema({ p, u, cartilla, juegos, volver }: { p: Pensum; u: Unidad; cartil
           {parte === 'imprimir' && <p>{mayus(u.analogo || 'Arme una ficha de este tema desde los materiales.')}</p>}
         </div>
       )}
-      <Enlace ruta={`/docente/planear/tema/${encodeURIComponent(cartilla)}/${encodeURIComponent(u.id)}`} className="boton boton--primario boton--ancho pensum__principal">
+      {/* En Planear se abre de una vez la clase del tema, con sus fechas; así no hay que pasar por otra lista. */}
+      {planear && temas.length > 0 ? (
+        <ClasesDelTema temas={temas} cartilla={cartilla} planear={planear} />
+      ) : null}
+      <Enlace ruta={`/docente/planear/tema/${encodeURIComponent(cartilla)}/${encodeURIComponent(u.id)}`} className={`boton ${planear && temas.length ? 'boton--secundario' : 'boton--primario'} boton--ancho pensum__principal`}>
         Abrir materiales del tema
       </Enlace>
     </section>

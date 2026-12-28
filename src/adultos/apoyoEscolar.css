@@ -118,7 +118,7 @@
 .apoyo-estado-btn[aria-pressed='true'] {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .apoyo-estado-btn:focus-visible {

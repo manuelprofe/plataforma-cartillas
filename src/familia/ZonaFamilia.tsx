@@ -349,16 +349,19 @@ export function ZonaFamilia({
             <CalendarCheck size={22} weight="duotone" aria-hidden="true" />
             <span>Asistencia</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            className="zfamilia__pestana"
-            aria-selected={pestana === 'notas'}
-            onClick={() => seleccionarPestana('notas')}
-          >
-            <GraduationCap size={22} weight="duotone" aria-hidden="true" />
-            <span>Notas</span>
-          </button>
+          {/* En transición no se publican notas: su informe es descriptivo y lo entrega el docente. */}
+          {!cartillaId.endsWith('-0') && (
+            <button
+              type="button"
+              role="tab"
+              className="zfamilia__pestana"
+              aria-selected={pestana === 'notas'}
+              onClick={() => seleccionarPestana('notas')}
+            >
+              <GraduationCap size={22} weight="duotone" aria-hidden="true" />
+              <span>Notas</span>
+            </button>
+          )}
           <button
             type="button"
             role="tab"

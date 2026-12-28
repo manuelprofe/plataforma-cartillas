@@ -46,7 +46,7 @@
 }
 .fichas-paso--activo .fichas-paso__num {
   background: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 /* Pestañas en celular para alternar entre Opciones y Vista previa sin desbordes */
@@ -423,7 +423,7 @@
 .fichas-recomendadas { display: grid; gap: var(--e-2); margin-bottom: var(--e-3); padding: var(--e-3); border-radius: 12px; background: var(--a-hundido, #f4f1fa); }
 .fichas-recomendadas__fila { display: flex; flex-wrap: wrap; gap: 8px; }
 .fichas-chip { min-height: 48px; padding: 6px 16px; border: 1.5px solid var(--a-linea-fuerte, #c9c9d6); border-radius: 999px; background: var(--a-superficie, #fff); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
-.fichas-chip[aria-pressed='true'] { background: var(--mat-color, #5b3fa6); border-color: var(--mat-color, #5b3fa6); color: #fff; }
+.fichas-chip[aria-pressed='true'] { background: var(--mat-color, #5b3fa6); border-color: var(--mat-color, #5b3fa6); color: var(--a-sobre); }
 .fichas-pantalla button:focus-visible,
 .fichas-pantalla input:focus-visible,
 .fichas-pantalla select:focus-visible,

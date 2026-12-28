@@ -17,6 +17,10 @@ import { FormRegistro, useFaseRegistro } from './RegistroEnlace';
 import { MisGrupos, PaginaGrupo } from './PanelDocente';
 import { ConsolidadoNotas } from './ConsolidadoNotas';
 import { PanelHoy } from './PanelHoy';
+import { traerColores } from './apariencia';
+import { Llegada, Preparar, Revisar } from './CicloDocente';
+import { ElegirColores, PaginaColores } from './Colores';
+import { Cuadro, Cuadros, Titulo } from './Cuadros';
 import { AyudaDocente } from './AyudaDocente';
 import { AyudaColegio } from './AyudaColegio';
 import { PaginaMiDiaDocente } from './PanelMiDia';
@@ -650,6 +654,9 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
   return (
     <>
       <Encabezado titulo="Cuenta" volver={volver} ilustracion="cuenta" />
+      <Panel titulo="Colores">
+        <ElegirColores />
+      </Panel>
       <TableroWidgets label="Opciones de cuenta">
         <Widget cols={cols} titulo="Perfil">
           <div className="cuenta-perfil">
@@ -701,44 +708,23 @@ function MiCuenta({ cuenta, volver }: { cuenta: Dentro; volver?: { ruta: string;
 
 // ---------------------------------------------------------------- Docente (/docente)
 
+/** Los mismos cinco sitios en el celular y en el computador: Hoy y los cuatro pasos. */
 const DOCENTE: Seccion[] = [
-  { ruta: '/docente', etiqueta: 'Hoy', icono: 'inicio', zona: 'hoy' },
-  { ruta: '/docente/grupos', etiqueta: 'Grupo', icono: 'grupos', zona: 'grupo' },
-  { ruta: '/docente/notas', etiqueta: 'Notas', icono: 'registro', solo: 'computador' },
-  { ruta: '/docente/planear', etiqueta: 'Planear', icono: 'materiales', zona: 'cartillas', activaEn: ['/docente/temas'] },
-  { ruta: RUTA_FICHAS, etiqueta: 'Armar ficha', icono: 'imprimir', solo: 'computador' },
-  { ruta: '/docente/mi-dia', etiqueta: 'Mi día y buzón', icono: 'buzon', solo: 'computador' },
-  { ruta: '/docente/calendario', etiqueta: 'Mi mes', icono: 'calendario', solo: 'computador' },
-  { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos', solo: 'computador' },
-  { ruta: '/docente/biblioteca', etiqueta: 'Biblioteca', icono: 'documento', solo: 'computador' },
-  { ruta: '/docente/informe', etiqueta: 'Informe', icono: 'uso', solo: 'computador' },
-  { ruta: '/proyectar', etiqueta: 'Proyectar', icono: 'proyectar', solo: 'computador' },
-  { ruta: '/docente/ayuda', etiqueta: 'Ayuda', icono: 'ayuda', solo: 'computador' },
-  { ruta: '/docente/cuenta', etiqueta: 'Cuenta', icono: 'cuenta', solo: 'computador' },
-  {
-    ruta: '/docente/mas',
-    etiqueta: 'Más',
-    icono: 'mas',
-    zona: 'mas',
-    solo: 'celular',
-    activaEn: ['/docente/notas', '/docente/fichas', '/docente/mi-dia', '/docente/calendario', '/docente/juegos', '/docente/biblioteca', '/docente/informe', '/docente/ayuda', '/docente/cuenta'],
-  },
+  { ruta: '/docente', etiqueta: 'Hoy', icono: 'inicio' },
+  { ruta: '/docente/planear', etiqueta: 'Planear', icono: 'planear', activaEn: ['/docente/temas', '/docente/calendario', '/docente/llegada'] },
+  { ruta: '/docente/preparar', etiqueta: 'Preparar', icono: 'materiales', activaEn: [RUTA_FICHAS, '/docente/juegos'] },
+  { ruta: '/docente/clase', etiqueta: 'Clase', icono: 'proyectar' },
+  { ruta: '/docente/revisar', etiqueta: 'Revisar', icono: 'registro', activaEn: ['/docente/notas', '/docente/informe'] },
+  { ruta: '/docente/grupos', etiqueta: 'Mi grupo', icono: 'grupos', solo: 'computador' },
+  { ruta: '/docente/mas', etiqueta: 'Más', icono: 'mas', solo: 'computador', activaEn: ['/docente/mi-dia', '/docente/biblioteca', '/docente/ayuda', '/docente/colores', '/docente/cuenta'] },
 ];
 
 const SIN_RED_DOCENTE = 'No hay conexión, pero lo que marque se guarda en este celular y sube solo cuando vuelva la señal.';
 const SIN_RED_LECTURA = 'No hay conexión, así que ve lo último que se cargó, y para cambiar algo hace falta internet.';
 
-function zonaDocente(seccion: string): 'hoy' | 'grupo' | 'cartillas' | 'mas' {
-  if (seccion === '') return 'hoy';
-  if (seccion === 'grupos' || seccion === 'notas') return 'grupo';
-  if (seccion === 'planear' || seccion === 'temas') return 'cartillas';
-  return 'mas';
-}
-
 function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
   const [seccion = '', ...mas] = resto;
   const activa = seccion === '' ? '/docente' : seccion === 'temas' ? '/docente/planear' : `/docente/${seccion}`;
-  const zona = zonaDocente(seccion);
   const [gomaAbierta, setGomaAbierta] = useState(false);
   const cola = useCola();
   const colaReg = useColaRegistro();
@@ -747,6 +733,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const colaDim = useColaDimensiones();
   const estadoGrados = useEstadoGrados();
   const cartilla = useCartillaMateriales();
+  useEffect(() => traerColores(cuenta.perfil.colegio_id), [cuenta.perfil.colegio_id]);
   useEffect(iniciarCola, []);
   useEffect(iniciarColaRegistro, []);
   useEffect(iniciarColaPlanes, []);
@@ -785,13 +772,19 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   return (
     <Cascaron
       inicio="/docente"
-      zona={zona}
+      zona="mas"
       antesEstado={
         seccion !== 'ayuda' ? (
           <BotonGomaBarra abierta={gomaAbierta} alAlternar={() => setGomaAbierta((v) => !v)} />
         ) : undefined
       }
       estado={estado}
+      bien={totalPorSubir === 0}
+      fin={
+        <Enlace ruta="/docente/mas" className="barra__mas" nombre="Más">
+          <Icono nombre="mas" tam={28} />
+        </Enlace>
+      }
       aviso={sinRed && <AvisoSinRed texto={SIN_RED_DOCENTE} />}
       secciones={DOCENTE}
       activa={activa}
@@ -808,6 +801,16 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
   switch (seccion) {
     case '':
       return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />;
+    case 'preparar':
+      return <Preparar />;
+    case 'colores':
+      return <PaginaColores />;
+    case 'clase':
+      return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} vista="clase" />;
+    case 'revisar':
+      return <Revisar />;
+    case 'llegada':
+      return <Llegada />;
     case 'grupos':
       return mas[0] ? <PaginaGrupo resto={mas} sinRed={sinRed} colegioId={cuenta.perfil.colegio_id} docente={cuenta.perfil.nombre} /> : <MisGrupos sinRed={sinRed} />;
     case 'notas':
@@ -910,33 +913,20 @@ function PaginaInformeDocente({ docente }: { docente: string }) {
   );
 }
 
+/** Lo que no es de todos los días: seis cuadros, desde el ícono de arriba. */
 function DocenteMas() {
   useTitulo('Más');
-  const accesos: { ruta: string; icono: Seccion['icono']; titulo: string }[] = [
-    { ruta: '/docente/notas', icono: 'registro', titulo: 'Notas' },
-    { ruta: RUTA_FICHAS, icono: 'imprimir', titulo: 'Armar ficha' },
-    { ruta: '/docente/mi-dia', icono: 'buzon', titulo: 'Mi día' },
-    { ruta: '/docente/calendario', icono: 'calendario', titulo: 'Mi mes' },
-    { ruta: '/docente/juegos', icono: 'juegos', titulo: 'Juegos' },
-    { ruta: '/docente/biblioteca', icono: 'documento', titulo: 'Biblioteca' },
-    { ruta: '/docente/informe', icono: 'uso', titulo: 'Informe' },
-    { ruta: '/proyectar', icono: 'proyectar', titulo: 'Proyectar' },
-    { ruta: '/docente/ayuda', icono: 'ayuda', titulo: 'Ayuda' },
-    { ruta: '/docente/cuenta', icono: 'cuenta', titulo: 'Cuenta' },
-  ];
   return (
     <>
-      <Encabezado titulo="Más" />
-      <nav className="mas-rejilla" aria-label="Más secciones">
-        {accesos.map((a) => (
-          <Enlace key={a.ruta} ruta={a.ruta} className="mas-tile">
-            <span className="mas-tile__icono" aria-hidden="true">
-              <Icono nombre={a.icono} tam={34} />
-            </span>
-            <span className="mas-tile__titulo">{a.titulo}</span>
-          </Enlace>
-        ))}
-      </nav>
+      <Titulo titulo="Más" />
+      <Cuadros nombre="Más secciones" seis>
+        <Cuadro icono="grupos" titulo="Mi grupo" ruta="/docente/grupos" />
+        <Cuadro icono="buzon" titulo="Mi día" ruta="/docente/mi-dia" />
+        <Cuadro icono="materiales" titulo="Biblioteca" ruta="/docente/biblioteca" />
+        <Cuadro icono="colores" titulo="Colores" ruta="/docente/colores" />
+        <Cuadro icono="ayuda" titulo="Ayuda" ruta="/docente/ayuda" />
+        <Cuadro icono="cuenta" titulo="Cuenta" ruta="/docente/cuenta" />
+      </Cuadros>
     </>
   );
 }
@@ -985,6 +975,7 @@ function CierreColegio() {
 }
 
 function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; sinRed: boolean }) {
+  useEffect(() => traerColores(cuenta.perfil.colegio_id), [cuenta.perfil.colegio_id]);
   useEffect(iniciarColaEscala, []);
   useEffect(iniciarColaGrados, []);
   const [seccion = '', ...mas] = resto;
@@ -1025,7 +1016,7 @@ function Colegio({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
               detalle="Invitaciones, cifras, planeaciones y avisos"
             />
           </Panel>
-          {cuenta.perfil.colegio_id && <IdentidadColegio colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />}
+          {cuenta.perfil.colegio_id && <IdentidadColegio colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} propio />}
         </>
       );
       break;

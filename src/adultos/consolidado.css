@@ -67,7 +67,7 @@
 .cons-chip[aria-current='page'] {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .cons-chip:focus-visible {
@@ -108,7 +108,7 @@
 .cons-vista-btn[aria-current='page'],
 .cons-vista-btn--activa {
   background: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .cons-vista-btn:focus-visible {

@@ -8,20 +8,23 @@ import '@fontsource/outfit/latin-700.css';
 import '@fontsource/outfit/latin-800.css';
 import '../letras/didact.css';
 import './base.css';
+import './apariencia.css';
+import { useApariencia } from './apariencia';
+import { BotonNoche } from './Colores';
 import { navegar } from '../navegacion';
 import { Icono, type NombreIcono } from './Icono';
 import { dibujo, NOMBRE, type Personaje } from '../marca';
 import { ilustracionTarjeta } from './tarjetas';
 
 /** Enlace real (se puede abrir en otra pestaña) que navega sin recargar dentro del mismo modo. */
-export function Enlace({ ruta, className, children, actual, zona, materia }: { ruta: string; className?: string; children: ReactNode; actual?: boolean; zona?: string; materia?: ClaveMateria }) {
+export function Enlace({ ruta, className, children, actual, zona, materia, nombre }: { /** Lo que lee el lector de pantalla cuando el enlace es solo un ícono. */ nombre?: string; ruta: string; className?: string; children: ReactNode; actual?: boolean; zona?: string; materia?: ClaveMateria }) {
   const alTocar = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navegar(ruta);
   };
   return (
-    <a href={ruta} className={className} onClick={alTocar} aria-current={actual ? 'page' : undefined} data-zona={zona} data-materia={materia}>
+    <a href={ruta} className={className} onClick={alTocar} aria-current={actual ? 'page' : undefined} data-zona={zona} data-materia={materia} aria-label={nombre}>
       {children}
     </a>
   );
@@ -40,7 +43,7 @@ export interface Seccion {
 }
 
 /** Barra superior de 56 px: nombre de la plataforma y, a la derecha, el estado de guardado y acciones. */
-export function Barra({ inicio, antesEstado, estado, fin }: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; fin?: ReactNode }) {
+export function Barra({ inicio, antesEstado, estado, bien, fin }: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; /** Nada por subir: en el celular del docente no hace falta decirlo. */ bien?: boolean; fin?: ReactNode }) {
   return (
     <header className="barra">
       <Enlace ruta={inicio} className="barra__marca">
@@ -49,11 +52,14 @@ export function Barra({ inicio, antesEstado, estado, fin }: { inicio: string; an
       </Enlace>
       {antesEstado && <div className="barra__antes-estado">{antesEstado}</div>}
       {estado && (
-        <p className="barra__estado" role="status">
+        <p className={bien ? 'barra__estado barra__estado--bien' : 'barra__estado'} role="status">
           {estado}
         </p>
       )}
-      {fin && <div className="barra__fin">{fin}</div>}
+      <div className="barra__fin">
+        <BotonNoche />
+        {fin}
+      </div>
     </header>
   );
 }
@@ -75,10 +81,11 @@ export function Pestanas({ secciones, activa, nombre }: { secciones: Seccion[]; 
 }
 
 /** Cascarón de una pantalla de adultos: barra, pestañas, un aviso opcional y el contenido. */
-export function Cascaron(props: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; zona?: string; children: ReactNode }) {
+export function Cascaron(props: { inicio: string; antesEstado?: ReactNode; estado?: ReactNode; bien?: boolean; fin?: ReactNode; aviso?: ReactNode; secciones: Seccion[]; activa: string; nombre: string; zona?: string; children: ReactNode }) {
+  useApariencia();
   return (
     <div className="cascaron" data-zona={props.zona}>
-      <Barra inicio={props.inicio} antesEstado={props.antesEstado} estado={props.estado} fin={props.fin} />
+      <Barra inicio={props.inicio} antesEstado={props.antesEstado} estado={props.estado} bien={props.bien} fin={props.fin} />
       <Pestanas secciones={props.secciones} activa={props.activa} nombre={props.nombre} />
       <main className="contenido">
         {props.aviso}

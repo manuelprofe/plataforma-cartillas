@@ -206,7 +206,7 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
               </div>
             </Panel>
           </div>
-          <div className="tarjetas imprimible">
+          <div className="tarjetas imprimible papel">
             {listos.map((n) => (
               <TarjetaEntrada key={n.id} nino={n} grupo={grupo} paquete={paquete} pin={pinDe(n.id)!} codigo={codigoDe(n.id)} />
             ))}

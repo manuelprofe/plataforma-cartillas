@@ -65,10 +65,11 @@ try {
     comprobar(new URL(p.url()).pathname === '/', 'atrás desde el mundo, por la casa, vuelve a la portada');
     await p.goto(url('/adultos')); await listo(p);
     await p.goto(url('/docente')); await listo(p);
-    await p.click('nav >> text=Grupo'); await p.waitForSelector('h1:has-text("Mis grupos")');
-    await p.click('nav >> text=Más'); await p.waitForSelector('h1:has-text("Más")');
+    await p.click('[aria-label="Más"]'); await p.waitForSelector('h1:has-text("Más")');
+    await p.click('main a:has-text("Mi grupo")'); await p.waitForSelector('h1:has-text("Mis grupos")');
+    await p.click('[aria-label="Más"]'); await p.waitForSelector('h1:has-text("Más")');
     await p.locator('main a[href="/docente/ayuda"]').click(); await p.waitForSelector('h1:has-text("Ayuda")');
-    const esperado = ['/docente/mas', '/docente/grupos', '/docente', '/adultos', '/'];
+    const esperado = ['/docente/mas', '/docente/grupos', '/docente/mas', '/docente', '/adultos', '/'];
     const visto = [];
     for (const r of esperado) { await p.goBack(); await listo(p); visto.push(new URL(p.url()).pathname); }
     comprobar(visto.join() === esperado.join(), `atrás recorre ${visto.join(' → ')}`);

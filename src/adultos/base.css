@@ -7,7 +7,8 @@
  * Didact Gothic en lo que leen los niños.
  * Este archivo solo se carga en los paquetes de adultos y de proyectar, nunca en el del niño.
  */
-:root {
+:root,
+.papel {
   --a-fondo: var(--papel);
   --a-superficie: var(--superficie);
   --a-hundido: var(--hundido);
@@ -30,6 +31,18 @@
   --a-aviso: var(--aviso);
   --a-error: var(--alerta);
   --a-foco: var(--foco);
+  /* Letra sobre un botón lleno, y los dos colores de los cuadros (apariencia.ts los cambia por los elegidos). */
+  --a-sobre: #ffffff;
+  /* Toda caja de adultos se separa igual: un hilo fino y una sombra que apenas se nota. */
+  --a-tarjeta-borde: rgb(17 24 39 / 0.12);
+  --a-tarjeta-sombra: 0 2px 6px rgb(17 24 39 / 0.05);
+  --c-trazo: #1f4fa3;
+  --c-borde: #45b4f0;
+  --c-disco: #def2fd;
+  --c-suave: #f0f9fe;
+  --c-fuerte: #2f8fc4;
+  --c-texto: #1c6a96;
+  --c-sombra: 0 5px 0 #cfeafa;
 
   --p-fondo: var(--z-proyectar-fondo);
   --p-texto: var(--z-proyectar-marco);
@@ -125,7 +138,8 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 h1 { font-size: var(--t-h1); line-height: var(--l-h1); font-weight: 800; letter-spacing: -0.015em; }
-.encabezado h1, .entrada h1 { color: var(--a-tinta); }
+.encabezado h1 { color: var(--a-texto); font-weight: 600; }
+.entrada h1 { color: var(--a-tinta); }
 h2 { font-size: var(--t-h2); line-height: var(--l-h2); }
 h3, .h3 { font-size: var(--t-h3); line-height: var(--l-h3); }
 
@@ -155,30 +169,6 @@ a {
   position: relative;
   min-height: 100dvh;
   isolation: isolate;
-  --z-velo-1: rgb(31 56 102 / 0.08);
-  --z-velo-2: rgb(178 60 94 / 0.055);
-}
-/* Degradado suave del color de la zona sobre el papel crema: quieto en celular, movimiento muy lento solo en PC ancho. */
-.cascaron::before {
-  content: '';
-  position: fixed;
-  inset: -12%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 48% at 14% 12%, var(--z-velo-1), transparent 72%),
-    radial-gradient(ellipse 52% 46% at 88% 82%, var(--z-velo-2), transparent 74%);
-  transform: translate3d(0, 0, 0);
-}
-@keyframes fondo-respirar {
-  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
-  100% { transform: translate3d(2.5%, -2%, 0) scale(1.04); opacity: 1; }
-}
-@media (min-width: 1024px) {
-  html:not(.gama-baja):not(.proyectando) .cascaron::before {
-    animation: fondo-respirar 28s ease-in-out infinite alternate;
-    will-change: transform, opacity;
-  }
 }
 
 .barra {
@@ -190,7 +180,7 @@ a {
   align-items: center;
   gap: var(--e-3);
   padding: 0 var(--borde-pagina);
-  background: rgba(255, 255, 255, 0.97);
+  background: color-mix(in srgb, var(--a-superficie) 97%, transparent);
   border-bottom: 1px solid var(--a-linea);
 }
 .barra__marca {
@@ -231,6 +221,8 @@ a {
   .barra__antes-estado:has(> .goma-barra-btn) + .barra__estado { margin-left: auto; }
 }
 @media (max-width: 460px) {
+  .barra__marca { font-size: 0; min-width: 48px; }
+  .barra__marca img { width: 32px; }
   .barra__estado-texto {
     position: absolute;
     width: 1px;
@@ -255,7 +247,7 @@ a {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  background: rgba(255, 255, 255, 0.97);
+  background: color-mix(in srgb, var(--a-superficie) 97%, transparent);
   border-top: 1px solid var(--a-linea);
   box-shadow: 0 -8px 24px -20px rgb(31 56 102 / 0.4);
 }
@@ -342,10 +334,10 @@ a {
   .pestanas__item { flex-shrink: 0; }
   @media (max-height: 900px) {
     .pestanas { padding-block: var(--e-2); gap: 2px; }
-    .pestanas__item { min-height: 44px; }
+    .pestanas__item { min-height: 48px; }
   }
   .barra__solo-pc { display: inline-flex; align-items: center; }
-  .pestanas { background: rgba(255, 255, 255, 0.96); box-shadow: none; }
+  .pestanas { background: color-mix(in srgb, var(--a-superficie) 96%, transparent); box-shadow: none; }
   .pestanas__item:hover { background: var(--a-hundido); }
   .pestanas__item[aria-current='page'] { background: var(--a-superficie); color: var(--a-tinta); box-shadow: var(--capa-1); }
   .pestanas__item::before { top: 12px; bottom: 12px; left: 0; right: auto; width: 3px; height: auto; border-radius: 0 3px 3px 0; transform: scaleY(0); }
@@ -649,13 +641,12 @@ button.tarjeta-nav:active {
 
 .panel {
   background: var(--a-superficie);
-  border: 1.5px solid var(--a-linea);
-  border-top: 4px solid var(--a-tinta);
-  border-radius: var(--r-panel);
-  box-shadow: var(--capa-2);
+  border: 1px solid var(--a-tarjeta-borde);
+  border-radius: 16px;
+  box-shadow: var(--a-tarjeta-sombra);
   overflow: hidden;
 }
-.panel__cabeza h2 { color: var(--a-tinta); }
+.panel__cabeza h2 { color: var(--a-texto); }
 .panel__cabeza {
   display: flex;
   align-items: center;
@@ -715,7 +706,7 @@ a.fila:hover .fila__fin > .icono:last-child { transform: translateX(2px); }
 .boton--secundario { box-shadow: var(--capa-1); }
 .boton--secundario:hover { border-color: var(--a-tinta); color: var(--a-tinta); }
 .boton:active { transform: scale(0.98); }
-.boton--primario { background: var(--a-tinta); color: #fff; border-color: transparent; box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 6px 14px -8px rgb(31 56 102 / 0.7); }
+.boton--primario { background: var(--a-tinta); color: var(--a-sobre); border-color: transparent; box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 6px 14px -8px rgb(31 56 102 / 0.7); }
 .boton--primario:hover { background: var(--a-tinta-activa); }
 .boton--texto { border-color: transparent; background: none; color: var(--a-texto-2); padding: 0 var(--e-2); }
 .boton--ancho { width: 100%; }
@@ -1079,7 +1070,6 @@ a.fila:hover .fila__fin > .icono:last-child { transform: translateX(2px); }
   transition: transform var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva), box-shadow var(--m-rapido) var(--m-curva);
 }
 .widget[data-materia] {
-  border-top: 3px solid var(--mat-color);
 }
 .widget--interactivo {
   cursor: pointer;
@@ -1332,13 +1322,13 @@ button.widget {
 .plan-materia-ficha--activa {
   background: var(--mat-color, var(--a-tinta));
   border-color: var(--mat-color, var(--a-tinta));
-  color: #fff;
+  color: var(--a-sobre);
   box-shadow: var(--capa-2);
 }
 
 .plan-materia-ficha--activa .plan-materia-ficha__icono {
   background: rgb(255 255 255 / 0.18);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .plan-grados {
@@ -1363,7 +1353,7 @@ button.widget {
 .plan-grado-btn--activo {
   background: var(--mat-color, var(--a-tinta));
   border-color: var(--mat-color, var(--a-tinta));
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .plan-periodos-fichas {
@@ -1422,7 +1412,6 @@ button.widget {
   min-height: 128px;
   border-radius: var(--r-widget, 12px);
   border: 1px solid var(--mat-borde, var(--a-linea));
-  border-top: 3px solid var(--mat-color, var(--a-tinta));
   background: var(--a-superficie);
   box-shadow: var(--capa-1);
   color: var(--a-texto);
@@ -1491,7 +1480,7 @@ button.widget {
   height: 60px;
   border-radius: 50%;
   background: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
   font: 800 22px / 1 var(--f-titulo);
   display: grid;
   place-items: center;
@@ -1554,7 +1543,7 @@ button.widget {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--a-superficie);
   box-shadow: var(--capa-1);
   transition: transform var(--m-rapido) var(--m-curva);
 }
@@ -1632,39 +1621,10 @@ button.widget {
 
 
 
-/* ---------- Encabezado con banda (arte hecho en Canva): sobrio, azul para docente y verde para coordinación ---------- */
-.encabezado__margen {
-  position: relative;
-  overflow: hidden;
-  border-left: 0;
-  border-radius: var(--r-panel, 20px);
-  padding: var(--e-4) var(--e-5);
-  background: #1f3866 url('/marca/ui/banda-docente.webp') right center / cover no-repeat;
-  box-shadow: var(--capa-1);
-  min-height: 84px;
-  justify-content: center;
-}
-.cascaron[data-zona='colegio'] .encabezado__margen { background-color: #1b5e50; background-image: url('/marca/ui/banda-colegio.webp'); }
-.encabezado__margen::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 6px;
-  background: var(--a-goma);
-}
-.encabezado__margen h1 { color: #fff; }
-.encabezado__margen .meta { color: rgb(255 255 255 / 0.82); }
-.encabezado__margen .encabezado__arte { background: rgb(255 255 255 / 0.95); border-color: rgb(255 255 255 / 0.6); }
-.encabezado h1 { color: #fff; }
-.hoy-cabeza .encabezado__margen h1 { color: #fff; }
-.entrada .encabezado h1 { color: var(--a-tinta); } /* el título de las pantallas de entrada (fondo claro) no puede salir blanco */
-@media print { .encabezado__margen { background: none; color: inherit; box-shadow: none; } .encabezado__margen h1, .encabezado__margen .meta { color: #000; } }
-.encabezado__margen--con-arte { justify-content: flex-start; }
-.encabezado__margen { background-position: right center; background-size: auto 100%; }
-/* En celular, y en computador si la banda queda angosta junto a los botones, el adorno taparía el texto. */
-.cabeza-pagina > .encabezado { container-type: inline-size; }
-@container (max-width: 600px) { .encabezado__margen, .cascaron[data-zona='colegio'] .encabezado__margen { background-image: none; } }
-@media (max-width: 699px) { .encabezado__margen, .cascaron[data-zona='colegio'] .encabezado__margen { background-image: none; } }
+/* ---------- Encabezado: solo el título, como el pensum ---------- */
+.encabezado__margen { padding: 0; border-left: 0; }
+.encabezado h1 { font-weight: 500; }
+.encabezado__arte { display: none; }
 
 /* Pulido 17 dic: tarjetas y estados vacíos */
 
@@ -1777,14 +1737,13 @@ button.widget {
 .cascaron .tarjeta[data-materia],
 .cascaron .tarjeta-nav[data-materia],
 .cascaron .plan-tema-tarjeta[data-materia] {
-  border-top: 4px solid var(--acento-materia, var(--mat-color, var(--a-tinta)));
 }
 
 .cascaron .widget[data-materia] .widget__titulo,
 .cascaron .tarjeta[data-materia] .tarjeta__titulo,
 .cascaron .tarjeta-nav[data-materia] .tarjeta-nav__titulo,
 .cascaron .plan-tema-tarjeta[data-materia] .plan-tema-tarjeta__nombre {
-  color: var(--acento-materia, var(--mat-color, var(--a-tinta)));
+  color: var(--mat-color, var(--a-tinta));
 }
 
 .cascaron .widget--interactivo[data-materia]:hover,
@@ -1800,7 +1759,7 @@ button.widget {
 
 .cascaron .hoy-sigue__tarjeta[data-materia] .hoy-sigue__etiqueta,
 .cascaron .hoy-dia__item[data-materia] .hoy-dia__materia {
-  color: var(--acento-materia, var(--mat-color, var(--a-tinta)));
+  color: var(--mat-color, var(--a-tinta));
 }
 
 .cascaron .hoy-dia__item[data-materia] {
@@ -1827,9 +1786,9 @@ button.widget {
   gap: 14px;
   padding: 36px 24px;
   border-radius: 18px;
-  background: rgb(250 247 240 / 0.72);
+  background: var(--a-fondo);
   border: 1px dashed rgb(166 146 116 / 0.36);
-  color: #6b645c;
+  color: var(--a-texto-3);
   font-family: var(--f-nino);
 }
 
@@ -1850,7 +1809,7 @@ button.widget {
   width: 72px;
   height: auto;
   flex: none;
-  color: #8a7f72;
+  color: var(--a-texto-3);
 }
 
 .cascaron [class*='vacio'] > .icono,
@@ -1887,7 +1846,7 @@ button.widget {
 .cascaron [class*='estado-vacio'] p {
   font-family: var(--f-nino);
   font-weight: 400;
-  color: #6b645c;
+  color: var(--a-texto-3);
   max-width: 44ch;
   line-height: 1.5;
 }
@@ -1949,7 +1908,7 @@ button.widget {
   font-weight: 400;
   font-size: 13.5px;
   line-height: 1.3;
-  color: #6b645c;
+  color: var(--a-texto-3);
 }
 
 .cascaron .hoy-tablero .widget__dato {
@@ -1966,7 +1925,7 @@ button.widget {
   font-weight: 400;
   font-size: 14px;
   line-height: 1.38;
-  color: #6b645c;
+  color: var(--a-texto-3);
 }
 
 .cascaron .hoy-sigue__grupo {
@@ -1978,7 +1937,7 @@ button.widget {
 .cascaron .hoy-sigue__hora {
   font-family: var(--f-nino);
   font-weight: 400;
-  color: #6b645c;
+  color: var(--a-texto-3);
 }
 
 .cascaron .hoy-herramienta {
@@ -2025,7 +1984,7 @@ button.widget {
 .boton:focus-visible,
 .cascaron button:focus-visible,
 .cascaron a.boton:focus-visible {
-  outline: 3px solid #1f3866;
+  outline: 3px solid var(--a-tinta);
   outline-offset: 2px;
 }
 
@@ -2066,7 +2025,6 @@ button.widget {
 .cascaron[data-zona='colegio'] .panel,
 .cascaron[data-zona='colegio'] .inicio-accion--prioritaria,
 .cascaron[data-zona='colegio'] .inicio-primer-paso {
-  border-top: 4px solid #1b5e50;
 }
 
 .cascaron[data-zona='colegio'] .widget:not([data-materia]) .widget__titulo,
@@ -2074,7 +2032,7 @@ button.widget {
 .cascaron[data-zona='colegio'] .panel__cabeza h2,
 .cascaron[data-zona='colegio'] .inicio-resumen__cifras,
 .cascaron[data-zona='colegio'] .inicio-primer-paso__texto h2 {
-  color: #1b5e50;
+  color: var(--a-tinta);
 }
 
 .cascaron[data-zona='colegio'] .widget--interactivo:not([data-materia]):hover,
@@ -2082,12 +2040,12 @@ button.widget {
 .cascaron[data-zona='colegio'] button.tarjeta-nav:not([data-materia]):hover,
 .cascaron[data-zona='colegio'] .inicio-accion:hover,
 .cascaron[data-zona='colegio'] .inicio-resumen:hover {
-  border-color: #1b5e50;
+  border-color: var(--a-tinta);
   box-shadow: 0 4px 12px rgb(27 94 80 / 0.08), 0 14px 28px -14px rgb(27 94 80 / 0.22);
 }
 
 .cascaron[data-zona='colegio'] .boton--primario {
-  background: #1b5e50;
+  background: var(--a-tinta);
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 6px 14px -8px rgb(27 94 80 / 0.6);
 }
 
@@ -2098,13 +2056,13 @@ button.widget {
 
 .cascaron[data-zona='colegio'] .boton--secundario:not(:disabled):hover {
   background: var(--z-colegio-suave);
-  border-color: #1b5e50;
-  color: #1b5e50;
+  border-color: var(--a-tinta);
+  color: var(--a-tinta);
   box-shadow: 0 4px 12px -6px rgb(27 94 80 / 0.2);
 }
 
 .cascaron[data-zona='colegio'] .boton--texto:not(:disabled):hover {
-  color: #1b5e50;
+  color: var(--a-tinta);
 }
 
 .cascaron[data-zona='colegio'] .boton:focus-visible,
@@ -2112,7 +2070,7 @@ button.widget {
 .cascaron[data-zona='colegio'] a.boton:focus-visible,
 .cascaron[data-zona='colegio'] .inicio-accion:focus-visible,
 .cascaron[data-zona='colegio'] .inicio-resumen:focus-visible {
-  outline: 3px solid #1b5e50;
+  outline: 3px solid var(--a-tinta);
   outline-offset: 2px;
 }
 
@@ -2152,7 +2110,7 @@ button.widget {
 
 /* Contraste AA: el nombre del tema en inglés (naranja) se oscurece. */
 .cascaron .plan-tema-tarjeta[data-materia='ingles'] .plan-tema-tarjeta__nombre {
-  color: color-mix(in srgb, var(--acento-materia, var(--mat-color, var(--a-tinta))) 55%, #000);
+  color: color-mix(in srgb, var(--acento-materia, var(--mat-color, var(--a-tinta))) 55%, var(--a-texto));
 }
 
 /* Aviso único que solo sale si hace falta (AvisoUtil) */
@@ -2179,3 +2137,6 @@ button.widget {
 .aviso-util__texto .icono { flex: none; }
 .aviso-util__botones { display: flex; flex-wrap: wrap; gap: var(--e-2); }
 .aviso-util__botones .boton { min-height: 48px; }
+
+/* Lo que es una hoja o lo que ve el salón conserva el papel claro aunque la pantalla esté de noche. */
+.papel { color: var(--a-texto); color-scheme: light; }

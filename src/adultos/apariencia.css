@@ -1,0 +1,65 @@
+/* Modo noche: los mismos papeles de color, de noche. Lo impreso y las hojas (.papel) siguen en blanco. */
+@media screen {
+  /* De día: gris muy claro y liso para que lo blanco se separe sin rayas ni manchas, también al sol. */
+  :root[data-modo]:not(.papel) { --cuadricula: transparent; }
+  :root[data-modo='dia']:not(.papel) {
+    --papel: #eef1f5;
+    --hundido: #e6eaf0;
+    --linea: rgb(17 24 39 / 0.1);
+    --linea-fuerte: rgb(17 24 39 / 0.2);
+    --texto: #111827;
+    --texto-2: #374151;
+    --texto-3: #525c6b;
+  }
+  :root[data-modo='noche']:not(.papel) {
+    color-scheme: dark;
+    --papel: #10131c;
+    --superficie: #1a1f2e;
+    --hundido: #232a3c;
+    --linea: rgb(190 205 240 / 0.14);
+    --linea-fuerte: rgb(190 205 240 / 0.28);
+    --texto: #eef1f8;
+    --texto-2: #c3cadb;
+    --texto-3: #a6afc5;
+
+    --z-grupo: #7fd6a8; --z-grupo-act: #9be3bd; --z-grupo-suave: #18352b; --z-grupo-borde: #2f6b52;
+    --z-cartillas: #f2bd62; --z-cartillas-act: #f8cf88; --z-cartillas-suave: #3a2d17; --z-cartillas-borde: #7a5c28;
+    --z-familia: #c4aef5; --z-familia-act: #d6c6f9; --z-familia-suave: #2a2442; --z-familia-borde: #57479a;
+
+    --m-mate: #7db6f7; --m-mate-suave: #172b45; --m-mate-borde: #2f5c91;
+    --m-espa: #76d49c; --m-espa-suave: #173527; --m-espa-borde: #2f6e4b;
+    --m-ingl: #f3bd5c; --m-ingl-suave: #392c14; --m-ingl-borde: #7b5b22;
+    --m-arti: #ff9d92; --m-arti-suave: #401f1e; --m-arti-borde: #8a413b;
+
+    --goma: #f58bab; --goma-tinta: #ffb1c7; --goma-suave: #3d1f2c; --goma-borde: #7d3e57;
+    --ok: #7fd6a8; --ok-suave: #18352b;
+    --aviso: #f2bd62; --aviso-suave: #3a2d17;
+    --farol-tinta: #2b1e00;
+    --alerta: #ff9d92; --alerta-texto: #ffc0b8; --alerta-suave: #401f1e;
+
+    --a-sobre: #10131c;
+    --a-tarjeta-borde: rgb(255 255 255 / 0.1);
+    --a-tarjeta-sombra: none;
+    --capa-1: 0 1px 0 rgb(0 0 0 / 0.3);
+    --capa-2: 0 8px 22px -12px rgb(0 0 0 / 0.7);
+    --capa-3: 0 24px 48px -20px rgb(0 0 0 / 0.8);
+  }
+}
+
+/* El sol o la luna de la barra */
+.barra__noche { flex: none; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--a-tinta); cursor: pointer; }
+.barra__noche:hover { background: var(--a-tinta-suave); }
+.barra__noche .icono { width: 26px; height: 26px; }
+
+/* Elegir colores */
+.colores { display: grid; gap: var(--e-4); }
+.colores__modos, .colores__muestras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.colores__modo, .colores__muestra {
+  min-width: 0; min-height: 104px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  font: 500 17px / 1.2 var(--f-titulo); color: var(--a-texto); background: var(--a-superficie); border: 1px solid var(--a-tarjeta-borde); border-radius: 16px; cursor: pointer;
+}
+.colores__modo .icono { color: var(--c-trazo); }
+.colores__modo[aria-pressed='true'], .colores__muestra[aria-pressed='true'] { border-color: var(--a-tinta); box-shadow: inset 0 0 0 2px var(--a-tinta); font-weight: 600; }
+.colores__puntos { display: flex; }
+.colores__puntos > span { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--a-superficie); }
+.colores__puntos > span + span { margin-left: -10px; }

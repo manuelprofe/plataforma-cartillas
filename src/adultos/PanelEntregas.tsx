@@ -4,12 +4,11 @@
 import { useState } from 'react';
 import { Boton, Encabezado, Fila, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Cargado, textoAccion, useCarga, useTitulo } from './comun';
-import { entregasColegio, NOMBRE_ESTADO, revisarEntrega, type Entrega, type EstadoEntrega } from './entregas';
+import { entregasColegio, NOMBRE_ESTADO, revisarEntrega, rutaEntrega, type Entrega, type EstadoEntrega } from './entregas';
 import { PlanEnFormato } from '../armador/Armador';
 import '../armador/armador.css';
 
 const RUTA = '/colegio/planeaciones';
-const rutaEntrega = (e: Entrega) => `${RUTA}/${encodeURIComponent(e.docente_id)}/${encodeURIComponent(e.planeacion_id)}`;
 const fecha = (iso: string) => new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' });
 const ORDEN: EstadoEntrega[] = ['por-revisar', 'ajustar', 'revisada'];
 

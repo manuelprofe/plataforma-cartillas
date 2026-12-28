@@ -30,7 +30,7 @@
 .midia-tab[aria-selected='true'] {
   background: var(--a-tinta);
   border-color: var(--a-tinta);
-  color: #fff;
+  color: var(--a-sobre);
 }
 
 .midia-tab__badge {
@@ -39,13 +39,13 @@
   padding: 0 6px;
   border-radius: 999px;
   background: var(--a-goma);
-  color: #fff;
+  color: var(--a-sobre);
   font-size: 12px;
   line-height: 18px;
 }
 
 .midia-tab[aria-selected='true'] .midia-tab__badge {
-  background: #fff;
+  background: var(--a-superficie);
   color: var(--a-tinta);
 }
 
@@ -236,7 +236,7 @@
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--alerta);
-  color: #fff;
+  color: var(--a-sobre);
   font-size: 13px;
   font-weight: 700;
 }

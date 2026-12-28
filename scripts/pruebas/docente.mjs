@@ -155,10 +155,17 @@ try {
     const { c, p, errores } = await abrir(navegador, base);
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
+    await p.waitForSelector('.cuadro');
+    const deHoy = await texto(p);
+    comprobar(deHoy.includes('Jorge Barco Mora') && deHoy.includes('3B'), 'Hoy muestra el colegio y el grupo');
+    comprobar((await p.locator('.hoy-asistir:has-text("Asistencia")').count()) === 1, 'a un toque: pasar asistencia');
+    const mh = await medir(p);
+    comprobar(!mh.desborde && mh.toque >= 48, `Hoy a 390: sin desborde, toque mínimo ${Math.round(mh.toque)}`);
+    // Los niños y las herramientas están en Clase.
+    await p.click('.cuadro:has-text("Clase")');
     await p.waitForSelector('.hoy-cuadricula');
     const t = await texto(p);
-    comprobar(t.includes('Jorge Barco Mora') && t.includes('3B'), 'Hoy muestra el colegio y el grupo');
-    comprobar(['Sara', 'Leo', 'Juan M', 'Ana'].every((a) => t.includes(a)), 'Hoy muestra las pelotas del grupo con sus apodos');
+    comprobar(['Sara', 'Leo', 'Juan M', 'Ana'].every((a) => t.includes(a)), 'Clase muestra las pelotas del grupo con sus apodos');
     // Desde la ronda 6, en Hoy se proyecta con un botón, las calcomanías se dan sobre las pelotas y la asistencia está a un toque.
     // Rediseño E20: «Sigue ahora» muestra poco y «Abrir clase» abre la hoja con «Proyectar».
     await p.click('button:has-text("Abrir clase")');
@@ -168,7 +175,7 @@ try {
     comprobar((await p.locator('.hoy-cuadricula .nino-pelota-card').count()) === 4 && (await p.locator('button.hoy-chip:has-text("Calcomanía a varios")').count()) === 1, 'a un toque: dar calcomanías');
     comprobar((await p.locator('button.hoy-chip:has-text("¿Quién faltó hoy?")').count()) === 1, 'a un toque: pasar asistencia');
     const m = await medir(p);
-    comprobar(!m.desborde && m.toque >= 48, `Hoy a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
+    comprobar(!m.desborde && m.toque >= 48, `Clase a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
     await foto(p, '01-inicio-390');
     await p.goto(url('/docente/grupos/g1/estrellas'));
     await p.waitForSelector('.estrella-fila');
@@ -454,7 +461,7 @@ try {
     comprobar((await estado(p)) === '2 por subir', 'docente A sin servidor: "2 por subir"');
     await p.goto(url('/docente'));
     await p.waitForSelector('h1:has-text("Hoy")');
-    await p.click('nav >> text=Más');
+    await p.click('[aria-label="Más"]');
     // Desde la ronda 6, «Salir» vive dentro de Cuenta.
     await p.click('main a:has-text("Cuenta")');
     await p.click('main button:has-text("Salir")');
@@ -469,7 +476,7 @@ try {
     await p.waitForTimeout(1500);
     comprobar(!b.llamadas.some((l) => l.startsWith('dar_estrellas')) && (await estado(p)) === 'Todo guardado', 'el docente B no sube las estrellas de A y no las ve');
     comprobar((await cola(p)).length === 2, 'la cola de A sigue guardada en el aparato');
-    await p.click('nav >> text=Más');
+    await p.click('[aria-label="Más"]');
     await p.click('main a:has-text("Cuenta")');
     await p.click('main button:has-text("Salir")');
     await p.waitForSelector('h1:has-text("Entrar")');
@@ -515,7 +522,7 @@ try {
   {
     const b = nuevaBase({ ninos: [['s1', 'Sara', 'mika', '2026-11-10'], ['s2', 'Leo', 'bruno', null], ['s3', 'Ana', 'tavi', '2026-11-10']] });
     const { c, p } = await abrir(navegador, b, { ancho: 1280, alto: 800 });
-    await p.goto(url('/docente'));
+    await p.goto(url('/docente/clase'));
     await p.waitForSelector('text=Tres tiempos de la clase');
     await foto(p, '15-inicio-1280');
     await p.goto(url('/docente/grupos'));

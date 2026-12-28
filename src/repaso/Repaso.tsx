@@ -42,6 +42,13 @@ const pregunta = (ej: Ejercicio, idioma: string): Frase[] => {
   return [...porIdiomas(ej.pregunta, idioma), ...(frase ? [[frase, idioma] as Frase] : [])];
 };
 
+/** Al tocar el altavoz otra vez suena solo lo que hay que oír; la instrucción ya se dijo. La tortuga la dice completa. */
+const soloLoQueSeOye = (ej: Ejercicio, idioma: string): Frase[] => {
+  const todo = pregunta(ej, idioma);
+  const sinFrase = porIdiomas(ej.pregunta, idioma).length;
+  return todo.length > sinFrase ? todo.slice(sinFrase) : todo;
+};
+
 const completa = (ej: Ejercicio): string => {
   if (ej.mudo) return '';
   if (ej.tipo === 'completar') return ej.frase.replace('___', ej.opciones[ej.correcta].texto ?? '');
@@ -129,12 +136,12 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
     traerDibujos([GOMA_FIN, ...datos.ejercicios.flatMap(dibujosDe).map((d) => d && rutaDibujo(base, d))]);
   }, [datos, base]);
 
-  const escuchar = useCallback((lento = false) => {
+  const escuchar = useCallback((como: 'todo' | 'despacio' | 'otra-vez' = 'todo') => {
     if (!ej) return;
     activarAudio();
-    const dicho = pregunta(ej, idioma);
+    const dicho = como === 'otra-vez' ? soloLoQueSeOye(ej, idioma) : pregunta(ej, idioma);
     hablar.callar();
-    if (lento) decirDespacio(dicho);
+    if (como === 'despacio') decirDespacio(dicho);
     else hablar.decir(dicho);
   }, [ej, idioma, hablar]);
 
@@ -204,8 +211,8 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
 
   const alTecla = (e: KeyboardEvent) => {
     if (fin) return;
-    if (e.key === ' ') escuchar();
-    else if (e.key === 'd' || e.key === 'D') escuchar(true);
+    if (e.key === ' ') escuchar('otra-vez');
+    else if (e.key === 'd' || e.key === 'D') escuchar('despacio');
     else if (e.key === 'ArrowRight' || e.key === 'PageDown') siguiente();
     else if (e.key === 'p' || e.key === 'P') pedirPista();
     else if (/^[1-9]$/.test(e.key) && !resuelto) elegir.current?.(Number(e.key) - 1);
@@ -245,10 +252,10 @@ function Partida({ datos, base, Marco, alTerminar, resumenGrupo, salida, cerrar,
           </div>
         </div>
         <div className="rep__pregunta">
-          <button type="button" className="rep__oir" onClick={() => escuchar()} aria-label="Escuchar la pregunta">
+          <button type="button" className="rep__oir" onClick={() => escuchar('otra-vez')} aria-label="Escuchar otra vez">
             <Icono nombre="sonido" />
           </button>
-          <BotonDespacio clase="rep__oir rep__oir--tortuga" alTocar={() => escuchar(true)} />
+          <BotonDespacio clase="rep__oir rep__oir--tortuga" alTocar={() => escuchar('despacio')} />
           <h2>
             <PalabraQueSuena texto={ej.pregunta} />
           </h2>

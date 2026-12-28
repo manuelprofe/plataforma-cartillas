@@ -1,0 +1,1 @@
+import{ar as e}from"./index-DhILfrIp.js";var t=()=>e.getCalmMode()||window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;export{t};

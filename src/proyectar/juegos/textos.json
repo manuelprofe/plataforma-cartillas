@@ -3,9 +3,9 @@
     "ruleta": { "nombre": "Ruleta de retos", "para": "Gira y el salón hace el reto con una palabra del tema.", "titulo": "Ruleta de retos" },
     "bingo": { "nombre": "Bingo del salón", "para": "Sale una bola con dibujo y los niños la marcan en su cartón impreso.", "titulo": "Bingo del salón" },
     "memoria": { "nombre": "Memoria gigante", "para": "Cartas numeradas: el salón dice dos números y se busca la pareja.", "titulo": "Memoria gigante" },
-    "secuencia": { "nombre": "¿Qué falta en la secuencia?", "para": "Una secuencia con un hueco y tres opciones para el salón.", "titulo": "¿Qué falta?" },
+    "secuencia": { "nombre": "¿Qué falta en la secuencia?", "para": "Una secuencia con un espacio vacío y tres opciones para el salón.", "titulo": "¿Qué falta?" },
     "carrera": { "nombre": "Carrera de equipos", "para": "Cuatro equipos avanzan por el tablero del periodo con preguntas de escucha.", "titulo": "Carrera de equipos" },
-    "intruso": { "nombre": "El intruso", "para": "Cuatro cuadros numerados: uno no pertenece; todos levantan los dedos.", "titulo": "El intruso" },
+    "intruso": { "nombre": "El intruso", "para": "Cuatro cuadros numerados: votan con los dedos cuál sobra.", "titulo": "El intruso" },
     "semaforo": { "nombre": "Semáforo express", "para": "Cinco afirmaciones de verdadero o falso para ver cómo va el grupo.", "titulo": "Semáforo express" }
   },
   "alcance": { "tema": "Del tema", "periodo": "De todo el periodo {n}" },
@@ -19,8 +19,8 @@
   "bingo": { "sacar": "Sacar la siguiente bola", "terminar": "Terminar el bingo", "volver": "Volver al bingo", "bola": "Bola {n} de {total}", "salieron": "Ya salieron", "cartones": "Cartones para imprimir", "oir": "Decirla otra vez", "reiniciar": "Empezar de nuevo", "hojas": "Hojas", "imprimir": "Imprimir", "cuatroPorHoja": "4 cartones por hoja", "tituloCarton": "Bingo", "listo": "¡Ya salieron todas las bolas!" },
   "memoria": { "parejas": "Parejas: {n} de {total}", "tapar": "Tapar las cartas", "elegi": "Di dos números", "pareja": "¡Pareja!" },
   "aula": { "seguir": "Seguir", "terminar": "Terminar el juego", "repetir": "Repetir el juego", "otraVez": "Miren otra vez, con calma." },
-  "intruso": { "ronda": "Ronda {n} de {total}", "tema": "Tema: {tema}", "pregunta": "¿Cuál cuadro no es del tema?", "cuadro": "Cuadro {n}", "pista": "Recuerden el tema: {tema}.", "pista2": "Ayuda: el cuadro {n} sí es del tema.", "delTema": "Es del tema", "bien": "¡Sí! «{palabra}» es de otro tema: {otro}." },
-  "semaforo": { "ronda": "Pregunta {n} de {total}", "propuesta": "Respuesta:", "pide": "¿Es verdadero o falso?", "verdadero": "Verdadero", "falso": "Falso", "bienVerdad": "¡Sí! Es verdadero.", "bienFalso": "¡Sí! Es falso.", "pista2": "Lean otra vez la pregunta, despacio." },
+  "intruso": { "ronda": "Ronda {n} de {total}", "tema": "Tema: {tema}", "pregunta": "¿Cuál no va aquí?", "cuadro": "Cuadro {n}", "pista": "Recuerden el tema: {tema}.", "pista2": "Ayuda: el cuadro {n} sí es del tema.", "delTema": "Es del tema", "bien": "¡Sí! «{palabra}» es de otro tema: {otro}." },
+  "semaforo": { "ronda": "Pregunta {n} de {total}", "propuesta": "Alguien respondió:", "pide": "¿Es verdadero o falso?", "verdadero": "Verdadero", "falso": "Falso", "bienVerdad": "¡Sí! Es verdadero.", "bienFalso": "¡Sí! Es falso.", "pista2": "Lean otra vez la pregunta, despacio." },
   "secuencia": { "ronda": "Secuencia {n} de {total}", "sigue": "¿Qué sigue?", "hueco": "Aquí falta una pieza", "opcion": "Opción {n}", "bien": "¡Sí, esa sigue!", "completa": "¡Secuencia completa!", "fuera": "Ayuda: quitamos una opción." },
   "retos": [
     { "id": "simon", "estrategia": "simon-dice", "texto": "Simón dice: haz con el cuerpo «{palabra}»." },

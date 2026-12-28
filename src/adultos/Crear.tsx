@@ -196,7 +196,7 @@ export function HojaCrear({
           </p>
         ) : grupos.length === 0 ? (
           <Vacio
-            titulo="Primero cree su grupo"
+            titulo="Cree un grupo para empezar"
             texto="Con un grupo creado puede dejar tareas para sus estudiantes."
           >
             <div className="crear-acciones">

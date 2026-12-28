@@ -15,10 +15,9 @@ import './entrada.css';
 const BIENVENIDA = '¡Hola! Bienvenido a El Cuaderno de Goma';
 const MS_ELEGIR = 320;
 
-// Juegos cerrados al público mientras se terminan los mapas y juegos nuevos (decisión de Manuel, 8 dic). Para
-// probarlos se abre una vez el sitio con `?vista-previa=1` (o una vista previa `?cartilla=`), que queda en el
-// aparato; `?vista-previa=0` la quita. Cuando estén listos, basta con poner JUEGOS_PUBLICOS en true.
-export const JUEGOS_PUBLICOS = false;
+// Juegos abiertos para todos desde el 28 dic 2026 (decisión de Manuel). Para cerrarlos otra vez basta con poner
+// JUEGOS_PUBLICOS en false: entonces solo entra quien abra el sitio una vez con `?vista-previa=1`.
+export const JUEGOS_PUBLICOS = true;
 const LLAVE_VISTA = 'pc_vista_previa_v1';
 export function juegosAbiertos(): boolean {
   if (JUEGOS_PUBLICOS) return true;

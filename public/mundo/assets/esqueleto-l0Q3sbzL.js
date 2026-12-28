@@ -1,0 +1,6 @@
+import{an as e,rt as t}from"./index-B6i7piFy.js";var n=new t,r=new e,i=new e,a=new e;function o(e){let t=new Map;return e.updateMatrixWorld(!0),e.getWorldQuaternion(i).invert(),e.traverse(e=>{let n=e;if(!n.isBone||!n.parent)return;n.parent.getWorldQuaternion(a);let r=i.clone().multiply(a);t.set(n.name,{h:n,reposo:n.quaternion.clone(),base:r,inversa:r.clone().invert(),x:0,y:0,z:0})}),{dobla:(e,i,a=0,o=0,s=1)=>{let c=t.get(e);c&&(s===1?(c.x=i,c.y=a,c.z=o):(c.x+=(i-c.x)*s,c.y+=(a-c.y)*s,c.z+=(o-c.z)*s),r.setFromEuler(n.set(c.x,c.y,c.z)).multiply(c.base).premultiply(c.inversa),c.h.quaternion.copy(r).multiply(c.reposo))},hueso:e=>t.get(e)?.h}}function s(e,t){t.doblar(e);let n=e.onBeforeCompile,r=e.customProgramCacheKey;return e.onBeforeCompile=(t,r)=>{n.call(e,t,r),t.fragmentShader=t.fragmentShader.replace(`#include <opaque_fragment>`,`float deCara = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);
+      float filo = pow(1.0 - deCara, 2.8);
+      outgoingLight += vec3(1.0, 0.88, 0.62) * (filo * 0.25);
+      // Luz de rebote: el sol queda al frente y sin ella la espalda de los amigos se vería apagada.
+      outgoingLight += diffuseColor.rgb * (0.07 + 0.17 * deCara);
+      #include <opaque_fragment>`)},e.customProgramCacheKey=()=>`${r.call(e)}|filoCalido2`,e}export{o as n,s as t};

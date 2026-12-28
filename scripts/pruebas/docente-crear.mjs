@@ -246,7 +246,7 @@ try {
         );
         const textoPreparar = await p.locator('main').innerText();
         comprobar(
-          !textoPreparar.includes('Primero cree su grupo') &&
+          !textoPreparar.includes('Cree un grupo para empezar') &&
             !textoPreparar.includes('Armar ficha') &&
             !textoPreparar.includes('Armar juego'),
           `${tam} sin grupo: Preparar no bloquea ni repite Armar ficha / Armar juego`,
@@ -319,8 +319,8 @@ try {
         await p.waitForSelector('#hoja-crear-docente button:has-text("Crear grupo")', { timeout: 5000 });
         const txtCrearSinGrupo = await p.locator('#hoja-crear-docente').innerText();
         comprobar(
-          txtCrearSinGrupo.includes('Primero cree su grupo'),
-          `${tam} sin grupo: Crear -> Tarea muestra «Primero cree su grupo»`,
+          txtCrearSinGrupo.includes('Cree un grupo para empezar'),
+          `${tam} sin grupo: Crear -> Tarea muestra «Cree un grupo para empezar»`,
         );
         const medSinGrupoHoja = await medir(p, '#hoja-crear-docente button, #hoja-crear-docente a');
         comprobar(

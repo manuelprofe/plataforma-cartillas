@@ -25,7 +25,7 @@ const rutaMaterial = (tema: string, id: string) => `/docente/temas/${encodeURICo
 function SinGrupos() {
   return (
     <Panel>
-      <Vacio titulo="Primero cree su grupo" texto="Con el grupo creado, aquí aparece lo de su grado.">
+      <Vacio titulo="Cree un grupo para empezar" texto="Con el grupo creado, aquí aparece lo de su grado.">
         <Boton variante="primario" icono="crear" ruta="/docente/grupos">
           Crear grupo
         </Boton>

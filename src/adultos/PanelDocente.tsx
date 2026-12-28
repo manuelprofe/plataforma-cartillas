@@ -7,12 +7,12 @@ import './docente.css';
 import { navegar } from '../navegacion';
 import { AvisoEncabezado, Boton, claveMateria, Encabezado, Enlace, EtiquetaMateria, HojaLateral, Panel, RejillaTarjetas, TableroWidgets, TarjetaNav, Vacio, Widget } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
-import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
+import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, pinDe, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
 import { darEstrellas, deshacer, olvidarRechazo, useCola, type Motivo } from './estrellas';
 import { Calcomania } from '../Calcomania';
 import { Icono } from './Icono';
-import { Tarjetas, ListaEstrellas } from './Imprimibles';
+import { Tarjetas, ListaEstrellas, desmarcarTarjetaImpresa, tarjetaImpresa } from './Imprimibles';
 import { AvanceGrupo } from './tablero/AvanceGrupo';
 import { InformePeriodo } from './tablero/Informe';
 import { TareasGrupo } from './PanelTareas';
@@ -425,6 +425,11 @@ function Grupo({
   const campo = useRef<HTMLTextAreaElement>(null);
   const respaldoRef = useRef<HTMLTextAreaElement>(null);
   const sinAutorizar = ninos.filter((n) => !n.autorizacion).length;
+  const conPinSinImprimir = ninos.filter((n) => Boolean(pinDe(n.id)) && !tarjetaImpresa(n.id));
+
+  useEffect(() => {
+    if (sinAutorizar === 0 && soloSinAut) setSoloSinAut(false);
+  }, [sinAutorizar, soloSinAut]);
 
   useEffect(() => {
     if (!copiado) return;
@@ -508,6 +513,17 @@ function Grupo({
         )}
       </RejillaTarjetas>
 
+      {!soloLectura && conPinSinImprimir.length > 0 && (
+        <div className="nota" role="status">
+          <p>Imprima hoy las tarjetas: el PIN no se vuelve a mostrar.</p>
+          <div className="acciones">
+            <Boton variante="primario" icono="imprimir" ruta={rutaGrupo(grupo.id, '/tarjetas')}>
+              Imprimir tarjetas
+            </Boton>
+          </div>
+        </div>
+      )}
+
       <div className="adultos-par">
         <div className="adultos-col">
           <Panel titulo="Niños" filas>
@@ -530,6 +546,26 @@ function Grupo({
               </div>
             ) : (
               <>
+                {!soloLectura && sinAutorizar > 0 && (
+                  <div className="panel__relleno">
+                    <div className="nota" role="status">
+                      <p>
+                        {sinAutorizar === 1
+                          ? '1 niño no puede entrar todavía. Marque su autorización cuando la familia la firme.'
+                          : `${sinAutorizar} niños no pueden entrar todavía. Marque su autorización cuando la familia la firme.`}
+                      </p>
+                      <div className="acciones">
+                        <Boton
+                          variante={soloSinAut ? 'primario' : 'secundario'}
+                          onClick={() => setSoloSinAut((v) => !v)}
+                        >
+                          {soloSinAut ? 'Ver todos' : `Ver sin autorización (${sinAutorizar})`}
+                        </Boton>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {ninos.length > 8 && (
                   <div className="ninos-filtro-bar">
                     <div className="ninos-filtro-bar__campo">
@@ -611,11 +647,6 @@ function Grupo({
                     )}
                   </ul>
                 )}
-                {!soloLectura && sinAutorizar > 0 && (
-                  <p className="meta panel__relleno">
-                    {sinAutorizar === 1 ? 'Un niño no tiene' : `${sinAutorizar} niños no tienen`} la autorización marcada, y sin ella no entra con tarjeta, aunque juega sin cuenta y en clase hace todo igual.
-                  </p>
-                )}
               </>
             )}
           </Panel>
@@ -661,6 +692,13 @@ function Grupo({
                     onFocus={(e) => e.currentTarget.select()}
                   />
                 </div>
+              )}
+              {sinAutorizar > 0 && (
+                <p className="meta meta--aviso" role="status">
+                  {sinAutorizar === 1
+                    ? '1 niño no puede entrar todavía con este código: falta la autorización.'
+                    : `${sinAutorizar} niños no pueden entrar todavía con este código: falta la autorización.`}
+                </p>
               )}
               <p className="meta">Va en la tarjeta de cada niño y en su QR, aunque solo muestra a los niños con autorización y para entrar hace falta además su PIN.</p>
             </Panel>
@@ -762,7 +800,7 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
         <Cara paquete={paquete} avatar={n.avatar} className="cara-d--32" />
         <span className="nino__texto">
           <span className="nino__apodo">{n.apodo}</span>
-          <span className={n.autorizacion ? 'meta' : 'meta meta--aviso'}>{n.autorizacion ? `Autorización: ${fechaCorta(n.autorizacion)}` : 'Falta la autorización'}</span>
+          <span className={n.autorizacion ? 'meta' : 'meta meta--aviso'}>{n.autorizacion ? `Autorización: ${fechaCorta(n.autorizacion)}` : 'No puede entrar: falta la autorización'}</span>
         </span>
         <label className="casilla" title={sinRed ? SIN_INTERNET : 'Autorización recibida'}>
           <input type="checkbox" checked={Boolean(n.autorizacion)} disabled={bloqueado} aria-label={`Autorización recibida de ${n.apodo}`} onChange={(e) => void hacer(() => ponerAutorizacion(n.id, e.target.checked ? hoyCo() : null))} />
@@ -801,7 +839,18 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
           />
           <PiarNino estudianteId={n.id} apodo={n.apodo} />
           <div className="item__acciones">
-            <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado, que solo se ve en la tarjeta impresa.', imprimir: true })}>
+            <Boton
+              disabled={bloqueado}
+              onClick={() =>
+                void hacer(
+                  async () => {
+                    await cambiarPin(n.id);
+                    desmarcarTarjetaImpresa(n.id);
+                  },
+                  { texto: 'PIN nuevo guardado, que solo se ve en la tarjeta impresa.', imprimir: true },
+                )
+              }
+            >
               Cambiar PIN
             </Boton>
             <Confirmar etiqueta="Archivar" pregunta={`¿Archivar a ${n.apodo}? Sale del grupo y ya no entra con su tarjeta; su avance y sus calcomanías quedan guardados.`} si="Sí, archivar" disabled={bloqueado} alConfirmar={() => void hacer(() => archivarNino(n.id))} />

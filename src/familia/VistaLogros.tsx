@@ -102,7 +102,7 @@ export function VistaLogros({ estudianteId = INVITADO, idiomaVoz }: Props) {
   const misionesHechas = Object.keys(progreso.misiones).length;
   const estelaActiva = resolverEstelaPelota(progreso.estela, misionesHechas);
 
-  const usarEjemplo = progreso.registro.length === 0;
+  const usarEjemplo = estudianteId === INVITADO && progreso.registro.length === 0;
   const conteosActuales = useMemo<ConteoCalcomanias>(() => {
     const mapa: ConteoCalcomanias = {};
     for (const conducta of CONDUCTAS_VISIBLES) {

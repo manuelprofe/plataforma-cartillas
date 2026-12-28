@@ -1466,7 +1466,10 @@ function VistaBuzonYChat({
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
   const [entendidos, setEntendidos] = useState<Record<string, boolean>>({});
-  const datosEjemplo = useMemo(() => crearMiDiaEjemplo(cartillaId), [cartillaId]);
+  const datosEjemplo = useMemo(
+    () => (estudianteId === INVITADO ? crearMiDiaEjemplo(cartillaId) : undefined),
+    [estudianteId, cartillaId],
+  );
 
   useEffect(() => {
     let vivo = true;

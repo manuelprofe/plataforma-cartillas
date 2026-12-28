@@ -903,7 +903,7 @@ function HoyContenido({
       )}
 
       {/* Buscador único compacto sin internet */}
-      {vista === 'hoy' && (
+      {vista === 'hoy' && listaGrupos.length > 0 && (
         <div className="hoy-buscador">
           <div className="hoy-buscador__caja">
             <Icono nombre="buscar" />
@@ -1044,10 +1044,10 @@ function HoyContenido({
                   />
                   <Widget cols={3} icono="ayuda" titulo="Cómo empezar en 4 pasos" linea="Todo queda listo en menos de cinco minutos.">
                     <ol className="hoy-pasos-lista">
-                      <li><strong>1.</strong> Cree el grupo y elija su grado.</li>
-                      <li><strong>2.</strong> Agregue los nombres o apodos de los niños.</li>
-                      <li><strong>3.</strong> Organice su horario semanal en «Mi día».</li>
-                      <li><strong>4.</strong> Abra «Clase» para proyectar, o «Preparar» para imprimir una ficha.</li>
+                      <li><strong>1.</strong> Cree su grupo</li>
+                      <li><strong>2.</strong> Agregue a sus niños y marque las autorizaciones</li>
+                      <li><strong>3.</strong> Imprima las tarjetas</li>
+                      <li><strong>4.</strong> Prepare su primera clase</li>
                     </ol>
                     <div className="widget__pie">
                       <Boton variante="secundario" icono="ayuda" ruta="/docente/ayuda">

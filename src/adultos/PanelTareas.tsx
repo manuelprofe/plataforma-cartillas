@@ -262,13 +262,18 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
     <form ref={forma} className="dejar-tarea panel__relleno" id="dejar-tarea" onSubmit={enviar} noValidate>
       <h3 className="h3">Dejar una tarea</h3>
       {grado && opciones.length > 0 && (
-        <div className="tarea-rapidas" role="group" aria-label="Qué dejar de tarea">
-          {(['repaso', 'juego'] as const).map((k) => (
-            <button key={k} type="button" className="tarea-chip" aria-pressed={clase === k} onClick={() => { setClase(k); setEstado({}); }}>
-              {k === 'repaso' ? 'Repaso de un tema' : 'Juego de la cartilla'}
-            </button>
-          ))}
-        </div>
+        <>
+          <div className="tarea-rapidas" role="group" aria-label="Qué dejar de tarea">
+            {(['repaso', 'juego'] as const).map((k) => (
+              <button key={k} type="button" className="tarea-chip" aria-pressed={clase === k} onClick={() => { setClase(k); setEstado({}); }}>
+                {k === 'repaso' ? 'Repaso de un tema' : 'Juego de la cartilla'}
+              </button>
+            ))}
+          </div>
+          <p className="meta">
+            Repaso de un tema: preguntas cortas · Juego de la cartilla: un juego del tema.
+          </p>
+        </>
       )}
       {clase === 'repaso' && grado ? (
         <>
@@ -338,7 +343,7 @@ function DejarTarea({ grupo, materias, sinRed, alListo }: { grupo: GrupoDoc; mat
       <p className="meta">
         {clase === 'repaso'
           ? `Los niños de ${nombresDestino} lo verán en Tareas, con unas ocho preguntas cortas, y usted verá cuántas acertó cada uno a la primera.`
-          : `Al entrar, los niños de ${nombresDestino} verán el juego con una mochila, y se abre aunque todavía no hayan llegado a él en el camino.`}
+          : `Al entrar, los niños de ${nombresDestino} verán esta tarea y podrán jugarla de una vez.`}
       </p>
       <div className="acciones">
         <Boton variante="primario" tipo="submit" icono="lista" disabled={sinRed || estado.enviando}>

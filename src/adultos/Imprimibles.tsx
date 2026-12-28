@@ -13,6 +13,17 @@ import { FirmaHoja } from '../marca/FirmaHoja';
 
 const rutaGrupo = (id: string, sub = '') => `/docente/grupos/${encodeURIComponent(id)}${sub}`;
 
+/** Recuerda en memoria (solo en esta visita, sin guardar ningún PIN) qué niños ya se mandaron a imprimir. */
+const tarjetasImpresas = new Set<string>();
+
+export const tarjetaImpresa = (id: string) => tarjetasImpresas.has(id);
+export const marcarTarjetasImpresas = (ids: readonly string[]) => {
+  for (const id of ids) tarjetasImpresas.add(id);
+};
+export const desmarcarTarjetaImpresa = (id: string) => {
+  tarjetasImpresas.delete(id);
+};
+
 function Qr({ texto }: { texto: string }) {
   const { trazo, lado } = trazoQr(crearQr(texto));
   return (
@@ -89,8 +100,9 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
   const elegidos = solo ? ninos.filter((n) => n.id === solo) : ninos;
   const listos = elegidos.filter((n) => pinDe(n.id));
   const sinPin = elegidos.filter((n) => !pinDe(n.id));
-  const sinAutorizar = listos.filter((n) => !n.autorizacion);
+  const sinAutorizar = elegidos.filter((n) => !n.autorizacion);
   const sinCodigo = elegidos.filter((n) => !codigoDe(n.id));
+  const listosSinImprimir = listos.filter((n) => !tarjetaImpresa(n.id));
 
   const darCodigosAlGrupo = async () => {
     setOcupado(true);
@@ -110,6 +122,7 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
     setError(undefined);
     try {
       await renovarTarjeta(id);
+      desmarcarTarjetaImpresa(id);
     } catch (e) {
       setError(textoAccion(e));
     } finally {
@@ -122,13 +135,22 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
     setOcupado(true);
     setError(undefined);
     try {
-      for (const n of sinPin) await cambiarPin(n.id);
+      for (const n of sinPin) {
+        await cambiarPin(n.id);
+        desmarcarTarjetaImpresa(n.id);
+      }
     } catch (e) {
       setError(textoAccion(e));
     } finally {
       setOcupado(false);
       repintar((v) => v + 1);
     }
+  };
+
+  const imprimir = () => {
+    window.print();
+    marcarTarjetasImpresas(listos.map((n) => n.id));
+    repintar((v) => v + 1);
   };
 
   return (
@@ -151,10 +173,29 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
         <>
           <div className="no-imprimir imprimir-cabeza">
             <Panel>
-              <p className="sec">El PIN de cada niño no se ve en pantalla porque sus tres imágenes aparecen solo en la hoja impresa, y por seguridad el PIN no se guarda legible, así que si recarga esta página, genere uno nuevo.</p>
+              {listosSinImprimir.length > 0 && (
+                <p className="nota" role="status">
+                  Imprima hoy las tarjetas: el PIN no se vuelve a mostrar.
+                </p>
+              )}
+              <p className="sec">El PIN de cada niño no se ve en pantalla porque sus tres imágenes aparecen solo en la hoja impresa.</p>
+              {sinPin.length > 0 && (
+                <div className="nota" role="status">
+                  <p>
+                    {listos.length === 0
+                      ? 'Al recargar o cerrar la página, los PIN anteriores ya no se pueden volver a mostrar por seguridad.'
+                      : `${sinPin.length === 1 ? '1 niño no tiene' : `${sinPin.length} niños no tienen`} el PIN disponible en esta visita porque ya se recargó o cerró la página.`}
+                  </p>
+                  <p>
+                    Para poner {sinPin.length === 1 ? 'un PIN nuevo' : 'PIN nuevos'}, toque «{sinPin.length === 1 ? 'Generar un PIN nuevo' : `Generar PIN nuevos para ${sinPin.length} niños`}» abajo e imprima la hoja en esa misma visita. Si solo lo necesita para un niño, también puede abrir sus opciones en el grupo y tocar «Cambiar PIN».
+                  </p>
+                </div>
+              )}
               {sinAutorizar.length > 0 && (
-                <p className="meta">
-                  Sin autorización marcada: {sinAutorizar.map((n) => n.apodo).join(', ')}; sus tarjetas no abren la entrada hasta que la marque.
+                <p className="nota" role="status">
+                  {sinAutorizar.length === 1
+                    ? `${sinAutorizar[0].apodo} no puede entrar todavía: falta la autorización. Marque su autorización en el grupo cuando la familia la firme.`
+                    : `${sinAutorizar.length} niños no pueden entrar todavía: falta la autorización (${sinAutorizar.map((n) => n.apodo).join(', ')}). Marque su autorización en el grupo cuando la familia la firme.`}
                 </p>
               )}
               {sinPin.length > 0 && (
@@ -194,7 +235,7 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
               </p>
               <div className="acciones">
                 {listos.length > 0 && (
-                  <Boton variante="primario" icono="imprimir" onClick={() => window.print()}>
+                  <Boton variante="primario" icono="imprimir" onClick={imprimir}>
                     Imprimir {listos.length === 1 ? 'la tarjeta' : `${listos.length} tarjetas`}
                   </Boton>
                 )}

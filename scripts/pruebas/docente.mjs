@@ -336,7 +336,7 @@ try {
     await p.waitForSelector('.nino');
 
     // Autorización con fecha.
-    comprobar((await p.locator('.nino:has-text("Sara") .meta--aviso').innerText()) === 'Falta la autorización', 'sin autorización: "Falta la autorización"');
+    comprobar((await p.locator('.nino:has-text("Sara") .meta--aviso').innerText()) === 'No puede entrar: falta la autorización', 'sin autorización: "No puede entrar: falta la autorización"');
     await p.click('input[aria-label="Autorización recibida de Sara"]');
     await p.waitForSelector('.nino:has-text("Autorización:")');
     const sara = base.ninos.find((n) => n.apodo === 'Sara');
@@ -397,7 +397,7 @@ try {
     await p.click('main >> a:has-text("Imprimir QR y PIN")');
     await p.waitForSelector('.tarjetas');
     const hay = await p.locator('.tarjeta').count();
-    comprobar(hay === 9 - 0 && (await texto(p)).includes('Sin autorización marcada'), `tarjetas con PIN de esta sesión: ${hay}, avisa quiénes no tienen autorización`);
+    comprobar(hay === 9 - 0 && (await texto(p)).includes('falta la autorización'), `tarjetas con PIN de esta sesión: ${hay}, avisa quiénes no tienen autorización`);
     await foto(p, '13-tarjetas-390');
     await p.emulateMedia({ media: 'print' });
     comprobar(await p.locator('.tarjeta__imagen svg').first().isVisible() && !(await p.locator('.barra').isVisible()), 'al imprimir se ven las imágenes del PIN y no la barra');

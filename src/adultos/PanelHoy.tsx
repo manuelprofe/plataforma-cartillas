@@ -214,6 +214,18 @@ type HojaActiva =
 /** «hoy» es el inicio con los cuatro pasos; «clase» es el paso Dar clase, con las herramientas y los niños. */
 export type VistaHoy = 'hoy' | 'clase';
 
+/** En el celular Hoy no trae barra abajo: estos cuadros son el único camino, así que salen siempre, también sin grupo o sin internet. */
+function PasosDocente() {
+  return (
+    <Cuadros nombre="Los pasos del docente">
+      <Cuadro icono="planear" titulo="Planear" ruta="/docente/planear" />
+      <Cuadro icono="materiales" titulo="Preparar" ruta="/docente/preparar" />
+      <Cuadro icono="proyectar" titulo="Clase" ruta="/docente/clase" />
+      <Cuadro icono="registro" titulo="Revisar" ruta="/docente/revisar" />
+    </Cuadros>
+  );
+}
+
 export function PanelHoy({ colegioId, sinRed, vista = 'hoy' }: { colegioId: string | null; sinRed: boolean; vista?: VistaHoy }) {
   useTitulo(vista === 'clase' ? 'Clase' : 'Hoy');
   const grupos = useCarga(cargarGrupos, 'grupos');
@@ -872,15 +884,10 @@ function HoyContenido({
         </div>
       )}
 
-      {vista === 'hoy' && grupoActivo && (
+      {vista === 'hoy' && !sinGrupos && (
         <>
-          <PendientesHoy pendientes={resumen ? pendientesHoy : null} />
-          <Cuadros nombre="Los pasos del docente">
-            <Cuadro icono="planear" titulo="Planear" ruta="/docente/planear" />
-            <Cuadro icono="materiales" titulo="Preparar" ruta="/docente/preparar" />
-            <Cuadro icono="proyectar" titulo="Clase" ruta="/docente/clase" />
-            <Cuadro icono="registro" titulo="Revisar" ruta="/docente/revisar" />
-          </Cuadros>
+          {grupoActivo && <PendientesHoy pendientes={resumen ? pendientesHoy : null} />}
+          <PasosDocente />
         </>
       )}
 
@@ -1008,6 +1015,7 @@ function HoyContenido({
           <Cargado carga={grupos} esqueleto={<EsqueletoHoy />}>
             {(lista) =>
               lista.length === 0 ? (
+                <>
                 <TableroWidgets label="Primeros pasos">
                   <Widget
                     cols={3}
@@ -1036,6 +1044,8 @@ function HoyContenido({
                     </div>
                   </Widget>
                 </TableroWidgets>
+                {vista === 'hoy' && <PasosDocente />}
+                </>
               ) : (
                 grupoActivo && (
                   <>

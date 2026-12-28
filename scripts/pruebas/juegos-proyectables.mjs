@@ -180,7 +180,7 @@ const enCelular = async () => {
   const p = await c.newPage();
   p.on('pageerror', (e) => fallos.push(`error de página: ${e}`));
   await p.goto(url('/docente'));
-  await p.click('.pestanas >> text=Clase');
+  await p.locator('main a[href="/docente/clase"]').first().click(); // En celular, Hoy no trae barra abajo.
   await p.waitForSelector('h1:has-text("Clase")');
   await p.locator('main a[href="/proyectar"]').click();
   await p.waitForURL('**/proyectar');

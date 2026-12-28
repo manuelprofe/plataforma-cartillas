@@ -6078,6 +6078,132 @@
       ]
     },
     {
+      "id": "mision:naves-transicion",
+      "tipo": "mision",
+      "titulo": "Carrera de naves",
+      "materia": "Matemáticas",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U1 · Mi cuerpo en el espacio",
+      "descripcion": "Vuela por la pista y cruza el portal con la respuesta.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:naves-primero",
+      "tipo": "mision",
+      "titulo": "Carrera de naves",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 1,
+      "tema": "U1 · Números hasta 20",
+      "descripcion": "Vuela por la pista y cruza el portal con la respuesta.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:naves-segundo",
+      "tipo": "mision",
+      "titulo": "Carrera de naves",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U2 · Sílabas trabadas",
+      "descripcion": "Vuela por la pista y cruza el portal con la respuesta.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:naves-tercero",
+      "tipo": "mision",
+      "titulo": "Carrera de naves",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 1,
+      "tema": "U1 · Números hasta 9.999",
+      "descripcion": "Vuela por la pista y cruza el portal con la respuesta.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:naves-cuarto",
+      "tipo": "mision",
+      "titulo": "Carrera de naves",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U3 · El párrafo y los conectores",
+      "descripcion": "Vuela por la pista y cruza el portal con la respuesta.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "mision:naves-quinto",
+      "tipo": "mision",
+      "titulo": "Carrera de naves",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 1,
+      "tema": "U2 · Operaciones y estrategias",
+      "descripcion": "Vuela por la pista y cruza el portal con la respuesta.",
+      "icono": "avion_papel",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
       "id": "mision:bodega-transicion",
       "tipo": "mision",
       "titulo": "La bodega del café",
@@ -8995,6 +9121,26 @@
       "tema": "Lógica y repaso del cuarto periodo",
       "descripcion": "Gira las guaduas, responde y lleva el agua al pueblo.",
       "icono": "frailejon",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "minijuego:carrera_naves",
+      "tipo": "minijuego",
+      "titulo": "Carrera de naves",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "tema": "Repaso del primer periodo en el espacio",
+      "descripcion": "Vuela por la pista de luz y cruza el portal correcto.",
+      "icono": "avion_papel",
       "parametros": [
         {
           "clave": "retos",

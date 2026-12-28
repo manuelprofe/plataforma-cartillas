@@ -34,7 +34,7 @@ try {
 
   // 1. En celular a 390 px, Preparar lleva a Juegos y abre la sala (rediseñada: tarjetas, filtros rápidos y bloques).
   await p.goto(url('/docente'));
-  await p.click('.pestanas >> text=Preparar');
+  await p.locator('main a[href="/docente/preparar"]').first().click(); // En celular, Hoy lleva por sus cuadros grandes, sin barra abajo.
   await p.waitForSelector('h1:has-text("Preparar")');
   await p.locator('main a[href="/docente/juegos"]').click();
   await p.waitForSelector('.ruta__tema');

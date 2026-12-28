@@ -56,6 +56,7 @@ async function simular(contexto) {
     const responder = (json, status = 200) => r.fulfill({ status, contentType: 'application/json', body: json === undefined ? '' : JSON.stringify(json) });
     if (u.pathname === '/auth/v1/signup') return responder({ access_token: 'anon-1', refresh_token: 'ra', expires_in: 3600, user: { id: 'aparato' } });
     if (u.pathname === '/rest/v1/rpc/lista_grupo') return responder((GRUPOS[cuerpo.p_codigo] ?? []).map(({ pin, ...c }) => c));
+    if (u.pathname === '/rest/v1/rpc/mi_dia_familia') return responder([]);
     if (u.pathname === '/rest/v1/rpc/entrar_estudiante') {
       const nino = (GRUPOS[cuerpo.p_codigo] ?? []).find((n) => n.id === cuerpo.p_estudiante);
       return responder(!nino ? 'no-existe' : nino.pin === cuerpo.p_pin ? 'ok' : 'errado');
@@ -140,7 +141,8 @@ try {
   // 3. Sara (3B, inglés 3) entra en el mismo celular: vuelve inglés 3, sin mezclar.
   // «Cambiar jugador» ahora es «Volver a mi casa»: para entrar como otro niño se vuelve a la portada.
   await p.goto(url('/'));
-  await p.waitForSelector('.jugar-invitado');
+  // Con un niño ya conocido, la portada lo saluda y ofrece «¿No eres tú?».
+  await p.waitForSelector('.acceso--otro');
   const antes = pedidos.filter((r) => r === '/cartillas/ingles-3/cartilla.json').length;
   await entrarConCodigo(p, 'K7M2P', 'Sara', '172');
   for (let i = 0; i < 50 && !['/historia', '/mapa', '/elegir', '/casa', '/familia'].includes(ruta(p)); i++) await p.waitForTimeout(200);
@@ -158,7 +160,7 @@ try {
     sembrar: { pc_perfiles_v1: [{ id: 'p1', apodo: 'Pao', avatar: 'tavi', grupo: '1A', cartilla: 'prueba-2', codigo: 'M2N3C' }] },
   });
   await sw.p.goto(url('/'));
-  await sw.p.waitForSelector('.jugar-invitado');
+  await sw.p.waitForSelector('.acceso--otro');
   let pedido;
   for (let i = 0; i < 60 && !pedido; i++) {
     await sw.p.waitForTimeout(250);

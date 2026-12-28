@@ -1,7 +1,6 @@
 // Docente con grupos de cartillas distintas, a 390 × 844 y con Supabase simulado (no sale a la red).
 // Criterio del plan del 24 nov: un docente con grupos de cartillas distintas ve los materiales correctos
-// de la cartilla que abre en Biblioteca (el «Estante de cartillas» reemplazó al selector por grupo en el
-// rediseño de la Biblioteca) y Proyectar y la página del grupo leen la cartilla que corresponde.
+// de la cartilla que abre en Biblioteca (se cambia con los botones de materia y grado de Biblioteca > Recursos) y Proyectar y la página del grupo leen la cartilla que corresponde.
 // Uso: `npm run build`, luego `node scripts/pruebas/docente-cartillas.mjs`.
 import { chromium, servir, URL_APP, CAPTURAS, LLAVE_ADULTO, sesionAdulto, simularSupabase } from './comun.mjs';
 
@@ -41,13 +40,13 @@ async function docente(navegador, ids) {
 const servidor = await servir();
 const navegador = await chromium.launch();
 try {
-  // 1. Dos grupos, dos cartillas: Biblioteca abre con la cartilla del primer grupo y trae el estante con todas.
+  // 1. Dos grupos, dos cartillas: Biblioteca abre con la cartilla del primer grupo y trae las demás.
   const { c, p, errores, pedidos } = await docente(navegador, ['g1', 'g2']);
-  await p.goto(url('/docente/biblioteca'));
-  await p.waitForSelector('text=Estante de cartillas');
-  await p.waitForSelector('text=Abierta: Inglés · 3.°');
+  const abierta = (materia, grado) => p.waitForFunction(([m, g]) => { const t = [...document.querySelectorAll('.elegir-pensum [aria-pressed="true"]')].map((x) => x.innerText.trim()); return t.includes(m) && t.includes(g); }, [materia, grado], { timeout: 15000 });
+  await p.goto(url('/docente/biblioteca/recursos'));
+  await abierta('Inglés', '3.°'); await p.waitForTimeout(1200);
   comprobar(true, 'Biblioteca empieza con la cartilla del primer grupo (Inglés · 3.°)');
-  comprobar(pedidos.includes('/cartillas/ingles-3/materiales/indice.json'), 'Biblioteca lee los materiales de inglés 3');
+  comprobar(pedidos.includes('/cartillas/ingles-3/biblioteca/recursos.json'), 'Biblioteca lee los materiales de inglés 3');
   const ancho = await p.evaluate(() => document.documentElement.scrollWidth);
   comprobar(ancho <= 390, `sin desplazamiento lateral a 390 px (${ancho})`);
   await foto(p, '01-biblioteca-ingles-390');
@@ -55,8 +54,8 @@ try {
   // 2. Abre otra cartilla desde el estante: Biblioteca lee sus archivos.
   await p.getByRole('button', { name: 'Matemáticas', exact: true }).first().click();
   await p.locator('button', { hasText: /^1\.°/ }).first().click();
-  await p.waitForSelector('text=Abierta: Matemáticas · 1.°');
-  comprobar(true, 'el estante abre Matemáticas · 1.°');
+  await abierta('Matemáticas', '1.°');
+  comprobar(true, 'los botones abren Matemáticas · 1.°');
   await p.waitForTimeout(800);
   comprobar(pedidos.includes('/cartillas/matematicas-1/materiales/indice.json'), 'Biblioteca pide el índice de la otra cartilla');
   await foto(p, '02-biblioteca-matematicas-390');

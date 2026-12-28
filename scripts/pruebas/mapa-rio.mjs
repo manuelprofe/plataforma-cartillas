@@ -27,7 +27,7 @@ const buscarMotor = () => {
 };
 
 async function abrir(ancho, alto, periodo, hechas = []) {
-  const nav = await chromium.launch();
+  const nav = await chromium.launch({ channel: 'chromium', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--mute-audio'] });
   navs.push(nav);
   const c = await nav.newContext({ viewport: { width: ancho, height: alto }, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await simularSupabase(c);
@@ -120,7 +120,7 @@ async function llegada() {
   const { p, errores } = await abrir(390, 844, antes.periodo, antes.hechas);
   await enMapa(p, antes.mapa);
   await p.evaluate((l) => window.motor.goToBuilding(l, true), antes.lugar);
-  await p.getByRole('button', { name: 'Jugar', exact: true }).first().click();
+  await p.getByRole('button', { name: /^Jugar / }).first().click();
   const completar = () => {
     const raiz = document.getElementById('root');
     const cola = [raiz[Object.keys(raiz).find((k) => k.startsWith('__reactContainer'))].stateNode.current];
@@ -178,7 +178,7 @@ async function juegos() {
   await enMapa(p, MAPA);
   for (const id of ['mirador_silabas', 'casa_musica', 'bosque_montana']) {
     await p.evaluate((i) => window.motor.goToBuilding(i, false), id);
-    await p.getByRole('button', { name: /Jugar 3D/ }).first().click();
+    await p.getByRole('button', { name: /^Jugar / }).first().click();
     const salir = p.getByRole('button', { name: /Volver al cuaderno|Volver al taller|Volver a misiones|Cerrar minijuego/ }).first();
     await salir.waitFor();
     await salir.click();
@@ -216,7 +216,8 @@ async function memoria() {
 
 const partes = { 'vistas 390': () => vistas(390, 844), 'vistas 1280': () => vistas(1280, 720), cruce, llegada, tropiezos, sinInternet, juegos, memoria };
 const elegidas = Object.entries(partes).filter(([n]) => !process.env.SOLO || n.includes(process.env.SOLO));
-await Promise.all(elegidas.map(([n, f]) => f().catch((e) => comprobar(false, `${n}: ${e.message.split('\n').slice(0, 3).join(' ')}`))));
+// De a una: varios mundos 3D a la vez se quitan la tarjeta gráfica y fallan por espera.
+for (const [n, f] of elegidas) await f().catch((e) => comprobar(false, `${n}: ${e.message.split('\n').slice(0, 3).join(' ')}`));
 await Promise.all(navs.map((n) => n.close()));
 servidor.kill?.();
 console.log(fallos.length ? `\n${fallos.length} FALLAS` : `\nMapa (${MAPA}): todo bien`);

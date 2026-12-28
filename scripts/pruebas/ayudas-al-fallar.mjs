@@ -47,7 +47,12 @@ const abrir = async (ruta, ancho, alto, quieto = false) => {
   return pagina;
 };
 const mensaje = (p) => p.locator('.rep__mensaje').innerText();
-const oido = async (p) => { await p.waitForTimeout(900); return p.evaluate(() => window.dicho.splice(0)); };
+// La ayuda puede salir en dos voces (español e inglés) y la grabada tarda un poco en llegar: se espera a que calle.
+const oido = async (p) => {
+  await p.waitForTimeout(900);
+  for (let i = 0, n = -1; i < 8; i++) { const k = await p.evaluate(() => window.dicho.length); if (k > 0 && k === n) break; n = k; await p.waitForTimeout(700); }
+  return p.evaluate(() => window.dicho.splice(0));
+};
 
 /** Un ejercicio de cada tipo, jugado con dos fallos seguidos. */
 async function tipo(cartilla, tema, busca, nombre, ancho, alto) {

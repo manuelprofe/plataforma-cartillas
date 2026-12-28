@@ -59,11 +59,17 @@ const CARTILLA = {
   territorios: [{ ...territorio, idiomaPorAvance: ['es'], misiones: [OPERACION, SILABAS, LEER] }, ...real.territorios.slice(1)],
 };
 
-async function abrirJuego(navegador) {
+// Las palabras en español suenan grabadas (public/voz-es). Para saber QUÉ dice la voz se quitan las grabaciones y habla la del aparato;
+// con `grabada` se dejan, y se comprueba que de verdad suenan.
+async function abrirJuego(navegador, grabada = false) {
   const c = await navegador.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   const progreso = { ...BASE_JUGADO, heroe: real.heroes[0].id };
   await c.addInitScript(([k, v]) => { if (!sessionStorage.sembrado) { localStorage.setItem(k, v); sessionStorage.sembrado = '1'; } }, [CLAVE, JSON.stringify(progreso)]);
+  if (!grabada) await c.route('**/voz-es/**', (r) => r.abort());
   await c.addInitScript(() => {
+    window.__sono = [];
+    const arrancar = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a) { window.__sono.push(this.buffer?.duration ?? 0); return arrancar.apply(this, a); };
     window.__dicho = [];
     const hablar = speechSynthesis.speak.bind(speechSynthesis);
     speechSynthesis.speak = (f) => { window.__dicho.push(f.text); setTimeout(() => f.onend?.(), 30); try { hablar(f); } catch {} };
@@ -129,6 +135,18 @@ const cuentaVisible = async (p) => {
 const servidor = await servir();
 const navegador = await chromium.launch();
 try {
+  {
+    const { c, p } = await abrirJuego(navegador, true);
+    const paquetes = [];
+    p.on('response', (r) => { if (r.ok() && r.url().includes('/voz-es/') && !r.url().endsWith('indice.json')) paquetes.push(r.url()); });
+    await entrarAMision(p, 'Arma la palabra');
+    // Los efectos duran 0,3 s y la música 3 s: la palabra queda entre las dos.
+    const palabra = (d) => d > 0.35 && d < 2;
+    for (let i = 0; i < 40 && !(await p.evaluate(() => window.__sono)).some(palabra); i++) await p.waitForTimeout(250);
+    const { sono, dicho: aparato } = await p.evaluate(() => ({ sono: window.__sono, dicho: window.__dicho }));
+    comprobar(paquetes.length > 0 && sono.some(palabra) && !aparato.includes('mano'), `la palabra suena con la voz grabada (${paquetes.length} paquete, ${sono.map((d) => d.toFixed(1)).join(' ')} s)`);
+    await c.close();
+  }
   const { c, p, errores } = await abrirJuego(navegador);
 
   // ------------------------------------------------ 1. Completar la operación
@@ -196,6 +214,8 @@ try {
   for (const [i, s] of SILABAS.silabas.entries()) {
     await esperarRonda(p, i);
     await p.waitForTimeout(300);
+    // La palabra se dice al empezar: se deja terminar antes de tocar, como haría el niño.
+    for (let i = 0; i < 40 && !(await dicho(p)).includes(s.dice); i++) await p.waitForTimeout(100);
     await limpiarDicho(p);
     for (const parte of s.partes) await p.click(`.silabas__ficha:not([disabled])[aria-label="${parte}"] >> nth=0`);
     await p.waitForSelector('.silabas__fila--completa');

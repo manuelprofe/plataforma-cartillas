@@ -84,6 +84,7 @@ function TarjetaEntrada({ nino, grupo, paquete, pin, codigo }: { nino: Nino; gru
 export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: GrupoDoc; ninos: Nino[]; paquete: Paquete; solo?: string; sinRed: boolean }) {
   useTitulo(`Tarjetas · ${grupo.nombre}`);
   const [, repintar] = useState(0);
+  const [preguntar, setPreguntar] = useState(false);
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState<string>();
   // Códigos propios de los niños (migraciones 030 y 032): si no se pueden leer, la tarjeta sale con el código del grupo.
@@ -149,8 +150,12 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
 
   const imprimir = () => {
     window.print();
+    // El navegador no dice si se canceló la impresión: el aviso del PIN solo se quita cuando el docente lo confirma.
+    if (listosSinImprimir.length > 0) setPreguntar(true);
+  };
+  const confirmarImpresas = () => {
     marcarTarjetasImpresas(listos.map((n) => n.id));
-    repintar((v) => v + 1);
+    setPreguntar(false);
   };
 
   return (
@@ -173,11 +178,20 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
         <>
           <div className="no-imprimir imprimir-cabeza">
             <Panel>
-              {listosSinImprimir.length > 0 && (
-                <p className="nota" role="status">
-                  Imprima hoy las tarjetas: el PIN no se vuelve a mostrar.
-                </p>
-              )}
+              {listosSinImprimir.length > 0 &&
+                (preguntar ? (
+                  <div className="nota" role="status">
+                    <p>¿Se imprimieron las tarjetas?</p>
+                    <div className="acciones">
+                      <Boton onClick={confirmarImpresas}>Sí</Boton>
+                      <Boton onClick={() => setPreguntar(false)}>Todavía no</Boton>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="nota" role="status">
+                    Imprima hoy las tarjetas: el PIN no se vuelve a mostrar.
+                  </p>
+                ))}
               <p className="sec">El PIN de cada niño no se ve en pantalla porque sus tres imágenes aparecen solo en la hoja impresa.</p>
               {sinPin.length > 0 && (
                 <div className="nota" role="status">

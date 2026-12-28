@@ -13,7 +13,7 @@ import { Boton, Enlace, HojaLateral, Vacio } from './base';
 import { useCarga, useTitulo } from './comun';
 import { alCerrarSesion } from './cuenta';
 import { Titulo } from './Cuadros';
-import { cargarGrupos, cartillaDeGrupo, type GrupoDoc } from './docente';
+import { cargarGrupos, cartillaDeGrupo, hoyCo, type GrupoDoc } from './docente';
 import { useGrupoElegido, usarCartilla } from './grupoElegido';
 import { Icono, type NombreIcono } from './Icono';
 import { proximaDelGrupo } from './proximaClaseGrupo';
@@ -157,8 +157,9 @@ const JUEGOS_AULA: readonly FichaJuego[] = [
 
 function leerEleccionAula(): EleccionAula | null {
   try {
-    const crudo = JSON.parse(localStorage.getItem(LLAVE_AULA) ?? 'null') as Partial<EleccionAula> | null;
-    if (!crudo || !esIdCartilla(crudo.cartilla)) return null;
+    const crudo = JSON.parse(localStorage.getItem(LLAVE_AULA) ?? 'null') as (Partial<EleccionAula> & { dia?: string }) | null;
+    // Lo elegido vale solo por hoy: mañana manda otra vez el tema de la clase.
+    if (!crudo || crudo.dia !== hoyCo() || !esIdCartilla(crudo.cartilla)) return null;
     const temas = Array.isArray(crudo.temas) ? crudo.temas.filter((x): x is string => typeof x === 'string' && x.length > 0) : [];
     const periodo = typeof crudo.periodo === 'number' && Number.isFinite(crudo.periodo) ? crudo.periodo : 1;
     return { cartilla: crudo.cartilla, periodo, temas };
@@ -169,7 +170,7 @@ function leerEleccionAula(): EleccionAula | null {
 
 function guardarEleccionAula(e: EleccionAula) {
   try {
-    localStorage.setItem(LLAVE_AULA, JSON.stringify(e));
+    localStorage.setItem(LLAVE_AULA, JSON.stringify({ ...e, dia: hoyCo() }));
   } catch {
     // Sin almacenamiento solo vale durante esta visita.
   }

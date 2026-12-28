@@ -92,11 +92,17 @@ function cargarDatosCartilla(cartilla) {
 /** Casos de prueba: al menos transición, 2.°/3.° y 5.°, cubriendo los 3 juegos en 390×844, 1280×720 y 1366×768. */
 const CORRIDAS = [
   { cartilla: 'ingles-3', tema: 'escuela', ancho: 1366, alto: 768, juegos: ['intruso', 'semaforo', 'secuencia'], fotoPregunta: true, fotoAyuda: false },
-  { cartilla: 'matematicas-0', tema: 'espacio', ancho: 1366, alto: 768, juegos: ['intruso', 'semaforo'], fotoPregunta: false, fotoAyuda: false },
-  { cartilla: 'matematicas-2', tema: 'centenas', ancho: 1280, alto: 720, juegos: ['intruso', 'semaforo', 'secuencia'], fotoPregunta: true, fotoAyuda: false },
-  { cartilla: 'espanol-5', tema: 'generos', ancho: 1280, alto: 720, juegos: ['intruso', 'semaforo', 'secuencia'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'matematicas-0', tema: 'espacio', ancho: 1366, alto: 768, juegos: ['semaforo'], sin: ['intruso'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'matematicas-2', tema: 'centenas', ancho: 1280, alto: 720, juegos: ['semaforo', 'secuencia'], sin: ['intruso'], fotoPregunta: true, fotoAyuda: false },
+  { cartilla: 'espanol-5', tema: 'generos', ancho: 1280, alto: 720, juegos: ['semaforo', 'secuencia'], sin: ['intruso'], fotoPregunta: false, fotoAyuda: false },
   { cartilla: 'ingles-5', tema: 'rutinahora', ancho: 390, alto: 844, juegos: ['intruso', 'semaforo', 'secuencia'], fotoPregunta: true, fotoAyuda: true },
-  { cartilla: 'matematicas-0', tema: 'espacio', ancho: 390, alto: 844, juegos: ['intruso', 'semaforo'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'matematicas-0', tema: 'espacio', ancho: 390, alto: 844, juegos: ['semaforo'], sin: ['intruso'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'matematicas-0', tema: 'formas', ancho: 1366, alto: 768, juegos: ['intruso'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'matematicas-2', tema: 'figuras', ancho: 1280, alto: 720, juegos: ['intruso'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'espanol-3', tema: 'medios3', ancho: 390, alto: 844, juegos: ['intruso'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'ingles-3', tema: 'numeros', ancho: 1024, alto: 768, juegos: ['intruso'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'espanol-1', tema: 'mpsl', ancho: 1366, alto: 768, juegos: [], sin: ['intruso'], fotoPregunta: false, fotoAyuda: false },
+  { cartilla: 'espanol-4', tema: 'tilde', ancho: 390, alto: 844, juegos: [], sin: ['intruso'], fotoPregunta: false, fotoAyuda: false },
 ];
 
 const TITULOS = {
@@ -303,7 +309,7 @@ async function jugarSemaforo(p, datos, opts) {
 
   const totalMatch = /de\s+(\d+)/.exec(await p.locator('.jp__contador').innerText());
   const total = Number(totalMatch?.[1] ?? 0);
-  comprobar(total === 5, `${tag}: 5 rondas (${total})`);
+  comprobar(total >= 3 && total <= 5, `${tag}: de 3 a 5 rondas, según lo que trae el tema (${total})`);
 
   const resultados = [];
   let probadoAyuda = false;
@@ -513,6 +519,7 @@ async function correrCaso(nav, caso) {
   const { c, p } = await abrirMenu(nav, caso.cartilla, caso.tema, caso.ancho, caso.alto, id);
   try {
     const ofrecidos = await p.locator('a.tarjeta-t--juego .tarjeta-t__titulo').allInnerTexts();
+    for (const juego of caso.sin ?? []) comprobar(!ofrecidos.includes(TITULOS[juego]), `${id}: no ofrece «${TITULOS[juego]}», que allí tendría respuestas dudosas`);
     for (const juego of caso.juegos) {
       const titulo = TITULOS[juego];
       const esta = ofrecidos.includes(titulo);
@@ -533,9 +540,9 @@ async function correrCaso(nav, caso) {
 const servidor = await servir();
 const nav = await chromium.launch();
 try {
-  // Dos tandas de 3 en paralelo: rápido (muy por debajo de 4 min) y sin saturar el navegador.
+  // Tandas de 3 en paralelo: rápido (muy por debajo de 4 min) y sin saturar el navegador.
   await Promise.all(CORRIDAS.slice(0, 3).map((caso) => correrCaso(nav, caso)));
-  await Promise.all(CORRIDAS.slice(3).map((caso) => correrCaso(nav, caso)));
+  for (let i = 3; i < CORRIDAS.length; i += 3) await Promise.all(CORRIDAS.slice(i, i + 3).map((caso) => correrCaso(nav, caso)));
 } finally {
   await nav.close();
   servidor.kill();

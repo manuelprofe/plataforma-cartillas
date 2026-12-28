@@ -1,6 +1,7 @@
 // Datos de los juegos para proyectar: se arman solo con lo que ya trae la cartilla (palabras con dibujo y voz,
 // unidades por periodo, pruebas y estrategias de la biblioteca). Aquí no hay vocabulario: si un tema no alcanza
 // para un juego, ese juego simplemente no se ofrece.
+import { TEMAS_INTRUSO } from './temasIntruso';
 import { useEffect, useState } from 'react';
 import { cargarIndice, cargarTema, type EntradaTema, type Indice, type TemaDoc } from '../../materiales/datos';
 import { cargarPensum, type Pensum } from '../../pensum/datos';
@@ -122,13 +123,22 @@ const minuscula = (t: string) => t.trim().toLowerCase();
 const dibujoReal = (src: string) => rutaDibujo('', src);
 const conDibujoRealUnico = (items: Item[]) => sinRepetir(items, (i) => dibujoReal(i.imagen));
 
-/** Palabras de otros temas que no repiten palabra, traducción ni dibujo visible con las del tema. */
-function ajenosPara(id: string, todos: Item[], fuentes: Iterable<[string, TemaDoc]>): Item[] {
+/** Palabras claras de un tema para el intruso, sin repetir palabra ni dibujo; vacío si el tema no está en la lista. */
+function clarosDe(cartilla: string, doc: TemaDoc): Item[] {
+  const palabras = new Set(TEMAS_INTRUSO[cartilla]?.[doc.id]?.palabras.map(minuscula) ?? []);
+  return conDibujoRealUnico(sinRepetir(itemsDe(doc).filter((i) => palabras.has(minuscula(i.texto))), (i) => minuscula(i.texto)));
+}
+
+/** Intrusos posibles: palabras claras de temas de otro grupo que no repiten palabra, traducción ni dibujo visible. */
+function ajenosPara(cartilla: string, doc: TemaDoc, fuentes: Iterable<[string, TemaDoc]>): Item[] {
+  const lista = TEMAS_INTRUSO[cartilla] ?? {};
+  const grupos = lista[doc.id]?.grupos ?? [];
+  const todos = itemsDe(doc);
   const textos = new Set(todos.map((i) => minuscula(i.texto)));
   const traducciones = new Set(todos.filter((i) => i.es).map((i) => minuscula(i.es)));
   const dibujos = new Set(todos.map((i) => dibujoReal(i.imagen)));
   const candidatos: Item[] = [];
-  for (const [o, d] of fuentes) if (o !== id) candidatos.push(...itemsDe(d));
+  for (const [o, d] of fuentes) if (o !== doc.id && lista[o] && !lista[o].grupos.some((g) => grupos.includes(g))) candidatos.push(...clarosDe(cartilla, d));
   return conDibujoRealUnico(sinRepetir(candidatos, (i) => minuscula(i.texto))).filter(
     (i) => !textos.has(minuscula(i.texto)) && !dibujos.has(dibujoReal(i.imagen)) && !(i.es && traducciones.has(minuscula(i.es))),
   );
@@ -183,17 +193,10 @@ async function construir(cartilla: string, temaId: string): Promise<Contexto | n
     }),
   ]);
   const otrosDocs = new Map<string, TemaDoc>();
-  const faltaIntruso =
-    docs.size < 2 ||
-    [...docs.entries()].some(([id, doc]) => {
-      const todos = itemsDe(doc);
-      return conDibujoRealUnico(sinRepetir(todos, (i) => minuscula(i.texto))).length >= 3 && !ajenosPara(id, todos, docs).length;
-    });
-  if (faltaIntruso) {
-    // Temas sin periodo o periodos de un solo tema: trae otros temas de la cartilla solo para sacar intrusos.
-    const extras = indice.temas
-      .filter((t) => t.archivo && !docs.has(t.id) && (t.palabras === undefined || t.palabras > 0))
-      .slice(0, 4);
+  const listaIntruso = TEMAS_INTRUSO[cartilla] ?? {};
+  if ([...docs.keys()].some((id) => listaIntruso[id] && !listaIntruso[id].soloPresta)) {
+    // Los demás temas de la lista se traen solo para sacar intrusos.
+    const extras = indice.temas.filter((t) => t.archivo && !docs.has(t.id) && listaIntruso[t.id]);
     await Promise.all(
       extras.map(async (t) => {
         const d = await cargarTema(t, cartilla).catch(() => null);
@@ -323,7 +326,7 @@ export function tieneMaterial(ctx: Contexto, tipo: Exclude<TipoJuego, 'carrera'>
     case 'intruso':
       return gruposIntruso(ctx, a).length > 0;
     case 'semaforo':
-      return preguntasSemaforo(ctx, a).length >= SEMAFORO_RONDAS;
+      return preguntasSemaforo(ctx, a).length >= SEMAFORO_MINIMO;
   }
 }
 
@@ -342,6 +345,8 @@ export function ofertas(ctx: Contexto): Oferta[] {
 
 export const INTRUSO_RONDAS = 5;
 export const SEMAFORO_RONDAS = 5;
+/** Con un solo tema suele haber 3 o 4 preguntas: alcanza para una partida corta. */
+const SEMAFORO_MINIMO = 3;
 export const SECUENCIA_RONDAS = 5;
 
 /** Temas que entran en el alcance: los elegidos, o todos los del periodo. */
@@ -360,16 +365,17 @@ export interface GrupoIntruso {
   ajenos: Item[];
 }
 
-/** Temas que pueden dar una ronda del intruso: 3 palabras o más con dibujo distinto y otro tema de dónde sacarlo. */
+/** Temas de la lista que pueden dar una ronda: 3 palabras claras o más con dibujo distinto y otro tema de dónde sacar el intruso. */
 export function gruposIntruso(ctx: Contexto, a: Alcance): GrupoIntruso[] {
   const fuentes: [string, TemaDoc][] = [...ctx.docs.entries(), ...(ctx.otrosDocs?.entries() ?? [])];
   return idsDe(ctx, a).flatMap((id) => {
     const doc = ctx.docs.get(id);
     if (!doc) return [];
-    const todos = itemsDe(doc);
-    const propios = conDibujoRealUnico(sinRepetir(todos, (i) => minuscula(i.texto)));
+    const enLista = TEMAS_INTRUSO[ctx.cartilla]?.[id];
+    if (!enLista || enLista.soloPresta) return [];
+    const propios = clarosDe(ctx.cartilla, doc);
     if (propios.length < 3) return [];
-    const ajenos = ajenosPara(id, todos, fuentes);
+    const ajenos = ajenosPara(ctx.cartilla, doc, fuentes);
     return ajenos.length ? [{ tema: id, nombre: nombreTema(ctx, id), propios, ajenos }] : [];
   });
 }

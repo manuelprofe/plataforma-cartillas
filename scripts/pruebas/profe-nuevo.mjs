@@ -737,6 +737,17 @@ try {
       await revisarPantalla(p, `${tam} paso 2 (tarjetas)`, errores);
       await foto(p, '2', ancho);
 
+      // Imprimir no quita el aviso del PIN por sí solo: el navegador no dice si se canceló, así que se pregunta.
+      await p.evaluate(() => { window.print = () => {}; });
+      const avisoPin = p.locator('main .nota', { hasText: 'Imprima hoy las tarjetas' });
+      await btnImprimirTarjetas.click();
+      await p.getByRole('button', { name: 'Todavía no', exact: true }).click();
+      const sigueAviso = await avisoPin.isVisible();
+      await btnImprimirTarjetas.click();
+      await p.getByRole('button', { name: 'Sí', exact: true }).click();
+      await p.waitForTimeout(150);
+      comprobar(sigueAviso && (await avisoPin.count()) === 0, `${tam} paso 2: el aviso del PIN sigue si no se imprimió y se quita al confirmar`);
+
       // Al recargar sin haber impreso, no hay PIN guardados y la hoja explica cómo poner un PIN nuevo.
       await p.reload();
       await p.waitForSelector('h1:has-text("Tarjetas de entrada")', { timeout: 10000 });

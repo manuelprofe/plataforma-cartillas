@@ -6,7 +6,7 @@
     "secuencia": { "nombre": "¿Qué falta en la secuencia?", "para": "Una secuencia con un espacio vacío y tres opciones para el salón.", "titulo": "¿Qué falta?" },
     "carrera": { "nombre": "Carrera de equipos", "para": "Cuatro equipos avanzan por el tablero del periodo con preguntas de escucha.", "titulo": "Carrera de equipos" },
     "intruso": { "nombre": "El intruso", "para": "Cuatro cuadros numerados: votan con los dedos cuál sobra.", "titulo": "El intruso" },
-    "semaforo": { "nombre": "Semáforo express", "para": "Cinco afirmaciones de verdadero o falso para ver cómo va el grupo.", "titulo": "Semáforo express" }
+    "semaforo": { "nombre": "Semáforo express", "para": "Preguntas de verdadero o falso para ver cómo va el grupo.", "titulo": "Semáforo express" }
   },
   "alcance": { "tema": "Del tema", "temas": "De {n} temas", "periodo": "De todo el periodo {n}" },
   "nTemas": "{n} temas",

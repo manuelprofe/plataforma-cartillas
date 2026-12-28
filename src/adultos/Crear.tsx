@@ -53,6 +53,8 @@ export function HojaCrear({
   const hojaRef = useRef<HTMLDivElement | null>(null);
   const [vista, setVista] = useState<'menu' | 'tarea' | 'juego'>('menu');
   const [grupos, setGrupos] = useState<GrupoDoc[] | null>(null);
+  const [sinRed, setSinRed] = useState(false);
+  const [intento, setIntento] = useState(0);
   const grupoElegido = useGrupoElegido(grupos ?? []);
 
   // Cierra la hoja y devuelve el foco al botón «Crear» antes de desmontar el diálogo.
@@ -71,19 +73,25 @@ export function HojaCrear({
 
   // Al abrir, reinicia la vista y consulta los grupos del docente (sin romper si falta internet).
   useEffect(() => {
+    if (abierta) setVista('menu');
+  }, [abierta]);
+
+  useEffect(() => {
     if (!abierta) return;
-    setVista('menu');
     setGrupos(null);
+    setSinRed(false);
     let vivo = true;
     void cargarGrupos()
-      .catch(() => [] as GrupoDoc[])
       .then((lista) => {
         if (vivo) setGrupos(lista);
+      })
+      .catch(() => {
+        if (vivo) setSinRed(true);
       });
     return () => {
       vivo = false;
     };
-  }, [abierta]);
+  }, [abierta, intento]);
 
   // Si el docente tocó «Tarea» mientras cargaban los grupos y solo tiene uno, entra directo.
   useEffect(() => {
@@ -225,6 +233,17 @@ export function HojaCrear({
               </Boton>
             </div>
           </>
+        ) : sinRed ? (
+          <Vacio titulo="No se pudieron cargar sus grupos" texto="Revise la conexión a internet y vuelva a intentarlo.">
+            <div className="crear-acciones">
+              <Boton variante="primario" onClick={() => setIntento((x) => x + 1)}>
+                Reintentar
+              </Boton>
+              <Boton icono="volver" onClick={() => setVista('menu')}>
+                Volver
+              </Boton>
+            </div>
+          </Vacio>
         ) : grupos === null ? (
           <p className="sec" role="status">
             Cargando sus grupos…

@@ -548,6 +548,24 @@ try {
         await verificarSinError(p, `${tam} Crear -> Tarea (Tercero B)`);
 
         comprobar(errores.length === 0, `${tam} con dos grupos: sin errores de consola/página (${errores.join(' | ')})`);
+
+        // 6) Sin conexión y sin copia guardada: no dice que le falta un grupo, avisa y deja reintentar.
+        await p.evaluate((k) => Object.keys(localStorage).filter((x) => x !== k).forEach((x) => localStorage.removeItem(x)), LLAVE_ADULTO);
+        let cortar = true;
+        await p.route('**/rest/v1/grupos*', (r) => (cortar ? r.abort() : r.fallback()));
+        await p.goto(url('/docente/ayuda'));
+        await abrirHojaCrear(p);
+        await p.locator('#hoja-crear-docente .cuadro', { hasText: 'Tarea' }).click();
+        const reintentar = p.locator('#hoja-crear-docente').getByRole('button', { name: 'Reintentar', exact: true });
+        await reintentar.waitFor({ timeout: 8000 });
+        const textoSinRed = await p.locator('#hoja-crear-docente').innerText();
+        cortar = false;
+        await reintentar.click();
+        await p.waitForSelector('#hoja-crear-docente .crear-grupo-btn', { timeout: 8000 });
+        comprobar(
+          textoSinRed.includes('No se pudieron cargar sus grupos') && !textoSinRed.includes('Cree un grupo'),
+          `${tam}: Crear -> Tarea sin conexión avisa y «Reintentar» trae los grupos`,
+        );
       } finally {
         await c.close();
       }

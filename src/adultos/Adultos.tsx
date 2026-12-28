@@ -3,7 +3,7 @@
 // Las secciones siguen con sus huecos hasta las tandas 4 a 7.
 import { EncabezadoColegio, IdentidadColegio } from './Identidad';
 import { dibujo, NOMBRE } from '../marca';
-import { lazy, StrictMode, Suspense, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
+import { lazy, StrictMode, Suspense, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
 import { Boton, Cascaron, Encabezado, Enlace, Fila, Panel, TableroWidgets, Widget, type Seccion } from './base';
@@ -28,6 +28,7 @@ import { InformePeriodo } from './tablero/Informe';
 import { ConCortina } from './docenteComun';
 import { MiMes } from './calendario/MiMes';
 import { BotonGomaBarra, GomaGuia } from './goma/Goma';
+import { BotonCrear, HojaCrear } from './Crear';
 import { fuenteJuegos, Sala } from '../sala/Sala';
 import { PlaneacionesColegio } from './PanelEntregas';
 import { sincronizarCreaciones } from './nubeCreaciones';
@@ -726,6 +727,9 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   const [seccion = '', ...mas] = resto;
   const activa = seccion === '' ? '/docente' : seccion === 'temas' ? '/docente/planear' : `/docente/${seccion}`;
   const [gomaAbierta, setGomaAbierta] = useState(false);
+  const [crearAbierto, setCrearAbierto] = useState(false);
+  const botonCrearRef = useRef<HTMLButtonElement | null>(null);
+  const rutaDocente = resto.join('/');
   const cola = useCola();
   const colaReg = useColaRegistro();
   const estadoApoyo = useEstadoApoyo();
@@ -744,6 +748,9 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
   useEffect(() => {
     if (seccion === 'ayuda') setGomaAbierta(false);
   }, [seccion]);
+  useEffect(() => {
+    setCrearAbierto(false);
+  }, [rutaDocente]);
   // Las planeaciones y juegos que armó en otro aparato bajan; lo de aquí sube (migración 014).
   useEffect(() => {
     void sincronizarCreaciones(fuentePlanes).then(() => sincronizarCreaciones(fuenteJuegos));
@@ -775,9 +782,25 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
       zona="mas"
       esInicio={seccion === ''}
       antesEstado={
-        seccion !== 'ayuda' ? (
-          <BotonGomaBarra abierta={gomaAbierta} alAlternar={() => setGomaAbierta((v) => !v)} />
-        ) : undefined
+        <>
+          {seccion !== 'ayuda' && (
+            <BotonGomaBarra
+              abierta={gomaAbierta}
+              alAlternar={() => {
+                setCrearAbierto(false);
+                setGomaAbierta((v) => !v);
+              }}
+            />
+          )}
+          <BotonCrear
+            abierto={crearAbierto}
+            botonRef={botonCrearRef}
+            alAlternar={() => {
+              setGomaAbierta(false);
+              setCrearAbierto((v) => !v);
+            }}
+          />
+        </>
       }
       estado={estado}
       bien={totalPorSubir === 0}
@@ -794,6 +817,7 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
       {/* Al cambiar de cartilla, Planear y Biblioteca se vuelven a cargar con la nueva. */}
       <PaginaDocente key={cartilla} seccion={seccion} mas={mas} cuenta={cuenta} sinRed={sinRed} />
       {seccion !== 'ayuda' && <GomaGuia abierta={gomaAbierta} alCambiarAbierta={setGomaAbierta} />}
+      <HojaCrear abierta={crearAbierto} alCerrar={() => setCrearAbierto(false)} botonRef={botonCrearRef} />
     </Cascaron>
   );
 }

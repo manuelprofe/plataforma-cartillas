@@ -299,7 +299,6 @@ export function CambiarCartilla() {
 
 function Inicio() {
   useTitulo('Biblioteca');
-  const { guardados } = useGuardados();
   return (
     <div className="bib-pagina">
       <Titulo titulo="Biblioteca" />
@@ -311,11 +310,9 @@ function Inicio() {
         <Cuadro icono="reproducir" titulo="Cuento" detalle="Goma y sus amigos" ruta="/docente/biblioteca/historia" />
         <Cuadro icono="documento" titulo="Documentos" detalle="Fundamentación" ruta="/docente/biblioteca/doc/fundamentacion" />
       </Cuadros>
-      {guardados.length > 0 && (
-        <div id="bib-seccion-guardados">
-          <SeccionGuardados />
-        </div>
-      )}
+      <div id="bib-seccion-guardados">
+        <SeccionGuardados />
+      </div>
     </div>
   );
 }

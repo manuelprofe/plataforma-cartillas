@@ -1,8 +1,12 @@
 {
-  "titulo": "Carrera de naves",
+  "titulo": "Naves por equipos",
   "para": "Todos los equipos responden y sus naves vuelan hasta Marte.",
   "materia": "Materia",
+  "grado": "Grado",
   "tema": "Tema",
+  "nTemas": "{n} temas",
+  "volverAula": "Juegos en el aula",
+  "elegirTema": "Elegir tema",
   "equipos": "Equipos",
   "volar": "¡A volar!",
   "naves": ["Nave roja", "Nave azul", "Nave verde", "Nave morada"],

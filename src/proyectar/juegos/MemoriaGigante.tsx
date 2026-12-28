@@ -1,7 +1,7 @@
 // Memoria gigante numerada: 12 o 16 cartas boca abajo con número grande. El salón dice dos números y el docente
 // las voltea con un toque. Parejas de palabra y dibujo del tema.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { base } from '../../materiales/datos';
+import { rutaCartilla } from '../../cartillas';
 import { sonar, detener } from '../../materiales/sonido';
 import { barajar, memoriaItems, MEMORIA_MAX, type Alcance, type Contexto, type Item } from './datos';
 import { Cierre, Portada, tj } from './Escena';
@@ -14,7 +14,8 @@ interface Carta {
   item: Item;
 }
 
-export function MemoriaGigante({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string }) {
+export function MemoriaGigante({ ctx, alcance, marco, menu, etiquetaVolver }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string; etiquetaVolver?: string }) {
+  const raiz = rutaCartilla(ctx.cartilla);
   const [fase, setFase] = useState<'portada' | 'juego' | 'cierre'>('portada');
   const [ronda, setRonda] = useState(0);
   const cartas = useMemo<Carta[]>(() => {
@@ -55,7 +56,7 @@ export function MemoriaGigante({ ctx, alcance, marco, menu }: { ctx: Contexto; a
   };
 
   if (fase === 'portada') return <Telon {...marco}><Portada tipo="memoria" alcance={alcance} ctx={ctx} alEmpezar={() => setFase('juego')} /></Telon>;
-  if (fase === 'cierre') return <Telon {...marco}><Cierre menu={menu} alRepetir={() => { setHalladas([]); setAbiertas([]); setAviso(''); setRonda((r) => r + 1); setFase('juego'); }} /></Telon>;
+  if (fase === 'cierre') return <Telon {...marco}><Cierre menu={menu} etiquetaVolver={etiquetaVolver} alRepetir={() => { setHalladas([]); setAbiertas([]); setAviso(''); setRonda((r) => r + 1); setFase('juego'); }} /></Telon>;
   return (
     <Telon {...marco}>
       <main className="jp jp--memoria">
@@ -70,7 +71,7 @@ export function MemoriaGigante({ ctx, alcance, marco, menu }: { ctx: Contexto; a
               <li key={i}>
                 <button type="button" className={`jp__carta${arriba ? ' jp__carta--arriba' : ''}${halladas.includes(i) ? ' jp__carta--hallada' : ''}`} onClick={() => voltear(i)} aria-label={arriba ? `Carta ${i + 1}: ${c.item.texto}` : `Carta ${i + 1}`}>
                   {arriba ? (
-                    c.cara === 'imagen' ? <img src={rutaDibujo(base(), c.item.imagen)} alt="" draggable={false} /> : <strong style={{ ['--l' as string]: Math.max(4, ...c.item.texto.split(' ').map((w) => w.length)) }}>{c.item.texto}</strong>
+                    c.cara === 'imagen' ? <img src={rutaDibujo(raiz, c.item.imagen)} alt="" draggable={false} /> : <strong style={{ ['--l' as string]: Math.max(4, ...c.item.texto.split(' ').map((w) => w.length)) }}>{c.item.texto}</strong>
                   ) : (
                     <span className="jp__numero">{i + 1}</span>
                   )}

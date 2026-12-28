@@ -507,9 +507,11 @@ try {
         );
         await verificarSinError(p, `${tam} Crear -> Evaluación`);
 
-        // 4) Juego -> /docente/juegos/armar
+        // 4) Juego -> pregunta «Para el aula» o «Para cada niño»; la segunda abre /docente/juegos/armar
         await abrirHojaCrear(p);
         await p.locator('#hoja-crear-docente .cuadro', { hasText: 'Juego' }).click();
+        await p.locator('#hoja-crear-docente .cuadro', { hasText: 'Para el aula' }).waitFor({ timeout: 5000 });
+        await p.locator('#hoja-crear-docente .cuadro', { hasText: 'Para cada niño' }).click();
         await p.waitForSelector('#hoja-crear-docente', { state: 'detached', timeout: 5000 });
         await p.waitForSelector('h1:has-text("Armar un juego")', { timeout: 10000 });
         comprobar(

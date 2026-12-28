@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Enlace } from '../../adultos/base';
 import { Icono } from '../../adultos/Icono';
-import { base } from '../../materiales/datos';
+import { rutaCartilla } from '../../cartillas';
 import { barajar, bingoItems, type Alcance, type Contexto, type Item } from './datos';
 import { tj } from './Escena';
 import { rutaDibujo } from '../../dibujoColor';
@@ -25,10 +25,16 @@ export function armarCartones(pool: Item[], n: number): Item[][] {
 }
 
 export function CartonesBingo({ ctx, alcance, menu }: { ctx: Contexto; alcance: Alcance; menu: string }) {
+  const raiz = rutaCartilla(ctx.cartilla);
   const [hojas, setHojas] = useState(2);
   const pool = useMemo(() => bingoItems(ctx, alcance), [ctx, alcance]);
   const cartones = useMemo(() => armarCartones(pool, hojas * 4), [pool, hojas]);
-  const nombre = alcance === 'tema' ? ctx.tema.nombre : `${ctx.materia} · ${ctx.pensum?.gradoNombre ?? ''} · periodo ${ctx.periodo ?? ''}`;
+  const nombre =
+    alcance === 'tema'
+      ? ctx.temas.length > 1
+        ? `${ctx.materia} · ${tj('nTemas', { n: ctx.temas.length })}`
+        : ctx.tema.nombre
+      : `${ctx.materia} · ${ctx.pensum?.gradoNombre ?? ''} · ${tj('bingo.periodo', { n: ctx.periodo ?? '' })}`;
   return (
     <div className="cartones">
       <header className="cartones__barra">
@@ -59,7 +65,7 @@ export function CartonesBingo({ ctx, alcance, menu }: { ctx: Contexto; alcance: 
                 <ul className="carton__rejilla">
                   {c.map((it) => (
                     <li key={it.clave}>
-                      <img src={rutaDibujo(base(), it.imagen)} alt="" />
+                      <img src={rutaDibujo(raiz, it.imagen)} alt="" />
                       <span>{it.texto}</span>
                     </li>
                   ))}

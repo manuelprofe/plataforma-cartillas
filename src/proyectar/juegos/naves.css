@@ -103,8 +103,44 @@ a.nv__acceso:hover {
 }
 .nv__materias {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+}
+.nv__paso-sub {
+  margin: 4px 0 0;
+  font: 700 clamp(15px, 2.2vh, 19px) / 1.2 var(--f-marca);
+  color: rgb(24 34 54 / 0.78);
+}
+.nv__grados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nv__grado-btn {
+  min-height: 48px;
+  min-width: 56px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  border: 2px solid rgb(24 34 54 / 0.2);
+  background: #fff;
+  color: #182236;
+  font: 700 clamp(16px, 2.2vh, 20px) / 1.15 var(--f-marca);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.nv__grado-btn[aria-pressed='true'] {
+  background: #182236;
+  border-color: #182236;
+  color: #fff;
+}
+.nv__resumen-directo {
+  margin: 0 auto;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  border: 1.5px solid rgb(255 255 255 / 0.35);
+  color: #fff;
+  text-align: center;
+  font: 600 clamp(18px, 2.8vh, 24px) / 1.25 var(--f-marca);
 }
 .nv__materia-btn {
   min-height: 60px;
@@ -329,8 +365,8 @@ a.nv__acceso:hover {
 }
 .nv__oir {
   flex: none;
-  width: clamp(48px, 6.8vh, 66px);
-  height: clamp(48px, 6.8vh, 66px);
+  width: max(clamp(48px, 6.8vh, 66px), calc(49px / var(--z, 1)));
+  height: max(clamp(48px, 6.8vh, 66px), calc(49px / var(--z, 1)));
   display: grid;
   place-items: center;
   border: 0;
@@ -367,7 +403,31 @@ a.nv__acceso:hover {
   justify-content: center;
   gap: clamp(8px, 1.4vw, 18px);
 }
-.nv__dibujos img {
+.nv__dibujos .jp__dibujos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 18px);
+}
+.nv__dibujos .jp__dib {
+  position: relative;
+  display: inline-flex;
+}
+.nv__dibujos .jp__dib--tachado::after {
+  content: '';
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 50%;
+  border-top: 5px solid #182236;
+  transform: rotate(-35deg);
+}
+.nv__dibujos .jp__corte {
+  width: clamp(16px, 2.2vw, 32px);
+}
+.nv__dibujos img,
+.nv__dibujos .jp__dib img {
   width: auto;
   height: clamp(54px, 9.4vh, 116px);
   object-fit: contain;
@@ -412,7 +472,7 @@ a.nv__acceso:hover {
 }
 .nv__opcion {
   position: relative;
-  min-height: clamp(60px, 9.4vh, 128px);
+  min-height: max(clamp(60px, 9.4vh, 128px), calc(49px / var(--z, 1)));
   padding: 10px 16px 10px clamp(54px, 6vw, 72px);
   border-radius: 18px;
   border: 2.5px solid rgb(24 34 54 / 0.22);
@@ -701,8 +761,9 @@ a.nv__acceso:hover {
   .nv__espacio { flex-basis: clamp(104px, 19vh, 160px); }
   .nv__pregunta { font-size: clamp(28px, 5vh, 46px); }
   .nv__frase { font-size: clamp(24px, 4.2vh, 38px); }
-  .nv__opcion { font-size: clamp(22px, 3.8vh, 36px); min-height: clamp(60px, 10vh, 96px); }
-  .nv__dibujos img { height: clamp(44px, 9vh, 84px); }
+  .nv__opcion { font-size: clamp(22px, 3.8vh, 36px); min-height: max(clamp(60px, 10vh, 96px), calc(49px / var(--z, 1))); }
+  .nv__dibujos img,
+  .nv__dibujos .jp__dib img { height: clamp(44px, 9vh, 84px); }
   .nv__tarjeta-pregunta--dato .nv__pregunta { font-size: clamp(24px, 4vh, 36px); }
   .nv__tarjeta-pregunta--dato .nv__frase { font-size: clamp(32px, 6vh, 54px); }
   .nv__barra { min-height: 58px; padding: 6px 12px; }
@@ -732,9 +793,10 @@ a.nv__acceso:hover {
   .nv__oir { width: 44px; height: 44px; border-radius: 12px; }
   .nv__pregunta { font-size: clamp(22px, 3.4vh, 30px); }
   .nv__frase { font-size: clamp(20px, 3vh, 28px); }
-  .nv__dibujos img { height: 52px; }
+  .nv__dibujos img,
+  .nv__dibujos .jp__dib img { height: 52px; }
   .nv__opciones { grid-template-columns: 1fr; gap: 8px; }
-  .nv__opcion { min-height: 50px; padding: 6px 12px 6px 50px; font-size: clamp(19px, 2.8vh, 26px); border-radius: 14px; }
+  .nv__opcion { min-height: max(50px, calc(49px / var(--z, 1))); padding: 6px 12px 6px 50px; font-size: clamp(19px, 2.8vh, 26px); border-radius: 14px; }
   .nv__opcion-marca { left: 10px; width: 30px; height: 30px; }
   .nv__opcion-dibujos img { height: 38px; }
   .nv__chulo { width: 28px; height: 28px; }
@@ -750,7 +812,7 @@ a.nv__acceso:hover {
   .nv__tarjeta-pregunta--dato .nv__frase { font-size: clamp(26px, 4vh, 34px); }
   .nv__mensaje { font-size: 18px; }
   .nv__mensaje-etiqueta { font-size: 14px; }
-  .nv__accion { min-height: 48px; min-width: 116px; padding: 0 16px; font-size: 17px; }
+  .nv__accion { min-height: 49px; min-width: 116px; padding: 0 16px; font-size: 17px; }
 }
 
 /* Celular en horizontal (844×390): mapa arriba, pregunta a la izquierda, equipos y botón a la derecha */

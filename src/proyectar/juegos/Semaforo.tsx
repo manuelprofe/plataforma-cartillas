@@ -1,7 +1,7 @@
 // Semáforo express: cinco preguntas del repaso, cada una con UNA respuesta propuesta (correcta o equivocada al azar).
 // El salón dice si es verdadero o falso y el docente toca el botón; cada botón lleva ícono y palabra, no solo color.
 import { useEffect, useMemo, useState } from 'react';
-import { base } from '../../materiales/datos';
+import { rutaCartilla } from '../../cartillas';
 import { detener } from '../../materiales/sonido';
 import { traerDibujos } from '../../repaso/datos';
 import { barajar, preguntasSemaforo, verdades, SEMAFORO_RONDAS, type Alcance, type Contexto, type PreguntaSemaforo, type Propuesta } from './datos';
@@ -33,35 +33,38 @@ const IconoFalso = () => (
   </svg>
 );
 
-function VerPropuesta({ propuesta }: { propuesta: Propuesta }) {
+function VerPropuesta({ propuesta, raiz }: { propuesta: Propuesta; raiz: string }) {
   return (
     <span className="jp__propuesta-valor">
-      {propuesta.dibujos?.map((d, i) => <img key={i} src={rutaDibujo(base(), d)} alt="" draggable={false} />)}
+      {propuesta.dibujos?.map((d, i) => <img key={i} src={rutaDibujo(raiz, d)} alt="" draggable={false} />)}
       {propuesta.texto && <strong>{propuesta.texto}</strong>}
     </span>
   );
 }
 
-export function Semaforo({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string }) {
+export function Semaforo({ ctx, alcance, marco, menu, etiquetaVolver }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string; etiquetaVolver?: string }) {
+  const raiz = rutaCartilla(ctx.cartilla);
   const [fase, setFase] = useState<'portada' | 'juego' | 'cierre'>('portada');
   const [partida, setPartida] = useState(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const rondas = useMemo(() => armarRondas(ctx, alcance), [ctx, alcance, partida]);
   const [n, setN] = useState(0);
   const [fallos, setFallos] = useState(0);
+  const [equivocado, setEquivocado] = useState<boolean | null>(null);
   const [acierto, setAcierto] = useState(false);
   const [aviso, setAviso] = useState('');
   const panel = useCabe<HTMLElement>(`${fase}/${partida}/${n}/${aviso}/${acierto}`);
   useEffect(() => detener, []);
   // Los dibujos se traen desde la portada: si el internet se cae a mitad del juego, no quedan huecos.
   useEffect(() => {
-    traerDibujos(preguntasSemaforo(ctx, alcance).flatMap((p) => [...p.dibujos, ...(p.correcta.dibujos ?? []), ...p.equivocadas.flatMap((o) => o.dibujos ?? [])]).map((d) => rutaDibujo(base(), d)));
-  }, [ctx, alcance]);
+    traerDibujos(preguntasSemaforo(ctx, alcance).flatMap((p) => [...p.dibujos, ...(p.correcta.dibujos ?? []), ...p.equivocadas.flatMap((o) => o.dibujos ?? [])]).map((d) => rutaDibujo(raiz, d)));
+  }, [ctx, alcance, raiz]);
 
   const ronda = rondas[n];
   const ultimo = n + 1 >= rondas.length;
   const limpiar = () => {
     setFallos(0);
+    setEquivocado(null);
     setAcierto(false);
     setAviso('');
   };
@@ -81,9 +84,16 @@ export function Semaforo({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance
     if (!ronda || acierto) return;
     if (dice === ronda.verdad) {
       setAcierto(true);
-      setAviso(ronda.verdad ? tj('semaforo.bienVerdad') : tj('semaforo.bienFalso'));
+      setAviso(
+        ronda.verdad
+          ? tj('semaforo.bienVerdad')
+          : ronda.p.correcta.texto
+            ? tj('semaforo.bienFalsoCon', { correcta: ronda.p.correcta.texto })
+            : tj('semaforo.bienFalso'),
+      );
       return;
     }
+    setEquivocado(dice);
     const f = fallos + 1;
     setFallos(f);
     if (f === 1) setAviso(ronda.p.pista);
@@ -102,9 +112,15 @@ export function Semaforo({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance
   });
 
   if (fase === 'portada') return <Telon {...marco}><Portada tipo="semaforo" alcance={alcance} ctx={ctx} alEmpezar={() => setFase('juego')} /></Telon>;
-  if (fase === 'cierre' || !ronda) return <Telon {...marco}><Cierre menu={menu} alRepetir={repetir} /></Telon>;
+  if (fase === 'cierre' || !ronda) return <Telon {...marco}><Cierre menu={menu} etiquetaVolver={etiquetaVolver} alRepetir={repetir} /></Telon>;
   const { p, propuesta } = ronda;
+  const revelarCorrecta = acierto && !ronda.verdad;
+  const propuestaVisible = revelarCorrecta ? p.correcta : propuesta;
   const [antes, ...resto] = (p.frase ?? '').split('___');
+  const siBien = acierto && ronda.verdad;
+  const noBien = acierto && !ronda.verdad;
+  const siProbado = !acierto && equivocado === true;
+  const noProbado = !acierto && equivocado === false;
   return (
     <Telon {...marco}>
       <main className="jp jp--aula jp--semaforo">
@@ -112,30 +128,40 @@ export function Semaforo({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance
           <p className="jp__contador">{tj('semaforo.ronda', { n: n + 1, total: rondas.length })}</p>
           <div className="jp__pregunta" key={`${partida}-${n}`}>
             <p className="jp__enunciado">{p.pregunta}</p>
-            <Dibujos lista={p.dibujos} tachados={p.tachados} corte={p.corte} />
+            <Dibujos lista={p.dibujos} tachados={p.tachados} corte={p.corte} cartilla={ctx.cartilla} />
             {p.completar ? (
               <p className="jp__frase">
                 {antes}
-                <mark className="jp__propuesta">{propuesta.texto}</mark>
+                <mark className={`jp__propuesta${revelarCorrecta ? ' jp__propuesta--bien' : ''}`}>{propuestaVisible.texto}</mark>
                 {resto.join('___')}
               </p>
             ) : (
               <>
                 {p.frase && <p className="jp__frase">{p.frase}</p>}
-                <p className="jp__propuesta-caja">
-                  <span className="jp__etiqueta">{tj('semaforo.propuesta')}</span>
-                  <VerPropuesta propuesta={propuesta} />
+                <p className={`jp__propuesta-caja${revelarCorrecta ? ' jp__propuesta-caja--bien' : ''}`}>
+                  <span className="jp__etiqueta">{revelarCorrecta ? tj('semaforo.era') : tj('semaforo.propuesta')}</span>
+                  <VerPropuesta propuesta={propuestaVisible} raiz={raiz} />
                 </p>
               </>
             )}
           </div>
           <p className="jp__pide">{tj('semaforo.pide')}</p>
           <div className="jp__fila jp__vf">
-            <button type="button" className="jp__vf-boton jp__vf-boton--si" onClick={() => responder(true)} aria-disabled={acierto}>
+            <button
+              type="button"
+              className={`jp__vf-boton jp__vf-boton--si${siBien ? ' jp__vf-boton--bien' : acierto ? ' jp__vf-boton--apagado' : siProbado ? ' jp__vf-boton--probado' : ''}`}
+              onClick={() => responder(true)}
+              disabled={acierto || (fallos >= 2 && siProbado)}
+            >
               <IconoVerdadero />
               {tj('semaforo.verdadero')}
             </button>
-            <button type="button" className="jp__vf-boton jp__vf-boton--no" onClick={() => responder(false)} aria-disabled={acierto}>
+            <button
+              type="button"
+              className={`jp__vf-boton jp__vf-boton--no${noBien ? ' jp__vf-boton--bien' : acierto ? ' jp__vf-boton--apagado' : noProbado ? ' jp__vf-boton--probado' : ''}`}
+              onClick={() => responder(false)}
+              disabled={acierto || (fallos >= 2 && noProbado)}
+            >
               <IconoFalso />
               {tj('semaforo.falso')}
             </button>

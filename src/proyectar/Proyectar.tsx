@@ -91,23 +91,42 @@ function Entrada() {
 
 function Proyectar() {
   const ruta = useRuta().replace(/\/+$/, '') || '/proyectar';
-  const [, , tema, material] = ruta.split('/');
+  const [, , seg1, seg2, seg3] = ruta.split('/');
   const cartilla = useCartillaMateriales();
   const catalogo = useCartillasProyectar();
+  const conCartillaEnRuta = Boolean(seg1 && seg2 && seg3 && esIdCartilla(seg1) && seg3.startsWith('juego-'));
+  const cartillaActiva = conCartillaEnRuta ? seg1 : cartilla;
 
-  // Permite abrir /proyectar?cartilla=<id> directamente desde Hoy u otro enlace.
+  // Permite abrir /proyectar?cartilla=<id> o /proyectar/<cartilla>/<tema>/juego-… directamente.
   useEffect(() => {
+    if (conCartillaEnRuta) {
+      elegirCartillaMateriales(seg1);
+      return;
+    }
     const pedida = new URLSearchParams(location.search).get('cartilla');
     if (esIdCartilla(pedida)) elegirCartillaMateriales(pedida);
-  }, [ruta]);
+  }, [ruta, conCartillaEnRuta, seg1]);
 
-  const actualCat = catalogo.find((c) => c.id === cartilla);
-  const etiqueta = actualCat ? nombreCartilla(actualCat) : etiquetaCartillaId(cartilla);
+  const actualCat = catalogo.find((c) => c.id === cartillaActiva);
+  const etiqueta = actualCat ? nombreCartilla(actualCat) : etiquetaCartillaId(cartillaActiva);
 
   useEffect(() => {
     document.title = `${etiqueta} · Proyectar · ${NOMBRE}`;
   }, [etiqueta]);
 
+  if (conCartillaEnRuta) {
+    return (
+      <JuegoProyectable
+        cartilla={cartillaActiva}
+        etiqueta={etiqueta}
+        tema={decodeURIComponent(seg2)}
+        id={decodeURIComponent(seg3)}
+        conCartillaEnRuta
+      />
+    );
+  }
+  const tema = seg1;
+  const material = seg2;
   if (tema === 'fin') return <Fin />;
   if (tema === 'carrera-naves') return <CarreraNaves />;
   if (!tema) return <Temas cartilla={cartilla} etiqueta={etiqueta} catalogo={catalogo} />;
@@ -314,17 +333,19 @@ function MenuTema({ cartilla, etiqueta, tema }: { cartilla: string; etiqueta: st
             <img src={`${base()}${indice.guia ?? 'personajes/goma-senalar.webp'}`} width="280" height="320" alt="" />
             <p>{tx('hoyAprendemos', { tema: e.nombre.toLowerCase() })}</p>
           </aside>
-          <div className="tarjetas">
-            {conRepaso && (
-              <Enlace ruta={`/proyectar/${encodeURIComponent(e.id)}/repaso`} className="tarjeta-t">
-                <span className="tarjeta-t__icono">
-                  <Icono nombre="juegos" />
-                </span>
-                <span className="tarjeta-t__titulo">{tx('repaso')}</span>
-                <span className="tarjeta-t__sub">{tx('repasoSub')}</span>
-              </Enlace>
-            )}
-            {tarjetas(e, indice)}
+          <div className="telon__secciones">
+            <div className="tarjetas">
+              {conRepaso && (
+                <Enlace ruta={`/proyectar/${encodeURIComponent(e.id)}/repaso`} className="tarjeta-t">
+                  <span className="tarjeta-t__icono">
+                    <Icono nombre="juegos" />
+                  </span>
+                  <span className="tarjeta-t__titulo">{tx('repaso')}</span>
+                  <span className="tarjeta-t__sub">{tx('repasoSub')}</span>
+                </Enlace>
+              )}
+              {tarjetas(e, indice)}
+            </div>
             <TarjetasJuegos cartilla={cartilla} tema={e.id} />
           </div>
         </main>

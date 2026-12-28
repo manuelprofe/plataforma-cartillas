@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Boton, Encabezado, Panel, Vacio } from '../adultos/base';
 import { Cargado, useCarga, useTitulo } from '../adultos/comun';
+import { RUTA_JUEGOS_AULA } from '../adultos/JuegosAula';
 import { rutaCartilla } from '../cartillas';
 import { navegar } from '../navegacion';
 import type { Cartilla } from '../tipos';
@@ -39,6 +40,17 @@ export function ArmarJuego({ id }: { id?: string }) {
   return (
     <>
       <Encabezado titulo={previo ? 'Cambiar mi juego' : 'Armar un juego'} meta="Elija la materia y el grado, el tipo de juego y las palabras" volver={VOLVER} />
+      {!previo && (
+        <section className="armar-juego__aula" aria-label="Juegos en el aula">
+          <div className="armar-juego__aula-texto">
+            <h2 className="h3">¿Quiere jugar con todo el salón?</h2>
+            <p className="sec">Abra cualquiera de los siete juegos listos para proyectar sin armarlos desde cero.</p>
+          </div>
+          <Boton variante="secundario" icono="proyectar" ruta={RUTA_JUEGOS_AULA}>
+            Juegos en el aula
+          </Boton>
+        </section>
+      )}
       <Cargado carga={sala}>
         {(cartillas) => (
           <div className="armar-juego">

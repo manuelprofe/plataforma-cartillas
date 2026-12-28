@@ -15,7 +15,9 @@ import {
   type ClaveMateria,
 } from '../adultos/base';
 import { Cargado, Confirmar, textoAccion, useCarga, useTitulo } from '../adultos/comun';
+import { alCerrarSesion } from '../adultos/cuenta';
 import { Icono } from '../adultos/Icono';
+import { PestanasJuegos } from '../adultos/JuegosAula';
 import { esIdCartilla, rutaCartilla } from '../cartillas';
 import { navegar } from '../navegacion';
 import { alCambiarJuegosPropios, borrarJuegoPropio, leerJuegosPropios, ponerJuegosPropios, type JuegoPropio } from './propios';
@@ -265,6 +267,24 @@ const LLAVE_RUTA = 'cuaderno.sala-ruta';
 const nombreGrado = (g: string) => (g === '0' ? 'Transición' : `${g}.°`);
 const materiaDeCartilla = (id: string) => CUATRO_MATERIAS.find((m) => id.startsWith(`${m.clave}-`))?.nombre;
 
+/** Guarda la cartilla activa para que la Sala abra en el mismo grado y materia elegidos en Preparar. */
+export function fijarCartillaSala(id: string) {
+  if (!esIdCartilla(id)) return;
+  try {
+    localStorage.setItem(LLAVE_RUTA, id);
+  } catch {
+    // Sin almacenamiento.
+  }
+}
+
+alCerrarSesion(() => {
+  try {
+    localStorage.removeItem(LLAVE_RUTA);
+  } catch {
+    // Nada que borrar.
+  }
+});
+
 /** La cartilla que pide el enlace (?materia=Inglés&grado=3); si no, la última que se vio en este aparato. */
 function cartillaInicial(): string | null {
   const q = new URLSearchParams(location.search);
@@ -347,13 +367,15 @@ export function Sala() {
   return (
     <div className="sala-pagina">
       <div className="sala-cabeza">
-        <Encabezado titulo="Sala de juegos" meta="Toque un tema para jugarlo con el salón o dejarlo de tarea." ilustracion="juegos" />
+        <Encabezado titulo="Sala de juegos" meta="Toque un tema para practicar de forma individual o dejarlo de tarea." ilustracion="juegos" />
         <div className="sala-cabeza__acciones">
           <Boton variante="primario" icono="crear" ruta={RUTA_ARMAR_JUEGO}>
             Armar un juego
           </Boton>
         </div>
       </div>
+
+      <PestanasJuegos activa="nino" />
 
       <JuegoListo propios={propios} />
 

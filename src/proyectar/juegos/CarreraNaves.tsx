@@ -4,14 +4,17 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { Drop, Leaf, Sun, type Icon } from '@phosphor-icons/react';
 import { Icono } from '../../adultos/Icono';
 import { activarAudio, estaSilenciado, obtenerContextoAudio } from '../../audio';
-import { rutaCartilla } from '../../cartillas';
+import { esIdCartilla, rutaCartilla } from '../../cartillas';
 import { rutaDibujo } from '../../dibujoColor';
 import { cargarEfecto, tocarEfecto, type NombreEfecto, type OpcionesEfecto } from '../../efectosReales';
 import { detener, sonar, sonarSeguido } from '../../materiales/sonido';
-import { temasRepaso } from '../../repaso/datos';
+import { MATERIAS, nombreCartilla, type EntradaCatalogo } from '../../pensum/datos';
+import { porIdiomas, temasRepaso } from '../../repaso/datos';
 import { useCabe } from '../../repaso/useCabe';
 import { Cargando, SinRed, Telon } from '../Telon';
-import { armarMazo, CARTILLAS_NAVES, type Mazo, type PreguntaNave } from './preguntasNaves';
+import { partirTemas } from './datos';
+import { Dibujos } from './Escena';
+import { armarMazo, cartillasConRepaso, type Mazo, type PreguntaNave } from './preguntasNaves';
 import TEXTOS from './textosNaves.json';
 import './naves.css';
 
@@ -41,12 +44,22 @@ const MARCAS: readonly { clave: 'sol' | 'hoja' | 'gota'; IconoMarca: Icon }[] = 
   { clave: 'gota', IconoMarca: Drop },
 ];
 
-const NOMBRE_MATERIA: Record<(typeof CARTILLAS_NAVES)[number], string> = {
-  'matematicas-3': 'Matemáticas',
-  'espanol-3': 'Español',
-};
+function etiquetaCartillaId(id: string): string {
+  const [mat, gradoStr] = id.split('-');
+  const materia =
+    mat === 'matematicas'
+      ? 'Matemáticas'
+      : mat === 'espanol'
+        ? 'Español'
+        : mat === 'ingles'
+          ? 'Inglés'
+          : mat === 'artistica'
+            ? 'Artística'
+            : mat;
+  const grado = gradoStr === '0' ? 'Transición' : gradoStr ? `${gradoStr}.°` : '';
+  return grado ? `${materia} · ${grado}` : materia;
+}
 
-type CartillaNave = (typeof CARTILLAS_NAVES)[number];
 type Momento = 'preparar' | 'jugar' | 'llegada';
 type FasePregunta = 'elegir' | 'ayuda1' | 'ayuda2' | 'respuesta' | 'volando';
 
@@ -164,10 +177,12 @@ function rutaPlanetasSvg(puntos: { x: number; y: number }[], vertical: boolean):
 }
 
 function decirPregunta(p: PreguntaNave): void {
-  const rutas = [`tts:es-CO:${p.pregunta}`];
-  if (p.frase) rutas.push(`tts:es-CO:${p.frase.replace('___', ', mmm, ')}`);
+  const idioma = p.idioma ?? 'es-CO';
+  const rutas = porIdiomas(p.pregunta, idioma).map(([txt, idm]) => `tts:${idm}:${txt}`);
+  if (p.oye) rutas.push(`tts:${idioma}:${p.oye}`);
+  if (p.frase && !p.mudaFrase) rutas.push(`tts:${idioma}:${p.frase.replace('___', ', mmm, ')}`);
   if (rutas.length === 1) sonar(rutas[0]);
-  else sonarSeguido(rutas);
+  else if (rutas.length > 1) sonarSeguido(rutas);
 }
 
 export function CarreraNaves() {
@@ -177,13 +192,26 @@ export function CarreraNaves() {
   const esPrueba =
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('prueba') === '1';
 
+  const inicioUrl = useMemo(() => {
+    if (typeof window === 'undefined') return { cartilla: null as string | null, temas: [] as string[], desdeAula: false };
+    const q = new URLSearchParams(window.location.search);
+    const c = q.get('cartilla');
+    const t = q.get('temas') ?? q.get('tema') ?? '';
+    const temas = partirTemas(t);
+    const desdeAula = q.get('desde') === 'aula' || document.referrer.includes('/docente/juegos/aula');
+    return { cartilla: esIdCartilla(c) ? c : null, temas, desdeAula };
+  }, []);
+
   // Estado de preparación
-  const [cartilla, setCartilla] = useState<CartillaNave>('matematicas-3');
+  const [cartillasDisp, setCartillasDisp] = useState<EntradaCatalogo[]>([]);
+  const [cargandoCartillas, setCargandoCartillas] = useState(true);
+  const [cartilla, setCartilla] = useState<string>(() => inicioUrl.cartilla ?? 'matematicas-3');
+  const [directoEquipos, setDirectoEquipos] = useState<boolean>(() => Boolean(inicioUrl.cartilla && inicioUrl.temas.length > 0));
   const [temas, setTemas] = useState<{ id: string; nombre: string }[]>([]);
   const [cargandoTemas, setCargandoTemas] = useState(true);
   const [errorTemas, setErrorTemas] = useState(false);
   const [intentoTemas, setIntentoTemas] = useState(0);
-  const [temaId, setTemaId] = useState<string | null>(null);
+  const [temaId, setTemaId] = useState<string | null>(() => (inicioUrl.cartilla && inicioUrl.temas.length > 0 ? inicioUrl.temas.join('+') : null));
   const [numEquipos, setNumEquipos] = useState<2 | 3 | 4>(4);
 
   // Estado del juego
@@ -232,6 +260,32 @@ export function CarreraNaves() {
   useEffect(() => {
     transicionRef.current = false;
   }, [fase, turnoId, momento]);
+
+  // Carga todas las cartillas que tienen repaso disponible.
+  useEffect(() => {
+    let vivo = true;
+    setCargandoCartillas(true);
+    cartillasConRepaso().then(
+      (lista) => {
+        if (!vivo) return;
+        setCartillasDisp(lista);
+        setCargandoCartillas(false);
+        if (lista.length > 0 && !inicioUrl.cartilla) {
+          setCartilla((actual) => {
+            if (lista.some((c) => c.id === actual)) return actual;
+            return lista.find((c) => c.id === 'matematicas-3')?.id ?? lista[0].id;
+          });
+        }
+      },
+      () => {
+        if (!vivo) return;
+        setCargandoCartillas(false);
+      },
+    );
+    return () => {
+      vivo = false;
+    };
+  }, [intentoTemas]);
 
   // Carga los temas con repaso de la cartilla elegida.
   useEffect(() => {
@@ -533,12 +587,52 @@ export function CarreraNaves() {
     [momento, pregunta, fase, despegar, revisar],
   );
 
-  const temaNombre = temas.find((t) => t.id === temaId)?.nombre;
-  const subTelon = momento === 'preparar' ? undefined : [NOMBRE_MATERIA[cartilla], temaNombre].filter(Boolean).join(' · ');
+  const cartillaCat = cartillasDisp.find((c) => c.id === cartilla);
+  const etiquetaCartilla = cartillaCat ? nombreCartilla(cartillaCat) : etiquetaCartillaId(cartilla);
+  const idsTemaElegidos = useMemo(() => (temaId ? partirTemas(temaId) : []), [temaId]);
+  const temaNombre = useMemo(() => {
+    if (idsTemaElegidos.length === 0) return undefined;
+    const nombres = idsTemaElegidos
+      .map((id) => temas.find((t) => t.id === id)?.nombre)
+      .filter((x): x is string => Boolean(x));
+    if (nombres.length === 0) {
+      return idsTemaElegidos.length > 1 ? TEXTOS.nTemas.replace('{n}', String(idsTemaElegidos.length)) : undefined;
+    }
+    if (nombres.length === 1) return nombres[0];
+    if (nombres.length === 2) return `${nombres[0]} + ${nombres[1]}`;
+    return TEXTOS.nTemas.replace('{n}', String(nombres.length));
+  }, [idsTemaElegidos, temas]);
+  const subTelon =
+    momento === 'preparar' && !directoEquipos
+      ? undefined
+      : [etiquetaCartilla, temaNombre].filter(Boolean).join(' · ');
   const marco = {
     titulo: TEXTOS.titulo,
     sub: subTelon,
-    atras: { ruta: '/proyectar', etiqueta: 'Elegir tema' },
+    atras: inicioUrl.desdeAula
+      ? { ruta: '/docente/juegos/aula', etiqueta: TEXTOS.volverAula }
+      : { ruta: '/proyectar', etiqueta: TEXTOS.elegirTema },
+  };
+
+  const materiasDisponibles = useMemo(
+    () => MATERIAS.filter((m) => cartillasDisp.some((c) => c.materia === m)),
+    [cartillasDisp],
+  );
+  const materiaActual = cartillaCat?.materia ?? materiasDisponibles[0] ?? 'Matemáticas';
+  const gradosDeMateria = useMemo(
+    () => cartillasDisp.filter((c) => c.materia === materiaActual).sort((a, b) => a.grado - b.grado),
+    [cartillasDisp, materiaActual],
+  );
+
+  const elegirMateria = (m: string) => {
+    const gradoActual = cartillaCat?.grado;
+    const exacta = gradoActual !== undefined ? cartillasDisp.find((c) => c.materia === m && c.grado === gradoActual) : undefined;
+    const primera = cartillasDisp.find((c) => c.materia === m);
+    const destino = exacta ?? primera;
+    if (destino && destino.id !== cartilla) {
+      setCartilla(destino.id);
+      setTemaId(null);
+    }
   };
 
   const puntosPlanetas = useMemo(
@@ -579,54 +673,86 @@ export function CarreraNaves() {
           <div className="nv__prep-caja">
             <p className="nv__prep-lead">{TEXTOS.para}</p>
 
-            <section className="nv__paso" aria-labelledby="nv-paso-materia">
-              <h2 id="nv-paso-materia" className="nv__paso-tit">
-                {TEXTOS.materia}
-              </h2>
-              <div className="nv__materias" role="group" aria-label={TEXTOS.materia}>
-                {CARTILLAS_NAVES.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    className="nv__materia-btn"
-                    aria-pressed={cartilla === c}
-                    onClick={() => {
-                      if (cartilla !== c) {
-                        setCartilla(c);
-                        setTemaId(null);
-                      }
-                    }}
-                  >
-                    {NOMBRE_MATERIA[c]} · 3.°
-                  </button>
-                ))}
-              </div>
-            </section>
+            {directoEquipos ? (
+              <p className="nv__resumen-directo">{[etiquetaCartilla, temaNombre].filter(Boolean).join(' · ')}</p>
+            ) : (
+              <>
+                <section className="nv__paso" aria-labelledby="nv-paso-materia">
+                  <h2 id="nv-paso-materia" className="nv__paso-tit">
+                    {TEXTOS.materia}
+                  </h2>
+                  {cargandoCartillas && cartillasDisp.length === 0 ? (
+                    <p role="status" aria-busy="true">
+                      Cargando…
+                    </p>
+                  ) : (
+                    <>
+                      <div className="nv__materias" role="group" aria-label={TEXTOS.materia}>
+                        {materiasDisponibles.map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            className="nv__materia-btn"
+                            aria-pressed={materiaActual === m}
+                            onClick={() => elegirMateria(m)}
+                          >
+                            {m}
+                          </button>
+                        ))}
+                      </div>
+                      {gradosDeMateria.length > 0 && (
+                        <>
+                          <h3 className="nv__paso-sub">{TEXTOS.grado}</h3>
+                          <div className="nv__grados" role="group" aria-label={TEXTOS.grado}>
+                            {gradosDeMateria.map((c) => (
+                              <button
+                                key={c.id}
+                                type="button"
+                                className="nv__grado-btn"
+                                aria-pressed={cartilla === c.id}
+                                onClick={() => {
+                                  if (cartilla !== c.id) {
+                                    setCartilla(c.id);
+                                    setTemaId(null);
+                                  }
+                                }}
+                              >
+                                {c.gradoNombre}
+                              </button>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </>
+                  )}
+                </section>
 
-            <section className="nv__paso" aria-labelledby="nv-paso-tema">
-              <h2 id="nv-paso-tema" className="nv__paso-tit">
-                {TEXTOS.tema}
-              </h2>
-              {cargandoTemas ? (
-                <p role="status" aria-busy="true">
-                  Cargando…
-                </p>
-              ) : (
-                <div className="nv__temas" role="group" aria-label={TEXTOS.tema}>
-                  {temas.map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      className="nv__tema-btn"
-                      aria-pressed={temaId === t.id}
-                      onClick={() => setTemaId(t.id)}
-                    >
-                      {t.nombre}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </section>
+                <section className="nv__paso" aria-labelledby="nv-paso-tema">
+                  <h2 id="nv-paso-tema" className="nv__paso-tit">
+                    {TEXTOS.tema}
+                  </h2>
+                  {cargandoTemas ? (
+                    <p role="status" aria-busy="true">
+                      Cargando…
+                    </p>
+                  ) : (
+                    <div className="nv__temas" role="group" aria-label={TEXTOS.tema}>
+                      {temas.map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          className="nv__tema-btn"
+                          aria-pressed={temaId === t.id}
+                          onClick={() => setTemaId(t.id)}
+                        >
+                          {t.nombre}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
 
             <section className="nv__paso" aria-labelledby="nv-paso-equipos">
               <h2 id="nv-paso-equipos" className="nv__paso-tit">
@@ -656,7 +782,7 @@ export function CarreraNaves() {
               <button
                 type="button"
                 className="nv__btn-volar"
-                disabled={!temaId || cargandoTemas}
+                disabled={!temaId || (!directoEquipos && cargandoTemas)}
                 onClick={() => void iniciarCarrera()}
               >
                 {TEXTOS.volar}
@@ -710,6 +836,8 @@ export function CarreraNaves() {
               onClick={() => {
                 limpiarVuelo();
                 detener();
+                setTemaId(partirTemas(temaId ?? '')[0] ?? null);
+                setDirectoEquipos(false);
                 setMomento('preparar');
               }}
             >
@@ -809,9 +937,12 @@ export function CarreraNaves() {
                 <div className="nv__dato">
                   {pregunta.dibujos.length > 0 && (
                     <div className="nv__dibujos">
-                      {pregunta.dibujos.map((d, k) => (
-                        <img key={`${k}-${d}`} src={rutaDibujo(baseCartilla, d)} alt="" width="116" height="116" />
-                      ))}
+                      <Dibujos
+                        lista={pregunta.dibujos}
+                        tachados={pregunta.tachados}
+                        corte={pregunta.corte}
+                        cartilla={cartilla}
+                      />
                     </div>
                   )}
 
@@ -849,7 +980,7 @@ export function CarreraNaves() {
                       aria-label={`${TEXTOS.marcas[idx]}: ${op.texto ?? op.voz}`}
                       onClick={() => {
                         activarAudio();
-                        if (op.voz) sonar(`tts:es-CO:${op.voz}`);
+                        if (op.voz) sonar(`tts:${pregunta.idioma ?? 'es-CO'}:${op.voz}`);
                       }}
                     >
                       <span className={`nv__opcion-marca nv__opcion-marca--${clave}`} aria-hidden="true">

@@ -244,6 +244,30 @@
 }
 
 /* Armador de juegos (ArmarJuego.tsx) */
+.armar-juego__aula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border-radius: var(--r-tarjeta);
+  border: 1px solid var(--a-tarjeta-borde);
+  background: var(--a-superficie);
+  box-shadow: var(--a-tarjeta-sombra);
+}
+.armar-juego__aula-texto {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.armar-juego__aula .boton {
+  flex: none;
+  min-height: 48px;
+  max-width: 100%;
+}
 .armar-juego { display: flex; flex-direction: column; gap: var(--e-5); }
 .armar-juego__tipos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .armar-juego__grupo + .armar-juego__grupo { margin-top: var(--e-3); }

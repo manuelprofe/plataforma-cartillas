@@ -1,6 +1,6 @@
 // Ruleta de retos: gira y toca un reto del salón (de las estrategias de la biblioteca) con una palabra del tema.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { base } from '../../materiales/datos';
+import { rutaCartilla } from '../../cartillas';
 import { sonar, detener } from '../../materiales/sonido';
 import { barajar, retosPara, type Alcance, type Contexto, type Item, type Reto } from './datos';
 import { Cierre, Portada, tj } from './Escena';
@@ -12,7 +12,8 @@ const COLORES = ['#e4572e', '#f2a541', '#4aa96c', '#2f7fc1', '#8a5bb3', '#d94f8a
 const RETOS_POR_PARTIDA = 6;
 const sinMovimiento = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-export function Ruleta({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string }) {
+export function Ruleta({ ctx, alcance, marco, menu, etiquetaVolver }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string; etiquetaVolver?: string }) {
+  const raiz = rutaCartilla(ctx.cartilla);
   const retos = useMemo(() => retosPara(ctx).slice(0, 8), [ctx]);
   const palabras = ctx.items[alcance];
   const [fase, setFase] = useState<'portada' | 'juego' | 'cierre'>('portada');
@@ -56,7 +57,7 @@ export function Ruleta({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: 
   };
 
   if (fase === 'portada') return <Telon {...marco}><Portada tipo="ruleta" alcance={alcance} ctx={ctx} alEmpezar={() => setFase('juego')} /></Telon>;
-  if (fase === 'cierre') return <Telon {...marco}><Cierre menu={menu} alRepetir={() => { setN(0); setRes(null); setT(null); setFase('juego'); }} /></Telon>;
+  if (fase === 'cierre') return <Telon {...marco}><Cierre menu={menu} etiquetaVolver={etiquetaVolver} alRepetir={() => { usadas.current = []; setN(0); setRes(null); setT(null); setFase('juego'); }} /></Telon>;
 
   const sector = 360 / retos.length;
   const r = 200;
@@ -88,7 +89,7 @@ export function Ruleta({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: 
           {res ? (
             <div className="jp__reto" key={n}>
               <button type="button" className="jp__palabra" onClick={() => sonar(res.item.audio)} aria-label={`${tj('ruleta.palabra')}: ${res.item.texto}`}>
-                <img src={rutaDibujo(base(), res.item.imagen)} alt="" width="200" height="200" />
+                <img src={rutaDibujo(raiz, res.item.imagen)} alt="" width="200" height="200" />
                 <strong>{res.item.texto}</strong>
                 {res.item.es && <small>{res.item.es}</small>}
               </button>

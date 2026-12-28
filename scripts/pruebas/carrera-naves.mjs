@@ -58,7 +58,7 @@ try {
   await p.goto(url('/proyectar'));
   await p.waitForSelector('a.nv__acceso', { timeout: 15000 });
   const enlaceNaves = p.locator('a.nv__acceso');
-  comprobar((await enlaceNaves.innerText()).includes('Carrera de naves'), 'entrada: tarjeta de Carrera de naves en /proyectar');
+  comprobar((await enlaceNaves.innerText()).includes('Naves por equipos'), 'entrada: tarjeta de Naves por equipos en /proyectar');
   await enlaceNaves.click();
   await p.waitForURL('**/proyectar/carrera-naves');
   await p.waitForSelector('.nv__tema-btn');

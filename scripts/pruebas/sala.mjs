@@ -36,7 +36,8 @@ try {
   await p.goto(url('/docente'));
   await p.locator('main a[href="/docente/preparar"]').first().click(); // En celular, Hoy lleva por sus cuadros grandes, sin barra abajo.
   await p.waitForSelector('h1:has-text("Preparar")');
-  await p.locator('main a[href="/docente/juegos"]').click();
+  await p.locator('main .cuadro', { hasText: 'Juegos' }).click();
+  await p.waitForFunction(() => location.pathname === '/docente/juegos');
   await p.waitForSelector('.ruta__tema');
   // Los grupos del docente llegan un momento después que la ruta: se espera a que marque su grado.
   await p.waitForFunction(() => [...document.querySelectorAll('.ruta-filtros [aria-pressed="true"]')].map((b) => b.innerText).join() === 'Inglés,3.°', null, { timeout: 5000 }).catch(() => {});

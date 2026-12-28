@@ -46,9 +46,11 @@ export interface Contexto {
   grado: number;
   indice: Indice;
   tema: EntradaTema;
+  /** Temas elegidos (uno solo o varios unidos con `+`). */
+  temas: EntradaTema[];
   periodo?: number;
   temasPeriodo: EntradaTema[];
-  /** Palabras del tema y de todo el periodo (sin repetir). */
+  /** Palabras del tema (o temas elegidos) y de todo el periodo (sin repetir). */
   items: Record<Alcance, Item[]>;
   preguntas: Record<Alcance, Pregunta[]>;
   docs: Map<string, TemaDoc>;
@@ -58,6 +60,11 @@ export interface Contexto {
   repasos: Map<string, Repaso>;
   pensum?: Pensum;
   estrategias: Estrategia[];
+}
+
+/** Separa un identificador de tema simple (`a`) o compuesto (`a+b`) en ids únicos. */
+export function partirTemas(temaParam: string): string[] {
+  return [...new Set(temaParam.split(/[+\s]+/).map((s) => s.trim()).filter(Boolean))];
 }
 
 const MATERIAS: Record<string, string> = { matematicas: 'Matemáticas', espanol: 'Español', ingles: 'Inglés', artistica: 'Artística' };
@@ -144,14 +151,27 @@ export function cargarContexto(cartilla: string, temaId: string): Promise<Contex
 
 async function construir(cartilla: string, temaId: string): Promise<Contexto | null> {
   const [indice, pensum, estr] = await Promise.all([cargarIndice(cartilla), cargarPensum(cartilla).catch(() => undefined), cargarEstrategias()]);
-  const tema = indice.temas.find((t) => t.id === temaId);
-  if (!tema) return null;
-  const periodoDe = (t: EntradaTema) => pensum?.unidades.find((u) => u.id === t.unidad)?.periodo['4'];
-  const periodo = periodoDe(tema);
-  const temasPeriodo = periodo === undefined ? [tema] : indice.temas.filter((t) => periodoDe(t) === periodo && t.archivo);
+  const ids = partirTemas(temaId);
+  const seleccionados = ids
+    .map((id) => indice.temas.find((t) => t.id === id))
+    .filter((t): t is EntradaTema => Boolean(t));
+  if (seleccionados.length === 0) return null;
+  const tema = seleccionados[0];
+  const periodoDe = (t: EntradaTema): number | undefined => {
+    if (!pensum) return undefined;
+    const encontrado = t.unidad ? pensum.unidades.find((u) => u.id === t.unidad)?.periodo['4'] : undefined;
+    return encontrado ?? (t.archivo ? 1 : undefined);
+  };
+  const periodo = seleccionados.map(periodoDe).find((p) => p !== undefined);
+  const temasPeriodo = periodo === undefined ? seleccionados : indice.temas.filter((t) => periodoDe(t) === periodo && t.archivo);
   const docs = new Map<string, TemaDoc>();
   const repasos = new Map<string, Repaso>();
-  const aCargar = (temasPeriodo.some((t) => t.id === tema.id) ? temasPeriodo : [tema, ...temasPeriodo]).filter((t) => t.archivo);
+  const vistosCargar = new Set<string>();
+  const aCargar = [...seleccionados, ...temasPeriodo].filter((t) => {
+    if (!t.archivo || vistosCargar.has(t.id)) return false;
+    vistosCargar.add(t.id);
+    return true;
+  });
   await Promise.all([
     ...aCargar.map(async (t) => {
       docs.set(t.id, await cargarTema(t, cartilla));
@@ -181,8 +201,9 @@ async function construir(cartilla: string, temaId: string): Promise<Contexto | n
       }),
     );
   }
-  const delTema = docs.get(tema.id);
+  const deSeleccionados = seleccionados.map((t) => docs.get(t.id)).filter((d): d is TemaDoc => Boolean(d));
   const deTodos = temasPeriodo.map((t) => docs.get(t.id)).filter((d): d is TemaDoc => Boolean(d));
+  const clavePregunta = (p: Pregunta) => `${p.audio}|${p.opciones.map((o) => minuscula(o.palabra)).join(',')}`;
   const mat = cartilla.split('-')[0];
   return {
     cartilla,
@@ -190,13 +211,17 @@ async function construir(cartilla: string, temaId: string): Promise<Contexto | n
     grado: gradoDe(cartilla),
     indice,
     tema,
+    temas: seleccionados,
     periodo,
     temasPeriodo,
     items: {
-      tema: delTema ? sinRepetir(itemsDe(delTema), (i) => i.texto.toLowerCase()) : [],
+      tema: sinRepetir(deSeleccionados.flatMap(itemsDe), (i) => i.texto.toLowerCase()),
       periodo: sinRepetir(deTodos.flatMap(itemsDe), (i) => i.texto.toLowerCase()),
     },
-    preguntas: { tema: delTema ? preguntasDe(delTema) : [], periodo: deTodos.flatMap(preguntasDe) },
+    preguntas: {
+      tema: sinRepetir(deSeleccionados.flatMap(preguntasDe), clavePregunta),
+      periodo: sinRepetir(deTodos.flatMap(preguntasDe), clavePregunta),
+    },
     docs,
     otrosDocs,
     repasos,
@@ -221,8 +246,8 @@ export function useContexto(cartilla: string, tema: string) {
   return (estado.clave === `${cartilla}/${tema}` ? estado : {}) as { ctx?: Contexto | null; error?: boolean };
 }
 
-/** Se queda con las palabras de dibujo propio (sin dos palabras con el mismo dibujo, que confundirían una pareja). */
-export const conDibujoUnico = (items: Item[]) => sinRepetir(items, (i) => i.imagen);
+/** Se queda con las palabras de dibujo propio (sin dos palabras con el mismo dibujo visible, que confundirían una pareja). */
+export const conDibujoUnico = (items: Item[]) => conDibujoRealUnico(items);
 
 export const barajar = <T,>(lista: T[]): T[] => {
   const a = [...lista];
@@ -253,28 +278,63 @@ function alcanceCon(ctx: Contexto, hay: (a: Alcance) => boolean): Alcance | null
   return null;
 }
 
-export function bingoItems(ctx: Contexto, a: Alcance) {
-  return ctx.items[a].slice(0, BINGO_MAX);
+export function bingoItems(ctx: Contexto, a: Alcance): Item[] {
+  const unicos = conDibujoRealUnico(ctx.items[a]);
+  if (unicos.length <= BINGO_MAX) return unicos;
+  const porTema = new Map<string, Item[]>();
+  for (const it of unicos) {
+    const lista = porTema.get(it.tema) ?? [];
+    lista.push(it);
+    porTema.set(it.tema, lista);
+  }
+  const colas = [...porTema.values()];
+  if (colas.length <= 1) return unicos.slice(0, BINGO_MAX);
+  const res: Item[] = [];
+  let idx = 0;
+  while (res.length < BINGO_MAX) {
+    let agrego = false;
+    for (const cola of colas) {
+      if (idx < cola.length) {
+        res.push(cola[idx]);
+        agrego = true;
+        if (res.length >= BINGO_MAX) break;
+      }
+    }
+    if (!agrego) break;
+    idx++;
+  }
+  return res;
 }
 export function memoriaItems(ctx: Contexto, a: Alcance) {
   return conDibujoUnico(ctx.items[a]);
 }
 
+/** Comprueba si el contexto tiene material suficiente para un juego y alcance dados. */
+export function tieneMaterial(ctx: Contexto, tipo: Exclude<TipoJuego, 'carrera'>, a: Alcance): boolean {
+  switch (tipo) {
+    case 'ruleta':
+      return ctx.items[a].length >= 3 && retosPara(ctx).length >= 3;
+    case 'bingo':
+      return bingoItems(ctx, a).length >= BINGO_MIN;
+    case 'memoria':
+      return memoriaItems(ctx, a).length >= MEMORIA_MIN;
+    case 'secuencia':
+      return secuencias(ctx, a).length > 0;
+    case 'intruso':
+      return gruposIntruso(ctx, a).length > 0;
+    case 'semaforo':
+      return preguntasSemaforo(ctx, a).length >= SEMAFORO_RONDAS;
+  }
+}
+
 /** Los juegos que este tema sí da para ofrecer. Sin material seguro, no se ofrece. */
 export function ofertas(ctx: Contexto): Oferta[] {
+  const orden: Exclude<TipoJuego, 'carrera'>[] = ['ruleta', 'bingo', 'memoria', 'secuencia', 'intruso', 'semaforo'];
   const res: Oferta[] = [];
-  const r = alcanceCon(ctx, (a) => ctx.items[a].length >= 3 && retosPara(ctx).length >= 3);
-  if (r) res.push({ tipo: 'ruleta', alcance: r });
-  const b = alcanceCon(ctx, (a) => bingoItems(ctx, a).length >= BINGO_MIN);
-  if (b) res.push({ tipo: 'bingo', alcance: b });
-  const m = alcanceCon(ctx, (a) => memoriaItems(ctx, a).length >= MEMORIA_MIN);
-  if (m) res.push({ tipo: 'memoria', alcance: m });
-  const q = alcanceCon(ctx, (a) => secuencias(ctx, a).length > 0);
-  if (q) res.push({ tipo: 'secuencia', alcance: q });
-  const i = alcanceCon(ctx, (a) => gruposIntruso(ctx, a).length > 0);
-  if (i) res.push({ tipo: 'intruso', alcance: i });
-  const s = alcanceCon(ctx, (a) => preguntasSemaforo(ctx, a).length >= SEMAFORO_RONDAS);
-  if (s) res.push({ tipo: 'semaforo', alcance: s });
+  for (const tipo of orden) {
+    const a = alcanceCon(ctx, (alc) => tieneMaterial(ctx, tipo, alc));
+    if (a) res.push({ tipo, alcance: a });
+  }
   return res;
 }
 
@@ -284,9 +344,10 @@ export const INTRUSO_RONDAS = 5;
 export const SEMAFORO_RONDAS = 5;
 export const SECUENCIA_RONDAS = 5;
 
-/** Temas que entran en el alcance: el tema solo, o todos los del periodo. */
-const idsDe = (ctx: Contexto, a: Alcance) => (a === 'tema' ? [ctx.tema.id] : ctx.temasPeriodo.map((t) => t.id));
-const ejerciciosDe = (ctx: Contexto, a: Alcance) => idsDe(ctx, a).flatMap((id) => ctx.repasos.get(id)?.ejercicios ?? []);
+/** Temas que entran en el alcance: los elegidos, o todos los del periodo. */
+const idsDe = (ctx: Contexto, a: Alcance) => (a === 'tema' ? ctx.temas.map((t) => t.id) : ctx.temasPeriodo.map((t) => t.id));
+const ejerciciosDe = (ctx: Contexto, a: Alcance) =>
+  idsDe(ctx, a).flatMap((id) => (ctx.repasos.get(id)?.ejercicios ?? []).map((e) => ({ ...e, id: `${id}/${e.id}` })));
 
 export const nombreTema = (ctx: Contexto, id: string) => ctx.indice.temas.find((t) => t.id === id)?.nombre ?? id;
 
@@ -339,16 +400,19 @@ const claveOpcion = (o: OpcionRepaso) => `${minuscula(o.texto ?? '')}|${(o.dibuj
 const mostrable = (o: OpcionRepaso) => Boolean(o.texto?.trim() || o.dibujos?.length);
 
 /** Preguntas de escoger que comparan las opciones ocultas entre sí (sin conjunto de referencia en la pregunta). */
-function esComparativaSinReferencia(pregunta: string, frase?: string, dibujos?: string[]): boolean {
-  if (frase?.trim() || dibujos?.length) return false;
+function esComparativaSinReferencia(pregunta: string, frase?: string): boolean {
+  // Si la frase muestra explícitamente el conjunto completo (p. ej. "12, 45, 23"), sí hay referencia visible.
+  if (frase && /[,;·]/.test(frase)) return false;
   const p = minuscula(pregunta);
-  // Con referencia explícita («mayor que 16», «más de 3 lados», «más grande que…»), sí se puede juzgar con una sola opción.
+  // Con referencia explícita («mayor que 16», «más de 3 lados», «más grande que…», «antes de…», «después de…»), sí se puede juzgar con una sola opción.
   if (/\b(?:mayor|menor|más|mas|menos)\s+(?:de\s+\d|que\b)/.test(p)) return false;
   if (/\b(?:más|mas|menos)\s+[a-záéíóúüñ]+\s+que\b/.test(p)) return false;
+  if (/\b(?:antes|después|despues)\s+de(?:l)?\b/.test(p)) return false;
   return (
-    /\b(?:el|la|los|las)\s+(?:mayor|menor|más|mas|menos)\b/.test(p) ||
+    /\b(?:el|la|los|las)\s+(?:mayor|menor|más|mas|menos|primer[oa]?|últim[oa]|ultim[oa])\b/.test(p) ||
     /\b(?:es|son|está|esta|están|estan)\s+(?:mayor|menor|mayores|menores|más|mas|menos)\b/.test(p) ||
     /\b(?:hay|tiene|tienen|pesa|pesan|mide|miden|dura|duran|vale|valen|cuesta|cuestan)\s+(?:más|mas|menos)\b/.test(p) ||
+    /\b(?:va|viene|ocurre|pasa|sucede|sigue|queda)\s+(?:primero|primera|antes|después|despues|al\s+final|últim[oa]|ultim[oa])\b/.test(p) ||
     /\b(?:mayor|menor)\s+de\s+tod[ao]s\b/.test(p) ||
     /\bde\s+est[ao]s\b.*\b(?:más|mas|menos|mayor|menor)\b/.test(p)
   );
@@ -361,7 +425,7 @@ export function preguntasSemaforo(ctx: Contexto, a: Alcance): PreguntaSemaforo[]
     if (e.tipo !== 'escoger' && e.tipo !== 'completar') continue;
     // Lo que solo se oye, lo que compara tamaños o lo que compara opciones ocultas no se entiende con una sola a la vista.
     if (e.oye || e.opciones.some((o) => o.tam)) continue;
-    if (e.tipo === 'escoger' && esComparativaSinReferencia(e.pregunta, e.frase, e.dibujos)) continue;
+    if (e.tipo === 'escoger' && esComparativaSinReferencia(e.pregunta, e.frase)) continue;
     const completar = e.tipo === 'completar';
     const buena = e.opciones[e.correcta];
     if (!buena || !mostrable(buena) || (completar && (!buena.texto?.trim() || !e.frase?.includes('___')))) continue;
@@ -420,17 +484,30 @@ export function proximoHueco(piezas: PiezaSecuencia[], desde: number): number {
   return -1;
 }
 
+const CONECTOR_COORD = /^(?:y|e|o|u|con|and|or|with)$/i;
+
+/** Oraciones o listas de 5+ piezas con conector coordinante y sin modelo entre comillas pueden tener dos opciones válidas en un hueco intermedio. */
+function esCoordinadaAmbigua(pregunta: string, piezas: PiezaSecuencia[], junto: boolean): boolean {
+  if (junto || piezas.length < 5 || pregunta.includes('«')) return false;
+  for (let c = 2; c <= piezas.length - 2; c++) {
+    const txt = piezas[c].texto?.trim();
+    if (txt && CONECTOR_COORD.test(txt) && piezas[c - 1].texto && piezas[c + 1].texto) return true;
+  }
+  return false;
+}
+
 /** Ejercicios `ordenar` de 4 piezas o más que dan al menos un hueco con tres opciones distintas. */
 export function secuencias(ctx: Contexto, a: Alcance): Secuencia[] {
   const res: Secuencia[] = [];
   for (const e of ejerciciosDe(ctx, a)) {
-    if (e.tipo !== 'ordenar' || e.piezas.length < 4) continue;
+    if (e.tipo !== 'ordenar' || e.oye || e.piezas.length < 4) continue;
     const piezas = e.piezas.map((p, i): PiezaSecuencia => {
       const cara = e.caras?.[i];
       const texto = cara?.texto ?? (cara?.dibujo ? undefined : p);
       const dibujo = cara?.dibujo;
       return { clave: texto ? `t:${minuscula(texto)}` : `d:${dibujo ? dibujoReal(dibujo) : p}`, texto, dibujo };
     });
+    if (esCoordinadaAmbigua(e.pregunta, piezas, Boolean(e.junto))) continue;
     if (proximoHueco(piezas, 1) < 0) continue;
     res.push({ id: e.id, pregunta: e.pregunta, dibujos: e.dibujos ?? [], junto: Boolean(e.junto), piezas, pista: e.pista, pista2: e.pista2, explica: e.explica });
   }

@@ -7,6 +7,7 @@ import { alCerrarSesion } from './cuenta';
 import { cartillaDeGrupo, type GrupoDoc } from './docente';
 
 const LLAVE = 'pc_docente_grupo_elegido_v1';
+const LLAVE_JUEGOS_AULA = 'pc_docente_juegos_aula_v1';
 let elegido: string | null = (() => {
   try {
     return sessionStorage.getItem(LLAVE);
@@ -15,6 +16,14 @@ let elegido: string | null = (() => {
   }
 })();
 const oyentes = new Set<() => void>();
+
+function olvidarJuegosAula() {
+  try {
+    localStorage.removeItem(LLAVE_JUEGOS_AULA);
+  } catch {
+    // Sin almacenamiento.
+  }
+}
 
 function fijar(id: string | null) {
   elegido = id;
@@ -27,10 +36,14 @@ function fijar(id: string | null) {
   oyentes.forEach((f) => f());
 }
 
-alCerrarSesion(() => fijar(null));
+alCerrarSesion(() => {
+  fijar(null);
+  olvidarJuegosAula();
+});
 
 /** Cambia de grupo y deja a la mano los temas de su cartilla. */
 export function elegirGrupo(g: GrupoDoc) {
+  olvidarJuegosAula();
   fijar(g.id);
   usarCartilla(cartillaDeGrupo(g));
 }

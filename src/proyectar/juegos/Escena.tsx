@@ -1,8 +1,9 @@
 // Piezas comunes de los juegos para proyectar: portada, cierre y firma de marca. La firma va pequeña en una esquina
 // de la portada y del cierre, nunca durante la partida y sin tapar botones ni contenido.
-import { Fragment, useEffect, useRef, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Enlace } from '../../adultos/base';
 import { Icono } from '../../adultos/Icono';
+import { rutaCartilla } from '../../cartillas';
 import { base } from '../../materiales/datos';
 import { rutaDibujo } from '../../dibujoColor';
 import TEXTOS from './textos.json';
@@ -15,7 +16,12 @@ export const Firma = () => <img className="jp__firma" src="/marca/firma/firma-co
 
 export const portadaDe = (tipo: TipoJuego) => `/marca/juegos/portadas/${tipo}.webp`;
 
-export const textoAlcance = (a: Alcance, ctx: Contexto) => (a === 'tema' ? tj('alcance.tema') : tj('alcance.periodo', { n: ctx.periodo ?? '' }));
+export const textoAlcance = (a: Alcance, ctx: Contexto) =>
+  a === 'tema'
+    ? ctx.temas.length > 1
+      ? tj('alcance.temas', { n: ctx.temas.length })
+      : tj('alcance.tema')
+    : tj('alcance.periodo', { n: ctx.periodo ?? '' });
 
 export function Portada({ tipo, alcance, ctx, alEmpezar, extra }: { tipo: TipoJuego; alcance: Alcance; ctx: Contexto; alEmpezar: () => void; extra?: ReactNode }) {
   return (
@@ -60,18 +66,38 @@ export function useAtajos(activo: boolean, alTecla: (e: KeyboardEvent) => void) 
 /** Botones de la partida (Intruso, Semáforo, Secuencia): seguir y repetir el juego. Al acertar, el foco va a seguir. */
 export function Mando({ listo, ultimo, alSeguir, alRepetir }: { listo: boolean; ultimo: boolean; alSeguir: () => void; alRepetir: () => void }) {
   const seguir = useRef<HTMLButtonElement>(null);
+  const [confirmar, setConfirmar] = useState(false);
   useEffect(() => {
+    setConfirmar(false);
     if (listo) seguir.current?.focus();
-  }, [listo]);
+  }, [listo, ultimo]);
   return (
     <div className="jp__fila jp__mando">
-      <button ref={seguir} type="button" className="jp__grande" onClick={alSeguir}>
+      <button ref={seguir} type="button" className="jp__grande" onClick={alSeguir} disabled={!listo}>
         {ultimo ? tj('aula.terminar') : tj('aula.seguir')}
       </button>
-      <button type="button" className="jp__medio" onClick={alRepetir}>
-        <Icono nombre="reproducir" />
-        {tj('aula.repetir')}
-      </button>
+      {confirmar ? (
+        <span className="jp__confirmar-repetir" role="group" aria-label={tj('aula.confirmarRepetir')}>
+          <span className="jp__confirmar-texto">{tj('aula.confirmarRepetir')}</span>
+          <button
+            type="button"
+            className="jp__medio"
+            onClick={() => {
+              setConfirmar(false);
+              alRepetir();
+            }}
+          >
+            {tj('aula.siRepetir')}
+          </button>
+          <button type="button" className="jp__medio" onClick={() => setConfirmar(false)}>
+            {tj('aula.cancelar')}
+          </button>
+        </span>
+      ) : (
+        <button type="button" className="jp__medio" onClick={() => setConfirmar(true)}>
+          {tj('aula.repetir')}
+        </button>
+      )}
     </div>
   );
 }
@@ -84,15 +110,16 @@ export const Aviso = ({ texto, bien = false }: { texto: string; bien?: boolean }
 );
 
 /** Dibujos de un ejercicio del repaso; los últimos `tachados` van cruzados y tras `corte` queda un espacio. */
-export function Dibujos({ lista, tachados = 0, corte }: { lista: string[]; tachados?: number; corte?: number | undefined }) {
+export function Dibujos({ lista, tachados = 0, corte, cartilla }: { lista: string[]; tachados?: number; corte?: number | undefined; cartilla?: string }) {
   if (!lista.length) return null;
+  const raiz = cartilla ? rutaCartilla(cartilla) : base();
   return (
     <span className="jp__dibujos" aria-hidden="true">
       {lista.map((d, i) => (
         <Fragment key={i}>
           {corte !== undefined && corte > 0 && i === corte && <span className="jp__corte" />}
           <span className={`jp__dib${i >= lista.length - tachados ? ' jp__dib--tachado' : ''}`}>
-            <img src={rutaDibujo(base(), d)} alt="" draggable={false} />
+            <img src={rutaDibujo(raiz, d)} alt="" draggable={false} />
           </span>
         </Fragment>
       ))}
@@ -100,7 +127,7 @@ export function Dibujos({ lista, tachados = 0, corte }: { lista: string[]; tacha
   );
 }
 
-export function Cierre({ alRepetir, menu }: { alRepetir: () => void; menu: string }) {
+export function Cierre({ alRepetir, menu, etiquetaVolver }: { alRepetir: () => void; menu: string; etiquetaVolver?: string }) {
   return (
     <main className="jp jp--portada" role="status">
       <h2 className="jp__titulo">{tj('cierreTitulo')}</h2>
@@ -111,7 +138,7 @@ export function Cierre({ alRepetir, menu }: { alRepetir: () => void; menu: strin
           {tj('otraVez')}
         </button>
         <Enlace ruta={menu} className="jp__grande jp__grande--claro">
-          {tj('volver')}
+          {etiquetaVolver ?? tj('volver')}
         </Enlace>
       </div>
       <Firma />

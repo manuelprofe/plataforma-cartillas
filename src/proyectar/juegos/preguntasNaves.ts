@@ -4,19 +4,25 @@ import { rutaCartilla } from '../../cartillas';
 import { rutaDibujo } from '../../dibujoColor';
 import { mezclar } from '../../juegos/mezclar';
 import { cargarIndice, type EntradaTema } from '../../materiales/datos';
-import { cargarPensum } from '../../pensum/datos';
-import { cargarRepaso, traerDibujos, type Ejercicio } from '../../repaso/datos';
+import { cargarCatalogo, cargarPensum, type EntradaCatalogo } from '../../pensum/datos';
+import { cargarRepaso, temasConRepaso, traerDibujos, type Ejercicio, type Repaso } from '../../repaso/datos';
+import { partirTemas } from './datos';
 import TEXTOS from './textosNaves.json';
 
 export interface PreguntaNave {
   id: string;
   pregunta: string;
   frase?: string;
+  oye?: string;
+  mudaFrase?: boolean;
+  tachados?: number;
+  corte?: number;
   dibujos: string[];
   opciones: { texto?: string; dibujos: string[]; voz: string }[]; // siempre 3
   correcta: number;
   ayudas: [string, string];
   explica?: string;
+  idioma?: string;
 }
 
 export interface Mazo {
@@ -25,6 +31,23 @@ export interface Mazo {
 }
 
 export const CARTILLAS_NAVES = ['matematicas-3', 'espanol-3'] as const;
+
+let promesaCartillasRepaso: Promise<EntradaCatalogo[]> | null = null;
+/** Todas las cartillas del catálogo que tienen al menos un tema con repaso. */
+export function cartillasConRepaso(): Promise<EntradaCatalogo[]> {
+  promesaCartillasRepaso ??= cargarCatalogo()
+    .then(async (catalogo) => {
+      const listas = await Promise.all(
+        catalogo.map(async (c) => ((await temasConRepaso(c.id)).length > 0 ? c : null)),
+      );
+      return listas.filter((c): c is EntradaCatalogo => c !== null);
+    })
+    .catch((e) => {
+      promesaCartillasRepaso = null;
+      throw e;
+    });
+  return promesaCartillasRepaso;
+}
 
 const IMAGENES_NAVES: readonly string[] = [
   `${import.meta.env.BASE_URL}marca/juegos/naves/fondo.webp`,
@@ -41,10 +64,21 @@ function textoNoEs(x: string): string {
 
 function barajarOpciones(p: PreguntaNave): PreguntaNave {
   const orden = mezclar([0, 1, 2]);
+  const opciones = orden.map((i) => p.opciones[i]);
+  const correcta = orden.indexOf(p.correcta);
+  let ayuda2 = p.ayudas[1];
+  if (!ayuda2) {
+    const equivocadas = [0, 1, 2].filter((idx) => idx !== correcta);
+    const idx = equivocadas[Math.floor(Math.random() * equivocadas.length)];
+    const op = opciones[idx];
+    const etiqueta = op?.texto?.trim() || TEXTOS.marcas[idx];
+    ayuda2 = textoNoEs(etiqueta);
+  }
   return {
     ...p,
-    opciones: orden.map((i) => p.opciones[i]),
-    correcta: orden.indexOf(p.correcta),
+    opciones,
+    correcta,
+    ayudas: [p.ayudas[0], ayuda2],
   };
 }
 
@@ -80,21 +114,24 @@ export function deUnir(ej: Ejercicio): PreguntaNave[] {
 function deEscogerOCompletar(ej: Extract<Ejercicio, { tipo: 'escoger' | 'completar' }>): PreguntaNave | null {
   if (ej.opciones.length !== 3) return null;
   if (ej.correcta < 0 || ej.correcta >= 3) return null;
+  if (ej.opciones.some((o) => o.tam)) return null;
   const opciones = ej.opciones.map((o) => ({
     ...(o.texto !== undefined ? { texto: o.texto } : {}),
     dibujos: o.dibujos ? [...o.dibujos] : [],
     voz: o.voz ?? o.texto ?? '',
   }));
-  const equivocadas = opciones.filter((_, idx) => idx !== ej.correcta);
-  const elegida = equivocadas[Math.floor(Math.random() * equivocadas.length)];
-  const respaldo = textoNoEs(elegida?.texto ?? elegida?.voz ?? '');
   const pista2Limpia = ej.pista2?.trim();
-  const ayuda2 = pista2Limpia && pista2Limpia !== ej.pista.trim() ? pista2Limpia : respaldo;
+  // Si no hay pista2 propia, `barajarOpciones` la arma tras barajar (usando texto o la marca sol/hoja/gota).
+  const ayuda2 = pista2Limpia && pista2Limpia !== ej.pista.trim() ? pista2Limpia : '';
 
   return {
     id: ej.id,
     pregunta: ej.pregunta,
     ...(ej.frase !== undefined ? { frase: ej.frase } : {}),
+    ...(ej.oye ? { oye: ej.oye } : {}),
+    ...(ej.mudaFrase ? { mudaFrase: true } : {}),
+    ...(ej.tachados ? { tachados: ej.tachados } : {}),
+    ...(ej.corte !== undefined ? { corte: ej.corte } : {}),
     dibujos: ej.dibujos ? [...ej.dibujos] : [],
     opciones,
     correcta: ej.correcta,
@@ -109,20 +146,30 @@ interface EntradaMazo {
   grupoUnir?: string;
 }
 
-function extraerPreguntas(temaId: string, ejercicios: Ejercicio[]): EntradaMazo[] {
+function extraerPreguntas(temaId: string, ejercicios: Ejercicio[], idioma?: string): EntradaMazo[] {
   const res: EntradaMazo[] = [];
   for (const ej of ejercicios) {
     if (ej.tipo === 'escoger' || ej.tipo === 'completar') {
       const p = deEscogerOCompletar(ej);
-      if (p) res.push({ pregunta: { ...p, id: `${temaId}/${p.id}` } });
+      if (p) res.push({ pregunta: { ...p, id: `${temaId}/${p.id}`, ...(idioma ? { idioma } : {}) } });
     } else if (ej.tipo === 'unir') {
       const grupoUnir = `${temaId}/${ej.id}`;
       for (const p of deUnir(ej)) {
-        res.push({ pregunta: { ...p, id: `${temaId}/${p.id}` }, grupoUnir });
+        res.push({ pregunta: { ...p, id: `${temaId}/${p.id}`, ...(idioma ? { idioma } : {}) }, grupoUnir });
       }
     }
   }
   return res;
+}
+
+/** Cuenta cuántas preguntas válidas de Naves salen de los repasos de una lista de temas. */
+export function contarPreguntasNaves(repasos: Map<string, Repaso>, ids: string[]): number {
+  let total = 0;
+  for (const id of ids) {
+    const r = repasos.get(id);
+    if (r) total += extraerPreguntas(id, r.ejercicios, r.idioma).length;
+  }
+  return total;
 }
 
 /** Baraja un bloque evitando en lo posible dos preguntas seguidas del mismo ejercicio `unir`. */
@@ -160,38 +207,53 @@ function barajarSinUnirSeguido(lista: EntradaMazo[], previoUnir: string | null):
   return salida;
 }
 
-/** Arma el mazo para una cartilla y tema: primero tema, luego mismo periodo, luego periodos anteriores. */
-export async function armarMazo(cartilla: string, tema: string): Promise<Mazo | null> {
-  const [indice, pensum] = await Promise.all([cargarIndice(cartilla), cargarPensum(cartilla)]);
-  const temaActual = indice.temas.find((t) => t.id === tema);
-  if (!temaActual) return null;
+/** Arma el mazo para una cartilla y uno o varios temas (`a+b`): primero los elegidos, luego mismo periodo, luego periodos anteriores. */
+export async function armarMazo(cartilla: string, tema: string | string[]): Promise<Mazo | null> {
+  const [indice, pensum] = await Promise.all([cargarIndice(cartilla), cargarPensum(cartilla).catch(() => undefined)]);
+  const idsElegidos = Array.isArray(tema) ? [...new Set(tema.filter(Boolean))] : partirTemas(tema);
+  const temasElegidos = idsElegidos
+    .map((id) => indice.temas.find((t) => t.id === id))
+    .filter((t): t is EntradaTema => Boolean(t));
+  if (temasElegidos.length === 0) return null;
 
-  const periodoPorUnidad = new Map<string, number>(pensum.unidades.map((u) => [u.id, u.periodo['4']]));
-  const periodoDe = (t: EntradaTema): number | undefined => (t.unidad ? periodoPorUnidad.get(t.unidad) : undefined);
-  const periodoActual = periodoDe(temaActual);
+  const elegidosSet = new Set(temasElegidos.map((t) => t.id));
+  const periodoPorUnidad = new Map<string, number>((pensum?.unidades ?? []).map((u) => [u.id, u.periodo['4']]));
+  const periodoDe = (t: EntradaTema): number | undefined => {
+    if (!pensum) return undefined;
+    const encontrado = t.unidad ? periodoPorUnidad.get(t.unidad) : undefined;
+    return encontrado ?? (t.archivo ? 1 : undefined);
+  };
+  const periodoActual = temasElegidos.map(periodoDe).find((p) => p !== undefined);
 
   const otrosMismoPeriodo =
-    periodoActual === undefined ? [] : indice.temas.filter((t) => t.id !== tema && periodoDe(t) === periodoActual);
+    periodoActual === undefined ? [] : indice.temas.filter((t) => !elegidosSet.has(t.id) && periodoDe(t) === periodoActual);
 
   const temasAnteriores =
     periodoActual === undefined
       ? []
       : indice.temas.filter((t) => {
           const p = periodoDe(t);
-          return p !== undefined && p < periodoActual;
+          return !elegidosSet.has(t.id) && p !== undefined && p < periodoActual;
         });
 
-  const idsACargar = [temaActual.id, ...otrosMismoPeriodo.map((t) => t.id), ...temasAnteriores.map((t) => t.id)];
+  const idsACargar = [
+    ...temasElegidos.map((t) => t.id),
+    ...otrosMismoPeriodo.map((t) => t.id),
+    ...temasAnteriores.map((t) => t.id),
+  ];
   const repasos = new Map(
-    await Promise.all(idsACargar.map(async (id) => [id, await cargarRepaso(cartilla, id)] as const)),
+    await Promise.all(idsACargar.map(async (id) => [id, await cargarRepaso(cartilla, id).catch(() => null)] as const)),
   );
 
   const entradasDe = (id: string): EntradaMazo[] => {
     const r = repasos.get(id);
-    return r ? extraerPreguntas(id, r.ejercicios) : [];
+    return r ? extraerPreguntas(id, r.ejercicios, r.idioma) : [];
   };
 
-  const bloqueTema = barajarSinUnirSeguido(entradasDe(temaActual.id), null);
+  const bloqueTema = barajarSinUnirSeguido(
+    temasElegidos.flatMap((t) => entradasDe(t.id)),
+    null,
+  );
   let ultimoUnirInicial = bloqueTema[bloqueTema.length - 1]?.grupoUnir ?? null;
 
   const bloquePeriodo = barajarSinUnirSeguido(

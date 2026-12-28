@@ -1,7 +1,7 @@
 // El intruso: cuatro cuadros numerados con dibujo y palabra. Tres son del tema que se ve arriba y uno viene de otro
 // tema de la cartilla. El salón muestra con los dedos el número y el docente toca ese cuadro.
 import { useEffect, useMemo, useState } from 'react';
-import { base } from '../../materiales/datos';
+import { rutaCartilla } from '../../cartillas';
 import { sonar, detener } from '../../materiales/sonido';
 import { traerDibujos } from '../../repaso/datos';
 import { aDescartar, barajar, gruposIntruso, nombreTema, INTRUSO_RONDAS, type Alcance, type Contexto, type Item } from './datos';
@@ -16,25 +16,43 @@ interface Ronda {
   intruso: number;
 }
 
-/** Arma las rondas de una partida sin repetir palabras mientras alcancen. */
+const claveTexto = (i: Item) => i.texto.trim().toLowerCase();
+
+function combinaciones3(n: number): number {
+  return n < 3 ? 0 : (n * (n - 1) * (n - 2)) / 6;
+}
+
+/** Arma las rondas de una partida sin repetir palabras ni combinaciones mientras alcancen. */
 function armarRondas(ctx: Contexto, alcance: Alcance): Ronda[] {
   const grupos = barajar(gruposIntruso(ctx, alcance));
   if (!grupos.length) return [];
+  const maxPosibles = grupos.reduce((acc, g) => acc + combinaciones3(g.propios.length) * g.ajenos.length, 0);
+  const total = Math.min(INTRUSO_RONDAS, Math.max(1, maxPosibles));
   const usadas = new Set<string>();
-  const elegir = (lista: Item[], n: number) => [...barajar(lista.filter((i) => !usadas.has(i.clave))), ...barajar(lista.filter((i) => usadas.has(i.clave)))].slice(0, n);
+  const rondasVistas = new Set<string>();
+  const elegir = (lista: Item[], n: number) =>
+    [...barajar(lista.filter((i) => !usadas.has(claveTexto(i)))), ...barajar(lista.filter((i) => usadas.has(claveTexto(i))))].slice(0, n);
   const rondas: Ronda[] = [];
-  for (let r = 0; r < INTRUSO_RONDAS; r++) {
+  for (let r = 0; r < total; r++) {
     const g = grupos[r % grupos.length];
-    const propios = elegir(g.propios, 3);
-    const [intruso] = elegir(g.ajenos, 1);
-    [...propios, intruso].forEach((i) => usadas.add(i.clave));
+    let propios = elegir(g.propios, 3);
+    let [intruso] = elegir(g.ajenos, 1);
+    let firma = `${g.tema}|${propios.map(claveTexto).sort().join(',')}|${claveTexto(intruso)}`;
+    for (let intento = 0; rondasVistas.has(firma) && intento < 12; intento++) {
+      propios = barajar(g.propios).slice(0, 3);
+      [intruso] = barajar(g.ajenos).slice(0, 1);
+      firma = `${g.tema}|${propios.map(claveTexto).sort().join(',')}|${claveTexto(intruso)}`;
+    }
+    rondasVistas.add(firma);
+    [...propios, intruso].forEach((i) => usadas.add(claveTexto(i)));
     const cuadros = barajar([...propios, intruso]);
     rondas.push({ nombre: g.nombre, cuadros, intruso: cuadros.indexOf(intruso) });
   }
   return rondas;
 }
 
-export function Intruso({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string }) {
+export function Intruso({ ctx, alcance, marco, menu, etiquetaVolver }: { ctx: Contexto; alcance: Alcance; marco: Omit<TelonProps, 'children'>; menu: string; etiquetaVolver?: string }) {
+  const raiz = rutaCartilla(ctx.cartilla);
   const [fase, setFase] = useState<'portada' | 'juego' | 'cierre'>('portada');
   const [partida, setPartida] = useState(0);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -51,9 +69,9 @@ export function Intruso({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance:
     traerDibujos(
       gruposIntruso(ctx, alcance)
         .flatMap((g) => [...g.propios, ...g.ajenos])
-        .map((it) => rutaDibujo(base(), it.imagen)),
+        .map((it) => rutaDibujo(raiz, it.imagen)),
     );
-  }, [ctx, alcance]);
+  }, [ctx, alcance, raiz]);
 
   const ronda = rondas[n];
   const ultimo = n + 1 >= rondas.length;
@@ -78,7 +96,7 @@ export function Intruso({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance:
   };
 
   const tocar = (i: number) => {
-    if (!ronda || acierto || i === descartado || i < 0 || i >= ronda.cuadros.length) return;
+    if (!ronda || acierto || i === descartado || tocadas.includes(i) || i < 0 || i >= ronda.cuadros.length) return;
     const it = ronda.cuadros[i];
     if (i === ronda.intruso) {
       setAcierto(true);
@@ -109,7 +127,7 @@ export function Intruso({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance:
   });
 
   if (fase === 'portada') return <Telon {...marco}><Portada tipo="intruso" alcance={alcance} ctx={ctx} alEmpezar={() => setFase('juego')} /></Telon>;
-  if (fase === 'cierre' || !ronda) return <Telon {...marco}><Cierre menu={menu} alRepetir={repetir} /></Telon>;
+  if (fase === 'cierre' || !ronda) return <Telon {...marco}><Cierre menu={menu} etiquetaVolver={etiquetaVolver} alRepetir={repetir} /></Telon>;
   return (
     <Telon {...marco}>
       <main className="jp jp--aula jp--intruso">
@@ -120,18 +138,19 @@ export function Intruso({ ctx, alcance, marco, menu }: { ctx: Contexto; alcance:
           <ol className="jp__cuadros">
             {ronda.cuadros.map((it, i) => {
               const fuera = descartado === i;
+              const probado = !acierto && !fuera && tocadas.includes(i);
               const bien = acierto && i === ronda.intruso;
               return (
                 <li key={`${partida}-${n}-${it.clave}`}>
                   <button
                     type="button"
-                    className={`jp__cuadro${fuera ? ' jp__cuadro--fuera' : ''}${bien ? ' jp__cuadro--bien' : ''}`}
+                    className={`jp__cuadro${fuera ? ' jp__cuadro--fuera' : ''}${probado ? ' jp__cuadro--probado' : ''}${bien ? ' jp__cuadro--bien' : ''}`}
                     onClick={() => tocar(i)}
-                    disabled={fuera}
+                    disabled={fuera || probado}
                     aria-label={`${tj('intruso.cuadro', { n: i + 1 })}: ${it.texto}${fuera ? ` (${tj('intruso.delTema')})` : ''}`}
                   >
                     <span className="jp__num" aria-hidden="true">{i + 1}</span>
-                    <img src={rutaDibujo(base(), it.imagen)} alt="" draggable={false} />
+                    <img src={rutaDibujo(raiz, it.imagen)} alt="" draggable={false} />
                     <strong style={{ ['--l' as string]: Math.max(4, ...it.texto.trim().split(/\s+/).map((w) => w.length)) }}>{it.texto}</strong>
                     {fuera && <span className="jp__marca">{tj('intruso.delTema')}</span>}
                   </button>

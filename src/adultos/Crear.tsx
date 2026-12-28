@@ -8,6 +8,7 @@ import { Cuadro, Cuadros } from './Cuadros';
 import { cargarGrupos, type GrupoDoc } from './docente';
 import { elegirGrupo, useGrupoElegido } from './grupoElegido';
 import { Icono } from './Icono';
+import { RUTA_JUEGOS_AULA } from './JuegosAula';
 
 const RUTA_FICHA_HOJA = `${RUTA_FICHAS}?familia=hoja`;
 const RUTA_FICHA_EVAL = `${RUTA_FICHAS}?familia=evaluacion`;
@@ -50,7 +51,7 @@ export function HojaCrear({
   botonRef?: RefObject<HTMLButtonElement | null>;
 }) {
   const hojaRef = useRef<HTMLDivElement | null>(null);
-  const [vista, setVista] = useState<'menu' | 'tarea'>('menu');
+  const [vista, setVista] = useState<'menu' | 'tarea' | 'juego'>('menu');
   const [grupos, setGrupos] = useState<GrupoDoc[] | null>(null);
   const grupoElegido = useGrupoElegido(grupos ?? []);
 
@@ -92,15 +93,23 @@ export function HojaCrear({
     }
   }, [abierta, vista, grupos, irA]);
 
-  // Mueve el foco al interior de la hoja al abrir o al cambiar entre el menú y la vista de tarea.
-  const claveFoco = !abierta ? '' : vista === 'menu' ? 'menu' : grupos === null ? 'tarea-cargando' : 'tarea-listo';
+  // Mueve el foco al interior de la hoja al abrir o al cambiar entre el menú, juego y tarea.
+  const claveFoco = !abierta
+    ? ''
+    : vista === 'menu'
+      ? 'menu'
+      : vista === 'juego'
+        ? 'juego'
+        : grupos === null
+          ? 'tarea-cargando'
+          : 'tarea-listo';
   useEffect(() => {
     if (!claveFoco) return;
     const nodo = hojaRef.current;
     if (!nodo) return;
-    const primero = nodo.querySelector<HTMLElement>(
-      '.cuadro, .crear-grupo-btn, .boton--primario, button:not([disabled])',
-    );
+    const primero =
+      nodo.querySelector<HTMLElement>('.cuadro, .crear-grupo-btn, .boton--primario') ??
+      nodo.querySelector<HTMLElement>('button:not([disabled])');
     (primero ?? nodo).focus();
   }, [claveFoco]);
 
@@ -149,9 +158,13 @@ export function HojaCrear({
     setVista('tarea');
   };
 
-  const tituloHoja = vista === 'menu' ? 'Crear' : 'Crear tarea';
+  const tituloHoja = vista === 'menu' ? 'Crear' : vista === 'juego' ? 'Crear juego' : 'Crear tarea';
   const subtituloHoja =
-    vista === 'tarea' && grupos && grupos.length >= 2 ? 'Elija el grupo para esta tarea' : undefined;
+    vista === 'juego'
+      ? 'Elija para quién es este juego'
+      : vista === 'tarea' && grupos && grupos.length >= 2
+        ? 'Elija el grupo para esta tarea'
+        : undefined;
 
   return (
     <div
@@ -188,8 +201,30 @@ export function HojaCrear({
             <Cuadro icono="planear" titulo="Planeación" alTocar={() => irA('/docente/planear/armar')} />
             <Cuadro icono="meta" titulo="Evaluación" alTocar={() => irA(RUTA_FICHA_EVAL)} />
             <Cuadro icono="mochila" titulo="Tarea" alTocar={alTocarTarea} />
-            <Cuadro icono="juegos" titulo="Juego" alTocar={() => irA('/docente/juegos/armar')} />
+            <Cuadro icono="juegos" titulo="Juego" alTocar={() => setVista('juego')} />
           </Cuadros>
+        ) : vista === 'juego' ? (
+          <>
+            <Cuadros nombre="Tipo de juego">
+              <Cuadro
+                icono="proyectar"
+                titulo="Para el aula"
+                detalle="Con todo el salón"
+                alTocar={() => irA(RUTA_JUEGOS_AULA)}
+              />
+              <Cuadro
+                icono="juegos"
+                titulo="Para cada niño"
+                detalle="Armar y dejar de tarea"
+                alTocar={() => irA('/docente/juegos/armar')}
+              />
+            </Cuadros>
+            <div className="crear-acciones">
+              <Boton icono="volver" onClick={() => setVista('menu')}>
+                Volver
+              </Boton>
+            </div>
+          </>
         ) : grupos === null ? (
           <p className="sec" role="status">
             Cargando sus grupos…

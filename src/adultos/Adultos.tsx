@@ -29,6 +29,7 @@ import { ConCortina } from './docenteComun';
 import { MiMes } from './calendario/MiMes';
 import { BotonGomaBarra, GomaGuia } from './goma/Goma';
 import { BotonCrear, HojaCrear } from './Crear';
+import { JuegosAula } from './JuegosAula';
 import { fuenteJuegos, Sala } from '../sala/Sala';
 import { PlaneacionesColegio } from './PanelEntregas';
 import { sincronizarCreaciones } from './nubeCreaciones';
@@ -847,7 +848,9 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
     case 'temas':
       return mas[1] ? <MaterialPagina tema={mas[0]} id={mas[1]} /> : mas[0] ? <TemaMateriales tema={mas[0]} /> : <AlInicio ruta="/docente/planear" />;
     case 'juegos':
-      return mas[0] === 'armar' ? <ArmarJuego id={mas[1]} /> : <Sala />;
+      if (mas[0] === 'armar') return <ArmarJuego id={mas[1]} />;
+      if (mas[0] === 'aula') return <JuegosAula />;
+      return <Sala />;
     case 'fichas':
       return (
         <Suspense fallback={<p className="sec" role="status">Cargando armador de fichas…</p>}>

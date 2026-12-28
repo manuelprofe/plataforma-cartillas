@@ -871,15 +871,26 @@ function HoyContenido({
           {vista === 'hoy' ? (
             <BotonAsistencia ninos={ninos.length} faltaron={ausentes.length} tomada={asistenciaTomada} avisos={ninos.filter((n) => avisosAusencia[n.id]).length} alTocar={() => setHoja({ tipo: 'asistencia' })} />
           ) : (
-            <Enlace ruta="/proyectar" className="hoy-asistir">
-              <span className="hoy-rapido__ico" aria-hidden="true">
-                <Icono nombre="proyectar" tam={30} />
-              </span>
-              <span>
-                <strong>Proyectar</strong>
-                <span className="hoy-rapido__detalle">Cualquier tema</span>
-              </span>
-            </Enlace>
+            <div className="clase-accesos">
+              <Enlace ruta="/proyectar" className="hoy-asistir">
+                <span className="hoy-rapido__ico" aria-hidden="true">
+                  <Icono nombre="proyectar" tam={30} />
+                </span>
+                <span>
+                  <strong>Proyectar</strong>
+                  <span className="hoy-rapido__detalle">Cualquier tema</span>
+                </span>
+              </Enlace>
+              <Enlace ruta="/docente/juegos/aula" className="hoy-asistir">
+                <span className="hoy-rapido__ico" aria-hidden="true">
+                  <Icono nombre="juegos" tam={30} />
+                </span>
+                <span>
+                  <strong>Juegos en el aula</strong>
+                  <span className="hoy-rapido__detalle">Todo el salón</span>
+                </span>
+              </Enlace>
+            </div>
           )}
         </div>
       )}
@@ -949,6 +960,7 @@ function HoyContenido({
       {sinGrupos && vista === 'clase' && (
         <Cuadros nombre="Sin grupo todavía">
           <Cuadro icono="proyectar" titulo="Proyectar" ruta="/proyectar" />
+          <Cuadro icono="juegos" titulo="Juegos en el aula" ruta="/docente/juegos/aula" />
           <Cuadro icono="grupos" titulo="Crear grupo" ruta="/docente/grupos" />
         </Cuadros>
       )}

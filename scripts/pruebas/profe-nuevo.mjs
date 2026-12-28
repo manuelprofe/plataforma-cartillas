@@ -99,7 +99,7 @@ function atenderProfeNuevo(base) {
       return { json: { access_token: 'anon-1', refresh_token: 'ra', expires_in: 3600, user: { id: 'aparato' } } };
     }
     if (p === '/auth/v1/token') {
-      return { json: { access_token: 'falso-docente', refresh_token: 'r-d', expires_in: 3600, user: { email: cuerpo.email ?? 'profe.nueva@jorgebarcomora.edu.co' } } };
+      return { json: { access_token: 'falso-docente', refresh_token: 'r-d', expires_in: 3600, user: { email: cuerpo.email ?? 'profe.nueva@colegio.test' } } };
     }
     if (p === '/rest/v1/rpc/mi_perfil') {
       return { json: { rol: 'docente', nombre: 'Profe Laura', colegio_id: 'c1', activo: true } };
@@ -443,7 +443,7 @@ async function abrirDocente(navegador, base, { ancho, alto }) {
       LLAVE_ADULTO,
       JSON.stringify(
         sesionAdulto('docente', {
-          correo: 'profe.nueva@jorgebarcomora.edu.co',
+          correo: 'profe.nueva@colegio.test',
           perfil: { rol: 'docente', nombre: 'Profe Laura', colegio_id: 'c1' },
         }),
       ),

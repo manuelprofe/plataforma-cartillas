@@ -98,7 +98,7 @@ async function abrirDocente(navegador, base, { ancho, alto }) {
       LLAVE_ADULTO,
       JSON.stringify(
         sesionAdulto('docente', {
-          correo: 'profe.laura@jorgebarcomora.edu.co',
+          correo: 'profe.laura@colegio.test',
           perfil: { rol: 'docente', nombre: 'Profe Laura', colegio_id: 'c1' },
         }),
       ),

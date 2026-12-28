@@ -543,7 +543,7 @@ async function abrirDocente(navegador, base, { ancho, alto }) {
       JSON.stringify(
         sesionAdulto('docente', {
           vence: Date.parse('2099-01-01'),
-          correo: 'profe.laura@jorgebarcomora.edu.co',
+          correo: 'profe.laura@colegio.test',
           perfil: { rol: 'docente', nombre: 'Profe Laura', colegio_id: 'c1' },
         }),
       ),

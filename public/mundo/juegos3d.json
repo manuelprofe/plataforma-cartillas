@@ -6078,6 +6078,132 @@
       ]
     },
     {
+      "id": "mision:bodega-transicion",
+      "tipo": "mision",
+      "titulo": "La bodega del café",
+      "materia": "Español",
+      "grado": 0,
+      "periodo": 1,
+      "tema": "U3 · Rondas, arrullos y canciones",
+      "descripcion": "Empuja las cargas y abre el portón.",
+      "icono": "taza",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:bodega-primero",
+      "tipo": "mision",
+      "titulo": "La bodega del café",
+      "materia": "Matemáticas",
+      "grado": 1,
+      "periodo": 2,
+      "tema": "U3 · Decenas y unidades hasta 99",
+      "descripcion": "Empuja las cargas y abre el portón.",
+      "icono": "taza",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:bodega-segundo",
+      "tipo": "mision",
+      "titulo": "La bodega del café",
+      "materia": "Español",
+      "grado": 2,
+      "periodo": 1,
+      "tema": "U3 · El cuento",
+      "descripcion": "Empuja las cargas y abre el portón.",
+      "icono": "taza",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:bodega-tercero",
+      "tipo": "mision",
+      "titulo": "La bodega del café",
+      "materia": "Matemáticas",
+      "grado": 3,
+      "periodo": 2,
+      "tema": "U3 · Multiplicación",
+      "descripcion": "Empuja las cargas y abre el portón.",
+      "icono": "taza",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:bodega-cuarto",
+      "tipo": "mision",
+      "titulo": "La bodega del café",
+      "materia": "Español",
+      "grado": 4,
+      "periodo": 1,
+      "tema": "U3 · El párrafo y los conectores",
+      "descripcion": "Empuja las cargas y abre el portón.",
+      "icono": "taza",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
+      "id": "mision:bodega-quinto",
+      "tipo": "mision",
+      "titulo": "La bodega del café",
+      "materia": "Matemáticas",
+      "grado": 5,
+      "periodo": 2,
+      "tema": "U3 · Fracciones y decimales",
+      "descripcion": "Empuja las cargas y abre el portón.",
+      "icono": "taza",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 5
+        }
+      ]
+    },
+    {
       "id": "mision:surf-caribe-ingles-inicial",
       "tipo": "mision",
       "titulo": "Surf de Colores y Objetos",
@@ -8897,6 +9023,26 @@
           "min": 3,
           "max": 8,
           "valorPorDefecto": 6
+        }
+      ]
+    },
+    {
+      "id": "minijuego:bodega_cafe",
+      "tipo": "minijuego",
+      "titulo": "La bodega del café",
+      "materia": "Español",
+      "grado": 2,
+      "tema": "Repaso del tercer periodo en la bodega",
+      "descripcion": "Empuja las cargas y abre el portón.",
+      "icono": "taza",
+      "parametros": [
+        {
+          "clave": "retos",
+          "etiqueta": "Número de retos",
+          "tipo": "numero",
+          "min": 3,
+          "max": 8,
+          "valorPorDefecto": 5
         }
       ]
     },

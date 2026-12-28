@@ -1,1 +1,0 @@
-import{sr as e}from"./index-BFOdeyyd.js";var t=()=>e.getCalmMode()||window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;export{t};

@@ -1,9 +1,9 @@
 /* Juegos para proyectar: letra grande para verse desde el fondo del salón y cómodos a 390 px (el docente conecta su celular). */
 .jp { height: 100%; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-4); padding: var(--e-5); text-align: center; position: relative; }
-.jp--portada { justify-content: center; }
-.jp__portada { width: min(36vh, 70vw); height: auto; }
-.jp__titulo { font: 400 clamp(32px, 7vh, 64px) / 1.1 var(--f-nino); margin: 0; }
-.jp__para { font: 400 clamp(20px, 3.6vh, 32px) / 1.3 var(--f-nino); margin: 0; max-width: 40ch; color: var(--texto-2); }
+.jp--portada { justify-content: center; gap: var(--e-3); padding: var(--e-4); }
+.jp__portada { width: min(32vh, 66vw); height: auto; }
+.jp__titulo { font: 400 clamp(32px, 7vh, 64px) / 1.1 var(--f-nino); margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+.jp__para { font: 400 clamp(20px, 3.6vh, 32px) / 1.3 var(--f-nino); margin: 0; max-width: min(100%, 40ch); color: var(--texto-2); }
 .jp__alcance { margin: 0; padding: 4px 16px; border-radius: 999px; background: #fff; border: 1.5px solid rgb(36 18 63 / 0.2); font: 600 clamp(16px, 2.6vh, 22px) var(--f-marca); }
 .jp__firma { position: absolute; right: var(--e-4); bottom: var(--e-3); width: clamp(84px, 11vw, 140px); height: auto; opacity: 0.9; pointer-events: none; }
 .jp__fila { display: flex; flex-wrap: wrap; gap: var(--e-3); justify-content: center; align-items: center; }
@@ -69,9 +69,105 @@
   .jp__grande, .jp__medio { padding: 0 var(--e-4); }
   .jp__cartas { gap: var(--e-2); }
   .jp__carta { aspect-ratio: 0.95; }
+  .jp--portada { padding: var(--e-3); gap: var(--e-3); }
+  .jp__portada { width: min(26vh, 52vw); }
+  .jp__titulo { font-size: clamp(26px, 8vw, 42px); }
+  .jp__para { font-size: clamp(18px, 5vw, 26px); }
+  .jp--portada .jp__grande { font-size: clamp(18px, 4.8vw, 24px); }
   .jp__firma { position: static; align-self: flex-end; margin-top: var(--e-2); }
 }
 @media (prefers-reduced-motion: reduce) { .jp__reto { animation: none; } .jp__ruleta { transition: none; } }
+
+/* Intruso, Semáforo y Secuencia: todo con Didact Gothic, botones de 48 px o más y foco bien visible. */
+.jp--aula { gap: var(--e-3); padding: var(--e-4); }
+.jp--aula .jp__panel { width: 100%; }
+.jp--aula .jp__grande, .jp--aula .jp__medio, .jp--aula .jp__contador { font-family: var(--f-nino); font-weight: 400; }
+.jp--aula .jp__grande, .jp--aula .jp__medio { min-height: max(56px, calc(49px / var(--z, 1))); min-width: calc(49px / var(--z, 1)); }
+.jp--aula :is(button, a):focus-visible { outline: 4px solid #2f7fc1; outline-offset: 4px; }
+.jp__tema { margin: 0; max-width: 100%; overflow-wrap: anywhere; font: 400 clamp(26px, 5.4vh, 52px) / 1.1 var(--f-nino); }
+.jp__pide { margin: 0; max-width: 100%; overflow-wrap: anywhere; font: 400 clamp(20px, 3.6vh, 34px) / 1.2 var(--f-nino); color: var(--texto-2); }
+.jp__enunciado { margin: 0; font: 400 clamp(24px, 4.8vh, 46px) / 1.2 var(--f-nino); max-width: min(100%, 32ch); overflow-wrap: anywhere; }
+.jp__aviso { margin: 0; min-height: 1.25em; font: 400 clamp(20px, 3.6vh, 34px) / 1.25 var(--f-nino); max-width: min(100%, 40ch); overflow-wrap: anywhere; }
+.jp__aviso--bien { color: #1c7c45; }
+.jp__explica { margin: 0; font: 400 clamp(18px, 3.2vh, 30px) / 1.25 var(--f-nino); max-width: min(100%, 44ch); overflow-wrap: anywhere; color: var(--texto-2); }
+.jp__mando { margin-top: var(--e-2); }
+.jp__dibujos { display: flex; flex-wrap: wrap; gap: var(--e-2); justify-content: center; align-items: center; max-width: 100%; }
+.jp__dib { position: relative; display: inline-flex; }
+.jp__dib img { height: min(12vh, 20vw); width: auto; max-width: 100%; }
+.jp__dib--tachado::after { content: ''; position: absolute; left: -4%; right: -4%; top: 50%; border-top: 5px solid #24123f; transform: rotate(-35deg); }
+.jp__corte { width: var(--e-5); }
+
+/* Intruso */
+.jp__cuadros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3); width: min(100%, 1100px); }
+.jp__cuadro { position: relative; container-type: inline-size; width: 100%; height: 100%; min-height: calc(49px / var(--z, 1)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--e-2); padding: var(--e-2) var(--e-2) var(--e-3); border: 3px solid var(--p-control); border-radius: 20px; background: #fff; color: var(--p-texto); font: inherit; cursor: pointer; box-shadow: 0 5px 0 rgb(36 18 63 / 0.25); }
+.jp__cuadro img { height: min(20vh, 14vw); width: auto; max-width: 100%; object-fit: contain; margin: auto 0; }
+/* --l: letras de la palabra más larga; así ninguna palabra se parte a mitad de palabra. */
+.jp__cuadro strong { font: 400 clamp(13px, calc(135cqw / var(--l, 6)), 40px) / 1.1 var(--f-nino); overflow-wrap: anywhere; max-width: 100%; }
+.jp__cuadro:active { transform: translateY(3px); box-shadow: 0 2px 0 rgb(36 18 63 / 0.25); }
+.jp__num { align-self: flex-start; min-width: 1.5em; padding: 0 0.28em; border-radius: 10px; background: var(--p-control); color: #fff; font: 400 clamp(18px, min(3.6vh, 5.2vw), 36px) / 1.25 var(--f-nino); }
+.jp__cuadro--fuera { opacity: 0.4; cursor: default; box-shadow: none; border-style: dashed; }
+.jp__cuadro--bien { border-width: 5px; border-color: #1c7c45; }
+.jp__marca { font: 400 clamp(14px, min(2.4vh, 3.8vw), 24px) var(--f-nino); }
+
+/* Semáforo */
+.jp__pregunta { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); width: 100%; max-width: min(100%, 1000px); overflow-wrap: anywhere; animation: jp-sube 0.35s ease-out; }
+.jp__frase { margin: 0; max-width: 100%; overflow-wrap: anywhere; font: 400 clamp(24px, 5vh, 48px) / 1.3 var(--f-nino); }
+.jp__propuesta { background: none; color: inherit; padding: 0 0.2em; border-bottom: 4px solid var(--p-control); }
+.jp__propuesta-caja { margin: 0; max-width: 100%; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e-3); padding: var(--e-2) var(--e-5); background: #fff; border: 3px dashed var(--p-control); border-radius: 20px; font: 400 clamp(26px, 5.4vh, 52px) / 1.15 var(--f-nino); }
+.jp__etiqueta { font-size: 0.6em; color: var(--texto-2); }
+.jp__propuesta-valor { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e-2); max-width: 100%; }
+.jp__propuesta-valor strong { font-weight: 400; max-width: 100%; overflow-wrap: anywhere; }
+.jp__propuesta-valor img { height: min(14vh, 24vw); width: auto; max-width: 100%; }
+.jp__vf { gap: var(--e-4); width: min(100%, 640px); }
+.jp__vf-boton { min-height: max(72px, calc(49px / var(--z, 1))); min-width: min(40vw, 280px); display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); padding: 0 var(--e-5); border-radius: 20px; background: #fff; border: 3px solid currentColor; font: 400 clamp(24px, 4.6vh, 40px) var(--f-nino); cursor: pointer; box-shadow: 0 5px 0 rgb(36 18 63 / 0.25); }
+.jp__vf-boton:active { transform: translateY(3px); box-shadow: 0 2px 0 rgb(36 18 63 / 0.25); }
+.jp__vf-boton--si { color: #1c6b3c; }
+.jp__vf-boton--no { color: #a3261b; }
+.jp__vf-icono { width: 1.3em; height: 1.3em; flex: none; }
+
+/* Secuencia */
+.jp__sec { margin: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: var(--e-2); justify-content: center; align-items: stretch; }
+.jp__sec--junto { gap: 0; align-items: center; padding: var(--e-2) var(--e-4); background: #fff; border: 3px solid rgb(36 18 63 / 0.2); border-radius: 20px; }
+.jp__pieza { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px var(--e-3); background: #fff; border: 3px solid rgb(36 18 63 / 0.2); border-radius: 16px; font: 400 clamp(26px, 6vh, 60px) / 1.1 var(--f-nino); }
+.jp__sec--junto .jp__pieza { padding: 0; border: 0; border-radius: 0; background: none; }
+.jp__pieza img, .jp__opcion img { height: min(10vh, 16vw); width: auto; max-width: 100%; }
+.jp__pieza--nueva { animation: jp-sube 0.35s ease-out; }
+.jp__hueco { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0 var(--e-2); border: 4px dashed var(--p-control); border-radius: 16px; font: 400 clamp(26px, 6vh, 60px) / 1.1 var(--f-nino); color: var(--p-control); }
+.jp__sec--junto .jp__hueco { margin-left: 4px; }
+.jp__opciones { list-style: none; margin: 0; padding: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: var(--e-3); justify-content: center; }
+.jp__opcion { max-width: 100%; overflow-wrap: anywhere; min-height: max(64px, calc(49px / var(--z, 1))); min-width: max(120px, calc(49px / var(--z, 1))); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: var(--e-2) var(--e-5); border-radius: 18px; border: 3px solid var(--p-control); background: #fff; color: var(--p-texto); font: 400 clamp(26px, 5.4vh, 52px) / 1.1 var(--f-nino); cursor: pointer; box-shadow: 0 5px 0 rgb(36 18 63 / 0.25); }
+.jp__opcion:active { transform: translateY(3px); box-shadow: 0 2px 0 rgb(36 18 63 / 0.25); }
+.jp__opcion--fuera { opacity: 0.35; text-decoration: line-through; box-shadow: none; cursor: default; border-style: dashed; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .jp--aula { padding: var(--e-3); gap: var(--e-2); }
+  .jp--aula .jp__panel { gap: var(--e-2); }
+  .jp--aula .jp__contador { font-size: clamp(15px, 4.2vw, 22px); }
+  .jp--aula .jp__grande, .jp--aula .jp__medio { min-height: max(49px, calc(49px / var(--z, 1))); font-size: clamp(16px, 4.4vw, 22px); padding: 0 var(--e-3); }
+  .jp__tema { font-size: clamp(20px, 5.8vw, 32px); }
+  .jp__pide { font-size: clamp(16px, 4.4vw, 24px); }
+  .jp__enunciado { font-size: clamp(19px, 5.4vw, 28px); }
+  .jp__aviso { font-size: clamp(16px, 4.4vw, 22px); }
+  .jp__explica { font-size: clamp(15px, 4vw, 20px); }
+  .jp__pregunta { gap: var(--e-2); }
+  .jp__frase { font-size: clamp(19px, 5.4vw, 28px); }
+  .jp__propuesta-caja { font-size: clamp(20px, 5.8vw, 30px); padding: 6px var(--e-3); gap: var(--e-2); }
+  .jp__propuesta-valor img { height: min(9vh, 18vw); }
+  .jp__cuadros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-2); }
+  .jp__cuadro { padding: 6px 6px var(--e-2); gap: 4px; }
+  .jp__cuadro img { height: min(11vh, 22vw); }
+  .jp__vf { gap: var(--e-2); }
+  .jp__vf-boton { min-height: max(54px, calc(49px / var(--z, 1))); min-width: calc(49px / var(--z, 1)); flex: 1 1 140px; padding: 0 var(--e-3); font-size: clamp(18px, 4.8vw, 26px); }
+  .jp__dib img { height: min(7vh, 14vw); }
+  .jp__pieza, .jp__hueco { font-size: clamp(20px, 6vw, 34px); }
+  .jp__pieza img, .jp__opcion img { height: min(7vh, 14vw); }
+  .jp__opciones { gap: var(--e-2); }
+  .jp__opcion { min-height: max(52px, calc(49px / var(--z, 1))); min-width: max(88px, calc(49px / var(--z, 1))); padding: 6px var(--e-3); font-size: clamp(20px, 5.6vw, 30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jp__pregunta, .jp__pieza--nueva { animation: none; }
+  .jp__grande:active, .jp__medio:active, .jp__cuadro:active, .jp__opcion:active, .jp__vf-boton:active { transform: none; }
+}
 
 /* Tarjeta de juego en el menú del tema */
 .tarjeta-t--juego { position: relative; padding-right: 120px; }

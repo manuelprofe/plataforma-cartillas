@@ -18,6 +18,10 @@
   "ruleta": { "girar": "Girar la ruleta", "girando": "Girando…", "treinta": "30 segundos", "cuarentaycinco": "45 segundos", "tiempo": "¡Tiempo! Un aplauso para todos", "retoDe": "Reto {n} de {total}", "terminar": "Terminar la ruleta", "palabra": "La palabra" },
   "bingo": { "sacar": "Sacar la siguiente bola", "terminar": "Terminar el bingo", "volver": "Volver al bingo", "bola": "Bola {n} de {total}", "salieron": "Ya salieron", "cartones": "Cartones para imprimir", "oir": "Decirla otra vez", "reiniciar": "Empezar de nuevo", "hojas": "Hojas", "imprimir": "Imprimir", "cuatroPorHoja": "4 cartones por hoja", "tituloCarton": "Bingo", "listo": "¡Ya salieron todas las bolas!" },
   "memoria": { "parejas": "Parejas: {n} de {total}", "tapar": "Tapar las cartas", "elegi": "Di dos números", "pareja": "¡Pareja!" },
+  "aula": { "seguir": "Seguir", "terminar": "Terminar el juego", "repetir": "Repetir el juego", "otraVez": "Miren otra vez, con calma." },
+  "intruso": { "ronda": "Ronda {n} de {total}", "tema": "Tema: {tema}", "pregunta": "¿Cuál cuadro no es del tema?", "cuadro": "Cuadro {n}", "pista": "Recuerden el tema: {tema}.", "pista2": "Ayuda: el cuadro {n} sí es del tema.", "delTema": "Es del tema", "bien": "¡Sí! «{palabra}» es de otro tema: {otro}." },
+  "semaforo": { "ronda": "Pregunta {n} de {total}", "propuesta": "Respuesta:", "pide": "¿Es verdadero o falso?", "verdadero": "Verdadero", "falso": "Falso", "bienVerdad": "¡Sí! Es verdadero.", "bienFalso": "¡Sí! Es falso.", "pista2": "Lean otra vez la pregunta, despacio." },
+  "secuencia": { "ronda": "Secuencia {n} de {total}", "sigue": "¿Qué sigue?", "hueco": "Aquí falta una pieza", "opcion": "Opción {n}", "bien": "¡Sí, esa sigue!", "completa": "¡Secuencia completa!", "fuera": "Ayuda: quitamos una opción." },
   "retos": [
     { "id": "simon", "estrategia": "simon-dice", "texto": "Simón dice: haz con el cuerpo «{palabra}»." },
     { "id": "mimica", "estrategia": "mimica-del-tema", "texto": "Todo el salón actúa «{palabra}» sin hablar." },

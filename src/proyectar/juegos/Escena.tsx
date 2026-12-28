@@ -1,8 +1,10 @@
 // Piezas comunes de los juegos para proyectar: portada, cierre y firma de marca. La firma va pequeña en una esquina
 // de la portada y del cierre, nunca durante la partida y sin tapar botones ni contenido.
-import type { ReactNode } from 'react';
+import { Fragment, useEffect, useRef, type ReactNode } from 'react';
 import { Enlace } from '../../adultos/base';
 import { Icono } from '../../adultos/Icono';
+import { base } from '../../materiales/datos';
+import { rutaDibujo } from '../../dibujoColor';
 import TEXTOS from './textos.json';
 import type { Alcance, Contexto, TipoJuego } from './datos';
 
@@ -28,6 +30,73 @@ export function Portada({ tipo, alcance, ctx, alEmpezar, extra }: { tipo: TipoJu
       </button>
       <Firma />
     </main>
+  );
+}
+
+/** Si el foco está en un botón, enlace o campo, dejamos que Espacio actúe sobre él sin quitar el foco. */
+export const focoEnControl = () =>
+  document.activeElement instanceof HTMLButtonElement ||
+  document.activeElement instanceof HTMLAnchorElement ||
+  document.activeElement instanceof HTMLInputElement ||
+  document.activeElement instanceof HTMLSelectElement ||
+  document.activeElement instanceof HTMLTextAreaElement;
+
+/** Atajos de teclado durante la partida: ignora Ctrl/Alt/Meta, repeticiones y el diálogo de terminar del telón. */
+export function useAtajos(activo: boolean, alTecla: (e: KeyboardEvent) => void) {
+  const ref = useRef(alTecla);
+  ref.current = alTecla;
+  useEffect(() => {
+    if (!activo) return;
+    const f = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      ref.current(e);
+    };
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, [activo]);
+}
+
+/** Botones de la partida (Intruso, Semáforo, Secuencia): seguir y repetir el juego. Al acertar, el foco va a seguir. */
+export function Mando({ listo, ultimo, alSeguir, alRepetir }: { listo: boolean; ultimo: boolean; alSeguir: () => void; alRepetir: () => void }) {
+  const seguir = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (listo) seguir.current?.focus();
+  }, [listo]);
+  return (
+    <div className="jp__fila jp__mando">
+      <button ref={seguir} type="button" className="jp__grande" onClick={alSeguir}>
+        {ultimo ? tj('aula.terminar') : tj('aula.seguir')}
+      </button>
+      <button type="button" className="jp__medio" onClick={alRepetir}>
+        <Icono nombre="reproducir" />
+        {tj('aula.repetir')}
+      </button>
+    </div>
+  );
+}
+
+/** Línea de ayudas y aciertos; siempre ocupa su lugar para que nada salte al aparecer. */
+export const Aviso = ({ texto, bien = false }: { texto: string; bien?: boolean }) => (
+  <p className={`jp__aviso${bien ? ' jp__aviso--bien' : ''}`} role="status" aria-live="polite">
+    {texto}
+  </p>
+);
+
+/** Dibujos de un ejercicio del repaso; los últimos `tachados` van cruzados y tras `corte` queda un espacio. */
+export function Dibujos({ lista, tachados = 0, corte }: { lista: string[]; tachados?: number; corte?: number | undefined }) {
+  if (!lista.length) return null;
+  return (
+    <span className="jp__dibujos" aria-hidden="true">
+      {lista.map((d, i) => (
+        <Fragment key={i}>
+          {corte !== undefined && corte > 0 && i === corte && <span className="jp__corte" />}
+          <span className={`jp__dib${i >= lista.length - tachados ? ' jp__dib--tachado' : ''}`}>
+            <img src={rutaDibujo(base(), d)} alt="" draggable={false} />
+          </span>
+        </Fragment>
+      ))}
+    </span>
   );
 }
 

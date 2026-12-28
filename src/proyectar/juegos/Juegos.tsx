@@ -11,6 +11,9 @@ import { Ruleta } from './Ruleta';
 import { Bingo, sufijoAlcance } from './Bingo';
 import { CartonesBingo } from './CartonesBingo';
 import { MemoriaGigante } from './MemoriaGigante';
+import { Intruso } from './Intruso';
+import { Semaforo } from './Semaforo';
+import { Secuencia } from './Secuencia';
 import './juegos.css';
 import { rutaDibujo } from '../../dibujoColor';
 
@@ -67,6 +70,12 @@ export function JuegoProyectable({ cartilla, etiqueta, tema, id }: { cartilla: s
       return <Bingo {...props} />;
     case 'memoria':
       return <MemoriaGigante {...props} />;
+    case 'intruso':
+      return <Intruso {...props} />;
+    case 'semaforo':
+      return <Semaforo {...props} />;
+    case 'secuencia':
+      return <Secuencia {...props} />;
     default:
       return <SinMaterial ctx={ctx} menu={menu} etiqueta={etiqueta} />;
   }

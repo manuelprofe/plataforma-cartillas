@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { cargarIndice, cargarTema, type EntradaTema, type Indice, type TemaDoc } from '../../materiales/datos';
 import { cargarPensum, type Pensum } from '../../pensum/datos';
 import { rutaCartilla } from '../../cartillas';
+import { cargarRepaso, type OpcionRepaso, type Repaso } from '../../repaso/datos';
+import { rutaDibujo } from '../../dibujoColor';
 import TEXTOS from './textos.json';
 
 /** Una palabra con dibujo y voz de la cartilla. */
@@ -50,6 +52,10 @@ export interface Contexto {
   items: Record<Alcance, Item[]>;
   preguntas: Record<Alcance, Pregunta[]>;
   docs: Map<string, TemaDoc>;
+  /** Otros temas de la cartilla cargados aparte solo para el banco de intrusos (sin alterar el periodo). */
+  otrosDocs?: Map<string, TemaDoc>;
+  /** Repasos (ejercicios) de los temas cargados que ya los tienen. */
+  repasos: Map<string, Repaso>;
   pensum?: Pensum;
   estrategias: Estrategia[];
 }
@@ -104,6 +110,23 @@ const sinRepetir = <T,>(lista: T[], clave: (x: T) => string) => {
   return lista.filter((x) => (vistos.has(clave(x)) ? false : (vistos.add(clave(x)), true)));
 };
 
+const minuscula = (t: string) => t.trim().toLowerCase();
+/** Ruta real del dibujo visible (resuelve equivalencias a .webp en dibujosColor.json). */
+const dibujoReal = (src: string) => rutaDibujo('', src);
+const conDibujoRealUnico = (items: Item[]) => sinRepetir(items, (i) => dibujoReal(i.imagen));
+
+/** Palabras de otros temas que no repiten palabra, traducción ni dibujo visible con las del tema. */
+function ajenosPara(id: string, todos: Item[], fuentes: Iterable<[string, TemaDoc]>): Item[] {
+  const textos = new Set(todos.map((i) => minuscula(i.texto)));
+  const traducciones = new Set(todos.filter((i) => i.es).map((i) => minuscula(i.es)));
+  const dibujos = new Set(todos.map((i) => dibujoReal(i.imagen)));
+  const candidatos: Item[] = [];
+  for (const [o, d] of fuentes) if (o !== id) candidatos.push(...itemsDe(d));
+  return conDibujoRealUnico(sinRepetir(candidatos, (i) => minuscula(i.texto))).filter(
+    (i) => !textos.has(minuscula(i.texto)) && !dibujos.has(dibujoReal(i.imagen)) && !(i.es && traducciones.has(minuscula(i.es))),
+  );
+}
+
 const cache = new Map<string, Promise<Contexto | null>>();
 
 export function cargarContexto(cartilla: string, temaId: string): Promise<Contexto | null> {
@@ -127,11 +150,37 @@ async function construir(cartilla: string, temaId: string): Promise<Contexto | n
   const periodo = periodoDe(tema);
   const temasPeriodo = periodo === undefined ? [tema] : indice.temas.filter((t) => periodoDe(t) === periodo && t.archivo);
   const docs = new Map<string, TemaDoc>();
-  await Promise.all(
-    (temasPeriodo.some((t) => t.id === tema.id) ? temasPeriodo : [tema, ...temasPeriodo]).filter((t) => t.archivo).map(async (t) => {
+  const repasos = new Map<string, Repaso>();
+  const aCargar = (temasPeriodo.some((t) => t.id === tema.id) ? temasPeriodo : [tema, ...temasPeriodo]).filter((t) => t.archivo);
+  await Promise.all([
+    ...aCargar.map(async (t) => {
       docs.set(t.id, await cargarTema(t, cartilla));
     }),
-  );
+    // Sin repaso (o sin red para traerlo) el tema sigue: solo no se ofrecen los juegos que lo necesitan.
+    ...aCargar.map(async (t) => {
+      const r = await cargarRepaso(cartilla, t.id).catch(() => null);
+      if (r) repasos.set(t.id, r);
+    }),
+  ]);
+  const otrosDocs = new Map<string, TemaDoc>();
+  const faltaIntruso =
+    docs.size < 2 ||
+    [...docs.entries()].some(([id, doc]) => {
+      const todos = itemsDe(doc);
+      return conDibujoRealUnico(sinRepetir(todos, (i) => minuscula(i.texto))).length >= 3 && !ajenosPara(id, todos, docs).length;
+    });
+  if (faltaIntruso) {
+    // Temas sin periodo o periodos de un solo tema: trae otros temas de la cartilla solo para sacar intrusos.
+    const extras = indice.temas
+      .filter((t) => t.archivo && !docs.has(t.id) && (t.palabras === undefined || t.palabras > 0))
+      .slice(0, 4);
+    await Promise.all(
+      extras.map(async (t) => {
+        const d = await cargarTema(t, cartilla).catch(() => null);
+        if (d) otrosDocs.set(t.id, d);
+      }),
+    );
+  }
   const delTema = docs.get(tema.id);
   const deTodos = temasPeriodo.map((t) => docs.get(t.id)).filter((d): d is TemaDoc => Boolean(d));
   const mat = cartilla.split('-')[0];
@@ -149,6 +198,8 @@ async function construir(cartilla: string, temaId: string): Promise<Contexto | n
     },
     preguntas: { tema: delTema ? preguntasDe(delTema) : [], periodo: deTodos.flatMap(preguntasDe) },
     docs,
+    otrosDocs,
+    repasos,
     pensum,
     estrategias: estr,
   };
@@ -218,7 +269,192 @@ export function ofertas(ctx: Contexto): Oferta[] {
   if (b) res.push({ tipo: 'bingo', alcance: b });
   const m = alcanceCon(ctx, (a) => memoriaItems(ctx, a).length >= MEMORIA_MIN);
   if (m) res.push({ tipo: 'memoria', alcance: m });
+  const q = alcanceCon(ctx, (a) => secuencias(ctx, a).length > 0);
+  if (q) res.push({ tipo: 'secuencia', alcance: q });
+  const i = alcanceCon(ctx, (a) => gruposIntruso(ctx, a).length > 0);
+  if (i) res.push({ tipo: 'intruso', alcance: i });
+  const s = alcanceCon(ctx, (a) => preguntasSemaforo(ctx, a).length >= SEMAFORO_RONDAS);
+  if (s) res.push({ tipo: 'semaforo', alcance: s });
   return res;
+}
+
+// ---------------------------------------------------------------- Intruso, Semáforo y Secuencia
+
+export const INTRUSO_RONDAS = 5;
+export const SEMAFORO_RONDAS = 5;
+export const SECUENCIA_RONDAS = 5;
+
+/** Temas que entran en el alcance: el tema solo, o todos los del periodo. */
+const idsDe = (ctx: Contexto, a: Alcance) => (a === 'tema' ? [ctx.tema.id] : ctx.temasPeriodo.map((t) => t.id));
+const ejerciciosDe = (ctx: Contexto, a: Alcance) => idsDe(ctx, a).flatMap((id) => ctx.repasos.get(id)?.ejercicios ?? []);
+
+export const nombreTema = (ctx: Contexto, id: string) => ctx.indice.temas.find((t) => t.id === id)?.nombre ?? id;
+
+export interface GrupoIntruso {
+  tema: string;
+  nombre: string;
+  /** Palabras del tema, sin repetir palabra ni dibujo. */
+  propios: Item[];
+  /** Palabras de otros temas que no comparten palabra, traducción ni dibujo con ninguna del tema. */
+  ajenos: Item[];
+}
+
+/** Temas que pueden dar una ronda del intruso: 3 palabras o más con dibujo distinto y otro tema de dónde sacarlo. */
+export function gruposIntruso(ctx: Contexto, a: Alcance): GrupoIntruso[] {
+  const fuentes: [string, TemaDoc][] = [...ctx.docs.entries(), ...(ctx.otrosDocs?.entries() ?? [])];
+  return idsDe(ctx, a).flatMap((id) => {
+    const doc = ctx.docs.get(id);
+    if (!doc) return [];
+    const todos = itemsDe(doc);
+    const propios = conDibujoRealUnico(sinRepetir(todos, (i) => minuscula(i.texto)));
+    if (propios.length < 3) return [];
+    const ajenos = ajenosPara(id, todos, fuentes);
+    return ajenos.length ? [{ tema: id, nombre: nombreTema(ctx, id), propios, ajenos }] : [];
+  });
+}
+
+/** Lo que se propone como respuesta en el semáforo: una palabra, unos dibujos o ambos. */
+export interface Propuesta {
+  texto?: string | undefined;
+  dibujos?: string[] | undefined;
+}
+
+export interface PreguntaSemaforo {
+  id: string;
+  pregunta: string;
+  /** En `completar` lleva `___` donde va la respuesta propuesta. */
+  frase?: string | undefined;
+  completar: boolean;
+  dibujos: string[];
+  tachados: number;
+  corte?: number | undefined;
+  correcta: Propuesta;
+  equivocadas: Propuesta[];
+  pista: string;
+  pista2?: string | undefined;
+  explica?: string | undefined;
+}
+
+const claveOpcion = (o: OpcionRepaso) => `${minuscula(o.texto ?? '')}|${(o.dibujos ?? []).map(dibujoReal).join(',')}`;
+const mostrable = (o: OpcionRepaso) => Boolean(o.texto?.trim() || o.dibujos?.length);
+
+/** Preguntas de escoger que comparan las opciones ocultas entre sí (sin conjunto de referencia en la pregunta). */
+function esComparativaSinReferencia(pregunta: string, frase?: string, dibujos?: string[]): boolean {
+  if (frase?.trim() || dibujos?.length) return false;
+  const p = minuscula(pregunta);
+  // Con referencia explícita («mayor que 16», «más de 3 lados», «más grande que…»), sí se puede juzgar con una sola opción.
+  if (/\b(?:mayor|menor|más|mas|menos)\s+(?:de\s+\d|que\b)/.test(p)) return false;
+  if (/\b(?:más|mas|menos)\s+[a-záéíóúüñ]+\s+que\b/.test(p)) return false;
+  return (
+    /\b(?:el|la|los|las)\s+(?:mayor|menor|más|mas|menos)\b/.test(p) ||
+    /\b(?:es|son|está|esta|están|estan)\s+(?:mayor|menor|mayores|menores|más|mas|menos)\b/.test(p) ||
+    /\b(?:hay|tiene|tienen|pesa|pesan|mide|miden|dura|duran|vale|valen|cuesta|cuestan)\s+(?:más|mas|menos)\b/.test(p) ||
+    /\b(?:mayor|menor)\s+de\s+tod[ao]s\b/.test(p) ||
+    /\bde\s+est[ao]s\b.*\b(?:más|mas|menos|mayor|menor)\b/.test(p)
+  );
+}
+
+/** Ejercicios `escoger` y `completar` del repaso que se entienden con una sola respuesta a la vista. */
+export function preguntasSemaforo(ctx: Contexto, a: Alcance): PreguntaSemaforo[] {
+  const res: PreguntaSemaforo[] = [];
+  for (const e of ejerciciosDe(ctx, a)) {
+    if (e.tipo !== 'escoger' && e.tipo !== 'completar') continue;
+    // Lo que solo se oye, lo que compara tamaños o lo que compara opciones ocultas no se entiende con una sola a la vista.
+    if (e.oye || e.opciones.some((o) => o.tam)) continue;
+    if (e.tipo === 'escoger' && esComparativaSinReferencia(e.pregunta, e.frase, e.dibujos)) continue;
+    const completar = e.tipo === 'completar';
+    const buena = e.opciones[e.correcta];
+    if (!buena || !mostrable(buena) || (completar && (!buena.texto?.trim() || !e.frase?.includes('___')))) continue;
+    const malas = sinRepetir(
+      e.opciones.filter((o, k) => k !== e.correcta && mostrable(o) && claveOpcion(o) !== claveOpcion(buena) && (!completar || Boolean(o.texto?.trim()))),
+      claveOpcion,
+    );
+    if (!malas.length) continue;
+    const aPropuesta = (o: OpcionRepaso): Propuesta => ({ texto: o.texto?.trim() || undefined, dibujos: o.dibujos?.length ? o.dibujos : undefined });
+    res.push({
+      id: e.id,
+      pregunta: e.pregunta,
+      frase: e.frase,
+      completar,
+      dibujos: e.dibujos ?? [],
+      tachados: e.tachados ?? 0,
+      corte: e.corte,
+      correcta: aPropuesta(buena),
+      equivocadas: malas.map(aPropuesta),
+      pista: e.pista,
+      pista2: e.pista2,
+      explica: e.explica,
+    });
+  }
+  return sinRepetir(res, (p) => p.id);
+}
+
+export interface PiezaSecuencia {
+  /** Para comparar: dos piezas con la misma clave se ven iguales. */
+  clave: string;
+  texto?: string | undefined;
+  dibujo?: string | undefined;
+}
+
+export interface Secuencia {
+  id: string;
+  pregunta: string;
+  dibujos: string[];
+  /** Sílabas o letras que arman una palabra: van pegadas, sin espacio. */
+  junto: boolean;
+  piezas: PiezaSecuencia[];
+  pista: string;
+  pista2?: string | undefined;
+  explica?: string | undefined;
+}
+
+/** Se puede preguntar por la pieza `k` si quedan 3 o más y hay dos piezas distintas de ella entre las que faltan. */
+export function huecoPosible(piezas: PiezaSecuencia[], k: number): boolean {
+  if (k < 1 || piezas.length - k < 3) return false;
+  return new Set(piezas.slice(k + 1).map((p) => p.clave).filter((c) => c !== piezas[k].clave)).size >= 2;
+}
+
+/** El próximo hueco desde `desde` (las piezas de antes entran solas); -1 si ya se completa sola. */
+export function proximoHueco(piezas: PiezaSecuencia[], desde: number): number {
+  for (let k = Math.max(1, desde); piezas.length - k >= 3; k++) if (huecoPosible(piezas, k)) return k;
+  return -1;
+}
+
+/** Ejercicios `ordenar` de 4 piezas o más que dan al menos un hueco con tres opciones distintas. */
+export function secuencias(ctx: Contexto, a: Alcance): Secuencia[] {
+  const res: Secuencia[] = [];
+  for (const e of ejerciciosDe(ctx, a)) {
+    if (e.tipo !== 'ordenar' || e.piezas.length < 4) continue;
+    const piezas = e.piezas.map((p, i): PiezaSecuencia => {
+      const cara = e.caras?.[i];
+      const texto = cara?.texto ?? (cara?.dibujo ? undefined : p);
+      const dibujo = cara?.dibujo;
+      return { clave: texto ? `t:${minuscula(texto)}` : `d:${dibujo ? dibujoReal(dibujo) : p}`, texto, dibujo };
+    });
+    if (proximoHueco(piezas, 1) < 0) continue;
+    res.push({ id: e.id, pregunta: e.pregunta, dibujos: e.dibujos ?? [], junto: Boolean(e.junto), piezas, pista: e.pista, pista2: e.pista2, explica: e.explica });
+  }
+  return sinRepetir(res, (s) => s.id);
+}
+
+/** Verdadero o falso al azar, sin más de dos iguales seguidas. */
+export function verdades(n: number): boolean[] {
+  const res: boolean[] = [];
+  for (let i = 0; i < n; i++) {
+    let v = Math.random() < 0.5;
+    if (i >= 2 && res[i - 1] === res[i - 2] && res[i - 1] === v) v = !v;
+    res.push(v);
+  }
+  return res;
+}
+
+/**
+ * Qué opción equivocada se descarta en la segunda ayuda, sin dejar la respuesta sola: si quedan dos o más
+ * equivocadas sin tocar, una de ellas; si no, la que se acaba de tocar (el salón ya sabe que no era).
+ */
+export function aDescartar<T>(equivocadas: T[], tocadas: T[], ultima: T): T {
+  const sinTocar = equivocadas.filter((x) => !tocadas.includes(x));
+  return sinTocar.length >= 2 ? barajar(sinTocar)[0] : ultima;
 }
 
 export interface Reto {

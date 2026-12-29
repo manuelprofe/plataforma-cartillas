@@ -1,3 +1,13 @@
+/* Colores fijos por grupo (contraste >= 3:1 sobre superficies y avisos de día y de noche). */
+:root {
+  --grupo-1: #1d5bbf;
+  --grupo-2: #18794e;
+  --grupo-3: #c24d00;
+  --grupo-4: #7c3aed;
+  --grupo-5: #0d7482;
+  --grupo-6: #c4276a;
+}
+
 /* Modo noche: los mismos papeles de color, de noche. Lo impreso y las hojas (.papel) siguen en blanco. */
 @media screen {
   /* De día: gris muy claro y liso para que lo blanco se separe sin rayas ni manchas, también al sol. */
@@ -10,6 +20,12 @@
     --texto: #111827;
     --texto-2: #374151;
     --texto-3: #525c6b;
+    --grupo-1: #1d5bbf;
+    --grupo-2: #18794e;
+    --grupo-3: #c24d00;
+    --grupo-4: #7c3aed;
+    --grupo-5: #0d7482;
+    --grupo-6: #c4276a;
   }
   :root[data-modo='noche']:not(.papel) {
     color-scheme: dark;
@@ -21,6 +37,12 @@
     --texto: #eef1f8;
     --texto-2: #c3cadb;
     --texto-3: #a6afc5;
+    --grupo-1: #6eb2ff;
+    --grupo-2: #5cd69a;
+    --grupo-3: #ff9b4a;
+    --grupo-4: #c49bff;
+    --grupo-5: #4fd6e0;
+    --grupo-6: #ff80b5;
 
     --z-grupo: #7fd6a8; --z-grupo-act: #9be3bd; --z-grupo-suave: #18352b; --z-grupo-borde: #2f6b52;
     --z-cartillas: #f2bd62; --z-cartillas-act: #f8cf88; --z-cartillas-suave: #3a2d17; --z-cartillas-borde: #7a5c28;

@@ -815,15 +815,15 @@ function Docente({ resto, cuenta, sinRed }: { resto: string[]; cuenta: Dentro; s
       activa={activa}
       nombre="Secciones del docente"
     >
-      {/* Al cambiar de cartilla, Planear y Biblioteca se vuelven a cargar con la nueva. */}
-      <PaginaDocente key={cartilla} seccion={seccion} mas={mas} cuenta={cuenta} sinRed={sinRed} />
+      {/* Al cambiar de cartilla, Planear, Temas y Biblioteca se vuelven a cargar con la nueva. */}
+      <PaginaDocente seccion={seccion} mas={mas} cuenta={cuenta} sinRed={sinRed} cartilla={cartilla} />
       {seccion !== 'ayuda' && <GomaGuia abierta={gomaAbierta} alCambiarAbierta={setGomaAbierta} />}
       <HojaCrear abierta={crearAbierto} alCerrar={() => setCrearAbierto(false)} botonRef={botonCrearRef} />
     </Cascaron>
   );
 }
 
-function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas: string[]; cuenta: Dentro; sinRed: boolean }) {
+function PaginaDocente({ seccion, mas, cuenta, sinRed, cartilla }: { seccion: string; mas: string[]; cuenta: Dentro; sinRed: boolean; cartilla: string }) {
   switch (seccion) {
     case '':
       return <PanelHoy colegioId={cuenta.perfil.colegio_id} sinRed={sinRed} />;
@@ -844,9 +844,9 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
     case 'planear':
       if (mas[0] === 'tema') return <TemaPensum cartilla={mas[1] ?? ''} unidad={mas[2] ?? ''} />;
       if (mas[0] === 'armar') return mas[1] ? <PlaneacionArmada id={mas[1]} /> : <Armador />;
-      return mas[0] ? <PlanTema tema={mas[0]} /> : <Planear />;
+      return mas[0] ? <PlanTema key={cartilla} tema={mas[0]} /> : <Planear key={cartilla} />;
     case 'temas':
-      return mas[1] ? <MaterialPagina tema={mas[0]} id={mas[1]} /> : mas[0] ? <TemaMateriales tema={mas[0]} /> : <AlInicio ruta="/docente/planear" />;
+      return mas[1] ? <MaterialPagina key={cartilla} tema={mas[0]} id={mas[1]} /> : mas[0] ? <TemaMateriales key={cartilla} tema={mas[0]} /> : <AlInicio ruta="/docente/planear" />;
     case 'juegos':
       if (mas[0] === 'armar') return <ArmarJuego id={mas[1]} />;
       if (mas[0] === 'aula') return <JuegosAula />;
@@ -858,7 +858,7 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
         </Suspense>
       );
     case 'biblioteca':
-      return <Biblioteca resto={mas} />;
+      return <Biblioteca key={cartilla} resto={mas} />;
     case 'calendario':
       return <MiMes mes={mas[0]} />;
     case 'mi-dia':

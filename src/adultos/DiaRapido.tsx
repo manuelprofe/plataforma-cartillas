@@ -2,9 +2,11 @@
 // empiezan presentes: si nadie faltó, son dos toques.
 import { useEffect, useRef, useState } from 'react';
 import { Boton, HojaLateral } from './base';
+import { PuntoGrupo } from './Cuadros';
 import { Icono } from './Icono';
 import { iconoPelota, pelotaDe } from '../pelotas';
 import type { Nino } from './docente';
+import type { ColorGrupo } from './grupoElegido';
 import type { EstadoAsistencia } from './registro';
 
 type NombreIcono = Parameters<typeof Icono>[0]['nombre'];
@@ -13,6 +15,7 @@ export interface PendienteHoy {
   id: string;
   icono: NombreIcono;
   texto: string;
+  grupo?: { nombre: string; color: ColorGrupo };
   alTocar: () => void;
 }
 
@@ -48,7 +51,13 @@ export function PendientesHoy({ pendientes }: { pendientes: PendienteHoy[] | nul
         visibles.map((x) => (
           <button key={x.id} type="button" className="hoy-pendientes__item" data-pendiente={x.id} onClick={x.alTocar}>
             <Icono nombre={x.icono} tam={22} />
-            {x.texto}
+            {x.grupo && (
+              <span className="hoy-pendientes__grupo">
+                <PuntoGrupo color={x.grupo.color} />
+                <span>{x.grupo.nombre}</span>
+              </span>
+            )}
+            <span>{x.texto}</span>
           </button>
         ))
       )}

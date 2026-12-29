@@ -94,9 +94,10 @@ import { etiquetaGradoCorta, gradoANumero, useGradosGrupo } from './gradosGrupo'
 import { ClaseMultigradoHoy } from './Multigrado';
 import { BotonAsistencia, HojaAsistenciaHoy, PendientesHoy, type PendienteHoy } from './DiaRapido';
 import { Cuadro, Cuadros, ElegirGrupo, Titulo } from './Cuadros';
-import { useGrupoElegido } from './grupoElegido';
+import { colorDeGrupo, elegirGrupo, useGrupoElegido } from './grupoElegido';
 import { proximaDelGrupo } from './proximaClaseGrupo';
 import { CierreTema } from './CierreTema';
+import { abierta, cargarTareas } from './tareas';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
 const LLAVE_TURNO = 'cuaderno.tu_turno.v1';
@@ -143,6 +144,25 @@ function EsqueletoHoy() {
 }
 
 const rutaGrupo = (id: string, sub = '') => `/docente/grupos/${encodeURIComponent(id)}${sub}`;
+
+async function tareasPendientesGrupo(g: GrupoDoc): Promise<{ grupo: GrupoDoc; sinEntregar: number } | null> {
+  try {
+    const ninosGrupo = (await cargarNinos(g.id)).filter((n) => !n.archivado_en);
+    if (ninosGrupo.length === 0) return null;
+    const tareas = await cargarTareas(g.id, ninosGrupo.map((n) => n.id));
+    if (!tareas) return null;
+    const hoy = hoyCo();
+    const sinEntregar = tareas
+      .filter((t) => abierta(t, hoy))
+      .reduce((acc, t) => {
+        const hicieron = new Set(t.hicieron);
+        return acc + ninosGrupo.filter((n) => !hicieron.has(n.id)).length;
+      }, 0);
+    return sinEntregar > 0 ? { grupo: g, sinEntregar } : null;
+  } catch {
+    return null;
+  }
+}
 
 const hoyEscrito = () => {
   const t = new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
@@ -304,14 +324,12 @@ function HoyContenido({
   const [avisoAnimo, setAvisoAnimo] = useState<string>();
   const [busqueda, setBusqueda] = useState('');
   const [animoLocal, setAnimoLocal] = useState<Record<string, TipoAnimo>>({});
-  const [modoCuadricula, setModoCuadricula] = useState<'normal' | 'varios' | 'ausentes'>('normal');
+  const [modoCuadricula, setModoCuadricula] = useState<'normal' | 'varios'>('normal');
   const [elegidos, setElegidos] = useState<string[]>([]);
   const [ausentes, setAusentes] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_AUSENTES, grupoActivo.id) : []));
   const [asistenciaHoy, setAsistenciaHoy] = useState<Record<string, EstadoAsistencia>>({});
   const [asistenciaTomada, setAsistenciaTomada] = useState(false);
   const [avisosAusencia, setAvisosAusencia] = useState<Record<string, string>>({});
-  const [avisoAsistencia, setAvisoAsistencia] = useState<string | null>(null);
-  const [falta024Asist, setFalta024Asist] = useState(false);
   const [pasaronTurno, setPasaronTurno] = useState<string[]>(() => (grupoActivo ? leerListaDia(LLAVE_TURNO, grupoActivo.id) : []));
   const [equiposRecientes, setEquiposRecientes] = useState<Nino[][]>([]);
   const [marcandoClase, setMarcandoClase] = useState(false);
@@ -351,12 +369,32 @@ function HoyContenido({
     `hoy-resumen-${grupoActivo?.id ?? 'ninguno'}-${ninos.length}`,
   );
 
+  const [avisoAsistencia, setAvisoAsistencia] = useState<string | null>(null);
+  useEffect(() => setAvisoAsistencia(null), [grupoActivo?.id]);
+  const listaGrupos = grupos.datos ?? [];
+  const otrosGrupos = useMemo(
+    () => (vista === 'hoy' && grupoActivo && listaGrupos.length >= 2 ? listaGrupos.filter((g) => g.id !== grupoActivo.id) : []),
+    [vista, grupoActivo, listaGrupos],
+  );
+  const otrosGruposKey = otrosGrupos.map((g) => g.id).join(',');
+  const otrosTareasClave = `hoy-otros-tareas-${vista}-${grupoActivo?.id ?? 'ninguno'}-${otrosGruposKey}`;
+  const otrosTareasCarga = useCarga(
+    async () => {
+      if (otrosGrupos.length === 0) return { para: otrosTareasClave, items: [] as { grupo: GrupoDoc; sinEntregar: number }[] };
+      const resultados = await Promise.all(otrosGrupos.map(tareasPendientesGrupo));
+      return {
+        para: otrosTareasClave,
+        items: resultados.filter((x): x is { grupo: GrupoDoc; sinEntregar: number } => x !== null),
+      };
+    },
+    otrosTareasClave,
+  );
+  const otrosTareas = otrosTareasCarga.datos?.para === otrosTareasClave ? otrosTareasCarga.datos.items : [];
+
   // Reinicia estados locales por grupo y carga asistencia/turnos del día (nube + respaldo local).
   useEffect(() => {
     setAnimoLocal({});
     setAvisoAnimo(undefined);
-    setAvisoAsistencia(null);
-    setFalta024Asist(false);
     setFiltro(vista === 'clase' && location.search.includes('animo') ? 'sin-animo' : 'todos');
     setModoCuadricula('normal');
     setElegidos([]);
@@ -375,7 +413,6 @@ function HoyContenido({
     cargarAsistenciaDia(grupoActivo.id)
       .then((res) => {
         if (!vivo) return;
-        setFalta024Asist(!res.activoEnNube);
         if (Object.keys(res.porNino).length > 0) {
           setAsistenciaHoy(res.porNino);
           setAsistenciaTomada(true);
@@ -497,15 +534,6 @@ function HoyContenido({
     setHoja(null);
   };
 
-  const alternarAusente = (id: string) => {
-    if (!grupoActivo) return;
-    const actual: EstadoAsistencia = asistenciaHoy[id] ?? (ausentesSet.has(id) ? 'ausente' : 'presente');
-    const siguiente: EstadoAsistencia =
-      actual === 'presente' ? 'ausente' : actual === 'ausente' ? 'excusa' : 'presente';
-    guardarAsistenciaHoy({ ...asistenciaHoy, [id]: siguiente });
-    setElegidos((prev) => prev.filter((x) => x !== id));
-  };
-
   const guardarAsistenciaHoy = (nuevoMapa: Record<string, EstadoAsistencia>) => {
     if (!grupoActivo) return;
     setAsistenciaHoy(nuevoMapa);
@@ -524,17 +552,17 @@ function HoyContenido({
       estudiante: n.id,
       estado: nuevoMapa[n.id] ?? 'presente',
     }));
+    // Si no llegó a la nube, el docente lo sabe; si llegó, el botón ya muestra que está tomada.
     void guardarAsistenciaDia(grupoActivo.id, hoyCo(), marcas)
-      .then((r) => {
-        if (r.falta024) {
-          setFalta024Asist(true);
-          setAvisoAsistencia(null);
-        } else if (!r.enNube) {
-          setAvisoAsistencia('Sin señal: la asistencia quedó guardada en este aparato y sube sola cuando vuelva internet.');
-        } else {
-          setAvisoAsistencia('Asistencia de hoy guardada en la nube.');
-        }
-      })
+      .then((r) =>
+        setAvisoAsistencia(
+          r.falta024
+            ? 'La asistencia en la nube se activa con la próxima actualización; mientras tanto se guarda en este aparato.'
+            : !r.enNube
+              ? 'Sin señal: la asistencia quedó guardada en este aparato y sube sola cuando vuelva internet.'
+              : null,
+        ),
+      )
       .catch((e) => setAvisoAsistencia(textoAccion(e)));
   };
 
@@ -618,14 +646,13 @@ function HoyContenido({
 
   const ninosFiltrados = useMemo(() => {
     const base = ninos.filter((n) => {
-      if (modoCuadricula === 'ausentes') return true;
       if (filtro === 'sin-animo') return !ausentesSet.has(n.id) && !animoPorNino[n.id];
       if (filtro === 'apoyo') return !ausentesSet.has(n.id) && animoPorNino[n.id] === 'apoyo';
       return true;
     });
     // Presentes primero y ausentes al final, manteniendo orden original dentro de cada grupo.
     return [...base.filter((n) => !ausentesSet.has(n.id)), ...base.filter((n) => ausentesSet.has(n.id))];
-  }, [ninos, filtro, animoPorNino, ausentesSet, modoCuadricula]);
+  }, [ninos, filtro, animoPorNino, ausentesSet]);
 
   const clase = claseCarga.datos ?? null;
 
@@ -695,6 +722,10 @@ function HoyContenido({
   // Lo que falta por hacer, del más urgente al que puede esperar (la asistencia ya tiene su botón arriba).
   const pendientesHoy: PendienteHoy[] = [];
   const ajustes = ajustesCarga.datos ?? [];
+  const marcaGrupoActivo =
+    listaGrupos.length >= 2 && grupoActivo
+      ? { nombre: grupoActivo.nombre, color: colorDeGrupo(grupoActivo.id, listaGrupos) }
+      : undefined;
   if (ajustes.length > 0)
     pendientesHoy.push({
       id: 'ajustes',
@@ -714,6 +745,7 @@ function HoyContenido({
       id: 'tareas',
       icono: 'mochila',
       texto: totalTareasSinHacer === 1 ? '1 tarea sin entregar' : `${totalTareasSinHacer} tareas sin entregar`,
+      grupo: marcaGrupoActivo,
       alTocar: () => setHoja({ tipo: 'tareas' }),
     });
   if (sinAnimoCount > 0)
@@ -721,8 +753,22 @@ function HoyContenido({
       id: 'animo',
       icono: 'animo',
       texto: sinAnimoCount === 1 ? '1 niño sin registro de ánimo' : `${sinAnimoCount} niños sin registro de ánimo`,
+      grupo: marcaGrupoActivo,
       alTocar: () => navegar('/docente/clase?animo=1'),
     });
+  for (const otro of otrosTareas) {
+    if (otro.grupo.id === grupoActivo?.id) continue;
+    pendientesHoy.push({
+      id: `tareas-${otro.grupo.id}`,
+      icono: 'mochila',
+      texto: otro.sinEntregar === 1 ? '1 tarea sin entregar' : `${otro.sinEntregar} tareas sin entregar`,
+      grupo: { nombre: otro.grupo.nombre, color: colorDeGrupo(otro.grupo.id, listaGrupos) },
+      alTocar: () => {
+        elegirGrupo(otro.grupo);
+        navegar(rutaGrupo(otro.grupo.id, '/tareas'));
+      },
+    });
+  }
   const materiaHero: ClaveMateria =
     bloqueActual?.materia ?? clase?.materiaClave ?? (grupoActivo ? claveMateria(cartillaDeGrupo(grupoActivo)) : undefined) ?? 'matematicas';
   const grupoHeroNombre = bloqueActual?.grupoNombre ?? grupoActivo?.nombre ?? 'Mi grupo';
@@ -731,6 +777,10 @@ function HoyContenido({
     : clase?.proxima
       ? `${diaDeClase(clase.proxima.fecha)} · Clase ${clase.proxima.clase}`
       : 'Hoy';
+  const temaHoyClase =
+    bloqueActual && !(clase && bloqueActual.grupoId === grupoActivo?.id && clase.materiaClave === bloqueActual.materia)
+      ? `${MATERIAS_INFO[bloqueActual.materia].nombre} · ${bloqueActual.grupoNombre}`
+      : (clase?.nombre ?? `${MATERIAS_INFO[materiaHero].nombre} · ${grupoHeroNombre}`);
   // Referencia silenciosa a versionPlan para refrescar badges de "planeación lista" al guardar.
   void versionPlan;
 
@@ -805,7 +855,6 @@ function HoyContenido({
       }
     : null;
 
-  const listaGrupos = grupos.datos ?? [];
   const sinGrupos = grupos.datos !== undefined && listaGrupos.length === 0;
   const sin022Animo = resumen !== null && !resumen.animo.activoEnNube;
 
@@ -832,27 +881,48 @@ function HoyContenido({
           <section
                       className="hoy-sigue"
                       data-materia={materiaHero}
-                      aria-label="Sigue ahora"
+                      aria-label={vista === 'clase' ? 'Proyectar la clase' : 'Sigue ahora'}
                     >
                       <button
                         type="button"
                         className="hoy-sigue__tarjeta"
                         onClick={abrirDetalleSiguiente}
                       >
-                        <div className="hoy-sigue__izq">
-                          <span className="hoy-sigue__etiqueta">Sigue ahora</span>
-                          <div className="hoy-sigue__meta">
-                            <strong className="hoy-sigue__grupo">{grupoHeroNombre}</strong>
-                            <EtiquetaMateria materia={materiaHero} />
-                          </div>
-                          <p className="hoy-sigue__hora">{horaHeroTexto}</p>
-                        </div>
-                        <span className="hoy-sigue__cta">
-                          <span className="boton boton--primario hoy-sigue__btn">
-                            <Icono nombre="proyectar" />
-                            Abrir clase
-                          </span>
-                        </span>
+                        {vista === 'clase' ? (
+                          <>
+                            <div className="hoy-sigue__izq">
+                              <span className="hoy-sigue__etiqueta">{grupoHeroNombre}</span>
+                              <div className="hoy-sigue__meta">
+                                <strong className="hoy-sigue__grupo">Proyectar la clase</strong>
+                                <EtiquetaMateria materia={materiaHero} />
+                              </div>
+                              <p className="hoy-sigue__hora">{temaHoyClase}</p>
+                            </div>
+                            <span className="hoy-sigue__cta">
+                              <span className="boton boton--primario hoy-sigue__btn">
+                                <Icono nombre="proyectar" />
+                                Abrir
+                              </span>
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <div className="hoy-sigue__izq">
+                              <span className="hoy-sigue__etiqueta">Sigue ahora</span>
+                              <div className="hoy-sigue__meta">
+                                <strong className="hoy-sigue__grupo">{grupoHeroNombre}</strong>
+                                <EtiquetaMateria materia={materiaHero} />
+                              </div>
+                              <p className="hoy-sigue__hora">{horaHeroTexto}</p>
+                            </div>
+                            <span className="hoy-sigue__cta">
+                              <span className="boton boton--primario hoy-sigue__btn">
+                                <Icono nombre="proyectar" />
+                                Abrir clase
+                              </span>
+                            </span>
+                          </>
+                        )}
                       </button>
                       {avisoClase && (
                         <p
@@ -872,13 +942,14 @@ function HoyContenido({
             <BotonAsistencia ninos={ninos.length} faltaron={ausentes.length} tomada={asistenciaTomada} avisos={ninos.filter((n) => avisosAusencia[n.id]).length} alTocar={() => setHoja({ tipo: 'asistencia' })} />
           ) : (
             <div className="clase-accesos">
+              <BotonAsistencia ninos={ninos.length} faltaron={ausentes.length} tomada={asistenciaTomada} avisos={ninos.filter((n) => avisosAusencia[n.id]).length} alTocar={() => setHoja({ tipo: 'asistencia' })} />
               <Enlace ruta="/proyectar" className="hoy-asistir">
                 <span className="hoy-rapido__ico" aria-hidden="true">
                   <Icono nombre="proyectar" tam={30} />
                 </span>
                 <span>
-                  <strong>Proyectar</strong>
-                  <span className="hoy-rapido__detalle">Cualquier tema</span>
+                  <strong>Otro tema</strong>
+                  <span className="hoy-rapido__detalle">Elegir y proyectar</span>
                 </span>
               </Enlace>
               <Enlace ruta="/docente/juegos/aula" className="hoy-asistir">
@@ -892,12 +963,22 @@ function HoyContenido({
               </Enlace>
             </div>
           )}
+          {avisoAsistencia && (
+            <p className="meta" role="status">
+              {avisoAsistencia}
+            </p>
+          )}
         </div>
       )}
 
       {vista === 'hoy' && !sinGrupos && (
         <>
-          {grupoActivo && <PendientesHoy pendientes={resumen ? pendientesHoy : null} />}
+          {grupoActivo && (
+            <PendientesHoy
+              key={grupoActivo.id}
+              pendientes={resumen ? pendientesHoy : null}
+            />
+          )}
           <PasosDocente />
         </>
       )}
@@ -1253,42 +1334,7 @@ function HoyContenido({
                                 <Icono nombre="estrella" tam={18} />
                                 {modoCuadricula === 'varios' ? 'Cancelar selección' : 'Calcomanía a varios'}
                               </button>
-                              <button
-                                type="button"
-                                className="hoy-chip"
-                                aria-pressed={modoCuadricula === 'ausentes'}
-                                onClick={() => {
-                                  setModoCuadricula((m) => (m === 'ausentes' ? 'normal' : 'ausentes'));
-                                  setElegidos([]);
-                                }}
-                              >
-                                <Icono nombre="asistencia" tam={18} />
-                                {modoCuadricula === 'ausentes'
-                                  ? 'Listo con asistencia'
-                                  : ausentes.length
-                                    ? `¿Quién faltó hoy? (${ausentes.length})`
-                                    : '¿Quién faltó hoy?'}
-                              </button>
                             </div>
-
-                            {modoCuadricula === 'ausentes' && (
-                              <div className="hoy-modo-aviso" role="status">
-                                <p>
-                                  Todos empiezan presentes: toque una vez para marcar <strong>Ausente</strong>, otra vez para <strong>Excusa</strong> y otra para volver a <strong>Presente</strong>. Se guarda en la nube (o sube sola al volver la señal) y quienes faltan no entran en equipos ni en Tu turno.
-                                </p>
-                                {falta024Asist && (
-                                  <p className="meta">
-                                    La asistencia en la nube se activa con la próxima actualización; mientras tanto se guarda en este aparato.
-                                  </p>
-                                )}
-                                {avisoAsistencia && !falta024Asist && <p className="meta">{avisoAsistencia}</p>}
-                                <div style={{ marginTop: 8 }}>
-                                  <Boton variante="secundario" icono="asistencia" ruta={rutaGrupo(grupoActivo.id, '/asistencia')}>
-                                    Ver historial y resumen del periodo
-                                  </Boton>
-                                </div>
-                              </div>
-                            )}
 
                             {modoCuadricula === 'varios' && (
                               <div className="hoy-seleccion-rapida" role="group" aria-label="Seleccionar grupo o equipo">
@@ -1367,9 +1413,7 @@ function HoyContenido({
                                   const ausente = ausentesSet.has(n.id);
                                   const marcado = elegidos.includes(n.id);
                                   const alTocar = () => {
-                                    if (modoCuadricula === 'ausentes') {
-                                      alternarAusente(n.id);
-                                    } else if (modoCuadricula === 'varios') {
+                                    if (modoCuadricula === 'varios') {
                                       if (!ausente) alternarElegido(n.id);
                                     } else {
                                       setHoja({ tipo: 'nino', id: n.id });
@@ -1380,14 +1424,12 @@ function HoyContenido({
                                       key={n.id}
                                       type="button"
                                       disabled={modoCuadricula === 'varios' && ausente}
-                                      aria-pressed={modoCuadricula === 'varios' ? marcado : modoCuadricula === 'ausentes' ? ausente : undefined}
+                                      aria-pressed={modoCuadricula === 'varios' ? marcado : undefined}
                                       className={`nino-pelota-card${animarNino === n.id ? ' nino-pelota-card--animar' : ''}${ausente ? ' nino-pelota-card--ausente' : ''}${marcado ? ' nino-pelota-card--marcado' : ''}`}
                                       aria-label={
-                                        modoCuadricula === 'ausentes'
-                                          ? `${n.apodo}, ${ausente ? 'marcado como ausente hoy' : 'presente hoy'}`
-                                          : modoCuadricula === 'varios'
-                                            ? `${n.apodo}, ${marcado ? 'seleccionado' : 'sin seleccionar'}`
-                                            : `${n.apodo}, tocar para marcar ánimo o dar una calcomanía`
+                                        modoCuadricula === 'varios'
+                                          ? `${n.apodo}, ${marcado ? 'seleccionado' : 'sin seleccionar'}`
+                                          : `${n.apodo}, tocar para marcar ánimo o dar una calcomanía`
                                       }
                                       onClick={alTocar}
                                     >

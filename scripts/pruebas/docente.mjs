@@ -168,12 +168,12 @@ try {
     comprobar(['Sara', 'Leo', 'Juan M', 'Ana'].every((a) => t.includes(a)), 'Clase muestra las pelotas del grupo con sus apodos');
     // Desde la ronda 6, en Hoy se proyecta con un botón, las calcomanías se dan sobre las pelotas y la asistencia está a un toque.
     // Rediseño E20: «Sigue ahora» muestra poco y «Abrir clase» abre la hoja con «Proyectar».
-    await p.click('button:has-text("Abrir clase")');
+    await p.click('button:has-text("Proyectar la clase")');
     await p.waitForSelector('[role="dialog"] button:has-text("Proyectar"), .hoja button:has-text("Proyectar")');
-    comprobar(true, 'a dos toques: Abrir clase y proyectar');
+    comprobar(true, 'a dos toques: Proyectar la clase y proyectar');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     comprobar((await p.locator('.hoy-cuadricula .nino-pelota-card').count()) === 4 && (await p.locator('button.hoy-chip:has-text("Calcomanía a varios")').count()) === 1, 'a un toque: dar calcomanías');
-    comprobar((await p.locator('button.hoy-chip:has-text("¿Quién faltó hoy?")').count()) === 1, 'a un toque: pasar asistencia');
+    comprobar((await p.locator('.hoy-asistir:has-text("Asistencia")').count()) === 1, 'a un toque: pasar asistencia');
     const m = await medir(p);
     comprobar(!m.desborde && m.toque >= 48, `Clase a 390: sin desborde, toque mínimo ${Math.round(m.toque)}`);
     await foto(p, '01-inicio-390');

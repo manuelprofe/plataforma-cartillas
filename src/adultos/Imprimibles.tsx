@@ -226,12 +226,15 @@ export function Tarjetas({ grupo, ninos, paquete, solo, sinRed }: { grupo: Grupo
                 </div>
               )}
               {sinCodigo.length > 0 && !sinRed && (
-                <div className="item__acciones">
-                  <Boton variante="secundario" icono="crear" disabled={ocupado} onClick={() => void darCodigosAlGrupo()}>
-                    {sinCodigo.length === 1 ? 'Dar su código al niño' : `Dar código a ${sinCodigo.length} niños`}
-                  </Boton>
-                  <span className="meta">Con su código propio, el QR de la tarjeta lleva al niño directo a su clave.</span>
-                </div>
+                <>
+                  <p className="meta">Para la clase basta el código del grupo. El código propio es para entrar directo.</p>
+                  <div className="item__acciones">
+                    <Boton variante="secundario" icono="crear" disabled={ocupado} onClick={() => void darCodigosAlGrupo()}>
+                      {sinCodigo.length === 1 ? 'Dar su código al niño' : `Dar código a ${sinCodigo.length} niños`}
+                    </Boton>
+                    <span className="meta">Con su código propio, el QR de la tarjeta lleva al niño directo a su clave.</span>
+                  </div>
+                </>
               )}
               {solo && elegidos[0] && codigoDe(elegidos[0].id) && (
                 <div className="item__acciones">

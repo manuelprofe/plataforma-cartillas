@@ -1106,14 +1106,14 @@ try {
       await p.waitForSelector('h1:has-text("Clase")', { timeout: 10000 });
       await p.waitForSelector('.hoy-cuadricula .nino-pelota-card', { timeout: 10000 });
 
-      const btnAsistenciaClase = p.locator('button.hoy-chip:has-text("¿Quién faltó hoy?")').first();
-      comprobar(await btnAsistenciaClase.isVisible(), `${tam} paso 7: botón de asistencia «¿Quién faltó hoy?» a la vista`);
+      const btnAsistenciaClase = p.locator('button.hoy-asistir:has-text("Asistencia")').first();
+      comprobar(await btnAsistenciaClase.isVisible(), `${tam} paso 7: botón de asistencia a la vista en Clase`);
+      comprobar(!(await p.locator('button:has-text("¿Quién faltó hoy?")').count()), `${tam} paso 7: hay una sola manera de marcar la asistencia`);
       await btnAsistenciaClase.click();
       toques[7] += 1;
-      await p.waitForSelector('.hoy-modo-aviso', { timeout: 5000 });
-
-      const tarjetaLeo = p.locator('.hoy-cuadricula .nino-pelota-card:has-text("Leo")').first();
-      await tarjetaLeo.click();
+      await p.locator('.hoy-lista-asist__nino', { hasText: 'Leo' }).click();
+      toques[7] += 1;
+      await p.locator('.hoja-lateral button:has-text("Listo"), .hoja-lateral button:has-text("Guardar")').first().click();
       toques[7] += 1;
       await p.waitForSelector('.nino-pelota-card--ausente:has-text("Leo")', { timeout: 5000 });
 
@@ -1121,9 +1121,6 @@ try {
       const leoAusente =
         (await p.locator('.nino-pelota-card--ausente:has-text("Leo") .nino-pelota-card__ausente-tag').innerText()).trim() ===
         'Ausente';
-      await p.locator('button.hoy-chip:has-text("Listo con asistencia")').click();
-      toques[7] += 1;
-      await p.waitForSelector('button.hoy-chip:has-text("¿Quién faltó hoy? (1)")', { timeout: 5000 });
 
       comprobar(
         leoAusente && /2 presentes/.test(textoPanelAsist) && /1 ausente/.test(textoPanelAsist),

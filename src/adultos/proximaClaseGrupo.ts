@@ -1,6 +1,6 @@
 // La próxima clase planeada de un grupo (o el primer tema listo): la usan Hoy, Dar clase y Preparar.
 import { personajeDeMateria, type Personaje } from '../marca';
-import { cargarIndice, cargarTema } from '../materiales/datos';
+import { cargarIndice, cargarTema, type EntradaTema } from '../materiales/datos';
 import { claveMateria, type ClaveMateria } from './base';
 import { cartillaDeGrupo, type GrupoDoc } from './docente';
 import { cargarPlan, proximaClase, type PlanTema } from './planGrupo';
@@ -18,6 +18,7 @@ export interface InfoClaseHoy {
   clases: string[];
   juego: { id: string; titulo: string } | null;
   ficha: { id: string; titulo: string } | null;
+  tema: EntradaTema;
   personaje: Personaje;
 }
 
@@ -58,6 +59,7 @@ export async function proximaDelGrupo(g: GrupoDoc): Promise<InfoClaseHoy | null>
     clases,
     juego,
     ficha,
+    tema: e,
     personaje: personajeDeMateria(materia),
   };
 }

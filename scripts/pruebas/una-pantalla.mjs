@@ -67,7 +67,7 @@ try {
           await p.waitForLoadState('networkidle');
           await p.waitForTimeout(450);
           const m = await p.evaluate(() => {
-            const cuadros = [...document.querySelectorAll('.cuadro')].map((c) => c.getBoundingClientRect());
+            const cuadros = [...document.querySelectorAll('.cuadro')].filter((c) => c.checkVisibility()).map((c) => c.getBoundingClientRect());
             const barra = document.querySelector('.pestanas')?.getBoundingClientRect();
             const tope = barra && barra.top > innerHeight / 2 ? barra.top : innerHeight;
             return {
@@ -79,7 +79,8 @@ try {
           });
           const malos = await p.evaluate(poco);
           const quien = `${donde} ${modo} colegio ${n + 1} ${nombre}`;
-          const razones = [m.desborde && 'se sale de lado', m.bajitos.length && `botones bajitos: ${m.bajitos.join(', ')}`, CUADROS[nombre] && m.cuadros !== CUADROS[nombre] && `${m.cuadros} cuadros`, CUADROS[nombre] && m.sobra < 0 && `faltan ${-m.sobra} px para que quepan`, malos.length && `cuesta leer: ${malos.slice(0, 6).join(' | ')}`].filter(Boolean);
+          const esperados = nombre === 'revisar' && donde === 'celular' ? 5 : CUADROS[nombre];
+          const razones = [m.desborde && 'se sale de lado', m.bajitos.length && `botones bajitos: ${m.bajitos.join(', ')}`, esperados && m.cuadros !== esperados && `${m.cuadros} cuadros`, esperados && m.sobra < 0 && `faltan ${-m.sobra} px para que quepan`, malos.length && `cuesta leer: ${malos.slice(0, 6).join(' | ')}`].filter(Boolean);
           comprobar(razones.length === 0, razones.length ? `${quien}: ${razones.join('; ')}` : quien);
           if (carpeta) await p.screenshot({ path: `${carpeta}/up-${donde}-${modo}-${n + 1}-${nombre}.png` });
         }

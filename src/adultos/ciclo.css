@@ -7,6 +7,23 @@
 .titulo__volver { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--a-superficie); border: 1px solid var(--a-tarjeta-borde); color: var(--a-tinta); }
 .titulo__fin { flex: none; min-height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 24px; font-weight: 600; text-decoration: none; color: var(--a-tinta); background: var(--a-tinta-suave); border: 0; }
 .ciclo-grupos { display: flex; flex-wrap: wrap; gap: 8px; }
+.ciclo-grupos .hoy-chip { min-height: 48px; min-width: 48px; }
+
+.grupo-punto {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--grupo-1);
+}
+.grupo-punto[data-grupo-color='1'] { background: var(--grupo-1); }
+.grupo-punto[data-grupo-color='2'] { background: var(--grupo-2); }
+.grupo-punto[data-grupo-color='3'] { background: var(--grupo-3); }
+.grupo-punto[data-grupo-color='4'] { background: var(--grupo-4); }
+.grupo-punto[data-grupo-color='5'] { background: var(--grupo-5); }
+.grupo-punto[data-grupo-color='6'] { background: var(--grupo-6); }
+.hoy-chip[aria-pressed='true'] .grupo-punto { box-shadow: 0 0 0 2px var(--a-sobre); }
 
 .cuadros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
 .cuadro {
@@ -31,6 +48,12 @@
   .cuadro { min-height: 168px; }
   .cuadro__disco .icono { width: 56px; height: 56px; }
   .cuadro__titulo { font-size: 20px; }
+}
+@media (min-width: 1024px) {
+  .cuadro.cuadro--celular { display: none; }
+}
+@media (max-width: 1023px) {
+  .cuadro.cuadro--computador { display: none; }
 }
 
 /* El tema con el que se trabaja: siempre a la vista y se cambia con un toque. */
@@ -391,6 +414,8 @@
   .cascaron[data-inicio] .pestanas { display: none; }
   .cascaron[data-inicio] .contenido { padding-bottom: calc(var(--e-6) + env(safe-area-inset-bottom)); }
 }
+.hoy-pendientes .hoy-pendientes__item { max-width: 100%; padding: 8px 16px; text-align: left; flex-wrap: wrap; row-gap: 4px; border-radius: 26px; }
+.hoy-pendientes__grupo { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .hoy-pendientes__mas { min-height: 48px; padding: 0 12px; cursor: pointer; font: 600 16px / 1.2 var(--f-texto); color: var(--a-tinta); background: none; border: 0; }
 .hoy-lista-asist__nino[data-aviso] { grid-column: 1 / -1; }
 .hoy-lista-asist__aviso { display: block; font-size: 14px; font-weight: 500; color: var(--a-aviso); }

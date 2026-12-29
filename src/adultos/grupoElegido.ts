@@ -53,6 +53,15 @@ export function usarCartilla(cartilla: string) {
   elegirPensum(cartilla);
 }
 
+/** Número fijo de 1 a 6 según el lugar del grupo al ordenar por id, para no cambiar entre visitas. */
+export type ColorGrupo = 1 | 2 | 3 | 4 | 5 | 6;
+
+export function colorDeGrupo(id: string, grupos: readonly Pick<GrupoDoc, 'id'>[]): ColorGrupo {
+  const orden = [...new Set(grupos.map((g) => g.id))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const idx = orden.indexOf(id);
+  return (((idx >= 0 ? idx : 0) % 6) + 1) as ColorGrupo;
+}
+
 /** El grupo elegido o, si no ha elegido, el primero. */
 export function useGrupoElegido(lista: GrupoDoc[]): GrupoDoc | null {
   const id = useSyncExternalStore(

@@ -4,8 +4,12 @@ import type { ReactNode } from 'react';
 import './ciclo.css';
 import { Enlace } from './base';
 import type { GrupoDoc } from './docente';
-import { elegirGrupo } from './grupoElegido';
+import { colorDeGrupo, elegirGrupo, type ColorGrupo } from './grupoElegido';
 import { Icono, type NombreIcono } from './Icono';
+
+export function PuntoGrupo({ color }: { color: ColorGrupo }) {
+  return <span className="grupo-punto" data-grupo-color={color} aria-hidden="true" />;
+}
 
 export function Titulo({ titulo, sobre, volver, fin }: { titulo: string; sobre?: ReactNode; volver?: { ruta: string; etiqueta: string }; fin?: ReactNode }) {
   return (
@@ -32,7 +36,21 @@ export function Cuadros({ nombre, children, seis = false }: { nombre: string; ch
   );
 }
 
-export function Cuadro({ icono, titulo, detalle, ruta, alTocar }: { icono: NombreIcono; titulo: string; detalle?: string; ruta?: string; alTocar?: () => void }) {
+export function Cuadro({
+  icono,
+  titulo,
+  detalle,
+  ruta,
+  alTocar,
+  solo,
+}: {
+  icono: NombreIcono;
+  titulo: string;
+  detalle?: string;
+  ruta?: string;
+  alTocar?: () => void;
+  solo?: 'celular' | 'computador';
+}) {
   const dentro = (
     <>
       <span className="cuadro__disco" aria-hidden="true">
@@ -42,7 +60,7 @@ export function Cuadro({ icono, titulo, detalle, ruta, alTocar }: { icono: Nombr
       {detalle && <span className="cuadro__detalle">{detalle}</span>}
     </>
   );
-  const clase = 'cuadro';
+  const clase = solo ? `cuadro cuadro--${solo}` : 'cuadro';
   return ruta ? (
     <Enlace ruta={ruta} className={clase}>
       {dentro}
@@ -61,7 +79,8 @@ export function ElegirGrupo({ grupos, actual }: { grupos: GrupoDoc[]; actual: Gr
     <div className="ciclo-grupos" role="group" aria-label="Elegir grupo activo">
       {grupos.map((g) => (
         <button key={g.id} type="button" className="hoy-chip" aria-pressed={actual?.id === g.id} onClick={() => elegirGrupo(g)}>
-          {g.nombre}
+          <PuntoGrupo color={colorDeGrupo(g.id, grupos)} />
+          <span>{g.nombre}</span>
         </button>
       ))}
     </div>

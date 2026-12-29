@@ -122,8 +122,20 @@ function ContenidoPreparar({
   esElegido: boolean;
   rutaTarea: string;
 }) {
-  const abrir = (tipo: string) => {
-    const m = tema?.materiales.find((x) => x.tipo === tipo);
+  const abriendoRef = useRef(false);
+  const abrir = async (tipo: string) => {
+    if (abriendoRef.current) return;
+    let entrada = tema;
+    if (!entrada) {
+      abriendoRef.current = true;
+      try {
+        const idx = await cargarIndice(c.cartilla).catch(() => null);
+        entrada = idx?.temas.find((t) => t.id === c.id);
+      } finally {
+        abriendoRef.current = false;
+      }
+    }
+    const m = entrada?.materiales.find((x) => x.tipo === tipo);
     usarCartilla(c.cartilla);
     navegar(m ? rutaMaterial(c.id, m.id) : `/docente/temas/${encodeURIComponent(c.id)}`);
   };
@@ -154,8 +166,8 @@ function ContenidoPreparar({
             navegar(`/docente/planear/${encodeURIComponent(c.id)}`);
           }}
         />
-        <Cuadro icono="cartillas" titulo="Láminas" alTocar={() => abrir('laminas')} />
-        <Cuadro icono="imprimir" titulo="Fichas" alTocar={() => abrir('ficha')} />
+        <Cuadro icono="cartillas" titulo="Láminas" alTocar={() => void abrir('laminas')} />
+        <Cuadro icono="imprimir" titulo="Fichas" alTocar={() => void abrir('ficha')} />
         <Cuadro
           icono="juegos"
           titulo="Juegos"
@@ -166,7 +178,7 @@ function ContenidoPreparar({
             navegar('/docente/juegos');
           }}
         />
-        <Cuadro icono="meta" titulo="Evaluación" alTocar={() => abrir('prueba')} />
+        <Cuadro icono="meta" titulo="Evaluación" alTocar={() => void abrir('prueba')} />
         <Cuadro icono="mochila" titulo="Tarea" ruta={rutaTarea} />
       </Cuadros>
     </>
@@ -298,7 +310,10 @@ export function Preparar({ cartilla, temaId }: { cartilla?: string; temaId?: str
               <Cargado carga={clase}>
                 {(sigue) => {
                   const c = elegido && cartillaTema ? { id: elegido.id, nombre: elegido.nombre, unidad: elegido.unidad, cartilla: cartillaTema, proxima: null } : sigue;
-                  const tema = c && c.cartilla === cartillaTema ? indice.datos?.temas.find((t) => t.id === c.id) : undefined;
+                  const tema =
+                    elegido ??
+                    (c && indice.datos?.cartilla === c.cartilla ? indice.datos.temas.find((t) => t.id === c.id) : undefined) ??
+                    (sigue && c && sigue.id === c.id && sigue.cartilla === c.cartilla ? sigue.tema : undefined);
                   if (!c) return <Vacio titulo="Este grado aún no tiene temas" texto="Elija otro grupo para ver sus materiales." />;
                   return (
                     <ContenidoPreparar
@@ -330,6 +345,7 @@ export function Revisar() {
     `revisar-${grupo?.id ?? 'ninguno'}`,
   );
   const faltan = resumen.datos?.tareasAbiertas?.reduce((s, t) => s + t.faltan.length, 0) ?? 0;
+  const esTransicion = grupo ? soloTransicion(grupo, mapa) : false;
   return (
     <>
       <Titulo titulo="Revisar" />
@@ -340,15 +356,15 @@ export function Revisar() {
           ) : (
             <>
               <ElegirGrupo grupos={lista} actual={grupo} />
-              <Cuadros nombre="Revisar el grupo">
+              <Cuadros nombre="Revisar el grupo" seis={!esTransicion}>
                 <Cuadro icono="mochila" titulo="Tareas" detalle={faltan ? `${faltan} sin entregar` : undefined} ruta={rutaGrupo(grupo.id, '/tareas')} />
-                {soloTransicion(grupo, mapa) ? (
-                  <Cuadro icono="asistencia" titulo="Asistencia" ruta={rutaGrupo(grupo.id, '/asistencia')} />
-                ) : (
+                {!esTransicion && (
                   <Cuadro icono="registro" titulo="Notas" ruta={`/docente/notas/${encodeURIComponent(grupo.id)}`} />
                 )}
+                <Cuadro icono="asistencia" titulo="Asistencia" ruta={rutaGrupo(grupo.id, '/asistencia')} />
                 <Cuadro icono="uso" titulo="Avance" ruta={rutaGrupo(grupo.id, '/avance')} />
                 <Cuadro icono="documento" titulo="Informe" ruta={rutaGrupo(grupo.id, '/informe')} />
+                <Cuadro icono="grupos" titulo="Mi grupo" ruta={rutaGrupo(grupo.id, '')} solo="celular" />
               </Cuadros>
             </>
           )
